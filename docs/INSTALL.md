@@ -58,12 +58,17 @@ Wrangler reads `.dev.vars` for local API testing. Leaving a value blank is fine 
 |---|---|
 | `npm run build` | Builds the whole website into `dist\`. This is what Cloudflare runs. |
 | `npm test` | Runs the automated tests (engine, data, API). Must pass before you push. |
-| `npm run qa` | Checks the built site: every page returns 200, compliance URLs, no placeholders, links. Run after `build`. |
+| `npm run sync` | Copies the latest app data from `jemmons25/ORHUNTPLAN` (branch `multi-state`) into `data\`. Needs `$env:GITHUB_TOKEN` (the read-only token from `docs/AUTO-SYNC.md` step 1) or a local checkout: `npm run sync -- --app-dir ..\ORHUNTPLAN`. Normally GitHub does this for you. |
+| `npm run sync:check` | Says whether `data\` is up to date with the app repo. Changes nothing. |
+| `npm run qa` | Builds and checks the site: every page returns 200, compliance and old `.html` URLs, links, no placeholders, no paid data in public files, hunt pages show code + source + disclaimer, video links only to the app's video host; plus real-browser checks on every top-level page and a fixed sample of hunt/unit pages. A few minutes. |
+| `npm run qa:full` | Same, but opens every one of the ~1,600 pages in the browser (slow). |
 | `npm run dev` | Runs the site **with the API and local database** at **http://localhost:8788**. Stop it with **Ctrl + C**. |
 | `node scripts/validate-data.mjs` | Checks the hunt data files (see `docs/DATA.md`). |
 | `node scripts/store-package.mjs` | Regenerates `store\<state>\` store text (see `store/README.md`). |
 
 Verify a build: `npm run build` then `npm run qa` — both must end without errors. Then `npm run dev` and click through the site in a browser.
+
+QA needs Chromium once: `npx playwright install chromium`.
 
 ## 5. Environment variables
 
@@ -84,6 +89,12 @@ Set **locally** in `.dev.vars`; set **on Cloudflare** in *Workers & Pages → hu
 Never put `sk_…` or any secret into `public/`, `src/` or `site.config.mjs` — those reach the browser. Public RevenueCat keys for web purchases are covered in `docs/REVENUECAT.md`.
 
 ## 6. Cloudflare Pages setup (one time)
+
+> **Deploys are automatic.** After this section, follow `docs/AUTO-SYNC.md`: GitHub Actions
+> (`.github/workflows/sync-and-deploy.yml`) syncs the app data, runs every check and deploys with
+> `wrangler pages deploy`. In that setup Cloudflare's own Git build is used for pull-request previews only
+> (turn off *automatic production branch deployments*, AUTO-SYNC step 5). Steps 1–2 below are still how a Git
+> connection is made if you want previews; steps 3–8 are needed either way.
 
 Cloudflare renames dashboard menus from time to time; if a label below doesn't match, look for the closest equivalent (this guide wasn't checked against the live dashboard from this environment).
 
@@ -141,13 +152,19 @@ git commit -m "Describe the change"
 git push -u origin my-change
 ```
 
-Cloudflare builds a **preview** for the branch (link shows on the GitHub pull request and under *Deployments*). Check the preview. When good, open a pull request on GitHub and **merge into `main`** → Cloudflare deploys production. Confirm the footer shows the new build number (first 7 characters of the commit).
+Open a pull request on GitHub: the **CI** check builds, tests and QA-checks it (and warns if `data\` is behind the
+app repo). Cloudflare builds a **preview** if the project is Git-connected. When good, **merge into `main`** →
+**Sync app data and deploy** runs all checks again and deploys production. Confirm the footer shows the new build
+number (first 7 characters of the commit) and `https://hunt-plan.pages.dev/version.json` shows the commit.
 
-Logs: Dashboard → project → **Deployments** → click a deployment → *Build log*. API errors: same deployment → **Functions → Real-time logs**.
+**App data changes need none of this:** change the data in the app repo; the website follows by itself
+(`docs/AUTO-SYNC.md`). Don't edit `data\states\` or `data\app\` by hand — the next sync overwrites them.
+
+Logs: GitHub → **Actions** (every sync/deploy run). Cloudflare → project → **Deployments**. API errors: a deployment → **Functions → Real-time logs**.
 
 ## 8. Rollback (undo a bad deployment)
 
-Dashboard → **Workers & Pages → hunt-plan → Deployments** → find the last good **Production** deployment → **⋯ → Rollback to this deployment** → confirm. The site switches back within seconds. Then fix the problem in Git (for example `git revert <commit>` and push) so the next deploy doesn't bring it back.
+Dashboard → **Workers & Pages → hunt-plan → Deployments** → find the last good **Production** deployment → **⋯ → Rollback to this deployment** → confirm. The site switches back within seconds. Then fix the problem in Git (for example `git revert <commit>` and push) so the next deploy doesn't bring it back. If the cause is app data, fix it in the app repo; to pause automatic deploys meanwhile, GitHub → **Actions** → *Sync app data and deploy* → **⋯ → Disable workflow** (details in `docs/AUTO-SYNC.md`). Daily runs that find no new data don't redeploy, so a rollback is not undone overnight.
 
 Database note: rollback does **not** undo D1 migrations or data. Migrations should only add things; if one must be undone, write a new migration.
 
@@ -155,7 +172,8 @@ Database note: rollback does **not** undo D1 migrations or data. Migrations shou
 
 ```powershell
 npm run build
-npx wrangler pages deploy dist --project-name hunt-plan
+npx wrangler pages deploy dist --project-name hunt-plan --branch main
 ```
 
-This bypasses Git and preview — prefer the normal workflow.
+This bypasses the checks — prefer **Actions → Sync app data and deploy → Run workflow**, which does the same
+after QA passes.

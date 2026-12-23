@@ -1,11 +1,13 @@
 // GET /api/hunts?state=<slug>&year=<yyyy>[&huntCode=<code>]
-// → { state, year, status, verifiedAt, access, paid, hunts }
-// Everyone gets public fields. Paid fields are included only when the signed-in
-// user's Access for that state is "included" — enforced here, server-side.
+// → { state, year, status, verifiedAt, access, paid, hunts, sources }
+// Reads the per-state index (/_data/<state>/<year>/index.json, ~0.7 MB, kept per isolate), never the full data.
+// Everyone gets public fields. Entitled users ("included") get every top-level HuntYear field plus `pointKey`
+// and `appOdds` (the app's odds label at each point level for both residencies) — enforced here, server-side.
+// Full per-hunt detail (odds tables, projections, history, harvest) is GET /api/hunt.
 // status: "verified"/doc status | "no-data" (no verified file) | "coming-soon" (state not live)
 import { getAccess } from '../_lib/entitlements.js';
 import { json, methods } from '../_lib/http.js';
-import { loadIndex, loadStateYear, publicFields } from '../_lib/hunts.js';
+import { latestYear, loadSources, loadStateIndex, normalizeHuntCode, publicFields } from '../_lib/hunts.js';
 import { getSession } from '../_lib/session.js';
 import { getState } from '../_lib/states.js';
 import * as v from '../_lib/validate.js';
@@ -23,22 +25,23 @@ export const onRequest = methods({
     const stateAccess = state.status !== 'available' ? 'coming-soon' : access ? access.states[slug] || 'locked' : 'locked';
     const headers = { 'cache-control': 'private, no-store', vary: 'cookie' };
 
-    const empty = (status) => json({ state: slug, year: year ?? null, status, verifiedAt: null, access: stateAccess, paid: false, hunts: [] }, 200, headers);
+    const empty = (status) => json({ state: slug, year: year ?? null, status, verifiedAt: null, access: stateAccess, paid: false, hunts: [], sources: [] }, 200, headers);
     if (state.status !== 'available') return empty('coming-soon');
 
     if (year == null) {
-      const index = await loadIndex(context);
-      const years = index && Array.isArray(index[slug]) ? index[slug].filter(Number.isInteger) : [];
-      year = years.length ? Math.max(...years) : state.dataYear;
+      year = await latestYear(context, slug, state.dataYear);
       if (year == null) return empty('no-data');
     }
 
-    const doc = await loadStateYear(context, slug, year);
+    const doc = await loadStateIndex(context, slug, year);
     if (!doc) return empty('no-data');
 
     const paid = stateAccess === 'included';
     let hunts = doc.hunts.filter((h) => h && typeof h === 'object');
-    if (huntCode) hunts = hunts.filter((h) => String(h.huntCode).toLowerCase() === huntCode.toLowerCase());
+    if (huntCode) {
+      const needle = normalizeHuntCode(huntCode);
+      hunts = hunts.filter((h) => normalizeHuntCode(h.huntCode) === needle);
+    }
     if (!paid) hunts = hunts.map(publicFields);
 
     return json(
@@ -50,6 +53,7 @@ export const onRequest = methods({
         access: stateAccess,
         paid,
         hunts,
+        sources: await loadSources(context, slug),
       },
       200,
       headers,

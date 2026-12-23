@@ -1,12 +1,13 @@
 // Five-Year Planner — mounts on #planner (data-states='[{slug,name,hasPoints,species}]').
 // Hunters come from /api/profile (signed in) or this browser's localStorage (signed out).
-// Hunts come from /api/hunts; the plan is built by the engine's buildMultiStatePlan
+// Hunts come from /data/<state>/<year>.json plus /api/hunts for subscribers (public/js/hunt-data.js); the plan is built by the engine's buildMultiStatePlan
 // (/engine/plan.js) and rendered as a year-by-year timeline. Nothing is estimated here.
 
 import {
-  api, esc, getMe, initHeader, statesFrom, listFrom, loadHunts, hasPaid, fmtPct, fmtSeason, fmtDate,
+  api, esc, getMe, initHeader, statesFrom, listFrom, hasPaid, fmtPct, fmtDate,
   titleCase, setStatus, toast, focusEl, emptyHTML, lockHTML, signInHref, isNum, residencyFor,
 } from './lib.js';
+import { loadStateHunts, seasonText } from './hunt-data.js';
 
 const LOCAL_HUNTERS = 'hp_local_hunters';
 const LOCAL_PLAN = 'hp_local_plan';
@@ -179,7 +180,7 @@ async function init(root) {
 
     let engine;
     try { engine = await import('/engine/plan.js'); } catch { engine = null; }
-    const results = await Promise.all(settings.states.map((s) => loadHunts(s)));
+    const results = await Promise.all(settings.states.map((s) => loadStateHunts(s)));
     out.removeAttribute('aria-busy');
     if (!engine || typeof engine.buildMultiStatePlan !== 'function') {
       out.innerHTML = emptyHTML('Data unavailable', 'The planning engine could not be loaded. Refresh the page to try again.');
@@ -324,7 +325,7 @@ async function init(root) {
     return `<ul class="pl-apps">${apps.map((a) => {
       const h = huntIndex.get(a.huntId);
       const odds = a.huntId
-        ? (isNum(a.odds) ? `Historical odds ${fmtPct(a.odds, 1)}${a.dataYear ? ` (${a.dataYear} data)` : ''}` : 'Odds: insufficient data')
+        ? (a.oddsLabel ? `Odds ${a.oddsLabel}${a.dataYear ? ` (${a.dataYear} data)` : ''}` : isNum(a.odds) ? `Historical odds ${fmtPct(a.odds, 1)}${a.dataYear ? ` (${a.dataYear} data)` : ''}` : 'Odds: insufficient data')
         : '';
       return `<li class="pl-app pl-act-${esc(a.action)}">
         <span class="pl-choice">${esc(CHOICE[a.choice] || titleCase(a.choice))} · ${esc(ACTION[a.action] || titleCase(a.action))}</span>
@@ -340,7 +341,7 @@ async function init(root) {
   function overlapHTML(yr, huntIndex, withYear) {
     const parts = (yr.overlaps || []).map((o) => {
       const A = huntIndex.get(o.a); const B = huntIndex.get(o.b);
-      return `<p class="pl-overlap">⚠︎ ${withYear ? `<strong>${yr.year}:</strong> ` : ''}${esc(codeOf(o.a, huntIndex))} (${esc(A ? fmtSeason(A.seasonStart, A.seasonEnd) : '')}) and ${esc(codeOf(o.b, huntIndex))} (${esc(B ? fmtSeason(B.seasonStart, B.seasonEnd) : '')}) overlap by ${o.days} day${o.days === 1 ? '' : 's'} if both are drawn. Dates are from the data year — confirm current dates.</p>`;
+      return `<p class="pl-overlap">⚠︎ ${withYear ? `<strong>${yr.year}:</strong> ` : ''}${esc(codeOf(o.a, huntIndex))} (${esc(A ? seasonText(A) : '')}) and ${esc(codeOf(o.b, huntIndex))} (${esc(B ? seasonText(B) : '')}) overlap by ${o.days} day${o.days === 1 ? '' : 's'} if both are drawn. Dates are from the data year — confirm current dates.</p>`;
     });
     if ((yr.undated || []).length && withYear) parts.push(`<p class="small">${yr.year}: season dates unknown for ${yr.undated.map((id) => esc(codeOf(id, huntIndex))).join(', ')} — conflicts can’t be checked.</p>`);
     return parts.join('');

@@ -493,3 +493,85 @@ export function randomProjectYears(adapter, hunter, plan = {}, years = DEFAULT_P
   }
   return out;
 }
+
+// ---------------------------------------------------------------------------
+// App odds (the HuntPlan mobile apps' own draw-odds rules, ported in oregon.js / idaho.js)
+// ---------------------------------------------------------------------------
+
+/**
+ * The apps' percent label. Ported unchanged from the app core: app/src/core/format.js `formatPercent`.
+ */
+export function appFormatPercent(value) {
+  if (value === undefined || value === null || Number.isNaN(Number(value))) return 'N/A';
+  const n = Number(value);
+  if (n >= 99.95) return '100%';
+  if (n <= 0) return '0%';
+  if (n < 0.1) return `${n.toFixed(2)}%`;
+  if (n < 1) return `${n.toFixed(1)}%`;
+  if (n < 25 && Math.abs(n - Math.round(n)) > 0.05) return `${n.toFixed(1)}%`;
+  return `${Math.round(n)}%`;
+}
+
+/** The apps' residency word ('Resident' | 'Nonresident') for the website's ('resident' | 'nonresident'). */
+export function appResidency(residency) {
+  return String(residency || '').toLowerCase().includes('non') ? 'Nonresident' : 'Resident';
+}
+
+/**
+ * 0..1 from an app odds label ("12%", "0.6%", "100%"). Every other label the apps print ("GEN", "N/A",
+ * "NO APPS", "Unavailable", "Varies by unit") has no number → null.
+ */
+export function oddsFromLabel(label) {
+  const m = /^(\d+(?:\.\d+)?)%$/.exec(String(label ?? '').trim());
+  return m ? roundOdds(Math.min(100, Number(m[1])) / 100) : null;
+}
+
+/**
+ * Fields of the app's hunt record that the apps' odds rules read and that are paid on the website. A record with
+ * none of them is a public-only copy (GET /data/…, /api/hunt when locked): odds must not be worked out from it.
+ */
+export const APP_ODDS_KEYS = Object.freeze([
+  'projected2027ByResidency', 'modeledDrawOddsByPoint', 'modeledRandomOddsPct', 'nonresidentRandomOddsPctApprox',
+  'modeledMaxApplicantPoint', 'modelTargetPoints', 'targetPoints', 'targetPointsLabel', 'pointValueLabel', 'pointDrawRows',
+  'firstChoiceApplicants2025', 'firstChoiceApplicants2026', 'firstChoiceApplicants', 'totalFirstChoiceApplicants',
+  'residentFirstChoiceApplicants2026', 'nonResidentFirstChoiceApplicants2026', 'drawOddsPrintedPct2026', 'drawnPctWorkedOut2026',
+  'noOddsReason', 'nonResidentGeneralDraw2026', 'secondChoiceApplicants2025', 'secondChoiceApplicants2026',
+]);
+
+/** True when a hunt carries the app's full hunt record (HuntYear.details with the paid odds fields). */
+export function hasAppRecord(hunt) {
+  const d = hunt?.details;
+  return !!d && typeof d === 'object' && d.huntNumber !== undefined && APP_ODDS_KEYS.some((k) => k in d);
+}
+
+/**
+ * Label from a precomputed app odds table (`hunt.appOdds`, written by the build: emitData() in build.mjs).
+ * Shape: { maxPoints, Resident: [label at 0 pts, 1 pt, …], Nonresident: [...] }. Above the last row the app's
+ * label no longer changes, so the last entry is used. Null when the table is missing.
+ */
+export function appOddsLabelFromTable(table, residency, points) {
+  const rows = table && Array.isArray(table[appResidency(residency)]) ? table[appResidency(residency)] : null;
+  if (!rows || !rows.length) return null;
+  const p = Math.max(0, Math.floor(Number(points) || 0));
+  return rows[Math.min(p, rows.length - 1)] ?? null;
+}
+
+/**
+ * Engine odds result from an app result `{ label, detail }`. `confidence` is "historical" for a percent the app
+ * reads from agency draw results, "estimate" for the app's own labelled estimates (detail starts with
+ * "New hunt estimate"), "insufficient-data" when the label has no number.
+ */
+export function engineOddsFromApp(result, extra = {}) {
+  const label = result?.label ?? 'N/A';
+  const odds = oddsFromLabel(label);
+  const detail = result?.detail ?? '';
+  const estimate = /^New hunt estimate/.test(detail);
+  return {
+    odds,
+    label,
+    basis: detail,
+    confidence: odds === null ? CONFIDENCE.INSUFFICIENT : estimate ? 'estimate' : CONFIDENCE.HISTORICAL,
+    source: 'app',
+    ...extra,
+  };
+}

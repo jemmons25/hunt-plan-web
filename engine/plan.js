@@ -68,7 +68,10 @@ function goalsFor(goals, hunterId) {
 }
 
 /** One application row (SPEC §24 Application Planner fields). */
-function applicationRow({ state, profile, hunt, adapter, hunter, choice, action, points, note }) {
+function applicationRow({ state, profile, hunt, adapter, hunter: hunter0, choice, action, points, note }) {
+  // Points states: odds for the points held in that plan year, not today's.
+  const key = hunt?.details?.pointKey || hunt?.pointKey || hunt?.species;
+  const hunter = adapter.hasPoints && isNum(points) && key ? { ...hunter0, points: { [key]: points } } : hunter0;
   const d = adapter.drawOdds(hunt, hunter);
   const classification = adapter.classify(hunt, hunter);
   const row = {
@@ -83,6 +86,7 @@ function applicationRow({ state, profile, hunt, adapter, hunter, choice, action,
     choice,
     action,
     odds: d.odds,
+    oddsLabel: d.label ?? null, // the app's own label ("12%", "NO APPS", "GEN") when the hunt has app data
     oddsBasis: d.basis,
     confidence: d.confidence,
     dataYear: hunt.year ?? null,

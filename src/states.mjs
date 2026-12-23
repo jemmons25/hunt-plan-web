@@ -12,26 +12,33 @@ export const STATES = [
     name: 'Oregon',
     abbr: 'OR',
     status: 'available',
-    dataYear: null,
+    // Static fallback for code that cannot read data/ (Pages Functions). Pages read the real
+    // year from data/states/oregon/ (src/site-data.mjs dataYearOf), which the app sync writes.
+    dataYear: 2026,
     agency: 'Oregon Department of Fish and Wildlife',
     agencyShort: 'ODFW',
     agencyUrl: 'https://myodfw.com/',
     pointSystem: 'Preference points',
     hasPoints: true,
-    species: ['Deer', 'Elk', 'Pronghorn', 'Bighorn sheep', 'Mountain goat'],
+    // The app's species names (states/or/src/pack/species.js SPECIES), so they match hunt.species.
+    // Pages show data/app/oregon/species.json when it is synced.
+    species: ['Buck Deer', 'Elk', 'Pronghorn', 'Antlerless Deer', 'Spring Bear', 'Bighorn Sheep', 'Rocky Mountain Goat'],
+    // The shipped app (data/app/oregon/identity.json): OR HuntPlan, App Store id 6764496918.
+    app: { name: 'OR HuntPlan', platforms: ['iOS', 'Android'], released: true },
     summary:
-      'Oregon controlled hunts run on preference points, with a separate random-draw Premium Hunt program. HuntPlan helps you decide where to spend points, where to build them, and when a Premium Hunt is worth the long shot.',
+      'Oregon controlled hunts are drawn on preference points: 75% of each hunt’s tags go to the applicants with the most points and 25% are drawn at random. Bighorn sheep and mountain goat are once-in-a-lifetime random draws, and Premium Hunts are a separate long-shot drawing that does not use points.',
+    // Summaries of the OR HuntPlan Guide (data/app/oregon/guide.json); the state page shows the full app text.
     drawFacts: [
       ['Draw type', 'Preference-point controlled hunt draw'],
-      ['How tags are split', 'Most tags go to applicants with the most points; a share is drawn at random'],
-      ['Premium Hunts', 'Separate random draw — treat as long-shot opportunities, not point hunts'],
-      ['Choices per application', 'Multiple hunt choices; first choice determines point use'],
-      ['Strategy focus', 'Target-point planning, first vs. second choice, point creep'],
+      ['How tags are split', '75% to the applicants with the most points, 25% at random among first-choice applicants'],
+      ['Choices', 'Points count only on your first choice; a second choice gets only tags left after every first choice'],
+      ['Premium Hunts', 'A separate long-shot drawing that does not use or cost preference points'],
+      ['Nonresidents', 'Up to 5% of deer and elk tags, 3% of pronghorn tags'],
     ],
     strategyNotes: [
-      'Know the points it historically took to draw each hunt code, by residency.',
+      'Read the odds for your own points and residency on every hunt.',
       'Decide each year whether to burn points or keep building.',
-      'Use second choices only where they can realistically draw.',
+      'Use second choices only on hunts that do not fill on first choices.',
       'Add Premium Hunt applications as a separate long-shot layer.',
     ],
   },
@@ -40,27 +47,31 @@ export const STATES = [
     name: 'Idaho',
     abbr: 'ID',
     status: 'available',
-    dataYear: null,
+    dataYear: 2026, // static fallback; pages read data/states/idaho/
     agency: 'Idaho Department of Fish and Game',
     agencyShort: 'IDFG',
     agencyUrl: 'https://idfg.idaho.gov/',
     pointSystem: 'No preference point system',
     hasPoints: false,
-    species: ['Deer', 'Elk', 'Pronghorn', 'Moose', 'Bighorn sheep', 'Mountain goat'],
+    // The app's species names (states/id/src/pack/species.js SPECIES).
+    species: ['Elk', 'Deer', 'White-tailed Deer', 'Pronghorn', 'Moose', 'Bighorn Sheep', 'Mountain Goat', 'Black Bear'],
+    // ID HuntPlan 1.0.0 (1): built, not yet in a store (identity.json has no App Store id).
+    app: { name: 'ID HuntPlan', platforms: ['iOS', 'Android'], released: false },
     summary:
-      'Idaho controlled hunts are a random draw with no preference or bonus points. Every year is a fresh chance, so the strategy is picking hunts where your odds and your goals line up — and pairing them with general-season opportunity.',
+      'Idaho has no preference or bonus points: every controlled hunt is a random drawing, so applying in past years does not help. Instead, drawing some hunts makes you wait before you can apply again, and nonresidents can get at most one tag in a hunt with 19 or fewer tags and at most 10 percent in a bigger hunt.',
+    // Summaries of the ID HuntPlan Guide and rules sheet (data/app/idaho/guide.json, rules.json).
     drawFacts: [
       ['Draw type', 'Random controlled hunt draw'],
       ['Points', 'No Preference Point System'],
-      ['Nonresidents', 'Nonresident share of controlled hunt tags is limited by state rules'],
-      ['Annual opportunity', 'General-season tags offer hunting in years you don’t draw'],
-      ['Strategy focus', 'Odds-to-quality tradeoffs, annual opportunity, species choice'],
+      ['Choices', 'A first choice and an optional second choice; no third choice'],
+      ['Nonresidents', 'At most one tag in a hunt with 19 or fewer tags, at most 10% in a bigger hunt (IDAPA 13.01.04). A ceiling, not a share held for nonresidents'],
+      ['Waiting periods', 'Drawing an antlered-only deer or elk hunt, or any pronghorn hunt, in the first drawing means no application for that kind of hunt the next year'],
     ],
     strategyNotes: [
-      'Compare quota against applicant counts for each hunt code.',
-      'Balance high-odds hunts with occasional quality long shots.',
+      'Read IDFG’s own resident and nonresident first-choice results for each hunt.',
+      'Remember the waiting periods before using a first choice on a hard hunt.',
+      'Moose, bighorn sheep and mountain goat: one of the three a year, and it rules out most other controlled hunts.',
       'Plan a general-season fallback for years you don’t draw.',
-      'Coordinate Idaho choices with point-building in other states.',
     ],
   },
   {
@@ -68,6 +79,7 @@ export const STATES = [
     name: 'New Mexico',
     abbr: 'NM',
     status: 'available',
+    // No New Mexico pack in the app repo yet: no verified data, every page shows Data Coming Soon.
     dataYear: null,
     agency: 'New Mexico Department of Game and Fish',
     agencyShort: 'NMDGF',
@@ -75,20 +87,17 @@ export const STATES = [
     pointSystem: 'No preference point system',
     hasPoints: false,
     species: ['Elk', 'Deer', 'Pronghorn', 'Oryx', 'Ibex', 'Bighorn sheep', 'Barbary sheep'],
+    app: null,
     summary:
-      'New Mexico runs a pure random draw with no preference points and a fixed resident / nonresident license allocation. Some of the West’s best units are drawable any year — if you choose them well.',
+      'New Mexico runs a random draw with no preference points. HuntPlan does not have verified New Mexico data yet: hunt codes, quotas and odds will appear only after they are loaded from NMDGF’s own reports.',
     drawFacts: [
       ['Draw type', 'Random draw'],
       ['Points', 'No Preference Point System'],
-      ['License allocation', 'Fixed resident and nonresident pools set by state law'],
-      ['Choices per application', 'Up to three hunt choices per species'],
-      ['Strategy focus', 'Quality long shots vs. realistic choices, every single year'],
+      ['Data', 'Data Coming Soon'],
     ],
     strategyNotes: [
       'Read odds by residency pool, not overall applicant counts.',
-      'Order three choices from long shot to realistic.',
       'Apply every year — there is no point to lose by sitting out, but nothing builds either.',
-      'Use New Mexico as the annual lottery in a multi-state plan.',
     ],
   },
   { slug: 'wyoming', name: 'Wyoming', abbr: 'WY', status: 'coming-soon' },
@@ -116,10 +125,9 @@ export const SOURCE_CATEGORIES = [
   ['Application deadlines', 'Application periods, payment and results dates.', 'deadlines'],
 ];
 
-// Apps covered by the Privacy Policy (spec §46). One entry per live state app,
-// plus the website. Names must match the store listings. Add a state → its app
-// is added here automatically.
+// Apps covered by the Privacy Policy (spec §46): the website plus every state app that
+// exists (built or released). Names must match the store listings.
 export const APPS_COVERED = [
   { name: 'HuntPlan website', platforms: ['Web'] },
-  ...LIVE_STATES.map((s) => ({ name: s.appName || `HuntPlan ${s.name}`, platforms: s.appPlatforms || ['iOS', 'Android'], state: s.slug })),
+  ...STATES.filter((s) => s.app).map((s) => ({ name: s.app.name, platforms: s.app.platforms, released: !!s.app.released, state: s.slug })),
 ];

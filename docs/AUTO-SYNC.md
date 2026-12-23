@@ -1,0 +1,193 @@
+# Automatic website updates from the HuntPlan apps
+
+**What this does:** when you change hunt data in the app repo (`jemmons25/ORHUNTPLAN`, branch `multi-state`),
+the website copies the new data, checks all of it, and goes live by itself — usually within 10–15 minutes.
+If any check fails, nothing goes live and the website stays exactly as it was.
+
+You set this up once (about 20 minutes). After that there is nothing to do.
+
+```
+You push app data           ORHUNTPLAN                         hunt-plan-web (GitHub Actions)              Cloudflare
+to multi-state      ──►  notify-website.yml  ── "app data ──►  sync-and-deploy.yml                     ──►  hunt-plan
+                         (app-repo-hooks/)       changed" ──   1. copy app data (sync-app-data.mjs)        (live site)
+                                                               2. validate data
+                    + every day at 12:23 UTC as a safety net   3. unit tests
+                    + "Run workflow" button                    4. build the site
+                    + any push to main in hunt-plan-web        5. QA: every page, links, no paid data, browser checks
+                                                               6. save the new data in git (main)
+                                                               7. deploy  ← only if 1–6 all passed
+```
+
+---
+
+## Before you start
+
+- You are signed in to GitHub as `jemmons25` and to the Cloudflare dashboard.
+- The D1 database line in `wrangler.toml` holds your real `database_id` (see `docs/INSTALL.md` §6 step 3). The
+  deploy reads `wrangler.toml`; the placeholder `00000000-…` id makes the upload fail.
+
+## Step 1 — Token so the website can READ the app repo (`APP_REPO_TOKEN`)
+
+The app repo is private, so the website needs a key that can only read it.
+
+1. GitHub → your picture (top right) → **Settings** → **Developer settings** → **Personal access tokens** →
+   **Fine-grained tokens** → **Generate new token**.
+2. Fill in:
+
+   | Field | Value |
+   |---|---|
+   | Token name | `hunt-plan-web reads ORHUNTPLAN` |
+   | Expiration | 1 year (put a reminder in your calendar a week before) |
+   | Resource owner | `jemmons25` |
+   | Repository access | **Only select repositories** → `jemmons25/ORHUNTPLAN` |
+   | Repository permissions | **Contents: Read-only** (GitHub adds **Metadata: Read-only** by itself). Leave everything else at *No access*. |
+
+3. **Generate token** and copy it (it starts with `github_pat_`). You only see it once.
+4. Open `https://github.com/jemmons25/hunt-plan-web` → **Settings** → **Secrets and variables** → **Actions** →
+   **Secrets** tab → **New repository secret** → Name `APP_REPO_TOKEN`, paste the token → **Add secret**.
+5. Optional: same page → **Variables** tab → **New repository variable** → Name `APP_REPO_REF`, value
+   `multi-state`. (That is already the default; set it only if you ever want the website to read another branch,
+   for example `main`.)
+
+## Step 2 — Token so the app repo can NUDGE the website (`WEBSITE_DISPATCH_TOKEN`)
+
+1. Same place as step 1 → **Generate new token**:
+
+   | Field | Value |
+   |---|---|
+   | Token name | `ORHUNTPLAN notifies hunt-plan-web` |
+   | Expiration | 1 year (calendar reminder) |
+   | Resource owner | `jemmons25` |
+   | Repository access | **Only select repositories** → `jemmons25/hunt-plan-web` |
+   | Repository permissions | **Contents: Read and write** (GitHub requires this permission to send the "data changed" signal). Nothing else. |
+
+2. Copy it. Open `https://github.com/jemmons25/ORHUNTPLAN` → **Settings** → **Secrets and variables** →
+   **Actions** → **New repository secret** → Name `WEBSITE_DISPATCH_TOKEN`, paste → **Add secret**.
+3. Keep this token only in that one secret. It can change the website repo, so don't paste it anywhere else.
+4. Add the notify file to the app repo — see `app-repo-hooks/README.md` (copy one file, commit on the
+   `multi-state` branch).
+
+## Step 3 — Cloudflare token so GitHub can PUBLISH the site
+
+1. Cloudflare dashboard → your profile icon (top right) → **My Profile** → **API Tokens** → **Create Token** →
+   **Custom token** → **Get started**.
+2. Fill in:
+
+   | Field | Value |
+   |---|---|
+   | Token name | `GitHub deploys hunt-plan` |
+   | Permissions | **Account** → **Cloudflare Pages** → **Edit** (this is the only permission needed) |
+   | Account Resources | **Include** → your account |
+   | Client IP filtering / TTL | leave empty (or set an end date a year out and a calendar reminder) |
+
+3. **Continue to summary** → **Create Token** → copy it.
+4. Find your **Account ID**: Cloudflare dashboard → **Workers & Pages** → it is in the right-hand column
+   (also the long code in the dashboard address after `dash.cloudflare.com/`).
+5. In `hunt-plan-web` → **Settings → Secrets and variables → Actions → Secrets**, add:
+   - `CLOUDFLARE_API_TOKEN` = the token
+   - `CLOUDFLARE_ACCOUNT_ID` = the account id
+
+## Step 4 — Let the workflow save data to `main`
+
+`hunt-plan-web` → **Settings** → **Actions** → **General** → **Workflow permissions** → choose
+**Read and write permissions** → **Save**.
+
+If you have turned on branch protection / rulesets for `main`, allow **GitHub Actions** to push (add it to the
+bypass list), or the "Commit synced data" step fails and nothing is deployed.
+
+## Step 5 — Pick one way of deploying (see "Two ways to do it" below)
+
+With the recommended way (GitHub Actions), stop Cloudflare from also building every push, so the two don't race:
+Cloudflare → **Workers & Pages** → **hunt-plan** → **Settings** → **Builds** (may be called *Builds & deployments*)
+→ **Branch control** → turn **off** *automatic production branch deployments*. You can keep preview deployments
+for pull requests on. If the project is not connected to Git at all, there is nothing to change.
+
+## Step 6 — Test it
+
+1. `hunt-plan-web` → **Actions** tab → **Sync app data and deploy** → **Run workflow** → branch `main` →
+   **Run workflow**.
+2. Click the run. Each step gets a green tick. The last step, **Deploy to Cloudflare Pages**, prints the address.
+3. Then make a small real data change in the app repo on `multi-state` (or run the app repo's
+   **Tell the website the app data changed** workflow by hand) and watch a new run start in `hunt-plan-web`.
+
+---
+
+## Where to see what happened
+
+| What | Where |
+|---|---|
+| Every website run, with a short summary of what data changed | `github.com/jemmons25/hunt-plan-web` → **Actions** → *Sync app data and deploy* |
+| The signal sent from the app repo | `github.com/jemmons25/ORHUNTPLAN` → **Actions** → *Tell the website the app data changed* |
+| What went live and when | Cloudflare → **Workers & Pages** → **hunt-plan** → **Deployments** |
+| Which data the live site has | `https://hunt-plan.pages.dev/version.json` (`commit`, `dataVersion`) and the **Data status** page |
+| Data history | commits named *Sync app data from ORHUNTPLAN multi-state@…* on `main`, and `data/CHANGELOG.json` |
+
+GitHub emails you when a run fails (GitHub → Settings → Notifications → Actions, "failed workflows only").
+
+## What happens when something fails
+
+- **Any check fails** (bad data, a test, the build, QA): the run turns red, **nothing is saved and nothing is
+  deployed**. The live site keeps the last good version. Open the red step to read the reason — QA lists every
+  problem as `✗ /page/: what is wrong`. Fix it in the app repo (or ask a developer), push again; the next run
+  goes through by itself.
+- **The app repo couldn't be read**: the token expired or lost access. Make a new one (step 1) and replace the
+  `APP_REPO_TOKEN` secret, then **Run workflow**.
+- **The deploy step fails**: the Cloudflare token expired or the `wrangler.toml` database id is wrong. Replace the
+  secret or fix the id, then **Run workflow**. The data is already saved; this only re-publishes.
+- **The app repo's notify run fails**: `WEBSITE_DISPATCH_TOKEN` expired. Replace it (step 2). The website still
+  catches up on its own at the daily run.
+- **A new state appears with an "unknown state" error**: see "A new state" below.
+- A daily or app-triggered run that finds **no new data** checks everything but **does not redeploy**.
+
+## How to roll back
+
+1. **Right now (seconds):** Cloudflare → **Workers & Pages** → **hunt-plan** → **Deployments** → the last good
+   *Production* deployment → **⋯** → **Rollback to this deployment**.
+2. **Then make it stick:** the next real change would publish again, so also undo the cause:
+   - bad app data → fix or revert it in the app repo (the next sync copies the fix), or
+   - a bad website commit → on GitHub open the commit on `main` → **Revert** (or `git revert <commit>` and push).
+3. To pause automatic updates while you sort it out: `hunt-plan-web` → **Actions** → *Sync app data and deploy*
+   → **⋯** → **Disable workflow**. Turn it back on the same way.
+
+## A new state shows up automatically
+
+1. In the app repo, a new state pack is a folder `states/<two letters>/` with `data/hunts.json` (for example
+   `states/wy/`). Push it to `multi-state`.
+2. The website sync finds every pack by itself — no code change — and makes its hunt pages, unit pages, sources
+   and data files from the pack.
+3. One check guards new states: the state must be listed in `src/states.mjs`. New Mexico is already listed; for a
+   state that is not, the run stops with `unknown state "wyoming" (add it to src/states.mjs)` and nothing goes
+   live. A developer adds the state there once (it can stay *coming soon*, see `docs/ADD-A-STATE.md`); from then
+   on it updates by itself.
+
+---
+
+## Two ways to do it (and which to use)
+
+**A. GitHub Actions (recommended, what the steps above set up).** The app repo signals the website repo;
+GitHub runs the sync, the data checks, the tests, the build and the full QA (including a real browser), saves
+the synced data in git, and only then uploads to Cloudflare with `wrangler pages deploy`.
+
+**B. Cloudflare Pages builds it.** Cloudflare's own Git build runs the sync while it builds:
+
+- Cloudflare → **hunt-plan** → **Settings** → **Builds** → Build command
+  `node scripts/sync-app-data.mjs && npm run build`, output `dist`.
+- **Settings → Variables and Secrets** → add `GITHUB_TOKEN` (type **Secret**) = the read-only token from step 1
+  (and `APP_REPO_REF` = `multi-state` if you want it explicit), for Production and Preview.
+- **Settings → Builds → Deploy hooks** → **Add deploy hook** (name `app data`, branch `main`) → copy the URL.
+- In the app repo, save that URL as the secret `PAGES_DEPLOY_HOOK_URL` and use a notify step that runs
+  `curl -fsS -X POST "$PAGES_DEPLOY_HOOK_URL"` instead of the GitHub dispatch.
+
+| | A. GitHub Actions | B. Cloudflare build + Deploy Hook |
+|---|---|---|
+| Checks before going live | data validation, tests, build **and** browser QA of the whole site | only what the build command runs (no browser QA) |
+| A bad data push | stopped, site unchanged | goes live unless the sync/build itself errors |
+| Data history in git (see what changed, revert) | yes — every sync is a commit on `main` | no — synced data exists only inside the deployment |
+| Secrets to manage | 4 (2 GitHub tokens, Cloudflare token, account id) | 2 (read token in Cloudflare, hook URL in app repo) |
+| Setup effort | ~20 minutes | ~10 minutes |
+| Daily safety-net run | built in | no (only on app pushes and website pushes) |
+
+**Recommendation: A.** The site sells data, so a broken table or a leaked paid field should never reach the
+live site. Option A is the only one that runs the full QA first and keeps a reviewable, revertible history of
+every data change. Use B only if you want the fewest moving parts and accept that checks are lighter. Don't run
+both at once.

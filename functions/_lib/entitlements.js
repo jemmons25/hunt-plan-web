@@ -3,10 +3,13 @@
 // Entitlement IDs are configuration, not logic. The default map is generated
 // from the state registry: `state_<slug_with_underscores>` → [slug], plus
 // `all_states` → every live state (including states added later).
-// To keep existing production entitlement IDs (spec §35), set the optional
-// env var REVENUECAT_ENTITLEMENT_MAP to JSON, e.g.
-//   {"oregon_premium": ["oregon"], "pro": "all"}
+// The mobile apps' existing entitlements are in APP_ENTITLEMENTS (below): existing OR HuntPlan subscribers own
+// RevenueCat entitlement "pro" and keep Oregon access on the website.
+// To change or add production entitlement IDs (spec §35), set the optional env var REVENUECAT_ENTITLEMENT_MAP
+// to JSON, e.g. {"oregon_premium": ["oregon"], "pro": "all"} (or {"pro": []} to turn the app mapping off),
 // which is merged over the defaults.
+// A map key may be an entitlement ID or a store product ID; an active entitlement unlocks the states of its
+// own ID and of the product it was bought with.
 
 import { getDb, now, parseJsonColumn } from './db.js';
 import { fetchSubscriber, isRevenueCatConfigured } from './revenuecat.js';
@@ -18,9 +21,26 @@ export function entitlementIdForState(slug) {
   return `state_${slug.replace(/-/g, '_')}`;
 }
 
+/**
+ * Entitlements the mobile apps already sell, from each app's own identity file (copied into
+ * data/app/<state>/identity.json by scripts/sync-app-data.mjs):
+ *   OR HuntPlan — states/or/src/pack/identity.js: REVENUECAT_ENTITLEMENT = 'pro',
+ *   REVENUECAT_ENTITLEMENT_ALIASES = ['pro', 'OR Hunt Plan Pro'],
+ *   REVENUECAT_PRODUCT_IDS = { monthly: 'orhuntplan_pro_monthly', yearly: 'orhuntplan_pro_yearly' }.
+ * The Idaho app (states/id) has no store identity of its own yet; add it here when it ships.
+ */
+export const APP_ENTITLEMENTS = Object.freeze({
+  pro: ['oregon'],
+  'OR Hunt Plan Pro': ['oregon'],
+  orhuntplan_pro_monthly: ['oregon'],
+  orhuntplan_pro_yearly: ['oregon'],
+});
+
 export function defaultEntitlementMap(states = STATES) {
   const map = { all_states: ALL };
   for (const s of states) map[entitlementIdForState(s.slug)] = [s.slug];
+  const live = new Set(states.map((s) => s.slug));
+  for (const [id, slugs] of Object.entries(APP_ENTITLEMENTS)) map[id] = slugs.filter((x) => live.has(x));
   return map;
 }
 
@@ -40,13 +60,21 @@ export function entitlementMap(env = {}) {
   return map;
 }
 
-/** States unlocked by a list of entitlement IDs: Set of slugs, or ALL. */
-export function statesForEntitlements(ids, map) {
+/**
+ * States unlocked by a list of active entitlement IDs: Set of slugs, or ALL. With `entitlements` (the cached
+ * shape), the product each entitlement was bought with is looked up in the map too.
+ */
+export function statesForEntitlements(ids, map, entitlements = {}) {
   const out = new Set();
+  const own = (k) => Object.prototype.hasOwnProperty.call(map, k);
   for (const id of ids) {
-    const v = map[id];
-    if (v === ALL) return ALL;
-    if (Array.isArray(v)) v.forEach((s) => out.add(s));
+    const product = entitlements && entitlements[id] && entitlements[id].productId;
+    for (const key of [id, product]) {
+      if (!key || !own(key)) continue;
+      const v = map[key];
+      if (v === ALL) return ALL;
+      if (Array.isArray(v)) v.forEach((s) => out.add(s));
+    }
   }
   return out;
 }
@@ -95,8 +123,8 @@ export function pickPlan(entitlements, activeIds, map) {
 }
 
 /** Build the contract `Access` object. */
-export function buildAccess(activeIds = [], { plan = null, source = 'none', map = defaultEntitlementMap() } = {}) {
-  const unlocked = statesForEntitlements(activeIds, map);
+export function buildAccess(activeIds = [], { plan = null, source = 'none', map = defaultEntitlementMap(), entitlements = {} } = {}) {
+  const unlocked = statesForEntitlements(activeIds, map, entitlements);
   const states = {};
   for (const s of STATES) {
     if (s.status !== 'available') states[s.slug] = 'coming-soon';
@@ -110,7 +138,7 @@ export const CACHE_TTL_MS = 5 * 60 * 1000;
 function accessFromCache(env, entitlements, plan) {
   const map = entitlementMap(env);
   const ids = activeEntitlementIds(entitlements);
-  return buildAccess(ids, { plan: plan || pickPlan(entitlements, ids, map), source: 'revenuecat', map });
+  return buildAccess(ids, { plan: plan || pickPlan(entitlements, ids, map), source: 'revenuecat', map, entitlements });
 }
 
 /** Store fresh RevenueCat entitlements for a user and return them. */

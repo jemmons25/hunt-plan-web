@@ -7,26 +7,46 @@ export const SITE = {
   tagline: 'Draw Smarter. Scout Harder. Hunt More.',
   url: process.env.SITE_URL || 'https://hunt-plan.pages.dev',
   description:
-    'HuntPlan turns western hunting draw information into a real application strategy — what to apply for, what you can realistically draw, and how to plan the next five years.',
+    'HuntPlan is the website of OR HuntPlan, the Oregon draw-odds and hunt planning app, and the HuntPlan state apps: real agency hunt lists, draw odds, guides and narrated unit videos.',
 
   // Contact details shown on Support, Privacy, Terms and Delete Account pages.
-  // Use an inbox you actually monitor: Google Play and Apple reviewers check it.
-  supportEmail: process.env.SUPPORT_EMAIL || 'support@huntplan.app',
+  // This is the privacy and support contact printed in the shipped OR HuntPlan privacy
+  // policy (app repo tooling/pc_build/site/privacy.html), which the apps and store
+  // listings link to. Use an inbox you actually monitor: Apple and Google reviewers check it.
+  supportEmail: process.env.SUPPORT_EMAIL || 'jemmons.je@gmail.com',
 
   // Legal entity that operates HuntPlan (used in Privacy Policy and Terms).
   legalEntity: process.env.LEGAL_ENTITY || 'HuntPlan',
+  // Developer / publisher line exactly as the shipped OR HuntPlan privacy policy prints it.
+  publisher: process.env.PUBLISHER || 'Jemmons25 / Joe Emmons',
   governingState: process.env.GOVERNING_STATE || 'Oregon',
 
   // Dates shown on legal pages. Update whenever the policy text changes.
-  policyEffectiveDate: 'November 11, 2026',
-  policyRevisedDate: 'November 11, 2026',
+  // Effective date = the OR HuntPlan policy's effective date (July 28, 2026); revised when
+  // the app policy and the website policy were merged into one page.
+  policyEffectiveDate: 'July 28, 2026',
+  policyRevisedDate: 'December 23, 2026',
 
   // Build/version label shown in the footer.
   version: process.env.CF_PAGES_COMMIT_SHA ? process.env.CF_PAGES_COMMIT_SHA.slice(0, 7) : 'dev',
 };
 
-// Which features are public vs. part of a paid plan. Keep configurable (spec §97).
+// Which features are free vs. part of a paid plan. Keep configurable (spec §97).
+// Mirrors the apps' own Pro line (docs/APP-DATA.md "Gating in the apps").
 export const ACCESS = {
-  public: ['Homepage', 'State overviews', 'Official sources', 'Compliance & support', 'Pricing', 'Planning education'],
-  paid: ['Full hunt data by hunt code', 'Draw odds history', 'Strategy recommendations', 'Saved hunts', 'Hunt comparison', 'Five-Year Planner', 'Maps & unit tools'],
+  public: [
+    'Hunt Finder cards: hunt number, name, odds label for your points and residency, bag, season, weapon, tags',
+    'Three full hunt pages every 12 hours in the apps',
+    'The Guide: draw steps, guide topics, words you will see, weapon guide',
+    'State overviews, official sources and data status on this website',
+  ],
+  paid: [
+    'My Hunt Plan: multi-year application strategy',
+    'Hunters and party planning',
+    'Draw applications with second-choice odds',
+    'All Hunts with full odds tables and history',
+    'Premium Hunts (Oregon)',
+    'Saved and target hunts',
+    'Tools and research: maps, TMA library, access permits, seed calculator (Oregon)',
+  ],
 };

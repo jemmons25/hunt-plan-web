@@ -1,0 +1,21 @@
+# Cloudflare Pages redirects.
+#
+# The shipped OR HuntPlan app (Build 159), its store listings and the privacy page the app
+# links to use these legacy addresses on hunt-plan.pages.dev (app identity.json urls.privacy /
+# support / terms, and privacy.html's footer links, including /privacy-choices.html#delete-account).
+# They must keep ending on the real page with HTTP 200.
+#
+# Why a 301 and not a copy of the file: Cloudflare Pages already strips ".html" from any HTML
+# asset (a request for /privacy.html of a real privacy.html file gets a 308 to /privacy), so the
+# live five-page site already answers these addresses with a redirect, and Apple, Google and the
+# in-app browser follow it. One 301 straight to the website's page keeps that behaviour (one hop,
+# then 200) without a second, stale copy of each legal page. The browser keeps the #fragment
+# across the redirect; /privacy-choices/ has an element with id="delete-account".
+#
+# Pages applies _redirects before static assets, and only to requests not handled by Functions
+# (_routes.json includes only /api/* and /_data/*). scripts/qa.mjs follows these rules and checks
+# that each address ends on its page with 200.
+/privacy.html          /privacy/          301
+/privacy-choices.html  /privacy-choices/  301
+/terms.html            /terms/            301
+/support.html          /support/          301

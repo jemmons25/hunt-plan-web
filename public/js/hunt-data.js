@@ -1,0 +1,147 @@
+// Hunt data loader shared by the Hunt Finder, Compare and the Five-Year Planner.
+// Contract (docs/ARCHITECTURE.md "Hunt data in the browser"):
+//   public list   GET /data/index.json, /data/<state>/<year>.json, /data/sources/<state>.json   (static, cacheable)
+//   paid summary  GET /api/hunts?state=&year=   only when /api/me says the state is "included" (merged by hunt id)
+//   paid detail   GET /api/hunt?state=&code=    one hunt: public fields always, the full app record when entitled
+// The app's odds labels come from the engine (engine/oregon.js, engine/idaho.js — ported from the apps) using the
+// table the API sends (`appOdds`) or the full record (`details`). Nothing is estimated in the browser.
+
+import { api, getMe, isNum, fmtSeason, listFrom } from './lib.js';
+import { getAdapter } from '/engine/index.js';
+import { appOddsLabelFromTable, appResidency, hasAppRecord } from '/engine/common.js';
+
+const cache = new Map();
+
+async function getJSON(path) {
+  try {
+    const res = await fetch(path, { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+    if (!res.ok || !(res.headers.get('content-type') || '').includes('json')) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+let indexPromise = null;
+const dataIndex = () => (indexPromise ||= getJSON('/data/index.json').then((d) => (d && d.states) || null));
+
+/** Access to a state from /api/me: "included" | "locked" | "coming-soon" | null (signed out / unavailable). */
+export async function accessFor(slug) {
+  const me = await getMe();
+  return me && me.access && me.access.states ? me.access.states[slug] || 'locked' : null;
+}
+
+/**
+ * Load one state's hunts. Resolves to { state, kind, hunts, year, sources, verifiedAt, entitled, access, error }:
+ * kind 'ok' | 'coming-soon' (no verified data) | 'unavailable'. Paid rows (when entitled) are merged into the
+ * public rows by id, so `details` keeps the public detail fields and `appOdds` / tags / counts are added.
+ */
+export function loadStateHunts(slug) {
+  if (!cache.has(slug)) cache.set(slug, load(slug));
+  return cache.get(slug);
+}
+
+async function load(slug) {
+  const base = { state: slug, hunts: [], year: null, sources: {}, verifiedAt: null, entitled: false, access: null, error: null };
+  const idx = await dataIndex();
+  const years = idx && Array.isArray(idx[slug]) ? idx[slug] : null;
+  if (idx && (!years || !years.length)) return { ...base, kind: 'coming-soon' };
+  const year = years ? Math.max(...years) : null;
+  const [pub, sources, access] = await Promise.all([
+    year ? getJSON(`/data/${slug}/${year}.json`) : null,
+    getJSON(`/data/sources/${slug}.json`),
+    accessFor(slug),
+  ]);
+  const srcMap = {};
+  for (const s of Array.isArray(sources) ? sources : []) if (s && s.id) srcMap[s.id] = s;
+
+  let hunts = pub && Array.isArray(pub.hunts) ? pub.hunts : null;
+  let meta = pub || {};
+  let entitled = false;
+  if (access === 'included' || !hunts) {
+    // Signed-in subscriber: add the paid summary. Static files missing (e.g. old build): the API is the fallback.
+    const qs = new URLSearchParams({ state: slug });
+    if (year) qs.set('year', year);
+    const r = await api(`/api/hunts?${qs}`);
+    if (r.ok && r.data) {
+      entitled = !!r.data.paid;
+      const rows = listFrom(r.data, 'hunts');
+      for (const s of listFrom(r.data, 'sources')) if (s && s.id && !srcMap[s.id]) srcMap[s.id] = s;
+      if (!hunts) { hunts = rows; meta = r.data; }
+      else if (entitled) {
+        const byId = new Map(rows.map((h) => [h.id, h]));
+        hunts = hunts.map((h) => (byId.has(h.id) ? { ...h, ...byId.get(h.id), details: h.details } : h));
+      }
+    } else if (!hunts) {
+      return { ...base, kind: r.status === 404 ? 'coming-soon' : 'unavailable', error: r.error };
+    }
+  }
+  // The apps hide some lines (Idaho mountain lion and gray wolf); hide them here too.
+  if (hunts) hunts = hunts.filter((h) => !(h.details && h.details.shownInApp === false));
+  if (!hunts || !hunts.length) return { ...base, kind: 'coming-soon' };
+  return {
+    ...base,
+    kind: meta.status === 'coming-soon' ? 'coming-soon' : 'ok',
+    hunts,
+    year: meta.year || year,
+    verifiedAt: meta.verifiedAt || null,
+    sources: srcMap,
+    entitled,
+    access,
+  };
+}
+
+/** GET /api/hunt for one hunt (never throws). Resolves to { ok, paid, access, hunt, sources, error }. */
+export async function loadHuntDetail(slug, hunt) {
+  const qs = new URLSearchParams({ state: slug, code: hunt.huntCode });
+  if (hunt.year) qs.set('year', hunt.year);
+  const r = await api(`/api/hunt?${qs}`);
+  if (!r.ok || !r.data || !r.data.hunt) return { ok: false, paid: false, error: r.error || 'Data unavailable' };
+  return { ok: true, paid: !!r.data.paid, access: r.data.access, hunt: r.data.hunt, sources: r.data.sources || [] };
+}
+
+/** Season wording: structured dates when the data has them, else the app's season text. */
+export function seasonText(h) {
+  if (h && (h.seasonStart || h.seasonEnd)) return fmtSeason(h.seasonStart, h.seasonEnd);
+  const d = (h && h.details) || {};
+  if (d.seasonDatesText) return String(d.seasonDatesText);
+  if (Array.isArray(d.seasonDates) && d.seasonDates.length) {
+    return d.seasonDates.map((s) => [s.open, s.close].filter(Boolean).join(' – ') || s.text || '').filter(Boolean).join('; ') || fmtSeason(null, null);
+  }
+  return fmtSeason(null, null);
+}
+
+/**
+ * The app's odds for a hunt at a residency and point level: { label, odds (0..1|null), basis, confidence } or null
+ * when no paid data is loaded. Uses the full record when present (exact app wording), else the label table.
+ */
+export function appOddsFor(slug, h, residency, points) {
+  const adapter = getAdapter(slug);
+  if (!adapter || !h) return null;
+  const res = residency === 'nonresident' ? 'nonresident' : 'resident';
+  const p = adapter.hasPoints ? Math.max(0, Math.floor(Number(points) || 0)) : 0;
+  if (hasAppRecord(h) && typeof adapter.appOdds === 'function') {
+    const r = adapter.appOdds(h.details, p, res);
+    return { label: r.label, basis: r.detail, ...pctOf(r.label) };
+  }
+  if (h.appOdds) {
+    const label = appOddsLabelFromTable(h.appOdds, res, p);
+    return label === null ? null : { label, basis: '', ...pctOf(label) };
+  }
+  return null;
+}
+
+/** True when the record carries the paid app detail (from /api/hunt with access). */
+export const hasPaidDetail = (h) => hasAppRecord(h);
+
+function pctOf(label) {
+  const m = /^(\d+(?:\.\d+)?)%$/.exec(String(label || ''));
+  return { odds: m ? Math.min(100, Number(m[1])) / 100 : null };
+}
+
+/** The app's target points (resident/nonresident) from the table, or null. */
+export function targetPointsFor(h, residency) {
+  const t = h && h.appOdds && h.appOdds.target;
+  const v = t ? t[appResidency(residency)] : null;
+  return isNum(v) ? v : null;
+}

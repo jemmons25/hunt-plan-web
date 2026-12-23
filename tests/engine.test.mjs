@@ -380,3 +380,140 @@ describe('buildMultiStatePlan', () => {
     assert.ok(g.hunters[0].years[0].applications.every((a) => a.species === 'Deer'));
   });
 });
+
+// ---------------------------------------------------------------------------
+// Parity with the mobile apps. The app repo is read-only (APP_REPO_DIR, default ../app-ms); its own rules.js,
+// plugins/nonResident and app/src/core/format.js are run in a node:vm sandbox (React Native imports stubbed) on the
+// app's own data/hunts.json records. The website engine runs on data/states/<state>/<year>.json (HuntYear.details).
+// Every hunt × residency × points 0..max(20, highest point row + 1) must give the same label AND detail text.
+import vm from 'node:vm';
+import { existsSync } from 'node:fs';
+import { join as pathJoin, resolve as pathResolve, dirname as pathDirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import * as orEngine from '../engine/oregon.js';
+import * as idEngine from '../engine/idaho.js';
+
+const HERE = pathDirname(fileURLToPath(import.meta.url));
+const APP_DIR = [process.env.APP_REPO_DIR, pathResolve(HERE, '../../app-ms'), pathResolve(HERE, '../../ORHUNTPLAN')]
+  .filter(Boolean).find((d) => existsSync(pathJoin(d, 'states/or/src/pack/rules.js')));
+
+/** ESM → script: drop imports, un-export declarations; returns { src, names }. */
+function esmToScript(src) {
+  const names = [...src.matchAll(/^export (?:function|const|let) (\w+)/gm)].map((m) => m[1]);
+  const body = src.replace(/^import .*?;\s*$/gm, '').replace(/^export (function|const|let) /gm, '$1 ');
+  return { body, names };
+}
+
+/** Load one pack's rules.js in a sandbox. Returns the module's exports. */
+function loadAppRules(pack) {
+  const read = (p) => readFileSync(pathJoin(APP_DIR, p), 'utf8');
+  const ctx = vm.createContext({}, { codeGeneration: { strings: false, wasm: false } });
+  const fmt = esmToScript(read('app/src/core/format.js'));
+  const format = vm.runInContext(`(function(){${fmt.body}\nreturn {${fmt.names.join(',')}};})()`, ctx);
+  const plugin = {};
+  const pluginPath = `states/${pack}/plugins/nonResident/index.js`;
+  if (existsSync(pathJoin(APP_DIR, pluginPath))) {
+    const m = { exports: {} };
+    vm.runInContext(`(function(module, exports){${read(pluginPath)}\n})`, ctx)(m, m.exports);
+    Object.assign(plugin, m.exports);
+  }
+  const rules = esmToScript(read(`states/${pack}/src/pack/rules.js`));
+  const factory = vm.runInContext(
+    `(function(require, formatChance, formatPercent, getSelectedHunterObjects, pointValue, POINT_KEYS, HUNTS){${rules.body}\nreturn {${rules.names.join(',')}};})`,
+    ctx,
+  );
+  const req = (p) => { if (/plugins\/nonResident/.test(p)) return plugin; throw new Error(`sandbox: require ${p}`); };
+  return factory(req, format.formatChance, format.formatPercent, format.getSelectedHunterObjects, format.pointValue, {}, []);
+}
+
+function parity(pack, slug, engine) {
+  const app = loadAppRules(pack);
+  const appHunts = JSON.parse(readFileSync(pathJoin(APP_DIR, `states/${pack}/data/hunts.json`), 'utf8')).hunts;
+  const web = JSON.parse(readFileSync(new URL(`../data/states/${slug}/2026.json`, import.meta.url), 'utf8')).hunts;
+  const byNumber = new Map(web.map((h) => [String(h.details.huntNumber), h]));
+  let checks = 0;
+  const mismatches = [];
+  for (const appHunt of appHunts) {
+    const h = byNumber.get(String(appHunt.huntNumber));
+    if (!h) { mismatches.push({ hunt: appHunt.huntNumber, why: 'missing on website' }); continue; }
+    const table = engine.oddsTable(h);
+    const max = engine === orEngine ? Math.max(20, Math.floor(orEngine.maxPointRow(appHunt)) + 1) : 20;
+    for (const R of ['Resident', 'Nonresident']) {
+      const r = R.toLowerCase();
+      for (let p = 0; p <= max + 2; p++) {
+        checks++;
+        const a = app.planningOddsForResidency(appHunt, p, R);
+        const w = engine.appOdds(h.details, p, r);
+        const d = engine.adapter.drawOdds(h, { residency: r, points: { [h.details.pointKey || h.species]: p } });
+        const t = { ...h, details: undefined, pointKey: h.details.pointKey, appOdds: table };
+        const tl = engine.adapter.drawOdds(t, { residency: r, points: { [h.details.pointKey || h.species]: p } });
+        if (a.label !== w.label || a.detail !== w.detail || d.label !== a.label || d.basis !== a.detail || tl.label !== a.label) {
+          mismatches.push({ hunt: appHunt.huntNumber, residency: R, points: p, app: a, web: w, table: tl.label });
+        }
+      }
+    }
+    // second choice uses the same rules
+    if (app.secondChoiceChanceNumber(appHunt) !== (engine === orEngine ? orEngine.secondChoiceChanceNumber(h.details) : idEngine.secondChoiceChanceNumber(h.details))) {
+      mismatches.push({ hunt: appHunt.huntNumber, why: 'secondChoiceChanceNumber' });
+    }
+  }
+  return { checks, hunts: appHunts.length, mismatches };
+}
+
+describe('parity with the mobile apps (app rules run in a sandbox)', { skip: APP_DIR ? false : 'app repo not found (set APP_REPO_DIR)' }, () => {
+  test('Oregon: every hunt × residency × points gives the app\'s label and detail', () => {
+    const r = parity('or', 'oregon', orEngine);
+    console.log(`# parity oregon: ${r.hunts} hunts, ${r.checks} checks, ${r.mismatches.length} mismatches`);
+    assert.equal(r.hunts, 654);
+    assert.deepEqual(r.mismatches.slice(0, 5), []);
+  });
+  test('Idaho: every hunt × residency gives the app\'s label and detail (no points)', () => {
+    const r = parity('id', 'idaho', idEngine);
+    console.log(`# parity idaho: ${r.hunts} hunts, ${r.checks} checks, ${r.mismatches.length} mismatches`);
+    assert.equal(r.hunts, 850);
+    assert.deepEqual(r.mismatches.slice(0, 5), []);
+  });
+});
+
+describe('app odds in the engine (synthetic FIXTURE records)', () => {
+  const orRow = {
+    id: 'oregon-2026-fixture-a', huntCode: 'FIXTURE-A', year: 2026, species: 'Elk', residency: 'both', drawType: 'preference-point', pointKey: 'elk',
+    appOdds: { maxPoints: 3, Resident: ['1%', '5%', '80%', '100%'], Nonresident: ['NO APPS', 'NO APPS', '0%', 'Unavailable'], target: { Resident: 3, Nonresident: null } },
+  };
+  test('labels and odds come from the app table; above the last row the last label holds', async () => {
+    const { oddsFromLabel } = await import('../engine/common.js');
+    assert.equal(oddsFromLabel('0.6%'), 0.006);
+    assert.equal(oddsFromLabel('100%'), 1);
+    for (const l of ['GEN', 'N/A', 'NO APPS', 'Unavailable', 'Varies by unit', '', null]) assert.equal(oddsFromLabel(l), null);
+    const or = getAdapter('oregon');
+    let d = or.drawOdds(orRow, resident({ elk: 2 }));
+    assert.equal(d.label, '80%');
+    assert.equal(d.odds, 0.8);
+    assert.equal(d.confidence, 'historical');
+    assert.equal(d.source, 'app');
+    assert.equal(or.drawOdds(orRow, resident({ Elk: 9 })).label, '100%', 'species name works too; clamps to last row');
+    d = or.drawOdds(orRow, nonresident({ elk: 0 }));
+    assert.equal(d.label, 'NO APPS');
+    assert.equal(d.odds, null);
+    assert.equal(d.confidence, 'insufficient-data');
+    assert.equal(or.classify(orRow, resident({ elk: 1 })), 'build', '5% and 2 points below the app target');
+    assert.equal(or.classify(orRow, resident({ elk: 3 })), 'realistic');
+    assert.equal(or.classify(orRow, nonresident({ elk: 0 })), 'unknown');
+  });
+  test('a public-only copy of the app record never produces app odds', () => {
+    const or = getAdapter('oregon');
+    const pub = { ...orRow, appOdds: undefined, details: { huntNumber: 'FIXTURE-A', seasonDatesText: 'x', pointKey: 'elk' } };
+    const d = or.drawOdds(pub, resident({ elk: 2 }));
+    assert.notEqual(d.source, 'app');
+    assert.equal(d.odds, null);
+  });
+  test('Idaho app odds never carry points', () => {
+    const id = getAdapter('idaho');
+    const row = { id: 'idaho-2026-fixture-b', huntCode: 'FIXTURE-B', year: 2026, species: 'Moose', residency: 'both', drawType: 'random', appOdds: { maxPoints: 0, Resident: ['12.5%'], Nonresident: ['3%'] } };
+    const d = id.drawOdds(row, { residency: 'nonresident', points: { Moose: 12 } });
+    assert.equal(d.label, '3%');
+    assert.equal(d.odds, 0.03);
+    assertNoPoints(d);
+    assertNoPoints(id.projectYears(resident(), { hunts: [row] }, 5));
+  });
+});

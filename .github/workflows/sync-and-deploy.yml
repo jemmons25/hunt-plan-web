@@ -1,0 +1,195 @@
+# Sync the HuntPlan app data into the website, check everything, and deploy to Cloudflare Pages.
+# Plain-language setup and troubleshooting: docs/AUTO-SYNC.md
+#
+# Runs when:
+#   - the app repo (jemmons25/ORHUNTPLAN) says its data changed  (repository_dispatch "app-data-updated",
+#     sent by app-repo-hooks/.github/workflows/notify-website.yml in that repo)
+#   - every day as a safety net                                    (schedule)
+#   - you press "Run workflow" on GitHub                           (workflow_dispatch)
+#   - someone pushes to main in this repo                          (push)
+#
+# Safety: every check must pass before anything is deployed. If one fails, the run stops, nothing is
+# committed or deployed, and the live site stays on the last good version.
+# A scheduled or app-triggered run that finds no data change checks the site but does not redeploy it.
+#
+# Secrets (Settings → Secrets and variables → Actions → Secrets):
+#   APP_REPO_TOKEN          fine-grained token, read-only "Contents" on jemmons25/ORHUNTPLAN
+#   CLOUDFLARE_API_TOKEN    Cloudflare API token with "Cloudflare Pages: Edit"
+#   CLOUDFLARE_ACCOUNT_ID   Cloudflare account id (not secret, but kept with the token)
+# Variables (same page → Variables):
+#   APP_REPO_REF            branch of the app repo to read (default: multi-state)
+
+name: Sync app data and deploy
+
+on:
+  repository_dispatch:
+    types: [app-data-updated]
+  schedule:
+    - cron: '23 12 * * *' # daily, 12:23 UTC (4:23 / 5:23 am Pacific)
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: 'Deploy to Cloudflare Pages after the checks pass'
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+
+permissions:
+  contents: write # only used to commit the synced data/ folder back to main
+
+concurrency:
+  group: sync-and-deploy
+  cancel-in-progress: false # queue runs; never stop a deploy half way
+
+jobs:
+  sync-check-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      APP_REPO_REF: ${{ vars.APP_REPO_REF || 'multi-state' }}
+      # Syncing only on non-push triggers: a push deploys exactly what is committed on main.
+      DO_SYNC: ${{ github.event_name != 'push' }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dev tools (wrangler, playwright) from the lockfile
+        run: npm ci
+
+      - name: Show what started this run
+        env:
+          PAYLOAD_REPO: ${{ github.event.client_payload.repo }}
+          PAYLOAD_REF: ${{ github.event.client_payload.ref }}
+          PAYLOAD_SHA: ${{ github.event.client_payload.sha }}
+        run: |
+          echo "Trigger: ${{ github.event_name }}"
+          if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+            echo "App repo push: ${PAYLOAD_REPO:-?} ${PAYLOAD_REF:-?} ${PAYLOAD_SHA:-?}"
+          fi
+          echo "App repo branch that will be synced: $APP_REPO_REF"
+
+      - name: Sync app data from jemmons25/ORHUNTPLAN
+        if: env.DO_SYNC == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.APP_REPO_TOKEN }}
+        run: |
+          if [ -z "$GITHUB_TOKEN" ]; then
+            echo "::error::Secret APP_REPO_TOKEN is not set, so the private app repo cannot be read. See docs/AUTO-SYNC.md step 1."
+            exit 1
+          fi
+          node scripts/sync-app-data.mjs --ref "$APP_REPO_REF"
+
+      - name: What changed in data/
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain -- data/)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "### App data changed" >> "$GITHUB_STEP_SUMMARY"
+            git status --short -- data/ | head -50 | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "### No app data changes" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          git status --short -- data/ | head -50
+
+      - name: Validate data
+        run: npm run validate-data
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+          CF_PAGES_COMMIT_SHA: ${{ github.sha }}
+        run: npm run build
+
+      - name: Cache Playwright browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Release QA
+        run: node scripts/qa.mjs --no-build
+
+      - name: Upload built site (for inspection)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
+          if-no-files-found: ignore
+
+      # Only reached when every check above passed, so bad data is never committed.
+      - name: Commit synced data to main
+        id: commit
+        if: env.DO_SYNC == 'true' && steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name "huntplan-sync[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/
+          COMMIT=$(node -e "try{const m=require('./data/app/manifest.json');console.log((m.commit||'').slice(0,7))}catch{console.log('')}")
+          STATES=$(node -e "try{const m=require('./data/app/manifest.json');console.log((m.states||[]).map(s=>s.slug).join(', '))}catch{console.log('')}")
+          git commit -m "Sync app data from ORHUNTPLAN ${APP_REPO_REF}@${COMMIT}" \
+                     -m "States: ${STATES}. Trigger: ${{ github.event_name }}. Checked by validate-data, tests, build and QA before commit." \
+                     -m "Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          # main may have moved while this run was checking; replay the data commit on top and retry.
+          REBASED=false
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then break; fi
+            if [ "$i" = 3 ]; then echo "::error::Could not push the data commit to main"; exit 1; fi
+            git pull --rebase origin main
+            REBASED=true
+          done
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "rebased=$REBASED" >> "$GITHUB_OUTPUT"
+
+      - name: Rebuild with the data commit
+        # Rebuild so version.json and the footer name the commit that is deployed. If the push needed a rebase,
+        # other commits from main are now included too, so that exact tree is checked again before deploy.
+        if: steps.commit.outputs.sha != ''
+        env:
+          GITHUB_SHA: ${{ steps.commit.outputs.sha }}
+          CF_PAGES_COMMIT_SHA: ${{ steps.commit.outputs.sha }}
+        run: |
+          if [ "${{ steps.commit.outputs.rebased }}" = "true" ]; then
+            npm run validate-data
+            npm test
+          fi
+          npm run build
+          if [ "${{ steps.commit.outputs.rebased }}" = "true" ]; then node scripts/qa.mjs --no-build; fi
+
+      # Deploys on a push, on "Run workflow" (unless unticked), and when synced data changed. A daily or app
+      # run that found nothing new deploys nothing, so a rollback made in Cloudflare is not undone overnight.
+      - name: Deploy to Cloudflare Pages
+        if: >-
+          github.event_name == 'push' ||
+          (github.event_name == 'workflow_dispatch' && inputs.deploy) ||
+          steps.commit.outputs.sha != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Secrets CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID are not set. See docs/AUTO-SYNC.md step 3."
+            exit 1
+          fi
+          SHA=$(git rev-parse HEAD)
+          MSG=$(git log -1 --pretty=%s | head -c 300)
+          npx wrangler pages deploy dist --project-name hunt-plan --branch main \
+            --commit-hash "$SHA" --commit-message "$MSG" --commit-dirty=true
+          echo "### Deployed $SHA to Cloudflare Pages (hunt-plan, production)" >> "$GITHUB_STEP_SUMMARY"

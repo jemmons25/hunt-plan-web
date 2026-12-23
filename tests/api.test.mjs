@@ -17,6 +17,9 @@ import * as entitlementsApi from '../functions/api/entitlements.js';
 import * as offerings from '../functions/api/offerings.js';
 import * as webhook from '../functions/api/revenuecat/webhook.js';
 import * as hunts from '../functions/api/hunts.js';
+import * as huntOne from '../functions/api/hunt.js';
+import * as apiPublic from '../functions/_lib/public-fields.js';
+import * as dataLib from '../src/data.mjs';
 import * as savedHunts from '../functions/api/saved-hunts.js';
 import * as plans from '../functions/api/plans.js';
 import * as profile from '../functions/api/profile.js';
@@ -24,7 +27,7 @@ import * as reportData from '../functions/api/report-data.js';
 import * as accountDelete from '../functions/api/account/delete.js';
 import * as notFound from '../functions/api/[[path]].js';
 import {
-  activeEntitlementIds, buildAccess, defaultEntitlementMap, entitlementMap, normalizeEntitlements,
+  activeEntitlementIds, buildAccess, defaultEntitlementMap, entitlementMap, normalizeEntitlements, APP_ENTITLEMENTS,
 } from '../functions/_lib/entitlements.js';
 import { hashPassword, verifyPassword, ITERATIONS } from '../functions/_lib/password.js';
 import { timingSafeEqual } from '../functions/_lib/crypto.js';
@@ -560,11 +563,11 @@ test('hunts: public fields for everyone, paid fields only when entitled; /_data 
   };
   env.ASSETS = makeAssets({
     '/_data/index.json': { states: { oregon: [2024, 2025] } },
-    '/_data/states/oregon/2025.json': { state: 'oregon', year: 2025, status: 'verified', verifiedAt: '2025-01-01', hunts: [fixtureHunt] },
+    '/_data/oregon/2025/index.json': { state: 'oregon', year: 2025, status: 'verified', verifiedAt: '2025-01-01', count: 1, hunts: [fixtureHunt] },
   });
 
   // Direct request to /_data is blocked by middleware.
-  for (const p of ['/_data/states/oregon/2025.json', '/_DATA/states/oregon/2025.json', '/%5Fdata/states/oregon/2025.json', '//_data/x']) {
+  for (const p of ['/_data/oregon/2025/index.json', '/_data/oregon/2025/hunts/fixture1.json', '/_DATA/states/oregon/2025.json', '/%5Fdata/states/oregon/2025.json', '//_data/x']) {
     const ctx = { request: new Request(ORIGIN + p), env, data: {}, next: () => new Response('LEAK') };
     const res = await middleware.onRequest(ctx);
     assert.equal(res.status, 404, p);
@@ -604,6 +607,153 @@ test('hunts: public fields for everyone, paid fields only when entitled; /_data 
   assert.equal(r.body.status, 'no-data');
   r = await call(hunts, 'GET', '/api/hunts?state=nowhere');
   assert.equal(r.status, 400);
+});
+
+test('API public-field lists are an exact copy of src/data.mjs', () => {
+  assert.deepEqual(apiPublic.PUBLIC_FIELDS, dataLib.PUBLIC_FIELDS);
+  assert.deepEqual([...apiPublic.PUBLIC_DETAIL_FIELDS].sort(), [...dataLib.PUBLIC_DETAIL_FIELDS].sort());
+  for (const k of ['tagsAuthorized2026', 'tagsAuthorized2031', 'pointDrawRows', 'projected2027ByResidency', 'successRate', 'drawOddsFiles']) {
+    assert.equal(apiPublic.isPublicDetail(k), dataLib.isPublicDetail(k), k);
+  }
+  const sample = { id: 'x', huntCode: 'A 1', tags: 3, details: { huntNumber: 'A 1', seasonDatesText: 'Oct 1', pointDrawRows: [1], tagsAuthorized2026: 3 } };
+  assert.deepEqual(apiPublic.publicFields(sample), dataLib.publicFields(sample));
+  for (const c of ['ELK 1-100', '228T', 'L10.A', ' x_y ']) {
+    assert.equal(apiPublic.slugify(c), dataLib.slugify(c));
+    assert.equal(apiPublic.normalizeHuntCode(c), dataLib.normalizeHuntCode(c));
+  }
+});
+
+test('app subscribers: RevenueCat entitlement "pro" (and its alias/products) unlocks Oregon only', () => {
+  const map = defaultEntitlementMap();
+  assert.deepEqual(map.pro, ['oregon']);
+  assert.deepEqual(map['OR Hunt Plan Pro'], ['oregon']);
+  assert.deepEqual(Object.keys(APP_ENTITLEMENTS).sort(), ['OR Hunt Plan Pro', 'orhuntplan_pro_monthly', 'orhuntplan_pro_yearly', 'pro']);
+  let a = buildAccess(['pro']);
+  assert.equal(a.states.oregon, 'included');
+  assert.equal(a.states.idaho, 'locked');
+  // An entitlement with another id bought with the app's product still maps through the product id.
+  const ents = normalizeEntitlements({ premium: { expires_date: FUTURE, product_identifier: 'orhuntplan_pro_yearly' } });
+  a = buildAccess(activeEntitlementIds(ents), { entitlements: ents });
+  assert.equal(a.states.oregon, 'included');
+  // Config can change or switch off the app mapping.
+  assert.deepEqual(entitlementMap({ REVENUECAT_ENTITLEMENT_MAP: '{"pro":[]}' }).pro, []);
+  a = buildAccess(['pro'], { map: entitlementMap({ REVENUECAT_ENTITLEMENT_MAP: '{"pro":[]}' }) });
+  assert.equal(a.states.oregon, 'locked');
+  assert.equal(entitlementMap({ REVENUECAT_ENTITLEMENT_MAP: '{"pro":"all"}' }).pro, 'all');
+  // state_<slug> and all_states still work.
+  assert.equal(buildAccess(['state_idaho']).states.idaho, 'included');
+  assert.equal(buildAccess(['all_states']).states.idaho, 'included');
+});
+
+test('GET /api/hunt: public fields when locked, whole record when entitled (app "pro")', async () => {
+  const record = {
+    id: 'oregon-2025-fixture-2', huntKey: 'oregon-fixture-2', state: 'oregon', year: 2025, huntCode: 'FIXTURE 2', name: 'Fixture hunt two',
+    species: 'Elk', weapon: 'Rifle', residency: 'both', units: ['Fixture'], seasonStart: null, seasonEnd: null, bagLimit: 'fixture',
+    sourceIds: ['fixture-src'], tags: 7, drawType: 'preference-point', applicants: { resident: 70, nonresident: 2, total: 72 },
+    details: { huntNumber: 'FIXTURE 2', seasonDatesText: 'Fixture season text', tagsAuthorized2025: 7, pointKey: 'elk', pointDrawRows: [{ points: 0 }], projected2027ByResidency: { Resident: {} } },
+    appOdds: { maxPoints: 20, Resident: ['1%'], Nonresident: ['0%'] },
+  };
+  const assets = {
+    '/_data/index.json': { states: { oregon: [2025] } },
+    '/_data/oregon/2025/meta.json': { state: 'oregon', year: 2025, status: 'verified', verifiedAt: '2025-02-02', count: 1 },
+    '/_data/oregon/2025/hunts/fixture-2.json': record,
+    '/_data/oregon/sources.json': [{ id: 'fixture-src', title: 'Fixture source', url: 'https://example.org/f' }, { id: 'other', title: 'Unused' }],
+  };
+  env.ASSETS = makeAssets(assets);
+
+  let r = await call(huntOne, 'GET', '/api/hunt?state=oregon&code=fixture-2');
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(r.body.access, 'locked');
+  assert.equal(r.body.paid, false);
+  assert.equal(r.body.year, 2025);
+  assert.equal(r.body.verifiedAt, '2025-02-02');
+  assert.equal(r.body.hunt.huntCode, 'FIXTURE 2');
+  assert.equal(r.body.hunt.tags, undefined);
+  assert.equal(r.body.hunt.applicants, undefined);
+  assert.equal(r.body.hunt.appOdds, undefined);
+  assert.equal(r.body.hunt.details.seasonDatesText, 'Fixture season text');
+  assert.equal(r.body.hunt.details.tagsAuthorized2025, 7);
+  assert.equal(r.body.hunt.details.pointDrawRows, undefined);
+  assert.equal(r.body.hunt.details.projected2027ByResidency, undefined);
+  assert.deepEqual(r.body.sources.map((s) => s.id), ['fixture-src']);
+  assert.equal(r.headers.get('cache-control'), 'private, no-store');
+
+  // Same hunt by id and by a differently spaced code.
+  r = await call(huntOne, 'GET', '/api/hunt?state=oregon&id=oregon-2025-fixture-2');
+  assert.equal(r.body.hunt.huntCode, 'FIXTURE 2');
+  r = await call(huntOne, 'GET', '/api/hunt?state=oregon&code=FIXTURE%202&year=2025');
+  assert.equal(r.body.hunt.huntCode, 'FIXTURE 2');
+
+  // Signed in with the app's "pro" entitlement → everything.
+  const { cookie } = await newUser();
+  env.REVENUECAT_SECRET_KEY = 'sk';
+  fetchHandler = () => rcSubscriber({ pro: { expires_date: FUTURE, product_identifier: 'orhuntplan_pro_monthly' } });
+  r = await call(huntOne, 'GET', '/api/hunt?state=oregon&code=fixture-2', { cookie });
+  assert.equal(r.body.access, 'included');
+  assert.equal(r.body.paid, true);
+  assert.equal(r.body.hunt.tags, 7);
+  assert.deepEqual(r.body.hunt.details.pointDrawRows, [{ points: 0 }]);
+  assert.deepEqual(r.body.hunt.appOdds, record.appOdds);
+
+  // "pro" does not unlock Idaho.
+  env.ASSETS = makeAssets({
+    ...assets,
+    '/_data/index.json': { states: { oregon: [2025], idaho: [2025] } },
+    '/_data/idaho/2025/hunts/fixture-2.json': { ...record, id: 'idaho-2025-fixture-2', state: 'idaho' },
+  });
+  r = await call(huntOne, 'GET', '/api/hunt?state=idaho&code=fixture-2', { cookie });
+  assert.equal(r.body.access, 'locked');
+  assert.equal(r.body.hunt.tags, undefined);
+
+  r = await call(huntOne, 'GET', '/api/hunt?state=oregon&code=nope');
+  assert.equal(r.status, 404);
+  assert.equal(r.body.code, 'not-found');
+  r = await call(huntOne, 'GET', '/api/hunt?state=oregon');
+  assert.equal(r.status, 400);
+  r = await call(huntOne, 'GET', '/api/hunt?state=oregon&id=idaho-2025-x');
+  assert.equal(r.status, 400);
+  r = await call(huntOne, 'GET', '/api/hunt?state=wyoming&code=x');
+  assert.equal(r.status, 404);
+  assert.equal(r.body.code, 'coming-soon');
+  r = await call(huntOne, 'GET', '/api/hunt?state=new-mexico&code=x');
+  assert.equal(r.status, 404);
+  assert.equal(r.body.code, 'no-data');
+  assert.equal((await call(huntOne, 'POST', '/api/hunt?state=oregon&code=x', { body: {} })).status, 405);
+});
+
+test('GET /api/hunts reads the per-state index; app odds only when entitled', async () => {
+  const row = {
+    id: 'oregon-2025-fixture-3', huntKey: 'oregon-fixture-3', state: 'oregon', year: 2025, huntCode: 'FIXTURE-3', name: 'Fixture three',
+    species: 'Elk', weapon: 'Rifle', residency: 'both', units: [], seasonStart: null, seasonEnd: null, bagLimit: null, sourceIds: [],
+    tags: 3, drawType: 'preference-point', pointKey: 'elk', appOdds: { maxPoints: 20, Resident: ['5%'], Nonresident: ['NO APPS'] },
+  };
+  const requested = [];
+  const base = makeAssets({
+    '/_data/index.json': { states: { oregon: [2025] } },
+    '/_data/oregon/2025/index.json': { state: 'oregon', year: 2025, status: 'verified', verifiedAt: '2025-03-03', count: 1, hunts: [row] },
+    '/_data/oregon/sources.json': [{ id: 's1', title: 'S1' }],
+  });
+  env.ASSETS = { fetch: (req) => { requested.push(new URL(req.url).pathname); return base.fetch(req); } };
+  let r = await call(hunts, 'GET', '/api/hunts?state=oregon');
+  assert.equal(r.body.paid, false);
+  assert.equal(r.body.hunts[0].appOdds, undefined);
+  assert.equal(r.body.hunts[0].pointKey, undefined);
+  assert.equal(r.body.hunts[0].tags, undefined);
+  assert.deepEqual(r.body.sources, [{ id: 's1', title: 'S1' }]);
+  r = await call(hunts, 'GET', '/api/hunts?state=oregon&huntCode=fixture%203');
+  assert.equal(r.body.hunts.length, 1, 'codes match ignoring case, spaces and dashes');
+  assert.ok(!requested.some((p) => p.startsWith('/_data/states/')), 'never reads the full state file');
+  const before = requested.length;
+  await call(hunts, 'GET', '/api/hunts?state=oregon');
+  assert.equal(requested.length - before, 0, 'parsed files are kept per isolate');
+
+  const { cookie } = await newUser('pro@example.com');
+  env.REVENUECAT_SECRET_KEY = 'sk';
+  fetchHandler = () => rcSubscriber({ 'OR Hunt Plan Pro': { expires_date: FUTURE } });
+  r = await call(hunts, 'GET', '/api/hunts?state=oregon', { cookie });
+  assert.equal(r.body.paid, true);
+  assert.deepEqual(r.body.hunts[0].appOdds, row.appOdds);
+  assert.equal(r.body.hunts[0].tags, 3);
 });
 
 test('saved hunts CRUD and isolation between users', async () => {

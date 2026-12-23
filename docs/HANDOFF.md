@@ -11,7 +11,10 @@ Status as of 2026-12-23. This document was written while the platform was being 
 | Full product/compliance spec | `docs/SPEC.md` |
 | Windows install, env vars, Cloudflare deploy, updates, rollback | `docs/INSTALL.md` |
 | RevenueCat setup & testing | `docs/REVENUECAT.md` |
-| Data import / yearly update | `docs/DATA.md` |
+| **Automatic updates from the app repo (setup, failures, rollback)** | `docs/AUTO-SYNC.md` |
+| What the app-data sync copies, public vs paid | `docs/APP-DATA.md` |
+| File to add to the app repo | `app-repo-hooks/README.md` |
+| Data import / yearly update (CSV, for states without an app) | `docs/DATA.md` |
 | Adding a state | `docs/ADD-A-STATE.md` |
 | Google Play Data Safety matrix | `docs/compliance/GOOGLE-PLAY-DATA-SAFETY.md` |
 | Apple App Privacy matrix | `docs/compliance/APPLE-APP-PRIVACY.md` |
@@ -31,6 +34,17 @@ Status as of 2026-12-23. This document was written while the platform was being 
 - Data pipeline (CSV import + validation) and source registries for Oregon, Idaho, New Mexico.
 - Store package generator: `store/oregon/`, `store/idaho/`, `store/new-mexico/` with Play/App Store descriptions, official-source block, disclaimer, URLs and a checklist.
 - Owner documentation listed above.
+- **App data flow:** the apps (`jemmons25/ORHUNTPLAN`, `multi-state`) are the source of truth.
+  `scripts/sync-app-data.mjs` copies every state pack into `data/` (Oregon and Idaho today).
+  `.github/workflows/sync-and-deploy.yml` runs it on an app-repo signal, daily, by hand and on pushes to `main`:
+  sync → validate → tests → build → QA → commit data to `main` → `wrangler pages deploy`. Any failed check stops
+  the run before the commit and deploy. `.github/workflows/ci.yml` checks pull requests (and warns when `data/`
+  is behind the app repo). `app-repo-hooks/.github/workflows/notify-website.yml` is the signal, to be added to
+  the app repo.
+- QA (`scripts/qa.mjs`): static checks on every page (~1,600), legacy `.html` URLs, paid-field leak scan of all
+  public HTML/JSON/JS, hunt code + source + disclaimer on every hunt page, video URLs only on the app's R2 host
+  (and that host allowed by the CSP); browser checks on every top-level page plus 30 hunt and 10 unit pages per
+  state (fixed seed; `npm run qa:full` for all).
 
 ## What's verified (in this environment)
 
@@ -40,7 +54,10 @@ Status as of 2026-12-23. This document was written while the platform was being 
 
 ## What's NOT done / not verified
 
-- **No verified hunt data is loaded.** All three states show **Data Coming Soon**. Source registries still point at agency homepages, not exact documents.
+- **Automatic sync/deploy is written but not switched on.** It needs the tokens and secrets in
+  `docs/AUTO-SYNC.md` (Joe, steps 1–5); the workflows have not run on GitHub yet. Nothing in this repo holds a
+  secret.
+- Oregon and Idaho hunt data is synced from the apps; New Mexico still shows **Data Coming Soon**.
 - **Mobile apps:** source code was never provided. Data Safety/App Privacy app rows, permissions, target SDK, 16 KB page size, privacy manifests and signing are **unaudited templates**.
 - **RevenueCat:** not configured; no keys; no test purchases made. Cross-platform access untested.
 - **Email:** no provider chosen; password reset emails are only logged.
@@ -49,6 +66,13 @@ Status as of 2026-12-23. This document was written while the platform was being 
 - No independent security review.
 
 ## Open items for Joe
+
+0. **Switch on automatic updates** — follow `docs/AUTO-SYNC.md` (about 20 minutes): `APP_REPO_TOKEN` (read-only,
+   ORHUNTPLAN) and `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` in `hunt-plan-web`; `WEBSITE_DISPATCH_TOKEN`
+   in ORHUNTPLAN; Actions "Read and write" permission; copy `app-repo-hooks/.github/workflows/notify-website.yml`
+   into ORHUNTPLAN on `multi-state`; turn off Cloudflare's automatic production builds; then **Actions → Sync app
+   data and deploy → Run workflow** and check it goes green. The real D1 `database_id` must be in
+   `wrangler.toml` first (item 9), or the deploy step fails.
 
 1. **Support email** — set `SUPPORT_EMAIL` to an inbox you read (current default `support@huntplan.app` is a placeholder unless you own that domain and mailbox).
 2. **Legal entity** — set `LEGAL_ENTITY` (and `GOVERNING_STATE`) to your registered business name/state.
@@ -70,6 +94,7 @@ Status as of 2026-12-23. This document was written while the platform was being 
 | `npm run build` | _paste result_ | |
 | `npm test` | _paste result_ | |
 | `npm run qa` | _paste result_ | |
+| First **Sync app data and deploy** run on GitHub | _paste run link_ | |
 | Subscription tests (spec §103) | not run — RevenueCat not configured | |
 | Account deletion test (spec §104) | _run on preview_ | |
 | Compliance URLs logged out (spec §105) | _run on preview_ | |

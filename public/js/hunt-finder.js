@@ -1,12 +1,17 @@
 // Hunt Finder — mounts on #hunt-finder (data-states='[{slug,name,hasPoints,species}]').
 // Search by official hunt code (exact + prefix, normalized), filter, view details,
-// save and compare. Paid fields are shown only when the API sent them.
+// save and compare. Public lists come from /data/<state>/<year>.json; paid fields only when the API sent them
+// (/api/hunts summary for the list, /api/hunt for one hunt's full app record). Odds are the app's own
+// (engine/oregon.js, engine/idaho.js ported from the apps).
 
 import {
-  api, esc, getMe, initHeader, readJSONAttr, loadHunts, hasPaid, drawRate, fmtNum, fmtPct,
-  fmtSeason, fmtResidency, fmtDate, normCode, titleCase, debounce, setStatus, toast, focusEl, trapFocus,
+  api, esc, getMe, initHeader, readJSONAttr, hasPaid, fmtNum, fmtPct,
+  fmtResidency, fmtDate, normCode, titleCase, debounce, setStatus, toast, focusEl, trapFocus,
   getCompare, setCompare, compareHref, COMPARE_MAX, sourceHTML, lockHTML, emptyHTML, signInHref, listFrom, isNum,
 } from './lib.js';
+import { loadStateHunts, loadHuntDetail, seasonText, appOddsFor, hasPaidDetail, targetPointsFor } from './hunt-data.js';
+import { getAdapter } from '/engine/index.js';
+import { appFormatPercent } from '/engine/common.js';
 
 const root = document.getElementById('hunt-finder');
 if (root) init(root);
@@ -34,6 +39,7 @@ async function init(root) {
   const saved = new Set();
   let lastTrigger = null;
   let releaseTrap = null;
+  const details = new Map(); // hunt id → { status: 'loading'|'ok'|'error', hunt, paid, sources, error }
 
   root.innerHTML = `
   <div class="hf">
@@ -47,7 +53,7 @@ async function init(root) {
       <label>Weapon<select name="weapon"><option value="">All weapons</option></select></label>
       <label>Residency<select name="res"><option value="">Any residency</option><option value="resident">Resident</option><option value="nonresident">Nonresident</option></select></label>
       <label>Unit<input name="unit" list="hf-units" autocomplete="off" placeholder="Any unit"><datalist id="hf-units"></datalist></label>
-      <label class="hf-pts" hidden>Points I hold<input name="pts" type="number" min="0" max="40" inputmode="numeric" aria-describedby="hf-pts-hint"><span id="hf-pts-hint" class="hf-hint">Shows hunts that drew at or below your points in the data year.</span></label>
+      <label class="hf-pts" hidden>Points I hold<input name="pts" type="number" min="0" max="40" inputmode="numeric" aria-describedby="hf-pts-hint"><span id="hf-pts-hint" class="hf-hint">Odds on each hunt are the app’s odds at this many points.</span></label>
       <label>Sort by<select name="sort"><option value="code">Hunt code</option><option value="name">Hunt name</option><option value="season">Season start</option></select></label>
       <div class="hf-filter-actions"><button type="reset" class="btn btn-sm hp-btn-quiet">Clear filters</button></div>
     </form>
@@ -82,7 +88,7 @@ async function init(root) {
     }
     root.setAttribute('aria-busy', 'true');
     setStatus(count, 'Loading hunts…');
-    loaded = await Promise.all(slugs.map((s) => loadHunts(s)));
+    loaded = await Promise.all(slugs.map((s) => loadStateHunts(s)));
     root.removeAttribute('aria-busy');
     refreshOptions();
     render();
@@ -99,11 +105,11 @@ async function init(root) {
     root.querySelector('#hf-units').innerHTML = uniq(hunts.flatMap((h) => h.units || [])).map((u) => `<option value="${esc(u)}">`).join('');
     const anyPaid = hunts.some(hasPaid);
     const sort = el('sort');
-    const extra = anyPaid ? '<option value="tags">Tags (most first)</option><option value="rate">Historical draw rate</option>' : '';
+    const extra = anyPaid ? '<option value="tags">Tags (most first)</option><option value="rate">Draw odds (best first)</option>' : '';
     sort.innerHTML = '<option value="code">Hunt code</option><option value="name">Hunt name</option><option value="season">Season start</option>' + extra;
     if (![...sort.options].some((o) => o.value === f.sort)) f.sort = 'code';
     sort.value = f.sort;
-    const ptsState = f.state && bySlug[f.state].hasPoints && anyPaid;
+    const ptsState = (f.state ? bySlug[f.state].hasPoints : states.some((x) => x.hasPoints)) && anyPaid;
     root.querySelector('.hf-pts').hidden = !ptsState;
     if (!ptsState) f.pts = '';
   }
@@ -121,16 +127,11 @@ async function init(root) {
     const q = normCode(f.code);
     const qText = f.code.trim().toLowerCase();
     const unit = f.unit.trim().toLowerCase();
-    const pts = f.pts === '' ? null : Number(f.pts);
     let out = allHunts().filter(({ h }) => {
       if (f.species && String(h.species).toLowerCase() !== f.species.toLowerCase()) return false;
       if (f.weapon && String(h.weapon).toLowerCase() !== f.weapon.toLowerCase()) return false;
       if (f.res && h.residency !== 'both' && h.residency !== f.res) return false;
       if (unit && !(h.units || []).some((u) => String(u).toLowerCase() === unit || String(u).toLowerCase().startsWith(unit))) return false;
-      if (pts !== null) {
-        const pd = h.pointsDrawn && h.pointsDrawn[f.res || 'resident'];
-        if (!pd || !isNum(pd.min) || pd.min > pts) return false;
-      }
       return true;
     });
     if (q || qText) {
@@ -149,9 +150,9 @@ async function init(root) {
   function sorter(a, b) {
     const A = a.h, B = b.h;
     if (f.sort === 'name') return String(A.name || '').localeCompare(String(B.name || ''));
-    if (f.sort === 'season') return String(A.seasonStart || '9999').localeCompare(String(B.seasonStart || '9999'));
+    if (f.sort === 'season') return String(A.seasonStart || '9999').localeCompare(String(B.seasonStart || '9999')) || String(A.huntCode).localeCompare(String(B.huntCode), 'en', { numeric: true });
     if (f.sort === 'tags') return (isNum(B.tags) ? B.tags : -1) - (isNum(A.tags) ? A.tags : -1);
-    if (f.sort === 'rate') return (drawRate(B, f.res) ?? -1) - (drawRate(A, f.res) ?? -1);
+    if (f.sort === 'rate') return (oddsOf(b.r.state, B)?.odds ?? -1) - (oddsOf(a.r.state, A)?.odds ?? -1);
     return String(A.huntCode).localeCompare(String(B.huntCode), 'en', { numeric: true });
   }
 
@@ -197,7 +198,8 @@ async function init(root) {
     const s = bySlug[r.state] || {};
     const inCompare = getCompare().some((x) => x.id === h.id);
     const paid = hasPaid(h);
-    const rate = drawRate(h, f.res);
+    const o = oddsOf(r.state, h);
+    const tp = s.hasPoints ? targetPointsFor(h, f.res || 'resident') : null;
     return `<li class="hf-item${h.id === selectedId ? ' is-selected' : ''}" data-id="${esc(h.id)}">
       <div class="hf-item-top">
         <span class="hp-code">${esc(h.huntCode)}</span>
@@ -206,11 +208,11 @@ async function init(root) {
       </div>
       <h3 class="hf-name"><button type="button" class="hf-open" data-open="${esc(h.id)}">${esc(h.name || h.huntCode)}</button></h3>
       <p class="hf-meta">${[titleCase(h.species), titleCase(h.weapon), fmtResidency(h.residency), unitsText(h)].filter(Boolean).map(esc).join(' · ')}</p>
-      <p class="hf-season">${esc(fmtSeason(h.seasonStart, h.seasonEnd))}</p>
+      <p class="hf-season">${esc(seasonText(h))}</p>
       ${paid ? `<dl class="hf-stats">
-          <div><dt>Tags</dt><dd>${fmtNum(h.tags)}</dd></div>
-          <div><dt>Applicants${f.res ? ` (${fmtResidency(f.res).toLowerCase()})` : ''}</dt><dd>${fmtNum(h.applicants && h.applicants[f.res || 'total'])}</dd></div>
-          <div><dt>Draw rate</dt><dd>${rate === null ? 'Insufficient data' : fmtPct(rate)}</dd></div>
+          <div><dt>Tags</dt><dd>${tagsText(h)}</dd></div>
+          <div><dt>${esc(oddsHeading(s))}</dt><dd>${o ? esc(o.label) : 'Data unavailable'}</dd></div>
+          ${s.hasPoints ? `<div><dt>Target points</dt><dd>${tp === null ? esc((h.appOdds && h.appOdds.targetLabel) || '—') : tp}</dd></div>` : `<div><dt>Applicants${f.res ? ` (${fmtResidency(f.res).toLowerCase()})` : ''}</dt><dd>${fmtNum(h.applicants && h.applicants[f.res || 'total'])}</dd></div>`}
         </dl>` : lockHTML(s.name, { compact: true })}
       <p class="hp-prov">Data year ${esc(h.year || r.year || '—')} · Source: ${sourceHTML(h, r.sources)}</p>
       <div class="hf-actions">
@@ -218,6 +220,22 @@ async function init(root) {
         ${saveButton(h)}
       </div>
     </li>`;
+  }
+
+  /** The app's odds for this hunt at the filter's residency and points (null when no paid data is loaded). */
+  function oddsOf(slug, h) {
+    const st = bySlug[slug] || {};
+    return appOddsFor(slug, h, f.res || 'resident', st.hasPoints ? f.pts : 0);
+  }
+  function oddsHeading(s) {
+    const who = f.res === 'nonresident' ? 'NR ' : '';
+    return s.hasPoints ? `${who}Odds at ${Number(f.pts) || 0} pt${Number(f.pts) === 1 ? '' : 's'}` : `${who}Draw odds`;
+  }
+  function tagsText(h) {
+    if (isNum(h.tags)) return fmtNum(h.tags);
+    const d = h.details || {};
+    const key = Object.keys(d).find((k) => /^tagsAuthorized\d{4}$/.test(k));
+    return key && d[key] !== null && d[key] !== undefined && d[key] !== '' ? esc(d[key]) : '—';
   }
 
   const unitsText = (h) => (h.units && h.units.length ? `Unit${h.units.length > 1 ? 's' : ''} ${h.units.join(', ')}` : '');
@@ -253,6 +271,17 @@ async function init(root) {
     }
     const { h, r } = found;
     const s = bySlug[r.state] || {};
+    if (!details.has(h.id)) {
+      details.set(h.id, { status: 'loading' });
+      loadHuntDetail(r.state, h).then((d) => {
+        details.set(h.id, d.ok ? { status: 'ok', ...d } : { status: 'error', error: d.error });
+        if (selectedId === h.id) {
+          const had = detail.contains(document.activeElement);
+          detail.innerHTML = detailHTML(h, r, s, !mq.matches);
+          if (had) focusEl(detail.querySelector('#hf-detail-title'), { preventScroll: true });
+        }
+      });
+    }
     detail.hidden = false;
     detail.innerHTML = detailHTML(h, r, s, modal);
     detail.classList.add('is-open');
@@ -270,8 +299,12 @@ async function init(root) {
     if (moveFocus) focusEl(detail.querySelector('#hf-detail-title'), { preventScroll: !modal });
   }
 
-  function detailHTML(h, r, s, modal) {
+  function detailHTML(h0, r, s, modal) {
+    const d = details.get(h0.id) || { status: 'loading' };
+    // The full record from /api/hunt (public fields always; paid when entitled) over the list row.
+    const h = d.status === 'ok' && d.hunt ? { ...h0, ...d.hunt, appOdds: d.hunt.appOdds || h0.appOdds } : h0;
     const paid = hasPaid(h);
+    const D = h.details || {};
     const facts = [
       ['Official hunt code', `<span class="hp-code">${esc(h.huntCode)}</span>`],
       ['State', esc(s.name || titleCase(r.state))],
@@ -280,9 +313,11 @@ async function init(root) {
       ['Weapon', esc(titleCase(h.weapon))],
       ['Residency', esc(fmtResidency(h.residency))],
       ['Unit(s)', esc((h.units || []).join(', ') || '—')],
-      ['Season', esc(fmtSeason(h.seasonStart, h.seasonEnd))],
-      ['Bag limit', esc(h.bagLimit || '—')],
+      ['Season', esc(seasonText(h))],
+      ['Bag limit', esc(h.bagLimit || D.bagLimit || '—')],
+      ['Tags', tagsText(h)],
     ];
+    if (D.regulationPage) facts.push(['Regulations page', esc(D.regulationPage)]);
     if (s.hasPoints === false) facts.push(['Points', 'No Preference Point System']);
     const factsHTML = facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
     let paidHTML;
@@ -290,17 +325,18 @@ async function init(root) {
       const rows = [
         ['Draw type', esc(titleCase(h.drawType || '—'))],
         ['Tags (quota)', fmtNum(h.tags)],
-        ['Applicants', triple(h.applicants)],
-        ['Successful applicants', triple(h.successful)],
-        ['Historical draw rate', rateTriple(h)],
+        ['First-choice applicants', triple(h.applicants)],
+        ['Drew', triple(h.successful)],
       ];
-      if (s.hasPoints && h.pointsDrawn) rows.push(['Points drawn', pointsText(h.pointsDrawn)]);
-      rows.push(['Harvest success', isNum(h.harvestSuccess) ? fmtPct(h.harvestSuccess) : 'Data unavailable']);
-      paidHTML = `<h3 class="hf-detail-sub">Draw history (${esc(h.year || '')})</h3><dl class="hp-facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-        <p class="hf-hint">Draw rate is successful applicants ÷ applicants from the official results for that year. It is history, not a guarantee.</p>`;
+      rows.push(['Harvest success', D.successRateLabel ? `${esc(D.successRateLabel)}${D.successRateSource ? ` <span class="small">(${esc(D.successRateSource)})</span>` : ''}` : isNum(h.harvestSuccess) ? fmtPct(h.harvestSuccess) : 'Data unavailable']);
+      paidHTML = `${oddsSectionHTML(h, r, s, d)}<h3 class="hf-detail-sub">Draw results (${esc(h.year || '')})</h3><dl class="hp-facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+        ${historyHTML(D)}`;
+    } else if (d.status === 'loading' && r.entitled) {
+      paidHTML = '<p class="small" role="status">Loading draw odds…</p>';
     } else {
       paidHTML = lockHTML(s.name);
     }
+    paidHTML = publicDetailHTML(D) + paidHTML;
     const conflicts = Array.isArray(h.conflicts) && h.conflicts.length
       ? `<div class="callout hp-warn"><strong>Sources disagree.</strong><ul>${h.conflicts.map((c) => `<li>${esc(titleCase(c.field))}: ${esc(c.note || 'Values differ between sources — confirm with the agency.')}</li>`).join('')}</ul></div>` : '';
     const notes = paid && h.notes ? `<p class="hf-notes">${esc(h.notes)}</p>` : '';
@@ -317,7 +353,7 @@ async function init(root) {
       <dl class="hp-facts">${factsHTML}</dl>
       ${paidHTML}
       ${conflicts}${notes}
-      <p class="hp-prov">Data year ${esc(h.year || r.year || '—')}${r.verifiedAt ? ` · Last verified ${esc(fmtDate(r.verifiedAt))}` : ''} · Official source: ${sourceHTML(h, r.sources)}</p>
+      <p class="hp-prov">Data year ${esc(h.year || r.year || '—')}${r.verifiedAt ? ` · Last verified ${esc(fmtDate(r.verifiedAt))}` : ''} · Official source: ${sourceHTML(h, { ...r.sources, ...Object.fromEntries((d.sources || []).map((x) => [x.id, x])) })}</p>
       <div class="hf-detail-actions">
         ${saveButton(h)}
         <label class="hp-check"><input type="checkbox" data-compare="${esc(h.id)}" data-state="${esc(r.state)}"${inCompare ? ' checked' : ''}> Compare</label>
@@ -328,20 +364,83 @@ async function init(root) {
     </div>`;
   }
 
+  /** The app's odds lines for this hunt (exact app wording when the full record is loaded). */
+  function oddsSectionHTML(h, r, s, d) {
+    const adapter = getAdapter(r.state);
+    const app = (adapter && adapter.appRules) || {};
+    const full = hasPaidDetail(h);
+    const pts = s.hasPoints ? Math.max(0, Math.floor(Number(f.pts) || 0)) : 0;
+    const line = (res) => {
+      const o = appOddsFor(r.state, h, res, pts);
+      if (!o) return 'Data unavailable';
+      return `<strong>${esc(o.label)}</strong>${o.basis ? ` <span class="small">${esc(o.basis)}</span>` : ''}`;
+    };
+    const rows = [
+      [s.hasPoints ? `Resident odds at ${pts} pt${pts === 1 ? '' : 's'}` : 'Resident draw odds', line('resident')],
+      [s.hasPoints ? `Nonresident odds at ${pts} pt${pts === 1 ? '' : 's'}` : 'Nonresident draw odds', line('nonresident')],
+    ];
+    let extra = '';
+    if (full) {
+      const D = h.details;
+      if (s.hasPoints && app.targetPointsDisplay) {
+        const t = app.targetPointsDisplay(D, f.res === 'nonresident' ? 'Nonresident' : 'Resident');
+        rows.push(['Target (HuntPlan 2027 projection)', esc(t.value)]);
+      }
+      const second = app.secondChoiceChanceNumber ? app.secondChoiceChanceNumber(D) : null;
+      if (s.hasPoints) {
+        // Oregon: the app works this out from 2026 tags, 2025 first- and second-choice applicants. Without those
+        // counts the app falls back to a flat figure; show its status text instead.
+        const counts = [D.tagsAuthorized2026, D.firstChoiceApplicants2025, D.secondChoiceApplicants2025].every((v) => v !== null && v !== '' && Number.isFinite(Number(v))) && Number(D.secondChoiceApplicants2025) > 0;
+        if (isNum(second) && second > 0 && counts) rows.push(['Second choice', `${esc(second)}% <span class="small">(worked out by the app: leftover tags ÷ second-choice applicants)</span>`]);
+        else if (D.secondChoiceStatus) rows.push(['Second choice', esc(D.secondChoiceStatus)]);
+      } else if (isNum(second)) rows.push(['Second choice', `IDFG ${esc(second)}% <span class="small">(residents and nonresidents combined)</span>`]);
+      if (!s.hasPoints && app.agencyOddsSummary) extra += `<p class="small">${esc(app.agencyOddsSummary(D))}</p>`;
+      if (s.hasPoints && app.pointRowsForDrawTable) {
+        const R = f.res === 'nonresident' ? 'Nonresident' : 'Resident';
+        const pr = app.pointRowsForDrawTable(D, R);
+        if (pr.length) {
+          extra += `<details class="hf-points-table"><summary>${esc(R)} odds by point level</summary>
+            <div class="table-wrap"><table class="table"><caption class="visually-hidden">${esc(R)} odds by point level</caption>
+            <thead><tr><th scope="col">Points</th><th scope="col">Applicants</th><th scope="col">Drew</th><th scope="col">Odds</th><th scope="col">2027 projection</th></tr></thead>
+            <tbody>${pr.map((x) => `<tr${x.points === pts ? ' class="is-current"' : ''}><th scope="row">${x.points}</th><td>${fmtNum(x.applicants)}</td><td>${fmtNum(x.drawn)}</td><td>${isNum(x.oddsPct) ? esc(appFormatPercent(x.oddsPct)) : '—'}</td><td>${esc(x.projected || '—')}</td></tr>`).join('')}</tbody></table></div>
+            <p class="hf-hint">2027 figures are HuntPlan projections, not published numbers.</p></details>`;
+        }
+      }
+    } else if (d.status === 'loading') {
+      extra = '<p class="small" role="status">Loading the full odds lines…</p>';
+    }
+    return `<h3 class="hf-detail-sub">Draw odds</h3><dl class="hp-facts">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>${extra}`;
+  }
+
+  /** Five-year draw history the app holds (Oregon 2021–2026). */
+  function historyHTML(D) {
+    const t = Array.isArray(D.historicDrawTrend) ? D.historicDrawTrend : [];
+    if (!t.length) return '';
+    return `<details class="hf-history"><summary>Draw history ${esc(t[0].year)}–${esc(t[t.length - 1].year)}</summary>
+      <div class="table-wrap"><table class="table"><caption class="visually-hidden">Draw history</caption>
+      <thead><tr><th scope="col">Year</th><th scope="col">Tags</th><th scope="col">Resident apps</th><th scope="col">Resident odds</th><th scope="col">Nonresident apps</th><th scope="col">Nonresident odds</th></tr></thead>
+      <tbody>${t.map((y) => `<tr><th scope="row">${esc(y.year)}</th><td>${fmtNum(y.tags)}</td><td>${fmtNum(y.residentApps)}</td><td>${isNum(y.residentOverallOddsPct) ? `${y.residentOverallOddsPct}%` : '—'}</td><td>${fmtNum(y.nonresidentApps)}</td><td>${isNum(y.nonresidentOverallOddsPct) ? `${y.nonresidentOverallOddsPct}%` : '—'}</td></tr>`).join('')}</tbody></table></div></details>`;
+  }
+
+  /** Free information the app shows on every hunt page. */
+  function publicDetailHTML(D) {
+    const parts = [];
+    const add = (label, v) => { if (v !== null && v !== undefined && v !== '' && v !== 'N/A') parts.push(`<div><dt>${label}</dt><dd>${esc(v)}</dd></div>`); };
+    add('Public land', D.publicLandText);
+    add('Access', D.accessNotes);
+    add('Restrictions', D.restrictionNotes);
+    add('Special requirement', D.specialRequirement);
+    add('Travel management', D.tmaDetails || D.travelManagementArea);
+    const desc = D.officialDescriptionFull || D.boundaryDescription;
+    const map = D.mapSourceUrl && /^https:\/\//.test(D.mapSourceUrl) ? `<p class="small"><a href="${esc(D.mapSourceUrl)}" rel="noopener" target="_blank">Official map<span class="visually-hidden"> (opens in a new tab)</span></a></p>` : '';
+    return (parts.length ? `<dl class="hp-facts">${parts.join('')}</dl>` : '')
+      + (desc ? `<details class="hf-desc"><summary>${esc(D.officialDescriptionTitle || 'Hunt boundary')}</summary><p class="small">${esc(desc)}</p></details>` : '') + map;
+  }
+
   const triple = (o) => {
     if (!o) return 'Data unavailable';
     const parts = [['Resident', o.resident], ['Nonresident', o.nonresident], ['Total', o.total]].filter(([, v]) => isNum(v));
     return parts.length ? parts.map(([k, v]) => `${k} ${fmtNum(v)}`).join(' · ') : 'Data unavailable';
-  };
-  const rateTriple = (h) => {
-    const parts = [['Resident', 'resident'], ['Nonresident', 'nonresident'], ['Total', 'total']]
-      .map(([k, key]) => [k, drawRate(h, key === 'total' ? '' : key)]).filter(([, v]) => v !== null);
-    return parts.length ? parts.map(([k, v]) => `${k} ${fmtPct(v, 1)}`).join(' · ') : 'Insufficient data';
-  };
-  const pointsText = (pd) => {
-    const p = (o) => (o && (isNum(o.min) || isNum(o.max)) ? `${o.min ?? '—'}–${o.max ?? '—'}` : null);
-    const parts = [['Resident', p(pd.resident)], ['Nonresident', p(pd.nonresident)]].filter(([, v]) => v);
-    return parts.length ? parts.map(([k, v]) => `${k} ${v}`).join(' · ') : 'Data unavailable';
   };
 
   function renderBar() {
@@ -349,7 +448,7 @@ async function init(root) {
     bar.hidden = !c.length;
     if (!c.length) { bar.innerHTML = ''; return; }
     bar.innerHTML = `<div class="wrap hf-bar-inner"><span>${c.length} of ${COMPARE_MAX} hunts selected</span>
-      <a class="btn btn-sm btn-accent" href="${compareHref(c)}"${c.length < 2 ? ' aria-disabled="true"' : ''}>Compare${c.length < 2 ? ' (pick 2+)' : ''}</a>
+      <a class="btn btn-sm btn-accent" href="${compareHref(c)}${f.pts ? `&pts=${encodeURIComponent(f.pts)}` : ''}${f.res === 'nonresident' ? '&res=nonresident' : ''}"${c.length < 2 ? ' aria-disabled="true"' : ''}>Compare${c.length < 2 ? ' (pick 2+)' : ''}</a>
       <button type="button" class="btn btn-sm hp-btn-quiet hp-on-dark" data-clear-compare>Clear</button></div>`;
   }
 

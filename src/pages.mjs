@@ -2,7 +2,19 @@ import { SITE, ACCESS } from '../site.config.mjs';
 import { STATES, LIVE_STATES, SOON_STATES, SOURCE_CATEGORIES, APPS_COVERED } from './states.mjs';
 import { esc, pageHead, crumbs, disclaimerBlock, DISCLAIMER } from './layout.mjs';
 import { stateData, dataYearOf, changelogEntries } from './site-data.mjs';
-import { huntPages, huntTable, huntIndex } from './hunt-pages.mjs';
+import { appData, appManifest, guidePages, guideSummary, officialLinks, extLink, isPublicUrl, ODDS_LEVELS } from './guide-pages.mjs';
+
+// Hunt, unit and video pages live in src/hunt-pages.mjs (another area). Load it as a
+// namespace so the build keeps working while its exports change: extraPages() (the
+// /<state>/hunts/, /units/, /videos/ pages) and the older huntPages()/huntTable()/huntIndex().
+let HP = {};
+try {
+  HP = await import('./hunt-pages.mjs');
+} catch (err) {
+  if (!(err && err.code === 'ERR_MODULE_NOT_FOUND' && String(err.message).includes('hunt-pages'))) throw err;
+}
+const huntIndex = (slug) => (typeof HP.huntIndex === 'function' ? HP.huntIndex(slug) : []);
+const huntTable = (s) => (typeof HP.huntTable === 'function' ? HP.huntTable(s) : '');
 
 const mail = `<a href="mailto:${esc(SITE.supportEmail)}">${esc(SITE.supportEmail)}</a>`;
 const dataYearLabel = (s) => (dataYearOf(s) ? `${esc(dataYearOf(s))} data` : 'Data Coming Soon');
@@ -25,16 +37,98 @@ const icon = {
   shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
 };
 
-const stateCard = (s) =>
-  s.status === 'available'
-    ? `<a class="state-card" href="/${s.slug}/">
+// ---------------------------------------------------------------------------
+// App facts (data/app/, synced from the app repo). Every figure below is read from there.
+
+const fmtNum = (n) => (typeof n === 'number' && Number.isFinite(n) ? n.toLocaleString('en-US') : n == null ? '' : String(n));
+const appOf = (s) => appData(s.slug);
+const appNameOf = (s) => (appOf(s) && appOf(s).identity && appOf(s).identity.appName) || (s.app && s.app.name) || `HuntPlan ${s.name}`;
+const appStoreUrl = (id) => (id ? `https://apps.apple.com/app/id${encodeURIComponent(id)}` : null);
+const speciesOf = (s) => {
+  const sp = appOf(s) && appOf(s).species;
+  return sp && Array.isArray(sp.SPECIES) ? { list: sp.SPECIES, meta: sp.SPECIES_META || {} } : { list: s.species || [], meta: {} };
+};
+const speciesTags = (s) => {
+  const { list, meta } = speciesOf(s);
+  return `<ul class="tags">${list.map((x) => `<li title="${esc((meta[x] && meta[x].plain) || '')}">${esc((meta[x] && meta[x].label) || x)}</li>`).join('')}</ul>`;
+};
+/** Counts from the app sync manifest: { hunts, huntLines, units, videos, videoParts, dataVersion, ... } or null. */
+const countsOf = (s) => {
+  const d = appOf(s);
+  if (!d) return null;
+  const e = d.entry;
+  return {
+    hunts: e.huntsShownInApp ?? e.huntCount,
+    huntLines: e.huntCount,
+    units: e.unitCount,
+    videos: e.videoCount,
+    videoParts: e.videoPartCount,
+    sources: e.sourceCount,
+    dataVersion: e.dataVersion,
+    appVersion: e.appVersion,
+    build: e.build,
+    verifiedAt: e.verifiedAt,
+  };
+};
+/** One label per video part, in the app's order (e.g. "Hunts & Draw Odds", "The Land", "Getting In & Camping").
+ *  Where a part's title differs only by its leading species word ("Elk Hunts…", "Deer Hunts…"), that word is dropped. */
+const videoPartTitles = (s) => {
+  const v = appOf(s) && appOf(s).videos;
+  const byIndex = [];
+  for (const x of (v && v.videos) || []) (x.parts || []).forEach((p, i) => p.title && (byIndex[i] ||= new Set()).add(p.title));
+  return byIndex.map((set) => {
+    const t = [...set];
+    if (t.length === 1) return t[0];
+    const tails = new Set(t.map((x) => x.replace(/^\S+\s+/, '')));
+    return tails.size === 1 ? [...tails][0] : t.join(' / ');
+  });
+};
+const videoSpeciesCounts = (s) => {
+  const v = appOf(s) && appOf(s).videos;
+  const out = {};
+  for (const x of (v && v.videos) || []) out[x.species] = (out[x.species] || 0) + 1;
+  return out;
+};
+/** The app's own key-date lines: the Guide's calendar step and the leftover-tag line. */
+const keyDates = (s) => {
+  const d = appOf(s);
+  if (!d) return [];
+  const out = [];
+  const step = ((d.guide && d.guide.DRAW_STEPS) || []).find((x) => x.icon === 'ic_calendar');
+  if (step) out.push([step.title, step.text]);
+  const left = d.text && d.text.TEXT && d.text.TEXT.leftoverTags;
+  if (left) out.push(['Leftover tags', left]);
+  return out;
+};
+// Source-record notes are written for the app's maintainers; keep the plain description only
+// (drop parentheticals, app file and field names, and internal decision numbers).
+const cleanInternal = (t) =>
+  String(t || '')
+    .replace(/\s*\([^()]*\)/g, '')
+    .replace(/\b(in|from|into)?\s*[\w./-]+\.(json|js|md|mjs)\b[^.;,:]*/gi, '')
+    .replace(/\bIDHUNTPLAN\b/g, 'the source files')
+    .replace(/\s*[:;,]\s*(?=[.;,:]|$)/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/\s+([.,;:])/g, '$1')
+    .trim();
+const appNames0 = () => APPS_COVERED.filter((a) => a.state).map((a) => a.name).join(' and ');
+const huntsLabel = (c) => (c ? `${fmtNum(c.hunts)} hunts` : '');
+
+const stateCard = (s) => {
+  if (s.status !== 'available')
+    return `<div class="state-card state-soon" aria-label="${esc(s.name)} — coming soon"><span class="state-abbr">${s.abbr}</span><span class="state-name">${esc(s.name)}</span><span class="pill pill-soon">Coming soon</span></div>`;
+  const c = countsOf(s);
+  const line = c
+    ? [huntsLabel(c), c.units ? `${fmtNum(c.units)} units` : '', c.videos ? `${fmtNum(c.videos)} unit videos` : ''].filter(Boolean).join(' · ')
+    : 'Data Coming Soon';
+  return `<a class="state-card" href="/${s.slug}/">
         <span class="state-abbr">${s.abbr}</span>
         <span class="state-name">${esc(s.name)}</span>
         <span class="pill ${s.hasPoints ? 'pill-points' : 'pill-random'}">${esc(s.pointSystem)}</span>
-        <span class="state-species">${esc(s.species.slice(0, 4).join(' · '))}</span>
+        <span class="state-species">${esc(line)}</span>
         <span class="state-go">Explore ${esc(s.name)} →</span>
-      </a>`
-    : `<div class="state-card state-soon" aria-label="${esc(s.name)} — coming soon"><span class="state-abbr">${s.abbr}</span><span class="state-name">${esc(s.name)}</span><span class="pill pill-soon">Coming soon</span></div>`;
+      </a>`;
+};
 
 const comingSoon = (title, text) => `
 <div class="empty-state">
@@ -49,9 +143,33 @@ const legalWrap = (inner) => `<section class="section"><div class="wrap prose">$
 
 export function pages() {
   const P = [];
-  const add = (path, title, description, body, bodyClass, extra = {}) => P.push({ path, title, description, body, bodyClass, ...extra });
+  const add = (path, title, description, body, bodyClass, more = {}) => P.push({ path, title, description, body, bodyClass, ...more });
+
+  // Pages from src/hunt-pages.mjs extraPages(), built first so this file can link to them
+  // only when they exist (no dead links while that module is in progress).
+  let extra = [];
+  if (typeof HP.extraPages === 'function') {
+    const r = HP.extraPages();
+    extra = Array.isArray(r) ? r : [];
+  }
+  const extraPaths = new Set(extra.map((p) => p && p.path));
+  const hasPage = (path) => extraPaths.has(path);
+
+  // Shared app facts for this build -----------------------------------------
+  const OR = LIVE_STATES.find((s) => s.slug === 'oregon');
+  const orApp = OR && appOf(OR);
+  const orId = (orApp && orApp.identity) || {};
+  const orStore = appStoreUrl(orId.appStoreId);
+  const statesWithApp = LIVE_STATES.filter((s) => appOf(s));
+  const syncedAt = (appManifest() || {}).syncedAt || null;
+  const priceLine = 'OR HuntPlan Pro: $1.99 a month or $12.99 a year, in the app';
 
   // HOME ---------------------------------------------------------------------
+  const homeCounts = statesWithApp.map((s) => [s, countsOf(s)]);
+  const totalVideos = homeCounts.reduce((n, [, c]) => n + (c.videos || 0), 0);
+  const totalParts = homeCounts.reduce((n, [, c]) => n + (c.videoParts || 0), 0);
+  const orParts = OR ? videoPartTitles(OR) : [];
+  const orVideoSpecies = OR ? videoSpeciesCounts(OR) : {};
   add(
     '',
     'Home',
@@ -60,39 +178,74 @@ export function pages() {
 <section class="hero topo">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">Western draw planning · ${LIVE_STATES.map((s) => s.name).join(' · ')}</p>
+      <p class="eyebrow">${statesWithApp.map((s) => esc(appNameOf(s))).join(' · ')} · ${statesWithApp.map((s) => esc(s.name)).join(' and ')} draw planning</p>
       <h1>Draw Smarter.<br>Scout Harder.<br><span class="accent">Hunt More.</span></h1>
-      <p class="lead">HuntPlan turns western draw information into an actual hunting strategy: what to apply for, what you can realistically draw, where to build points, and how to plan the next five years — down to the hunt code you enter on the application.</p>
+      <p class="lead">HuntPlan is the home of ${esc(orId.appName || 'OR HuntPlan')}, the Oregon draw-odds and hunt planning app, and the HuntPlan state apps. Every hunt comes from the wildlife agency’s own tables, and every chance is shown for your own points and residency — down to the hunt number you put on the application.</p>
       <div class="cta-row">
-        <a class="btn btn-accent" href="/strategy/">Start Planning</a>
+        ${orStore ? `<a class="btn btn-accent" href="${esc(orStore)}" rel="noopener">Get ${esc(orId.appName)} on the App Store</a>` : ''}
         <a class="btn btn-ghost" href="/states/">Explore States</a>
       </div>
     </div>
-    <div class="hero-panel" aria-label="Example of a HuntPlan application plan layout">
-      <div class="panel-head"><span>Your application plan</span><span class="pill pill-soon">Preview</span></div>
+    <div class="hero-panel" aria-label="What is loaded in the HuntPlan apps today">
+      <div class="panel-head"><span>In the apps today</span><span class="pill pill-points">${esc(homeCounts.map(([s]) => dataYearOf(s)).filter(Boolean)[0] || '')} data</span></div>
       <ol class="plan-steps">
-        ${LIVE_STATES.map(
-          (s) => `<li><span class="state-abbr sm">${s.abbr}</span><div><strong>${esc(s.name)}</strong><span>${s.hasPoints ? 'Burn or build points · first &amp; second choice' : 'Random draw · pick odds vs. quality'}</span></div></li>`
-        ).join('')}
-        <li class="muted-row"><span class="state-abbr sm">+</span><div><strong>Five-Year Plan</strong><span>Coordinate every state, every year</span></div></li>
+        ${homeCounts
+          .map(
+            ([s, c]) => `<li><span class="state-abbr sm">${s.abbr}</span><div><strong>${esc(appNameOf(s))} · ${esc(s.name)}</strong><span>${esc(
+              [huntsLabel(c), c.units ? `${fmtNum(c.units)} units` : '', c.videos ? `${fmtNum(c.videos)} narrated unit videos` : '', s.hasPoints ? 'preference points' : 'no points, random draw'].filter(Boolean).join(' · ')
+            )}</span></div></li>`
+          )
+          .join('')}
+        ${SOON_STATES.length ? `<li class="muted-row"><span class="state-abbr sm">+</span><div><strong>More western states</strong><span>${esc(SOON_STATES.map((s) => s.name).join(', '))} — coming soon</span></div></li>` : ''}
       </ol>
-      <p class="panel-note">Layout preview. Odds and hunt codes appear here once each state’s verified data year is loaded.</p>
+      <p class="panel-note">Counts are read from the apps’ own data${syncedAt ? `, synced ${esc(fmtDate(syncedAt))}` : ''}. See <a href="/data-status/">Data status</a>.</p>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <p class="eyebrow">How it works</p>
-    <h2 class="h-section">From giant spreadsheets to a plan you can apply with</h2>
+    <p class="eyebrow">What the app does</p>
+    <h2 class="h-section">Someone who doesn’t know the regulations can see what they can draw — simply</h2>
     <div class="steps">
-      <div class="step">${icon.find}<h3>Find hunts</h3><p>Filter by state, species, weapon, unit and residency — or jump straight to a hunt code.</p></div>
-      <div class="step">${icon.odds}<h3>Understand your odds</h3><p>See how each state actually draws: preference points in Oregon, random draws in Idaho and New Mexico.</p></div>
-      <div class="step">${icon.plan}<h3>Build your strategy</h3><p>First choices, realistic second choices, long shots and point-building — balanced across states.</p></div>
-      <div class="step">${icon.years}<h3>Plan multiple years</h3><p>Line up when to burn points, when to build, and which annual draws to keep entering.</p></div>
+      <div class="step">${icon.find}<h3>Find Hunts</h3><p>Answer plain questions — who is hunting, what animal, how you hunt, your points, how sure you want to be, what you want to take, public land and when — and get hunts grouped by your chance, each with a one-sentence reason. Sort by best chance, best use of your points, harvest success, most tags, earliest season or most public land.</p></div>
+      <div class="step">${icon.odds}<h3>Your real odds</h3><p>Every chance comes from the agency’s draw results for your residency, in five plain words: ${ODDS_LEVELS.map(([w]) => esc(w)).join(', ')}. No result at your level? The app says “Odds not available” instead of guessing.</p></div>
+      <div class="step">${icon.plan}<h3>My Hunt Plan</h3><p>Pick a strategy — hunt as soon as I can, hunt every year, save for a top hunt, balanced 5 or 10 years, youth hunter first — and get a year-by-year plan with first and second choices for every hunter in your party.</p></div>
+      <div class="step">${icon.years}<h3>Second choices &amp; draw apps</h3><p>Each hunter’s choices with second-choice odds, so a second choice goes only where tags are usually left after every first choice.</p></div>
+    </div>
+    <div class="steps">
+      <div class="step">${icon.code}<h3>Projected odds (Oregon)</h3><p>Target points, the 50% level and projected 2027 draw odds — always labeled as a projection from ODFW’s 2025 and 2026 draw reports, never as a published number.</p></div>
+      <div class="step">${icon.find}<h3>Maps &amp; land</h3><p>Unit maps, official map links, public land and access notes, wilderness and travel management areas, and private-timber access permits.</p></div>
+      <div class="step">${icon.shield}<h3>The Guide — free</h3><p>How the draw works, reading your chance, who can apply, the words you will see and what each weapon season needs. <a href="/${OR ? OR.slug : 'oregon'}/guide/">Read it here</a>.</p></div>
+      <div class="step">${icon.years}<h3>Premium Hunts (Oregon)</h3><p>Oregon’s separate long-shot premium tag drawing, kept apart from your point plan.</p></div>
     </div>
   </div>
 </section>
+
+${
+  totalVideos
+    ? `<section class="section section-dark topo">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Narrated unit videos</p>
+      <h2 class="h-section">${fmtNum(totalVideos)} narrated unit tours, ${fmtNum(totalParts)} parts</h2>
+      <p>Open a hunt in ${esc(orId.appName || 'the app')} and the unit’s video tour is right there: ${esc(
+        Object.entries(orVideoSpecies)
+          .map(([sp, n]) => `${fmtNum(n)} ${sp} units`)
+          .join(' and ')
+      )}. Each tour comes in ${fmtNum(orParts.length)} parts.</p>
+      ${hasPage(`${OR.slug}/videos/`) ? `<a class="btn btn-accent" href="/${OR.slug}/videos/">Watch the ${esc(OR.name)} unit tours</a>` : ''}
+    </div>
+    <div class="timeline" aria-label="The parts of every unit video">
+      ${orParts
+        .slice(0, 6)
+        .map((t, i) => `<div class="tl-year"><span class="tl-label">Part ${i + 1}</span><span class="tl-bar tl-${['draw', 'build', 'long-shot', 'draw', 'build', 'long-shot'][i]}">${esc(t)}</span></div>`)
+        .join('')}
+    </div>
+  </div>
+</section>`
+    : ''
+}
 
 <section class="section section-alt">
   <div class="wrap">
@@ -104,52 +257,16 @@ export function pages() {
 <section class="section">
   <div class="wrap split">
     <div>
-      <p class="eyebrow">Multi-state strategy</p>
-      <h2 class="h-section">One plan across every western state you apply in</h2>
-      <p>Most hunters apply in more than one state. HuntPlan coordinates them: which states to build points in, which give you an annual chance, where to take a long shot, and which hunts overlap on the calendar.</p>
-      <ul class="checks">
-        <li>Point-building states vs. annual random draws</li>
-        <li>Overlapping seasons flagged before you apply</li>
-        <li>Separate plans for each hunter in your party</li>
-      </ul>
-    </div>
-    <div class="feature-card">
-      ${icon.code}
-      <h3>Recommendation → official hunt code</h3>
-      <p>Every recommendation ends in the hunt code you actually enter on the state application, with the data year and the official source it came from.</p>
-      <a class="link-more" href="/methodology/">How we handle data →</a>
-    </div>
-  </div>
-</section>
-
-<section class="section section-dark topo">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Five-Year Plan</p>
-      <h2 class="h-section">Know what you’re hunting in 2031 before you apply in 2027</h2>
-      <p>Lay out each year: where you expect to draw, where you’re building, and where you’re rolling the dice. Update it as results come in.</p>
-      <a class="btn btn-accent" href="/five-year-plan/">See the Five-Year Plan</a>
-    </div>
-    <div class="timeline" aria-label="Five-year plan concept">
-      ${['Build', 'Build', 'Draw', 'Long shot', 'Draw']
-        .map((t, i) => `<div class="tl-year"><span class="tl-label">Year ${i + 1}</span><span class="tl-bar tl-${t.replace(' ', '-').toLowerCase()}">${t}</span></div>`)
-        .join('')}
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap split">
-    <div>
       <p class="eyebrow">Subscriptions</p>
-      <h2 class="h-section">Choose one state or unlock multiple states</h2>
-      <p>Pay for the states you hunt. Start with one, add more as your plan grows. One account works on the website and in the HuntPlan apps.</p>
+      <h2 class="h-section">Free to start. Pro when you’re ready.</h2>
+      <p>Hunt Finder cards — odds for your points, seasons, rules and tags — are always free, the Guide is free, and the free plan opens three full hunt pages every 12 hours. Pro unlocks My Hunt Plan, draw applications, full odds tables and history, saved and target hunts, and the research tools.</p>
+      <p><strong>${esc(priceLine)}</strong>, billed by Apple or Google. Multi-state plans for the website are announced at launch.</p>
       <a class="btn btn-ghost" href="/pricing/">Pricing &amp; plans</a>
     </div>
     <div class="trust">
       ${icon.shield}
-      <h3>Sourced from wildlife agencies. Independent of them.</h3>
-      <p>HuntPlan’s data comes from the published records of state wildlife agencies, and every figure is tied to its source and data year. HuntPlan is not a government agency and does not replace official regulations.</p>
+      <h3>Real agency data only. Independent of the agencies.</h3>
+      <p>Hunt lists, seasons and tags come from the agencies’ regulations; odds from their published draw results; harvest from their harvest reports. If the agency didn’t publish it, the app says it isn’t available. HuntPlan is not a government agency and does not replace official regulations.</p>
       <a class="link-more" href="/sources/">Official sources →</a>
     </div>
   </div>
@@ -159,7 +276,10 @@ export function pages() {
   <div class="wrap center">
     <h2 class="h-section">Build your HuntPlan</h2>
     <p class="lead">Stop guessing on application day.</p>
-    <a class="btn btn-accent" href="/strategy/">Start Planning</a>
+    <div class="cta-row" style="justify-content:center">
+      ${orStore ? `<a class="btn btn-accent" href="${esc(orStore)}" rel="noopener">Get ${esc(orId.appName)}</a>` : ''}
+      <a class="btn btn-ghost" href="/hunts/">Open the Hunt Finder</a>
+    </div>
   </div>
 </section>
 <div class="wrap">${disclaimerBlock()}</div>`,
@@ -170,7 +290,7 @@ export function pages() {
   add(
     'states/',
     'States',
-    'HuntPlan state modules for western big game draws: Oregon, Idaho and New Mexico, with more western states coming.',
+    `HuntPlan states: ${LIVE_STATES.map((s) => s.name).join(', ')}, with more western states coming.`,
     `${pageHead('States', 'Western states', 'Each state is its own system with its own draw rules. HuntPlan never forces one state’s logic onto another.')}
 <section class="section"><div class="wrap">
   <h2 class="h-sub">Available now</h2>
@@ -183,28 +303,73 @@ export function pages() {
 
   // STATE PAGES ---------------------------------------------------------------
   for (const s of LIVE_STATES) {
+    const d = appOf(s);
+    const c = countsOf(s);
+    const name = appNameOf(s);
+    const steps = (d && d.guide && d.guide.DRAW_STEPS) || [];
+    const honesty = (d && d.guide && d.guide.DATA_HONESTY) || [];
+    const dates = keyDates(s);
+    const links = officialLinks(s.slug);
+    const drawTopic = d && d.guide && (d.guide.GUIDE_TOPICS || []).find((t) => t.key === 'draw');
+    const nrBullets = (d && d.rules && d.rules.nonResident && d.rules.nonResident.nonResidentStateInfoBullets) || [];
+    const huntLinks = [
+      hasPage(`${s.slug}/hunts/`) ? `<a class="btn btn-accent btn-sm" href="/${s.slug}/hunts/">All ${c ? esc(fmtNum(c.hunts)) + ' ' : ''}${esc(s.name)} hunts</a>` : '',
+      hasPage(`${s.slug}/units/`) ? `<a class="btn btn-ghost btn-ghost-dark btn-sm" href="/${s.slug}/units/">${c && c.units ? esc(fmtNum(c.units)) + ' ' : ''}units</a>` : '',
+      hasPage(`${s.slug}/videos/`) && c && c.videos ? `<a class="btn btn-ghost btn-ghost-dark btn-sm" href="/${s.slug}/videos/">${esc(fmtNum(c.videos))} unit videos</a>` : '',
+      hasPage(`${s.slug}/premium-hunts/`) ? `<a class="btn btn-ghost btn-ghost-dark btn-sm" href="/${s.slug}/premium-hunts/">Premium Hunts</a>` : '',
+      d && d.guide ? `<a class="btn btn-ghost btn-ghost-dark btn-sm" href="/${s.slug}/guide/">Guide</a>` : '',
+    ].filter(Boolean);
     add(
       `${s.slug}/`,
       `${s.name} Hunt Planning`,
-      `${s.name} big game draw planning: ${s.pointSystem.toLowerCase()}, hunt codes, draw odds and application strategy. ${s.summary.slice(0, 80)}`,
+      d
+        ? `${s.name} hunt planning from ${name}: ${c ? `${fmtNum(c.hunts)} hunts, ${fmtNum(c.units)} units` : ''}${c && c.videos ? `, ${fmtNum(c.videos)} narrated unit videos` : ''}, ${s.hasPoints ? 'preference-point' : 'random, no-points'} draw rules and official ${s.agencyShort} sources.`
+        : `${s.name} big game draw planning. ${s.name} data is coming soon.`,
       `${crumbs([['/', 'Home'], ['/states/', 'States'], [`/${s.slug}/`, s.name]])}
-${pageHead(`${s.agencyShort} draw · ${dataYearLabel(s)}`, `${esc(s.name)} hunt planning`, esc(s.summary))}
+${pageHead(`${esc(s.agencyShort)} draw · ${dataYearLabel(s)}${d ? ` · ${esc(name)}` : ''}`, `${esc(s.name)} hunt planning`, esc(s.summary))}
 <section class="section"><div class="wrap state-layout">
-  <div>
+  <div style="min-width:0">
     ${!s.hasPoints ? `<div class="callout"><strong>No Preference Point System.</strong> ${esc(s.name)} does not use preference or bonus points for its draw. Every application is a fresh chance each year.</div>` : ''}
+    ${
+      c
+        ? `<dl class="facts">
+      <div><dt>Hunts in ${esc(name)}</dt><dd>${esc(fmtNum(c.hunts))}${c.huntLines !== c.hunts ? ` <span class="small">(of ${esc(fmtNum(c.huntLines))} hunt lines in the app’s data; the app does not show the other ${esc(fmtNum(c.huntLines - c.hunts))}, so neither does this site)</span>` : ''}</dd></div>
+      <div><dt>Units</dt><dd>${esc(fmtNum(c.units))}</dd></div>
+      <div><dt>Narrated unit videos</dt><dd>${c.videos ? `${esc(fmtNum(c.videos))} (${esc(fmtNum(c.videoParts))} parts)` : 'None yet'}</dd></div>
+      <div><dt>Data year</dt><dd>${esc(dataYearOf(s) || '')} · app data ${esc(c.dataVersion || '')}</dd></div>
+    </dl>
+    ${huntLinks.length ? `<p class="cta-row">${huntLinks.join(' ')}</p>` : ''}`
+        : ''
+    }
     <h2 class="h-sub">How ${esc(s.name)} draws</h2>
-    <dl class="facts">${s.drawFacts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-    <p class="small">Draw rules summarized for planning. Confirm current rules with the <a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agency)}</a> before applying.</p>
-    <h2 class="h-sub">How HuntPlan plans ${esc(s.name)}</h2>
-    <ul class="checks">${s.strategyNotes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+    ${
+      steps.length
+        ? `<div class="steps">${steps.map((st) => `<div class="step"><h3>${esc(st.title)}</h3><p>${esc(st.text)}</p></div>`).join('')}</div>`
+        : `<dl class="facts">${s.drawFacts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`
+    }
+    ${
+      drawTopic
+        ? (drawTopic.sections || [])
+            .filter((sec) => (sec.points || []).length)
+            .map((sec) => `<h3>${esc(sec.heading)}</h3><ul class="checks">${sec.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`)
+            .join('')
+        : ''
+    }
+    ${nrBullets.length ? `<h3>Nonresidents</h3><ul class="checks">${nrBullets.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${d && d.guide ? `<p><a href="/${s.slug}/guide/draw-rules/">Full ${esc(s.name)} draw rules${d.rules && d.rules.rulesMarkdown ? ', with the agency’s own words' : ''} →</a></p>` : ''}
+    <p class="small">Draw rules as the ${esc(d ? name : 'HuntPlan')} app applies them. Confirm current rules with the <a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agency)}</a> before applying.</p>
+    ${dates.length ? `<h2 class="h-sub" id="dates">Key dates</h2><dl class="facts">${dates.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
     <h2 class="h-sub" id="hunts">${esc(s.name)} hunts</h2>
     ${huntTable(s) || comingSoon(`${esc(s.name)} hunt data is being verified`, `Hunt codes, quotas and draw odds will appear here once the data year is verified against ${esc(s.agencyShort)} sources. HuntPlan never shows estimated or placeholder hunts.`)}
+    ${d && d.guide ? `<h2 class="h-sub">The ${esc(s.name)} guide</h2>${guideSummary(s)}` : ''}
+    ${honesty.length ? `<h2 class="h-sub">Where the numbers come from</h2><ul class="checks">${honesty.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
   </div>
   <aside class="side">
-    <div class="side-card"><h3>Species</h3><ul class="tags">${s.species.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-    <div class="side-card"><h3>Data year</h3><p>${dataYearLabel(s)}</p><a href="/methodology/">How data years work</a></div>
+    <div class="side-card"><h3>Species</h3>${speciesTags(s)}</div>
+    <div class="side-card"><h3>Data year</h3><p>${dataYearLabel(s)}</p><a href="/data-status/">Data status</a></div>
+    ${links.length ? `<div class="side-card"><h3>Official ${esc(s.agencyShort)} links</h3>${links.map(([l, u]) => extLink(u, l)).join('')}</div>` : ''}
     <div class="side-card"><h3>Official sources</h3><p>${esc(s.agency)}</p><a href="/sources/${s.slug}/">${esc(s.name)} sources →</a></div>
-    <div class="side-card"><h3>${esc(s.name)} app</h3><a href="/apps/${s.slug}/">HuntPlan ${esc(s.name)} →</a></div>
+    <div class="side-card"><h3>${esc(d ? name : `${s.name} app`)}</h3>${d ? `<p>${esc(s.app && s.app.released ? 'On the App Store' : 'Not yet in a store')}</p>` : '<p>No app yet</p>'}<a href="/apps/${s.slug}/">${esc(d ? name : `HuntPlan ${s.name}`)} →</a></div>
   </aside>
 </div>
 <div class="wrap">${disclaimerBlock()}</div></section>`
@@ -224,7 +389,7 @@ ${pageHead(`${s.agencyShort} draw · ${dataYearLabel(s)}`, `${esc(s.name)} hunt 
     ${
       statesWithHunts.length
         ? `<h2 class="h-sub">Browse hunts by state</h2><ul class="checks">${statesWithHunts
-            .map((s) => `<li><a href="/${s.slug}/#hunts">${esc(s.name)} hunts</a> · ${dataYearLabel(s)} · ${huntIndex(s.slug).length} hunt codes</li>`)
+            .map((s) => `<li><a href="/${s.slug}/${hasPage(`${s.slug}/hunts/`) ? 'hunts/' : '#hunts'}">${esc(s.name)} hunts</a> · ${dataYearLabel(s)} · ${fmtNum(huntIndex(s.slug).length)} hunt codes</li>`)
             .join('')}</ul><p class="small">Search, filters, saving and comparison need JavaScript turned on.</p>`
         : comingSoon('Hunt data is being verified', 'The Hunt Finder fills in as each state’s data year is verified against official agency sources. Every hunt will show its hunt code, data year and source.')
     }
@@ -310,7 +475,7 @@ ${app('planner')}`
     'account/',
     'Account',
     'Sign in to your HuntPlan account, manage state access, hunter profiles, saved hunts and account deletion.',
-    `${pageHead('Account', 'Your HuntPlan account', 'One account works on the website and in every HuntPlan app.')}
+    `${pageHead('Account', 'Your HuntPlan website account', `Your website account for HuntPlan’s planning tools. The ${esc(appNames0())} apps don’t use an account: they keep your data on your device and your subscription with Apple or Google.`)}
 <section class="section"><div class="wrap narrow">
   <div id="account-app">
     <div class="empty-state">
@@ -354,25 +519,43 @@ ${app('account')}`,
   );
 
   // PRICING ------------------------------------------------------------------
+  const pricedApps = statesWithApp.filter((s) => s.app && s.app.released);
   add(
     'pricing/',
     'Pricing & Plans',
-    'HuntPlan subscription options: unlock one western state or several.',
-    `${pageHead('Pricing &amp; Plans', 'Choose one state or unlock multiple states', 'Pay for the states you hunt. Add more any time.')}
+    `${priceLine}. Free features, what Pro includes, renewal terms, and HuntPlan multi-state plans.`,
+    `${pageHead('Pricing &amp; Plans', 'Free to start. Pro when you’re ready.', 'Prices for the HuntPlan app you can buy today, what stays free, and the plans coming to the website.')}
 <section class="section"><div class="wrap">
+  <h2 class="h-sub">${esc(orId.appName || 'OR HuntPlan')} Pro — in-app subscription</h2>
+  <div class="plans">
+    <div class="plan"><h3>${esc(orId.appNameSpaced || 'OR Hunt Plan')} Pro Monthly</h3><p class="price">$1.99 / month</p><p>Billed by Apple or Google through the app. Product <code>${esc((orId.productIds && orId.productIds.monthly) || '')}</code>.</p></div>
+    <div class="plan plan-featured"><h3>${esc(orId.appNameSpaced || 'OR Hunt Plan')} Pro Yearly</h3><p class="price">$12.99 / year</p><p>Billed by Apple or Google through the app. Product <code>${esc((orId.productIds && orId.productIds.yearly) || '')}</code>.</p></div>
+  </div>
+  <p class="small">In-app prices in US dollars for ${esc(pricedApps.map((s) => appNameOf(s)).join(', ') || 'OR HuntPlan')}. The app shows the price from your App Store or Google Play storefront before you confirm, which can differ by country and include local taxes. ${statesWithApp
+    .filter((s) => !(s.app && s.app.released))
+    .map((s) => `${esc(appNameOf(s))} is not yet in a store, so it has no price yet.`)
+    .join(' ')}</p>
+  <div class="callout">
+    <strong>Renewal terms.</strong> Subscriptions renew automatically unless canceled in your Apple account or Google Play account. You are charged at purchase confirmation and at renewal. You can manage or cancel your subscription in your App Store or Google Play account settings; cancel at least 24 hours before the end of the current period to avoid the next charge. Deleting the app does not cancel a subscription. ${orStore ? `Have an App Store promo or offer code? <a href="${esc(orId.urls && orId.urls.appStoreRedeem ? orId.urls.appStoreRedeem : orStore)}" rel="noopener">Redeem it through Apple</a>, then tap Restore Purchases in the app.` : ''}
+  </div>
+
+  <h2 class="h-sub">What’s free and what Pro adds</h2>
+  <div class="split">
+    <div><h3>Free</h3><ul class="checks">${ACCESS.public.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div><h3>Pro</h3><ul class="checks">${ACCESS.paid.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+  </div>
+
+  <h2 class="h-sub">HuntPlan multi-state plans</h2>
+  <p>One HuntPlan account for the website and every state app, with a single-state plan, a three-state plan and an all-states plan. Prices are announced at launch. Existing ${esc(orId.appName || 'OR HuntPlan')} Pro subscribers keep what they bought.</p>
   <div id="plans" data-src="/api/offerings">
     <div class="plans">
-      <div class="plan"><h3>Single state</h3><p>Full access to one HuntPlan state: hunt data, odds, strategy and the Five-Year Plan for that state.</p><p class="price">Price shown before purchase</p></div>
-      <div class="plan plan-featured"><h3>Multi-state</h3><p>Unlock several states and plan across all of them in one place.</p><p class="price">Price shown before purchase</p></div>
+      <div class="plan"><h3>Single state</h3><p>One HuntPlan state you pick.</p><p class="price">Announced at launch</p></div>
+      <div class="plan"><h3>Three states</h3><p>Any three HuntPlan states.</p><p class="price">Announced at launch</p></div>
+      <div class="plan plan-featured"><h3>All states</h3><p>Every live state, new states included.</p><p class="price">Announced at launch</p></div>
     </div>
   </div>
-  <h2 class="h-sub">What’s free and what’s included</h2>
-  <div class="split">
-    <div><h3>Free, no account needed</h3><ul class="checks">${ACCESS.public.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-    <div><h3>Included with a state subscription</h3><ul class="checks">${ACCESS.paid.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-  </div>
   <div class="callout">
-    <strong>Before you subscribe.</strong> Every plan shows its exact price, billing period, included states and renewal terms before purchase. Subscriptions renew automatically until cancelled; you can cancel any time through the store or account you subscribed with. See <a href="/billing-help/">Subscription &amp; billing help</a>, the <a href="/terms/">Terms of Use</a> and the <a href="/privacy/">Privacy Policy</a>.
+    <strong>Before you subscribe.</strong> Every plan shows its exact price, billing period, included states and renewal terms before purchase. Subscriptions renew automatically until cancelled; you can cancel any time through the store or account you subscribed with. See <a href="/billing-help/">Subscription &amp; billing help</a>, the <a href="/terms/">Terms of Use</a>${orId.urls && orId.urls.appleEula ? `, Apple’s <a href="${esc(orId.urls.appleEula)}" rel="noopener">standard EULA</a> for App Store purchases` : ''} and the <a href="/privacy/">Privacy Policy</a>.
   </div>
 </div></section>
 ${app('pricing')}`
@@ -382,7 +565,7 @@ ${app('pricing')}`
   add(
     'sources/',
     'Official Data Sources',
-    'The official state wildlife agency sources behind HuntPlan data for Oregon, Idaho and New Mexico.',
+    `The official state wildlife agency sources behind HuntPlan data for ${LIVE_STATES.map((s) => s.name).join(', ')}.`,
     `${pageHead('Sources', 'Official data sources', 'HuntPlan data comes from state wildlife agencies. These are the agencies, and the authorities you should always confirm with.')}
 <section class="section"><div class="wrap">
   <div class="source-grid">
@@ -395,16 +578,50 @@ ${app('pricing')}`
   );
 
   for (const s of LIVE_STATES) {
+    const d = appOf(s);
     const reg = stateData(s.slug).sources;
-    const known = new Set(SOURCE_CATEGORIES.map((c) => c[2]));
-    const other = reg.filter((x) => !known.has(x.category));
+    const appReg = (d && d.sources && Array.isArray(d.sources.registry) && d.sources.registry) || reg.filter((x) => /-app-/.test(x.id || ''));
+    const curated = reg.filter((x) => !/-app-/.test(x.id || ''));
+    const L = (d && d.guide && d.guide.OFFICIAL_LINKS) || {};
+    const TL = (d && d.text && d.text.TOOL_LINKS) || {};
+    const honesty = (d && d.guide && d.guide.DATA_HONESTY) || [];
+    const rec = d && d.sources && d.sources.sourceRecord && d.sources.sourceRecord.files ? Object.values(d.sources.sourceRecord.files) : [];
+    const fileMeta = (d && d.sources && d.sources.fileMetadata) || {};
+    const metaDocs = Object.values(fileMeta)
+      .map((m) => {
+        const x = m && (m.meta || m.metadata) ? { ...(m.meta || m.metadata), ...m } : m || {};
+        const url = x.url || x.source_url || x.sourceUrl || null;
+        const title = typeof x.source === 'string' ? x.source : typeof x.what === 'string' ? x.what : null;
+        const clean = title ? cleanInternal(title.split(';')[0].replace(/\s*uploaded by user/i, '')) : null;
+        return clean ? { title: clean, url: isPublicUrl(url) ? url : null, published: typeof x.published === 'string' ? x.published : null } : null;
+      })
+      .filter(Boolean)
+      .filter((x, i, a) => a.findIndex((y) => y.title === x.title) === i);
+    // Agency links the app itself uses, per category (never the private app repository).
+    const catExtra = {
+      regulations: L.regs ? [[`${s.agencyShort} big game regulations (opened from the app)`, L.regs]] : [],
+      'hunt-codes': L.regs ? [[`Hunt numbers are printed in the ${s.agencyShort} regulations`, L.regs]] : [],
+      quotas: L.regs ? [[`Tag numbers are printed in the ${s.agencyShort} regulations`, L.regs]] : [],
+      'draw-results': TL.controlledHuntNavigation ? [[`${s.agencyShort} controlled hunt information`, TL.controlledHuntNavigation]] : [],
+      deadlines: L.applyHub ? [[`${s.agencyShort}: apply for a controlled hunt`, L.applyHub]] : [],
+      units: [],
+    };
     const srcCell = (key) => {
-      const hits = reg.filter((x) => x.category === key);
-      return hits.length
-        ? hits
-            .map((x) => `<a href="${esc(x.url)}" rel="noopener">${esc(x.title || x.url)}</a>${x.year ? ` (${esc(x.year)})` : ''}${x.retrievedAt ? `<br><span class="small">Retrieved ${esc(fmtDate(x.retrievedAt))}</span>` : ''}`)
-            .join('<br>')
-        : `Listed with the verified data year · <a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agencyShort)}</a>`;
+      const rows = [];
+      for (const x of appReg.filter((y) => y.category === key)) {
+        rows.push(
+          isPublicUrl(x.url)
+            ? `${extLink(x.url, x.title)}${x.year ? ` (${esc(x.year)})` : ''}`
+            : `${esc(String(x.title || '').replace(/\s*\([^)]*\.json[^)]*\)/g, ''))}${x.year ? ` (${esc(x.year)})` : ''} <span class="small">— held in the app’s data</span>`
+        );
+      }
+      for (const [label, url] of catExtra[key] || []) rows.push(extLink(url, label));
+      if (key === 'units' && hasPage(`${s.slug}/units/`)) rows.push(`<a href="/${s.slug}/units/">${esc(s.name)} units, with the official map links the app uses</a>`);
+      if (key === 'deadlines') for (const [k, v] of keyDates(s)) rows.push(`<span class="small"><strong>${esc(k)}:</strong> ${esc(v)}</span>`);
+      // Curated registry entries only where the app has nothing for the category.
+      if (!rows.length)
+        for (const x of curated.filter((y) => y.category === key)) rows.push(`${extLink(x.url, x.title || x.url)}${x.year ? ` (${esc(x.year)})` : ''}`);
+      return rows.length ? rows.join('<br>') : `<a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agencyShort)}</a>`;
     };
     add(
       `sources/${s.slug}/`,
@@ -413,53 +630,145 @@ ${app('pricing')}`
       `${crumbs([['/', 'Home'], ['/sources/', 'Sources'], [`/sources/${s.slug}/`, s.name]])}
 ${pageHead(`${s.name} · ${dataYearLabel(s)}`, `${esc(s.name)} official sources`, `Primary source: <a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agency)}</a>.`)}
 <section class="section"><div class="wrap">
+  ${!d ? comingSoon(`${esc(s.name)} sources are listed with the verified data`, `Each source document will be listed here with its address, date and what it was used for once ${esc(s.name)} data is loaded from ${esc(s.agencyShort)}.`) : ''}
   <table class="table">
-    <thead><tr><th>Information</th><th>What it covers</th><th>Source document</th></tr></thead>
+    <thead><tr><th>Information</th><th>What it covers</th><th>Source</th></tr></thead>
     <tbody>${SOURCE_CATEGORIES.map(([k, v, key]) => `<tr><td><strong>${esc(k)}</strong></td><td>${esc(v)}</td><td>${srcCell(key)}</td></tr>`).join('')}</tbody>
   </table>
+  ${honesty.length ? `<h2 class="h-sub">Where the numbers come from</h2><ul class="checks">${honesty.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
   ${
-    other.length
-      ? `<h2 class="h-sub">Other sources</h2><ul>${other.map((x) => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x.title || x.url)}</a>${x.publisher ? ` — ${esc(x.publisher)}` : ''}</li>`).join('')}</ul>`
+    rec.length
+      ? `<h2 class="h-sub">Every agency file the app was built from</h2>
+  <p class="small">The ${esc(appNameOf(s))} source record: ${fmtNum(rec.length)} ${esc(s.agencyShort)} files, each with its address, the date the agency published it, the date it was read and what it was used for. Updated each year from the new files.</p>
+  <table class="table"><thead><tr><th>Document</th><th>Published</th><th>Read</th><th>Used for</th></tr></thead><tbody>${rec
+    .map(
+      (f) => `<tr><td>${extLink(f.final_url || f.url, f.title || f.file)}</td><td>${esc(f.published || '')}</td><td>${esc(fmtDate(f.retrieved_utc) || '')}</td><td class="small">${esc(cleanInternal(f.used_for))}</td></tr>`
+    )
+    .join('')}</tbody></table>`
       : ''
   }
-  <p class="small">${reg.length ? `${reg.length} source document${reg.length === 1 ? '' : 's'} in the HuntPlan source registry for ${esc(s.name)}. ` : ''}When sources disagree, HuntPlan follows the agency’s current-year regulations and flags the conflict rather than guessing. See <a href="/methodology/">Data methodology</a> and <a href="/data-status/">Data status</a>. Found a problem? <a href="/report-data/">Report incorrect data</a>.</p>
+  ${
+    metaDocs.length
+      ? `<h2 class="h-sub">Agency documents named in the app’s data files</h2><ul>${metaDocs
+          .map((m) => `<li>${m.url ? extLink(m.url, m.title) : esc(m.title)}${m.published ? ` <span class="small">· published ${esc(m.published)}</span>` : ''}</li>`)
+          .join('')}</ul>`
+      : ''
+  }
+  ${
+    officialLinks(s.slug).length
+      ? `<h2 class="h-sub">Official links in the app</h2><ul>${officialLinks(s.slug)
+          .map(([l, u, host]) => `<li>${extLink(u, l)} <span class="small">· ${esc(host)}</span></li>`)
+          .join('')}</ul>`
+      : ''
+  }
+  <p class="small">When sources disagree, HuntPlan follows the agency’s current-year regulations and flags the conflict rather than guessing. See <a href="/methodology/">Data methodology</a> and <a href="/data-status/">Data status</a>. Found a problem? <a href="/report-data/">Report incorrect data</a>.</p>
   ${disclaimerBlock()}
 </div></section>`
     );
   }
 
   // APP PAGES ----------------------------------------------------------------
+  // The Pro list exactly as OR HuntPlan's paywall prints it (oregon/App.js renderPaywall).
+  const OR_PAYWALL = ['Unlimited full hunt descriptions', 'Full multi-year Draw App', 'Strategy for 5-year and 10-year plans', 'Target hunts and saved hunt planning', 'Overlapping hunt pressure', 'Target, 50% Level, and projected 2027 draw odds', 'Youth and mentor point planning', 'Public land, access, wilderness, and TMA notes', 'No locked hunt data', 'No ads'];
+  const appStatus = (s) => {
+    const d = appOf(s);
+    if (!d) return 'No app yet';
+    const id = d.identity || {};
+    return id.appStoreId ? 'On the App Store' : 'Not yet in a store';
+  };
   add(
     'apps/',
     'HuntPlan Apps',
-    'HuntPlan mobile apps for western state hunt planning.',
-    `${pageHead('Apps', 'HuntPlan apps', 'Each state has its own HuntPlan app, all using one HuntPlan account.')}
+    `HuntPlan state apps: ${statesWithApp.map((s) => appNameOf(s)).join(', ')}.`,
+    `${pageHead('Apps', 'HuntPlan apps', 'One app per state, each built the same way: the same screens, the same plain words, the state’s own data and rules.')}
 <section class="section"><div class="wrap"><div class="source-grid">
-${LIVE_STATES.map((s) => `<a class="source-card" href="/apps/${s.slug}/"><span class="state-abbr">${s.abbr}</span><h2>HuntPlan ${esc(s.name)}</h2><p>${esc(s.pointSystem)} · ${esc(s.species.slice(0, 3).join(', '))}</p><span class="link-more">App details →</span></a>`).join('')}
-</div></div></section>`
+${LIVE_STATES.map((s) => {
+  const d = appOf(s);
+  const c = countsOf(s);
+  return `<a class="source-card" href="/apps/${s.slug}/"><span class="state-abbr">${s.abbr}</span><h2>${esc(d ? appNameOf(s) : `HuntPlan ${s.name}`)}</h2><p>${esc(appStatus(s))}${d ? ` · version ${esc(c.appVersion)} (${esc(c.build)})` : ''}</p><p>${esc(d ? `${s.pointSystem} · ${fmtNum(c.hunts)} hunts${c.videos ? ` · ${fmtNum(c.videos)} unit videos` : ''}` : 'Data Coming Soon')}</p><span class="link-more">App details →</span></a>`;
+}).join('')}
+</div>${disclaimerBlock()}</div></section>`
   );
 
   for (const s of LIVE_STATES) {
+    const d = appOf(s);
+    const c = countsOf(s);
+    const id = (d && d.identity) || {};
+    const name = appNameOf(s);
+    const store = appStoreUrl(id.appStoreId);
+    const isOr = s.slug === 'oregon';
+    const consts = (d && d.rules && d.rules.constants) || {};
+    const features = d
+      ? [
+          ['Find Hunts', 'Plain questions — who is hunting, what animal, how you hunt, how sure you want to be — and hunts grouped by your chance, with a one-sentence reason for each.'],
+          ['Hunt pages', `The agency’s official hunt description, season, bag limit, tags, weapon rules, public land and access notes${c.videos ? ', and the unit’s narrated video tour' : ''}.`],
+          ['Your odds', s.hasPoints ? 'Odds for your own points and residency from ODFW’s draw reports, in five plain words with the percent.' : `${consts.NO_POINTS_TEXT || 'No points (random draw)'}: IDFG’s own resident and nonresident first-choice results, in five plain words with the percent.`],
+          ['My Hunt Plan', 'Year-by-year plan with first and second choices: hunt as soon as I can, hunt every year, save for a top hunt, balanced 5 or 10 years, youth hunter first.'],
+          ['Hunters and party', 'Family and friends, points, youth, weapons.'],
+          ['Draw applications', isOr ? 'Each hunter’s five choices with second-choice odds.' : 'Each hunter’s first and second choice, with second-choice results.'],
+          ...(isOr ? [['Premium Hunts', 'Long-shot premium tag drawings.']] : []),
+          ['Saved and target hunts', 'Compare and track targets.'],
+          ['All Hunts', 'Every hunt with full odds tables and history.'],
+          ['Tools and research', isOr ? 'Maps, TMA library, access permits, seed calculator.' : `Maps, access programs and motorized hunting rule. ${consts.SEED_NOT_AVAILABLE || ''}`.trim()],
+          ['Guide', 'How the draw works, reading your chance, who can apply, words you will see, weapon guide. Free.'],
+        ]
+      : [];
+    const versionRows = d
+      ? [
+          ['App', `${id.appName || name}${id.expoName ? ` (${id.expoName})` : ''}`],
+          ['Version', `${id.appVersion || c.appVersion} (iOS build ${id.iosBuildNumber || c.build}${id.androidVersionCode != null ? `, Android version code ${id.androidVersionCode}` : ''})`],
+          ['Bundle / package', id.iosBundleIdentifier === id.androidPackage ? id.iosBundleIdentifier : [id.iosBundleIdentifier, id.androidPackage].filter(Boolean).join(' / ')],
+          ['Data version', id.dataVersion || c.dataVersion],
+          ['Data year', String(dataYearOf(s) || '')],
+          ['Data checked', c.verifiedAt ? fmtDate(c.verifiedAt) : ''],
+        ].filter(([, v]) => v)
+      : [];
     add(
       `apps/${s.slug}/`,
-      `HuntPlan ${s.name} App`,
-      `HuntPlan ${s.name}: ${s.name} draw planning app with hunt codes, odds and strategy. Independent service, not affiliated with ${s.agencyShort}.`,
-      `${crumbs([['/', 'Home'], ['/apps/', 'Apps'], [`/apps/${s.slug}/`, s.name]])}
-${pageHead(`HuntPlan ${s.name}`, `HuntPlan ${esc(s.name)} app`, esc(s.summary))}
+      d ? `${name} App` : `HuntPlan ${s.name} App`,
+      d
+        ? `${name}: ${s.name} draw odds and hunt planning app — ${fmtNum(c.hunts)} hunts, ${s.hasPoints ? 'preference points' : 'random draw, no points'}${c.videos ? `, ${fmtNum(c.videos)} narrated unit videos` : ''}. Independent service, not affiliated with ${s.agencyShort}.`
+        : `HuntPlan ${s.name}: no app yet. ${s.name} data is coming soon.`,
+      `${crumbs([['/', 'Home'], ['/apps/', 'Apps'], [`/apps/${s.slug}/`, d ? name : s.name]])}
+${pageHead(`${esc(s.name)} · ${esc(appStatus(s))}`, d ? `${esc(name)}` : `HuntPlan ${esc(s.name)}`, d ? `The ${esc(s.name)} draw-odds and hunt planning app. ${esc(s.summary)}` : esc(s.summary))}
 <section class="section"><div class="wrap state-layout">
   <div>
+    ${
+      !d
+        ? comingSoon(`There is no ${esc(s.name)} app yet`, `A ${esc(s.name)} HuntPlan app will be built only after ${esc(s.name)} data is loaded from ${esc(s.agencyShort)}’s own reports. HuntPlan never ships estimated or placeholder hunts.`)
+        : `
+    <h2 class="h-sub">Get the app</h2>
+    ${
+      store
+        ? `<p class="cta-row"><a class="btn btn-accent" href="${esc(store)}" rel="noopener">${esc(name)} on the App Store</a></p><p class="small">Android: ${esc(name)} is built for Android (package ${esc(id.androidPackage || '')}); no Google Play listing link is recorded in the app data yet.</p>`
+        : `<div class="callout"><strong>${esc(name)} is not yet in a store.</strong> Version ${esc(id.appVersion || '')} (build ${esc(id.iosBuildNumber || '')}) is built and its data is loaded, but it has not been submitted to the App Store or Google Play. Store links will appear here when it is published.</div>`
+    }
+    <h2 class="h-sub">Version</h2>
+    <dl class="facts">${versionRows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     <h2 class="h-sub">Features</h2>
-    <ul class="checks"><li>Search ${esc(s.name)} hunts by official hunt code</li><li>${s.hasPoints ? 'Preference-point planning and target points' : 'Random-draw odds — no preference point system'}</li><li>Application strategy and saved hunts</li><li>Five-Year Planner across states</li><li>Data year and official source on every hunt</li></ul>
-    <h2 class="h-sub">Supported species</h2><ul class="tags">${s.species.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-    <h2 class="h-sub">Data year</h2><p>${dataYearLabel(s)}</p>
-    <h2 class="h-sub">Official sources</h2><p>Information in this app is derived from the <a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agency)}</a>. See all <a href="/sources/${s.slug}/">${esc(s.name)} sources</a>.</p>
-    <h2 class="h-sub">Subscriptions</h2><p>Full ${esc(s.name)} access requires a subscription, which renews automatically until cancelled. See <a href="/pricing/">Pricing</a> and <a href="/billing-help/">Billing help</a>.</p>
-    <h2 class="h-sub">Get the app</h2><p>Store links will appear here when the app is published.</p>
+    <dl class="facts">${features.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+    ${c.videos ? `<p>${esc(fmtNum(c.videos))} narrated unit videos (${esc(fmtNum(c.videoParts))} parts): ${esc(videoPartTitles(s).join(' · '))}.${hasPage(`${s.slug}/videos/`) ? ` <a href="/${s.slug}/videos/">Watch them →</a>` : ''}</p>` : `<p class="small">No unit videos for ${esc(s.name)} yet.</p>`}
+    <h2 class="h-sub">Supported species</h2>${speciesTags(s)}
+    <h2 class="h-sub">Free and Pro</h2>
+    <p>Free: Hunt Finder cards (odds for your points and residency, seasons, rules, tags), the Guide, and three full hunt pages every 12 hours. Pro (entitlement <code>${esc(id.entitlement || 'pro')}</code>) unlocks the rest.</p>
+    ${isOr ? `<h3>What ${esc(name)} Pro includes, as the app lists it</h3><ul class="checks">${OR_PAYWALL.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${
+      store
+        ? `<p><strong>${esc(id.appNameSpaced || name)} Pro Monthly: $1.99 per month. ${esc(id.appNameSpaced || name)} Pro Yearly: $12.99 per year.</strong> In-app prices in US dollars; the app shows your storefront’s price before you confirm. Subscriptions renew automatically unless canceled in your Apple account or Google Play account. You are charged at purchase confirmation and at renewal. Manage or cancel in your App Store or Google Play account settings. See <a href="/pricing/">Pricing</a> and <a href="/billing-help/">Billing help</a>.</p>`
+        : `<p>${esc(name)} uses the same Pro plan design (products <code>${esc((id.productIds && id.productIds.monthly) || '')}</code> and <code>${esc((id.productIds && id.productIds.yearly) || '')}</code>). It has no price until it is in a store.</p>`
+    }
+    <h2 class="h-sub">Data year and official sources</h2>
+    <p>${dataYearLabel(s)}. Information in this app comes from the <a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agency)}</a>’s published regulations, draw results and harvest reports. See all <a href="/sources/${s.slug}/">${esc(s.name)} sources</a> and <a href="/data-status/">Data status</a>.</p>
+    ${(d.guide && d.guide.DATA_HONESTY || []).length ? `<ul class="checks">${d.guide.DATA_HONESTY.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    <h2 class="h-sub">Privacy</h2>
+    <p>${esc(name)} has no account login. Your hunters, points, saved hunts and plans stay on your device. Purchases go through Apple or Google and RevenueCat${c.videos ? '; unit videos stream from Cloudflare' : ''}. Details: <a href="/privacy/">Privacy Policy</a>.</p>`
+    }
     ${disclaimerBlock()}
   </div>
   <aside class="side"><div class="side-card"><h3>App links</h3>
-    <a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/support/">Support</a><a href="/delete-account/">Delete account</a><a href="/disclaimer/">Government disclaimer</a>
-  </div></aside>
+    <a href="/privacy/">Privacy Policy</a><a href="/privacy-choices/">Privacy choices</a><a href="/terms/">Terms of Use</a>${id.urls && id.urls.appleEula ? extLink(id.urls.appleEula, 'Apple EULA') : ''}<a href="/support/">Support</a><a href="/delete-account/">Data deletion</a><a href="/disclaimer/">Government disclaimer</a>
+  </div>
+  <div class="side-card"><h3>${esc(s.name)}</h3><a href="/${s.slug}/">${esc(s.name)} overview →</a>${d && d.guide ? `<a href="/${s.slug}/guide/">${esc(s.name)} guide →</a>` : ''}</div></aside>
 </div></section>`
     );
   }
@@ -561,6 +870,22 @@ ${app('report')}`
       return `<tr><td><a href="/${s.slug}/">${esc(s.name)}</a></td><td>${y ? esc(y) : 'Data Coming Soon'}</td><td>${y ? esc(info.status || 'Loaded') : 'No verified data loaded yet'}</td><td>${info.verifiedAt ? esc(fmtDate(info.verifiedAt)) : '—'}</td><td><a href="/sources/${s.slug}/">${d.sources.length ? `${d.sources.length} in registry` : esc(s.agencyShort)}</a></td></tr>`;
     }).join('')}</tbody>
   </table>
+  <h2 class="h-sub" id="app-sync">App data sync</h2>
+  ${
+    appManifest() && (appManifest().states || []).length
+      ? `<p>All hunt data on this website is copied, unchanged, from the HuntPlan apps. When the apps’ data is updated, the website is rebuilt from it.${appManifest().syncedAt ? ` Last sync: ${esc(fmtDate(appManifest().syncedAt))} (${esc(String(appManifest().syncedAt).slice(11, 16))} UTC).` : ''}</p>
+  <table class="table">
+    <thead><tr><th>State</th><th>App</th><th>Version (build)</th><th>Data version</th><th>Data checked</th><th>Hunts</th><th>Units</th><th>Videos</th><th>Synced</th><th>Commit</th></tr></thead>
+    <tbody>${(appManifest().states || [])
+      .map((m) => {
+        const o = m.origin || {};
+        return `<tr><td>${STATES.some((x) => x.slug === m.slug) ? `<a href="/${esc(m.slug)}/">${esc(m.stateName || stateName(m.slug))}</a>` : esc(m.stateName || m.slug)}</td><td><a href="/apps/${esc(m.slug)}/">${esc(m.appName || '')}</a></td><td>${esc(m.appVersion || '')} (${esc(m.build || '')})</td><td><code>${esc(m.dataVersion || '')}</code></td><td>${esc(fmtDate(m.verifiedAt) || '—')}</td><td>${esc(fmtNum(m.huntsShownInApp ?? m.huntCount))}${m.huntCount !== m.huntsShownInApp && m.huntsShownInApp != null ? ` <span class="small">of ${esc(fmtNum(m.huntCount))}</span>` : ''}</td><td>${esc(fmtNum(m.unitCount))}</td><td>${m.videoCount ? `${esc(fmtNum(m.videoCount))} <span class="small">(${esc(fmtNum(m.videoPartCount))} parts)</span>` : '—'}</td><td>${esc(fmtDate(o.syncedAt) || '—')}</td><td><code>${esc(String(o.commit || '').slice(0, 7) || '—')}</code></td></tr>`;
+      })
+      .join('')}</tbody>
+  </table>
+  <p class="small">“Hunts” counts the hunts each app shows; where it differs, the second number is every hunt line in the app’s data. The commit is the app-data revision the website was built from.</p>`
+      : comingSoon('No app data synced yet', 'This table lists each app’s version, build and data version once the apps’ data is synced to the website.')
+  }
   <h2 class="h-sub">Data changelog</h2>
   ${
     log.length
@@ -575,26 +900,32 @@ ${app('report')}`
   );
 
   // SUPPORT ------------------------------------------------------------------
+  const appNames = APPS_COVERED.filter((a) => a.state).map((a) => a.name);
+  const releasedNames = APPS_COVERED.filter((a) => a.state && a.released).map((a) => a.name);
+  const eula = orId.urls && orId.urls.appleEula;
   const faqs = [
-    ['Contact support', `Email ${mail}. We answer every message, usually within two business days.`],
-    ['Login problems / reset password', 'On <a href="/account/">Sign in</a>, choose “Forgot password” and enter your account email. We email a single-use reset link that expires after a short time. If it doesn’t arrive within a few minutes, check spam, then contact support from the email address on your account.'],
-    ['Subscription help', 'See <a href="/billing-help/">Subscription &amp; billing help</a> for plans, renewals and receipts.'],
-    ['Restore purchases', 'In the app, open Account → Restore Purchases while signed in to the same HuntPlan account and the same Apple or Google account you subscribed with. Your HuntPlan account is the customer ID for subscriptions, so access follows your account across the website and apps.'],
-    ['Access missing after purchase', 'Sign in with the same HuntPlan account you purchased with, then check <a href="/account/">Account → My Access</a>. In the app, use Restore Purchases. If a state still shows locked, email us your receipt and we’ll fix it.'],
-    ['Add a state', 'Open <a href="/account/">Account → My Access</a> or <a href="/pricing/">Pricing</a> and choose the state or multi-state plan you want.'],
-    ['Cancel a subscription', 'Cancel in the store you subscribed through (App Store or Google Play). For website purchases, email support from your account address and we’ll cancel it. Deleting the app — or your HuntPlan account — does not cancel a store subscription.'],
-    ['Account deletion', 'Signed in: <a href="/account/">Account → Delete Account</a>. Not signed in or no app installed: see <a href="/delete-account/">Delete your account</a>.'],
-    ['Report incorrect hunt data', 'Use the <a href="/report-data/">data report form</a>. See what’s loaded on <a href="/data-status/">Data status</a>.'],
-    ['Draw data or hunt code questions', 'HuntPlan shows the official hunt code and source for each hunt. For rule questions, the issuing agency is the authority — see <a href="/sources/">Official sources</a>.'],
+    ['Contact support', `Email ${mail}. Include the app name (${esc(appNames.join(' or '))}), your device and app version, and a screenshot if something looks wrong.`],
+    ['Restore purchases', `In the app, open the Pro screen and tap <strong>Already subscribed? Restore Purchases</strong>. Use the same Apple ID or Google account you subscribed with. The apps have no HuntPlan login: your subscription belongs to your App Store or Google Play account.`],
+    ['Pro missing after purchase', 'Tap Restore Purchases on the Pro screen, then fully close and reopen the app. If Pro still shows locked, email us the date of purchase and the receipt from Apple or Google and we’ll help.'],
+    ['Promo or offer codes (iPhone)', `Redeem an App Store promo or offer code through Apple${orId.urls && orId.urls.appStoreRedeem ? ` (<a href="${esc(orId.urls.appStoreRedeem)}" rel="noopener">Redeem App Store Promo Code</a>)` : ''}. If Pro does not unlock on its own afterward, tap Restore Purchases.`],
+    ['Manage or cancel a subscription', 'Use <strong>Manage Subscription</strong> in the app, or cancel in your Apple account (Settings → your name → Subscriptions) or Google Play (Play Store → profile → Payments &amp; subscriptions → Subscriptions). Deleting the app, or clearing its data, does not cancel a subscription.'],
+    ['Your points, hunters and saved hunts', 'They are stored on your device, not on a HuntPlan server. Deleting the app or clearing its storage removes them. The app can share your points as text so you can move them to another device.'],
+    ['Delete your data', 'See <a href="/delete-account/">Account &amp; data deletion</a>. In the apps, your data is on your device; a website account can be deleted in <a href="/account/">Account → Delete Account</a>.'],
+    ['A number looks wrong', 'Every hunt, season, tag and odds figure comes from the agency’s published tables. Use the <a href="/report-data/">data report form</a> and it will be checked against the official source. See what’s loaded on <a href="/data-status/">Data status</a>.'],
+    ['Odds say “Odds not available”', 'The agency published no result for that hunt at your point level or residency, so the app says so instead of guessing. A general-season (over-the-counter) hunt shows “No draw needed”.'],
+    ['Draw rules or hunt number questions', 'The apps show the official hunt number and the agency’s rules in plain words — see the <a href="/oregon/guide/">Oregon</a> and <a href="/idaho/guide/">Idaho</a> guides. The issuing agency is the authority: see <a href="/sources/">Official sources</a>.'],
+    ['Unit videos won’t play', 'Unit videos are not stored in the app: they stream over the internet from Cloudflare when you open a hunt that has one, so they need a working connection. If one still won’t play, email us the hunt number.'],
     ['App installation & technical problems', 'Update to the latest app version and your device’s latest OS. If the problem continues, email us your device model, OS version and a screenshot.'],
+    ['Website account and sign-in', 'On <a href="/account/">Sign in</a>, choose “Forgot password” and enter your account email. We email a single-use reset link that expires after a short time. The website account is separate from the apps today.'],
   ];
   add(
     'support/',
     'Support Center',
-    'Get help with your HuntPlan account, subscription, data and apps.',
-    `${pageHead('Support', 'Support Center', `Questions about your account, subscription or hunt data? Email ${mail}.`)}
+    `Help with ${appNames.join(', ')} and the HuntPlan website: subscriptions, restore purchases, data and deletion.`,
+    `${pageHead('Support', 'Support Center', `Help with ${esc(appNames.join(', '))} and the HuntPlan website. Email ${mail}.`)}
 <section class="section"><div class="wrap narrow">
   <div class="faq">${faqs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+  <p class="small">Apps: ${APPS_COVERED.filter((a) => a.state).map((a) => `<a href="/apps/${a.state}/">${esc(a.name)}</a>${a.released ? '' : ' (not yet in a store)'}`).join(' · ')} · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a>${eula ? ` · ${extLink(eula, 'Apple EULA')}` : ''}</p>
 </div></section>`
   );
 
@@ -603,149 +934,219 @@ ${app('report')}`
     'Contact',
     'Contact the HuntPlan team.',
     `${pageHead('Contact', 'Contact HuntPlan', '')}
-${legalWrap(`<p>Email: ${mail}</p><p>For account, subscription, privacy and data questions, email is the fastest way to reach us. Please include the email address on your HuntPlan account.</p><ul><li><a href="/support/">Support Center</a></li><li><a href="/report-data/">Report incorrect data</a></li><li><a href="/delete-account/">Delete your account</a></li></ul>`)}`
+${legalWrap(`<p>Email: ${mail}</p><p>Privacy questions, support requests and data requests all go to this address. For app questions, include the app name and version (shown in the app).</p><ul><li><a href="/support/">Support Center</a></li><li><a href="/report-data/">Report incorrect data</a></li><li><a href="/delete-account/">Account &amp; data deletion</a></li></ul>`)}`
   );
 
   add(
     'billing-help/',
     'Subscription & Billing Help',
-    'Manage, restore and cancel HuntPlan subscriptions on the App Store, Google Play and the web.',
+    'Manage, restore and cancel HuntPlan app subscriptions on the App Store and Google Play.',
     `${pageHead('Billing', 'Subscription &amp; billing help', '')}
 ${legalWrap(`
-<h2>How subscriptions work</h2><p>A HuntPlan subscription unlocks one or more states. The exact price, billing period, included states and renewal terms are shown before you confirm a purchase. Subscriptions renew automatically at the end of each period unless cancelled at least 24 hours before renewal.</p>
+<h2>How subscriptions work</h2><p>${esc(releasedNames.join(', ') || 'OR HuntPlan')} Pro is an in-app subscription sold through the Apple App Store or Google Play: $1.99 a month or $12.99 a year (US prices; the app shows your storefront’s price before you confirm). Subscriptions renew automatically unless canceled in your Apple account or Google Play account. You are charged at purchase confirmation and at renewal.</p>
 <h2>Manage or cancel</h2>
-<ul><li><strong>Apple App Store:</strong> Settings → your name → Subscriptions → HuntPlan.</li><li><strong>Google Play:</strong> Play Store → profile → Payments &amp; subscriptions → Subscriptions → HuntPlan.</li><li><strong>Website purchases:</strong> your plan is shown in <a href="/account/">Account → My Access</a>. To cancel, email ${mail} from your account address.</li></ul>
-<p>Deleting the app or your account does not cancel a store subscription — cancel it in the store first.</p>
-<h2>Restore purchases</h2><p>In the app, go to Account → Restore Purchases. Use the same store account and HuntPlan account you subscribed with.</p>
-<h2>Refunds</h2><p>App Store and Google Play purchases are refunded by Apple or Google under their policies. For website purchases, contact ${mail}.</p>`)}`
+<ul><li><strong>In the app:</strong> Pro screen → Manage Subscription.</li><li><strong>Apple App Store:</strong> Settings → your name → Subscriptions.</li><li><strong>Google Play:</strong> Play Store → profile → Payments &amp; subscriptions → Subscriptions.</li></ul>
+<p>Deleting the app, clearing its data or sending a data request does not cancel a subscription — cancel it in the store.</p>
+<h2>Restore purchases</h2><p>In the app, tap <strong>Already subscribed? Restore Purchases</strong> on the Pro screen. Use the same Apple ID or Google account you subscribed with. RevenueCat checks the purchase with Apple or Google and unlocks Pro.</p>
+<h2>Promo codes</h2><p>App Store promo and offer codes are redeemed through Apple. If Pro does not unlock on its own afterward, tap Restore Purchases.</p>
+<h2>Refunds</h2><p>App Store and Google Play purchases are refunded by Apple or Google under their policies. HuntPlan cannot issue refunds for store purchases.</p>
+<h2>Website plans</h2><p>HuntPlan multi-state plans for the website are announced at launch. Their exact price, billing period, included states and renewal terms will be shown before purchase. See <a href="/pricing/">Pricing</a>.</p>
+<p>Questions: ${mail}.</p>`)}`
   );
 
   // LEGAL ----------------------------------------------------------------------
   // Shared attorney-review marker (HTML comment — not visible on the page).
   const attorneyNote = (page) =>
-    `<!-- INTERNAL — ATTORNEY REVIEW REQUIRED: the ${page} text below was drafted to match the system as built (Cloudflare D1 accounts, hashed passwords, hp_session cookie, RevenueCat, transactional email, data reports, hard deletion). Have counsel review it, and re-check it whenever data collection changes, before relying on it for store submission. -->`;
-  const appsCovered = `<ul>${APPS_COVERED.map(
-    (a) => `<li>${esc(a.name)}${a.name === 'HuntPlan website' ? ` (${esc(SITE.url.replace(/^https:\/\//, ''))})` : ` (${esc(a.platforms.join(' and '))})`}</li>`
-  ).join('')}</ul>`;
+    `<!-- INTERNAL — ATTORNEY REVIEW REQUIRED: the ${page} text below was drafted to match the system as built: the shipped OR HuntPlan app (local on-device storage, no accounts, Apple/Google billing + RevenueCat, unit videos streamed from Cloudflare R2, per the app's privacy.html of December 3, 2026) and the HuntPlan website (Cloudflare D1 accounts, hashed passwords, hp_session cookie, RevenueCat, transactional email, data reports, hard deletion). Have counsel review it, and re-check it whenever data collection changes (for example if the apps add accounts), before relying on it for store submission. -->`;
+  const appsCovered = `<ul>${APPS_COVERED.map((a) => {
+    if (!a.state) return `<li>${esc(a.name)} (${esc(SITE.url.replace(/^https:\/\//, ''))}) and its public pages</li>`;
+    const st = STATES.find((x) => x.slug === a.state);
+    const ident = (st && appOf(st) && appOf(st).identity) || {};
+    return `<li><strong>${esc(a.name)}</strong> for ${esc(a.platforms.join(' and '))}${ident.androidPackage ? ` — app package ${esc(ident.androidPackage)}` : ''}${a.released ? '' : ' — built, not yet released in a store'}</li>`;
+  }).join('')}</ul>`;
 
   add(
     'privacy/',
     'Privacy Policy',
-    'HuntPlan Privacy Policy: what information HuntPlan collects, how it is used and your choices.',
+    `HuntPlan Privacy Policy for ${appNames.join(', ')} and the HuntPlan website: what is collected, how it is used and your choices.`,
     `${attorneyNote('Privacy Policy')}
-${pageHead('Legal', 'Privacy Policy', `Effective ${esc(SITE.policyEffectiveDate)} · Last revised ${esc(SITE.policyRevisedDate)}`)}
+${pageHead('Legal', 'Privacy Policy', `Effective ${esc(SITE.policyEffectiveDate)} · Last updated ${esc(SITE.policyRevisedDate)} · Privacy contact: ${mail}`)}
 ${legalWrap(`
-<p>This policy explains what information ${esc(SITE.legalEntity)} (“HuntPlan,” “we”) collects through the HuntPlan website and HuntPlan apps, why, and the choices you have.</p>
+<p>This Privacy Policy explains how ${esc(SITE.legalEntity)} (“HuntPlan,” “we”) handles information when you use the HuntPlan mobile apps for Android and iOS, the HuntPlan website, and the related support and privacy pages. Developer/Publisher: ${esc(SITE.publisher)}.</p>
 <h2 id="apps-covered">Apps covered by this policy</h2>
-<p>This policy covers the HuntPlan website and every HuntPlan state app. All of them use the same HuntPlan account.</p>
 ${appsCovered}
-<h2>Information we collect</h2>
+<h2 id="summary">1. Summary</h2>
 <ul>
-<li><strong>Account information:</strong> your email address and password when you create an account. Passwords are never stored in readable form — we store only a salted, one-way hash. We also record when your account was created.</li>
-<li><strong>Hunter profiles and plans:</strong> information you choose to enter, such as profile names, residency, the points you report holding, saved hunts with any notes, and Five-Year Plans. Points are what you tell us; HuntPlan does not connect to agency accounts.</li>
-<li><strong>Subscription information:</strong> which plan and states you have access to, and when it renews or expires. This comes from RevenueCat, our subscription service, which receives purchase information from Apple, Google or our web payment processor. We do not receive your full card number.</li>
+<li>The apps are hunting planning and draw-odds reference apps. They store your hunting preferences, selected hunts, point values and planning settings on your device. The apps have no HuntPlan account login, no server account database and no password system.</li>
+<li>The apps use Apple App Store and Google Play purchase services and RevenueCat to manage subscriptions and purchase status.</li>
+<li><strong>We do not sell personal information.</strong> HuntPlan is not an advertising or data-broker service. No targeted ads: the apps contain no third-party advertising SDKs.</li>
+<li>The website offers an optional HuntPlan account, described in section 8. The apps do not use it today.</li>
+</ul>
+
+<h2 id="app-data">2. Information you provide or save in the apps</h2>
+<p>Depending on how you use the apps, they let you enter or save:</p>
+<ul><li>Hunting preference points (states with points).</li><li>Hunters and party members you add, saved hunts, selected units, favorites and planning choices.</li><li>Species, weapon, residency, draw-planning and filter preferences.</li><li>Support communications you choose to send by email.</li></ul>
+<p>The apps store this planning data in local storage on your device. It is not sent to a HuntPlan server.</p>
+
+<h2 id="purchases">3. Subscriptions and purchases</h2>
+<p>The apps offer paid subscription features (Pro). Purchases are processed through the Apple App Store or Google Play, and RevenueCat manages purchase status and subscription entitlements.</p>
+<p>HuntPlan does not receive your full credit card or bank card number when purchases are processed by Apple or Google. HuntPlan, RevenueCat, Apple or Google may process purchase-related information such as the product purchased, subscription status, entitlement status, transaction or purchase identifiers, expiration date, app user ID or installation identifier, platform, and diagnostics needed to validate or restore purchases.</p>
+<p>Subscription cancellation is handled through your Apple App Store account or Google Play account. Deleting local app data or submitting a data request does not automatically cancel an Apple or Google subscription.</p>
+
+<h2 id="technical">4. Automatically processed technical information</h2>
+<p>The apps, the app stores, RevenueCat and our hosting providers may process limited technical information needed to operate, secure, validate and support the apps, including:</p>
+<ul>
+<li>Device type, operating system, app version, platform, and installation/app identifiers.</li>
+<li>Purchase and subscription entitlement records.</li>
+<li>IP address, browser/device information, and standard server logs when you visit HuntPlan webpages hosted by Cloudflare.</li>
+<li>IP address, device/app information, and standard server logs when an app loads unit and hunt-area videos, their thumbnails, or the video list from Cloudflare.</li>
+<li>Technical diagnostics related to purchase validation, restore-purchase functionality, or support requests.</li>
+</ul>
+<p id="videos">The apps include narrated unit and hunt-area videos. The videos are not stored in the app; they are streamed over the internet from Cloudflare when you open a hunt that has a video and when you play one. These requests identify which video file is being loaded, as any video stream does. The apps do not send your saved hunts, preference points or other planning data with them, and HuntPlan does not keep a viewing history.</p>
+<p>The apps do not include Firebase, Supabase, Sentry, Crashlytics, Google Analytics, third-party ad SDKs, location services, push notifications, or camera, microphone or photo-library access. If any of these are added later, this policy and the App Store and Google Play privacy answers will be updated before release.</p>
+
+<h2 id="location">5. Location and mapping</h2>
+<p>The apps do not ask for your device location and do not collect location in the background. They show hunting map links, unit information, land ownership information and public map resources, but they do not collect or store your precise device location. The website does not collect your device’s location either.</p>
+
+<h2 id="use">6. How information is used</h2>
+<ul><li>To provide hunting research, draw-odds, filtering and planning features.</li><li>To save app preferences and planning data on your device.</li><li>To process, validate, restore and manage subscriptions.</li><li>To provide customer support and review reported data errors.</li><li>For website accounts: to create and secure your account, keep you signed in, store your profiles, saved hunts and plans, and send account emails you ask for, such as password resets.</li><li>To maintain security, prevent abuse and comply with app-store requirements.</li><li>To operate the public privacy, terms and support webpages.</li></ul>
+<p>We do not sell your personal information and do not use or share it for targeted advertising.</p>
+
+<h2 id="providers">7. Third-party services</h2>
+<ul>
+<li><strong>Google Play Billing / Google Play</strong> — processes Android purchases and subscription management.</li>
+<li><strong>Apple App Store / StoreKit</strong> — processes iOS purchases and subscription management.</li>
+<li><strong>RevenueCat</strong> — manages subscription entitlements, purchase validation and restore-purchase status. For website accounts, your HuntPlan account ID is the RevenueCat customer ID. RevenueCat never receives a password.</li>
+<li><strong>Cloudflare Pages</strong> — hosts the HuntPlan website, including this Privacy Policy.</li>
+<li><strong>Cloudflare R2</strong> — stores and delivers the unit and hunt-area videos and thumbnails shown in the apps.</li>
+<li><strong>Cloudflare D1</strong> — the website’s database for website accounts, profiles, saved hunts, plans and data reports.</li>
+<li><strong>A transactional email provider</strong> — delivers website password-reset and other account emails. It receives your email address and the message.</li>
+<li><strong>State wildlife agency and map resources</strong> — external links open official public resources in your browser, under those sites’ own policies.</li>
+</ul>
+<p>These providers process information under their own privacy policies and terms.</p>
+
+<h2 id="website-account">8. The HuntPlan website and website accounts</h2>
+<ul>
+<li><strong>Account information:</strong> if you create a website account, your email address and password. Passwords are never stored in readable form — we store only a salted, one-way hash — and we record when the account was created.</li>
+<li><strong>Hunter profiles and plans:</strong> information you choose to enter on the website, such as profile names, residency, the points you report holding, saved hunts with notes, and Five-Year Plans. Points are what you tell us; HuntPlan does not connect to agency accounts.</li>
+<li><strong>Subscription information:</strong> which plan and states your website account can use, from RevenueCat.</li>
 <li><strong>Data reports:</strong> when you use <a href="/report-data/">Report incorrect data</a>, we store the state, hunt code, year, issue, your explanation, any source link and — only if you provide it — your email address.</li>
-<li><strong>Support messages:</strong> what you send us by email.</li>
-<li><strong>Technical information:</strong> our hosting provider, Cloudflare, processes standard request information (such as IP address, browser type, page requested and time) to deliver the site and protect it from abuse.</li>
+<li><strong>Cookies:</strong> when you sign in to the website we set one cookie, <code>hp_session</code>, that keeps you signed in. It is strictly necessary, HttpOnly and Secure, and is removed when you sign out or delete your account. The website uses no advertising cookies, analytics cookies or cross-site tracking, and no third-party analytics or crash-reporting tools.</li>
 </ul>
-<h2>Cookies</h2>
-<p>When you sign in, we set one cookie, <code>hp_session</code>, that keeps you signed in. It is strictly necessary for your account to work, is marked HttpOnly and Secure, and is removed when you sign out or delete your account. The HuntPlan website does not use advertising cookies, analytics cookies or cross-site tracking.</p>
-<h2>Analytics and diagnostics</h2>
-<p>The HuntPlan website does not use third-party analytics or crash-reporting tools. If an app or the website adds one, we will update this policy, and the app’s store privacy details, first.</p>
-<h2>How we use information</h2>
-<ul><li>To create and secure your account and keep you signed in.</li><li>To store your hunter profiles, saved hunts and plans.</li><li>To check your subscription and unlock the states you’ve paid for on the website and in the apps.</li><li>To send account emails you ask for, such as password-reset links.</li><li>To review and correct reported data errors and answer support requests.</li><li>To keep the service secure and working.</li></ul>
-<p>We do not sell your personal information and do not use it for targeted advertising.</p>
-<h2>Service providers</h2>
-<p>These providers process data on our behalf, only to provide their service to us:</p>
+
+<h2 id="retention">9. Data retention</h2>
 <ul>
-<li><strong>Cloudflare</strong> — website hosting, security and our database (Cloudflare D1), which stores accounts, profiles, saved hunts, plans and data reports.</li>
-<li><strong>RevenueCat</strong> — subscription management. Your HuntPlan account ID is used as your RevenueCat customer ID so the same subscription works on the website, iOS and Android. RevenueCat does not receive your password.</li>
-<li><strong>Apple, Google and our web payment processor</strong> — payment for subscriptions, under their own privacy policies.</li>
-<li><strong>A transactional email provider</strong> — delivers password-reset and other account emails. It receives your email address and the message.</li>
+<li><strong>App planning data:</strong> remains on your device until you delete it, clear app storage, uninstall the app, or use the app’s reset or delete controls.</li>
+<li><strong>Subscription and transaction records:</strong> retained by Apple, Google, RevenueCat and/or HuntPlan as needed for subscription validation, accounting, fraud prevention, support and legal compliance.</li>
+<li><strong>Website account, profiles, saved hunts and plans:</strong> kept while your account is open and deleted when you delete it. Sessions and password-reset links expire automatically.</li>
+<li><strong>Data reports:</strong> kept while they help us maintain accurate data; they are not linked to an account.</li>
+<li><strong>Support emails:</strong> retained as needed to respond to requests and keep support records.</li>
+<li><strong>Website/server logs and backups:</strong> retained by our hosting provider under its operational and security practices; database recovery copies expire within 30 days.</li>
 </ul>
-<h2>Location</h2><p>The HuntPlan website does not collect your device’s location. If a HuntPlan app adds a map feature that asks for location, it will ask your permission first, and you can turn it off in your device settings at any time.</p>
-<h2>Security</h2><p>Data is encrypted in transit (HTTPS). Passwords are hashed. Session cookies are HttpOnly and Secure. Access to account data is limited to what’s needed to operate the service.</p>
-<h2>Retention</h2>
-<ul>
-<li><strong>Account, profiles, saved hunts and plans:</strong> kept while your account is open, and deleted when you delete your account.</li>
-<li><strong>Password-reset links and sessions:</strong> expire automatically and are deleted with your account.</li>
-<li><strong>Data reports:</strong> kept while they help us maintain accurate data. Reports aren’t linked to your account; to remove an email address you included in a report, contact us.</li>
-<li><strong>Purchase records:</strong> Apple, Google and our web payment processor keep their own transaction records under their policies, and records needed for tax and accounting may be kept as long as the law requires.</li>
-<li><strong>Backups and logs:</strong> our hosting provider’s database recovery copies and request logs are kept for a limited period (up to 30 days for database recovery copies) and then expire.</li>
-</ul>
-<h2>Deletion</h2><p>You can delete your account at any time in <a href="/account/">Account → Delete Account</a>, in the apps, or by email. Deletion is permanent: we delete your account and all of its rows — profiles, saved hunts, plans, sessions and reset tokens — and ask RevenueCat to delete your subscriber record. Deleting your account does not cancel an App Store or Google Play subscription. Details: <a href="/delete-account/">Delete your account</a>.</p>
-<h2>Your choices and rights</h2><p>You can access, correct, export or delete your information. See <a href="/privacy-choices/">Privacy choices</a>. Depending on where you live, you may have additional rights under local law; contact us to use them.</p>
-<h2>Children</h2><p>HuntPlan is intended for users 13 and older and is not directed to children under 13. Youth hunters should use HuntPlan with a parent or guardian.</p>
-<h2>Changes</h2><p>If we change this policy, we’ll update the revised date above and, for significant changes, notify account holders by email.</p>
-<h2>Contact</h2><p>${esc(SITE.legalEntity)} · ${mail}</p>`)}`
+
+<h2 id="choices">10. Your choices and deletion requests</h2>
+<p>You can clear app data with your device’s app storage controls or by uninstalling the app. You can delete a website account in <a href="/account/">Account → Delete Account</a>. For help with data access or deletion, see <a href="/privacy-choices/">Privacy choices</a> and <a href="/delete-account/">Account &amp; data deletion</a>, or email ${mail}.</p>
+<p>If you have an active subscription, cancel it separately through Google Play or Apple. HuntPlan cannot cancel store subscriptions from a privacy email request. Depending on where you live, you may have additional rights under local law; contact us to use them.</p>
+
+<h2 id="security">11. Security</h2><p>HuntPlan uses commercially reasonable safeguards, including HTTPS/TLS for webpages and video streams, app-store purchase processing through Apple, Google and RevenueCat, hashed website passwords and HttpOnly, Secure session cookies. No method of transmission or storage is 100% secure.</p>
+<h2 id="children">12. Children’s privacy</h2><p>HuntPlan is intended for hunting research and planning and is not directed to children. Website accounts are for users 13 and older. Youth hunters should use HuntPlan with a parent or guardian. Users should follow applicable laws and app-store age requirements.</p>
+<h2 id="changes">13. Changes to this policy</h2><p>We update this policy when the apps, the website, subscriptions or legal requirements change, and revise the “Last updated” date above when material changes are made.</p>
+<h2 id="contact">14. Contact</h2><p>Privacy questions, support requests and data requests: ${mail}.</p>`)}`
   );
 
   add(
     'privacy-choices/',
     'Privacy Choices',
-    'Access, correct, export or delete your HuntPlan information.',
+    'Access, correct, export or delete your HuntPlan information, in the apps and on the website.',
     `${attorneyNote('Privacy Choices')}
-${pageHead('Legal', 'Privacy choices', '')}
+${pageHead('Legal', 'Privacy choices', `Your choices for ${esc(appNames.join(', '))} and the HuntPlan website.`)}
 ${legalWrap(`
+<h2 id="apps">In the apps</h2>
+<ul>
+<li><strong>Your data is on your device.</strong> Points, hunters, saved hunts and plans are kept in the app’s local storage, not on a HuntPlan server. There is no app account to delete.</li>
+<li><strong>Delete it:</strong> use the app’s reset or delete controls, clear the app’s storage in your device settings, or uninstall the app.</li>
+<li><strong>Purchases:</strong> Apple, Google and RevenueCat keep subscription records. To ask about the RevenueCat record for your purchases, email ${mail}.</li>
+<li><strong>Location, camera, microphone, photos, notifications:</strong> the apps do not ask for them.</li>
+</ul>
+<h2 id="delete-account">Account and data deletion</h2>
+<p>Website account: <a href="/account/">Account → Delete Account</a>, or email ${mail} from your account address with the subject “Delete my account.” App data: delete it on your device as above, or email us for help. Full details: <a href="/delete-account/">Account &amp; data deletion</a>.</p>
+<p><strong>Deleting data does not cancel an Apple or Google subscription.</strong> Cancel it in your App Store or Google Play account.</p>
+<h2 id="website">On the website</h2>
 <ul>
 <li><strong>Access or export your data:</strong> email ${mail} from your account email and we’ll send a copy of your account, profiles, saved hunts and plans within 30 days.</li>
 <li><strong>Correct your data:</strong> edit your hunter profiles, saved hunts and plans in <a href="/account/">Account</a>, or email us.</li>
-<li><strong>Delete your account and data:</strong> <a href="/account/">Account → Delete Account</a>, or see <a href="/delete-account/">Delete your account</a> for other ways.</li>
 <li><strong>Data reports:</strong> to remove an email address you included in a data report, email us.</li>
-<li><strong>Email:</strong> HuntPlan sends account emails you request, such as password resets. We don’t send marketing email; if we ever do, it will include an unsubscribe link.</li>
-<li><strong>Cookies:</strong> HuntPlan uses only the strictly necessary sign-in cookie, so there are no tracking cookies to opt out of. Signing out removes it.</li>
-<li><strong>Selling or sharing for advertising:</strong> we don’t sell personal information or share it for targeted advertising, so there’s nothing to opt out of.</li>
-<li><strong>Location:</strong> the website doesn’t collect location. In apps, turn location permission off in your device settings.</li>
+<li><strong>Email:</strong> HuntPlan sends only account emails you request, such as password resets. No marketing email.</li>
+<li><strong>Cookies:</strong> only the strictly necessary sign-in cookie, so there are no tracking cookies to opt out of. Signing out removes it.</li>
 </ul>
+<h2 id="selling">Selling and advertising</h2>
+<p>We don’t sell personal information or share it for targeted advertising, in the apps or on the website, so there’s nothing to opt out of.</p>
 <p>See the full <a href="/privacy/">Privacy Policy</a>.</p>`)}`
   );
 
   add(
     'delete-account/',
-    'Delete Your Account',
-    'How to delete your HuntPlan account and associated data.',
+    'Account & Data Deletion',
+    'How to delete your HuntPlan app data and your HuntPlan website account.',
     `${attorneyNote('Account Deletion')}
-${pageHead('Account deletion', 'Delete your HuntPlan account', 'This page explains how to permanently delete your HuntPlan account and the data associated with it.')}
+${pageHead('Account deletion', 'Delete your HuntPlan data', `How to delete your data from ${esc(appNames.join(', '))} and your HuntPlan website account.`)}
 ${legalWrap(`
-<h2>Option 1 — on the website or in the app</h2>
+<h2 id="apps">${esc(appNames.join(' and '))}</h2>
+<p>The apps have no HuntPlan account. Everything you enter — points, hunters, saved hunts, plans and preferences — is stored on your device only. To delete it:</p>
+<ol><li>Use the app’s reset or delete controls, or</li><li>clear the app’s storage in your device settings, or</li><li>uninstall the app.</li></ol>
+<p>Purchase records are held by Apple or Google and by RevenueCat. To ask us to delete the RevenueCat record for your purchases, email ${mail} with the date of purchase and the store you used. You don’t need the app installed.</p>
+<h2 id="website">Website account — on the website</h2>
 <ol><li><a href="/account/">Sign in</a> to HuntPlan.</li><li>Go to <strong>Account → Delete Account</strong>.</li><li>Type <strong>DELETE</strong> to confirm. Your account is deleted right away and you are signed out.</li></ol>
-<h2>Option 2 — by email</h2>
-<p>Email ${mail} from the address on your account with the subject “Delete my account.” We’ll confirm and complete the deletion within 30 days. You don’t need the app installed.</p>
-<h2>What gets deleted</h2>
+<h2 id="email">Website account — by email</h2>
+<p>Email ${mail} from the address on your account with the subject “Delete my account.” We’ll confirm and complete the deletion within 30 days.</p>
+<h2>What gets deleted from a website account</h2>
 <ul><li>Your account, email address and password hash</li><li>Your hunter profiles, saved hunts and notes, and Five-Year Plans</li><li>Your sign-in sessions and any password-reset links</li><li>Your stored subscription status, and we ask RevenueCat to delete your subscriber record</li></ul>
 <p>Deletion is permanent — accounts are deleted, not deactivated, and can’t be restored.</p>
 <h2>What may be kept, and why</h2>
 <ul>
-<li><strong>Purchase records:</strong> Apple, Google and our web payment processor keep their own transaction records under their policies. Records needed for tax and accounting may be kept as long as the law requires, then deleted.</li>
+<li><strong>Purchase records:</strong> Apple, Google and RevenueCat keep transaction records under their policies. Records needed for tax and accounting may be kept as long as the law requires, then deleted.</li>
 <li><strong>Recovery copies:</strong> our hosting provider’s database recovery copies expire within 30 days.</li>
-<li><strong>Data reports:</strong> reports of incorrect hunt data aren’t linked to your account and are kept to maintain accurate data. Email us to remove an email address you included in one.</li>
+<li><strong>Data reports:</strong> reports of incorrect hunt data aren’t linked to an account and are kept to maintain accurate data. Email us to remove an email address you included in one.</li>
 <li><strong>Support emails</strong> you sent us; ask and we’ll delete them too.</li>
 </ul>
 <h2>Subscriptions are separate</h2>
-<p><strong>Deleting your account does not cancel an App Store or Google Play subscription.</strong> Cancel it first in the store — see <a href="/billing-help/">Billing help</a>.</p>`)}`
+<p><strong>Deleting your data or account does not cancel an App Store or Google Play subscription.</strong> Cancel it first in the store — see <a href="/billing-help/">Billing help</a>.</p>`)}`
   );
 
   add(
     'terms/',
     'Terms of Use',
-    'HuntPlan Terms of Use.',
-    `${pageHead('Legal', 'Terms of Use', `Effective ${esc(SITE.policyEffectiveDate)} · Last revised ${esc(SITE.policyRevisedDate)}`)}
+    `HuntPlan Terms of Use for ${appNames.join(', ')} and the HuntPlan website.`,
+    `${attorneyNote('Terms of Use')}
+${pageHead('Legal', 'Terms of Use', `Effective ${esc(SITE.policyEffectiveDate)} · Last revised ${esc(SITE.policyRevisedDate)}`)}
 ${legalWrap(`
-<p>These terms govern your use of the HuntPlan website and apps, operated by ${esc(SITE.legalEntity)}. By using HuntPlan you agree to them.</p>
+<p>These terms govern your use of the HuntPlan apps (${esc(appNames.join(', '))}) and the HuntPlan website, operated by ${esc(SITE.legalEntity)} (developer/publisher: ${esc(SITE.publisher)}). By using HuntPlan you agree to them.${eula ? ` If you use an app from the Apple App Store, Apple’s <a href="${esc(eula)}" rel="noopener">Licensed Application End User License Agreement</a> also applies.` : ''}</p>
 <h2>1. Planning information, not regulations</h2>
 <p>HuntPlan provides planning information and analysis based on information published by state wildlife agencies. Hunting regulations, seasons, hunt codes, quotas and draw rules change and can contain errors. <strong>Official agency regulations always control.</strong> You are responsible for confirming current, legal requirements with the applicable agency before applying or hunting.</p>
 <h2>2. Not a government service</h2><p>${esc(DISCLAIMER)}</p>
-<h2>3. No guarantee of draw results</h2><p>Draw odds and recommendations are based on historical data and do not guarantee you will draw any tag or license.</p>
-<h2>4. Accounts</h2><p>Keep your login secure and your information accurate. You are responsible for activity under your account. One account per person; plans for additional hunters in your party may be added as the service allows.</p>
-<h2>5. Subscriptions</h2><p>Paid plans unlock the states described at purchase. Price, billing period and renewal terms are shown before you buy. Subscriptions renew automatically until cancelled. Purchases through Apple or Google are also governed by their terms, and refunds for those purchases are handled by them.</p>
-<h2>6. Acceptable use</h2><p>Don’t scrape, resell or redistribute HuntPlan data or analysis; don’t share your account; don’t interfere with the service or attempt to access paid features without a subscription.</p>
-<h2>7. Intellectual property</h2><p>HuntPlan’s software, design, analysis and compilations are owned by ${esc(SITE.legalEntity)}. Underlying government records remain public information.</p>
+<h2>3. No guarantee of draw results</h2><p>Draw odds come from the agencies’ past draw results and do not guarantee you will draw any tag or license. Anything labeled as a projection (such as Oregon 2027 odds) is HuntPlan’s projection from those results, not a published number, and any percent marked “worked out” is HuntPlan’s arithmetic on the agency’s counts.</p>
+<h2>4. Your data and accounts</h2><p>The apps store your planning data on your device; you are responsible for your device and its backups. If you create a website account, keep your login secure and your information accurate; you are responsible for activity under your account.</p>
+<h2>5. Subscriptions</h2><p>Pro is an auto-renewing subscription. ${esc(releasedNames.join(', ') || 'OR HuntPlan')} Pro is $1.99 a month or $12.99 a year (US prices; the app shows your storefront’s price before you confirm). You are charged at purchase confirmation and at renewal, and the subscription renews automatically unless canceled in your Apple account or Google Play account. Manage or cancel it in your App Store or Google Play account settings. Purchases through Apple or Google are also governed by their terms, and refunds for those purchases are handled by them. The free plan includes the Hunt Finder cards, the Guide and three full hunt pages every 12 hours.</p>
+<h2>6. Acceptable use</h2><p>Don’t scrape, resell or redistribute HuntPlan data or analysis; don’t share paid access; don’t interfere with the service or attempt to access paid features without a subscription.</p>
+<h2>7. Intellectual property</h2><p>HuntPlan’s software, design, videos, analysis and compilations are owned by ${esc(SITE.legalEntity)}. Underlying government records remain public information.</p>
 <h2>8. Limitation of liability</h2><p>HuntPlan is provided “as is.” To the extent permitted by law, ${esc(SITE.legalEntity)} is not liable for indirect or consequential losses, including missed application deadlines, unsuccessful draws, citations or travel costs, arising from use of the service.</p>
-<h2>9. Changes and termination</h2><p>We may update these terms and will post the revised date above. We may suspend accounts that violate them. You may stop using HuntPlan and <a href="/delete-account/">delete your account</a> at any time.</p>
+<h2>9. Changes and termination</h2><p>We may update these terms and will post the revised date above. You may stop using HuntPlan at any time and delete your data as described in <a href="/delete-account/">Account &amp; data deletion</a>.</p>
 <h2>10. Governing law</h2><p>These terms are governed by the laws of the State of ${esc(SITE.governingState)}, USA.</p>
 <h2>Contact</h2><p>${mail}</p>`)}`
   );
 
-  P.push(...huntPages());
+  // Hunt / unit / video pages (src/hunt-pages.mjs) and the state guides (src/guide-pages.mjs).
+  // A path is written once: pages added here first win over a later duplicate.
+  const seen = new Set(P.map((p) => p.path));
+  const addAll = (list) => {
+    for (const p of Array.isArray(list) ? list : []) {
+      if (!p || typeof p.path !== 'string' || seen.has(p.path)) continue;
+      seen.add(p.path);
+      P.push(p);
+    }
+  };
+  addAll(extra);
+  if (typeof HP.huntPages === 'function') addAll(HP.huntPages());
+  addAll(guidePages());
   return P;
 }

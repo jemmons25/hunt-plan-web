@@ -84,7 +84,9 @@ label.hp-check { display: inline-flex; align-items: center; gap: 8px; font-weigh
 
 .hf-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
 @media (min-width: 1024px) { .hf-layout { grid-template-columns: minmax(0, 1fr) minmax(360px, 440px); } }
-.hf-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hf-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.hf-layout > *, .hf-item, .hf-item * { min-width: 0; overflow-wrap: anywhere; }
+.hf-item .hp-code { white-space: normal; }
 .hf-item { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; transition: border-color .15s, box-shadow .15s; }
 .hf-item.is-selected { border-color: var(--forest-2); box-shadow: 0 0 0 2px rgb(43 77 57 / .18); }
 .hf-item-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 6px; }

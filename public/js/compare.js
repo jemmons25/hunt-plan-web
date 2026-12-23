@@ -1,11 +1,14 @@
 // Hunt comparison — mounts on #compare (optional data-states='[{slug,name,hasPoints}]').
 // Hunts come from ?ids=a,b,c or the Hunt Finder's sessionStorage selection (max 4).
 // Desktop: side-by-side table. Phone: stacked cards.
+// Public fields come from /data/<state>/<year>.json; paid rows (subscribers) from /api/hunts. Odds are the app's
+// own labels (engine/oregon.js, engine/idaho.js); points-state odds use ?pts= and ?res= when given (default 0, resident).
 
 import {
-  esc, initHeader, statesFrom, loadHunts, hasPaid, drawRate, fmtNum, fmtPct, fmtSeason, fmtResidency,
+  esc, initHeader, statesFrom, hasPaid, fmtNum, fmtPct, fmtResidency,
   titleCase, getCompare, setCompare, COMPARE_MAX, stateFromId, sourceHTML, lockHTML, emptyHTML, focusEl, isNum,
 } from './lib.js';
+import { loadStateHunts, seasonText, appOddsFor, targetPointsFor } from './hunt-data.js';
 
 
 const root = document.getElementById('compare');
@@ -17,7 +20,10 @@ async function init(root) {
   const bySlug = Object.fromEntries(states.map((s) => [s.slug, s]));
   const slugs = states.map((s) => s.slug);
 
-  const fromUrl = (new URLSearchParams(location.search).get('ids') || '').split(',').map((s) => s.trim()).filter(Boolean);
+  const q = new URLSearchParams(location.search);
+  const pts = Math.max(0, Math.floor(Number(q.get('pts')) || 0));
+  const res = q.get('res') === 'nonresident' ? 'nonresident' : 'resident';
+  const fromUrl = (q.get('ids') || '').split(',').map((s) => s.trim()).filter(Boolean);
   let picks = fromUrl.length
     ? fromUrl.slice(0, COMPARE_MAX).map((id) => ({ id, state: stateFromId(id, slugs) })).filter((x) => x.state)
     : getCompare();
@@ -35,14 +41,15 @@ async function init(root) {
       history.replaceState(null, '', location.pathname);
       return;
     }
-    const results = await Promise.all([...new Set(picks.map((p) => p.state))].map((s) => loadHunts(s)));
+    const results = await Promise.all([...new Set(picks.map((p) => p.state))].map((s) => loadStateHunts(s)));
     const byState = Object.fromEntries(results.map((r) => [r.state, r]));
     const cols = picks.map((p) => {
       const r = byState[p.state];
       const h = r && r.hunts.find((x) => x.id === p.id);
       return { p, r, h, s: bySlug[p.state] || { name: titleCase(p.state) } };
     });
-    history.replaceState(null, '', `${location.pathname}?ids=${picks.map((p) => encodeURIComponent(p.id)).join(',')}`);
+    const extraQ = `${pts ? `&pts=${pts}` : ''}${res === 'nonresident' ? '&res=nonresident' : ''}`;
+    history.replaceState(null, '', `${location.pathname}?ids=${picks.map((p) => encodeURIComponent(p.id)).join(',')}${extraQ}`);
 
     const missing = cols.filter((c) => !c.h);
     status.textContent = `Comparing ${cols.length - missing.length} ${cols.length - missing.length === 1 ? 'hunt' : 'hunts'}`;
@@ -55,20 +62,20 @@ async function init(root) {
       ['Weapon', (c) => esc(titleCase(c.h.weapon))],
       ['Residency', (c) => esc(fmtResidency(c.h.residency))],
       ['Unit(s)', (c) => esc((c.h.units || []).join(', ') || '—')],
-      ['Season', (c) => esc(fmtSeason(c.h.seasonStart, c.h.seasonEnd))],
+      ['Season', (c) => esc(seasonText(c.h))],
       ['Bag limit', (c) => esc(c.h.bagLimit || '—')],
       ['Tags (quota)', paid((c) => fmtNum(c.h.tags))],
-      ['Applicants', paid((c) => residencyLines(c.h.applicants, fmtNum))],
-      ['Historical draw rate', paid((c) => {
-        const v = ['resident', 'nonresident', ''].map((k) => [k, drawRate(c.h, k)]).filter(([, x]) => x !== null);
-        return v.length ? v.map(([k, x]) => `${k ? fmtResidency(k) : 'Total'} ${fmtPct(x, 1)}`).join('<br>') : 'Insufficient data';
+      ['First-choice applicants', paid((c) => residencyLines(c.h.applicants, fmtNum))],
+      [`Draw odds (${fmtResidency(res).toLowerCase()})`, paid((c) => {
+        const p = c.s.hasPoints ? pts : 0;
+        const o = appOddsFor(c.p.state, c.h, res, p);
+        if (!o) return 'Data unavailable';
+        return `${esc(o.label)}${c.s.hasPoints ? ` <span class="small">at ${p} point${p === 1 ? '' : 's'}</span>` : ''}`;
       })],
-      ['Points drawn', paid((c) => {
+      ['Target points', paid((c) => {
         if (c.s.hasPoints === false) return 'No Preference Point System';
-        const pd = c.h.pointsDrawn;
-        const f = (o) => (o && (isNum(o.min) || isNum(o.max)) ? `${o.min ?? '—'}–${o.max ?? '—'}` : null);
-        const v = pd ? [['Resident', f(pd.resident)], ['Nonresident', f(pd.nonresident)]].filter(([, x]) => x) : [];
-        return v.length ? v.map(([k, x]) => `${k} ${x}`).join('<br>') : 'Data unavailable';
+        const t = targetPointsFor(c.h, res);
+        return t === null ? esc((c.h.appOdds && c.h.appOdds.targetLabel) || 'Data unavailable') : `${t} <span class="small">(HuntPlan 2027 projection)</span>`;
       })],
       ['Harvest success', paid((c) => (isNum(c.h.harvestSuccess) ? fmtPct(c.h.harvestSuccess) : 'Data unavailable'))],
       ['Official source', (c) => sourceHTML(c.h, c.r.sources)],
@@ -96,7 +103,7 @@ async function init(root) {
 
     const locked = cols.some((c) => c.h && !hasPaid(c.h));
     body.innerHTML = `${locked ? lockHTML('') : ''}${table}${cards}
-      <p class="small">Draw rate is successful applicants ÷ applicants from official results for the data year shown — history, not a guarantee. Confirm everything with the agency.</p>
+      <p class="small">Draw odds are the HuntPlan app’s odds for the data year shown, from the agency’s draw results — history, not a guarantee. Target points are HuntPlan projections, not published numbers. Confirm everything with the agency.</p>
       <p class="cmp-back"><a href="/hunts/">← Back to the Hunt Finder</a></p>`;
     if (focusTarget !== undefined) {
       const btns = [...body.querySelectorAll('[data-remove]')].filter((x) => x.offsetParent !== null);

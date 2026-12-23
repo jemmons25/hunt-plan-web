@@ -1,0 +1,65 @@
+# Copy this file into the ORHUNTPLAN app repo at .github/workflows/notify-website.yml
+# (on the multi-state branch, and on main if you want main pushes to count too).
+# See app-repo-hooks/README.md in the hunt-plan-web repo.
+#
+# When app data changes, it asks the website repo (jemmons25/hunt-plan-web) to sync, check and deploy.
+# It sends nothing but the branch name and commit id. The website does all the reading and checking itself.
+#
+# Secret needed in THIS repo (ORHUNTPLAN → Settings → Secrets and variables → Actions):
+#   WEBSITE_DISPATCH_TOKEN  fine-grained token for jemmons25/hunt-plan-web with "Contents: Read and write"
+#                           (GitHub requires that permission to send a repository_dispatch event)
+
+name: Tell the website the app data changed
+
+on:
+  push:
+    branches: [multi-state, main]
+    paths:
+      - 'states/**/data/**'
+      - 'states/**/src/pack/**'
+      - 'states/**/src/guide/**'
+      - 'oregon/data/**'
+      # Also read by the website sync (version, build number, rules, sources):
+      - 'states/*/app.json'
+      - 'states/*/RULES.md'
+      - 'states/*/SOURCES.md'
+      - 'states/*/sources/**'
+      - 'states/*/plugins/nonResident/**'
+      - 'oregon/App.js'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: notify-website
+  cancel-in-progress: true # several pushes in a row → one notice is enough
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send app-data-updated to jemmons25/hunt-plan-web
+        env:
+          TOKEN: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
+          REF: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Secret WEBSITE_DISPATCH_TOKEN is not set in this repo. The website will still update on its daily run."
+            exit 1
+          fi
+          BODY=$(printf '{"event_type":"app-data-updated","client_payload":{"repo":"%s","ref":"%s","sha":"%s"}}' "$REPO" "$REF" "$SHA")
+          STATUS=$(curl -sS -o response.txt -w '%{http_code}' -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/jemmons25/hunt-plan-web/dispatches \
+            -d "$BODY")
+          if [ "$STATUS" != "204" ]; then
+            echo "::error::GitHub answered $STATUS (expected 204). Check that WEBSITE_DISPATCH_TOKEN is valid, not expired, and has Contents: Read and write on jemmons25/hunt-plan-web."
+            cat response.txt
+            exit 1
+          fi
+          echo "Website notified for $REF@$SHA. Watch it at https://github.com/jemmons25/hunt-plan-web/actions" | tee -a "$GITHUB_STEP_SUMMARY"

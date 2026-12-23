@@ -9,10 +9,11 @@
 //
 // Outputs besides pages:
 //   dist/engine/**                 copy of engine/ (browser imports /engine/index.js, /engine/plan.js)
-//   dist/_data/states/**           full hunt data incl. paid fields. NOT public: the API
-//                                  middleware (functions/) blocks direct /_data/* requests;
-//                                  Functions read it via env.ASSETS.
+//   dist/_data/**                  paid data (full hunt records, odds tables, paid app datasets). NOT public:
+//                                  functions/_middleware.js blocks direct /_data/* requests; Functions read
+//                                  it via env.ASSETS. Layout: see emitData() below and docs/ARCHITECTURE.md.
 //   dist/data/<state>/<year>.json  public fields only (src/data.mjs publicFields)
+//   dist/data/sources/<state>.json public source registry for a state
 //   dist/data/index.json           { states: { <state>: [years] } }
 //   dist/version.json              { version, builtAt, commit, dataVersion } (spec §84)
 //   dist/404.html, dist/500.html   error pages (noindex)
@@ -88,39 +89,8 @@ write(
 );
 
 // ---------------------------------------------------------------------------
-// Hunt data
-const dataIndex = { states: {} };
-let dataVersion = null;
-if (existsSync('data/states')) {
-  let publicFields = null;
-  if (existsSync('src/data.mjs')) {
-    try {
-      ({ publicFields } = await import(pathToFileURL('src/data.mjs').href));
-    } catch (e) {
-      console.warn(`warning: src/data.mjs failed to load (${e.message}); public data JSON skipped`);
-    }
-  } else console.warn('warning: src/data.mjs missing; public data JSON skipped');
-
-  cpSync('data/states', join(OUT, '_data', 'states'), { recursive: true });
-  for (const state of readdirSync('data/states').sort()) {
-    const dir = join('data/states', state);
-    if (!statSync(dir).isDirectory()) continue;
-    for (const f of readdirSync(dir).filter((n) => /^\d{4}\.json$/.test(n)).sort()) {
-      const year = Number(f.slice(0, 4));
-      const doc = JSON.parse(readFileSync(join(dir, f), 'utf8'));
-      (dataIndex.states[state] ||= []).push(year);
-      if (doc.verifiedAt && (!dataVersion || doc.verifiedAt > dataVersion)) dataVersion = doc.verifiedAt;
-      if (typeof publicFields === 'function') {
-        const out = join(OUT, 'data', state, f);
-        mkdirSync(dirname(out), { recursive: true });
-        const { hunts = [], ...meta } = doc;
-        writeFileSync(out, JSON.stringify({ ...meta, hunts: hunts.map((h) => publicFields(h)) }));
-      }
-    }
-  }
-}
-mkdirSync(join(OUT, 'data'), { recursive: true });
-writeFileSync(join(OUT, 'data', 'index.json'), JSON.stringify(dataIndex, null, 2));
+// Hunt data — see emitData() at the end of this file.
+const { dataIndex, dataVersion } = await emitData(OUT);
 
 // ---------------------------------------------------------------------------
 // Build version (spec §84)
@@ -167,3 +137,79 @@ console.log(
     `data: ${Object.keys(dataIndex.states).length} state(s)`
 );
 if (!existsSync(join(OUT, '_headers'))) console.warn('warning: _headers missing');
+
+// ---------------------------------------------------------------------------
+// emitData(): hunt data for the site and the API (owned by the engine/API work; keep other build steps out).
+//
+//   dist/_data/index.json                          { states: { <state>: [years] } }
+//   dist/_data/<state>/<year>/index.json           { state, year, status, verifiedAt, origin, count, hunts: Row[] }
+//        Row = every top-level HuntYear field (no details) + pointKey + appOdds (the app's odds label at every
+//        point level for both residencies, engine/<state>.js oddsTable). Read by GET /api/hunts.
+//   dist/_data/<state>/<year>/meta.json            the same without hunts (small; GET /api/hunt)
+//   dist/_data/<state>/<year>/hunts/<code>.json    one full HuntYear record (details included) + appOdds. GET /api/hunt.
+//                                                  <code> = slugify(huntCode), the same suffix as the hunt id.
+//   dist/_data/<state>/app/<name>.json             paid app datasets (draw-odds, projected-odds, harvest,
+//                                                  premium-hunts, extra/*) copied from data/app/<state>/.
+//   dist/_data/<state>/sources.json                the state's source registry (also public, below)
+//   dist/data/<state>/<year>.json                  public fields only (src/data.mjs publicFields)
+//   dist/data/sources/<state>.json                 source registry (public)
+//   dist/data/index.json                           { states: { <state>: [years] } }
+async function emitData(out) {
+  const dataIndex = { states: {} };
+  let dataVersion = null;
+  const PAID_APP_FILES = ['draw-odds.json', 'projected-odds.json', 'harvest.json', 'premium-hunts.json'];
+  const writeJson = (file, value) => {
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, JSON.stringify(value));
+  };
+  let lib = null;
+  try {
+    lib = await import(pathToFileURL('src/data.mjs').href);
+  } catch (e) {
+    console.warn(`warning: src/data.mjs failed to load (${e.message}); hunt data skipped`);
+  }
+  const { getAdapter } = await import(pathToFileURL('engine/index.js').href);
+  if (lib && existsSync('data/states')) {
+    for (const state of readdirSync('data/states').sort()) {
+      const dir = join('data/states', state);
+      if (!statSync(dir).isDirectory()) continue;
+      const adapter = getAdapter(state);
+      const sources = lib.loadSources(state);
+      writeJson(join(out, '_data', state, 'sources.json'), sources);
+      writeJson(join(out, 'data', 'sources', `${state}.json`), sources);
+      for (const f of readdirSync(dir).filter((n) => /^\d{4}\.json$/.test(n)).sort()) {
+        const year = Number(f.slice(0, 4));
+        const doc = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+        (dataIndex.states[state] ||= []).push(year);
+        if (doc.verifiedAt && (!dataVersion || doc.verifiedAt > dataVersion)) dataVersion = doc.verifiedAt;
+        const { hunts = [], ...meta } = doc;
+        const seen = new Map();
+        const rows = [];
+        for (const h of hunts) {
+          const code = lib.slugify(h.huntCode);
+          if (seen.has(code)) throw new Error(`emitData: ${state} ${year}: hunt codes "${seen.get(code)}" and "${h.huntCode}" share file name ${code}`);
+          seen.set(code, h.huntCode);
+          const table = adapter && typeof adapter.oddsTable === 'function' ? adapter.oddsTable(h) : null;
+          writeJson(join(out, '_data', state, String(year), 'hunts', `${code}.json`), table ? { ...h, appOdds: table } : h);
+          const { details, ...top } = h;
+          const row = { ...top };
+          if (details && details.pointKey) row.pointKey = details.pointKey;
+          if (table) row.appOdds = table;
+          rows.push(row);
+        }
+        writeJson(join(out, '_data', state, String(year), 'index.json'), { ...meta, count: rows.length, hunts: rows });
+        writeJson(join(out, '_data', state, String(year), 'meta.json'), { ...meta, count: rows.length });
+        writeJson(join(out, 'data', state, f), { ...meta, hunts: hunts.map((h) => lib.publicFields(h)) });
+      }
+      const appDir = join('data/app', state);
+      if (existsSync(appDir)) {
+        for (const name of PAID_APP_FILES) if (existsSync(join(appDir, name))) cpSync(join(appDir, name), join(out, '_data', state, 'app', name));
+        if (existsSync(join(appDir, 'extra'))) cpSync(join(appDir, 'extra'), join(out, '_data', state, 'app', 'extra'), { recursive: true });
+      }
+    }
+  }
+  writeJson(join(out, '_data', 'index.json'), dataIndex);
+  mkdirSync(join(out, 'data'), { recursive: true });
+  writeFileSync(join(out, 'data', 'index.json'), JSON.stringify(dataIndex, null, 2));
+  return { dataIndex, dataVersion };
+}

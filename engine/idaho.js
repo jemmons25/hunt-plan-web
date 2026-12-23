@@ -19,6 +19,10 @@ import {
   targetIdsFor,
   randomProjectYears,
   isNum,
+  appResidency,
+  appOddsLabelFromTable,
+  engineOddsFromApp,
+  hasAppRecord,
 } from './common.js';
 
 export const STATE = 'idaho';
@@ -33,7 +37,36 @@ export const IDAHO_RULES = Object.freeze({
 
 /** Historical odds in the hunter's residency pool. No points involved. */
 export function drawOdds(hunt, hunter) {
-  return computeOdds(hunt, residencyOf(hunter, STATE));
+  const residency = residencyOf(hunter, STATE);
+  const app = appDrawOdds(hunt, residency);
+  if (app) return app;
+  return computeOdds(hunt, residency);
+}
+
+/** The app's odds for an app hunt record: states/id/src/pack/rules.js planningOddsForResidency (no points). */
+export function appOdds(record, points, residency) {
+  return planningOddsForResidency(record, 0, appResidency(residency));
+}
+
+/** Engine odds from the Idaho app rules (app record or the build's precomputed table), else null. Never points. */
+export function appDrawOdds(hunt, residency) {
+  if (!residency) return null;
+  if (hasAppRecord(hunt)) return engineOddsFromApp(appOdds(hunt.details, 0, residency));
+  if (hunt?.appOdds) {
+    const label = appOddsLabelFromTable(hunt.appOdds, residency, 0);
+    if (label === null) return null;
+    return engineOddsFromApp({ label, detail: `IDFG ${hunt.year ?? ''} first drawing, first choice, ${appResidency(residency).toLowerCase()}s (Idaho HuntPlan app data). Open the hunt for IDFG's counts.` });
+  }
+  return null;
+}
+
+/** The app's odds label for both residencies (build-time table, paid). Idaho has no points: one row each. */
+export function oddsTable(hunt) {
+  if (!hunt?.details || hunt.details.huntNumber === undefined) return null; // build time: the full record
+  const r = planningOddsForResidency(hunt.details, 0, 'Resident').label;
+  const n = planningOddsForResidency(hunt.details, 0, 'Nonresident').label;
+  const second = secondChoiceChanceNumber(hunt.details);
+  return { maxPoints: 0, Resident: [r], Nonresident: [n], secondChoicePct: second === null ? null : second };
 }
 
 /** Classify by historical draw rate (common ODDS_THRESHOLDS); never "build". */
@@ -92,6 +125,244 @@ export function projectYears(hunter, plan = {}, years = 5) {
   return randomProjectYears(adapter, hunter, plan, years);
 }
 
+// ===========================================================================
+// Idaho HuntPlan app draw-odds rules — ported verbatim.
+//
+// Source (read-only app repo, branch multi-state): states/id/src/pack/rules.js
+//   COMPUTED_LABEL, NO_POINTS_TEXT, SECOND_CHOICE_COMBINED, isNonresident, residencyKey, finiteNumber,
+//   printedPercent, commas, plural, firstChoiceForResidency, firstChoiceSentence, workedOutNote, unlimitedNote,
+//   tagsText, secondChoiceSentence, secondDrawingSentence, nonResidentGeneralDrawRows, choiceText, ordinal,
+//   nonResidentGeneralOdds, agencyOddsSummary, projectedRecordForResidency, isRandomDrawHunt,
+//   actual2026OverallOdds, planningOddsForResidency (its per-object cache is kept, below), planningOddsUncached,
+//   randomOddsSummaryForHunt, targetPointsDisplay, isPremiumHuntRecord, secondChoiceChanceNumber,
+//   isSecondChoiceViable
+//
+// Bodies are the app's code unchanged (copied by tooling). `hunt` is the app's hunt record (HuntYear.details).
+// Idaho has no points: `points` is accepted and ignored, exactly as in the app.
+// tests/engine.test.mjs compares these with the app's own file in a node:vm sandbox.
+// ===========================================================================
+
+export const COMPUTED_LABEL = "Worked out by HuntPlan from the agency's counts. Not published by Idaho Department of Fish and Game.";
+export const NO_POINTS_TEXT = 'No points in Idaho (random draw)';
+export const SECOND_CHOICE_COMBINED = 'residents and nonresidents combined';
+function isNonresident(residency) {
+  return String(residency || '').toLowerCase().includes('non');
+}
+
+function residencyKey(residency) {
+  return isNonresident(residency) ? 'Nonresident' : 'Resident';
+}
+
+function finiteNumber(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
+export function printedPercent(value) {
+  const n = finiteNumber(value);
+  return n === null ? 'N/A' : `${n}%`;
+}
+
+function commas(n) {
+  const v = Number(n);
+  if (!Number.isFinite(v)) return String(n);
+  return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+function plural(n, one, many) {
+  return `${commas(n)} ${Number(n) === 1 ? one : many}`;
+}
+
+export function firstChoiceForResidency(hunt, residency = 'Resident') {
+  if (!hunt || hunt.isGeneral) return null;
+  const printed = hunt.drawOddsPrintedPct2026;
+  if (!printed || typeof printed !== 'object') return null;
+  const key = residencyKey(residency);
+  const nonres = key === 'Nonresident';
+  const applicants = finiteNumber(nonres ? hunt.nonResidentFirstChoiceApplicants2026 : hunt.residentFirstChoiceApplicants2026);
+  const drawn = finiteNumber(nonres ? hunt.nonResidentFirstChoiceDrawn2026 : hunt.residentFirstChoiceDrawn2026);
+  if (applicants === null && drawn === null) return null;
+  const printedPct = finiteNumber(printed[key]);
+  const workedOut = finiteNumber(hunt.drawnPctWorkedOut2026?.[key]);
+  return { residency: key, applicants, drawn, printedPct, workedOut };
+}
+
+function firstChoiceSentence(fc) {
+  if (!fc) return '';
+  const who = fc.residency === 'Nonresident' ? 'nonresidents' : 'residents';
+  const base = `${who}: ${commas(fc.drawn ?? 0)} of ${plural(fc.applicants ?? 0, 'applicant', 'applicants')} drew`;
+  const printed = fc.printedPct === null ? 'IDFG prints no percent (no applicants)' : `IDFG ${fc.printedPct}%`;
+  return `${base} (${printed})`;
+}
+
+function workedOutNote(hunt) {
+  const w = hunt?.drawnPctWorkedOut2026;
+  if (!w) return '';
+  const parts = [];
+  if (finiteNumber(w.Resident) !== null) parts.push(`residents ${w.Resident}%`);
+  if (finiteNumber(w.Nonresident) !== null) parts.push(`nonresidents ${w.Nonresident}%`);
+  return parts.length ? `Secondary figure: ${parts.join(', ')}. ${COMPUTED_LABEL}` : '';
+}
+
+function unlimitedNote(hunt) {
+  if (String(hunt?.tagsAuthorized2026 || '').toLowerCase() !== 'unlimited') return '';
+  const issued = finiteNumber(hunt.tagsIssued2026);
+  return issued === null ? 'Tags: Unlimited.' : `Tags: Unlimited (${commas(issued)} ${hunt.tagsIssued2026Label || 'tags issued in 2026'}).`;
+}
+
+function tagsText(hunt) {
+  const unlimited = unlimitedNote(hunt);
+  if (unlimited) return unlimited;
+  const tags = finiteNumber(hunt?.tagsAuthorized2026);
+  return tags === null ? '' : `${plural(tags, 'tag', 'tags')}.`;
+}
+
+function secondChoiceSentence(hunt) {
+  const apps = finiteNumber(hunt?.secondChoiceApplicants2026);
+  const drawn = finiteNumber(hunt?.secondChoiceDrawn2026);
+  if (apps === null) return '';
+  const pct = finiteNumber(hunt?.secondChoiceDrawOdds2026);
+  return `Second choice (${hunt.secondChoiceLabel || SECOND_CHOICE_COMBINED}): ${commas(drawn ?? 0)} of ${plural(apps, 'applicant', 'applicants')} drew${pct === null ? '' : ` (IDFG ${pct}%)`}.`;
+}
+
+function secondDrawingSentence(hunt) {
+  const d = hunt?.secondDrawing2026;
+  if (!d) return '';
+  const res = d.resident || {};
+  const nr = d.nonResident || {};
+  const pieces = [`${d.label || 'IDFG 2026 second drawing'}: ${plural(d.tagsAvailable ?? 0, 'tag', 'tags')} available`];
+  pieces.push(`residents ${commas(res.drawn ?? 0)} of ${commas(res.applicants ?? 0)} drew${finiteNumber(res.drawOddsPrinted) === null ? '' : ` (IDFG ${res.drawOddsPrinted}%)`}`);
+  pieces.push(`nonresidents ${commas(nr.drawn ?? 0)} of ${commas(nr.applicants ?? 0)} drew${finiteNumber(nr.drawOddsPrinted) === null ? '' : ` (IDFG ${nr.drawOddsPrinted}%)`}`);
+  if (finiteNumber(d.secondChoiceApplicants) !== null) pieces.push(`second choice (${d.secondChoiceLabel || SECOND_CHOICE_COMBINED}) ${commas(d.secondChoiceDrawn ?? 0)} of ${commas(d.secondChoiceApplicants)} drew${finiteNumber(d.secondChoiceDrawOddsPrinted) === null ? '' : ` (IDFG ${d.secondChoiceDrawOddsPrinted}%)`}`);
+  return pieces.join('; ') + '.';
+}
+
+export function nonResidentGeneralDrawRows(hunt) {
+  const d = hunt?.nonResidentGeneralDraw2026;
+  if (!d) return [];
+  if (Array.isArray(d.byUnit)) return d.byUnit.map((row) => ({ where: `Unit ${row.unit}`, drawCode: row.drawCode, tags: row.tags, choices: row.choices || [] }));
+  if (Array.isArray(d.choices)) return [{ where: hunt.elkZone ? `${hunt.elkZone} zone` : (hunt.huntName || 'Zone'), drawCode: d.drawCode, tags: d.tags, choices: d.choices }];
+  return [];
+}
+
+function choiceText(choice) {
+  const pct = finiteNumber(choice.drawOddsPrinted);
+  return `${ordinal(choice.choice)} choice ${commas(choice.drawn ?? 0)} of ${commas(choice.applicants ?? 0)} drew (${pct === null ? 'IDFG printed no percent' : `IDFG ${pct}%`})`;
+}
+
+function ordinal(n) {
+  return ({ 1: '1st', 2: '2nd', 3: '3rd' })[n] || `${n}th`;
+}
+
+function nonResidentGeneralOdds(hunt) {
+  const d = hunt?.nonResidentGeneralDraw2026;
+  if (!d) return null;
+  if (d.noOddsReason) return { label: 'N/A', detail: `${d.noOddsReason}. ${d.agencyDetail || ''}`.trim() };
+  const rows = nonResidentGeneralDrawRows(hunt);
+  if (!rows.length) return null;
+  const firsts = rows.map((row) => finiteNumber((row.choices.find((c) => Number(c.choice) === 1) || {}).drawOddsPrinted));
+  const printed = firsts.filter((value) => value !== null);
+  const same = printed.length === firsts.length && printed.every((value) => value === printed[0]);
+  const label = !printed.length ? 'NO APPS' : (same ? printedPercent(printed[0]) : 'Varies by unit');
+  const detail = `${d.label}. ` + rows.map((row) => `${row.where} (${row.drawCode}, ${plural(row.tags ?? 0, 'tag', 'tags')}): ${row.choices.map(choiceText).join('; ')}`).join('. ') + '.';
+  return { label, detail };
+}
+
+export function agencyOddsSummary(hunt) {
+  if (!hunt) return 'N/A';
+  if (hunt.isGeneral) {
+    const nr = nonResidentGeneralOdds(hunt);
+    const resident = hunt.nonResidentGeneralDraw2026?.residentNote || 'General season tag: no drawing for residents.';
+    return nr ? `${resident} Nonresidents: ${nr.detail}` : resident;
+  }
+  if (hunt.noOddsReason) return `${hunt.noOddsReason}. ${hunt.noOddsAgencyDetail || ''}`.trim();
+  const res = firstChoiceForResidency(hunt, 'Resident');
+  const nr = firstChoiceForResidency(hunt, 'Nonresident');
+  const parts = [`IDFG 2026 first drawing, first choice. ${tagsText(hunt)}`.trim()];
+  if (res) parts.push(firstChoiceSentence(res) + '.');
+  if (nr) parts.push(firstChoiceSentence(nr) + '.');
+  const second = secondChoiceSentence(hunt);
+  if (second) parts.push(second);
+  const drawing2 = secondDrawingSentence(hunt);
+  if (drawing2) parts.push(drawing2);
+  const worked = workedOutNote(hunt);
+  if (worked) parts.push(worked);
+  return parts.join(' ');
+}
+
+export function projectedRecordForResidency(hunt, residency = 'Resident') {
+  const records = hunt?.projected2027ByResidency || null;
+  if (!records) return null;
+  return records[residencyKey(residency)] || null;
+}
+
+export function isRandomDrawHunt(hunt, residency = 'Resident') {
+  if (!hunt) return false;
+  // Nonresident general deer and elk tags are drawn at random (RULES.md section 5).
+  if (hunt.isGeneral) return isNonresident(residency) && !!nonResidentGeneralOdds(hunt);
+  return true;
+}
+
+export function actual2026OverallOdds(hunt, residency = 'Resident') {
+  const odds = planningOddsForResidency(hunt, 0, residency);
+  if (!odds || odds.label === 'N/A' || odds.label === 'GEN') return null;
+  return { label: odds.label, detail: odds.detail };
+}
+
+function planningOddsUncached(hunt, residency) {
+  if (!hunt) return { label: 'N/A', detail: 'No hunt selected.' };
+  if (hunt.isGeneral) {
+    if (isNonresident(residency)) {
+      const nr = nonResidentGeneralOdds(hunt);
+      if (nr) return nr;
+    }
+    return { label: 'GEN', detail: hunt.nonResidentGeneralDraw2026?.residentNote || 'General season tag. No controlled-hunt drawing.' };
+  }
+  if (hunt.noOddsReason) return { label: 'N/A', detail: `${hunt.noOddsReason}. ${hunt.noOddsAgencyDetail || ''}`.trim() };
+  const fc = firstChoiceForResidency(hunt, residency);
+  const who = isNonresident(residency) ? 'nonresident' : 'resident';
+  if (!fc) return { label: 'N/A', detail: `IDFG's 2026 drawing odds have no ${who} line for this hunt.` };
+  if (!fc.applicants) return { label: 'NO APPS', detail: `No ${who}s listed this hunt as first choice in IDFG's 2026 first drawing. ${unlimitedNote(hunt)}`.trim() };
+  if (fc.printedPct === null) return { label: 'N/A', detail: `IDFG printed no ${who} percent for this hunt. ${firstChoiceSentence(fc)}.` };
+  return { label: printedPercent(fc.printedPct), detail: `IDFG 2026 first drawing, first choice, ${firstChoiceSentence(fc)}. ${unlimitedNote(hunt)}`.trim() };
+}
+
+export function randomOddsSummaryForHunt(hunt, residency = 'Resident') {
+  if (!hunt || (hunt.isGeneral && !isRandomDrawHunt(hunt, residency))) return { label: 'N/A', detail: '' };
+  return planningOddsForResidency(hunt, 0, residency);
+}
+
+export function targetPointsDisplay(hunt, residency = 'Resident') {
+  if (!hunt) return { label: 'Target', value: 'N/A' };
+  if (hunt.isGeneral) return { label: 'Target', value: 'GEN' };
+  return { label: 'Target', value: 'Random' };
+}
+
+export function isPremiumHuntRecord(hunt) {
+  return !!hunt?._isPremiumHunt;
+}
+
+export function secondChoiceChanceNumber(hunt) {
+  if (!hunt || hunt.isGeneral) return null;
+  return finiteNumber(hunt.secondChoiceDrawOdds2026);
+}
+
+export function isSecondChoiceViable(hunt) {
+  const drawn = finiteNumber(hunt?.secondChoiceDrawn2026);
+  return !hunt?.isGeneral && drawn !== null && drawn > 0;
+}
+// Idaho odds depend only on the hunt and residency (no points); the app keeps each hunt object's result
+// (states/id/src/pack/rules.js planningOddsForResidency). Returned objects are copies.
+const ODDS_CACHE = { Resident: new WeakMap(), Nonresident: new WeakMap() };
+export function planningOddsForResidency(hunt, points, residency = 'Resident') {
+  if (!hunt || typeof hunt !== 'object') return { label: 'N/A', detail: 'No hunt selected.' };
+  const cache = ODDS_CACHE[isNonresident(residency) ? 'Nonresident' : 'Resident'];
+  let result = cache.get(hunt);
+  if (!result) { result = planningOddsUncached(hunt, residency); cache.set(hunt, result); }
+  return { ...result };
+}
+
 /** The Idaho adapter object (ARCHITECTURE adapter interface). */
 export const adapter = Object.freeze({
   state: STATE,
@@ -102,6 +373,10 @@ export const adapter = Object.freeze({
   classify,
   recommend,
   projectYears,
+  appOdds,
+  oddsTable,
+  // The ported app functions the pages use directly (each takes the app record, HuntYear.details).
+  appRules: Object.freeze({ planningOddsForResidency, agencyOddsSummary, targetPointsDisplay, randomOddsSummaryForHunt, secondChoiceChanceNumber, isSecondChoiceViable }),
 });
 
 export default adapter;

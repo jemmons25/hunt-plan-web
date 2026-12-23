@@ -24,6 +24,13 @@ import {
   yearRange,
   planStartYear,
   CONFIDENCE,
+  ODDS_THRESHOLDS,
+  insufficient,
+  appFormatPercent,
+  appResidency,
+  appOddsLabelFromTable,
+  engineOddsFromApp,
+  hasAppRecord,
 } from './common.js';
 
 export const STATE = 'oregon';
@@ -57,6 +64,9 @@ export const OREGON_RULES = Object.freeze({
  * applications); a larger gap is "long-shot" (only the random pool is
  * realistically in play).
  */
+/** states/or/src/pack/rules.js STRATEGY_FIRST_CHOICE_DRAW_THRESHOLD: first-choice odds (%) the app's Strategy treats as a draw year. */
+export const STRATEGY_FIRST_CHOICE_DRAW_THRESHOLD = 90;
+
 export const OREGON_STRATEGY = Object.freeze({
   BUILD_GAP_MAX: 3,
 });
@@ -76,13 +86,17 @@ export function isPointHunt(hunt) {
  * flat `{ [species]: n }` map, or a per-state map `{ oregon: { [species]: n } }`.
  * Missing → 0 (a hunter with no recorded points has none).
  */
-export function pointsFor(hunter, species) {
+export function pointsFor(hunter, species, hunt) {
   const p = hunter?.points;
   if (!p || typeof p !== 'object') return 0;
   const src = p[STATE] && typeof p[STATE] === 'object' ? p[STATE] : p;
   const k = speciesKey(species);
+  // The app keys points by its own point key (species.js POINT_KEYS, e.g. "Buck Deer" → "buckDeer"), carried
+  // on each app hunt as details.pointKey (and on index rows as pointKey).
+  const pk = speciesKey(hunt?.details?.pointKey ?? hunt?.pointKey ?? '');
   for (const [key, v] of Object.entries(src)) {
-    if (speciesKey(key) === k && isNum(v)) return Math.max(0, Math.floor(v));
+    const kk = speciesKey(key);
+    if ((kk === k || (pk && kk === pk)) && isNum(Number(v)) && v !== '' && v !== null) return Math.max(0, Math.floor(Number(v)));
   }
   return 0;
 }
@@ -105,6 +119,8 @@ export function targetPoints(hunt, residency) {
   const min = isNum(pd?.min) ? pd.min : null;
   const max = isNum(pd?.max) ? pd.max : null;
   if (min === null && max === null) {
+    const app = appTargetPoints(hunt, residency);
+    if (app) return app;
     return { points: null, min: null, max: null, year, basis: `No ${year ?? ''} ${residency ?? ''} points-drawn data published for this hunt.`.replace(/\s+/g, ' '), confidence: CONFIDENCE.INSUFFICIENT };
   }
   const target = max ?? min;
@@ -126,6 +142,8 @@ export function targetPoints(hunt, residency) {
  */
 export function drawOdds(hunt, hunter) {
   const residency = residencyOf(hunter, STATE);
+  const app = appDrawOdds(hunt, residency, pointsFor(hunter, hunt?.species, hunt));
+  if (app) return app;
   const d = computeOdds(hunt, residency);
   if (d.odds === null) return d;
   if (isPremium(hunt)) return { ...d, basis: `${d.basis} Premium Hunt: separate random draw, points not used.` };
@@ -147,6 +165,18 @@ export function classify(hunt, hunter) {
   const residency = residencyOf(hunter, STATE);
   if (!residency || !isOpenTo(hunt, residency)) return 'unknown';
   if (isPremium(hunt)) return 'long-shot';
+  const app = appDrawOdds(hunt, residency, pointsFor(hunter, hunt?.species, hunt));
+  if (app) {
+    // App hunts: the app's odds for the hunter's own points decide. A point hunt the hunter cannot draw yet but
+    // whose app target point level is at most BUILD_GAP_MAX points away is "build".
+    if (app.odds === null) return 'unknown';
+    if (isPointHunt(hunt) && app.odds < ODDS_THRESHOLDS.STRETCH) {
+      const t = appTargetPoints(hunt, residency);
+      const pts = pointsFor(hunter, hunt.species, hunt);
+      if (t && isNum(t.points) && pts < t.points && t.points - pts <= OREGON_STRATEGY.BUILD_GAP_MAX) return 'build';
+    }
+    return classifyByOdds(app.odds);
+  }
   if (isPointHunt(hunt)) {
     const t = targetPoints(hunt, residency);
     if (t.confidence === CONFIDENCE.HISTORICAL) {
@@ -202,9 +232,11 @@ export function recommend(hunts, hunter, goals = {}) {
   }
   if (first) {
     const t = targetPoints(first.hunt, residency);
-    const pts = pointsFor(hunter, first.hunt.species);
+    const pts = pointsFor(hunter, first.hunt.species, first.hunt);
     const reason =
-      t.points === null
+      t.confidence === 'projection'
+        ? `First choice (points apply): ${first.basis || ''} ${t.basis}; you have ${pts}.`.replace(/\s+/g, ' ').trim()
+        : t.points === null
         ? `First choice (points apply). No points-drawn data for ${residency}s — draw position unknown.`
         : first.classification === 'realistic'
           ? `First choice: your ${pts} point(s) meet the ${t.year} level that drew (${t.points}). Drawing resets ${first.hunt.species} points.`
@@ -264,7 +296,7 @@ export function projectYears(hunter, plan = {}, years = 5) {
   const residency = residencyOf(hunter, STATE);
   const target = plan.target && isPointHunt(plan.target) ? plan.target : null;
   const species = plan.species ?? target?.species ?? null;
-  let pts = species ? pointsFor(hunter, species) : 0;
+  let pts = species ? pointsFor(hunter, species, target) : 0;
   const t = target ? targetPoints(target, residency) : null;
   const gain = OREGON_RULES.pointsPerUnsuccessfulYear;
   const out = [];
@@ -279,6 +311,14 @@ export function projectYears(hunter, plan = {}, years = 5) {
       continue;
     }
     const huntId = huntIdOf(target);
+    // App hunts: the app's Strategy treats a year as the planned draw year when the first-choice odds at the
+    // points held reach STRATEGY_FIRST_CHOICE_DRAW_THRESHOLD (states/or/src/pack/rules.js strategyMilestoneForHunt).
+    const app = appDrawOdds(target, residency, held);
+    if (!override && app && isNum(app.odds) && app.odds * 100 >= STRATEGY_FIRST_CHOICE_DRAW_THRESHOLD) {
+      pts = OREGON_RULES.resetOnFirstChoiceDraw ? 0 : held;
+      out.push({ ...base, action: 'burn', huntId, pointsAfter: pts, note: `Projected draw: the app's odds at ${held} point${held === 1 ? '' : 's'} are ${app.label} (${target.year ?? ''} data). Points reset after drawing a first choice.`.replace(/\s+\)/, ')') });
+      continue;
+    }
     if (override === 'burn' || (!override && t.points !== null && held >= t.points)) {
       pts = OREGON_RULES.resetOnFirstChoiceDraw ? 0 : held;
       out.push({
@@ -314,6 +354,508 @@ export function projectYears(hunter, plan = {}, years = 5) {
   return out;
 }
 
+// ---------------------------------------------------------------------------
+// Website side of the app rules (below): turn the app's { label, detail } into engine odds.
+
+/** The app's planning odds for an app hunt record: states/or/src/pack/rules.js planningOddsForResidency. */
+export function appOdds(record, points, residency) {
+  return planningOddsForResidency(record, Math.max(0, Number(points) || 0), appResidency(residency));
+}
+
+/**
+ * Engine odds from the app's rules for a hunt that carries the app record (details) or the build's
+ * precomputed table (appOdds). Null for hunts without either (generic HuntYear math is used then).
+ */
+export function appDrawOdds(hunt, residency, points) {
+  if (!residency) return null;
+  if (hasAppRecord(hunt)) return engineOddsFromApp(appOdds(hunt.details, points, residency), { points });
+  if (hunt?.appOdds) {
+    const label = appOddsLabelFromTable(hunt.appOdds, residency, points);
+    if (label === null) return null;
+    return engineOddsFromApp(
+      { label, detail: `OR HuntPlan odds at ${points} point${points === 1 ? '' : 's'} for ${appResidency(residency).toLowerCase()}s (${hunt.year ?? ''} app data). Open the hunt for the full line.` },
+      { points },
+    );
+  }
+  return null;
+}
+
+/** The app's target point level (2027 projection), or null. states/or/src/pack/rules.js targetPointDisplayFromProjection. */
+export function appTargetPoints(hunt, residency) {
+  const R = appResidency(residency);
+  let pts = null;
+  if (hasAppRecord(hunt)) {
+    const t = targetPointDisplayFromProjection(hunt.details, R);
+    pts = t ? t.points : null;
+  } else if (hunt?.appOdds?.target) {
+    pts = hunt.appOdds.target[R] ?? null;
+  }
+  if (!isNum(pts)) return null;
+  return {
+    points: pts, min: null, max: null, year: 2027,
+    basis: `OR HuntPlan 2027 projected target: ${pts} point${pts === 1 ? '' : 's'} (a projection, not a published number)`,
+    confidence: 'projection',
+  };
+}
+
+/** Highest point level in an app record's point rows (resident modeled rows, both residencies' 2026 rows, 2025 rows). */
+export function maxPointRow(record) {
+  let m = 0;
+  const see = (v) => { const n = Number(v); if (Number.isFinite(n) && n > m) m = n; };
+  for (const r of Object.values(record?.modeledDrawOddsByPoint || {})) see(r?.points);
+  for (const k of ['Resident', 'Nonresident', 'All']) {
+    const rec = record?.projected2027ByResidency?.[k];
+    for (const r of rec?.oddsByPoint2026 || []) see(r?.points);
+    for (const r of rec?.projected2027DrawOdds || []) see(r?.points);
+  }
+  for (const r of record?.pointDrawRows || []) see(r?.points);
+  see(record?.modeledMaxApplicantPoint);
+  return m;
+}
+
+/**
+ * The app's odds label at every point level, both residencies, for one hunt (build-time table, paid).
+ * Rows run 0..maxPoints where maxPoints = max(20, highest point row + 1); above that the app's label does not change.
+ */
+export function oddsTable(hunt) {
+  const record = hunt?.details;
+  if (!hunt?.details || hunt.details.huntNumber === undefined) return null; // build time: the full record
+  const maxPoints = Math.max(20, Math.floor(maxPointRow(record)) + 1);
+  const out = { maxPoints, Resident: [], Nonresident: [], target: {}, poolStart: {} };
+  for (const R of ['Resident', 'Nonresident']) {
+    for (let p = 0; p <= maxPoints; p++) out[R].push(planningOddsForResidency(record, p, R).label);
+    const t = targetPointDisplayFromProjection(record, R);
+    out.target[R] = t && isNum(t.points) ? t.points : null;
+    const ps = preferencePoolStartPointsForHunt(record, R);
+    out.poolStart[R] = isNum(ps) ? ps : null;
+  }
+  out.targetLabel = String(labelFor(record));
+  return out;
+}
+
+// ===========================================================================
+// OR HuntPlan app draw-odds rules — ported verbatim.
+//
+// Source (read-only app repo, branch multi-state):
+//   states/or/src/pack/rules.js           projectedRecordForResidency, projectedRangeForPoint, isRandomDrawHunt,
+//                                         actual2026OverallOdds, actual2026OddsForPoint,
+//                                         targetPointDisplayFromProjection, fiftyPercentDisplayFromProjection,
+//                                         labelFor, targetPointsDisplay, preferencePoolStartPointsForHunt,
+//                                         isBelowPreferencePoolStart, planningRandomOddsForBelowPool,
+//                                         planningOddsForResidency, drawOddsForPoint,
+//                                         residentModeledPointRowsForDisplay, pointRowsForDrawTable,
+//                                         firstChoiceApplicantsForHunt, tagsAuthorizedForHunt,
+//                                         allFirstChoiceApplicantsDraw, firstChoiceAllDrawDetail,
+//                                         randomOddsSummaryForHunt, isPremiumHuntRecord, isSecondChoiceViable,
+//                                         secondChoiceChanceNumber
+//   states/or/plugins/nonResident/index.js nonResidentCapPercentForHunt, estimateNonResidentTagCap,
+//                                         getNonResidentPointRow, formatPercentLabel,
+//                                         nonResidentProjectedRowForPoint, nonResidentOddsForPoint,
+//                                         oddsForResidency, nonResidentTargetPointsLabel
+//   app/src/core/format.js               formatPercent (common.js appFormatPercent)
+//
+// The function bodies below are the app's code unchanged (copied by tooling, not retyped), so the website shows
+// exactly the label and wording the app shows. `hunt` here is the app's own hunt record, which the website keeps
+// as HuntYear.details. Residency is the app's word: 'Resident' | 'Nonresident'.
+// tests/engine.test.mjs runs the app's own files in a node:vm sandbox and compares every hunt x residency x points.
+// Do not edit these functions by hand: re-port them when the app changes.
+// ===========================================================================
+
+const formatPercent = appFormatPercent;
+
+export function projectedRecordForResidency(hunt, residency = 'Resident') {
+  const records = hunt?.projected2027ByResidency || null;
+  if (!records) return null;
+  return records[residency] || records.Resident || records.All || null;
+}
+
+export function projectedRangeForPoint(hunt, points, residency = 'Resident') {
+  const rec = projectedRecordForResidency(hunt, residency);
+  const p = Math.max(0, Number(points) || 0);
+  const rows = Array.isArray(rec?.projected2027DrawOdds) ? rec.projected2027DrawOdds : [];
+  const found = rows.find((row) => Number(row.points) === p);
+  if (found?.range?.label) return found.range.label;
+  const rawRows = Array.isArray(rec?.oddsByPoint2026) ? rec.oddsByPoint2026 : [];
+  const raw = rawRows.find((row) => Number(row.points) === p);
+  return raw?.projected2027Range?.label || null;
+}
+
+export function isRandomDrawHunt(hunt, residency = 'Resident') {
+  if (!hunt || hunt.isGeneral) return false;
+  const rec = projectedRecordForResidency(hunt, residency);
+  return rec?.pointBased === false || String(hunt?.targetPointsLabel || '').toLowerCase() === 'random';
+}
+
+export function actual2026OverallOdds(hunt, residency = 'Resident') {
+  const rec = projectedRecordForResidency(hunt, residency);
+  const projectedRows = Array.isArray(rec?.projected2027DrawOdds) ? rec.projected2027DrawOdds : [];
+  const overall = projectedRows.find((row) => row && (row.points === null || row.points === undefined) && row.source2026ActualOddsPct !== undefined && row.source2026ActualOddsPct !== null);
+  if (!overall) return null;
+  return {
+    label: formatPercent(overall.source2026ActualOddsPct),
+    detail: `${formatPercent(overall.source2026ActualOddsPct)} actual 2026 overall first-choice draw result for ${residency}.`
+  };
+}
+
+export function actual2026OddsForPoint(hunt, points, residency = 'Resident') {
+  const rec = projectedRecordForResidency(hunt, residency);
+  const randomOverall = isRandomDrawHunt(hunt, residency) ? actual2026OverallOdds(hunt, residency) : null;
+  if (randomOverall) return randomOverall;
+  const p = Math.max(0, Number(points) || 0);
+  const rawRows = Array.isArray(rec?.oddsByPoint2026) ? rec.oddsByPoint2026 : [];
+  const raw = rawRows.find((row) => Number(row.points) === p);
+  if (raw && raw.oddsPct !== undefined && raw.oddsPct !== null) {
+    return { label: formatPercent(raw.oddsPct), detail: `${formatPercent(raw.oddsPct)} actual 2026 result at ${p} point${p === 1 ? '' : 's'} for ${residency}.` };
+  }
+  return null;
+}
+
+export function targetPointDisplayFromProjection(hunt, residency = 'Resident') {
+  const rec = projectedRecordForResidency(hunt, residency);
+  const target = rec?.targetPointLevel;
+  if (target && target.points !== undefined && target.points !== null) {
+    const range = target.range2027?.label;
+    return { points: Number(target.points), label: `${target.points} pt${Number(target.points) === 1 ? '' : 's'}`, range };
+  }
+  return null;
+}
+
+export function fiftyPercentDisplayFromProjection(hunt, residency = 'Resident') {
+  const rec = projectedRecordForResidency(hunt, residency);
+  const level = rec?.fiftyPercentPointLevel;
+  if (level && level.points !== undefined && level.points !== null) {
+    const range = level.range2027?.label;
+    return { points: Number(level.points), label: `${level.points} pt${Number(level.points) === 1 ? '' : 's'}`, range };
+  }
+  return null;
+}
+
+export function labelFor(hunt) {
+  if (hunt.isGeneral) return 'GEN';
+  const projected = targetPointDisplayFromProjection(hunt, 'Resident');
+  if (projected && Number.isFinite(Number(projected.points))) return String(projected.points);
+  if (hunt.targetPointsLabel !== undefined && hunt.targetPointsLabel !== null) return String(hunt.targetPointsLabel);
+  if (hunt.targetPoints === 0) return '0';
+  if (hunt.isNew) return 'NEW';
+  return hunt.targetPoints ?? 'N/A';
+}
+
+export function targetPointsDisplay(hunt, residency = 'Resident') {
+  if (!hunt) return { label: 'Target', value: 'N/A' };
+  if (hunt.isGeneral) return { label: 'Target', value: 'GEN' };
+  const projected = targetPointDisplayFromProjection(hunt, residency);
+  if (projected) return { label: 'Target', value: projected.label };
+  if (hunt.species === 'Bighorn Sheep' || hunt.species === 'Rocky Mountain Goat') return { label: 'Target', value: 'Random' };
+  return { label: 'Target', value: labelFor(hunt) };
+}
+
+export function preferencePoolStartPointsForHunt(hunt, residency = 'Resident') {
+  if (!hunt || hunt.isGeneral || isRandomDrawHunt(hunt, residency)) return null;
+  const level = fiftyPercentDisplayFromProjection(hunt, residency);
+  if (level && Number.isFinite(Number(level.points))) return Number(level.points);
+  const rec = projectedRecordForResidency(hunt, residency);
+  const rows = Array.isArray(rec?.oddsByPoint2026) ? rec.oddsByPoint2026 : [];
+  const meaningful = rows
+    .map((row) => ({ points: Number(row.points), oddsPct: Number(row.oddsPct ?? row.residentDrawPct ?? row.totalDrawPct) }))
+    .filter((row) => Number.isFinite(row.points) && Number.isFinite(row.oddsPct) && row.oddsPct >= 10)
+    .sort((a, b) => a.points - b.points);
+  if (meaningful.length) return meaningful[0].points;
+  const target = targetPointDisplayFromProjection(hunt, residency);
+  if (target && Number.isFinite(Number(target.points))) return Number(target.points);
+  return null;
+}
+
+export function isBelowPreferencePoolStart(hunt, points, residency = 'Resident') {
+  const p = Math.max(0, Number(points) || 0);
+  const start = preferencePoolStartPointsForHunt(hunt, residency);
+  return Number.isFinite(Number(start)) && p < Number(start);
+}
+
+export function planningRandomOddsForBelowPool(hunt, points, residency = 'Resident') {
+  if (!isBelowPreferencePoolStart(hunt, points, residency)) return null;
+  const random = randomOddsSummaryForHunt(hunt, residency);
+  if (!random || !random.label || random.label === 'N/A') return null;
+  const start = preferencePoolStartPointsForHunt(hunt, residency);
+  const p = Math.max(0, Number(points) || 0);
+  return {
+    label: random.label,
+    detail: `Below the loaded point-pool cutoff of ${start} point${Number(start) === 1 ? '' : 's'}. Your ${p} point${p === 1 ? '' : 's'} do not improve this first-choice hunt; planning odds use the shared 25% random pool. ${random.detail || ''}`.trim(),
+    planningUsesRandomPool: true,
+    pointPoolStart: start
+  };
+}
+
+export function planningOddsForResidency(hunt, points, residency = 'Resident') {
+  const p = Math.max(0, Number(points) || 0);
+  const randomOverride = planningRandomOddsForBelowPool(hunt, p, residency);
+  if (randomOverride) return randomOverride;
+  return oddsForResidency(hunt, p, residency, drawOddsForPoint);
+}
+
+export function drawOddsForPoint(hunt, points) {
+  if (!hunt) return { label: 'N/A', detail: 'No hunt selected.' };
+  const p = Math.max(0, Number(points) || 0);
+  if (hunt.isGeneral) return { label: 'GEN', detail: 'General tag. No controlled-draw odds needed.' };
+  if (allFirstChoiceApplicantsDraw(hunt)) {
+    return { label: '100%', detail: `All first-choice applicants drew in the loaded draw data (${firstChoiceAllDrawDetail(hunt)}). Points do not reduce that first-choice chance.` };
+  }
+  const belowPoolRandom = planningRandomOddsForBelowPool(hunt, p, 'Resident');
+  if (belowPoolRandom) return belowPoolRandom;
+  const modeled = hunt.modeledDrawOddsByPoint || {};
+  const exact = modeled[String(p)];
+  if (exact && exact.status === 'NO_APPS') {
+    const maxModeledPoint = Math.max(...Object.values(modeled).map((row) => Number(row.points)).filter(Number.isFinite));
+    if (Number.isFinite(maxModeledPoint) && p > maxModeledPoint) return { label: '100%', detail: `Above highest resident modeled point row. Display guarded so higher points never show lower odds.` };
+    return { label: 'NO APPS', detail: `No resident first-choice applicants were listed at ${p} point${p === 1 ? '' : 's'} in the 2026 row history.` };
+  }
+  if (exact && exact.modeledDrawPct !== undefined && exact.modeledDrawPct !== null && Number.isFinite(Number(exact.modeledDrawPct))) {
+    const rows = residentModeledPointRowsForDisplay(hunt);
+    const row = rows.find((item) => item.points === p);
+    const pct = row ? row.oddsPct : Number(exact.modeledDrawPct);
+    return {
+      label: formatPercent(pct),
+      detail: `${formatPercent(pct)} resident odds at ${p} point${p === 1 ? '' : 's'} from the loaded 2026 point row. Use the Random Chance row when below the point-pool cutoff.`
+    };
+  }
+  const actual2026 = actual2026OddsForPoint(hunt, p, 'Resident');
+  if (actual2026) return actual2026;
+  if (hunt.isNew) {
+    const target = Number(hunt.modelTargetPoints || hunt.targetPoints || hunt.pointValueLabel);
+    if (Number.isFinite(target)) {
+      const diff = Math.max(0, target - p);
+      const pct = Math.max(2, Math.min(95, 95 - diff * 22));
+      return { label: formatPercent(pct), detail: `New hunt estimate using the 2026 deer model. Estimated target ${target} point${target === 1 ? '' : 's'}; hunter/party has ${p}.` };
+    }
+    return { label: 'N/A', detail: 'New hunt. No direct 2025 draw history and no model estimate loaded.' };
+  }
+  const maxApplicantPoint = Number(hunt.modeledMaxApplicantPoint);
+  if (Number.isFinite(maxApplicantPoint) && p > maxApplicantPoint) {
+    return { label: '100%', detail: `No resident applicants were listed at ${p} points in 2025, and that level is above the highest applicant point row.` };
+  }
+  return { label: 'N/A', detail: `No 2025 resident point-row data was listed at ${p} point${p === 1 ? '' : 's'}.` };
+}
+
+export function residentModeledPointRowsForDisplay(hunt) {
+  const modeled = hunt?.modeledDrawOddsByPoint || null;
+  if (!modeled || typeof modeled !== 'object') return [];
+  let runningOdds = 0;
+  return Object.values(modeled)
+    .map((row) => ({
+      points: Number(row.points),
+      applicants: Number(row.residentApplicants ?? 0),
+      drawn: Number(row.preferenceDrawn ?? 0),
+      oddsPct: Number(row.modeledDrawPct),
+      projected: row.projected2027Range?.label || row.range?.label || null,
+      source: 'modeled-resident-preference'
+    }))
+    .filter((row) => Number.isFinite(row.points) && Number.isFinite(row.oddsPct))
+    .sort((a, b) => a.points - b.points)
+    .map((row) => {
+      runningOdds = Math.max(runningOdds, row.oddsPct);
+      return { ...row, oddsPct: runningOdds };
+    });
+}
+
+export function pointRowsForDrawTable(hunt, residency = 'Resident') {
+  if (String(residency || '').toLowerCase() !== 'nonresident' && allFirstChoiceApplicantsDraw(hunt)) return [];
+  if (String(residency || '').toLowerCase() !== 'nonresident') {
+    const modeledRows = residentModeledPointRowsForDisplay(hunt);
+    if (modeledRows.length) return modeledRows;
+  }
+  const rec = projectedRecordForResidency(hunt, residency);
+  const rawRows = Array.isArray(rec?.oddsByPoint2026) ? rec.oddsByPoint2026.slice() : [];
+  let runningOdds = 0;
+  return rawRows
+    .map((row) => ({
+      points: Number(row.points),
+      applicants: Number(row.applicants ?? row.residentApplicants ?? row.totalApplicants ?? 0),
+      drawn: Number(row.drawn ?? row.residentDrawn ?? row.totalDrawn ?? 0),
+      oddsPct: Number(row.oddsPct ?? row.residentDrawPct ?? row.totalDrawPct),
+      projected: row.projected2027Range?.label || row.range?.label || null,
+      source: 'loaded-point-row'
+    }))
+    .filter((row) => Number.isFinite(row.points))
+    .sort((a, b) => a.points - b.points)
+    .map((row) => {
+      if (Number.isFinite(row.oddsPct)) {
+        runningOdds = Math.max(runningOdds, row.oddsPct);
+        return { ...row, oddsPct: runningOdds };
+      }
+      return row;
+    });
+}
+
+export function firstChoiceApplicantsForHunt(hunt) {
+  const candidates = [
+    hunt?.firstChoiceApplicants2026,
+    hunt?.firstChoiceApplicants,
+    hunt?.firstChoiceApplicants2025,
+    hunt?.totalFirstChoiceApplicants,
+  ];
+  const found = candidates.find((value) => Number.isFinite(Number(value)) && Number(value) >= 0);
+  return found === undefined ? null : Number(found);
+}
+
+export function tagsAuthorizedForHunt(hunt) {
+  const candidates = [hunt?.tagsAuthorized2026, hunt?.tagsAuthorized, hunt?.tags];
+  const found = candidates.find((value) => Number.isFinite(Number(value)) && Number(value) >= 0);
+  return found === undefined ? null : Number(found);
+}
+
+export function allFirstChoiceApplicantsDraw(hunt) {
+  if (!hunt || hunt.isGeneral) return false;
+  const tags = tagsAuthorizedForHunt(hunt);
+  const firstChoiceApps = firstChoiceApplicantsForHunt(hunt);
+  return Number.isFinite(tags) && Number.isFinite(firstChoiceApps) && firstChoiceApps > 0 && tags >= firstChoiceApps;
+}
+
+export function firstChoiceAllDrawDetail(hunt) {
+  const tags = tagsAuthorizedForHunt(hunt);
+  const firstChoiceApps = firstChoiceApplicantsForHunt(hunt);
+  const leftover = Number.isFinite(tags) && Number.isFinite(firstChoiceApps) ? Math.max(0, tags - firstChoiceApps) : null;
+  const pieces = [];
+  if (Number.isFinite(firstChoiceApps)) pieces.push(`${firstChoiceApps.toLocaleString()} first-choice apps`);
+  if (Number.isFinite(tags)) pieces.push(`${tags.toLocaleString()} tags`);
+  if (Number.isFinite(leftover)) pieces.push(`${leftover.toLocaleString()} est. leftover`);
+  return pieces.length ? pieces.join(' / ') : 'all first-choice applicants drew';
+}
+
+export function randomOddsSummaryForHunt(hunt, residency = 'Resident') {
+  if (!hunt || hunt.isGeneral) return { label: 'N/A', detail: '' };
+  const lower = String(residency || '').toLowerCase();
+  if (!lower.includes('non') && allFirstChoiceApplicantsDraw(hunt)) {
+    return { label: '100%', detail: firstChoiceAllDrawDetail(hunt) };
+  }
+  const exact = lower.includes('non') ? hunt.nonresidentRandomOddsPctApprox : hunt.modeledRandomOddsPct;
+  if (exact !== undefined && exact !== null && exact !== '' && Number.isFinite(Number(exact))) {
+    const pool = hunt.modeledRandomPoolApplicants ? `${Number(hunt.modeledRandomPoolApplicants).toLocaleString()} pool apps` : '';
+    const tags = hunt.modeledRandomTags ? `${hunt.modeledRandomTags} random tags` : '';
+    return { label: formatPercent(exact), detail: [tags, pool].filter(Boolean).join(' / ') };
+  }
+  const overall = actual2026OverallOdds(hunt, residency);
+  if (overall) return { label: overall.label, detail: 'overall random/no-point result' };
+  return { label: 'N/A', detail: 'random pool not loaded' };
+}
+
+export function isPremiumHuntRecord(hunt) {
+  const species = String(hunt?.species || '').toLowerCase();
+  const weapon = String(hunt?.weaponType || '').toLowerCase();
+  const code = String(hunt?.huntNumber || '').toLowerCase();
+  return !!hunt?._isPremiumHunt || species.includes('premium') || weapon === 'premium' || code.includes('premium');
+}
+
+export function isSecondChoiceViable(hunt) {
+  const status = String(hunt?.secondChoiceStatus || '').toLowerCase();
+  if (status.includes('likely')) return true;
+  const tags = Number(hunt?.tagsAuthorized2026);
+  const first = Number(hunt?.firstChoiceApplicants2025);
+  return Number.isFinite(tags) && Number.isFinite(first) && tags > first;
+}
+
+export function secondChoiceChanceNumber(hunt) {
+  if (!hunt) return null;
+  if (!isSecondChoiceViable(hunt)) return 0;
+  const tags = Number(hunt.tagsAuthorized2026);
+  const first = Number(hunt.firstChoiceApplicants2025);
+  const second = Number(hunt.secondChoiceApplicants2025);
+  if (Number.isFinite(tags) && Number.isFinite(first) && Number.isFinite(second) && second > 0) {
+    return Math.max(1, Math.min(100, Math.round(((tags - first) / second) * 100)));
+  }
+  return 75;
+}
+// ---- states/or/plugins/nonResident/index.js
+function nonResidentCapPercentForHunt(hunt) {
+  const species = String(hunt?.species || '').toLowerCase();
+  if (species.includes('pronghorn')) return 3;
+  if (species.includes('deer') || species.includes('elk') || species.includes('bear')) return 5;
+  if (species.includes('goat') || species.includes('sheep')) return 10;
+  return 5;
+}
+
+function estimateNonResidentTagCap(hunt) {
+  const explicit = Number(hunt?.nonResidentTags2026 ?? hunt?.nonresidentTags2026 ?? hunt?.nonResidentTagsAuthorized2026);
+  if (Number.isFinite(explicit) && explicit >= 0) return explicit;
+  const total = Number(hunt?.tagsAuthorized2026 ?? hunt?.totalTags ?? hunt?.tags);
+  if (!Number.isFinite(total) || total <= 0) return null;
+  const cap = nonResidentCapPercentForHunt(hunt) / 100;
+  return Math.max(0, Math.floor(total * cap));
+}
+
+function getNonResidentPointRow(hunt, points) {
+  const rows = Array.isArray(hunt?.pointDrawRows) ? hunt.pointDrawRows : [];
+  const p = Math.max(0, Number(points) || 0);
+  return rows.find((row) => Number(row.points) === p) || null;
+}
+
+function formatPercentLabel(pct) {
+  const n = Number(pct);
+  if (!Number.isFinite(n)) return 'N/A';
+  if (n >= 99.95) return '100%';
+  if (n <= 0) return '0%';
+  if (n < 0.1) return `${n.toFixed(2)}%`;
+  if (n < 1) return `${n.toFixed(1)}%`;
+  return `${Math.round(n)}%`;
+}
+
+function nonResidentProjectedRowForPoint(hunt, points) {
+  const p = Math.max(0, Number(points) || 0);
+  const nr = hunt?.projected2027ByResidency?.Nonresident;
+  const rows = Array.isArray(nr?.oddsByPoint2026) ? nr.oddsByPoint2026 : [];
+  return rows.find((row) => Number(row.points) === p) || null;
+}
+
+function nonResidentOddsForPoint(hunt, points) {
+  if (!hunt) return { label: 'N/A', detail: 'No hunt selected.' };
+  if (hunt.isGeneral) return { label: 'GEN', detail: 'General tag. No controlled-draw odds needed.' };
+  const p = Math.max(0, Number(points) || 0);
+  const nrRecord = hunt?.projected2027ByResidency?.Nonresident;
+  const projectedOverall = Array.isArray(nrRecord?.projected2027DrawOdds)
+    ? nrRecord.projected2027DrawOdds.find((row) => row && (row.points === null || row.points === undefined) && row.source2026ActualOddsPct !== undefined && row.source2026ActualOddsPct !== null)
+    : null;
+  if ((nrRecord?.pointBased === false || String(hunt?.targetPointsLabel || '').toLowerCase() === 'random') && projectedOverall) {
+    return { label: formatPercentLabel(projectedOverall.source2026ActualOddsPct), detail: `${formatPercentLabel(projectedOverall.source2026ActualOddsPct)} actual 2026 nonresident overall first-choice draw result.` };
+  }
+  const projectedRow = nonResidentProjectedRowForPoint(hunt, p);
+  if (projectedRow) {
+    const applicants = Number(projectedRow.applicants) || 0;
+    const drawn = Number(projectedRow.drawn) || 0;
+    const pct = Number(projectedRow.oddsPct);
+    if (applicants <= 0) return { label: 'NO APPS', detail: `No nonresident first-choice applicants were listed at ${p} point${p === 1 ? '' : 's'} in the loaded 2026 results.` };
+    return { label: formatPercentLabel(pct), detail: `${drawn} of ${applicants} nonresident applicant${applicants === 1 ? '' : 's'} drew at ${p} point${p === 1 ? '' : 's'} in the loaded 2026 results.` };
+  }
+  const nr = hunt?.projected2027ByResidency?.Nonresident;
+  if (nr?.dataUnavailable) return { label: 'Unavailable', detail: 'No true nonresident 2026 point row was loaded for this hunt. Resident odds are not used as a substitute.' };
+  const row = getNonResidentPointRow(hunt, p);
+  const cap = estimateNonResidentTagCap(hunt);
+  const capText = cap === null ? 'unknown nonresident cap' : `estimated nonresident cap: ${cap} tag${cap === 1 ? '' : 's'}`;
+  if (row) {
+    const applicants = Number(row.nonResidentApplicants) || 0;
+    const drawn = Number(row.nonResidentDrawn) || 0;
+    if (applicants <= 0) return { label: 'NO APPS', detail: `No nonresident first-choice applicants were listed at ${p} point${p === 1 ? '' : 's'}. ${capText}.` };
+    const pct = Math.max(0, Math.min(100, (drawn / applicants) * 100));
+    return { label: formatPercentLabel(pct), detail: `${drawn} of ${applicants} nonresident applicant${applicants === 1 ? '' : 's'} drew at ${p} point${p === 1 ? '' : 's'}. ${capText}.` };
+  }
+  return { label: 'Unavailable', detail: `No true nonresident point-row data was loaded at ${p} point${p === 1 ? '' : 's'}. Resident odds are not used as a substitute.` };
+}
+
+function oddsForResidency(hunt, points, residency, residentOddsFn) {
+  return residency === 'Nonresident' ? nonResidentOddsForPoint(hunt, points) : residentOddsFn(hunt, points);
+}
+
+function nonResidentTargetPointsLabel(hunt) {
+  if (!hunt || hunt.isGeneral) return 'GEN';
+  const target = hunt?.projected2027ByResidency?.Nonresident?.targetPointLevel;
+  if (target && Number.isFinite(Number(target.points))) return String(target.points);
+  const rows = Array.isArray(hunt?.projected2027ByResidency?.Nonresident?.oddsByPoint2026) ? hunt.projected2027ByResidency.Nonresident.oddsByPoint2026 : [];
+  const hit = rows
+    .filter((row) => Number(row.applicants) > 0)
+    .map((row) => ({ points: Number(row.points), applicants: Number(row.applicants), drawn: Number(row.drawn) || 0 }))
+    .filter((row) => Number.isFinite(row.points) && row.applicants > 0)
+    .sort((a, b) => a.points - b.points)
+    .find((row) => row.drawn / row.applicants >= 0.90);
+  return hit ? String(hit.points) : 'NR unavailable';
+}
+
 /** The Oregon adapter object (ARCHITECTURE adapter interface). */
 export const adapter = Object.freeze({
   state: STATE,
@@ -325,6 +867,10 @@ export const adapter = Object.freeze({
   recommend,
   projectYears,
   targetPoints,
+  appOdds,
+  oddsTable,
+  // The ported app functions the pages use directly (each takes the app record, HuntYear.details).
+  appRules: Object.freeze({ planningOddsForResidency, pointRowsForDrawTable, targetPointsDisplay, labelFor, randomOddsSummaryForHunt, secondChoiceChanceNumber, isSecondChoiceViable, nonResidentTargetPointsLabel, projectedRangeForPoint }),
 });
 
 export default adapter;

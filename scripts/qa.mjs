@@ -3,11 +3,19 @@
 //
 //   node scripts/qa.mjs              build dist/, serve it, run every check
 //   node scripts/qa.mjs --no-build   reuse the existing dist/
-//   QA_MAX_PAGES=500 node scripts/qa.mjs   browser-check more pages (default 250)
+//   node scripts/qa.mjs --full       browser-check every page (slow: ~1,600 pages; or QA_FULL=1)
+//   QA_HUNT_SAMPLE=30 QA_UNIT_SAMPLE=10 QA_SEED=159   browser sample sizes per state and the sample seed
+//   QA_DIST=/tmp/copy node scripts/qa.mjs --no-build   check a copy of dist/ (e.g. while others rebuild)
+//
+// Static checks (every page): CSP-safe markup, banned text, head metadata, links, sitemap, hunt pages carry
+// hunt code + official source + disclaimer, no paid fields in public HTML or /data JSON, video URLs only on
+// the allowed video host, legacy URLs (/privacy.html …) resolve to real pages.
+// Browser checks (Chromium, 1366px and 360px): every top-level page, plus a deterministic sample of
+// QA_HUNT_SAMPLE hunt pages and QA_UNIT_SAMPLE unit pages per state (same seed → same pages).
 //
 // Serves dist/ with a tiny static server that behaves like Cloudflare Pages for
-// static files (directory index.html, /dir → /dir/ redirect, real 404 status with
-// 404.html, the `/*` headers from _headers incl. the CSP). There is no backend:
+// static files (_redirects rules first, then directory index.html, /dir → /dir/ redirect,
+// real 404 status with 404.html, the headers from _headers incl. the CSP). There is no backend:
 // /api/* returns 503 JSON and failed /api/* fetches are not counted as errors.
 //
 // Needs Playwright with Chromium. Locally a global install works
@@ -22,8 +30,12 @@ import { join, extname, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const DIST = join(ROOT, 'dist');
-const MAX_PAGES = Number(process.env.QA_MAX_PAGES || 250);
+const DIST = process.env.QA_DIST ? resolve(process.env.QA_DIST) : join(ROOT, 'dist'); // QA_DIST: check a copy (--no-build)
+const QA_FULL = process.env.QA_FULL === '1' || process.argv.includes('--full');
+const HUNT_SAMPLE = Number(process.env.QA_HUNT_SAMPLE || 30);
+const UNIT_SAMPLE = Number(process.env.QA_UNIT_SAMPLE || 10);
+const OTHER_SAMPLE = Number(process.env.QA_OTHER_SAMPLE || 10); // other large generated page sets
+const SEED = Number(process.env.QA_SEED || 159);
 
 // ---------------------------------------------------------------------------
 // Required URLs
@@ -39,9 +51,14 @@ const CONTRACT_ROUTES = [ // docs/ARCHITECTURE.md mount points + data status (§
   '/hunts/compare/', '/account/reset/', '/five-year-plan/', '/data-status/', '/apps/', '/states/',
 ];
 const REQUIRED = [...new Set([...DIRECT_ROUTES, ...COMPLIANCE_ROUTES, ...CONTRACT_ROUTES])];
+// Old single-file URLs (the previous site, store listings, app links). Each must end on a real 200 page.
+const LEGACY_ROUTES = ['/privacy.html', '/privacy-choices.html', '/terms.html', '/support.html'];
 
-const PUBLIC_FIELDS = new Set(['id', 'huntKey', 'state', 'year', 'huntCode', 'name', 'species', 'weapon', 'residency',
-  'units', 'seasonStart', 'seasonEnd', 'bagLimit', 'sourceIds']);
+// Public/paid split comes from src/data.mjs so QA and the build can never disagree.
+const { PUBLIC_FIELDS: PUBLIC_FIELD_LIST, isPublicDetail, slugify } = await import(new URL('../src/data.mjs', import.meta.url).href);
+const PUBLIC_FIELDS = new Set([...PUBLIC_FIELD_LIST, 'details']);
+// App files that are paid as a whole (docs/APP-DATA.md); they may only live under dist/_data/.
+const PAID_APP_FILES = /^(draw-odds|projected-odds|harvest|premium-hunts)\.json$/;
 
 // Visible-text strings that must never ship (§98).
 const BAD_TEXT = [
@@ -78,27 +95,81 @@ if (!existsSync(join(DIST, 'index.html'))) {
 const { SITE } = await import(new URL('../site.config.mjs', import.meta.url).href);
 
 // ---------------------------------------------------------------------------
-// _headers: apply the `/*` block (minus HSTS/upgrade-insecure-requests, which
-// don't make sense on http://127.0.0.1) so CSP violations show up in the browser.
-function globalHeaders() {
-  const out = {};
-  if (!existsSync(join(DIST, '_headers'))) return out;
-  let inGlobal = false;
+// _headers: every block that matches the path, like Cloudflare Pages (minus HSTS/upgrade-insecure-requests,
+// which don't make sense on http://127.0.0.1) so CSP violations show up in the browser.
+const ruleRegex = (pattern) => {
+  // Cloudflare syntax: `*` = splat (any characters), `:name` = one path segment.
+  let re = '';
+  for (const part of pattern.split(/(\*|:[A-Za-z]\w*)/)) {
+    if (part === '*') re += '(?<splat>.*)';
+    else if (/^:[A-Za-z]\w*$/.test(part)) re += `(?<${part.slice(1)}>[^/]+)`;
+    else re += part.replace(/[.+?^${}()|[\]\\]/g, '\\$&');
+  }
+  return new RegExp(`^${re}$`);
+};
+function parseHeaders() {
+  const blocks = [];
+  if (!existsSync(join(DIST, '_headers'))) return blocks;
+  let cur = null;
   for (const line of readFileSync(join(DIST, '_headers'), 'utf8').split('\n')) {
     if (!line.trim() || line.trim().startsWith('#')) continue;
-    if (!/^\s/.test(line)) { inGlobal = line.trim() === '/*'; continue; }
-    if (!inGlobal) continue;
+    if (!/^\s/.test(line)) {
+      const pattern = line.trim();
+      cur = /^https?:/.test(pattern) ? null : { pattern, re: ruleRegex(pattern), headers: {} };
+      if (cur) blocks.push(cur);
+      continue;
+    }
+    if (!cur) continue;
     const i = line.indexOf(':');
     const k = line.slice(0, i).trim();
     let v = line.slice(i + 1).trim();
     if (/^strict-transport-security$/i.test(k)) continue;
     if (/^content-security-policy$/i.test(k)) v = v.replace(/;\s*upgrade-insecure-requests/, '');
-    out[k] = v;
+    cur.headers[k] = cur.headers[k] ? `${cur.headers[k]}, ${v}` : v;
   }
-  return out;
+  return blocks;
 }
-const HEADERS = globalHeaders();
+const HEADER_BLOCKS = parseHeaders();
+const headersFor = (path) => {
+  const out = {};
+  for (const b of HEADER_BLOCKS) if (b.re.test(path)) Object.assign(out, b.headers);
+  return out;
+};
+const HEADERS = HEADER_BLOCKS.find((b) => b.pattern === '/*')?.headers || {};
 if (!HEADERS['Content-Security-Policy']) fail('_headers', 'no Content-Security-Policy on /*');
+if (!/max-age=\d+/.test(headersFor('/data/oregon/2026.json')['Cache-Control'] || '')) fail('_headers', 'no Cache-Control for /data/*');
+
+// _redirects (Cloudflare Pages semantics): first matching rule wins and runs before static files;
+// `*` → :splat, `:name` placeholders; status 301/302/303/307/308 redirect (default 302), 200 rewrites.
+function parseRedirects() {
+  const rules = [];
+  const f = join(DIST, '_redirects');
+  if (!existsSync(f)) return rules;
+  readFileSync(f, 'utf8').split('\n').forEach((raw, n) => {
+    const line = raw.replace(/#.*$/, '').trim();
+    if (!line) return;
+    const [from, to, code = '302', ...rest] = line.split(/\s+/);
+    const where = `_redirects line ${n + 1}`;
+    const status = Number(code.replace(/!$/, ''));
+    if (!from || !to || rest.length || ![200, 301, 302, 303, 307, 308].includes(status)) return fail(where, `cannot parse "${line}"`);
+    if (!from.startsWith('/')) return fail(where, `source must start with / ("${from}")`);
+    if (status === 200 && /\*/.test(from) && /^\/(index\.html)?$/.test(to)) fail(where, `catch-all "${line}" serves the homepage for every URL (missing pages would return 200)`);
+    rules.push({ from, to, status, re: ruleRegex(from) });
+  });
+  if (rules.length > 2100) fail('_redirects', `${rules.length} rules (Cloudflare Pages limit: 2,000 static + 100 dynamic)`);
+  return rules;
+}
+const REDIRECTS = parseRedirects();
+const matchRedirect = (path) => {
+  for (const r of REDIRECTS) {
+    const m = path.match(r.re);
+    if (!m) continue;
+    let to = r.to;
+    for (const [k, v] of Object.entries(m.groups || {})) to = to.replaceAll(`:${k}`, v ?? '');
+    return { ...r, to };
+  }
+  return null;
+};
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -111,13 +182,16 @@ const server = createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   let p = decodeURIComponent(url.pathname);
   const send = (status, body, type, extra = {}) => {
-    res.writeHead(status, { ...HEADERS, 'Content-Type': type, ...extra });
+    res.writeHead(status, { ...headersFor(p), 'Content-Type': type, ...extra });
     res.end(req.method === 'HEAD' ? undefined : body);
   };
   if (p.startsWith('/api/') || p.startsWith('/_data/')) {
     return send(503, JSON.stringify({ error: 'no backend in static QA server' }), 'application/json');
   }
   if (p.includes('..') || /^\/_(headers|routes\.json|redirects)$/.test(p)) return notFound();
+  const rd = matchRedirect(p);
+  if (rd && rd.status !== 200) return send(rd.status, '', 'text/plain', { Location: rd.to + (rd.to.includes('?') ? '' : url.search) });
+  if (rd) p = new URL(rd.to, 'http://x').pathname; // 200 = rewrite: serve the target, URL stays
   let file = join(DIST, p);
   if (existsSync(file) && statSync(file).isDirectory()) {
     if (!p.endsWith('/')) return send(308, '', 'text/plain', { Location: p + '/' + url.search });
@@ -133,7 +207,7 @@ const server = createServer((req, res) => {
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const BASE = `http://127.0.0.1:${server.address().port}`;
-log(`serving dist/ at ${BASE}`);
+log(`serving ${DIST === join(ROOT, "dist") ? "dist/" : DIST} at ${BASE}`);
 
 // ---------------------------------------------------------------------------
 // Static checks on dist/ files
@@ -214,14 +288,137 @@ log(`static checks on ${htmlFiles.length} HTML files`);
   }
 }
 
-// Public data JSON must contain public fields only (§38).
-for (const f of files.filter((f) => /[\\/]dist[\\/]data[\\/][^\\/]+[\\/]\d{4}\.json$/.test(f))) {
-  const doc = JSON.parse(readFileSync(f, 'utf8'));
-  for (const h of doc.hunts || []) {
-    const extra = Object.keys(h).filter((k) => !PUBLIC_FIELDS.has(k));
-    if (extra.length) { fail(routeOf(f), `paid fields in public data: ${extra.join(', ')}`); break; }
+// ---------------------------------------------------------------------------
+// Paid data must never reach public files (§38). Public = src/data.mjs PUBLIC_FIELDS + `details` filtered by
+// isPublicDetail; everything else (odds, applicants, points, projections, harvest …) is paid and may only be
+// in dist/_data/ (blocked by the API middleware).
+const SRC_STATES = join(ROOT, 'data', 'states');
+const huntsByRoute = new Map(); // "/oregon/hunts/119a/" → Set of hunt codes
+const paidDetailKeys = new Set();
+for (const state of existsSync(SRC_STATES) ? readdirSync(SRC_STATES) : []) {
+  const dir = join(SRC_STATES, state);
+  if (!statSync(dir).isDirectory()) continue;
+  for (const f of readdirSync(dir).filter((n) => /^\d{4}\.json$/.test(n))) {
+    let doc;
+    try { doc = JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch { continue; }
+    for (const h of doc.hunts || []) {
+      if (h.huntCode == null) continue;
+      const r = `/${state}/hunts/${slugify(h.huntCode)}/`;
+      if (!huntsByRoute.has(r)) huntsByRoute.set(r, new Set());
+      huntsByRoute.get(r).add(String(h.huntCode));
+      for (const k of Object.keys(h.details || {})) if (!isPublicDetail(k)) paidDetailKeys.add(k);
+    }
   }
 }
+for (const k of PUBLIC_FIELD_LIST) paidDetailKeys.delete(k);
+// Distinctive paid key names (camelCase or with digits, 8+ characters: "pointDrawRows", not "description")
+// are searched for in every public HTML/JSON/JS file; generic names are only checked inside hunt records.
+const DISTINCT_PAID = [...paidDetailKeys].filter((k) => k.length >= 8 && /[A-Z0-9_]/.test(k));
+const PAID_TOP = ['tags', 'drawType', 'applicants', 'successful', 'pointsDrawn', 'harvestSuccess', 'conflicts', 'notes'];
+const paidKeyRe = DISTINCT_PAID.length
+  ? new RegExp(`["'](${DISTINCT_PAID.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})["']\\s*:`)
+  : null;
+log(`paid-field scan: ${DISTINCT_PAID.length} distinctive paid detail keys`);
+
+const relDist = (f) => f.slice(DIST.length).replace(/\\/g, '/');
+const publicDist = (f) => !relDist(f).startsWith('/_data/');
+const dataJson = files.filter((f) => /^\/data\/.+\.json$/.test(relDist(f)));
+for (const f of dataJson) {
+  const where = routeOf(f);
+  const name = f.split(/[\\/]/).pop();
+  if (relDist(f).startsWith('/data/app/') && (PAID_APP_FILES.test(name) || relDist(f).includes('/extra/'))) {
+    fail(where, 'paid app file published under /data/ (must stay in _data/)');
+    continue;
+  }
+  let doc;
+  try { doc = JSON.parse(readFileSync(f, 'utf8')); } catch (e) { fail(where, `invalid JSON: ${e.message}`); continue; }
+  const hunts = Array.isArray(doc?.hunts) ? doc.hunts : [];
+  let reported = 0;
+  for (const h of hunts) {
+    if (!h || typeof h !== 'object' || reported >= 3) continue;
+    const extra = Object.keys(h).filter((k) => !PUBLIC_FIELDS.has(k));
+    const paidDetails = Object.keys(h.details && typeof h.details === 'object' ? h.details : {}).filter((k) => !isPublicDetail(k));
+    if (extra.length || paidDetails.length) {
+      reported++;
+      fail(where, `paid fields in public data (hunt ${h.huntCode ?? h.id}): ${[...extra, ...paidDetails.map((k) => 'details.' + k)].join(', ')}`);
+    }
+  }
+}
+// Paid key names anywhere in public HTML / JSON / JS (embedded JSON, data blobs).
+for (const f of files.filter((f) => publicDist(f) && /\.(html|json|js|mjs)$/.test(f))) {
+  const body = readFileSync(f, 'utf8');
+  const m = paidKeyRe && body.match(paidKeyRe);
+  if (m) fail(routeOf(f), `public file contains paid field "${m[1]}"`);
+  if (/\.html$/.test(f)) {
+    for (const k of PAID_TOP) {
+      if (new RegExp(`"${k}"\\s*:\\s*[\\[{0-9"]`).test(body.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')) &&
+          /"huntCode"\s*:/.test(body)) { fail(routeOf(f), `embedded hunt data contains paid field "${k}"`); break; }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Hunt pages: every one names its hunt code, cites an official source and carries the disclaimer.
+const HUNT_ROUTE = /^\/([a-z-]+)\/hunts\/([^/]+)\/$/;
+const UNIT_ROUTE = /^\/([a-z-]+)\/units\/([^/]+)\/$/;
+let huntPages = 0;
+for (const f of htmlFiles) {
+  const route = routeOf(f);
+  const m = route.match(HUNT_ROUTE);
+  if (!m || m[1] === 'hunts') continue;
+  huntPages++;
+  const html = readFileSync(f, 'utf8');
+  const main = html.match(/<main[^>]*>([\s\S]*)<\/main>/)?.[1] ?? html;
+  const text = visibleText(main);
+  const codes = huntsByRoute.get(route);
+  if (!codes) fail(route, 'hunt page for a hunt code that is not in data/states/');
+  else if (![...codes].some((c) => text.includes(c) || text.toUpperCase().includes(c.toUpperCase()))) fail(route, `hunt code ${[...codes].join('/')} not shown on the page`);
+  if (!/official sources?/i.test(text)) fail(route, 'hunt page has no "Official source(s)" section');
+  if (!/not affiliated with/i.test(visibleText(html))) fail(route, 'hunt page has no government non-affiliation disclaimer');
+}
+log(`hunt-page checks on ${huntPages} hunt pages`);
+
+// ---------------------------------------------------------------------------
+// Videos: every video/poster URL in public files must be https on the app's video host
+// (data/app/<state>/videos.json baseUrl), and the CSP must allow that host for media.
+const VIDEO_HOSTS = new Set();
+for (const state of existsSync(join(ROOT, 'data', 'app')) ? readdirSync(join(ROOT, 'data', 'app')) : []) {
+  const vf = join(ROOT, 'data', 'app', state, 'videos.json');
+  if (!existsSync(vf)) continue;
+  try {
+    const v = JSON.parse(readFileSync(vf, 'utf8'));
+    if (v.baseUrl) VIDEO_HOSTS.add(new URL(v.baseUrl).host);
+  } catch (e) { fail(`data/app/${state}/videos.json`, `unreadable: ${e.message}`); }
+}
+{
+  const csp = HEADERS['Content-Security-Policy'] || '';
+  const directive = (name) => (csp.split(';').map((d) => d.trim()).find((d) => d.startsWith(name + ' ')) || '').split(/\s+/).slice(1);
+  const media = directive('media-src');
+  const img = directive('img-src');
+  for (const host of VIDEO_HOSTS) {
+    if (!media.some((src) => src === `https://${host}` || src === host)) fail('_headers', `CSP media-src does not allow the video host https://${host}`);
+    if (!img.some((src) => src === `https://${host}` || src === host)) fail('_headers', `CSP img-src does not allow video posters from https://${host}`);
+  }
+  if (media.some((s) => s === '*' || s === 'https:' || /\*\./.test(s))) fail('_headers', `CSP media-src is too broad: ${media.join(' ')}`);
+}
+const VIDEO_URL_RE = /https?:\/\/[^\s"'<>()\\]+?\.(?:mp4|m4v|webm|mov|m3u8)(?=[\s"'<>()\\?#]|$)/gi;
+const VIDEO_ATTR_RE = /<(?:video|source)\b[^>]*\s(?:src|poster)="([^"]+)"/gi;
+let videoRefs = 0;
+for (const f of files.filter((f) => publicDist(f) && /\.(html|json|js|mjs)$/.test(f))) {
+  const body = readFileSync(f, 'utf8');
+  const urls = new Set([...body.matchAll(VIDEO_URL_RE)].map((m) => m[0]));
+  if (f.endsWith('.html')) for (const m of body.matchAll(VIDEO_ATTR_RE)) urls.add(m[1].replace(/&amp;/g, '&'));
+  for (const raw of urls) {
+    videoRefs++;
+    let u;
+    try { u = new URL(raw, SITE.url + '/'); } catch { fail(routeOf(f), `bad video URL ${raw}`); continue; }
+    if (u.protocol !== 'https:' || !VIDEO_HOSTS.has(u.host)) {
+      fail(routeOf(f), `video URL not on the allowed host (${[...VIDEO_HOSTS].join(', ') || 'none configured'}): ${raw.slice(0, 120)}`);
+    }
+  }
+}
+log(`video URL checks: ${videoRefs} reference(s), allowed host(s): ${[...VIDEO_HOSTS].join(', ') || 'none'}`);
+
 for (const need of ['version.json', 'robots.txt', 'sitemap.xml', '404.html', '500.html', 'site.webmanifest', 'apple-touch-icon.png', '_routes.json', 'data/index.json']) {
   if (!existsSync(join(DIST, need))) fail('dist', `missing ${need}`);
 }
@@ -255,6 +452,28 @@ for (const route of REQUIRED) {
   const words = visibleText(main).trim().split(' ').length;
   if (words < 25) fail(route, `too little content in <main> (${words} words)`);
 }
+// Legacy URLs: follow redirects (max 5 hops) and require a real page at the end.
+for (const route of LEGACY_ROUTES) {
+  let path = route;
+  let r;
+  const hops = [];
+  for (let i = 0; i < 6; i++) {
+    r = await status(path);
+    if (![301, 302, 303, 307, 308].includes(r.status) || !r.location) break;
+    path = new URL(r.location, BASE + path).pathname;
+    hops.push(`${r.status} → ${path}`);
+  }
+  const via = hops.length ? ` (${hops.join(', ')})` : '';
+  if (r.status !== 200) { fail(route, `legacy URL ends with ${r.status}${via}`); continue; }
+  const title = r.body.match(/<title>([^<]*)<\/title>/)?.[1];
+  if (title === homeTitle) fail(route, `legacy URL lands on the homepage${via}`);
+  const main = r.body.match(/<main[^>]*>([\s\S]*)<\/main>/)?.[1] || '';
+  const words = visibleText(main).trim().split(' ').length;
+  if (words < 25) fail(route, `legacy URL lands on a page with too little content (${words} words)${via}`);
+  const want = route.replace(/\.html$/, '/');
+  if (path !== want) fail(route, `legacy URL lands on ${path}, expected ${want}${via}`);
+}
+
 const nf = await status('/qa-this-page-does-not-exist/');
 if (nf.status !== 404) fail('/qa-this-page-does-not-exist/', `unknown URL returned ${nf.status}, expected 404`);
 const noSlash = await status('/oregon');
@@ -323,11 +542,46 @@ const pw = loadPlaywright();
 if (!pw) {
   fail('playwright', 'not installed (npm i -D playwright && npx playwright install chromium)');
 } else {
-  // Shallow pages first; generated hunt pages are sampled when there are many.
+  // Every top-level page; generated hunt/unit pages are sampled per state with a fixed seed, so a failure
+  // can be reproduced (same QA_SEED → same pages). QA_FULL=1 checks them all.
   const routes = [...pageRoutes].sort((a, b) => a.split('/').length - b.split('/').length || a.localeCompare(b));
-  const required = new Set(REQUIRED);
-  const toCheck = [...new Set([...routes.filter((r) => required.has(r)), ...routes])].slice(0, MAX_PAGES);
-  if (routes.length > toCheck.length) log(`browser-checking ${toCheck.length} of ${routes.length} pages (QA_MAX_PAGES)`);
+  const groups = new Map(); // "oregon hunts" → routes
+  const top = [];
+  for (const r of routes) {
+    const parts = r.split('/').filter(Boolean);
+    if (parts.length === 3 && r.endsWith('/') && parts[0] !== 'hunts') {
+      const key = `${parts[0]} ${parts[1]}`;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(r);
+    } else top.push(r);
+  }
+  // mulberry32: tiny deterministic PRNG.
+  const rng = (seed) => () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const sample = (list, n, seedText) => {
+    if (QA_FULL || list.length <= n) return list;
+    let h = SEED;
+    for (const c of seedText) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+    const rand = rng(h);
+    const a = [...list].sort();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a.slice(0, n);
+  };
+  const toCheck = [...top];
+  const summary = [];
+  for (const [key, list] of [...groups].sort()) {
+    const kind = key.split(' ')[1];
+    // Small sets (state sub-pages like /oregon/units/, /apps/oregon/) are checked in full.
+    const n = kind === 'hunts' ? HUNT_SAMPLE : kind === 'units' ? UNIT_SAMPLE : list.length > 40 ? OTHER_SAMPLE : list.length;
+    const picked = sample(list, n, key);
+    toCheck.push(...picked);
+    if (picked.length < list.length) summary.push(`${key} ${picked.length}/${list.length}`);
+  }
+  log(`browser-checking ${toCheck.length} of ${routes.length} pages${summary.length ? ` (sampled, seed ${SEED}: ${summary.join(', ')})` : ''}`);
   toCheck.push('/404.html', '/500.html');
 
   const browser = await pw.chromium.launch();
