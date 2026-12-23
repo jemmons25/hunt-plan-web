@@ -4,6 +4,8 @@
 //   data/sources/<state>.json        source registry (Source[])
 //   data/states/<state>/<year>.json  { state, year, status, verifiedAt, hunts: HuntYear[] }
 //   data/CHANGELOG.json              [{ date, state, year, summary }]
+//   data/app/manifest.json           what scripts/sync-app-data.mjs synced from the app repo
+//   data/app/<state>/<name>.json     everything else the apps hold (docs/APP-DATA.md)
 //
 // Only files with status "verified" are returned by default. A state with no
 // verified file has no data → callers must show "Data Coming Soon" (spec §99).
@@ -40,11 +42,50 @@ export const RESIDENCIES = ['resident', 'nonresident', 'both'];
 // pointsDrawn === null and may not use drawType "preference-point".
 export const POINT_STATES = ['oregon'];
 export const OREGON_DRAW_TYPES = ['preference-point', 'premium-random'];
+// Hunts synced from the OR HuntPlan app (files with an `origin` block) also carry the app's own classification:
+// "random" for Oregon's random-only species (bighorn sheep, mountain goat) and "other" for general-season lines.
+export const OREGON_APP_DRAW_TYPES = [...OREGON_DRAW_TYPES, 'random', 'other'];
 
 export const PUBLIC_FIELDS = [
   'id', 'huntKey', 'state', 'year', 'huntCode', 'name', 'species', 'weapon',
   'residency', 'units', 'seasonStart', 'seasonEnd', 'bagLimit', 'sourceIds',
 ];
+
+// ---------------------------------------------------------------------------
+// Public vs paid fields inside `hunt.details` (app-synced hunts, docs/APP-DATA.md).
+// Allowlist: any detail field not listed here is paid. Matches what the apps show free (hunt list, seasons,
+// weapons, bag limits, tags, official descriptions, unit, land and access text); draw odds tables, projections,
+// harvest/success statistics, point and strategy fields are paid.
+
+export const PUBLIC_DETAIL_FIELDS = new Set([
+  'huntNumber', 'huntName', 'huntNameNote', 'species', 'speciesAgency', 'series', 'pointKey', 'state',
+  'unitNumber', 'unitName', 'unitCodes', 'huntArea', 'huntAreaCode', 'elkZone', 'elkTag',
+  'weaponType', 'weaponTypePrinted', 'bagLimit', 'seasonStart', 'seasonEnd', 'seasonDatesText', 'seasonDates', 'seasonType',
+  'tagsIssued2026', 'tagsIssued2026Label', 'tagsIssued2026Source', 'tagsPrintedText', 'residentTags2026', 'nonResidentTags2026',
+  'nonResidentTagLimitsByUnit', 'zoneTagLimits2026',
+  'isGeneral', 'isNew', 'isYouth', 'isControlled', 'isExtraTagHunt', 'isOutfitterAllocated', 'isPrivateLandOnly',
+  'closedToNonresidents', 'closedToNonresidentsNote', 'huntIdIsAgencyNumber',
+  'regulationPage', 'sourcePage', 'sourceFile', 'agencySource', 'restrictionNotes', 'boundaryDescription',
+  'specialRequirement', 'specialRequirementSource', 'cwdTestingRequired',
+  'officialDescriptionTitle', 'officialDescriptionFull', 'officialDescriptionPreview', 'officialDescriptionSource', 'hasOfficialMap',
+  'mapSourceUrl', 'tmaMapUrl', 'travelManagementArea', 'tmaDetails', 'accessNotes', 'conditionalAccessText',
+  'publicLandText', 'huntableLandText', 'publicLandPercent', 'huntableLandPercent', 'idfgLandByManager', 'idfgLandByManagerNote',
+  'wildernessDetails', 'wildernessAreaNames', 'wildernessRules',
+  'legacyHunts', 'legacySummary', 'transitionSource', 'deerTransitionNote', 'newHuntHistoryNote',
+  'deerHerdRangeName', 'deerHerdRangeCode', 'deerHerdDataNote', 'deerPopulation2022', 'deerGrowth5Year', 'deerConcernLevel',
+  'bullCowRatio', 'buckDoeRatio', 'herdObjectiveStatus', 'estimatedElkPopulation', 'elkSurveyUnit', 'elkDataSource',
+  'recapVideoKey', 'shownInApp',
+]);
+const PUBLIC_DETAIL_PATTERNS = [/^tagsAuthorized\d{4}$/];
+export const isPublicDetail = (k) => PUBLIC_DETAIL_FIELDS.has(k) || PUBLIC_DETAIL_PATTERNS.some((re) => re.test(k));
+
+/** Public subset of an app-synced hunt's `details` object. */
+export function publicDetails(details) {
+  const out = {};
+  if (!details || typeof details !== 'object') return out;
+  for (const [k, v] of Object.entries(details)) if (isPublicDetail(k)) out[k] = v;
+  return out;
+}
 
 export function dataDir(opts = {}) {
   return opts.dataDir || process.env.HUNTPLAN_DATA_DIR || DEFAULT_DATA_DIR;
@@ -136,11 +177,37 @@ export function loadHunts(state, year, opts = {}) {
   return Array.isArray(file.hunts) ? file.hunts : [];
 }
 
-/** Copy of a hunt with only the free (public) fields. */
+/**
+ * Copy of a hunt with only the free (public) fields. App-synced hunts also keep the public part of
+ * `details` (see PUBLIC_DETAIL_FIELDS); hunts without `details` are unchanged.
+ */
 export function publicFields(hunt) {
   const out = {};
   for (const key of PUBLIC_FIELDS) if (key in hunt) out[key] = hunt[key];
+  if (hunt && hunt.details && typeof hunt.details === 'object') out.details = publicDetails(hunt.details);
   return out;
+}
+
+// ---------------------------------------------------------------------------
+// App data (data/app/, written by scripts/sync-app-data.mjs; shapes in docs/APP-DATA.md)
+
+/** data/app/manifest.json, or null when the app data has never been synced. */
+export function loadAppManifest(opts = {}) {
+  const path = join(dataDir(opts), 'app', 'manifest.json');
+  return existsSync(path) ? readJson(path) : null;
+}
+
+/** One data/app/<state>/<name>.json file (name without ".json"), or null when missing. */
+export function loadAppFile(state, name, opts = {}) {
+  const file = name.endsWith('.json') ? name : `${name}.json`;
+  const path = join(dataDir(opts), 'app', state, file);
+  return existsSync(path) ? readJson(path) : null;
+}
+
+/** The manifest entry for a state, or null. */
+export function appStateInfo(state, opts = {}) {
+  const m = loadAppManifest(opts);
+  return (m && Array.isArray(m.states) && m.states.find((s) => s.slug === state)) || null;
 }
 
 /** Changelog entries, newest first. */

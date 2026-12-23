@@ -346,15 +346,34 @@ describe('src/data.mjs loaders', () => {
     assert.ok('tags' in hunt, 'original object untouched');
   });
 
-  test('real registry is category-level, homepage-only and unverified', () => {
+  test('real registry: curated entries are category-level and unverified; app entries come from the sync', () => {
     for (const state of ['oregon', 'idaho', 'new-mexico']) {
-      const sources = loadSources(state);
-      assert.equal(sources.length, 7);
-      assert.equal(new Set(sources.map((s) => s.url)).size, 1);
-      assert.ok(sources.every((s) => s.year === null && s.retrievedAt === null));
+      const curated = loadSources(state).filter((s) => !s.id.startsWith(`${state}-app-`));
+      assert.equal(curated.length, 7);
+      assert.equal(new Set(curated.map((s) => s.url)).size, 1);
+      assert.ok(curated.every((s) => s.year === null && s.retrievedAt === null));
     }
     assert.deepEqual(loadSources('wyoming'), []);
-    assert.equal(existsSync(join(ROOT, 'data', 'states')), false, 'no invented data files in data/');
+  });
+
+  test('every real data/states file was synced from the app repo (no hand-made or invented hunts in data/)', () => {
+    const statesDir = join(ROOT, 'data', 'states');
+    if (!existsSync(statesDir)) return;
+    const manifest = JSON.parse(readFileSync(join(ROOT, 'data', 'app', 'manifest.json'), 'utf8'));
+    for (const state of readdirSync(statesDir)) {
+      const info = manifest.states.find((s) => s.slug === state);
+      assert.ok(info, `${state} is not in data/app/manifest.json`);
+      for (const f of readdirSync(join(statesDir, state))) {
+        const doc = JSON.parse(readFileSync(join(statesDir, state, f), 'utf8'));
+        assert.ok(doc.origin && doc.origin.pack === info.pack, `${state}/${f} has no app origin`);
+        assert.equal(doc.status, 'verified');
+        assert.ok(info.years.includes(doc.year));
+        assert.equal(doc.hunts.length, info.huntCount);
+        assert.ok(doc.hunts.every((h) => h.details && typeof h.details === 'object'));
+        const appIds = new Set(loadSources(state).filter((s) => s.id.startsWith(`${state}-app-`)).map((s) => s.id));
+        assert.ok(doc.hunts.every((h) => h.sourceIds.every((id) => appIds.has(id))), 'synced hunts cite app source records');
+      }
+    }
   });
 });
 

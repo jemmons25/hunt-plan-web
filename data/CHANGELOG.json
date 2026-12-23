@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "date": "2026-12-23",
+    "state": "idaho",
+    "year": 2026,
+    "summary": "Synced from ID HuntPlan 1.0.0 (build 1), data id-2026.1-step5: 850 hunts, app commit b34c35765d00."
+  },
+  {
+    "date": "2026-12-23",
+    "state": "oregon",
+    "year": 2026,
+    "summary": "Synced from OR HuntPlan 2.1.5 (build 159), data 2026.72-odfw-2025-harvest: 654 hunts, app commit b34c35765d00."
+  }
+]

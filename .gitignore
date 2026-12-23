@@ -1,6 +1,7 @@
-node_modules/
-dist/
-dist-preview/
 .DS_Store
+.cache/
 .dev.vars
 .wrangler/
+dist-preview/
+dist/
+node_modules/

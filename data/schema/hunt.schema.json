@@ -41,7 +41,11 @@
     "harvestSuccess": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
     "notes": { "type": ["string", "null"] },
     "sourceIds": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
-    "conflicts": { "type": "array", "items": { "$ref": "#/$defs/conflict" } }
+    "conflicts": { "type": "array", "items": { "$ref": "#/$defs/conflict" } },
+    "details": {
+      "type": "object",
+      "description": "App-synced hunts only (scripts/sync-app-data.mjs). Every field of the app's hunt record, verbatim under the app's own names (minus the search indexes listed in docs/APP-DATA.md), plus drawOddsFiles, countsFrom, recapVideoKey and shownInApp. Public vs paid keys: src/data.mjs PUBLIC_DETAIL_FIELDS."
+    }
   },
   "$defs": {
     "dateOrNull": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },

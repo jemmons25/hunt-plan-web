@@ -12,6 +12,11 @@
 //   - Idaho/New Mexico (every non-point state): pointsDrawn null, no "preference-point" draw type
 //   - Oregon draw type is preference-point or premium-random
 //   - counts non-negative, successful ≤ applicants, points min ≤ max, real dates, seasonStart ≤ seasonEnd
+//   - app-synced files (with an `origin` block, scripts/sync-app-data.mjs): every hunt has `details`; Oregon may
+//     also use the app's "random" / "other" draw types
+//   - data/app/manifest.json against data/schema/app-manifest.schema.json; every file it lists exists and parses;
+//     every data/app/<state>/*.json names its state and the app files it came from
+//   - no API key, token or secret anywhere under data/ (key names and store/GitHub key formats)
 // Warnings (exit 0): sources used by hunts that still have no year/retrievedAt, year mismatches,
 // unresolved conflicts.
 // Exit code 1 when any error is found. Passes when there are no data files at all.
@@ -20,7 +25,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { STATES } from '../src/states.mjs';
-import { POINT_STATES, OREGON_DRAW_TYPES, dataDir as resolveDataDir, huntId, huntKeyFor } from '../src/data.mjs';
+import { POINT_STATES, OREGON_DRAW_TYPES, OREGON_APP_DRAW_TYPES, dataDir as resolveDataDir, huntId, huntKeyFor } from '../src/data.mjs';
 
 // ---------------------------------------------------------------------------
 // Minimal JSON Schema (2020-12) validator for the subset used in data/schema:
@@ -115,6 +120,24 @@ export function loadSchemas(dir) {
 }
 
 // ---------------------------------------------------------------------------
+// Secrets: nothing under data/ may hold an API key, token or secret (not even a public SDK key).
+
+const SECRET_KEY = /(api[_-]?key|secret|token|password|passwd|private[_-]?key|credential)/i;
+const SECRET_VALUE = /\b(appl|goog|amzn|strp|rcb|sk_live|sk_test|pk_live|pk_test|ghp|gho|github_pat)_[A-Za-z0-9_]{10,}\b/;
+
+/** Paths ("$.a.b") of keys or values that look like secrets. */
+export function findSecrets(value, path = '$', out = []) {
+  if (Array.isArray(value)) value.forEach((v, i) => findSecrets(v, `${path}[${i}]`, out));
+  else if (value && typeof value === 'object') {
+    for (const [k, v] of Object.entries(value)) {
+      if (SECRET_KEY.test(k)) out.push(`${path}.${k}`);
+      findSecrets(v, `${path}.${k}`, out);
+    }
+  } else if (typeof value === 'string' && SECRET_VALUE.test(value)) out.push(path);
+  return out;
+}
+
+// ---------------------------------------------------------------------------
 // Semantic checks
 // ---------------------------------------------------------------------------
 
@@ -128,7 +151,7 @@ export function isIsoDate(value) {
  * Semantic checks for one hunt. `sources` is a Map of id → Source (all registries).
  * Returns { errors, warnings } (schema validity is checked separately).
  */
-export function checkHunt(hunt, { state, year, sources, path = '$' }) {
+export function checkHunt(hunt, { state, year, sources, path = '$', synced = false }) {
   const errors = [];
   const warnings = [];
   const at = `${path} (${hunt.huntCode ?? hunt.id ?? '?'})`;
@@ -152,8 +175,12 @@ export function checkHunt(hunt, { state, year, sources, path = '$' }) {
     if (hunt.pointsDrawn != null) errors.push(`${at}: ${hunt.state} has no preference points — pointsDrawn must be null`);
     if (hunt.drawType === 'preference-point') errors.push(`${at}: ${hunt.state} has no preference points — drawType cannot be "preference-point"`);
   }
-  if (hunt.state === 'oregon' && !OREGON_DRAW_TYPES.includes(hunt.drawType)) {
-    errors.push(`${at}: Oregon drawType must be ${OREGON_DRAW_TYPES.join(' or ')}, got "${hunt.drawType}"`);
+  const oregonTypes = synced ? OREGON_APP_DRAW_TYPES : OREGON_DRAW_TYPES;
+  if (hunt.state === 'oregon' && !oregonTypes.includes(hunt.drawType)) {
+    errors.push(`${at}: Oregon drawType must be ${oregonTypes.join(' or ')}, got "${hunt.drawType}"`);
+  }
+  if (synced && (!hunt.details || typeof hunt.details !== 'object')) {
+    errors.push(`${at}: app-synced hunts must carry the app record in "details"`);
   }
 
   // Counts.
@@ -237,7 +264,7 @@ export function validateStateYear(file, { schemas, sources, state, year, path = 
     const p = `${path}.hunts[${i}]`;
     if (seen.has(hunt.id)) errors.push(`${p}: duplicate id "${hunt.id}"`);
     seen.add(hunt.id);
-    const r = checkHunt(hunt, { state: file.state, year: file.year, sources, path: p });
+    const r = checkHunt(hunt, { state: file.state, year: file.year, sources, path: p, synced: !!file.origin });
     errors.push(...r.errors);
     warnings.push(...r.warnings);
   });
@@ -307,6 +334,63 @@ export function validateAll(opts = {}) {
         const r = validateStateYear(file, { schemas, sources, state, year: Number(name.slice(0, 4)), path });
         errors.push(...r.errors);
         warnings.push(...r.warnings);
+      }
+    }
+  }
+
+  // App data (scripts/sync-app-data.mjs).
+  const appDir = join(dir, 'app');
+  if (existsSync(appDir)) {
+    const manifestPath = join(appDir, 'manifest.json');
+    const manifest = existsSync(manifestPath) ? read(manifestPath) : undefined;
+    if (!existsSync(manifestPath)) errors.push(`${manifestPath}: missing (run scripts/sync-app-data.mjs)`);
+    else if (manifest !== undefined) {
+      errors.push(...validateSchema(schemas.get('app-manifest.schema.json'), manifest, { schemas, path: manifestPath }));
+      for (const st of Array.isArray(manifest?.states) ? manifest.states : []) {
+        if (!knownStates.has(st.slug)) errors.push(`${manifestPath}: unknown state "${st.slug}" (add it to src/states.mjs)`);
+        for (const f of Array.isArray(st.files) ? st.files : []) {
+          if (!existsSync(join(dir, f))) errors.push(`${manifestPath}: lists ${f}, which does not exist`);
+        }
+        for (const y of Array.isArray(st.years) ? st.years : []) {
+          if (!existsSync(join(dir, 'states', st.slug, `${y}.json`))) errors.push(`${manifestPath}: ${st.slug} ${y} has no data/states file`);
+        }
+      }
+    }
+    const walk = (d) =>
+      readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
+    for (const entry of readdirSync(appDir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const state = entry.name;
+      if (!knownStates.has(state)) errors.push(`${join(appDir, state)}: unknown state "${state}" (add it to src/states.mjs)`);
+      for (const path of walk(join(appDir, state))) {
+        if (!path.endsWith('.json')) {
+          errors.push(`${path}: data/app holds JSON only`);
+          continue;
+        }
+        const doc = read(path);
+        if (doc === undefined) continue;
+        if (!doc || typeof doc !== 'object' || Array.isArray(doc)) {
+          errors.push(`${path}: must be a JSON object`);
+          continue;
+        }
+        if (doc.state !== state) errors.push(`${path}: state "${doc.state}" does not match directory "${state}"`);
+        if (typeof doc.pack !== 'string' || !Array.isArray(doc.from)) errors.push(`${path}: needs "pack" and "from" (the app files it came from)`);
+        for (const s of findSecrets(doc)) errors.push(`${path}: ${s} looks like an API key or secret — never copy keys from the app`);
+      }
+    }
+  }
+
+  // Secrets in hunt files and registries too.
+  for (const sub of ['states', 'sources']) {
+    const d = join(dir, sub);
+    if (!existsSync(d)) continue;
+    const walk = (x) =>
+      readdirSync(x, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(x, e.name)) : [join(x, e.name)]));
+    for (const path of walk(d).filter((p) => p.endsWith('.json'))) {
+      try {
+        for (const s of findSecrets(JSON.parse(readFileSync(path, 'utf8')))) errors.push(`${path}: ${s} looks like an API key or secret`);
+      } catch {
+        /* invalid JSON is reported above */
       }
     }
   }
