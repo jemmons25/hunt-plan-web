@@ -62,7 +62,7 @@ export const stateData = (slug) => byState[slug] || { sources: [], years: [], hu
 export const dataYearOf = (s) => stateData(s.slug).dataYear ?? s.dataYear ?? null;
 
 /** Public (free) fields only — spec §97 / ARCHITECTURE. Falls back to the contract's field list. */
-const PUBLIC_FIELDS = ['id', 'huntKey', 'state', 'year', 'huntCode', 'name', 'species', 'weapon', 'residency', 'units', 'seasonStart', 'seasonEnd', 'bagLimit', 'sourceIds'];
+const PUBLIC_FIELDS = ['id', 'huntKey', 'state', 'year', 'huntCode', 'name', 'species', 'weapon', 'residency', 'units', 'seasonStart', 'seasonEnd', 'bagLimit', 'tags', 'sourceIds'];
 export const publicFields = (h) => {
   if (mod && typeof mod.publicFields === 'function') return mod.publicFields(h);
   const out = {};

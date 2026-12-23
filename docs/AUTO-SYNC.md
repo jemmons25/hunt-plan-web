@@ -6,6 +6,11 @@ If any check fails, nothing goes live and the website stays exactly as it was.
 
 You set this up once (about 20 minutes). After that there is nothing to do.
 
+**Not set up yet?** That's fine: runs still go green. Each missing piece is a yellow warning in the run's
+summary instead of a red failure — *App data sync skipped* (no `APP_REPO_TOKEN`), *Deploy skipped* (no
+Cloudflare secrets) or *Deployed without the D1 database* (placeholder id in `wrangler.toml`). The full
+go-live order is the checklist in `docs/INSTALL.md` ("Go live checklist").
+
 ```
 You push app data           ORHUNTPLAN                         hunt-plan-web (GitHub Actions)              Cloudflare
 to multi-state      ──►  notify-website.yml  ── "app data ──►  sync-and-deploy.yml                     ──►  hunt-plan
@@ -23,8 +28,12 @@ to multi-state      ──►  notify-website.yml  ── "app data ──►  s
 ## Before you start
 
 - You are signed in to GitHub as `jemmons25` and to the Cloudflare dashboard.
-- The D1 database line in `wrangler.toml` holds your real `database_id` (see `docs/INSTALL.md` §6 step 3). The
-  deploy reads `wrangler.toml`; the placeholder `00000000-…` id makes the upload fail.
+- Best: the D1 database line in `wrangler.toml` holds your real `database_id` (`docs/INSTALL.md` §6 step 3).
+  While it is still the placeholder `00000000-…`, the workflow deploys the site **without** the database
+  (a binding to a database that doesn't exist is expected to make Cloudflare refuse the upload, so the binding is left out of that deploy):
+  every page and the public API work, sign-in and saved hunts answer "unavailable". Once the real id is in,
+  every deploy first runs `wrangler d1 migrations apply huntplan --remote` (it only applies new files from
+  `migrations/`), then deploys with the database.
 
 ## Step 1 — Token so the website can READ the app repo (`APP_REPO_TOKEN`)
 
@@ -76,7 +85,7 @@ The app repo is private, so the website needs a key that can only read it.
    | Field | Value |
    |---|---|
    | Token name | `GitHub deploys hunt-plan` |
-   | Permissions | **Account** → **Cloudflare Pages** → **Edit** (this is the only permission needed) |
+   | Permissions | **Account** → **Cloudflare Pages** → **Edit**, and **Account** → **D1** → **Edit** (to apply database migrations). Nothing else. |
    | Account Resources | **Include** → your account |
    | Client IP filtering / TTL | leave empty (or set an end date a year out and a calendar reminder) |
 
@@ -99,14 +108,17 @@ bypass list), or the "Commit synced data" step fails and nothing is deployed.
 
 With the recommended way (GitHub Actions), stop Cloudflare from also building every push, so the two don't race:
 Cloudflare → **Workers & Pages** → **hunt-plan** → **Settings** → **Builds** (may be called *Builds & deployments*)
-→ **Branch control** → turn **off** *automatic production branch deployments*. You can keep preview deployments
-for pull requests on. If the project is not connected to Git at all, there is nothing to change.
+→ **Branch control** → turn **off** *automatic production branch deployments* **and** set preview deployments to
+*None*. GitHub now makes the pull-request previews itself (see "Previews for pull requests" below), after the
+checks pass. If the project is not connected to Git at all, there is nothing to change.
 
 ## Step 6 — Test it
 
 1. `hunt-plan-web` → **Actions** tab → **Sync app data and deploy** → **Run workflow** → branch `main` →
+   tick **require_deploy** (so a missing secret shows as a failure instead of a skipped deploy) →
    **Run workflow**.
-2. Click the run. Each step gets a green tick. The last step, **Deploy to Cloudflare Pages**, prints the address.
+2. Click the run. Each step gets a green tick and the summary has no yellow warnings. The last step,
+   **Deploy to Cloudflare Pages**, prints the address.
 3. Then make a small real data change in the app repo on `multi-state` (or run the app repo's
    **Tell the website the app data changed** workflow by hand) and watch a new run start in `hunt-plan-web`.
 
@@ -132,12 +144,31 @@ GitHub emails you when a run fails (GitHub → Settings → Notifications → Ac
   goes through by itself.
 - **The app repo couldn't be read**: the token expired or lost access. Make a new one (step 1) and replace the
   `APP_REPO_TOKEN` secret, then **Run workflow**.
-- **The deploy step fails**: the Cloudflare token expired or the `wrangler.toml` database id is wrong. Replace the
-  secret or fix the id, then **Run workflow**. The data is already saved; this only re-publishes.
+- **Yellow "Deploy skipped"**: `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` are not set (step 3). The site
+  was built and checked but not published.
+- **Yellow "App data sync skipped"**: `APP_REPO_TOKEN` is not set (step 1). The run checked the data already on
+  `main`.
+- **Yellow "Deployed without the D1 database"**: `wrangler.toml` still has the placeholder id
+  (`docs/INSTALL.md` §6 step 3). The site is live; accounts aren't.
+- **The migrations or deploy step fails**: the Cloudflare token expired, lacks *D1: Edit*, or the
+  `wrangler.toml` database id is wrong. Replace the secret or fix the id, then **Run workflow**. The data is
+  already saved; this only re-publishes.
 - **The app repo's notify run fails**: `WEBSITE_DISPATCH_TOKEN` expired. Replace it (step 2). The website still
   catches up on its own at the daily run.
 - **A new state appears with an "unknown state" error**: see "A new state" below.
 - A daily or app-triggered run that finds **no new data** checks everything but **does not redeploy**.
+
+## Previews for pull requests
+
+Every pull request runs the **CI** workflow: tests, data validation, build and QA. When those pass and the
+pull request comes from a branch of `hunt-plan-web` itself, CI uploads the checked build to Cloudflare as a
+preview (branch `pr-<number>`, address `https://pr-<number>.hunt-plan.pages.dev`) and posts the address as a
+comment on the pull request (one comment, updated on each push).
+
+- Pull requests from forks are checked but never previewed, and never see any secret.
+- Previews have **no database** (`wrangler.toml` `[env.preview]`), so they can't touch real accounts; sign-in
+  shows as unavailable there.
+- Without the Cloudflare secrets the preview step is skipped with a notice; the checks still run.
 
 ## How to roll back
 

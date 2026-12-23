@@ -25,12 +25,13 @@
 // so the interactive app parts only work under `npm run dev` (wrangler) — static
 // content and navigation work from disk.
 
+import { toolRecord } from './engine/tools/fields.js';
 import { mkdirSync, rmSync, writeFileSync, readFileSync, cpSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { execSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { SITE } from './site.config.mjs';
-import { layout, pageHead } from './src/layout.mjs';
+import { layout, pageHead, setRoutes } from './src/layout.mjs';
 import { pages } from './src/pages.mjs';
 
 const relative = process.argv.includes('--relative');
@@ -39,6 +40,30 @@ const OUT = relative ? 'dist-preview' : 'dist';
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 cpSync('public', OUT, { recursive: true });
+
+// Stylesheets: a small, safe whitespace/comment minifier (no dependencies). Quoted strings (data: URIs, font
+// names, content) are left byte-for-byte; only comments and whitespace outside strings change. --relative keeps
+// the readable source. HUNTPLAN_NO_MINIFY=1 skips it.
+function minifyCss(css) {
+  const strings = [];
+  // One pass over comments and quoted strings (so an apostrophe inside a comment can't start a "string"):
+  // comments are dropped, strings are set aside and put back unchanged.
+  let out = css.replace(/\/\*[\s\S]*?\*\/|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'/g, (m) =>
+    m.startsWith('/*') ? ' ' : `\u0000${strings.push(m) - 1}\u0000`
+  );
+  out = out
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{};,])\s*/g, '$1')
+    .replace(/;}/g, '}')
+    .trim();
+  return out.replace(/\u0000(\d+)\u0000/g, (_, i) => strings[Number(i)]) + '\n';
+}
+if (!relative && process.env.HUNTPLAN_NO_MINIFY !== '1') {
+  for (const f of readdirSync(OUT).filter((n) => n.endsWith('.css'))) {
+    const file = join(OUT, f);
+    writeFileSync(file, minifyCss(readFileSync(file, 'utf8')));
+  }
+}
 
 // Engine (pure ESM) is served as-is to the browser.
 if (existsSync('engine')) cpSync('engine', join(OUT, 'engine'), { recursive: true });
@@ -55,6 +80,7 @@ function relativize(html, path) {
 }
 
 const all = pages();
+setRoutes(all.map((p) => p.path));
 const write = (file, html, path) => {
   const out = join(OUT, file);
   mkdirSync(dirname(out), { recursive: true });
@@ -145,6 +171,7 @@ if (!existsSync(join(OUT, '_headers'))) console.warn('warning: _headers missing'
 //   dist/_data/<state>/<year>/index.json           { state, year, status, verifiedAt, origin, count, hunts: Row[] }
 //        Row = every top-level HuntYear field (no details) + pointKey + appOdds (the app's odds label at every
 //        point level for both residencies, engine/<state>.js oddsTable). Read by GET /api/hunts.
+//   dist/_data/<state>/<year>/tools.json           every hunt's tool record (engine/tools/fields.js), paid
 //   dist/_data/<state>/<year>/meta.json            the same without hunts (small; GET /api/hunt)
 //   dist/_data/<state>/<year>/hunts/<code>.json    one full HuntYear record (details included) + appOdds. GET /api/hunt.
 //                                                  <code> = slugify(huntCode), the same suffix as the hunt id.
@@ -185,6 +212,7 @@ async function emitData(out) {
         const { hunts = [], ...meta } = doc;
         const seen = new Map();
         const rows = [];
+        const toolRows = [];
         for (const h of hunts) {
           const code = lib.slugify(h.huntCode);
           if (seen.has(code)) throw new Error(`emitData: ${state} ${year}: hunt codes "${seen.get(code)}" and "${h.huntCode}" share file name ${code}`);
@@ -196,7 +224,10 @@ async function emitData(out) {
           if (details && details.pointKey) row.pointKey = details.pointKey;
           if (table) row.appOdds = table;
           rows.push(row);
+          toolRows.push({ id: h.id, huntCode: h.huntCode, details: toolRecord(details) });
         }
+        // Paid: every hunt's tool record, in app order (GET /api/hunts?view=tools, subscribers only).
+        writeJson(join(out, '_data', state, String(year), 'tools.json'), { ...meta, count: toolRows.length, hunts: toolRows });
         writeJson(join(out, '_data', state, String(year), 'index.json'), { ...meta, count: rows.length, hunts: rows });
         writeJson(join(out, '_data', state, String(year), 'meta.json'), { ...meta, count: rows.length });
         writeJson(join(out, 'data', state, f), { ...meta, hunts: hunts.map((h) => lib.publicFields(h)) });

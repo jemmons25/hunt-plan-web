@@ -45,7 +45,7 @@ A state with no `data/states/<state>/*.json` file has no verified data → every
 }
 ```
 
-Public (free) fields: id, huntKey, state, year, huntCode, name, species, weapon, residency, units, seasonStart, seasonEnd, bagLimit, sourceIds, plus the public part of `details` (`PUBLIC_DETAIL_FIELDS`, docs/APP-DATA.md).
+Public (free) fields: id, huntKey, state, year, huntCode, name, species, weapon, residency, units, seasonStart, seasonEnd, bagLimit, tags, sourceIds, plus the public part of `details` (`PUBLIC_DETAIL_FIELDS`, docs/APP-DATA.md). Tag counts (how many tags a hunt has: `tags`, `tagsAuthorized<year>`, resident/nonresident and zone tag limits) are free, as in the apps; applicants, tags drawn, odds, projections, history and harvest are paid.
 Paid fields: everything else. `src/data.mjs` exports `publicFields(hunt)`. `functions/_lib/public-fields.js` is a copy for the Functions bundle (src/data.mjs uses node:fs); `tests/api.test.mjs` asserts the two are equal.
 
 ### Built data (`build.mjs` `emitData()`)

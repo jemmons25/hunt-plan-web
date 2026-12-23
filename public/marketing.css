@@ -1,0 +1,78 @@
+/* Marketing pages: real app screens in phone frames (homepage, /apps/, /apps/<state>/).
+   Uses the design tokens from styles.css. Images are screenshots of the real apps (src/states.mjs APP_SCREENS). */
+
+.screens-section { padding: 72px 0; overflow: hidden; }
+.screens-head { display: flex; justify-content: space-between; align-items: end; gap: 16px 32px; flex-wrap: wrap; margin-bottom: 28px; }
+.screens-head .h-section { margin-bottom: .25em; }
+.screens-head p { max-width: 62ch; margin: 0; color: var(--muted); }
+.section-dark .screens-head p, .topo .screens-head p { color: #cfcabc; }
+
+/* Horizontal gallery: scroll-snap, keyboard-scrollable (the region is focusable), no page-level overflow. */
+.phone-gallery {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(208px, 236px); gap: 22px;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 4px;
+  padding: 6px 4px 18px; margin: 0; list-style: none;
+  scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+}
+.phone-gallery:focus-visible { outline-offset: 4px; border-radius: 12px; }
+.phone-gallery > * { scroll-snap-align: start; min-width: 0; }
+.phone-gallery.fit { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); overflow: visible; }
+@media (max-width: 540px) { .phone-gallery { grid-auto-columns: 72%; gap: 16px; } .phone-gallery.fit { grid-template-columns: 1fr 1fr; gap: 14px; } }
+
+.phone { margin: 0; }
+.phone-frame {
+  position: relative; background: #0f1310; border-radius: 34px; padding: 9px;
+  box-shadow: 0 1px 0 rgb(255 255 255 / .08) inset, 0 18px 40px rgb(28 33 29 / .22), 0 2px 6px rgb(28 33 29 / .18);
+}
+.phone-frame::before { /* speaker slot */
+  content: ''; position: absolute; top: 4px; left: 50%; width: 44px; height: 3px; margin-left: -22px;
+  border-radius: 3px; background: rgb(255 255 255 / .12);
+}
+.phone-screen { display: block; border-radius: 26px; overflow: hidden; background: var(--cream); aspect-ratio: 393 / 852; }
+.phone-screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.phone figcaption { margin-top: 12px; font-size: .9rem; line-height: 1.45; color: var(--muted); }
+.phone figcaption strong { display: block; font-family: var(--font-head); font-size: 1.02rem; color: var(--ink); margin-bottom: 2px; }
+.section-dark .phone figcaption, .topo .phone figcaption { color: #cfcabc; }
+.section-dark .phone figcaption strong, .topo .phone figcaption strong { color: var(--cream); }
+.section-dark .phone-frame, .topo .phone-frame { background: #070908; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 18px 40px rgb(0 0 0 / .35); }
+@media (max-width: 540px) { .phone-gallery.fit .phone-frame { border-radius: 24px; padding: 6px; } .phone-gallery.fit .phone-screen { border-radius: 19px; } }
+
+.screens-note { font-size: .85rem; color: var(--muted); margin: 10px 0 0; }
+.section-dark .screens-note, .topo .screens-note { color: #b9b4a6; }
+.gallery-hint { font-size: .85rem; color: var(--muted); margin: 0 0 6px; }
+
+/* App Store button (text, not Apple's badge artwork). */
+.btn-store { background: var(--charcoal); color: #fff; border-color: rgb(255 255 255 / .18); gap: 10px; padding: 10px 20px 10px 16px; line-height: 1.1; text-align: left; }
+.btn-store:hover { background: #000; color: #fff; }
+.btn-store small { display: block; font: 500 .72rem var(--font-body); letter-spacing: .02em; opacity: .85; }
+.btn-store span { display: block; font-size: 1.05rem; }
+.btn-store svg { width: 22px; height: 22px; flex: none; }
+.topo .btn-store, .section-dark .btn-store { background: #0b0e0c; }
+
+/* Hero phone (homepage) */
+.hero-phone { justify-self: center; width: min(280px, 78vw); }
+.hero-phone .phone-frame { transform: rotate(2deg); }
+@media (max-width: 900px) { .hero-phone .phone-frame { transform: none; } }
+
+/* App cards on /apps/ */
+.app-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 40px; align-items: center; padding: 36px 0; border-top: 1px solid var(--line); }
+.app-row:first-child { border-top: 0; padding-top: 0; }
+.app-row h2 { font-size: 1.8rem; margin-bottom: .3em; }
+.app-row .phone-gallery.fit { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 860px) { .app-row { grid-template-columns: 1fr; gap: 24px; } }
+@media (max-width: 540px) { .app-row .phone-gallery.fit { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .app-row .phone figcaption { display: none; } }
+
+.status-pill { display: inline-block; font: 600 .78rem var(--font-body); letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--sand); color: var(--forest); }
+.status-pill.live { background: var(--forest); color: var(--cream); }
+
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 0 0 1.5em; padding: 0; list-style: none; }
+.feature-grid li { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.feature-grid h3 { font-size: 1.05rem; margin: 0 0 .3em; }
+.feature-grid p { margin: 0; font-size: .93rem; color: var(--muted); }
+.feature-grid .tag-pro { font: 600 .7rem var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-dk); margin-left: 6px; }
+
+/* "In the apps today" panel on a light section (it was in the dark hero before the phone took its place). */
+.section-alt .hero-panel { background: var(--paper); border-color: var(--line); color: var(--ink); backdrop-filter: none; box-shadow: var(--shadow); }
+.section-alt .plan-steps li { background: var(--cream); }
+.section-alt .plan-steps span:not(.state-abbr) { opacity: 1; color: var(--muted); }
+.section-alt .panel-note { opacity: 1; color: var(--muted); }

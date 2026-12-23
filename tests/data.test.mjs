@@ -22,6 +22,7 @@ import {
   normalizeHuntCode,
   publicFields,
   PUBLIC_FIELDS,
+  isPublicDetail,
 } from '../src/data.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -340,10 +341,11 @@ describe('src/data.mjs loaders', () => {
     const hunt = loadHunts('oregon', 2026, { dataDir: dir, includeUnverified: true })[0];
     const pub = publicFields(hunt);
     assert.deepEqual(Object.keys(pub).sort(), [...PUBLIC_FIELDS].sort());
-    for (const paid of ['tags', 'applicants', 'successful', 'pointsDrawn', 'harvestSuccess', 'drawType', 'notes', 'conflicts']) {
+    for (const paid of ['applicants', 'successful', 'pointsDrawn', 'harvestSuccess', 'drawType', 'notes', 'conflicts']) {
       assert.ok(!(paid in pub), `${paid} must not be public`);
     }
-    assert.ok('tags' in hunt, 'original object untouched');
+    assert.equal(pub.tags, hunt.tags, 'tag counts (how many tags a hunt has) are free');
+    assert.ok('applicants' in hunt, 'original object untouched');
   });
 
   test('real registry: curated entries are category-level and unverified; app entries come from the sync', () => {
@@ -396,4 +398,32 @@ test('CLI dry run end to end', () => {
   assert.match(out, /\[dry run\] Imported 3 row\(s\)/);
   assert.equal(existsSync(join(d, 'states')), false);
   rmSync(d, { recursive: true, force: true });
+});
+
+test('tag counts are free; draw results, odds, history and harvest stay paid (Joe, 2026-12)', () => {
+  assert.ok(PUBLIC_FIELDS.includes('tags'));
+  for (const k of ['tagsAuthorized2026', 'tagsAuthorized2027', 'tagsIssued2026', 'tagsIssued2026Label', 'tagsPrintedText',
+    'residentTags2026', 'nonResidentTags2026', 'nonResidentTagLimitsByUnit', 'zoneTagLimits2026']) {
+    assert.ok(isPublicDetail(k), `${k} (a tag count) is free`);
+  }
+  for (const k of ['firstChoiceApplicants2026', 'firstChoiceDrawn2026', 'residentFirstChoiceDrawn2026', 'pointDrawRows',
+    'modeledDrawOddsByPoint', 'modeledPreferenceTags', 'modeledRandomTags', 'sameSeasonTagPressure', 'secondDrawing2026',
+    'nonResidentGeneralDraw2026', 'historicDrawTrend', 'historicFiveYearAverages', 'projected2027ByResidency',
+    'successRate', 'successRateRows', 'drawOddsPrintedPct2026', 'targetPoints']) {
+    assert.ok(!isPublicDetail(k), `${k} stays paid`);
+  }
+  const pub = publicFields({
+    huntCode: 'X1', tags: 12, applicants: { total: 40 }, successful: { total: 12 }, pointsDrawn: 4, harvestSuccess: 0.3, drawType: 'random',
+    details: { tagsAuthorized2026: 12, residentTags2026: 10, nonResidentTags2026: 2, firstChoiceDrawn2026: 12, pointDrawRows: [] },
+  });
+  assert.deepEqual(pub, { huntCode: 'X1', tags: 12, details: { tagsAuthorized2026: 12, residentTags2026: 10, nonResidentTags2026: 2 } });
+  // Real synced data: every hunt's public copy keeps its tag count.
+  for (const state of ['oregon', 'idaho']) {
+    for (const h of loadHunts(state, 2026, { includeUnverified: true })) {
+      const p = publicFields(h);
+      assert.equal(p.tags, h.tags, `${state} ${h.huntCode}`);
+      if (h.details && 'tagsAuthorized2026' in h.details) assert.deepEqual(p.details.tagsAuthorized2026, h.details.tagsAuthorized2026);
+      for (const k of ['applicants', 'successful', 'pointsDrawn', 'harvestSuccess']) assert.ok(!(k in p));
+    }
+  }
 });

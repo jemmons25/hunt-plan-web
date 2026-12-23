@@ -12,11 +12,12 @@ import { esc, pageHead, crumbs, disclaimerBlock } from './layout.mjs';
 import { stateData } from './site-data.mjs';
 import {
   stateCtx, huntSlug, isBlank, shown, fmtInt, fmtDate, factsList, extLink, HUNTS_CSS, proLock, landRowForHunt, landPanel,
-  tmaList, wildernessList, videoTour, speciesOrder, weaponLabel, seasonText, huntRowsTable, isDeer, plural, NOT_PUBLISHED, appFile,
+  tmaList, wildernessList, videoTour, speciesOrder, weaponLabel, seasonText, huntRowsTable, tagCountText, isDeer, plural, NOT_PUBLISHED, appFile,
 } from './hunt-common.mjs';
 import { unitPages } from './unit-pages.mjs';
 import { videoPages } from './video-pages.mjs';
 import { premiumPages } from './premium-pages.mjs';
+import { unitLocatorSvg } from './map-pages.mjs';
 
 export { huntSlug };
 export const seasonLabel = (h) => seasonText(h);
@@ -38,7 +39,7 @@ export function huntTable(s) {
     .map((sp) => `<li><a href="/${s.slug}/hunts/#${esc(huntSlug(sp))}"><strong>${esc(sp)}</strong><span>${esc(plural(counts.get(sp), 'hunt'))}</span></a></li>`)
     .join('')}</ul>
 <p><a class="btn btn-accent btn-sm" href="/${s.slug}/hunts/">All ${esc(ctx.huntEntries.length.toLocaleString('en-US'))} ${esc(s.name)} hunts</a> <a class="btn btn-ghost btn-ghost-dark btn-sm" href="/${s.slug}/units/">Units</a>${ctx.videos.size ? ` <a class="btn btn-ghost btn-ghost-dark btn-sm" href="/${s.slug}/videos/">Video tours</a>` : ''}</p>
-<p class="small">${esc(ctx.year)} data from the ${esc(s.name)} app · public fields shown. Draw odds by point level, applicants, projections, history and harvest need a <a href="/pricing/">${esc(s.name)} subscription</a>. Search and filter in the <a href="/hunts/">Hunt Finder</a>.</p>
+<p class="small">${esc(ctx.year)} data from the ${esc(s.name)} app · seasons, weapons and tag counts are free. Draw odds by point level, applicants, projections, history and harvest need a <a href="/pricing/">${esc(s.name)} subscription</a>. Search and filter in the <a href="/hunts/">Hunt Finder</a>.</p>
 ${HUNTS_CSS}`;
 }
 
@@ -144,14 +145,44 @@ ${Array.isArray(land.accessYes) && land.accessYes.length ? `<p class="small"><st
 <p class="small">IDFG publishes no public-land percent. ${land.pageUrl ? extLink(land.pageUrl, 'IDFG Hunt Planner page') : ''}${land.retrieved ? ` · read ${esc(fmtDate(land.retrieved))}` : ''}</p>`;
 }
 
+// Tag limits the agency prints for a whole zone or for nonresidents by unit (Idaho supplemental proclamation).
+// Free: these are tag counts, not draw results. Values exactly as printed; "-" (none printed) reads "Not published".
+function tagLimitsBlock(d) {
+  const out = [];
+  const z = d.zoneTagLimits2026;
+  if (z && typeof z === 'object') {
+    const cell = (n, printed) => shown(fmtInt(n) ?? (printed === '-' ? null : printed));
+    const line = z.agencyLine || {};
+    out.push(`<h2 class="h-sub">Zone tag limits</h2>
+${factsList([
+  ['Nonresident tags', cell(z.nonresident_tags, z.nonresident_tags_as_printed)],
+  ['Outfitter allocated tags', cell(z.outfitter_allocated_tags, z.outfitter_allocated_tags_as_printed)],
+  ['Resident tags', cell(z.resident_tags, z.resident_tags_as_printed)],
+  ['Total capped tags', cell(z.total_capped_tags, z.total_capped_tags_as_printed)],
+])}
+${!isBlank(z.star_note) ? `<p class="small">${esc(z.star_note)}</p>` : ''}${!isBlank(z.agency_caveat) ? `<p class="small">${esc(z.agency_caveat)}</p>` : ''}
+${line.url ? `<p class="small">Source: ${extLink(line.url, line.file || 'agency proclamation')}${line.page ? `, page ${esc(line.page)}` : ''}.</p>` : ''}`);
+  }
+  const rows = Array.isArray(d.nonResidentTagLimitsByUnit) ? d.nonResidentTagLimitsByUnit.filter((r) => r && typeof r === 'object') : [];
+  if (rows.length) {
+    const src = rows.find((r) => r.file);
+    out.push(`<h2 class="h-sub">Nonresident tag limits by unit</h2>
+<div class="table-scroll"><table class="table table-compact"><thead><tr><th>Unit</th><th>Nonresident tags</th><th>Outfitter allocation</th><th>Total</th></tr></thead><tbody>${rows
+      .map((r) => `<tr><td>${esc(shown(r.unit))}</td><td>${esc(shown(fmtInt(r.nonresident_tags)))}</td><td>${esc(shown(fmtInt(r.outfitter_allocation_tags)))}</td><td>${esc(shown(fmtInt(r.total)))}</td></tr>`)
+      .join('')}</tbody></table></div>
+${src ? `<p class="small">Source: ${esc(src.file)}${src.page ? `, page ${esc(src.page)}` : ''}.</p>` : ''}`);
+  }
+  return out.join('\n');
+}
+
 function huntBody(ctx, entry, full) {
   const { s, state } = ctx;
   const h = entry.hunt;
   const d = h.details || {};
   const year = h.year;
-  const tagsRaw = d[`tagsAuthorized${year}`];
-  const tags = typeof tagsRaw === 'number' ? tagsRaw.toLocaleString('en-US') : tagsRaw;
+  const tags = tagCountText(h);
   const units = ctx.unitsForHunt.get(String(h.huntCode)) || [];
+  const locator = units.length ? unitLocatorSvg(state, units, { caption: units.length === 1 ? units[0].label : 'Units in this hunt' }) : '';
   const video = d.recapVideoKey ? ctx.videos.get(d.recapVideoKey) : null;
   const videoHome = video ? ctx.videoHome.get(video.key) : null;
   const chips = CHIPS.filter(([k]) => d[k] === true).map(([, label]) => label);
@@ -178,8 +209,7 @@ function huntBody(ctx, entry, full) {
     ['Season', seasonText(h)],
     ['What you can take', h.bagLimit ?? d.bagLimit],
     ['Weapon', weaponLabel(ctx, h)],
-    [`${year} tags`, isBlank(tags) ? (isBlank(d.tagsPrintedText) ? null : d.tagsPrintedText) : tags],
-    ...(!isBlank(d.tagsIssued2026Label) ? [['Tags issued', d.tagsIssued2026Label]] : []),
+    [`${year} tags`, tags],
     ...(!isBlank(d.residentTags2026) || !isBlank(d.nonResidentTags2026) ? [['Resident / nonresident tags', `${shown(fmtInt(d.residentTags2026) ?? d.residentTags2026)} / ${shown(fmtInt(d.nonResidentTags2026) ?? d.nonResidentTags2026)}`]] : []),
     ['Who can apply', who],
     ['Unit / area', unitName],
@@ -204,6 +234,7 @@ ${HUNTS_CSS}
     <h2 class="h-sub">Hunt details</h2>
     ${factsList(facts)}
     ${seasonsTable(d)}
+    ${tagLimitsBlock(d)}
     ${!isBlank(d.restrictionNotes) ? `<p class="callout"><strong>Restriction:</strong> ${esc(d.restrictionNotes)}</p>` : ''}
     ${d.cwdTestingRequired || !isBlank(d.specialRequirement) ? `<p class="callout"><strong>Special requirement:</strong> ${esc(shown(d.specialRequirement, 'CWD sampling required'))}</p>` : ''}
     ${!isBlank(d.huntNameNote) ? `<p class="small">${esc(d.huntNameNote)}</p>` : ''}
@@ -262,6 +293,7 @@ ${HUNTS_CSS}
       <a href="/five-year-plan/">Add to Five-Year Plan</a>
       ${d.agencySource && d.agencySource.url ? `<a href="${esc(d.agencySource.url)}" rel="noopener">Open agency source</a>` : ''}
     </div>
+    ${locator ? `<div class="side-card side-map"><h3>Where it is</h3>${locator}</div>` : ''}
     ${units.length ? `<div class="side-card"><h3>Units</h3>${units.map((u) => `<a href="/${u.path}">${esc(u.label)}</a>`).join('')}</div>` : ''}
     ${video ? `<div class="side-card"><h3>Video tour</h3><a href="#video">${esc(video.title)}</a></div>` : ''}
     <div class="side-card"><h3>Data year</h3><p>${esc(year)}</p><a href="/data-status/">Data status</a></div>
@@ -283,7 +315,7 @@ export function huntPages() {
       out.push({
         path: entry.path,
         title: `${s.name} Hunt ${h.huntCode} — ${h.name}`,
-        description: `${s.name} hunt ${h.huntCode}: ${h.name}. ${h.species || ''}, ${weaponLabel(ctx, h) || ''}, season ${seasonText(h)}. ${h.year} data from ${s.agencyShort}, with units, land, access, maps and the official description.`.replace(/\s+/g, ' ').trim().slice(0, 300),
+        description: `${s.name} hunt ${h.huntCode}: ${h.name}. ${h.species || ''}, ${weaponLabel(ctx, h) || ''}, season ${seasonText(h)}.${tagCountText(h) ? ` ${h.year} tags: ${tagCountText(h)}.` : ''} ${h.year} data from ${s.agencyShort}, with units, land, access, maps and the official description.`.replace(/\s+/g, ' ').trim().slice(0, 300),
         body: huntBody(ctx, entry, fullByCode.get(String(h.huntCode))),
         bodyClass: 'hunt',
       });
@@ -314,7 +346,7 @@ ${HUNTS_CSS}
   <nav class="jump" aria-label="Species">${groups.map((sp) => `<a href="#${esc(huntSlug(sp))}">${esc(sp)} <span>${bySp.get(sp).length}</span></a>`).join('')}</nav>
   ${groups.map((sp) => `<h2 class="h-sub" id="${esc(huntSlug(sp))}">${esc(sp)} <span class="count">${esc(plural(bySp.get(sp).length, 'hunt'))}</span></h2>${huntRowsTable(ctx, bySp.get(sp), { showSpecies: false })}`).join('\n')}
   ${ctx.hidden ? `<p class="small">${esc(plural(ctx.hidden, 'hunt line'))} the ${esc(s.name)} app does not show yet (over-the-counter only species) are left out here too.</p>` : ''}
-  <p class="small">Public fields only. Draw odds, applicants, history and harvest are part of a <a href="/pricing/">${esc(s.name)} subscription</a>.</p>
+  <p class="small">Seasons, weapons and tag counts are free. Draw odds, applicants, history and harvest are part of a <a href="/pricing/">${esc(s.name)} subscription</a>.</p>
   ${disclaimerBlock()}
 </div></section>`,
   };

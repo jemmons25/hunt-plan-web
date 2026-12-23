@@ -1,0 +1,53 @@
+/* Species pages, Learn hub and FAQ (src/learn-pages.mjs). Uses the design tokens in /styles.css. */
+
+.learn-main, .learn-faq, .learn-state { min-width: 0; overflow-wrap: anywhere; }
+.learn-main > .h-sub { margin-top: 1.8em; }
+.learn-count { font-family: Inter, system-ui, sans-serif; font-size: .9rem; font-weight: 500; color: var(--muted); margin-left: 6px; white-space: nowrap; }
+.learn-weapon { font-size: 1.05rem; margin: 1.4em 0 .5em; }
+.learn-facts { margin-bottom: 20px; }
+.learn-cite { color: var(--muted); margin-top: 6px; }
+
+/* Quoted guide text */
+.learn-quote { border-left: 4px solid var(--olive); background: var(--paper); border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 20px; margin: 0 0 8px; }
+.learn-quote h3 { font-size: 1rem; margin: 12px 0 6px; }
+.learn-quote h3:first-child { margin-top: 0; }
+.learn-quote ul { margin-bottom: 6px; }
+
+/* Unit / species chips */
+.learn-chips { list-style: none; padding: 0; margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.learn-chips a { display: inline-flex; gap: 6px; align-items: baseline; padding: 6px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: .9rem; color: var(--forest); }
+.learn-chips a:hover, .learn-chips a:focus-visible { border-color: var(--olive); }
+.learn-chips a span { color: var(--muted); font-weight: 500; }
+
+.learn-sources { padding-left: 1.2em; }
+.learn-sources li { margin-bottom: 6px; }
+
+/* Learn hub */
+.learn-states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 32px; }
+@media (max-width: 900px) { .learn-states { grid-template-columns: minmax(0, 1fr); } }
+.learn-state { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+.learn-state h2 { margin-top: 0; }
+.learn-state h3 { font-size: 1.05rem; margin: 18px 0 8px; }
+.learn-pill { margin: -4px 0 12px; }
+.learn-glance div { grid-template-columns: 120px minmax(0, 1fr); gap: 12px; }
+@media (max-width: 560px) { .learn-glance div { grid-template-columns: 1fr; gap: 2px; } }
+.learn-links { list-style: none; padding: 0; margin: 0; }
+.learn-links li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.learn-links li:last-child { border-bottom: 0; }
+.learn-links .small { display: block; color: var(--muted); }
+
+/* FAQ answers (the .faq accordion itself is in /styles.css) */
+.faq .faq-a { padding: 0 20px 16px; color: var(--ink); }
+.faq .faq-a p { padding: 0; margin: 0 0 10px; }
+.faq .faq-a ul { margin: 0 0 10px; padding-left: 1.2em; }
+.faq .faq-a li { margin-bottom: 4px; }
+.faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 540px) {
+  .learn-state { padding: 18px 16px; }
+  .learn-quote { padding: 12px 14px; }
+}
+
+/* Tables keep normal word breaking (they scroll sideways inside .table-scroll on small screens). */
+.learn-main table { overflow-wrap: normal; }
+.learn-main td:first-child { white-space: nowrap; }

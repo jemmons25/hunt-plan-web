@@ -7,7 +7,7 @@
 // status: "verified"/doc status | "no-data" (no verified file) | "coming-soon" (state not live)
 import { getAccess } from '../_lib/entitlements.js';
 import { json, methods } from '../_lib/http.js';
-import { latestYear, loadSources, loadStateIndex, normalizeHuntCode, publicFields } from '../_lib/hunts.js';
+import { latestYear, loadSources, loadStateIndex, loadToolRecords, normalizeHuntCode, publicFields } from '../_lib/hunts.js';
 import { getSession } from '../_lib/session.js';
 import { getState } from '../_lib/states.js';
 import * as v from '../_lib/validate.js';
@@ -33,10 +33,19 @@ export const onRequest = methods({
       if (year == null) return empty('no-data');
     }
 
+    const paid = stateAccess === 'included';
+
+    // ?view=tools: every hunt's tool record for the planning tools (engine/tools). Subscribers only.
+    if (params.get('view') === 'tools') {
+      if (!paid) return json({ error: 'Subscription required', code: 'subscription_required', state: slug, access: stateAccess }, 403, headers);
+      const tools = await loadToolRecords(context, slug, year);
+      if (!tools) return empty('no-data');
+      return json({ state: slug, year, status: tools.status || 'verified', verifiedAt: tools.verifiedAt || null, access: stateAccess, paid: true, hunts: tools.hunts }, 200, headers);
+    }
+
     const doc = await loadStateIndex(context, slug, year);
     if (!doc) return empty('no-data');
 
-    const paid = stateAccess === 'included';
     let hunts = doc.hunts.filter((h) => h && typeof h === 'object');
     if (huntCode) {
       const needle = normalizeHuntCode(huntCode);
