@@ -1,0 +1,98 @@
+import { SITE } from '../site.config.mjs';
+import { LIVE_STATES } from './states.mjs';
+
+export const esc = (s) =>
+  String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+export const DISCLAIMER =
+  'HuntPlan is an independent hunting-planning service and is not affiliated with, endorsed by, or an official service of any state or federal wildlife agency. Regulations, season dates, hunt codes, draw information and other government-derived information should always be verified with the applicable wildlife agency before applying or hunting.';
+
+const NAV = [
+  ['/states/', 'States'],
+  ['/strategy/', 'Strategy'],
+  ['/hunts/', 'Hunt Finder'],
+  ['/pricing/', 'Pricing'],
+  ['/support/', 'Support'],
+];
+
+export const LOGO = `<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26 12 9l5 9 3-5 9 13z" fill="currentColor"/><circle cx="23" cy="8" r="2.6" fill="var(--accent)"/></svg>`;
+
+export function disclaimerBlock() {
+  return `<aside class="disclaimer" role="note"><strong>Independent service.</strong> ${esc(DISCLAIMER)} <a href="/disclaimer/">Read more</a></aside>`;
+}
+
+export function layout({ path, title, description, body, bodyClass = '' }) {
+  const fullTitle = path === '' ? `${SITE.name} — ${SITE.tagline}` : `${title} | ${SITE.name}`;
+  const canonical = `${SITE.url}/${path}`;
+  const desc = description || SITE.description;
+  const navLinks = NAV.map(
+    ([href, label]) => `<a href="${href}"${('/' + path).startsWith(href) ? ' aria-current="page"' : ''}>${label}</a>`
+  ).join('');
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(fullTitle)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${esc(canonical)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(SITE.name)}">
+<meta property="og:title" content="${esc(fullTitle)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:image" content="${esc(SITE.url)}/og-image.png">
+<meta name="theme-color" content="#1f2a22">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="${bodyClass}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">${LOGO}<span>HuntPlan</span></a>
+    <nav class="main-nav" aria-label="Main">${navLinks}</nav>
+    <a class="btn btn-sm btn-accent header-cta" href="/account/">Sign in</a>
+  </div>
+</header>
+<main id="main">
+${body}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">${LOGO}<span>HuntPlan</span></a>
+        <p>${esc(SITE.tagline)}</p>
+      </div>
+      <div><h2>States</h2>${LIVE_STATES.map((s) => `<a href="/${s.slug}/">${esc(s.name)}</a>`).join('')}<a href="/states/">All states</a></div>
+      <div><h2>Product</h2><a href="/strategy/">Strategy</a><a href="/hunts/">Hunt Finder</a><a href="/five-year-plan/">Five-Year Plan</a><a href="/pricing/">Pricing</a><a href="/apps/">Apps</a></div>
+      <div><h2>Data</h2><a href="/sources/">Official sources</a><a href="/methodology/">Data methodology</a><a href="/report-data/">Report incorrect data</a><a href="/disclaimer/">Government disclaimer</a></div>
+      <div><h2>Help &amp; legal</h2><a href="/support/">Support center</a><a href="/privacy/">Privacy Policy</a><a href="/privacy-choices/">Privacy choices</a><a href="/terms/">Terms of Use</a><a href="/delete-account/">Delete account</a><a href="/compliance/">Compliance center</a></div>
+    </div>
+    <p class="footer-disclaimer">${esc(DISCLAIMER)}</p>
+    <p class="footer-meta">&copy; ${new Date().getFullYear()} ${esc(SITE.legalEntity)} · Build ${esc(SITE.version)}</p>
+  </div>
+</footer>
+</body>
+</html>
+`;
+}
+
+// Small helpers for page bodies
+export const pageHead = (eyebrow, h1, lead) => `
+<section class="page-head topo">
+  <div class="wrap">
+    ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}
+    <h1>${h1}</h1>
+    ${lead ? `<p class="lead">${lead}</p>` : ''}
+  </div>
+</section>`;
+
+export const crumbs = (items) =>
+  `<nav class="crumbs wrap" aria-label="Breadcrumb">${items
+    .map(([href, label], i) => (i === items.length - 1 ? `<span aria-current="page">${esc(label)}</span>` : `<a href="${href}">${esc(label)}</a>`))
+    .join('<span class="sep">/</span>')}</nav>`;
