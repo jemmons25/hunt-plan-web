@@ -1,0 +1,15 @@
+{
+  "_fixture": "SYNTHETIC test data for engine tests — not real New Mexico hunts.",
+  "state": "new-mexico",
+  "year": 2025,
+  "hunts": [
+    { "id": "new-mexico-2025-FIXTURE-201", "huntKey": "new-mexico-FIXTURE-201", "state": "new-mexico", "year": 2025, "huntCode": "FIXTURE-201", "name": "FIXTURE Elk Quality", "species": "Elk", "weapon": "rifle", "residency": "both", "units": ["FX201"], "seasonStart": "2025-10-04", "seasonEnd": "2025-10-08", "bagLimit": "fixture", "tags": 20, "drawType": "random",
+      "applicants": { "resident": 1000, "nonresident": 400, "total": 1400 }, "successful": { "resident": 30, "nonresident": 4, "total": 34 }, "pointsDrawn": null, "harvestSuccess": 0.9, "notes": "", "sourceIds": ["fixture"], "conflicts": [] },
+    { "id": "new-mexico-2025-FIXTURE-202", "huntKey": "new-mexico-FIXTURE-202", "state": "new-mexico", "year": 2025, "huntCode": "FIXTURE-202", "name": "FIXTURE Elk Middle", "species": "Elk", "weapon": "archery", "residency": "both", "units": ["FX202"], "seasonStart": "2025-09-10", "seasonEnd": "2025-09-25", "bagLimit": "fixture", "tags": 60, "drawType": "random",
+      "applicants": { "resident": 200, "nonresident": 100, "total": 300 }, "successful": { "resident": 60, "nonresident": 10, "total": 70 }, "pointsDrawn": null, "harvestSuccess": 0.5, "notes": "", "sourceIds": ["fixture"], "conflicts": [] },
+    { "id": "new-mexico-2025-FIXTURE-203", "huntKey": "new-mexico-FIXTURE-203", "state": "new-mexico", "year": 2025, "huntCode": "FIXTURE-203", "name": "FIXTURE Elk Realistic", "species": "Elk", "weapon": "muzzleloader", "residency": "both", "units": ["FX203"], "seasonStart": "2025-10-25", "seasonEnd": "2025-10-31", "bagLimit": "fixture", "tags": 200, "drawType": "random",
+      "applicants": { "resident": 150, "nonresident": 40, "total": 190 }, "successful": { "resident": 120, "nonresident": 30, "total": 150 }, "pointsDrawn": null, "harvestSuccess": 0.3, "notes": "", "sourceIds": ["fixture"], "conflicts": [] },
+    { "id": "new-mexico-2025-FIXTURE-204", "huntKey": "new-mexico-FIXTURE-204", "state": "new-mexico", "year": 2025, "huntCode": "FIXTURE-204", "name": "FIXTURE No Data", "species": "Elk", "weapon": "rifle", "residency": "both", "units": ["FX204"], "seasonStart": null, "seasonEnd": null, "bagLimit": "fixture", "tags": null, "drawType": "random",
+      "applicants": null, "successful": null, "pointsDrawn": null, "harvestSuccess": null, "notes": "", "sourceIds": ["fixture"], "conflicts": [] }
+  ]
+}

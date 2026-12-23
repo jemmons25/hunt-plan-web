@@ -1,0 +1,5 @@
+hunt_code,name,species,weapon,residency,units,season_start,season_end,bag_limit,tags,draw_type,applicants_res,applicants_nonres,successful_res,successful_nonres,points_min_res,points_max_res,points_min_nonres,points_max_nonres,harvest_success,notes
+FX100,Fixture Hunt Alpha,Elk,Rifle,both,FX Unit 1;FX Unit 2,2026-10-01,2026-10-10,"One bull, spike or larger",50,preference-point,"1,200",300,45,5,6,9,10,12,38%,"Fixture note, with comma
+and a second line"
+FX200,"Fixture Hunt ""Bravo""",Deer,Archery,resident,FX Unit 3,9/1/2026,9/30/2026,One buck,20,premium-random,400,,2,,,,,,0.25,
+FX300,Fixture Hunt Charlie,Pronghorn,,nonresident,,N/A,,,5,preference-point,,80,,3,,,2,4,,

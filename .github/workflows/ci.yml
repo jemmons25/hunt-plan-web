@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # No runtime dependencies. Dev tooling (playwright, wrangler) is installed
+      # from the lockfile when there is one; otherwise only Playwright is installed
+      # (pinned to the devDependencies version) for the QA step.
+      - name: Install dev dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            echo "No package-lock.json — skipping npm ci"
+            npm install --no-save --no-package-lock "playwright@$(node -p "require('./package.json').devDependencies.playwright")"
+          fi
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Validate data
+        run: npm run validate-data
+
+      - name: Build
+        run: npm run build
+
+      - name: Release QA
+        run: node scripts/qa.mjs --no-build
+
+      - name: Upload dist
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7

@@ -1,0 +1,15 @@
+{
+  "_fixture": "SYNTHETIC test data for engine tests — not real Idaho hunts.",
+  "state": "idaho",
+  "year": 2025,
+  "hunts": [
+    { "id": "idaho-2025-FIXTURE-101", "huntKey": "idaho-FIXTURE-101", "state": "idaho", "year": 2025, "huntCode": "FIXTURE-101", "name": "FIXTURE Controlled Elk High Odds", "species": "Elk", "weapon": "rifle", "residency": "both", "units": ["FX101"], "seasonStart": "2025-10-28", "seasonEnd": "2025-11-05", "bagLimit": "fixture", "tags": 150, "drawType": "random",
+      "applicants": { "resident": 180, "nonresident": 20, "total": 200 }, "successful": { "resident": 135, "nonresident": 15, "total": 150 }, "pointsDrawn": null, "harvestSuccess": 0.3, "notes": "", "sourceIds": ["fixture"], "conflicts": [] },
+    { "id": "idaho-2025-FIXTURE-102", "huntKey": "idaho-FIXTURE-102", "state": "idaho", "year": 2025, "huntCode": "FIXTURE-102", "name": "FIXTURE Controlled Deer Long Shot", "species": "Deer", "weapon": "rifle", "residency": "both", "units": ["FX102"], "seasonStart": "2025-11-01", "seasonEnd": "2025-11-20", "bagLimit": "fixture", "tags": 10, "drawType": "random",
+      "applicants": { "resident": 900, "nonresident": 100, "total": 1000 }, "successful": { "resident": 9, "nonresident": 1, "total": 10 }, "pointsDrawn": null, "harvestSuccess": 0.8, "notes": "", "sourceIds": ["fixture"], "conflicts": [] },
+    { "id": "idaho-2025-FIXTURE-103", "huntKey": "idaho-FIXTURE-103", "state": "idaho", "year": 2025, "huntCode": "FIXTURE-103", "name": "FIXTURE Pooled Only", "species": "Pronghorn", "weapon": "archery", "residency": "both", "units": ["FX103"], "seasonStart": "2025-08-15", "seasonEnd": "2025-09-15", "bagLimit": "fixture", "tags": 30, "drawType": "random",
+      "applicants": { "resident": null, "nonresident": null, "total": 120 }, "successful": { "resident": null, "nonresident": null, "total": null }, "pointsDrawn": null, "harvestSuccess": null, "notes": "", "sourceIds": ["fixture"], "conflicts": [] },
+    { "id": "idaho-2025-FIXTURE-104", "huntKey": "idaho-FIXTURE-104", "state": "idaho", "year": 2025, "huntCode": "FIXTURE-104", "name": "FIXTURE Zero Applicants", "species": "Elk", "weapon": "muzzleloader", "residency": "both", "units": ["FX104"], "seasonStart": "2025-11-10", "seasonEnd": "2025-11-30", "bagLimit": "fixture", "tags": 40, "drawType": "random",
+      "applicants": { "resident": 0, "nonresident": 0, "total": 0 }, "successful": { "resident": 0, "nonresident": 0, "total": 0 }, "pointsDrawn": null, "harvestSuccess": null, "notes": "", "sourceIds": ["fixture"], "conflicts": [] }
+  ]
+}

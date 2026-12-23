@@ -1,0 +1,18 @@
+# Cloudflare Pages project configuration (used by `wrangler pages dev` / `wrangler pages deploy`
+# and read by Pages builds). Secrets are NOT set here — use the dashboard or
+# `npx wrangler pages secret put <NAME> --project-name hunt-plan`.
+name = "hunt-plan"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Public origin of the site. Change when the custom domain is connected.
+SITE_URL = "https://hunt-plan.pages.dev"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "huntplan"
+# REPLACE with the id printed by `npx wrangler d1 create huntplan`
+# (or Dashboard → Storage & Databases → D1 → huntplan → Database ID). This is not a secret.
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

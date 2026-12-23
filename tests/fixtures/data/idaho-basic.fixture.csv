@@ -1,0 +1,2 @@
+hunt_code,name,species,weapon,residency,units,tags,draw_type,applicants_res,applicants_nonres,successful_res,successful_nonres,harvest_success
+FX-1001,Fixture Idaho Hunt,Elk,Any weapon,both,FX-10;FX-11,25,random,500,100,22,3,0.4

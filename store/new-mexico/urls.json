@@ -1,0 +1,75 @@
+{
+  "state": "new-mexico",
+  "name": "New Mexico",
+  "dataYear": null,
+  "agency": {
+    "name": "New Mexico Department of Game and Fish",
+    "short": "NMDGF",
+    "url": "https://wildlife.dgf.nm.gov/"
+  },
+  "sources": [
+    {
+      "id": "new-mexico-regulations",
+      "title": "NMDGF big game regulations (agency homepage; exact document not yet recorded)",
+      "url": "https://wildlife.dgf.nm.gov/",
+      "year": null
+    },
+    {
+      "id": "new-mexico-hunt-codes",
+      "title": "NMDGF hunt codes (agency homepage; exact document not yet recorded)",
+      "url": "https://wildlife.dgf.nm.gov/",
+      "year": null
+    },
+    {
+      "id": "new-mexico-draw-results",
+      "title": "NMDGF draw results and odds (agency homepage; exact document not yet recorded)",
+      "url": "https://wildlife.dgf.nm.gov/",
+      "year": null
+    },
+    {
+      "id": "new-mexico-quotas",
+      "title": "NMDGF quotas / tag numbers (agency homepage; exact document not yet recorded)",
+      "url": "https://wildlife.dgf.nm.gov/",
+      "year": null
+    },
+    {
+      "id": "new-mexico-harvest",
+      "title": "NMDGF harvest statistics (agency homepage; exact document not yet recorded)",
+      "url": "https://wildlife.dgf.nm.gov/",
+      "year": null
+    },
+    {
+      "id": "new-mexico-units",
+      "title": "NMDGF unit information (agency homepage; exact document not yet recorded)",
+      "url": "https://wildlife.dgf.nm.gov/",
+      "year": null
+    },
+    {
+      "id": "new-mexico-deadlines",
+      "title": "NMDGF application deadlines (agency homepage; exact document not yet recorded)",
+      "url": "https://wildlife.dgf.nm.gov/",
+      "year": null
+    }
+  ],
+  "entitlements": [
+    "state_new_mexico",
+    "all_states"
+  ],
+  "urls": {
+    "site": "https://hunt-plan.pages.dev/",
+    "appLanding": "https://hunt-plan.pages.dev/apps/new-mexico/",
+    "statePage": "https://hunt-plan.pages.dev/new-mexico/",
+    "sources": "https://hunt-plan.pages.dev/sources/new-mexico/",
+    "privacy": "https://hunt-plan.pages.dev/privacy/",
+    "privacyChoices": "https://hunt-plan.pages.dev/privacy-choices/",
+    "terms": "https://hunt-plan.pages.dev/terms/",
+    "support": "https://hunt-plan.pages.dev/support/",
+    "deleteAccount": "https://hunt-plan.pages.dev/delete-account/",
+    "disclaimer": "https://hunt-plan.pages.dev/disclaimer/",
+    "pricing": "https://hunt-plan.pages.dev/pricing/",
+    "billingHelp": "https://hunt-plan.pages.dev/billing-help/",
+    "reportData": "https://hunt-plan.pages.dev/report-data/",
+    "marketing": "https://hunt-plan.pages.dev/apps/new-mexico/"
+  },
+  "generatedAt": "2026-12-23"
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "state-year.schema.json",
+  "title": "StateYearFile",
+  "description": "data/states/<state>/<year>.json. Only files with status \"verified\" are served to the site.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["state", "year", "status", "verifiedAt", "hunts"],
+  "properties": {
+    "state": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$" },
+    "year": { "type": "integer", "minimum": 1900, "maximum": 2200 },
+    "status": { "enum": ["unverified", "verified"] },
+    "verifiedAt": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "hunts": { "type": "array", "items": { "$ref": "hunt.schema.json" } }
+  }
+}

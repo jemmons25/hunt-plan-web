@@ -1,0 +1,75 @@
+{
+  "state": "oregon",
+  "name": "Oregon",
+  "dataYear": null,
+  "agency": {
+    "name": "Oregon Department of Fish and Wildlife",
+    "short": "ODFW",
+    "url": "https://myodfw.com/"
+  },
+  "sources": [
+    {
+      "id": "oregon-regulations",
+      "title": "ODFW big game regulations (agency homepage; exact document not yet recorded)",
+      "url": "https://myodfw.com/",
+      "year": null
+    },
+    {
+      "id": "oregon-hunt-codes",
+      "title": "ODFW hunt codes (agency homepage; exact document not yet recorded)",
+      "url": "https://myodfw.com/",
+      "year": null
+    },
+    {
+      "id": "oregon-draw-results",
+      "title": "ODFW draw results and odds (agency homepage; exact document not yet recorded)",
+      "url": "https://myodfw.com/",
+      "year": null
+    },
+    {
+      "id": "oregon-quotas",
+      "title": "ODFW quotas / tag numbers (agency homepage; exact document not yet recorded)",
+      "url": "https://myodfw.com/",
+      "year": null
+    },
+    {
+      "id": "oregon-harvest",
+      "title": "ODFW harvest statistics (agency homepage; exact document not yet recorded)",
+      "url": "https://myodfw.com/",
+      "year": null
+    },
+    {
+      "id": "oregon-units",
+      "title": "ODFW unit information (agency homepage; exact document not yet recorded)",
+      "url": "https://myodfw.com/",
+      "year": null
+    },
+    {
+      "id": "oregon-deadlines",
+      "title": "ODFW application deadlines (agency homepage; exact document not yet recorded)",
+      "url": "https://myodfw.com/",
+      "year": null
+    }
+  ],
+  "entitlements": [
+    "state_oregon",
+    "all_states"
+  ],
+  "urls": {
+    "site": "https://hunt-plan.pages.dev/",
+    "appLanding": "https://hunt-plan.pages.dev/apps/oregon/",
+    "statePage": "https://hunt-plan.pages.dev/oregon/",
+    "sources": "https://hunt-plan.pages.dev/sources/oregon/",
+    "privacy": "https://hunt-plan.pages.dev/privacy/",
+    "privacyChoices": "https://hunt-plan.pages.dev/privacy-choices/",
+    "terms": "https://hunt-plan.pages.dev/terms/",
+    "support": "https://hunt-plan.pages.dev/support/",
+    "deleteAccount": "https://hunt-plan.pages.dev/delete-account/",
+    "disclaimer": "https://hunt-plan.pages.dev/disclaimer/",
+    "pricing": "https://hunt-plan.pages.dev/pricing/",
+    "billingHelp": "https://hunt-plan.pages.dev/billing-help/",
+    "reportData": "https://hunt-plan.pages.dev/report-data/",
+    "marketing": "https://hunt-plan.pages.dev/apps/oregon/"
+  },
+  "generatedAt": "2026-12-23"
+}

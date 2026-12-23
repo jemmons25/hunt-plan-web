@@ -21,10 +21,59 @@ export function disclaimerBlock() {
   return `<aside class="disclaimer" role="note"><strong>Independent service.</strong> ${esc(DISCLAIMER)} <a href="/disclaimer/">Read more</a></aside>`;
 }
 
-export function layout({ path, title, description, body, bodyClass = '' }) {
+// JSON-LD structured data. `<script type="application/ld+json">` is a data block,
+// not executable script, so it is unaffected by the CSP's script-src.
+export const jsonLd = (obj) =>
+  `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
+
+const absUrl = (href) => (/^https?:/.test(href) ? href : SITE.url + href);
+
+// BreadcrumbList for [[href, label], ...] (same shape as crumbs()).
+export const breadcrumbJsonLd = (items) =>
+  jsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map(([href, label], i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: String(label),
+      item: absUrl(href),
+    })),
+  });
+
+const homeJsonLd = () =>
+  jsonLd({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE.url}/#organization`,
+        name: SITE.name,
+        url: `${SITE.url}/`,
+        logo: `${SITE.url}/apple-touch-icon.png`,
+        email: SITE.supportEmail,
+        contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: SITE.supportEmail, url: `${SITE.url}/support/` },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE.url}/#website`,
+        name: SITE.name,
+        url: `${SITE.url}/`,
+        description: SITE.description,
+        publisher: { '@id': `${SITE.url}/#organization` },
+        inLanguage: 'en-US',
+      },
+    ],
+  });
+
+// Page fields: { path, title, description, body, bodyClass?, noindex? }
+export function layout({ path, title, description, body, bodyClass = '', noindex = false }) {
   const fullTitle = path === '' ? `${SITE.name} — ${SITE.tagline}` : `${title} | ${SITE.name}`;
   const canonical = `${SITE.url}/${path}`;
   const desc = description || SITE.description;
+  const indexMeta = noindex
+    ? '<meta name="robots" content="noindex">'
+    : `<link rel="canonical" href="${esc(canonical)}">`;
   const navLinks = NAV.map(
     ([href, label]) => `<a href="${href}"${('/' + path).startsWith(href) ? ' aria-current="page"' : ''}>${label}</a>`
   ).join('');
@@ -35,7 +84,7 @@ export function layout({ path, title, description, body, bodyClass = '' }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${esc(canonical)}">
+${indexMeta}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(SITE.name)}">
 <meta property="og:title" content="${esc(fullTitle)}">
@@ -44,10 +93,13 @@ export function layout({ path, title, description, body, bodyClass = '' }) {
 <meta property="og:image" content="${esc(SITE.url)}/og-image.png">
 <meta name="theme-color" content="#1f2a22">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/styles.css">
+${path === '' ? homeJsonLd() : ''}
 </head>
 <body class="${bodyClass}">
 <a class="skip" href="#main">Skip to content</a>
@@ -70,7 +122,7 @@ ${body}
       </div>
       <div><h2>States</h2>${LIVE_STATES.map((s) => `<a href="/${s.slug}/">${esc(s.name)}</a>`).join('')}<a href="/states/">All states</a></div>
       <div><h2>Product</h2><a href="/strategy/">Strategy</a><a href="/hunts/">Hunt Finder</a><a href="/five-year-plan/">Five-Year Plan</a><a href="/pricing/">Pricing</a><a href="/apps/">Apps</a></div>
-      <div><h2>Data</h2><a href="/sources/">Official sources</a><a href="/methodology/">Data methodology</a><a href="/report-data/">Report incorrect data</a><a href="/disclaimer/">Government disclaimer</a></div>
+      <div><h2>Data</h2><a href="/sources/">Official sources</a><a href="/methodology/">Data methodology</a><a href="/data-status/">Data status</a><a href="/report-data/">Report incorrect data</a><a href="/disclaimer/">Government disclaimer</a></div>
       <div><h2>Help &amp; legal</h2><a href="/support/">Support center</a><a href="/privacy/">Privacy Policy</a><a href="/privacy-choices/">Privacy choices</a><a href="/terms/">Terms of Use</a><a href="/delete-account/">Delete account</a><a href="/compliance/">Compliance center</a></div>
     </div>
     <p class="footer-disclaimer">${esc(DISCLAIMER)}</p>
@@ -92,7 +144,9 @@ export const pageHead = (eyebrow, h1, lead) => `
   </div>
 </section>`;
 
+// Visible breadcrumb trail + matching BreadcrumbList JSON-LD.
 export const crumbs = (items) =>
+  breadcrumbJsonLd(items) +
   `<nav class="crumbs wrap" aria-label="Breadcrumb">${items
     .map(([href, label], i) => (i === items.length - 1 ? `<span aria-current="page">${esc(label)}</span>` : `<a href="${href}">${esc(label)}</a>`))
     .join('<span class="sep">/</span>')}</nav>`;

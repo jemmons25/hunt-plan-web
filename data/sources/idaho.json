@@ -1,0 +1,72 @@
+[
+  {
+    "id": "idaho-regulations",
+    "state": "idaho",
+    "title": "IDFG big game regulations (agency homepage; exact document not yet recorded)",
+    "publisher": "Idaho Department of Fish and Game",
+    "url": "https://idfg.idaho.gov/",
+    "category": "regulations",
+    "year": null,
+    "retrievedAt": null
+  },
+  {
+    "id": "idaho-hunt-codes",
+    "state": "idaho",
+    "title": "IDFG hunt codes (agency homepage; exact document not yet recorded)",
+    "publisher": "Idaho Department of Fish and Game",
+    "url": "https://idfg.idaho.gov/",
+    "category": "hunt-codes",
+    "year": null,
+    "retrievedAt": null
+  },
+  {
+    "id": "idaho-draw-results",
+    "state": "idaho",
+    "title": "IDFG draw results and odds (agency homepage; exact document not yet recorded)",
+    "publisher": "Idaho Department of Fish and Game",
+    "url": "https://idfg.idaho.gov/",
+    "category": "draw-results",
+    "year": null,
+    "retrievedAt": null
+  },
+  {
+    "id": "idaho-quotas",
+    "state": "idaho",
+    "title": "IDFG quotas / tag numbers (agency homepage; exact document not yet recorded)",
+    "publisher": "Idaho Department of Fish and Game",
+    "url": "https://idfg.idaho.gov/",
+    "category": "quotas",
+    "year": null,
+    "retrievedAt": null
+  },
+  {
+    "id": "idaho-harvest",
+    "state": "idaho",
+    "title": "IDFG harvest statistics (agency homepage; exact document not yet recorded)",
+    "publisher": "Idaho Department of Fish and Game",
+    "url": "https://idfg.idaho.gov/",
+    "category": "harvest",
+    "year": null,
+    "retrievedAt": null
+  },
+  {
+    "id": "idaho-units",
+    "state": "idaho",
+    "title": "IDFG unit information (agency homepage; exact document not yet recorded)",
+    "publisher": "Idaho Department of Fish and Game",
+    "url": "https://idfg.idaho.gov/",
+    "category": "units",
+    "year": null,
+    "retrievedAt": null
+  },
+  {
+    "id": "idaho-deadlines",
+    "state": "idaho",
+    "title": "IDFG application deadlines (agency homepage; exact document not yet recorded)",
+    "publisher": "Idaho Department of Fish and Game",
+    "url": "https://idfg.idaho.gov/",
+    "category": "deadlines",
+    "year": null,
+    "retrievedAt": null
+  }
+]

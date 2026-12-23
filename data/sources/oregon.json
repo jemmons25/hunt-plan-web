@@ -1,0 +1,72 @@
+[
+  {
+    "id": "oregon-regulations",
+    "state": "oregon",
+    "title": "ODFW big game regulations (agency homepage; exact document not yet recorded)",
+    "publisher": "Oregon Department of Fish and Wildlife",
+    "url": "https://myodfw.com/",
+    "category": "regulations",
+    "year": null,
+    "retrievedAt": null
+  },
+  {
+    "id": "oregon-hunt-codes",
+    "state": "oregon",
+    "title": "ODFW hunt codes (agency homepage; exact document not yet recorded)",
+    "publisher": "Oregon Department of Fish and Wildlife",
+    "url": "https://myodfw.com/",
+    "category": "hunt-codes",
+    "year": null,
+    "retrievedAt": null
+  },
+  {
+    "id": "oregon-draw-results",
+    "state": "oregon",
+    "title": "ODFW draw results and odds (agency homepage; exact document not yet recorded)",
+    "publisher": "Oregon Department of Fish and Wildlife",
+    "url": "https://myodfw.com/",
+    "category": "draw-results",
+    "year": null,
+    "retrievedAt": null
+  },
+  {
+    "id": "oregon-quotas",
+    "state": "oregon",
+    "title": "ODFW quotas / tag numbers (agency homepage; exact document not yet recorded)",
+    "publisher": "Oregon Department of Fish and Wildlife",
+    "url": "https://myodfw.com/",
+    "category": "quotas",
+    "year": null,
+    "retrievedAt": null
+  },
+  {
+    "id": "oregon-harvest",
+    "state": "oregon",
+    "title": "ODFW harvest statistics (agency homepage; exact document not yet recorded)",
+    "publisher": "Oregon Department of Fish and Wildlife",
+    "url": "https://myodfw.com/",
+    "category": "harvest",
+    "year": null,
+    "retrievedAt": null
+  },
+  {
+    "id": "oregon-units",
+    "state": "oregon",
+    "title": "ODFW unit information (agency homepage; exact document not yet recorded)",
+    "publisher": "Oregon Department of Fish and Wildlife",
+    "url": "https://myodfw.com/",
+    "category": "units",
+    "year": null,
+    "retrievedAt": null
+  },
+  {
+    "id": "oregon-deadlines",
+    "state": "oregon",
+    "title": "ODFW application deadlines (agency homepage; exact document not yet recorded)",
+    "publisher": "Oregon Department of Fish and Wildlife",
+    "url": "https://myodfw.com/",
+    "category": "deadlines",
+    "year": null,
+    "retrievedAt": null
+  }
+]

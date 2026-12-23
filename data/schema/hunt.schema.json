@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hunt.schema.json",
+  "title": "HuntYear",
+  "description": "One official hunt for one data year (docs/ARCHITECTURE.md). id = <state>-<year>-<huntCode slug>; huntKey links the same hunt across years.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "huntKey", "state", "year", "huntCode", "name", "species", "weapon", "residency",
+    "units", "seasonStart", "seasonEnd", "bagLimit", "tags", "drawType", "applicants",
+    "successful", "pointsDrawn", "harvestSuccess", "notes", "sourceIds", "conflicts"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "huntKey": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "state": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$" },
+    "year": { "type": "integer", "minimum": 1900, "maximum": 2200 },
+    "huntCode": { "type": "string", "minLength": 1, "description": "Official agency hunt code, exactly as published." },
+    "name": { "type": "string", "minLength": 1 },
+    "species": { "type": "string", "minLength": 1 },
+    "weapon": { "type": ["string", "null"] },
+    "residency": { "enum": ["resident", "nonresident", "both"] },
+    "units": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "seasonStart": { "$ref": "#/$defs/dateOrNull" },
+    "seasonEnd": { "$ref": "#/$defs/dateOrNull" },
+    "bagLimit": { "type": ["string", "null"] },
+    "tags": { "$ref": "#/$defs/countOrNull" },
+    "drawType": { "enum": ["preference-point", "premium-random", "random", "other"] },
+    "applicants": { "$ref": "#/$defs/byResidency" },
+    "successful": { "$ref": "#/$defs/byResidency" },
+    "pointsDrawn": {
+      "type": ["object", "null"],
+      "description": "Oregon only. Points held by drawn applicants.",
+      "additionalProperties": false,
+      "required": ["resident", "nonresident"],
+      "properties": {
+        "resident": { "$ref": "#/$defs/pointRange" },
+        "nonresident": { "$ref": "#/$defs/pointRange" }
+      }
+    },
+    "harvestSuccess": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "notes": { "type": ["string", "null"] },
+    "sourceIds": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "conflicts": { "type": "array", "items": { "$ref": "#/$defs/conflict" } }
+  },
+  "$defs": {
+    "dateOrNull": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "countOrNull": { "type": ["integer", "null"], "minimum": 0 },
+    "byResidency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resident", "nonresident", "total"],
+      "properties": {
+        "resident": { "$ref": "#/$defs/countOrNull" },
+        "nonresident": { "$ref": "#/$defs/countOrNull" },
+        "total": { "$ref": "#/$defs/countOrNull" }
+      }
+    },
+    "pointRange": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "properties": {
+        "min": { "type": ["integer", "null"], "minimum": 0 },
+        "max": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "conflict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field", "values", "sourceIds", "note"],
+      "properties": {
+        "field": { "type": "string", "minLength": 1 },
+        "values": { "type": "array", "minItems": 2 },
+        "sourceIds": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

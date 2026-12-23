@@ -1,0 +1,22 @@
+{
+  "_fixture": "SYNTHETIC test data for engine tests — not real Oregon hunts.",
+  "state": "oregon",
+  "year": 2025,
+  "hunts": [
+    { "id": "oregon-2025-FIXTURE-001", "huntKey": "oregon-FIXTURE-001", "state": "oregon", "year": 2025, "huntCode": "FIXTURE-001", "name": "FIXTURE Point Elk A", "species": "Elk", "weapon": "rifle", "residency": "both", "units": ["FX1"], "seasonStart": "2025-10-25", "seasonEnd": "2025-11-02", "bagLimit": "fixture", "tags": 100, "drawType": "preference-point",
+      "applicants": { "resident": 400, "nonresident": 100, "total": 500 }, "successful": { "resident": 92, "nonresident": 8, "total": 100 },
+      "pointsDrawn": { "resident": { "min": 4, "max": 6 }, "nonresident": { "min": 8, "max": 10 } }, "harvestSuccess": 0.4, "notes": "", "sourceIds": ["fixture"], "conflicts": [] },
+    { "id": "oregon-2025-FIXTURE-002", "huntKey": "oregon-FIXTURE-002", "state": "oregon", "year": 2025, "huntCode": "FIXTURE-002", "name": "FIXTURE Point Elk B (easy)", "species": "Elk", "weapon": "archery", "residency": "both", "units": ["FX2"], "seasonStart": "2025-08-30", "seasonEnd": "2025-09-28", "bagLimit": "fixture", "tags": 300, "drawType": "preference-point",
+      "applicants": { "resident": 200, "nonresident": 50, "total": 250 }, "successful": { "resident": 200, "nonresident": 50, "total": 250 },
+      "pointsDrawn": { "resident": { "min": 0, "max": 0 }, "nonresident": { "min": 0, "max": 0 } }, "harvestSuccess": 0.2, "notes": "", "sourceIds": ["fixture"], "conflicts": [] },
+    { "id": "oregon-2025-FIXTURE-003", "huntKey": "oregon-FIXTURE-003", "state": "oregon", "year": 2025, "huntCode": "FIXTURE-003", "name": "FIXTURE Point Deer Hard", "species": "Deer", "weapon": "rifle", "residency": "both", "units": ["FX3"], "seasonStart": "2025-10-01", "seasonEnd": "2025-10-12", "bagLimit": "fixture", "tags": 20, "drawType": "preference-point",
+      "applicants": { "resident": 900, "nonresident": 100, "total": 1000 }, "successful": { "resident": 19, "nonresident": 1, "total": 20 },
+      "pointsDrawn": { "resident": { "min": 12, "max": 15 }, "nonresident": null }, "harvestSuccess": 0.7, "notes": "", "sourceIds": ["fixture"], "conflicts": [] },
+    { "id": "oregon-2025-FIXTURE-004", "huntKey": "oregon-FIXTURE-004", "state": "oregon", "year": 2025, "huntCode": "FIXTURE-004", "name": "FIXTURE Premium Elk", "species": "Elk", "weapon": "any", "residency": "both", "units": ["FX4"], "seasonStart": "2025-08-01", "seasonEnd": "2025-11-30", "bagLimit": "fixture", "tags": 5, "drawType": "premium-random",
+      "applicants": { "resident": 2000, "nonresident": 500, "total": 2500 }, "successful": { "resident": 5, "nonresident": 0, "total": 5 },
+      "pointsDrawn": null, "harvestSuccess": 0.9, "notes": "", "sourceIds": ["fixture"], "conflicts": [] },
+    { "id": "oregon-2025-FIXTURE-005", "huntKey": "oregon-FIXTURE-005", "state": "oregon", "year": 2025, "huntCode": "FIXTURE-005", "name": "FIXTURE Point Pronghorn No Data", "species": "Pronghorn", "weapon": "rifle", "residency": "resident", "units": ["FX5"], "seasonStart": null, "seasonEnd": null, "bagLimit": "fixture", "tags": null, "drawType": "preference-point",
+      "applicants": { "resident": null, "nonresident": null, "total": null }, "successful": { "resident": null, "nonresident": null, "total": null },
+      "pointsDrawn": null, "harvestSuccess": null, "notes": "", "sourceIds": ["fixture"], "conflicts": [] }
+  ]
+}

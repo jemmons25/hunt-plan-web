@@ -1,0 +1,29 @@
+Idaho controlled hunts are a random draw with no preference or bonus points. Every year is a fresh chance, so the strategy is picking hunts where your odds and your goals line up — and pairing them with general-season opportunity.
+
+WHAT YOU GET
+• Search by official hunt code, species, weapon, unit and residency.
+• Built for a no preference point system draw: odds-to-quality comparisons for every hunt code, with no fake point math.
+• Draw history by residency where verified data is available — never estimated or invented.
+• Strategy recommendations that label hunts realistic, stretch or long shot.
+• Save hunts, compare them side by side, and build a Five-Year Plan.
+• Every hunt links back to its official source and data year.
+
+SPECIES: Deer, Elk, Pronghorn, Moose, Bighorn sheep, Mountain goat
+DATA YEAR: Data Coming Soon — verified Idaho hunt data has not been loaded yet. Do not submit until it is (see store/idaho/README.md).
+
+OFFICIAL SOURCES
+HuntPlan's Idaho information is derived from public information published by the Idaho Department of Fish and Game (IDFG):
+• Idaho Department of Fish and Game: https://idfg.idaho.gov/
+Full source list with data years: https://hunt-plan.pages.dev/sources/idaho/
+
+HuntPlan is an independent hunting-planning service and is not affiliated with, endorsed by, or an official service of any state or federal wildlife agency. Regulations, season dates, hunt codes, draw information and other government-derived information should always be verified with the applicable wildlife agency before applying or hunting.
+
+SUBSCRIPTIONS
+Free: state overviews, official sources and planning education. Paid plans unlock full hunt data, draw history, strategy, saved hunts, comparison and the Five-Year Planner for the state(s) in your plan. Prices are shown in the app before you buy. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel any time in Settings → [your name] → Subscriptions.
+One HuntPlan account works on the web, iPhone and Android.
+[ATTORNEY/STORE REVIEW: confirm renewal wording against current store rules before submission.]
+
+Privacy Policy: https://hunt-plan.pages.dev/privacy/
+Terms of Use: https://hunt-plan.pages.dev/terms/
+Support: https://hunt-plan.pages.dev/support/
+Delete your account: https://hunt-plan.pages.dev/delete-account/

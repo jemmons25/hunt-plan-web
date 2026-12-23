@@ -1,0 +1,75 @@
+{
+  "state": "idaho",
+  "name": "Idaho",
+  "dataYear": null,
+  "agency": {
+    "name": "Idaho Department of Fish and Game",
+    "short": "IDFG",
+    "url": "https://idfg.idaho.gov/"
+  },
+  "sources": [
+    {
+      "id": "idaho-regulations",
+      "title": "IDFG big game regulations (agency homepage; exact document not yet recorded)",
+      "url": "https://idfg.idaho.gov/",
+      "year": null
+    },
+    {
+      "id": "idaho-hunt-codes",
+      "title": "IDFG hunt codes (agency homepage; exact document not yet recorded)",
+      "url": "https://idfg.idaho.gov/",
+      "year": null
+    },
+    {
+      "id": "idaho-draw-results",
+      "title": "IDFG draw results and odds (agency homepage; exact document not yet recorded)",
+      "url": "https://idfg.idaho.gov/",
+      "year": null
+    },
+    {
+      "id": "idaho-quotas",
+      "title": "IDFG quotas / tag numbers (agency homepage; exact document not yet recorded)",
+      "url": "https://idfg.idaho.gov/",
+      "year": null
+    },
+    {
+      "id": "idaho-harvest",
+      "title": "IDFG harvest statistics (agency homepage; exact document not yet recorded)",
+      "url": "https://idfg.idaho.gov/",
+      "year": null
+    },
+    {
+      "id": "idaho-units",
+      "title": "IDFG unit information (agency homepage; exact document not yet recorded)",
+      "url": "https://idfg.idaho.gov/",
+      "year": null
+    },
+    {
+      "id": "idaho-deadlines",
+      "title": "IDFG application deadlines (agency homepage; exact document not yet recorded)",
+      "url": "https://idfg.idaho.gov/",
+      "year": null
+    }
+  ],
+  "entitlements": [
+    "state_idaho",
+    "all_states"
+  ],
+  "urls": {
+    "site": "https://hunt-plan.pages.dev/",
+    "appLanding": "https://hunt-plan.pages.dev/apps/idaho/",
+    "statePage": "https://hunt-plan.pages.dev/idaho/",
+    "sources": "https://hunt-plan.pages.dev/sources/idaho/",
+    "privacy": "https://hunt-plan.pages.dev/privacy/",
+    "privacyChoices": "https://hunt-plan.pages.dev/privacy-choices/",
+    "terms": "https://hunt-plan.pages.dev/terms/",
+    "support": "https://hunt-plan.pages.dev/support/",
+    "deleteAccount": "https://hunt-plan.pages.dev/delete-account/",
+    "disclaimer": "https://hunt-plan.pages.dev/disclaimer/",
+    "pricing": "https://hunt-plan.pages.dev/pricing/",
+    "billingHelp": "https://hunt-plan.pages.dev/billing-help/",
+    "reportData": "https://hunt-plan.pages.dev/report-data/",
+    "marketing": "https://hunt-plan.pages.dev/apps/idaho/"
+  },
+  "generatedAt": "2026-12-23"
+}

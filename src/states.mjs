@@ -105,12 +105,21 @@ export const LIVE_STATES = STATES.filter((s) => s.status === 'available');
 export const SOON_STATES = STATES.filter((s) => s.status === 'coming-soon');
 
 // Source categories every state source page lists (spec §54).
+// [label, description, registry category key from ARCHITECTURE `Source.category`]
 export const SOURCE_CATEGORIES = [
-  ['Big game regulations', 'Season dates, legal weapons, bag limits and unit boundaries for the data year.'],
-  ['Hunt codes', 'The official hunt numbers you enter on your application.'],
-  ['Draw results & odds', 'Applicants, tags issued and successful applicants by residency.'],
-  ['Quotas / tag numbers', 'Tags authorized per hunt for the data year.'],
-  ['Harvest statistics', 'Hunter success and harvest reports.'],
-  ['Unit information', 'Unit maps, boundaries and land ownership.'],
-  ['Application deadlines', 'Application periods, payment and results dates.'],
+  ['Big game regulations', 'Season dates, legal weapons, bag limits and unit boundaries for the data year.', 'regulations'],
+  ['Hunt codes', 'The official hunt numbers you enter on your application.', 'hunt-codes'],
+  ['Draw results & odds', 'Applicants, tags issued and successful applicants by residency.', 'draw-results'],
+  ['Quotas / tag numbers', 'Tags authorized per hunt for the data year.', 'quotas'],
+  ['Harvest statistics', 'Hunter success and harvest reports.', 'harvest'],
+  ['Unit information', 'Unit maps, boundaries and land ownership.', 'units'],
+  ['Application deadlines', 'Application periods, payment and results dates.', 'deadlines'],
+];
+
+// Apps covered by the Privacy Policy (spec §46). One entry per live state app,
+// plus the website. Names must match the store listings. Add a state → its app
+// is added here automatically.
+export const APPS_COVERED = [
+  { name: 'HuntPlan website', platforms: ['Web'] },
+  ...LIVE_STATES.map((s) => ({ name: s.appName || `HuntPlan ${s.name}`, platforms: s.appPlatforms || ['iOS', 'Android'], state: s.slug })),
 ];

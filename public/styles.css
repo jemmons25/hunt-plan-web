@@ -57,6 +57,8 @@ p { margin: 0 0 1em; }
 .btn-accent:hover { background: #d99748; color: #1c1308; }
 .btn-ghost { border-color: currentColor; color: inherit; background: transparent; }
 .btn-ghost:hover { background: rgb(255 255 255 / .08); color: inherit; }
+.btn-ghost-dark { color: var(--forest); }
+.btn-ghost-dark:hover { background: rgb(31 58 43 / .06); color: var(--forest); }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
 /* Topo / dark sections */

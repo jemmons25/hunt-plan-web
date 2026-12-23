@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source.schema.json",
+  "title": "Source",
+  "description": "One entry in data/sources/<state>.json (the file is an array of these). year and retrievedAt stay null until the exact document has been retrieved and checked.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "state", "title", "publisher", "url", "category", "year", "retrievedAt"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "state": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$" },
+    "title": { "type": "string", "minLength": 1 },
+    "publisher": { "type": "string", "minLength": 1 },
+    "url": { "type": "string", "pattern": "^https://[^\\s]+$" },
+    "category": { "enum": ["regulations", "hunt-codes", "draw-results", "quotas", "harvest", "units", "deadlines"] },
+    "year": { "type": ["integer", "null"], "minimum": 1900, "maximum": 2200 },
+    "retrievedAt": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}" }
+  }
+}

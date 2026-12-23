@@ -1,0 +1,72 @@
+[
+  {
+    "id": "new-mexico-regulations",
+    "state": "new-mexico",
+    "title": "NMDGF big game regulations (agency homepage; exact document not yet recorded)",
+    "publisher": "New Mexico Department of Game and Fish",
+    "url": "https://wildlife.dgf.nm.gov/",
+    "category": "regulations",
+    "year": null,
+    "retrievedAt": null
+  },
+  {
+    "id": "new-mexico-hunt-codes",
+    "state": "new-mexico",
+    "title": "NMDGF hunt codes (agency homepage; exact document not yet recorded)",
+    "publisher": "New Mexico Department of Game and Fish",
+    "url": "https://wildlife.dgf.nm.gov/",
+    "category": "hunt-codes",
+    "year": null,
+    "retrievedAt": null
+  },
+  {
+    "id": "new-mexico-draw-results",
+    "state": "new-mexico",
+    "title": "NMDGF draw results and odds (agency homepage; exact document not yet recorded)",
+    "publisher": "New Mexico Department of Game and Fish",
+    "url": "https://wildlife.dgf.nm.gov/",
+    "category": "draw-results",
+    "year": null,
+    "retrievedAt": null
+  },
+  {
+    "id": "new-mexico-quotas",
+    "state": "new-mexico",
+    "title": "NMDGF quotas / tag numbers (agency homepage; exact document not yet recorded)",
+    "publisher": "New Mexico Department of Game and Fish",
+    "url": "https://wildlife.dgf.nm.gov/",
+    "category": "quotas",
+    "year": null,
+    "retrievedAt": null
+  },
+  {
+    "id": "new-mexico-harvest",
+    "state": "new-mexico",
+    "title": "NMDGF harvest statistics (agency homepage; exact document not yet recorded)",
+    "publisher": "New Mexico Department of Game and Fish",
+    "url": "https://wildlife.dgf.nm.gov/",
+    "category": "harvest",
+    "year": null,
+    "retrievedAt": null
+  },
+  {
+    "id": "new-mexico-units",
+    "state": "new-mexico",
+    "title": "NMDGF unit information (agency homepage; exact document not yet recorded)",
+    "publisher": "New Mexico Department of Game and Fish",
+    "url": "https://wildlife.dgf.nm.gov/",
+    "category": "units",
+    "year": null,
+    "retrievedAt": null
+  },
+  {
+    "id": "new-mexico-deadlines",
+    "state": "new-mexico",
+    "title": "NMDGF application deadlines (agency homepage; exact document not yet recorded)",
+    "publisher": "New Mexico Department of Game and Fish",
+    "url": "https://wildlife.dgf.nm.gov/",
+    "category": "deadlines",
+    "year": null,
+    "retrievedAt": null
+  }
+]
