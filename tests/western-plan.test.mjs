@@ -127,7 +127,9 @@ test('emitPlanner: public meta and parts under /data, paid parts and index only 
 
 // When a build is present, scan every public planner file it wrote.
 const built = join(process.cwd(), 'dist', 'data', 'w');
-test('built public planner files carry no paid field', { skip: !existsSync(join(built, 'planner.json')) && 'no build' }, () => {
+const builtPlannerStates = existsSync(join(built, 'planner.json')) ? JSON.parse(readFileSync(join(built, 'planner.json'), 'utf8')) : null;
+const hasBuiltPlanner = builtPlannerStates && Object.keys(builtPlannerStates.states || builtPlannerStates).length > 0;
+test('built public planner files carry no paid field', { skip: !hasBuiltPlanner && 'no build with planner data' }, () => {
   let scanned = 0;
   for (const { slug } of CROSS_STATE) {
     const dir = join(built, slug, 'planner');

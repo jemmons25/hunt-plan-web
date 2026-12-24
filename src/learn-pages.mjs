@@ -16,7 +16,7 @@ import { LIVE_STATES } from './states.mjs';
 import { esc, pageHead, crumbs, disclaimerBlock, jsonLd, DISCLAIMER } from './layout.mjs';
 import { stateCtx, HUNTS_CSS, proLock, seasonText, speciesOrder, weaponLabel, plural, slug, isBlank, shown } from './hunt-common.mjs';
 import { homeFacts } from './home-facts.mjs';
-import { westernManifest } from './western-data.mjs';
+import { westernManifest, westernState } from './western-data.mjs';
 import { appData, officialLinks, extLink, ODDS_LEVELS, ODDS_GENERAL, ODDS_UNKNOWN } from './guide-pages.mjs';
 
 export const LEARN_CSS = '<link rel="stylesheet" href="/learn.css">';
@@ -457,7 +457,7 @@ export function faqItems() {
       .map((s) => `<a href="/${s.slug}/species/">${esc(s.name)} species</a>`)
       .join(' · ')}.${
       W.length
-        ? ` ${esc(andList(wNames))} come from each agency’s own hunt lists: ${W.map((r) => `<a href="/${r.slug}/hunts/">${esc(r.name)}</a>${r.hunts ? ` (${esc(plural(r.hunts, 'hunt'))})` : ''}`).join(', ')}. Search them all at once in the <a href="/hunts/">Hunt Finder</a>.`
+        ? ` ${esc(andList(wNames))} come from each agency’s own hunt lists: ${W.map((r) => `${r.hunts && westernState(r.slug) ? `<a href="/${r.slug}/hunts/">${esc(r.name)}</a>` : esc(r.name)}${r.hunts ? ` (${esc(plural(r.hunts, 'hunt'))})` : ''}`).join(', ')}. Search them all at once in the <a href="/hunts/">Hunt Finder</a>.`
         : ''
     }</p>`,
     'Counted from the apps’ hunt lists and the agencies’ hunt files.'

@@ -344,7 +344,7 @@ export function value(v, ctx, depth = 0) {
       const cols = keys.filter((k) => !['source', 'sources', 'file', 'page'].includes(k));
       const src = keys.some((k) => ['source', 'sources', 'file'].includes(k));
       if (cols.length && cols.length <= 7)
-        return `<div class="table-scroll"><table class="table table-compact dl-sub"><thead><tr>${cols.map((k) => `<th scope="col">${esc(humanize(k))}</th>`).join('')}${src ? '<th scope="col">Source</th>' : ''}</tr></thead><tbody>${v
+        return `<div class="table-scroll" tabindex="0" role="region" aria-label="Draw details"><table class="table table-compact dl-sub"><thead><tr>${cols.map((k) => `<th scope="col">${esc(humanize(k))}</th>`).join('')}${src ? '<th scope="col">Source</th>' : ''}</tr></thead><tbody>${v
           .map(
             (x) =>
               `<tr>${cols.map((k) => `<td>${k in x ? (Array.isArray(x[k]) && x[k].every((c) => typeof c === 'string') && k === 'row' ? txt(x[k].join(' | ')) : value(x[k], ctx, depth + 1)) : ''}</td>`).join('')}${
@@ -490,7 +490,7 @@ ${pageHead('Deadlines', 'Draw deadlines in every state', `Every draw period, sal
 <section class="section section-tight"><div class="wrap">
   <div class="callout"><p><strong>Check the agency before you apply.</strong> Each line links to the agency page or booklet it came from. When an agency hasn’t published a date yet, the line says so, and it is never guessed.</p></div>
   <h2 class="h-sub">Add the dates to your calendar</h2>
-  <p>One all-day event for each published date, with the agency source in every event. <a class="btn btn-sm btn-accent" href="/deadlines/all.ics" download>All states (.ics)</a></p>
+  <p>One all-day event for each published date, with the agency source in every event. ${states.length ? '<a class="btn btn-sm btn-accent" href="/deadlines/all.ics" download>All states (.ics)</a>' : ''}</p>
   <ul class="link-list dl-ics">${icsLinks}</ul>
   <form class="tool-controls dl-filters" id="dl-filters" hidden aria-label="Filter the deadlines">
     <label class="tool-field">State<select name="state"><option value="">All states</option>${stateOpts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}</select></label>
@@ -500,12 +500,12 @@ ${pageHead('Deadlines', 'Draw deadlines in every state', `Every draw period, sal
   </form>
   <h2 class="h-sub" id="dated">Dates the agencies have published</h2>
   <p class="small">Sorted by each draw’s application deadline, or its first published date when there is no deadline.</p>
-  <div class="table-scroll"><table class="table table-compact table-stack dl-table" id="dl-dated">${TABLE_HEAD}<tbody>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Dated deadlines"><table class="table table-compact table-stack dl-table" id="dl-dated">${TABLE_HEAD}<tbody>
 ${datedHtml}
 </tbody></table></div>
   <h2 class="h-sub" id="undated">No date published yet</h2>
   <p class="small">The agency hasn’t printed a full date for these yet (often next season’s dates aren’t out), or it prints only a month or a rule, such as “seven days after the draw.” Each line shows what the agency did print, and last season’s dates where it gave them.</p>
-  <div class="table-scroll"><table class="table table-compact table-stack dl-table" id="dl-undated">${TABLE_HEAD}<tbody>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Deadlines without a full date"><table class="table table-compact table-stack dl-table" id="dl-undated">${TABLE_HEAD}<tbody>
 ${undatedHtml}
 </tbody></table></div>
 </div></section>
