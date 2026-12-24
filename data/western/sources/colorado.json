@@ -1,0 +1,77 @@
+{
+ "slug": "colorado",
+ "st": "CO",
+ "app": {
+  "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b"
+ },
+ "count": 11,
+ "missing": [],
+ "files": {
+  "cpw_draw_2026_deer_draw-recap.pdf": {
+   "url": "https://cpw.widen.net/content/mirgybedih/pdf/PostDrawRecapReport_DEER-26_05112026_1505.pdf",
+   "title": "2026 Draw Recap Report (deer)",
+   "published": "2026-05-11",
+   "retrieved": "2026-12-04T13:51:22Z"
+  },
+  "cpw_draw_2026_elk_draw-recap.pdf": {
+   "url": "https://cpw.widen.net/content/tl5sj6pnkb/pdf/PostDrawRecapReport_ELK-26_05142026_1426.pdf",
+   "title": "2026 Draw Recap Report (elk)",
+   "published": "2026-05-14",
+   "retrieved": "2026-12-04T13:50:38Z"
+  },
+  "cpw_draw_2026_moose_draw-recap.pdf": {
+   "url": "https://cpw.widen.net/content/ukdotas2vv/pdf/PostDrawRecapReport_MOOSE-26_05062026_1222.pdf",
+   "title": "2026 Draw Recap Report (moose)",
+   "published": "2026-05-06",
+   "retrieved": "2026-12-04T13:51:41Z"
+  },
+  "cpw_draw_2026_pronghorn_draw-recap.pdf": {
+   "url": "https://cpw.widen.net/content/5facqkeb5y/pdf/PostDrawRecapReport_PRONG-26_05212026_1006.pdf",
+   "title": "2026 Draw Recap Report (pronghorn)",
+   "published": "2026-05-21",
+   "retrieved": "2026-12-04T13:52:02Z"
+  },
+  "cpw_draw_2026_rocky-mountain-bighorn-sheep_draw-recap.pdf": {
+   "url": "https://cpw.widen.net/content/jj2jizo65j/pdf/PostDrawRecapReport_SHEEP-26_04222026_1349_wCoverSheet.pdf",
+   "title": "2026 Draw Recap Report (Rocky Mountain bighorn sheep)",
+   "published": "2026-04-22",
+   "retrieved": "2026-12-04T13:51:06Z"
+  },
+  "cpw_regs_big-game-brochure.pdf": {
+   "url": "https://cpw.widen.net/s/5wvx7rggrd/colorado-big-game-hunting-brochure",
+   "title": "2026 Colorado Big Game hunting brochure (PDF title '2026 Big Game Web Brochure'; current edition linked from CPW pages)",
+   "published": "2026-02",
+   "retrieved": "2026-12-04T13:53:48Z"
+  },
+  "cpw_regs_chapter-w-2_big-game.pdf": {
+   "url": "https://cpw.widen.net/content/bw0r7vszga/pdf/Chapter-W-2--Big-Game-Regulations.pdf",
+   "title": "Chapter W-2 - Big Game (2 CCR 406-2), Parks and Wildlife Commission regulations",
+   "published": "2026-11-04",
+   "retrieved": "2026-12-04T13:53:32Z"
+  },
+  "cpw_regs_mountain-lion-brochure.pdf": {
+   "url": "https://cpw.widen.net/content/52bjv0ihao/pdf/Colorado-Mountain-Lion-Hunting-brochure.pdf",
+   "title": "Colorado Mountain Lion hunting brochure",
+   "published": "2026-03-13",
+   "retrieved": "2026-12-04T13:54:04Z"
+  },
+  "cpw_regs_sheep-and-goat-brochure.pdf": {
+   "url": "https://cpw.widen.net/content/z2h9subprn/pdf/Colorado-Sheep-and-Goat-brochure.pdf",
+   "title": "2026 Colorado Sheep and Goat hunting brochure (current edition linked from CPW pages)",
+   "published": "2026-02-11",
+   "retrieved": "2026-12-04T13:53:52Z"
+  },
+  "cpw_regs_small-game-waterfowl-brochure.pdf": {
+   "url": "https://cpw.widen.net/content/fxhixb1r1q/pdf/Colorado-Small-Game--Waterfowl-Brochure.pdf",
+   "title": "2026-2027 Colorado Small Game & Waterfowl brochure (current edition linked from CPW's Rules and Regulations page)",
+   "published": "2026-08-21",
+   "retrieved": "2026-12-23T21:24:04Z"
+  },
+  "cpw_regs_turkey-brochure.pdf": {
+   "url": "https://cpw.widen.net/content/g0ofyas5kc/pdf/Colorado-Turkey-Hunting-Brochure.pdf",
+   "title": "2026 Colorado Turkey hunting brochure (current edition linked from CPW's Rules and Regulations page)",
+   "published": "2025-12-16",
+   "retrieved": "2026-12-04T14:15:56Z"
+  }
+ }
+}

@@ -119,6 +119,10 @@ write(
 const { dataIndex, dataVersion } = await emitData(OUT);
 const { emitWestern } = await import(pathToFileURL('src/western-emit.mjs').href);
 const westernIndex = emitWestern(OUT);
+// Western hunt detail pages are rendered by functions/[state]/hunts/[code].js; it reads the page shell and each
+// state's page facts written here (src/western-hunt-pages.mjs). Their paths go into the sitemap.
+const { emitWesternHuntAssets } = await import(pathToFileURL('src/western-hunt-pages.mjs').href);
+const westernHuntPaths = emitWesternHuntAssets(OUT, all);
 
 // ---------------------------------------------------------------------------
 // Build version (spec §84)
@@ -152,7 +156,9 @@ const indexed = all.filter((p) => !p.noindex);
 writeFileSync(
   join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed
-    .map((p) => `  <url><loc>${SITE.url}/${p.path}</loc><lastmod>${today}</lastmod></url>`)
+    .map((p) => p.path)
+    .concat(westernHuntPaths)
+    .map((path) => `  <url><loc>${SITE.url}/${path}</loc><lastmod>${today}</lastmod></url>`)
     .join('\n')}\n</urlset>\n`
 );
 writeFileSync(
@@ -161,7 +167,7 @@ writeFileSync(
 );
 
 console.log(
-  `Built ${all.length} pages (${indexed.length} in sitemap) + 404/500 into ${OUT}/ (site URL ${SITE.url}); ` +
+  `Built ${all.length} pages (${indexed.length} in sitemap, + ${westernHuntPaths.length} western hunt pages rendered by a Function) + 404/500 into ${OUT}/ (site URL ${SITE.url}); ` +
     `data: ${Object.keys(dataIndex.states).length} state(s)`
 );
 if (!existsSync(join(OUT, '_headers'))) console.warn('warning: _headers missing');

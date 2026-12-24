@@ -185,7 +185,35 @@ const TYPES = {
   '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2',
 };
 
-const server = createServer((req, res) => {
+// Western hunt pages (/<western slug>/hunts/<code>/) are rendered by a Pages Function, not files. The server runs
+// that Function (functions/[state]/hunts/[code].js) with env.ASSETS reading dist/, as Cloudflare Pages would.
+const { onRequest: westernHuntFn } = await import(new URL('../functions/[state]/hunts/[code].js', import.meta.url).href);
+const { WESTERN_SLUGS } = await import(new URL('../src/western-slugs.mjs', import.meta.url).href);
+async function runWesternHunt(req, url, m, res) {
+  const origin = `http://${req.headers.host || '127.0.0.1'}`;
+  const ctx = {
+    request: new Request(origin + url.pathname + url.search, { method: req.method }),
+    params: { state: m[1], code: m[2] },
+    env: {
+      ASSETS: {
+        async fetch(r) {
+          const f = join(DIST, decodeURIComponent(new URL(r.url).pathname));
+          if (!f.startsWith(DIST) || !existsSync(f) || !statSync(f).isFile()) return new Response('Not found', { status: 404, headers: { 'content-type': 'text/html' } });
+          return new Response(readFileSync(f), { headers: { 'content-type': TYPES[extname(f)] || 'application/octet-stream' } });
+        },
+      },
+    },
+    next: async () => null,
+  };
+  const r = await westernHuntFn(ctx);
+  if (!r) return false;
+  const headers = Object.fromEntries(r.headers.entries());
+  res.writeHead(r.status, headers);
+  res.end(req.method === 'HEAD' ? undefined : Buffer.from(await r.arrayBuffer()));
+  return true;
+}
+
+const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   let p = decodeURIComponent(url.pathname);
   const send = (status, body, type, extra = {}) => {
@@ -204,7 +232,11 @@ const server = createServer((req, res) => {
     if (!p.endsWith('/')) return send(308, '', 'text/plain', { Location: p + '/' + url.search });
     file = join(file, 'index.html');
   }
-  if (!existsSync(file) || !statSync(file).isFile()) return notFound();
+  if (!existsSync(file) || !statSync(file).isFile()) {
+    const wm = /^\/([a-z-]+)\/hunts\/([^/]+)\/?$/.exec(p);
+    if (wm && WESTERN_SLUGS.includes(wm[1]) && (await runWesternHunt(req, url, wm, res))) return;
+    return notFound();
+  }
   return send(200, readFileSync(file), TYPES[extname(file)] || 'application/octet-stream');
 
   function notFound() {
@@ -545,8 +577,9 @@ log(`crawled ${pageRoutes.size} pages, ${statusCache.size} URLs`);
     if (r.status !== 200) fail('sitemap.xml', `${loc} → ${r.status}`);
     else if (pageMeta.get(path)?.noindex) fail('sitemap.xml', `${loc} is noindex`);
   }
+  const locSet = new Set(locs);
   for (const route of pageRoutes) {
-    if (!pageMeta.get(route)?.noindex && !locs.includes(SITE.url + route)) fail(route, 'indexable page missing from sitemap.xml');
+    if (!pageMeta.get(route)?.noindex && !locSet.has(SITE.url + route)) fail(route, 'indexable page missing from sitemap.xml');
   }
 }
 

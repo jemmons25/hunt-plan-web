@@ -1,0 +1,41 @@
+{
+ "slug": "arizona",
+ "st": "AZ",
+ "app": {
+  "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b"
+ },
+ "count": 5,
+ "missing": [],
+ "files": {
+  "2026-27-Arizona-Hunting-Regulations.pdf": {
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/04081122/2026-27-Arizona-Hunting-Regulations.pdf",
+   "title": "2026-2027 Arizona Hunting Regulations (AZGFD booklet; copy in the portal bucket)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T17:44:28Z"
+  },
+  "2026-27-Dove-and-Pigeon-Regulations.pdf": {
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/04082836/2026-27-Dove-and-Pigeon-Regulations.pdf",
+   "title": "2026-2027 Arizona Dove and Band-tailed Pigeon Regulations (AZGFD booklet)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T21:23:48Z"
+  },
+  "2026-27-Waterfowl-and-Snipe-Regulations_web.pdf": {
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/04082841/2026-27-Waterfowl-and-Snipe-Regulations_web.pdf",
+   "title": "2026-2027 Arizona Waterfowl and Snipe Regulations (AZGFD booklet)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T21:23:50Z"
+  },
+  "2026-Pronghorn-and-Elk-Regulations_251223.pdf": {
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/12/23143704/2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+   "title": "2026 Pronghorn and Elk Hunt Draw Information (AZGFD regulations booklet)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T17:44:26Z"
+  },
+  "2027-Spring-Regulations.pdf": {
+   "url": "https://azgfd-live-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/09/08084903/2027-Spring-Regulations.pdf",
+   "title": "2027 Spring Turkey, Javelina, Bison, Bear and Raptor Capture Hunt Draw Information (AZGFD booklet)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T17:44:31Z"
+  }
+ }
+}

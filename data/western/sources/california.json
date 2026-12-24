@@ -1,0 +1,29 @@
+{
+ "slug": "california",
+ "st": "CA",
+ "app": {
+  "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b"
+ },
+ "count": 3,
+ "missing": [],
+ "files": {
+  "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=200602&inline",
+   "title": "2026 California Big Game Hunting Digest",
+   "published": "2026-04-17",
+   "retrieved": "2026-12-04T13:28:41Z"
+  },
+  "CA_Mammal_Hunting_Regulations_booklet_doc202568.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=202568&inline",
+   "title": "2026-2027 California Mammal Hunting Regulations booklet",
+   "published": "2026-10-27",
+   "retrieved": "2026-12-04T13:28:47Z"
+  },
+  "CA_Waterfowl_Upland_Game_Lands_Regulations_booklet_doc203137.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=203137&inline",
+   "title": "2026-2027 Waterfowl, Upland Game Hunting and Department Lands Use Regulations booklet",
+   "published": "not stated",
+   "retrieved": "2026-12-23T21:23:50Z"
+  }
+ }
+}
