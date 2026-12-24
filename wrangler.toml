@@ -14,12 +14,12 @@ SITE_URL = "https://hunt-plan.pages.dev"
 # The accounts database (sign-in, saved hunts, subscriptions cache).
 # ONE-TIME: run `npx wrangler d1 create huntplan` and put the printed id below (it is not a secret),
 # or copy it from Dashboard → Storage & Databases → D1 → huntplan → Database ID.
-# While this is the all-zero placeholder, GitHub Actions deploys the site WITHOUT the database binding
+# (Set 2026-12-24.) While this is the all-zero placeholder, GitHub Actions deploys the site WITHOUT the database binding
 # (pages and the public data API work; sign-in and saved hunts answer "unavailable") and skips migrations.
 [[d1_databases]]
 binding = "DB"
 database_name = "huntplan"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "32a26b69-f614-433a-acce-2c39ef1379c0"
 migrations_dir = "migrations"
 
 # Preview deployments (pull requests, any branch other than main). They deliberately get NO database
