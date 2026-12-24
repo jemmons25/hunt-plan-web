@@ -48,6 +48,29 @@ year is the current record (as the planner treats it) and the older year's lines
 Mexico's 2026-27 hunts have their own codes (NMDOW renumbered them for 2027-28); they stay separate hunts with
 `current: false` (`hunt_features.plan_for`), kept for their draw history.
 
+### Several lines, one hunt
+
+A hunt can be several `hunts.json` lines (Montana's districts under one license number, New Mexico's hunt areas
+under one hunt code, a general private-land line and a drawn line under one New Mexico pronghorn code). CLAUDE.md:
+a hunt listed under several units gets one whole-hunt figure. The importer (`mergeLines`) never sums and never
+picks one line for all:
+
+- `units`: one line, its list as printed (a unit printed twice stays twice); several lines, the first line's list,
+  then each later line's units not listed yet.
+- `weapon`: the weapon every line prints; when they differ, every line's weapon "; "-joined, listed in `weapons`.
+  The Hunt Finder's weapon filter reads the words, so it matches any of them.
+- `tags_*` with `tags_basis`: `line` (one line), `whole` (the agency's printed whole-hunt total line),
+  `same` (every area line prints the same figure) or `by_line` (the lines differ: `tags_*` are null, the page's
+  "Tags by line" table and the Finder's `tags.lines` give each line's own figure).
+- A whole-hunt line (`extra.is_whole_hunt_total`) counts only when the agency printed the total: not when the
+  export says it added the lines up (Nevada `total_printed_by_agency: false`, New Mexico `computed: "… sum …"`).
+  `wholeHunt` keeps it. Nevada's TOTAL lines stay in `unattachedLines` (they are not a hunt of their own) and are
+  also shown on every unit group page of their hunt number (`wholeHunt.scope: "hunt number"`), with the reasons of
+  their no-odds records.
+- `kinds`: every line's kind (Finder kind filter matches any). `tags_as_printed`: the agency's "Unlimited" / "UNL"
+  when no number is printed.
+- `draws`: every line's draw entries, each once; two entries are the same only when every field matches.
+
 ## 3. Public and paid (`src/western-fields.mjs`)
 
 Paid (Pro) never goes into static HTML or public JSON: every `odds.json` record (counts, odds, by-point-level),

@@ -69,6 +69,9 @@ export function stateCounts(s) {
     const c = (st && st.manifest && st.manifest.counts) || {};
     return {
       hunts: st ? st.hunts.length : null,
+      // hunts.json lines behind those hunts (a hunt can be several lines; Nevada's whole-hunt TOTAL lines are
+      // shown on their unit groups' pages): "1,092 hunts (1,139 lines)".
+      lines: st && Number.isInteger(c.hunt_records) ? c.hunt_records : null,
       species: arr(s.species).length || null,
       draws: st ? arr(st.draws).length : null,
       rules: st ? c.regulations ?? arr(st.regulations).length : null,
@@ -334,7 +337,7 @@ function westernStatePage(s) {
       ].filter(Boolean);
       const facts = st
         ? [
-            ['Hunts', c.hunts != null ? `${esc(num(c.hunts))}${linkIf(`/${s.slug}/hunts/`, ` · <a href="/${s.slug}/hunts/">see them</a>`)}` : ''],
+            ['Hunts', c.hunts != null ? `${esc(num(c.hunts))}${c.lines != null && c.lines !== c.hunts ? ` (${esc(num(c.lines))} lines in ${esc(s.agencyShort || 'the agency')}'s files)` : ''}${linkIf(`/${s.slug}/hunts/`, ` · <a href="/${s.slug}/hunts/">see them</a>`)}` : ''],
             ['Draws and sales', c.draws != null ? `${esc(num(c.draws))}${linkIf(`/${s.slug}/draws/`, ` · <a href="/${s.slug}/draws/">dates and fees</a>`)}` : ''],
             ['Rules sections', c.rules != null ? `${esc(num(c.rules))}${linkIf(`/${s.slug}/rules/`, ` · <a href="/${s.slug}/rules/">read them</a>`)}` : ''],
             ['Glossary terms', c.glossary != null ? `${esc(num(c.glossary))}${linkIf(`/${s.slug}/glossary/`, ` · <a href="/${s.slug}/glossary/">look one up</a>`)}` : ''],

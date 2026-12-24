@@ -389,7 +389,14 @@ async function init(root) {
     const dated = s.filter((x) => x.open || x.close);
     return dated.length ? dated.map((x) => fmtSeason(x.open, x.close)).join('; ') : `Season dates ${notPublishedBy(F.agency).toLowerCase()}`;
   }
-  const tagCell = (v, F) => (isNum(v) ? fmtNum(v) : `<span class="hp-locked-cell">${esc(notPublishedBy(F.agency))}</span>`);
+  // A hunt's tag figure; else the agency's word ("Unlimited"); else each line's own figure when the lines differ.
+  const tagCell = (v, F, i = 0) => {
+    if (isNum(v)) return fmtNum(v);
+    if (i === 0 && F.tags.printed) return esc(F.tags.printed);
+    const by = [...new Set(((F.tags && F.tags.lines) || []).map((l) => l[i]).filter(isNum))];
+    if (by.length) return `${by.map(fmtNum).join(' / ')} <span class="small">(differs by line)</span>`;
+    return `<span class="hp-locked-cell">${esc(notPublishedBy(F.agency))}</span>`;
+  };
 
   function deadlineText(F) {
     const res = f.res === 'resident' ? 'resident' : f.res ? 'nonresident' : '';
@@ -415,7 +422,7 @@ async function init(root) {
     const pts = Number(f.pts) || 0;
     return `<dl class="hf-stats">
       <div><dt>${res === 'nonresident' ? 'NR ' : ''}${s.hasPoints ? `Draw chance at ${f.pts === '' ? 'your' : pts} pt${pts === 1 ? '' : 's'}` : 'Draw chance'}</dt><dd>${chance}</dd></div>
-      ${s.hasPoints ? `<div><dt>Points needed last year</dt><dd>${low.skip ? `<span class="hp-locked-cell">${esc(notPublishedBy(F.agency))}</span>` : esc(low.value)}</dd></div>` : ''}
+      ${s.hasPoints ? `<div><dt>Points needed last year</dt><dd>${low.printed ? esc(low.printed) : low.skip ? `<span class="hp-locked-cell">${esc(notPublishedBy(F.agency))}</span>` : esc(low.value)}</dd></div>` : ''}
       <div><dt>Harvest success</dt><dd>${hs.skip ? `<span class="hp-locked-cell">${esc(notPublishedBy(F.agency))}</span>` : `${esc(hs.value)}%${hs.year ? ` <span class="small">(${esc(hs.year)})</span>` : ''}`}</dd></div>
     </dl>${c && c.words ? `<p class="hf-hint">${esc(c.words)}${c.label ? ` ${esc(c.label)}` : ''}</p>` : ''}`;
   }
@@ -436,7 +443,7 @@ async function init(root) {
       <p class="hf-season">${esc(westernSeason(F))}</p>
       <dl class="hf-stats">
         <div><dt>Tags</dt><dd>${tagCell(F.tags.total, F)}</dd></div>
-        <div><dt>Nonresident tags</dt><dd>${nrClosed ? 'Closed to nonresidents' : tagCell(F.tags.NR, F)}</dd></div>
+        <div><dt>Nonresident tags</dt><dd>${nrClosed ? (F.closedNR === true ? 'Closed to nonresidents' : 'Not open to nonresidents') : tagCell(F.tags.NR, F, 2)}</dd></div>
         <div><dt>Next deadline</dt><dd>${deadlineText(F)}</dd></div>
       </dl>
       ${westernPaidHTML(F)}

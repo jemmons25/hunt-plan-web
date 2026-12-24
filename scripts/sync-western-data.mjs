@@ -166,6 +166,114 @@ export function assignCodes(hunts, st) {
   });
 }
 
+/** A hunts.json line that is the agency's whole-hunt total (New Mexico, Nevada: extra.is_whole_hunt_total). */
+export const isWholeHuntLine = (l) => !!(l && l.extra && l.extra.is_whole_hunt_total === true);
+
+/**
+ * Whether a whole-hunt line's tag figure is the agency's own printed total. Not when the export says it added
+ * the figure up itself (Nevada `total_printed_by_agency: false`; New Mexico `computed: "tags_total is the sum …"`):
+ * HuntPlan never shows a sum as a whole-hunt figure.
+ */
+export function wholeHuntPrinted(l) {
+  if (!isWholeHuntLine(l)) return false;
+  const x = l.extra;
+  if (x.total_printed_by_agency === false) return false;
+  if (typeof x.computed === 'string' && /\bsum\b|added up|adds up/i.test(x.computed)) return false;
+  if (typeof x.total_source === 'string' && /not printed|\bsum\b/i.test(x.total_source)) return false;
+  return true;
+}
+
+/** The public summary of a whole-hunt line kept on a hunt (`wholeHunt`). Tags only when the agency printed them. */
+export function wholeHuntOf(l, ref, scope, odds = []) {
+  const printed = wholeHuntPrinted(l);
+  const q = l.quota && typeof l.quota === 'object' ? l.quota : {};
+  return {
+    _ref: ref,
+    scope,
+    hunt_id: l.hunt_id,
+    name: l.name ?? null,
+    area_text: l.area_text ?? null,
+    printed,
+    tags_total: printed ? l.tags_total ?? null : null,
+    tags_resident: printed ? l.tags_resident ?? null : null,
+    tags_nonresident: printed ? l.tags_nonresident ?? null : null,
+    note: !printed ? (typeof l.extra.computed === 'string' ? l.extra.computed : typeof l.extra.total_source === 'string' ? l.extra.total_source : null) : null,
+    plain_words: typeof q.plain_words === 'string' ? q.plain_words : null,
+    plain_words_label: typeof q.plain_words_label === 'string' ? q.plain_words_label : null,
+    source: l.source ?? null,
+    odds,
+  };
+}
+
+const tagTriple = (l) => [l.tags_total ?? null, l.tags_resident ?? null, l.tags_nonresident ?? null];
+const blankText = (v) => v === null || v === undefined || String(v).trim() === '';
+
+/**
+ * The hunt-level facts of a hunt made of several hunts.json lines (one line: that line's own values, unchanged).
+ *   units    one line: its list as printed (a unit the agency prints twice stays twice); several lines: the first
+ *            line's list, then each later line's units not listed yet.
+ *   weapon   the agency's weapon when every line prints the same one; else every line's weapon, "; "-joined
+ *            (so the Hunt Finder's weapon filter, which reads the weapon words, matches any of them);
+ *            `weapons` lists them.
+ *   tags     the agency's whole-hunt figure: one line's own figure; the agency's printed whole-hunt total line
+ *            (tagsBasis "whole"); the figure every area line prints alike ("same"); otherwise null and
+ *            tagsBasis "by_line" (the page lists each line's own figure; HuntPlan never sums or picks one).
+ *   tagsAsPrinted the agency's word for an unlimited hunt ("Unlimited", "UNL") when no number is printed.
+ *   kinds    every line's Hunt Finder kind (a general line and a drawn line under one hunt number stay apart).
+ */
+export function mergeLines(lines) {
+  const first = lines[0];
+  const units = [];
+  if (lines.length === 1) units.push(...(first.units || []));
+  else for (const l of lines) for (const u of l.units || []) if (!units.includes(u)) units.push(u);
+  const weapons = [...new Set(lines.map((l) => l.weapon).filter((w) => !blankText(w)))];
+  const weapon = weapons.length > 1 ? weapons.join('; ') : first.weapon;
+  const kinds = [...new Set(lines.map((l) => kindOf(l.season_type)))];
+  let tags = tagTriple(first);
+  let tagsBasis = 'line';
+  let whole = null;
+  const wholePos = lines.findIndex(isWholeHuntLine);
+  if (wholePos >= 0 && lines.length > 1) whole = { line: lines[wholePos], pos: wholePos };
+  if (lines.length > 1) {
+    const area = lines.filter((l) => !isWholeHuntLine(l));
+    if (whole && wholeHuntPrinted(whole.line)) {
+      tags = tagTriple(whole.line);
+      tagsBasis = 'whole';
+    } else if (area.length && new Set(area.map((l) => JSON.stringify(tagTriple(l)))).size === 1) {
+      tags = tagTriple(area[0]);
+      tagsBasis = 'same';
+    } else {
+      tags = [null, null, null];
+      tagsBasis = 'by_line';
+    }
+  }
+  let tagsAsPrinted = null;
+  if (blankText(tags[0])) {
+    const printed = lines.map((l) => {
+      const q = l.quota && typeof l.quota === 'object' ? l.quota : null;
+      if (!q || q.kind !== 'unlimited') return null;
+      const p = q.number_as_printed ?? q.printed ?? null;
+      return typeof p === 'string' && /^\s*(unlimited|unl)\.?\s*$/i.test(p) ? p.trim() : null;
+    });
+    if (printed.every(Boolean) && new Set(printed).size === 1) tagsAsPrinted = printed[0];
+  }
+  return { units, weapon, weapons, kinds, tags, tagsBasis, tagsAsPrinted, whole };
+}
+
+/**
+ * Every draw entry of the hunt's lines (all years), each once. Two entries are the same only when every field
+ * matches: a line may list one draw twice with its own notes (Wyoming 001-GEN spring 2027), and both stay.
+ */
+export function mergeDraws(lines) {
+  const out = [];
+  const seen = new Set();
+  for (const l of lines) for (const d of l.draws || []) {
+    const k = JSON.stringify(d);
+    if (!seen.has(k)) { seen.add(k); out.push(d); }
+  }
+  return out;
+}
+
 async function importState(appDir, entry, loadState, drawSystemsText) {
   const { st, slug } = entry;
   const files = {};
@@ -231,14 +339,9 @@ async function importState(appDir, entry, loadState, drawSystemsText) {
       for (const y of years) otherYears.push({ year: y, lines: lineIdx.filter((i) => H[i].year === y).map(pubLine) });
     }
     const first = H[currentIdx[0]];
-    const units = [...new Set(currentIdx.flatMap((i) => H[i].units || []))];
+    const merged = mergeLines(currentIdx.map((i) => H[i]));
     const seasonDates = currentIdx.flatMap((i) => H[i].season_dates || []);
-    const draws = [];
-    const seen = new Set();
-    for (const i of lineIdx) for (const d of H[i].draws || []) {
-      const k = `${d.draw_id}|${d.residency || ''}|${d.application_code || ''}`;
-      if (!seen.has(k)) { seen.add(k); draws.push(d); }
-    }
+    const draws = mergeDraws(lineIdx.map((i) => H[i]));
     const oddsRecs = oddsIdx.map((i) => ({ _ref: `odds.json#${i}`, ...O[i] }));
     const residency = { R: false, NR: false, combined: false };
     for (const o of oddsRecs) residency[o.residency === 'R' || o.residency === 'NR' ? o.residency : 'combined'] = true;
@@ -258,15 +361,19 @@ async function importState(appDir, entry, loadState, drawSystemsText) {
       hunt_id: first.hunt_id,
       name: first.name,
       species: first.species,
-      units,
-      weapon: first.weapon,
+      units: merged.units,
+      weapon: merged.weapon,
+      weapons: merged.weapons,
       season_dates: seasonDates,
       bag_limit: first.bag_limit,
       season_type: first.season_type,
       kind: kindOf(first.season_type),
-      tags_total: first.tags_total,
-      tags_resident: first.tags_resident,
-      tags_nonresident: first.tags_nonresident,
+      kinds: merged.kinds,
+      tags_total: merged.tags[0],
+      tags_resident: merged.tags[1],
+      tags_nonresident: merged.tags[2],
+      tags_basis: merged.tagsBasis,
+      tags_as_printed: merged.tagsAsPrinted,
       closed_to_nonresidents: first.closed_to_nonresidents,
       youth: first.youth ?? null,
       draws,
@@ -278,6 +385,7 @@ async function importState(appDir, entry, loadState, drawSystemsText) {
       lines,
       otherYears,
       features: featPub ? { _ref: `planner.json#hunt_features[${featureIdx}]`, ...featPub } : null,
+      wholeHunt: merged.whole ? wholeHuntOf(merged.whole.line, `hunts.json#${currentIdx[merged.whole.pos]}`, 'this hunt') : null,
     });
     paidHunts[code] = {
       code,
@@ -296,6 +404,20 @@ async function importState(appDir, entry, loadState, drawSystemsText) {
     unattachedLines.push(p);
     if (q) unattachedPaidExtra.push(q);
   });
+  // A whole-hunt total line that is not a hunt of its own (Nevada's TOTAL line of a hunt number whose unit
+  // groups are drawn separately) is shown on every page of its hunt number: same hunt_id, species and year.
+  // Its no-odds records (odds_unattached) say why there are no odds for the total; their reasons go with it.
+  const wholeByHunt = new Map();
+  H.forEach((rec, i) => {
+    if (usedLines.has(i) || !isWholeHuntLine(rec)) return;
+    const k = JSON.stringify([rec.hunt_id, rec.species, rec.year]);
+    if (!wholeByHunt.has(k)) wholeByHunt.set(k, wholeHuntOf(rec, `hunts.json#${i}`, 'hunt number', O.filter((o, j) => !usedOdds.has(j) && o.hunt_id === rec.hunt_id && o.species === rec.species && o.year === rec.year && o.extra && o.extra.hunt_ref && o.extra.hunt_ref.record_kind === 'whole-hunt total line').map((o) => ({ _ref: `odds.json#${O.indexOf(o)}`, residency: o.residency, no_odds_reason: o.no_odds_reason ?? null }))));
+  });
+  if (wholeByHunt.size) for (const h of pubHunts) {
+    if (h.wholeHunt) continue;
+    const w = wholeByHunt.get(JSON.stringify([h.hunt_id, h.species, h.year]));
+    if (w) h.wholeHunt = w;
+  }
   const statePaid = {
     odds_unattached: O.map((o, i) => (usedOdds.has(i) ? null : { _ref: `odds.json#${i}`, ...o })).filter(Boolean),
     lines_extra_unattached: unattachedPaidExtra,
