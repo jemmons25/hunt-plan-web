@@ -543,8 +543,8 @@ ${pageHead(`${esc(s.agencyShort)} draw · ${dataYearLabel(s)}${d ? ` · ${esc(na
     'hunts/',
     `Hunt Finder: search hunts in ${finderStates.length} western states`,
     `Search ${fmtNum(T.hunts)} western hunts in ${finderStates.length} states at once by species, weapon, residency, season month, tags, deadline or official hunt code, from each wildlife agency’s own records.`,
-    `${pageHead('Hunt Finder', 'Find hunts in every western state', 'Search by the hunt code printed in the regulations, or filter by state, species, weapons, residency, season months and more.')}
-<section class="section"><div class="wrap">
+    `${pageHead('Hunt Finder', 'Find hunts in every western state', 'Search by the hunt code printed in the regulations, or filter and watch the charts redraw. Tap a month, a tag size or a species to narrow it down.')}
+<section class="section hf-page"><div class="wrap">
   <div id="hunt-finder" data-states='${esc(JSON.stringify(finderStates))}'>
     ${
       statesWithHunts.length
@@ -559,28 +559,32 @@ ${pageHead(`${esc(s.agencyShort)} draw · ${dataYearLabel(s)}${d ? ` · ${esc(na
         : comingSoon('Hunt data is being verified', 'The Hunt Finder fills in as each state’s data year is verified against official agency sources. Every hunt will show its hunt code, data year and source.')
     }
   </div>
-  <p class="small"><a href="/hunts/compare/">Compare saved hunts →</a></p>
+  <p class="small"><a href="/hunts/compare/">Compare hunts side by side →</a></p>
   ${disclaimerBlock()}
 </div></section>
-${app('hunt-finder')}`
+${app('hunt-finder')}
+<link rel="stylesheet" href="/finder.css">
+${CHART_ASSETS}`
   );
 
   add(
     'hunts/compare/',
     'Compare Hunts',
-    'Compare western draw hunts side by side: hunt code, season, units, weapon and — for subscribers — odds and quotas.',
+    'Compare up to four western hunts side by side: seasons on one calendar, tag numbers, land, residency, weapon and units, with draw odds for subscribers.',
     `${crumbs([['/', 'Home'], ['/hunts/', 'Hunt Finder'], ['/hunts/compare/', 'Compare']])}
-${pageHead('Hunt Finder', 'Compare hunts', 'Put hunts side by side before you choose your first, second and long-shot applications.')}
-<section class="section"><div class="wrap">
-  <div id="compare">
+${pageHead('Hunt Finder', 'Compare hunts', 'Put up to four hunts side by side: seasons on one calendar, tags on one scale, and only the differences if you like.')}
+<section class="section hf-page"><div class="wrap">
+  <div id="compare" data-states='${esc(JSON.stringify(finderStates.map(({ slug, name, hasPoints, source, agency }) => ({ slug, name, hasPoints, source, agency }))))}'>
     <div class="empty-state">
       <h2>Pick hunts to compare</h2>
-      <p>Add hunts from the <a href="/hunts/">Hunt Finder</a> or your saved hunts, then compare them here. Comparison needs JavaScript and, for odds and quotas, a subscription to that state.</p>
+      <p>Add hunts from the <a href="/hunts/">Hunt Finder</a> in any of the ${finderStates.length} states, then compare them here. Comparison needs JavaScript. Draw odds need a subscription to that state.</p>
     </div>
   </div>
   ${disclaimerBlock()}
 </div></section>
-${app('compare')}`
+${app('compare')}
+<link rel="stylesheet" href="/finder.css">
+${CHART_ASSETS}`
   );
 
   add(

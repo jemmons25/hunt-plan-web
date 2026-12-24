@@ -427,15 +427,15 @@ export const KIND_OPTIONS = { draw: 'Drawn hunts', general: 'General season / ov
 export const YOUTH_OPTIONS = { only: 'Youth hunts only', exclude: 'Leave out youth-only hunts' };
 export const DEADLINE_OPTIONS = { 30: 'Deadline in the next 30 days', 60: 'Deadline in the next 60 days', 90: 'Deadline in the next 90 days' };
 export const TROPHY_OPTIONS = { any: 'Any agency trophy or quality figure', designation: 'Agency quality or trophy designation' };
-export const SORTS = { code: 'Hunt code', name: 'Hunt name', season: 'Season start', tags: 'Tags (most first)', deadline: 'Next deadline', chance: 'Draw chance (best first)' };
+export const SORTS = { code: 'Hunt code', name: 'Hunt name', season: 'Season start', tags: 'Most tags', nrtags: 'Most nonresident tags', species: 'Species', state: 'State', deadline: 'Next deadline', chance: 'Best draw chance' };
 
 /** Filters that read Pro (paid) figures. */
 export const PAID_FILTERS = ['minChance', 'maxPtsNeeded', 'minHarvest', 'minPublic', 'trophy'];
 
 /** Defaults; list filters are arrays. */
 export function emptyFilters() {
-  return { code: '', states: [], species: '', weapons: [], res: '', unit: '', months: [], kind: '', minTags: '', minNRTags: '', youth: '', deadline: '', unpublished: false,
-    pts: '', minChance: '', maxPtsNeeded: '', minHarvest: '', minPublic: '', trophy: '', sort: 'code' };
+  return { code: '', states: [], species: '', weapons: [], res: '', unit: '', months: [], kind: '', minTags: '', maxTags: '', minNRTags: '', youth: '', deadline: '', unpublished: false,
+    pts: '', minChance: '', maxPtsNeeded: '', minHarvest: '', minPublic: '', trophy: '', sort: 'code', dir: '' };
 }
 
 const list = (v) => String(v || '').split(',').map((x) => x.trim()).filter(Boolean);
@@ -463,6 +463,7 @@ export function parseFilters(params, states = []) {
   f.months = [...new Set(list(get('months')).map(Number).filter((m) => Number.isInteger(m) && m >= 1 && m <= 12))].sort((a, b) => a - b);
   f.kind = KIND_OPTIONS[get('kind')] ? get('kind') : '';
   f.minTags = numStr(get('minTags'));
+  f.maxTags = numStr(get('maxTags'));
   f.minNRTags = numStr(get('minNRTags'));
   f.youth = YOUTH_OPTIONS[get('youth')] ? get('youth') : '';
   f.deadline = DEADLINE_OPTIONS[get('deadline')] ? get('deadline') : '';
@@ -474,6 +475,7 @@ export function parseFilters(params, states = []) {
   f.minPublic = numStr(get('minPublic'), 100);
   f.trophy = TROPHY_OPTIONS[get('trophy')] ? get('trophy') : '';
   f.sort = SORTS[get('sort')] ? get('sort') : (get('sort') === 'rate' ? 'chance' : 'code');
+  f.dir = get('dir') === 'rev' ? 'rev' : '';
   return f;
 }
 
@@ -519,6 +521,13 @@ export const FILTER_TESTS = [
     if (F.tags.total !== null) return F.tags.total >= Number(v);
     const by = lineTags(F, 0);
     return by.length ? by.some((n) => n >= Number(v)) : SKIP('No tag number published');
+  }],
+  // A hunt with no tag number is already counted by minTags when both ends are set.
+  ['maxTags', 'Tags available', (F, v, f) => {
+    if (F.tags.total !== null) return F.tags.total <= Number(v);
+    const by = lineTags(F, 0);
+    if (!by.length) return f.minTags !== '' ? true : SKIP('No tag number published');
+    return by.some((n) => n <= Number(v) && n >= Number(f.minTags || 0));
   }],
   ['minNRTags', 'Nonresident tags', (F, v) => {
     if (F.open.NR === false) return false;
@@ -600,46 +609,123 @@ export function applyFilters(all, f, ctx) {
   return { rows, left: [...left.values()], locked, pending };
 }
 
-/** Code / name search over filtered rows: exact codes first, then codes starting with the text, then names. */
+/** How a hunt matches the typed code or name: 0 exact code, 1 code starts with it, 2 name holds it, -1 no match. */
+function textRank(F, q, qText) {
+  if (q && F.codes.includes(q)) return 0;
+  if (q && F.codes.some((c) => c.startsWith(q))) return 1;
+  return qText.length >= 3 && F.nameLower.includes(qText) ? 2 : -1;
+}
+
+/** Code / name search over filtered rows: exact codes first, then codes starting with the text, then names. No sorter: the matches as they come. */
 export function searchRows(rows, text, sorter) {
   const q = normCode(text);
   const qText = String(text || '').trim().toLowerCase();
-  if (!q && !qText) return [...rows].sort(sorter);
-  const exact = [], prefix = [], name = [];
-  for (const x of rows) {
-    if (q && x.F.codes.includes(q)) exact.push(x);
-    else if (q && x.F.codes.some((c) => c.startsWith(q))) prefix.push(x);
-    else if (qText.length >= 3 && x.F.nameLower.includes(qText)) name.push(x);
+  const groups = [[], [], []];
+  if (!q && !qText) groups[0] = [...rows];
+  else {
+    for (const x of rows) {
+      const n = textRank(x.F, q, qText);
+      if (n >= 0) groups[n].push(x);
+    }
   }
-  return [...exact.sort(sorter), ...prefix.sort(sorter), ...name.sort(sorter)];
+  return sorter ? groups.flatMap((g) => g.sort(sorter)) : groups.flat();
 }
 
-const byCode = (a, b) => a.F.code.localeCompare(b.F.code, 'en', { numeric: true }) || a.F.slug.localeCompare(b.F.slug);
+// One collator for every comparison: localeCompare with options builds a new one on each call (slow on 4,000 hunts).
+const collator = new Intl.Collator('en', { numeric: true });
+const byCode = (a, b) => collator.compare(a.F.code, b.F.code) || collator.compare(a.F.slug, b.F.slug);
 
-/** A sort function for rows. Missing figures sort last, never as zero. ctx as in applyFilters. */
+/**
+ * A sort function for rows. Missing figures sort last in both directions, never as zero. f.dir 'rev' turns the sort
+ * around (fewest tags first, latest season first). ctx as in applyFilters.
+ */
 export function sorterFor(f, ctx) {
-  if (f.sort === 'name') return (a, b) => a.F.name.localeCompare(b.F.name) || byCode(a, b);
-  if (f.sort === 'season') return (a, b) => (a.F.seasonStart ?? Infinity) - (b.F.seasonStart ?? Infinity) || byCode(a, b);
-  if (f.sort === 'tags') return (a, b) => (b.F.tags.total ?? -1) - (a.F.tags.total ?? -1) || byCode(a, b);
+  const turn = f.dir === 'rev' ? -1 : 1;
+  const by = (key, sign = 1) => {
+    const memo = new Map();
+    const get = (F) => {
+      if (!memo.has(F.key)) memo.set(F.key, key(F) ?? null);
+      return memo.get(F.key);
+    };
+    return (a, b) => {
+      const x = get(a.F);
+      const y = get(b.F);
+      if (x === null || y === null) return (x === null) - (y === null) || byCode(a, b);
+      return (typeof x === 'string' ? collator.compare(x, y) : x - y) * sign * turn || byCode(a, b);
+    };
+  };
+  if (f.sort === 'name') return by((F) => F.name);
+  if (f.sort === 'species') return by((F) => F.species);
+  if (f.sort === 'state') return by((F) => F.slug);
+  if (f.sort === 'season') return by((F) => F.seasonStart);
+  if (f.sort === 'tags') return by((F) => F.tags.total, -1);
+  if (f.sort === 'nrtags') return by((F) => (F.open.NR === false ? null : F.tags.NR), -1);
   if (f.sort === 'deadline') {
     const res = f.res === 'resident' ? 'resident' : f.res ? 'nonresident' : '';
-    const key = (F) => (nextDeadline(F, res, ctx.today) || {}).close || '9999';
-    return (a, b) => key(a.F).localeCompare(key(b.F)) || byCode(a, b);
+    return by((F) => (nextDeadline(F, res, ctx.today) || {}).close);
   }
   if (f.sort === 'chance') {
     const res = f.res === 'nonresident' || f.res === 'closed-nr' ? 'nonresident' : 'resident';
-    const memo = new Map();
-    const pct = (F) => {
-      if (!memo.has(F.key)) {
-        const P = ctx.entitled && ctx.entitled(F.slug) && ctx.paid ? ctx.paid(F) : null;
-        const c = P ? P.chance(res, f.pts) : null;
-        memo.set(F.key, c && isNum(c.pct) ? c.pct : -1);
-      }
-      return memo.get(F.key);
-    };
-    return (a, b) => pct(b.F) - pct(a.F) || byCode(a, b);
+    return by((F) => {
+      const P = ctx.entitled && ctx.entitled(F.slug) && ctx.paid ? ctx.paid(F) : null;
+      const c = P ? P.chance(res, f.pts) : null;
+      return c && isNum(c.pct) ? c.pct : null;
+    }, -1);
   }
-  return byCode;
+  return (a, b) => byCode(a, b) * turn;
+}
+
+/* ------------------------------------------------- figures for charts -- */
+
+/**
+ * The hunts one chart counts: every filter and the typed text, except the chart's own filters `keys`, so the months
+ * you didn't pick keep their counts beside the ones you did. `kept` is applyFilters' rows for the same filters.
+ */
+export function facetRows(all, f, ctx, keys, kept) {
+  const none = emptyFilters();
+  const off = Object.fromEntries(keys.map((k) => [k, none[k]]));
+  const rows = keys.some((k) => active(k, f[k])) || !kept ? applyFilters(all, { ...f, ...off }, ctx).rows : kept;
+  return searchRows(rows, f.code);
+}
+
+/** Hunts with a season day in each month (index 0 = January), and how many hunts print no season dates. */
+export function monthTally(rows) {
+  const counts = Array(12).fill(0);
+  let missing = 0;
+  for (const { F } of rows) {
+    if (!F.months.length) missing++;
+    for (const m of F.months) counts[m - 1]++;
+  }
+  return { counts, missing };
+}
+
+/** Rows counted by key(F), most first: [{ key, value }]. A null key is left out. */
+export function tally(rows, key) {
+  const m = new Map();
+  for (const { F } of rows) {
+    const k = key(F);
+    if (k !== null && k !== undefined && k !== '') m.set(k, (m.get(k) || 0) + 1);
+  }
+  return [...m].map(([k, value]) => ({ key: k, value })).sort((a, b) => b.value - a.value || collator.compare(a.key, b.key));
+}
+
+/** Published whole-hunt tag figures in order, and how many hunts have none (each hunt's own figure; never added up). */
+export function tagFigures(rows) {
+  const values = rows.map(({ F }) => F.tags.total).filter(isNum).sort((a, b) => a - b);
+  return { values, missing: rows.length - values.length };
+}
+
+/** Days two hunts are both open, as day ranges. Only a comparison of the dates the agencies printed. */
+export function sharedDays(a, b) {
+  const out = [];
+  for (const x of a) {
+    for (const y of b) {
+      const start = Math.max(x.start, y.start);
+      const end = Math.min(x.end, y.end);
+      if (start <= end && !out.some((r) => r.start === start && r.end === end)) out.push({ start, end });
+    }
+  }
+  return out.sort((x, y) => x.start - y.start);
 }
 
 /** Species options across the loaded hunts: the planner's species groups first, then each state's own word. */
