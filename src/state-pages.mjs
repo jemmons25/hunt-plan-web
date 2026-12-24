@@ -75,7 +75,9 @@ export function stateCounts(s) {
     const st = westernState(s.slug);
     const c = (st && st.manifest && st.manifest.counts) || {};
     return {
-      hunts: st ? st.hunts.length : null,
+      // Current hunts, as the Hunt Finder counts them. New Mexico also keeps its earlier hunt numbers for their draw history.
+      hunts: st ? st.hunts.filter((h) => h.current !== false).length : null,
+      earlier: st ? st.hunts.filter((h) => h.current === false).length : null,
       // hunts.json lines behind those hunts (a hunt can be several lines; Nevada's whole-hunt TOTAL lines are
       // shown on their unit groups' pages): "1,092 hunts (1,139 lines)".
       lines: st && Number.isInteger(c.hunt_records) ? c.hunt_records : null,
@@ -367,7 +369,7 @@ function westernStatePage(s) {
             next: nextDeadline(s, rows),
             figures: [tile('Hunts', c.hunts, 'hunts', 'See them'), tile('Draws and sales', c.draws, 'draws', 'Dates and fees'), tile('Rules sections', c.rules, 'rules', 'Read them'), tile('Glossary terms', c.glossary, 'glossary', 'Look one up')],
             actions: huntLinks.join(' '),
-            note: `${c.lines != null && c.lines !== c.hunts ? `The ${esc(num(c.hunts))} hunts are ${esc(num(c.lines))} lines in ${esc(s.agencyShort || 'the agency')}’s files. ` : ''}Hunts are listed by ${esc(unit)}. ${s.dataYear ? `Data year ${esc(s.dataYear)}. ` : ''}Counts from ${esc(agency)}’s own files as imported${st.manifest && st.manifest.generated ? ` (${esc(fmtDate(st.manifest.generated))})` : ''}. See <a href="/data-status/">Data status</a>.`,
+            note: `${c.earlier ? `${esc(plural(c.earlier, 'earlier hunt number'))} ${c.earlier === 1 ? 'has a page' : 'have pages'} too, kept for draw history. ` : ''}${c.lines != null && c.lines !== c.hunts + (c.earlier || 0) ? `The ${esc(num(c.hunts + (c.earlier || 0)))} hunt numbers are ${esc(num(c.lines))} lines in ${esc(s.agencyShort || 'the agency')}’s files. ` : ''}Hunts are listed by ${esc(unit)}. ${s.dataYear ? `Data year ${esc(s.dataYear)}. ` : ''}Counts from ${esc(agency)}’s own files as imported${st.manifest && st.manifest.generated ? ` (${esc(fmtDate(st.manifest.generated))})` : ''}. See <a href="/data-status/">Data status</a>.`,
           })
         : '';
       const facts = arr(s.drawFacts);

@@ -135,7 +135,8 @@ test('every western state page links to its hunts, draws, rules and glossary, wi
       assert.ok(byPath.has(`${slug}/${sec}/`), `${slug}: /${slug}/${sec}/ is built`);
     }
     const c = stateCounts(STATES.find((s) => s.slug === slug));
-    assert.equal(c.hunts, st.hunts.length);
+    assert.equal(c.hunts, st.hunts.filter((h) => h.current !== false).length);
+    assert.equal(c.hunts + c.earlier, st.hunts.length);
     assert.equal(c.draws, st.draws.length);
     assert.equal(c.rules, st.manifest.counts.regulations);
     assert.equal(c.glossary, st.manifest.counts.glossary);

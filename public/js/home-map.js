@@ -44,7 +44,7 @@ function start(form) {
       const a = $(`[data-slug="${r.slug}"]`);
       a.setAttribute('class', a.getAttribute('class').replace(/\bq\d\b/, `q${r.step}`));
       a.querySelector('.wm-n').textContent = fmt(r.n);
-      a.setAttribute('aria-label', `${a.dataset.name}: ${fmt(r.n)} ${r.n === 1 ? 'hunt' : 'hunts'}`);
+      a.setAttribute('aria-label', `${a.querySelector('text').textContent} ${fmt(r.n)} ${r.n === 1 ? 'hunt' : 'hunts'}, ${a.dataset.name}`);
       a.setAttribute('href', species || month ? finderHref({ slug: r.slug, species, month }) : `/${r.slug}/`);
     }
     total.textContent = fmt(v.total);

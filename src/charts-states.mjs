@@ -238,7 +238,7 @@ export function entriesChart(states, points = 5) {
   return `<div class="chart dw-entries" id="entries">
   <h3 class="chart-title">How many draw numbers your points get you</h3>
   <p class="chart-sub">Move the slider to your points. More draw numbers means more chances at a low one, and the lowest number wins.</p>
-  <label class="dw-range"><span>Your points: <output id="entries-out">${points}</output></span><input type="range" id="entries-points" min="0" max="25" step="1" value="${points}"></label>
+  <label class="dw-range" for="entries-points"><span>Your points: <output id="entries-out">${points}</output></span><input type="range" id="entries-points" min="0" max="25" step="1" value="${points}"></label>
   <ul class="ch-bars">${rows
     .map((r, i) => `<li data-f="${esc(JSON.stringify(r.formula))}"><span class="ch-name"><a href="#${esc(r.s.slug)}">${esc(r.s.name)}</a> <span class="small">${esc(how(r.formula))}</span></span><span class="ch-track"><span class="ch-bar" style="width:${Math.round((vals[i] / top) * 1000) / 10}%"></span><span class="ch-val">${vals[i].toLocaleString('en-US')}</span></span></li>`)
     .join('')}</ul>

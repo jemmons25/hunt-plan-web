@@ -81,7 +81,7 @@ export function westMap(m = mapCounts()) {
       const { at: [x, y], d } = SHAPES[s.slug];
       const v = all[s.slug][0];
       const out = s.slug === 'alaska';
-      return `<a href="/${s.slug}/" class="wm-state q${mapStep(v, top)}${out ? ' wm-out' : ''}" data-slug="${s.slug}" data-name="${esc(s.name)}" aria-label="${esc(`${s.name}: ${plural(v, 'hunt')}`)}">${out ? '<rect class="wm-hit" x="0" y="566" width="280" height="84"/>' : ''}<path d="${d}"/><text x="${x}" y="${y}">${esc(s.abbr)}</text><text class="wm-n" x="${x}" y="${y + 28}">${fmt(v)}</text></a>`;
+      return `<a href="/${s.slug}/" class="wm-state q${mapStep(v, top)}${out ? ' wm-out' : ''}" data-slug="${s.slug}" data-name="${esc(s.name)}" aria-label="${esc(`${s.abbr} ${plural(v, 'hunt')}, ${s.name}`)}">${out ? '<rect class="wm-hit" x="0" y="566" width="280" height="84"/>' : ''}<path d="${d}"/><text x="${x}" y="${y}">${esc(s.abbr)}</text> <text class="wm-n" x="${x}" y="${y + 28}">${fmt(v)}</text></a>`;
     })
     .join('');
   return `<form class="west-map" id="west-map" action="/hunts/" method="get" data-counts="${esc(JSON.stringify(m.counts))}">
