@@ -19,11 +19,12 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from '../site.config.mjs';
 import { layout, crumbs, hasRoute } from './layout.mjs';
-import { esc, pageHead, disclaimerBlock, HUNTS_CSS, plural } from './hunt-html.mjs';
+import { esc, pageHead, disclaimerBlock, isBlank, plural, shown } from './hunt-html.mjs';
 import { westernSlugs, westernState } from './western-data.mjs';
 import { codeSlug } from './western-slugs.mjs';
-import { TOKENS, speciesLabel, kindGroup, kindLabel, huntId, huntPath, seasonSummary, tagsSummary } from './western-hunt-render.mjs';
+import { TOKENS, speciesLabel, kindGroup, kindLabel, huntId, huntPath, areaText, seasonSummary, tagsSummary } from './western-hunt-render.mjs';
 import { tagBinsBySpecies } from './chart-data.mjs';
+import { LIST_SCRIPTS, LIST_STYLES, listHead, listTools, seasonAttr, speciesCharts, speciesIndex, tagAttr, westernFacts, TOOLS_MIN } from './charts-huntlists.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const LIST_INLINE_MAX = 600;
@@ -105,18 +106,34 @@ function groupsOf(hunts) {
   return [...m.values()].sort((a, b) => a.order - b.order || a.heading.localeCompare(b.heading)).map((g) => ({ ...g, hunts: g.hunts.sort(natural) }));
 }
 
-function huntTable(slug, hunts, { year }) {
-  return `<div class="table-scroll"><table class="table table-compact hunt-list"><thead><tr><th>Hunt</th><th>Name</th><th>Weapon</th><th>Season</th><th>Tags</th>${year ? '<th>Year</th>' : ''}</tr></thead><tbody>${hunts
+// Sort keys and season marks ride on the cells (src/charts-huntlists.mjs); public/js/huntlists-table.js reads them.
+const factsCache = new WeakMap();
+const factsOf = (h) => {
+  if (!factsCache.has(h)) factsCache.set(h, westernFacts(h));
+  return factsCache.get(h);
+};
+
+/** The hunt's name, or where the agency gives it none (Colorado) its units or area in the agency's own words. */
+export function nameOrArea(slug, h) {
+  if (!isBlank(h.name)) return String(h.name);
+  const long = areaText(h).length > 160 && Array.isArray(h.units) && h.units.length;
+  const area = long ? h.units.join(', ') : areaText(h).replace(/[\s,;]+$/, '');
+  const term = (westernPageMeta(slug).unitTerm || 'Unit').replace(/ \/ .*/, '');
+  return /^\d[\d,;\s]*$/.test(area) ? `${term}${/\D/.test(area) ? 's' : ''} ${area}` : area;
+}
+
+function huntTable(slug, hunts, { year }, headId) {
+  return `<div class="hl-box" data-for="${esc(headId)}"><table class="table table-compact hunt-list hl">${listHead(['h', 'n', 'w', 's', 't', ...(year ? ['y'] : [])], hunts.some((h) => isBlank(h.name)) ? { n: 'Name or area' } : {})}<tbody>${hunts
     .map(
       (h) =>
-        `<tr><td><a href="/${huntPath(slug, h.code)}"><strong>${esc(huntId(h))}</strong></a></td><td>${esc(h.name)}${h.closed_to_nonresidents === true ? ' <span class="chip chip-sm">Residents only</span>' : ''}${h.youth && h.youth.youth_only === true ? ' <span class="chip chip-sm">Youth</span>' : ''}</td><td>${esc(h.weapon || '')}</td><td>${esc(seasonSummary(h))}</td><td>${esc(tagsSummary(h))}</td>${year ? `<td>${esc(h.year)}</td>` : ''}</tr>`
+        `<tr><td><a href="/${huntPath(slug, h.code)}">${esc(huntId(h))}</a></td><td>${esc(nameOrArea(slug, h))}${h.closed_to_nonresidents === true ? ' <span class="chip chip-sm">Residents only</span>' : ''}${h.youth && h.youth.youth_only === true ? ' <span class="chip chip-sm">Youth</span>' : ''}</td><td>${esc(shown(h.weapon))}</td><td${seasonAttr(factsOf(h))}>${esc(seasonSummary(h))}</td><td${tagAttr(factsOf(h), tagsSummary(h))}>${esc(tagsSummary(h))}</td>${year ? `<td>${esc(h.year)}</td>` : ''}</tr>`
     )
     .join('')}</tbody></table></div>`;
 }
 
 function groupSections(slug, hunts, opts, idPrefix, level = 'h3') {
   return groupsOf(hunts)
-    .map((g) => `<${level} class="h-sub" id="${esc(`${idPrefix}${codeSlug(g.key)}`)}">${esc(g.heading)} <span class="count">${esc(plural(g.hunts.length, 'hunt'))}</span></${level}>${huntTable(slug, g.hunts, opts)}`)
+    .map((g) => `<${level} class="h-sub" id="${esc(`${idPrefix}${codeSlug(g.key)}`)}">${esc(g.heading)} <span class="count">${esc(plural(g.hunts.length, 'hunt'))}</span></${level}>${huntTable(slug, g.hunts, opts, `${idPrefix}${codeSlug(g.key)}`)}`)
     .join('\n');
 }
 
@@ -162,18 +179,16 @@ export function pages() {
       title: `${meta.name} hunts ${yearsText} — every hunt by species`,
       description: `All ${hunts.length.toLocaleString('en-US')} ${meta.name} hunts in HuntPlan's ${yearsText} data from ${meta.agency}: drawn hunts and general seasons by species, with weapon, season dates and tag numbers.`.slice(0, 300),
       bodyClass: 'hunt-index',
-      styles: ['/hunts.css'],
+      styles: LIST_STYLES,
       get body() {
         return `${crumbs([['/', 'Home'], ['/states/', 'States'], ...stateCrumb(), [`/${slug}/hunts/`, 'Hunts']])}
-${pageHead(`${esc(meta.name)} · ${esc(yearsText)} data`, `${esc(meta.name)} hunts`, `${esc(hunts.length.toLocaleString('en-US'))} hunts from ${esc(meta.agency)}'s own files, grouped by species, then drawn hunts and general seasons. Use your browser's find (Ctrl+F / ⌘F) to search a page, or the <a href="/hunts/">Hunt Finder</a> to filter.`)}
-${HUNTS_CSS}
+${pageHead(`${esc(meta.name)} · ${esc(yearsText)} data`, `${esc(meta.name)} hunts`, `${esc(hunts.length.toLocaleString('en-US'))} hunts from ${esc(meta.agency)}'s own files, grouped by species, then drawn hunts and general seasons. Sort and filter them here, or search every state in the <a href="/hunts/">Hunt Finder</a>.`)}
+${LIST_SCRIPTS}
 <section class="section section-tight"><div class="wrap">
-  <nav class="jump" aria-label="Species">${species.map((s) => `<a href="${spHref(s)}">${esc(s.label)} <span>${s.hunts.length}</span></a>`).join('')}</nav>
-  ${own.length ? `<h2 class="h-sub">Species with their own page</h2>
-  <div class="table-scroll"><table class="table table-compact"><thead><tr><th>Species</th><th>Hunts</th><th>By type</th></tr></thead><tbody>${own
-    .map((s) => `<tr><td><a href="${spHref(s)}"><strong>${esc(s.label)}</strong></a></td><td>${esc(s.hunts.length.toLocaleString('en-US'))}</td><td>${esc(countsLine(s.hunts))}</td></tr>`)
-    .join('')}</tbody></table></div>` : ''}
-  ${inline.map((s) => `<h2 class="h-sub" id="${esc(s.key)}">${esc(s.label)} <span class="count">${esc(plural(s.hunts.length, 'hunt'))}</span></h2>\n${groupSections(slug, s.hunts, opts, `${s.key}-`)}`).join('\n')}
+  ${speciesIndex(species.map((s) => ({ label: s.label, href: spHref(s), count: s.hunts.length, recs: s.hunts.map(factsOf) })), { state: meta.name })}
+  ${inline.length ? listTools(inline.flatMap((s) => s.hunts.map(factsOf))) : ''}
+  ${own.length && inline.length ? `<p class="small">${esc(own.map((s) => s.label).join(', '))} ${own.length === 1 ? 'has its' : 'have their'} own ${own.length === 1 ? 'page' : 'pages'}, linked above. The rest are listed here.</p>` : ''}
+  ${inline.map((s) => `<section class="hl-species"><h2 class="h-sub" id="${esc(s.key)}">${esc(s.label)} <span class="count">${esc(plural(s.hunts.length, 'hunt'))}</span></h2>\n${speciesCharts({ recs: s.hunts.map(factsOf), label: s.label.toLowerCase(), level: 'h3' })}${groupSections(slug, s.hunts, opts, `${s.key}-`)}</section>`).join('\n')}
   ${freeNote(meta)}
   ${disclaimerBlock()}
 </div></section>`;
@@ -186,14 +201,16 @@ ${HUNTS_CSS}
         title: `${meta.name} ${s.label.toLowerCase()} hunts — ${s.hunts.length.toLocaleString('en-US')} hunts`,
         description: `Every ${meta.name} ${s.label.toLowerCase()} hunt in HuntPlan's ${yearsText} data from ${meta.agency}: ${countsLine(s.hunts)}. Weapon, season dates and tags for each.`.slice(0, 300),
         bodyClass: 'hunt-index',
-        styles: ['/hunts.css'],
+        styles: LIST_STYLES,
         get body() {
           const groups = groupsOf(s.hunts);
           return `${crumbs([['/', 'Home'], ['/states/', 'States'], ...stateCrumb(), [`/${slug}/hunts/`, 'Hunts'], [`/${slug}/hunts/species/${s.key}/`, s.label]])}
 ${pageHead(`${esc(meta.name)} · ${esc(yearsText)} data`, `${esc(meta.name)} ${esc(s.label.toLowerCase())} hunts`, `${esc(s.hunts.length.toLocaleString('en-US'))} hunts from ${esc(meta.agency)}'s own files: ${esc(countsLine(s.hunts))}.`)}
-${HUNTS_CSS}
+${LIST_SCRIPTS}
 <section class="section section-tight"><div class="wrap">
-  <nav class="jump" aria-label="Hunt types">${groups.map((g) => `<a href="#${esc(codeSlug(g.key))}">${esc(g.heading)} <span>${g.hunts.length}</span></a>`).join('')}</nav>
+  <nav class="jump" aria-label="On this page">${s.hunts.length >= TOOLS_MIN ? '<a class="hl-go" href="#hl-tools">Sort and filter</a>' : ''}${groups.map((g) => `<a href="#${esc(codeSlug(g.key))}">${esc(g.heading)} <span>${g.hunts.length.toLocaleString('en-US')}</span></a>`).join('')}</nav>
+  ${speciesCharts({ recs: s.hunts.map(factsOf), label: `${meta.name} ${s.label.toLowerCase()}` })}
+  ${listTools(s.hunts.map(factsOf))}
   ${groupSections(slug, s.hunts, opts, '', 'h2')}
   <p><a href="/${slug}/hunts/">All ${esc(meta.name)} hunts</a></p>
   ${freeNote(meta)}
