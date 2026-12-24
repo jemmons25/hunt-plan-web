@@ -21,6 +21,8 @@ import {
 } from './hunt-html.mjs';
 import { codeSlug } from './western-slugs.mjs';
 import { PAID_TEXT_RE, lineHasPaidText } from './western-fields.mjs';
+import { isoRanges } from '../public/js/finder-core.js';
+import { CHART_ASSETS, chartCard, seasonStrip, tagCompare } from '../public/js/charts.js';
 
 export const TOKENS = Object.freeze({ title: '@@HP_TITLE@@', description: '@@HP_DESC@@', path: '@@HP_PATH@@', body: '@@HP_BODY@@' });
 
@@ -547,6 +549,9 @@ ${HUNTS_CSS}
     ${h.current === false ? `<p class="callout">This is ${esc(meta.name)}'s ${esc(h.year)} hunt number. ${esc(meta.agencyShort)} uses new hunt numbers for the current season, so this page is kept for its draw history. Find the current hunt in the <a href="/${meta.slug}/hunts/">${esc(meta.name)} hunt list</a>.</p>` : ''}
     <h2 class="h-sub">Hunt details</h2>
     ${factsList(facts)}
+    ${CHART_ASSETS}
+    ${chartCard({ title: 'Season', body: seasonStrip(isoRanges(h.season_dates)) })}
+    ${h.current === false ? '' : tagCompare({ bins: meta.tagBins && meta.tagBins[h.species], tags: h.tags_total, species: h.species, state: meta.name })}
     ${nullReasons(meta, h)}
     ${closedNote && typeof closedNote.text === 'string' ? `<p class="small">${esc(closedNote.text)}</p>` : ''}
     ${seasonsTable(meta, h)}

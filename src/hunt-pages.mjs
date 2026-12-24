@@ -18,6 +18,9 @@ import { unitPages } from './unit-pages.mjs';
 import { videoPages } from './video-pages.mjs';
 import { premiumPages } from './premium-pages.mjs';
 import { unitLocatorSvg } from './map-pages.mjs';
+import { idfgLandChart, tagBinsBySpecies } from './chart-data.mjs';
+import { fromAppHunt } from '../public/js/finder-core.js';
+import { CHART_ASSETS, chartCard, seasonStrip, tagCompare } from '../public/js/charts.js';
 
 export { huntSlug };
 export const seasonLabel = (h) => seasonText(h);
@@ -136,6 +139,7 @@ function idfgLandBlock(d) {
   const mgrs = Array.isArray(land.managers) ? land.managers : [];
   return `<h2 class="h-sub">Land ownership</h2>
 <p class="small">${esc(land.label || 'Land by managing agency, percent of the area (IDFG Hunt Planner).')}${land.scope ? ` Area: ${esc(land.scope)}.` : ''}</p>
+${land.usable === false ? '' : idfgLandChart(mgrs)}
 ${land.usable === false || !mgrs.length ? `<p>${esc(land.note || "IDFG's printed figures for this area are not usable, so none are shown.")}</p>` : `<div class="table-scroll"><table class="table table-compact"><thead><tr><th>Managing agency</th><th>Percent of the area (as printed)</th></tr></thead><tbody>${mgrs
     .map((m) => `<tr><td>${esc(m.manager)}</td><td>${esc(shown(m.printed))}</td></tr>`)
     .join('')}</tbody></table></div>`}
@@ -254,6 +258,9 @@ ${HUNTS_CSS}
     <div class="hunt-chips">${[h.species, weaponLabel(ctx, h), ...chips].filter(Boolean).map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</div>
     <h2 class="h-sub">Hunt details</h2>
     ${factsList(facts)}
+    ${CHART_ASSETS}
+    ${chartCard({ title: 'Season', body: seasonStrip(fromAppHunt(h, s).ranges) })}
+    ${tagCompare({ bins: tagBinsBySpecies(state)[h.species], tags: h.tags, species: h.species, state: s.name })}
     ${seasonsTable(d)}
     ${tagLimitsBlock(d)}
     ${!isBlank(d.restrictionNotes) ? `<p class="callout"><strong>Restriction:</strong> ${esc(d.restrictionNotes)}</p>` : ''}

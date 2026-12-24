@@ -9,6 +9,7 @@ import {
   videoTour, speciesOrder, huntRowsTable, normKey, plural, NOT_PUBLISHED, huntSlug,
 } from './hunt-common.mjs';
 import { unitLocatorSvg } from './map-pages.mjs';
+import { CHART_ASSETS, publicLandChart } from './chart-data.mjs';
 
 const ACCESS_LABEL = (c) => String(c || '').replace(/_/g, ' ').replace(/^\w/, (x) => x.toUpperCase());
 
@@ -66,7 +67,7 @@ ${HUNTS_CSS}
     <h2 class="h-sub" id="hunts">Hunts in this ${deer ? 'area' : 'unit'}</h2>
     ${shownHunts.length ? huntsBySpecies(ctx, shownHunts) : `<p>No hunt in the ${esc(s.name)} app lists this ${deer ? 'area' : 'unit'}.</p>`}
     ${u.access && u.access.length ? `<h2 class="h-sub">Access details</h2>${accessTable(u.access)}` : ''}
-    ${land ? landPanel(land) : `<h2 class="h-sub">Land ownership</h2><p>${NOT_PUBLISHED} for this ${deer ? 'area' : 'unit'}.</p>`}
+    ${land ? CHART_ASSETS + landPanel(land) : `<h2 class="h-sub">Land ownership</h2><p>${NOT_PUBLISHED} for this ${deer ? 'area' : 'unit'}.</p>`}
     ${tmas.length ? `<h2 class="h-sub">Travel Management Areas</h2>${tmaList(tmas)}` : ''}
     ${u.wilderness && u.wilderness.length ? `<h2 class="h-sub">Wilderness areas / rules</h2>${wildernessList(u.wilderness, ctx.wildernessRules)}` : ''}
     <h2 class="h-sub">Official maps</h2>
@@ -106,6 +107,7 @@ ${HUNTS_CSS}
 <section class="section section-tight"><div class="wrap">
   ${ctx.deerAreas.length ? `<nav class="jump"><a href="#units">Units <span>${ctx.units.length}</span></a><a href="#deer-areas">2026 deer hunt areas <span>${ctx.deerAreas.length}</span></a></nav>` : ''}
   <p><a class="btn btn-sm btn-accent" href="/${state}/map/">See every unit on the ${esc(s.name)} map →</a></p>
+  ${publicLandChart(ctx.units)}
   <h2 class="h-sub" id="units">${s.slug === 'idaho' ? 'Game management units' : 'Wildlife management units'}</h2>
   ${unitCards(ctx, ctx.units)}
   ${ctx.deerAreas.length ? `<h2 class="h-sub" id="deer-areas">2026 deer hunt areas</h2><p class="small">In 2026 Eastern Oregon deer hunt areas replaced the old WMU-based mule deer hunt areas.</p>${unitCards(ctx, ctx.deerAreas)}` : ''}

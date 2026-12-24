@@ -9,6 +9,8 @@ import { appData, appManifest, guidePages, guideSummary, officialLinks, extLink,
 // Western states (src/western/states profiles): their state pages, /states/ and /draw-systems/ are in src/state-pages.mjs.
 import { stateCardHtml, stateCounts, isWesternEntry, sourceFilesOf } from './state-pages.mjs';
 import { westernState } from './western-data.mjs';
+import { applyDeadlines } from './deadlines-pages.mjs';
+import { CHART_ASSETS, deadlineChart, stateCharts, statesBarChart, westSeasonChart } from './chart-data.mjs';
 
 // Hunt, unit and video pages live in src/hunt-pages.mjs (another area). Load it as a
 // namespace so the build keeps working while its exports change: extraPages() (the
@@ -300,6 +302,19 @@ export function pages() {
   </div>
 </section>
 
+<section class="section section-alt" aria-labelledby="home-charts">
+  <div class="wrap">
+    ${CHART_ASSETS}
+    <p class="eyebrow">The West in charts</p>
+    <h2 class="h-section" id="home-charts">Where the hunts are, and when</h2>
+    <div class="chart-grid">
+      ${westSeasonChart()}
+      ${statesBarChart(facts.states)}
+      ${deadlineChart(applyDeadlines(), { title: 'Next application deadlines' })}
+    </div>
+  </div>
+</section>
+
 <section class="section">
   <div class="wrap">
     <p class="eyebrow">${T.states} states, one plan</p>
@@ -477,6 +492,7 @@ ${pageHead(`${esc(s.agencyShort)} draw · ${dataYearLabel(s)}${d ? ` · ${esc(na
     ${huntLinks.length ? `<p class="cta-row">${huntLinks.join(' ')}</p>` : ''}`
         : ''
     }
+    ${stateCharts({ ...s, dataYear: dataYearOf(s) })}
     <h2 class="h-sub">How ${esc(s.name)} draws</h2>
     ${
       steps.length

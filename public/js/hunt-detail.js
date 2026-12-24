@@ -7,6 +7,7 @@
 // the app's labels so they are never mistaken for agency numbers.
 
 import { api, esc, getMe } from './lib.js';
+import { chartCard, oddsColumns, yearLines } from './charts.js';
 
 const NP = 'Not published';
 const blank = (v) => v === null || v === undefined || (typeof v === 'string' && (v.trim() === '' || /^n\/?a$/i.test(v.trim())));
@@ -77,12 +78,18 @@ function pointBlocks(d) {
         cls: target && x.points === target.points ? 'is-target' : '',
         cells: [`${esc(x.points)} pt${x.points === 1 ? '' : 's'}${target && x.points === target.points ? ' <span class="chip chip-sm">Target</span>' : ''}`, int(x.applicants), int(x.drawn), pct(x.oddsPct), x.projected2027Range && x.projected2027Range.label ? esc(x.projected2027Range.label) : '—'],
       }));
+    const chart = chartCard({
+      title: `Odds climb with points: ${res === 'Resident' ? 'residents' : 'nonresidents'}`,
+      sub: 'Percent of first-choice applicants who drew in 2026, by points held',
+      level: 'h4',
+      body: oddsColumns(r.oddsByPoint2026.map((x) => ({ points: x.points, pct: x.oddsPct, target: !!target && x.points === target.points }))),
+    });
     const facts = [];
     if (target) facts.push(`<strong>${esc(res)} target:</strong> ${esc(target.points)} pt${target.points === 1 ? '' : 's'} · ${pct(target.actual2026OddsPct)} in 2026${target.range2027 && target.range2027.label ? ` · 2027 est. ${esc(target.range2027.label)}` : ''}`);
     if (fifty) facts.push(`<strong>50% level:</strong> ${esc(fifty.points)} pt${fifty.points === 1 ? '' : 's'} · ${pct(fifty.actual2026OddsPct)} in 2026${fifty.range2027 && fifty.range2027.label ? ` · 2027 est. ${esc(fifty.range2027.label)}` : ''}`);
     const rules = r.displayRules || {};
     const notes = [rules.targetDefinition, rules.fiftyDefinition, rules.projectionDefinition].filter(Boolean).map(esc).join(' ');
-    out.push(section(`2026 draw odds by point level — ${res === 'Resident' ? 'residents' : 'nonresidents'}`, `${facts.length ? `<p>${facts.join('<br>')}</p>` : ''}${table(['Points', 'Applied', 'Drew', '2026 odds', '2027 estimate*'], rows, 'odds-table')}`, `${notes} *The 2027 figure is a HuntPlan projection, not a published agency number.`));
+    out.push(section(`2026 draw odds by point level — ${res === 'Resident' ? 'residents' : 'nonresidents'}`, `${facts.length ? `<p>${facts.join('<br>')}</p>` : ''}${chart}${table(['Points', 'Applied', 'Drew', '2026 odds', '2027 estimate*'], rows, 'odds-table')}`, `${notes} *The 2027 figure is a HuntPlan projection, not a published agency number.`));
   }
   return out.join('');
 }
@@ -133,7 +140,15 @@ function historyBlock(d) {
   const body = rows.map((r) => [esc(r.year), int(r.tags), int(r.residentApps), int(r.residentDrawn), pct(r.residentOverallOddsPct), int(r.nonresidentApps), int(r.nonresidentDrawn), pct(r.nonresidentOverallOddsPct), blank(r.targetPoints) ? '—' : esc(r.targetPoints), pct(r.targetOddsPct), isNum(r.randomOddsPct) ? pct(r.randomOddsPct) : '—']);
   const a = d.historicFiveYearAverages;
   if (a) body.push({ cls: 'is-avg', cells: [`Avg${a.years ? ` ${esc(a.years)}` : ''}`, int(a.tags), '', '', pct(a.residentOverallOddsPct), '', '', '', blank(a.targetPoints) ? '—' : esc(a.targetPoints), pct(a.targetOddsPct), isNum(a.randomOddsPct) ? pct(a.randomOddsPct) : '—'] });
-  return section('Draw history', table(['Year', 'Tags', 'Res. applied', 'Res. drew', 'Res. odds', 'Nonres. applied', 'Nonres. drew', 'Nonres. odds', 'Target pts', 'Target odds', 'Random'], body, 'history-table'), 'First-choice results by year. Odds = drew ÷ applied.');
+  const line = (name, cls, key) => ({ name, cls, points: rows.map((r) => ({ year: Number(r.year), value: r[key] })) });
+  const pctOf = (v) => `${v.toLocaleString('en-US', { maximumFractionDigits: 1 })}%`;
+  const chart = chartCard({
+    title: 'Odds by year',
+    sub: 'Percent of first-choice applicants who drew',
+    level: 'h4',
+    body: yearLines([line('Residents', 'c-r', 'residentOverallOddsPct'), line('Nonresidents', 'c-nr', 'nonresidentOverallOddsPct')], { format: pctOf, label: 'First-choice odds by year for residents and nonresidents. The table below has every figure.' }),
+  });
+  return section('Draw history', chart + table(['Year', 'Tags', 'Res. applied', 'Res. drew', 'Res. odds', 'Nonres. applied', 'Nonres. drew', 'Nonres. odds', 'Target pts', 'Target odds', 'Random'], body, 'history-table'), 'First-choice results by year. Odds = drew ÷ applied.');
 }
 
 function harvestBlock(d) {

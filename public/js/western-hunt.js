@@ -9,6 +9,7 @@
 // Nothing is estimated or filled in: a missing value reads "Not published".
 
 import { api, esc, getMe } from './lib.js';
+import { chartCard, oddsColumns, yearLines } from './charts.js';
 
 const NP = 'Not published';
 const blank = (v) => v === null || v === undefined || (typeof v === 'string' && (v.trim() === '' || /^n\/?a$/i.test(v.trim())));
@@ -61,6 +62,13 @@ function oddsRecord(o) {
   if (bpl.length) {
     const anyComputed = bpl.some((r) => isNum(r.drawn_pct_computed));
     const weighted = bpl.some((r) => r.extra && isNum(r.extra.weighted_points));
+    // The agency's own percent, or HuntPlan's worked-out one named as such; never a mix of the two in one chart.
+    const own = bpl.filter((r) => isNum(r.odds_pct_published)).length;
+    const key = own ? 'odds_pct_published' : 'drawn_pct_computed';
+    const levels = bpl.filter((r) => isNum(r.point_level) && isNum(r[key]));
+    // Two rows for one level (the agency prints pools or choices apart) can't share a column, so no chart then.
+    if (new Set(levels.map((r) => r.point_level)).size === levels.length)
+      out.push(chartCard({ title: 'Odds by point level', sub: own ? 'The agency’s own percent' : 'Worked out by HuntPlan from the agency’s counts', level: 'h5', body: oddsColumns(levels.map((r) => ({ points: r.point_level, pct: r[key] }))) }));
     const h = ['Point level', ...(weighted ? ['Weighted points'] : []), 'Applicants', 'Drew', 'Odds (agency)', ...(anyComputed ? ['Worked out by HuntPlan'] : [])];
     const rows = [...bpl]
       .sort((a, b) => (Number(b.point_level) || 0) - (Number(a.point_level) || 0))
@@ -102,9 +110,15 @@ function historyBlock(history) {
     const years = Array.isArray(h.years) ? [...h.years].sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0)) : [];
     if (!years.length) return '';
     const rows = years.map((y) => [esc(y.year), txt(y.draw), int(y.applicants), int(y.tags), int(y.drawn), blank(y.lowest_point_level_drawn) ? txt(y.lowest_point_level_drawn_label) : int(y.lowest_point_level_drawn), txt(y.drawn_out_at_printed)]);
+    // One figure a year only: an agency with several draws in a year keeps the table alone.
+    const single = new Set(years.map((y) => y.year)).size === years.length;
+    const line = (name, cls, key) => ({ name, cls, points: years.map((y) => ({ year: Number(y.year), value: y[key] })) });
+    const chart = single
+      ? chartCard({ title: 'Applicants and tags by year', level: 'h5', body: yearLines([line('Applicants', 'c-nr', 'applicants'), line('Tags', 'c-r', 'tags')], { label: 'Applicants and tags by year. The table below has every figure.' }) })
+      : '';
     const first = years[0] || {};
     const meaning = [first.applicants_meaning && `Applicants: ${first.applicants_meaning}.`, first.tags_meaning && `Tags: ${first.tags_meaning}.`, first.drawn_meaning && `Drew: ${first.drawn_meaning}.`].filter(Boolean).join(' ');
-    return `<h4>${esc(RES_WORD[h.residency] || h.residency || 'All applicants')}</h4>${table(['Year', 'Draw', 'Applicants', 'Tags', 'Drew', 'Lowest point level drawn', 'As printed'], rows)}${small(meaning)}${small(h.match_basis)}`;
+    return `<h4>${esc(RES_WORD[h.residency] || h.residency || 'All applicants')}</h4>${chart}${table(['Year', 'Draw', 'Applicants', 'Tags', 'Drew', 'Lowest point level drawn', 'As printed'], rows)}${small(meaning)}${small(h.match_basis)}`;
   });
   return section('Draw history', parts.join(''));
 }

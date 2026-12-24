@@ -137,7 +137,8 @@ export function monthsOf(ranges) {
   return [...months].sort((a, b) => a - b);
 }
 
-function isoRanges(list) {
+/** Seasons with both dates printed, as day ranges. */
+export function isoRanges(list) {
   const out = [];
   for (const s of list || []) {
     const a = isoDay(s && s.open);

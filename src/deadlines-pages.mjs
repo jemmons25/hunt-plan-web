@@ -25,6 +25,7 @@ import { westernState } from './western-data.mjs';
 import { CROSS_STATE, codeSlug } from './western-slugs.mjs';
 import { appData } from './guide-pages.mjs';
 import { agencyName, agencyShortName } from './western-agency.mjs';
+import { CHART_ASSETS, deadlineChart } from './chart-data.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const DRAW_SOURCES = join(ROOT, 'data', 'western', 'draw-sources.json');
@@ -463,6 +464,11 @@ function oregonCalendarRow(r) {
 }
 
 const TABLE_HEAD = `<colgroup><col class="dl-c-date"><col class="dl-c-state"><col class="dl-c-draw"><col class="dl-c-d"><col class="dl-c-d"><col class="dl-c-d"><col class="dl-c-d"><col class="dl-c-fee"><col class="dl-c-src"></colgroup><thead><tr><th scope="col">Date</th><th scope="col">State</th><th scope="col">Draw or sale</th><th scope="col">Apply opens</th><th scope="col">Apply closes</th><th scope="col">Results</th><th scope="col">Buy by</th><th scope="col">Fees</th><th scope="col">Sources</th></tr></thead>`;
+/** Every draw's own application deadline (ISO), one per draw; a past season's "last published" date is left out. */
+export function applyDeadlines(states = drawStates()) {
+  return states.flatMap((st) => st.draws.map((rec) => drawDates(rec).find((d) => d.path === 'apply_close' && !d.lastPublished)).filter(Boolean).map((d) => d.date));
+}
+
 const monthLabel = (iso) => new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, 1)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 function calendarPage(states, orRows) {
@@ -498,6 +504,8 @@ function calendarPage(states, orRows) {
 ${pageHead('Deadlines', 'Draw deadlines in every state', `Every draw period, sale and deadline the agencies publish, in one list: ${total.toLocaleString('en-US')} draws and sales across ${states.length + (orRows.length ? 1 : 0)} states. Dates and times are exactly as each agency prints them.`)}
 <section class="section section-tight"><div class="wrap">
   <div class="callout"><p><strong>Check the agency before you apply.</strong> Each line links to the agency page or booklet it came from. When an agency hasn’t published a date yet, the line says so, and it is never guessed.</p></div>
+  ${CHART_ASSETS}
+  ${deadlineChart(applyDeadlines(states))}
   <h2 class="h-sub">Add the dates to your calendar</h2>
   <p>One all-day event for each published date, with the agency source in every event. ${states.length ? '<a class="btn btn-sm btn-accent" href="/deadlines/all.ics" download>All states (.ics)</a>' : ''}</p>
   <ul class="link-list dl-ics">${icsLinks}</ul>

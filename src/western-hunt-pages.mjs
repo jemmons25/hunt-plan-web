@@ -23,6 +23,7 @@ import { esc, pageHead, disclaimerBlock, HUNTS_CSS, plural } from './hunt-html.m
 import { westernSlugs, westernState } from './western-data.mjs';
 import { codeSlug } from './western-slugs.mjs';
 import { TOKENS, speciesLabel, kindGroup, kindLabel, huntId, huntPath, seasonSummary, tagsSummary } from './western-hunt-render.mjs';
+import { tagBinsBySpecies } from './chart-data.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const LIST_INLINE_MAX = 600;
@@ -85,6 +86,7 @@ export function westernPageMeta(slug) {
           : null,
     commit: state.manifest.app && state.manifest.app.commit,
     generated: state.manifest.generated || null,
+    tagBins: tagBinsBySpecies(slug),
     sources,
   };
   metaCache.set(slug, meta);

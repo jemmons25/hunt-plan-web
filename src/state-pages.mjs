@@ -26,6 +26,7 @@ import { drawDates, drawAnchors, resLabel, oregonRows } from './deadlines-pages.
 import { KIND_WORDS } from './plan-pages.mjs';
 import { appData } from './guide-pages.mjs';
 import { fmtDate } from './hunt-common.mjs';
+import { CHART_ASSETS, speciesByStateChart, stateCharts } from './chart-data.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const STYLES = ['/hunts.css', '/deadlines.css', '/states.css'];
@@ -357,6 +358,7 @@ ${pageHead(`${esc(s.agencyShort)} draw · ${s.dataYear ? `${esc(s.dataYear)} dat
     <p class="small">Counts from ${esc(agency)}’s own files as imported${st.manifest && st.manifest.generated ? ` (${esc(fmtDate(st.manifest.generated))})` : ''}. See <a href="/data-status/">Data status</a>.</p>`
         : `<div class="empty-state"><span class="pill pill-soon">Data Coming Soon</span><h2>${esc(s.name)} data is not in this build</h2><p>Hunts, draws and rules appear here once ${esc(s.agencyShort)}’s data is imported. HuntPlan never shows estimated or placeholder hunts.</p></div>`
     }
+    ${st ? stateCharts(s) : ''}
     <h2 class="h-sub" id="draw">How ${esc(s.name)} draws</h2>
     <dl class="facts">${arr(s.drawFacts).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     ${s.residencyNote ? `<h3>Residents and nonresidents</h3><p>${esc(s.residencyNote)}</p>` : ''}
@@ -467,6 +469,8 @@ function statesHub() {
   </div>
   <h2 class="h-sub" id="all">All states</h2>
   <div class="state-grid">${LIVE_STATES.map(stateCardHtml).join('')}</div>
+  ${CHART_ASSETS}
+  ${speciesByStateChart()}
   <h2 class="h-sub" id="how-each-state-draws">How each state’s draw works</h2>
   <p>The short version for each state, from each agency’s own rules. ${linkIf('/draw-systems/', 'The <a href="/draw-systems/">draw systems page</a> has every fact and the agency’s exact words.')}</p>
   ${comparisonTable(LIVE_STATES, { id: 'compare', withPoints: false })}

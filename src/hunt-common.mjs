@@ -8,6 +8,7 @@
 import { LIVE_STATES } from './states.mjs';
 import { esc, NOT_PUBLISHED, isBlank, shown, num, fmtInt, fmtPct, plural, fmtDate, factsList, extLink, HUNTS_CSS, proLock } from './hunt-html.mjs';
 import { stateData, publicFields } from './site-data.mjs';
+import { landChart } from './chart-data.mjs';
 
 export { NOT_PUBLISHED, isBlank, shown, num, fmtInt, fmtPct, plural, fmtDate, factsList, extLink, HUNTS_CSS, proLock };
 
@@ -272,7 +273,7 @@ ${Array.isArray(row.idfg_access_yes) && row.idfg_access_yes.length ? `<p class="
     ], 'facts-tight')}
 <p class="small">Wilderness, WSA and roadless are overlays and are not added twice into public land.${row.land_data_source ? ` Source: ${esc(row.land_data_source)}.` : ''}${row.calculation_method ? ` Method: ${esc(row.calculation_method)}.` : ''}${row.last_calculated ? ` Calculated ${esc(fmtDate(row.last_calculated))}.` : ''}</p>`;
   }
-  return `<h2 class="h-sub">${esc(heading)}</h2>${viaLink}${body}`;
+  return `<h2 class="h-sub">${esc(heading)}</h2>${viaLink}${landChart(row)}${body}`;
 }
 
 /** TMA rows (Oregon/Idaho app shape: areaNo, units, closureName, effectivePeriod, location, mapUrls). */
