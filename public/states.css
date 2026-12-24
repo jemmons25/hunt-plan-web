@@ -1,19 +1,4 @@
 /* /states/, /draw-systems/ and the western state pages (src/state-pages.mjs). Site colors and fonts only. */
-.states-top { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 28px; align-items: start; margin-bottom: 10px; }
-@media (max-width: 800px) { .states-top { grid-template-columns: 1fr; } }
-.tile-map { margin: 0; }
-.tile-map svg { width: 100%; height: auto; display: block; }
-.tile rect { fill: var(--forest); stroke: var(--paper); stroke-width: 2; transition: fill .15s; }
-.tile.tile-random rect { fill: var(--olive); }
-.tile:hover rect, .tile:focus rect { fill: var(--accent-dk); }
-.tile:focus { outline: none; }
-.tile:focus-visible rect { stroke: var(--accent); stroke-width: 4; }
-.tile text { fill: var(--cream); pointer-events: none; }
-.tile .tile-abbr { font: 700 22px var(--font-head); letter-spacing: .04em; }
-.tile .tile-name { font: 500 11px var(--font-body); }
-.tile-key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-left: 6px; }
-.tile-key-points { background: var(--forest); }
-.tile-key-random { background: var(--olive); }
 .ds-compare th[scope="row"] { white-space: nowrap; }
 .ds-compare td { min-width: 180px; vertical-align: top; }
 .ds-state { margin-top: 26px; padding-top: 6px; border-top: 1px solid var(--line); }
