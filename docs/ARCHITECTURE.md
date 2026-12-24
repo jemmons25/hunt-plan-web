@@ -115,7 +115,8 @@ Idaho and New Mexico adapters must never produce points.
 | GET /api/hunts?state=&year=&huntCode= | optional | reads `/_data/<state>/<year>/index.json` (never the full data) → `{state, year, status, verifiedAt, access, paid, hunts, sources}`; public fields for all; when entitled every top-level field + `pointKey` + `appOdds` |
 | GET /api/hunt?state=&code=[&year=] (or `&id=`) | optional | `{state, year, status, verifiedAt, access: "included"\|"locked", paid, hunt, sources}`; `hunt` = `publicFields` (incl. public `details`) when locked, the whole record (all `details`, `appOdds`) when entitled; 404 `{code: "not-found"\|"no-data"\|"coming-soon"}` |
 | GET /api/w/hunt?state=&code= | session + `all_states` or `western` | western state's paid fields (docs/WESTERN-DATA.md); 403 `subscription_required` otherwise |
-| GET/POST/DELETE /api/saved-hunts | session | `{huntId,note}` |
+| GET /api/w/finder?state= | session + `all_states` or `western` | Hunt Finder Pro filter figures for one western state; 403 otherwise |
+| GET/POST/DELETE /api/saved-hunts | session | `{huntId,note}`; western hunts `w:<slug>:<code>` (answers add `state`, `code`) |
 | GET/PUT /api/plans | session | Five-Year plan JSON per hunter profile |
 | GET/PUT /api/profile | session | hunter profiles `[{id,name,residency,points}]` |
 | POST /api/report-data | – | `{state,huntCode,year,issue,explanation,source,email?}` → `{ok:true,id}` |

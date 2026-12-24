@@ -74,7 +74,8 @@ and warns once; pages then show Data Coming Soon. Record shapes are documented a
 | `dist/_data/w/<slug>/pub/draws.json` | blocked | the state's draws |
 | `dist/_data/w/<slug>/paid/<shard>.json` | blocked | `{ hunts: { <code>: PaidHunt } }`, same shard numbers |
 | `dist/_data/w/<slug>/paid/state.json` + `state-<key>-<n>.json` | blocked | state-level paid lines, in parts of ≤4 MB |
-| `dist/data/w/<slug>/index.json` | public | Hunt Finder list: `HUNT_FINDER_FIELDS` only |
+| `dist/data/w/<slug>/index.json` | public | Hunt Finder list: `HUNT_FINDER_FIELDS` only (`open` / `youthOnly` by the planner's openTo / youthCheck rules) + `deadlines` (draws.json apply dates by draw id) |
+| `dist/_data/w/<slug>/paid/finder.json` | blocked | Pro filter figures per hunt (`src/finder-emit.mjs` finderPaidRow), served by `GET /api/w/finder` |
 
 The build prints the dist file count and fails over 19,000 (Cloudflare Pages: 20,000 files, 25 MiB per file;
 the emitter refuses any file over 20 MiB). With `HUNTPLAN_REQUIRE_WESTERN=1` (set by CI after the import) a
@@ -89,3 +90,11 @@ PaidHunt }` for entitled users; 403 `{ code: "subscription_required" }` otherwis
 through an entitlement mapped to `"all"` (`all_states`) or `"western"` (entitlement id `western`, or any id or
 product mapped to `"western"` in `REVENUECAT_ENTITLEMENT_MAP`). `state_<slug>` and the apps' `pro` never unlock
 them, and `Access.states` (Oregon, Idaho and the registry) is unchanged.
+`GET /api/w/finder?state=<slug>` → 200 `{ state, access, paid: true, commit, hunts: { <code>: finder row } }` for the
+same users (the Hunt Finder's Pro filters); 403 `subscription_required` otherwise.
+
+## 7. Hunt Finder (`/hunts/`)
+
+`public/js/hunt-finder.js` searches Oregon, Idaho and every western state at once; filter logic is
+`public/js/finder-core.js` (no imports; tested in `tests/finder.test.mjs`). A western state's list loads only when
+it is picked; filters live in the URL. Saved western hunts use the id `w:<slug>:<code>` (`functions/api/saved-hunts.js`).

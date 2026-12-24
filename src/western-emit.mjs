@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import * as lib from './western-data.mjs';
 import { WESTERN_SHARD_SIZE, shardName } from './western-slugs.mjs';
 import { HUNT_FINDER_FIELDS } from './western-fields.mjs';
+import { finderDeadlines, finderOpen, finderPaidRow, finderYouth } from './finder-emit.mjs';
 // ---------------------------------------------------------------------------
 // emitWestern(): the 10 new western states from .cache/western (scripts/sync-western-data.mjs; docs/WESTERN-DATA.md).
 //
@@ -14,7 +15,10 @@ import { HUNT_FINDER_FIELDS } from './western-fields.mjs';
 //   dist/_data/w/<slug>/paid/<shard>.json      { slug, shard, hunts: { <code>: PaidHunt } }  same shard numbers
 //   dist/_data/w/<slug>/paid/state.json        state-level paid data; its list fields (history and odds not tied
 //                                              to one hunt) are in paid/state-<key>-<n>.json, named in `parts`
-//   dist/data/w/<slug>/index.json              public Hunt Finder list (compact, no paid field)
+//   dist/_data/w/<slug>/paid/finder.json       { slug, hunts: { <code>: paid Hunt Finder row } } (src/finder-emit.mjs;
+//                                              GET /api/w/finder for entitled users)
+//   dist/data/w/<slug>/index.json              public Hunt Finder list (compact, no paid field) + `deadlines`
+//                                              (draws.json apply dates by draw id, src/finder-emit.mjs)
 //   dist/data/w/index.json                     { states: [slug], commit }
 // Everything under /_data is blocked for browsers (functions/_middleware.js) and read by Functions through
 // env.ASSETS (functions/_lib/western.js). With HUNTPLAN_REQUIRE_WESTERN=1 (CI) a missing cache fails the build.
@@ -40,6 +44,8 @@ export function emitWestern(out, { slugs = lib.westernSlugs(), require = process
     }
     const base = join(out, '_data', 'w', slug);
     const codes = {};
+    const drawsById = new Map(state.draws.filter((d) => d && d.draw_id).map((d) => [d.draw_id, d]));
+    const finderPaid = {};
     const shards = Math.ceil(state.hunts.length / WESTERN_SHARD_SIZE);
     for (let n = 0; n < shards; n++) {
       const part = state.hunts.slice(n * WESTERN_SHARD_SIZE, (n + 1) * WESTERN_SHARD_SIZE);
@@ -50,6 +56,7 @@ export function emitWestern(out, { slugs = lib.westernSlugs(), require = process
         pub[h.code] = h;
         if (!paid.hunts[h.code]) throw new Error(`emitWestern: ${slug} ${h.code} has no paid record`);
         pd[h.code] = paid.hunts[h.code];
+        finderPaid[h.code] = finderPaidRow(paid.hunts[h.code], h);
       }
       writeJson(join(base, 'pub', `${shardName(n)}.json`), { slug, shard: shardName(n), hunts: pub });
       writeJson(join(base, 'paid', `${shardName(n)}.json`), { slug, shard: shardName(n), hunts: pd });
@@ -85,13 +92,15 @@ export function emitWestern(out, { slugs = lib.westernSlugs(), require = process
       stateDoc.parts[key] = { count: value.length, files: names };
     }
     writeJson(join(base, 'paid', 'state.json'), stateDoc);
+    writeJson(join(base, 'paid', 'finder.json'), { slug, commit, hunts: finderPaid });
     writeJson(join(out, 'data', 'w', slug, 'index.json'), {
       slug,
       st: state.st,
       commit,
       agency: state.manifest.agency || null,
       count: state.hunts.length,
-      hunts: state.hunts.map(huntFinderRow),
+      hunts: state.hunts.map((h) => huntFinderRow(h, drawsById)),
+      deadlines: finderDeadlines(state.draws),
     });
     lib.releaseWesternPaid(slug);
     index.states[slug] = { count: state.hunts.length, shards, commit };
@@ -107,7 +116,7 @@ export function emitWestern(out, { slugs = lib.westernSlugs(), require = process
 }
 
 /** One compact public Hunt Finder row (fields moved from the public hunt record; nothing paid). Keys: HUNT_FINDER_FIELDS. */
-export function huntFinderRow(h) {
+export function huntFinderRow(h, drawsById = new Map()) {
   return {
     code: h.code,
     hunt_id: h.hunt_id,
@@ -123,7 +132,8 @@ export function huntFinderRow(h) {
     season_type: h.season_type,
     year: h.year,
     current: h.current,
-    youthOnly: h.youth && typeof h.youth === 'object' ? h.youth.youth_only ?? null : null,
+    youthOnly: finderYouth(h),
+    open: finderOpen(h, drawsById),
     draws: [...new Set((h.draws || []).map((d) => d.draw_id).filter(Boolean))],
   };
 }
