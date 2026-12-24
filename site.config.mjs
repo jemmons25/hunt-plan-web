@@ -7,7 +7,7 @@ export const SITE = {
   tagline: 'Draw Smarter. Scout Harder. Hunt More.',
   url: process.env.SITE_URL || 'https://hunt-plan.pages.dev',
   description:
-    'HuntPlan is the website of OR HuntPlan, the Oregon draw-odds and hunt planning app, and the HuntPlan state apps: real agency hunt lists, draw odds, guides and narrated unit videos.',
+    'Western HuntPlan: hunts, draw deadlines, point systems and rules for the western states from each wildlife agency’s own records, a 20-year western planner, and OR HuntPlan, the Oregon draw-odds app.',
 
   // Contact details shown on Support, Privacy, Terms and Delete Account pages.
   // This is the privacy and support contact printed in the shipped OR HuntPlan privacy
@@ -39,6 +39,8 @@ export const ACCESS = {
     'Three full hunt pages every 12 hours in the apps',
     'The Guide: draw steps, guide topics, words you will see, weapon guide',
     'State overviews, official sources and data status on this website',
+    'Every western state on this website: hunts, seasons, tags, draw deadlines, fees, point rules, regulations and glossary',
+    'The Western planner: points in every state, deadlines, costs and same-year rules',
   ],
   paid: [
     'My Hunt Plan: multi-year application strategy',
@@ -48,5 +50,6 @@ export const ACCESS = {
     'Premium Hunts (Oregon)',
     'Saved and target hunts',
     'Tools and research: maps, TMA library, access permits, seed calculator (Oregon)',
+    'Other western states, with the all-states access (no price yet): draw odds at your points, earlier years’ results, harvest success and the planner’s draw chances',
   ],
 };

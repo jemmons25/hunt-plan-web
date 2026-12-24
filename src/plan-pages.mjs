@@ -78,7 +78,7 @@ ${pageHead('Western planner', 'Plan your western hunts for the next 20 years', '
 export function pages() {
   return [{
     path: 'plan/',
-    title: 'Western planner — plan hunts across the western states for 20 years',
+    title: 'Western planner: a 20-year hunt plan across the western states',
     description: 'Plan western hunting applications across Alaska, Arizona, California, Colorado, Idaho, Montana, Nevada, New Mexico, Utah, Washington and Wyoming: points in every state, deadlines, costs and same-year rules from each agency.',
     body: body(),
     bodyClass: 'western-plan',
