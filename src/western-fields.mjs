@@ -46,3 +46,49 @@ export const HUNT_FINDER_FIELDS = Object.freeze([
   'code', 'hunt_id', 'name', 'species', 'weapon', 'units', 'season', 'tags', 'residency', 'closedNR', 'kind',
   'season_type', 'year', 'current', 'youthOnly', 'open', 'draws',
 ]);
+
+/**
+ * Agency text that prints a paid figure next to public ones, per state. California's Big Game Hunting Digest row
+ * prints the 2025 estimated hunter success (a percent) and the quota-filled mark (♦) or date beside the tag count
+ * ("C 31% 8,150 ♦", "A31 Los Angeles Archery Either-sex 16% 1,000 7/30/2025 …"); HuntPlan's plain words repeat the
+ * quota-filled date. Those figures are paid (PAID_EXTRA_RE keeps them in the paid `extra`), so the public hunt
+ * records drop such text (withholdPaidText) and scripts/check-sealed.mjs fails a build that still has it.
+ */
+export const PAID_TEXT_RE = Object.freeze({
+  california: /\d\s?%\s+(?:[\d,]+|N\/A)|♦|quota filled\b[^.]*?\d{1,2}\/\d{1,2}\/\d{4}|\b(?:ran|sold) out on \d/i,
+});
+
+/** Keys of a public hunt record dropped whole when the state has a PAID_TEXT_RE (the quota-filled figures). */
+const PAID_TEXT_KEY_RE = /quota_filled/i;
+const PAID_TEXT_OBJECT_KEYS = new Set(['mark_source', 'agency_texts_disagree']);
+
+/**
+ * A copy of a public hunt record (or any public value) with the state's paid agency text taken out:
+ * `line` / `quote` strings that print a paid figure are dropped and their source object gets
+ * `paid_line_withheld: true` (the page then says why the line is not quoted; file and page stay); other strings
+ * lose the sentences that print one; quota-filled keys and their mark / disagreement notes are dropped.
+ * States without a PAID_TEXT_RE get the value back unchanged.
+ */
+export function withholdPaidText(slug, value) {
+  const re = PAID_TEXT_RE[slug];
+  if (!re) return value;
+  const hit = (s) => typeof s === 'string' && re.test(s);
+  const walk = (v) => {
+    if (Array.isArray(v)) return v.filter((x) => !hit(x)).map(walk);
+    if (!v || typeof v !== 'object') return v;
+    const out = {};
+    for (const [k, x] of Object.entries(v)) {
+      if (PAID_TEXT_KEY_RE.test(k)) continue;
+      if (PAID_TEXT_OBJECT_KEYS.has(k) && x && typeof x === 'object' && re.test(JSON.stringify(x))) continue;
+      if (typeof x === 'string' && hit(x)) {
+        if (k === 'line' || k === 'quote') { out.paid_line_withheld = true; continue; }
+        const kept = x.split(/(?<=\.)\s+/).filter((s) => !re.test(s)).join(' ');
+        if (kept.trim()) out[k] = kept;
+        continue;
+      }
+      out[k] = walk(x);
+    }
+    return out;
+  };
+  return walk(value);
+}

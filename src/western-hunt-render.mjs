@@ -141,7 +141,7 @@ function sourceItem(meta, src, { quote = true } = {}) {
   const label = rec && rec.title ? `${rec.title} (${src.file})` : src.file;
   const where = [src.page != null ? `page ${esc(src.page)}` : null, rec && /^\d{4}-\d{2}-\d{2}/.test(String(rec.published || '')) ? `published ${esc(fmtDate(rec.published))}` : null].filter(Boolean).join(' · ');
   const text = src.line ?? src.quote ?? null;
-  const paid = !isBlank(text) && lineIsPaid(meta, text);
+  const paid = src.paid_line_withheld === true || (!isBlank(text) && lineIsPaid(meta, text));
   return `<li>${rec ? extLink(rec.url, label) : esc(label)}${where ? ` · ${where}` : ''}${quote && !isBlank(text) && !paid ? `<br><code class="agency-line">${esc(text)}</code>` : ''}${quote && paid ? `<br><span class="small">This line also prints the agency's hunter success figures, which are part of the paid data, so it is not quoted here.</span>` : ''}</li>`;
 }
 

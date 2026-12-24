@@ -14,6 +14,7 @@ import { cleanWesternProfile, WESTERN_LIMITS } from '../functions/_lib/western-p
 import { plannerAccess } from '../functions/_lib/western.js';
 import { buildAccess, defaultEntitlementMap } from '../functions/_lib/entitlements.js';
 import * as E from '../engine/western/index.js';
+import { TEST_PAID_KEY, sealedAssets } from './helpers/sealed-assets.mjs';
 
 class FakeStatement {
   constructor(db, sql, args = []) { this.db = db; this.sql = sql; this.args = args; }
@@ -145,6 +146,9 @@ test('cleanWesternProfile: rejects anything outside the format, with a 400', () 
   bad((p) => { p.hunters[0].points = { MT: { 'MT-BONUS-SQUARED': '3' } }; }, /0 to 99/);
   bad((p) => { p.hunters[0].points = { TX: { X: 1 } }; }, /not a planner state/);
   bad((p) => { p.hunters[0].points = { MT: { 'bad id!': 1 } }; }, /not valid/);
+  bad((p) => { p.hunters[0].points = JSON.parse('{"MT":{"__proto__":{"elk":1}}}'); }, /not valid/);
+  bad((p) => { p.hunters[0].points = JSON.parse('{"MT":{"S":{"__proto__":1}}}'); }, /not valid/);
+  bad((p) => { p.hunters[0].points = { MT: { constructor: 1 } }; }, /not valid/);
   bad((p) => { p.hunters[0].points = { MT: { S: { elk: 1.23456 } } }; }, /western/);
   bad((p) => { p.hunters = Array.from({ length: WESTERN_LIMITS.hunters + 1 }, (_, i) => ({ name: `H${i}` })); p.parties = []; }, /more than/);
   bad((p) => { p.parties[0].hunter_ids = [p.hunters[0].id, 'someone-else']; }, /not in this profile/);
@@ -200,6 +204,11 @@ test('PUT/GET /api/profile { western }: stored per account, strict, leaves hunte
     r = await call(env, profileApi, 'PUT', '/api/profile', { cookie: a.cookie, rawBody: JSON.stringify({ western: { ...sample, pad: 'x'.repeat(200 * 1024) } }) });
     assert.equal(r.status, 413);
     assert.equal(env.DB.db.prepare('SELECT data FROM western_profiles WHERE user_id = ?').get(a.id).data, before);
+    // A good western profile with a bad hunter profile is refused whole: neither is written.
+    const changed = { ...sample, preferences: { ...sample.preferences, budget_per_year: 1234 } };
+    r = await call(env, profileApi, 'PUT', '/api/profile', { cookie: a.cookie, body: { western: changed, profiles: [{ name: '', residency: 'resident' }] } });
+    assert.equal(r.status, 400);
+    assert.equal(env.DB.db.prepare('SELECT data FROM western_profiles WHERE user_id = ?').get(a.id).data, before, 'western profile not written');
     // Old callers that send only { profiles } still work and keep the western profile.
     r = await call(env, profileApi, 'PUT', '/api/profile', { cookie: a.cookie, body: { profiles: [] } });
     assert.equal(r.status, 200);
@@ -218,6 +227,26 @@ test('PUT/GET /api/profile { western }: stored per account, strict, leaves hunte
     assert.equal(r.status, 200);
     assert.equal(env.DB.count('western_profiles', 'user_id = ?', a.id), 0, 'deleted with the account');
     assert.equal(env.DB.count('western_profiles', 'user_id = ?', b.id), 1, 'other accounts untouched');
+  } finally {
+    restore();
+  }
+});
+
+test('PUT /api/profile: writes are rate limited per account (429)', async () => {
+  const restore = quiet();
+  const env = { DB: new FakeD1(), SITE_URL: ORIGIN, SESSION_SECRET: 'test-secret' };
+  try {
+    const a = await newUser(env, 'rl@example.com');
+    const b = await newUser(env, 'rl2@example.com');
+    const { LIMITS } = await import('../functions/_lib/ratelimit.js');
+    const n = LIMITS['profile-write'].limit;
+    let r;
+    for (let i = 0; i < n; i++) r = await call(env, profileApi, 'PUT', '/api/profile', { cookie: a.cookie, body: { profiles: [] } });
+    assert.equal(r.status, 200);
+    r = await call(env, profileApi, 'PUT', '/api/profile', { cookie: a.cookie, body: { profiles: [] } });
+    assert.equal(r.status, 429);
+    assert.equal((await call(env, profileApi, 'GET', '/api/profile', { cookie: a.cookie })).status, 200, 'reads are not limited');
+    assert.equal((await call(env, profileApi, 'PUT', '/api/profile', { cookie: b.cookie, body: { profiles: [] } })).status, 200, 'per account');
   } finally {
     restore();
   }
@@ -256,13 +285,8 @@ test('GET /api/w/planner: 403 unless the state is included; streams the paid par
     DB: new FakeD1(),
     SITE_URL: ORIGIN,
     SESSION_SECRET: 'test-secret',
-    ASSETS: {
-      async fetch(req) {
-        const p = new URL(req.url).pathname;
-        if (p in files) return new Response(JSON.stringify(files[p]), { headers: { 'content-type': 'application/json' } });
-        return new Response('<!doctype html><title>404</title>', { status: 404, headers: { 'content-type': 'text/html' } });
-      },
-    },
+    PAID_DATA_KEY: TEST_PAID_KEY,
+    ASSETS: sealedAssets(files), // sealed /_data paths encrypted with TEST_PAID_KEY, as the build does
   };
   let entitlements = {};
   globalThis.fetch = async (url) => {

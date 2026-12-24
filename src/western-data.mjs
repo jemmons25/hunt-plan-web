@@ -36,6 +36,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CROSS_STATE, CROSS_STATE_SLUGS, WESTERN_SLUGS } from './western-slugs.mjs';
+import { withholdPaidText } from './western-fields.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 export const WESTERN_CACHE_DIR = () => resolve(process.env.HUNTPLAN_WESTERN_CACHE || join(ROOT, '.cache', 'western'));
@@ -99,7 +100,13 @@ export function westernState(slug, { includeIdahoHunts = false } = {}) {
   const v = load(slug, emptyHunts ? 'state-nohunts' : 'state', () => {
     const meta = readCache(slug, 'meta.json');
     if (!meta || !existsSync(join(WESTERN_CACHE_DIR(), slug, 'hunts.pub.json'))) return null;
-    const pub = () => load(slug, 'pub', () => readCache(slug, 'hunts.pub.json'));
+    // withholdPaidText: agency lines that also print a paid figure (California's Digest row) leave the public
+    // records here, so no public output built from them (shards, pages, lists) can carry the figure.
+    const pub = () =>
+      load(slug, 'pub', () => {
+        const doc = readCache(slug, 'hunts.pub.json');
+        return doc ? { ...doc, hunts: withholdPaidText(slug, doc.hunts), unattachedLines: withholdPaidText(slug, doc.unattachedLines || []) } : doc;
+      });
     const records = (name) => load(slug, `rec:${name}`, () => (readCache(slug, name) || { records: [] }).records || []);
     const o = { slug, st: entry.st.toUpperCase(), name: entry.name, manifest: meta };
     if (emptyHunts) Object.assign(o, { hunts: [], unattachedLines: [] });

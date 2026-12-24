@@ -1,7 +1,7 @@
 // Western states' hunt data for Pages Functions (docs/WESTERN-DATA.md).
 //
 // build.mjs emitWestern() writes, under the blocked /_data path (functions/_middleware.js returns 404 to
-// browsers; Functions read it through env.ASSETS):
+// browsers; Functions read it through env.ASSETS; everything but pub/ is AES-GCM sealed, functions/_lib/sealed.js):
 //   /_data/w/<slug>/pub/index.json       { slug, st, commit, count, shardSize, shards, codes: { <code>: shard } }
 //   /_data/w/<slug>/pub/<shard>.json     { slug, shard, hunts: { <code>: PublicHunt } }
 //   /_data/w/<slug>/pub/draws.json       { slug, records: draws.json records }
@@ -11,6 +11,7 @@
 // or the `western` entitlement (functions/_lib/entitlements.js westernIncluded / Access.western).
 
 import { CROSS_STATE_SLUGS as PLANNER_SLUGS, WESTERN_SLUGS, codeSlug } from '../../src/western-slugs.mjs';
+import { readDataJson, readDataText } from './sealed.js';
 
 export { WESTERN_SLUGS };
 
@@ -18,22 +19,8 @@ export { WESTERN_SLUGS };
 const CACHE_MAX = 8;
 const CACHES = new WeakMap();
 
-async function fetchAssetJson(context, path) {
-  const { env, request } = context;
-  if (!env || !env.ASSETS || typeof env.ASSETS.fetch !== 'function') {
-    console.warn('[western] env.ASSETS is not available');
-    return null;
-  }
-  const res = await env.ASSETS.fetch(new Request(new URL(path, request.url).toString()));
-  if (!res.ok) return null;
-  const type = res.headers.get('content-type') || '';
-  if (type && !type.includes('json')) return null; // an HTML 404 / fallback page is not data
-  try {
-    return await res.json();
-  } catch {
-    return null;
-  }
-}
+// Sealed paths (paid/, planner/, …) are decrypted with PAID_DATA_KEY; pub/ files are plain (functions/_lib/sealed.js).
+const fetchAssetJson = (context, path) => readDataJson(context, path);
 
 /** Parsed JSON from the asset store, kept per isolate (small LRU). */
 export async function westernAssetJson(context, path) {
@@ -119,13 +106,8 @@ export async function loadPlannerIndex(context, slug) {
   return doc && doc.groups && typeof doc.groups === 'object' ? doc : null;
 }
 
-/** One paid planner part as the asset store has it (a Response streamed through, never parsed here), or null. */
+/** One paid planner part as a JSON Response (decrypted, not parsed), or null. */
 export async function fetchPlannerPart(context, slug, file, part) {
-  const { env, request } = context;
-  if (!env || !env.ASSETS || typeof env.ASSETS.fetch !== 'function') return null;
-  const res = await env.ASSETS.fetch(new Request(new URL(`/_data/w/${slug}/planner/paid-${file}-${part}.json`, request.url).toString()));
-  if (!res.ok) return null;
-  const type = res.headers.get('content-type') || '';
-  if (type && !type.includes('json')) return null;
-  return res;
+  const text = await readDataText(context, `/_data/w/${slug}/planner/paid-${file}-${part}.json`);
+  return text === null ? null : new Response(text, { headers: { 'content-type': 'application/json; charset=utf-8' } });
 }

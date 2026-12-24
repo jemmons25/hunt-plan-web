@@ -18,6 +18,7 @@ import { MAX_LINKS, normalizeState } from '../functions/api/link-app.js';
 import { mergeEntitlements, appLinkRef } from '../functions/_lib/entitlements.js';
 import { deleteSubscriber, isAppCustomerId, storePlatform } from '../functions/_lib/revenuecat.js';
 import { _resetOfferingsCache } from '../functions/_lib/revenuecat.js';
+import { TEST_PAID_KEY, sealedAssets } from './helpers/sealed-assets.mjs';
 
 // ------------------------------------------------------------------ fake D1
 
@@ -99,18 +100,11 @@ const realLog = console.log;
 const realError = console.error;
 const realWarn = console.warn;
 
-function makeAssets(files) {
-  return {
-    async fetch(req) {
-      const path = new URL(req.url).pathname;
-      if (path in files) return new Response(JSON.stringify(files[path]), { headers: { 'content-type': 'application/json' } });
-      return new Response('<!doctype html><title>404</title>', { status: 404, headers: { 'content-type': 'text/html' } });
-    },
-  };
-}
+// Fixtures on sealed /_data paths are encrypted with TEST_PAID_KEY, as the build does (tests/helpers/sealed-assets.mjs).
+const makeAssets = (files) => sealedAssets(files);
 
 beforeEach(() => {
-  env = { DB: new FakeD1(), SITE_URL: ORIGIN, SESSION_SECRET: 'test-secret' };
+  env = { DB: new FakeD1(), SITE_URL: ORIGIN, SESSION_SECRET: 'test-secret', PAID_DATA_KEY: TEST_PAID_KEY };
   emails = [];
   fetchCalls = [];
   fetchHandler = null;

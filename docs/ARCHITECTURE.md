@@ -63,6 +63,16 @@ Paid fields: everything else. `src/data.mjs` exports `publicFields(hunt)`. `func
 | `dist/_data/<state>/sources.json` | blocked | `Source[]` (for `/api/hunt`) |
 | `dist/_data/w/<slug>/{pub,paid}/…`, `dist/data/w/<slug>/index.json` | blocked / public | the 10 western states, sharded; see docs/WESTERN-DATA.md |
 
+**Paid data at rest.** "blocked" is not enough on its own: the static asset server resolves some spellings
+(`/oregon/..%2F_data/…`) before any Function runs, so any static file can be downloaded. The last build step
+(`scripts/seal-data.mjs`) therefore encrypts every file under `dist/_data/` with AES-256-GCM and `PAID_DATA_KEY`,
+except the public ones (`/_data/index.json`, `/_data/w/index.json`, `/_data/w/site.json`, `/_data/w/<slug>/pub/*`).
+Envelope: `"HPD"` + version byte `1` + random 12-byte IV + ciphertext + 16-byte tag; the additional data is
+`"HPD1:" + <path>`, so a file moved to another path does not decrypt. The Functions read every `/_data` file through
+`functions/_lib/sealed.js` `readDataJson()` (imported CryptoKey kept per isolate; a plain file on a sealed path is
+refused). `scripts/check-sealed.mjs` (build, QA, deploy step) fails on an unencrypted paid file or on a paid key /
+paid agency text in a public one. Key setup: docs/INSTALL.md "Paid data key".
+
 `appOdds` = `{ maxPoints, Resident: [label at 0 … maxPoints points], Nonresident: [...], target: { Resident, Nonresident }, poolStart: {...}, targetLabel }` for Oregon (`maxPoints` = max(20, highest point row + 1); above it the app's label does not change) and `{ maxPoints: 0, Resident: [label], Nonresident: [label], secondChoicePct }` for Idaho. Labels are the apps' own (`"12%"`, `"0.6%"`, `"NO APPS"`, `"N/A"`, `"GEN"`, `"Unavailable"`, `"Varies by unit"`). Made by `engine/<state>.js` `oddsTable(hunt)`.
 
 ## Engine (`engine/`)

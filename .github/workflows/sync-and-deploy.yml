@@ -59,6 +59,10 @@ jobs:
       APP_REPO_REF: ${{ vars.APP_REPO_REF || 'multi-state' }}
       # Syncing only on non-push triggers: a push deploys exactly what is committed on main.
       DO_SYNC: ${{ github.event_name != 'push' }}
+      # The paid data under dist/_data is encrypted with this key at build time (scripts/seal-data.mjs); the
+      # same value must be the Cloudflare Pages secret PAID_DATA_KEY (set-pages-secrets.yml). Without it the
+      # build uses a throw-away key and "Check deploy settings" stops the deploy.
+      PAID_DATA_KEY: ${{ secrets.PAID_DATA_KEY }}
     steps:
       - name: Check out main
         uses: actions/checkout@v4
@@ -249,6 +253,7 @@ jobs:
           REQUIRE_DEPLOY: ${{ github.event_name == 'workflow_dispatch' && inputs.require_deploy }}
           HAS_CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
           HAS_CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+          HAS_PAID_KEY: ${{ secrets.PAID_DATA_KEY != '' }}
         run: |
           if [ "$WANT_DEPLOY" != "true" ]; then
             echo "run=false" >> "$GITHUB_OUTPUT"
@@ -266,6 +271,15 @@ jobs:
             fi
             echo "::warning title=Deploy skipped::$MSG"
             exit 0
+          fi
+          if [ "$HAS_PAID_KEY" != "true" ]; then
+            # The build encrypted the paid data with a throw-away key: the live Functions could not read it.
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            MSG="PAID_DATA_KEY is not set, so this build's paid data can't be read by the live site. Add the repository secret PAID_DATA_KEY (docs/INSTALL.md, Paid data key), run 'Set Cloudflare Pages secrets', then run this workflow again."
+            echo "### ❌ Not deployed: PAID_DATA_KEY missing" >> "$GITHUB_STEP_SUMMARY"
+            echo "$MSG" >> "$GITHUB_STEP_SUMMARY"
+            echo "::error title=PAID_DATA_KEY missing::$MSG"
+            exit 1
           fi
           echo "run=true" >> "$GITHUB_OUTPUT"
           # The D1 id in wrangler.toml is not a secret; the all-zero placeholder means "not created yet".
@@ -311,6 +325,8 @@ jobs:
         run: |
           # Last check right before the upload: wrangler would otherwise fail half way through a too-big deploy.
           node scripts/check-dist-limits.mjs dist
+          # And that every paid file is encrypted (never upload plaintext paid data).
+          node scripts/check-sealed.mjs dist
           SHA=$(git rev-parse HEAD)
           MSG=$(git log -1 --pretty=%s | head -c 300)
           npx wrangler pages deploy dist --project-name hunt-plan --branch main \

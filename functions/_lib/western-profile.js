@@ -16,6 +16,8 @@ const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const CONTROL = /[\u0000-\u001f\u007f]/;
 const ID_RE = /^[A-Za-z0-9_.:-]{1,80}$/;
 const SYSTEM_RE = /^[A-Za-z0-9_.:-]{1,80}$/;
+// Object keys taken from the request are never one of these (they would reach Object.prototype paths in copies).
+const RESERVED_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 function keysOnly(obj, allowed, where) {
   for (const k of Object.keys(obj)) if (!allowed.includes(k)) throw bad(where, `unknown field "${String(k).slice(0, 40)}"`);
@@ -53,13 +55,14 @@ function checkPoints(points, where) {
     const ids = Object.keys(systems);
     if (ids.length > WESTERN_LIMITS.systemsPerState) throw bad(`${where}.${st}`, 'has too many point systems');
     for (const id of ids) {
-      if (!SYSTEM_RE.test(id)) throw bad(`${where}.${st}`, 'has a point system id that is not valid');
+      if (!SYSTEM_RE.test(id) || RESERVED_KEYS.has(id)) throw bad(`${where}.${st}`, 'has a point system id that is not valid');
       const val = systems[id];
       if (isObj(val)) {
         const sp = Object.keys(val);
         if (sp.length > WESTERN_LIMITS.speciesPerSystem) throw bad(`${where}.${st}.${id}`, 'has too many species');
         for (const s of sp) {
           str(s, `${where}.${st}.${id} species`, { max: 60, nullable: false });
+          if (RESERVED_KEYS.has(s)) throw bad(`${where}.${st}.${id}`, 'has a species name that is not valid');
           num(val[s], `${where}.${st}.${id}.${s.slice(0, 30)}`, { min: 0, max: 99, nullable: false });
         }
       } else num(val, `${where}.${st}.${id}`, { min: 0, max: 99, nullable: false });

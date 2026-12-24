@@ -15,6 +15,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { CROSS_STATE } from './western-slugs.mjs';
+import { withholdPaidText } from './western-fields.mjs';
 
 export const PLANNER_CACHE = join(process.cwd(), '.cache', 'western-planner');
 export const PART_BYTES = 6 * 1024 * 1024;
@@ -58,7 +59,7 @@ export function emitPlanner(out, { cache = PLANNER_CACHE, require = process.env.
     for (const [g, info] of Object.entries(meta.groups)) {
       const pub = JSON.parse(readFileSync(join(dir, `pub-${info.file}.json`), 'utf8'));
       const paid = JSON.parse(readFileSync(join(dir, `paid-${info.file}.json`), 'utf8'));
-      const pubParts = partsBySize(pub.hunts);
+      const pubParts = partsBySize(withholdPaidText(slug, pub.hunts)); // California's Digest row figures stay paid
       pubParts.forEach((hunts, n) => { writeJson(join(pubBase, `pub-${info.file}-${n}.json`), { format: pub.format, st: meta.st, group: g, part: n, parts: pubParts.length, hunts }); files += 1; });
       // Paid: the hunts' odds and features in parts, then the history lines in parts (joinBundle merges them all).
       const paidItems = [...Object.entries(paid.hunts).map(([id, v]) => ({ t: 'h', id, v })), ...paid.history.map((v) => ({ t: 'y', v }))];

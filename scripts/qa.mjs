@@ -45,6 +45,10 @@ import { join, extname, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { HUNT_FINDER_FIELDS, PAID_ODDS_FIELDS, PAID_PLANNER_KEYS, isPaidFeatureKey } from '../src/western-fields.mjs';
 import { checkDistLimits, LIMITS } from './check-dist-limits.mjs';
+import { checkSealed } from './check-sealed.mjs';
+import { DEV_KEY_FILE } from './seal-data.mjs';
+import { isSealedDataPath } from '../functions/_lib/sealed.js';
+import { isDataPath } from '../functions/_middleware.js';
 import { SITEMAP_MAX_URLS, hasHuntFunction } from '../src/sitemap.mjs';
 import { PUBLIC_ODDS_KEYS } from '../engine/western/adapter.js';
 
@@ -303,6 +307,14 @@ const files = walk(DIST);
   const r = checkDistLimits(DIST);
   log(`dist file count: ${r.files} (budget ${LIMITS.files}), largest file ${r.largest[0] ? `${r.largest[0].path} ${(r.largest[0].size / 1048576).toFixed(1)} MiB` : '-'} (limit ${LIMITS.fileBytes / 1048576} MiB)`);
   for (const p of r.problems) fail('dist', p);
+}
+// Paid data at rest (scripts/check-sealed.mjs): every paid file under dist/_data/ is an AES-GCM envelope, and the
+// few public files left plain there carry no paid key or paid agency text.
+{
+  const r = checkSealed(DIST);
+  log(`paid data at rest: ${r.sealed} sealed file(s), ${r.plain} public file(s) under _data`);
+  for (const p of r.problems.slice(0, 50)) fail('_data', p);
+  if (r.problems.length > 50) fail('_data', `… and ${r.problems.length - 50} more`);
 }
 {
   let reported = 0;
@@ -738,7 +750,13 @@ if (QA_FUNCTIONS) {
   const [cmd, args] = existsSync(wranglerBin) ? [wranglerBin, []] : ['npx', ['wrangler']];
   log(`--functions: starting wrangler pages dev on port ${port}…`);
   let wlog = '';
-  wranglerProc = spawn(cmd, [...args, 'pages', 'dev', DIST, '--ip', '127.0.0.1', '--port', String(port)], {
+  // The Functions decrypt the paid files with the build's key: PAID_DATA_KEY, else the local build key
+  // (.cache/paid-data-key). `pages dev` takes no env file for bindings (--env-file only feeds process.env, and
+  // CLOUDFLARE_INCLUDE_PROCESS_ENV would bind every variable), so it goes in as one --binding.
+  const key = process.env.PAID_DATA_KEY || (existsSync(DEV_KEY_FILE) ? (readFileSync(DEV_KEY_FILE, 'utf8').match(/^PAID_DATA_KEY=(\S+)/m) || [])[1] : null);
+  const envArgs = key ? ['--binding', `PAID_DATA_KEY=${key}`] : [];
+  if (!key) log('--functions: no PAID_DATA_KEY and no .cache/paid-data-key; paid API reads will fail');
+  wranglerProc = spawn(cmd, [...args, 'pages', 'dev', DIST, '--ip', '127.0.0.1', '--port', String(port), ...envArgs], {
     cwd: ROOT,
     detached: process.platform !== 'win32', // own process group, so stopping it stops workerd too
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -775,10 +793,33 @@ if (QA_FUNCTIONS) {
       '//_data/w/index.json', '/%2F_data/w/index.json', '/%5C_data/w/index.json', '/_%64ata/w/index.json',
       '/_data%2Fw%2Findex.json', '/%2e/_data/w/index.json', '/oregon/%2E%2E/_data/w/index.json', '/oregon/..%2F_data/w/index.json',
     ];
-    if (firstSlug) blocked.push(`/_data/w/${firstSlug}/paid/000.json`, `/_data/w/${firstSlug}/pub/index.json`, `/_data/w/${firstSlug}/paid/state.json`);
+    if (firstSlug) {
+      blocked.push(`/_data/w/${firstSlug}/paid/000.json`, `/_data/w/${firstSlug}/pub/index.json`, `/_data/w/${firstSlug}/paid/state.json`);
+      blocked.push(`/oregon/..%2F_data/w/${firstSlug}/paid/000.json`, `/oregon/%2E%2E/_data/w/${firstSlug}/planner/index.json`);
+    }
+    if (existsSync(join(DIST, '_data', 'oregon'))) blocked.push('/oregon/..%2F_data/oregon/sources.json');
+    // Some spellings ("/oregon/..%2F_data/…") are resolved by the static asset server before any Function runs,
+    // so the middleware never sees them. Those may answer 200, but only with ciphertext (a sealed path) or with
+    // one of the public files left plain under _data (checked above); a plain paid file is a failure.
+    let staticServed = 0;
     for (const path of blocked) {
       const r = await get(path);
-      if (r.status !== 404) fail(path, `direct /_data request returned ${r.status} through the Functions (must be 404)`);
+      if (r.status === 404) continue;
+      // The path the asset server resolved: what isDataPath() normalises to.
+      const resolved = (() => { let p = path; try { p = decodeURIComponent(p); } catch { /* raw */ } const out = []; for (const seg of p.replace(/\\/g, '/').replace(/\/{2,}/g, '/').split('/')) { if (seg === '..') out.pop(); else if (seg !== '.') out.push(seg); } return '/' + out.filter((x, i) => i > 0 || x).join('/'); })();
+      if (r.status !== 200 || !isDataPath(path)) { fail(path, `direct /_data request returned ${r.status} (expected 404, or 200 with ciphertext)`); continue; }
+      staticServed += 1;
+      if (isSealedDataPath(resolved.toLowerCase())) {
+        if (!r.body.startsWith('HPD')) fail(path, `static server returned ${resolved} and it is not encrypted`);
+      } else if (!/^\s*[{[]/.test(r.body)) fail(path, `static server returned ${resolved} and it is not the public JSON file`);
+    }
+    if (staticServed) log(`--functions: ${staticServed} /_data spelling(s) reach the static server directly; each returned ciphertext or a public file`);
+    // The Functions decrypt with the same key the build used (a key mismatch makes every paid read fail).
+    if (existsSync(join(DIST, '_data', 'oregon'))) {
+      const r = await get('/api/hunts?state=oregon');
+      let n = -1;
+      try { n = JSON.parse(r.body).hunts.length; } catch { /* not JSON */ }
+      if (r.status !== 200 || !(n > 0)) fail('/api/hunts?state=oregon', `returned ${r.status} with ${n} hunts under wrangler: the Functions could not read the sealed index (PAID_DATA_KEY differs from the build's?)`);
     }
     const home = await get('/');
     if (home.status !== 200) fail('functions', `/ returned ${home.status} under wrangler`);

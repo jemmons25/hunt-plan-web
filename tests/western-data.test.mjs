@@ -23,6 +23,7 @@ import { emitWestern, huntFinderRow } from '../src/western-emit.mjs';
 import { HUNT_FINDER_FIELDS, PAID_EXTRA_RE, PAID_ODDS_FIELDS, PAID_QUOTA_RE, PUBLIC_ODDS_FIELDS, isPaidFeatureKey } from '../src/western-fields.mjs';
 import { CROSS_STATE, WESTERN_SLUGS, codeSlug } from '../src/western-slugs.mjs';
 import { assignCodes, drawSystemsSection, kindOf } from '../scripts/sync-western-data.mjs';
+import { TEST_PAID_KEY, sealedAssets } from './helpers/sealed-assets.mjs';
 
 const manifest = westernManifest();
 const haveCache = !!manifest && Object.keys(manifest.states || {}).every((slug) => existsSync(join(WESTERN_CACHE_DIR(), slug, 'hunts.pub.json')));
@@ -368,15 +369,8 @@ class FakeD1 {
 const ORIGIN = 'https://hunt-plan.pages.dev';
 const FUTURE = new Date(Date.now() + 30 * 864e5).toISOString();
 
-function makeAssets(files) {
-  return {
-    async fetch(req) {
-      const path = new URL(req.url).pathname;
-      if (path in files) return new Response(JSON.stringify(files[path]), { headers: { 'content-type': 'application/json' } });
-      return new Response('<!doctype html><title>404</title>', { status: 404, headers: { 'content-type': 'text/html' } });
-    },
-  };
-}
+// Fixtures on sealed /_data paths are encrypted with TEST_PAID_KEY, as the build does (tests/helpers/sealed-assets.mjs).
+const makeAssets = (files) => sealedAssets(files);
 
 async function call(env, mod, method, path, { body, cookie } = {}) {
   const h = new Headers({ origin: ORIGIN, 'cf-connecting-ip': '203.0.113.9' });
@@ -407,6 +401,7 @@ test('GET /api/w/hunt: 403 subscription_required unless all_states or western; 2
     DB: new FakeD1(),
     SITE_URL: ORIGIN,
     SESSION_SECRET: 'test-secret',
+    PAID_DATA_KEY: TEST_PAID_KEY,
     ASSETS: makeAssets({
       '/_data/w/nevada/pub/index.json': { slug: 'nevada', commit: 'abc', count: 1, shardSize: 100, shards: 1, codes: { 'fx-1': '000' } },
       '/_data/w/nevada/pub/000.json': { slug: 'nevada', shard: '000', hunts: { 'fx-1': { code: 'fx-1', name: 'Fixture' } } },

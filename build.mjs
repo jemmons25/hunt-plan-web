@@ -197,6 +197,21 @@ console.log(
 );
 if (!existsSync(join(OUT, '_headers'))) console.warn('warning: _headers missing');
 {
+  // Paid data at rest: every file under dist/_data/ except the public list in functions/_lib/sealed.js is
+  // AES-256-GCM encrypted with PAID_DATA_KEY (scripts/seal-data.mjs), then checked (scripts/check-sealed.mjs).
+  // Runs last among the data steps: the sitemap above reads the plain pub/ indexes.
+  const { sealBuild } = await import(pathToFileURL('scripts/seal-data.mjs').href);
+  const { checkSealed } = await import(pathToFileURL('scripts/check-sealed.mjs').href);
+  sealBuild(OUT);
+  const c = checkSealed(OUT);
+  for (const p of c.problems.slice(0, 50)) console.error(`error: ${p}`);
+  if (c.problems.length) {
+    console.error(`error: ${c.problems.length} paid-data problem(s) under ${OUT}/_data (scripts/check-sealed.mjs)`);
+    process.exitCode = 1;
+  }
+  phase('seal paid data');
+}
+{
   // Cloudflare Pages limits (20,000 files, 25 MiB a file, _headers / _routes.json rules): scripts/check-dist-limits.mjs.
   const { checkDistLimits, LIMITS } = await import(pathToFileURL('scripts/check-dist-limits.mjs').href);
   const r = checkDistLimits(OUT);

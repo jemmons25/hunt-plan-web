@@ -15,16 +15,19 @@ Until a step is done, the GitHub runs stay green and say in their summary what w
    creates the tables by itself (`wrangler d1 migrations apply huntplan --remote`).
 3. **Let the website read the app data.** GitHub secret `APP_REPO_TOKEN` (`docs/AUTO-SYNC.md` step 1) and
    *Read and write* workflow permissions (step 4).
-4. **Server secrets.** Add `SESSION_SECRET`, `REVENUECAT_SECRET_KEY`, `REVENUECAT_WEBHOOK_AUTH` (and the
+4. **Paid data key.** Make the key once (PowerShell or any terminal):
+   `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"` and add the line it prints as
+   GitHub secret `PAID_DATA_KEY` ([Paid data key](#paid-data-key)). Keep a copy in your password manager.
+5. **Server secrets.** Add `SESSION_SECRET`, `REVENUECAT_SECRET_KEY`, `REVENUECAT_WEBHOOK_AUTH` (and the
    others you use, §5) as GitHub secrets, then **Actions → Set Cloudflare Pages secrets → Run workflow**
-   (environment *both*).
-5. **One deployer only.** If the Cloudflare project is connected to Git, turn its automatic production and
+   (environment *both*). This also copies `PAID_DATA_KEY` to Cloudflare.
+6. **One deployer only.** If the Cloudflare project is connected to Git, turn its automatic production and
    preview builds off (`docs/AUTO-SYNC.md` step 5).
-6. **Publish and check.** **Actions → Sync app data and deploy → Run workflow** with *require_deploy* ticked.
+7. **Publish and check.** **Actions → Sync app data and deploy → Run workflow** with *require_deploy* ticked.
    It must be green with no yellow warnings. Then do the checks in §6 step 8.
-7. **App pushes update the site.** `WEBSITE_DISPATCH_TOKEN` in the app repo plus the notify file
+8. **App pushes update the site.** `WEBSITE_DISPATCH_TOKEN` in the app repo plus the notify file
    (`docs/AUTO-SYNC.md` step 2, `app-repo-hooks/README.md`).
-8. **Subscriptions.** Point the RevenueCat webhook at the site (`docs/REVENUECAT.md`).
+9. **Subscriptions.** Point the RevenueCat webhook at the site (`docs/REVENUECAT.md`).
 
 ---
 
@@ -114,8 +117,26 @@ Secrets apply to the **next** deployment: afterwards run *Actions → Sync app d
 | `REVENUECAT_WEBHOOK_AUTH` | Password RevenueCat sends with webhooks | **secret** | make one (same command as above), paste the same value into RevenueCat | webhooks rejected; access refreshes only on sign-in |
 | `EMAIL_API_KEY` | Sends password-reset emails | **secret** | your email provider (not chosen yet — see HANDOFF) | reset emails are logged, not sent |
 | `EMAIL_FROM` | "From" address for emails | public | an address on a domain verified with the email provider | — |
+| `PAID_DATA_KEY` | Encrypts the Pro data files at build time; the server decrypts them for subscribers | **secret** (GitHub secret **and** Cloudflare secret, same value) | make one: `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"` | local builds make their own key in `.cache\paid-data-key`; a deploy stops; the live site shows no Pro data and no Oregon/Idaho hunt lists |
 
 Never put `sk_…` or any secret into `public/`, `src/` or `site.config.mjs` — those reach the browser. Public RevenueCat keys for web purchases are covered in `docs/REVENUECAT.md`.
+
+### Paid data key
+
+Every static file on Cloudflare Pages can be downloaded by someone who guesses an odd spelling of its address,
+so the Pro data (odds, applicants, harvest, planner history) is **encrypted** in the build: every file under
+`dist\_data\` except a few public ones (hunt names, units, seasons) is AES-256-GCM encrypted with
+`PAID_DATA_KEY`, and only the server code (the API, after it checks the subscription) can decrypt it.
+
+- **Make it once:** `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
+- **GitHub:** secret `PAID_DATA_KEY` (the build uses it). **Cloudflare:** the same value as secret
+  `PAID_DATA_KEY` (run **Set Cloudflare Pages secrets**, environment *both*). The two must match, or the live site
+  can't read the Pro data. A deploy run without the GitHub secret stops with an error.
+- **On your PC:** you don't need the real key. `npm run build` makes a local key the first time and saves it in
+  `.cache\paid-data-key` (never committed). For `npm run dev`, copy that file's one line into `.dev.vars`.
+- **Changing the key:** update the GitHub secret, run **Set Cloudflare Pages secrets**, then
+  **Sync app data and deploy → Run workflow** (the new build is encrypted with the new key).
+- `node scripts/check-sealed.mjs dist` checks a build: every Pro file encrypted, no Pro field in a public file.
 
 ## 6. Cloudflare Pages setup (one time)
 

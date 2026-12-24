@@ -20,6 +20,7 @@ import * as signup from '../functions/api/auth/signup.js';
 import * as finderApi from '../functions/api/w/finder.js';
 import * as savedHunts from '../functions/api/saved-hunts.js';
 import { parseWesternHuntId } from '../functions/api/saved-hunts.js';
+import { TEST_PAID_KEY, sealedAssets } from './helpers/sealed-assets.mjs';
 
 const CO = { slug: 'colorado', name: 'Colorado', agency: 'Colorado Parks and Wildlife', hasPoints: true };
 const NM = { slug: 'new-mexico', name: 'New Mexico', agency: 'New Mexico Department of Game and Fish', hasPoints: false };
@@ -323,13 +324,7 @@ class FakeD1 {
 }
 const ORIGIN = 'https://hunt-plan.pages.dev';
 const FUTURE = new Date(Date.now() + 30 * 864e5).toISOString();
-const makeAssets = (files) => ({
-  async fetch(req) {
-    const path = new URL(req.url).pathname;
-    if (path in files) return new Response(JSON.stringify(files[path]), { headers: { 'content-type': 'application/json' } });
-    return new Response('<!doctype html><title>404</title>', { status: 404, headers: { 'content-type': 'text/html' } });
-  },
-});
+const makeAssets = (files) => sealedAssets(files); // sealed /_data paths encrypted with TEST_PAID_KEY
 async function call(env, mod, method, path, { body, cookie } = {}) {
   const h = new Headers({ origin: ORIGIN, 'cf-connecting-ip': '203.0.113.10' });
   if (cookie) h.set('cookie', cookie);
@@ -351,7 +346,7 @@ test('GET /api/w/finder: Pro figures only for all_states / western; saved hunts 
   const realFetch = globalThis.fetch;
   const fixture = { 'fx-1': { o: [], hs: 50, hsy: 2025, pl: null, plm: null, plw: 'fixture', tq: null, ti: [] } };
   const env = {
-    DB: new FakeD1(), SITE_URL: ORIGIN, SESSION_SECRET: 'test-secret',
+    DB: new FakeD1(), SITE_URL: ORIGIN, SESSION_SECRET: 'test-secret', PAID_DATA_KEY: TEST_PAID_KEY,
     ASSETS: makeAssets({
       '/_data/w/nevada/pub/index.json': { slug: 'nevada', commit: 'abc', count: 1, shardSize: 100, shards: 1, codes: { 'fx-1': '000' } },
       '/_data/w/nevada/paid/finder.json': { slug: 'nevada', commit: 'abc', hunts: fixture },

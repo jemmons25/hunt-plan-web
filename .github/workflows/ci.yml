@@ -27,6 +27,9 @@ jobs:
       # (it is never available to pull requests from forks).
       HAS_APP_REPO_TOKEN: ${{ secrets.APP_REPO_TOKEN != '' }}
       APP_REPO_REF: ${{ vars.APP_REPO_REF || 'multi-state' }}
+      # The paid data under dist/_data is encrypted with this key (scripts/seal-data.mjs). Forks get no secrets:
+      # their build uses a throw-away key, which is fine because the preview job below never deploys a fork.
+      PAID_DATA_KEY: ${{ secrets.PAID_DATA_KEY }}
     steps:
       - uses: actions/checkout@v4
 
@@ -129,8 +132,17 @@ jobs:
       pull-requests: write # to comment the preview address
     env:
       HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+      HAS_PAID_KEY: ${{ secrets.PAID_DATA_KEY != '' }}
       PREVIEW_BRANCH: pr-${{ github.event.pull_request.number }}
     steps:
+      # Without the secret the build above encrypted the paid data with a throw-away key, so the preview's
+      # Functions could not read it. Stop instead of deploying a preview with broken Pro data.
+      - name: PAID_DATA_KEY missing — preview stopped
+        if: env.HAS_CF == 'true' && env.HAS_PAID_KEY != 'true'
+        run: |
+          echo "::error title=PAID_DATA_KEY missing::Add the repository secret PAID_DATA_KEY (docs/INSTALL.md, Paid data key), run 'Set Cloudflare Pages secrets' with 'both', then re-run this workflow."
+          exit 1
+
       - name: Cloudflare secrets missing — preview skipped
         if: env.HAS_CF != 'true'
         run: |

@@ -4,6 +4,8 @@
 //    "/%5C*" …) here, because the static asset server decodes them to /_data/… and would serve the file
 //    (seen in `wrangler pages dev`: /%5Fdata/w/index.json and //_data/w/index.json returned 200 with only
 //    "/_data/*" routed). isDataPath() decodes and normalises them. scripts/qa.mjs --functions checks every spelling.
+//    Some spellings ("/oregon/..%2F_data/…") are resolved by the asset server before any Function runs, so this
+//    block is a second line only: the paid files themselves are AES-GCM encrypted (functions/_lib/sealed.js).
 // 2. CSRF: state-changing /api/* requests must come from this site's origin.
 // 3. Security headers on API responses.
 // 4. Uncaught errors → JSON 500 with no stack trace.

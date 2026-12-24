@@ -8,12 +8,15 @@
 //   /_data/<state>/<year>/hunts/<code>.json    one full HuntYear record (details + appOdds)
 //   /_data/<state>/sources.json                Source[]
 // functions/_middleware.js returns 404 for every direct browser request to /_data/* (public/_routes.json includes
-// "/_data/*" so those requests reach the middleware). env.ASSETS.fetch() reads the asset store directly.
+// "/_*" so those requests reach the middleware). env.ASSETS.fetch() reads the asset store directly. The files
+// are AES-256-GCM encrypted at build time (functions/_lib/sealed.js), because the static asset server can still
+// be reached with odd spellings of the path; they are decrypted here with PAID_DATA_KEY.
 //
 // Parsed files are kept per isolate (assets only change with a deploy, which starts new isolates), so a warm
 // isolate parses a state index (~0.7 MB) once instead of on every request.
 
 import { slugify } from './public-fields.js';
+import { readDataJson } from './sealed.js';
 
 export { PUBLIC_FIELDS, publicFields, slugify, normalizeHuntCode } from './public-fields.js';
 
@@ -21,23 +24,8 @@ export { PUBLIC_FIELDS, publicFields, slugify, normalizeHuntCode } from './publi
 const CACHES = new WeakMap();
 const CACHE_MAX = 300;
 
-async function fetchAssetJson(context, path) {
-  const { env, request } = context;
-  if (!env.ASSETS || typeof env.ASSETS.fetch !== 'function') {
-    console.warn('[hunts] env.ASSETS is not available');
-    return null;
-  }
-  const res = await env.ASSETS.fetch(new Request(new URL(path, request.url).toString()));
-  if (!res.ok) return null;
-  const type = res.headers.get('content-type') || '';
-  // A missing file can come back as an HTML 404/fallback page; only trust JSON.
-  if (type && !type.includes('json')) return null;
-  try {
-    return await res.json();
-  } catch {
-    return null;
-  }
-}
+// Sealed paths are decrypted with PAID_DATA_KEY (functions/_lib/sealed.js); plain ones parsed as they are.
+const fetchAssetJson = (context, path) => readDataJson(context, path);
 
 async function cachedAssetJson(context, path) {
   const assets = context.env && context.env.ASSETS;
