@@ -6,6 +6,7 @@ import { WESTERN_SHARD_SIZE, shardName } from './western-slugs.mjs';
 import { HUNT_FINDER_FIELDS, withheldForPro } from './western-fields.mjs';
 import { finderDeadlines, finderOpen, finderPaidRow, finderYouth } from './finder-emit.mjs';
 import { agencyName } from './western-agency.mjs';
+import { proKindsFor } from './pro-kinds.mjs';
 // ---------------------------------------------------------------------------
 // emitWestern(): the 10 new western states from .cache/western (scripts/sync-western-data.mjs; docs/WESTERN-DATA.md).
 //
@@ -110,6 +111,7 @@ export function emitWestern(out, { slugs = lib.westernSlugs(), require = process
       hunts: state.hunts.map((h) => huntFinderRow(h, drawsById)),
       deadlines: finderDeadlines(state.draws),
     });
+    proKindsFor(slug); // read now, while the paid data is loaded (page.json, src/western-hunt-pages.mjs)
     lib.releaseWesternPaid(slug);
     index.states[slug] = { count: state.hunts.length, shards, commit };
   }
