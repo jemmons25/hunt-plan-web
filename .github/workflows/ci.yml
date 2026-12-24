@@ -100,6 +100,11 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Cloudflare Pages takes at most 20,000 files and 25 MiB a file per deploy (and 100 _headers / _routes.json
+      # rules). Fails over 19,000 files or any file over 24 MiB, so a bigger data sync can't break the deploy.
+      - name: Check Cloudflare Pages limits (file count, file size)
+        run: node scripts/check-dist-limits.mjs dist
+
       - name: Release QA
         run: node scripts/qa.mjs --no-build
 
@@ -150,6 +155,10 @@ jobs:
         with:
           name: dist
           path: dist
+
+      - name: Check Cloudflare Pages limits on the downloaded build
+        if: env.HAS_CF == 'true'
+        run: node scripts/check-dist-limits.mjs dist
 
       - name: Deploy preview to Cloudflare Pages
         id: deploy

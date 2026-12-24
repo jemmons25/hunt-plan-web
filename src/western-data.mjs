@@ -76,32 +76,45 @@ function load(slug, key, fn) {
   return cache.get(k);
 }
 
+// Lazy fields: a page that only needs draws or the glossary doesn't parse hunts.pub.json (Colorado's is 76 MB).
+// Each file is read and parsed once per build, on first use, and kept (the loader cache).
+function lazy(obj, key, fn) {
+  Object.defineProperty(obj, key, {
+    enumerable: true,
+    configurable: true,
+    get() {
+      const value = fn();
+      Object.defineProperty(obj, key, { value, enumerable: true, writable: true, configurable: true });
+      return value;
+    },
+  });
+  return obj;
+}
+
 /** Public data for one western state (or Idaho), or null when the cache is missing. */
 export function westernState(slug, { includeIdahoHunts = false } = {}) {
   const entry = CROSS_STATE.find((s) => s.slug === slug);
   if (!entry) return null;
-  const base = load(slug, 'state', () => {
+  const emptyHunts = entry.huntPagesFromAppPack && !includeIdahoHunts;
+  const v = load(slug, emptyHunts ? 'state-nohunts' : 'state', () => {
     const meta = readCache(slug, 'meta.json');
-    const pub = readCache(slug, 'hunts.pub.json');
-    if (!meta || !pub) return null;
-    const records = (name) => (readCache(slug, name) || { records: [] }).records || [];
-    return {
-      slug,
-      st: entry.st.toUpperCase(),
-      name: entry.name,
-      manifest: meta,
-      hunts: pub.hunts,
-      unattachedLines: pub.unattachedLines || [],
-      draws: records('draws.json'),
-      regulations: records('regulations.json'),
-      glossary: records('glossary.json'),
-      drawSystemsText: readCache(slug, 'draw-systems.md', false) || null,
-      plannerPublic: readCache(slug, 'planner.pub.json') || null,
-    };
+    if (!meta || !existsSync(join(WESTERN_CACHE_DIR(), slug, 'hunts.pub.json'))) return null;
+    const pub = () => load(slug, 'pub', () => readCache(slug, 'hunts.pub.json'));
+    const records = (name) => load(slug, `rec:${name}`, () => (readCache(slug, name) || { records: [] }).records || []);
+    const o = { slug, st: entry.st.toUpperCase(), name: entry.name, manifest: meta };
+    if (emptyHunts) Object.assign(o, { hunts: [], unattachedLines: [] });
+    else {
+      lazy(o, 'hunts', () => pub().hunts);
+      lazy(o, 'unattachedLines', () => pub().unattachedLines || []);
+    }
+    lazy(o, 'draws', () => records('draws.json'));
+    lazy(o, 'regulations', () => records('regulations.json'));
+    lazy(o, 'glossary', () => records('glossary.json'));
+    lazy(o, 'drawSystemsText', () => load(slug, 'drawSystemsText', () => readCache(slug, 'draw-systems.md', false) || null));
+    lazy(o, 'plannerPublic', () => load(slug, 'plannerPublic', () => readCache(slug, 'planner.pub.json') || null));
+    return o;
   });
-  if (!base) return missing(slug);
-  if (entry.huntPagesFromAppPack && !includeIdahoHunts) return { ...base, hunts: [], unattachedLines: [] };
-  return base;
+  return v || missing(slug);
 }
 
 /** Paid data for one state: { hunts: { <code>: PaidHunt }, state: StatePaid }, or null. Build use only. */

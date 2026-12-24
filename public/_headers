@@ -1,5 +1,6 @@
 # Cloudflare Pages static headers. These apply to static assets only;
-# Pages Functions (/api/*, /_data/*) set their own headers.
+# Pages Functions (/api/*, /_data/*, and Function-rendered pages such as the western hunt pages
+# /<slug>/hunts/<code>/) set their own headers, including the CSP and Cache-Control. Cloudflare allows 100 rules.
 #
 # Unit videos and their posters stream from the HuntPlan R2 bucket used by the apps
 # (data/app/<state>/videos.json baseUrl). Only that one host is allowed for media/images.
@@ -30,6 +31,9 @@
 # File names are not hashed, so keep the cache short: fresh for 5 minutes, then the cached copy may be shown
 # once more while the browser fetches the new one in the background (stale-while-revalidate), so a sync is
 # visible on the next page view after at most ~5 minutes. Never "immutable" here.
+# This rule also covers the western states' public Hunt Finder lists (/data/w/<slug>/index.json, up to ~2 MB),
+# so don't add a second /data/w/* rule: Cloudflare joins the values of every matching rule into one header
+# (scripts/qa.mjs fails when two rules set Cache-Control for the same file).
 /data/*
   Cache-Control: public, max-age=300, stale-while-revalidate=3600
 
@@ -46,6 +50,10 @@
 /version.json
   Cache-Control: no-store
 
+# Paid and full data, including the western shards (/_data/w/<slug>/pub|paid/*.json). Browsers never get these:
+# functions/_middleware.js answers every /_data/* request with 404 (public/_routes.json sends /_data/* to the
+# Functions). Functions read them through env.ASSETS and keep a few parsed per isolate
+# (functions/_lib/western.js), so these headers only matter if a request ever got past the middleware.
 /_data/*
   Cache-Control: no-store
   X-Robots-Tag: noindex
