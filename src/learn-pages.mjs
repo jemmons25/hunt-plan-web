@@ -15,6 +15,8 @@
 import { LIVE_STATES } from './states.mjs';
 import { esc, pageHead, crumbs, disclaimerBlock, jsonLd, DISCLAIMER } from './layout.mjs';
 import { stateCtx, HUNTS_CSS, proLock, seasonText, speciesOrder, weaponLabel, plural, slug, isBlank, shown } from './hunt-common.mjs';
+import { homeFacts } from './home-facts.mjs';
+import { westernManifest } from './western-data.mjs';
 import { appData, officialLinks, extLink, ODDS_LEVELS, ODDS_GENERAL, ODDS_UNKNOWN } from './guide-pages.mjs';
 
 export const LEARN_CSS = '<link rel="stylesheet" href="/learn.css">';
@@ -445,13 +447,20 @@ export function faqItems() {
 
   // About HuntPlan
   const counts = states.map((s) => `${s.name}: ${plural(stateCtx(s.slug).huntEntries.length, 'hunt')}`);
+  const W = homeFacts().states.filter((r) => !states.some((s) => s.slug === r.slug));
+  const wNames = W.map((r) => r.name);
+  const andList = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}` : a.join(''));
   add(
     'About HuntPlan',
     'Which states and hunts does HuntPlan cover?',
-    `<p>${esc(names.join(' and '))}, with every hunt the HuntPlan app for each state shows (${esc(counts.join('; '))}). Browse them by species: ${states
+    `<p>${esc(states.length + W.length)} western states. ${esc(names.join(' and '))} have every hunt their HuntPlan app shows (${esc(counts.join('; '))}); browse them by species: ${states
       .map((s) => `<a href="/${s.slug}/species/">${esc(s.name)} species</a>`)
-      .join(' · ')}.</p>`,
-    'Counted from the apps’ hunt lists.'
+      .join(' · ')}.${
+      W.length
+        ? ` ${esc(andList(wNames))} come from each agency’s own hunt lists: ${W.map((r) => `<a href="/${r.slug}/hunts/">${esc(r.name)}</a>${r.hunts ? ` (${esc(plural(r.hunts, 'hunt'))})` : ''}`).join(', ')}. Search them all at once in the <a href="/hunts/">Hunt Finder</a>.`
+        : ''
+    }</p>`,
+    'Counted from the apps’ hunt lists and the agencies’ hunt files.'
   );
   add(
     'About HuntPlan',
@@ -473,6 +482,51 @@ export function faqItems() {
     `<ul>${ODDS_LEVELS.map(([w, r]) => `<li>${esc(w)}: ${esc(r)}</li>`).join('')}</ul><p>A general (over-the-counter) hunt shows “${esc(ODDS_GENERAL)}”; a hunt with no published result shows “${esc(ODDS_UNKNOWN)}”.</p>`,
     'The apps’ odds levels.'
   );
+
+  // Western states (the cross-state hubs and the Western planner)
+  {
+    const G = 'Western states';
+    const man = westernManifest();
+    const ms = (man && man.states) || {};
+    const combinedNames = homeFacts().states.filter((r) => { const c = ms[r.slug] && ms[r.slug].counts; return !!(c && c.odds_by_residency && c.odds_by_residency.combined > 0); }).map((r) => r.name);
+    add(
+      G,
+      'Is there a HuntPlan app for every state?',
+      `<p>Not yet. ${states
+        .map((s) => {
+          const d = appData(s.slug);
+          const name = appNameOf(s);
+          return d && d.identity && d.identity.appStoreId ? `${esc(name)} is on the App Store, with Pro in the app.` : `${esc(name)} is built and in testing, but not released.`;
+        })
+        .join(' ')}${W.length ? ` ${esc(andList(wNames))} are on this website: hunts, deadlines, point rules and regulations are free, and their Pro odds come with HuntPlan’s all-states (Western) access, which has no price yet.` : ''} <a href="/apps/">All HuntPlan apps</a> · <a href="/pricing/">Pricing</a>.</p>`
+    );
+    add(
+      G,
+      'What is the Western planner?',
+      `<p>The <a href="/plan/">Western planner</a> plans your hunting applications across the western states. Enter the hunters in your party, where you live and your points in every state. It shows what to apply for this year, the hunts your points reach in 2 to 5 years, and what to keep building toward in years 6 to 20, with every deadline and what it costs.</p><p>Free: deadlines, costs, point systems, point-only purchases, same-year rules and hunts that fit your weapons, months and species. Pro: draw chances at your points, years until your points reach a hunt, earlier years’ results and a full plan that picks what to apply for each year. Your entries stay in your browser, and in your account when you sign in.</p>`,
+      'From the Western planner page.'
+    );
+    add(
+      G,
+      'Does the planner predict next year’s draw?',
+      '<p>No. “Years until your points reach it” counts from the lowest point level that drew in the agency’s latest published year, with the agency’s earlier years beside it. It is never a forecast of next year’s numbers. Oregon’s projected odds in OR HuntPlan are always labeled as a projection from ODFW’s draw reports.</p>'
+    );
+    add(
+      G,
+      'Where do I find every draw deadline?',
+      `<p>On <a href="/deadlines/">Draw deadlines</a>: every application period, deadline, results date and sale each agency publishes, in one list, with a page per state. You can add one state’s dates, or every state’s, to your calendar. A date the agency gives only as a month is listed but gets no calendar event. Always check the date with the agency before you apply.</p>`
+    );
+    add(
+      G,
+      'What does “Worked out by HuntPlan” mean?',
+      '<p>It marks a number HuntPlan calculated from the agency’s own published counts — for example, tags drawn divided by applicants — where the agency published the counts but not the percent. The label reads “Worked out by HuntPlan from the agency’s counts. Not published by” and then the agency’s name. The agency’s own published figure, when there is one, always comes first.</p>'
+    );
+    add(
+      G,
+      'Why do some odds say “Not published”?',
+      `<p>Because the agency didn’t publish that figure. HuntPlan never estimates or fills in a missing number. When an agency gives a reason, the page shows the agency’s reason; otherwise it says “Not published by” and the agency’s name.</p><p>Residents and nonresidents each come from the agency’s own table.${combinedNames.length ? ` Where an agency publishes them only together (${esc(andList(combinedNames))}, for some hunts), HuntPlan shows the combined figure and never splits it.` : ''}</p>`
+    );
+  }
 
   for (const s of states) {
     const G = s.name;
@@ -551,11 +605,11 @@ function faqPage() {
   });
   return {
     path: 'faq/',
-    title: 'HuntPlan FAQ: Preference Points, Premium Hunts, Draw Rules',
-    description: 'Answers from the HuntPlan apps’ own Guide and rules: preference points, Oregon Premium Hunts, Idaho waiting periods, groups, nonresidents and what HuntPlan shows for free.',
+    title: 'HuntPlan FAQ: Western States, Points, Deadlines and Draw Odds',
+    description: 'Answers about the western states on HuntPlan, the Western planner, draw deadlines, “Worked out by HuntPlan” and “Not published” odds, plus preference points, Oregon Premium Hunts, Idaho waiting periods, groups and nonresidents.',
     body: `${ld}
 ${crumbs([['/', 'Home'], ['/learn/', 'Learn'], ['/faq/', 'FAQ']])}
-${pageHead('Learn', 'Frequently asked questions', 'Every answer is the HuntPlan apps’ own text or a count of the apps’ records. Always confirm with the state wildlife agency before applying.')}
+${pageHead('Learn', 'Frequently asked questions', 'State answers are the HuntPlan apps’ own text or a count of the records HuntPlan holds. Always confirm with the state wildlife agency before applying.')}
 ${HUNTS_CSS}${LEARN_CSS}
 <section class="section section-tight"><div class="wrap learn-faq">
 <nav class="jump" aria-label="Topics">${groups.map((g) => `<a href="#${esc(slug(g.name))}">${esc(g.name)} <span>${esc(g.items.length)}</span></a>`).join('')}</nav>
