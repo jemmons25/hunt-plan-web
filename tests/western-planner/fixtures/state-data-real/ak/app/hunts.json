@@ -1,0 +1,3226 @@
+{
+ "state": "AK",
+ "file": "hunts",
+ "format": "_shared/APP_FORMAT.md",
+ "join_key_used": "hunt_key",
+ "fixture_of": {
+  "path": "/home/user/orhuntplan/state-data/ak/app/hunts.json",
+  "records_selected": 20,
+  "original_indexes": [
+   179,
+   180,
+   184,
+   185,
+   186,
+   187,
+   188,
+   201,
+   271,
+   272,
+   1357,
+   1358,
+   1362,
+   1363,
+   1364,
+   1365,
+   1366,
+   1369,
+   1442,
+   1443
+  ],
+  "selection": "DM160 moose, DM167 moose, DM335 moose, DM336 moose, DM337 moose, DM338 moose, DM339 moose, DM421 moose, DM837 moose, DM839 moose"
+ },
+ "record_count": 20,
+ "records": [
+  {
+   "state": "AK",
+   "year": 2026,
+   "hunt_id": "DM160",
+   "name": "DM160 6A, Cape Suckling to Palm Point",
+   "species": "moose",
+   "units": [
+    "06A"
+   ],
+   "area_text": "6A, Cape Suckling to Palm Point",
+   "weapon": "any legal weapon",
+   "season_dates": [
+    {
+     "open": "2026-09-01",
+     "close": "2026-11-30",
+     "text": "09/01/2026 - 11/30/2026"
+    }
+   ],
+   "bag_limit": "One Bull",
+   "season_type": "controlled",
+   "tags_total": 2,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Unit 6A, Cape Suckling to Palm Point Nonresidents Only",
+   "source": {
+    "file": "AK_web_hunt_details_DM160_RY2026.html",
+    "page": null,
+    "line": "Hunt Number: DM160 | Regulatory Year: 2026 | Hunt Type: Draw | Species: Moose | Legal Animal: One Bull | Number of Permits: Residency Number of Permits Alaska residents To be announced Nonresidents Up to 2 permits Total Number of Permits Available 2 permits | GMU, Area: 6A, Cape Suckling to Palm Point | Season Dates: 09/01/2026 - 11/30/2026 | Residency Restrictions: Nonresidents only"
+   },
+   "draws": [
+    {
+     "draw_id": "AK-2026-DRAWING",
+     "application_code": "DM160",
+     "choice_note": "Write this hunt number on the drawing application (up to six applications per species).",
+     "code_source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 7
+     }
+    },
+    {
+     "draw_id": "AK-2026-UNDERSUBSCRIBED",
+     "application_code": "DM160",
+     "choice_note": "Only if the hunt had fewer applicants than permits (posted the first Friday in March).",
+     "code_source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 7
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Not open to residents (ADF&G: Nonresidents only).",
+    "nonresident": "Hold or apply for an Alaska big game hunting license before applying (2026-2027 drawing supplement p.1). Not a U.S. citizen: an Alaska-licensed guide for any big game (hunting regulations p.10).",
+    "source": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+    },
+    "sources": [
+     {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 10,
+      "line": "Nonresident aliens (non-U.S. citizens) hunting any big game must be accompanied in the field by an Alaska-licensed guide and the guide must be within 100 yards of the nonresident alien when they attempt to take game."
+     }
+    ],
+    "note": "Restated closely from ADF&G's words with the page; the hunt's own conditions are quoted. Alaska has no points and no license drawing before the permit drawing."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 2,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": "It is your responsibility to check with the department for hunt closure information prior to hunting. Hunt information can be found at hunt.alaska.gov.",
+    "plain_words": "Up to 2 permits are drawn for this hunt (ADF&G prints residents: 'To be announced', nonresidents: 'Up to 2 permits'). ADF&G says the number actually issued may be adjusted up or down after its population surveys.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "AK_web_hunt_details_DM160_RY2026.html",
+     "page": null,
+     "line": "Residency Number of Permits Alaska residents To be announced Nonresidents Up to 2 permits Total Number of Permits Available 2 permits"
+    },
+    "resident_printed": "To be announced",
+    "nonresident_printed": "Up to 2 permits",
+    "total_printed": "2 permits",
+    "adjusted_source": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "line": "The number of permits actually issued may be adjusted up or down depending on the outcome of the most recent population surveys."
+    },
+    "how_to_check_source": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 15,
+     "line": "It is your responsibility to check with the department for hunt closure information prior to hunting."
+    }
+   },
+   "extra": {
+    "hunt_type": "Draw",
+    "species_on_page": "Moose",
+    "permits_total_text": "2 permits",
+    "permits_resident_text": "To be announced",
+    "permits_nonresident_text": "Up to 2 permits",
+    "permits_text_when_no_table": null,
+    "residency_restrictions": "Nonresidents only",
+    "closed_to_residents": true,
+    "season_dates_text": "09/01/2026 - 11/30/2026",
+    "conditions_text": "Hunt Area: GMU 6A that includes all drainages into the Gulf of Alaska between Cape Suckling and Palm Point. Up to 15 bulls may be taken in drawing permit hunt DM160 in combination with registration permit hunt RM160. Hunt conditions and season dates can be changed by Emergency Order. Visit the Emergency Orders and Announcements page for more information.",
+    "list_page_description": "Unit 6A, Cape Suckling to Palm Point Nonresidents Only",
+    "list_page_row": "DM160 06A Unit 6A, Cape Suckling to Palm Point Nonresidents Only View Map (406 kB) Make a Custom Map",
+    "word_cancel_printed_in_dates_or_area": false,
+    "weapon_evidence": [],
+    "weapon_other_text": [],
+    "weapon_basis": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 20,
+     "text": "A bow and arrow, crossbow, or muzzleloader may be used to hunt during any open season unless otherwise restricted. Hunts or areas may be restricted to"
+    },
+    "weapon_note": "ADF&G's rule is any legal weapon unless the hunt or area is restricted. Weapons-restricted areas inside the unit (listed at the start of the unit's booklet pages) still apply.",
+    "huntplan_key": "DM160",
+    "hunt_key_basis": "ADF&G hunt number.",
+    "hunt_kind_agency_label": "Draw",
+    "null_reason": {
+     "tags_resident": "Not open to residents (Nonresidents only); the page still prints 'To be announced' for residents.",
+     "tags_nonresident": "ADF&G prints 'Up to 2 permits', a ceiling, not a fixed number."
+    },
+    "closed_to_nonresidents_note": {
+     "text": "Open to nonresidents. ADF&G: 'Nonresidents only'. A nonresident alien needs a licensed guide for all big game (AS 16.05.408).",
+     "laws": [
+      {
+       "law": "AS 16.05.408 (nonresident aliens)",
+       "file": "akleg_AS_16.05.407-408_nonresident_guide_requirement.html",
+       "text": "(a) It is a class A misdemeanor for a nonresident alien to hunt, pursue, or take a big game animal as defined by the Board of Game unless personally accompanied by (1) a registered guide-outfitter or a master guide-outfitter licensed under AS 08.54 who is providing big game hunting services to the nonresident alien under a contract with the nonresident alien; or (2) a class-A assistant guide or an assistant guide licensed under AS 08.54 who is employed by a registered guide-outfitter or a master guide-outfitter who has a contract to provide big game hunting services to the nonresident alien."
+      }
+     ],
+     "hunt_page_lines": []
+    },
+    "hunt_key": "DM160",
+    "agency_hunt_id": "DM160",
+    "data_file": "AK_2026_hunts.json"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "hunt_id": "DM167",
+   "name": "DM167 6C, West Copper River Delta",
+   "species": "moose",
+   "units": [
+    "06C"
+   ],
+   "area_text": "6C, West Copper River Delta",
+   "weapon": "any legal weapon",
+   "season_dates": [
+    {
+     "open": "2026-09-01",
+     "close": "2026-10-31",
+     "text": "09/01/2026 - 10/31/2026"
+    }
+   ],
+   "bag_limit": "One Bull",
+   "season_type": "controlled",
+   "tags_total": 8,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": true,
+   "description": "Unit 6C Residents Only",
+   "source": {
+    "file": "AK_web_hunt_details_DM167_RY2026.html",
+    "page": null,
+    "line": "Hunt Number: DM167 | Regulatory Year: 2026 | Hunt Type: Draw | Species: Moose | Legal Animal: One Bull | Number of Permits: Residency Number of Permits Nonresidents To be announced Alaska residents Up to 8 permits Total Number of Permits Available 8 permits | GMU, Area: 6C, West Copper River Delta | Season Dates: 09/01/2026 - 10/31/2026 | Residency Restrictions: Alaska residents only"
+   },
+   "draws": [
+    {
+     "draw_id": "AK-2026-DRAWING",
+     "application_code": "DM167",
+     "choice_note": "Write this hunt number on the drawing application (up to six applications per species).",
+     "code_source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 7
+     }
+    },
+    {
+     "draw_id": "AK-2026-UNDERSUBSCRIBED",
+     "application_code": "DM167",
+     "choice_note": "Only if the hunt had fewer applicants than permits (posted the first Friday in March).",
+     "code_source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 7
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Hold or apply for an Alaska hunting license before applying; residents 17 and younger are exempt (2026-2027 drawing supplement p.1).",
+    "nonresident": "Not open to nonresidents (ADF&G: Alaska residents only).",
+    "source": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+    },
+    "sources": [
+     {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 10,
+      "line": "Nonresident aliens (non-U.S. citizens) hunting any big game must be accompanied in the field by an Alaska-licensed guide and the guide must be within 100 yards of the nonresident alien when they attempt to take game."
+     }
+    ],
+    "note": "Restated closely from ADF&G's words with the page; the hunt's own conditions are quoted. Alaska has no points and no license drawing before the permit drawing."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 8,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": "It is your responsibility to check with the department for hunt closure information prior to hunting. Hunt information can be found at hunt.alaska.gov.",
+    "plain_words": "Up to 8 permits are drawn for this hunt (ADF&G prints residents: 'Up to 8 permits', nonresidents: 'To be announced'). ADF&G says the number actually issued may be adjusted up or down after its population surveys.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "AK_web_hunt_details_DM167_RY2026.html",
+     "page": null,
+     "line": "Residency Number of Permits Nonresidents To be announced Alaska residents Up to 8 permits Total Number of Permits Available 8 permits"
+    },
+    "resident_printed": "Up to 8 permits",
+    "nonresident_printed": "To be announced",
+    "total_printed": "8 permits",
+    "adjusted_source": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "line": "The number of permits actually issued may be adjusted up or down depending on the outcome of the most recent population surveys."
+    },
+    "how_to_check_source": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 15,
+     "line": "It is your responsibility to check with the department for hunt closure information prior to hunting."
+    }
+   },
+   "extra": {
+    "hunt_type": "Draw",
+    "species_on_page": "Moose",
+    "permits_total_text": "8 permits",
+    "permits_resident_text": "Up to 8 permits",
+    "permits_nonresident_text": "To be announced",
+    "permits_text_when_no_table": null,
+    "residency_restrictions": "Alaska residents only",
+    "closed_to_residents": false,
+    "season_dates_text": "09/01/2026 - 10/31/2026",
+    "conditions_text": "Hunt Area: GMU 6C Hunt conditions and season dates can be changed by Emergency Order. Visit the Emergency Orders and Announcements page for more information.",
+    "list_page_description": "Unit 6C Residents Only",
+    "list_page_row": "DM167 06C Unit 6C Residents Only View Map (458 kB) Make a Custom Map",
+    "word_cancel_printed_in_dates_or_area": false,
+    "weapon_evidence": [],
+    "weapon_other_text": [],
+    "weapon_basis": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 20,
+     "text": "A bow and arrow, crossbow, or muzzleloader may be used to hunt during any open season unless otherwise restricted. Hunts or areas may be restricted to"
+    },
+    "weapon_note": "ADF&G's rule is any legal weapon unless the hunt or area is restricted. Weapons-restricted areas inside the unit (listed at the start of the unit's booklet pages) still apply.",
+    "huntplan_key": "DM167",
+    "hunt_key_basis": "ADF&G hunt number.",
+    "hunt_kind_agency_label": "Draw",
+    "null_reason": {
+     "tags_resident": "ADF&G prints 'Up to 8 permits', a ceiling, not a fixed number.",
+     "tags_nonresident": "Not open to nonresidents (Alaska residents only); the page still prints 'To be announced' for nonresidents."
+    },
+    "closed_to_nonresidents_note": {
+     "text": "Not open to nonresidents. ADF&G: 'Alaska residents only'.",
+     "laws": []
+    },
+    "hunt_key": "DM167",
+    "agency_hunt_id": "DM167",
+    "data_file": "AK_2026_hunts.json"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "hunt_id": "DM335",
+   "name": "DM335 Unit 13A",
+   "species": "moose",
+   "units": [
+    "13A"
+   ],
+   "area_text": "Unit 13A",
+   "weapon": "any legal weapon",
+   "season_dates": [
+    {
+     "open": "2026-09-01",
+     "close": "2026-09-20",
+     "text": "09/01/2026 - 09/20/2026"
+    }
+   ],
+   "bag_limit": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+   "season_type": "controlled",
+   "tags_total": 15,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Unit 13A Nonresidents only",
+   "source": {
+    "file": "AK_web_hunt_details_DM335_RY2026.html",
+    "page": null,
+    "line": "Hunt Number: DM335 | Regulatory Year: 2026 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Residency Number of Permits Alaska residents To be announced Nonresidents Up to 15 permits Total Number of Permits Available 15 permits | GMU, Area: Unit 13A | Season Dates: 09/01/2026 - 09/20/2026 | Residency Restrictions: Nonresidents only"
+   },
+   "draws": [
+    {
+     "draw_id": "AK-2026-DRAWING",
+     "application_code": "DM335",
+     "choice_note": "Write this hunt number on the drawing application (up to six applications per species).",
+     "code_source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 7
+     }
+    },
+    {
+     "draw_id": "AK-2026-UNDERSUBSCRIBED",
+     "application_code": "DM335",
+     "choice_note": "Only if the hunt had fewer applicants than permits (posted the first Friday in March).",
+     "code_source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 7
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Not open to residents (ADF&G: Nonresidents only).",
+    "nonresident": "Hold or apply for an Alaska big game hunting license before applying (2026-2027 drawing supplement p.1). Not a U.S. citizen: an Alaska-licensed guide for any big game (hunting regulations p.10). Units 7, 13, 14, 15 and 20: Basic Hunter Education if born after January 1, 1986 and 18 or older (under 18: the course or a qualified adult's supervision) (hunting regulations p.13). This hunt: 'Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field.' (ADF&G hunt page).",
+    "source": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+    },
+    "sources": [
+     {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 10,
+      "line": "Nonresident aliens (non-U.S. citizens) hunting any big game must be accompanied in the field by an Alaska-licensed guide and the guide must be within 100 yards of the nonresident alien when they attempt to take game."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 13,
+      "line": "If you were born after January 1, 1986 and are 18 years old or older, you must have successfully completed a Basic Hunter Education course before you hunt in the units listed above."
+     },
+     {
+      "file": "AK_web_hunt_details_DM335_RY2026.html",
+      "page": null,
+      "line": "Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field."
+     }
+    ],
+    "note": "Restated closely from ADF&G's words with the page; the hunt's own conditions are quoted. Alaska has no points and no license drawing before the permit drawing."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 15,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": "It is your responsibility to check with the department for hunt closure information prior to hunting. Hunt information can be found at hunt.alaska.gov.",
+    "plain_words": "Up to 15 permits are drawn for this hunt (ADF&G prints residents: 'To be announced', nonresidents: 'Up to 15 permits'). ADF&G says the number actually issued may be adjusted up or down after its population surveys.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "AK_web_hunt_details_DM335_RY2026.html",
+     "page": null,
+     "line": "Residency Number of Permits Alaska residents To be announced Nonresidents Up to 15 permits Total Number of Permits Available 15 permits"
+    },
+    "resident_printed": "To be announced",
+    "nonresident_printed": "Up to 15 permits",
+    "total_printed": "15 permits",
+    "adjusted_source": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "line": "The number of permits actually issued may be adjusted up or down depending on the outcome of the most recent population surveys."
+    },
+    "how_to_check_source": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 15,
+     "line": "It is your responsibility to check with the department for hunt closure information prior to hunting."
+    }
+   },
+   "extra": {
+    "hunt_type": "Draw",
+    "species_on_page": "Moose",
+    "permits_total_text": "15 permits",
+    "permits_resident_text": "To be announced",
+    "permits_nonresident_text": "Up to 15 permits",
+    "permits_text_when_no_table": null,
+    "residency_restrictions": "Nonresidents only",
+    "closed_to_residents": true,
+    "season_dates_text": "09/01/2026 - 09/20/2026",
+    "conditions_text": "Hunt Area: Game Management Unit 13A. Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field. Please see hunt.alaska.gov Hunt conditions and season dates can be changed by Emergency Order. Visit the Emergency Orders and Announcements page for more information.",
+    "list_page_description": "Unit 13A Nonresidents only",
+    "list_page_row": "DM335 13A Unit 13A Nonresidents only View Map (768 kB) Make a Custom Map",
+    "word_cancel_printed_in_dates_or_area": false,
+    "weapon_evidence": [],
+    "weapon_other_text": [],
+    "weapon_basis": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 20,
+     "text": "A bow and arrow, crossbow, or muzzleloader may be used to hunt during any open season unless otherwise restricted. Hunts or areas may be restricted to"
+    },
+    "weapon_note": "ADF&G's rule is any legal weapon unless the hunt or area is restricted. Weapons-restricted areas inside the unit (listed at the start of the unit's booklet pages) still apply.",
+    "huntplan_key": "DM335",
+    "hunt_key_basis": "ADF&G hunt number.",
+    "hunt_kind_agency_label": "Draw",
+    "null_reason": {
+     "tags_resident": "Not open to residents (Nonresidents only); the page still prints 'To be announced' for residents.",
+     "tags_nonresident": "ADF&G prints 'Up to 15 permits', a ceiling, not a fixed number."
+    },
+    "closed_to_nonresidents_note": {
+     "text": "Open to nonresidents. ADF&G: 'Nonresidents only'. A nonresident alien needs a licensed guide for all big game (AS 16.05.408).",
+     "laws": [
+      {
+       "law": "AS 16.05.408 (nonresident aliens)",
+       "file": "akleg_AS_16.05.407-408_nonresident_guide_requirement.html",
+       "text": "(a) It is a class A misdemeanor for a nonresident alien to hunt, pursue, or take a big game animal as defined by the Board of Game unless personally accompanied by (1) a registered guide-outfitter or a master guide-outfitter licensed under AS 08.54 who is providing big game hunting services to the nonresident alien under a contract with the nonresident alien; or (2) a class-A assistant guide or an assistant guide licensed under AS 08.54 who is employed by a registered guide-outfitter or a master guide-outfitter who has a contract to provide big game hunting services to the nonresident alien."
+      }
+     ],
+     "hunt_page_lines": []
+    },
+    "hunt_key": "DM335",
+    "agency_hunt_id": "DM335",
+    "data_file": "AK_2026_hunts.json"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "hunt_id": "DM336",
+   "name": "DM336 Unit 13B",
+   "species": "moose",
+   "units": [
+    "13B"
+   ],
+   "area_text": "Unit 13B",
+   "weapon": "any legal weapon",
+   "season_dates": [
+    {
+     "open": "2026-09-01",
+     "close": "2026-09-20",
+     "text": "09/01/2026 - 09/20/2026"
+    }
+   ],
+   "bag_limit": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+   "season_type": "controlled",
+   "tags_total": 25,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Unit 13B Nonresidents only",
+   "source": {
+    "file": "AK_web_hunt_details_DM336_RY2026.html",
+    "page": null,
+    "line": "Hunt Number: DM336 | Regulatory Year: 2026 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Residency Number of Permits Alaska residents To be announced Nonresidents Up to 25 permits Total Number of Permits Available 25 permits | GMU, Area: Unit 13B | Season Dates: 09/01/2026 - 09/20/2026 | Residency Restrictions: Nonresidents only"
+   },
+   "draws": [
+    {
+     "draw_id": "AK-2026-DRAWING",
+     "application_code": "DM336",
+     "choice_note": "Write this hunt number on the drawing application (up to six applications per species).",
+     "code_source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 7
+     }
+    },
+    {
+     "draw_id": "AK-2026-UNDERSUBSCRIBED",
+     "application_code": "DM336",
+     "choice_note": "Only if the hunt had fewer applicants than permits (posted the first Friday in March).",
+     "code_source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 7
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Not open to residents (ADF&G: Nonresidents only).",
+    "nonresident": "Hold or apply for an Alaska big game hunting license before applying (2026-2027 drawing supplement p.1). Not a U.S. citizen: an Alaska-licensed guide for any big game (hunting regulations p.10). Units 7, 13, 14, 15 and 20: Basic Hunter Education if born after January 1, 1986 and 18 or older (under 18: the course or a qualified adult's supervision) (hunting regulations p.13). This hunt: 'Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field.' (ADF&G hunt page).",
+    "source": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+    },
+    "sources": [
+     {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 10,
+      "line": "Nonresident aliens (non-U.S. citizens) hunting any big game must be accompanied in the field by an Alaska-licensed guide and the guide must be within 100 yards of the nonresident alien when they attempt to take game."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 13,
+      "line": "If you were born after January 1, 1986 and are 18 years old or older, you must have successfully completed a Basic Hunter Education course before you hunt in the units listed above."
+     },
+     {
+      "file": "AK_web_hunt_details_DM336_RY2026.html",
+      "page": null,
+      "line": "Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field."
+     }
+    ],
+    "note": "Restated closely from ADF&G's words with the page; the hunt's own conditions are quoted. Alaska has no points and no license drawing before the permit drawing."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 25,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": "It is your responsibility to check with the department for hunt closure information prior to hunting. Hunt information can be found at hunt.alaska.gov.",
+    "plain_words": "Up to 25 permits are drawn for this hunt (ADF&G prints residents: 'To be announced', nonresidents: 'Up to 25 permits'). ADF&G says the number actually issued may be adjusted up or down after its population surveys.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "AK_web_hunt_details_DM336_RY2026.html",
+     "page": null,
+     "line": "Residency Number of Permits Alaska residents To be announced Nonresidents Up to 25 permits Total Number of Permits Available 25 permits"
+    },
+    "resident_printed": "To be announced",
+    "nonresident_printed": "Up to 25 permits",
+    "total_printed": "25 permits",
+    "adjusted_source": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "line": "The number of permits actually issued may be adjusted up or down depending on the outcome of the most recent population surveys."
+    },
+    "how_to_check_source": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 15,
+     "line": "It is your responsibility to check with the department for hunt closure information prior to hunting."
+    }
+   },
+   "extra": {
+    "hunt_type": "Draw",
+    "species_on_page": "Moose",
+    "permits_total_text": "25 permits",
+    "permits_resident_text": "To be announced",
+    "permits_nonresident_text": "Up to 25 permits",
+    "permits_text_when_no_table": null,
+    "residency_restrictions": "Nonresidents only",
+    "closed_to_residents": true,
+    "season_dates_text": "09/01/2026 - 09/20/2026",
+    "conditions_text": "Hunt Area: Game Management Unit 13B. Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field. Please see hunt.alaska.gov Hunt conditions and season dates can be changed by Emergency Order. Visit the Emergency Orders and Announcements page for more information.",
+    "list_page_description": "Unit 13B Nonresidents only",
+    "list_page_row": "DM336 13B Unit 13B Nonresidents only View Map (707 kB) Make a Custom Map",
+    "word_cancel_printed_in_dates_or_area": false,
+    "weapon_evidence": [],
+    "weapon_other_text": [],
+    "weapon_basis": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 20,
+     "text": "A bow and arrow, crossbow, or muzzleloader may be used to hunt during any open season unless otherwise restricted. Hunts or areas may be restricted to"
+    },
+    "weapon_note": "ADF&G's rule is any legal weapon unless the hunt or area is restricted. Weapons-restricted areas inside the unit (listed at the start of the unit's booklet pages) still apply.",
+    "huntplan_key": "DM336",
+    "hunt_key_basis": "ADF&G hunt number.",
+    "hunt_kind_agency_label": "Draw",
+    "null_reason": {
+     "tags_resident": "Not open to residents (Nonresidents only); the page still prints 'To be announced' for residents.",
+     "tags_nonresident": "ADF&G prints 'Up to 25 permits', a ceiling, not a fixed number."
+    },
+    "closed_to_nonresidents_note": {
+     "text": "Open to nonresidents. ADF&G: 'Nonresidents only'. A nonresident alien needs a licensed guide for all big game (AS 16.05.408).",
+     "laws": [
+      {
+       "law": "AS 16.05.408 (nonresident aliens)",
+       "file": "akleg_AS_16.05.407-408_nonresident_guide_requirement.html",
+       "text": "(a) It is a class A misdemeanor for a nonresident alien to hunt, pursue, or take a big game animal as defined by the Board of Game unless personally accompanied by (1) a registered guide-outfitter or a master guide-outfitter licensed under AS 08.54 who is providing big game hunting services to the nonresident alien under a contract with the nonresident alien; or (2) a class-A assistant guide or an assistant guide licensed under AS 08.54 who is employed by a registered guide-outfitter or a master guide-outfitter who has a contract to provide big game hunting services to the nonresident alien."
+      }
+     ],
+     "hunt_page_lines": []
+    },
+    "hunt_key": "DM336",
+    "agency_hunt_id": "DM336",
+    "data_file": "AK_2026_hunts.json"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "hunt_id": "DM337",
+   "name": "DM337 Unit 13C",
+   "species": "moose",
+   "units": [
+    "13C"
+   ],
+   "area_text": "Unit 13C",
+   "weapon": "any legal weapon",
+   "season_dates": [
+    {
+     "open": "2026-09-01",
+     "close": "2026-09-20",
+     "text": "09/01/2026 - 09/20/2026"
+    }
+   ],
+   "bag_limit": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+   "season_type": "controlled",
+   "tags_total": 15,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Unit 13C Nonresidents only",
+   "source": {
+    "file": "AK_web_hunt_details_DM337_RY2026.html",
+    "page": null,
+    "line": "Hunt Number: DM337 | Regulatory Year: 2026 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Residency Number of Permits Alaska residents To be announced Nonresidents Up to 15 permits Total Number of Permits Available 15 permits | GMU, Area: Unit 13C | Season Dates: 09/01/2026 - 09/20/2026 | Residency Restrictions: Nonresidents only"
+   },
+   "draws": [
+    {
+     "draw_id": "AK-2026-DRAWING",
+     "application_code": "DM337",
+     "choice_note": "Write this hunt number on the drawing application (up to six applications per species).",
+     "code_source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 7
+     }
+    },
+    {
+     "draw_id": "AK-2026-UNDERSUBSCRIBED",
+     "application_code": "DM337",
+     "choice_note": "Only if the hunt had fewer applicants than permits (posted the first Friday in March).",
+     "code_source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 7
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Not open to residents (ADF&G: Nonresidents only).",
+    "nonresident": "Hold or apply for an Alaska big game hunting license before applying (2026-2027 drawing supplement p.1). Not a U.S. citizen: an Alaska-licensed guide for any big game (hunting regulations p.10). Units 7, 13, 14, 15 and 20: Basic Hunter Education if born after January 1, 1986 and 18 or older (under 18: the course or a qualified adult's supervision) (hunting regulations p.13). This hunt: 'Hunt Area: Game Management Unit 13C Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field.' (ADF&G hunt page).",
+    "source": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+    },
+    "sources": [
+     {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 10,
+      "line": "Nonresident aliens (non-U.S. citizens) hunting any big game must be accompanied in the field by an Alaska-licensed guide and the guide must be within 100 yards of the nonresident alien when they attempt to take game."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 13,
+      "line": "If you were born after January 1, 1986 and are 18 years old or older, you must have successfully completed a Basic Hunter Education course before you hunt in the units listed above."
+     },
+     {
+      "file": "AK_web_hunt_details_DM337_RY2026.html",
+      "page": null,
+      "line": "Hunt Area: Game Management Unit 13C Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field."
+     }
+    ],
+    "note": "Restated closely from ADF&G's words with the page; the hunt's own conditions are quoted. Alaska has no points and no license drawing before the permit drawing."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 15,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": "It is your responsibility to check with the department for hunt closure information prior to hunting. Hunt information can be found at hunt.alaska.gov.",
+    "plain_words": "Up to 15 permits are drawn for this hunt (ADF&G prints residents: 'To be announced', nonresidents: 'Up to 15 permits'). ADF&G says the number actually issued may be adjusted up or down after its population surveys.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "AK_web_hunt_details_DM337_RY2026.html",
+     "page": null,
+     "line": "Residency Number of Permits Alaska residents To be announced Nonresidents Up to 15 permits Total Number of Permits Available 15 permits"
+    },
+    "resident_printed": "To be announced",
+    "nonresident_printed": "Up to 15 permits",
+    "total_printed": "15 permits",
+    "adjusted_source": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "line": "The number of permits actually issued may be adjusted up or down depending on the outcome of the most recent population surveys."
+    },
+    "how_to_check_source": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 15,
+     "line": "It is your responsibility to check with the department for hunt closure information prior to hunting."
+    }
+   },
+   "extra": {
+    "hunt_type": "Draw",
+    "species_on_page": "Moose",
+    "permits_total_text": "15 permits",
+    "permits_resident_text": "To be announced",
+    "permits_nonresident_text": "Up to 15 permits",
+    "permits_text_when_no_table": null,
+    "residency_restrictions": "Nonresidents only",
+    "closed_to_residents": true,
+    "season_dates_text": "09/01/2026 - 09/20/2026",
+    "conditions_text": "Hunt Area: Game Management Unit 13C Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field. Please see hunt.alaska.gov Hunt conditions and season dates can be changed by Emergency Order. Visit the Emergency Orders and Announcements page for more information.",
+    "list_page_description": "Unit 13C Nonresidents only",
+    "list_page_row": "DM337 13C Unit 13C Nonresidents only View Map (670 kB) Make a Custom Map",
+    "word_cancel_printed_in_dates_or_area": false,
+    "weapon_evidence": [],
+    "weapon_other_text": [],
+    "weapon_basis": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 20,
+     "text": "A bow and arrow, crossbow, or muzzleloader may be used to hunt during any open season unless otherwise restricted. Hunts or areas may be restricted to"
+    },
+    "weapon_note": "ADF&G's rule is any legal weapon unless the hunt or area is restricted. Weapons-restricted areas inside the unit (listed at the start of the unit's booklet pages) still apply.",
+    "huntplan_key": "DM337",
+    "hunt_key_basis": "ADF&G hunt number.",
+    "hunt_kind_agency_label": "Draw",
+    "null_reason": {
+     "tags_resident": "Not open to residents (Nonresidents only); the page still prints 'To be announced' for residents.",
+     "tags_nonresident": "ADF&G prints 'Up to 15 permits', a ceiling, not a fixed number."
+    },
+    "closed_to_nonresidents_note": {
+     "text": "Open to nonresidents. ADF&G: 'Nonresidents only'. A nonresident alien needs a licensed guide for all big game (AS 16.05.408).",
+     "laws": [
+      {
+       "law": "AS 16.05.408 (nonresident aliens)",
+       "file": "akleg_AS_16.05.407-408_nonresident_guide_requirement.html",
+       "text": "(a) It is a class A misdemeanor for a nonresident alien to hunt, pursue, or take a big game animal as defined by the Board of Game unless personally accompanied by (1) a registered guide-outfitter or a master guide-outfitter licensed under AS 08.54 who is providing big game hunting services to the nonresident alien under a contract with the nonresident alien; or (2) a class-A assistant guide or an assistant guide licensed under AS 08.54 who is employed by a registered guide-outfitter or a master guide-outfitter who has a contract to provide big game hunting services to the nonresident alien."
+      }
+     ],
+     "hunt_page_lines": []
+    },
+    "hunt_key": "DM337",
+    "agency_hunt_id": "DM337",
+    "data_file": "AK_2026_hunts.json"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "hunt_id": "DM338",
+   "name": "DM338 Unit 13D",
+   "species": "moose",
+   "units": [
+    "13D"
+   ],
+   "area_text": "Unit 13D",
+   "weapon": "any legal weapon",
+   "season_dates": [
+    {
+     "open": "2026-09-01",
+     "close": "2026-09-20",
+     "text": "09/01/2026 - 09/20/2026"
+    }
+   ],
+   "bag_limit": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+   "season_type": "controlled",
+   "tags_total": 25,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Unit 13D Nonresidents only",
+   "source": {
+    "file": "AK_web_hunt_details_DM338_RY2026.html",
+    "page": null,
+    "line": "Hunt Number: DM338 | Regulatory Year: 2026 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Residency Number of Permits Alaska residents To be announced Nonresidents Up to 25 permits Total Number of Permits Available 25 permits | GMU, Area: Unit 13D | Season Dates: 09/01/2026 - 09/20/2026 | Residency Restrictions: Nonresidents only"
+   },
+   "draws": [
+    {
+     "draw_id": "AK-2026-DRAWING",
+     "application_code": "DM338",
+     "choice_note": "Write this hunt number on the drawing application (up to six applications per species).",
+     "code_source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 7
+     }
+    },
+    {
+     "draw_id": "AK-2026-UNDERSUBSCRIBED",
+     "application_code": "DM338",
+     "choice_note": "Only if the hunt had fewer applicants than permits (posted the first Friday in March).",
+     "code_source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 7
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Not open to residents (ADF&G: Nonresidents only).",
+    "nonresident": "Hold or apply for an Alaska big game hunting license before applying (2026-2027 drawing supplement p.1). Not a U.S. citizen: an Alaska-licensed guide for any big game (hunting regulations p.10). Units 7, 13, 14, 15 and 20: Basic Hunter Education if born after January 1, 1986 and 18 or older (under 18: the course or a qualified adult's supervision) (hunting regulations p.13). This hunt: 'Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field.' (ADF&G hunt page).",
+    "source": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+    },
+    "sources": [
+     {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 10,
+      "line": "Nonresident aliens (non-U.S. citizens) hunting any big game must be accompanied in the field by an Alaska-licensed guide and the guide must be within 100 yards of the nonresident alien when they attempt to take game."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 13,
+      "line": "If you were born after January 1, 1986 and are 18 years old or older, you must have successfully completed a Basic Hunter Education course before you hunt in the units listed above."
+     },
+     {
+      "file": "AK_web_hunt_details_DM338_RY2026.html",
+      "page": null,
+      "line": "Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field."
+     }
+    ],
+    "note": "Restated closely from ADF&G's words with the page; the hunt's own conditions are quoted. Alaska has no points and no license drawing before the permit drawing."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 25,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": "It is your responsibility to check with the department for hunt closure information prior to hunting. Hunt information can be found at hunt.alaska.gov.",
+    "plain_words": "Up to 25 permits are drawn for this hunt (ADF&G prints residents: 'To be announced', nonresidents: 'Up to 25 permits'). ADF&G says the number actually issued may be adjusted up or down after its population surveys.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "AK_web_hunt_details_DM338_RY2026.html",
+     "page": null,
+     "line": "Residency Number of Permits Alaska residents To be announced Nonresidents Up to 25 permits Total Number of Permits Available 25 permits"
+    },
+    "resident_printed": "To be announced",
+    "nonresident_printed": "Up to 25 permits",
+    "total_printed": "25 permits",
+    "adjusted_source": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "line": "The number of permits actually issued may be adjusted up or down depending on the outcome of the most recent population surveys."
+    },
+    "how_to_check_source": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 15,
+     "line": "It is your responsibility to check with the department for hunt closure information prior to hunting."
+    }
+   },
+   "extra": {
+    "hunt_type": "Draw",
+    "species_on_page": "Moose",
+    "permits_total_text": "25 permits",
+    "permits_resident_text": "To be announced",
+    "permits_nonresident_text": "Up to 25 permits",
+    "permits_text_when_no_table": null,
+    "residency_restrictions": "Nonresidents only",
+    "closed_to_residents": true,
+    "season_dates_text": "09/01/2026 - 09/20/2026",
+    "conditions_text": "Hunt Area: Game Management Unit 13D. Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field. Please see hunt.alaska.gov Hunt conditions and season dates can be changed by Emergency Order. Visit the Emergency Orders and Announcements page for more information.",
+    "list_page_description": "Unit 13D Nonresidents only",
+    "list_page_row": "DM338 13D Unit 13D Nonresidents only View Map (812 kB) Make a Custom Map",
+    "word_cancel_printed_in_dates_or_area": false,
+    "weapon_evidence": [],
+    "weapon_other_text": [],
+    "weapon_basis": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 20,
+     "text": "A bow and arrow, crossbow, or muzzleloader may be used to hunt during any open season unless otherwise restricted. Hunts or areas may be restricted to"
+    },
+    "weapon_note": "ADF&G's rule is any legal weapon unless the hunt or area is restricted. Weapons-restricted areas inside the unit (listed at the start of the unit's booklet pages) still apply.",
+    "huntplan_key": "DM338",
+    "hunt_key_basis": "ADF&G hunt number.",
+    "hunt_kind_agency_label": "Draw",
+    "null_reason": {
+     "tags_resident": "Not open to residents (Nonresidents only); the page still prints 'To be announced' for residents.",
+     "tags_nonresident": "ADF&G prints 'Up to 25 permits', a ceiling, not a fixed number."
+    },
+    "closed_to_nonresidents_note": {
+     "text": "Open to nonresidents. ADF&G: 'Nonresidents only'. A nonresident alien needs a licensed guide for all big game (AS 16.05.408).",
+     "laws": [
+      {
+       "law": "AS 16.05.408 (nonresident aliens)",
+       "file": "akleg_AS_16.05.407-408_nonresident_guide_requirement.html",
+       "text": "(a) It is a class A misdemeanor for a nonresident alien to hunt, pursue, or take a big game animal as defined by the Board of Game unless personally accompanied by (1) a registered guide-outfitter or a master guide-outfitter licensed under AS 08.54 who is providing big game hunting services to the nonresident alien under a contract with the nonresident alien; or (2) a class-A assistant guide or an assistant guide licensed under AS 08.54 who is employed by a registered guide-outfitter or a master guide-outfitter who has a contract to provide big game hunting services to the nonresident alien."
+      }
+     ],
+     "hunt_page_lines": []
+    },
+    "hunt_key": "DM338",
+    "agency_hunt_id": "DM338",
+    "data_file": "AK_2026_hunts.json"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "hunt_id": "DM339",
+   "name": "DM339 Unit 13E",
+   "species": "moose",
+   "units": [
+    "13E"
+   ],
+   "area_text": "Unit 13E",
+   "weapon": "any legal weapon",
+   "season_dates": [
+    {
+     "open": "2026-09-01",
+     "close": "2026-09-20",
+     "text": "09/01/2026 - 09/20/2026"
+    }
+   ],
+   "bag_limit": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+   "season_type": "controlled",
+   "tags_total": 25,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Unit 13E Nonresidents only",
+   "source": {
+    "file": "AK_web_hunt_details_DM339_RY2026.html",
+    "page": null,
+    "line": "Hunt Number: DM339 | Regulatory Year: 2026 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Residency Number of Permits Alaska residents To be announced Nonresidents Up to 25 permits Total Number of Permits Available 25 permits | GMU, Area: Unit 13E | Season Dates: 09/01/2026 - 09/20/2026 | Residency Restrictions: Nonresidents only"
+   },
+   "draws": [
+    {
+     "draw_id": "AK-2026-DRAWING",
+     "application_code": "DM339",
+     "choice_note": "Write this hunt number on the drawing application (up to six applications per species).",
+     "code_source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 7
+     }
+    },
+    {
+     "draw_id": "AK-2026-UNDERSUBSCRIBED",
+     "application_code": "DM339",
+     "choice_note": "Only if the hunt had fewer applicants than permits (posted the first Friday in March).",
+     "code_source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 7
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Not open to residents (ADF&G: Nonresidents only).",
+    "nonresident": "Hold or apply for an Alaska big game hunting license before applying (2026-2027 drawing supplement p.1). Not a U.S. citizen: an Alaska-licensed guide for any big game (hunting regulations p.10). Units 7, 13, 14, 15 and 20: Basic Hunter Education if born after January 1, 1986 and 18 or older (under 18: the course or a qualified adult's supervision) (hunting regulations p.13). This hunt: 'Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field.' (ADF&G hunt page).",
+    "source": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+    },
+    "sources": [
+     {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 10,
+      "line": "Nonresident aliens (non-U.S. citizens) hunting any big game must be accompanied in the field by an Alaska-licensed guide and the guide must be within 100 yards of the nonresident alien when they attempt to take game."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 13,
+      "line": "If you were born after January 1, 1986 and are 18 years old or older, you must have successfully completed a Basic Hunter Education course before you hunt in the units listed above."
+     },
+     {
+      "file": "AK_web_hunt_details_DM339_RY2026.html",
+      "page": null,
+      "line": "Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field."
+     }
+    ],
+    "note": "Restated closely from ADF&G's words with the page; the hunt's own conditions are quoted. Alaska has no points and no license drawing before the permit drawing."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 25,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": "It is your responsibility to check with the department for hunt closure information prior to hunting. Hunt information can be found at hunt.alaska.gov.",
+    "plain_words": "Up to 25 permits are drawn for this hunt (ADF&G prints residents: 'To be announced', nonresidents: 'Up to 25 permits'). ADF&G says the number actually issued may be adjusted up or down after its population surveys.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "AK_web_hunt_details_DM339_RY2026.html",
+     "page": null,
+     "line": "Residency Number of Permits Alaska residents To be announced Nonresidents Up to 25 permits Total Number of Permits Available 25 permits"
+    },
+    "resident_printed": "To be announced",
+    "nonresident_printed": "Up to 25 permits",
+    "total_printed": "25 permits",
+    "adjusted_source": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "line": "The number of permits actually issued may be adjusted up or down depending on the outcome of the most recent population surveys."
+    },
+    "how_to_check_source": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 15,
+     "line": "It is your responsibility to check with the department for hunt closure information prior to hunting."
+    }
+   },
+   "extra": {
+    "hunt_type": "Draw",
+    "species_on_page": "Moose",
+    "permits_total_text": "25 permits",
+    "permits_resident_text": "To be announced",
+    "permits_nonresident_text": "Up to 25 permits",
+    "permits_text_when_no_table": null,
+    "residency_restrictions": "Nonresidents only",
+    "closed_to_residents": true,
+    "season_dates_text": "09/01/2026 - 09/20/2026",
+    "conditions_text": "Hunt Area: Game Management Unit 13E. Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field. Please see hunt.alaska.gov Hunt conditions and season dates can be changed by Emergency Order. Visit the Emergency Orders and Announcements page for more information.",
+    "list_page_description": "Unit 13E Nonresidents only",
+    "list_page_row": "DM339 13E Unit 13E Nonresidents only View Map (901 kB) Make a Custom Map",
+    "word_cancel_printed_in_dates_or_area": false,
+    "weapon_evidence": [],
+    "weapon_other_text": [],
+    "weapon_basis": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 20,
+     "text": "A bow and arrow, crossbow, or muzzleloader may be used to hunt during any open season unless otherwise restricted. Hunts or areas may be restricted to"
+    },
+    "weapon_note": "ADF&G's rule is any legal weapon unless the hunt or area is restricted. Weapons-restricted areas inside the unit (listed at the start of the unit's booklet pages) still apply.",
+    "huntplan_key": "DM339",
+    "hunt_key_basis": "ADF&G hunt number.",
+    "hunt_kind_agency_label": "Draw",
+    "null_reason": {
+     "tags_resident": "Not open to residents (Nonresidents only); the page still prints 'To be announced' for residents.",
+     "tags_nonresident": "ADF&G prints 'Up to 25 permits', a ceiling, not a fixed number."
+    },
+    "closed_to_nonresidents_note": {
+     "text": "Open to nonresidents. ADF&G: 'Nonresidents only'. A nonresident alien needs a licensed guide for all big game (AS 16.05.408).",
+     "laws": [
+      {
+       "law": "AS 16.05.408 (nonresident aliens)",
+       "file": "akleg_AS_16.05.407-408_nonresident_guide_requirement.html",
+       "text": "(a) It is a class A misdemeanor for a nonresident alien to hunt, pursue, or take a big game animal as defined by the Board of Game unless personally accompanied by (1) a registered guide-outfitter or a master guide-outfitter licensed under AS 08.54 who is providing big game hunting services to the nonresident alien under a contract with the nonresident alien; or (2) a class-A assistant guide or an assistant guide licensed under AS 08.54 who is employed by a registered guide-outfitter or a master guide-outfitter who has a contract to provide big game hunting services to the nonresident alien."
+      }
+     ],
+     "hunt_page_lines": []
+    },
+    "hunt_key": "DM339",
+    "agency_hunt_id": "DM339",
+    "data_file": "AK_2026_hunts.json"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "hunt_id": "DM421",
+   "name": "DM421 14C, JBER Qualified Disabled Veterans",
+   "species": "moose",
+   "units": [
+    "14C"
+   ],
+   "area_text": "14C, JBER Qualified Disabled Veterans",
+   "weapon": "muzzleloader",
+   "season_dates": [
+    {
+     "open": "2026-09-01",
+     "close": "2027-01-15",
+     "text": "09/01/2026 - 01/15/2027"
+    }
+   ],
+   "bag_limit": "Either sex; calf moose are legal in this hunt",
+   "season_type": "controlled",
+   "tags_total": 3,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Unit 14C, portions of Joint Base Elmendorf-Richardson Management Area (former Fort Richardson portion) Certified Muzzleloader Hunters Only Qualified Disabled Veterans and Qualified Disabled Active Duty Military Only",
+   "source": {
+    "file": "AK_web_hunt_details_DM421_RY2026.html",
+    "page": null,
+    "line": "Hunt Number: DM421 | Regulatory Year: 2026 | Hunt Type: Draw | Species: Moose | Legal Animal: Either sex; calf moose are legal in this hunt | Number of Permits: Residency Number of Permits Nonresidents Up to 3 permits Alaska residents Up to 3 permits Total Number of Permits Available 3 permits | GMU, Area: 14C, JBER Qualified Disabled Veterans | Season Dates: 09/01/2026 - 01/15/2027 | Residency Restrictions: Hunt available to Nonresidents Hunt available to Alaska residents"
+   },
+   "draws": [
+    {
+     "draw_id": "AK-2026-DRAWING",
+     "application_code": "DM421",
+     "choice_note": "Write this hunt number on the drawing application (up to six applications per species).",
+     "code_source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 9
+     }
+    },
+    {
+     "draw_id": "AK-2026-UNDERSUBSCRIBED",
+     "application_code": "DM421",
+     "choice_note": "Only if the hunt had fewer applicants than permits (posted the first Friday in March).",
+     "code_source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 9
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Hold or apply for an Alaska hunting license before applying; residents 17 and younger are exempt (2026-2027 drawing supplement p.1). Units 7, 13, 14, 15 and 20: Basic Hunter Education if born after January 1, 1986 and 18 or older (under 18: the course or a qualified adult's supervision) (hunting regulations p.13). This hunt: 'Muzzleloaders: You must be certified through a department approved basic hunter education class, in addition to a muzzleloader certification class, prior to hunting in DM421.' (ADF&G hunt page). This hunt: 'Permits will be issued to successful applicants after attending a mandatory orientation on a date(s) to be announced.' (ADF&G hunt page).",
+    "nonresident": "Hold or apply for an Alaska big game hunting license before applying (2026-2027 drawing supplement p.1). Not a U.S. citizen: an Alaska-licensed guide for any big game (hunting regulations p.10). Units 7, 13, 14, 15 and 20: Basic Hunter Education if born after January 1, 1986 and 18 or older (under 18: the course or a qualified adult's supervision) (hunting regulations p.13). This hunt: 'Muzzleloaders: You must be certified through a department approved basic hunter education class, in addition to a muzzleloader certification class, prior to hunting in DM421.' (ADF&G hunt page). This hunt: 'Permits will be issued to successful applicants after attending a mandatory orientation on a date(s) to be announced.' (ADF&G hunt page).",
+    "source": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+    },
+    "sources": [
+     {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 10,
+      "line": "Nonresident aliens (non-U.S. citizens) hunting any big game must be accompanied in the field by an Alaska-licensed guide and the guide must be within 100 yards of the nonresident alien when they attempt to take game."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 13,
+      "line": "If you were born after January 1, 1986 and are 18 years old or older, you must have successfully completed a Basic Hunter Education course before you hunt in the units listed above."
+     },
+     {
+      "file": "AK_web_hunt_details_DM421_RY2026.html",
+      "page": null,
+      "line": "Muzzleloaders: You must be certified through a department approved basic hunter education class, in addition to a muzzleloader certification class, prior to hunting in DM421."
+     },
+     {
+      "file": "AK_web_hunt_details_DM421_RY2026.html",
+      "page": null,
+      "line": "Permits will be issued to successful applicants after attending a mandatory orientation on a date(s) to be announced."
+     }
+    ],
+    "note": "Restated closely from ADF&G's words with the page; the hunt's own conditions are quoted. Alaska has no points and no license drawing before the permit drawing."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 3,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": "It is your responsibility to check with the department for hunt closure information prior to hunting. Hunt information can be found at hunt.alaska.gov.",
+    "plain_words": "Up to 3 permits are drawn for this hunt (ADF&G prints residents: 'Up to 3 permits', nonresidents: 'Up to 3 permits'). ADF&G says the number actually issued may be adjusted up or down after its population surveys.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "AK_web_hunt_details_DM421_RY2026.html",
+     "page": null,
+     "line": "Residency Number of Permits Nonresidents Up to 3 permits Alaska residents Up to 3 permits Total Number of Permits Available 3 permits"
+    },
+    "resident_printed": "Up to 3 permits",
+    "nonresident_printed": "Up to 3 permits",
+    "total_printed": "3 permits",
+    "adjusted_source": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "line": "The number of permits actually issued may be adjusted up or down depending on the outcome of the most recent population surveys."
+    },
+    "how_to_check_source": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 15,
+     "line": "It is your responsibility to check with the department for hunt closure information prior to hunting."
+    }
+   },
+   "extra": {
+    "hunt_type": "Draw",
+    "species_on_page": "Moose",
+    "permits_total_text": "3 permits",
+    "permits_resident_text": "Up to 3 permits",
+    "permits_nonresident_text": "Up to 3 permits",
+    "permits_text_when_no_table": null,
+    "residency_restrictions": "Hunt available to Nonresidents Hunt available to Alaska residents",
+    "closed_to_residents": false,
+    "season_dates_text": "09/01/2026 - 01/15/2027",
+    "conditions_text": "Hunt Area: That portion of JBER north of Eagle River in training areas 401, 402 west of the southern most portion of Conners Beach Loop Road and west of a line extending from 61.392385, -149.576637 at the intersection of Conners Beach Loop Road and June Lake Trail north to 61.406848, -149.576637 on the installation boundary, 403 excluding Malemute Drop Zone and the MPTR Range, 404 west of Clunie Lake Road, 406 from west edge of the Engineer Expressway and McLaughlin Range to the east edge (cleared or non-wooded portion) of the IPBC Range and north of trail running from -149.6867450 61.3331381 to -149.6807148 61.3344600, 407 east of Route Bravo Road, 408 excluding the gravel pit south of Artillery Road, and 409 west of Relay Ridge Trail, excluding Niebar Drop Zone; when open in Rec Access. Muzzleloaders: You must be certified through a department approved basic hunter education class, in addition to a muzzleloader certification class, prior to hunting in DM421. Call 267-2187 for more information on these classes. Check in/out on a daily basis. Warning: JBER hunts are subject to closure due to military operations. Hunts may be stopped for specific time periods or limited to specific areas on short (6 hours) notice. Permits will be issued to successful applicants after attending a mandatory orientation on a date(s) to be announced. JBER will require successful applicants to pay a $175 access fee, and may require successful applicants to demonstrate proficiency with the weapon they intend to use. Hunt conditions and season dates can be changed by Emergency Order. Visit the Emergency Orders and Announcements page for more information.",
+    "list_page_description": "Unit 14C, portions of Joint Base Elmendorf-Richardson Management Area (former Fort Richardson portion) Certified Muzzleloader Hunters Only Qualified Disabled Veterans and Qualified Disabled Active Duty Military Only",
+    "list_page_row": "DM421 14C Unit 14C, portions of Joint Base Elmendorf-Richardson Management Area (former Fort Richardson portion) Certified Muzzleloader Hunters Only Qualified Disabled Veterans and Qualified Disabled Active Duty Military Only View Map (2,240 kB) Make a Custom Map",
+    "word_cancel_printed_in_dates_or_area": false,
+    "weapon_evidence": [
+     {
+      "source": "ADF&G list of every hunt, 'Hunt Description'",
+      "file": "AK_web_huntingmaps_byspecies_all_hunts.html",
+      "page": null,
+      "words": "Certified Muzzleloader Hunters Only",
+      "text": "Unit 14C, portions of Joint Base Elmendorf-Richardson Management Area (former Fort Richardson portion) Certified Muzzleloader Hunters Only Qualified Disabled Veterans and Qualified Disabled Active Duty Military Only",
+      "applies_to": "whole hunt",
+      "weapon": "muzzleloader"
+     },
+     {
+      "source": "regulations booklet, unit page",
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 84,
+      "words": "by muzzleloader only",
+      "text": "One moose by muzzleloader only by permit",
+      "applies_to": "whole hunt",
+      "weapon": "muzzleloader"
+     }
+    ],
+    "weapon_other_text": [
+     {
+      "source": "hunt page, conditions",
+      "file": "AK_web_hunt_details_DM421_RY2026.html",
+      "text": "Muzzleloaders: You must be certified through a department approved basic hunter education class, in addition to a muzzleloader certification class, prior to hunting in DM421."
+     },
+     {
+      "source": "hunt page, conditions",
+      "file": "AK_web_hunt_details_DM421_RY2026.html",
+      "text": "JBER will require successful applicants to pay a $175 access fee, and may require successful applicants to demonstrate proficiency with the weapon they intend to use."
+     }
+    ],
+    "huntplan_key": "DM421",
+    "hunt_key_basis": "ADF&G hunt number.",
+    "hunt_kind_agency_label": "Draw",
+    "null_reason": {
+     "tags_resident": "ADF&G prints 'Up to 3 permits', a ceiling, not a fixed number.",
+     "tags_nonresident": "ADF&G prints 'Up to 3 permits', a ceiling, not a fixed number."
+    },
+    "closed_to_nonresidents_note": {
+     "text": "Open to nonresidents. ADF&G: 'Hunt available to Nonresidents Hunt available to Alaska residents'. A nonresident alien needs a licensed guide for all big game (AS 16.05.408).",
+     "laws": [
+      {
+       "law": "AS 16.05.408 (nonresident aliens)",
+       "file": "akleg_AS_16.05.407-408_nonresident_guide_requirement.html",
+       "text": "(a) It is a class A misdemeanor for a nonresident alien to hunt, pursue, or take a big game animal as defined by the Board of Game unless personally accompanied by (1) a registered guide-outfitter or a master guide-outfitter licensed under AS 08.54 who is providing big game hunting services to the nonresident alien under a contract with the nonresident alien; or (2) a class-A assistant guide or an assistant guide licensed under AS 08.54 who is employed by a registered guide-outfitter or a master guide-outfitter who has a contract to provide big game hunting services to the nonresident alien."
+      }
+     ],
+     "hunt_page_lines": []
+    },
+    "hunt_key": "DM421",
+    "agency_hunt_id": "DM421",
+    "data_file": "AK_2026_hunts.json"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "hunt_id": "DM837",
+   "name": "DM837 21E - Middle Yukon",
+   "species": "moose",
+   "units": [
+    "21E"
+   ],
+   "area_text": "21E - Middle Yukon",
+   "weapon": "any legal weapon",
+   "season_dates": [
+    {
+     "open": "2026-09-05",
+     "close": "2026-09-25",
+     "text": "09/05/2026 - 09/25/2026"
+    }
+   ],
+   "bag_limit": "Bull with 50-inch antlers or antlers with 4 or more brow tines on at least one side.",
+   "season_type": "controlled",
+   "tags_total": 42,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Unit 21E Nonresidents Nonguided Only",
+   "source": {
+    "file": "AK_web_hunt_details_DM837_RY2026.html",
+    "page": null,
+    "line": "Hunt Number: DM837 | Regulatory Year: 2026 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch antlers or antlers with 4 or more brow tines on at least one side. | Number of Permits: Residency Number of Permits Alaska residents To be announced Nonresidents Up to 42 permits Total Number of Permits Available 42 permits | GMU, Area: 21E - Middle Yukon | Season Dates: 09/05/2026 - 09/25/2026 | Residency Restrictions: Nonresidents only"
+   },
+   "draws": [
+    {
+     "draw_id": "AK-2026-DRAWING",
+     "application_code": "DM837",
+     "choice_note": "Write this hunt number on the drawing application (up to six applications per species).",
+     "code_source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1
+     }
+    },
+    {
+     "draw_id": "AK-2026-UNDERSUBSCRIBED",
+     "application_code": "DM837",
+     "choice_note": "Only if the hunt had fewer applicants than permits (posted the first Friday in March).",
+     "code_source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Not open to residents (ADF&G: Nonresidents only).",
+    "nonresident": "Hold or apply for an Alaska big game hunting license before applying (2026-2027 drawing supplement p.1). Not a U.S. citizen: an Alaska-licensed guide for any big game (hunting regulations p.10). This hunt: '- Permit holders must complete the Nonresident Moose Hunter Orientation online at https://hunt.alaska.gov , proof of completion is required in the field, see page 31 in the regulations.' (ADF&G hunt page).",
+    "source": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+    },
+    "sources": [
+     {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 10,
+      "line": "Nonresident aliens (non-U.S. citizens) hunting any big game must be accompanied in the field by an Alaska-licensed guide and the guide must be within 100 yards of the nonresident alien when they attempt to take game."
+     },
+     {
+      "file": "AK_web_hunt_details_DM837_RY2026.html",
+      "page": null,
+      "line": "- Permit holders must complete the Nonresident Moose Hunter Orientation online at https://hunt.alaska.gov , proof of completion is required in the field, see page 31 in the regulations."
+     }
+    ],
+    "note": "Restated closely from ADF&G's words with the page; the hunt's own conditions are quoted. Alaska has no points and no license drawing before the permit drawing."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 42,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": "It is your responsibility to check with the department for hunt closure information prior to hunting. Hunt information can be found at hunt.alaska.gov.",
+    "plain_words": "Up to 42 permits are drawn for this hunt (ADF&G prints residents: 'To be announced', nonresidents: 'Up to 42 permits'). ADF&G says the number actually issued may be adjusted up or down after its population surveys.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "AK_web_hunt_details_DM837_RY2026.html",
+     "page": null,
+     "line": "Residency Number of Permits Alaska residents To be announced Nonresidents Up to 42 permits Total Number of Permits Available 42 permits"
+    },
+    "resident_printed": "To be announced",
+    "nonresident_printed": "Up to 42 permits",
+    "total_printed": "42 permits",
+    "adjusted_source": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "line": "The number of permits actually issued may be adjusted up or down depending on the outcome of the most recent population surveys."
+    },
+    "law_share": {
+     "rule": "5 AAC 92.069(b)(5)",
+     "nonresident_pct": null,
+     "nonresident_pct_max": null,
+     "plain_words": "By law, of the nonresident permits in Unit 21E, at most 30% go to guided hunters and at least 70% to hunters without a guide.",
+     "plain_words_label": "In plain words, by HuntPlan",
+     "source": {
+      "file": "akleg_5_AAC_92_statewide_provisions.html",
+      "page": null,
+      "line": "in Unit 21(E), a maximum of 30 percent of the nonresident drawing permits will be issued to hunters using a registered guide, and a minimum of 70 percent of the nonresident drawing permits to hunters not using a registered guide;"
+     }
+    },
+    "how_to_check_source": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 15,
+     "line": "It is your responsibility to check with the department for hunt closure information prior to hunting."
+    }
+   },
+   "extra": {
+    "hunt_type": "Draw",
+    "species_on_page": "Moose",
+    "permits_total_text": "42 permits",
+    "permits_resident_text": "To be announced",
+    "permits_nonresident_text": "Up to 42 permits",
+    "permits_text_when_no_table": null,
+    "residency_restrictions": "Nonresidents only",
+    "closed_to_residents": true,
+    "season_dates_text": "09/05/2026 - 09/25/2026",
+    "conditions_text": "- Hunt Area: 21E - Permit holders may NOT use an Alaska-licensed guide. - Permit holders must complete the Nonresident Moose Hunter Orientation online at https://hunt.alaska.gov , proof of completion is required in the field, see page 31 in the regulations. - Moose meat taken in Unit 21E must remain on the bones of the front quarters, hindquarters, and ribs until removed from the field or processed for human consumption. Hunt conditions and season dates can be changed by Emergency Order. Visit the Emergency Orders and Announcements page for more information.",
+    "list_page_description": "Unit 21E Nonresidents Nonguided Only",
+    "list_page_row": "DM837 21E Unit 21E Nonresidents Nonguided Only View Map (959 kB) Make a Custom Map",
+    "word_cancel_printed_in_dates_or_area": false,
+    "weapon_evidence": [],
+    "weapon_other_text": [],
+    "weapon_basis": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 20,
+     "text": "A bow and arrow, crossbow, or muzzleloader may be used to hunt during any open season unless otherwise restricted. Hunts or areas may be restricted to"
+    },
+    "weapon_note": "ADF&G's rule is any legal weapon unless the hunt or area is restricted. Weapons-restricted areas inside the unit (listed at the start of the unit's booklet pages) still apply.",
+    "huntplan_key": "DM837",
+    "hunt_key_basis": "ADF&G hunt number.",
+    "hunt_kind_agency_label": "Draw",
+    "null_reason": {
+     "tags_resident": "Not open to residents (Nonresidents only); the page still prints 'To be announced' for residents.",
+     "tags_nonresident": "ADF&G prints 'Up to 42 permits', a ceiling, not a fixed number."
+    },
+    "closed_to_nonresidents_note": {
+     "text": "Open to nonresidents. ADF&G: 'Nonresidents only'. A nonresident alien needs a licensed guide for all big game (AS 16.05.408).",
+     "laws": [
+      {
+       "law": "AS 16.05.408 (nonresident aliens)",
+       "file": "akleg_AS_16.05.407-408_nonresident_guide_requirement.html",
+       "text": "(a) It is a class A misdemeanor for a nonresident alien to hunt, pursue, or take a big game animal as defined by the Board of Game unless personally accompanied by (1) a registered guide-outfitter or a master guide-outfitter licensed under AS 08.54 who is providing big game hunting services to the nonresident alien under a contract with the nonresident alien; or (2) a class-A assistant guide or an assistant guide licensed under AS 08.54 who is employed by a registered guide-outfitter or a master guide-outfitter who has a contract to provide big game hunting services to the nonresident alien."
+      }
+     ],
+     "hunt_page_lines": [
+      "Permit holders may NOT use an Alaska-licensed guide."
+     ]
+    },
+    "hunt_key": "DM837",
+    "agency_hunt_id": "DM837",
+    "data_file": "AK_2026_hunts.json"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "hunt_id": "DM839",
+   "name": "DM839 21E - Middle Yukon",
+   "species": "moose",
+   "units": [
+    "21E"
+   ],
+   "area_text": "21E - Middle Yukon",
+   "weapon": "any legal weapon",
+   "season_dates": [
+    {
+     "open": "2026-09-05",
+     "close": "2026-09-25",
+     "text": "09/05/2026 - 09/25/2026"
+    }
+   ],
+   "bag_limit": "Bull with 50-inch antlers or antlers with 4 or more brow tines on at least one side.",
+   "season_type": "controlled",
+   "tags_total": 18,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Unit 21E Nonresidents Guided Only",
+   "source": {
+    "file": "AK_web_hunt_details_DM839_RY2026.html",
+    "page": null,
+    "line": "Hunt Number: DM839 | Regulatory Year: 2026 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch antlers or antlers with 4 or more brow tines on at least one side. | Number of Permits: Residency Number of Permits Alaska residents To be announced Nonresidents Up to 18 permits Total Number of Permits Available 18 permits | GMU, Area: 21E - Middle Yukon | Season Dates: 09/05/2026 - 09/25/2026 | Residency Restrictions: Nonresidents only"
+   },
+   "draws": [
+    {
+     "draw_id": "AK-2026-DRAWING",
+     "application_code": "DM839",
+     "choice_note": "Write this hunt number on the drawing application (up to six applications per species).",
+     "code_source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1
+     }
+    },
+    {
+     "draw_id": "AK-2026-UNDERSUBSCRIBED",
+     "application_code": "DM839",
+     "choice_note": "Only if the hunt had fewer applicants than permits (posted the first Friday in March).",
+     "code_source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Not open to residents (ADF&G: Nonresidents only).",
+    "nonresident": "Hold or apply for an Alaska big game hunting license before applying (2026-2027 drawing supplement p.1). Not a U.S. citizen: an Alaska-licensed guide for any big game (hunting regulations p.10). This hunt: '- Permit holders must complete the Nonresident Moose Hunter Orientation online at https://hunt.alaska.gov , proof of completion is required in the field, see page 31 in the regulations.' (ADF&G hunt page).",
+    "source": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+    },
+    "sources": [
+     {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 10,
+      "line": "Nonresident aliens (non-U.S. citizens) hunting any big game must be accompanied in the field by an Alaska-licensed guide and the guide must be within 100 yards of the nonresident alien when they attempt to take game."
+     },
+     {
+      "file": "AK_web_hunt_details_DM839_RY2026.html",
+      "page": null,
+      "line": "- Permit holders must complete the Nonresident Moose Hunter Orientation online at https://hunt.alaska.gov , proof of completion is required in the field, see page 31 in the regulations."
+     }
+    ],
+    "note": "Restated closely from ADF&G's words with the page; the hunt's own conditions are quoted. Alaska has no points and no license drawing before the permit drawing."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 18,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": "It is your responsibility to check with the department for hunt closure information prior to hunting. Hunt information can be found at hunt.alaska.gov.",
+    "plain_words": "Up to 18 permits are drawn for this hunt (ADF&G prints residents: 'To be announced', nonresidents: 'Up to 18 permits'). ADF&G says the number actually issued may be adjusted up or down after its population surveys.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "AK_web_hunt_details_DM839_RY2026.html",
+     "page": null,
+     "line": "Residency Number of Permits Alaska residents To be announced Nonresidents Up to 18 permits Total Number of Permits Available 18 permits"
+    },
+    "resident_printed": "To be announced",
+    "nonresident_printed": "Up to 18 permits",
+    "total_printed": "18 permits",
+    "adjusted_source": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "line": "The number of permits actually issued may be adjusted up or down depending on the outcome of the most recent population surveys."
+    },
+    "law_share": {
+     "rule": "5 AAC 92.069(b)(5)",
+     "nonresident_pct": null,
+     "nonresident_pct_max": null,
+     "plain_words": "By law, of the nonresident permits in Unit 21E, at most 30% go to guided hunters and at least 70% to hunters without a guide.",
+     "plain_words_label": "In plain words, by HuntPlan",
+     "source": {
+      "file": "akleg_5_AAC_92_statewide_provisions.html",
+      "page": null,
+      "line": "in Unit 21(E), a maximum of 30 percent of the nonresident drawing permits will be issued to hunters using a registered guide, and a minimum of 70 percent of the nonresident drawing permits to hunters not using a registered guide;"
+     }
+    },
+    "how_to_check_source": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 15,
+     "line": "It is your responsibility to check with the department for hunt closure information prior to hunting."
+    }
+   },
+   "extra": {
+    "hunt_type": "Draw",
+    "species_on_page": "Moose",
+    "permits_total_text": "18 permits",
+    "permits_resident_text": "To be announced",
+    "permits_nonresident_text": "Up to 18 permits",
+    "permits_text_when_no_table": null,
+    "residency_restrictions": "Nonresidents only",
+    "closed_to_residents": true,
+    "season_dates_text": "09/05/2026 - 09/25/2026",
+    "conditions_text": "- Hunt Area: 21E - Permit holders MUST use an Alaska-licensed guide and CANNOT use a resident relative as a guide. - Permit holders must complete the Nonresident Moose Hunter Orientation online at https://hunt.alaska.gov , proof of completion is required in the field, see page 31 in the regulations. - Moose meat taken in Unit 21E must remain on the bones of the front quarters, hindquarters, and ribs until removed from the field or processed for human consumption. Hunt conditions and season dates can be changed by Emergency Order. Visit the Emergency Orders and Announcements page for more information.",
+    "list_page_description": "Unit 21E Nonresidents Guided Only",
+    "list_page_row": "DM839 21E Unit 21E Nonresidents Guided Only View Map (959 kB) Make a Custom Map",
+    "word_cancel_printed_in_dates_or_area": false,
+    "weapon_evidence": [],
+    "weapon_other_text": [],
+    "weapon_basis": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 20,
+     "text": "A bow and arrow, crossbow, or muzzleloader may be used to hunt during any open season unless otherwise restricted. Hunts or areas may be restricted to"
+    },
+    "weapon_note": "ADF&G's rule is any legal weapon unless the hunt or area is restricted. Weapons-restricted areas inside the unit (listed at the start of the unit's booklet pages) still apply.",
+    "huntplan_key": "DM839",
+    "hunt_key_basis": "ADF&G hunt number.",
+    "hunt_kind_agency_label": "Draw",
+    "null_reason": {
+     "tags_resident": "Not open to residents (Nonresidents only); the page still prints 'To be announced' for residents.",
+     "tags_nonresident": "ADF&G prints 'Up to 18 permits', a ceiling, not a fixed number."
+    },
+    "closed_to_nonresidents_note": {
+     "text": "Open to nonresidents. ADF&G: 'Nonresidents only'. A nonresident alien needs a licensed guide for all big game (AS 16.05.408).",
+     "laws": [
+      {
+       "law": "AS 16.05.408 (nonresident aliens)",
+       "file": "akleg_AS_16.05.407-408_nonresident_guide_requirement.html",
+       "text": "(a) It is a class A misdemeanor for a nonresident alien to hunt, pursue, or take a big game animal as defined by the Board of Game unless personally accompanied by (1) a registered guide-outfitter or a master guide-outfitter licensed under AS 08.54 who is providing big game hunting services to the nonresident alien under a contract with the nonresident alien; or (2) a class-A assistant guide or an assistant guide licensed under AS 08.54 who is employed by a registered guide-outfitter or a master guide-outfitter who has a contract to provide big game hunting services to the nonresident alien."
+      }
+     ],
+     "hunt_page_lines": [
+      "Permit holders MUST use an Alaska-licensed guide and CANNOT use a resident relative as a guide."
+     ]
+    },
+    "hunt_key": "DM839",
+    "agency_hunt_id": "DM839",
+    "data_file": "AK_2026_hunts.json"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "hunt_id": "DM160",
+   "name": "DM160 6A, Cape Suckling to Palm Point",
+   "species": "moose",
+   "units": [
+    "06A"
+   ],
+   "area_text": "6A, Cape Suckling to Palm Point",
+   "weapon": "any legal weapon",
+   "season_dates": [
+    {
+     "open": "2027-09-01",
+     "close": "2027-11-30",
+     "text": "09/01/2027 - 11/30/2027"
+    }
+   ],
+   "bag_limit": "One Bull",
+   "season_type": "controlled",
+   "tags_total": null,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Unit 6A, Cape Suckling to Palm Point Nonresidents Only",
+   "source": {
+    "file": "AK_web_hunt_details_DM160_latest.html",
+    "page": null,
+    "line": "Hunt Number: DM160 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: One Bull | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: 6A, Cape Suckling to Palm Point | Season Dates: 09/01/2027 - 11/30/2027 | Residency Restrictions: Nonresidents only"
+   },
+   "draws": [
+    {
+     "draw_id": "AK-2027-DRAWING",
+     "application_code": "DM160",
+     "choice_note": "Write this hunt number on the drawing application (up to six applications per species).",
+     "code_source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 7
+     }
+    },
+    {
+     "draw_id": "AK-2027-UNDERSUBSCRIBED",
+     "application_code": "DM160",
+     "choice_note": "Only if the hunt had fewer applicants than permits (posted the first Friday in March).",
+     "code_source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 7
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Not open to residents (ADF&G: Nonresidents only).",
+    "nonresident": "Hold or apply for an Alaska big game hunting license before applying (2027-2028 drawing supplement p.1). Not a U.S. citizen: an Alaska-licensed guide for any big game (hunting regulations p.10).",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+    },
+    "sources": [
+     {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 10,
+      "line": "Nonresident aliens (non-U.S. citizens) hunting any big game must be accompanied in the field by an Alaska-licensed guide and the guide must be within 100 yards of the nonresident alien when they attempt to take game."
+     }
+    ],
+    "note": "Restated closely from ADF&G's words with the page; the hunt's own conditions are quoted. Alaska has no points and no license drawing before the permit drawing."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 5,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": "It is your responsibility to check with the department for hunt closure information prior to hunting. Hunt information can be found at hunt.alaska.gov.",
+    "plain_words": "Up to 5 permits are drawn for this hunt. ADF&G says the number actually issued may be adjusted up or down after its population surveys.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 7,
+     "line": "DM160 up to 5 Sept. 1-Nov. 30"
+    },
+    "total_printed": "up to 5",
+    "adjusted_source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "line": "The number of permits actually issued may be adjusted up or down depending on the outcome of the most recent population surveys."
+    },
+    "how_to_check_source": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 15,
+     "line": "It is your responsibility to check with the department for hunt closure information prior to hunting."
+    }
+   },
+   "extra": {
+    "hunt_type": "Draw",
+    "species_on_page": "Moose",
+    "permits_total_text": null,
+    "permits_resident_text": null,
+    "permits_nonresident_text": null,
+    "permits_text_when_no_table": "Refer to the 2027–2028 drawing hunt supplement",
+    "residency_restrictions": "Nonresidents only",
+    "closed_to_residents": true,
+    "season_dates_text": "09/01/2027 - 11/30/2027",
+    "conditions_text": "Hunt Area: GMU 6A that includes all drainages into the Gulf of Alaska between Cape Suckling and Palm Point. Up to 15 bulls may be taken in drawing permit hunt DM160 in combination with registration permit hunt RM160. Hunt conditions and season dates can be changed by Emergency Order. Visit the Emergency Orders and Announcements page for more information.",
+    "list_page_description": "Unit 6A, Cape Suckling to Palm Point Nonresidents Only",
+    "list_page_row": "DM160 06A Unit 6A, Cape Suckling to Palm Point Nonresidents Only View Map (406 kB) Make a Custom Map",
+    "word_cancel_printed_in_dates_or_area": false,
+    "weapon_evidence": [],
+    "weapon_other_text": [],
+    "weapon_basis": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 20,
+     "text": "A bow and arrow, crossbow, or muzzleloader may be used to hunt during any open season unless otherwise restricted. Hunts or areas may be restricted to"
+    },
+    "weapon_note": "ADF&G's rule is any legal weapon unless the hunt or area is restricted. Weapons-restricted areas inside the unit (listed at the start of the unit's booklet pages) still apply.",
+    "huntplan_key": "DM160",
+    "hunt_key_basis": "ADF&G hunt number.",
+    "hunt_kind_agency_label": "Draw",
+    "null_reason": {
+     "tags_total": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+     "tags_resident": "Not open to residents (Nonresidents only).",
+     "tags_nonresident": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers."
+    },
+    "closed_to_nonresidents_note": {
+     "text": "Open to nonresidents. ADF&G: 'Nonresidents only'. A nonresident alien needs a licensed guide for all big game (AS 16.05.408).",
+     "laws": [
+      {
+       "law": "AS 16.05.408 (nonresident aliens)",
+       "file": "akleg_AS_16.05.407-408_nonresident_guide_requirement.html",
+       "text": "(a) It is a class A misdemeanor for a nonresident alien to hunt, pursue, or take a big game animal as defined by the Board of Game unless personally accompanied by (1) a registered guide-outfitter or a master guide-outfitter licensed under AS 08.54 who is providing big game hunting services to the nonresident alien under a contract with the nonresident alien; or (2) a class-A assistant guide or an assistant guide licensed under AS 08.54 who is employed by a registered guide-outfitter or a master guide-outfitter who has a contract to provide big game hunting services to the nonresident alien."
+      }
+     ],
+     "hunt_page_lines": []
+    },
+    "hunt_key": "DM160",
+    "agency_hunt_id": "DM160",
+    "data_file": "AK_2027_hunts.json"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "hunt_id": "DM167",
+   "name": "DM167 6C, West Copper River Delta",
+   "species": "moose",
+   "units": [
+    "06C"
+   ],
+   "area_text": "6C, West Copper River Delta",
+   "weapon": "any legal weapon",
+   "season_dates": [
+    {
+     "open": "2027-09-01",
+     "close": "2027-10-31",
+     "text": "09/01/2027 - 10/31/2027"
+    }
+   ],
+   "bag_limit": "One Bull",
+   "season_type": "controlled",
+   "tags_total": null,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": true,
+   "description": "Unit 6C Residents Only",
+   "source": {
+    "file": "AK_web_hunt_details_DM167_latest.html",
+    "page": null,
+    "line": "Hunt Number: DM167 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: One Bull | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: 6C, West Copper River Delta | Season Dates: 09/01/2027 - 10/31/2027 | Residency Restrictions: Alaska residents only"
+   },
+   "draws": [
+    {
+     "draw_id": "AK-2027-DRAWING",
+     "application_code": "DM167",
+     "choice_note": "Write this hunt number on the drawing application (up to six applications per species).",
+     "code_source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 7
+     }
+    },
+    {
+     "draw_id": "AK-2027-UNDERSUBSCRIBED",
+     "application_code": "DM167",
+     "choice_note": "Only if the hunt had fewer applicants than permits (posted the first Friday in March).",
+     "code_source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 7
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Hold or apply for an Alaska hunting license before applying; residents 17 and younger are exempt (2027-2028 drawing supplement p.1).",
+    "nonresident": "Not open to nonresidents (ADF&G: Alaska residents only).",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+    },
+    "sources": [
+     {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 10,
+      "line": "Nonresident aliens (non-U.S. citizens) hunting any big game must be accompanied in the field by an Alaska-licensed guide and the guide must be within 100 yards of the nonresident alien when they attempt to take game."
+     }
+    ],
+    "note": "Restated closely from ADF&G's words with the page; the hunt's own conditions are quoted. Alaska has no points and no license drawing before the permit drawing."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 20,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": "It is your responsibility to check with the department for hunt closure information prior to hunting. Hunt information can be found at hunt.alaska.gov.",
+    "plain_words": "Up to 20 permits are drawn for this hunt. ADF&G says the number actually issued may be adjusted up or down after its population surveys.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 7,
+     "line": "DM167 up to 20 Sept. 1-Oct. 31"
+    },
+    "total_printed": "up to 20",
+    "adjusted_source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "line": "The number of permits actually issued may be adjusted up or down depending on the outcome of the most recent population surveys."
+    },
+    "how_to_check_source": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 15,
+     "line": "It is your responsibility to check with the department for hunt closure information prior to hunting."
+    }
+   },
+   "extra": {
+    "hunt_type": "Draw",
+    "species_on_page": "Moose",
+    "permits_total_text": null,
+    "permits_resident_text": null,
+    "permits_nonresident_text": null,
+    "permits_text_when_no_table": "Refer to the 2027–2028 drawing hunt supplement",
+    "residency_restrictions": "Alaska residents only",
+    "closed_to_residents": false,
+    "season_dates_text": "09/01/2027 - 10/31/2027",
+    "conditions_text": "Hunt Area: GMU 6C Hunt conditions and season dates can be changed by Emergency Order. Visit the Emergency Orders and Announcements page for more information.",
+    "list_page_description": "Unit 6C Residents Only",
+    "list_page_row": "DM167 06C Unit 6C Residents Only View Map (458 kB) Make a Custom Map",
+    "word_cancel_printed_in_dates_or_area": false,
+    "weapon_evidence": [],
+    "weapon_other_text": [],
+    "weapon_basis": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 20,
+     "text": "A bow and arrow, crossbow, or muzzleloader may be used to hunt during any open season unless otherwise restricted. Hunts or areas may be restricted to"
+    },
+    "weapon_note": "ADF&G's rule is any legal weapon unless the hunt or area is restricted. Weapons-restricted areas inside the unit (listed at the start of the unit's booklet pages) still apply.",
+    "huntplan_key": "DM167",
+    "hunt_key_basis": "ADF&G hunt number.",
+    "hunt_kind_agency_label": "Draw",
+    "null_reason": {
+     "tags_total": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+     "tags_resident": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+     "tags_nonresident": "Not open to nonresidents (Alaska residents only)."
+    },
+    "closed_to_nonresidents_note": {
+     "text": "Not open to nonresidents. ADF&G: 'Alaska residents only'.",
+     "laws": []
+    },
+    "hunt_key": "DM167",
+    "agency_hunt_id": "DM167",
+    "data_file": "AK_2027_hunts.json"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "hunt_id": "DM335",
+   "name": "DM335 Unit 13A",
+   "species": "moose",
+   "units": [
+    "13A"
+   ],
+   "area_text": "Unit 13A",
+   "weapon": "any legal weapon",
+   "season_dates": [
+    {
+     "open": "2027-09-01",
+     "close": "2027-09-20",
+     "text": "09/01/2027 - 09/20/2027"
+    }
+   ],
+   "bag_limit": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+   "season_type": "controlled",
+   "tags_total": null,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Unit 13A Nonresidents only",
+   "source": {
+    "file": "AK_web_hunt_details_DM335_latest.html",
+    "page": null,
+    "line": "Hunt Number: DM335 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: Unit 13A | Season Dates: 09/01/2027 - 09/20/2027 | Residency Restrictions: Nonresidents only"
+   },
+   "draws": [
+    {
+     "draw_id": "AK-2027-DRAWING",
+     "application_code": "DM335",
+     "choice_note": "Write this hunt number on the drawing application (up to six applications per species).",
+     "code_source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 7
+     }
+    },
+    {
+     "draw_id": "AK-2027-UNDERSUBSCRIBED",
+     "application_code": "DM335",
+     "choice_note": "Only if the hunt had fewer applicants than permits (posted the first Friday in March).",
+     "code_source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 7
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Not open to residents (ADF&G: Nonresidents only).",
+    "nonresident": "Hold or apply for an Alaska big game hunting license before applying (2027-2028 drawing supplement p.1). Not a U.S. citizen: an Alaska-licensed guide for any big game (hunting regulations p.10). Units 7, 13, 14, 15 and 20: Basic Hunter Education if born after January 1, 1986 and 18 or older (under 18: the course or a qualified adult's supervision) (hunting regulations p.13). This hunt: 'Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field.' (ADF&G hunt page).",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+    },
+    "sources": [
+     {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 10,
+      "line": "Nonresident aliens (non-U.S. citizens) hunting any big game must be accompanied in the field by an Alaska-licensed guide and the guide must be within 100 yards of the nonresident alien when they attempt to take game."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 13,
+      "line": "If you were born after January 1, 1986 and are 18 years old or older, you must have successfully completed a Basic Hunter Education course before you hunt in the units listed above."
+     },
+     {
+      "file": "AK_web_hunt_details_DM335_latest.html",
+      "page": null,
+      "line": "Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field."
+     }
+    ],
+    "note": "Restated closely from ADF&G's words with the page; the hunt's own conditions are quoted. Alaska has no points and no license drawing before the permit drawing."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 15,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": "It is your responsibility to check with the department for hunt closure information prior to hunting. Hunt information can be found at hunt.alaska.gov.",
+    "plain_words": "15 permits are drawn for this hunt. ADF&G says the number actually issued may be adjusted up or down after its population surveys.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 7,
+     "line": "Nonresidents Only DM335 15 Sept. 1-Sept. 20 Bull with 50-inch or"
+    },
+    "total_printed": "15",
+    "adjusted_source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "line": "The number of permits actually issued may be adjusted up or down depending on the outcome of the most recent population surveys."
+    },
+    "how_to_check_source": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 15,
+     "line": "It is your responsibility to check with the department for hunt closure information prior to hunting."
+    }
+   },
+   "extra": {
+    "hunt_type": "Draw",
+    "species_on_page": "Moose",
+    "permits_total_text": null,
+    "permits_resident_text": null,
+    "permits_nonresident_text": null,
+    "permits_text_when_no_table": "Refer to the 2027–2028 drawing hunt supplement",
+    "residency_restrictions": "Nonresidents only",
+    "closed_to_residents": true,
+    "season_dates_text": "09/01/2027 - 09/20/2027",
+    "conditions_text": "Hunt Area: Game Management Unit 13A. Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field. Please see hunt.alaska.gov Hunt conditions and season dates can be changed by Emergency Order. Visit the Emergency Orders and Announcements page for more information.",
+    "list_page_description": "Unit 13A Nonresidents only",
+    "list_page_row": "DM335 13A Unit 13A Nonresidents only View Map (768 kB) Make a Custom Map",
+    "word_cancel_printed_in_dates_or_area": false,
+    "weapon_evidence": [],
+    "weapon_other_text": [],
+    "weapon_basis": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 20,
+     "text": "A bow and arrow, crossbow, or muzzleloader may be used to hunt during any open season unless otherwise restricted. Hunts or areas may be restricted to"
+    },
+    "weapon_note": "ADF&G's rule is any legal weapon unless the hunt or area is restricted. Weapons-restricted areas inside the unit (listed at the start of the unit's booklet pages) still apply.",
+    "huntplan_key": "DM335",
+    "hunt_key_basis": "ADF&G hunt number.",
+    "hunt_kind_agency_label": "Draw",
+    "null_reason": {
+     "tags_total": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+     "tags_resident": "Not open to residents (Nonresidents only).",
+     "tags_nonresident": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers."
+    },
+    "closed_to_nonresidents_note": {
+     "text": "Open to nonresidents. ADF&G: 'Nonresidents only'. A nonresident alien needs a licensed guide for all big game (AS 16.05.408).",
+     "laws": [
+      {
+       "law": "AS 16.05.408 (nonresident aliens)",
+       "file": "akleg_AS_16.05.407-408_nonresident_guide_requirement.html",
+       "text": "(a) It is a class A misdemeanor for a nonresident alien to hunt, pursue, or take a big game animal as defined by the Board of Game unless personally accompanied by (1) a registered guide-outfitter or a master guide-outfitter licensed under AS 08.54 who is providing big game hunting services to the nonresident alien under a contract with the nonresident alien; or (2) a class-A assistant guide or an assistant guide licensed under AS 08.54 who is employed by a registered guide-outfitter or a master guide-outfitter who has a contract to provide big game hunting services to the nonresident alien."
+      }
+     ],
+     "hunt_page_lines": []
+    },
+    "hunt_key": "DM335",
+    "agency_hunt_id": "DM335",
+    "data_file": "AK_2027_hunts.json"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "hunt_id": "DM336",
+   "name": "DM336 Unit 13B",
+   "species": "moose",
+   "units": [
+    "13B"
+   ],
+   "area_text": "Unit 13B",
+   "weapon": "any legal weapon",
+   "season_dates": [
+    {
+     "open": "2027-09-01",
+     "close": "2027-09-20",
+     "text": "09/01/2027 - 09/20/2027"
+    }
+   ],
+   "bag_limit": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+   "season_type": "controlled",
+   "tags_total": null,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Unit 13B Nonresidents only",
+   "source": {
+    "file": "AK_web_hunt_details_DM336_latest.html",
+    "page": null,
+    "line": "Hunt Number: DM336 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: Unit 13B | Season Dates: 09/01/2027 - 09/20/2027 | Residency Restrictions: Nonresidents only"
+   },
+   "draws": [
+    {
+     "draw_id": "AK-2027-DRAWING",
+     "application_code": "DM336",
+     "choice_note": "Write this hunt number on the drawing application (up to six applications per species).",
+     "code_source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 7
+     }
+    },
+    {
+     "draw_id": "AK-2027-UNDERSUBSCRIBED",
+     "application_code": "DM336",
+     "choice_note": "Only if the hunt had fewer applicants than permits (posted the first Friday in March).",
+     "code_source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 7
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Not open to residents (ADF&G: Nonresidents only).",
+    "nonresident": "Hold or apply for an Alaska big game hunting license before applying (2027-2028 drawing supplement p.1). Not a U.S. citizen: an Alaska-licensed guide for any big game (hunting regulations p.10). Units 7, 13, 14, 15 and 20: Basic Hunter Education if born after January 1, 1986 and 18 or older (under 18: the course or a qualified adult's supervision) (hunting regulations p.13). This hunt: 'Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field.' (ADF&G hunt page).",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+    },
+    "sources": [
+     {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 10,
+      "line": "Nonresident aliens (non-U.S. citizens) hunting any big game must be accompanied in the field by an Alaska-licensed guide and the guide must be within 100 yards of the nonresident alien when they attempt to take game."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 13,
+      "line": "If you were born after January 1, 1986 and are 18 years old or older, you must have successfully completed a Basic Hunter Education course before you hunt in the units listed above."
+     },
+     {
+      "file": "AK_web_hunt_details_DM336_latest.html",
+      "page": null,
+      "line": "Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field."
+     }
+    ],
+    "note": "Restated closely from ADF&G's words with the page; the hunt's own conditions are quoted. Alaska has no points and no license drawing before the permit drawing."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 25,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": "It is your responsibility to check with the department for hunt closure information prior to hunting. Hunt information can be found at hunt.alaska.gov.",
+    "plain_words": "25 permits are drawn for this hunt. ADF&G says the number actually issued may be adjusted up or down after its population surveys.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 7,
+     "line": "Nonresidents Only DM336 25 Sept. 1-Sept. 20"
+    },
+    "total_printed": "25",
+    "adjusted_source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "line": "The number of permits actually issued may be adjusted up or down depending on the outcome of the most recent population surveys."
+    },
+    "how_to_check_source": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 15,
+     "line": "It is your responsibility to check with the department for hunt closure information prior to hunting."
+    }
+   },
+   "extra": {
+    "hunt_type": "Draw",
+    "species_on_page": "Moose",
+    "permits_total_text": null,
+    "permits_resident_text": null,
+    "permits_nonresident_text": null,
+    "permits_text_when_no_table": "Refer to the 2027–2028 drawing hunt supplement",
+    "residency_restrictions": "Nonresidents only",
+    "closed_to_residents": true,
+    "season_dates_text": "09/01/2027 - 09/20/2027",
+    "conditions_text": "Hunt Area: Game Management Unit 13B. Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field. Please see hunt.alaska.gov Hunt conditions and season dates can be changed by Emergency Order. Visit the Emergency Orders and Announcements page for more information.",
+    "list_page_description": "Unit 13B Nonresidents only",
+    "list_page_row": "DM336 13B Unit 13B Nonresidents only View Map (707 kB) Make a Custom Map",
+    "word_cancel_printed_in_dates_or_area": false,
+    "weapon_evidence": [],
+    "weapon_other_text": [],
+    "weapon_basis": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 20,
+     "text": "A bow and arrow, crossbow, or muzzleloader may be used to hunt during any open season unless otherwise restricted. Hunts or areas may be restricted to"
+    },
+    "weapon_note": "ADF&G's rule is any legal weapon unless the hunt or area is restricted. Weapons-restricted areas inside the unit (listed at the start of the unit's booklet pages) still apply.",
+    "huntplan_key": "DM336",
+    "hunt_key_basis": "ADF&G hunt number.",
+    "hunt_kind_agency_label": "Draw",
+    "null_reason": {
+     "tags_total": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+     "tags_resident": "Not open to residents (Nonresidents only).",
+     "tags_nonresident": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers."
+    },
+    "closed_to_nonresidents_note": {
+     "text": "Open to nonresidents. ADF&G: 'Nonresidents only'. A nonresident alien needs a licensed guide for all big game (AS 16.05.408).",
+     "laws": [
+      {
+       "law": "AS 16.05.408 (nonresident aliens)",
+       "file": "akleg_AS_16.05.407-408_nonresident_guide_requirement.html",
+       "text": "(a) It is a class A misdemeanor for a nonresident alien to hunt, pursue, or take a big game animal as defined by the Board of Game unless personally accompanied by (1) a registered guide-outfitter or a master guide-outfitter licensed under AS 08.54 who is providing big game hunting services to the nonresident alien under a contract with the nonresident alien; or (2) a class-A assistant guide or an assistant guide licensed under AS 08.54 who is employed by a registered guide-outfitter or a master guide-outfitter who has a contract to provide big game hunting services to the nonresident alien."
+      }
+     ],
+     "hunt_page_lines": []
+    },
+    "hunt_key": "DM336",
+    "agency_hunt_id": "DM336",
+    "data_file": "AK_2027_hunts.json"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "hunt_id": "DM337",
+   "name": "DM337 Unit 13C",
+   "species": "moose",
+   "units": [
+    "13C"
+   ],
+   "area_text": "Unit 13C",
+   "weapon": "any legal weapon",
+   "season_dates": [
+    {
+     "open": "2027-09-01",
+     "close": "2027-09-20",
+     "text": "09/01/2027 - 09/20/2027"
+    }
+   ],
+   "bag_limit": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+   "season_type": "controlled",
+   "tags_total": null,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Unit 13C Nonresidents only",
+   "source": {
+    "file": "AK_web_hunt_details_DM337_latest.html",
+    "page": null,
+    "line": "Hunt Number: DM337 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: Unit 13C | Season Dates: 09/01/2027 - 09/20/2027 | Residency Restrictions: Nonresidents only"
+   },
+   "draws": [
+    {
+     "draw_id": "AK-2027-DRAWING",
+     "application_code": "DM337",
+     "choice_note": "Write this hunt number on the drawing application (up to six applications per species).",
+     "code_source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 7
+     }
+    },
+    {
+     "draw_id": "AK-2027-UNDERSUBSCRIBED",
+     "application_code": "DM337",
+     "choice_note": "Only if the hunt had fewer applicants than permits (posted the first Friday in March).",
+     "code_source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 7
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Not open to residents (ADF&G: Nonresidents only).",
+    "nonresident": "Hold or apply for an Alaska big game hunting license before applying (2027-2028 drawing supplement p.1). Not a U.S. citizen: an Alaska-licensed guide for any big game (hunting regulations p.10). Units 7, 13, 14, 15 and 20: Basic Hunter Education if born after January 1, 1986 and 18 or older (under 18: the course or a qualified adult's supervision) (hunting regulations p.13). This hunt: 'Hunt Area: Game Management Unit 13C Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field.' (ADF&G hunt page).",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+    },
+    "sources": [
+     {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 10,
+      "line": "Nonresident aliens (non-U.S. citizens) hunting any big game must be accompanied in the field by an Alaska-licensed guide and the guide must be within 100 yards of the nonresident alien when they attempt to take game."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 13,
+      "line": "If you were born after January 1, 1986 and are 18 years old or older, you must have successfully completed a Basic Hunter Education course before you hunt in the units listed above."
+     },
+     {
+      "file": "AK_web_hunt_details_DM337_latest.html",
+      "page": null,
+      "line": "Hunt Area: Game Management Unit 13C Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field."
+     }
+    ],
+    "note": "Restated closely from ADF&G's words with the page; the hunt's own conditions are quoted. Alaska has no points and no license drawing before the permit drawing."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 15,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": "It is your responsibility to check with the department for hunt closure information prior to hunting. Hunt information can be found at hunt.alaska.gov.",
+    "plain_words": "15 permits are drawn for this hunt. ADF&G says the number actually issued may be adjusted up or down after its population surveys.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 7,
+     "line": "DM337 15 Sept. 1-Sept. 20"
+    },
+    "total_printed": "15",
+    "adjusted_source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "line": "The number of permits actually issued may be adjusted up or down depending on the outcome of the most recent population surveys."
+    },
+    "how_to_check_source": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 15,
+     "line": "It is your responsibility to check with the department for hunt closure information prior to hunting."
+    }
+   },
+   "extra": {
+    "hunt_type": "Draw",
+    "species_on_page": "Moose",
+    "permits_total_text": null,
+    "permits_resident_text": null,
+    "permits_nonresident_text": null,
+    "permits_text_when_no_table": "Refer to the 2027–2028 drawing hunt supplement",
+    "residency_restrictions": "Nonresidents only",
+    "closed_to_residents": true,
+    "season_dates_text": "09/01/2027 - 09/20/2027",
+    "conditions_text": "Hunt Area: Game Management Unit 13C Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field. Please see hunt.alaska.gov Hunt conditions and season dates can be changed by Emergency Order. Visit the Emergency Orders and Announcements page for more information.",
+    "list_page_description": "Unit 13C Nonresidents only",
+    "list_page_row": "DM337 13C Unit 13C Nonresidents only View Map (670 kB) Make a Custom Map",
+    "word_cancel_printed_in_dates_or_area": false,
+    "weapon_evidence": [],
+    "weapon_other_text": [],
+    "weapon_basis": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 20,
+     "text": "A bow and arrow, crossbow, or muzzleloader may be used to hunt during any open season unless otherwise restricted. Hunts or areas may be restricted to"
+    },
+    "weapon_note": "ADF&G's rule is any legal weapon unless the hunt or area is restricted. Weapons-restricted areas inside the unit (listed at the start of the unit's booklet pages) still apply.",
+    "huntplan_key": "DM337",
+    "hunt_key_basis": "ADF&G hunt number.",
+    "hunt_kind_agency_label": "Draw",
+    "null_reason": {
+     "tags_total": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+     "tags_resident": "Not open to residents (Nonresidents only).",
+     "tags_nonresident": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers."
+    },
+    "closed_to_nonresidents_note": {
+     "text": "Open to nonresidents. ADF&G: 'Nonresidents only'. A nonresident alien needs a licensed guide for all big game (AS 16.05.408).",
+     "laws": [
+      {
+       "law": "AS 16.05.408 (nonresident aliens)",
+       "file": "akleg_AS_16.05.407-408_nonresident_guide_requirement.html",
+       "text": "(a) It is a class A misdemeanor for a nonresident alien to hunt, pursue, or take a big game animal as defined by the Board of Game unless personally accompanied by (1) a registered guide-outfitter or a master guide-outfitter licensed under AS 08.54 who is providing big game hunting services to the nonresident alien under a contract with the nonresident alien; or (2) a class-A assistant guide or an assistant guide licensed under AS 08.54 who is employed by a registered guide-outfitter or a master guide-outfitter who has a contract to provide big game hunting services to the nonresident alien."
+      }
+     ],
+     "hunt_page_lines": []
+    },
+    "hunt_key": "DM337",
+    "agency_hunt_id": "DM337",
+    "data_file": "AK_2027_hunts.json"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "hunt_id": "DM338",
+   "name": "DM338 Unit 13D",
+   "species": "moose",
+   "units": [
+    "13D"
+   ],
+   "area_text": "Unit 13D",
+   "weapon": "any legal weapon",
+   "season_dates": [
+    {
+     "open": "2027-09-01",
+     "close": "2027-09-20",
+     "text": "09/01/2027 - 09/20/2027"
+    }
+   ],
+   "bag_limit": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+   "season_type": "controlled",
+   "tags_total": null,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Unit 13D Nonresidents only",
+   "source": {
+    "file": "AK_web_hunt_details_DM338_latest.html",
+    "page": null,
+    "line": "Hunt Number: DM338 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: Unit 13D | Season Dates: 09/01/2027 - 09/20/2027 | Residency Restrictions: Nonresidents only"
+   },
+   "draws": [
+    {
+     "draw_id": "AK-2027-DRAWING",
+     "application_code": "DM338",
+     "choice_note": "Write this hunt number on the drawing application (up to six applications per species).",
+     "code_source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 7
+     }
+    },
+    {
+     "draw_id": "AK-2027-UNDERSUBSCRIBED",
+     "application_code": "DM338",
+     "choice_note": "Only if the hunt had fewer applicants than permits (posted the first Friday in March).",
+     "code_source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 7
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Not open to residents (ADF&G: Nonresidents only).",
+    "nonresident": "Hold or apply for an Alaska big game hunting license before applying (2027-2028 drawing supplement p.1). Not a U.S. citizen: an Alaska-licensed guide for any big game (hunting regulations p.10). Units 7, 13, 14, 15 and 20: Basic Hunter Education if born after January 1, 1986 and 18 or older (under 18: the course or a qualified adult's supervision) (hunting regulations p.13). This hunt: 'Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field.' (ADF&G hunt page).",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+    },
+    "sources": [
+     {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 10,
+      "line": "Nonresident aliens (non-U.S. citizens) hunting any big game must be accompanied in the field by an Alaska-licensed guide and the guide must be within 100 yards of the nonresident alien when they attempt to take game."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 13,
+      "line": "If you were born after January 1, 1986 and are 18 years old or older, you must have successfully completed a Basic Hunter Education course before you hunt in the units listed above."
+     },
+     {
+      "file": "AK_web_hunt_details_DM338_latest.html",
+      "page": null,
+      "line": "Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field."
+     }
+    ],
+    "note": "Restated closely from ADF&G's words with the page; the hunt's own conditions are quoted. Alaska has no points and no license drawing before the permit drawing."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 25,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": "It is your responsibility to check with the department for hunt closure information prior to hunting. Hunt information can be found at hunt.alaska.gov.",
+    "plain_words": "25 permits are drawn for this hunt. ADF&G says the number actually issued may be adjusted up or down after its population surveys.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 7,
+     "line": "DM338 25 Sept. 1-Sept. 20"
+    },
+    "total_printed": "25",
+    "adjusted_source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "line": "The number of permits actually issued may be adjusted up or down depending on the outcome of the most recent population surveys."
+    },
+    "how_to_check_source": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 15,
+     "line": "It is your responsibility to check with the department for hunt closure information prior to hunting."
+    }
+   },
+   "extra": {
+    "hunt_type": "Draw",
+    "species_on_page": "Moose",
+    "permits_total_text": null,
+    "permits_resident_text": null,
+    "permits_nonresident_text": null,
+    "permits_text_when_no_table": "Refer to the 2027–2028 drawing hunt supplement",
+    "residency_restrictions": "Nonresidents only",
+    "closed_to_residents": true,
+    "season_dates_text": "09/01/2027 - 09/20/2027",
+    "conditions_text": "Hunt Area: Game Management Unit 13D. Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field. Please see hunt.alaska.gov Hunt conditions and season dates can be changed by Emergency Order. Visit the Emergency Orders and Announcements page for more information.",
+    "list_page_description": "Unit 13D Nonresidents only",
+    "list_page_row": "DM338 13D Unit 13D Nonresidents only View Map (812 kB) Make a Custom Map",
+    "word_cancel_printed_in_dates_or_area": false,
+    "weapon_evidence": [],
+    "weapon_other_text": [],
+    "weapon_basis": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 20,
+     "text": "A bow and arrow, crossbow, or muzzleloader may be used to hunt during any open season unless otherwise restricted. Hunts or areas may be restricted to"
+    },
+    "weapon_note": "ADF&G's rule is any legal weapon unless the hunt or area is restricted. Weapons-restricted areas inside the unit (listed at the start of the unit's booklet pages) still apply.",
+    "huntplan_key": "DM338",
+    "hunt_key_basis": "ADF&G hunt number.",
+    "hunt_kind_agency_label": "Draw",
+    "null_reason": {
+     "tags_total": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+     "tags_resident": "Not open to residents (Nonresidents only).",
+     "tags_nonresident": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers."
+    },
+    "closed_to_nonresidents_note": {
+     "text": "Open to nonresidents. ADF&G: 'Nonresidents only'. A nonresident alien needs a licensed guide for all big game (AS 16.05.408).",
+     "laws": [
+      {
+       "law": "AS 16.05.408 (nonresident aliens)",
+       "file": "akleg_AS_16.05.407-408_nonresident_guide_requirement.html",
+       "text": "(a) It is a class A misdemeanor for a nonresident alien to hunt, pursue, or take a big game animal as defined by the Board of Game unless personally accompanied by (1) a registered guide-outfitter or a master guide-outfitter licensed under AS 08.54 who is providing big game hunting services to the nonresident alien under a contract with the nonresident alien; or (2) a class-A assistant guide or an assistant guide licensed under AS 08.54 who is employed by a registered guide-outfitter or a master guide-outfitter who has a contract to provide big game hunting services to the nonresident alien."
+      }
+     ],
+     "hunt_page_lines": []
+    },
+    "hunt_key": "DM338",
+    "agency_hunt_id": "DM338",
+    "data_file": "AK_2027_hunts.json"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "hunt_id": "DM339",
+   "name": "DM339 Unit 13E",
+   "species": "moose",
+   "units": [
+    "13E"
+   ],
+   "area_text": "Unit 13E",
+   "weapon": "any legal weapon",
+   "season_dates": [
+    {
+     "open": "2027-09-01",
+     "close": "2027-09-20",
+     "text": "09/01/2027 - 09/20/2027"
+    }
+   ],
+   "bag_limit": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+   "season_type": "controlled",
+   "tags_total": null,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Unit 13E Nonresidents only",
+   "source": {
+    "file": "AK_web_hunt_details_DM339_latest.html",
+    "page": null,
+    "line": "Hunt Number: DM339 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: Unit 13E | Season Dates: 09/01/2027 - 09/20/2027 | Residency Restrictions: Nonresidents only"
+   },
+   "draws": [
+    {
+     "draw_id": "AK-2027-DRAWING",
+     "application_code": "DM339",
+     "choice_note": "Write this hunt number on the drawing application (up to six applications per species).",
+     "code_source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 7
+     }
+    },
+    {
+     "draw_id": "AK-2027-UNDERSUBSCRIBED",
+     "application_code": "DM339",
+     "choice_note": "Only if the hunt had fewer applicants than permits (posted the first Friday in March).",
+     "code_source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 7
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Not open to residents (ADF&G: Nonresidents only).",
+    "nonresident": "Hold or apply for an Alaska big game hunting license before applying (2027-2028 drawing supplement p.1). Not a U.S. citizen: an Alaska-licensed guide for any big game (hunting regulations p.10). Units 7, 13, 14, 15 and 20: Basic Hunter Education if born after January 1, 1986 and 18 or older (under 18: the course or a qualified adult's supervision) (hunting regulations p.13). This hunt: 'Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field.' (ADF&G hunt page).",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+    },
+    "sources": [
+     {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 10,
+      "line": "Nonresident aliens (non-U.S. citizens) hunting any big game must be accompanied in the field by an Alaska-licensed guide and the guide must be within 100 yards of the nonresident alien when they attempt to take game."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 13,
+      "line": "If you were born after January 1, 1986 and are 18 years old or older, you must have successfully completed a Basic Hunter Education course before you hunt in the units listed above."
+     },
+     {
+      "file": "AK_web_hunt_details_DM339_latest.html",
+      "page": null,
+      "line": "Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field."
+     }
+    ],
+    "note": "Restated closely from ADF&G's words with the page; the hunt's own conditions are quoted. Alaska has no points and no license drawing before the permit drawing."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 25,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": "It is your responsibility to check with the department for hunt closure information prior to hunting. Hunt information can be found at hunt.alaska.gov.",
+    "plain_words": "25 permits are drawn for this hunt. ADF&G says the number actually issued may be adjusted up or down after its population surveys.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 7,
+     "line": "DM339 25 Sept. 1-Sept. 20"
+    },
+    "total_printed": "25",
+    "adjusted_source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "line": "The number of permits actually issued may be adjusted up or down depending on the outcome of the most recent population surveys."
+    },
+    "how_to_check_source": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 15,
+     "line": "It is your responsibility to check with the department for hunt closure information prior to hunting."
+    }
+   },
+   "extra": {
+    "hunt_type": "Draw",
+    "species_on_page": "Moose",
+    "permits_total_text": null,
+    "permits_resident_text": null,
+    "permits_nonresident_text": null,
+    "permits_text_when_no_table": "Refer to the 2027–2028 drawing hunt supplement",
+    "residency_restrictions": "Nonresidents only",
+    "closed_to_residents": true,
+    "season_dates_text": "09/01/2027 - 09/20/2027",
+    "conditions_text": "Hunt Area: Game Management Unit 13E. Nonresident moose hunters are required to successfully complete a Nonresident Moose Hunter Orientation course prior to hunting, proof of completion is required in the field. Please see hunt.alaska.gov Hunt conditions and season dates can be changed by Emergency Order. Visit the Emergency Orders and Announcements page for more information.",
+    "list_page_description": "Unit 13E Nonresidents only",
+    "list_page_row": "DM339 13E Unit 13E Nonresidents only View Map (901 kB) Make a Custom Map",
+    "word_cancel_printed_in_dates_or_area": false,
+    "weapon_evidence": [],
+    "weapon_other_text": [],
+    "weapon_basis": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 20,
+     "text": "A bow and arrow, crossbow, or muzzleloader may be used to hunt during any open season unless otherwise restricted. Hunts or areas may be restricted to"
+    },
+    "weapon_note": "ADF&G's rule is any legal weapon unless the hunt or area is restricted. Weapons-restricted areas inside the unit (listed at the start of the unit's booklet pages) still apply.",
+    "huntplan_key": "DM339",
+    "hunt_key_basis": "ADF&G hunt number.",
+    "hunt_kind_agency_label": "Draw",
+    "null_reason": {
+     "tags_total": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+     "tags_resident": "Not open to residents (Nonresidents only).",
+     "tags_nonresident": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers."
+    },
+    "closed_to_nonresidents_note": {
+     "text": "Open to nonresidents. ADF&G: 'Nonresidents only'. A nonresident alien needs a licensed guide for all big game (AS 16.05.408).",
+     "laws": [
+      {
+       "law": "AS 16.05.408 (nonresident aliens)",
+       "file": "akleg_AS_16.05.407-408_nonresident_guide_requirement.html",
+       "text": "(a) It is a class A misdemeanor for a nonresident alien to hunt, pursue, or take a big game animal as defined by the Board of Game unless personally accompanied by (1) a registered guide-outfitter or a master guide-outfitter licensed under AS 08.54 who is providing big game hunting services to the nonresident alien under a contract with the nonresident alien; or (2) a class-A assistant guide or an assistant guide licensed under AS 08.54 who is employed by a registered guide-outfitter or a master guide-outfitter who has a contract to provide big game hunting services to the nonresident alien."
+      }
+     ],
+     "hunt_page_lines": []
+    },
+    "hunt_key": "DM339",
+    "agency_hunt_id": "DM339",
+    "data_file": "AK_2027_hunts.json"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "hunt_id": "DM421",
+   "name": "DM421 14C, JBER Qualified Disabled Veterans",
+   "species": "moose",
+   "units": [
+    "14C"
+   ],
+   "area_text": "14C, JBER Qualified Disabled Veterans",
+   "weapon": "muzzleloader",
+   "season_dates": [
+    {
+     "open": "2027-09-01",
+     "close": "2028-01-15",
+     "text": "09/01/2027 - 01/15/2028"
+    }
+   ],
+   "bag_limit": "Either sex; calf moose are legal in this hunt. A wounded moose counts towards your bag limit.",
+   "season_type": "controlled",
+   "tags_total": null,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Unit 14C, portions of Joint Base Elmendorf-Richardson Management Area (former Fort Richardson portion) Certified Muzzleloader Hunters Only Qualified Disabled Veterans and Qualified Disabled Active Duty Military Only",
+   "source": {
+    "file": "AK_web_hunt_details_DM421_latest.html",
+    "page": null,
+    "line": "Hunt Number: DM421 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Either sex; calf moose are legal in this hunt. A wounded moose counts towards your bag limit. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: 14C, JBER Qualified Disabled Veterans | Season Dates: 09/01/2027 - 01/15/2028 | Residency Restrictions: Hunt available to Nonresidents Hunt available to Alaska residents"
+   },
+   "draws": [
+    {
+     "draw_id": "AK-2027-DRAWING",
+     "application_code": "DM421",
+     "choice_note": "Write this hunt number on the drawing application (up to six applications per species).",
+     "code_source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 9
+     }
+    },
+    {
+     "draw_id": "AK-2027-UNDERSUBSCRIBED",
+     "application_code": "DM421",
+     "choice_note": "Only if the hunt had fewer applicants than permits (posted the first Friday in March).",
+     "code_source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 9
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Hold or apply for an Alaska hunting license before applying; residents 17 and younger are exempt (2027-2028 drawing supplement p.1). Units 7, 13, 14, 15 and 20: Basic Hunter Education if born after January 1, 1986 and 18 or older (under 18: the course or a qualified adult's supervision) (hunting regulations p.13). This hunt: 'Muzzleloaders: You must be certified through a department approved basic hunter education class, in addition to a muzzleloader certification class, prior to hunting in DM421.' (ADF&G hunt page). This hunt: 'Permits will be issued to successful applicants after attending a mandatory orientation on a date(s) to be announced.' (ADF&G hunt page).",
+    "nonresident": "Hold or apply for an Alaska big game hunting license before applying (2027-2028 drawing supplement p.1). Not a U.S. citizen: an Alaska-licensed guide for any big game (hunting regulations p.10). Units 7, 13, 14, 15 and 20: Basic Hunter Education if born after January 1, 1986 and 18 or older (under 18: the course or a qualified adult's supervision) (hunting regulations p.13). This hunt: 'Muzzleloaders: You must be certified through a department approved basic hunter education class, in addition to a muzzleloader certification class, prior to hunting in DM421.' (ADF&G hunt page). This hunt: 'Permits will be issued to successful applicants after attending a mandatory orientation on a date(s) to be announced.' (ADF&G hunt page).",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+    },
+    "sources": [
+     {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 10,
+      "line": "Nonresident aliens (non-U.S. citizens) hunting any big game must be accompanied in the field by an Alaska-licensed guide and the guide must be within 100 yards of the nonresident alien when they attempt to take game."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 13,
+      "line": "If you were born after January 1, 1986 and are 18 years old or older, you must have successfully completed a Basic Hunter Education course before you hunt in the units listed above."
+     },
+     {
+      "file": "AK_web_hunt_details_DM421_latest.html",
+      "page": null,
+      "line": "Muzzleloaders: You must be certified through a department approved basic hunter education class, in addition to a muzzleloader certification class, prior to hunting in DM421."
+     },
+     {
+      "file": "AK_web_hunt_details_DM421_latest.html",
+      "page": null,
+      "line": "Permits will be issued to successful applicants after attending a mandatory orientation on a date(s) to be announced."
+     }
+    ],
+    "note": "Restated closely from ADF&G's words with the page; the hunt's own conditions are quoted. Alaska has no points and no license drawing before the permit drawing."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 3,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": "It is your responsibility to check with the department for hunt closure information prior to hunting. Hunt information can be found at hunt.alaska.gov.",
+    "plain_words": "3 permits are drawn for this hunt. ADF&G says the number actually issued may be adjusted up or down after its population surveys.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 9,
+     "line": "DM421 3 Either Sex"
+    },
+    "total_printed": "3",
+    "adjusted_source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "line": "The number of permits actually issued may be adjusted up or down depending on the outcome of the most recent population surveys."
+    },
+    "how_to_check_source": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 15,
+     "line": "It is your responsibility to check with the department for hunt closure information prior to hunting."
+    }
+   },
+   "extra": {
+    "hunt_type": "Draw",
+    "species_on_page": "Moose",
+    "permits_total_text": null,
+    "permits_resident_text": null,
+    "permits_nonresident_text": null,
+    "permits_text_when_no_table": "Refer to the 2027–2028 drawing hunt supplement",
+    "residency_restrictions": "Hunt available to Nonresidents Hunt available to Alaska residents",
+    "closed_to_residents": false,
+    "season_dates_text": "09/01/2027 - 01/15/2028",
+    "conditions_text": "Hunt Area: That portion of JBER north of Eagle River in training areas 401, 402 west of the southern most portion of Conners Beach Loop Road and west of a line extending from 61.392385, -149.576637 at the intersection of Conners Beach Loop Road and June Lake Trail north to 61.406848, -149.576637 on the installation boundary, 403 excluding Malemute Drop Zone and the MPTR Range, 404 west of Clunie Lake Road, 406 from west edge of the Engineer Expressway and McLaughlin Range to the east edge (cleared or non-wooded portion) of the IPBC Range and north of trail running from -149.6867450 61.3331381 to -149.6807148 61.3344600, 407 east of Route Bravo Road, 408 excluding the gravel pit south of Artillery Road, and 409 west of Relay Ridge Trail, excluding Niebar Drop Zone; when open in Rec Access. Muzzleloaders: You must be certified through a department approved basic hunter education class, in addition to a muzzleloader certification class, prior to hunting in DM421. Call 267-2187 for more information on these classes. Check in/out on a daily basis. Warning: JBER hunts are subject to closure due to military operations. Hunts may be stopped for specific time periods or limited to specific areas on short (6 hours) notice. Permits will be issued to successful applicants after attending a mandatory orientation on a date(s) to be announced. JBER will require successful applicants to pay a $175 access fee, and may require successful applicants to demonstrate proficiency with the weapon they intend to use. Hunt conditions and season dates can be changed by Emergency Order. Visit the Emergency Orders and Announcements page for more information.",
+    "list_page_description": "Unit 14C, portions of Joint Base Elmendorf-Richardson Management Area (former Fort Richardson portion) Certified Muzzleloader Hunters Only Qualified Disabled Veterans and Qualified Disabled Active Duty Military Only",
+    "list_page_row": "DM421 14C Unit 14C, portions of Joint Base Elmendorf-Richardson Management Area (former Fort Richardson portion) Certified Muzzleloader Hunters Only Qualified Disabled Veterans and Qualified Disabled Active Duty Military Only View Map (2,240 kB) Make a Custom Map",
+    "word_cancel_printed_in_dates_or_area": false,
+    "weapon_evidence": [
+     {
+      "source": "ADF&G list of every hunt, 'Hunt Description'",
+      "file": "AK_web_huntingmaps_byspecies_all_hunts.html",
+      "page": null,
+      "words": "Certified Muzzleloader Hunters Only",
+      "text": "Unit 14C, portions of Joint Base Elmendorf-Richardson Management Area (former Fort Richardson portion) Certified Muzzleloader Hunters Only Qualified Disabled Veterans and Qualified Disabled Active Duty Military Only",
+      "applies_to": "whole hunt",
+      "weapon": "muzzleloader"
+     },
+     {
+      "source": "regulations booklet, unit page",
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 84,
+      "words": "by muzzleloader only",
+      "text": "One moose by muzzleloader only by permit",
+      "applies_to": "whole hunt",
+      "weapon": "muzzleloader"
+     }
+    ],
+    "weapon_other_text": [
+     {
+      "source": "hunt page, conditions",
+      "file": "AK_web_hunt_details_DM421_latest.html",
+      "text": "Muzzleloaders: You must be certified through a department approved basic hunter education class, in addition to a muzzleloader certification class, prior to hunting in DM421."
+     },
+     {
+      "source": "hunt page, conditions",
+      "file": "AK_web_hunt_details_DM421_latest.html",
+      "text": "JBER will require successful applicants to pay a $175 access fee, and may require successful applicants to demonstrate proficiency with the weapon they intend to use."
+     }
+    ],
+    "huntplan_key": "DM421",
+    "hunt_key_basis": "ADF&G hunt number.",
+    "hunt_kind_agency_label": "Draw",
+    "null_reason": {
+     "tags_total": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+     "tags_resident": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+     "tags_nonresident": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers."
+    },
+    "closed_to_nonresidents_note": {
+     "text": "Open to nonresidents. ADF&G: 'Hunt available to Nonresidents Hunt available to Alaska residents'. A nonresident alien needs a licensed guide for all big game (AS 16.05.408).",
+     "laws": [
+      {
+       "law": "AS 16.05.408 (nonresident aliens)",
+       "file": "akleg_AS_16.05.407-408_nonresident_guide_requirement.html",
+       "text": "(a) It is a class A misdemeanor for a nonresident alien to hunt, pursue, or take a big game animal as defined by the Board of Game unless personally accompanied by (1) a registered guide-outfitter or a master guide-outfitter licensed under AS 08.54 who is providing big game hunting services to the nonresident alien under a contract with the nonresident alien; or (2) a class-A assistant guide or an assistant guide licensed under AS 08.54 who is employed by a registered guide-outfitter or a master guide-outfitter who has a contract to provide big game hunting services to the nonresident alien."
+      }
+     ],
+     "hunt_page_lines": []
+    },
+    "hunt_key": "DM421",
+    "agency_hunt_id": "DM421",
+    "data_file": "AK_2027_hunts.json"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "hunt_id": "DM837",
+   "name": "DM837 21E - Middle Yukon",
+   "species": "moose",
+   "units": [
+    "21E"
+   ],
+   "area_text": "21E - Middle Yukon",
+   "weapon": "any legal weapon",
+   "season_dates": [
+    {
+     "open": "2027-09-05",
+     "close": "2027-09-25",
+     "text": "09/05/2027 - 09/25/2027"
+    }
+   ],
+   "bag_limit": "Bull with 50-inch antlers or antlers with 4 or more brow tines on at least one side.",
+   "season_type": "controlled",
+   "tags_total": null,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Unit 21E Nonresidents Nonguided Only",
+   "source": {
+    "file": "AK_web_hunt_details_DM837_latest.html",
+    "page": null,
+    "line": "Hunt Number: DM837 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch antlers or antlers with 4 or more brow tines on at least one side. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: 21E - Middle Yukon | Season Dates: 09/05/2027 - 09/25/2027 | Residency Restrictions: Nonresidents only"
+   },
+   "draws": [
+    {
+     "draw_id": "AK-2027-DRAWING",
+     "application_code": "DM837",
+     "choice_note": "Write this hunt number on the drawing application (up to six applications per species).",
+     "code_source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1
+     }
+    },
+    {
+     "draw_id": "AK-2027-UNDERSUBSCRIBED",
+     "application_code": "DM837",
+     "choice_note": "Only if the hunt had fewer applicants than permits (posted the first Friday in March).",
+     "code_source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Not open to residents (ADF&G: Nonresidents only).",
+    "nonresident": "Hold or apply for an Alaska big game hunting license before applying (2027-2028 drawing supplement p.1). Not a U.S. citizen: an Alaska-licensed guide for any big game (hunting regulations p.10). This hunt: '- Permit holders must complete the Nonresident Moose Hunter Orientation online at https://hunt.alaska.gov , proof of completion is required in the field, see page 31 in the regulations.' (ADF&G hunt page).",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+    },
+    "sources": [
+     {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 10,
+      "line": "Nonresident aliens (non-U.S. citizens) hunting any big game must be accompanied in the field by an Alaska-licensed guide and the guide must be within 100 yards of the nonresident alien when they attempt to take game."
+     },
+     {
+      "file": "AK_web_hunt_details_DM837_latest.html",
+      "page": null,
+      "line": "- Permit holders must complete the Nonresident Moose Hunter Orientation online at https://hunt.alaska.gov , proof of completion is required in the field, see page 31 in the regulations."
+     }
+    ],
+    "note": "Restated closely from ADF&G's words with the page; the hunt's own conditions are quoted. Alaska has no points and no license drawing before the permit drawing."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 42,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": "It is your responsibility to check with the department for hunt closure information prior to hunting. Hunt information can be found at hunt.alaska.gov.",
+    "plain_words": "42 permits are drawn for this hunt. ADF&G says the number actually issued may be adjusted up or down after its population surveys.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 17,
+     "line": "DM837 42"
+    },
+    "total_printed": "42",
+    "adjusted_source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "line": "The number of permits actually issued may be adjusted up or down depending on the outcome of the most recent population surveys."
+    },
+    "law_share": {
+     "rule": "5 AAC 92.069(b)(5)",
+     "nonresident_pct": null,
+     "nonresident_pct_max": null,
+     "plain_words": "By law, of the nonresident permits in Unit 21E, at most 30% go to guided hunters and at least 70% to hunters without a guide.",
+     "plain_words_label": "In plain words, by HuntPlan",
+     "source": {
+      "file": "akleg_5_AAC_92_statewide_provisions.html",
+      "page": null,
+      "line": "in Unit 21(E), a maximum of 30 percent of the nonresident drawing permits will be issued to hunters using a registered guide, and a minimum of 70 percent of the nonresident drawing permits to hunters not using a registered guide;"
+     }
+    },
+    "how_to_check_source": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 15,
+     "line": "It is your responsibility to check with the department for hunt closure information prior to hunting."
+    }
+   },
+   "extra": {
+    "hunt_type": "Draw",
+    "species_on_page": "Moose",
+    "permits_total_text": null,
+    "permits_resident_text": null,
+    "permits_nonresident_text": null,
+    "permits_text_when_no_table": "Refer to the 2027–2028 drawing hunt supplement",
+    "residency_restrictions": "Nonresidents only",
+    "closed_to_residents": true,
+    "season_dates_text": "09/05/2027 - 09/25/2027",
+    "conditions_text": "- Hunt Area: 21E - Permit holders may NOT use an Alaska-licensed guide. - Permit holders must complete the Nonresident Moose Hunter Orientation online at https://hunt.alaska.gov , proof of completion is required in the field, see page 31 in the regulations. - Moose meat taken in Unit 21E must remain on the bones of the front quarters, hindquarters, and ribs until removed from the field or processed for human consumption. Hunt conditions and season dates can be changed by Emergency Order. Visit the Emergency Orders and Announcements page for more information.",
+    "list_page_description": "Unit 21E Nonresidents Nonguided Only",
+    "list_page_row": "DM837 21E Unit 21E Nonresidents Nonguided Only View Map (959 kB) Make a Custom Map",
+    "word_cancel_printed_in_dates_or_area": false,
+    "weapon_evidence": [],
+    "weapon_other_text": [],
+    "weapon_basis": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 20,
+     "text": "A bow and arrow, crossbow, or muzzleloader may be used to hunt during any open season unless otherwise restricted. Hunts or areas may be restricted to"
+    },
+    "weapon_note": "ADF&G's rule is any legal weapon unless the hunt or area is restricted. Weapons-restricted areas inside the unit (listed at the start of the unit's booklet pages) still apply.",
+    "huntplan_key": "DM837",
+    "hunt_key_basis": "ADF&G hunt number.",
+    "hunt_kind_agency_label": "Draw",
+    "null_reason": {
+     "tags_total": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+     "tags_resident": "Not open to residents (Nonresidents only).",
+     "tags_nonresident": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers."
+    },
+    "closed_to_nonresidents_note": {
+     "text": "Open to nonresidents. ADF&G: 'Nonresidents only'. A nonresident alien needs a licensed guide for all big game (AS 16.05.408).",
+     "laws": [
+      {
+       "law": "AS 16.05.408 (nonresident aliens)",
+       "file": "akleg_AS_16.05.407-408_nonresident_guide_requirement.html",
+       "text": "(a) It is a class A misdemeanor for a nonresident alien to hunt, pursue, or take a big game animal as defined by the Board of Game unless personally accompanied by (1) a registered guide-outfitter or a master guide-outfitter licensed under AS 08.54 who is providing big game hunting services to the nonresident alien under a contract with the nonresident alien; or (2) a class-A assistant guide or an assistant guide licensed under AS 08.54 who is employed by a registered guide-outfitter or a master guide-outfitter who has a contract to provide big game hunting services to the nonresident alien."
+      }
+     ],
+     "hunt_page_lines": [
+      "Permit holders may NOT use an Alaska-licensed guide."
+     ]
+    },
+    "hunt_key": "DM837",
+    "agency_hunt_id": "DM837",
+    "data_file": "AK_2027_hunts.json"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "hunt_id": "DM839",
+   "name": "DM839 21E - Middle Yukon",
+   "species": "moose",
+   "units": [
+    "21E"
+   ],
+   "area_text": "21E - Middle Yukon",
+   "weapon": "any legal weapon",
+   "season_dates": [
+    {
+     "open": "2027-09-05",
+     "close": "2027-09-25",
+     "text": "09/05/2027 - 09/25/2027"
+    }
+   ],
+   "bag_limit": "Bull with 50-inch antlers or antlers with 4 or more brow tines on at least one side.",
+   "season_type": "controlled",
+   "tags_total": null,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Unit 21E Nonresidents Guided Only",
+   "source": {
+    "file": "AK_web_hunt_details_DM839_latest.html",
+    "page": null,
+    "line": "Hunt Number: DM839 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch antlers or antlers with 4 or more brow tines on at least one side. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: 21E - Middle Yukon | Season Dates: 09/05/2027 - 09/25/2027 | Residency Restrictions: Nonresidents only"
+   },
+   "draws": [
+    {
+     "draw_id": "AK-2027-DRAWING",
+     "application_code": "DM839",
+     "choice_note": "Write this hunt number on the drawing application (up to six applications per species).",
+     "code_source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1
+     }
+    },
+    {
+     "draw_id": "AK-2027-UNDERSUBSCRIBED",
+     "application_code": "DM839",
+     "choice_note": "Only if the hunt had fewer applicants than permits (posted the first Friday in March).",
+     "code_source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Not open to residents (ADF&G: Nonresidents only).",
+    "nonresident": "Hold or apply for an Alaska big game hunting license before applying (2027-2028 drawing supplement p.1). Not a U.S. citizen: an Alaska-licensed guide for any big game (hunting regulations p.10). This hunt: '- Permit holders must complete the Nonresident Moose Hunter Orientation online at https://hunt.alaska.gov , proof of completion is required in the field, see page 31 in the regulations.' (ADF&G hunt page).",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+    },
+    "sources": [
+     {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 10,
+      "line": "Nonresident aliens (non-U.S. citizens) hunting any big game must be accompanied in the field by an Alaska-licensed guide and the guide must be within 100 yards of the nonresident alien when they attempt to take game."
+     },
+     {
+      "file": "AK_web_hunt_details_DM839_latest.html",
+      "page": null,
+      "line": "- Permit holders must complete the Nonresident Moose Hunter Orientation online at https://hunt.alaska.gov , proof of completion is required in the field, see page 31 in the regulations."
+     }
+    ],
+    "note": "Restated closely from ADF&G's words with the page; the hunt's own conditions are quoted. Alaska has no points and no license drawing before the permit drawing."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 18,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": "It is your responsibility to check with the department for hunt closure information prior to hunting. Hunt information can be found at hunt.alaska.gov.",
+    "plain_words": "18 permits are drawn for this hunt. ADF&G says the number actually issued may be adjusted up or down after its population surveys.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 17,
+     "line": "DM839 18"
+    },
+    "total_printed": "18",
+    "adjusted_source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "line": "The number of permits actually issued may be adjusted up or down depending on the outcome of the most recent population surveys."
+    },
+    "law_share": {
+     "rule": "5 AAC 92.069(b)(5)",
+     "nonresident_pct": null,
+     "nonresident_pct_max": null,
+     "plain_words": "By law, of the nonresident permits in Unit 21E, at most 30% go to guided hunters and at least 70% to hunters without a guide.",
+     "plain_words_label": "In plain words, by HuntPlan",
+     "source": {
+      "file": "akleg_5_AAC_92_statewide_provisions.html",
+      "page": null,
+      "line": "in Unit 21(E), a maximum of 30 percent of the nonresident drawing permits will be issued to hunters using a registered guide, and a minimum of 70 percent of the nonresident drawing permits to hunters not using a registered guide;"
+     }
+    },
+    "how_to_check_source": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 15,
+     "line": "It is your responsibility to check with the department for hunt closure information prior to hunting."
+    }
+   },
+   "extra": {
+    "hunt_type": "Draw",
+    "species_on_page": "Moose",
+    "permits_total_text": null,
+    "permits_resident_text": null,
+    "permits_nonresident_text": null,
+    "permits_text_when_no_table": "Refer to the 2027–2028 drawing hunt supplement",
+    "residency_restrictions": "Nonresidents only",
+    "closed_to_residents": true,
+    "season_dates_text": "09/05/2027 - 09/25/2027",
+    "conditions_text": "- Hunt Area: 21E - Permit holders MUST use an Alaska-licensed guide and CANNOT use a resident relative as a guide. - Permit holders must complete the Nonresident Moose Hunter Orientation online at https://hunt.alaska.gov , proof of completion is required in the field, see page 31 in the regulations. - Moose meat taken in Unit 21E must remain on the bones of the front quarters, hindquarters, and ribs until removed from the field or processed for human consumption. Hunt conditions and season dates can be changed by Emergency Order. Visit the Emergency Orders and Announcements page for more information.",
+    "list_page_description": "Unit 21E Nonresidents Guided Only",
+    "list_page_row": "DM839 21E Unit 21E Nonresidents Guided Only View Map (959 kB) Make a Custom Map",
+    "word_cancel_printed_in_dates_or_area": false,
+    "weapon_evidence": [],
+    "weapon_other_text": [],
+    "weapon_basis": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 20,
+     "text": "A bow and arrow, crossbow, or muzzleloader may be used to hunt during any open season unless otherwise restricted. Hunts or areas may be restricted to"
+    },
+    "weapon_note": "ADF&G's rule is any legal weapon unless the hunt or area is restricted. Weapons-restricted areas inside the unit (listed at the start of the unit's booklet pages) still apply.",
+    "huntplan_key": "DM839",
+    "hunt_key_basis": "ADF&G hunt number.",
+    "hunt_kind_agency_label": "Draw",
+    "null_reason": {
+     "tags_total": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+     "tags_resident": "Not open to residents (Nonresidents only).",
+     "tags_nonresident": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers."
+    },
+    "closed_to_nonresidents_note": {
+     "text": "Open to nonresidents. ADF&G: 'Nonresidents only'. A nonresident alien needs a licensed guide for all big game (AS 16.05.408).",
+     "laws": [
+      {
+       "law": "AS 16.05.408 (nonresident aliens)",
+       "file": "akleg_AS_16.05.407-408_nonresident_guide_requirement.html",
+       "text": "(a) It is a class A misdemeanor for a nonresident alien to hunt, pursue, or take a big game animal as defined by the Board of Game unless personally accompanied by (1) a registered guide-outfitter or a master guide-outfitter licensed under AS 08.54 who is providing big game hunting services to the nonresident alien under a contract with the nonresident alien; or (2) a class-A assistant guide or an assistant guide licensed under AS 08.54 who is employed by a registered guide-outfitter or a master guide-outfitter who has a contract to provide big game hunting services to the nonresident alien."
+      }
+     ],
+     "hunt_page_lines": [
+      "Permit holders MUST use an Alaska-licensed guide and CANNOT use a resident relative as a guide."
+     ]
+    },
+    "hunt_key": "DM839",
+    "agency_hunt_id": "DM839",
+    "data_file": "AK_2027_hunts.json"
+   }
+  }
+ ]
+}

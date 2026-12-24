@@ -1,0 +1,1487 @@
+{
+ "state": "UT",
+ "file": null,
+ "format": null,
+ "join_key_used": "hunt_id",
+ "fixture_of": {
+  "path": "/home/user/huntplan-states/UTHUNTPLAN/data/UT_2026_draws.json",
+  "records_selected": 3,
+  "original_indexes": [
+   3,
+   8,
+   30
+  ],
+  "selection": "EB3000 elk, DB1502 deer, DB1000 deer"
+ },
+ "agency": "Utah Division of Wildlife Resources",
+ "record_count": 3,
+ "records": [
+  {
+   "state": "UT",
+   "year": 2026,
+   "draw_id": "UT-BIGGAME-2026",
+   "name": "Big game drawing (limited-entry, premium, management, CWMU, once-in-a-lifetime, general buck deer, Dedicated Hunter, draw-only youth elk), 2026",
+   "kind": "draw",
+   "status": "published",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn",
+    "moose",
+    "bison",
+    "desert bighorn sheep",
+    "rocky mountain bighorn sheep",
+    "mountain goat"
+   ],
+   "residency": "both",
+   "season_year": 2026,
+   "apply_open": {
+    "date": "2026-03-19",
+    "time": "8 a.m.",
+    "time_zone": "MDT",
+    "as_printed": "BIG GAME APPLICATION BEGINS MARCH 19, 8 A.M. MDT",
+    "note": null
+   },
+   "apply_close": {
+    "date": "2026-04-23",
+    "time": "11 p.m.",
+    "time_zone": "MDT",
+    "as_printed": "BIG GAME APPLICATION ENDS APRIL 23, 11 P.M. MDT",
+    "note": null
+   },
+   "modify_withdraw_by": {
+    "date": "2026-04-23",
+    "time": "11 p.m.",
+    "time_zone": "MDT",
+    "as_printed": "APRIL 23, 11 P.M. MDT Deadline to withdraw or edit your application",
+    "note": null
+   },
+   "results": {
+    "date": "2026-05-31",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "DRAWING RESULTS AVAILABLE MAY 31",
+    "note": null
+   },
+   "buy_by": "Permit fees are charged to your card after the drawing; the card must be valid through June 2026. Permits are mailed early July.",
+   "refund_rules": "Surrender a drawn permit at least 30 days before the season to get your points back (no point for this year); later than that, the points are lost.",
+   "what_you_apply_for": "A hunt by its hunt number (limited-entry, premium limited-entry, management, CWMU (residents), once-in-a-lifetime, general-season buck deer, Dedicated Hunter, draw-only youth elk), or a bonus or preference point by its point code.",
+   "code_format": {
+    "pattern": "^(DB|EB|PB|MB|BI|DS|RS|GO)\\d{4}$",
+    "description": "Utah hunt number: two letters for the species and permit type, then four digits, as printed in the hunt tables ('Use the hunt number to apply.')",
+    "examples": [
+     "DB1501",
+     "EB3000",
+     "PB5000"
+    ]
+   },
+   "takes_codes": true,
+   "choices": "General-season buck deer: up to five choices. Dedicated Hunter: up to five units. Limited-entry and once-in-a-lifetime: the number of choices is not printed in the Division's text HuntPlan holds.",
+   "points": "Bonus points (limited-entry and once-in-a-lifetime, by species): codes DEE, ELK, PRO, MOO, BIS, DBS, RMB, GOA; 50% of each hunt's permits go to the highest point holders. Preference points (general buck deer): code GDR; Dedicated Hunter: DHL. Drawing a general deer permit, or buying one left over, loses general deer preference points.",
+   "stages": "Drawn in this order: limited-entry buck deer, bull elk, buck pronghorn, once-in-a-lifetime, general buck deer (lifetime license holders, Dedicated Hunters, youth, everyone), last draw-only youth elk.",
+   "who_can_apply": "Residents: one limited-entry (deer, elk or pronghorn, including CWMU) and one once-in-a-lifetime permit or point. Nonresidents: permits or bonus points for all limited-entry and once-in-a-lifetime species, but not CWMU in the drawing. Everyone: one of general-season buck deer or Dedicated Hunter.",
+   "blocks": "Waiting periods: limited-entry buck deer 5 years, bull elk 5 years, buck pronghorn 2 years; none for general-season permits. Once-in-a-lifetime: one per species, ever. Only one limited-entry or once-in-a-lifetime permit per year.",
+   "if_not_drawn": "You get a bonus or preference point. Remaining permits and general-season elk go on sale in July (July 7, 9, 16); points-only second chance June 9-23 during the antlerless application.",
+   "group_rules": "Up to four (residents and nonresidents mixed) for general deer and limited-entry deer, elk or pronghorn; not for once-in-a-lifetime. Youth-only groups of up to four. Points are averaged and rounded down.",
+   "fees": [
+    {
+     "item": "application fee per species",
+     "amount": "$10",
+     "residency": "R",
+     "note": null,
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 31,
+      "quote": "Resident: $10 • Nonresident: $21"
+     }
+    },
+    {
+     "item": "application fee per species",
+     "amount": "$21",
+     "residency": "NR",
+     "note": null,
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 31,
+      "quote": "Resident: $10 • Nonresident: $21"
+     }
+    }
+   ],
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": null,
+   "notes": [
+    "Permit fees by hunt are on the hunts records (fee lines) and the guidebook fee table; they are charged only to those who draw."
+   ],
+   "sources": {
+    "apply_open": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 31,
+      "quote": "BIG GAME APPLICATION BEGINS"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 31,
+      "quote": "MARCH 19, 8 A.M. MDT"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 31,
+      "quote": "Beginning March 19, 2026, apply for a permit or bonus point online at utahdraws.com"
+     }
+    ],
+    "apply_close": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 31,
+      "quote": "BIG GAME APPLICATION ENDS"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 31,
+      "quote": "APRIL 23, 11 P.M. MDT"
+     }
+    ],
+    "modify_withdraw_by": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 31,
+      "quote": "APRIL 23, 11 P.M. MDT Deadline to withdraw or edit your application"
+     }
+    ],
+    "results": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 31,
+      "quote": "DRAWING RESULTS AVAILABLE"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 31,
+      "quote": "MAY 31"
+     }
+    ],
+    "buy_by": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 31,
+      "quote": "Credit or debit cards must be valid through June 2026"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 31,
+      "quote": "BIG GAME PERMITS MAILED"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 31,
+      "quote": "EARLY JULY"
+     }
+    ],
+    "refund_rules": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 11,
+      "quote": "be sure to do so at least 30 days before your hunt begins in order to keep the preference or bonus points that helped you draw the original permit."
+     }
+    ],
+    "what_you_apply_for": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 21,
+      "quote": "You will need to use the hunt numbers associated with the hunts in order to apply for permits."
+     },
+     {
+      "file": "rule_r657-62.html",
+      "page": null,
+      "quote": "(a) Limited-entry, Cooperative Wildlife Management Unit, Once-in-a-Lifetime, Management Bull Elk, Management Buck Deer, General Buck Deer and Youth General Any-Bull Elk permit applications."
+     }
+    ],
+    "code_format": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 49,
+      "quote": "Use the hunt number to apply. Deer bonus point code: DEE"
+     }
+    ],
+    "choices": [
+     {
+      "file": "page_licenses_permits.html",
+      "page": null,
+      "quote": "This process continues in the same way for third, fourth and fifth choices."
+     },
+     {
+      "file": "page_dedicatedhunters_apply.html",
+      "page": null,
+      "quote": "The online application will allow you to apply for up to five different units."
+     }
+    ],
+    "points": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 23,
+      "quote": "Every time you apply for a limited-entry permit or once-in-a-lifetime permit, but you don’t draw one, you receive a bonus point for that species."
+     },
+     {
+      "file": "rule_r657-62.html",
+      "page": null,
+      "quote": "(4)(a) Fifty percent of the permits for each hunt unit will be reserved for applicants with the greatest number of bonus points."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "quote": "you can still apply for a preference point by selecting code GDR on your application"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 47,
+      "quote": "Dedicated Hunter point code: DHL"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 54,
+      "quote": "Elk bonus point code: ELK"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 61,
+      "quote": "Pronghorn bonus point code: PRO"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 64,
+      "quote": "Moose bonus point code: MOO"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 65,
+      "quote": "Bison bonus point code: BIS"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 66,
+      "quote": "Desert bighorn sheep bonus point code: DBS"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 67,
+      "quote": "Rocky Mountain bighorn sheep bonus point code: RMB"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 68,
+      "quote": "Mountain goat bonus point code: GOA"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "quote": "If you draw a general-season deer permit, you will lose your preference points and not receive an additional preference point."
+     }
+    ],
+    "stages": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 22,
+      "quote": "• First—Buck deer (all limited-entry permits)"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 22,
+      "quote": "• Fourth—Once-in-a-lifetime permits"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 22,
+      "quote": "• Fifth—General buck deer (Lifetime License holders)"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 22,
+      "quote": "• Sixth—General buck deer (Dedicated Hunters)"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 22,
+      "quote": "• Seventh—General buck deer (youth)"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 22,
+      "quote": "• Eighth—General buck deer"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 22,
+      "quote": "• Last—Draw-only youth any bull/hunter’s choice elk"
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 23,
+      "quote": "• One limited-entry permit and one once-in-a-lifetime permit"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 23,
+      "quote": "If you’re a nonresident, you may apply for permits or bonus points for all limited-entry and once-in-a-lifetime species."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 11,
+      "quote": "Important: Nonresidents may not apply for CWMU permits in the drawing."
+     },
+     {
+      "file": "rule_r657-62.html",
+      "page": null,
+      "quote": "(d) A resident or nonresident may apply in the big game drawing for only one of the following type of permits:"
+     }
+    ],
+    "blocks": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 25,
+      "quote": "The waiting period for limited-entry buck deer is five years."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 25,
+      "quote": "The bull elk waiting period is five years."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 25,
+      "quote": "The waiting period for buck pronghorn is two years."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 25,
+      "quote": "Waiting periods do not apply to general-season permits."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 23,
+      "quote": "Please remember that you may draw only one limited-entry or once-in-a-lifetime permit each year."
+     }
+    ],
+    "if_not_drawn": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 23,
+      "quote": "The 2026 bonus point application period is March 19–April 23, or you may apply during the June 9–23 antlerless application period."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 13,
+      "quote": "Remaining limited-entry big game permits, if available July 7, 2026"
+     }
+    ],
+    "group_rules": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 22,
+      "quote": "Up to four hunters—including a mix of residents and nonresidents—can apply together for available general-season deer, limited-entry deer, elk or pronghorn permits"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 22,
+      "quote": "Group applications are not accepted for once-in-a-lifetime hunts."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 22,
+      "quote": "Up to four youth can apply together in a youth-only group."
+     },
+     {
+      "file": "rule_r657-62.html",
+      "page": null,
+      "quote": "(9) Bonus points are averaged and rounded down when two or more applicants apply together on a group application."
+     }
+    ]
+   },
+   "hunts_linked": 717,
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "what": "Have a valid Utah hunting or combination license",
+     "draw_id": null,
+     "license": "Utah hunting or combination license",
+     "when": "must buy before applying",
+     "if_not_met": "You don’t have a hunting or combination license.",
+     "if_not_met_source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "You don’t have a hunting or combination license.",
+      "quote": "You don’t have a hunting or combination license."
+     },
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 6,
+      "line": "Before you can apply for a 2026 big game permit, bonus point or preference point, you must have a valid Utah hunting or combination license.",
+      "quote": "Before you can apply for a 2026 big game permit, bonus point or preference point, you must have a valid Utah hunting or combination license."
+     }
+    },
+    {
+     "step": 2,
+     "residency": "both",
+     "what": "Born after Dec. 31, 1965: have passed a Division-approved hunter education course (Trial Hunting Program the only exception)",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "The only exception to this law is for individuals who are participating in the division’s Trial Hunting Program.",
+     "if_not_met_source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 18,
+      "line": "The only exception to this law is for individuals who are participating in the division’s Trial Hunting Program.",
+      "quote": "The only exception to this law is for individuals who are participating in the division’s Trial Hunting Program."
+     },
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 18,
+      "line": "If you were born after Dec. 31, 1965, you must provide proof that you’ve passed a hunter education course approved by the division before you can apply for or obtain a hunting license or a big game permit.",
+      "quote": "If you were born after Dec. 31, 1965, you must provide proof that you’ve passed a hunter education course approved by the division before you can apply for or obtain a hunting license or a big game permit."
+     }
+    },
+    {
+     "step": 3,
+     "residency": "both",
+     "what": "Be at least 12 years old to hunt (11-year-olds may apply if they turn 12 by Dec. 31, 2026)",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "The Utah Division of Wildlife Resources does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 17,
+      "line": "To hunt big game in Utah, you must be at least 12 years old.",
+      "quote": "To hunt big game in Utah, you must be at least 12 years old."
+     }
+    },
+    {
+     "step": 4,
+     "residency": "both",
+     "what": "Have filed last year's harvest report (or paid the late fee) if you drew a big game or antlerless permit in 2025",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "If you didn’t meet this reporting requirement in 2025, you won’t be allowed to apply in the 2026 big game or antlerless application, or for bonus or preference points; however, you can restore your eligibility by submitting your harvest report and paying a $50 late fee.",
+     "if_not_met_source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 27,
+      "line": "If you didn’t meet this reporting requirement in 2025, you won’t be allowed to apply in the 2026 big game or antlerless application, or for bonus or preference points; however, you can restore your eligibility by submitting your harvest report and paying a $50 late fee.",
+      "quote": "If you didn’t meet this reporting requirement in 2025, you won’t be allowed to apply in the 2026 big game or antlerless application, or for bonus or preference points; however, you can restore your eligibility by submitting your harvest report and paying a $50 late fee."
+     },
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "You drew any type of big game or antlerless permit in 2025, but you didn’t submit a harvest report or pay the late fee (if applicable).",
+      "quote": "You drew any type of big game or antlerless permit in 2025, but you didn’t submit a harvest report or pay the late fee (if applicable)."
+     }
+    },
+    {
+     "step": 5,
+     "residency": "both",
+     "what": "Big game hunting privilege not suspended",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "You may not apply for a hunting permit, a bonus point or a preference point if any of the following conditions apply:",
+     "if_not_met_source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "You may not apply for a hunting permit, a bonus point or a preference point if any of the following conditions apply:",
+      "quote": "You may not apply for a hunting permit, a bonus point or a preference point if any of the following conditions apply:"
+     },
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "Your big game hunting privilege has been suspended.",
+      "quote": "Your big game hunting privilege has been suspended."
+     }
+    },
+    {
+     "step": 6,
+     "residency": "both",
+     "what": "Not under a waiting period for the species (limited-entry buck deer and bull elk 5 years, buck pronghorn 2 years; none for general season)",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "You may not apply for a hunting permit, a bonus point or a preference point if any of the following conditions apply:",
+     "if_not_met_source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "You may not apply for a hunting permit, a bonus point or a preference point if any of the following conditions apply:",
+      "quote": "You may not apply for a hunting permit, a bonus point or a preference point if any of the following conditions apply:"
+     },
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "You’re under a waiting period for the species you want to apply for.",
+      "quote": "You’re under a waiting period for the species you want to apply for."
+     }
+    },
+    {
+     "step": 7,
+     "residency": "both",
+     "what": "Once-in-a-lifetime species: not already obtained a permit for that species",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "If you obtain a once-in-a-lifetime permit for a par-ticular species, such as a bull moose, you may not apply for that permit again in the drawing.",
+     "if_not_met_source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 25,
+      "line": "If you obtain a once-in-a-lifetime permit for a par-ticular species, such as a bull moose, you may not apply for that permit again in the drawing.",
+      "quote": "If you obtain a once-in-a-lifetime permit for a par-ticular species, such as a bull moose, you may not apply for that permit again in the drawing."
+     },
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "You’ve already obtained a permit for the once-in-a-lifetime species you want to apply for.",
+      "quote": "You’ve already obtained a permit for the once-in-a-lifetime species you want to apply for."
+     }
+    },
+    {
+     "step": 8,
+     "residency": "resident",
+     "what": "Residents: apply for at most one limited-entry permit or bonus point and one once-in-a-lifetime permit or bonus point; not a permit and a bonus point for the same species",
+     "draw_id": null,
+     "license": null,
+     "when": "same application, decided first",
+     "if_not_met": "You may not apply for the following: • A permit and a bonus point for the same species • More than one limited-entry bonus point • More than one once-in-a-lifetime bonus point",
+     "if_not_met_source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 23,
+      "line": "You may not apply for the following: • A permit and a bonus point for the same species • More than one limited-entry bonus point • More than one once-in-a-lifetime bonus point",
+      "quote": "You may not apply for the following: • A permit and a bonus point for the same species • More than one limited-entry bonus point • More than one once-in-a-lifetime bonus point"
+     },
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 23,
+      "line": "If you’re a resident, you may apply for one of the following:",
+      "quote": "If you’re a resident, you may apply for one of the following:"
+     }
+    },
+    {
+     "step": 9,
+     "residency": "nonresident",
+     "what": "Nonresidents: apply for permits or bonus points for any limited-entry and once-in-a-lifetime species, but not a permit and a bonus point for the same species; no CWMU permits in this drawing",
+     "draw_id": null,
+     "license": null,
+     "when": "same application, decided first",
+     "if_not_met": "(ii) Nonresidents may not apply for cooperative management units through the big game drawing.",
+     "if_not_met_source": {
+      "file": "rule_r657-62.html",
+      "page": 1,
+      "line": "(ii) Nonresidents may not apply for cooperative management units through the big game drawing.",
+      "quote": "(ii) Nonresidents may not apply for cooperative management units through the big game drawing."
+     },
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 23,
+      "line": "If you’re a nonresident, you may apply for permits or bonus points for all limited-entry and once-in-a-lifetime species. However, you may not apply for a permit and a bonus point for the same species.",
+      "quote": "If you’re a nonresident, you may apply for permits or bonus points for all limited-entry and once-in-a-lifetime species. However, you may not apply for a permit and a bonus point for the same species."
+     }
+    },
+    {
+     "step": 10,
+     "residency": "both",
+     "what": "General-season buck deer or Dedicated Hunter, not both",
+     "draw_id": null,
+     "license": null,
+     "when": "same application, decided first",
+     "if_not_met": "The Utah Division of Wildlife Resources does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "rule_r657-62.html",
+      "page": 1,
+      "line": "(d) A resident or nonresident may apply in the big game drawing for only one of the following type of permits: (i) general-season buck deer; (ii) Dedicated Hunter certificate of registration.",
+      "quote": "(d) A resident or nonresident may apply in the big game drawing for only one of the following type of permits: (i) general-season buck deer; (ii) Dedicated Hunter certificate of registration."
+     }
+    },
+    {
+     "step": 11,
+     "residency": "both",
+     "what": "Drawn in order: limited-entry deer, elk, pronghorn, then once-in-a-lifetime; drawing any limited-entry permit takes you out of the once-in-a-lifetime draw (you get a bonus point)",
+     "draw_id": null,
+     "license": null,
+     "when": "same application, decided first",
+     "if_not_met": "Because you may only draw one limited-entry or once-in-a-lifetime permit per year, if you are successful in drawing any limited-entry permit, you will not be included in draw for a once-in-a-lifetime permit (but you will receive a bonus point instead).",
+     "if_not_met_source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 22,
+      "line": "Because you may only draw one limited-entry or once-in-a-lifetime permit per year, if you are successful in drawing any limited-entry permit, you will not be included in draw for a once-in-a-lifetime permit (but you will receive a bonus point instead).",
+      "quote": "Because you may only draw one limited-entry or once-in-a-lifetime permit per year, if you are successful in drawing any limited-entry permit, you will not be included in draw for a once-in-a-lifetime permit (but you will receive a bonus point instead)."
+     },
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 22,
+      "line": "Because you may only draw one limited-entry or once-in-a-lifetime permit per year, if you are successful in drawing any limited-entry permit, you will not be included in draw for a once-in-a-lifetime permit (but you will receive a bonus point instead).",
+      "quote": "Because you may only draw one limited-entry or once-in-a-lifetime permit per year, if you are successful in drawing any limited-entry permit, you will not be included in draw for a once-in-a-lifetime permit (but you will receive a bonus point instead)."
+     }
+    },
+    {
+     "step": 12,
+     "residency": "both",
+     "what": "Only one permit per species of big game a year (antlerless permits aside)",
+     "draw_id": null,
+     "license": null,
+     "when": "same application, decided first",
+     "if_not_met": "The Utah Division of Wildlife Resources does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "rule_r657-62.html",
+      "page": 1,
+      "line": "(iii) A person may obtain only one permit per species of big game, including limited-entry, cooperative wildlife management unit, once-in-a-lifetime, conservation, landowner and general permits, except antlerless permits as provided in the Antlerless Addendum and permits as provided in Rule R657-42.",
+      "quote": "(iii) A person may obtain only one permit per species of big game, including limited-entry, cooperative wildlife management unit, once-in-a-lifetime, conservation, landowner and general permits, except antlerless permits as provided in the Antlerless Addendum and permits as provided in Rule R657-42."
+     }
+    },
+    {
+     "step": 13,
+     "residency": "both",
+     "what": "If the permit needs an online orientation course, complete it before the permit is issued",
+     "draw_id": null,
+     "license": null,
+     "when": "after the drawing, before the permit is issued",
+     "if_not_met": "If your permit requires you to complete an online orientation course, you must first complete the course in order to receive your permit.",
+     "if_not_met_source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 33,
+      "line": "If your permit requires you to complete an online orientation course, you must first complete the course in order to receive your permit.",
+      "quote": "If your permit requires you to complete an online orientation course, you must first complete the course in order to receive your permit."
+     },
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 33,
+      "line": "If your permit requires you to complete an online orientation course, you must first complete the course in order to receive your permit.",
+      "quote": "If your permit requires you to complete an online orientation course, you must first complete the course in order to receive your permit."
+     }
+    },
+    {
+     "step": 14,
+     "residency": "both",
+     "what": "Extended archery areas and the extended-archery-only permit (DB0008): take the annual archery ethics course",
+     "draw_id": null,
+     "license": null,
+     "when": "before hunting the extended areas",
+     "if_not_met": "The Utah Division of Wildlife Resources does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 9,
+      "line": "Remember: The online archery ethics course is an annual requirement for all archers who want to hunt the extended areas and seasons; this is also required for the extended archery only draw permit.",
+      "quote": "Remember: The online archery ethics course is an annual requirement for all archers who want to hunt the extended areas and seasons; this is also required for the extended archery only draw permit."
+     }
+    }
+   ],
+   "requires_none_reason": null,
+   "requires_note": null,
+   "points_by_step": "Bonus points belong to the limited-entry and once-in-a-lifetime permits; preference points to general-season buck deer (drawing a general-season deer permit loses them).",
+   "points_by_step_source": [
+    {
+     "file": "2026_biggameapp.pdf",
+     "page": 23,
+     "line": "Every time you apply for a limited-entry permit or once-in-a-lifetime permit, but you don’t draw one, you receive a bonus point for that species.",
+     "quote": "Every time you apply for a limited-entry permit or once-in-a-lifetime permit, but you don’t draw one, you receive a bonus point for that species."
+    },
+    {
+     "file": "2026_biggameapp.pdf",
+     "page": 24,
+     "line": "Each time you apply for a general-season buck deer permit and don’t draw one, you’ll receive a preference point.",
+     "quote": "Each time you apply for a general-season buck deer permit and don’t draw one, you’ll receive a preference point."
+    },
+    {
+     "file": "2026_biggameapp.pdf",
+     "page": 24,
+     "line": "If you draw a general-season deer permit, you will lose your preference points and not receive an additional preference point.",
+     "quote": "If you draw a general-season deer permit, you will lose your preference points and not receive an additional preference point."
+    }
+   ]
+  },
+  {
+   "state": "UT",
+   "year": 2026,
+   "draw_id": "UT-REMAINING-JUL7-2026",
+   "name": "Remaining big game permits after the drawing (limited-entry, general buck deer, youth archery deer, limited-entry bear), July 7, 2026",
+   "kind": "leftover sale",
+   "status": "published",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn",
+    "black bear"
+   ],
+   "residency": "both",
+   "season_year": 2026,
+   "apply_open": {
+    "date": "2026-07-07",
+    "time": "8 a.m.",
+    "time_zone": "MDT",
+    "as_printed": "Available beginning July 7, 2026 at 8 a.m.",
+    "note": null
+   },
+   "apply_close": null,
+   "modify_withdraw_by": null,
+   "results": null,
+   "buy_by": null,
+   "refund_rules": null,
+   "what_you_apply_for": "Permits left after the drawing, bought by hunt number, first come, first served (online, DWR offices, license agents).",
+   "code_format": {
+    "pattern": "^(DB|EB|PB|BR)\\d{4}$",
+    "description": "hunt number as printed on the remaining-permits page",
+    "examples": [
+     "DB1106",
+     "EB3168",
+     "BR7211"
+    ]
+   },
+   "takes_codes": true,
+   "choices": null,
+   "points": null,
+   "stages": null,
+   "who_can_apply": "Anyone with a valid hunting or combination license.",
+   "blocks": "Buying a remaining permit loses your bonus or preference points and starts the waiting period (not for youth archery deer).",
+   "if_not_drawn": null,
+   "group_rules": null,
+   "fees": [],
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": null,
+   "notes": [],
+   "sources": {
+    "apply_open": [
+     {
+      "file": "page_remainingpermits_2026-12-23.html",
+      "page": null,
+      "quote": "Available beginning July 7, 2026 at 8 a.m."
+     },
+     {
+      "file": "2026_field_regs.pdf",
+      "page": 17,
+      "quote": "Permits go on sale at 8 a.m. MDT"
+     }
+    ],
+    "what_you_apply_for": [
+     {
+      "file": "2026_field_regs.pdf",
+      "page": 17,
+      "quote": "Permits are sold on a first-come, first-served basis"
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "2026_field_regs.pdf",
+      "page": 17,
+      "quote": "You must have a valid hunting or com-"
+     }
+    ],
+    "blocks": [
+     {
+      "file": "2026_field_regs.pdf",
+      "page": 17,
+      "quote": "If you purchase a remaining permit from the hunt drawing, you will lose your bonus/preference points"
+     },
+     {
+      "file": "page_remainingpermits_2026-12-23.html",
+      "page": null,
+      "quote": "Note: You will forfeit your limited‐entry buck deer bonus points and incur a five‐year waiting period if you purchase one of the above permits."
+     }
+    ]
+   },
+   "hunts_linked": 49,
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "what": "Have a valid hunting or combination license",
+     "draw_id": null,
+     "license": "Utah hunting or combination license",
+     "when": "must buy before buying the permit",
+     "if_not_met": "The Utah Division of Wildlife Resources does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "page_remainingpermits_2026-12-23.html",
+      "page": null,
+      "line": "Remaining permits are available on a first-come, first-served basis. You must have a valid hunting license or a combination license to buy one of these permits.",
+      "quote": "Remaining permits are available on a first-come, first-served basis. You must have a valid hunting license or a combination license to buy one of these permits."
+     }
+    },
+    {
+     "step": 2,
+     "residency": "both",
+     "what": "Under a waiting period you may still buy a remaining permit, but the waiting period starts again",
+     "draw_id": null,
+     "license": null,
+     "when": "before buying",
+     "if_not_met": "The Utah Division of Wildlife Resources does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 25,
+      "line": "If you’re under a waiting period for a certain species, you can still obtain any permit that remains for that species after the drawing, but your waiting period will start all over again.",
+      "quote": "If you’re under a waiting period for a certain species, you can still obtain any permit that remains for that species after the drawing, but your waiting period will start all over again."
+     }
+    },
+    {
+     "step": 3,
+     "residency": "both",
+     "what": "Buying a remaining limited-entry or once-in-a-lifetime permit loses that species' bonus points and starts a waiting period",
+     "draw_id": null,
+     "license": null,
+     "when": "before buying",
+     "if_not_met": "You will forfeit your limited‐entry buck deer bonus points and incur a five‐year waiting period if you purchase one of the above permits.",
+     "if_not_met_source": {
+      "file": "page_remainingpermits_2026-12-23.html",
+      "page": null,
+      "line": "You will forfeit your limited‐entry buck deer bonus points and incur a five‐year waiting period if you purchase one of the above permits.",
+      "quote": "You will forfeit your limited‐entry buck deer bonus points and incur a five‐year waiting period if you purchase one of the above permits."
+     },
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 25,
+      "line": "If you’re not already under a waiting period—and you obtain a limited-entry or once-in-a-lifetime permit that remains available after the drawing—you will lose your bonus points for that species and incur a waiting period.",
+      "quote": "If you’re not already under a waiting period—and you obtain a limited-entry or once-in-a-lifetime permit that remains available after the drawing—you will lose your bonus points for that species and incur a waiting period."
+     }
+    },
+    {
+     "step": 4,
+     "residency": "both",
+     "what": "Buying a remaining general-season buck deer permit loses your general deer preference points (not the youth archery permits)",
+     "draw_id": null,
+     "license": null,
+     "when": "before buying",
+     "if_not_met": "The Utah Division of Wildlife Resources does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "page_remainingpermits_2026-12-23.html",
+      "page": null,
+      "line": "You will forfeit your general-season buck deer preference points if you purchase one of the above permits. (Does not apply to the youth archery permits.)",
+      "quote": "You will forfeit your general-season buck deer preference points if you purchase one of the above permits. (Does not apply to the youth archery permits.)"
+     }
+    },
+    {
+     "step": 5,
+     "residency": "both",
+     "what": "Youth archery deer permits: 17 or younger on July 31, 2026",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "The Utah Division of Wildlife Resources does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "page_remainingpermits_2026-12-23.html",
+      "page": null,
+      "line": "You must be 17 years old or younger on July 31, 2026, to purchase these permits.",
+      "quote": "You must be 17 years old or younger on July 31, 2026, to purchase these permits."
+     }
+    }
+   ],
+   "requires_none_reason": null,
+   "requires_note": null,
+   "points_by_step": "Buying loses points: limited-entry bonus points (and a waiting period starts); general-season buck deer preference points (not for the youth archery permits).",
+   "points_by_step_source": [
+    {
+     "file": "page_remainingpermits_2026-12-23.html",
+     "page": null,
+     "line": "You will forfeit your limited‐entry buck deer bonus points and incur a five‐year waiting period if you purchase one of the above permits.",
+     "quote": "You will forfeit your limited‐entry buck deer bonus points and incur a five‐year waiting period if you purchase one of the above permits."
+    },
+    {
+     "file": "page_remainingpermits_2026-12-23.html",
+     "page": null,
+     "line": "You will forfeit your limited‐entry bull elk bonus points and incur a five‐year waiting period if you purchase one of the above permits.",
+     "quote": "You will forfeit your limited‐entry bull elk bonus points and incur a five‐year waiting period if you purchase one of the above permits."
+    },
+    {
+     "file": "page_remainingpermits_2026-12-23.html",
+     "page": null,
+     "line": "You will forfeit your general-season buck deer preference points if you purchase one of the above permits. (Does not apply to the youth archery permits.)",
+     "quote": "You will forfeit your general-season buck deer preference points if you purchase one of the above permits. (Does not apply to the youth archery permits.)"
+    }
+   ]
+  },
+  {
+   "state": "UT",
+   "year": 2026,
+   "draw_id": "UT-BIGGAME-2027",
+   "name": "Big game drawing, 2027",
+   "kind": "draw",
+   "status": "not out yet",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn",
+    "moose",
+    "bison",
+    "desert bighorn sheep",
+    "rocky mountain bighorn sheep",
+    "mountain goat"
+   ],
+   "residency": "both",
+   "season_year": 2027,
+   "apply_open": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": null,
+    "note": "not out yet"
+   },
+   "apply_close": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": null,
+    "note": "not out yet"
+   },
+   "modify_withdraw_by": null,
+   "results": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": null,
+    "note": "not out yet"
+   },
+   "buy_by": null,
+   "refund_rules": null,
+   "what_you_apply_for": "A hunt by its hunt number (limited-entry, premium limited-entry, management, CWMU (residents), once-in-a-lifetime, general-season buck deer, Dedicated Hunter, draw-only youth elk), or a bonus or preference point by its point code.",
+   "code_format": {
+    "pattern": "^(DB|EB|PB|MB|BI|DS|RS|GO)\\d{4}$",
+    "description": "Utah hunt number: two letters for the species and permit type, then four digits, as printed in the hunt tables ('Use the hunt number to apply.')",
+    "examples": [
+     "DB1501",
+     "EB3000",
+     "PB5000"
+    ]
+   },
+   "takes_codes": true,
+   "choices": "General-season buck deer: up to five choices. Dedicated Hunter: up to five units. Limited-entry and once-in-a-lifetime: the number of choices is not printed in the Division's text HuntPlan holds.",
+   "points": "Bonus points (limited-entry and once-in-a-lifetime, by species): codes DEE, ELK, PRO, MOO, BIS, DBS, RMB, GOA; 50% of each hunt's permits go to the highest point holders. Preference points (general buck deer): code GDR; Dedicated Hunter: DHL. Drawing a general deer permit, or buying one left over, loses general deer preference points.",
+   "stages": null,
+   "who_can_apply": "Residents: one limited-entry (deer, elk or pronghorn, including CWMU) and one once-in-a-lifetime permit or point. Nonresidents: permits or bonus points for all limited-entry and once-in-a-lifetime species, but not CWMU in the drawing. Everyone: one of general-season buck deer or Dedicated Hunter.",
+   "blocks": "Waiting periods: limited-entry buck deer 5 years, bull elk 5 years, buck pronghorn 2 years; none for general-season permits. Once-in-a-lifetime: one per species, ever. Only one limited-entry or once-in-a-lifetime permit per year.",
+   "if_not_drawn": "You get a bonus or preference point. Remaining permits and general-season elk go on sale in July (July 7, 9, 16); points-only second chance June 9-23 during the antlerless application.",
+   "group_rules": "Up to four (residents and nonresidents mixed) for general deer and limited-entry deer, elk or pronghorn; not for once-in-a-lifetime. Youth-only groups of up to four. Points are averaged and rounded down.",
+   "fees": [],
+   "landowners_only": false,
+   "last_published": {
+    "draw_id": "UT-BIGGAME-2026",
+    "season_year": 2026,
+    "label": "2026 dates (last published)",
+    "apply_open": {
+     "date": "2026-03-19",
+     "time": "8 a.m.",
+     "time_zone": "MDT",
+     "as_printed": "BIG GAME APPLICATION BEGINS MARCH 19, 8 A.M. MDT",
+     "note": null
+    },
+    "apply_close": {
+     "date": "2026-04-23",
+     "time": "11 p.m.",
+     "time_zone": "MDT",
+     "as_printed": "BIG GAME APPLICATION ENDS APRIL 23, 11 P.M. MDT",
+     "note": null
+    },
+    "results": {
+     "date": "2026-05-31",
+     "time": null,
+     "time_zone": null,
+     "as_printed": "DRAWING RESULTS AVAILABLE MAY 31",
+     "note": null
+    }
+   },
+   "hunts_not_listed_reason": null,
+   "notes": [
+    "The 2027 hunt numbers and season dates approved by the Wildlife Board are published (wildlife.utah.gov/dates PDFs); hunts whose number and unit are printed there carry a UT-BIGGAME-2027 entry.",
+    "Not out yet: the Division has not published the 2027 dates in the files HuntPlan holds (the wildlife.utah.gov/dates page loads its application periods from a host this session may not use). The 2026 dates are in last_published."
+   ],
+   "sources": {
+    "code_format": [
+     {
+      "file": "dates_limited-entry-buck-deer-2027.pdf",
+      "page": 1,
+      "quote": "Hunt Number   Unit                           Weapon Type                 Season Dates"
+     }
+    ],
+    "status": [
+     {
+      "file": "page_dates_2026-12-23.html",
+      "page": null,
+      "quote": "Check below for upcoming hunting season and application period dates."
+     }
+    ],
+    "what_you_apply_for": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 21,
+      "quote": "You will need to use the hunt numbers associated with the hunts in order to apply for permits."
+     },
+     {
+      "file": "rule_r657-62.html",
+      "page": null,
+      "quote": "(a) Limited-entry, Cooperative Wildlife Management Unit, Once-in-a-Lifetime, Management Bull Elk, Management Buck Deer, General Buck Deer and Youth General Any-Bull Elk permit applications."
+     }
+    ],
+    "choices": [
+     {
+      "file": "page_licenses_permits.html",
+      "page": null,
+      "quote": "This process continues in the same way for third, fourth and fifth choices."
+     },
+     {
+      "file": "page_dedicatedhunters_apply.html",
+      "page": null,
+      "quote": "The online application will allow you to apply for up to five different units."
+     }
+    ],
+    "points": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 23,
+      "quote": "Every time you apply for a limited-entry permit or once-in-a-lifetime permit, but you don’t draw one, you receive a bonus point for that species."
+     },
+     {
+      "file": "rule_r657-62.html",
+      "page": null,
+      "quote": "(4)(a) Fifty percent of the permits for each hunt unit will be reserved for applicants with the greatest number of bonus points."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "quote": "you can still apply for a preference point by selecting code GDR on your application"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 47,
+      "quote": "Dedicated Hunter point code: DHL"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 54,
+      "quote": "Elk bonus point code: ELK"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 61,
+      "quote": "Pronghorn bonus point code: PRO"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 64,
+      "quote": "Moose bonus point code: MOO"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 65,
+      "quote": "Bison bonus point code: BIS"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 66,
+      "quote": "Desert bighorn sheep bonus point code: DBS"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 67,
+      "quote": "Rocky Mountain bighorn sheep bonus point code: RMB"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 68,
+      "quote": "Mountain goat bonus point code: GOA"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "quote": "If you draw a general-season deer permit, you will lose your preference points and not receive an additional preference point."
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 23,
+      "quote": "• One limited-entry permit and one once-in-a-lifetime permit"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 23,
+      "quote": "If you’re a nonresident, you may apply for permits or bonus points for all limited-entry and once-in-a-lifetime species."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 11,
+      "quote": "Important: Nonresidents may not apply for CWMU permits in the drawing."
+     },
+     {
+      "file": "rule_r657-62.html",
+      "page": null,
+      "quote": "(d) A resident or nonresident may apply in the big game drawing for only one of the following type of permits:"
+     }
+    ],
+    "blocks": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 25,
+      "quote": "The waiting period for limited-entry buck deer is five years."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 25,
+      "quote": "The bull elk waiting period is five years."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 25,
+      "quote": "The waiting period for buck pronghorn is two years."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 25,
+      "quote": "Waiting periods do not apply to general-season permits."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 23,
+      "quote": "Please remember that you may draw only one limited-entry or once-in-a-lifetime permit each year."
+     }
+    ],
+    "if_not_drawn": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 23,
+      "quote": "The 2026 bonus point application period is March 19–April 23, or you may apply during the June 9–23 antlerless application period."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 13,
+      "quote": "Remaining limited-entry big game permits, if available July 7, 2026"
+     }
+    ],
+    "group_rules": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 22,
+      "quote": "Up to four hunters—including a mix of residents and nonresidents—can apply together for available general-season deer, limited-entry deer, elk or pronghorn permits"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 22,
+      "quote": "Group applications are not accepted for once-in-a-lifetime hunts."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 22,
+      "quote": "Up to four youth can apply together in a youth-only group."
+     },
+     {
+      "file": "rule_r657-62.html",
+      "page": null,
+      "quote": "(9) Bonus points are averaged and rounded down when two or more applicants apply together on a group application."
+     }
+    ]
+   },
+   "hunts_linked": 478,
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "what": "Have a valid Utah hunting or combination license",
+     "draw_id": null,
+     "license": "Utah hunting or combination license",
+     "when": "must buy before applying",
+     "if_not_met": "You don’t have a hunting or combination license.",
+     "if_not_met_source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "You don’t have a hunting or combination license.",
+      "quote": "You don’t have a hunting or combination license."
+     },
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 6,
+      "line": "Before you can apply for a 2026 big game permit, bonus point or preference point, you must have a valid Utah hunting or combination license.",
+      "quote": "Before you can apply for a 2026 big game permit, bonus point or preference point, you must have a valid Utah hunting or combination license."
+     }
+    },
+    {
+     "step": 2,
+     "residency": "both",
+     "what": "Born after Dec. 31, 1965: have passed a Division-approved hunter education course (Trial Hunting Program the only exception)",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "The only exception to this law is for individuals who are participating in the division’s Trial Hunting Program.",
+     "if_not_met_source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 18,
+      "line": "The only exception to this law is for individuals who are participating in the division’s Trial Hunting Program.",
+      "quote": "The only exception to this law is for individuals who are participating in the division’s Trial Hunting Program."
+     },
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 18,
+      "line": "If you were born after Dec. 31, 1965, you must provide proof that you’ve passed a hunter education course approved by the division before you can apply for or obtain a hunting license or a big game permit.",
+      "quote": "If you were born after Dec. 31, 1965, you must provide proof that you’ve passed a hunter education course approved by the division before you can apply for or obtain a hunting license or a big game permit."
+     }
+    },
+    {
+     "step": 3,
+     "residency": "both",
+     "what": "Be at least 12 years old to hunt (11-year-olds may apply if they turn 12 by Dec. 31, 2026)",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "The Utah Division of Wildlife Resources does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 17,
+      "line": "To hunt big game in Utah, you must be at least 12 years old.",
+      "quote": "To hunt big game in Utah, you must be at least 12 years old."
+     }
+    },
+    {
+     "step": 4,
+     "residency": "both",
+     "what": "Have filed last year's harvest report (or paid the late fee) if you drew a big game or antlerless permit in 2025",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "If you didn’t meet this reporting requirement in 2025, you won’t be allowed to apply in the 2026 big game or antlerless application, or for bonus or preference points; however, you can restore your eligibility by submitting your harvest report and paying a $50 late fee.",
+     "if_not_met_source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 27,
+      "line": "If you didn’t meet this reporting requirement in 2025, you won’t be allowed to apply in the 2026 big game or antlerless application, or for bonus or preference points; however, you can restore your eligibility by submitting your harvest report and paying a $50 late fee.",
+      "quote": "If you didn’t meet this reporting requirement in 2025, you won’t be allowed to apply in the 2026 big game or antlerless application, or for bonus or preference points; however, you can restore your eligibility by submitting your harvest report and paying a $50 late fee."
+     },
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "You drew any type of big game or antlerless permit in 2025, but you didn’t submit a harvest report or pay the late fee (if applicable).",
+      "quote": "You drew any type of big game or antlerless permit in 2025, but you didn’t submit a harvest report or pay the late fee (if applicable)."
+     }
+    },
+    {
+     "step": 5,
+     "residency": "both",
+     "what": "Big game hunting privilege not suspended",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "You may not apply for a hunting permit, a bonus point or a preference point if any of the following conditions apply:",
+     "if_not_met_source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "You may not apply for a hunting permit, a bonus point or a preference point if any of the following conditions apply:",
+      "quote": "You may not apply for a hunting permit, a bonus point or a preference point if any of the following conditions apply:"
+     },
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "Your big game hunting privilege has been suspended.",
+      "quote": "Your big game hunting privilege has been suspended."
+     }
+    },
+    {
+     "step": 6,
+     "residency": "both",
+     "what": "Not under a waiting period for the species (limited-entry buck deer and bull elk 5 years, buck pronghorn 2 years; none for general season)",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "You may not apply for a hunting permit, a bonus point or a preference point if any of the following conditions apply:",
+     "if_not_met_source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "You may not apply for a hunting permit, a bonus point or a preference point if any of the following conditions apply:",
+      "quote": "You may not apply for a hunting permit, a bonus point or a preference point if any of the following conditions apply:"
+     },
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "You’re under a waiting period for the species you want to apply for.",
+      "quote": "You’re under a waiting period for the species you want to apply for."
+     }
+    },
+    {
+     "step": 7,
+     "residency": "both",
+     "what": "Once-in-a-lifetime species: not already obtained a permit for that species",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "If you obtain a once-in-a-lifetime permit for a par-ticular species, such as a bull moose, you may not apply for that permit again in the drawing.",
+     "if_not_met_source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 25,
+      "line": "If you obtain a once-in-a-lifetime permit for a par-ticular species, such as a bull moose, you may not apply for that permit again in the drawing.",
+      "quote": "If you obtain a once-in-a-lifetime permit for a par-ticular species, such as a bull moose, you may not apply for that permit again in the drawing."
+     },
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "You’ve already obtained a permit for the once-in-a-lifetime species you want to apply for.",
+      "quote": "You’ve already obtained a permit for the once-in-a-lifetime species you want to apply for."
+     }
+    },
+    {
+     "step": 8,
+     "residency": "resident",
+     "what": "Residents: apply for at most one limited-entry permit or bonus point and one once-in-a-lifetime permit or bonus point; not a permit and a bonus point for the same species",
+     "draw_id": null,
+     "license": null,
+     "when": "same application, decided first",
+     "if_not_met": "You may not apply for the following: • A permit and a bonus point for the same species • More than one limited-entry bonus point • More than one once-in-a-lifetime bonus point",
+     "if_not_met_source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 23,
+      "line": "You may not apply for the following: • A permit and a bonus point for the same species • More than one limited-entry bonus point • More than one once-in-a-lifetime bonus point",
+      "quote": "You may not apply for the following: • A permit and a bonus point for the same species • More than one limited-entry bonus point • More than one once-in-a-lifetime bonus point"
+     },
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 23,
+      "line": "If you’re a resident, you may apply for one of the following:",
+      "quote": "If you’re a resident, you may apply for one of the following:"
+     }
+    },
+    {
+     "step": 9,
+     "residency": "nonresident",
+     "what": "Nonresidents: apply for permits or bonus points for any limited-entry and once-in-a-lifetime species, but not a permit and a bonus point for the same species; no CWMU permits in this drawing",
+     "draw_id": null,
+     "license": null,
+     "when": "same application, decided first",
+     "if_not_met": "(ii) Nonresidents may not apply for cooperative management units through the big game drawing.",
+     "if_not_met_source": {
+      "file": "rule_r657-62.html",
+      "page": 1,
+      "line": "(ii) Nonresidents may not apply for cooperative management units through the big game drawing.",
+      "quote": "(ii) Nonresidents may not apply for cooperative management units through the big game drawing."
+     },
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 23,
+      "line": "If you’re a nonresident, you may apply for permits or bonus points for all limited-entry and once-in-a-lifetime species. However, you may not apply for a permit and a bonus point for the same species.",
+      "quote": "If you’re a nonresident, you may apply for permits or bonus points for all limited-entry and once-in-a-lifetime species. However, you may not apply for a permit and a bonus point for the same species."
+     }
+    },
+    {
+     "step": 10,
+     "residency": "both",
+     "what": "General-season buck deer or Dedicated Hunter, not both",
+     "draw_id": null,
+     "license": null,
+     "when": "same application, decided first",
+     "if_not_met": "The Utah Division of Wildlife Resources does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "rule_r657-62.html",
+      "page": 1,
+      "line": "(d) A resident or nonresident may apply in the big game drawing for only one of the following type of permits: (i) general-season buck deer; (ii) Dedicated Hunter certificate of registration.",
+      "quote": "(d) A resident or nonresident may apply in the big game drawing for only one of the following type of permits: (i) general-season buck deer; (ii) Dedicated Hunter certificate of registration."
+     }
+    },
+    {
+     "step": 11,
+     "residency": "both",
+     "what": "Drawn in order: limited-entry deer, elk, pronghorn, then once-in-a-lifetime; drawing any limited-entry permit takes you out of the once-in-a-lifetime draw (you get a bonus point)",
+     "draw_id": null,
+     "license": null,
+     "when": "same application, decided first",
+     "if_not_met": "Because you may only draw one limited-entry or once-in-a-lifetime permit per year, if you are successful in drawing any limited-entry permit, you will not be included in draw for a once-in-a-lifetime permit (but you will receive a bonus point instead).",
+     "if_not_met_source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 22,
+      "line": "Because you may only draw one limited-entry or once-in-a-lifetime permit per year, if you are successful in drawing any limited-entry permit, you will not be included in draw for a once-in-a-lifetime permit (but you will receive a bonus point instead).",
+      "quote": "Because you may only draw one limited-entry or once-in-a-lifetime permit per year, if you are successful in drawing any limited-entry permit, you will not be included in draw for a once-in-a-lifetime permit (but you will receive a bonus point instead)."
+     },
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 22,
+      "line": "Because you may only draw one limited-entry or once-in-a-lifetime permit per year, if you are successful in drawing any limited-entry permit, you will not be included in draw for a once-in-a-lifetime permit (but you will receive a bonus point instead).",
+      "quote": "Because you may only draw one limited-entry or once-in-a-lifetime permit per year, if you are successful in drawing any limited-entry permit, you will not be included in draw for a once-in-a-lifetime permit (but you will receive a bonus point instead)."
+     }
+    },
+    {
+     "step": 12,
+     "residency": "both",
+     "what": "Only one permit per species of big game a year (antlerless permits aside)",
+     "draw_id": null,
+     "license": null,
+     "when": "same application, decided first",
+     "if_not_met": "The Utah Division of Wildlife Resources does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "rule_r657-62.html",
+      "page": 1,
+      "line": "(iii) A person may obtain only one permit per species of big game, including limited-entry, cooperative wildlife management unit, once-in-a-lifetime, conservation, landowner and general permits, except antlerless permits as provided in the Antlerless Addendum and permits as provided in Rule R657-42.",
+      "quote": "(iii) A person may obtain only one permit per species of big game, including limited-entry, cooperative wildlife management unit, once-in-a-lifetime, conservation, landowner and general permits, except antlerless permits as provided in the Antlerless Addendum and permits as provided in Rule R657-42."
+     }
+    },
+    {
+     "step": 13,
+     "residency": "both",
+     "what": "If the permit needs an online orientation course, complete it before the permit is issued",
+     "draw_id": null,
+     "license": null,
+     "when": "after the drawing, before the permit is issued",
+     "if_not_met": "If your permit requires you to complete an online orientation course, you must first complete the course in order to receive your permit.",
+     "if_not_met_source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 33,
+      "line": "If your permit requires you to complete an online orientation course, you must first complete the course in order to receive your permit.",
+      "quote": "If your permit requires you to complete an online orientation course, you must first complete the course in order to receive your permit."
+     },
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 33,
+      "line": "If your permit requires you to complete an online orientation course, you must first complete the course in order to receive your permit.",
+      "quote": "If your permit requires you to complete an online orientation course, you must first complete the course in order to receive your permit."
+     }
+    },
+    {
+     "step": 14,
+     "residency": "both",
+     "what": "Extended archery areas and the extended-archery-only permit (DB0008): take the annual archery ethics course",
+     "draw_id": null,
+     "license": null,
+     "when": "before hunting the extended areas",
+     "if_not_met": "The Utah Division of Wildlife Resources does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 9,
+      "line": "Remember: The online archery ethics course is an annual requirement for all archers who want to hunt the extended areas and seasons; this is also required for the extended archery only draw permit.",
+      "quote": "Remember: The online archery ethics course is an annual requirement for all archers who want to hunt the extended areas and seasons; this is also required for the extended archery only draw permit."
+     }
+    }
+   ],
+   "requires_none_reason": null,
+   "requires_note": "Not out yet: the steps are those the Division printed for 2026 (UT-BIGGAME-2026), plus any it has already printed for this season.",
+   "points_by_step": "Bonus points belong to the limited-entry and once-in-a-lifetime permits; preference points to general-season buck deer (drawing a general-season deer permit loses them).",
+   "points_by_step_source": [
+    {
+     "file": "2026_biggameapp.pdf",
+     "page": 23,
+     "line": "Every time you apply for a limited-entry permit or once-in-a-lifetime permit, but you don’t draw one, you receive a bonus point for that species.",
+     "quote": "Every time you apply for a limited-entry permit or once-in-a-lifetime permit, but you don’t draw one, you receive a bonus point for that species."
+    },
+    {
+     "file": "2026_biggameapp.pdf",
+     "page": 24,
+     "line": "Each time you apply for a general-season buck deer permit and don’t draw one, you’ll receive a preference point.",
+     "quote": "Each time you apply for a general-season buck deer permit and don’t draw one, you’ll receive a preference point."
+    },
+    {
+     "file": "2026_biggameapp.pdf",
+     "page": 24,
+     "line": "If you draw a general-season deer permit, you will lose your preference points and not receive an additional preference point.",
+     "quote": "If you draw a general-season deer permit, you will lose your preference points and not receive an additional preference point."
+    }
+   ]
+  }
+ ]
+}

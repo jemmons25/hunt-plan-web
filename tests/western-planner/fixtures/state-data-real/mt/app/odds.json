@@ -1,0 +1,1017 @@
+{
+ "state": "MT",
+ "file": "odds",
+ "format": "_shared/APP_FORMAT.md",
+ "join_key_used": "hunt_id",
+ "fixture_of": {
+  "path": "/home/user/huntplan-states/MTHUNTPLAN/app/odds.json",
+  "records_selected": 6,
+  "original_indexes": [
+   0,
+   1,
+   4,
+   5,
+   344,
+   345
+  ],
+  "selection": "100-00 deer, 100-00 elk, 004-01 deer"
+ },
+ "record_count": 6,
+ "records": [
+  {
+   "state": "MT",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "100-00",
+   "species": "deer",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": 499,
+   "tags_available": 100,
+   "tags_drawn_first_choice": 97,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 19.4,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Montana Fish, Wildlife & Parks.",
+   "lowest_point_level_drawn": 0,
+   "by_point_level": [
+    {
+     "point_level": 0,
+     "applicants": 162,
+     "drawn": 8,
+     "odds_pct_published": 4.94,
+     "drawn_pct_computed": 4.9,
+     "extra": {
+      "source": {
+       "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 2,
+       "line": "DEER B LICENSE 100-00 WT RESIDENT 0 162 8 4.94"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 1,
+     "applicants": 127,
+     "drawn": 8,
+     "odds_pct_published": 6.3,
+     "drawn_pct_computed": 6.3,
+     "extra": {
+      "source": {
+       "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 2,
+       "line": "DEER B LICENSE 100-00 WT RESIDENT 1 127 8 6.3"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 2,
+     "applicants": 110,
+     "drawn": 24,
+     "odds_pct_published": 21.82,
+     "drawn_pct_computed": 21.8,
+     "extra": {
+      "source": {
+       "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 2,
+       "line": "DEER B LICENSE 100-00 WT RESIDENT 2 110 24 21.82"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 3,
+     "applicants": 57,
+     "drawn": 27,
+     "odds_pct_published": 47.37,
+     "drawn_pct_computed": 47.4,
+     "extra": {
+      "source": {
+       "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 2,
+       "line": "DEER B LICENSE 100-00 WT RESIDENT 3 57 27 47.37"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 4,
+     "applicants": 39,
+     "drawn": 26,
+     "odds_pct_published": 66.67,
+     "drawn_pct_computed": 66.7,
+     "extra": {
+      "source": {
+       "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 2,
+       "line": "DEER B LICENSE 100-00 WT RESIDENT 4 39 26 66.67"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 5,
+     "applicants": 4,
+     "drawn": 4,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 2,
+       "line": "DEER B LICENSE 100-00 WT RESIDENT 5 4 4 100"
+      },
+      "computed": true
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "mt_2026_deer_b_drawing_statistics_report.pdf",
+     "page": 1,
+     "line": "100-00 WT 100 15 0 0 10 0 0 100 499 134 85 97 0 0 10 60 15 14 3 0 0 100 0"
+    }
+   ],
+   "extra": {
+    "license_type": "Deer B License",
+    "units": [
+     "100"
+    ],
+    "season_type": "controlled",
+    "apply_by_printed": [
+     "Jun 1"
+    ],
+    "odds_year_note": "FWP's 2026 drawing (held in 2026 for the 2026 seasons), the newest posted. These are the odds of the drawing just held, not a forecast for 2027.",
+    "draw_report_license_type": "Deer B",
+    "tags_available_note": "FWP's 'Regular Resident QTA': the license's whole quota (FWP's guide: the resident QTA is the same as the overall quota)",
+    "quota_whole_license": 100,
+    "quota_printed_whole_license": "100",
+    "computed": true,
+    "second_choice": {
+     "applicants": 134,
+     "drawn": 0
+    },
+    "third_choice": {
+     "applicants": 85,
+     "drawn": 0
+    },
+    "landowner_first_choice": {
+     "quota": 15,
+     "applicants": 0,
+     "drawn": 0,
+     "note": "FWP's landowner group: a share inside the same quota, first choice only"
+    },
+    "point_type": "bonus points (FWP squares bonus points before the drawing; first choice only)"
+   }
+  },
+  {
+   "state": "MT",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "100-00",
+   "species": "deer",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 60,
+   "tags_available": 10,
+   "tags_drawn_first_choice": 3,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 5,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Montana Fish, Wildlife & Parks.",
+   "lowest_point_level_drawn": 2,
+   "by_point_level": [
+    {
+     "point_level": 0,
+     "applicants": 34,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 2,
+       "line": "DEER B LICENSE 100-00 WT NONRESIDENT 0 34 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 1,
+     "applicants": 12,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 2,
+       "line": "DEER B LICENSE 100-00 WT NONRESIDENT 1 12 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 2,
+     "applicants": 11,
+     "drawn": 2,
+     "odds_pct_published": 18.18,
+     "drawn_pct_computed": 18.2,
+     "extra": {
+      "source": {
+       "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 2,
+       "line": "DEER B LICENSE 100-00 WT NONRESIDENT 2 11 2 18.18"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 3,
+     "applicants": 3,
+     "drawn": 1,
+     "odds_pct_published": 33.33,
+     "drawn_pct_computed": 33.3,
+     "extra": {
+      "source": {
+       "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 2,
+       "line": "DEER B LICENSE 100-00 WT NONRESIDENT 3 3 1 33.33"
+      },
+      "computed": true
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "mt_2026_deer_b_drawing_statistics_report.pdf",
+     "page": 1,
+     "line": "100-00 WT 100 15 0 0 10 0 0 100 499 134 85 97 0 0 10 60 15 14 3 0 0 100 0"
+    }
+   ],
+   "extra": {
+    "license_type": "Deer B License",
+    "units": [
+     "100"
+    ],
+    "season_type": "controlled",
+    "apply_by_printed": [
+     "Jun 1"
+    ],
+    "odds_year_note": "FWP's 2026 drawing (held in 2026 for the 2026 seasons), the newest posted. These are the odds of the drawing just held, not a forecast for 2027.",
+    "draw_report_license_type": "Deer B",
+    "tags_available_note": "FWP's 'Regular Non_Resident QTA': the most nonresidents can draw (by law up to, not guaranteed, 10 percent of the quota)",
+    "quota_whole_license": 100,
+    "quota_printed_whole_license": "100",
+    "computed": true,
+    "second_choice": {
+     "applicants": 15,
+     "drawn": 0
+    },
+    "third_choice": {
+     "applicants": 14,
+     "drawn": 0
+    },
+    "landowner_first_choice": {
+     "quota": 10,
+     "applicants": 0,
+     "drawn": 0,
+     "note": "FWP's landowner group: a share inside the same quota, first choice only"
+    },
+    "point_type": "bonus points (FWP squares bonus points before the drawing; first choice only)"
+   }
+  },
+  {
+   "state": "MT",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "100-00",
+   "species": "elk",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": 415,
+   "tags_available": 25,
+   "tags_drawn_first_choice": 23,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 5.5,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Montana Fish, Wildlife & Parks.",
+   "lowest_point_level_drawn": 0,
+   "by_point_level": [
+    {
+     "point_level": 0,
+     "applicants": 115,
+     "drawn": 3,
+     "odds_pct_published": 2.61,
+     "drawn_pct_computed": 2.6,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK B LICENSE 100-00 RESIDENT 0 115 3 2.61"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 1,
+     "applicants": 71,
+     "drawn": 1,
+     "odds_pct_published": 1.41,
+     "drawn_pct_computed": 1.4,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK B LICENSE 100-00 RESIDENT 1 71 1 1.41"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 2,
+     "applicants": 53,
+     "drawn": 2,
+     "odds_pct_published": 3.77,
+     "drawn_pct_computed": 3.8,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK B LICENSE 100-00 RESIDENT 2 53 2 3.77"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 3,
+     "applicants": 43,
+     "drawn": 2,
+     "odds_pct_published": 4.65,
+     "drawn_pct_computed": 4.7,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK B LICENSE 100-00 RESIDENT 3 43 2 4.65"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 4,
+     "applicants": 55,
+     "drawn": 3,
+     "odds_pct_published": 5.45,
+     "drawn_pct_computed": 5.5,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK B LICENSE 100-00 RESIDENT 4 55 3 5.45"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 5,
+     "applicants": 49,
+     "drawn": 4,
+     "odds_pct_published": 8.16,
+     "drawn_pct_computed": 8.2,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK B LICENSE 100-00 RESIDENT 5 49 4 8.16"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 6,
+     "applicants": 16,
+     "drawn": 6,
+     "odds_pct_published": 37.5,
+     "drawn_pct_computed": 37.5,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK B LICENSE 100-00 RESIDENT 6 16 6 37.5"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 7,
+     "applicants": 4,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK B LICENSE 100-00 RESIDENT 7 4 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 8,
+     "applicants": 7,
+     "drawn": 2,
+     "odds_pct_published": 28.57,
+     "drawn_pct_computed": 28.6,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK B LICENSE 100-00 RESIDENT 8 7 2 28.57"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 10,
+     "applicants": 1,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK B LICENSE 100-00 RESIDENT 10 1 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 11,
+     "applicants": 1,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK B LICENSE 100-00 RESIDENT 11 1 0 0"
+      },
+      "computed": true
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "mt_2026_elk_b_drawing_statistics_report.pdf",
+     "page": 1,
+     "line": "100-00 25 4 0 0 2 0 0 25 415 231 193 23 0 0 2 20 3 6 2 0 0 25 0"
+    }
+   ],
+   "extra": {
+    "license_type": "Elk B License",
+    "units": [
+     "100"
+    ],
+    "season_type": "controlled",
+    "apply_by_printed": [
+     "Jun 1"
+    ],
+    "odds_year_note": "FWP's 2026 drawing (held in 2026 for the 2026 seasons), the newest posted. These are the odds of the drawing just held, not a forecast for 2027.",
+    "draw_report_license_type": "Elk B",
+    "tags_available_note": "FWP's 'Regular Resident QTA': the license's whole quota (FWP's guide: the resident QTA is the same as the overall quota)",
+    "quota_whole_license": 25,
+    "quota_printed_whole_license": "25",
+    "computed": true,
+    "second_choice": {
+     "applicants": 231,
+     "drawn": 0
+    },
+    "third_choice": {
+     "applicants": 193,
+     "drawn": 0
+    },
+    "landowner_first_choice": {
+     "quota": 4,
+     "applicants": 0,
+     "drawn": 0,
+     "note": "FWP's landowner group: a share inside the same quota, first choice only"
+    },
+    "point_type": "bonus points (FWP squares bonus points before the drawing; first choice only)"
+   }
+  },
+  {
+   "state": "MT",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "100-00",
+   "species": "elk",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 20,
+   "tags_available": 2,
+   "tags_drawn_first_choice": 2,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 10,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Montana Fish, Wildlife & Parks.",
+   "lowest_point_level_drawn": 3,
+   "by_point_level": [
+    {
+     "point_level": 0,
+     "applicants": 4,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK B LICENSE 100-00 NONRESIDENT 0 4 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 1,
+     "applicants": 8,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK B LICENSE 100-00 NONRESIDENT 1 8 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 2,
+     "applicants": 3,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK B LICENSE 100-00 NONRESIDENT 2 3 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 3,
+     "applicants": 2,
+     "drawn": 1,
+     "odds_pct_published": 50,
+     "drawn_pct_computed": 50,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK B LICENSE 100-00 NONRESIDENT 3 2 1 50"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 4,
+     "applicants": 2,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK B LICENSE 100-00 NONRESIDENT 4 2 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 9,
+     "applicants": 1,
+     "drawn": 1,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK B LICENSE 100-00 NONRESIDENT 9 1 1 100"
+      },
+      "computed": true
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "mt_2026_elk_b_drawing_statistics_report.pdf",
+     "page": 1,
+     "line": "100-00 25 4 0 0 2 0 0 25 415 231 193 23 0 0 2 20 3 6 2 0 0 25 0"
+    }
+   ],
+   "extra": {
+    "license_type": "Elk B License",
+    "units": [
+     "100"
+    ],
+    "season_type": "controlled",
+    "apply_by_printed": [
+     "Jun 1"
+    ],
+    "odds_year_note": "FWP's 2026 drawing (held in 2026 for the 2026 seasons), the newest posted. These are the odds of the drawing just held, not a forecast for 2027.",
+    "draw_report_license_type": "Elk B",
+    "tags_available_note": "FWP's 'Regular Non_Resident QTA': the most nonresidents can draw (by law up to, not guaranteed, 10 percent of the quota)",
+    "quota_whole_license": 25,
+    "quota_printed_whole_license": "25",
+    "computed": true,
+    "second_choice": {
+     "applicants": 3,
+     "drawn": 0
+    },
+    "third_choice": {
+     "applicants": 6,
+     "drawn": 0
+    },
+    "landowner_first_choice": {
+     "quota": 2,
+     "applicants": 0,
+     "drawn": 0,
+     "note": "FWP's landowner group: a share inside the same quota, first choice only"
+    },
+    "point_type": "bonus points (FWP squares bonus points before the drawing; first choice only)"
+   }
+  },
+  {
+   "state": "MT",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "004-01",
+   "species": "deer",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": 1003,
+   "tags_available": 2000,
+   "tags_drawn_first_choice": 1003,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 100,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Montana Fish, Wildlife & Parks.",
+   "lowest_point_level_drawn": 0,
+   "by_point_level": [
+    {
+     "point_level": 0,
+     "applicants": 592,
+     "drawn": 592,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "DEER B LICENSE 004-01 WT RESIDENT 0 592 592 100"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 1,
+     "applicants": 359,
+     "drawn": 359,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "DEER B LICENSE 004-01 WT RESIDENT 1 359 359 100"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 2,
+     "applicants": 40,
+     "drawn": 40,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "DEER B LICENSE 004-01 WT RESIDENT 2 40 40 100"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 3,
+     "applicants": 9,
+     "drawn": 9,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "DEER B LICENSE 004-01 WT RESIDENT 3 9 9 100"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 4,
+     "applicants": 1,
+     "drawn": 1,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "DEER B LICENSE 004-01 WT RESIDENT 4 1 1 100"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 5,
+     "applicants": 2,
+     "drawn": 2,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "DEER B LICENSE 004-01 WT RESIDENT 5 2 2 100"
+      },
+      "computed": true
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "mt_2026_deer_b_drawing_statistics_report.pdf",
+     "page": 1,
+     "line": "004-01 WT 2000 300 6 6 200 0 0 2000 1003 162 54 1003 162 54 200 129 23 7 129 23 7 1384 616"
+    }
+   ],
+   "extra": {
+    "license_type": "Deer B License",
+    "units": [
+     "400",
+     "401",
+     "403",
+     "404",
+     "405",
+     "406",
+     "410",
+     "411",
+     "412",
+     "413",
+     "415",
+     "416",
+     "417",
+     "418",
+     "419",
+     "420",
+     "421",
+     "422",
+     "424",
+     "425",
+     "426",
+     "432",
+     "441",
+     "442",
+     "444",
+     "445",
+     "446",
+     "447",
+     "448",
+     "450",
+     "451",
+     "452",
+     "471"
+    ],
+    "season_type": "controlled",
+    "apply_by_printed": [
+     "Jun 1"
+    ],
+    "odds_year_note": "FWP's 2026 drawing (held in 2026 for the 2026 seasons), the newest posted. These are the odds of the drawing just held, not a forecast for 2027.",
+    "draw_report_license_type": "Deer B",
+    "tags_available_note": "FWP's 'Regular Resident QTA': the license's whole quota (FWP's guide: the resident QTA is the same as the overall quota)",
+    "quota_whole_license": 2000,
+    "quota_printed_whole_license": "2000",
+    "computed": true,
+    "second_choice": {
+     "applicants": 162,
+     "drawn": 162
+    },
+    "third_choice": {
+     "applicants": 54,
+     "drawn": 54
+    },
+    "landowner_first_choice": {
+     "quota": 300,
+     "applicants": 6,
+     "drawn": 6,
+     "note": "FWP's landowner group: a share inside the same quota, first choice only"
+    },
+    "landowner_by_point_level": [
+     {
+      "point_level": 0,
+      "applicants": 3,
+      "drawn": 3,
+      "odds_pct_published": 100,
+      "drawn_pct_computed": 100,
+      "source": {
+       "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "DEER B LICENSE 004-01 WT RESIDENT LANDOWNER 0 3 3 100"
+      },
+      "computed": true
+     },
+     {
+      "point_level": 1,
+      "applicants": 3,
+      "drawn": 3,
+      "odds_pct_published": 100,
+      "drawn_pct_computed": 100,
+      "source": {
+       "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "DEER B LICENSE 004-01 WT RESIDENT LANDOWNER 1 3 3 100"
+      },
+      "computed": true
+     }
+    ],
+    "point_type": "bonus points (FWP squares bonus points before the drawing; first choice only)"
+   }
+  },
+  {
+   "state": "MT",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "004-01",
+   "species": "deer",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 129,
+   "tags_available": 200,
+   "tags_drawn_first_choice": 129,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 100,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Montana Fish, Wildlife & Parks.",
+   "lowest_point_level_drawn": 0,
+   "by_point_level": [
+    {
+     "point_level": 0,
+     "applicants": 80,
+     "drawn": 80,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "DEER B LICENSE 004-01 WT NONRESIDENT 0 80 80 100"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 1,
+     "applicants": 41,
+     "drawn": 41,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "DEER B LICENSE 004-01 WT NONRESIDENT 1 41 41 100"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 2,
+     "applicants": 7,
+     "drawn": 7,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "DEER B LICENSE 004-01 WT NONRESIDENT 2 7 7 100"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 3,
+     "applicants": 1,
+     "drawn": 1,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "DEER B LICENSE 004-01 WT NONRESIDENT 3 1 1 100"
+      },
+      "computed": true
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "mt_2026_deer_b_drawing_statistics_report.pdf",
+     "page": 1,
+     "line": "004-01 WT 2000 300 6 6 200 0 0 2000 1003 162 54 1003 162 54 200 129 23 7 129 23 7 1384 616"
+    }
+   ],
+   "extra": {
+    "license_type": "Deer B License",
+    "units": [
+     "400",
+     "401",
+     "403",
+     "404",
+     "405",
+     "406",
+     "410",
+     "411",
+     "412",
+     "413",
+     "415",
+     "416",
+     "417",
+     "418",
+     "419",
+     "420",
+     "421",
+     "422",
+     "424",
+     "425",
+     "426",
+     "432",
+     "441",
+     "442",
+     "444",
+     "445",
+     "446",
+     "447",
+     "448",
+     "450",
+     "451",
+     "452",
+     "471"
+    ],
+    "season_type": "controlled",
+    "apply_by_printed": [
+     "Jun 1"
+    ],
+    "odds_year_note": "FWP's 2026 drawing (held in 2026 for the 2026 seasons), the newest posted. These are the odds of the drawing just held, not a forecast for 2027.",
+    "draw_report_license_type": "Deer B",
+    "tags_available_note": "FWP's 'Regular Non_Resident QTA': the most nonresidents can draw (by law up to, not guaranteed, 10 percent of the quota)",
+    "quota_whole_license": 2000,
+    "quota_printed_whole_license": "2000",
+    "computed": true,
+    "second_choice": {
+     "applicants": 23,
+     "drawn": 23
+    },
+    "third_choice": {
+     "applicants": 7,
+     "drawn": 7
+    },
+    "landowner_first_choice": {
+     "quota": 200,
+     "applicants": 0,
+     "drawn": 0,
+     "note": "FWP's landowner group: a share inside the same quota, first choice only"
+    },
+    "point_type": "bonus points (FWP squares bonus points before the drawing; first choice only)"
+   }
+  }
+ ]
+}

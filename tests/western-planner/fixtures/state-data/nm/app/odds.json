@@ -1,0 +1,1155 @@
+{
+ "state": "NM",
+ "file": "odds",
+ "format": "_shared/APP_FORMAT.md",
+ "join_key_used": "hunt_key",
+ "fixture_of": {
+  "path": "/home/user/orhuntplan/state-data/nm/app/odds.json",
+  "records_selected": 16,
+  "original_indexes": [
+   571,
+   572,
+   573,
+   1846,
+   1847,
+   1848,
+   2836,
+   2837,
+   2838,
+   3468,
+   3469,
+   4320,
+   4321,
+   5886,
+   5887,
+   5888
+  ],
+  "selection": "BER-1-100 bear, BER-1-100-Y2027 bear, ELK-3-204 elk, DER-3-286 deer, ELK-2-B1-ES-PUB elk, DER-30-B1-FAD-PUB deer"
+ },
+ "record_count": 16,
+ "records": [
+  {
+   "state": "NM",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "DER-3-286",
+   "species": "deer",
+   "residency": "R",
+   "pool": "Resident",
+   "applicants_first_choice": 7,
+   "tags_available": null,
+   "tags_drawn_first_choice": 7,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 100,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by New Mexico Department of Wildlife.",
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "NM_2026_draw_odds_complete_report.xlsx",
+     "page": "Applicants_To_Draw (53)",
+     "line": "DER-3-286 | Unit 27 | 50 | 11 | 19 | 44 | 74 | 7 | 11 | 24 | 42 | 3 | 8 | 18 | 29 | 1 | 0 | 2 | 3 |  | DER-3-286 | FAWTD | 50 | 20 | 26 | 3 | 49 | 7 | 5 | 8 | 0 | 20 | 3 | 7 | 16 | 0 | 26 | 1 | 0 | 2 | 0 | 3 | 40 | 52 | 6 | 98"
+    }
+   ],
+   "extra": {
+    "agency_pool_heading": "Resident",
+    "applicants_by_choice": {
+     "1st": 7,
+     "2nd": 11,
+     "3rd": 24,
+     "total": 42
+    },
+    "drawn_by_choice": {
+     "1st": 7,
+     "2nd": 5,
+     "3rd": 8,
+     "4th": 0,
+     "total": 20
+    },
+    "pool_share_of_licenses_pct_printed": 40,
+    "pool_share_of_licenses_pct_label": "New Mexico's own printed R% column: the licences this pool drew, as a percent of the hunt's licences. It is the pool's share of the licences, not a chance of drawing.",
+    "hunt_total_applicants_first_choice": 11,
+    "hunt_total_drawn": 49,
+    "agency_caution": "Agency text: \"these numbers can be slightly misleading because a first choice applicant very likely applied for other hunts as second or third choices.\"",
+    "unit_description_in_report": "Unit 27",
+    "bag_in_report": "FAWTD",
+    "source_row": 505,
+    "source_cells": {
+     "first_choice_applicants": "H505",
+     "first_choice_drawn": "AB505",
+     "pool_share_pct": "AQ505",
+     "hunt_licenses": "C505"
+    },
+    "hunt_lines_in_hunts_file": [
+     {
+      "season_type": "controlled",
+      "table_title": "Deer Draw Hunts",
+      "licence_type": "public draw licence",
+      "tags_total": 50,
+      "is_whole_hunt_total": false,
+      "is_hunt_area_line": false,
+      "source_page": 61,
+      "source_file": "2026-2027-NM-Hunting-Rules-and-Info.pdf"
+     }
+    ],
+    "hunt_key": "DER-3-286",
+    "season_type": "controlled",
+    "odds_year_note": "New Mexico's 2026 draw, for the 2026-2027 seasons: the same hunt codes and seasons as the hunts file. These are the results of the draw just held for these hunts, not a forecast. The 2027 draw (2027-2028 seasons) uses new hunt codes and has not been held.",
+    "tags_available_note": "New Mexico prints one licence number for the whole hunt (hunt_licenses_total) and none for each pool. The draw aims to give at least 84% of a hunt's licences to residents, 10% to the outfitter pool and 6% to nonresidents without an outfitter (agency text quoted in data/NM_2026_draw_odds.json notes).",
+    "hunt_licenses_total": 50,
+    "odds_pct_published_note": "New Mexico prints no chance of drawing for any hunt.",
+    "computed": true,
+    "drawn_pct_computed_formula": "tags_drawn_first_choice / applicants_first_choice x 100, rounded to 1 decimal",
+    "points_note": "New Mexico has no preference or bonus points; each pool is one random draw.",
+    "agency_hunt_id": "DER-3-286"
+   }
+  },
+  {
+   "state": "NM",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "DER-3-286",
+   "species": "deer",
+   "residency": "NR",
+   "pool": "Non-Resident",
+   "applicants_first_choice": 3,
+   "tags_available": null,
+   "tags_drawn_first_choice": 3,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 100,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by New Mexico Department of Wildlife.",
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "NM_2026_draw_odds_complete_report.xlsx",
+     "page": "Applicants_To_Draw (53)",
+     "line": "DER-3-286 | Unit 27 | 50 | 11 | 19 | 44 | 74 | 7 | 11 | 24 | 42 | 3 | 8 | 18 | 29 | 1 | 0 | 2 | 3 |  | DER-3-286 | FAWTD | 50 | 20 | 26 | 3 | 49 | 7 | 5 | 8 | 0 | 20 | 3 | 7 | 16 | 0 | 26 | 1 | 0 | 2 | 0 | 3 | 40 | 52 | 6 | 98"
+    }
+   ],
+   "extra": {
+    "agency_pool_heading": "Non-Resident",
+    "applicants_by_choice": {
+     "1st": 3,
+     "2nd": 8,
+     "3rd": 18,
+     "total": 29
+    },
+    "drawn_by_choice": {
+     "1st": 3,
+     "2nd": 7,
+     "3rd": 16,
+     "4th": 0,
+     "total": 26
+    },
+    "pool_share_of_licenses_pct_printed": 52,
+    "pool_share_of_licenses_pct_label": "New Mexico's own printed NR% column: the licences this pool drew, as a percent of the hunt's licences. It is the pool's share of the licences, not a chance of drawing.",
+    "hunt_total_applicants_first_choice": 11,
+    "hunt_total_drawn": 49,
+    "agency_caution": "Agency text: \"these numbers can be slightly misleading because a first choice applicant very likely applied for other hunts as second or third choices.\"",
+    "unit_description_in_report": "Unit 27",
+    "bag_in_report": "FAWTD",
+    "source_row": 505,
+    "source_cells": {
+     "first_choice_applicants": "L505",
+     "first_choice_drawn": "AG505",
+     "pool_share_pct": "AR505",
+     "hunt_licenses": "C505"
+    },
+    "hunt_lines_in_hunts_file": [
+     {
+      "season_type": "controlled",
+      "table_title": "Deer Draw Hunts",
+      "licence_type": "public draw licence",
+      "tags_total": 50,
+      "is_whole_hunt_total": false,
+      "is_hunt_area_line": false,
+      "source_page": 61,
+      "source_file": "2026-2027-NM-Hunting-Rules-and-Info.pdf"
+     }
+    ],
+    "hunt_key": "DER-3-286",
+    "season_type": "controlled",
+    "odds_year_note": "New Mexico's 2026 draw, for the 2026-2027 seasons: the same hunt codes and seasons as the hunts file. These are the results of the draw just held for these hunts, not a forecast. The 2027 draw (2027-2028 seasons) uses new hunt codes and has not been held.",
+    "tags_available_note": "New Mexico prints one licence number for the whole hunt (hunt_licenses_total) and none for each pool. The draw aims to give at least 84% of a hunt's licences to residents, 10% to the outfitter pool and 6% to nonresidents without an outfitter (agency text quoted in data/NM_2026_draw_odds.json notes).",
+    "hunt_licenses_total": 50,
+    "odds_pct_published_note": "New Mexico prints no chance of drawing for any hunt.",
+    "computed": true,
+    "drawn_pct_computed_formula": "tags_drawn_first_choice / applicants_first_choice x 100, rounded to 1 decimal",
+    "points_note": "New Mexico has no preference or bonus points; each pool is one random draw.",
+    "open_to_nonresidents": true,
+    "nonresident_basis": "no resident-only wording is printed for this hunt",
+    "agency_hunt_id": "DER-3-286"
+   }
+  },
+  {
+   "state": "NM",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "DER-3-286",
+   "species": "deer",
+   "residency": "combined",
+   "pool": "Outfitter",
+   "applicants_first_choice": 1,
+   "tags_available": null,
+   "tags_drawn_first_choice": 1,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 100,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by New Mexico Department of Wildlife.",
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "NM_2026_draw_odds_complete_report.xlsx",
+     "page": "Applicants_To_Draw (53)",
+     "line": "DER-3-286 | Unit 27 | 50 | 11 | 19 | 44 | 74 | 7 | 11 | 24 | 42 | 3 | 8 | 18 | 29 | 1 | 0 | 2 | 3 |  | DER-3-286 | FAWTD | 50 | 20 | 26 | 3 | 49 | 7 | 5 | 8 | 0 | 20 | 3 | 7 | 16 | 0 | 26 | 1 | 0 | 2 | 0 | 3 | 40 | 52 | 6 | 98"
+    }
+   ],
+   "extra": {
+    "agency_pool_heading": "Outfitter",
+    "applicants_by_choice": {
+     "1st": 1,
+     "2nd": 0,
+     "3rd": 2,
+     "total": 3
+    },
+    "drawn_by_choice": {
+     "1st": 1,
+     "2nd": 0,
+     "3rd": 2,
+     "4th": 0,
+     "total": 3
+    },
+    "pool_share_of_licenses_pct_printed": 6,
+    "pool_share_of_licenses_pct_label": "New Mexico's own printed O% column: the licences this pool drew, as a percent of the hunt's licences. It is the pool's share of the licences, not a chance of drawing.",
+    "hunt_total_applicants_first_choice": 11,
+    "hunt_total_drawn": 49,
+    "agency_caution": "Agency text: \"these numbers can be slightly misleading because a first choice applicant very likely applied for other hunts as second or third choices.\"",
+    "unit_description_in_report": "Unit 27",
+    "bag_in_report": "FAWTD",
+    "source_row": 505,
+    "source_cells": {
+     "first_choice_applicants": "P505",
+     "first_choice_drawn": "AL505",
+     "pool_share_pct": "AS505",
+     "hunt_licenses": "C505"
+    },
+    "hunt_lines_in_hunts_file": [
+     {
+      "season_type": "controlled",
+      "table_title": "Deer Draw Hunts",
+      "licence_type": "public draw licence",
+      "tags_total": 50,
+      "is_whole_hunt_total": false,
+      "is_hunt_area_line": false,
+      "source_page": 61,
+      "source_file": "2026-2027-NM-Hunting-Rules-and-Info.pdf"
+     }
+    ],
+    "hunt_key": "DER-3-286",
+    "season_type": "controlled",
+    "residency_note": "Outfitter pool: residents and nonresidents who applied with a contract with a New Mexico outfitter, printed by New Mexico as one group. It mixes residents and nonresidents and is never split into the two.",
+    "odds_year_note": "New Mexico's 2026 draw, for the 2026-2027 seasons: the same hunt codes and seasons as the hunts file. These are the results of the draw just held for these hunts, not a forecast. The 2027 draw (2027-2028 seasons) uses new hunt codes and has not been held.",
+    "tags_available_note": "New Mexico prints one licence number for the whole hunt (hunt_licenses_total) and none for each pool. The draw aims to give at least 84% of a hunt's licences to residents, 10% to the outfitter pool and 6% to nonresidents without an outfitter (agency text quoted in data/NM_2026_draw_odds.json notes).",
+    "hunt_licenses_total": 50,
+    "odds_pct_published_note": "New Mexico prints no chance of drawing for any hunt.",
+    "computed": true,
+    "drawn_pct_computed_formula": "tags_drawn_first_choice / applicants_first_choice x 100, rounded to 1 decimal",
+    "points_note": "New Mexico has no preference or bonus points; each pool is one random draw.",
+    "agency_hunt_id": "DER-3-286"
+   }
+  },
+  {
+   "state": "NM",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "ELK-3-204",
+   "species": "elk",
+   "residency": "R",
+   "pool": "Resident",
+   "applicants_first_choice": 32,
+   "tags_available": null,
+   "tags_drawn_first_choice": 21,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 65.6,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by New Mexico Department of Wildlife.",
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "NM_2026_draw_odds_complete_report.xlsx",
+     "page": "Applicants_To_Draw (53)",
+     "line": "ELK-3-204 | Unit 52 mobility impaired only | 50 | 34 | 18 | 41 | 93 | 32 | 16 | 26 | 74 | 1 | 2 | 8 | 11 | 1 | 0 | 7 | 8 |  | ELK-3-204 | MB | 50 | 42 | 3 | 5 | 50 | 21 | 5 | 16 | 0 | 42 | 1 | 0 | 2 | 0 | 3 | 1 | 0 | 4 | 0 | 5 | 84 | 6 | 10 | 100"
+    }
+   ],
+   "extra": {
+    "agency_pool_heading": "Resident",
+    "applicants_by_choice": {
+     "1st": 32,
+     "2nd": 16,
+     "3rd": 26,
+     "total": 74
+    },
+    "drawn_by_choice": {
+     "1st": 21,
+     "2nd": 5,
+     "3rd": 16,
+     "4th": 0,
+     "total": 42
+    },
+    "pool_share_of_licenses_pct_printed": 84,
+    "pool_share_of_licenses_pct_label": "New Mexico's own printed R% column: the licences this pool drew, as a percent of the hunt's licences. It is the pool's share of the licences, not a chance of drawing.",
+    "hunt_total_applicants_first_choice": 34,
+    "hunt_total_drawn": 50,
+    "agency_caution": "Agency text: \"these numbers can be slightly misleading because a first choice applicant very likely applied for other hunts as second or third choices.\"",
+    "unit_description_in_report": "Unit 52 mobility impaired only",
+    "bag_in_report": "MB",
+    "source_row": 817,
+    "source_cells": {
+     "first_choice_applicants": "H817",
+     "first_choice_drawn": "AB817",
+     "pool_share_pct": "AQ817",
+     "hunt_licenses": "C817"
+    },
+    "hunt_lines_in_hunts_file": [
+     {
+      "season_type": "controlled",
+      "table_title": "Elk Draw Hunts",
+      "licence_type": "public draw licence",
+      "tags_total": 50,
+      "is_whole_hunt_total": false,
+      "is_hunt_area_line": false,
+      "source_page": 89,
+      "source_file": "2026-2027-NM-Hunting-Rules-and-Info.pdf"
+     }
+    ],
+    "hunt_key": "ELK-3-204",
+    "season_type": "controlled",
+    "odds_year_note": "New Mexico's 2026 draw, for the 2026-2027 seasons: the same hunt codes and seasons as the hunts file. These are the results of the draw just held for these hunts, not a forecast. The 2027 draw (2027-2028 seasons) uses new hunt codes and has not been held.",
+    "tags_available_note": "New Mexico prints one licence number for the whole hunt (hunt_licenses_total) and none for each pool. The draw aims to give at least 84% of a hunt's licences to residents, 10% to the outfitter pool and 6% to nonresidents without an outfitter (agency text quoted in data/NM_2026_draw_odds.json notes).",
+    "hunt_licenses_total": 50,
+    "odds_pct_published_note": "New Mexico prints no chance of drawing for any hunt.",
+    "computed": true,
+    "drawn_pct_computed_formula": "tags_drawn_first_choice / applicants_first_choice x 100, rounded to 1 decimal",
+    "points_note": "New Mexico has no preference or bonus points; each pool is one random draw.",
+    "agency_hunt_id": "ELK-3-204"
+   }
+  },
+  {
+   "state": "NM",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "ELK-3-204",
+   "species": "elk",
+   "residency": "NR",
+   "pool": "Non-Resident",
+   "applicants_first_choice": 1,
+   "tags_available": null,
+   "tags_drawn_first_choice": 1,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 100,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by New Mexico Department of Wildlife.",
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "NM_2026_draw_odds_complete_report.xlsx",
+     "page": "Applicants_To_Draw (53)",
+     "line": "ELK-3-204 | Unit 52 mobility impaired only | 50 | 34 | 18 | 41 | 93 | 32 | 16 | 26 | 74 | 1 | 2 | 8 | 11 | 1 | 0 | 7 | 8 |  | ELK-3-204 | MB | 50 | 42 | 3 | 5 | 50 | 21 | 5 | 16 | 0 | 42 | 1 | 0 | 2 | 0 | 3 | 1 | 0 | 4 | 0 | 5 | 84 | 6 | 10 | 100"
+    }
+   ],
+   "extra": {
+    "agency_pool_heading": "Non-Resident",
+    "applicants_by_choice": {
+     "1st": 1,
+     "2nd": 2,
+     "3rd": 8,
+     "total": 11
+    },
+    "drawn_by_choice": {
+     "1st": 1,
+     "2nd": 0,
+     "3rd": 2,
+     "4th": 0,
+     "total": 3
+    },
+    "pool_share_of_licenses_pct_printed": 6,
+    "pool_share_of_licenses_pct_label": "New Mexico's own printed NR% column: the licences this pool drew, as a percent of the hunt's licences. It is the pool's share of the licences, not a chance of drawing.",
+    "hunt_total_applicants_first_choice": 34,
+    "hunt_total_drawn": 50,
+    "agency_caution": "Agency text: \"these numbers can be slightly misleading because a first choice applicant very likely applied for other hunts as second or third choices.\"",
+    "unit_description_in_report": "Unit 52 mobility impaired only",
+    "bag_in_report": "MB",
+    "source_row": 817,
+    "source_cells": {
+     "first_choice_applicants": "L817",
+     "first_choice_drawn": "AG817",
+     "pool_share_pct": "AR817",
+     "hunt_licenses": "C817"
+    },
+    "hunt_lines_in_hunts_file": [
+     {
+      "season_type": "controlled",
+      "table_title": "Elk Draw Hunts",
+      "licence_type": "public draw licence",
+      "tags_total": 50,
+      "is_whole_hunt_total": false,
+      "is_hunt_area_line": false,
+      "source_page": 89,
+      "source_file": "2026-2027-NM-Hunting-Rules-and-Info.pdf"
+     }
+    ],
+    "hunt_key": "ELK-3-204",
+    "season_type": "controlled",
+    "odds_year_note": "New Mexico's 2026 draw, for the 2026-2027 seasons: the same hunt codes and seasons as the hunts file. These are the results of the draw just held for these hunts, not a forecast. The 2027 draw (2027-2028 seasons) uses new hunt codes and has not been held.",
+    "tags_available_note": "New Mexico prints one licence number for the whole hunt (hunt_licenses_total) and none for each pool. The draw aims to give at least 84% of a hunt's licences to residents, 10% to the outfitter pool and 6% to nonresidents without an outfitter (agency text quoted in data/NM_2026_draw_odds.json notes).",
+    "hunt_licenses_total": 50,
+    "odds_pct_published_note": "New Mexico prints no chance of drawing for any hunt.",
+    "computed": true,
+    "drawn_pct_computed_formula": "tags_drawn_first_choice / applicants_first_choice x 100, rounded to 1 decimal",
+    "points_note": "New Mexico has no preference or bonus points; each pool is one random draw.",
+    "open_to_nonresidents": true,
+    "nonresident_basis": "no resident-only wording is printed for this hunt",
+    "agency_hunt_id": "ELK-3-204"
+   }
+  },
+  {
+   "state": "NM",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "ELK-3-204",
+   "species": "elk",
+   "residency": "combined",
+   "pool": "Outfitter",
+   "applicants_first_choice": 1,
+   "tags_available": null,
+   "tags_drawn_first_choice": 1,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 100,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by New Mexico Department of Wildlife.",
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "NM_2026_draw_odds_complete_report.xlsx",
+     "page": "Applicants_To_Draw (53)",
+     "line": "ELK-3-204 | Unit 52 mobility impaired only | 50 | 34 | 18 | 41 | 93 | 32 | 16 | 26 | 74 | 1 | 2 | 8 | 11 | 1 | 0 | 7 | 8 |  | ELK-3-204 | MB | 50 | 42 | 3 | 5 | 50 | 21 | 5 | 16 | 0 | 42 | 1 | 0 | 2 | 0 | 3 | 1 | 0 | 4 | 0 | 5 | 84 | 6 | 10 | 100"
+    }
+   ],
+   "extra": {
+    "agency_pool_heading": "Outfitter",
+    "applicants_by_choice": {
+     "1st": 1,
+     "2nd": 0,
+     "3rd": 7,
+     "total": 8
+    },
+    "drawn_by_choice": {
+     "1st": 1,
+     "2nd": 0,
+     "3rd": 4,
+     "4th": 0,
+     "total": 5
+    },
+    "pool_share_of_licenses_pct_printed": 10,
+    "pool_share_of_licenses_pct_label": "New Mexico's own printed O% column: the licences this pool drew, as a percent of the hunt's licences. It is the pool's share of the licences, not a chance of drawing.",
+    "hunt_total_applicants_first_choice": 34,
+    "hunt_total_drawn": 50,
+    "agency_caution": "Agency text: \"these numbers can be slightly misleading because a first choice applicant very likely applied for other hunts as second or third choices.\"",
+    "unit_description_in_report": "Unit 52 mobility impaired only",
+    "bag_in_report": "MB",
+    "source_row": 817,
+    "source_cells": {
+     "first_choice_applicants": "P817",
+     "first_choice_drawn": "AL817",
+     "pool_share_pct": "AS817",
+     "hunt_licenses": "C817"
+    },
+    "hunt_lines_in_hunts_file": [
+     {
+      "season_type": "controlled",
+      "table_title": "Elk Draw Hunts",
+      "licence_type": "public draw licence",
+      "tags_total": 50,
+      "is_whole_hunt_total": false,
+      "is_hunt_area_line": false,
+      "source_page": 89,
+      "source_file": "2026-2027-NM-Hunting-Rules-and-Info.pdf"
+     }
+    ],
+    "hunt_key": "ELK-3-204",
+    "season_type": "controlled",
+    "residency_note": "Outfitter pool: residents and nonresidents who applied with a contract with a New Mexico outfitter, printed by New Mexico as one group. It mixes residents and nonresidents and is never split into the two.",
+    "odds_year_note": "New Mexico's 2026 draw, for the 2026-2027 seasons: the same hunt codes and seasons as the hunts file. These are the results of the draw just held for these hunts, not a forecast. The 2027 draw (2027-2028 seasons) uses new hunt codes and has not been held.",
+    "tags_available_note": "New Mexico prints one licence number for the whole hunt (hunt_licenses_total) and none for each pool. The draw aims to give at least 84% of a hunt's licences to residents, 10% to the outfitter pool and 6% to nonresidents without an outfitter (agency text quoted in data/NM_2026_draw_odds.json notes).",
+    "hunt_licenses_total": 50,
+    "odds_pct_published_note": "New Mexico prints no chance of drawing for any hunt.",
+    "computed": true,
+    "drawn_pct_computed_formula": "tags_drawn_first_choice / applicants_first_choice x 100, rounded to 1 decimal",
+    "points_note": "New Mexico has no preference or bonus points; each pool is one random draw.",
+    "agency_hunt_id": "ELK-3-204"
+   }
+  },
+  {
+   "state": "NM",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "BER-1-100",
+   "species": "bear",
+   "residency": "R",
+   "pool": "Resident",
+   "applicants_first_choice": 51,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "NM_2026_bear_turkey_draw_odds.xlsx",
+     "page": "Applicants_To_Draw (8)",
+     "line": "BER-1-100 | Unit 2, Youth Only | 5 | 53 | 13 | 10 | 76 | 51 | 12 | 10 | 73 | 0 | 1 | 0 | 1 | 2 | 0 | 0 | 2 |  | BER-1-100 | 1B | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+    }
+   ],
+   "extra": {
+    "agency_pool_heading": "Resident",
+    "applicants_by_choice": {
+     "1st": 51,
+     "2nd": 12,
+     "3rd": 10,
+     "total": 73
+    },
+    "drawn_by_choice": {
+     "1st": null,
+     "2nd": null,
+     "3rd": null,
+     "4th": null,
+     "total": 5
+    },
+    "pool_share_of_licenses_pct_printed": 100,
+    "pool_share_of_licenses_pct_label": "New Mexico's own printed R% column: the licences this pool drew, as a percent of the hunt's licences. It is the pool's share of the licences, not a chance of drawing.",
+    "hunt_total_applicants_first_choice": 53,
+    "hunt_total_drawn": 5,
+    "agency_caution": "Agency text: \"these numbers can be slightly misleading because a first choice applicant very likely applied for other hunts as second or third choices.\"",
+    "unit_description_in_report": "Unit 2, Youth Only",
+    "bag_in_report": "1B",
+    "source_row": 4,
+    "source_cells": {
+     "first_choice_applicants": "H4",
+     "first_choice_drawn": null,
+     "pool_share_pct": "AB4",
+     "hunt_licenses": "C4"
+    },
+    "hunt_lines_in_hunts_file": [
+     {
+      "season_type": "controlled",
+      "table_title": "Bear Draw Seasons",
+      "licence_type": "draw permit (an over-the-counter bear licence is also required)",
+      "tags_total": 5,
+      "is_whole_hunt_total": false,
+      "is_hunt_area_line": false,
+      "source_page": 126,
+      "source_file": "2026-2027-NM-Hunting-Rules-and-Info.pdf"
+     }
+    ],
+    "hunt_key": "BER-1-100",
+    "season_type": "controlled",
+    "odds_year_note": "New Mexico's 2026 draw, for the 2026-2027 seasons: the same hunt codes and seasons as the hunts file. These are the results of the draw just held for these hunts, not a forecast. The 2027 draw (2027-2028 seasons) uses new hunt codes and has not been held.",
+    "tags_available_note": "New Mexico prints one licence number for the whole hunt (hunt_licenses_total) and none for each pool. The draw aims to give at least 84% of a hunt's licences to residents, 10% to the outfitter pool and 6% to nonresidents without an outfitter (agency text quoted in data/NM_2026_draw_odds.json notes).",
+    "hunt_licenses_total": 5,
+    "odds_pct_published_note": "New Mexico prints no chance of drawing for any hunt.",
+    "computed": false,
+    "drawn_pct_computed_null_reason": "New Mexico's bear and turkey report prints licences drawn only as a total for each pool, not by choice, so no first-choice figure can be worked out.",
+    "points_note": "New Mexico has no preference or bonus points; each pool is one random draw.",
+    "agency_hunt_id": "BER-1-100"
+   }
+  },
+  {
+   "state": "NM",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "BER-1-100",
+   "species": "bear",
+   "residency": "NR",
+   "pool": "Non-Resident",
+   "applicants_first_choice": 0,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "NM_2026_bear_turkey_draw_odds.xlsx",
+     "page": "Applicants_To_Draw (8)",
+     "line": "BER-1-100 | Unit 2, Youth Only | 5 | 53 | 13 | 10 | 76 | 51 | 12 | 10 | 73 | 0 | 1 | 0 | 1 | 2 | 0 | 0 | 2 |  | BER-1-100 | 1B | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+    }
+   ],
+   "extra": {
+    "agency_pool_heading": "Non-Resident",
+    "applicants_by_choice": {
+     "1st": 0,
+     "2nd": 1,
+     "3rd": 0,
+     "total": 1
+    },
+    "drawn_by_choice": {
+     "1st": null,
+     "2nd": null,
+     "3rd": null,
+     "4th": null,
+     "total": 0
+    },
+    "pool_share_of_licenses_pct_printed": 0,
+    "pool_share_of_licenses_pct_label": "New Mexico's own printed NR% column: the licences this pool drew, as a percent of the hunt's licences. It is the pool's share of the licences, not a chance of drawing.",
+    "hunt_total_applicants_first_choice": 53,
+    "hunt_total_drawn": 5,
+    "agency_caution": "Agency text: \"these numbers can be slightly misleading because a first choice applicant very likely applied for other hunts as second or third choices.\"",
+    "unit_description_in_report": "Unit 2, Youth Only",
+    "bag_in_report": "1B",
+    "source_row": 4,
+    "source_cells": {
+     "first_choice_applicants": "L4",
+     "first_choice_drawn": null,
+     "pool_share_pct": "AC4",
+     "hunt_licenses": "C4"
+    },
+    "hunt_lines_in_hunts_file": [
+     {
+      "season_type": "controlled",
+      "table_title": "Bear Draw Seasons",
+      "licence_type": "draw permit (an over-the-counter bear licence is also required)",
+      "tags_total": 5,
+      "is_whole_hunt_total": false,
+      "is_hunt_area_line": false,
+      "source_page": 126,
+      "source_file": "2026-2027-NM-Hunting-Rules-and-Info.pdf"
+     }
+    ],
+    "hunt_key": "BER-1-100",
+    "season_type": "controlled",
+    "odds_year_note": "New Mexico's 2026 draw, for the 2026-2027 seasons: the same hunt codes and seasons as the hunts file. These are the results of the draw just held for these hunts, not a forecast. The 2027 draw (2027-2028 seasons) uses new hunt codes and has not been held.",
+    "tags_available_note": "New Mexico prints one licence number for the whole hunt (hunt_licenses_total) and none for each pool. The draw aims to give at least 84% of a hunt's licences to residents, 10% to the outfitter pool and 6% to nonresidents without an outfitter (agency text quoted in data/NM_2026_draw_odds.json notes).",
+    "hunt_licenses_total": 5,
+    "odds_pct_published_note": "New Mexico prints no chance of drawing for any hunt.",
+    "computed": false,
+    "drawn_pct_computed_null_reason": "New Mexico's bear and turkey report prints licences drawn only as a total for each pool, not by choice, so no first-choice figure can be worked out.",
+    "points_note": "New Mexico has no preference or bonus points; each pool is one random draw.",
+    "open_to_nonresidents": true,
+    "nonresident_basis": "no resident-only wording is printed for this hunt",
+    "agency_hunt_id": "BER-1-100"
+   }
+  },
+  {
+   "state": "NM",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "BER-1-100",
+   "species": "bear",
+   "residency": "combined",
+   "pool": "Outfitter",
+   "applicants_first_choice": 2,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "NM_2026_bear_turkey_draw_odds.xlsx",
+     "page": "Applicants_To_Draw (8)",
+     "line": "BER-1-100 | Unit 2, Youth Only | 5 | 53 | 13 | 10 | 76 | 51 | 12 | 10 | 73 | 0 | 1 | 0 | 1 | 2 | 0 | 0 | 2 |  | BER-1-100 | 1B | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+    }
+   ],
+   "extra": {
+    "agency_pool_heading": "Outfitter",
+    "applicants_by_choice": {
+     "1st": 2,
+     "2nd": 0,
+     "3rd": 0,
+     "total": 2
+    },
+    "drawn_by_choice": {
+     "1st": null,
+     "2nd": null,
+     "3rd": null,
+     "4th": null,
+     "total": 0
+    },
+    "pool_share_of_licenses_pct_printed": 0,
+    "pool_share_of_licenses_pct_label": "New Mexico's own printed O% column: the licences this pool drew, as a percent of the hunt's licences. It is the pool's share of the licences, not a chance of drawing.",
+    "hunt_total_applicants_first_choice": 53,
+    "hunt_total_drawn": 5,
+    "agency_caution": "Agency text: \"these numbers can be slightly misleading because a first choice applicant very likely applied for other hunts as second or third choices.\"",
+    "unit_description_in_report": "Unit 2, Youth Only",
+    "bag_in_report": "1B",
+    "source_row": 4,
+    "source_cells": {
+     "first_choice_applicants": "P4",
+     "first_choice_drawn": null,
+     "pool_share_pct": "AD4",
+     "hunt_licenses": "C4"
+    },
+    "hunt_lines_in_hunts_file": [
+     {
+      "season_type": "controlled",
+      "table_title": "Bear Draw Seasons",
+      "licence_type": "draw permit (an over-the-counter bear licence is also required)",
+      "tags_total": 5,
+      "is_whole_hunt_total": false,
+      "is_hunt_area_line": false,
+      "source_page": 126,
+      "source_file": "2026-2027-NM-Hunting-Rules-and-Info.pdf"
+     }
+    ],
+    "hunt_key": "BER-1-100",
+    "season_type": "controlled",
+    "residency_note": "Outfitter pool: residents and nonresidents who applied with a contract with a New Mexico outfitter, printed by New Mexico as one group. It mixes residents and nonresidents and is never split into the two.",
+    "odds_year_note": "New Mexico's 2026 draw, for the 2026-2027 seasons: the same hunt codes and seasons as the hunts file. These are the results of the draw just held for these hunts, not a forecast. The 2027 draw (2027-2028 seasons) uses new hunt codes and has not been held.",
+    "tags_available_note": "New Mexico prints one licence number for the whole hunt (hunt_licenses_total) and none for each pool. The draw aims to give at least 84% of a hunt's licences to residents, 10% to the outfitter pool and 6% to nonresidents without an outfitter (agency text quoted in data/NM_2026_draw_odds.json notes).",
+    "hunt_licenses_total": 5,
+    "odds_pct_published_note": "New Mexico prints no chance of drawing for any hunt.",
+    "computed": false,
+    "drawn_pct_computed_null_reason": "New Mexico's bear and turkey report prints licences drawn only as a total for each pool, not by choice, so no first-choice figure can be worked out.",
+    "points_note": "New Mexico has no preference or bonus points; each pool is one random draw.",
+    "agency_hunt_id": "BER-1-100"
+   }
+  },
+  {
+   "state": "NM",
+   "year": 2027,
+   "odds_year": null,
+   "hunt_id": "DER-30-B1-FAD-PUB",
+   "species": "deer",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "not linked to earlier draw odds: New Mexico changed this hunt's code for 2027-28 (new code DER-30-B1-FAD-PUB) and has not published a full list of old and new codes (its Summary of Hunt Code Changes shows three examples only), so no 2026 draw result can be matched to this hunt with certainty. The 2027 draw has not been held.",
+   "source_lines": [
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "page": 61,
+     "line": "Bow Sept. 1-24 DER-30-B1-FAD-PUB S 150"
+    }
+   ],
+   "extra": {
+    "hunt_lines_in_hunts_file": [
+     {
+      "season_type": "controlled",
+      "table_title": "Deer Draw Hunts",
+      "licence_type": "public draw licence",
+      "tags_total": 150,
+      "source_page": 61,
+      "source_file": "2027-2028-NM-Hunting-Rules-and-Info.pdf"
+     }
+    ],
+    "hunt_key": "DER-30-B1-FAD-PUB",
+    "season_type": "controlled",
+    "no_odds_kind": "new hunt code, no earlier odds matched",
+    "agency_hunt_id": "DER-30-B1-FAD-PUB"
+   }
+  },
+  {
+   "state": "NM",
+   "year": 2027,
+   "odds_year": null,
+   "hunt_id": "DER-30-B1-FAD-PUB",
+   "species": "deer",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "not linked to earlier draw odds: New Mexico changed this hunt's code for 2027-28 (new code DER-30-B1-FAD-PUB) and has not published a full list of old and new codes (its Summary of Hunt Code Changes shows three examples only), so no 2026 draw result can be matched to this hunt with certainty. The 2027 draw has not been held.",
+   "source_lines": [
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "page": 61,
+     "line": "Bow Sept. 1-24 DER-30-B1-FAD-PUB S 150"
+    }
+   ],
+   "extra": {
+    "hunt_lines_in_hunts_file": [
+     {
+      "season_type": "controlled",
+      "table_title": "Deer Draw Hunts",
+      "licence_type": "public draw licence",
+      "tags_total": 150,
+      "source_page": 61,
+      "source_file": "2027-2028-NM-Hunting-Rules-and-Info.pdf"
+     }
+    ],
+    "hunt_key": "DER-30-B1-FAD-PUB",
+    "season_type": "controlled",
+    "no_odds_kind": "new hunt code, no earlier odds matched",
+    "open_to_nonresidents": true,
+    "nonresident_basis": "no resident-only wording is printed for this hunt",
+    "agency_hunt_id": "DER-30-B1-FAD-PUB"
+   }
+  },
+  {
+   "state": "NM",
+   "year": 2027,
+   "odds_year": null,
+   "hunt_id": "ELK-2-B1-ES-PUB",
+   "species": "elk",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "not linked to earlier draw odds: New Mexico changed this hunt's code for 2027-28 (new code ELK-2-B1-ES-PUB) and has not published a full list of old and new codes (its Summary of Hunt Code Changes shows three examples only), so no 2026 draw result can be matched to this hunt with certainty. The 2027 draw has not been held.",
+   "source_lines": [
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "page": 82,
+     "line": "Bow Sept. 1-14 ELK-2-B1-ES-PUB HD 120"
+    }
+   ],
+   "extra": {
+    "hunt_lines_in_hunts_file": [
+     {
+      "season_type": "controlled",
+      "table_title": "Elk Draw Hunts",
+      "licence_type": "public draw licence",
+      "tags_total": 120,
+      "source_page": 82,
+      "source_file": "2027-2028-NM-Hunting-Rules-and-Info.pdf"
+     }
+    ],
+    "hunt_key": "ELK-2-B1-ES-PUB",
+    "season_type": "controlled",
+    "no_odds_kind": "new hunt code, no earlier odds matched",
+    "agency_hunt_id": "ELK-2-B1-ES-PUB"
+   }
+  },
+  {
+   "state": "NM",
+   "year": 2027,
+   "odds_year": null,
+   "hunt_id": "ELK-2-B1-ES-PUB",
+   "species": "elk",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "not linked to earlier draw odds: New Mexico changed this hunt's code for 2027-28 (new code ELK-2-B1-ES-PUB) and has not published a full list of old and new codes (its Summary of Hunt Code Changes shows three examples only), so no 2026 draw result can be matched to this hunt with certainty. The 2027 draw has not been held.",
+   "source_lines": [
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "page": 82,
+     "line": "Bow Sept. 1-14 ELK-2-B1-ES-PUB HD 120"
+    }
+   ],
+   "extra": {
+    "hunt_lines_in_hunts_file": [
+     {
+      "season_type": "controlled",
+      "table_title": "Elk Draw Hunts",
+      "licence_type": "public draw licence",
+      "tags_total": 120,
+      "source_page": 82,
+      "source_file": "2027-2028-NM-Hunting-Rules-and-Info.pdf"
+     }
+    ],
+    "hunt_key": "ELK-2-B1-ES-PUB",
+    "season_type": "controlled",
+    "no_odds_kind": "new hunt code, no earlier odds matched",
+    "open_to_nonresidents": true,
+    "nonresident_basis": "no resident-only wording is printed for this hunt",
+    "agency_hunt_id": "ELK-2-B1-ES-PUB"
+   }
+  },
+  {
+   "state": "NM",
+   "year": 2027,
+   "odds_year": 2026,
+   "hunt_id": "BER-1-100-Y2027",
+   "species": "bear",
+   "residency": "R",
+   "pool": "Resident",
+   "applicants_first_choice": 51,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "NM_2026_bear_turkey_draw_odds.xlsx",
+     "page": "Applicants_To_Draw (8)",
+     "line": "BER-1-100 | Unit 2, Youth Only | 5 | 53 | 13 | 10 | 76 | 51 | 12 | 10 | 73 | 0 | 1 | 0 | 1 | 2 | 0 | 0 | 2 |  | BER-1-100 | 1B | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+    }
+   ],
+   "extra": {
+    "agency_pool_heading": "Resident",
+    "applicants_by_choice": {
+     "1st": 51,
+     "2nd": 12,
+     "3rd": 10,
+     "total": 73
+    },
+    "drawn_by_choice": {
+     "1st": null,
+     "2nd": null,
+     "3rd": null,
+     "4th": null,
+     "total": 5
+    },
+    "pool_share_of_licenses_pct_printed": 100,
+    "pool_share_of_licenses_pct_label": "New Mexico's own printed R% column: the licences this pool drew, as a percent of the hunt's licences. It is the pool's share of the licences, not a chance of drawing.",
+    "hunt_total_applicants_first_choice": 53,
+    "hunt_total_drawn": 5,
+    "agency_caution": "Agency text: \"these numbers can be slightly misleading because a first choice applicant very likely applied for other hunts as second or third choices.\"",
+    "unit_description_in_report": "Unit 2, Youth Only",
+    "bag_in_report": "1B",
+    "source_row": 4,
+    "source_cells": {
+     "first_choice_applicants": "H4",
+     "first_choice_drawn": null,
+     "pool_share_pct": "AB4",
+     "hunt_licenses": "C4"
+    },
+    "hunt_lines_in_hunts_file": [
+     {
+      "season_type": "controlled",
+      "table_title": "Bear Draw Seasons",
+      "licence_type": "draw permit (an over-the-counter bear licence is also required)",
+      "tags_total": 5,
+      "source_page": 136,
+      "source_file": "2027-2028-NM-Hunting-Rules-and-Info.pdf"
+     }
+    ],
+    "odds_from_hunt_key_2026": "BER-1-100",
+    "hunt_key_built_by_huntplan": true,
+    "hunt_key_note": "hunt_key built by HuntPlan: the agency code plus -Y2027, because NMDOW prints this old-style code (bear draw BER-, pheasant PHE-) in both the 2026-27 and the 2027-28 booklets; the code to apply with is hunt_id",
+    "hunt_key": "BER-1-100-Y2027",
+    "season_type": "controlled",
+    "odds_year_note": "Last year's draw: New Mexico's 2026 draw for the 2026-27 season of the same code BER-1-100. The 2027-28 booklet prints the same code for the same hunt (same area, sporting arm, dates, licences and wording; checked: area, sporting arm, dates, licences, resident only, youth only). These are last year's results, not a forecast for the 2027 draw.",
+    "tags_available_note": "New Mexico prints one licence number for the whole hunt (hunt_licenses_total) and none for each pool. The draw aims to give at least 84% of a hunt's licences to residents, 10% to the outfitter pool and 6% to nonresidents without an outfitter (agency text quoted in data/NM_2026_draw_odds.json notes).",
+    "hunt_licenses_total": 5,
+    "odds_pct_published_note": "New Mexico prints no chance of drawing for any hunt.",
+    "computed": false,
+    "drawn_pct_computed_null_reason": "New Mexico's bear and turkey report prints licences drawn only as a total for each pool, not by choice, so no first-choice figure can be worked out.",
+    "points_note": "New Mexico has no preference or bonus points; each pool is one random draw.",
+    "agency_hunt_id": "BER-1-100"
+   }
+  },
+  {
+   "state": "NM",
+   "year": 2027,
+   "odds_year": 2026,
+   "hunt_id": "BER-1-100-Y2027",
+   "species": "bear",
+   "residency": "NR",
+   "pool": "Non-Resident",
+   "applicants_first_choice": 0,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "NM_2026_bear_turkey_draw_odds.xlsx",
+     "page": "Applicants_To_Draw (8)",
+     "line": "BER-1-100 | Unit 2, Youth Only | 5 | 53 | 13 | 10 | 76 | 51 | 12 | 10 | 73 | 0 | 1 | 0 | 1 | 2 | 0 | 0 | 2 |  | BER-1-100 | 1B | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+    }
+   ],
+   "extra": {
+    "agency_pool_heading": "Non-Resident",
+    "applicants_by_choice": {
+     "1st": 0,
+     "2nd": 1,
+     "3rd": 0,
+     "total": 1
+    },
+    "drawn_by_choice": {
+     "1st": null,
+     "2nd": null,
+     "3rd": null,
+     "4th": null,
+     "total": 0
+    },
+    "pool_share_of_licenses_pct_printed": 0,
+    "pool_share_of_licenses_pct_label": "New Mexico's own printed NR% column: the licences this pool drew, as a percent of the hunt's licences. It is the pool's share of the licences, not a chance of drawing.",
+    "hunt_total_applicants_first_choice": 53,
+    "hunt_total_drawn": 5,
+    "agency_caution": "Agency text: \"these numbers can be slightly misleading because a first choice applicant very likely applied for other hunts as second or third choices.\"",
+    "unit_description_in_report": "Unit 2, Youth Only",
+    "bag_in_report": "1B",
+    "source_row": 4,
+    "source_cells": {
+     "first_choice_applicants": "L4",
+     "first_choice_drawn": null,
+     "pool_share_pct": "AC4",
+     "hunt_licenses": "C4"
+    },
+    "hunt_lines_in_hunts_file": [
+     {
+      "season_type": "controlled",
+      "table_title": "Bear Draw Seasons",
+      "licence_type": "draw permit (an over-the-counter bear licence is also required)",
+      "tags_total": 5,
+      "source_page": 136,
+      "source_file": "2027-2028-NM-Hunting-Rules-and-Info.pdf"
+     }
+    ],
+    "odds_from_hunt_key_2026": "BER-1-100",
+    "hunt_key_built_by_huntplan": true,
+    "hunt_key_note": "hunt_key built by HuntPlan: the agency code plus -Y2027, because NMDOW prints this old-style code (bear draw BER-, pheasant PHE-) in both the 2026-27 and the 2027-28 booklets; the code to apply with is hunt_id",
+    "hunt_key": "BER-1-100-Y2027",
+    "season_type": "controlled",
+    "odds_year_note": "Last year's draw: New Mexico's 2026 draw for the 2026-27 season of the same code BER-1-100. The 2027-28 booklet prints the same code for the same hunt (same area, sporting arm, dates, licences and wording; checked: area, sporting arm, dates, licences, resident only, youth only). These are last year's results, not a forecast for the 2027 draw.",
+    "tags_available_note": "New Mexico prints one licence number for the whole hunt (hunt_licenses_total) and none for each pool. The draw aims to give at least 84% of a hunt's licences to residents, 10% to the outfitter pool and 6% to nonresidents without an outfitter (agency text quoted in data/NM_2026_draw_odds.json notes).",
+    "hunt_licenses_total": 5,
+    "odds_pct_published_note": "New Mexico prints no chance of drawing for any hunt.",
+    "computed": false,
+    "drawn_pct_computed_null_reason": "New Mexico's bear and turkey report prints licences drawn only as a total for each pool, not by choice, so no first-choice figure can be worked out.",
+    "points_note": "New Mexico has no preference or bonus points; each pool is one random draw.",
+    "open_to_nonresidents": true,
+    "nonresident_basis": "no resident-only wording is printed for this hunt",
+    "agency_hunt_id": "BER-1-100"
+   }
+  },
+  {
+   "state": "NM",
+   "year": 2027,
+   "odds_year": 2026,
+   "hunt_id": "BER-1-100-Y2027",
+   "species": "bear",
+   "residency": "combined",
+   "pool": "Outfitter",
+   "applicants_first_choice": 2,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "NM_2026_bear_turkey_draw_odds.xlsx",
+     "page": "Applicants_To_Draw (8)",
+     "line": "BER-1-100 | Unit 2, Youth Only | 5 | 53 | 13 | 10 | 76 | 51 | 12 | 10 | 73 | 0 | 1 | 0 | 1 | 2 | 0 | 0 | 2 |  | BER-1-100 | 1B | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+    }
+   ],
+   "extra": {
+    "agency_pool_heading": "Outfitter",
+    "applicants_by_choice": {
+     "1st": 2,
+     "2nd": 0,
+     "3rd": 0,
+     "total": 2
+    },
+    "drawn_by_choice": {
+     "1st": null,
+     "2nd": null,
+     "3rd": null,
+     "4th": null,
+     "total": 0
+    },
+    "pool_share_of_licenses_pct_printed": 0,
+    "pool_share_of_licenses_pct_label": "New Mexico's own printed O% column: the licences this pool drew, as a percent of the hunt's licences. It is the pool's share of the licences, not a chance of drawing.",
+    "hunt_total_applicants_first_choice": 53,
+    "hunt_total_drawn": 5,
+    "agency_caution": "Agency text: \"these numbers can be slightly misleading because a first choice applicant very likely applied for other hunts as second or third choices.\"",
+    "unit_description_in_report": "Unit 2, Youth Only",
+    "bag_in_report": "1B",
+    "source_row": 4,
+    "source_cells": {
+     "first_choice_applicants": "P4",
+     "first_choice_drawn": null,
+     "pool_share_pct": "AD4",
+     "hunt_licenses": "C4"
+    },
+    "hunt_lines_in_hunts_file": [
+     {
+      "season_type": "controlled",
+      "table_title": "Bear Draw Seasons",
+      "licence_type": "draw permit (an over-the-counter bear licence is also required)",
+      "tags_total": 5,
+      "source_page": 136,
+      "source_file": "2027-2028-NM-Hunting-Rules-and-Info.pdf"
+     }
+    ],
+    "odds_from_hunt_key_2026": "BER-1-100",
+    "hunt_key_built_by_huntplan": true,
+    "hunt_key_note": "hunt_key built by HuntPlan: the agency code plus -Y2027, because NMDOW prints this old-style code (bear draw BER-, pheasant PHE-) in both the 2026-27 and the 2027-28 booklets; the code to apply with is hunt_id",
+    "hunt_key": "BER-1-100-Y2027",
+    "season_type": "controlled",
+    "residency_note": "Outfitter pool: residents and nonresidents who applied with a contract with a New Mexico outfitter, printed by New Mexico as one group. It mixes residents and nonresidents and is never split into the two.",
+    "odds_year_note": "Last year's draw: New Mexico's 2026 draw for the 2026-27 season of the same code BER-1-100. The 2027-28 booklet prints the same code for the same hunt (same area, sporting arm, dates, licences and wording; checked: area, sporting arm, dates, licences, resident only, youth only). These are last year's results, not a forecast for the 2027 draw.",
+    "tags_available_note": "New Mexico prints one licence number for the whole hunt (hunt_licenses_total) and none for each pool. The draw aims to give at least 84% of a hunt's licences to residents, 10% to the outfitter pool and 6% to nonresidents without an outfitter (agency text quoted in data/NM_2026_draw_odds.json notes).",
+    "hunt_licenses_total": 5,
+    "odds_pct_published_note": "New Mexico prints no chance of drawing for any hunt.",
+    "computed": false,
+    "drawn_pct_computed_null_reason": "New Mexico's bear and turkey report prints licences drawn only as a total for each pool, not by choice, so no first-choice figure can be worked out.",
+    "points_note": "New Mexico has no preference or bonus points; each pool is one random draw.",
+    "agency_hunt_id": "BER-1-100"
+   }
+  }
+ ]
+}

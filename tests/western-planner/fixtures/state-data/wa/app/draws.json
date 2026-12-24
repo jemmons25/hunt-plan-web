@@ -1,0 +1,1923 @@
+{
+ "state": "WA",
+ "file": "draws",
+ "format": "_shared/APP_FORMAT.md",
+ "join_key_used": "hunt_key",
+ "fixture_of": {
+  "path": "/home/user/orhuntplan/state-data/wa/app/draws.json",
+  "records_selected": 4,
+  "original_indexes": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "selection": "GEN-ELK-ARCHERY-GENERAL-ELK-SEASONS-01 elk, GEN-ELK-MUZZLELOADER-GENERAL-ELK-SEASONS-01 elk, 2046 elk, 2069 elk"
+ },
+ "agency": null,
+ "record_count": 4,
+ "records": [
+  {
+   "state": "WA",
+   "year": 2026,
+   "draw_id": "WA-LICENSE-BIG-GAME-2026",
+   "name": "Big game hunting licences and transport tags (general seasons)",
+   "kind": "over the counter",
+   "status": "published",
+   "species": [
+    "deer",
+    "elk",
+    "black bear",
+    "cougar"
+   ],
+   "residency": "both",
+   "season_year": 2026,
+   "apply_open": {
+    "date": "2026-04-01",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "April 1-March 31 license year",
+    "note": "The licence year starts April 1; WDFW prints no separate first day of sale."
+   },
+   "apply_close": {
+    "date": "2027-03-31",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "April 1-March 31 license year",
+    "note": "A transport tag can be changed to another area or method only before Sept. 1 (archery), Sept. 20 (muzzleloader) or Oct. 10 (modern firearm)."
+   },
+   "results": null,
+   "buy_by": null,
+   "refund_rules": "No refunds once the season was open to you, except the cases WDFW lists (dealer error within 60 minutes, duplicates, reduced fee, military or job transfer, injury, death).",
+   "what_you_apply_for": "A big game licence with the species you want (deer, elk, bear, cougar; packages combine them) and, for deer and elk, a transport tag for one hunting method and, for elk, one area (eastern or western Washington).",
+   "code_format": {
+    "pattern": "licence name / tag name as WDFW prints it",
+    "description": "No code: the licence package and the transport tag",
+    "examples": [
+     "Deer + Elk License",
+     "EF - Eastern Washington Modern Firearm Tag",
+     "WA - Western Washington Archery Tag"
+    ]
+   },
+   "takes_codes": true,
+   "choices": null,
+   "points": "None: no drawing. A licence and transport tag are what you need to apply for deer and elk special permits.",
+   "who_can_apply": "Residents and nonresidents (both prices printed); hunter education rules apply.",
+   "blocks": "One deer and one elk per licence year unless a permit or second tag allows more; cougar one per licence year; bear: a second bear licence/tag allowed (maximum two).",
+   "if_not_drawn": null,
+   "group_rules": null,
+   "fees": null,
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": null,
+   "notes": [
+    "Every general season line in data/WA_2026_hunts.json has the full fee rows (resident and nonresident) in extra.otc.prices; they are not repeated here."
+   ],
+   "sources": {
+    "apply_open": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 11,
+      "quote": "Licenses are based on an April 1-March 31 license year."
+     }
+    ],
+    "apply_close": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 11,
+      "quote": "Deer and elk transport tags may be exchanged for a different area or hunt method before the following dates: Archery, Sept. 1; Muzzleloader, Sept. 20; or Modern firearm, Oct. 10."
+     }
+    ],
+    "where": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 11,
+      "quote": "Get your license immediately at any of our 600 license vendors."
+     },
+     {
+      "file": "ereg_wa_hunting_license-information-requirements.html",
+      "page": null,
+      "quote": "WDFW Licensing System page. Buy online 24 hours a day."
+     }
+    ],
+    "what_you_apply_for": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 24,
+      "quote": "Purchase a big game hunting license with deer as a species option."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 44,
+      "quote": "Choose the elk tag for the area, Eastern or Western WA, you will hunt in and the hunting method you will use."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 44,
+      "quote": "EF - Eastern Washington Modern Firearm Tag"
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 44,
+      "quote": "WA - Western Washington Archery Tag"
+     }
+    ],
+    "refund_rules": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 11,
+      "quote": "The department will not refund any recreational license or permit purchase for which a season or hunt has been scheduled"
+     }
+    ],
+    "blocks": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 70,
+      "quote": "Hunters may purchase a maximum of two black bear transport tag/licenses."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 69,
+      "quote": "The statewide bag limit is one cougar per license year."
+     }
+    ]
+   },
+   "plain_words_note": "Plain-words fields are HuntPlan's summary of the quotes in `sources`; the quotes are WDFW's (or the WAC's) own words, each found in the cited file and page.",
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "what": "Complete a hunter education class before buying your first Washington hunting licence (everyone born after January 1, 1972).",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "A one time deferral option is available, see Hunter and Trapper Education for options.",
+     "if_not_met_source": {
+      "file": "ereg_wa_hunting_license-information-requirements.html",
+      "page": null,
+      "line": "License Information & Requirements > Required to Hunt > Proof of Hunter Education",
+      "quote": "A one time deferral option is available, see Hunter and Trapper Education for options.",
+      "regulations_id": "license-information-requirements-13"
+     },
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 11,
+      "line": 150,
+      "quote": "Prior to purchasing their first Washington state hunting license, all individuals born after January 1, 1972 must show proof that they have completed a hunter education class.",
+      "regulations_id": null
+     },
+     "kind": "course",
+     "optional": false,
+     "applies_to": null
+    },
+    {
+     "step": 2,
+     "residency": "both",
+     "what": "Give your Social Security Number to obtain a licence (15 or older).",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 11,
+      "line": 49,
+      "quote": "Federal and state law requires persons 15 or older to give their Social Security Number in order to obtain a license.",
+      "regulations_id": null
+     },
+     "kind": "licence",
+     "optional": false,
+     "applies_to": null
+    },
+    {
+     "step": 3,
+     "residency": "resident",
+     "what": "Residents: at least ninety days' permanent home in Washington before applying for a resident licence.",
+     "draw_id": null,
+     "license": null,
+     "when": "eligibility rule",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "wac_220-220_full_chapter.html",
+      "page": null,
+      "line": "WAC 220-220-050 Residency of purchaser.",
+      "quote": "A purchaser of a resident fishing or hunting license is required to be a resident of the state of Washington, and pursuant to RCW 77.08.010(38), must have maintained a permanent place of abode within the state for at least ninety days immediately preceding application for a license",
+      "regulations_id": "wac-220-220-050"
+     },
+     "kind": "residency",
+     "optional": false,
+     "applies_to": null
+    },
+    {
+     "step": 4,
+     "residency": "both",
+     "what": "Deer: choose the deer transport tag for one hunting method (modern firearm, muzzleloader or archery); hunt only that method's seasons.",
+     "draw_id": null,
+     "license": "big game hunting license with deer; deer transport tag",
+     "when": "on the application",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 24,
+      "line": 16,
+      "quote": "Choose the appropriate deer transport tag for one of the following hunting methods: modern firearm, muzzleloader, or archery.",
+      "regulations_id": null
+     },
+     "kind": "tag",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "deer"
+      ]
+     }
+    },
+    {
+     "step": 5,
+     "residency": "both",
+     "what": "Elk: choose the elk tag for one area (Eastern or Western Washington) and one hunting method.",
+     "draw_id": null,
+     "license": "big game hunting license with elk; elk transport tag",
+     "when": "on the application",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 44,
+      "line": 48,
+      "quote": "Choose the elk tag for the area, Eastern or Western WA, you will hunt in and the hunting method you will use. You must select one hunting method: modern firearm, archery, or muzzleloader.",
+      "regulations_id": null
+     },
+     "kind": "tag",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "elk"
+      ]
+     }
+    },
+    {
+     "step": 6,
+     "residency": "both",
+     "what": "Black bear: pass WDFW's bear identification test before hunting in the GMUs WDFW lists.",
+     "draw_id": null,
+     "license": null,
+     "when": "before hunting",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 70,
+      "line": 25,
+      "quote": "A mandatory bear identification test is required prior to hunting in GMUs 101, 105, 108, 111, 113, 117, 121, 203, 204, 209, 215, 218, 224, 231, 242-244, 418, 426, 437, and 450.",
+      "regulations_id": null
+     },
+     "kind": "course",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "black bear"
+      ]
+     }
+    },
+    {
+     "step": 7,
+     "residency": "both",
+     "what": "Black bear in GMU 485: a special deer or elk permit for GMU 485.",
+     "draw_id": "WA-SPECIAL-PERMIT-2026",
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 70,
+      "line": 14,
+      "quote": "A special deer or elk permit in GMU 485 is required to hunt bear in GMU 485.",
+      "regulations_id": null
+     },
+     "kind": "drawing",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "black bear"
+      ],
+      "units": [
+       "485"
+      ]
+     }
+    },
+    {
+     "step": 8,
+     "residency": "both",
+     "what": "Cougar: call the Cougar Hotline (or check WDFW's cougar page) before hunting, to see whether the Cougar Hunt Area is open.",
+     "draw_id": null,
+     "license": null,
+     "when": "before hunting",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "ereg_wa_hunting_cougar-general-seasons.html",
+      "page": null,
+      "line": "Cougar General Seasons > General Seasons:",
+      "quote": "All hunters must call the Cougar Hotline at 1-866-364-4868 (press 1 after greeting) or visit the WDFW cougar hunting regulations page prior to hunting to check if Cougar Hunt Areas are open or closed.",
+      "regulations_id": "cougar-general-seasons-01"
+     },
+     "kind": "check",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "cougar"
+      ]
+     }
+    },
+    {
+     "step": 9,
+     "residency": "both",
+     "what": "A discounted small game licence must be bought at the same time as the big game package.",
+     "draw_id": null,
+     "license": null,
+     "when": "on the application",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+      "page": null,
+      "line": "License, Tags & Permit Fees",
+      "quote": "To receive the discounted rate for small game, the small game licenses must be purchased simultaneously with a big game license package.",
+      "regulations_id": "license-tags-permit-fees-01"
+     },
+     "kind": "licence",
+     "optional": true,
+     "applies_to": null
+    }
+   ],
+   "not_required": [
+    {
+     "what": "The tags come with the licence.",
+     "source": {
+      "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+      "page": null,
+      "line": "License, Tags & Permit Fees",
+      "quote": "All Big Game licenses include corresponding tag(s).",
+      "regulations_id": "license-tags-permit-fees-01"
+     }
+    }
+   ],
+   "points_system": {
+    "system": "no points",
+    "which_points": null,
+    "earned_by": [],
+    "used_by": [],
+    "points_needed_to_apply": null,
+    "group": null,
+    "why": "Sold over the counter; no drawing.",
+    "sources": [
+     {
+      "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+      "page": null,
+      "line": "License, Tags & Permit Fees",
+      "quote": "All Big Game licenses include corresponding tag(s).",
+      "regulations_id": "license-tags-permit-fees-01"
+     }
+    ]
+   }
+  },
+  {
+   "state": "WA",
+   "year": 2026,
+   "draw_id": "WA-MULTI-SEASON-2026",
+   "name": "Multi-season deer and elk tag drawing (for 2026 seasons)",
+   "kind": "draw",
+   "status": "published (dates not in the saved files)",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "residency": "both",
+   "season_year": 2026,
+   "apply_open": {
+    "date": null,
+    "as_printed": null,
+    "reason": "The 2026 pamphlet prints the 2027 drawing only; the 2026 drawing was announced in the 2025 pamphlet, which is not saved."
+   },
+   "apply_close": {
+    "date": null,
+    "as_printed": null,
+    "reason": "as apply_open"
+   },
+   "results": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "Multi-season deer and elk drawings will be held in April.",
+    "note": "WAC 220-412-090 (every year)"
+   },
+   "buy_by": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "Hunters who are drawn will be required to purchase their multi-season tag by July 31.",
+    "note": "WAC 220-412-090 (every year): July 31, 2026 for 2026 tags."
+   },
+   "refund_rules": "No refund or exchange of a multi-season application once submitted.",
+   "what_you_apply_for": "A multi-season deer tag or elk tag (application types Multi-Season Deer, Multi-Season Elk). No hunt code: the tag lets you hunt every general season (archery, muzzleloader, modern firearm) in any open unit.",
+   "code_format": {
+    "pattern": "^Multi-Season (Deer|Elk)$",
+    "description": "application type name",
+    "examples": [
+     "Multi-Season Deer",
+     "Multi-Season Elk"
+    ]
+   },
+   "takes_codes": true,
+   "choices": "None: one application per species.",
+   "points": "Random drawing in the rule ('randomly drawn by computer selection'); the pamphlet speaks of a point for an application submitted for a point (see the 2027 record). Not settled by the saved text.",
+   "who_can_apply": "Anyone; no licence or tag needed to buy the application.",
+   "blocks": "One application per species.",
+   "if_not_drawn": [
+    "WA-MULTI-SEASON-LEFTOVER-2026",
+    "WA-LICENSE-BIG-GAME-2026"
+   ],
+   "group_rules": "Maximum group of 2.",
+   "fees": null,
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": null,
+   "notes": [
+    "Kept so the 2026 deer and elk general season lines can name the multi-season tag WDFW prints beside them ('Valid archery deer or multi-season tag.')."
+   ],
+   "sources": {
+    "results": [
+     {
+      "file": "wac_220-412-090.html",
+      "page": null,
+      "quote": "Multi-season deer and elk drawings will be held in April."
+     }
+    ],
+    "buy_by": [
+     {
+      "file": "wac_220-412-090.html",
+      "page": null,
+      "quote": "Hunters who are drawn will be required to purchase their multi-season tag by July 31."
+     }
+    ],
+    "refund_rules": [
+     {
+      "file": "wac_220-412-090.html",
+      "page": null,
+      "quote": "The department will not refund or exchange applications for multi-season deer and elk after they submit the application."
+     }
+    ],
+    "code_format": [
+     {
+      "file": "ereg_wa_hunting_special-permit-application-instructions.html",
+      "page": null,
+      "quote": "Multi-Season Deer"
+     },
+     {
+      "file": "ereg_wa_hunting_special-permit-application-instructions.html",
+      "page": null,
+      "quote": "Multi-Season Elk"
+     }
+    ],
+    "points": [
+     {
+      "file": "wac_220-412-090.html",
+      "page": null,
+      "quote": "Applicants will be randomly drawn by computer selection."
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "wac_220-412-080.html",
+      "page": null,
+      "quote": "Multiple season deer and elk permit applications may be purchased without additional licenses or tags."
+     }
+    ],
+    "group_rules": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 21,
+      "quote": "2 - Multi-Season Deer & Elk"
+     }
+    ]
+   },
+   "plain_words_note": "Plain-words fields are HuntPlan's summary of the quotes in `sources`; the quotes are WDFW's (or the WAC's) own words, each found in the cited file and page.",
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "what": "Buy a multi-season application for deer and/or elk.",
+     "draw_id": null,
+     "license": null,
+     "when": "must buy before applying",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "wac_220-412_full_chapter.html",
+      "page": null,
+      "line": "WAC 220-412-090 Multi-season deer and elk tags.",
+      "quote": "To apply for multi-season deer and elk tags, applicants must purchase a multi-season application for deer and/or elk.",
+      "regulations_id": "wac-220-412-090"
+     },
+     "kind": "application rule",
+     "optional": false,
+     "applies_to": null
+    },
+    {
+     "step": 2,
+     "residency": "both",
+     "what": "Only one multi-season application per species.",
+     "draw_id": null,
+     "license": null,
+     "when": "on the application",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "wac_220-412_full_chapter.html",
+      "page": null,
+      "line": "WAC 220-412-090 Multi-season deer and elk tags.",
+      "quote": "An applicant may purchase only one application for a multi-season tag for each species.",
+      "regulations_id": "wac-220-412-090"
+     },
+     "kind": "application rule",
+     "optional": false,
+     "applies_to": null
+    },
+    {
+     "step": 3,
+     "residency": "both",
+     "what": "If drawn, buy the multi-season tag by July 31.",
+     "draw_id": null,
+     "license": "Multi-Season Deer Tag / Multi-Season Elk Tag",
+     "when": "after you are drawn",
+     "if_not_met": "Multi-season tags not purchased by successful applicants prior to August 1 may be made available for purchase to nonsuccessful applicants at the discretion of the department.",
+     "if_not_met_source": {
+      "file": "wac_220-412_full_chapter.html",
+      "page": null,
+      "line": "WAC 220-412-090 Multi-season deer and elk tags.",
+      "quote": "Multi-season tags not purchased by successful applicants prior to August 1 may be made available for purchase to nonsuccessful applicants at the discretion of the department.",
+      "regulations_id": "wac-220-412-090"
+     },
+     "source": {
+      "file": "wac_220-412_full_chapter.html",
+      "page": null,
+      "line": "WAC 220-412-090 Multi-season deer and elk tags.",
+      "quote": "Hunters who are drawn will be required to purchase their multi-season tag by July 31.",
+      "regulations_id": "wac-220-412-090"
+     },
+     "kind": "after drawn",
+     "optional": false,
+     "applies_to": null
+    }
+   ],
+   "not_required": [
+    {
+     "what": "No licence or tag is needed to buy the application.",
+     "source": {
+      "file": "wac_220-412_full_chapter.html",
+      "page": null,
+      "line": "WAC 220-412-080 Special hunting season permits.",
+      "quote": "Multiple season deer and elk permit applications may be purchased without additional licenses or tags.",
+      "regulations_id": "wac-220-412-080"
+     }
+    }
+   ],
+   "points_system": {
+    "system": "random drawing",
+    "which_points": null,
+    "earned_by": [],
+    "used_by": [],
+    "points_needed_to_apply": null,
+    "group": null,
+    "why": "The rule says applicants are drawn at random. The 2027 pamphlet also offers 'a point for your application' instead of entry (see WA-MULTI-SEASON-2027); what that point does is not printed.",
+    "sources": [
+     {
+      "file": "wac_220-412_full_chapter.html",
+      "page": null,
+      "line": "WAC 220-412-090 Multi-season deer and elk tags.",
+      "quote": "Applicants will be randomly drawn by computer selection.",
+      "regulations_id": "wac-220-412-090"
+     }
+    ]
+   }
+  },
+  {
+   "state": "WA",
+   "year": 2026,
+   "draw_id": "WA-SPECIAL-PERMIT-2026",
+   "name": "Special hunt permit drawing (deer, elk, mountain goat, bighorn sheep, moose, fall turkey)",
+   "kind": "draw",
+   "status": "published",
+   "species": [
+    "deer",
+    "elk",
+    "mountain goat",
+    "bighorn sheep",
+    "moose",
+    "turkey"
+   ],
+   "residency": "both",
+   "season_year": 2026,
+   "apply_open": {
+    "date": "2026-04-20",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "April 20 through midnight on May 20, 2026."
+   },
+   "apply_close": {
+    "date": "2026-05-20",
+    "time": "midnight",
+    "time_zone": "not printed (WDFW prints 'midnight' with no time zone)",
+    "as_printed": "April 20 through midnight on May 20, 2026.",
+    "note": "A WDFW news release found by web search is titled as extending the deadline to May 27, 2026; it is on wdfw.wa.gov and could not be opened. The pamphlet's date is kept."
+   },
+   "results": {
+    "date": "2026-06-30",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "by the end of June",
+    "note": "'by the end of June': the date is the last day of June."
+   },
+   "buy_by": {
+    "date": "2026-07-31",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "July 31st of each year",
+    "note": "Moose, goat and sheep only: pay for the licence by WDFW's deadline. The pamphlet prints both 'July 31st of each year' and '(15 day minimum)'; the rule says a minimum of 15 days. Deer and elk applicants already hold the licence and tag; second-deer permits need a second deer tag."
+   },
+   "refund_rules": "No refunds of licences once a hunt was open to you; licence exchanges stop once you apply for a special permit (Points Option hunts are exempt). A drawn permit can be returned up to two weeks before its season to get the points back. No refunds or exchanges of moose, goat or sheep licences.",
+   "what_you_apply_for": "One application per category (application type) you qualify for, e.g. Quality Deer, Buck Deer, Antlerless Elk, Sheep Any Ram, Fall Turkey. On each you enter up to four hunt choices (two for quality deer and elk), each a 4-digit Hunt Choice number from the pamphlet's special permit tables, in order of preference. For deer and elk the transport tag you bought (hunt method and area) must match the tag the hunt lists.",
+   "code_format": {
+    "pattern": "^[0-9]{4}$",
+    "description": "4-digit Hunt Choice number",
+    "examples": [
+     "1000 (Kelly Hill White-tailed Buck, Quality Deer)",
+     "2050 (Wenaha West, Quality Elk, tag EA)",
+     "5004 (Swakane, bighorn sheep)",
+     "3001 (Teanaway, fall turkey)"
+    ],
+    "also_needed": "the application type (category) and, for deer and elk, the transport tag the hunt row lists (e.g. EF, Modern, Archery)"
+   },
+   "takes_codes": true,
+   "choices": "Up to 4 hunt choices per category (quality deer and elk: 2), considered in the order you rank them.",
+   "points": "Weighted points. Each application earns one point in its category; drawn = that category's points go to zero. Points cannot be moved between people or categories. A group draws on the average of its members' points.",
+   "who_can_apply": "Residents and nonresidents. Deer and elk: a Washington big game licence and the transport tag the hunt lists, bought before the application. Turkey: a small game licence. Moose, goat and sheep: no licence until drawn, but hunter education or a birth date before January 1, 1972. Youth categories: under 16; 65 and over; hunters with a disability designation; Master Hunters.",
+   "blocks": "Once in a lifetime: a moose under an antlered bull (or any) moose permit, a bighorn ram under an any-ram permit, and a mountain goat (after 1998) end your applications in that category; so does not reporting. Only one application per category. A drawn deer or elk permit does not add an animal: you stop when you take one, unless one permit is a second-deer permit.",
+   "if_not_drawn": [
+    "WA-RAFFLE-WDFW-2026",
+    "WA-LICENSE-BIG-GAME-2026",
+    "WA-LICENSE-SMALL-GAME-2026"
+   ],
+   "group_rules": "Groups: deer and elk 8, moose, goat and sheep 2, turkey 4 (cougar and bear 2 in the rule). The leader submits first; members join with the leader's WILD ID; everyone must be eligible for every hunt chosen; points are averaged; if drawn everyone gets a permit.",
+   "fees": [
+    {
+     "item": "Special hunt permit application (each category)",
+     "resident": "$9.61",
+     "nonresident": "$152.30",
+     "as_printed": null,
+     "source": {
+      "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+      "page": null,
+      "quote": "Special Hunt Permit Application (price per application) | $9.61 | $152.30 | $3.60 | $5.05 | $9.61 | $152.30",
+      "format": "table row of WDFW's fee table, cells joined by ' | ' (columns: Fee Category | Resident | Non- Resident | Resident Senior | Youth Under 16 | Resident Disabled | Non-Resident Disabled Veteran)"
+     }
+    },
+    {
+     "item": "Quality deer or elk application",
+     "resident": "$18.72",
+     "nonresident": "$152.30",
+     "as_printed": null,
+     "source": {
+      "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+      "page": null,
+      "quote": "Special Hunt Permit Application - Quality4 (price per application) | $18.72 | $152.30 | $6.69 | $5.05 | $18.72 | $152.30",
+      "format": "table row of WDFW's fee table, cells joined by ' | ' (columns: Fee Category | Resident | Non- Resident | Resident Senior | Youth Under 16 | Resident Disabled | Non-Resident Disabled Veteran)"
+     }
+    },
+    {
+     "item": "Special hunt turkey permit application",
+     "resident": "$9.61",
+     "nonresident": "$152.30",
+     "as_printed": null,
+     "source": {
+      "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+      "page": null,
+      "quote": "Special Hunt Turkey Permit Applications | $9.61 | $152.30 | $3.60 | $5.05 | $9.61 | $152.30",
+      "format": "table row of WDFW's fee table, cells joined by ' | ' (columns: Fee Category | Resident | Non- Resident | Resident Senior | Youth Under 16 | Resident Disabled | Non-Resident Disabled Veteran)"
+     }
+    },
+    {
+     "item": "Special hunt moose, goat or sheep licence and tag (only if drawn)",
+     "resident": "$457.40",
+     "nonresident": "$2,279.00",
+     "as_printed": null,
+     "source": {
+      "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+      "page": null,
+      "quote": "Special Hunt Moose License and Tag5 | $457.40 | $2,279.00 | $156.84 | $77.90 | $457.40 | $2,279.00",
+      "format": "table row of WDFW's fee table, cells joined by ' | ' (columns: Fee Category | Resident | Non- Resident | Resident Senior | Youth Under 16 | Resident Disabled | Non-Resident Disabled Veteran)"
+     }
+    },
+    {
+     "item": "Second deer tag (second deer permits)",
+     "resident": "$68.48",
+     "nonresident": "$356.90",
+     "as_printed": null,
+     "source": {
+      "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+      "page": null,
+      "quote": "Second Deer Tag5 | $68.48 | $356.90 | $20.63 | $30.86 | $68.48 | $356.90",
+      "format": "table row of WDFW's fee table, cells joined by ' | ' (columns: Fee Category | Resident | Non- Resident | Resident Senior | Youth Under 16 | Resident Disabled | Non-Resident Disabled Veteran)"
+     }
+    }
+   ],
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": null,
+   "notes": [
+    "Hunts in this drawing: the 851 special permit hunts in data/WA_2026_hunts.json (deer 450, elk 353, moose 28, bighorn sheep 14, mountain goat 5, turkey 1), each with this draw_id in `draws`.",
+    "Category list (application types) as printed: see the hunts' extra.who_may_apply.category_in_booklet_table."
+   ],
+   "sources": {
+    "apply_open": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "quote": "April 20 through midnight on May 20, 2026."
+     },
+     {
+      "file": "ereg_wa_hunting_bighorn-sheep-special-permits.html",
+      "page": null,
+      "quote": "Application Submission Period: April 20 - midnight on May 20, 2026"
+     }
+    ],
+    "results": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 21,
+      "quote": "Results for deer, elk, mountain goat, bighorn sheep, moose, and turkey will be available by the end of June."
+     }
+    ],
+    "buy_by": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "quote": "If selected, you must send a check or money order for the appropriate fee, to WDFW's Headquarters office by the deadline established by the Department (July 31st of each year) or the permit will become void and will be offered to an alternate."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 64,
+      "quote": "by the deadline established by the Department (15 day minimum)"
+     },
+     {
+      "file": "wac_220-412-080.html",
+      "page": null,
+      "quote": "Successful applicants under this section must purchase the appropriate hunting license by the deadline established by the department (a minimum of 15 days)."
+     }
+    ],
+    "refund_rules": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 11,
+      "quote": "Exchanges of hunting license documents will not be made after applying for a special permit (Points Option hunts are exempt) or after the hunting season opens."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "quote": "You may return your permit up to two weeks before the season opens to have your points restored."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "quote": "No refunds or exchanges will be made for those purchasing a hunting license for mountain goat, moose, or bighorn sheep."
+     }
+    ],
+    "what_you_apply_for": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "quote": "Purchase a special hunt permit application for each category you want to enter."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "quote": "Select the hunts you want to apply for and rank them in order of preference."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "quote": "For deer and elk, the transport tag must match the tag specified for the hunt listed in the special permit tables."
+     }
+    ],
+    "code_format": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 31,
+      "quote": "Use the 4-digit \"Hunt Choice\" number below to submit your application."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "quote": "Hunt choice numbers may change from year to year."
+     }
+    ],
+    "choices": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "quote": "You can apply for a maximum of four hunt choices per application, except in the quality deer and elk categories. For quality deer and elk hunts only two hunt choices are allowed."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "quote": "If more than one hunt choice is requested, each hunt will be considered in the drawing in order of the priority you chose."
+     }
+    ],
+    "points": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "quote": "A weighted-point permit drawing system is used."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "quote": "Points accumulate within each species category. Each application earns one point. When selected, a hunter's points for that category resets to zero. Points cannot be transferred between individuals or categories."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 21,
+      "quote": "The points accumulated by each hunter in the group are averaged and applied to the group application."
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "wac_220-412-080.html",
+      "page": null,
+      "quote": "To apply for special hunting season permits for all categories of deer, elk, cougar, or black bear, applicants must have a valid Washington big game hunting license and a valid transport tag for the appropriate species."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "quote": "Applicants for turkey special permits must have a valid small game hunting license before an application can be purchased."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 64,
+      "quote": "Hunting licenses for mountain goat, moose, or bighorn sheep do not have to be purchased unless you are selected for a special hunt permit."
+     },
+     {
+      "file": "wac_220-412-080.html",
+      "page": null,
+      "quote": "must have either successfully completed hunter education prior to submitting an application, or have a birth date prior to January 1, 1972."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 28,
+      "quote": "Anyone possessing the required license/transport tag may apply."
+     }
+    ],
+    "blocks": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 22,
+      "quote": "If a hunter reports taking a mountain goat on one of these hunts, or fails to report their hunting activity, no further special hunt applications for “Goat” can be purchased."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 64,
+      "quote": "An individual may only harvest one moose under the “Antlered Bull Moose” category during their lifetime."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 67,
+      "quote": "An individual may only harvest one bighorn sheep ram under the \"Any Ram\" category during their lifetime."
+     },
+     {
+      "file": "wac_220-412-080.html",
+      "page": null,
+      "quote": "An applicant may purchase only one application for a special hunting season permit for each category."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "quote": "If you draw more than one permit for the same species, you may participate in each hunt but must stop hunting once you harvest an animal, unless one of those permits is for a second tag."
+     }
+    ],
+    "group_rules": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 21,
+      "quote": "8 - Deer & Elk"
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 21,
+      "quote": "2 - Goat, Moose, & Bighorn Sheep"
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 21,
+      "quote": "4 - Turkey"
+     },
+     {
+      "file": "wac_220-412-080.html",
+      "page": null,
+      "quote": "Maximum group size for bear categories is 2."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "quote": "The group leader must submit as the group leader for the category first."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "quote": "When applying as a group, each member must be eligible for the hunts that the group is applying for."
+     }
+    ]
+   },
+   "plain_words_note": "Plain-words fields are HuntPlan's summary of the quotes in `sources`; the quotes are WDFW's (or the WAC's) own words, each found in the cited file and page.",
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "what": "Deer and elk: complete hunter education before your first Washington hunting licence (born after January 1, 1972); a hunter education deferral cannot apply for special permits.",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "If you have a hunter education deferral for 2026 you may not apply for special permits.",
+     "if_not_met_source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 28,
+      "line": 9,
+      "quote": "If you have a hunter education deferral for 2026 you may not apply for special permits.",
+      "regulations_id": null
+     },
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 11,
+      "line": 150,
+      "quote": "Prior to purchasing their first Washington state hunting license, all individuals born after January 1, 1972 must show proof that they have completed a hunter education class.",
+      "regulations_id": null
+     },
+     "kind": "course",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "deer",
+       "elk"
+      ]
+     }
+    },
+    {
+     "step": 2,
+     "residency": "resident",
+     "what": "Residents: a resident licence needs at least ninety days' permanent home in Washington before you apply for the licence.",
+     "draw_id": null,
+     "license": null,
+     "when": "eligibility rule",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "wac_220-220_full_chapter.html",
+      "page": null,
+      "line": "WAC 220-220-050 Residency of purchaser.",
+      "quote": "A purchaser of a resident fishing or hunting license is required to be a resident of the state of Washington, and pursuant to RCW 77.08.010(38), must have maintained a permanent place of abode within the state for at least ninety days immediately preceding application for a license",
+      "regulations_id": "wac-220-220-050"
+     },
+     "kind": "residency",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "deer",
+       "elk",
+       "turkey"
+      ]
+     }
+    },
+    {
+     "step": 3,
+     "residency": "both",
+     "what": "Deer and elk: buy a Washington big game hunting licence that includes the species, and select the transport tag (hunt method, and for elk the area) before you buy the special permit application.",
+     "draw_id": null,
+     "license": "big game hunting license with the species; transport tag",
+     "when": "must buy before applying",
+     "if_not_met": "You must select your transport tag, including hunt method and location, before you can purchase a special permit application.",
+     "if_not_met_source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "line": 94,
+      "quote": "You must select your transport tag, including hunt method and location, before you can purchase a special permit application.",
+      "regulations_id": null
+     },
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "line": 94,
+      "quote": "You must select your transport tag, including hunt method and location, before you can purchase a special permit application.",
+      "regulations_id": null
+     },
+     "kind": "licence",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "deer",
+       "elk"
+      ]
+     }
+    },
+    {
+     "step": 4,
+     "residency": "both",
+     "what": "Deer: your deer tag is for one hunting method (modern firearm, muzzleloader or archery); you may choose only permit hunts listed for that method (or 'Any').",
+     "draw_id": null,
+     "license": "deer transport tag",
+     "when": "must already hold",
+     "if_not_met": "You may choose special permit hunt choices listed for the hunting method for your tag.",
+     "if_not_met_source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 24,
+      "line": 25,
+      "quote": "You may choose special permit hunt choices listed for the hunting method for your tag.",
+      "regulations_id": null
+     },
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 24,
+      "line": 16,
+      "quote": "Choose the appropriate deer transport tag for one of the following hunting methods: modern firearm, muzzleloader, or archery.",
+      "regulations_id": null
+     },
+     "kind": "tag",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "deer"
+      ]
+     }
+    },
+    {
+     "step": 5,
+     "residency": "both",
+     "what": "Elk: your elk tag is for one area (Eastern or Western Washington) and one hunting method; each elk permit hunt lists the tags (EA, EF, EM, WA, WF, WM) that may apply.",
+     "draw_id": null,
+     "license": "elk transport tag",
+     "when": "must already hold",
+     "if_not_met": "See Elk General Seasons for the list of permit hunts and the specific tag needed in order to apply for each hunt.",
+     "if_not_met_source": {
+      "file": "ereg_wa_hunting_elk-general-information.html",
+      "page": null,
+      "line": "Elk General Information > To Hunt Elk in Washington:",
+      "quote": "See Elk General Seasons for the list of permit hunts and the specific tag needed in order to apply for each hunt.",
+      "regulations_id": "elk-general-information-07"
+     },
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 44,
+      "line": 48,
+      "quote": "Choose the elk tag for the area, Eastern or Western WA, you will hunt in and the hunting method you will use. You must select one hunting method: modern firearm, archery, or muzzleloader.",
+      "regulations_id": null
+     },
+     "kind": "tag",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "elk"
+      ]
+     }
+    },
+    {
+     "step": 6,
+     "residency": "both",
+     "what": "Deer and elk: the transport tag must match the tag the hunt lists in the special permit tables ('Tag Required to Apply').",
+     "draw_id": null,
+     "license": null,
+     "when": "on the application",
+     "if_not_met": "Incomplete, ineligible, or inaccurate applications will not be accepted or entered into the drawing.",
+     "if_not_met_source": {
+      "file": "wac_220-412_full_chapter.html",
+      "page": null,
+      "line": "WAC 220-412-080 Special hunting season permits.",
+      "quote": "Incomplete, ineligible, or inaccurate applications will not be accepted or entered into the drawing.",
+      "regulations_id": "wac-220-412-080"
+     },
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "line": 92,
+      "quote": "For deer and elk, the transport tag must match the tag specified for the hunt listed in the special permit tables.",
+      "regulations_id": null
+     },
+     "kind": "tag",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "deer",
+       "elk"
+      ]
+     }
+    },
+    {
+     "step": 7,
+     "residency": "both",
+     "what": "Instead of a one-method tag: a multi-season deer or elk tag (drawn and bought) lets you apply for archery, muzzleloader or modern firearm permit hunts for that species.",
+     "draw_id": "WA-MULTI-SEASON-2026",
+     "license": "multi-season deer or elk tag",
+     "when": "must already hold",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "wac_220-412_full_chapter.html",
+      "page": null,
+      "line": "WAC 220-412-080 Special hunting season permits.",
+      "quote": "Persons who are successfully drawn must purchase a multiple season permit for deer or elk and may also apply for archery, muzzleloader, or modern firearm special hunting season permits for the species drawn.",
+      "regulations_id": "wac-220-412-080"
+     },
+     "kind": "drawing",
+     "optional": true,
+     "applies_to": {
+      "species": [
+       "deer",
+       "elk"
+      ]
+     }
+    },
+    {
+     "step": 8,
+     "residency": "both",
+     "what": "Turkey: a valid small game hunting licence before the turkey permit application can be bought.",
+     "draw_id": null,
+     "license": "small game hunting license",
+     "when": "must buy before applying",
+     "if_not_met": "... before an application can be purchased.",
+     "if_not_met_source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "line": 99,
+      "quote": "Applicants for turkey special permits must have a valid small game hunting license before an application can be purchased.",
+      "regulations_id": null
+     },
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "line": 99,
+      "quote": "Applicants for turkey special permits must have a valid small game hunting license before an application can be purchased.",
+      "regulations_id": null
+     },
+     "kind": "licence",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "turkey"
+      ]
+     }
+    },
+    {
+     "step": 9,
+     "residency": "both",
+     "what": "Turkey: complete hunter education before your first Washington hunting licence (born after January 1, 1972); a deferral cannot apply for special permits.",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "Individuals receiving a deferral ... are not eligible to apply for special permit hunts.",
+     "if_not_met_source": {
+      "file": "26WAGB-LR2.pdf",
+      "page": 14,
+      "line": 28,
+      "quote": "Individuals receiving a deferral may participate in general hunting seasons through March 31, 2027 but are not eligible to apply for special permit hunts.",
+      "regulations_id": null
+     },
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 11,
+      "line": 150,
+      "quote": "Prior to purchasing their first Washington state hunting license, all individuals born after January 1, 1972 must show proof that they have completed a hunter education class.",
+      "regulations_id": null
+     },
+     "kind": "course",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "turkey"
+      ]
+     }
+    },
+    {
+     "step": 10,
+     "residency": "both",
+     "what": "Mountain goat, moose and bighorn sheep: hunter education completed before you submit the application, or a birth date before January 1, 1972. No licence is needed to apply.",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "wac_220-412_full_chapter.html",
+      "page": null,
+      "line": "WAC 220-412-080 Special hunting season permits.",
+      "quote": "Applicants for all mountain goat, moose, and/or bighorn sheep special hunting season permits must have either successfully completed hunter education prior to submitting an application, or have a birth date prior to January 1, 1972.",
+      "regulations_id": "wac-220-412-080"
+     },
+     "kind": "course",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "mountain goat",
+       "moose",
+       "bighorn sheep"
+      ]
+     }
+    },
+    {
+     "step": 11,
+     "residency": "both",
+     "what": "Mountain goat, moose and bighorn sheep: once in a lifetime. A goat, a ram under an 'Any Ram' permit or a bull under an antlered-bull (or any) moose permit taken in Washington ends your applications in that category.",
+     "draw_id": null,
+     "license": null,
+     "when": "eligibility rule",
+     "if_not_met": "Persons who have previously harvested ... are ineligible for a special hunting season permit for that category.",
+     "if_not_met_source": {
+      "file": "wac_220-412_full_chapter.html",
+      "page": null,
+      "line": "WAC 220-412-080 Special hunting season permits.",
+      "quote": "Persons who have previously harvested a mountain goat, bighorn sheep ram, an antlered bull moose taken under an \"any antlered bull moose\" permit, or any moose (whether antlered or not) taken under an \"any moose\" permit in Washington are ineligible for a special hunting season permit for that category.",
+      "regulations_id": "wac-220-412-080"
+     },
+     "source": {
+      "file": "wac_220-412_full_chapter.html",
+      "page": null,
+      "line": "WAC 220-412-080 Special hunting season permits.",
+      "quote": "Persons who have previously harvested a mountain goat, bighorn sheep ram, an antlered bull moose taken under an \"any antlered bull moose\" permit, or any moose (whether antlered or not) taken under an \"any moose\" permit in Washington are ineligible for a special hunting season permit for that category.",
+      "regulations_id": "wac-220-412-080"
+     },
+     "kind": "exclusivity",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "mountain goat",
+       "moose",
+       "bighorn sheep"
+      ],
+      "categories": [
+       "Goat",
+       "Antlered Bull Moose Only",
+       "Sheep Any Ram"
+      ]
+     }
+    },
+    {
+     "step": 12,
+     "residency": "both",
+     "what": "Not reporting your hunting activity on a Goat, Antlered Bull Moose Only or Sheep Any Ram hunt also ends your applications in that category.",
+     "draw_id": null,
+     "license": null,
+     "when": "eligibility rule",
+     "if_not_met": "... no further special hunt applications for “Goat” can be purchased.",
+     "if_not_met_source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 22,
+      "line": 77,
+      "quote": "If a hunter reports taking a mountain goat on one of these hunts, or fails to report their hunting activity, no further special hunt applications for “Goat” can be purchased.",
+      "regulations_id": null
+     },
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 22,
+      "line": 77,
+      "quote": "If a hunter reports taking a mountain goat on one of these hunts, or fails to report their hunting activity, no further special hunt applications for “Goat” can be purchased.",
+      "regulations_id": null
+     },
+     "kind": "exclusivity",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "mountain goat",
+       "moose",
+       "bighorn sheep"
+      ],
+      "categories": [
+       "Goat",
+       "Antlered Bull Moose Only",
+       "Sheep Any Ram"
+      ]
+     }
+    },
+    {
+     "step": 13,
+     "residency": "both",
+     "what": "Youth categories: under 16 years of age when you buy the special hunt application and its licence.",
+     "draw_id": null,
+     "license": null,
+     "when": "eligibility rule",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 22,
+      "line": 121,
+      "quote": "Must be under 16 years of age to purchase the special hunt application and corresponding license.",
+      "regulations_id": null
+     },
+     "kind": "category rule",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "deer",
+       "elk",
+       "moose",
+       "bighorn sheep"
+      ],
+      "categories": [
+       "Deer - Youth Hunters",
+       "Elk - Youth Hunters",
+       "Moose - Youth Hunters",
+       "Sheep - Youth Hunters"
+      ]
+     }
+    },
+    {
+     "step": 14,
+     "residency": "both",
+     "what": "65 and over categories: at least 65 years of age sometime during the licence year.",
+     "draw_id": null,
+     "license": null,
+     "when": "eligibility rule",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 22,
+      "line": 62,
+      "quote": "Must be at least 65 years of age sometime during the license year.",
+      "regulations_id": null
+     },
+     "kind": "category rule",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "deer",
+       "elk",
+       "moose"
+      ],
+      "categories": [
+       "Deer Hunters - 65 and Over",
+       "Elk - Hunters 65 and Over",
+       "Moose - Hunters 65 and Over"
+      ]
+     }
+    },
+    {
+     "step": 15,
+     "residency": "both",
+     "what": "Disabled hunter categories: registered with WDFW as a hunter with a disability (a Washington disabled hunter permit).",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "Only applicants with a Washington disabled hunter permit are eligible to apply ...",
+     "if_not_met_source": {
+      "file": "wac_220-412_full_chapter.html",
+      "page": null,
+      "line": "WAC 220-412-080 Special hunting season permits.",
+      "quote": "Only applicants with a Washington disabled hunter permit are eligible to apply for any special hunting season permits for persons of disability.",
+      "regulations_id": "wac-220-412-080"
+     },
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 22,
+      "line": 133,
+      "quote": "Must be registered with the Washington Department of Fish and Wildlife as a hunter with a disability.",
+      "regulations_id": null
+     },
+     "kind": "category rule",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "deer",
+       "elk",
+       "moose",
+       "bighorn sheep"
+      ],
+      "categories": [
+       "Deer - Disabled Hunters",
+       "Elk - Disabled Hunters",
+       "Moose - Disabled Hunters",
+       "Sheep - Disabled Hunters (Ewe Only)",
+       "Sheep - Disabled Hunters (Juvenile Ram Only)"
+      ]
+     }
+    },
+    {
+     "step": 16,
+     "residency": "both",
+     "what": "Master Hunter categories: a valid Washington Master Hunter card.",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 22,
+      "line": 70,
+      "quote": "Must have a valid Washington Master Hunter card.",
+      "regulations_id": null
+     },
+     "kind": "category rule",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "deer",
+       "elk"
+      ],
+      "categories": [
+       "Deer - Master Hunters",
+       "Elk - Master Hunters"
+      ]
+     }
+    },
+    {
+     "step": 17,
+     "residency": "both",
+     "what": "One application per category you qualify for (deer up to seven, elk up to six, moose up to five, bighorn sheep one per category).",
+     "draw_id": null,
+     "license": null,
+     "when": "on the application",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "wac_220-412_full_chapter.html",
+      "page": null,
+      "line": "WAC 220-412-080 Special hunting season permits.",
+      "quote": "An applicant may purchase only one application for a special hunting season permit for each category.",
+      "regulations_id": "wac-220-412-080"
+     },
+     "kind": "application rule",
+     "optional": false,
+     "applies_to": null
+    },
+    {
+     "step": 18,
+     "residency": "both",
+     "what": "Up to four hunt choices per application; Quality Deer and Quality Elk allow only two.",
+     "draw_id": null,
+     "license": null,
+     "when": "on the application",
+     "if_not_met": "For quality deer and elk hunts only two hunt choices are allowed.",
+     "if_not_met_source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "line": 77,
+      "quote": "For quality deer and elk hunts only two hunt choices are allowed.",
+      "regulations_id": null
+     },
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "line": 75,
+      "quote": "You can apply for a maximum of four hunt choices per application, except in the quality deer and elk categories.",
+      "regulations_id": null
+     },
+     "kind": "application rule",
+     "optional": false,
+     "applies_to": null
+    },
+    {
+     "step": 19,
+     "residency": "both",
+     "what": "Groups: every member must be eligible for the hunts the group applies for.",
+     "draw_id": null,
+     "license": null,
+     "when": "eligibility rule",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "line": 150,
+      "quote": "When applying as a group, each member must be eligible for the hunts that the group is applying for.",
+      "regulations_id": null
+     },
+     "kind": "application rule",
+     "optional": true,
+     "applies_to": null
+    },
+    {
+     "step": 20,
+     "residency": "both",
+     "what": "Mountain goat, moose and bighorn sheep: if drawn, pay for the special hunt licence and tag by WDFW's deadline (July 31st).",
+     "draw_id": null,
+     "license": "Special Hunt Moose / Goat / Sheep License and Tag",
+     "when": "after you are drawn",
+     "if_not_met": "... or the permit will become void and will be offered to an alternate.",
+     "if_not_met_source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "line": 115,
+      "quote": "the permit will become void and will be offered to an alternate",
+      "regulations_id": null
+     },
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "line": 112,
+      "quote": "If selected, you must send a check or money order for the appropriate fee, to WDFW's Headquarters office by the deadline established by the Department (July 31st of each year) or the permit will become void and will be offered to an alternate.",
+      "regulations_id": null
+     },
+     "kind": "after drawn",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "mountain goat",
+       "moose",
+       "bighorn sheep"
+      ]
+     }
+    },
+    {
+     "step": 21,
+     "residency": "both",
+     "what": "Second Deer: if drawn, buy a second deer tag of the same weapon choice as your first tag; only the second tag can be used in that hunt.",
+     "draw_id": null,
+     "license": "Second Deer Tag",
+     "when": "after you are drawn",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 22,
+      "line": 26,
+      "quote": "These hunts require the selected applicants to purchase a second deer tag to participate in the hunt awarded.",
+      "regulations_id": null
+     },
+     "kind": "after drawn",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "deer"
+      ],
+      "categories": [
+       "Second Deer"
+      ]
+     }
+    },
+    {
+     "step": 22,
+     "residency": "both",
+     "what": "Master Hunter deer: if drawn, buy a master hunter deer tag.",
+     "draw_id": null,
+     "license": "master hunter deer tag",
+     "when": "after you are drawn",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "wac_220-220_full_chapter.html",
+      "page": null,
+      "line": "WAC 220-220-080 Reduced rate combination deer hunting licenses.",
+      "quote": "If a hunter is drawn for a special permit in the master hunter deer category, they must purchase a master hunter deer tag as authorized and conditioned by the commission to harvest a second deer.",
+      "regulations_id": "wac-220-220-080"
+     },
+     "kind": "after drawn",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "deer"
+      ],
+      "categories": [
+       "Deer - Master Hunters"
+      ]
+     }
+    },
+    {
+     "step": 23,
+     "residency": "both",
+     "what": "Master Hunter elk: buy a master hunter second elk transport tag to take part in the hunt.",
+     "draw_id": null,
+     "license": "master hunter second elk transport tag",
+     "when": "after you are drawn",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "wac_220-220_full_chapter.html",
+      "page": null,
+      "line": "WAC 220-220-090 Reduced rate combination elk general licenses.",
+      "quote": "Master hunters must purchase a master hunter second elk transport tag to participate in a master hunter special permit hunt.",
+      "regulations_id": "wac-220-220-090"
+     },
+     "kind": "after drawn",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "elk"
+      ],
+      "categories": [
+       "Elk - Master Hunters"
+      ]
+     }
+    },
+    {
+     "step": 24,
+     "residency": "both",
+     "what": "Fall turkey: hold a valid turkey transport tag to hunt.",
+     "draw_id": null,
+     "license": "turkey transport tag",
+     "when": "before hunting",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "wac_220-412_full_chapter.html",
+      "page": null,
+      "line": "WAC 220-412-080 Special hunting season permits.",
+      "quote": "Fall wild turkey special hunting season permit holders must have a valid turkey transport tag in possession to hunt turkeys in fall special hunting seasons.",
+      "regulations_id": "wac-220-412-080"
+     },
+     "kind": "tag",
+     "optional": false,
+     "applies_to": {
+      "species": [
+       "turkey"
+      ]
+     }
+    }
+   ],
+   "not_required": [
+    {
+     "what": "Mountain goat, moose and bighorn sheep: no hunting licence until you are drawn.",
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 64,
+      "line": 7,
+      "quote": "Hunting licenses for mountain goat, moose, or bighorn sheep do not have to be purchased unless you are selected for a special hunt permit.",
+      "regulations_id": null
+     }
+    },
+    {
+     "what": "The lifetime rule does not apply to conflict reduction goat hunts, goats taken before 1999, raffle or auction hunts, ewe-only sheep or antlerless-only moose hunts.",
+     "source": {
+      "file": "wac_220-412_full_chapter.html",
+      "page": null,
+      "line": "WAC 220-412-080 Special hunting season permits.",
+      "quote": "This lifetime harvest restriction does not apply to mountain goat conflict reduction hunts, individuals who harvested a mountain goat before 1999, raffle or auction hunt authorizations, ewe-only bighorn sheep hunts, or antlerless-only moose hunts.",
+      "regulations_id": "wac-220-412-080"
+     }
+    }
+   ],
+   "points_system": {
+    "system": "weighted points",
+    "which_points": "Special permit points, kept separately for each species category (application type, e.g. Quality Deer, Antlerless Elk, Sheep Any Ram).",
+    "earned_by": [
+     "WA-SPECIAL-PERMIT-2026",
+     "WA-SPECIAL-POINTS-2026"
+    ],
+    "used_by": [
+     "WA-SPECIAL-PERMIT-2026"
+    ],
+    "points_needed_to_apply": "none printed: WDFW prints no minimum (HuntPlan's reading)",
+    "group": "averaged",
+    "why": null,
+    "sources": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "line": 29,
+      "quote": "A weighted-point permit drawing system is used. Applicants who have not been selected in the past have a better chance of being awarded a permit, based on their application history.",
+      "regulations_id": null
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "line": 33,
+      "quote": "Points accumulate within each species category. Each application earns one point. When selected, a hunter's points for that category resets to zero. Points cannot be transferred between individuals or categories.",
+      "regulations_id": null
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 21,
+      "line": 2,
+      "quote": "The points accumulated by each hunter in the group are averaged and applied to the group application.",
+      "regulations_id": null
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "line": 38,
+      "quote": "You may return your permit up to two weeks before the season opens to have your points restored.",
+      "regulations_id": null
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 21,
+      "line": 50,
+      "quote": "If you purchase a special permit application but do not submit it, you will be assigned a Points Option hunt and awarded one point.",
+      "regulations_id": null
+     },
+     {
+      "file": "wac_220-412_full_chapter.html",
+      "page": null,
+      "line": "WAC 220-412-080 Special hunting season permits.",
+      "quote": "A person who provides information which contributes substantially to the arrest or noncriminal proceeding of another person for illegally hunting or killing big game or an endangered species as defined by Title 77 RCW is eligible to receive up to 10 bonus points toward the special hunting permit drawing for one application category of deer or elk special hunting season permits.",
+      "regulations_id": "wac-220-412-080"
+     }
+    ]
+   }
+  },
+  {
+   "state": "WA",
+   "year": 2026,
+   "draw_id": "WA-SPECIAL-POINTS-2026",
+   "name": "Points Option / Point Saver (special permit points without being drawn)",
+   "kind": "points only",
+   "status": "published",
+   "species": [
+    "deer",
+    "elk",
+    "mountain goat",
+    "bighorn sheep",
+    "moose",
+    "turkey"
+   ],
+   "residency": "both",
+   "season_year": 2026,
+   "apply_open": {
+    "date": "2026-04-20",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "April 20 through midnight on May 20, 2026."
+   },
+   "apply_close": {
+    "date": "2026-05-20",
+    "time": "midnight",
+    "time_zone": "not printed (WDFW prints 'midnight' with no time zone)",
+    "as_printed": "April 20 through midnight on May 20, 2026."
+   },
+   "results": null,
+   "buy_by": null,
+   "refund_rules": "Licence exchanges are still allowed after a Points Option application.",
+   "what_you_apply_for": "A special permit application in a category, submitted with the 'Point Saver' option; an application bought but not submitted is given a Points Option hunt. One point is earned.",
+   "code_format": {
+    "pattern": null,
+    "description": "No hunt code: the Point Saver option is chosen when submitting; WDFW prints no Points Option hunt number.",
+    "examples": []
+   },
+   "takes_codes": false,
+   "choices": null,
+   "points": "One point in the category; you cannot be drawn.",
+   "who_can_apply": "As the special permit drawing.",
+   "blocks": null,
+   "if_not_drawn": null,
+   "group_rules": null,
+   "fees": [
+    {
+     "item": "Special hunt permit application (each category)",
+     "resident": "$9.61",
+     "nonresident": "$152.30",
+     "as_printed": null,
+     "source": {
+      "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+      "page": null,
+      "quote": "Special Hunt Permit Application (price per application) | $9.61 | $152.30 | $3.60 | $5.05 | $9.61 | $152.30",
+      "format": "table row of WDFW's fee table, cells joined by ' | ' (columns: Fee Category | Resident | Non- Resident | Resident Senior | Youth Under 16 | Resident Disabled | Non-Resident Disabled Veteran)"
+     }
+    },
+    {
+     "item": "Quality deer or elk application",
+     "resident": "$18.72",
+     "nonresident": "$152.30",
+     "as_printed": null,
+     "source": {
+      "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+      "page": null,
+      "quote": "Special Hunt Permit Application - Quality4 (price per application) | $18.72 | $152.30 | $6.69 | $5.05 | $18.72 | $152.30",
+      "format": "table row of WDFW's fee table, cells joined by ' | ' (columns: Fee Category | Resident | Non- Resident | Resident Senior | Youth Under 16 | Resident Disabled | Non-Resident Disabled Veteran)"
+     }
+    },
+    {
+     "item": "Special hunt turkey permit application",
+     "resident": "$9.61",
+     "nonresident": "$152.30",
+     "as_printed": null,
+     "source": {
+      "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+      "page": null,
+      "quote": "Special Hunt Turkey Permit Applications | $9.61 | $152.30 | $3.60 | $5.05 | $9.61 | $152.30",
+      "format": "table row of WDFW's fee table, cells joined by ' | ' (columns: Fee Category | Resident | Non- Resident | Resident Senior | Youth Under 16 | Resident Disabled | Non-Resident Disabled Veteran)"
+     }
+    }
+   ],
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": null,
+   "notes": null,
+   "sources": {
+    "what_you_apply_for": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 21,
+      "quote": "If you want to continue to build points, but want to ensure you do not get selected for a permit, use the \"Point Saver\" option when submitting your application(s)."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 21,
+      "quote": "If you purchase a special permit application but do not submit it, you will be assigned a Points Option hunt and awarded one point."
+     }
+    ],
+    "refund_rules": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 11,
+      "quote": "(Points Option hunts are exempt)"
+     }
+    ],
+    "apply_open": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "quote": "April 20 through midnight on May 20, 2026."
+     }
+    ]
+   },
+   "plain_words_note": "Plain-words fields are HuntPlan's summary of the quotes in `sources`; the quotes are WDFW's (or the WAC's) own words, each found in the cited file and page.",
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "what": "Buy the special permit application for the category; the licence and tag steps of the special permit drawing come first.",
+     "draw_id": "WA-SPECIAL-PERMIT-2026",
+     "license": null,
+     "when": "must buy before applying",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 21,
+      "line": 50,
+      "quote": "If you purchase a special permit application but do not submit it, you will be assigned a Points Option hunt and awarded one point.",
+      "regulations_id": null
+     },
+     "kind": "application rule",
+     "optional": false,
+     "applies_to": null
+    },
+    {
+     "step": 2,
+     "residency": "both",
+     "what": "At submission choose 'Point Saver' (or leave the bought application unsubmitted: a Points Option hunt and one point).",
+     "draw_id": null,
+     "license": null,
+     "when": "on the application",
+     "if_not_met": "WDFW does not say",
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 21,
+      "line": 75,
+      "quote": "If you want to continue to build points, but want to ensure you do not get selected for a permit, use the \"Point Saver\" option when submitting your application(s).",
+      "regulations_id": null
+     },
+     "kind": "application rule",
+     "optional": false,
+     "applies_to": null
+    }
+   ],
+   "not_required": [],
+   "points_system": {
+    "system": "weighted points",
+    "which_points": "Special permit points, kept separately for each species category (application type, e.g. Quality Deer, Antlerless Elk, Sheep Any Ram).",
+    "earned_by": [
+     "WA-SPECIAL-PERMIT-2026",
+     "WA-SPECIAL-POINTS-2026"
+    ],
+    "used_by": [
+     "WA-SPECIAL-PERMIT-2026"
+    ],
+    "points_needed_to_apply": "none printed: WDFW prints no minimum (HuntPlan's reading)",
+    "group": "averaged",
+    "why": null,
+    "sources": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "line": 29,
+      "quote": "A weighted-point permit drawing system is used. Applicants who have not been selected in the past have a better chance of being awarded a permit, based on their application history.",
+      "regulations_id": null
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "line": 33,
+      "quote": "Points accumulate within each species category. Each application earns one point. When selected, a hunter's points for that category resets to zero. Points cannot be transferred between individuals or categories.",
+      "regulations_id": null
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 21,
+      "line": 2,
+      "quote": "The points accumulated by each hunter in the group are averaged and applied to the group application.",
+      "regulations_id": null
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 20,
+      "line": 38,
+      "quote": "You may return your permit up to two weeks before the season opens to have your points restored.",
+      "regulations_id": null
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 21,
+      "line": 50,
+      "quote": "If you purchase a special permit application but do not submit it, you will be assigned a Points Option hunt and awarded one point.",
+      "regulations_id": null
+     },
+     {
+      "file": "wac_220-412_full_chapter.html",
+      "page": null,
+      "line": "WAC 220-412-080 Special hunting season permits.",
+      "quote": "A person who provides information which contributes substantially to the arrest or noncriminal proceeding of another person for illegally hunting or killing big game or an endangered species as defined by Title 77 RCW is eligible to receive up to 10 bonus points toward the special hunting permit drawing for one application category of deer or elk special hunting season permits.",
+      "regulations_id": "wac-220-412-080"
+     }
+    ]
+   }
+  }
+ ]
+}

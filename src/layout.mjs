@@ -118,7 +118,7 @@ ${body}
         <p>${esc(SITE.tagline)}</p>
       </div>
       <div><h2>States</h2>${LIVE_STATES.map((s) => `<a href="/${s.slug}/">${esc(s.name)}</a>${link(`/${s.slug}/map/`, `${s.name} maps`)}`).join('')}<a href="/states/">All states</a></div>
-      <div><h2>Product</h2><a href="/strategy/">Strategy</a><a href="/hunts/">Hunt Finder</a>${link('/tools/', 'Tools')}${link('/learn/', 'Learn')}<a href="/five-year-plan/">Five-Year Plan</a><a href="/pricing/">Pricing</a><a href="/apps/">Apps</a></div>
+      <div><h2>Product</h2><a href="/strategy/">Strategy</a><a href="/hunts/">Hunt Finder</a>${link('/tools/', 'Tools')}${link('/learn/', 'Learn')}<a href="/five-year-plan/">Five-Year Plan</a>${link('/plan/', 'Western planner')}<a href="/pricing/">Pricing</a><a href="/apps/">Apps</a></div>
       <div><h2>Data</h2><a href="/sources/">Official sources</a><a href="/methodology/">Data methodology</a><a href="/data-status/">Data status</a><a href="/report-data/">Report incorrect data</a><a href="/disclaimer/">Government disclaimer</a></div>
       <div><h2>Help &amp; legal</h2>${link('/faq/', 'FAQ')}<a href="/support/">Support center</a>${link('/link/', 'Link your app')}<a href="/privacy/">Privacy Policy</a><a href="/privacy-choices/">Privacy choices</a><a href="/terms/">Terms of Use</a><a href="/delete-account/">Delete account</a><a href="/compliance/">Compliance center</a></div>
     </div>

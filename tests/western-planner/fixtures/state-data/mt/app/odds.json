@@ -1,0 +1,2357 @@
+{
+ "state": "MT",
+ "file": "odds",
+ "format": "_shared/APP_FORMAT.md",
+ "join_key_used": "hunt_id",
+ "fixture_of": {
+  "path": "/home/user/huntplan-states/MTHUNTPLAN/app/odds.json",
+  "records_selected": 10,
+  "original_indexes": [
+   154,
+   155,
+   352,
+   353,
+   388,
+   389,
+   390,
+   391,
+   2078,
+   2079
+  ],
+  "selection": "410-20 elk, 410-21 elk, 250-46 elk, 411-general-elk-2 elk, 004-00 elk"
+ },
+ "record_count": 10,
+ "records": [
+  {
+   "state": "MT",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "250-46",
+   "species": "elk",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": 490,
+   "tags_available": 45,
+   "tags_drawn_first_choice": 42,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 8.6,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Montana Fish, Wildlife & Parks.",
+   "lowest_point_level_drawn": 1,
+   "by_point_level": [
+    {
+     "point_level": 0,
+     "applicants": 49,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK PERMIT 250-46 RESIDENT 0 49 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 1,
+     "applicants": 133,
+     "drawn": 2,
+     "odds_pct_published": 1.5,
+     "drawn_pct_computed": 1.5,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK PERMIT 250-46 RESIDENT 1 133 2 1.5"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 2,
+     "applicants": 67,
+     "drawn": 2,
+     "odds_pct_published": 2.99,
+     "drawn_pct_computed": 3,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK PERMIT 250-46 RESIDENT 2 67 2 2.99"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 3,
+     "applicants": 53,
+     "drawn": 1,
+     "odds_pct_published": 1.89,
+     "drawn_pct_computed": 1.9,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK PERMIT 250-46 RESIDENT 3 53 1 1.89"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 4,
+     "applicants": 47,
+     "drawn": 5,
+     "odds_pct_published": 10.64,
+     "drawn_pct_computed": 10.6,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK PERMIT 250-46 RESIDENT 4 47 5 10.64"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 5,
+     "applicants": 29,
+     "drawn": 2,
+     "odds_pct_published": 6.9,
+     "drawn_pct_computed": 6.9,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK PERMIT 250-46 RESIDENT 5 29 2 6.9"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 6,
+     "applicants": 28,
+     "drawn": 4,
+     "odds_pct_published": 14.29,
+     "drawn_pct_computed": 14.3,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK PERMIT 250-46 RESIDENT 6 28 4 14.29"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 7,
+     "applicants": 24,
+     "drawn": 6,
+     "odds_pct_published": 25,
+     "drawn_pct_computed": 25,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK PERMIT 250-46 RESIDENT 7 24 6 25"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 8,
+     "applicants": 23,
+     "drawn": 5,
+     "odds_pct_published": 21.74,
+     "drawn_pct_computed": 21.7,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK PERMIT 250-46 RESIDENT 8 23 5 21.74"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 9,
+     "applicants": 12,
+     "drawn": 4,
+     "odds_pct_published": 33.33,
+     "drawn_pct_computed": 33.3,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK PERMIT 250-46 RESIDENT 9 12 4 33.33"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 10,
+     "applicants": 9,
+     "drawn": 4,
+     "odds_pct_published": 44.44,
+     "drawn_pct_computed": 44.4,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK PERMIT 250-46 RESIDENT 10 9 4 44.44"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 11,
+     "applicants": 4,
+     "drawn": 1,
+     "odds_pct_published": 25,
+     "drawn_pct_computed": 25,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK PERMIT 250-46 RESIDENT 11 4 1 25"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 12,
+     "applicants": 4,
+     "drawn": 1,
+     "odds_pct_published": 25,
+     "drawn_pct_computed": 25,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK PERMIT 250-46 RESIDENT 12 4 1 25"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 13,
+     "applicants": 2,
+     "drawn": 1,
+     "odds_pct_published": 50,
+     "drawn_pct_computed": 50,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK PERMIT 250-46 RESIDENT 13 2 1 50"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 14,
+     "applicants": 1,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK PERMIT 250-46 RESIDENT 14 1 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 15,
+     "applicants": 1,
+     "drawn": 1,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK PERMIT 250-46 RESIDENT 15 1 1 100"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 17,
+     "applicants": 2,
+     "drawn": 1,
+     "odds_pct_published": 50,
+     "drawn_pct_computed": 50,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK PERMIT 250-46 RESIDENT 17 2 1 50"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 20,
+     "applicants": 1,
+     "drawn": 1,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK PERMIT 250-46 RESIDENT 20 1 1 100"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 24,
+     "applicants": 1,
+     "drawn": 1,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK PERMIT 250-46 RESIDENT 24 1 1 100"
+      },
+      "computed": true
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "mt_2026_elk_permit_drawing_statistics_report.pdf",
+     "page": 1,
+     "line": "250-46 45 7 0 0 4 0 0 45 490 309 106 42 0 0 4 27 23 5 3 0 0 45 0"
+    }
+   ],
+   "extra": {
+    "license_type": "Elk Permit",
+    "units": [
+     "250"
+    ],
+    "season_type": "controlled",
+    "apply_by_printed": [
+     "April 1"
+    ],
+    "odds_year_note": "FWP's 2026 drawing (held in 2026 for the 2026 seasons), the newest posted. These are the odds of the drawing just held, not a forecast for 2027.",
+    "draw_report_license_type": "Elk Permit",
+    "tags_available_note": "FWP's 'Regular Resident QTA': the license's whole quota (FWP's guide: the resident QTA is the same as the overall quota)",
+    "quota_whole_license": 45,
+    "quota_printed_whole_license": "45",
+    "computed": true,
+    "second_choice": {
+     "applicants": 309,
+     "drawn": 0
+    },
+    "third_choice": {
+     "applicants": 106,
+     "drawn": 0
+    },
+    "landowner_first_choice": {
+     "quota": 7,
+     "applicants": 0,
+     "drawn": 0,
+     "note": "FWP's landowner group: a share inside the same quota, first choice only"
+    },
+    "point_type": "bonus points (FWP squares bonus points before the drawing; first choice only)"
+   }
+  },
+  {
+   "state": "MT",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "250-46",
+   "species": "elk",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 27,
+   "tags_available": 4,
+   "tags_drawn_first_choice": 3,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 11.1,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Montana Fish, Wildlife & Parks.",
+   "lowest_point_level_drawn": 5,
+   "by_point_level": [
+    {
+     "point_level": 0,
+     "applicants": 3,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 2,
+       "line": "ELK PERMIT 250-46 NONRESIDENT 0 3 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 1,
+     "applicants": 11,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 1,
+       "line": "ELK PERMIT 250-46 NONRESIDENT 1 11 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 2,
+     "applicants": 5,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 2,
+       "line": "ELK PERMIT 250-46 NONRESIDENT 2 5 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 3,
+     "applicants": 2,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 2,
+       "line": "ELK PERMIT 250-46 NONRESIDENT 3 2 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 5,
+     "applicants": 2,
+     "drawn": 1,
+     "odds_pct_published": 50,
+     "drawn_pct_computed": 50,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 2,
+       "line": "ELK PERMIT 250-46 NONRESIDENT 5 2 1 50"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 6,
+     "applicants": 2,
+     "drawn": 1,
+     "odds_pct_published": 50,
+     "drawn_pct_computed": 50,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 2,
+       "line": "ELK PERMIT 250-46 NONRESIDENT 6 2 1 50"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 8,
+     "applicants": 2,
+     "drawn": 1,
+     "odds_pct_published": 50,
+     "drawn_pct_computed": 50,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 2,
+       "line": "ELK PERMIT 250-46 NONRESIDENT 8 2 1 50"
+      },
+      "computed": true
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "mt_2026_elk_permit_drawing_statistics_report.pdf",
+     "page": 1,
+     "line": "250-46 45 7 0 0 4 0 0 45 490 309 106 42 0 0 4 27 23 5 3 0 0 45 0"
+    }
+   ],
+   "extra": {
+    "license_type": "Elk Permit",
+    "units": [
+     "250"
+    ],
+    "season_type": "controlled",
+    "apply_by_printed": [
+     "April 1"
+    ],
+    "odds_year_note": "FWP's 2026 drawing (held in 2026 for the 2026 seasons), the newest posted. These are the odds of the drawing just held, not a forecast for 2027.",
+    "draw_report_license_type": "Elk Permit",
+    "tags_available_note": "FWP's 'Regular Non_Resident QTA': the most nonresidents can draw (by law up to, not guaranteed, 10 percent of the quota)",
+    "quota_whole_license": 45,
+    "quota_printed_whole_license": "45",
+    "computed": true,
+    "second_choice": {
+     "applicants": 23,
+     "drawn": 0
+    },
+    "third_choice": {
+     "applicants": 5,
+     "drawn": 0
+    },
+    "landowner_first_choice": {
+     "quota": 4,
+     "applicants": 0,
+     "drawn": 0,
+     "note": "FWP's landowner group: a share inside the same quota, first choice only"
+    },
+    "point_type": "bonus points (FWP squares bonus points before the drawing; first choice only)"
+   }
+  },
+  {
+   "state": "MT",
+   "year": 2026,
+   "odds_year": null,
+   "hunt_id": "004-00",
+   "species": "elk",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "not in FWP's 2026 drawing report: the booklet prints 'Jun 1' and 'OTC: Jun 15' as the apply-by date in different districts; FWP's 2026 drawing report has no line for this license",
+   "source_lines": [],
+   "extra": {
+    "license_type": "Elk B License",
+    "units": [
+     "400",
+     "401",
+     "403",
+     "404",
+     "405",
+     "406",
+     "411",
+     "412",
+     "413",
+     "415",
+     "416",
+     "417",
+     "418",
+     "419",
+     "420",
+     "421",
+     "422",
+     "424",
+     "425",
+     "426",
+     "432",
+     "441",
+     "442",
+     "444",
+     "445",
+     "446",
+     "447",
+     "448",
+     "450",
+     "451",
+     "452",
+     "471"
+    ],
+    "season_type": "controlled",
+    "apply_by_printed": [
+     "Jun 1",
+     "OTC: Jun 15"
+    ],
+    "odds_year_note": null,
+    "draw_report_license_type": null
+   }
+  },
+  {
+   "state": "MT",
+   "year": 2026,
+   "odds_year": null,
+   "hunt_id": "004-00",
+   "species": "elk",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "not in FWP's 2026 drawing report: the booklet prints 'Jun 1' and 'OTC: Jun 15' as the apply-by date in different districts; FWP's 2026 drawing report has no line for this license",
+   "source_lines": [],
+   "extra": {
+    "license_type": "Elk B License",
+    "units": [
+     "400",
+     "401",
+     "403",
+     "404",
+     "405",
+     "406",
+     "411",
+     "412",
+     "413",
+     "415",
+     "416",
+     "417",
+     "418",
+     "419",
+     "420",
+     "421",
+     "422",
+     "424",
+     "425",
+     "426",
+     "432",
+     "441",
+     "442",
+     "444",
+     "445",
+     "446",
+     "447",
+     "448",
+     "450",
+     "451",
+     "452",
+     "471"
+    ],
+    "season_type": "controlled",
+    "apply_by_printed": [
+     "Jun 1",
+     "OTC: Jun 15"
+    ],
+    "odds_year_note": null,
+    "draw_report_license_type": null
+   }
+  },
+  {
+   "state": "MT",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "410-20",
+   "species": "elk",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": 4108,
+   "tags_available": 75,
+   "tags_drawn_first_choice": 61,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 1.5,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Montana Fish, Wildlife & Parks.",
+   "lowest_point_level_drawn": 1,
+   "by_point_level": [
+    {
+     "point_level": 0,
+     "applicants": 355,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 0 355 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 1,
+     "applicants": 600,
+     "drawn": 1,
+     "odds_pct_published": 0.17,
+     "drawn_pct_computed": 0.2,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 1 600 1 0.17"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 2,
+     "applicants": 494,
+     "drawn": 2,
+     "odds_pct_published": 0.4,
+     "drawn_pct_computed": 0.4,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 2 494 2 0.4"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 3,
+     "applicants": 443,
+     "drawn": 1,
+     "odds_pct_published": 0.23,
+     "drawn_pct_computed": 0.2,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 3 443 1 0.23"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 4,
+     "applicants": 392,
+     "drawn": 2,
+     "odds_pct_published": 0.51,
+     "drawn_pct_computed": 0.5,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 4 392 2 0.51"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 5,
+     "applicants": 344,
+     "drawn": 4,
+     "odds_pct_published": 1.16,
+     "drawn_pct_computed": 1.2,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 5 344 4 1.16"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 6,
+     "applicants": 294,
+     "drawn": 5,
+     "odds_pct_published": 1.7,
+     "drawn_pct_computed": 1.7,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 6 294 5 1.7"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 7,
+     "applicants": 225,
+     "drawn": 3,
+     "odds_pct_published": 1.33,
+     "drawn_pct_computed": 1.3,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 7 225 3 1.33"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 8,
+     "applicants": 194,
+     "drawn": 5,
+     "odds_pct_published": 2.58,
+     "drawn_pct_computed": 2.6,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 8 194 5 2.58"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 9,
+     "applicants": 162,
+     "drawn": 7,
+     "odds_pct_published": 4.32,
+     "drawn_pct_computed": 4.3,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 9 162 7 4.32"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 10,
+     "applicants": 125,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 10 125 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 11,
+     "applicants": 89,
+     "drawn": 3,
+     "odds_pct_published": 3.37,
+     "drawn_pct_computed": 3.4,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 11 89 3 3.37"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 12,
+     "applicants": 93,
+     "drawn": 3,
+     "odds_pct_published": 3.23,
+     "drawn_pct_computed": 3.2,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 12 93 3 3.23"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 13,
+     "applicants": 47,
+     "drawn": 3,
+     "odds_pct_published": 6.38,
+     "drawn_pct_computed": 6.4,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 13 47 3 6.38"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 14,
+     "applicants": 45,
+     "drawn": 3,
+     "odds_pct_published": 6.67,
+     "drawn_pct_computed": 6.7,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 14 45 3 6.67"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 15,
+     "applicants": 42,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 15 42 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 16,
+     "applicants": 40,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 16 40 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 17,
+     "applicants": 27,
+     "drawn": 5,
+     "odds_pct_published": 18.52,
+     "drawn_pct_computed": 18.5,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 17 27 5 18.52"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 18,
+     "applicants": 18,
+     "drawn": 2,
+     "odds_pct_published": 11.11,
+     "drawn_pct_computed": 11.1,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 18 18 2 11.11"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 19,
+     "applicants": 20,
+     "drawn": 4,
+     "odds_pct_published": 20,
+     "drawn_pct_computed": 20,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 19 20 4 20"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 20,
+     "applicants": 7,
+     "drawn": 1,
+     "odds_pct_published": 14.29,
+     "drawn_pct_computed": 14.3,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 20 7 1 14.29"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 21,
+     "applicants": 11,
+     "drawn": 3,
+     "odds_pct_published": 27.27,
+     "drawn_pct_computed": 27.3,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 21 11 3 27.27"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 22,
+     "applicants": 6,
+     "drawn": 1,
+     "odds_pct_published": 16.67,
+     "drawn_pct_computed": 16.7,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 22 6 1 16.67"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 23,
+     "applicants": 16,
+     "drawn": 3,
+     "odds_pct_published": 18.75,
+     "drawn_pct_computed": 18.8,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 23 16 3 18.75"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 24,
+     "applicants": 4,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT 24 4 0 0"
+      },
+      "computed": true
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "mt_2026_elk_permit_drawing_statistics_report.pdf",
+     "page": 1,
+     "line": "410-20 75 12 22 7 7 7 5 75 4108 1538 782 61 0 0 7 233 104 62 2 0 0 75 0"
+    }
+   ],
+   "extra": {
+    "license_type": "Elk Permit",
+    "units": [
+     "410"
+    ],
+    "season_type": "controlled",
+    "apply_by_printed": [
+     "April 1"
+    ],
+    "odds_year_note": "FWP's 2026 drawing (held in 2026 for the 2026 seasons), the newest posted. These are the odds of the drawing just held, not a forecast for 2027.",
+    "draw_report_license_type": "Elk Permit",
+    "tags_available_note": "FWP's 'Regular Resident QTA': the license's whole quota (FWP's guide: the resident QTA is the same as the overall quota)",
+    "quota_whole_license": 75,
+    "quota_printed_whole_license": "75",
+    "computed": true,
+    "second_choice": {
+     "applicants": 1538,
+     "drawn": 0
+    },
+    "third_choice": {
+     "applicants": 782,
+     "drawn": 0
+    },
+    "landowner_first_choice": {
+     "quota": 12,
+     "applicants": 22,
+     "drawn": 7,
+     "note": "FWP's landowner group: a share inside the same quota, first choice only"
+    },
+    "landowner_by_point_level": [
+     {
+      "point_level": 0,
+      "applicants": 11,
+      "drawn": 2,
+      "odds_pct_published": 18.18,
+      "drawn_pct_computed": 18.2,
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT LANDOWNER 0 11 2 18.18"
+      },
+      "computed": true
+     },
+     {
+      "point_level": 1,
+      "applicants": 4,
+      "drawn": 1,
+      "odds_pct_published": 25,
+      "drawn_pct_computed": 25,
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT LANDOWNER 1 4 1 25"
+      },
+      "computed": true
+     },
+     {
+      "point_level": 2,
+      "applicants": 4,
+      "drawn": 1,
+      "odds_pct_published": 25,
+      "drawn_pct_computed": 25,
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT LANDOWNER 2 4 1 25"
+      },
+      "computed": true
+     },
+     {
+      "point_level": 3,
+      "applicants": 1,
+      "drawn": 1,
+      "odds_pct_published": 100,
+      "drawn_pct_computed": 100,
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT LANDOWNER 3 1 1 100"
+      },
+      "computed": true
+     },
+     {
+      "point_level": 8,
+      "applicants": 1,
+      "drawn": 1,
+      "odds_pct_published": 100,
+      "drawn_pct_computed": 100,
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT LANDOWNER 8 1 1 100"
+      },
+      "computed": true
+     },
+     {
+      "point_level": 9,
+      "applicants": 1,
+      "drawn": 1,
+      "odds_pct_published": 100,
+      "drawn_pct_computed": 100,
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 RESIDENT LANDOWNER 9 1 1 100"
+      },
+      "computed": true
+     }
+    ],
+    "point_type": "bonus points (FWP squares bonus points before the drawing; first choice only)",
+    "reports_disagree": {
+     "drawing_statistics_report_first_choice_applicants": 4108,
+     "point_level_report_applicants_added_up": 4093,
+     "note": "FWP's two reports print different first-choice counts; both kept as printed"
+    }
+   }
+  },
+  {
+   "state": "MT",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "410-20",
+   "species": "elk",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 233,
+   "tags_available": 7,
+   "tags_drawn_first_choice": 2,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 0.9,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Montana Fish, Wildlife & Parks.",
+   "lowest_point_level_drawn": 8,
+   "by_point_level": [
+    {
+     "point_level": 0,
+     "applicants": 13,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-20 NONRESIDENT 0 13 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 1,
+     "applicants": 50,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 NONRESIDENT 1 50 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 2,
+     "applicants": 49,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 NONRESIDENT 2 49 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 3,
+     "applicants": 17,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 NONRESIDENT 3 17 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 4,
+     "applicants": 21,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 NONRESIDENT 4 21 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 5,
+     "applicants": 12,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 NONRESIDENT 5 12 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 6,
+     "applicants": 15,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 NONRESIDENT 6 15 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 7,
+     "applicants": 15,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 NONRESIDENT 7 15 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 8,
+     "applicants": 14,
+     "drawn": 1,
+     "odds_pct_published": 7.14,
+     "drawn_pct_computed": 7.1,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 NONRESIDENT 8 14 1 7.14"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 9,
+     "applicants": 8,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 NONRESIDENT 9 8 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 10,
+     "applicants": 4,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 NONRESIDENT 10 4 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 11,
+     "applicants": 4,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 NONRESIDENT 11 4 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 12,
+     "applicants": 1,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 NONRESIDENT 12 1 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 13,
+     "applicants": 3,
+     "drawn": 1,
+     "odds_pct_published": 33.33,
+     "drawn_pct_computed": 33.3,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 NONRESIDENT 13 3 1 33.33"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 14,
+     "applicants": 2,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-20 NONRESIDENT 14 2 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 15,
+     "applicants": 1,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-20 NONRESIDENT 15 1 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 16,
+     "applicants": 2,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-20 NONRESIDENT 16 2 0 0"
+      },
+      "computed": true
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "mt_2026_elk_permit_drawing_statistics_report.pdf",
+     "page": 1,
+     "line": "410-20 75 12 22 7 7 7 5 75 4108 1538 782 61 0 0 7 233 104 62 2 0 0 75 0"
+    }
+   ],
+   "extra": {
+    "license_type": "Elk Permit",
+    "units": [
+     "410"
+    ],
+    "season_type": "controlled",
+    "apply_by_printed": [
+     "April 1"
+    ],
+    "odds_year_note": "FWP's 2026 drawing (held in 2026 for the 2026 seasons), the newest posted. These are the odds of the drawing just held, not a forecast for 2027.",
+    "draw_report_license_type": "Elk Permit",
+    "tags_available_note": "FWP's 'Regular Non_Resident QTA': the most nonresidents can draw (by law up to, not guaranteed, 10 percent of the quota)",
+    "quota_whole_license": 75,
+    "quota_printed_whole_license": "75",
+    "computed": true,
+    "second_choice": {
+     "applicants": 104,
+     "drawn": 0
+    },
+    "third_choice": {
+     "applicants": 62,
+     "drawn": 0
+    },
+    "landowner_first_choice": {
+     "quota": 7,
+     "applicants": 7,
+     "drawn": 5,
+     "note": "FWP's landowner group: a share inside the same quota, first choice only"
+    },
+    "landowner_by_point_level": [
+     {
+      "point_level": 1,
+      "applicants": 2,
+      "drawn": 0,
+      "odds_pct_published": 0,
+      "drawn_pct_computed": 0,
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 NONRESIDENT LANDOWNER 1 2 0 0"
+      },
+      "computed": true
+     },
+     {
+      "point_level": 4,
+      "applicants": 3,
+      "drawn": 3,
+      "odds_pct_published": 100,
+      "drawn_pct_computed": 100,
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 NONRESIDENT LANDOWNER 4 3 3 100"
+      },
+      "computed": true
+     },
+     {
+      "point_level": 5,
+      "applicants": 1,
+      "drawn": 1,
+      "odds_pct_published": 100,
+      "drawn_pct_computed": 100,
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 NONRESIDENT LANDOWNER 5 1 1 100"
+      },
+      "computed": true
+     },
+     {
+      "point_level": 6,
+      "applicants": 1,
+      "drawn": 1,
+      "odds_pct_published": 100,
+      "drawn_pct_computed": 100,
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 4,
+       "line": "ELK PERMIT 410-20 NONRESIDENT LANDOWNER 6 1 1 100"
+      },
+      "computed": true
+     }
+    ],
+    "point_type": "bonus points (FWP squares bonus points before the drawing; first choice only)",
+    "reports_disagree": {
+     "drawing_statistics_report_first_choice_applicants": 233,
+     "point_level_report_applicants_added_up": 231,
+     "note": "FWP's two reports print different first-choice counts; both kept as printed"
+    }
+   }
+  },
+  {
+   "state": "MT",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "410-21",
+   "species": "elk",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": 1196,
+   "tags_available": 1000,
+   "tags_drawn_first_choice": 885,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 74,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Montana Fish, Wildlife & Parks.",
+   "lowest_point_level_drawn": 0,
+   "by_point_level": [
+    {
+     "point_level": 0,
+     "applicants": 219,
+     "drawn": 94,
+     "odds_pct_published": 42.92,
+     "drawn_pct_computed": 42.9,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY RESIDENT 0 219 94 42.92"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 1,
+     "applicants": 672,
+     "drawn": 503,
+     "odds_pct_published": 74.85,
+     "drawn_pct_computed": 74.9,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY RESIDENT 1 672 503 74.85"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 2,
+     "applicants": 196,
+     "drawn": 181,
+     "odds_pct_published": 92.35,
+     "drawn_pct_computed": 92.3,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY RESIDENT 2 196 181 92.35"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 3,
+     "applicants": 42,
+     "drawn": 42,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY RESIDENT 3 42 42 100"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 4,
+     "applicants": 27,
+     "drawn": 26,
+     "odds_pct_published": 96.3,
+     "drawn_pct_computed": 96.3,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY RESIDENT 4 27 26 96.3"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 5,
+     "applicants": 17,
+     "drawn": 17,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY RESIDENT 5 17 17 100"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 6,
+     "applicants": 10,
+     "drawn": 9,
+     "odds_pct_published": 90,
+     "drawn_pct_computed": 90,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY RESIDENT 6 10 9 90"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 7,
+     "applicants": 5,
+     "drawn": 5,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY RESIDENT 7 5 5 100"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 8,
+     "applicants": 2,
+     "drawn": 2,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY RESIDENT 8 2 2 100"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 9,
+     "applicants": 3,
+     "drawn": 3,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY RESIDENT 9 3 3 100"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 10,
+     "applicants": 1,
+     "drawn": 1,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY RESIDENT 10 1 1 100"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 12,
+     "applicants": 1,
+     "drawn": 1,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY RESIDENT 12 1 1 100"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 15,
+     "applicants": 1,
+     "drawn": 1,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY RESIDENT 15 1 1 100"
+      },
+      "computed": true
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "mt_2026_elk_permit_drawing_statistics_report.pdf",
+     "page": 1,
+     "line": "410-21 ARCHERY ONLY 1000 150 15 15 100 2 2 1000 1196 321 0 885 0 0 100 341 72 0 98 0 0 1000 0"
+    }
+   ],
+   "extra": {
+    "license_type": "Elk Permit",
+    "units": [
+     "410"
+    ],
+    "season_type": "controlled",
+    "apply_by_printed": [
+     "April 1"
+    ],
+    "odds_year_note": "FWP's 2026 drawing (held in 2026 for the 2026 seasons), the newest posted. These are the odds of the drawing just held, not a forecast for 2027.",
+    "draw_report_license_type": "Elk Permit",
+    "tags_available_note": "FWP's 'Regular Resident QTA': the license's whole quota (FWP's guide: the resident QTA is the same as the overall quota)",
+    "quota_whole_license": 1000,
+    "quota_printed_whole_license": "1000",
+    "computed": true,
+    "second_choice": {
+     "applicants": 321,
+     "drawn": 0
+    },
+    "third_choice": {
+     "applicants": 0,
+     "drawn": 0
+    },
+    "landowner_first_choice": {
+     "quota": 150,
+     "applicants": 15,
+     "drawn": 15,
+     "note": "FWP's landowner group: a share inside the same quota, first choice only"
+    },
+    "landowner_by_point_level": [
+     {
+      "point_level": 0,
+      "applicants": 5,
+      "drawn": 5,
+      "odds_pct_published": 100,
+      "drawn_pct_computed": 100,
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY RESIDENT LANDOWNER 0 5 5 100"
+      },
+      "computed": true
+     },
+     {
+      "point_level": 1,
+      "applicants": 9,
+      "drawn": 9,
+      "odds_pct_published": 100,
+      "drawn_pct_computed": 100,
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY RESIDENT LANDOWNER 1 9 9 100"
+      },
+      "computed": true
+     },
+     {
+      "point_level": 2,
+      "applicants": 1,
+      "drawn": 1,
+      "odds_pct_published": 100,
+      "drawn_pct_computed": 100,
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY RESIDENT LANDOWNER 2 1 1 100"
+      },
+      "computed": true
+     }
+    ],
+    "point_type": "bonus points (FWP squares bonus points before the drawing; first choice only)"
+   }
+  },
+  {
+   "state": "MT",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "410-21",
+   "species": "elk",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 341,
+   "tags_available": 100,
+   "tags_drawn_first_choice": 98,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 28.7,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Montana Fish, Wildlife & Parks.",
+   "lowest_point_level_drawn": 1,
+   "by_point_level": [
+    {
+     "point_level": 0,
+     "applicants": 26,
+     "drawn": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY NONRESIDENT 0 26 0 0"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 1,
+     "applicants": 36,
+     "drawn": 1,
+     "odds_pct_published": 2.78,
+     "drawn_pct_computed": 2.8,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY NONRESIDENT 1 36 1 2.78"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 2,
+     "applicants": 69,
+     "drawn": 8,
+     "odds_pct_published": 11.59,
+     "drawn_pct_computed": 11.6,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY NONRESIDENT 2 69 8 11.59"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 3,
+     "applicants": 41,
+     "drawn": 8,
+     "odds_pct_published": 19.51,
+     "drawn_pct_computed": 19.5,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY NONRESIDENT 3 41 8 19.51"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 4,
+     "applicants": 39,
+     "drawn": 8,
+     "odds_pct_published": 20.51,
+     "drawn_pct_computed": 20.5,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY NONRESIDENT 4 39 8 20.51"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 5,
+     "applicants": 35,
+     "drawn": 14,
+     "odds_pct_published": 40,
+     "drawn_pct_computed": 40,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY NONRESIDENT 5 35 14 40"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 6,
+     "applicants": 40,
+     "drawn": 21,
+     "odds_pct_published": 52.5,
+     "drawn_pct_computed": 52.5,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY NONRESIDENT 6 40 21 52.5"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 7,
+     "applicants": 31,
+     "drawn": 18,
+     "odds_pct_published": 58.06,
+     "drawn_pct_computed": 58.1,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY NONRESIDENT 7 31 18 58.06"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 8,
+     "applicants": 16,
+     "drawn": 14,
+     "odds_pct_published": 87.5,
+     "drawn_pct_computed": 87.5,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY NONRESIDENT 8 16 14 87.5"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 9,
+     "applicants": 6,
+     "drawn": 4,
+     "odds_pct_published": 66.67,
+     "drawn_pct_computed": 66.7,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY NONRESIDENT 9 6 4 66.67"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": 10,
+     "applicants": 2,
+     "drawn": 2,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY NONRESIDENT 10 2 2 100"
+      },
+      "computed": true
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "mt_2026_elk_permit_drawing_statistics_report.pdf",
+     "page": 1,
+     "line": "410-21 ARCHERY ONLY 1000 150 15 15 100 2 2 1000 1196 321 0 885 0 0 100 341 72 0 98 0 0 1000 0"
+    }
+   ],
+   "extra": {
+    "license_type": "Elk Permit",
+    "units": [
+     "410"
+    ],
+    "season_type": "controlled",
+    "apply_by_printed": [
+     "April 1"
+    ],
+    "odds_year_note": "FWP's 2026 drawing (held in 2026 for the 2026 seasons), the newest posted. These are the odds of the drawing just held, not a forecast for 2027.",
+    "draw_report_license_type": "Elk Permit",
+    "tags_available_note": "FWP's 'Regular Non_Resident QTA': the most nonresidents can draw (by law up to, not guaranteed, 10 percent of the quota)",
+    "quota_whole_license": 1000,
+    "quota_printed_whole_license": "1000",
+    "computed": true,
+    "second_choice": {
+     "applicants": 72,
+     "drawn": 0
+    },
+    "third_choice": {
+     "applicants": 0,
+     "drawn": 0
+    },
+    "landowner_first_choice": {
+     "quota": 100,
+     "applicants": 2,
+     "drawn": 2,
+     "note": "FWP's landowner group: a share inside the same quota, first choice only"
+    },
+    "landowner_by_point_level": [
+     {
+      "point_level": 0,
+      "applicants": 1,
+      "drawn": 1,
+      "odds_pct_published": 100,
+      "drawn_pct_computed": 100,
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY NONRESIDENT LANDOWNER 0 1 1 100"
+      },
+      "computed": true
+     },
+     {
+      "point_level": 1,
+      "applicants": 1,
+      "drawn": 1,
+      "odds_pct_published": 100,
+      "drawn_pct_computed": 100,
+      "source": {
+       "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf",
+       "page": 5,
+       "line": "ELK PERMIT 410-21 ARCHERY ONLY NONRESIDENT LANDOWNER 1 1 1 100"
+      },
+      "computed": true
+     }
+    ],
+    "point_type": "bonus points (FWP squares bonus points before the drawing; first choice only)"
+   }
+  },
+  {
+   "state": "MT",
+   "year": 2026,
+   "odds_year": null,
+   "hunt_id": "411-general-elk-2",
+   "species": "elk",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "over the counter: residents buy the General Elk License (no drawing)",
+   "source_lines": [],
+   "extra": {
+    "license_type": "General Elk License",
+    "units": [
+     "411"
+    ],
+    "season_type": "general",
+    "apply_by_printed": [],
+    "odds_year_note": null,
+    "draw_report_license_type": null
+   }
+  },
+  {
+   "state": "MT",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "411-general-elk-2",
+   "species": "elk",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 29892,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Montana Fish, Wildlife & Parks.",
+   "lowest_point_level_drawn": 0,
+   "by_point_level": [
+    {
+     "point_level": null,
+     "applicants": 5377,
+     "drawn": null,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": null,
+     "extra": {
+      "point_group_printed": "2.2 – 3 PP",
+      "source": {
+       "file": "mt_2026_nr_combination_preference_point_statistics.pdf",
+       "page": 1,
+       "line": "2.2 – 3 PP 100% Draw (5,377 apps)"
+      }
+     }
+    },
+    {
+     "point_level": 2,
+     "applicants": 9609,
+     "drawn": 7281,
+     "odds_pct_published": 75.77,
+     "drawn_pct_computed": 75.8,
+     "extra": {
+      "point_group_printed": "2 PP",
+      "source": {
+       "file": "mt_2026_nr_combination_preference_point_statistics.pdf",
+       "page": 1,
+       "line": "2 PP 75.77% Draw (9,609 apps, 7,281 successful)"
+      },
+      "computed": true
+     }
+    },
+    {
+     "point_level": null,
+     "applicants": 7063,
+     "drawn": null,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": null,
+     "extra": {
+      "point_group_printed": ".2 – 1.8 PP",
+      "source": {
+       "file": "mt_2026_nr_combination_preference_point_statistics.pdf",
+       "page": 1,
+       "line": ".2 – 1.8 PP 0% Draw (7,063 apps)"
+      }
+     }
+    },
+    {
+     "point_level": 0,
+     "applicants": 7843,
+     "drawn": 4205,
+     "odds_pct_published": 53.61,
+     "drawn_pct_computed": 53.6,
+     "extra": {
+      "point_group_printed": "0 PP",
+      "source": {
+       "file": "mt_2026_nr_combination_preference_point_statistics.pdf",
+       "page": 1,
+       "line": "0 PP 53.61% Draw (7,843 apps, 4,205 successful)"
+      },
+      "computed": true
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "mt_2026_nr_combination_preference_point_statistics.pdf",
+     "page": 1,
+     "line": "2026 Regular (Total apps 29,892)"
+    }
+   ],
+   "extra": {
+    "license_type": "General Elk License",
+    "units": [
+     "411"
+    ],
+    "season_type": "general",
+    "apply_by_printed": [],
+    "odds_year_note": "FWP's 2026 drawing (held in 2026 for the 2026 seasons), the newest posted. These are the odds of the drawing just held, not a forecast for 2027.",
+    "draw_report_license_type": "NR Combination Preference Point Statistics",
+    "nonresident_general_license_draw": {
+     "license_name_printed": "General Big Game/Elk Combo",
+     "drawing_printed": "Primary Drawing",
+     "applicants_first_choice": 29892,
+     "tags_available": null,
+     "tags_drawn_first_choice": null,
+     "by_point_level": [
+      {
+       "point_level": null,
+       "point_group_printed": "2.2 – 3 PP",
+       "applicants": 5377,
+       "drawn": null,
+       "odds_pct_published": 100,
+       "drawn_pct_computed": null,
+       "source": {
+        "file": "mt_2026_nr_combination_preference_point_statistics.pdf",
+        "page": 1,
+        "line": "2.2 – 3 PP 100% Draw (5,377 apps)"
+       }
+      },
+      {
+       "point_level": 2,
+       "point_group_printed": "2 PP",
+       "applicants": 9609,
+       "drawn": 7281,
+       "odds_pct_published": 75.77,
+       "drawn_pct_computed": 75.8,
+       "source": {
+        "file": "mt_2026_nr_combination_preference_point_statistics.pdf",
+        "page": 1,
+        "line": "2 PP 75.77% Draw (9,609 apps, 7,281 successful)"
+       },
+       "computed": true
+      },
+      {
+       "point_level": null,
+       "point_group_printed": ".2 – 1.8 PP",
+       "applicants": 7063,
+       "drawn": null,
+       "odds_pct_published": 0,
+       "drawn_pct_computed": null,
+       "source": {
+        "file": "mt_2026_nr_combination_preference_point_statistics.pdf",
+        "page": 1,
+        "line": ".2 – 1.8 PP 0% Draw (7,063 apps)"
+       }
+      },
+      {
+       "point_level": 0,
+       "point_group_printed": "0 PP",
+       "applicants": 7843,
+       "drawn": 4205,
+       "odds_pct_published": 53.61,
+       "drawn_pct_computed": 53.6,
+       "source": {
+        "file": "mt_2026_nr_combination_preference_point_statistics.pdf",
+        "page": 1,
+        "line": "0 PP 53.61% Draw (7,843 apps, 4,205 successful)"
+       },
+       "computed": true
+      }
+     ],
+     "lowest_point_level_drawn": 0,
+     "nr_landowner_priority_pool": [
+      {
+       "point_level": null,
+       "applicants": 133,
+       "drawn": null,
+       "odds_pct_published": null,
+       "source": {
+        "file": "mt_2026_nr_combination_preference_point_statistics.pdf",
+        "page": 1,
+        "line": "2026 NR Landowner Priority Pool (133 apps)"
+       }
+      },
+      {
+       "point_level": 3,
+       "applicants": 0,
+       "drawn": null,
+       "odds_pct_published": 0,
+       "source": {
+        "file": "mt_2026_nr_combination_preference_point_statistics.pdf",
+        "page": 1,
+        "line": "3 PP 0% Draw (0 apps)"
+       }
+      },
+      {
+       "point_level": 2,
+       "applicants": 20,
+       "drawn": null,
+       "odds_pct_published": 100,
+       "source": {
+        "file": "mt_2026_nr_combination_preference_point_statistics.pdf",
+        "page": 1,
+        "line": "2 PP 100% Draw (20 apps)"
+       }
+      },
+      {
+       "point_level": 1,
+       "applicants": 69,
+       "drawn": null,
+       "odds_pct_published": 100,
+       "source": {
+        "file": "mt_2026_nr_combination_preference_point_statistics.pdf",
+        "page": 1,
+        "line": "1 PP 100% Draw (69 apps)"
+       }
+      },
+      {
+       "point_level": 0,
+       "applicants": 44,
+       "drawn": null,
+       "odds_pct_published": 100,
+       "source": {
+        "file": "mt_2026_nr_combination_preference_point_statistics.pdf",
+        "page": 1,
+        "line": "0 PP 100% Draw (44 apps)"
+       }
+      }
+     ],
+     "source_lines": [
+      {
+       "file": "mt_2026_nr_combination_preference_point_statistics.pdf",
+       "page": 1,
+       "line": "2026 Regular (Total apps 29,892)"
+      }
+     ]
+    },
+    "point_type": "preference points (nonresident combination licenses)",
+    "tags_available_null_reason": "FWP's combination report prints no number of licenses",
+    "tags_drawn_first_choice_null_reason": "FWP prints the number successful only where the percent drawn is not 0 or 100, so no total drawn is printed",
+    "statewide_note": "This is FWP's statewide drawing for the nonresident combination license that carries the General Elk License; the same figures apply to every district's general season. It has no first, second or third choice.",
+    "which_license_note": "FWP prints the Big Game Combination and Elk Combination drawing together ('General Big Game/Elk Combo'); it does not split them."
+   }
+  }
+ ]
+}

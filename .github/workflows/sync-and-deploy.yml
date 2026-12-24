@@ -130,15 +130,17 @@ jobs:
           APP="$RUNNER_TEMP/orhuntplan"
           rm -rf "$APP" && git init -q "$APP"
           git -C "$APP" remote add origin https://github.com/jemmons25/ORHUNTPLAN.git
-          git -C "$APP" sparse-checkout set --no-cone '/state-data/*/app/' '/state-data/_shared/*.md' '/planner-data/*/planner.json' '/planner/*.js' '/planner/models/'
+          git -C "$APP" sparse-checkout set --no-cone '/state-data/*/app/' '/state-data/_shared/*.md' '/planner-data/*/planner.json' '/planner/*.js' '/planner/models/' '/planner/test/'
           AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
           git -C "$APP" -c http.extraheader="$AUTH" fetch -q --depth 1 --filter=blob:none origin "$WESTERN_REF"
           git -C "$APP" -c http.extraheader="$AUTH" checkout -q FETCH_HEAD
           echo "ORHUNTPLAN at $(git -C "$APP" rev-parse HEAD) for the western states"
           if [ "$DO_SYNC" = "true" ]; then
             node scripts/sync-western-data.mjs --app-dir "$APP"
+            node scripts/sync-western-planner.mjs --app-dir "$APP"
           else
             node scripts/sync-western-data.mjs --app-dir "$APP" --check
+            node scripts/sync-western-planner.mjs --app-dir "$APP" --check
           fi
           # From here on the build must have the western data, and the tests compare it with the app files.
           echo "HUNTPLAN_REQUIRE_WESTERN=1" >> "$GITHUB_ENV"
@@ -147,15 +149,15 @@ jobs:
       - name: What changed in data/
         id: changes
         run: |
-          if [ -n "$(git status --porcelain -- data/)" ]; then
+          if [ -n "$(git status --porcelain -- data/ engine/western/ tests/western-planner/)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "### App data changed" >> "$GITHUB_STEP_SUMMARY"
-            git status --short -- data/ | head -50 | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
+            git status --short -- data/ engine/western/ tests/western-planner/ | head -50 | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "### No app data changes" >> "$GITHUB_STEP_SUMMARY"
           fi
-          git status --short -- data/ | head -50
+          git status --short -- data/ engine/western/ tests/western-planner/ | head -50
 
       - name: Validate data
         run: npm run validate-data
@@ -202,7 +204,7 @@ jobs:
         run: |
           git config user.name "huntplan-sync[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data/
+          git add -A data/ engine/western/ tests/western-planner/
           COMMIT=$(node -e "try{const m=require('./data/app/manifest.json');console.log((m.commit||'').slice(0,7))}catch{console.log('')}")
           STATES=$(node -e "try{const m=require('./data/app/manifest.json');console.log((m.states||[]).map(s=>s.slug).join(', '))}catch{console.log('')}")
           git commit -m "Sync app data from ORHUNTPLAN ${APP_REPO_REF}@${COMMIT}" \

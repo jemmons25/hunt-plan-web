@@ -69,12 +69,14 @@ jobs:
           APP="$RUNNER_TEMP/orhuntplan"
           rm -rf "$APP" && git init -q "$APP"
           git -C "$APP" remote add origin https://github.com/jemmons25/ORHUNTPLAN.git
-          git -C "$APP" sparse-checkout set --no-cone '/state-data/*/app/' '/state-data/_shared/*.md' '/planner-data/*/planner.json' '/planner/*.js' '/planner/models/'
+          git -C "$APP" sparse-checkout set --no-cone '/state-data/*/app/' '/state-data/_shared/*.md' '/planner-data/*/planner.json' '/planner/*.js' '/planner/models/' '/planner/test/'
           AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
           git -C "$APP" -c http.extraheader="$AUTH" fetch -q --depth 1 --filter=blob:none origin "$WESTERN_REF"
           git -C "$APP" -c http.extraheader="$AUTH" checkout -q FETCH_HEAD
           echo "ORHUNTPLAN at $(git -C "$APP" rev-parse HEAD) for the western states"
           node scripts/sync-western-data.mjs --app-dir "$APP" --check
+          # The Western planner: engine/western must match the app planner; builds .cache/western-planner.
+          node scripts/sync-western-planner.mjs --app-dir "$APP" --check
           echo "HUNTPLAN_REQUIRE_WESTERN=1" >> "$GITHUB_ENV"
           echo "HUNTPLAN_APP_DIR=$APP" >> "$GITHUB_ENV"
 

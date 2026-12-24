@@ -1,0 +1,1327 @@
+{
+ "state": "WA",
+ "file": "hunts",
+ "format": "_shared/APP_FORMAT.md",
+ "join_key_used": "hunt_key",
+ "fixture_of": {
+  "path": "/home/user/orhuntplan/state-data/wa/app/hunts.json",
+  "records_selected": 4,
+  "original_indexes": [
+   496,
+   519,
+   936,
+   955
+  ],
+  "selection": "GEN-ELK-ARCHERY-GENERAL-ELK-SEASONS-01 elk, GEN-ELK-MUZZLELOADER-GENERAL-ELK-SEASONS-01 elk, 2046 elk, 2069 elk"
+ },
+ "record_count": 4,
+ "records": [
+  {
+   "state": "WA",
+   "year": 2026,
+   "hunt_id": "2046",
+   "name": "Prescott",
+   "species": "elk",
+   "units": [
+    "GMU 149"
+   ],
+   "area_text": "GMU 149",
+   "weapon": "archery",
+   "season_dates": [
+    {
+     "open": "2026-09-07",
+     "close": "2026-09-24",
+     "text": "Sept. 7-24",
+     "year_inferred": true
+    }
+   ],
+   "bag_limit": "Only one elk may be taken per hunter during the hunting season, except for successful Master Hunter special permit applicants.",
+   "season_type": "controlled",
+   "tags_total": 1,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Special Hunt Application Required (Category): Quality Elk Who May Apply: Anyone possessing the required license/transport tag may apply. You may only hunt with the hunting method in compliance with your tag. See Elk General Information for definitions of tag abbreviations (e.g., EA, EF, EM, WA, WF, WM). Hunt Choices Allowed: Up to 2 hunt choices may be selected for this category. Use the 4-digit \"Hunt Choice\" number below when submitting your application. Notes: Hunters can expect lower than average hunter densities, greater potential for success, or good hunt timing during these hunts.",
+   "source": {
+    "file": "26WAHD_LR2.pdf",
+    "page": 50,
+    "line": "2046 | Prescott | C, D | EA | Sept. 7-24 | Any Bull | GMU 149 | 1 | 26/3"
+   },
+   "draws": [
+    {
+     "draw_id": "WA-SPECIAL-PERMIT-2026",
+     "application_code": "2046",
+     "application_type": "Quality Elk",
+     "transport_tag_required": "EA",
+     "choice_note": "Enter 2046 as one of up to 2 hunt choices on a 'Quality Elk' application; your transport tag must be: EA.",
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 50,
+      "quote": "2046 | Prescott | C, D | EA | Sept. 7-24 | Any Bull | GMU 149 | 1 | 26/3",
+      "code_rule": {
+       "file": "26WAHD_LR2.pdf",
+       "page": 31,
+       "quote": "Use the 4-digit \"Hunt Choice\" number below to submit your application."
+      }
+     }
+    },
+    {
+     "draw_id": "WA-SPECIAL-POINTS-2026",
+     "application_code": null,
+     "application_type": "Quality Elk",
+     "choice_note": "Points only: submit the 'Quality Elk' application with the Point Saver option.",
+     "null_reason": "WDFW prints no hunt number for the Points Option."
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": {
+     "line": "Residents: buy a big game licence with elk and select the transport tag this hunt lists (EA) before buying the Quality Elk application; hunter education first (a deferral cannot apply); Quality: only two hunt choices. A resident licence needs 90 days' home in Washington.",
+     "sources": [
+      {
+       "file": "wac_220-220_full_chapter.html",
+       "page": null,
+       "quote": "A purchaser of a resident fishing or hunting license is required to be a resident of the state of Washington, and pursuant to RCW 77.08.010(38), must have maintained a permanent place of abode within the state for at least ninety days immediately preceding application for a license"
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 20,
+       "quote": "You must select your transport tag, including hunt method and location, before you can purchase a special permit application."
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 50,
+       "quote": "2046 | Prescott | C, D | EA | Sept. 7-24 | Any Bull | GMU 149 | 1 | 26/3"
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 11,
+       "quote": "Prior to purchasing their first Washington state hunting license, all individuals born after January 1, 1972 must show proof that they have completed a hunter education class."
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 49,
+       "quote": "Individuals with hunter education deferrals for 2026 may not apply for special permits."
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 20,
+       "quote": "For quality deer and elk hunts only two hunt choices are allowed."
+      }
+     ]
+    },
+    "nonresident": {
+     "line": "Nonresidents: the same printed rule applies ('Anyone possessing the required license/transport tag may apply'): buy a big game licence with elk and select the transport tag this hunt lists (EA) before buying the Quality Elk application; hunter education first (a deferral cannot apply); Quality: only two hunt choices. Nonresident licence and application prices apply.",
+     "sources": [
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 28,
+       "quote": "Anyone possessing the required license/transport tag may apply."
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 20,
+       "quote": "You must select your transport tag, including hunt method and location, before you can purchase a special permit application."
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 50,
+       "quote": "2046 | Prescott | C, D | EA | Sept. 7-24 | Any Bull | GMU 149 | 1 | 26/3"
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 11,
+       "quote": "Prior to purchasing their first Washington state hunting license, all individuals born after January 1, 1972 must show proof that they have completed a hunter education class."
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 49,
+       "quote": "Individuals with hunter education deferrals for 2026 may not apply for special permits."
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 20,
+       "quote": "For quality deer and elk hunts only two hunt choices are allowed."
+      },
+      {
+       "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+       "page": null,
+       "quote": "Elk License | $69.29 | $685.60",
+       "format": "table row of WDFW's table, cells joined by ' | '"
+      },
+      {
+       "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+       "page": null,
+       "quote": "Special Hunt Permit Application (price per application) | $9.61 | $152.30",
+       "format": "table row of WDFW's table, cells joined by ' | '"
+      }
+     ]
+    },
+    "draw_ids": [
+     "WA-SPECIAL-PERMIT-2026",
+     "WA-SPECIAL-POINTS-2026"
+    ],
+    "label": "Closely restated by HuntPlan from WDFW's words; each quote in `sources` is WDFW's (or the WAC's) own, found in the cited file and page."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 1,
+    "number_as_printed": "1",
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "residency_note": "WDFW prints no resident or nonresident share of these permits: 'Anyone possessing the required license/transport tag may apply.'",
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": null,
+    "plain_words": "WDFW will issue 1 permit for this hunt, by drawing (the PERMITS column). There is no separate share for residents or nonresidents.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "26WAHD_LR2.pdf",
+     "page": 50,
+     "line": "2046 | Prescott | C, D | EA | Sept. 7-24 | Any Bull | GMU 149 | 1 | 26/3"
+    },
+    "rule_sources": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 28,
+      "quote": "Anyone possessing the required license/transport tag may apply."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 21,
+      "quote": "If the number of permits available in a hunt category is less than the maximum group size, then the maximum group size is equal to the number of permits."
+     }
+    ],
+    "related_quotas": []
+   },
+   "extra": {
+    "category": "Quality Elk Hunts",
+    "category_title_as_printed": "Quality Elk Hunts (Continued)",
+    "booklet_printed_page": 48,
+    "hunt_notes_as_printed": "C, D",
+    "hunt_note_codes": [
+     "C",
+     "D"
+    ],
+    "tag_required_to_apply": "EA",
+    "elk_tag_area": "eastern",
+    "hunt_dates_as_printed": "Sept. 7-24",
+    "legal_animal": "Any Bull",
+    "legal_animal_column_heading": "LEGAL ELK",
+    "permits_as_printed": "1",
+    "2025 APPS/AVG POINTS": "26/3",
+    "apps_avg_points": {
+     "column_heading": "2025 APPS/AVG POINTS",
+     "as_printed": "26/3",
+     "applications": 26,
+     "average_points": 3
+    },
+    "bag_limit_basis": "Wording from the species page (ereg_wa_hunting_elk-special-permits.html); it is a page-level rule, not printed on the hunt row. Found in the booklet PDF: yes",
+    "hunt_notes": [
+     {
+      "code": "C",
+      "text": "Private lands; access is extremely limited. If you cannot secure access to private lands, do not apply for these hunts.",
+      "source": {
+       "file": "26WAHD_LR2.pdf",
+       "page": 60
+      }
+     },
+     {
+      "code": "D",
+      "text": "Visit www.fws.gov/ for information about hunting on U.S. Fish and Wildlife Service refuge lands.",
+      "source": {
+       "file": "26WAHD_LR2.pdf",
+       "page": 60
+      }
+     }
+    ],
+    "description_basis": "WDFW prints no description for a single hunt. This is the wording for the hunt's application category, taken from the web copy of the regulations (ereg_wa_hunting_elk-special-permits.html) because the booklet prints it in two columns side by side. The booklet says \"See page 42\" where the web copy names the page.",
+    "web_page": {
+     "file": "ereg_wa_hunting_elk-special-permits.html",
+     "line": "2046 | Prescott | C, D | EA | Sept. 7-24 | Any Bull | GMU 149 | 1 | 26/3",
+     "category_title": "Quality Elk Hunts",
+     "differs_from_booklet_pdf": []
+    },
+    "rule_wac_220_415": {
+     "file": "wac_220-415_full_chapter.html",
+     "section": "220-415-060",
+     "table_title": "Quality",
+     "group": null,
+     "line": "Prescott | EA | Any | Sept. 7-24 | Any bull | GMU 149 | 1",
+     "hunters_column": "Any",
+     "differs_from_booklet_pdf": []
+    },
+    "tags_total_basis": "Booklet PDF, PERMITS column",
+    "permit_type": "special permit",
+    "hunt_key_basis": "WDFW's own hunt number (hunt choice number, or bear / cougar unit as printed)",
+    "who_may_apply": {
+     "category_in_booklet_table": "Quality Elk",
+     "booklet_category_row": {
+      "text": "Quality Elk | Hunters can expect lower than average hunter densities, greater potential for success, or good hunt timing during these hunts.",
+      "file": "26WAHD_LR2.pdf",
+      "pdf_page": 22,
+      "printed_page": 20,
+      "table": "Special Permit Categories"
+     },
+     "who_may_apply_as_printed": "Anyone possessing the required license/transport tag may apply. You may only hunt with the hunting method in compliance with your tag. See Elk General Information for definitions of tag abbreviations (e.g., EA, EF, EM, WA, WF, WM).",
+     "who_may_apply_basis": "The \"Who May Apply\" sentence printed with the category, as in the description field (web copy ereg_wa_hunting_elk-special-permits.html)",
+     "rule": [
+      {
+       "text": "(a) To apply for special hunting season permits for all categories of deer, elk, cougar, or black bear, applicants must have a valid Washington big game hunting license and a valid transport tag for the appropriate species. To apply for a particular hunt, each applicant for deer or elk must have the proper transport tag as identified in the special deer or elk permit regulations.",
+       "file": "wac_220-412-080.html",
+       "section": "WAC 220-412-080(1)(a)"
+      }
+     ],
+     "rule_note": "The saved copy of WAC 220-412-080 is the version that took effect September 28, 2026 (after the 2026 drawing); the paragraphs quoted here are the eligibility paragraphs of that copy."
+    },
+    "closed_to_nonresidents_basis": [
+     {
+      "text": "(i) Anyone may apply for a special hunting season permit for deer, elk, bear, cougar, and wild turkey.",
+      "file": "wac_220-412-080.html",
+      "section": "WAC 220-412-080(4)(i)"
+     },
+     {
+      "text": "Special Hunt Permit Application - Quality 4 (price per application) | $18.72 | $152.30 | $6.69 | $5.05 | $18.72 | $152.30",
+      "column_headings": "Fee Category | Resident | Non- Resident | Resident Senior 1 | Youth Under 16 | Resident Disabled 2 | Non-Resident Disabled Veteran 2",
+      "nonresident_price": "$152.30",
+      "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+      "format": "table row of the booklet fee table (web copy), cells joined by ' | '",
+      "booklet_pdf_page": 10,
+      "booklet_printed_page": 8
+     }
+    ],
+    "closed_to_nonresidents_reading": "Not closed: WDFW prices a nonresident application for this category (fee table, nonresident column) and the rule says anyone may apply for deer, elk, bear, cougar and wild turkey permits. The category's own requirement (who may apply, the booklet's category row and the rule paragraph in extra.who_may_apply) names no residency. The words \"resident\" and \"nonresident\" do not appear in chapters 220-412 and 220-413 WAC (searched by program, inventory/RULES_SHEET.md 5.1 and 11.1). WDFW prints one permit number per hunt for all applicants; there is no nonresident share.",
+    "null_reason": {
+     "tags_resident": "WDFW prints one permit number per hunt, not split by residency.",
+     "tags_nonresident": "WDFW prints one permit number per hunt, not split by residency."
+    },
+    "hunt_key": "2046",
+    "agency_hunt_id": "2046",
+    "data_file": "WA_2026_hunts.json"
+   }
+  },
+  {
+   "state": "WA",
+   "year": 2026,
+   "hunt_id": "2069",
+   "name": "Prescott",
+   "species": "elk",
+   "units": [
+    "GMU 149"
+   ],
+   "area_text": "GMU 149",
+   "weapon": "muzzleloader",
+   "season_dates": [
+    {
+     "open": "2026-09-28",
+     "close": "2026-10-09",
+     "text": "Sept. 28-Oct. 9",
+     "year_inferred": true
+    }
+   ],
+   "bag_limit": "Only one elk may be taken per hunter during the hunting season, except for successful Master Hunter special permit applicants.",
+   "season_type": "controlled",
+   "tags_total": 1,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Special Hunt Application Required (Category): Quality Elk Who May Apply: Anyone possessing the required license/transport tag may apply. You may only hunt with the hunting method in compliance with your tag. See Elk General Information for definitions of tag abbreviations (e.g., EA, EF, EM, WA, WF, WM). Hunt Choices Allowed: Up to 2 hunt choices may be selected for this category. Use the 4-digit \"Hunt Choice\" number below when submitting your application. Notes: Hunters can expect lower than average hunter densities, greater potential for success, or good hunt timing during these hunts.",
+   "source": {
+    "file": "26WAHD_LR2.pdf",
+    "page": 50,
+    "line": "2069 | Prescott | C, D | EM | Sept. 28-Oct. 9 | Any Bull | GMU 149 | 1 | 34/17"
+   },
+   "draws": [
+    {
+     "draw_id": "WA-SPECIAL-PERMIT-2026",
+     "application_code": "2069",
+     "application_type": "Quality Elk",
+     "transport_tag_required": "EM",
+     "choice_note": "Enter 2069 as one of up to 2 hunt choices on a 'Quality Elk' application; your transport tag must be: EM.",
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 50,
+      "quote": "2069 | Prescott | C, D | EM | Sept. 28-Oct. 9 | Any Bull | GMU 149 | 1 | 34/17",
+      "code_rule": {
+       "file": "26WAHD_LR2.pdf",
+       "page": 31,
+       "quote": "Use the 4-digit \"Hunt Choice\" number below to submit your application."
+      }
+     }
+    },
+    {
+     "draw_id": "WA-SPECIAL-POINTS-2026",
+     "application_code": null,
+     "application_type": "Quality Elk",
+     "choice_note": "Points only: submit the 'Quality Elk' application with the Point Saver option.",
+     "null_reason": "WDFW prints no hunt number for the Points Option."
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": {
+     "line": "Residents: buy a big game licence with elk and select the transport tag this hunt lists (EM) before buying the Quality Elk application; hunter education first (a deferral cannot apply); Quality: only two hunt choices. A resident licence needs 90 days' home in Washington.",
+     "sources": [
+      {
+       "file": "wac_220-220_full_chapter.html",
+       "page": null,
+       "quote": "A purchaser of a resident fishing or hunting license is required to be a resident of the state of Washington, and pursuant to RCW 77.08.010(38), must have maintained a permanent place of abode within the state for at least ninety days immediately preceding application for a license"
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 20,
+       "quote": "You must select your transport tag, including hunt method and location, before you can purchase a special permit application."
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 50,
+       "quote": "2069 | Prescott | C, D | EM | Sept. 28-Oct. 9 | Any Bull | GMU 149 | 1 | 34/17"
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 11,
+       "quote": "Prior to purchasing their first Washington state hunting license, all individuals born after January 1, 1972 must show proof that they have completed a hunter education class."
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 49,
+       "quote": "Individuals with hunter education deferrals for 2026 may not apply for special permits."
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 20,
+       "quote": "For quality deer and elk hunts only two hunt choices are allowed."
+      }
+     ]
+    },
+    "nonresident": {
+     "line": "Nonresidents: the same printed rule applies ('Anyone possessing the required license/transport tag may apply'): buy a big game licence with elk and select the transport tag this hunt lists (EM) before buying the Quality Elk application; hunter education first (a deferral cannot apply); Quality: only two hunt choices. Nonresident licence and application prices apply.",
+     "sources": [
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 28,
+       "quote": "Anyone possessing the required license/transport tag may apply."
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 20,
+       "quote": "You must select your transport tag, including hunt method and location, before you can purchase a special permit application."
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 50,
+       "quote": "2069 | Prescott | C, D | EM | Sept. 28-Oct. 9 | Any Bull | GMU 149 | 1 | 34/17"
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 11,
+       "quote": "Prior to purchasing their first Washington state hunting license, all individuals born after January 1, 1972 must show proof that they have completed a hunter education class."
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 49,
+       "quote": "Individuals with hunter education deferrals for 2026 may not apply for special permits."
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 20,
+       "quote": "For quality deer and elk hunts only two hunt choices are allowed."
+      },
+      {
+       "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+       "page": null,
+       "quote": "Elk License | $69.29 | $685.60",
+       "format": "table row of WDFW's table, cells joined by ' | '"
+      },
+      {
+       "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+       "page": null,
+       "quote": "Special Hunt Permit Application (price per application) | $9.61 | $152.30",
+       "format": "table row of WDFW's table, cells joined by ' | '"
+      }
+     ]
+    },
+    "draw_ids": [
+     "WA-SPECIAL-PERMIT-2026",
+     "WA-SPECIAL-POINTS-2026"
+    ],
+    "label": "Closely restated by HuntPlan from WDFW's words; each quote in `sources` is WDFW's (or the WAC's) own, found in the cited file and page."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 1,
+    "number_as_printed": "1",
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "residency_note": "WDFW prints no resident or nonresident share of these permits: 'Anyone possessing the required license/transport tag may apply.'",
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": null,
+    "plain_words": "WDFW will issue 1 permit for this hunt, by drawing (the PERMITS column). There is no separate share for residents or nonresidents.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "26WAHD_LR2.pdf",
+     "page": 50,
+     "line": "2069 | Prescott | C, D | EM | Sept. 28-Oct. 9 | Any Bull | GMU 149 | 1 | 34/17"
+    },
+    "rule_sources": [
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 28,
+      "quote": "Anyone possessing the required license/transport tag may apply."
+     },
+     {
+      "file": "26WAHD_LR2.pdf",
+      "page": 21,
+      "quote": "If the number of permits available in a hunt category is less than the maximum group size, then the maximum group size is equal to the number of permits."
+     }
+    ],
+    "related_quotas": []
+   },
+   "extra": {
+    "category": "Quality Elk Hunts",
+    "category_title_as_printed": "Quality Elk Hunts (Continued)",
+    "booklet_printed_page": 48,
+    "hunt_notes_as_printed": "C, D",
+    "hunt_note_codes": [
+     "C",
+     "D"
+    ],
+    "tag_required_to_apply": "EM",
+    "elk_tag_area": "eastern",
+    "hunt_dates_as_printed": "Sept. 28-Oct. 9",
+    "legal_animal": "Any Bull",
+    "legal_animal_column_heading": "LEGAL ELK",
+    "permits_as_printed": "1",
+    "2025 APPS/AVG POINTS": "34/17",
+    "apps_avg_points": {
+     "column_heading": "2025 APPS/AVG POINTS",
+     "as_printed": "34/17",
+     "applications": 34,
+     "average_points": 17
+    },
+    "bag_limit_basis": "Wording from the species page (ereg_wa_hunting_elk-special-permits.html); it is a page-level rule, not printed on the hunt row. Found in the booklet PDF: yes",
+    "hunt_notes": [
+     {
+      "code": "C",
+      "text": "Private lands; access is extremely limited. If you cannot secure access to private lands, do not apply for these hunts.",
+      "source": {
+       "file": "26WAHD_LR2.pdf",
+       "page": 60
+      }
+     },
+     {
+      "code": "D",
+      "text": "Visit www.fws.gov/ for information about hunting on U.S. Fish and Wildlife Service refuge lands.",
+      "source": {
+       "file": "26WAHD_LR2.pdf",
+       "page": 60
+      }
+     }
+    ],
+    "description_basis": "WDFW prints no description for a single hunt. This is the wording for the hunt's application category, taken from the web copy of the regulations (ereg_wa_hunting_elk-special-permits.html) because the booklet prints it in two columns side by side. The booklet says \"See page 42\" where the web copy names the page.",
+    "web_page": {
+     "file": "ereg_wa_hunting_elk-special-permits.html",
+     "line": "2069 | Prescott | C, D | EM | Sept. 28-Oct. 9 | Any Bull | GMU 149 | 1 | 34/17",
+     "category_title": "Quality Elk Hunts",
+     "differs_from_booklet_pdf": []
+    },
+    "rule_wac_220_415": {
+     "file": "wac_220-415_full_chapter.html",
+     "section": "220-415-060",
+     "table_title": "Quality",
+     "group": null,
+     "line": "Prescott | EM | Any | Sept. 28 - Oct. 9 | Any bull | GMU 149 | 1",
+     "hunters_column": "Any",
+     "differs_from_booklet_pdf": []
+    },
+    "tags_total_basis": "Booklet PDF, PERMITS column",
+    "permit_type": "special permit",
+    "hunt_key_basis": "WDFW's own hunt number (hunt choice number, or bear / cougar unit as printed)",
+    "who_may_apply": {
+     "category_in_booklet_table": "Quality Elk",
+     "booklet_category_row": {
+      "text": "Quality Elk | Hunters can expect lower than average hunter densities, greater potential for success, or good hunt timing during these hunts.",
+      "file": "26WAHD_LR2.pdf",
+      "pdf_page": 22,
+      "printed_page": 20,
+      "table": "Special Permit Categories"
+     },
+     "who_may_apply_as_printed": "Anyone possessing the required license/transport tag may apply. You may only hunt with the hunting method in compliance with your tag. See Elk General Information for definitions of tag abbreviations (e.g., EA, EF, EM, WA, WF, WM).",
+     "who_may_apply_basis": "The \"Who May Apply\" sentence printed with the category, as in the description field (web copy ereg_wa_hunting_elk-special-permits.html)",
+     "rule": [
+      {
+       "text": "(a) To apply for special hunting season permits for all categories of deer, elk, cougar, or black bear, applicants must have a valid Washington big game hunting license and a valid transport tag for the appropriate species. To apply for a particular hunt, each applicant for deer or elk must have the proper transport tag as identified in the special deer or elk permit regulations.",
+       "file": "wac_220-412-080.html",
+       "section": "WAC 220-412-080(1)(a)"
+      }
+     ],
+     "rule_note": "The saved copy of WAC 220-412-080 is the version that took effect September 28, 2026 (after the 2026 drawing); the paragraphs quoted here are the eligibility paragraphs of that copy."
+    },
+    "closed_to_nonresidents_basis": [
+     {
+      "text": "(i) Anyone may apply for a special hunting season permit for deer, elk, bear, cougar, and wild turkey.",
+      "file": "wac_220-412-080.html",
+      "section": "WAC 220-412-080(4)(i)"
+     },
+     {
+      "text": "Special Hunt Permit Application - Quality 4 (price per application) | $18.72 | $152.30 | $6.69 | $5.05 | $18.72 | $152.30",
+      "column_headings": "Fee Category | Resident | Non- Resident | Resident Senior 1 | Youth Under 16 | Resident Disabled 2 | Non-Resident Disabled Veteran 2",
+      "nonresident_price": "$152.30",
+      "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+      "format": "table row of the booklet fee table (web copy), cells joined by ' | '",
+      "booklet_pdf_page": 10,
+      "booklet_printed_page": 8
+     }
+    ],
+    "closed_to_nonresidents_reading": "Not closed: WDFW prices a nonresident application for this category (fee table, nonresident column) and the rule says anyone may apply for deer, elk, bear, cougar and wild turkey permits. The category's own requirement (who may apply, the booklet's category row and the rule paragraph in extra.who_may_apply) names no residency. The words \"resident\" and \"nonresident\" do not appear in chapters 220-412 and 220-413 WAC (searched by program, inventory/RULES_SHEET.md 5.1 and 11.1). WDFW prints one permit number per hunt for all applicants; there is no nonresident share.",
+    "null_reason": {
+     "tags_resident": "WDFW prints one permit number per hunt, not split by residency.",
+     "tags_nonresident": "WDFW prints one permit number per hunt, not split by residency."
+    },
+    "hunt_key": "2069",
+    "agency_hunt_id": "2069",
+    "data_file": "WA_2026_hunts.json"
+   }
+  },
+  {
+   "state": "WA",
+   "year": 2026,
+   "hunt_id": "GEN-ELK-ARCHERY-GENERAL-ELK-SEASONS-01",
+   "name": "Archery General Elk Seasons - EARLY ARCHERY GENERAL ELK SEASONS - Eastern Archery",
+   "species": "elk",
+   "units": [
+    "GMU 371"
+   ],
+   "area_text": "Master Hunters Only: 371. Must wear hunter orange and/or fluorescent hunter pink.",
+   "weapon": "archery",
+   "season_dates": [
+    {
+     "open": "2026-08-01",
+     "close": "2026-08-31",
+     "text": "Aug. 1-31",
+     "year_inferred": true
+    }
+   ],
+   "bag_limit": "One elk per hunter during the hunting season, except for successful Master Hunter special permit applicants and where otherwise permitted by department rule. No more than two elk may be harvested per license year.",
+   "season_type": "general",
+   "tags_total": null,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "License Required: A valid big game hunting license, which includes elk as a species option. Elk Tag: You must choose either an eastern or western Washington archery elk tag. Multi-season tags can also be used. Elk tag areas are shown on the map. Hunting Method: Archery only. Archery tag holders can only hunt during archery elk seasons and must hunt with archery equipment. Hunting equipment must meet archery regulations. Mechanical broadheads are legal to use for hunting. Baiting Regulations for deer and elk have been adopted.",
+   "source": {
+    "file": "26WAHD_LR2.pdf",
+    "page": 47,
+    "line": "Eastern Archery | Aug. 1-31 | Master Hunters Only: 371. Must wear hunter orange and/or fluorescent hunter pink. | Antlerless only"
+   },
+   "draws": [
+    {
+     "draw_id": "WA-LICENSE-BIG-GAME-2026",
+     "application_code": "EA",
+     "code_basis": "the elk tag code from WDFW's Elk Tag Areas list ('EA - Eastern Washington Archery Tag' ... 'WM - Western Washington Muzzleloader Tag'), looked up by HuntPlan from the line's GMU series (100-300 east, 400-600 west) and hunting method",
+     "choice_note": "Over the counter: buy the licence (and transport tag) before hunting; prices in extra.otc.",
+     "source": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 44,
+      "quote": "EA - Eastern Washington Archery Tag"
+     },
+     "season_row": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 47,
+      "quote": "Eastern Archery | Aug. 1-31 | Master Hunters Only: 371. Must wear hunter orange and/or fluorescent hunter pink. | Antlerless only"
+     }
+    },
+    {
+     "draw_id": "WA-MULTI-SEASON-2026",
+     "application_code": "Multi-Season Elk",
+     "choice_note": "A multi-season elk tag (drawn) is also valid for this general season.",
+     "source": {
+      "file": "ereg_wa_hunting_special-permit-application-instructions.html",
+      "page": null,
+      "quote": "Multi-Season Elk"
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": {
+     "line": "Residents: buy a big game licence with elk and the EA elk tag (one area and one hunting method); Master Hunters only; a drawn multi-season elk tag also works; hunter education first if born after Jan. 1, 1972. Over the counter, no drawing. A resident licence needs 90 days' home in Washington.",
+     "sources": [
+      {
+       "file": "wac_220-220_full_chapter.html",
+       "page": null,
+       "quote": "A purchaser of a resident fishing or hunting license is required to be a resident of the state of Washington, and pursuant to RCW 77.08.010(38), must have maintained a permanent place of abode within the state for at least ninety days immediately preceding application for a license"
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 44,
+       "quote": "EA - Eastern Washington Archery Tag"
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 44,
+       "quote": "Choose the elk tag for the area, Eastern or Western WA, you will hunt in and the hunting method you will use. You must select one hunting method: modern firearm, archery, or muzzleloader."
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 11,
+       "quote": "Prior to purchasing their first Washington state hunting license, all individuals born after January 1, 1972 must show proof that they have completed a hunter education class."
+      }
+     ]
+    },
+    "nonresident": {
+     "line": "Nonresidents: buy the same at the nonresident price: a big game licence with elk and the EA elk tag (one area and one hunting method); Master Hunters only; a drawn multi-season elk tag also works; hunter education first if born after Jan. 1, 1972. Over the counter, no drawing.",
+     "sources": [
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 44,
+       "quote": "EA - Eastern Washington Archery Tag"
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 44,
+       "quote": "Choose the elk tag for the area, Eastern or Western WA, you will hunt in and the hunting method you will use. You must select one hunting method: modern firearm, archery, or muzzleloader."
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 11,
+       "quote": "Prior to purchasing their first Washington state hunting license, all individuals born after January 1, 1972 must show proof that they have completed a hunter education class."
+      },
+      {
+       "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+       "page": null,
+       "quote": "Elk License | $69.29 | $685.60",
+       "format": "table row of WDFW's table, cells joined by ' | '"
+      }
+     ]
+    },
+    "draw_ids": [
+     "WA-LICENSE-BIG-GAME-2026",
+     "WA-MULTI-SEASON-2026"
+    ],
+    "label": "Closely restated by HuntPlan from WDFW's words; each quote in `sources` is WDFW's (or the WAC's) own, found in the cited file and page."
+   },
+   "quota": {
+    "kind": "none_printed",
+    "number": null,
+    "number_as_printed": null,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "residency_note": "WDFW prints no limit on the number of general season licences or tags; they are sold over the counter. (HuntPlan's reading of the pamphlets: no number is printed.)",
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": null,
+    "plain_words": "No limit is printed: general season licences and tags are sold over the counter, so there is no permit number or area cap for this season. Your bag limit still applies. Only the optional multi-season tag is limited (1,000 elk tags in its drawing).",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "26WAHD_LR2.pdf",
+     "page": 47,
+     "line": "Eastern Archery | Aug. 1-31 | Master Hunters Only: 371. Must wear hunter orange and/or fluorescent hunter pink. | Antlerless only"
+    },
+    "rule_sources": [],
+    "related_quotas": [
+     {
+      "what": "multi-season elk tags available in the multi-season drawing (2027 drawing)",
+      "number": 1000,
+      "source": {
+       "file": "26WAHD_LR2.pdf",
+       "page": 16,
+       "quote": "There are 8,500 deer and 1,000 elk tags available for the drawing."
+      }
+     }
+    ]
+   },
+   "extra": {
+    "season_table": "Archery General Elk Seasons",
+    "season_table_title_basis": "booklet PDF",
+    "season_group": "EARLY ARCHERY GENERAL ELK SEASONS",
+    "season_or_tag_area": "Eastern Archery",
+    "legal_animal": "Antlerless only",
+    "legal_animal_column_heading": "LEGAL ELK",
+    "dates_as_printed": "Aug. 1-31",
+    "booklet_printed_page": 45,
+    "area_qualifier_words": "Master Hunters Only: Must wear hunter orange and/or fluorescent hunter pink",
+    "units_note": "Unit numbers are read from the agency's list in area_text; footnote letters and stars are removed and kept in unit_footnote_marks; \"A through B\" is filled in from the list of game management units. Areas named as exceptions are in area_exceptions.",
+    "license_required": "A valid big game hunting license, which includes elk as a species option.",
+    "elk_tag": "You must choose either an eastern or western Washington archery elk tag. Multi-season tags can also be used. Elk tag areas are shown on the map.",
+    "hunting_method": "Archery only. Archery tag holders can only hunt during archery elk seasons and must hunt with archery equipment. Hunting equipment must meet archery regulations. Mechanical broadheads are legal to use for hunting. Baiting Regulations for deer and elk have been adopted.",
+    "bag_limit_basis": "\"Bag Limit\" wording printed beside this table, taken from the web copy (ereg_wa_hunting_elk-general-seasons.html). Found in the booklet PDF: yes",
+    "web_page": {
+     "file": "ereg_wa_hunting_elk-general-seasons.html",
+     "line": "Eastern Archery | Aug. 1-31 | Master Hunters Only: 371. Must wear hunter orange and/or fluorescent hunter pink. | Antlerless only",
+     "differs_from_booklet_pdf": []
+    },
+    "hunt_key_basis": "Built by this program: species, the booklet's season table and the line's order in that table (read A order, which follows the booklet). WDFW numbers no general season line.",
+    "closed_to_nonresidents_basis": [
+     {
+      "text": "Elk License | $69.29 | $685.60 | $25.21 | $29.82 | $29.82 | $69.29",
+      "column_headings": "Fee Category | Resident | Non- Resident | Resident Senior 1 | Youth Under 16 | Resident Disabled 2 | Non-Resident Disabled Veteran 2",
+      "nonresident_price": "$685.60",
+      "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+      "format": "table row of the booklet fee table (web copy), cells joined by ' | '",
+      "booklet_pdf_page": 10,
+      "booklet_printed_page": 8
+     },
+     {
+      "text": "A valid big game hunting license, which includes elk as a species option.",
+      "file": "ereg_wa_hunting_elk-general-seasons.html",
+      "label": "License Required"
+     }
+    ],
+    "closed_to_nonresidents_reading": "Not closed: a general season needs only the licence and tag named beside the table, and the booklet fee table sells that licence to nonresidents (nonresident column). No general season line names a residency requirement (some name Master Hunters, youth, seniors or hunters with disabilities).",
+    "description_basis": "WDFW prints no description for a single general season line. This is the wording WDFW prints beside the season table, label by label as printed on the web copy (ereg_wa_hunting_elk-general-seasons.html); each part is checked by scripts/hunts_fill_app_fields.py and scripts/hunts_fields_second_read.py. For black bear the long Hunting Method wording is left out here (it is in extra.hunting_method).",
+    "null_reason": {
+     "tags_total": "General season: no tag limit is printed (licences and tags are sold over the counter).",
+     "hunt_id": "WDFW prints no number for this line; use hunt_key.",
+     "tags_resident": "WDFW prints one permit number per hunt, not split by residency.",
+     "tags_nonresident": "WDFW prints one permit number per hunt, not split by residency."
+    },
+    "otc": {
+     "sold_over_the_counter": true,
+     "reading": "HuntPlan's reading of WDFW's pamphlet, not WDFW's words: a general season needs only the licence and tag named beside its table; WDFW sells those licences at its vendors, online and by telephone (where_sold), and every big game licence includes its tag. No drawing.",
+     "licence_needed": {
+      "license_required": "A valid big game hunting license, which includes elk as a species option."
+     },
+     "licence_includes_tag": {
+      "text": "All Big Game licenses include corresponding tag(s).",
+      "file": "ereg_wa_hunting_license-tags-permit-fees.html"
+     },
+     "prices": [
+      {
+       "fee_category": "Get Outdoors (includes: Annual Fish Washington License, 2 pole and Puget Sound Crab endorsements, Deer + Elk + Bear + Cougar License w/ discounted Small game license, deer, elk, bear, cougar tags + 2 turkey tags, migratory bird permit and migratory bird hunt authorization Columbia River Salmon Steelhead endorsement)",
+       "prices": {
+        "Resident": "$328.54",
+        "Non- Resident": "–",
+        "Resident Senior1": "$140.36",
+        "Youth Under 16": "–",
+        "Resident Disabled2": "$191.44",
+        "Non-Resident Disabled Veteran2": "–"
+       },
+       "fee_table_group": "Big Game Annual Licenses",
+       "text": "Get Outdoors (includes: Annual Fish Washington License, 2 pole and Puget Sound Crab endorsements, Deer + Elk + Bear + Cougar License w/ discounted Small game license, deer, elk, bear, cougar tags + 2 turkey tags, migratory bird permit and migratory bird hunt authorization Columbia River Salmon Steelhead endorsement) | $328.54 | – | $140.36 | – | $191.44 | –",
+       "column_headings": "Fee Category | Resident | Non- Resident | Resident Senior1 | Youth Under 16 | Resident Disabled2 | Non-Resident Disabled Veteran2",
+       "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+       "format": "table row of WDFW's fee table (web copy), cells joined by ' | '"
+      },
+      {
+       "fee_category": "Deer + Elk + Bear + Cougar License w/ discounted Small game license3 (bear identification test may be required)",
+       "prices": {
+        "Resident": "$163.39",
+        "Non- Resident": "$1,321.62",
+        "Resident Senior1": "$58.19",
+        "Youth Under 16": "$76.86",
+        "Resident Disabled2": "$76.86",
+        "Non-Resident Disabled Veteran2": "$163.39"
+       },
+       "fee_table_group": "Big Game Annual Licenses",
+       "text": "Deer + Elk + Bear + Cougar License w/ discounted Small game license3 (bear identification test may be required) | $163.39 | $1,321.62 | $58.19 | $76.86 | $76.86 | $163.39",
+       "column_headings": "Fee Category | Resident | Non- Resident | Resident Senior1 | Youth Under 16 | Resident Disabled2 | Non-Resident Disabled Veteran2",
+       "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+       "format": "table row of WDFW's fee table (web copy), cells joined by ' | '"
+      },
+      {
+       "fee_category": "Deer + Elk License",
+       "prices": {
+        "Resident": "$116.85",
+        "Non- Resident": "$1,020.06",
+        "Resident Senior1": "$41.71",
+        "Youth Under 16": "$56.13",
+        "Resident Disabled2": "$56.13",
+        "Non-Resident Disabled Veteran2": "$116.85"
+       },
+       "fee_table_group": "Big Game Annual Licenses",
+       "text": "Deer + Elk License | $116.85 | $1,020.06 | $41.71 | $56.13 | $56.13 | $116.85",
+       "column_headings": "Fee Category | Resident | Non- Resident | Resident Senior1 | Youth Under 16 | Resident Disabled2 | Non-Resident Disabled Veteran2",
+       "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+       "format": "table row of WDFW's fee table (web copy), cells joined by ' | '"
+      },
+      {
+       "fee_category": "Deer + Elk License w/ discounted Small game license3",
+       "prices": {
+        "Resident": "$146.41",
+        "Non- Resident": "$1,153.64",
+        "Resident Senior1": "$51.76",
+        "Youth Under 16": "$68.27",
+        "Resident Disabled2": "$68.27",
+        "Non-Resident Disabled Veteran2": "$146.41"
+       },
+       "fee_table_group": "Big Game Annual Licenses",
+       "text": "Deer + Elk License w/ discounted Small game license3 | $146.41 | $1,153.64 | $51.76 | $68.27 | $68.27 | $146.41",
+       "column_headings": "Fee Category | Resident | Non- Resident | Resident Senior1 | Youth Under 16 | Resident Disabled2 | Non-Resident Disabled Veteran2",
+       "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+       "format": "table row of WDFW's fee table (web copy), cells joined by ' | '"
+      },
+      {
+       "fee_category": "Deer + Elk + Bear + Cougar License (bear identification test may be required)",
+       "prices": {
+        "Resident": "$133.03",
+        "Non- Resident": "$1,188.04",
+        "Resident Senior1": "$47.87",
+        "Youth Under 16": "$64.72",
+        "Resident Disabled2": "$64.72",
+        "Non-Resident Disabled Veteran2": "$133.03"
+       },
+       "fee_table_group": "Big Game Annual Licenses",
+       "text": "Deer + Elk + Bear + Cougar License (bear identification test may be required) | $133.03 | $1,188.04 | $47.87 | $64.72 | $64.72 | $133.03",
+       "column_headings": "Fee Category | Resident | Non- Resident | Resident Senior1 | Youth Under 16 | Resident Disabled2 | Non-Resident Disabled Veteran2",
+       "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+       "format": "table row of WDFW's fee table (web copy), cells joined by ' | '"
+      },
+      {
+       "fee_category": "Elk License",
+       "prices": {
+        "Resident": "$69.29",
+        "Non- Resident": "$685.60",
+        "Resident Senior1": "$25.21",
+        "Youth Under 16": "$29.82",
+        "Resident Disabled2": "$29.82",
+        "Non-Resident Disabled Veteran2": "$69.29"
+       },
+       "fee_table_group": "Big Game Annual Licenses",
+       "text": "Elk License | $69.29 | $685.60 | $25.21 | $29.82 | $29.82 | $69.29",
+       "column_headings": "Fee Category | Resident | Non- Resident | Resident Senior1 | Youth Under 16 | Resident Disabled2 | Non-Resident Disabled Veteran2",
+       "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+       "format": "table row of WDFW's fee table (web copy), cells joined by ' | '"
+      },
+      {
+       "fee_category": "Elk License w/ discounted Small game license3",
+       "prices": {
+        "Resident": "$99.65",
+        "Non- Resident": "$819.18",
+        "Resident Senior1": "$35.53",
+        "Youth Under 16": "$41.97",
+        "Resident Disabled2": "$41.97",
+        "Non-Resident Disabled Veteran2": "$99.65"
+       },
+       "fee_table_group": "Big Game Annual Licenses",
+       "text": "Elk License w/ discounted Small game license3 | $99.65 | $819.18 | $35.53 | $41.97 | $41.97 | $99.65",
+       "column_headings": "Fee Category | Resident | Non- Resident | Resident Senior1 | Youth Under 16 | Resident Disabled2 | Non-Resident Disabled Veteran2",
+       "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+       "format": "table row of WDFW's fee table (web copy), cells joined by ' | '"
+      }
+     ],
+     "who_may_buy": "residents and nonresidents",
+     "who_may_buy_basis": "HuntPlan's reading of the fee table: 6 of these fee rows print a Non- Resident price; resident only (no Non- Resident price printed): Get Outdoors (includes: Annual Fish Washington License, 2 po. Youth means 'a resident or non-resident under 16 years of age at the time of license purchase' (license-information-requirements).",
+     "resident_only_fee_rows": [
+      "Get Outdoors (includes: Annual Fish Washington License, 2 pole and Puget Sound Crab endorsements, Deer + Elk + Bear + Cougar License w/ discounted Small game license, deer, elk, bear, cougar tags + 2 turkey tags, migratory bird permit and migratory bird hunt authorization Columbia River Salmon Steelhead endorsement)"
+     ],
+     "where_sold": [
+      {
+       "text": "3 Ways to Buy Your License:",
+       "file": "ereg_wa_hunting_license-information-requirements.html"
+      },
+      {
+       "text": "Vendor Outlets",
+       "file": "ereg_wa_hunting_license-information-requirements.html"
+      },
+      {
+       "text": "Get your license immediately at any of our 600 license vendors.",
+       "file": "ereg_wa_hunting_license-information-requirements.html"
+      },
+      {
+       "text": "WDFW Licensing System page. Buy online 24 hours a day.",
+       "file": "ereg_wa_hunting_license-information-requirements.html"
+      },
+      {
+       "text": "1-866-246-9453",
+       "file": "ereg_wa_hunting_license-information-requirements.html",
+       "label": "Telephone"
+      },
+      {
+       "text": "New for 2026: a 4th option added, the MyWDFW mobile app, for purchasing and managing licenses",
+       "file": "ereg_wa_hunting_license-information-requirements.html",
+       "label": "What changed table, 'Ways to Buy a License'"
+      }
+     ],
+     "when_sold": [
+      {
+       "text": "Licenses are based on an April 1-March 31 license year.",
+       "file": "ereg_wa_hunting_license-information-requirements.html"
+      }
+     ],
+     "when_sold_note": "WDFW's pamphlets print the licence year (April 1 - March 31) but no first day of sale for general season licences and tags. (HuntPlan's reading of the pamphlets; not WDFW's words.)",
+     "quota_or_cap": null,
+     "quota_or_cap_reason": "No quota or cap on general season licences or tags is printed in WDFW's pamphlet. (HuntPlan's reading.)",
+     "leftover_or_surplus_sales": "Not applicable: general season licences and tags are not drawn. WDFW's rule for left over multi-season tags is in the regulations file (pdf-bg-p016-01)."
+    },
+    "hunt_key": "GEN-ELK-ARCHERY-GENERAL-ELK-SEASONS-01",
+    "agency_hunt_id": null,
+    "data_file": "WA_2026_hunts.json"
+   }
+  },
+  {
+   "state": "WA",
+   "year": 2026,
+   "hunt_id": "GEN-ELK-MUZZLELOADER-GENERAL-ELK-SEASONS-01",
+   "name": "Muzzleloader General Elk Seasons - EARLY MUZZLELOADER GENERAL ELK SEASONS - Eastern Muzzleloader",
+   "species": "elk",
+   "units": [
+    "GMU 371"
+   ],
+   "area_text": "Master Hunters Only: 371. Must wear hunter orange and/or fluorescent hunter pink.",
+   "weapon": "muzzleloader",
+   "season_dates": [
+    {
+     "open": "2026-08-01",
+     "close": "2026-08-31",
+     "text": "Aug. 1-31",
+     "year_inferred": true
+    }
+   ],
+   "bag_limit": "One elk per hunter during the hunting season, except for successful Master Hunter special permit applicants and where otherwise permitted by department rule. No more than 2 elk may be harvested per license year.",
+   "season_type": "general",
+   "tags_total": null,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "License Required: A valid big game hunting license, which includes elk as a species option. Elk Tag: You must choose either an eastern or western Washington muzzleloader elk tag. Multi-season tags can also be used. Elk tag areas are shown on the map. Hunting Method: Muzzleloader tag holders can only hunt during muzzleloader seasons and must hunt with muzzleloader, crossbow, or archery equipment. Hunting equipment must meet regulations. Baiting Regulations for deer and elk have been adopted.",
+   "source": {
+    "file": "26WAHD_LR2.pdf",
+    "page": 48,
+    "line": "Eastern Muzzleloader | Aug. 1-31 | Master Hunters Only: 371. Must wear hunter orange and/or fluorescent hunter pink. | Antlerless only"
+   },
+   "draws": [
+    {
+     "draw_id": "WA-LICENSE-BIG-GAME-2026",
+     "application_code": "EM",
+     "code_basis": "the elk tag code from WDFW's Elk Tag Areas list ('EA - Eastern Washington Archery Tag' ... 'WM - Western Washington Muzzleloader Tag'), looked up by HuntPlan from the line's GMU series (100-300 east, 400-600 west) and hunting method",
+     "choice_note": "Over the counter: buy the licence (and transport tag) before hunting; prices in extra.otc.",
+     "source": {
+      "file": "ereg_wa_hunting_elk-general-information.html",
+      "page": null,
+      "quote": "EM - Eastern Washington Muzzleloader Tag"
+     },
+     "season_row": {
+      "file": "26WAHD_LR2.pdf",
+      "page": 48,
+      "quote": "Eastern Muzzleloader | Aug. 1-31 | Master Hunters Only: 371. Must wear hunter orange and/or fluorescent hunter pink. | Antlerless only"
+     }
+    },
+    {
+     "draw_id": "WA-MULTI-SEASON-2026",
+     "application_code": "Multi-Season Elk",
+     "choice_note": "A multi-season elk tag (drawn) is also valid for this general season.",
+     "source": {
+      "file": "ereg_wa_hunting_special-permit-application-instructions.html",
+      "page": null,
+      "quote": "Multi-Season Elk"
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": {
+     "line": "Residents: buy a big game licence with elk and the EM elk tag (one area and one hunting method); Master Hunters only; a drawn multi-season elk tag also works; hunter education first if born after Jan. 1, 1972. Over the counter, no drawing. A resident licence needs 90 days' home in Washington.",
+     "sources": [
+      {
+       "file": "wac_220-220_full_chapter.html",
+       "page": null,
+       "quote": "A purchaser of a resident fishing or hunting license is required to be a resident of the state of Washington, and pursuant to RCW 77.08.010(38), must have maintained a permanent place of abode within the state for at least ninety days immediately preceding application for a license"
+      },
+      {
+       "file": "ereg_wa_hunting_elk-general-information.html",
+       "page": null,
+       "quote": "EM - Eastern Washington Muzzleloader Tag"
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 44,
+       "quote": "Choose the elk tag for the area, Eastern or Western WA, you will hunt in and the hunting method you will use. You must select one hunting method: modern firearm, archery, or muzzleloader."
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 11,
+       "quote": "Prior to purchasing their first Washington state hunting license, all individuals born after January 1, 1972 must show proof that they have completed a hunter education class."
+      }
+     ]
+    },
+    "nonresident": {
+     "line": "Nonresidents: buy the same at the nonresident price: a big game licence with elk and the EM elk tag (one area and one hunting method); Master Hunters only; a drawn multi-season elk tag also works; hunter education first if born after Jan. 1, 1972. Over the counter, no drawing.",
+     "sources": [
+      {
+       "file": "ereg_wa_hunting_elk-general-information.html",
+       "page": null,
+       "quote": "EM - Eastern Washington Muzzleloader Tag"
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 44,
+       "quote": "Choose the elk tag for the area, Eastern or Western WA, you will hunt in and the hunting method you will use. You must select one hunting method: modern firearm, archery, or muzzleloader."
+      },
+      {
+       "file": "26WAHD_LR2.pdf",
+       "page": 11,
+       "quote": "Prior to purchasing their first Washington state hunting license, all individuals born after January 1, 1972 must show proof that they have completed a hunter education class."
+      },
+      {
+       "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+       "page": null,
+       "quote": "Elk License | $69.29 | $685.60",
+       "format": "table row of WDFW's table, cells joined by ' | '"
+      }
+     ]
+    },
+    "draw_ids": [
+     "WA-LICENSE-BIG-GAME-2026",
+     "WA-MULTI-SEASON-2026"
+    ],
+    "label": "Closely restated by HuntPlan from WDFW's words; each quote in `sources` is WDFW's (or the WAC's) own, found in the cited file and page."
+   },
+   "quota": {
+    "kind": "none_printed",
+    "number": null,
+    "number_as_printed": null,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "residency_note": "WDFW prints no limit on the number of general season licences or tags; they are sold over the counter. (HuntPlan's reading of the pamphlets: no number is printed.)",
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": null,
+    "plain_words": "No limit is printed: general season licences and tags are sold over the counter, so there is no permit number or area cap for this season. Your bag limit still applies. Only the optional multi-season tag is limited (1,000 elk tags in its drawing).",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "26WAHD_LR2.pdf",
+     "page": 48,
+     "line": "Eastern Muzzleloader | Aug. 1-31 | Master Hunters Only: 371. Must wear hunter orange and/or fluorescent hunter pink. | Antlerless only"
+    },
+    "rule_sources": [],
+    "related_quotas": [
+     {
+      "what": "multi-season elk tags available in the multi-season drawing (2027 drawing)",
+      "number": 1000,
+      "source": {
+       "file": "26WAHD_LR2.pdf",
+       "page": 16,
+       "quote": "There are 8,500 deer and 1,000 elk tags available for the drawing."
+      }
+     }
+    ]
+   },
+   "extra": {
+    "season_table": "Muzzleloader General Elk Seasons",
+    "season_table_title_basis": "booklet PDF",
+    "season_group": "EARLY MUZZLELOADER GENERAL ELK SEASONS",
+    "season_or_tag_area": "Eastern Muzzleloader",
+    "legal_animal": "Antlerless only",
+    "legal_animal_column_heading": "LEGAL ELK",
+    "dates_as_printed": "Aug. 1-31",
+    "booklet_printed_page": 46,
+    "area_qualifier_words": "Master Hunters Only: Must wear hunter orange and/or fluorescent hunter pink",
+    "units_note": "Unit numbers are read from the agency's list in area_text; footnote letters and stars are removed and kept in unit_footnote_marks; \"A through B\" is filled in from the list of game management units. Areas named as exceptions are in area_exceptions.",
+    "table_footnotes": [
+     "a See Big Game Closures on page 79. d Visit www.fws.gov/ for information about hunting on U.S. Fish and Wildlife Service refuge lands. * T hese areas are mainly private property. Hunters are advised to research ownership and access before hunting in these units."
+    ],
+    "license_required": "A valid big game hunting license, which includes elk as a species option.",
+    "elk_tag": "You must choose either an eastern or western Washington muzzleloader elk tag. Multi-season tags can also be used. Elk tag areas are shown on the map.",
+    "hunting_method": "Muzzleloader tag holders can only hunt during muzzleloader seasons and must hunt with muzzleloader, crossbow, or archery equipment. Hunting equipment must meet regulations. Baiting Regulations for deer and elk have been adopted.",
+    "bag_limit_basis": "\"Bag Limit\" wording printed beside this table, taken from the web copy (ereg_wa_hunting_elk-general-seasons.html). Found in the booklet PDF: yes",
+    "web_page": {
+     "file": "ereg_wa_hunting_elk-general-seasons.html",
+     "line": "Eastern Muzzleloader | Aug. 1-31 | Master Hunters Only: 371. Must wear hunter orange and/or fluorescent hunter pink. | Antlerless only",
+     "differs_from_booklet_pdf": []
+    },
+    "hunt_key_basis": "Built by this program: species, the booklet's season table and the line's order in that table (read A order, which follows the booklet). WDFW numbers no general season line.",
+    "closed_to_nonresidents_basis": [
+     {
+      "text": "Elk License | $69.29 | $685.60 | $25.21 | $29.82 | $29.82 | $69.29",
+      "column_headings": "Fee Category | Resident | Non- Resident | Resident Senior 1 | Youth Under 16 | Resident Disabled 2 | Non-Resident Disabled Veteran 2",
+      "nonresident_price": "$685.60",
+      "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+      "format": "table row of the booklet fee table (web copy), cells joined by ' | '",
+      "booklet_pdf_page": 10,
+      "booklet_printed_page": 8
+     },
+     {
+      "text": "A valid big game hunting license, which includes elk as a species option.",
+      "file": "ereg_wa_hunting_elk-general-seasons.html",
+      "label": "License Required"
+     }
+    ],
+    "closed_to_nonresidents_reading": "Not closed: a general season needs only the licence and tag named beside the table, and the booklet fee table sells that licence to nonresidents (nonresident column). No general season line names a residency requirement (some name Master Hunters, youth, seniors or hunters with disabilities).",
+    "description_basis": "WDFW prints no description for a single general season line. This is the wording WDFW prints beside the season table, label by label as printed on the web copy (ereg_wa_hunting_elk-general-seasons.html); each part is checked by scripts/hunts_fill_app_fields.py and scripts/hunts_fields_second_read.py. For black bear the long Hunting Method wording is left out here (it is in extra.hunting_method).",
+    "null_reason": {
+     "tags_total": "General season: no tag limit is printed (licences and tags are sold over the counter).",
+     "hunt_id": "WDFW prints no number for this line; use hunt_key.",
+     "tags_resident": "WDFW prints one permit number per hunt, not split by residency.",
+     "tags_nonresident": "WDFW prints one permit number per hunt, not split by residency."
+    },
+    "otc": {
+     "sold_over_the_counter": true,
+     "reading": "HuntPlan's reading of WDFW's pamphlet, not WDFW's words: a general season needs only the licence and tag named beside its table; WDFW sells those licences at its vendors, online and by telephone (where_sold), and every big game licence includes its tag. No drawing.",
+     "licence_needed": {
+      "license_required": "A valid big game hunting license, which includes elk as a species option."
+     },
+     "licence_includes_tag": {
+      "text": "All Big Game licenses include corresponding tag(s).",
+      "file": "ereg_wa_hunting_license-tags-permit-fees.html"
+     },
+     "prices": [
+      {
+       "fee_category": "Get Outdoors (includes: Annual Fish Washington License, 2 pole and Puget Sound Crab endorsements, Deer + Elk + Bear + Cougar License w/ discounted Small game license, deer, elk, bear, cougar tags + 2 turkey tags, migratory bird permit and migratory bird hunt authorization Columbia River Salmon Steelhead endorsement)",
+       "prices": {
+        "Resident": "$328.54",
+        "Non- Resident": "–",
+        "Resident Senior1": "$140.36",
+        "Youth Under 16": "–",
+        "Resident Disabled2": "$191.44",
+        "Non-Resident Disabled Veteran2": "–"
+       },
+       "fee_table_group": "Big Game Annual Licenses",
+       "text": "Get Outdoors (includes: Annual Fish Washington License, 2 pole and Puget Sound Crab endorsements, Deer + Elk + Bear + Cougar License w/ discounted Small game license, deer, elk, bear, cougar tags + 2 turkey tags, migratory bird permit and migratory bird hunt authorization Columbia River Salmon Steelhead endorsement) | $328.54 | – | $140.36 | – | $191.44 | –",
+       "column_headings": "Fee Category | Resident | Non- Resident | Resident Senior1 | Youth Under 16 | Resident Disabled2 | Non-Resident Disabled Veteran2",
+       "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+       "format": "table row of WDFW's fee table (web copy), cells joined by ' | '"
+      },
+      {
+       "fee_category": "Deer + Elk + Bear + Cougar License w/ discounted Small game license3 (bear identification test may be required)",
+       "prices": {
+        "Resident": "$163.39",
+        "Non- Resident": "$1,321.62",
+        "Resident Senior1": "$58.19",
+        "Youth Under 16": "$76.86",
+        "Resident Disabled2": "$76.86",
+        "Non-Resident Disabled Veteran2": "$163.39"
+       },
+       "fee_table_group": "Big Game Annual Licenses",
+       "text": "Deer + Elk + Bear + Cougar License w/ discounted Small game license3 (bear identification test may be required) | $163.39 | $1,321.62 | $58.19 | $76.86 | $76.86 | $163.39",
+       "column_headings": "Fee Category | Resident | Non- Resident | Resident Senior1 | Youth Under 16 | Resident Disabled2 | Non-Resident Disabled Veteran2",
+       "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+       "format": "table row of WDFW's fee table (web copy), cells joined by ' | '"
+      },
+      {
+       "fee_category": "Deer + Elk License",
+       "prices": {
+        "Resident": "$116.85",
+        "Non- Resident": "$1,020.06",
+        "Resident Senior1": "$41.71",
+        "Youth Under 16": "$56.13",
+        "Resident Disabled2": "$56.13",
+        "Non-Resident Disabled Veteran2": "$116.85"
+       },
+       "fee_table_group": "Big Game Annual Licenses",
+       "text": "Deer + Elk License | $116.85 | $1,020.06 | $41.71 | $56.13 | $56.13 | $116.85",
+       "column_headings": "Fee Category | Resident | Non- Resident | Resident Senior1 | Youth Under 16 | Resident Disabled2 | Non-Resident Disabled Veteran2",
+       "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+       "format": "table row of WDFW's fee table (web copy), cells joined by ' | '"
+      },
+      {
+       "fee_category": "Deer + Elk License w/ discounted Small game license3",
+       "prices": {
+        "Resident": "$146.41",
+        "Non- Resident": "$1,153.64",
+        "Resident Senior1": "$51.76",
+        "Youth Under 16": "$68.27",
+        "Resident Disabled2": "$68.27",
+        "Non-Resident Disabled Veteran2": "$146.41"
+       },
+       "fee_table_group": "Big Game Annual Licenses",
+       "text": "Deer + Elk License w/ discounted Small game license3 | $146.41 | $1,153.64 | $51.76 | $68.27 | $68.27 | $146.41",
+       "column_headings": "Fee Category | Resident | Non- Resident | Resident Senior1 | Youth Under 16 | Resident Disabled2 | Non-Resident Disabled Veteran2",
+       "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+       "format": "table row of WDFW's fee table (web copy), cells joined by ' | '"
+      },
+      {
+       "fee_category": "Deer + Elk + Bear + Cougar License (bear identification test may be required)",
+       "prices": {
+        "Resident": "$133.03",
+        "Non- Resident": "$1,188.04",
+        "Resident Senior1": "$47.87",
+        "Youth Under 16": "$64.72",
+        "Resident Disabled2": "$64.72",
+        "Non-Resident Disabled Veteran2": "$133.03"
+       },
+       "fee_table_group": "Big Game Annual Licenses",
+       "text": "Deer + Elk + Bear + Cougar License (bear identification test may be required) | $133.03 | $1,188.04 | $47.87 | $64.72 | $64.72 | $133.03",
+       "column_headings": "Fee Category | Resident | Non- Resident | Resident Senior1 | Youth Under 16 | Resident Disabled2 | Non-Resident Disabled Veteran2",
+       "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+       "format": "table row of WDFW's fee table (web copy), cells joined by ' | '"
+      },
+      {
+       "fee_category": "Elk License",
+       "prices": {
+        "Resident": "$69.29",
+        "Non- Resident": "$685.60",
+        "Resident Senior1": "$25.21",
+        "Youth Under 16": "$29.82",
+        "Resident Disabled2": "$29.82",
+        "Non-Resident Disabled Veteran2": "$69.29"
+       },
+       "fee_table_group": "Big Game Annual Licenses",
+       "text": "Elk License | $69.29 | $685.60 | $25.21 | $29.82 | $29.82 | $69.29",
+       "column_headings": "Fee Category | Resident | Non- Resident | Resident Senior1 | Youth Under 16 | Resident Disabled2 | Non-Resident Disabled Veteran2",
+       "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+       "format": "table row of WDFW's fee table (web copy), cells joined by ' | '"
+      },
+      {
+       "fee_category": "Elk License w/ discounted Small game license3",
+       "prices": {
+        "Resident": "$99.65",
+        "Non- Resident": "$819.18",
+        "Resident Senior1": "$35.53",
+        "Youth Under 16": "$41.97",
+        "Resident Disabled2": "$41.97",
+        "Non-Resident Disabled Veteran2": "$99.65"
+       },
+       "fee_table_group": "Big Game Annual Licenses",
+       "text": "Elk License w/ discounted Small game license3 | $99.65 | $819.18 | $35.53 | $41.97 | $41.97 | $99.65",
+       "column_headings": "Fee Category | Resident | Non- Resident | Resident Senior1 | Youth Under 16 | Resident Disabled2 | Non-Resident Disabled Veteran2",
+       "file": "ereg_wa_hunting_license-tags-permit-fees.html",
+       "format": "table row of WDFW's fee table (web copy), cells joined by ' | '"
+      }
+     ],
+     "who_may_buy": "residents and nonresidents",
+     "who_may_buy_basis": "HuntPlan's reading of the fee table: 6 of these fee rows print a Non- Resident price; resident only (no Non- Resident price printed): Get Outdoors (includes: Annual Fish Washington License, 2 po. Youth means 'a resident or non-resident under 16 years of age at the time of license purchase' (license-information-requirements).",
+     "resident_only_fee_rows": [
+      "Get Outdoors (includes: Annual Fish Washington License, 2 pole and Puget Sound Crab endorsements, Deer + Elk + Bear + Cougar License w/ discounted Small game license, deer, elk, bear, cougar tags + 2 turkey tags, migratory bird permit and migratory bird hunt authorization Columbia River Salmon Steelhead endorsement)"
+     ],
+     "where_sold": [
+      {
+       "text": "3 Ways to Buy Your License:",
+       "file": "ereg_wa_hunting_license-information-requirements.html"
+      },
+      {
+       "text": "Vendor Outlets",
+       "file": "ereg_wa_hunting_license-information-requirements.html"
+      },
+      {
+       "text": "Get your license immediately at any of our 600 license vendors.",
+       "file": "ereg_wa_hunting_license-information-requirements.html"
+      },
+      {
+       "text": "WDFW Licensing System page. Buy online 24 hours a day.",
+       "file": "ereg_wa_hunting_license-information-requirements.html"
+      },
+      {
+       "text": "1-866-246-9453",
+       "file": "ereg_wa_hunting_license-information-requirements.html",
+       "label": "Telephone"
+      },
+      {
+       "text": "New for 2026: a 4th option added, the MyWDFW mobile app, for purchasing and managing licenses",
+       "file": "ereg_wa_hunting_license-information-requirements.html",
+       "label": "What changed table, 'Ways to Buy a License'"
+      }
+     ],
+     "when_sold": [
+      {
+       "text": "Licenses are based on an April 1-March 31 license year.",
+       "file": "ereg_wa_hunting_license-information-requirements.html"
+      }
+     ],
+     "when_sold_note": "WDFW's pamphlets print the licence year (April 1 - March 31) but no first day of sale for general season licences and tags. (HuntPlan's reading of the pamphlets; not WDFW's words.)",
+     "quota_or_cap": null,
+     "quota_or_cap_reason": "No quota or cap on general season licences or tags is printed in WDFW's pamphlet. (HuntPlan's reading.)",
+     "leftover_or_surplus_sales": "Not applicable: general season licences and tags are not drawn. WDFW's rule for left over multi-season tags is in the regulations file (pdf-bg-p016-01)."
+    },
+    "hunt_key": "GEN-ELK-MUZZLELOADER-GENERAL-ELK-SEASONS-01",
+    "agency_hunt_id": null,
+    "data_file": "WA_2026_hunts.json"
+   }
+  }
+ ]
+}

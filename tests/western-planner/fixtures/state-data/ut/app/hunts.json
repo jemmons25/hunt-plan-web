@@ -1,0 +1,934 @@
+{
+ "state": "UT",
+ "file": "hunts",
+ "format": "_shared/APP_FORMAT.md",
+ "join_key_used": "hunt_id",
+ "fixture_of": {
+  "path": "/home/user/huntplan-states/UTHUNTPLAN/app/hunts.json",
+  "records_selected": 3,
+  "original_indexes": [
+   158,
+   356,
+   730
+  ],
+  "selection": "EB3000 elk, DB1502 deer, DB1000 deer"
+ },
+ "record_count": 3,
+ "records": [
+  {
+   "state": "UT",
+   "year": 2026,
+   "hunt_id": "DB1000",
+   "name": "Henry Mtns",
+   "species": "deer",
+   "units": [
+    "Henry Mtns"
+   ],
+   "area_text": "Garfield, Kane and Wayne counties—Boundary begins on SR-95 at a point two miles south of Hanksville; south on SR-95 to Lake Powell; south along the west shore of Lake Powell to SR-276 at Bullfrog; north on SR-276 to the Burr Trail-Notom road; north on this road to the Capitol Reef National Park boundary; north on this boundary to the Burr Trail-Notom road at The Narrows and Divide Canyon; north on this road to a point two miles south of SR-24; east along a line that is two miles south of SR-24 to SR-95. EXCLUDES ALL NATIONAL PARKS. USGS 1:100,000 Maps: Escalante, Hanksville, Hite Crossing, Loa. Boundary questions? Call the Price office, 435-613-3700. - A hunting permit does not authorize the permit holder to hunt on Native American trust lands, CWMUs (unless you specifically have a permit for that CWMU) or on National Park lands. Furthermore, it is the responsibility of hunters to learn if hunting is allowed and what specific rules and regulations may apply on National Monuments, National Wildlife Refuges, State Parks, UDWR Wildlife and Waterfowl Management areas, military installations and within the boundaries of cities, towns and municipalities. Written permission is required to hunt private lands.",
+   "weapon": "archery",
+   "season_dates": [
+    {
+     "open": "2026-08-15",
+     "close": "2026-09-11",
+     "open_as_printed": "Aug 15, 2026",
+     "close_as_printed": "Sep 11, 2026",
+     "text": "Aug 15 2026 - Sept 11 2026"
+    }
+   ],
+   "bag_limit": "A “buck deer” is a deer with antlers that are longer than five inches (R657-5-2(2)(e)).",
+   "season_type": "controlled",
+   "tags_total": 9,
+   "tags_resident": 8,
+   "tags_nonresident": 1,
+   "closed_to_nonresidents": false,
+   "description": "General Information: This hunt can be a very enjoyable experience for hunters and those who make their way to the mountain to help scout and tend camp. There is great country to see and lots of opportunity to glass up trophy deer. Bison are sometimes at higher elevations and there may be opportunities to see them while out scouting for deer.<br>\n<br>\nThe Henry’s deer unit is managed as a premium limited entry unit with a 40-50 buck:doe ratio. Over 70% of harvested bucks are 5 years or older. Generally most hunting occurs either on Mt. Ellen, Mt. Pennell, or Mt. Hillers. All have good access and places to get away from roads. Most harvest occurs above 7000'. Mt Ellen attracts most hunters because you can see and glass a lot of different bucks around the loop road but there is also good opportunity to find older age class bucks on Mt. Hillers and Mt. Pennell. There is private land on Mt. Ellen and on Mt. Hillers so be aware that you will need to have written permission to hunt there.\n\nBiologist Notes: <u><b>Location of harvest:</b></u> The majority of deer will be found at mid-higher elevations on all three mountains; Mount Ellen, Mount Pennell, and Mount Hillers. These areas are accessible by vehicle and bucks are easily glassed. There are also areas on the northern portion of Mt Ellen and to the southern side of Pennell that you can hike into away from roads.<br>\n<br>\n\nTarantula Mesa has a deer population and occasionally a nice deer is harvested there.  The Little Rockies have a small mule deer herd that live on and around the mountain and canyons but it is rarely hunted.<br>\n<br>\n\n<u><b>Migration Patterns:</b></u> The Mule deer on the Henry's leave the higher mountain elevations during late fall after the rut for the winter range on the lower slopes, draws, hills, and mesas of the unit. In late spring they typically follow green-up of grasses/forbs and migrate back to higher elevations on the Henry Mountain range.  Water and high value habitat is available at mid to high elevations through the fall. After the rut, and the onset of shorter days, colder temperatures, and increased snowfall, mule deer will move down to lower elevations.<br>\n<br>\n\n<u><b>Scouting Tips:</b></u> Spend a enough days, particularly a few days before your hunt, to get familiar with where the deer are on the Henry's. Use good, clean, high-power optics, especially if you are hunting on the Management Hunt. The Henry's deer are easy to glass at higher elevations on the open slopes, ridges and burned areas.  Deer are somewhat habitual and have predictable movements within their home range; they will generally stay in the areas they are found unless they are spooked. If enough time is spent observing them you can pattern their movements and habitat use. However with increasing hunting pressure you can expect these patterns to change.<br>\n<br>\n\n<u><b>Behavior:</b></u> Mule deer are most active in the early morning and later before sunset. Bucks are habitual and have predictable movements along trails within their home range but expect their patterns to begin to change with increasing hunting pressure and the approaching rut in mid-November. Water is a limiting factor in habitat selection so the home range is partially determined by the proximity to water.  They will likely drink morning and evening and will travel 1-3 miles depending on free water and succulent vegetation. Occasionally a buck that has been seen on one mountain has been known to move to another mountain leading up to the rut. The mule deer rut usually runs from mid November-mid December.\n\nWeather Consideration: Be prepared for inclement weather. Keep abreast of the weather forecast. Expect and prepare for unfavorable weather conditions such as high temperatures, intense thunder storms, flash floods, early mountain snows, and muddy roads that are difficult to travel even with chains.\n\nSafety Considerations: The Henry Mountain range is remote and services are many miles away.  Have good tires with extra spares, the roads are known for flat tires and it is not uncommon to have a couple flats. Flash floods are common during the monsoon season or later fall storms in this region. Roads can be washed out from storms many miles away from surrounding drainages leaving you with few exit points so be prepared. Be very cautious of lightening while hunting on high ridges. On later season hunts high mountain roads can become iced up and unsafe to travel (chains may help to get you where you want to be). Cellular phone coverage is very spotty on this hunt unit.  Digital cell phones may show several bars but will not always connect. Consider hand held radios and even a \"Spot Tracker\" type of satellite messaging device for safety. Use common sense. Be prepared to spend the night out if you get stuck or for some reason can't make it back to camp. Carry a survival kit. It's always a good idea to let someone know where you plan to camp and when you will return.<br>\n<br>\nOn rare occasion a bear is seen on the mountain.  Keep a clean camp and put your garbage in a place that is inaccessible to bears.  Click on the following link for more information http://wildlife.utah.gov/learn-more/bear-safety.html.  There has never been a conflict with a bear on the Henry's but if you do have problems with bears please report them to the DWR Southeastern Regional Office as soon as possible (435-613-3700), or call the local dispatch center (435-637-0893).",
+   "source": {
+    "file": "hp_hunt_DB1000.json",
+    "page": null,
+    "line": "{\"HUNT_NBR\":\"DB1000\",\"HUNT_YEAR\":2026,\"DUPLICATE_UNTIL_DATE\":\"Sep 11, 2026\",\"PERMIT_QTY\":0,\"SEASON_DATE_TEXT\":\"Aug 15 2026 - Sept 11 2026\",\"SEASON_OPEN_DATE_1\":\"Aug 15, 2026\",\"SEASON_CLOSE_DATE_1\":\"Sep 11, 2026\",\"OTC_SALES_BEGIN_DATE\":\"Jul 1, 2026\",\"OTC_SALES_END_DATE\":\"Sep 11, 2026\",\"QUOTA\":9,\"QUOTA_RES\":8,\"QUOTA_RES_YOUTH\":0,\"QUOTA_NRES\":1,\"QUOTA_NRES_YOUTH\":0,\"QUOTA_SOLD_DRAW\":0,\"QUOTA_RES_SOLD_DRAW\":0,\"QUOTA_RES_YOUTH_SOLD_DRAW\":0,\"QUOTA_NRES_SOLD_DRAW\":0,\"QUOTA_NRES_YOUTH_SOLD_DRAW\":0,\"QUOTA_OTC\":0,\"QUOTA_RES_OTC\":0,\"QUOTA_RES_YOUTH_OTC\":0,\"QUOTA_NRES_OTC\":0,\"QUOTA_NRES_YOUTH_OTC\":0,\"UPDATED_BY\":\"Phillip Gray\",\"UPDATED_DATE\":\"Jul 7, 2020\",\"HARV_SURV_DUE\":\"Oct 11, 2026\",\"HARV_PENALTY_DATE\":\"Oct 12, 2026\",\"SURRENDER_INFO\":\"Last day to surrender this permit:\\u003cBR\\u003e\\u003cB\\u003e July 16, 2026 \\u003c/b\\u003e\\u003cBR\\u003eIf you wish to surrender your permit you must do so by the above date in order to have previously accrued points restored. You will \\u003cB\\u003enot \\u003c/B\\u003e receive a point for the current year.  \\u003ca href\\u003d\\\"https://wildlife.utah.gov/refunds\\\" target\\u003d\\\"_blank\\\"\\u003eClick here for information on surrendering your permit\\u003c/a\\u003e\"}"
+   },
+   "draws": [
+    {
+     "draw_id": "UT-BIGGAME-2026",
+     "application_code": "DB1000",
+     "code_source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 49,
+      "quote": "Henry Mtns DB1000 Aug. 15–Sept. 11"
+     },
+     "code_null_reason": null,
+     "choice_note": "Write this hunt number as a choice; the number of limited-entry / once-in-a-lifetime choices is not printed in the Division's text HuntPlan holds."
+    },
+    {
+     "draw_id": "UT-BIGGAME-2027",
+     "application_code": "DB1000",
+     "code_source": {
+      "file": "dates_limited-entry-buck-deer-2027.pdf",
+      "page": 1,
+      "quote": "DB1000 Henry Mtns Archery Aug 21 2027 - Sept 17 2027"
+     },
+     "code_null_reason": null,
+     "choice_note": "2027 hunt number as printed in the Division's 2027 list (application dates not out yet)."
+    }
+   ],
+   "youth": {
+    "youth_only": false,
+    "min_age": 12,
+    "max_age": null,
+    "who": "To hunt big game in Utah, you must be at least 12 years old.",
+    "residency": "not stated",
+    "source": {
+     "file": "2026_field_regs.pdf",
+     "page": 12,
+     "line": "To hunt big game in Utah, you must be at least 12 years old."
+    },
+    "age_rule": [
+     {
+      "file": "2026_field_regs.pdf",
+      "page": 12,
+      "line": "To hunt big game in Utah, you must be at least 12 years old.",
+      "what": "age"
+     },
+     {
+      "file": "2026_field_regs.pdf",
+      "page": 12,
+      "line": "If you are 11 years old, in order to apply for any hunt or point for which you are eligible— including antlerless, limited-entry and once-in-a-lifetime permits—you must also turn 12 by Dec. 31, 2026.",
+      "what": "age to apply"
+     }
+    ],
+    "youth_rules": [
+     {
+      "file": "2026_field_regs.pdf",
+      "page": 12,
+      "line": "While hunting big game, a person under 16 years old must be accompanied by their parent, legal guardian or other responsible person who is 21 years of age or older and who has been approved by the parent or guardian.",
+      "what": "supervision"
+     }
+    ],
+    "note": null
+   },
+   "steps_note": {
+    "resident": "Have a valid Utah hunting or combination license (2026 Big Game Application Guidebook p. 6); Not under a waiting period for the species (limited-entry buck deer and bull elk 5 years, buck pronghorn 2 years; none for general season) (2026 Big Game Application Guidebook p. 24); Residents: apply for at most one limited-entry permit or bonus point and one once-in-a-lifetime permit or bonus point; not a permit and a bonus point for the same species (2026 Big Game Application Guidebook p. 23); Extended archery areas and the extended-archery-only permit (DB0008): take the annual archery ethics course (2026 Big Game Application Guidebook p. 9). All 13 steps: UT-BIGGAME-2026 requires.",
+    "nonresident": "Have a valid Utah hunting or combination license (2026 Big Game Application Guidebook p. 6); Not under a waiting period for the species (limited-entry buck deer and bull elk 5 years, buck pronghorn 2 years; none for general season) (2026 Big Game Application Guidebook p. 24); Nonresidents: apply for permits or bonus points for any limited-entry and once-in-a-lifetime species, but not a permit and a bonus point for the same species; no CWMU permits in this drawing (2026 Big Game Application Guidebook p. 23); Extended archery areas and the extended-archery-only permit (DB0008): take the annual archery ethics course (2026 Big Game Application Guidebook p. 9). All 13 steps: UT-BIGGAME-2026 requires.",
+    "draw_id": "UT-BIGGAME-2026",
+    "sources": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 6,
+      "line": "Before you can apply for a 2026 big game permit, bonus point or preference point, you must have a valid Utah hunting or combination license.",
+      "quote": "Before you can apply for a 2026 big game permit, bonus point or preference point, you must have a valid Utah hunting or combination license."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 18,
+      "line": "If you were born after Dec. 31, 1965, you must provide proof that you’ve passed a hunter education course approved by the division before you can apply for or obtain a hunting license or a big game permit.",
+      "quote": "If you were born after Dec. 31, 1965, you must provide proof that you’ve passed a hunter education course approved by the division before you can apply for or obtain a hunting license or a big game permit."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 17,
+      "line": "To hunt big game in Utah, you must be at least 12 years old.",
+      "quote": "To hunt big game in Utah, you must be at least 12 years old."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "You drew any type of big game or antlerless permit in 2025, but you didn’t submit a harvest report or pay the late fee (if applicable).",
+      "quote": "You drew any type of big game or antlerless permit in 2025, but you didn’t submit a harvest report or pay the late fee (if applicable)."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "Your big game hunting privilege has been suspended.",
+      "quote": "Your big game hunting privilege has been suspended."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "You’re under a waiting period for the species you want to apply for.",
+      "quote": "You’re under a waiting period for the species you want to apply for."
+     }
+    ],
+    "label": "HuntPlan's short restatement of the Division's steps; the quotes are in the draw record's `requires`."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 9,
+    "female_limit": null,
+    "resident": 8,
+    "nonresident": 1,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": null,
+    "plain_words": "Utah prints 9 permits for this hunt; in the 2026 drawing, 8 for residents and 1 for nonresidents. Of the resident permits, 4 are in the round for applicants with the most bonus points and 4 in the regular round (the drawing page's figures). Permits not taken in the drawing are sold later, first come, first served (remaining permits).",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "hp_hunt_DB1000.json",
+     "page": null,
+     "line": "\"QUOTA\":9"
+    },
+    "sources": [
+     {
+      "file": "hp_hunt_DB1000.json",
+      "page": null,
+      "line": "\"QUOTA\":9",
+      "field": "QUOTA",
+      "for": "tags_total"
+     },
+     {
+      "file": "hp_hunt_DB1000.json",
+      "page": null,
+      "line": "\"QUOTA_RES\":8",
+      "field": "QUOTA_RES",
+      "for": "tags_resident"
+     },
+     {
+      "file": "hp_hunt_DB1000.json",
+      "page": null,
+      "line": "\"QUOTA_NRES\":1",
+      "field": "QUOTA_NRES",
+      "for": "tags_nonresident"
+     },
+     {
+      "file": "rule_r657-62.html",
+      "page": 1,
+      "line": "Any permits remaining after the drawing are available on the date published in the respective guidebook of the Wildlife Board on a first-come, first-served basis",
+      "for": "remaining permits"
+     }
+    ],
+    "draw_rounds_as_printed": {
+     "ResidentMaxPointRoundQuota": 4,
+     "ResidentRegularRoundQuota": 4,
+     "NonResidentMaxPointRoundQuota": 0,
+     "NonResidentRegularRoundQuota": 1,
+     "IsBonusPoint": true,
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "hunt_code": "DB1000",
+     "label": "As printed on the Division's 2026 drawing-odds page for this hunt (field names as the page gives them)."
+    }
+   },
+   "extra": {
+    "hunt_type": "Premium Limited Entry",
+    "sex_type": "Buck",
+    "weapon_as_printed": "Archery",
+    "unit_number_field": "15",
+    "print_hunt_name": "Henry Mtns - Hunt #DB1000",
+    "waiting_period_years": 5,
+    "draw_designation": "P",
+    "quota_fields_as_printed": {
+     "QUOTA": 9,
+     "QUOTA_RES": 8,
+     "QUOTA_NRES": 1,
+     "QUOTA_RES_YOUTH": 0,
+     "QUOTA_NRES_YOUTH": 0
+    },
+    "boundary_pieces": [
+     {
+      "boundary_id": 94,
+      "boundary_name": "Henry Mtns",
+      "boundary_description": "Garfield, Kane and Wayne counties—Boundary begins on SR-95 at a point two miles south of Hanksville; south on SR-95 to Lake Powell; south along the west shore of Lake Powell to SR-276 at Bullfrog; north on SR-276 to the Burr Trail-Notom road; north on this road to the Capitol Reef National Park boundary; north on this boundary to the Burr Trail-Notom road at The Narrows and Divide Canyon; north on this road to a point two miles south of SR-24; east along a line that is two miles south of SR-24 to SR-95. EXCLUDES ALL NATIONAL PARKS. USGS 1:100,000 Maps: Escalante, Hanksville, Hite Crossing, Loa. Boundary questions? Call the Price office, 435-613-3700. - A hunting permit does not authorize the permit holder to hunt on Native American trust lands, CWMUs (unless you specifically have a permit for that CWMU) or on National Park lands. Furthermore, it is the responsibility of hunters to learn if hunting is allowed and what specific rules and regulations may apply on National Monuments, National Wildlife Refuges, State Parks, UDWR Wildlife and Waterfowl Management areas, military installations and within the boundaries of cities, towns and municipalities. Written permission is required to hunt private lands."
+     }
+    ],
+    "boundary_ids": [
+     94
+    ],
+    "special_provisions": "<BR>Permit holders may NOT hunt on CWMUs",
+    "hunt_notes": null,
+    "hunt_advisories": null,
+    "harvest_report_due": "Oct 11, 2026",
+    "hunt_year_as_printed": 2026,
+    "permit_number_flag": null,
+    "tags_source": "Hunt Planner",
+    "draw_page_quota_2026": {
+     "total": 9,
+     "resident": 8,
+     "nonresident": 1,
+     "file": "ud2026_drawodds_biggame_mht8.json"
+    },
+    "bag_limit_source": {
+     "key": "buck deer",
+     "file": "2026_field_regs.pdf",
+     "page": 44,
+     "crop_box": [
+      208,
+      254,
+      170,
+      16
+     ],
+     "basis": "Hunt Planner sex type 'Buck' (hunt type 'Premium Limited Entry')"
+    },
+    "hunt_information": [
+     {
+      "boundary_id": 0,
+      "General Information": "This hunt can be a very enjoyable experience for hunters and those who make their way to the mountain to help scout and tend camp. There is great country to see and lots of opportunity to glass up trophy deer. Bison are sometimes at higher elevations and there may be opportunities to see them while out scouting for deer.<br>\n<br>\nThe Henry’s deer unit is managed as a premium limited entry unit with a 40-50 buck:doe ratio. Over 70% of harvested bucks are 5 years or older. Generally most hunting occurs either on Mt. Ellen, Mt. Pennell, or Mt. Hillers. All have good access and places to get away from roads. Most harvest occurs above 7000'. Mt Ellen attracts most hunters because you can see and glass a lot of different bucks around the loop road but there is also good opportunity to find older age class bucks on Mt. Hillers and Mt. Pennell. There is private land on Mt. Ellen and on Mt. Hillers so be aware that you will need to have written permission to hunt there.",
+      "Biologist Notes": "<u><b>Location of harvest:</b></u> The majority of deer will be found at mid-higher elevations on all three mountains; Mount Ellen, Mount Pennell, and Mount Hillers. These areas are accessible by vehicle and bucks are easily glassed. There are also areas on the northern portion of Mt Ellen and to the southern side of Pennell that you can hike into away from roads.<br>\n<br>\n\nTarantula Mesa has a deer population and occasionally a nice deer is harvested there.  The Little Rockies have a small mule deer herd that live on and around the mountain and canyons but it is rarely hunted.<br>\n<br>\n\n<u><b>Migration Patterns:</b></u> The Mule deer on the Henry's leave the higher mountain elevations during late fall after the rut for the winter range on the lower slopes, draws, hills, and mesas of the unit. In late spring they typically follow green-up of grasses/forbs and migrate back to higher elevations on the Henry Mountain range.  Water and high value habitat is available at mid to high elevations through the fall. After the rut, and the onset of shorter days, colder temperatures, and increased snowfall, mule deer will move down to lower elevations.<br>\n<br>\n\n<u><b>Scouting Tips:</b></u> Spend a enough days, particularly a few days before your hunt, to get familiar with where the deer are on the Henry's. Use good, clean, high-power optics, especially if you are hunting on the Management Hunt. The Henry's deer are easy to glass at higher elevations on the open slopes, ridges and burned areas.  Deer are somewhat habitual and have predictable movements within their home range; they will generally stay in the areas they are found unless they are spooked. If enough time is spent observing them you can pattern their movements and habitat use. However with increasing hunting pressure you can expect these patterns to change.<br>\n<br>\n\n<u><b>Behavior:</b></u> Mule deer are most active in the early morning and later before sunset. Bucks are habitual and have predictable movements along trails within their home range but expect their patterns to begin to change with increasing hunting pressure and the approaching rut in mid-November. Water is a limiting factor in habitat selection so the home range is partially determined by the proximity to water.  They will likely drink morning and evening and will travel 1-3 miles depending on free water and succulent vegetation. Occasionally a buck that has been seen on one mountain has been known to move to another mountain leading up to the rut. The mule deer rut usually runs from mid November-mid December.",
+      "Weather Consideration": "Be prepared for inclement weather. Keep abreast of the weather forecast. Expect and prepare for unfavorable weather conditions such as high temperatures, intense thunder storms, flash floods, early mountain snows, and muddy roads that are difficult to travel even with chains.",
+      "Safety Considerations": "The Henry Mountain range is remote and services are many miles away.  Have good tires with extra spares, the roads are known for flat tires and it is not uncommon to have a couple flats. Flash floods are common during the monsoon season or later fall storms in this region. Roads can be washed out from storms many miles away from surrounding drainages leaving you with few exit points so be prepared. Be very cautious of lightening while hunting on high ridges. On later season hunts high mountain roads can become iced up and unsafe to travel (chains may help to get you where you want to be). Cellular phone coverage is very spotty on this hunt unit.  Digital cell phones may show several bars but will not always connect. Consider hand held radios and even a \"Spot Tracker\" type of satellite messaging device for safety. Use common sense. Be prepared to spend the night out if you get stuck or for some reason can't make it back to camp. Carry a survival kit. It's always a good idea to let someone know where you plan to camp and when you will return.<br>\n<br>\nOn rare occasion a bear is seen on the mountain.  Keep a clean camp and put your garbage in a place that is inaccessible to bears.  Click on the following link for more information http://wildlife.utah.gov/learn-more/bear-safety.html.  There has never been a conflict with a bear on the Henry's but if you do have problems with bears please report them to the DWR Southeastern Regional Office as soon as possible (435-613-3700), or call the local dispatch center (435-637-0893).\n "
+     }
+    ],
+    "closed_to_nonresidents_basis": {
+     "rule": "guidebook hunt table colour",
+     "colour": "black",
+     "meaning": "At least one nonresident permit",
+     "file": "2026_biggameapp.pdf",
+     "page": 49,
+     "line": "Henry Mtns DB1000 Aug. 15–Sept. 11",
+     "key_on_page": "BLACK TEXT: At least one nonresident permit • BLUE TEXT: Resident permits only"
+    },
+    "nonresident_may_apply_in_draw": true,
+    "data_file": "UT_2026_hunts.json"
+   }
+  },
+  {
+   "state": "UT",
+   "year": 2026,
+   "hunt_id": "DB1502",
+   "name": "Cache",
+   "species": "deer",
+   "units": [
+    "Cache"
+   ],
+   "area_text": "Box Elder, Cache, Rich and Weber counties—Boundary begins at I-15 and the Utah-Idaho state line; south on I-15 to US-91; east on US-91 to US-89/91; north on US-89/91 to SR-101; east on SR-101 to Hardware Ranch and USFS Road 054 (Ant Flat road); south on USFS Road 054 to SR-39; east on SR-39 to SR-16 in Woodruff; southeast on SR-16 to the Utah-Wyoming state line; north along this state line to the Utah-Idaho state line; west along this state line to I-15. Excludes all CWMUs. USGS 1:100,000 Maps: Tremonton, Logan, Ogden. Boundary questions? Call the Ogden office, 801-476-2740. - A hunting permit does not authorize the permit holder to hunt on Native American trust lands, CWMUs (unless you specifically have a permit for that CWMU) or on National Park lands. Furthermore, it is the responsibility of hunters to learn if hunting is allowed and what specific rules and regulations may apply on National Monuments, National Wildlife Refuges, State Parks, UDWR Wildlife and Waterfowl Management areas, military installations and within the boundaries of cities, towns and municipalities. Written permission is required to hunt private lands.",
+   "weapon": "archery",
+   "season_dates": [
+    {
+     "open": "2026-08-15",
+     "close": "2026-11-30",
+     "open_as_printed": "Aug 15, 2026",
+     "close_as_printed": "Nov 30, 2026",
+     "text": "Aug 15 2026 - Sept 11 2026"
+    }
+   ],
+   "bag_limit": "A “buck deer” is a deer with antlers that are longer than five inches (R657-5-2(2)(e)).",
+   "season_type": "general",
+   "tags_total": 1160,
+   "tags_resident": 836,
+   "tags_nonresident": 93,
+   "closed_to_nonresidents": false,
+   "description": "General Information: Deer can be found across the entire Cache Unit.  Pre-season scouting will increase the chance of finding a buck.  Make sure to acquire written permission before entering private land.\n\nBiologist Notes: Deer can be found throughout the unit at this time of year.  In wet years deer will be dispersed.  In dry years, deer can be found more concentrated around remaining water sources.  Scouting is critical to locate concentrations of deer.  Generally more deer will be found at higher elevations from the Tony Grove area through the Sinks and south to the Hardware Ranch area.\n\nWeather Consideration: Weather is generally warm during the day and cool at night.  Hunters should be prepared to handle harvested animals quickly and get them to town for processing.\n\nSafety Considerations: General back country safety rules apply.",
+   "source": {
+    "file": "hp_hunt_DB1502.json",
+    "page": null,
+    "line": "{\"HUNT_NBR\":\"DB1502\",\"HUNT_YEAR\":2026,\"DUPLICATE_UNTIL_DATE\":\"Nov 30, 2026\",\"PERMIT_QTY\":0,\"SEASON_DATE_TEXT\":\"Aug 15 2026 - Sept 11 2026\",\"SEASON_OPEN_DATE_1\":\"Aug 15, 2026\",\"SEASON_CLOSE_DATE_1\":\"Nov 30, 2026\",\"OTC_SALES_BEGIN_DATE\":\"Jul 1, 2026\",\"OTC_SALES_END_DATE\":\"Nov 30, 2026\",\"QUOTA\":1160,\"QUOTA_RES\":0,\"QUOTA_RES_YOUTH\":0,\"QUOTA_NRES\":0,\"QUOTA_NRES_YOUTH\":0,\"QUOTA_SOLD_DRAW\":0,\"QUOTA_RES_SOLD_DRAW\":0,\"QUOTA_RES_YOUTH_SOLD_DRAW\":0,\"QUOTA_NRES_SOLD_DRAW\":0,\"QUOTA_NRES_YOUTH_SOLD_DRAW\":0,\"QUOTA_OTC\":0,\"QUOTA_RES_OTC\":0,\"QUOTA_RES_YOUTH_OTC\":0,\"QUOTA_NRES_OTC\":0,\"QUOTA_NRES_YOUTH_OTC\":0,\"UPDATED_BY\":\"Phillip Gray\",\"UPDATED_DATE\":\"Jul 10, 2019\",\"HARV_SURV_DUE\":\"Dec 30, 2026\",\"HARV_PENALTY_DATE\":\"Dec 31, 2026\",\"SURRENDER_INFO\":\"Last day to surrender this permit:\\u003cBR\\u003e\\u003cB\\u003e Thursday, July 16, 2026 \\u003c/b\\u003e\\u003cBR\\u003eIf you wish to surrender your permit you must do so by the above date in order to have previously accrued points restored. You will \\u003cB\\u003enot \\u003c/B\\u003e receive a point for the current year.  \\u003ca href\\u003d\\\"https://wildlife.utah.gov/refunds\\\" target\\u003d\\\"_blank\\\"\\u003eClick here for information on surrendering your permit\\u003c/a\\u003e\"}"
+   },
+   "draws": [
+    {
+     "draw_id": "UT-BIGGAME-2026",
+     "application_code": "DB1502",
+     "code_source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 43,
+      "quote": "Cache DB1502 Aug. 15–Sept. 11"
+     },
+     "code_null_reason": null,
+     "choice_note": "General-season buck deer: write this hunt number as one of up to five choices."
+    },
+    {
+     "draw_id": "UT-REMAINING-JUL7-2026",
+     "application_code": "DB1502",
+     "code_source": {
+      "file": "page_remainingpermits_2026-12-23.html",
+      "page": null,
+      "quote": "DB1502 Cache Youth general-season buck deer Archery Aug. 15 - Sept. 11, 2026 232"
+     },
+     "code_null_reason": null,
+     "choice_note": "Listed on the remaining-permits page under 'Youth general-season archery buck deer' (Available beginning July 7, 2026 at 8 a.m.)."
+    },
+    {
+     "draw_id": "UT-BIGGAME-2027",
+     "application_code": "DB1502",
+     "code_source": {
+      "file": "dates_general-season-buck-deer-2027.pdf",
+      "page": 1,
+      "quote": "DB1502 Cache Archery Aug 21 2027 - Sept 17 2027"
+     },
+     "code_null_reason": null,
+     "choice_note": "2027 hunt number as printed in the Division's 2027 list (application dates not out yet)."
+    }
+   ],
+   "youth": {
+    "youth_only": false,
+    "min_age": 12,
+    "max_age": null,
+    "who": "To hunt big game in Utah, you must be at least 12 years old.",
+    "residency": "both",
+    "source": {
+     "file": "2026_field_regs.pdf",
+     "page": 12,
+     "line": "To hunt big game in Utah, you must be at least 12 years old."
+    },
+    "age_rule": [
+     {
+      "file": "2026_field_regs.pdf",
+      "page": 12,
+      "line": "To hunt big game in Utah, you must be at least 12 years old.",
+      "what": "age"
+     },
+     {
+      "file": "2026_field_regs.pdf",
+      "page": 12,
+      "line": "If you are 11 years old, in order to apply for any hunt or point for which you are eligible— including antlerless, limited-entry and once-in-a-lifetime permits—you must also turn 12 by Dec. 31, 2026.",
+      "what": "age to apply"
+     }
+    ],
+    "youth_rules": [
+     {
+      "file": "rule_r657-62.html",
+      "page": 1,
+      "line": "20% of general buck deer permits in each unit are reserved for youth hunters.",
+      "what": "share reserved for youth"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 38,
+      "line": "Twenty percent of Utah’s general-season buck deer permits are allocated to youth in the big game drawing.",
+      "what": "share reserved for youth"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 38,
+      "line": "For the purposes of big game hunting, you are a youth if you will be 17 years of age or younger on July 31, 2026.",
+      "what": "youth age"
+     },
+     {
+      "file": "rule_r657-62.html",
+      "page": 1,
+      "line": "(v) Up to four youth may apply together for youth general deer permits.",
+      "what": "youth groups"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 15,
+      "line": "Permit Resident Nonresident",
+      "what": "price columns"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 15,
+      "line": "Youth general deer $40 $499",
+      "what": "youth price (resident, nonresident)"
+     },
+     {
+      "file": "page_remainingpermits_2026-12-23.html",
+      "page": null,
+      "line": "DB1502 Cache Youth general-season buck deer Archery",
+      "what": "youth archery permit sold July 7"
+     },
+     {
+      "file": "page_remainingpermits_2026-12-23.html",
+      "page": null,
+      "line": "You must be 17 years old or younger on July 31, 2026, to purchase these permits.",
+      "what": "youth age"
+     },
+     {
+      "file": "page_remainingpermits_2026-12-23.html",
+      "page": null,
+      "line": "These are bonus quotas of youth archery permits allocated in addition to the big game draw permits.",
+      "what": "bonus youth permits"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 38,
+      "line": "On July 7, additional youth-only archery deer permits will be available for purchase over the counter at all DWR offices and license agent locations, or online at wildlife.utah.gov.",
+      "what": "how sold"
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 38,
+      "line": "Reminder: Youth who purchase these additional youth archery deer permits will not lose any preference points they’ve accrued for general-season buck deer.",
+      "what": "points kept"
+     },
+     {
+      "file": "2026_field_regs.pdf",
+      "page": 12,
+      "line": "While hunting big game, a person under 16 years old must be accompanied by their parent, legal guardian or other responsible person who is 21 years of age or older and who has been approved by the parent or guardian.",
+      "what": "supervision"
+     }
+    ],
+    "note": null
+   },
+   "steps_note": {
+    "resident": "Have a valid Utah hunting or combination license (2026 Big Game Application Guidebook p. 6); General-season buck deer or Dedicated Hunter, not both (Utah Admin. Code R657-62); Only one permit per species of big game a year (antlerless permits aside) (Utah Admin. Code R657-62); Extended archery areas and the extended-archery-only permit (DB0008): take the annual archery ethics course (2026 Big Game Application Guidebook p. 9). All 13 steps: UT-BIGGAME-2026 requires.",
+    "nonresident": "Have a valid Utah hunting or combination license (2026 Big Game Application Guidebook p. 6); General-season buck deer or Dedicated Hunter, not both (Utah Admin. Code R657-62); Only one permit per species of big game a year (antlerless permits aside) (Utah Admin. Code R657-62); Extended archery areas and the extended-archery-only permit (DB0008): take the annual archery ethics course (2026 Big Game Application Guidebook p. 9). All 13 steps: UT-BIGGAME-2026 requires.",
+    "draw_id": "UT-BIGGAME-2026",
+    "sources": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 6,
+      "line": "Before you can apply for a 2026 big game permit, bonus point or preference point, you must have a valid Utah hunting or combination license.",
+      "quote": "Before you can apply for a 2026 big game permit, bonus point or preference point, you must have a valid Utah hunting or combination license."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 18,
+      "line": "If you were born after Dec. 31, 1965, you must provide proof that you’ve passed a hunter education course approved by the division before you can apply for or obtain a hunting license or a big game permit.",
+      "quote": "If you were born after Dec. 31, 1965, you must provide proof that you’ve passed a hunter education course approved by the division before you can apply for or obtain a hunting license or a big game permit."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 17,
+      "line": "To hunt big game in Utah, you must be at least 12 years old.",
+      "quote": "To hunt big game in Utah, you must be at least 12 years old."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "You drew any type of big game or antlerless permit in 2025, but you didn’t submit a harvest report or pay the late fee (if applicable).",
+      "quote": "You drew any type of big game or antlerless permit in 2025, but you didn’t submit a harvest report or pay the late fee (if applicable)."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "Your big game hunting privilege has been suspended.",
+      "quote": "Your big game hunting privilege has been suspended."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "You’re under a waiting period for the species you want to apply for.",
+      "quote": "You’re under a waiting period for the species you want to apply for."
+     }
+    ],
+    "label": "HuntPlan's short restatement of the Division's steps; the quotes are in the draw record's `requires`."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 1160,
+    "female_limit": null,
+    "resident": 836,
+    "nonresident": 93,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": null,
+    "plain_words": "Utah prints 1,160 permits for this hunt; in the 2026 drawing, 836 for residents and 93 for nonresidents. The drawing page shows 20% set aside for youth. Permits not taken in the drawing are sold later, first come, first served (remaining permits).",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "hp_hunt_DB1502.json",
+     "page": null,
+     "line": "\"QUOTA\":1160"
+    },
+    "sources": [
+     {
+      "file": "hp_hunt_DB1502.json",
+      "page": null,
+      "line": "\"QUOTA\":1160",
+      "field": "QUOTA",
+      "for": "tags_total"
+     },
+     {
+      "file": "ud2026_drawodds_biggame_mht5.json",
+      "page": null,
+      "line": "\"HuntCode\":\"DB1502\"",
+      "field": "ResidentQuotaQuantity",
+      "value": 836,
+      "for": "tags_resident"
+     },
+     {
+      "file": "ud2026_drawodds_biggame_mht5.json",
+      "page": null,
+      "line": "\"HuntCode\":\"DB1502\"",
+      "field": "NonResidentQuotaQuantity",
+      "value": 93,
+      "for": "tags_nonresident"
+     },
+     {
+      "file": "rule_r657-62.html",
+      "page": 1,
+      "line": "Any permits remaining after the drawing are available on the date published in the respective guidebook of the Wildlife Board on a first-come, first-served basis",
+      "for": "remaining permits"
+     }
+    ],
+    "draw_rounds_as_printed": {
+     "ResidentMaxPointRoundQuota": 0,
+     "ResidentRegularRoundQuota": 647,
+     "NonResidentMaxPointRoundQuota": 0,
+     "NonResidentRegularRoundQuota": 72,
+     "IsBonusPoint": false,
+     "YouthQuotaPercentage": 20,
+     "YouthQuotaQuantity": 198,
+     "ResidentYouthQuotaQuantity": 189,
+     "NonResidentYouthQuotaQuantity": 21,
+     "file": "ud2026_drawodds_biggame_mht5.json",
+     "hunt_code": "DB1502",
+     "label": "As printed on the Division's 2026 drawing-odds page for this hunt (field names as the page gives them)."
+    }
+   },
+   "extra": {
+    "hunt_type": "General Season",
+    "sex_type": "Buck",
+    "weapon_as_printed": "Archery",
+    "unit_number_field": "2",
+    "print_hunt_name": "Cache #DB1502-Archery",
+    "waiting_period_years": 0,
+    "draw_designation": null,
+    "quota_fields_as_printed": {
+     "QUOTA": 1160,
+     "QUOTA_RES": 0,
+     "QUOTA_NRES": 0,
+     "QUOTA_RES_YOUTH": 0,
+     "QUOTA_NRES_YOUTH": 0
+    },
+    "boundary_pieces": [
+     {
+      "boundary_id": 29,
+      "boundary_name": "Cache",
+      "boundary_description": "Box Elder, Cache, Rich and Weber counties—Boundary begins at I-15 and the Utah-Idaho state line; south on I-15 to US-91; east on US-91 to US-89/91; north on US-89/91 to SR-101; east on SR-101 to Hardware Ranch and USFS Road 054 (Ant Flat road); south on USFS Road 054 to SR-39; east on SR-39 to SR-16 in Woodruff; southeast on SR-16 to the Utah-Wyoming state line; north along this state line to the Utah-Idaho state line; west along this state line to I-15. Excludes all CWMUs. USGS 1:100,000 Maps: Tremonton, Logan, Ogden. Boundary questions? Call the Ogden office, 801-476-2740. - A hunting permit does not authorize the permit holder to hunt on Native American trust lands, CWMUs (unless you specifically have a permit for that CWMU) or on National Park lands. Furthermore, it is the responsibility of hunters to learn if hunting is allowed and what specific rules and regulations may apply on National Monuments, National Wildlife Refuges, State Parks, UDWR Wildlife and Waterfowl Management areas, military installations and within the boundaries of cities, towns and municipalities. Written permission is required to hunt private lands."
+     }
+    ],
+    "boundary_ids": [
+     29
+    ],
+    "special_provisions": "<BR>Permit holders may NOT hunt on CWMUs",
+    "hunt_notes": null,
+    "hunt_advisories": null,
+    "harvest_report_due": "Dec 30, 2026",
+    "hunt_year_as_printed": 2026,
+    "permit_number_flag": null,
+    "tags_source": "Hunt Planner, with 2026 draw odds page quota for tags_resident, tags_nonresident (permits in the Division's 2026 drawing for this hunt)",
+    "draw_page_quota_2026": {
+     "total": 991,
+     "resident": 836,
+     "nonresident": 93,
+     "file": "ud2026_drawodds_biggame_mht5.json"
+    },
+    "tags_fields_from_draw_page": [
+     "tags_resident",
+     "tags_nonresident"
+    ],
+    "bag_limit_source": {
+     "key": "buck deer",
+     "file": "2026_field_regs.pdf",
+     "page": 44,
+     "crop_box": [
+      208,
+      254,
+      170,
+      16
+     ],
+     "basis": "Hunt Planner sex type 'Buck' (hunt type 'General Season')"
+    },
+    "hunt_information": [
+     {
+      "boundary_id": 0,
+      "General Information": "Deer can be found across the entire Cache Unit.  Pre-season scouting will increase the chance of finding a buck.  Make sure to acquire written permission before entering private land.",
+      "Biologist Notes": "Deer can be found throughout the unit at this time of year.  In wet years deer will be dispersed.  In dry years, deer can be found more concentrated around remaining water sources.  Scouting is critical to locate concentrations of deer.  Generally more deer will be found at higher elevations from the Tony Grove area through the Sinks and south to the Hardware Ranch area.",
+      "Weather Consideration": "Weather is generally warm during the day and cool at night.  Hunters should be prepared to handle harvested animals quickly and get them to town for processing.  ",
+      "Safety Considerations": "General back country safety rules apply."
+     }
+    ],
+    "closed_to_nonresidents_basis": {
+     "rule": "nonresident permits above 0",
+     "permit_source": {
+      "file": "ud2026_drawodds_biggame_mht5.json",
+      "field": "NonResidentQuotaQuantity"
+     }
+    },
+    "nonresident_may_apply_in_draw": true,
+    "otc": {
+     "sold_over_the_counter": false,
+     "how_obtained": "Drawn: the hunt is in the Division's 2026 big game drawing (hunt number printed in the hunt table). Permits left after the drawing are sold over the counter (see when_sold).",
+     "who_may_buy": "residents and nonresidents",
+     "quota_or_cap": 1160,
+     "quota_or_cap_reason": null,
+     "when_sold": "Remaining permits, if any: July 7, 2026",
+     "where_sold": "Purchase permits online at wildlife.utah.gov, or in person at any DWR office or license agent",
+     "price_resident": "$46",
+     "price_nonresident": "$599",
+     "price_reason": null,
+     "quota_or_cap_basis": "the hunt record's tags_total (extra.tags_source)",
+     "who_may_buy_basis": "the hunt record's closed_to_nonresidents (extra.closed_to_nonresidents_basis)",
+     "source_lines": [
+      {
+       "file": "2026_biggameapp.pdf",
+       "page": 43,
+       "line": "Use the hunt number to apply.",
+       "for": "how obtained"
+      },
+      {
+       "file": "2026_biggameapp.pdf",
+       "page": 43,
+       "line": "Permit fee: Resident $46, Nonresident $599",
+       "for": "price"
+      },
+      {
+       "file": "2026_biggameapp.pdf",
+       "page": 13,
+       "line": "Remaining general-season deer permits, if available",
+       "for": "remaining permits (leftover sale)"
+      },
+      {
+       "file": "2026_field_regs.pdf",
+       "page": 17,
+       "line": "Purchase permits online at wildlife.utah.gov, or in person at any DWR office or license agent",
+       "for": "where sold"
+      }
+     ],
+     "label": "HuntPlan's summary of the Division's lines in source_lines (quoted word for word). Prices and dates are as printed."
+    },
+    "data_file": "UT_2026_hunts.json"
+   }
+  },
+  {
+   "state": "UT",
+   "year": 2026,
+   "hunt_id": "EB3000",
+   "name": "Beaver, East",
+   "species": "elk",
+   "units": [
+    "Beaver, East"
+   ],
+   "area_text": "Beaver, Garfield, Iron, Millard, Piute and Sevier counties—Boundary begins at I-15 and I-70; east on I-70 to US-89; south on US-89 to SR-20; west on SR-20 to I-15; north on I-15 to I-70. Excludes all CWMUs. USGS 1:100,000 Maps: Beaver, Panguitch, Richfield. Boundary questions? Call Cedar City office, 435-865-6100. - A hunting permit does not authorize the permit holder to hunt on Native American trust lands, CWMUs (unless you specifically have a permit for that CWMU) or on National Park lands. Furthermore, it is the responsibility of hunters to learn if hunting is allowed and what specific rules and regulations may apply on National Monuments, National Wildlife Refuges, State Parks, UDWR Wildlife and Waterfowl Management areas, military installations and within the boundaries of cities, towns and municipalities. Written permission is required to hunt private lands.",
+   "weapon": "archery",
+   "season_dates": [
+    {
+     "open": "2026-08-15",
+     "close": "2026-09-15",
+     "open_as_printed": "Aug 15, 2026",
+     "close_as_printed": "Sep 15, 2026",
+     "text": "Aug 15 2026 - Sept 15 2026"
+    }
+   ],
+   "bag_limit": "A “bull elk” is an elk with antlers that are longer than five inches (R657-5-2(2)(g)).",
+   "season_type": "controlled",
+   "tags_total": 25,
+   "tags_resident": 22,
+   "tags_nonresident": 3,
+   "closed_to_nonresidents": false,
+   "description": "General Information: The Beaver offers a challenging landscape.  There are large ridges with steep canyons dividing them.  A lot of the canyons and ridges have roads or ATV trails to provide access.  There are plenty of areas to hike and get away from the main roads.  The hunting pressure will drastically decrease after opening weekend.\n\nBiologist Notes: <u>Location of harvest:</u>\nThe majority of hunters choose to hunt the higher elevation areas during the archery hunt.  The areas around Big Johns flat and Big Flat hold large amounts of elk.  There are canyons and areas surrounding those areas where you can get out and hike to get away from people.  There is plenty of water on the mountain for the elk.  However as you hike you can find several unmarked springs.  \nThe northern areas of the unit have recently been through an extensive burn.  As the burned area reestablishes vegetation it attracts large amounts of elk. \n<br>\n<br>\n\n<u>Migration Patterns:</u>  You will find elk from one end of the Beaver to the other.  The elk will start feeling pressured toward the end of the archery hunt with increased rifle hunters scouting for their upcoming hunt.  During the winter months the bulls prefer to stay in the highest elevations.  They will locate wind swept south slopes and wait out the winter.  The cows and calves will migrate to lower elevations.  After the calving season you can find large herds of elk at higher elevation in grassy meadows.  Once the rut begins the bulls begin to herd up smaller herds of cows and the elk seem to spread out through the whole Beaver Range.   \n<br><br>\n\n<u>Scouting Tips:</u>  A good spotting scope and binoculars are essential for scouting elk in this area.  Scouting is most effective late-summer to early fall.  If you are able to place trail cameras on the remote springs and water holes you will be able to pattern the movements of the bulls.  In the hot early fall temperatures I would expect to see the most animals at prime time (1/2 hour before dawn and an hour before sunset).  There are several recovering burned areas that have produced large amounts of grass that is excellent for elk. Elk spend a lot of time in the aspen patches where there is a good understory of grass and forbs.\n<br>\n\nScouting during the summer is effective for learning the areas where you want to hunt.  I would not expect to see the same elk on the same ridge during the summer and also in the fall.  The elk do tend to move before the rut.  I would focus scouting efforts during the first of September.          \n<br>\n<br>\n\n<u>Behavior:</u>  The elk seem to prefer bedding down in the dark conifer timber during the day.  Towards the evening the elk will start to work their way onto the burned faces and points of the ridges.  \n<br>\n\nOnce the bulls shed their velvet they will start to break up from their winter and summer bachelor herds.  They will usually water at least two times a day.  It is not unusual for elk to graze through the night.  As the hunt progresses and if colder weather moves in, the elk will start to come into the rut.  Before they start to herd the cows up the bulls are very susceptible to cow elk calls.  I have had success calling bulls in from far distances in the unit with the use of a cow call in early September.  As elk get closer to the rut they will become more vocal and will start to round up small herds of cows.  The larger bulls will usually try to keep their cows away from contending bulls.  It is normal to have one herd bull and other bulls surrounding the cows at a distance.  \n<br><br>\n\nDuring this hunt it is effective to hunt water holes early on the hunt.  Later in the hunt it is more efficient to call and locate the bulls and try to get them to come to cow calls.\n\nWeather Consideration: The weather on this hunt unit can vary dramatically during the hunting season.  Be prepared for rain, lightning, and high temperatures.  Storms can cause muddy road conditions and flash floods in this region.\n\nSafety Considerations: This is a very remote location with some areas with limited access.  Cellular phone coverage is very spotty on this hunt unit.  Digital cell phones may show several bars but cannot always connect due to the distance to the cell towers.  Satellite phones do work in the area.  The biologist suggests hand held radios and even a \"Spot Tracker\" type of satellite messaging device for safety.  Make sure someone knows where you plan to camp and when you will return.\n<br>\n<br>\n\nThe Beaver Mountains has a moderate bear population. Keep a clean camp and put your garbage in a place that is inaccessible to bears.  If you do have problems with bears please report them to the DWR Southern Regional Office as soon as possible (435-865-6100).",
+   "source": {
+    "file": "hp_hunt_EB3000.json",
+    "page": null,
+    "line": "{\"HUNT_NBR\":\"EB3000\",\"HUNT_YEAR\":2026,\"DUPLICATE_UNTIL_DATE\":\"Sep 15, 2026\",\"PERMIT_QTY\":0,\"SEASON_DATE_TEXT\":\"Aug 15 2026 - Sept 15 2026\",\"SEASON_OPEN_DATE_1\":\"Aug 15, 2026\",\"SEASON_CLOSE_DATE_1\":\"Sep 15, 2026\",\"OTC_SALES_BEGIN_DATE\":\"Jul 1, 2026\",\"OTC_SALES_END_DATE\":\"Sep 15, 2026\",\"QUOTA\":25,\"QUOTA_RES\":22,\"QUOTA_RES_YOUTH\":0,\"QUOTA_NRES\":3,\"QUOTA_NRES_YOUTH\":0,\"QUOTA_SOLD_DRAW\":0,\"QUOTA_RES_SOLD_DRAW\":0,\"QUOTA_RES_YOUTH_SOLD_DRAW\":0,\"QUOTA_NRES_SOLD_DRAW\":0,\"QUOTA_NRES_YOUTH_SOLD_DRAW\":0,\"QUOTA_OTC\":0,\"QUOTA_RES_OTC\":0,\"QUOTA_RES_YOUTH_OTC\":0,\"QUOTA_NRES_OTC\":0,\"QUOTA_NRES_YOUTH_OTC\":0,\"HARV_SURV_DUE\":\"Oct 15, 2026\",\"HARV_PENALTY_DATE\":\"Oct 16, 2026\",\"SURRENDER_INFO\":\"Last day to surrender this permit:\\u003cBR\\u003e\\u003cB\\u003e July 16, 2026 \\u003c/b\\u003e\\u003cBR\\u003eIf you wish to surrender your permit you must do so by the above date in order to have previously accrued points restored. You will \\u003cB\\u003enot \\u003c/B\\u003e receive a point for the current year.  \\u003ca href\\u003d\\\"https://wildlife.utah.gov/refunds\\\" target\\u003d\\\"_blank\\\"\\u003eClick here for information on surrendering your permit\\u003c/a\\u003e\"}"
+   },
+   "draws": [
+    {
+     "draw_id": "UT-BIGGAME-2026",
+     "application_code": "EB3000",
+     "code_source": {
+      "file": "2026_biggameapp.pdf",
+      "page": 54,
+      "quote": "Beaver, East EB3000 Aug. 15–Sept. 15"
+     },
+     "code_null_reason": null,
+     "choice_note": "Write this hunt number as a choice; the number of limited-entry / once-in-a-lifetime choices is not printed in the Division's text HuntPlan holds."
+    },
+    {
+     "draw_id": "UT-BIGGAME-2027",
+     "application_code": "EB3000",
+     "code_source": {
+      "file": "dates_limited-entry-bull-elk-2027.pdf",
+      "page": 1,
+      "quote": "EB3000 Beaver, East Archery Aug 21 2027 - Sept 21 2027"
+     },
+     "code_null_reason": null,
+     "choice_note": "2027 hunt number as printed in the Division's 2027 list (application dates not out yet)."
+    }
+   ],
+   "youth": {
+    "youth_only": false,
+    "min_age": 12,
+    "max_age": null,
+    "who": "To hunt big game in Utah, you must be at least 12 years old.",
+    "residency": "not stated",
+    "source": {
+     "file": "2026_field_regs.pdf",
+     "page": 12,
+     "line": "To hunt big game in Utah, you must be at least 12 years old."
+    },
+    "age_rule": [
+     {
+      "file": "2026_field_regs.pdf",
+      "page": 12,
+      "line": "To hunt big game in Utah, you must be at least 12 years old.",
+      "what": "age"
+     },
+     {
+      "file": "2026_field_regs.pdf",
+      "page": 12,
+      "line": "If you are 11 years old, in order to apply for any hunt or point for which you are eligible— including antlerless, limited-entry and once-in-a-lifetime permits—you must also turn 12 by Dec. 31, 2026.",
+      "what": "age to apply"
+     }
+    ],
+    "youth_rules": [
+     {
+      "file": "2026_field_regs.pdf",
+      "page": 12,
+      "line": "While hunting big game, a person under 16 years old must be accompanied by their parent, legal guardian or other responsible person who is 21 years of age or older and who has been approved by the parent or guardian.",
+      "what": "supervision"
+     }
+    ],
+    "note": null
+   },
+   "steps_note": {
+    "resident": "Have a valid Utah hunting or combination license (2026 Big Game Application Guidebook p. 6); Not under a waiting period for the species (limited-entry buck deer and bull elk 5 years, buck pronghorn 2 years; none for general season) (2026 Big Game Application Guidebook p. 24); Residents: apply for at most one limited-entry permit or bonus point and one once-in-a-lifetime permit or bonus point; not a permit and a bonus point for the same species (2026 Big Game Application Guidebook p. 23); Extended archery areas and the extended-archery-only permit (DB0008): take the annual archery ethics course (2026 Big Game Application Guidebook p. 9). All 13 steps: UT-BIGGAME-2026 requires.",
+    "nonresident": "Have a valid Utah hunting or combination license (2026 Big Game Application Guidebook p. 6); Not under a waiting period for the species (limited-entry buck deer and bull elk 5 years, buck pronghorn 2 years; none for general season) (2026 Big Game Application Guidebook p. 24); Nonresidents: apply for permits or bonus points for any limited-entry and once-in-a-lifetime species, but not a permit and a bonus point for the same species; no CWMU permits in this drawing (2026 Big Game Application Guidebook p. 23); Extended archery areas and the extended-archery-only permit (DB0008): take the annual archery ethics course (2026 Big Game Application Guidebook p. 9). All 13 steps: UT-BIGGAME-2026 requires.",
+    "draw_id": "UT-BIGGAME-2026",
+    "sources": [
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 6,
+      "line": "Before you can apply for a 2026 big game permit, bonus point or preference point, you must have a valid Utah hunting or combination license.",
+      "quote": "Before you can apply for a 2026 big game permit, bonus point or preference point, you must have a valid Utah hunting or combination license."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 18,
+      "line": "If you were born after Dec. 31, 1965, you must provide proof that you’ve passed a hunter education course approved by the division before you can apply for or obtain a hunting license or a big game permit.",
+      "quote": "If you were born after Dec. 31, 1965, you must provide proof that you’ve passed a hunter education course approved by the division before you can apply for or obtain a hunting license or a big game permit."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 17,
+      "line": "To hunt big game in Utah, you must be at least 12 years old.",
+      "quote": "To hunt big game in Utah, you must be at least 12 years old."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "You drew any type of big game or antlerless permit in 2025, but you didn’t submit a harvest report or pay the late fee (if applicable).",
+      "quote": "You drew any type of big game or antlerless permit in 2025, but you didn’t submit a harvest report or pay the late fee (if applicable)."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "Your big game hunting privilege has been suspended.",
+      "quote": "Your big game hunting privilege has been suspended."
+     },
+     {
+      "file": "2026_biggameapp.pdf",
+      "page": 24,
+      "line": "You’re under a waiting period for the species you want to apply for.",
+      "quote": "You’re under a waiting period for the species you want to apply for."
+     }
+    ],
+    "label": "HuntPlan's short restatement of the Division's steps; the quotes are in the draw record's `requires`."
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 25,
+    "female_limit": null,
+    "resident": 22,
+    "nonresident": 3,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": null,
+    "plain_words": "Utah prints 25 permits for this hunt; in the 2026 drawing, 22 for residents and 3 for nonresidents. Of the resident permits, 11 are in the round for applicants with the most bonus points and 10 in the regular round (the drawing page's figures). Permits not taken in the drawing are sold later, first come, first served (remaining permits).",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "hp_hunt_EB3000.json",
+     "page": null,
+     "line": "\"QUOTA\":25"
+    },
+    "sources": [
+     {
+      "file": "hp_hunt_EB3000.json",
+      "page": null,
+      "line": "\"QUOTA\":25",
+      "field": "QUOTA",
+      "for": "tags_total"
+     },
+     {
+      "file": "hp_hunt_EB3000.json",
+      "page": null,
+      "line": "\"QUOTA_RES\":22",
+      "field": "QUOTA_RES",
+      "for": "tags_resident"
+     },
+     {
+      "file": "hp_hunt_EB3000.json",
+      "page": null,
+      "line": "\"QUOTA_NRES\":3",
+      "field": "QUOTA_NRES",
+      "for": "tags_nonresident"
+     },
+     {
+      "file": "rule_r657-62.html",
+      "page": 1,
+      "line": "Any permits remaining after the drawing are available on the date published in the respective guidebook of the Wildlife Board on a first-come, first-served basis",
+      "for": "remaining permits"
+     }
+    ],
+    "draw_rounds_as_printed": {
+     "ResidentMaxPointRoundQuota": 11,
+     "ResidentRegularRoundQuota": 10,
+     "NonResidentMaxPointRoundQuota": 2,
+     "NonResidentRegularRoundQuota": 1,
+     "IsBonusPoint": true,
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "hunt_code": "EB3000",
+     "label": "As printed on the Division's 2026 drawing-odds page for this hunt (field names as the page gives them)."
+    }
+   },
+   "extra": {
+    "hunt_type": "Limited Entry",
+    "sex_type": "Bull",
+    "weapon_as_printed": "Archery",
+    "unit_number_field": null,
+    "print_hunt_name": "Beaver, East - Hunt #EB3000 - Archery",
+    "waiting_period_years": 5,
+    "draw_designation": "P",
+    "quota_fields_as_printed": {
+     "QUOTA": 25,
+     "QUOTA_RES": 22,
+     "QUOTA_NRES": 3,
+     "QUOTA_RES_YOUTH": 0,
+     "QUOTA_NRES_YOUTH": 0
+    },
+    "boundary_pieces": [
+     {
+      "boundary_id": 685,
+      "boundary_name": "Beaver, East",
+      "boundary_description": "Beaver, Garfield, Iron, Millard, Piute and Sevier counties—Boundary begins at I-15 and I-70; east on I-70 to US-89; south on US-89 to SR-20; west on SR-20 to I-15; north on I-15 to I-70. Excludes all CWMUs. USGS 1:100,000 Maps: Beaver, Panguitch, Richfield. Boundary questions? Call Cedar City office, 435-865-6100. - A hunting permit does not authorize the permit holder to hunt on Native American trust lands, CWMUs (unless you specifically have a permit for that CWMU) or on National Park lands. Furthermore, it is the responsibility of hunters to learn if hunting is allowed and what specific rules and regulations may apply on National Monuments, National Wildlife Refuges, State Parks, UDWR Wildlife and Waterfowl Management areas, military installations and within the boundaries of cities, towns and municipalities. Written permission is required to hunt private lands."
+     }
+    ],
+    "boundary_ids": [
+     685
+    ],
+    "special_provisions": "<BR>Permit holders may NOT hunt on CWMUs",
+    "hunt_notes": null,
+    "hunt_advisories": null,
+    "harvest_report_due": "Oct 15, 2026",
+    "hunt_year_as_printed": 2026,
+    "permit_number_flag": null,
+    "tags_source": "Hunt Planner",
+    "draw_page_quota_2026": {
+     "total": 24,
+     "resident": 21,
+     "nonresident": 3,
+     "file": "ud2026_drawodds_biggame_mht9.json"
+    },
+    "bag_limit_source": {
+     "key": "bull elk",
+     "file": "2026_field_regs.pdf",
+     "page": 49,
+     "crop_box": [
+      200,
+      185,
+      178,
+      18
+     ],
+     "basis": "Hunt Planner sex type 'Bull' (hunt type 'Limited Entry')"
+    },
+    "hunt_information": [
+     {
+      "boundary_id": 0,
+      "General Information": "The Beaver offers a challenging landscape.  There are large ridges with steep canyons dividing them.  A lot of the canyons and ridges have roads or ATV trails to provide access.  There are plenty of areas to hike and get away from the main roads.  The hunting pressure will drastically decrease after opening weekend.  \n\n",
+      "Biologist Notes": "<u>Location of harvest:</u>\nThe majority of hunters choose to hunt the higher elevation areas during the archery hunt.  The areas around Big Johns flat and Big Flat hold large amounts of elk.  There are canyons and areas surrounding those areas where you can get out and hike to get away from people.  There is plenty of water on the mountain for the elk.  However as you hike you can find several unmarked springs.  \nThe northern areas of the unit have recently been through an extensive burn.  As the burned area reestablishes vegetation it attracts large amounts of elk. \n<br>\n<br>\n\n<u>Migration Patterns:</u>  You will find elk from one end of the Beaver to the other.  The elk will start feeling pressured toward the end of the archery hunt with increased rifle hunters scouting for their upcoming hunt.  During the winter months the bulls prefer to stay in the highest elevations.  They will locate wind swept south slopes and wait out the winter.  The cows and calves will migrate to lower elevations.  After the calving season you can find large herds of elk at higher elevation in grassy meadows.  Once the rut begins the bulls begin to herd up smaller herds of cows and the elk seem to spread out through the whole Beaver Range.   \n<br><br>\n\n<u>Scouting Tips:</u>  A good spotting scope and binoculars are essential for scouting elk in this area.  Scouting is most effective late-summer to early fall.  If you are able to place trail cameras on the remote springs and water holes you will be able to pattern the movements of the bulls.  In the hot early fall temperatures I would expect to see the most animals at prime time (1/2 hour before dawn and an hour before sunset).  There are several recovering burned areas that have produced large amounts of grass that is excellent for elk. Elk spend a lot of time in the aspen patches where there is a good understory of grass and forbs.\n<br>\n\nScouting during the summer is effective for learning the areas where you want to hunt.  I would not expect to see the same elk on the same ridge during the summer and also in the fall.  The elk do tend to move before the rut.  I would focus scouting efforts during the first of September.          \n<br>\n<br>\n\n<u>Behavior:</u>  The elk seem to prefer bedding down in the dark conifer timber during the day.  Towards the evening the elk will start to work their way onto the burned faces and points of the ridges.  \n<br>\n\nOnce the bulls shed their velvet they will start to break up from their winter and summer bachelor herds.  They will usually water at least two times a day.  It is not unusual for elk to graze through the night.  As the hunt progresses and if colder weather moves in, the elk will start to come into the rut.  Before they start to herd the cows up the bulls are very susceptible to cow elk calls.  I have had success calling bulls in from far distances in the unit with the use of a cow call in early September.  As elk get closer to the rut they will become more vocal and will start to round up small herds of cows.  The larger bulls will usually try to keep their cows away from contending bulls.  It is normal to have one herd bull and other bulls surrounding the cows at a distance.  \n<br><br>\n\nDuring this hunt it is effective to hunt water holes early on the hunt.  Later in the hunt it is more efficient to call and locate the bulls and try to get them to come to cow calls.",
+      "Weather Consideration": "The weather on this hunt unit can vary dramatically during the hunting season.  Be prepared for rain, lightning, and high temperatures.  Storms can cause muddy road conditions and flash floods in this region.   ",
+      "Safety Considerations": "This is a very remote location with some areas with limited access.  Cellular phone coverage is very spotty on this hunt unit.  Digital cell phones may show several bars but cannot always connect due to the distance to the cell towers.  Satellite phones do work in the area.  The biologist suggests hand held radios and even a \"Spot Tracker\" type of satellite messaging device for safety.  Make sure someone knows where you plan to camp and when you will return.\n<br>\n<br>\n\nThe Beaver Mountains has a moderate bear population. Keep a clean camp and put your garbage in a place that is inaccessible to bears.  If you do have problems with bears please report them to the DWR Southern Regional Office as soon as possible (435-865-6100).\n"
+     }
+    ],
+    "closed_to_nonresidents_basis": {
+     "rule": "guidebook hunt table colour",
+     "colour": "black",
+     "meaning": "At least one nonresident permit",
+     "file": "2026_biggameapp.pdf",
+     "page": 54,
+     "line": "Beaver, East EB3000 Aug. 15–Sept. 15",
+     "key_on_page": "BLACK TEXT: At least one nonresident permit • BLUE TEXT: Resident permits only"
+    },
+    "nonresident_may_apply_in_draw": true,
+    "data_file": "UT_2026_hunts.json"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1120 @@
+{
+ "state": "WY",
+ "file": "odds",
+ "format": "_shared/APP_FORMAT.md",
+ "join_key_used": "hunt_id",
+ "fixture_of": {
+  "path": "/home/user/orhuntplan/state-data/wy/app/odds.json",
+  "records_selected": 14,
+  "original_indexes": [
+   816,
+   817,
+   818,
+   819,
+   820,
+   925,
+   926,
+   927,
+   928,
+   929,
+   2839,
+   2840,
+   2841,
+   2842
+  ],
+  "selection": "001-1 elk, 001-1 bighorn sheep, 016-4 elk"
+ },
+ "record_count": 14,
+ "records": [
+  {
+   "state": "WY",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "001-1",
+   "species": "elk",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": 975,
+   "tags_available": 83,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "wgfd_draw_2026_elk_randdraw_res_m33894.pdf",
+     "page": 1,
+     "line": "001    1      ANY ELK                      83                975             183             123"
+    }
+   ],
+   "extra": {
+    "season_heading": null,
+    "odds_year_note": "2026 drawing (results June 2026) for the 2026 seasons in data/WY_2026_hunts.json; not last year's draw.",
+    "drawing": "Resident",
+    "report_name": "Demand Report - Resident Elk",
+    "draw_method": "random",
+    "license_price": "regular",
+    "applicants_second_choice": 183,
+    "applicants_third_choice": 123,
+    "computed": false,
+    "totals_added_up": false,
+    "totals_label": null,
+    "lowest_whole_point_level_drawn": null,
+    "null_reason": "The 2026 random-draw report prints the quota and the first, second and third choice applicants only: no licenses issued and no percent, so nothing is worked out."
+   }
+  },
+  {
+   "state": "WY",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "001-1",
+   "species": "elk",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 381,
+   "tags_available": 6,
+   "tags_drawn_first_choice": 6,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 1.6,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Wyoming Game and Fish Department.",
+   "lowest_point_level_drawn": "17",
+   "by_point_level": [
+    {
+     "point_level": 18,
+     "applicants": 2,
+     "drawn": 2,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "point_level_printed": "18",
+      "quota_printed": 6,
+      "computed": true,
+      "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Wyoming Game and Fish Department."
+     }
+    },
+    {
+     "point_level": null,
+     "applicants": 0,
+     "drawn": 0,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": null,
+     "extra": {
+      "point_level_printed": "< 18",
+      "quota_printed": 4,
+      "computed": false,
+      "computed_label": null
+     }
+    },
+    {
+     "point_level": 17,
+     "applicants": 5,
+     "drawn": 4,
+     "odds_pct_published": 80,
+     "drawn_pct_computed": 80,
+     "extra": {
+      "point_level_printed": "17",
+      "quota_printed": 4,
+      "computed": true,
+      "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Wyoming Game and Fish Department."
+     }
+    },
+    {
+     "point_level": null,
+     "applicants": 374,
+     "drawn": null,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": null,
+     "extra": {
+      "point_level_printed": "< 17",
+      "quota_printed": 0,
+      "computed": false,
+      "computed_label": null
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+     "page": 1,
+     "line": "001    1      ANY ELK                       6        2       18              2        100.00%"
+    },
+    {
+     "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+     "page": 1,
+     "line": "                                            4        0     < 18              0        100.00%"
+    },
+    {
+     "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+     "page": 1,
+     "line": "                                            4        4       17              5         80.00%"
+    },
+    {
+     "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+     "page": 1,
+     "line": "                                            0              < 17            374          0.00%"
+    }
+   ],
+   "extra": {
+    "season_heading": null,
+    "odds_year_note": "2026 drawing (results June 2026) for the 2026 seasons in data/WY_2026_hunts.json; not last year's draw.",
+    "drawing": "Nonresident Preference Point",
+    "report_name": "Demand Report - Non-Resident Elk",
+    "draw_method": "preference point",
+    "license_price": "regular",
+    "applicants_second_choice": null,
+    "applicants_third_choice": null,
+    "computed": true,
+    "totals_added_up": true,
+    "totals_label": "Added up by HuntPlan from the agency's printed point-level lines. The agency prints no total for a hunt.",
+    "lowest_whole_point_level_drawn": 17,
+    "null_reason": "odds_pct_published is printed per point level only (by_point_level); the report prints no percent for the whole hunt. Blank Issued cells (printed on lines with a quota of 0) are left out of tags_drawn_first_choice."
+   }
+  },
+  {
+   "state": "WY",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "001-1",
+   "species": "elk",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 375,
+   "tags_available": 1,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "wgfd_draw_2026_elk_randdraw_nr_m33779.pdf",
+     "page": 1,
+     "line": "001    1      ANY ELK                       1                375              61              21"
+    }
+   ],
+   "extra": {
+    "season_heading": null,
+    "odds_year_note": "2026 drawing (results June 2026) for the 2026 seasons in data/WY_2026_hunts.json; not last year's draw.",
+    "drawing": "Nonresident Random",
+    "report_name": "Demand Report - Non-Resident Elk",
+    "draw_method": "random",
+    "license_price": "regular",
+    "applicants_second_choice": 61,
+    "applicants_third_choice": 21,
+    "computed": false,
+    "totals_added_up": false,
+    "totals_label": null,
+    "lowest_whole_point_level_drawn": null,
+    "null_reason": "The 2026 random-draw report prints the quota and the first, second and third choice applicants only: no licenses issued and no percent, so nothing is worked out."
+   }
+  },
+  {
+   "state": "WY",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "001-1",
+   "species": "elk",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 82,
+   "tags_available": 5,
+   "tags_drawn_first_choice": 5,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 6.1,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Wyoming Game and Fish Department.",
+   "lowest_point_level_drawn": "15",
+   "by_point_level": [
+    {
+     "point_level": 15,
+     "applicants": 8,
+     "drawn": 5,
+     "odds_pct_published": 62.5,
+     "drawn_pct_computed": 62.5,
+     "extra": {
+      "point_level_printed": "15",
+      "quota_printed": 5,
+      "computed": true,
+      "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Wyoming Game and Fish Department."
+     }
+    },
+    {
+     "point_level": null,
+     "applicants": 74,
+     "drawn": null,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": null,
+     "extra": {
+      "point_level_printed": "< 15",
+      "quota_printed": 0,
+      "computed": false,
+      "computed_label": null
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "wgfd_draw_2026_elk_pps_nrspec_m33776.pdf",
+     "page": 1,
+     "line": "001    1      ANY ELK                       5        5       15              8         62.50%"
+    },
+    {
+     "file": "wgfd_draw_2026_elk_pps_nrspec_m33776.pdf",
+     "page": 1,
+     "line": "                                            0              < 15             74          0.00%"
+    }
+   ],
+   "extra": {
+    "season_heading": null,
+    "odds_year_note": "2026 drawing (results June 2026) for the 2026 seasons in data/WY_2026_hunts.json; not last year's draw.",
+    "drawing": "Nonresident Special Preference Point",
+    "report_name": "Demand Report - Non-Resident Elk",
+    "draw_method": "preference point",
+    "license_price": "special",
+    "applicants_second_choice": null,
+    "applicants_third_choice": null,
+    "computed": true,
+    "totals_added_up": true,
+    "totals_label": "Added up by HuntPlan from the agency's printed point-level lines. The agency prints no total for a hunt.",
+    "lowest_whole_point_level_drawn": 15,
+    "null_reason": "odds_pct_published is printed per point level only (by_point_level); the report prints no percent for the whole hunt. Blank Issued cells (printed on lines with a quota of 0) are left out of tags_drawn_first_choice."
+   }
+  },
+  {
+   "state": "WY",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "001-1",
+   "species": "elk",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 77,
+   "tags_available": 1,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "wgfd_draw_2026_elk_randdraw_nrspec_m33778.pdf",
+     "page": 1,
+     "line": "001    1      ANY ELK                       1                 77               5               0"
+    }
+   ],
+   "extra": {
+    "season_heading": null,
+    "odds_year_note": "2026 drawing (results June 2026) for the 2026 seasons in data/WY_2026_hunts.json; not last year's draw.",
+    "drawing": "Nonresident Special Random",
+    "report_name": "Demand Report - Non-Resident Elk",
+    "draw_method": "random",
+    "license_price": "special",
+    "applicants_second_choice": 5,
+    "applicants_third_choice": 0,
+    "computed": false,
+    "totals_added_up": false,
+    "totals_label": null,
+    "lowest_whole_point_level_drawn": null,
+    "null_reason": "The 2026 random-draw report prints the quota and the first, second and third choice applicants only: no licenses issued and no percent, so nothing is worked out."
+   }
+  },
+  {
+   "state": "WY",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "016-4",
+   "species": "elk",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": 251,
+   "tags_available": 252,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "wgfd_draw_2026_elk_randdraw_res_m33894.pdf",
+     "page": 1,
+     "line": "016    4      ANTLERLESS ELK              252                251             295             120"
+    }
+   ],
+   "extra": {
+    "season_heading": null,
+    "odds_year_note": "2026 drawing (results June 2026) for the 2026 seasons in data/WY_2026_hunts.json; not last year's draw.",
+    "drawing": "Resident",
+    "report_name": "Demand Report - Resident Elk",
+    "draw_method": "random",
+    "license_price": "regular",
+    "applicants_second_choice": 295,
+    "applicants_third_choice": 120,
+    "computed": false,
+    "totals_added_up": false,
+    "totals_label": null,
+    "lowest_whole_point_level_drawn": null,
+    "null_reason": "The 2026 random-draw report prints the quota and the first, second and third choice applicants only: no licenses issued and no percent, so nothing is worked out."
+   }
+  },
+  {
+   "state": "WY",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "016-4",
+   "species": "elk",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 56,
+   "tags_available": 30,
+   "tags_drawn_first_choice": 30,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 53.6,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Wyoming Game and Fish Department.",
+   "lowest_point_level_drawn": "0",
+   "by_point_level": [
+    {
+     "point_level": 6,
+     "applicants": 2,
+     "drawn": 2,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "point_level_printed": "6",
+      "quota_printed": 30,
+      "computed": true,
+      "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Wyoming Game and Fish Department."
+     }
+    },
+    {
+     "point_level": null,
+     "applicants": 0,
+     "drawn": 0,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": null,
+     "extra": {
+      "point_level_printed": "< 6",
+      "quota_printed": 28,
+      "computed": false,
+      "computed_label": null
+     }
+    },
+    {
+     "point_level": 5,
+     "applicants": 0,
+     "drawn": 0,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": null,
+     "extra": {
+      "point_level_printed": "5",
+      "quota_printed": 28,
+      "computed": false,
+      "computed_label": null
+     }
+    },
+    {
+     "point_level": null,
+     "applicants": 0,
+     "drawn": 0,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": null,
+     "extra": {
+      "point_level_printed": "< 5",
+      "quota_printed": 28,
+      "computed": false,
+      "computed_label": null
+     }
+    },
+    {
+     "point_level": 4,
+     "applicants": 1,
+     "drawn": 1,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "point_level_printed": "4",
+      "quota_printed": 28,
+      "computed": true,
+      "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Wyoming Game and Fish Department."
+     }
+    },
+    {
+     "point_level": null,
+     "applicants": 0,
+     "drawn": 0,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": null,
+     "extra": {
+      "point_level_printed": "< 4",
+      "quota_printed": 27,
+      "computed": false,
+      "computed_label": null
+     }
+    },
+    {
+     "point_level": 3,
+     "applicants": 1,
+     "drawn": 1,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "point_level_printed": "3",
+      "quota_printed": 27,
+      "computed": true,
+      "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Wyoming Game and Fish Department."
+     }
+    },
+    {
+     "point_level": null,
+     "applicants": 0,
+     "drawn": 0,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": null,
+     "extra": {
+      "point_level_printed": "< 3",
+      "quota_printed": 26,
+      "computed": false,
+      "computed_label": null
+     }
+    },
+    {
+     "point_level": 2,
+     "applicants": 3,
+     "drawn": 3,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "point_level_printed": "2",
+      "quota_printed": 26,
+      "computed": true,
+      "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Wyoming Game and Fish Department."
+     }
+    },
+    {
+     "point_level": null,
+     "applicants": 0,
+     "drawn": 0,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": null,
+     "extra": {
+      "point_level_printed": "< 2",
+      "quota_printed": 23,
+      "computed": false,
+      "computed_label": null
+     }
+    },
+    {
+     "point_level": 1,
+     "applicants": 5,
+     "drawn": 5,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "point_level_printed": "1",
+      "quota_printed": 23,
+      "computed": true,
+      "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Wyoming Game and Fish Department."
+     }
+    },
+    {
+     "point_level": null,
+     "applicants": 4,
+     "drawn": 4,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "point_level_printed": "< 1",
+      "quota_printed": 18,
+      "computed": true,
+      "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Wyoming Game and Fish Department."
+     }
+    },
+    {
+     "point_level": 0,
+     "applicants": 40,
+     "drawn": 14,
+     "odds_pct_published": 35,
+     "drawn_pct_computed": 35,
+     "extra": {
+      "point_level_printed": "0",
+      "quota_printed": 14,
+      "computed": true,
+      "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Wyoming Game and Fish Department."
+     }
+    },
+    {
+     "point_level": null,
+     "applicants": 0,
+     "drawn": null,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": null,
+     "extra": {
+      "point_level_printed": "< 0",
+      "quota_printed": 0,
+      "computed": false,
+      "computed_label": null
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+     "page": 3,
+     "line": "016    4      ANTLERLESS ELK               30        2        6              2        100.00%"
+    },
+    {
+     "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+     "page": 3,
+     "line": "                                           28        0      < 6              0        100.00%"
+    },
+    {
+     "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+     "page": 3,
+     "line": "                                           28        0        5              0        100.00%"
+    },
+    {
+     "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+     "page": 3,
+     "line": "                                           28        0      < 5              0        100.00%"
+    },
+    {
+     "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+     "page": 3,
+     "line": "                                           28        1        4              1        100.00%"
+    },
+    {
+     "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+     "page": 3,
+     "line": "                                           27        0      < 4              0        100.00%"
+    },
+    {
+     "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+     "page": 3,
+     "line": "                                           27        1        3              1        100.00%"
+    },
+    {
+     "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+     "page": 3,
+     "line": "                                           26        0      < 3              0        100.00%"
+    },
+    {
+     "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+     "page": 3,
+     "line": "                                           26        3        2              3        100.00%"
+    },
+    {
+     "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+     "page": 3,
+     "line": "                                           23        0      < 2              0        100.00%"
+    },
+    {
+     "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+     "page": 3,
+     "line": "                                           23        5        1              5        100.00%"
+    },
+    {
+     "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+     "page": 3,
+     "line": "                                           18        4      < 1              4        100.00%"
+    },
+    {
+     "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+     "page": 3,
+     "line": "                                           14       14        0             40         35.00%"
+    },
+    {
+     "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+     "page": 3,
+     "line": "                                            0               < 0              0          0.00%"
+    }
+   ],
+   "extra": {
+    "season_heading": null,
+    "odds_year_note": "2026 drawing (results June 2026) for the 2026 seasons in data/WY_2026_hunts.json; not last year's draw.",
+    "drawing": "Nonresident Preference Point",
+    "report_name": "Demand Report - Non-Resident Elk",
+    "draw_method": "preference point",
+    "license_price": "regular",
+    "applicants_second_choice": null,
+    "applicants_third_choice": null,
+    "computed": true,
+    "totals_added_up": true,
+    "totals_label": "Added up by HuntPlan from the agency's printed point-level lines. The agency prints no total for a hunt.",
+    "lowest_whole_point_level_drawn": 0,
+    "null_reason": "odds_pct_published is printed per point level only (by_point_level); the report prints no percent for the whole hunt. Blank Issued cells (printed on lines with a quota of 0) are left out of tags_drawn_first_choice."
+   }
+  },
+  {
+   "state": "WY",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "016-4",
+   "species": "elk",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 26,
+   "tags_available": 10,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "wgfd_draw_2026_elk_randdraw_nr_m33779.pdf",
+     "page": 1,
+     "line": "016    4      ANTLERLESS ELK               10                 26              19               4"
+    }
+   ],
+   "extra": {
+    "season_heading": null,
+    "odds_year_note": "2026 drawing (results June 2026) for the 2026 seasons in data/WY_2026_hunts.json; not last year's draw.",
+    "drawing": "Nonresident Random",
+    "report_name": "Demand Report - Non-Resident Elk",
+    "draw_method": "random",
+    "license_price": "regular",
+    "applicants_second_choice": 19,
+    "applicants_third_choice": 4,
+    "computed": false,
+    "totals_added_up": false,
+    "totals_label": null,
+    "lowest_whole_point_level_drawn": null,
+    "null_reason": "The 2026 random-draw report prints the quota and the first, second and third choice applicants only: no licenses issued and no percent, so nothing is worked out."
+   }
+  },
+  {
+   "state": "WY",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "016-4",
+   "species": "elk",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 6,
+   "tags_available": 15,
+   "tags_drawn_first_choice": 6,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 100,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Wyoming Game and Fish Department.",
+   "lowest_point_level_drawn": "0",
+   "by_point_level": [
+    {
+     "point_level": null,
+     "applicants": 0,
+     "drawn": 0,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": null,
+     "extra": {
+      "point_level_printed": "< 1",
+      "quota_printed": 15,
+      "computed": false,
+      "computed_label": null
+     }
+    },
+    {
+     "point_level": 0,
+     "applicants": 6,
+     "drawn": 6,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "point_level_printed": "0",
+      "quota_printed": 15,
+      "computed": true,
+      "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Wyoming Game and Fish Department."
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "wgfd_draw_2026_elk_pps_nrspec_m33776.pdf",
+     "page": 2,
+     "line": "016    4      ANTLERLESS ELK               15        0      < 1              0        100.00%"
+    },
+    {
+     "file": "wgfd_draw_2026_elk_pps_nrspec_m33776.pdf",
+     "page": 2,
+     "line": "                                           15        6        0              6        100.00%"
+    }
+   ],
+   "extra": {
+    "season_heading": null,
+    "odds_year_note": "2026 drawing (results June 2026) for the 2026 seasons in data/WY_2026_hunts.json; not last year's draw.",
+    "drawing": "Nonresident Special Preference Point",
+    "report_name": "Demand Report - Non-Resident Elk",
+    "draw_method": "preference point",
+    "license_price": "special",
+    "applicants_second_choice": null,
+    "applicants_third_choice": null,
+    "computed": true,
+    "totals_added_up": true,
+    "totals_label": "Added up by HuntPlan from the agency's printed point-level lines. The agency prints no total for a hunt.",
+    "lowest_whole_point_level_drawn": 0,
+    "null_reason": "odds_pct_published is printed per point level only (by_point_level); the report prints no percent for the whole hunt."
+   }
+  },
+  {
+   "state": "WY",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "016-4",
+   "species": "elk",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 0,
+   "tags_available": 5,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "wgfd_draw_2026_elk_randdraw_nrspec_m33778.pdf",
+     "page": 1,
+     "line": "016    4      ANTLERLESS ELK                5                  0               1               1"
+    }
+   ],
+   "extra": {
+    "season_heading": null,
+    "odds_year_note": "2026 drawing (results June 2026) for the 2026 seasons in data/WY_2026_hunts.json; not last year's draw.",
+    "drawing": "Nonresident Special Random",
+    "report_name": "Demand Report - Non-Resident Elk",
+    "draw_method": "random",
+    "license_price": "special",
+    "applicants_second_choice": 1,
+    "applicants_third_choice": 1,
+    "computed": false,
+    "totals_added_up": false,
+    "totals_label": null,
+    "lowest_whole_point_level_drawn": null,
+    "null_reason": "The 2026 random-draw report prints the quota and the first, second and third choice applicants only: no licenses issued and no percent, so nothing is worked out."
+   }
+  },
+  {
+   "state": "WY",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "001-1",
+   "species": "bighorn sheep",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": 329,
+   "tags_available": 10,
+   "tags_drawn_first_choice": 10,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 3,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Wyoming Game and Fish Department.",
+   "lowest_point_level_drawn": "20",
+   "by_point_level": [
+    {
+     "point_level": 24,
+     "applicants": 1,
+     "drawn": 1,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "point_level_printed": "24",
+      "quota_printed": 10,
+      "computed": true,
+      "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Wyoming Game and Fish Department."
+     }
+    },
+    {
+     "point_level": 23,
+     "applicants": 0,
+     "drawn": 0,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": null,
+     "extra": {
+      "point_level_printed": "23",
+      "quota_printed": 9,
+      "computed": false,
+      "computed_label": null
+     }
+    },
+    {
+     "point_level": 22,
+     "applicants": 1,
+     "drawn": 1,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "point_level_printed": "22",
+      "quota_printed": 9,
+      "computed": true,
+      "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Wyoming Game and Fish Department."
+     }
+    },
+    {
+     "point_level": 21,
+     "applicants": 3,
+     "drawn": 3,
+     "odds_pct_published": 100,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "point_level_printed": "21",
+      "quota_printed": 8,
+      "computed": true,
+      "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Wyoming Game and Fish Department."
+     }
+    },
+    {
+     "point_level": 20,
+     "applicants": 12,
+     "drawn": 5,
+     "odds_pct_published": 41.67,
+     "drawn_pct_computed": 41.7,
+     "extra": {
+      "point_level_printed": "20",
+      "quota_printed": 5,
+      "computed": true,
+      "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Wyoming Game and Fish Department."
+     }
+    },
+    {
+     "point_level": null,
+     "applicants": 312,
+     "drawn": null,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": null,
+     "extra": {
+      "point_level_printed": "< 20",
+      "quota_printed": 0,
+      "computed": false,
+      "computed_label": null
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "wgfd_draw_2026_bighornsheep_pps_res_m33783.pdf",
+     "page": 1,
+     "line": "001    1      ANY RAM                      10        1       24              1        100.00%"
+    },
+    {
+     "file": "wgfd_draw_2026_bighornsheep_pps_res_m33783.pdf",
+     "page": 1,
+     "line": "                                            9        0       23              0        100.00%"
+    },
+    {
+     "file": "wgfd_draw_2026_bighornsheep_pps_res_m33783.pdf",
+     "page": 1,
+     "line": "                                            9        1       22              1        100.00%"
+    },
+    {
+     "file": "wgfd_draw_2026_bighornsheep_pps_res_m33783.pdf",
+     "page": 1,
+     "line": "                                            8        3       21              3        100.00%"
+    },
+    {
+     "file": "wgfd_draw_2026_bighornsheep_pps_res_m33783.pdf",
+     "page": 1,
+     "line": "                                            5        5       20             12         41.67%"
+    },
+    {
+     "file": "wgfd_draw_2026_bighornsheep_pps_res_m33783.pdf",
+     "page": 1,
+     "line": "                                            0              < 20            312          0.00%"
+    }
+   ],
+   "extra": {
+    "season_heading": null,
+    "odds_year_note": "2026 drawing (results June 2026) for the 2026 seasons in data/WY_2026_hunts.json; not last year's draw.",
+    "drawing": "Resident Preference Point",
+    "report_name": "Demand Report - Resident Bighorn Sheep",
+    "draw_method": "preference point",
+    "license_price": "regular",
+    "applicants_second_choice": null,
+    "applicants_third_choice": null,
+    "computed": true,
+    "totals_added_up": true,
+    "totals_label": "Added up by HuntPlan from the agency's printed point-level lines. The agency prints no total for a hunt.",
+    "lowest_whole_point_level_drawn": 20,
+    "null_reason": "odds_pct_published is printed per point level only (by_point_level); the report prints no percent for the whole hunt. Blank Issued cells (printed on lines with a quota of 0) are left out of tags_drawn_first_choice."
+   }
+  },
+  {
+   "state": "WY",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "001-1",
+   "species": "bighorn sheep",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": 319,
+   "tags_available": 3,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "wgfd_draw_2026_bighornsheep_randdraw_res_m33785.pdf",
+     "page": 1,
+     "line": "001    1      ANY RAM                       3                319               0               0"
+    }
+   ],
+   "extra": {
+    "season_heading": null,
+    "odds_year_note": "2026 drawing (results June 2026) for the 2026 seasons in data/WY_2026_hunts.json; not last year's draw.",
+    "drawing": "Resident Random",
+    "report_name": "Demand Report - Resident Bighorn Sheep",
+    "draw_method": "random",
+    "license_price": "regular",
+    "applicants_second_choice": 0,
+    "applicants_third_choice": 0,
+    "computed": false,
+    "totals_added_up": false,
+    "totals_label": null,
+    "lowest_whole_point_level_drawn": null,
+    "null_reason": "The 2026 random-draw report prints the quota and the first, second and third choice applicants only: no licenses issued and no percent, so nothing is worked out."
+   }
+  },
+  {
+   "state": "WY",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "001-1",
+   "species": "bighorn sheep",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 41,
+   "tags_available": 1,
+   "tags_drawn_first_choice": 1,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 2.4,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Wyoming Game and Fish Department.",
+   "lowest_point_level_drawn": "26",
+   "by_point_level": [
+    {
+     "point_level": 26,
+     "applicants": 6,
+     "drawn": 1,
+     "odds_pct_published": 16.67,
+     "drawn_pct_computed": 16.7,
+     "extra": {
+      "point_level_printed": "26",
+      "quota_printed": 1,
+      "computed": true,
+      "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Wyoming Game and Fish Department."
+     }
+    },
+    {
+     "point_level": null,
+     "applicants": 35,
+     "drawn": null,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": null,
+     "extra": {
+      "point_level_printed": "< 26",
+      "quota_printed": 0,
+      "computed": false,
+      "computed_label": null
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "wgfd_draw_2026_bighornsheep_pps_nr_m33782.pdf",
+     "page": 1,
+     "line": "001    1      ANY RAM                       1        1       26              6         16.67%"
+    },
+    {
+     "file": "wgfd_draw_2026_bighornsheep_pps_nr_m33782.pdf",
+     "page": 1,
+     "line": "                                            0              < 26             35          0.00%"
+    }
+   ],
+   "extra": {
+    "season_heading": null,
+    "odds_year_note": "2026 drawing (results June 2026) for the 2026 seasons in data/WY_2026_hunts.json; not last year's draw.",
+    "drawing": "Nonresident Preference Point",
+    "report_name": "Demand Report - Non-Resident Bighorn Sheep",
+    "draw_method": "preference point",
+    "license_price": "regular",
+    "applicants_second_choice": null,
+    "applicants_third_choice": null,
+    "computed": true,
+    "totals_added_up": true,
+    "totals_label": "Added up by HuntPlan from the agency's printed point-level lines. The agency prints no total for a hunt.",
+    "lowest_whole_point_level_drawn": 26,
+    "null_reason": "odds_pct_published is printed per point level only (by_point_level); the report prints no percent for the whole hunt. Blank Issued cells (printed on lines with a quota of 0) are left out of tags_drawn_first_choice."
+   }
+  },
+  {
+   "state": "WY",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "001-1",
+   "species": "bighorn sheep",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 40,
+   "tags_available": 0,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "wgfd_draw_2026_bighornsheep_randdraw_nr_m33784.pdf",
+     "page": 1,
+     "line": "001    1      ANY RAM                       0                 40               0               0"
+    }
+   ],
+   "extra": {
+    "season_heading": null,
+    "odds_year_note": "2026 drawing (results June 2026) for the 2026 seasons in data/WY_2026_hunts.json; not last year's draw.",
+    "drawing": "Nonresident Random",
+    "report_name": "Demand Report - Non-Resident Bighorn Sheep",
+    "draw_method": "random",
+    "license_price": "regular",
+    "applicants_second_choice": 0,
+    "applicants_third_choice": 0,
+    "computed": false,
+    "totals_added_up": false,
+    "totals_label": null,
+    "lowest_whole_point_level_drawn": null,
+    "null_reason": "The 2026 random-draw report prints the quota and the first, second and third choice applicants only: no licenses issued and no percent, so nothing is worked out."
+   }
+  }
+ ]
+}

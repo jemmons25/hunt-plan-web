@@ -1,0 +1,597 @@
+// Western planner: mounts on #western-plan (data-states='[{slug, st, name, ready}]').
+//
+// The app repo's planner engine (/engine/western/, copied unchanged by scripts/sync-western-planner.mjs) runs here
+// on each state's inputs (src/plan-emit.mjs): /data/w/<slug>/planner/meta.json and pub-<group>-<n>.json for
+// everyone, and for subscribers the paid parts from /api/w/planner (odds, draw history, paid hunt features).
+// engine/western/adapter.js joinBundle puts them back together. Without the paid parts the engine sees no odds
+// and no history, so every chance, years-until and earlier year is shown locked (never "not published").
+// Every label the engine returns (computed_label, costLabel, RANK_LABEL, not_a_forecast) is shown as it is.
+//
+// The profile (hunters, home states, weapons, points in every state's own point systems, party, preferences) is
+// the engine's WHP-PROFILE. It is kept in this browser (localStorage) for everyone, and in the account
+// (PUT /api/profile { western }) when signed in. Import and export as a WHP-PROFILE text code.
+
+import { api, esc, getMe, initHeader, setStatus, toast, focusEl, signInHref } from './lib.js';
+import * as E from '/engine/western/index.js';
+import { joinBundle, groupOf, groupsForProfile } from '/engine/western/adapter.js';
+import {
+  LOCAL_PROFILE, LOCAL_SETTINGS, KIND_WORDS, MAX_HUNTERS, LONG_YEARS, US_STATES,
+  stateAccess, partUrls, mergeParts, huntHref, reasonsShown, splitLong, pointInputs, withPoint, readPointValue,
+} from './western-plan-lib.js';
+
+
+const readLocal = (k, fb) => { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } };
+const writeLocal = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ } };
+const todayIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const STYLE_WORDS = { trophy: 'Trophy', opportunity: 'Opportunity', balanced: 'Balanced' };
+const RES_WORDS = { R: 'Resident', NR: 'Nonresident' };
+const jsonCache = new Map();
+
+async function getJson(url) {
+  if (!jsonCache.has(url)) {
+    jsonCache.set(url, fetch(url, { credentials: 'same-origin', headers: { Accept: 'application/json' } }).then(async (res) => {
+      const type = res.headers.get('content-type') || '';
+      if (!res.ok || !type.includes('json')) return { ok: false, status: res.status, data: null };
+      return { ok: true, status: res.status, data: await res.json() };
+    }).catch(() => ({ ok: false, status: 0, data: null })));
+  }
+  const r = await jsonCache.get(url);
+  if (!r.ok) jsonCache.delete(url);
+  return r;
+}
+
+async function init(root) {
+  initHeader();
+  const states = JSON.parse(root.dataset.states || '[]');
+  const bySlug = Object.fromEntries(states.map((s) => [s.slug, s]));
+  const bySt = Object.fromEntries(states.map((s) => [s.st, s]));
+  root.setAttribute('aria-busy', 'true');
+  root.innerHTML = '<p class="small" role="status">Loading the planner…</p>';
+
+  const [me, indexRes] = await Promise.all([getMe(), getJson('/data/w/planner.json')]);
+  const index = indexRes.ok ? indexRes.data : { states: {} };
+  const ready = states.filter((s) => index.states && index.states[s.slug]);
+  const signedIn = !!me;
+
+  // Profile: the account's copy when signed in, else this browser's.
+  let profile = null;
+  let accountNote = '';
+  if (signedIn) {
+    const r = await api('/api/profile');
+    if (r.ok && r.data && r.data.western) profile = r.data.western;
+    else if (!r.ok) accountNote = r.error || 'Your saved planner profile could not be loaded.';
+  }
+  if (!profile) profile = readLocal(LOCAL_PROFILE, null);
+  const checked = profile ? E.validateProfile(profile) : { profile: null, problems: [] };
+  profile = checked.profile && !checked.problems.length ? checked.profile : E.createProfile();
+  if (!profile.hunters.length) E.addHunter(profile, { name: 'Me', home_state: null, weapons: ['rifle'] });
+  const settings = { states: ready.slice(0, 3).map((s) => s.slug), party: profile.parties.length > 0, ...readLocal(LOCAL_SETTINGS, {}) };
+  settings.states = (settings.states || []).filter((s) => index.states && index.states[s]);
+  root.removeAttribute('aria-busy');
+
+  const metas = new Map();
+  async function meta(slug) {
+    if (!metas.has(slug)) {
+      const r = await getJson(`/data/w/${slug}/planner/meta.json`);
+      if (r.ok) metas.set(slug, r.data);
+      else return null;
+    }
+    return metas.get(slug);
+  }
+  await Promise.all(settings.states.map(meta));
+
+  let last = null;
+  render();
+
+  /* ------------------------------------------------------------------ setup -- */
+
+  function speciesChoices() {
+    const counts = new Map();
+    for (const slug of settings.states) {
+      const s = index.states[slug];
+      for (const [g, x] of Object.entries((s && s.groups) || {})) counts.set(g, (counts.get(g) || 0) + (x.hunts || 0));
+    }
+    const order = E.BIG_GAME_GROUPS;
+    return [...counts.entries()].sort((a, b) => {
+      const ia = order.indexOf(a[0]); const ib = order.indexOf(b[0]);
+      if (ia >= 0 || ib >= 0) return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+      return a[0].localeCompare(b[0]);
+    });
+  }
+
+  function render() {
+    const prefs = profile.preferences;
+    root.innerHTML = `
+    <div class="pl wp">
+      ${signedIn ? '' : `<div class="callout pl-local" role="note"><strong>Saved in this browser.</strong> Your hunters and points stay on this device. <a href="${esc(signInHref())}">Sign in or create an account</a> to keep them in your account too.</div>`}
+      ${accountNote ? `<div class="callout hp-warn" role="alert">${esc(accountNote)}</div>` : ''}
+      <form class="pl-setup" novalidate>
+        <fieldset class="pl-box"><legend>States to plan</legend>
+          <div class="hp-checks">${states.map((s) => {
+            const on = index.states && index.states[s.slug];
+            return `<label class="hp-check"><input type="checkbox" name="state" value="${esc(s.slug)}"${settings.states.includes(s.slug) ? ' checked' : ''}${on ? '' : ' disabled'}> ${esc(s.name)}${on ? '' : ' <span class="pill pill-soon">Data Coming Soon</span>'}</label>`;
+          }).join('')}</div>
+        </fieldset>
+        <fieldset class="pl-box"><legend>Hunters in your party</legend>
+          ${profile.hunters.map((h, i) => hunterHTML(h, i)).join('')}
+          <div class="hp-row">
+            ${profile.hunters.length < MAX_HUNTERS ? '<button type="button" class="btn btn-sm hp-btn-forest" data-add-hunter>Add a hunter</button>' : ''}
+            ${profile.hunters.length > 1 ? `<label class="hp-check"><input type="checkbox" name="party"${settings.party ? ' checked' : ''}> Plan us as one party (apply together where the state allows it)</label>` : ''}
+          </div>
+        </fieldset>
+        <fieldset class="pl-box"><legend>What you want</legend>
+          <p class="hf-hint" id="wp-sp-hint">Pick at least one species. The planner downloads only these species’ hunts.</p>
+          <div class="hp-checks" aria-describedby="wp-sp-hint">${speciesChoices().map(([g, n]) => `<label class="hp-check"><input type="checkbox" name="species" value="${esc(g)}"${prefs.species.includes(g) ? ' checked' : ''}> ${esc(g)} <span class="small">(${n.toLocaleString('en-US')})</span></label>`).join('') || '<span class="small">Choose a state first.</span>'}</div>
+          <p class="wp-sub" id="wp-months-h">Months you can hunt</p>
+          <div class="hp-checks" role="group" aria-labelledby="wp-months-h">${E.MONTH_LABELS.map((m, i) => `<label class="hp-check"><input type="checkbox" name="month" value="${i + 1}"${prefs.months.includes(i + 1) ? ' checked' : ''}> ${esc(m)}</label>`).join('')}</div>
+          <div class="hp-grid">
+            <label>Trophy or opportunity<select name="style">${E.HUNT_STYLES.map((s) => `<option value="${esc(s)}"${prefs.style === s ? ' selected' : ''}>${esc(STYLE_WORDS[s] || s)}</option>`).join('')}</select></label>
+            <label>How sure you want to be<select name="certainty">${E.CERTAINTY_STYLES.map((c) => `<option${prefs.certainty === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
+            <label>Yearly budget, all states ($)<input name="budget" type="number" min="0" max="1000000" step="1" inputmode="numeric" value="${prefs.budget_per_year ?? ''}"></label>
+          </div>
+          <label class="wp-strategy">Plan style<select name="strategy">${E.STRATEGIES.map((s) => `<option value="${esc(s.key)}"${prefs.strategy === s.key ? ' selected' : ''}>${esc(s.title)}: ${esc(s.text)}</option>`).join('')}</select></label>
+        </fieldset>
+        <div class="hp-row">
+          <button type="submit" class="btn btn-accent">Build my plan</button>
+          <button type="button" class="btn hp-btn-quiet" data-export>Copy my profile code</button>
+          <button type="button" class="btn hp-btn-quiet" data-import-open>Import a code</button>
+        </div>
+        <div class="wp-code" data-code-box hidden>
+          <label>Profile code<textarea rows="4" data-code spellcheck="false" autocomplete="off"></textarea></label>
+          <p class="hf-hint">Paste a Western HuntPlan code (WHP-PROFILE) or an OR HuntPlan points code (ORHP-POINTS), then import it.</p>
+          <div class="hp-row"><button type="button" class="btn btn-sm hp-btn-forest" data-import>Import</button><button type="button" class="hp-link-btn" data-code-close>Close</button></div>
+        </div>
+      </form>
+      <p class="pl-status hp-status" role="status" aria-live="polite" hidden></p>
+      <div class="pl-out wp-out"></div>
+    </div>`;
+    if (last) renderPlan(last);
+  }
+
+  function hunterHTML(h, i) {
+    const id = esc(h.id);
+    const wanted = profile.preferences.species;
+    const pointsHTML = settings.states.map((slug) => {
+      const m = metas.get(slug);
+      if (!m) return '';
+      const res = E.residencyFor(h, m.st);
+      const inputs = pointInputs(m, h, res, wanted, E.speciesMatches);
+      const kinds = [...new Set(((m.planner && m.planner.point_systems) || []).map((s) => s.kind))];
+      const none = kinds.every((k) => k === 'none');
+      return `<fieldset class="acct-points wp-points"><legend>${esc(bySlug[slug].name)} <span class="small">(${esc(RES_WORDS[res] || res)})</span></legend>
+        ${inputs.length ? `<div class="hp-grid hp-grid-points">${inputs.map((x) => `<label>${esc(x.system.agency_name || x.system.system_id)}${x.species ? `: ${esc(x.species)}` : ''}
+          <span class="hf-hint">${esc(KIND_WORDS[x.system.kind] || x.system.kind)}</span>
+          <input type="text" inputmode="decimal" autocomplete="off" value="${x.value ?? ''}" placeholder="Not entered" data-points data-hunter="${id}" data-st="${esc(m.st)}" data-sys="${esc(x.system.system_id)}" data-sp="${esc(x.species || '')}"></label>`).join('')}</div>`
+          : `<p class="small">${none ? `${esc(m.agency)} draws without points.` : 'No point system here for the species you picked.'}</p>`}
+      </fieldset>`;
+    }).join('');
+    return `<div class="wp-hunter" data-hunter-box="${id}">
+      <div class="hp-grid">
+        <label>Name<input name="h-name" data-hunter="${id}" value="${esc(h.name)}" maxlength="60" autocomplete="off"></label>
+        <label>Home state<select name="h-home" data-hunter="${id}"><option value="">Choose…</option>${US_STATES.map(([c, n]) => `<option value="${c}"${h.home_state === c ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+        <label>Age (optional)<input name="h-age" data-hunter="${id}" type="number" min="0" max="120" inputmode="numeric" value="${h.age ?? ''}"></label>
+      </div>
+      <div class="hp-checks">
+        ${E.WEAPONS.map((w) => `<label class="hp-check"><input type="checkbox" name="h-weapon" data-hunter="${id}" value="${esc(w)}"${h.weapons.includes(w) ? ' checked' : ''}> ${esc(w)}</label>`).join('')}
+      </div>
+      <div class="hp-checks">
+        <label class="hp-check"><input type="checkbox" name="h-youth" data-hunter="${id}"${h.youth ? ' checked' : ''}> Youth hunter</label>
+        <label class="hp-check"><input type="checkbox" name="h-alien" data-hunter="${id}"${h.nonresident_alien ? ' checked' : ''}> Not a U.S. citizen</label>
+        ${profile.hunters.length > 1 ? `<button type="button" class="hp-link-btn hp-danger-link" data-remove-hunter="${id}">Remove ${esc(h.name || `hunter ${i + 1}`)}</button>` : ''}
+      </div>
+      ${h.home_state ? '' : '<p class="hf-hint">Choose a home state so each state reads you as a resident or a nonresident.</p>'}
+      <details class="wp-points-box"${i === 0 ? ' open' : ''}><summary>${esc(h.name || 'Hunter')}’s points in each state</summary>
+        <p class="hf-hint">Leave a box blank if you don’t know it. Blank is “not entered”, never zero.</p>
+        ${pointsHTML || '<p class="small">Choose a state to enter points.</p>'}
+      </details>
+    </div>`;
+  }
+
+  function hunterOf(id) { return profile.hunters.find((h) => h.id === id); }
+
+  function update(id, changes) {
+    try { E.updateHunter(profile, id, changes); } catch (err) { toast(err.message, 'error'); return false; }
+    persist();
+    return true;
+  }
+
+  function readPrefs() {
+    const form = root.querySelector('.pl-setup');
+    const fd = new FormData(form);
+    const budget = String(fd.get('budget') || '').trim();
+    try {
+      E.setPreferences(profile, {
+        species: fd.getAll('species').map(String),
+        months: fd.getAll('month').map(Number),
+        style: String(fd.get('style') || 'balanced'),
+        certainty: String(fd.get('certainty') || 'Moderate 75%+'),
+        strategy: String(fd.get('strategy') || 'Balanced 5-Year'),
+        budget_per_year: budget === '' ? null : Number(budget),
+      });
+    } catch (err) { toast(err.message, 'error'); return false; }
+    settings.party = !!fd.get('party');
+    syncParty();
+    persist();
+    return true;
+  }
+
+  function syncParty() {
+    const ids = profile.hunters.map((h) => h.id);
+    if (settings.party && ids.length > 1) profile.parties = [{ id: (profile.parties[0] && profile.parties[0].id) || 'party-1', name: 'My party', hunter_ids: ids, note: null }];
+    else profile.parties = [];
+  }
+
+  let saveTimer = null;
+  function persist() {
+    profile.updated_utc = new Date().toISOString();
+    writeLocal(LOCAL_PROFILE, profile);
+    writeLocal(LOCAL_SETTINGS, settings);
+    if (signedIn) { clearTimeout(saveTimer); saveTimer = setTimeout(saveAccount, 1200); }
+  }
+
+  async function saveAccount() {
+    const r = await api('/api/profile', { method: 'PUT', body: { western: profile } });
+    const status = root.querySelector('.pl-status');
+    if (!r.ok) setStatus(status, r.unauthorized ? 'Your session ended. Sign in again to save to your account; your entries are kept in this browser.' : `Not saved to your account: ${r.error}`, 'error');
+  }
+
+  /* ------------------------------------------------------------------ build -- */
+
+  async function build() {
+    if (!readPrefs()) return;
+    const status = root.querySelector('.pl-status');
+    const out = root.querySelector('.pl-out');
+    const { problems } = E.validateProfile(profile);
+    if (problems.length) { setStatus(status, problems.join(' '), 'error'); return; }
+    if (!settings.states.length) { setStatus(status, 'Choose at least one state.', 'error'); focusEl(root.querySelector('[name=state]')); return; }
+    if (!profile.preferences.species.length) { setStatus(status, 'Pick at least one species.', 'error'); focusEl(root.querySelector('[name=species]')); return; }
+    const noHome = profile.hunters.find((h) => !h.home_state);
+    if (noHome) { setStatus(status, `Choose a home state for ${noHome.name}.`, 'error'); focusEl(root.querySelector(`[name=h-home][data-hunter="${CSS.escape(noHome.id)}"]`)); return; }
+
+    out.setAttribute('aria-busy', 'true');
+    setStatus(status, 'Loading hunt data…');
+    const bundles = {};
+    const access = {};
+    const empty = [];
+    const failed = [];
+    for (const slug of settings.states) {
+      const m = await meta(slug);
+      if (!m) { failed.push(bySlug[slug].name); continue; }
+      const groups = groupsForProfile(profile, m);
+      if (!groups.length) { empty.push(bySlug[slug].name); continue; }
+      access[m.st] = stateAccess(me, slug);
+      const plan = partUrls(slug, m, groups, access[m.st]);
+      const files = plan.reduce((n, p) => n + p.pub.length + p.paid.length, 0);
+      setStatus(status, `Loading ${bySlug[slug].name}: ${groups.join(', ')} (${files} file${files === 1 ? '' : 's'})…`);
+      const parts = [];
+      let lockedNow = false;
+      for (const p of plan) {
+        const [pubDocs, paidDocs] = await Promise.all([
+          Promise.all(p.pub.map((u) => getJson(u).then((r) => (r.ok ? r.data : null)))),
+          Promise.all(p.paid.map((u) => getJson(u).then((r) => (r.ok ? r.data : (r.status === 403 ? (lockedNow = true, null) : null))))),
+        ]);
+        if (pubDocs.some((d) => !d)) { failed.push(`${bySlug[slug].name} ${p.group}`); continue; }
+        parts.push(mergeParts(p.group, pubDocs, access[m.st] === 'included' ? paidDocs : null));
+      }
+      if (lockedNow) access[m.st] = 'locked';
+      if (!parts.length) continue;
+      bundles[m.st] = joinBundle(m, parts);
+      if (!bundles[m.st].paid) access[m.st] = 'locked';
+    }
+    if (!Object.keys(bundles).length) {
+      out.removeAttribute('aria-busy');
+      out.innerHTML = `<div class="empty-state hp-empty"><h2>No hunts to plan</h2><p>${esc(empty.length ? `No ${profile.preferences.species.join(', ')} hunts in ${empty.join(', ')}.` : 'The hunt data could not be loaded. Check your connection and try again.')}</p></div>`;
+      setStatus(status, failed.length ? `Could not load: ${failed.join(', ')}.` : '', failed.length ? 'error' : 'info');
+      return;
+    }
+    setStatus(status, 'Building your plan…');
+    await new Promise((r) => setTimeout(r, 0));
+    const today = todayIso();
+    let plan;
+    let suggestions;
+    try {
+      plan = E.buildPlan(bundles, profile, { today });
+      suggestions = profile.hunters.map((h) => E.suggestHunts(bundles, profile, { hunterId: h.id, today, limit: 12, perGroup: 3 }));
+    } catch (err) {
+      console.error(err);
+      out.removeAttribute('aria-busy');
+      setStatus(status, 'The plan could not be built from this data. Please report it on the Report data page.', 'error');
+      return;
+    }
+    last = { plan, suggestions, bundles, access, empty, failed, today };
+    out.removeAttribute('aria-busy');
+    renderPlan(last);
+    setStatus(status, [failed.length ? `Could not load: ${failed.join(', ')}.` : '', signedIn ? 'Plan built. Your entries are saved to your account.' : 'Plan built. Your entries are saved in this browser.'].filter(Boolean).join(' '), failed.length ? 'error' : 'success');
+    if (signedIn) { clearTimeout(saveTimer); saveAccount(); }
+    focusEl(root.querySelector('#wp-out-h'));
+  }
+
+  /* ----------------------------------------------------------------- render -- */
+
+  const stName = (st) => (bySt[st] ? bySt[st].name : st);
+  const isLocked = (st) => !last || last.access[st] !== 'included';
+  const lockBox = (title, items) => `<section class="pro-lock wp-lock"><div class="pro-lock-head"><span class="pill pill-pro">Pro</span><h4>${esc(title)}</h4></div>
+    ${items && items.length ? `<ul class="checks">${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    <p class="pro-lock-cta"><span>Draw chances and draw history come with a subscription that covers the state.</span> <a class="btn btn-accent btn-sm" href="/pricing/">See plans</a>${signedIn ? '' : ` <a class="btn btn-ghost btn-ghost-dark btn-sm" href="${esc(signInHref())}">Sign in</a>`}</p></section>`;
+  const lockInline = (what) => `<span class="wp-locked"><span class="pill pill-pro">Pro</span> ${esc(what)}</span>`;
+  const list = (items, cls = '') => (items && items.length ? `<ul class="${cls}">${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+
+  function huntLink(l) {
+    const st = bySt[l.state];
+    const href = st ? huntHref(st.slug, metas.get(st.slug), l.record_id) : null;
+    const code = `${l.state} ${l.hunt_id}`;
+    return href ? `<a class="hp-code" href="${esc(href)}">${esc(code)}</a>` : `<span class="hp-code">${esc(code)}</span>`;
+  }
+
+  function deadlineText(d) {
+    if (!d) return '';
+    const when = d.apply_close ? `${d.apply_open ? `${d.apply_open} to ` : ''}${d.apply_close}` : (d.apply_open ? `opens ${d.apply_open}` : '');
+    const lp = d.last_published;
+    const last = lp ? `last published ${typeof lp === 'object' ? [lp.apply_close, lp.as_printed ? `(${lp.as_printed})` : ''].filter(Boolean).join(' ') : lp}` : '';
+    return [d.name || d.draw_id, when, d.status, d.as_printed, last].filter(Boolean).join(' · ');
+  }
+
+  function chanceHTML(l, locked) {
+    if (locked) return `<p class="wp-chance">${lockInline('Draw chance at your points')}</p>`;
+    const c = l.chance || {};
+    return `<p class="wp-chance"><strong>Chance:</strong> ${esc(c.words || 'No draw figures recorded.')}${c.computed_label ? ` <span class="wp-label">${esc(c.computed_label)}</span>` : ''}</p>`;
+  }
+
+  function yearsHTML(y, locked, planYear) {
+    if (locked) return `<p class="wp-years">${lockInline('Years until your points reach it')}</p>`;
+    if (!y) return '';
+    if (y.years === null || y.years === undefined) return y.reason ? `<p class="wp-years small">${esc(y.reason)}</p>` : '';
+    return `<p class="wp-years"><strong>${y.years === 0 ? 'Your points reach it now' : `${y.years} more year${y.years === 1 ? '' : 's'} of points${planYear ? ` (about ${planYear + y.years})` : ''}`}</strong>
+      <span class="wp-forecast">Not a forecast. ${esc(y.not_a_forecast || '')}</span>${y.computed_label ? ` <span class="wp-label">${esc(y.computed_label)}</span>` : ''}${y.note ? ` <span class="small">${esc(y.note)}</span>` : ''}</p>`;
+  }
+
+  function costHTML(cost) {
+    if (!cost) return '';
+    if (!cost.known) return `<p class="small"><strong>Cost:</strong> not recorded${cost.reason ? ` (${esc(cost.reason)})` : ''}.</p>`;
+    return `<p class="wp-cost"><strong>To apply:</strong> ${esc(cost.to_apply.words)} · <strong>Tag if drawn:</strong> ${esc(cost.if_drawn.words)} <span class="wp-label">${esc(cost.computed_label)}</span></p>`;
+  }
+
+  function earlierHTML(rows, locked) {
+    if (locked || !rows || !rows.length) return '';
+    return `<details class="wp-earlier"><summary>Earlier years (${rows.length})</summary><div class="pl-grid-wrap"><table class="table"><thead><tr><th scope="col">Year</th><th scope="col">Pool</th><th scope="col">Applicants</th><th scope="col">Drawn</th><th scope="col">Lowest level drawn</th><th scope="col">Match</th></tr></thead>
+      <tbody>${rows.map((y) => `<tr><td>${esc(y.year)}</td><td>${esc(y.pool || '')}</td><td>${esc(y.applicants ?? '')}</td><td>${esc(y.drawn ?? '')}</td><td>${esc(y.lowest_point_level_drawn ?? '')}</td><td>${esc(y.description_words || y.match || '')}</td></tr>`).join('')}</tbody></table></div></details>`;
+  }
+
+  const placeHTML = (l) => {
+    const text = [l.name, l.area_text].filter(Boolean).join(' · ');
+    return text.length > 120 ? `<details class="wp-place"><summary>${esc(text.slice(0, 60))}…</summary><span class="small">${esc(text)}</span></details>` : `<span class="pl-hunt-name">${esc(text)}</span>`;
+  };
+
+  function lineHTML(l, { planYear, extra = '' } = {}) {
+    const locked = isLocked(l.state);
+    const reasons = reasonsShown(l, locked);
+    // Over-the-counter lines have no drawing: nothing is locked on them.
+    const otc = l.action === 'buy over the counter';
+    return `<li class="pl-app wp-line pl-act-${l.action === 'apply' ? 'apply' : (/build/.test(l.action || '') ? 'build' : 'random')}">
+      <span class="pl-choice">${esc(stName(l.state))} · ${esc(l.action || '')}${l.choice ? ` · ${esc(l.choice)} choice` : ''}</span>
+      <span>${huntLink(l)} <span class="small">${esc(l.species || '')} · ${esc(RES_WORDS[l.residency] || l.residency || '')}</span></span>
+      ${placeHTML(l)}
+      ${l.weapon && l.weapon.flag ? `<span class="wp-flag">${esc(l.weapon.flag)}</span>` : (l.weapon && l.weapon.words ? `<span class="small">${esc(l.weapon.words)}</span>` : '')}
+      ${l.why_chosen ? `<span class="wp-why"><strong>Why:</strong> ${esc(l.why_chosen)}</span>` : ''}
+      ${extra}
+      ${otc && locked ? '' : chanceHTML(l, locked)}
+      ${otc && locked ? '' : yearsHTML(l.years_until, locked, planYear)}
+      ${l.season && l.season.length ? `<span class="small"><strong>Season:</strong> ${esc(l.season.join('; '))}</span>` : ''}
+      ${costHTML(l.cost)}
+      ${(l.deadlines || []).length ? `<span class="small"><strong>Deadline:</strong> ${esc(l.deadlines.map(deadlineText).join(' | '))}</span>` : ''}
+      ${(l.steps || []).length ? `<details><summary>Steps first (${l.steps.length})</summary>${list(l.steps)}${l.steps_note ? `<p class="small">${esc(l.steps_note)}</p>` : ''}</details>` : (l.steps_note ? `<span class="small">${esc(l.steps_note)}</span>` : '')}
+      ${(l.step_draws || []).length ? `<div class="small">${l.step_draws.map((d) => `<p><strong>Drawn first: ${esc(d.name || d.draw_id)}.</strong> ${locked ? lockInline('Chance') : esc(typeof d.chance === 'string' ? d.chance : (d.chance && d.chance.words) || '')} ${d.deadline ? esc(deadlineText(d.deadline)) : ''} ${esc(d.not_combined || '')}</p>`).join('')}</div>` : ''}
+      ${l.point_system && l.point_system.describe ? `<details><summary>How ${esc(stName(l.state))} draws this hunt</summary><p class="small">${esc(l.point_system.describe)}</p></details>` : (l.point_system && l.point_system.reason ? `<span class="small">${esc(l.point_system.reason)}</span>` : '')}
+      ${reasons.length ? `<details><summary>Why it fits</summary>${list(reasons)}</details>` : ''}
+      ${(l.also_consider || []).length ? `<details><summary>Also consider (${l.also_consider.length})</summary><ul>${l.also_consider.map((a) => `<li>${huntLink({ ...a, state: l.state })} ${esc(a.name || '')} ${locked ? lockInline('Chance') : esc(a.chance || '')}</li>`).join('')}</ul></details>` : ''}
+      ${earlierHTML(l.earlier_years, locked)}
+    </li>`;
+  }
+
+  const section = (title, body, { note = '' } = {}) => (body ? `<div class="wp-section"><h4>${esc(title)}</h4>${note ? `<p class="small">${note}</p>` : ''}${body}</div>` : '');
+  const lines = (ls, opts) => (ls && ls.length ? `<ul class="pl-apps">${ls.map((l) => lineHTML(l, opts)).join('')}</ul>` : '');
+
+  function costSummaryHTML(cost) {
+    if (!cost) return '';
+    const inc = (rows) => (rows && rows.length ? `<div class="pl-grid-wrap"><table class="table"><thead><tr><th scope="col">State</th><th scope="col">Item</th><th scope="col">Amount</th><th scope="col">Counted</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r.state)}</td><td>${esc(r.name || r.kind)}${r.note ? ` <span class="small">${esc(r.note)}</span>` : ''}</td><td>${esc(r.amount_words || '')}</td><td>${esc(r.counted || '')}</td></tr>`).join('')}</tbody></table></div>` : '');
+    return `<p><strong>To apply this year:</strong> ${esc(cost.to_apply_words)} · <strong>If every tag is drawn:</strong> ${esc(cost.if_all_drawn_words)}</p>
+      <p class="wp-label">${esc(cost.computed_label)}</p>
+      <ul class="small">${Object.entries(cost.by_state || {}).map(([st, x]) => `<li>${esc(stName(st))}: to apply ${esc(x.to_apply_words)}, if drawn ${esc(x.if_all_drawn_words)}. ${esc(x.computed_label)}</li>`).join('')}</ul>
+      <details><summary>What is counted</summary><p class="small">${esc(cost.to_apply_means)}</p>${inc(cost.to_apply_includes)}<p class="small">${esc(cost.if_all_drawn_means)}</p>${inc(cost.if_all_drawn_includes)}${list(cost.not_included, 'small')}</details>`;
+  }
+
+  // The year a medium- or long-term line is reached, and the chance then, each marked as not a forecast.
+  function reachHTML(l) {
+    if (isLocked(l.state)) return '';
+    const ct = l.chance_then;
+    return `<span class="wp-reach">${l.year_reached ? `<strong>Reached about ${esc(l.year_reached)}.</strong> <span class="wp-forecast">Not a forecast.</span> ` : ''}${l.hard_because ? `${esc(l.hard_because)} ` : ''}${ct ? `${esc(ct.words || '')} ${ct.computed_label ? `<span class="wp-label">${esc(ct.computed_label)}</span>` : ''} <span class="wp-forecast">Not a forecast. ${esc(ct.not_a_forecast || '')}</span>` : ''}</span>`;
+  }
+  const longLines = (ls, py) => `<ul class="pl-apps">${ls.map((l) => lineHTML(l, { planYear: py, extra: reachHTML(l) })).join('')}</ul>`;
+
+  function hunterPlanHTML(H, sug, plan) {
+    const py = plan.plan_year;
+    const st = H.short_term;
+    const lockedAll = Object.keys(last.bundles).every(isLocked);
+    const anyLocked = Object.keys(last.bundles).some(isLocked);
+    const long = splitLong(H.long_term.lines, py);
+    const lockedStates = Object.keys(last.bundles).filter(isLocked).map(stName);
+    const shortBody = [
+      section('Apply for', lines(st.apply, { planYear: py })),
+      anyLocked && !st.apply.length ? lockBox(`What to apply for in ${lockedStates.join(', ')}`, ['Your first choice per state and species, picked from the agency’s draw results at your points', 'Draw chances at your points and the lowest level drawn', 'Earlier years beside the latest']) : '',
+      section('Over the counter', lines(st.over_the_counter, { planYear: py })),
+      section('Buy a point only', st.points_only.length ? `<ul class="pl-apps">${st.points_only.map((p) => `<li class="pl-app pl-act-build"><span class="pl-choice">${esc(stName(p.state))} · ${esc(p.action)}</span><span>${esc(p.system_id)} · ${esc(p.species || '')}</span><span>${esc(p.fee_words ?? 'Fee not recorded')}${p.deadline ? ` · ${esc(deadlineText(p.deadline))}` : ''}</span>${p.words ? `<span class="small">${esc(p.words)}</span>` : ''}${list(p.reason, 'small')}</li>`).join('')}</ul>` : ''),
+      section('Enter your points', st.enter_points.length ? `<ul class="pl-apps">${st.enter_points.map((l) => `<li class="pl-app"><span>${huntLink(l)} ${esc(l.name || l.area_text || '')}</span><span class="small">${esc(l.points_prompt || '')}</span></li>`).join('')}</ul>` : ''),
+      section('Left out by a same-year rule', st.blocked.length ? `<ul class="pl-apps">${st.blocked.map((b) => `<li class="pl-app"><span>${huntLink(b)} ${esc(b.name || b.area_text || '')}</span><span class="small">${esc(b.blocked_by.words || '')}</span></li>`).join('')}</ul>` : ''),
+      section('Choices to make', st.choices.length ? list(st.choices.map((c) => c.words)) : ''),
+      section('Same-year rules', st.same_year_rules_in_words.length ? list(st.same_year_rules_in_words.map((r) => r.words).filter(Boolean)) : ''),
+      section('Application limits', st.application_limits.length ? list(st.application_limits.map((r) => [r.words, r.applies_to].filter(Boolean).join(' '))) : ''),
+      section('Deadlines, in date order', st.deadlines.length ? `<ol class="wp-deadlines">${st.deadlines.map((d) => `<li><strong>${esc(stName(d.state))}</strong> ${esc(deadlineText(d))}</li>`).join('')}</ol>` : ''),
+      section('What it costs', costSummaryHTML(st.cost)),
+      section('Over your budget', st.over_budget.length ? list(st.over_budget.map((o) => o.words)) : ''),
+    ].join('');
+
+    const medBody = lockedAll ? lockBox('Your next 2 to 5 years', ['Hunts your points reach in 2 to 5 years, and the year', 'The chance then, read from the latest table at your future points (not a forecast)'])
+      : (H.medium_term.lines.length ? `<ul class="pl-apps">${H.medium_term.lines.map((l) => lineHTML(l, { planYear: py, extra: reachHTML(l) })).join('')}</ul>` : '<p class="pl-na">No hunts in this window for your choices.</p>');
+
+    const ppRows = H.long_term.point_purchases_by_year || [];
+    const longBody = [
+      lockedAll ? lockBox('Your long-term hunts', ['Hard-to-draw hunts (under 10% drew in the agency’s figures)', 'The year your points reach each one (not a forecast)', 'Points to buy each year towards them']) : '',
+      long.within.length ? section(`Reached within ${LONG_YEARS} years`, longLines(long.within, py)) : '',
+      long.noYear.length ? section('Apply each year (no point level to count from)', longLines(long.noYear, py)) : '',
+      long.later.length ? section(`More than ${LONG_YEARS} years out`, longLines(long.later, py)) : '',
+      ppRows.length ? section('Points to buy, year by year', `<div class="pl-grid-wrap"><table class="table"><thead><tr><th scope="col">Year</th><th scope="col">State</th><th scope="col">Point system</th><th scope="col">Species</th><th scope="col">Fee</th><th scope="col">How</th></tr></thead><tbody>${ppRows.filter((r) => r.year < py + LONG_YEARS).map((r) => `<tr><td>${esc(r.year)}</td><td>${esc(stName(r.state))}</td><td>${esc(r.system_id)}</td><td>${esc(r.species || '')}</td><td>${esc(r.fee_words ?? 'not recorded')}</td><td>${esc(r.how || '')}</td></tr>`).join('')}</tbody></table></div>`) : '',
+      (H.long_term.yearly_cost || []).length ? section('Point fees by year', `<ul class="small">${H.long_term.yearly_cost.filter((y) => y.year < py + LONG_YEARS).map((y) => `<li><strong>${esc(y.year)}:</strong> ${esc(y.point_fees_words)} in point fees${y.unknown_fees ? ` (${esc(y.unknown_fees)} fee${y.unknown_fees === 1 ? '' : 's'} not recorded)` : ''}${y.plus_this_years_applications ? `, plus ${esc(y.plus_this_years_applications)} to apply this year` : ''}. ${esc(y.computed_label)}</li>`).join('')}</ul>`) : '',
+      (H.long_term.waiting_periods || []).length ? section('Waiting periods and steps', list(H.long_term.waiting_periods.map((w) => [w.words, w.when, w.your_history].filter(Boolean).join(' · ')))) : '',
+    ].join('') || '<p class="pl-na">No long-term hunts for your choices.</p>';
+
+    const s = sug ? sug.suggestions : [];
+    const sugBody = s.length ? `<p class="wp-label">${esc((s[0].ranking && s[0].ranking.computed_label) || E.RANK_LABEL)}</p><ul class="pl-apps">${s.map((x) => lineHTML({ ...x, action: 'suggested', reason: x.why, weapon: { flag: x.weapon_flag, words: x.weapon_words } })).join('')}</ul>` : '<p class="pl-na">No other hunts matched your choices.</p>';
+
+    return `<section class="pl-hunter wp-hunter-plan" aria-labelledby="wp-h-${esc(H.hunter_id)}">
+      <h3 id="wp-h-${esc(H.hunter_id)}">${esc(H.hunter_name)}</h3>
+      <p class="small">${esc(H.strategy.title)}: ${esc(H.strategy.text)} Certainty: ${esc(H.threshold_pct)}%.</p>
+      <details class="wp-term" open><summary><h4 class="wp-term-h">This year (${esc(py)})</h4></summary>${shortBody || '<p class="pl-na">Nothing to apply for this year with your choices.</p>'}</details>
+      <details class="wp-term" open><summary><h4 class="wp-term-h">2 to 5 years (${esc(H.medium_term ? `${py + 1} to ${py + 4}` : '')})</h4></summary>${medBody}</details>
+      <details class="wp-term" open><summary><h4 class="wp-term-h">6 years and longer (${esc(H.long_term.from_year)} to ${esc(py + LONG_YEARS - 1)})</h4></summary>${longBody}</details>
+      <details class="wp-term"><summary><h4 class="wp-term-h">Other hunts that fit you</h4></summary>${anyLocked ? '<p class="small">Ranked from your weapons, months, species and costs only: draw chances are not used where they are locked.</p>' : ''}${sugBody}</details>
+      ${H.notes.length ? `<details class="pl-why"><summary>Notes</summary>${list(H.notes, 'small')}</details>` : ''}
+    </section>`;
+  }
+
+  function statesPanelHTML() {
+    return Object.values(last.bundles).map((b) => {
+      const m = metas.get(bySt[b.state].slug);
+      const systems = ((m && m.planner && m.planner.point_systems) || []);
+      const draws = new Map();
+      for (const h of b.hunts) if (!h.stub) for (const d of h.draws || []) if (d.draw_id && !draws.has(d.draw_id)) draws.set(d.draw_id, E.nextDraw(b, d.draw_id, last.today));
+      const dl = [...new Map([...draws.values()].filter(Boolean).map((d) => [d.draw_id, d])).values()].sort((a, c) => String(a.apply_close || '9999').localeCompare(String(c.apply_close || '9999')));
+      const limits = [...((m.planner && m.planner.same_year_limits) || []), ...((m.planner && m.planner.application_limits) || [])].map((l) => l.agency_words || (l.source && l.source.quote) || l.words).filter(Boolean);
+      return `<details class="wp-state"><summary><strong>${esc(stName(b.state))}</strong> <span class="small">${esc(b.agency)}</span></summary>
+        <h3>Point systems</h3>
+        <ul class="wp-systems">${systems.map((s) => {
+          const bw = s.buy_without_applying;
+          return `<li><strong>${esc(s.agency_name || s.system_id)}</strong> <span class="small">(${esc(KIND_WORDS[s.kind] || s.kind)}${s.applies_to && s.applies_to.residency !== 'both' ? `, ${esc(s.applies_to.residency)}s` : ''})</span>
+            <p class="small">${esc(E.modelFor(s).describe(s, b.agency))}</p>
+            ${bw && bw.allowed ? `<p class="small"><strong>Buy a point without applying:</strong> ${esc(bw.words || 'allowed')}${bw.fee_resident != null ? ` · resident fee ${esc(bw.fee_resident)}` : ''}${bw.fee_nonresident != null ? ` · nonresident fee ${esc(bw.fee_nonresident)}` : ''}</p>` : ''}
+            ${s.waiting_period_years ? `<p class="small"><strong>Waiting period:</strong> ${esc(s.waiting_period_years)} years after drawing.</p>` : ''}
+            ${s.party_rule && (s.party_rule.method || s.party_rule.words) ? `<p class="small"><strong>Party applications:</strong> ${esc(s.party_rule.words || s.party_rule.method)}</p>` : ''}
+          </li>`;
+        }).join('')}</ul>
+        ${dl.length ? `<h3>Draw deadlines for these hunts</h3><ol class="wp-deadlines">${dl.map((d) => `<li>${esc(deadlineText(d))}</li>`).join('')}</ol>` : ''}
+        ${limits.length ? `<h3>Same-year rules</h3>${list(limits.map((w) => `${b.agency}: "${w}"`), 'small')}` : ''}
+        ${(m.planner && m.planner.gaps || []).length ? `<h3>Not published by ${esc(b.agency)}</h3>${list(m.planner.gaps.map((g) => (typeof g === 'string' ? g : g.words || g.what || JSON.stringify(g))), 'small')}` : ''}
+      </details>`;
+    }).join('');
+  }
+
+  function renderPlan({ plan, suggestions, empty }) {
+    const out = root.querySelector('.pl-out');
+    if (!out) return;
+    const locked = Object.keys(last.bundles).filter(isLocked).map(stName);
+    out.innerHTML = `<h2 class="pl-h" id="wp-out-h" tabindex="-1">Your plan</h2>
+      <p>Planning the <strong>${esc(plan.plan_year)}</strong> season <span class="small">(${esc(plan.plan_year_basis)})</span>.</p>
+      ${locked.length ? `<div class="callout" role="note"><span class="pill pill-pro">Pro</span> Draw chances, years until your points reach a hunt and earlier years are locked for ${esc(locked.join(', '))}. Deadlines, costs, point systems and rules are free. <a href="/pricing/">See plans</a></div>` : ''}
+      ${Object.values(plan.hunts_year_notes || {}).length ? list(Object.values(plan.hunts_year_notes), 'small') : ''}
+      ${empty.length ? `<p class="small">No ${esc(profile.preferences.species.join(', '))} hunts in ${esc(empty.join(', '))}.</p>` : ''}
+      ${plan.hunters.map((H, i) => hunterPlanHTML(H, suggestions[i], plan)).join('')}
+      ${plan.parties.map((p) => `<section class="pl-party"><h3>${esc(p.name)}: applying together</h3>${isLockedAll() ? lockBox('Party plan', ['Hunts the whole party can draw this year, with party points by each state’s rule']) : (p.short_term.length ? `<ul class="pl-apps">${p.short_term.map((l) => lineHTML(l, { planYear: plan.plan_year, extra: `<span class="small">${esc(l.party_points && l.party_points.points !== null && l.party_points.points !== undefined ? `Party points: ${l.party_points.points} (${l.party_points.rule})` : (l.party_points && l.party_points.reason) || '')}${l.weapon_note ? ` · ${esc(l.weapon_note)}` : ''}</span>` })).join('')}</ul>` : '<p class="pl-na">No hunt the whole party can draw this year with these choices.</p>')}</section>`).join('')}
+      <h2 class="h-sub">Your states</h2>
+      ${statesPanelHTML()}
+      <details class="pl-why"><summary>How HuntPlan works these out</summary>${list(Object.values(plan.rules || {}), 'small')}</details>`;
+  }
+  const isLockedAll = () => Object.keys(last.bundles).every(isLocked);
+
+  /* ----------------------------------------------------------------- events -- */
+
+  root.addEventListener('submit', (e) => { e.preventDefault(); build(); });
+  root.addEventListener('change', async (e) => {
+    const t = e.target;
+    const hid = t.dataset.hunter;
+    if (t.name === 'state') {
+      const sel = [...root.querySelectorAll('[name=state]:checked')].map((x) => x.value);
+      settings.states = sel;
+      readPrefs();
+      await Promise.all(sel.map(meta));
+      render();
+      focusEl(root.querySelector(`[name=state][value="${CSS.escape(t.value)}"]`));
+      return;
+    }
+    if (t.name === 'species') { readPrefs(); const v = t.value; render(); focusEl(root.querySelector(`[name=species][value="${CSS.escape(v)}"]`)); return; }
+    if (t.dataset.points !== undefined) {
+      const v = readPointValue(t.value);
+      if (!v.ok) { toast(v.error, 'error'); t.focus(); return; }
+      const h = hunterOf(hid);
+      update(hid, { points: withPoint(h.points, t.dataset.st, t.dataset.sys, t.dataset.sp || null, v.value) });
+      return;
+    }
+    if (!hid) { if (['month', 'style', 'certainty', 'strategy', 'budget', 'party'].includes(t.name)) readPrefs(); return; }
+    const h = hunterOf(hid);
+    if (!h) return;
+    if (t.name === 'h-name') update(hid, { name: t.value });
+    else if (t.name === 'h-home') { update(hid, { home_state: t.value || null }); render(); focusEl(root.querySelector(`[name=h-home][data-hunter="${CSS.escape(hid)}"]`)); }
+    else if (t.name === 'h-age') update(hid, { age: t.value === '' ? null : Number(t.value) });
+    else if (t.name === 'h-weapon') update(hid, { weapons: [...root.querySelectorAll(`[name=h-weapon][data-hunter="${CSS.escape(hid)}"]:checked`)].map((x) => x.value) });
+    else if (t.name === 'h-youth') update(hid, { youth: t.checked });
+    else if (t.name === 'h-alien') update(hid, { nonresident_alien: t.checked });
+  });
+  root.addEventListener('click', async (e) => {
+    const box = root.querySelector('[data-code-box]');
+    if (e.target.closest('[data-add-hunter]')) {
+      readPrefs();
+      const h = E.addHunter(profile, { name: `Hunter ${profile.hunters.length + 1}`, home_state: profile.hunters[0] ? profile.hunters[0].home_state : null, weapons: ['rifle'] });
+      syncParty();
+      persist();
+      render();
+      focusEl(root.querySelector(`[name=h-name][data-hunter="${CSS.escape(h.id)}"]`));
+      return;
+    }
+    const rm = e.target.closest('[data-remove-hunter]');
+    if (rm) {
+      const h = hunterOf(rm.dataset.removeHunter);
+      if (!h || !confirm(`Remove ${h.name} and their points?`)) return;
+      profile.hunters = profile.hunters.filter((x) => x.id !== h.id);
+      syncParty();
+      persist();
+      render();
+      return;
+    }
+    if (e.target.closest('[data-export]')) {
+      readPrefs();
+      let code;
+      try { code = E.exportProfileCode(profile, { appName: 'Western HuntPlan' }); } catch (err) { toast(err.message, 'error'); return; }
+      box.hidden = false;
+      const ta = box.querySelector('[data-code]');
+      ta.value = code;
+      ta.select();
+      try { await navigator.clipboard.writeText(code); toast('Profile code copied.', 'success'); } catch { toast('Select the code and copy it.', 'info'); }
+      return;
+    }
+    if (e.target.closest('[data-import-open]')) { box.hidden = false; const ta = box.querySelector('[data-code]'); ta.value = ''; ta.focus(); return; }
+    if (e.target.closest('[data-code-close]')) { box.hidden = true; return; }
+    if (e.target.closest('[data-import]')) {
+      const text = box.querySelector('[data-code]').value;
+      try {
+        if (/ORHP-POINTS:/.test(text) && !/WHP-PROFILE:/.test(text)) {
+          const hunters = E.importOregonPointsCode(text);
+          for (const h of hunters) if (profile.hunters.length < MAX_HUNTERS) E.addHunter(profile, { ...h, id: undefined, home_state: h.home_state || 'OR' });
+          toast(`${hunters.length} hunter${hunters.length === 1 ? '' : 's'} added from the Oregon code. Their Oregon points are kept for Oregon; this planner covers the other western states.`, 'success');
+        } else {
+          const imported = E.importProfileCode(text);
+          if (!confirm('Replace your hunters, points and choices with the imported profile?')) return;
+          profile = imported;
+          settings.party = profile.parties.length > 0;
+          toast('Profile imported.', 'success');
+        }
+      } catch (err) { toast(err.message, 'error'); return; }
+      persist();
+      last = null;
+      render();
+    }
+  });
+}
+
+const mount = document.getElementById('western-plan');
+if (mount) init(mount).catch((err) => {
+  console.error(err);
+  mount.innerHTML = '<div class="empty-state hp-empty"><h2>Data unavailable</h2><p>The planner could not start. Refresh the page to try again.</p></div>';
+});
