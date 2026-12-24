@@ -1,0 +1,112 @@
+/* Data trust figures (/data-status/, /sources/): src/charts-trust.mjs. Uses the .chart card and q0-q5 shades of charts.css. */
+.section-tight { padding-top: 44px; }
+.section-tight .wrap > script:first-of-type + .h-sub { margin-top: 0; }
+
+.tr-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0 0 36px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+.tr-stats div { display: flex; flex-direction: column-reverse; padding: 20px 24px; }
+.tr-stats div + div { border-left: 1px solid var(--line); }
+.tr-stats dd { margin: 0; font: 700 clamp(1.5rem, 3.4vw, 2.3rem)/1.15 var(--font-head); color: var(--forest); }
+.tr-stats dt { color: var(--muted); font-size: .92rem; }
+
+/* Sortable tables with a bar or a shade in every cell */
+.tr-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .92rem; table-layout: fixed; }
+.tr-table th { text-align: left; font-weight: 600; padding: 8px 10px 8px 0; }
+.tr-table thead th { color: var(--muted); font-size: .84rem; vertical-align: bottom; border-bottom: 1px solid #b9ae97; }
+.tr-table th:first-child { width: 17%; }
+.tr-table thead button { font: inherit; color: inherit; background: none; border: 0; padding: 8px 0; min-height: 44px; cursor: pointer; text-align: left; display: flex; align-items: flex-end; gap: 5px; }
+.tr-table thead button::after { content: '↕'; opacity: .55; }
+.tr-table thead [aria-sort] button { color: var(--forest); }
+.tr-table thead [aria-sort='descending'] button::after { content: '↓'; opacity: 1; }
+.tr-table thead [aria-sort='ascending'] button::after { content: '↑'; opacity: 1; }
+.tr-table thead button:hover { color: var(--accent-dk); }
+.tr-table tbody th, .tr-table tbody td { border-bottom: 1px solid var(--line); }
+.tr-table tbody tr:last-child > * { border-bottom: 0; }
+.tr-table td { padding: 8px 14px 8px 0; font-variant-numeric: tabular-nums; }
+.tr-val { font-weight: 600; }
+.tr-bar { display: block; height: 7px; margin-top: 4px; border-radius: 4px; background: #ece5d6; }
+.tr-bar i { display: block; height: 100%; border-radius: 4px; background: var(--bar); }
+.tr-table tr:hover .tr-bar i { background: var(--forest); }
+.tr-table .tr-none { color: var(--muted); font-size: .84rem; font-weight: 400; }
+.tr-cover { border-spacing: 3px; }
+.tr-cover thead th, .tr-cover tbody th, .tr-cover tbody td { border: 0; }
+.tr-cover thead .tr-n button { width: 100%; justify-content: center; text-align: center; }
+.tr-cover td { height: 38px; padding: 0 4px; text-align: center; font-weight: 600; border-radius: 5px; }
+.tr-cover td:hover, .tr-cover td.is-tip { outline: 2px solid var(--ink); outline-offset: -1px; }
+.tr-short { display: none; }
+
+/* Publication dates on a 12-month track */
+.chart .tr-fresh li { display: grid; grid-template-columns: 110px 1fr 270px; gap: 18px; align-items: center; padding: 7px 0; }
+.chart .tr-fresh li:has(> .tr-track:first-child), .chart .tr-fresh li:has(> .tr-months:first-child) { grid-template-columns: 1fr 270px; }
+.tr-name { font-weight: 600; font-size: .95rem; }
+.tr-track { position: relative; height: 26px; border-radius: 5px; background: repeating-linear-gradient(90deg, #ece5d6 0 calc(8.3333% - 1px), var(--paper) calc(8.3333% - 1px) 8.3333%); }
+.tr-dot { position: absolute; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: #2f7d4a; box-shadow: 0 0 0 2px var(--paper); }
+.tr-dot.is-new { background: #c07a24; z-index: 1; width: 17px; height: 17px; margin: -8.5px 0 0 -8.5px; }
+.tr-dot:hover, .tr-dot.is-tip { background: var(--ink); z-index: 1; }
+.tr-read { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink); }
+.tr-when { display: grid; font-size: .84rem; line-height: 1.4; color: var(--muted); }
+.tr-when strong { color: var(--ink); font-size: .92rem; }
+.tr-months { display: grid; grid-template-columns: repeat(12, 1fr); text-align: center; color: var(--muted); font-size: .76rem; }
+.chart .tr-fresh .tr-axis { padding: 0; }
+
+/* One number traced to the agency's line */
+.tr-trace { background-color: var(--forest); background-image: var(--topo); color: var(--cream); border-radius: 14px; padding: 28px; margin: 0 0 28px; }
+.chart + .tr-trace { margin-top: 28px; }
+.tr-trace h2 { font-size: clamp(1.35rem, 2.6vw, 1.7rem); margin: 0 0 20px; }
+.tr-trace ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: .8fr 1.1fr 1.5fr; gap: 34px; }
+.tr-trace ol > li { position: relative; min-width: 0; background: var(--paper); color: var(--ink); border-radius: 10px; padding: 16px 18px; }
+.tr-trace ol > li + li::before { content: '→'; position: absolute; left: -28px; top: 50%; transform: translateY(-50%); color: #f0c58c; font-size: 1.4rem; line-height: 1; }
+.tr-trace p { margin: 0 0 8px; }
+.tr-trace li > :last-child { margin-bottom: 0; }
+.tr-step { font-size: .82rem; font-weight: 600; color: var(--olive); }
+.tr-big { font: 700 2.6rem/1 var(--font-head); color: var(--forest); }
+.tr-big span { font-size: 1.1rem; }
+.tr-doc { font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.tr-line { font: 500 .95rem/1.9 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; background: #f1ebde; border-radius: 6px; padding: 8px 12px; }
+.tr-trace mark { color: var(--ink); padding: 2px 5px; border-radius: 4px; }
+.tr-m-code { background: #dce8d0; } .tr-m-season { background: #d5e3f1; } .tr-m-tags { background: #f3c98d; font-weight: 700; }
+.tr-key { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: .82rem; }
+
+.tr-card { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+.tr-card div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.tr-card dt { font-size: .82rem; color: var(--muted); }
+.tr-card dd { margin: 0; font: 700 1.15rem var(--font-head); color: var(--forest); }
+.source-card .link-more { margin-top: auto; padding: 8px 0; }
+.source-card a { overflow-wrap: anywhere; }
+
+.tr-more { margin: 0 0 1em; }
+.tr-more summary { cursor: pointer; font-weight: 600; color: var(--forest); padding: 10px 0; }
+
+@media (max-width: 860px) {
+  .tr-trace { padding: 22px 16px; }
+  .tr-trace ol { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .tr-trace ol > li + li::before { content: '↓'; left: 50%; top: -26px; transform: translateX(-50%); }
+  .chart .tr-fresh li { grid-template-columns: 96px 1fr; gap: 6px 12px; }
+  .chart .tr-fresh li:has(> .tr-track:first-child), .chart .tr-fresh li:has(> .tr-months:first-child) { grid-template-columns: minmax(0, 1fr); }
+  .tr-fresh .tr-when { grid-row: 1; grid-column: 2; }
+  .tr-fresh li:has(> .tr-track:first-child) .tr-when { grid-column: 1; }
+  .tr-fresh .tr-track, .tr-fresh .tr-months { grid-column: 1 / -1; }
+  .tr-fresh .tr-axis > :not(.tr-months) { display: none; }
+}
+@media (max-width: 620px) {
+  .tr-stats { grid-template-columns: 1fr; }
+  .tr-stats div { padding: 12px 18px; }
+  .tr-stats div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .tr-states tr { display: grid; grid-template-columns: 1fr auto; padding: 10px 16px; gap: 2px 12px; }
+  .tr-states td { padding: 0; }
+  .tr-states td:nth-child(even) { text-align: right; }
+  .tr-states td:first-child { font-weight: 600; }
+  .tr-states td:nth-child(3) { grid-column: 1 / -1; font-size: .88rem; color: var(--muted); }
+  .tr-table { font-size: .82rem; }
+  .tr-table thead th { font-size: .74rem; padding-right: 2px; }
+  .tr-table thead button { gap: 2px; }
+  .tr-table th:first-child { width: 80px; }
+  .tr-table tbody th { font-size: .78rem; padding-right: 4px; }
+  .tr-table td { padding-right: 8px; }
+  .tr-cover { border-spacing: 2px; }
+  .tr-cover td { padding: 0; }
+  .tr-cover thead button { flex-direction: column; align-items: center; justify-content: flex-end; }
+  .tr-cover thead th:first-child button { align-items: flex-start; }
+  .tr-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tr-short { display: inline; }
+}
+@media (forced-colors: active) { .tr-bar i, .tr-dot, .tr-read, .tr-cover td, .tr-trace mark { forced-color-adjust: none; } }

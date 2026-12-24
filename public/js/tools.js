@@ -10,6 +10,7 @@
 
 import { api, esc } from './lib.js';
 import { accessFor, loadStateHunts } from './hunt-data.js';
+import { overlapChart } from './tools-charts.js';
 import { createTools, toolByKey, toolAppliesTo } from '/engine/tools/index.js';
 
 const mount = document.getElementById('tool-app');
@@ -130,7 +131,8 @@ async function showState(ui) {
   const { el, tool } = ui;
   const st = ui.states.find((s) => s.slug === ui.slug);
   if (!st) { el.innerHTML = '<p>No state is available for this tool yet.</p>'; return; }
-  el.innerHTML = `${stateTabs(ui)}<p class="small">Loading ${esc(st.name)}…</p>`;
+  // The page already shows a worked example (src/tools-pages.mjs): it stays until the tool itself is ready.
+  if (!el.querySelector('.tool-example')) el.innerHTML = `${stateTabs(ui)}<p class="small">Loading ${esc(st.name)}…</p>`;
   bindTabs(ui);
   if (!toolAppliesTo(tool, st.slug)) {
     el.innerHTML = `${stateTabs(ui)}<div class="callout tool-na"><p><strong>${esc(tool.title)} does not apply to ${esc(st.name)}.</strong></p><p>${esc(notApplicableText(tool, st))}</p></div>`;
@@ -154,7 +156,10 @@ async function showState(ui) {
       : access === null
         ? `<p class="small">Subscribers: <a href="/account/">sign in</a> to use this tool.</p>`
         : `<p class="small">Your account does not include ${esc(st.name)} yet. <a href="/pricing/">See plans</a>.</p>`;
-    el.innerHTML = `${stateTabs(ui)}${ui.lockHtml.includes('pro-lock') ? ui.lockHtml : lockFallback(tool)}${note}`;
+    // Overlapping Hunt Pressure is free: when its hunt list can't load, say so and keep the example, never a Pro lock.
+    el.innerHTML = tool.key === 'overlap-pressure'
+      ? `${stateTabs(ui)}<p class="hp-warn">The hunt list couldn’t be loaded. Check your connection and reload the page.</p>${ui.lockHtml}`
+      : `${stateTabs(ui)}${ui.lockHtml.includes('pro-lock') ? ui.lockHtml : lockFallback(tool)}${note}`;
     bindTabs(ui);
     return;
   }
@@ -477,14 +482,23 @@ function targetView(view) {
 /* ------------------------------------------------ Overlapping pressure -- */
 function overlapView(view) {
   const ck = `overlap.${view.st.slug}`;
-  const out = shell(view, codeInput(view, 'tool-code', store.get(ck, ''), 'Example 246R or JT102'), { residency: view.paid });
+  // A first visit starts on the hunt of the page's worked example, so the tool opens with a result.
+  const example = view.st.slug === view.ui.el.dataset.exampleState ? view.ui.el.dataset.example : '';
+  const saved = () => store.get(ck, example);
+  const out = shell(view, codeInput(view, 'tool-code', saved(), 'Example 246R or JT102'), { residency: view.paid });
   let selected = null;
   const core = view.tools.core;
+  // The app's date reader misses some agencies' date style ("Nov 1 - Nov 24"): then no overlap found proves nothing.
+  const datesReadable = view.tools.HUNTS.filter((h) => core.parseSeasonRange(h.seasonDatesText)).length * 2 > view.tools.HUNTS.length;
   view.update = () => {
-    const code = store.get(ck, '');
+    const code = saved();
     if (!code) { out.innerHTML = '<p class="small">Enter a hunt code.</p>'; return; }
     const r = view.tools.overlapPressure({ code, residency: residencyOf(view) });
     if (!r.found) { out.innerHTML = `<p class="hp-warn">No hunt found for ${esc(code)}.</p>`; return; }
+    if (!r.rows.length && !datesReadable) {
+      out.innerHTML = `<p class="tool-hunt">${huntTitle(view, r.hunt)}<br><span class="small">${esc(r.hunt.seasonDatesText || '')}</span></p><div class="callout"><p><strong>This tool can’t read ${esc(view.st.name)}’s season dates yet.</strong> So it can’t tell which hunts overlap this one. That doesn’t mean there are none. Compare seasons in the <a href="/hunts/?states=${esc(view.st.slug)}">Hunt Finder</a>.</p></div>`;
+      return;
+    }
     if (!r.rows.length) {
       out.innerHTML = `<p class="tool-hunt">${huntTitle(view, r.hunt)}</p><p>No confirmed date-overlap hunts for this same area.</p><p class="small">Deer-to-deer pressure is kept inside the same 2026 deer area. Deer-to-elk and other species can still use the WMU bridge.</p>`;
       return;
@@ -493,7 +507,8 @@ function overlapView(view) {
     const pv = sel && view.paid ? r.preview(sel) : null;
     out.innerHTML = `<p class="tool-hunt">${huntTitle(view, r.hunt)}<br><span class="small">${esc(r.hunt.seasonDatesText || '')}</span></p>
       <p class="tool-pill"><span>Extra overlapping tags</span> <strong>${esc(r.totalTags.toLocaleString())}</strong></p>
-      <p class="small">Choose a hunt for a quick pressure preview.</p>
+      ${overlapChart({ slug: view.st.slug, hunt: r.hunt, rows: r.visibleRows, hidden: r.hiddenCount, level: 'h2' })}
+      <p class="tool-label">Choose a hunt for a quick pressure preview.</p>
       <div class="tool-chips">${r.visibleRows.map((row) => {
         const item = row.hunt;
         const on = sel && sel.hunt.huntNumber === item.huntNumber;
