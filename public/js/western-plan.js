@@ -18,7 +18,7 @@ import {
   LOCAL_PROFILE, LOCAL_SETTINGS, KIND_WORDS, MAX_HUNTERS, LONG_YEARS, US_STATES,
   stateAccess, partUrls, mergeParts, huntHref, reasonsShown, splitLong, pointInputs, withPoint, readPointValue,
 } from './western-plan-lib.js';
-
+import { drawCalendar, drawWindows, huntCostChart, planPreview, pointFeeChart, stateCostChart, timelineChart, timelineRows } from './planner-charts.js';
 
 const readLocal = (k, fb) => { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } };
 const writeLocal = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ } };
@@ -80,6 +80,11 @@ async function init(root) {
   }
   await Promise.all(settings.states.map(meta));
 
+  // Open and closed boxes stay as the hunter left them when the form is drawn again.
+  const boxes = {};
+  function kept(key, open) { return (boxes[key] ?? open) ? ' open' : ''; }
+  root.addEventListener('toggle', (e) => { const k = e.target.dataset && e.target.dataset.keep; if (k) boxes[k] = e.target.open; }, true);
+
   let last = null;
   render();
 
@@ -105,57 +110,76 @@ async function init(root) {
     <div class="pl wp">
       ${signedIn ? '' : `<div class="callout pl-local" role="note"><strong>Saved in this browser.</strong> Your hunters and points stay on this device. <a href="${esc(signInHref())}">Sign in or create an account</a> to keep them in your account too.</div>`}
       ${accountNote ? `<div class="callout hp-warn" role="alert">${esc(accountNote)}</div>` : ''}
+      <div class="wp-start${last ? ' is-built' : ''}">
+      <details class="wp-edit" data-keep="form"${kept('form', true)}><summary>Edit your states, hunters and choices</summary>
       <form class="pl-setup" novalidate>
-        <fieldset class="pl-box"><legend>States to plan</legend>
-          <div class="hp-checks">${states.map((s) => {
+        <fieldset class="pl-box"><legend>1. Where do you want to hunt?</legend>
+          <div class="hp-checks wp-chips">${states.map((s) => {
             const on = index.states && index.states[s.slug];
             return `<label class="hp-check"><input type="checkbox" name="state" value="${esc(s.slug)}"${settings.states.includes(s.slug) ? ' checked' : ''}${on ? '' : ' disabled'}> ${esc(s.name)}${on ? '' : ' <span class="pill pill-soon">Data Coming Soon</span>'}</label>`;
           }).join('')}</div>
         </fieldset>
-        <fieldset class="pl-box"><legend>Hunters in your party</legend>
-          ${profile.hunters.map((h, i) => hunterHTML(h, i)).join('')}
-          <div class="hp-row">
-            ${profile.hunters.length < MAX_HUNTERS ? '<button type="button" class="btn btn-sm hp-btn-forest" data-add-hunter>Add a hunter</button>' : ''}
-            ${profile.hunters.length > 1 ? `<label class="hp-check"><input type="checkbox" name="party"${settings.party ? ' checked' : ''}> Plan us as one party (apply together where the state allows it)</label>` : ''}
-          </div>
-        </fieldset>
-        <fieldset class="pl-box"><legend>What you want</legend>
-          <p class="hf-hint" id="wp-sp-hint">Pick at least one species. The planner downloads only these species’ hunts.</p>
-          <div class="hp-checks" aria-describedby="wp-sp-hint">${speciesChoices().map(([g, n]) => `<label class="hp-check"><input type="checkbox" name="species" value="${esc(g)}"${prefs.species.includes(g) ? ' checked' : ''}> ${esc(g)} <span class="small">(${n.toLocaleString('en-US')})</span></label>`).join('') || '<span class="small">Choose a state first.</span>'}</div>
+        <fieldset class="pl-box"><legend>2. What do you want to hunt?</legend>
+          <p class="hf-hint" id="wp-sp-hint">Pick at least one. The number is how many hunts your states list.</p>
+          ${speciesHTML()}
+          <details class="wp-more" data-keep="more"${kept('more', false)}><summary>Months, budget and plan style</summary>
           <p class="wp-sub" id="wp-months-h">Months you can hunt</p>
-          <div class="hp-checks" role="group" aria-labelledby="wp-months-h">${E.MONTH_LABELS.map((m, i) => `<label class="hp-check"><input type="checkbox" name="month" value="${i + 1}"${prefs.months.includes(i + 1) ? ' checked' : ''}> ${esc(m)}</label>`).join('')}</div>
+          <div class="hp-checks wp-chips wp-months" role="group" aria-labelledby="wp-months-h">${E.MONTH_LABELS.map((m, i) => `<label class="hp-check"><input type="checkbox" name="month" value="${i + 1}"${prefs.months.includes(i + 1) ? ' checked' : ''}> ${esc(m)}</label>`).join('')}</div>
           <div class="hp-grid">
             <label>Trophy or opportunity<select name="style">${E.HUNT_STYLES.map((s) => `<option value="${esc(s)}"${prefs.style === s ? ' selected' : ''}>${esc(STYLE_WORDS[s] || s)}</option>`).join('')}</select></label>
             <label>How sure you want to be<select name="certainty">${E.CERTAINTY_STYLES.map((c) => `<option${prefs.certainty === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
             <label>Yearly budget, all states ($)<input name="budget" type="number" min="0" max="1000000" step="1" inputmode="numeric" value="${prefs.budget_per_year ?? ''}"></label>
           </div>
           <label class="wp-strategy">Plan style<select name="strategy">${E.STRATEGIES.map((s) => `<option value="${esc(s.key)}"${prefs.strategy === s.key ? ' selected' : ''}>${esc(s.title)}: ${esc(s.text)}</option>`).join('')}</select></label>
+          </details>
+        </fieldset>
+        <fieldset class="pl-box"><legend>3. Who is hunting?</legend>
+          ${profile.hunters.map((h, i) => hunterHTML(h, i)).join('')}
+          <div class="hp-row">
+            ${profile.hunters.length < MAX_HUNTERS ? '<button type="button" class="btn btn-sm hp-btn-quiet" data-add-hunter>Add a hunter</button>' : ''}
+            ${profile.hunters.length > 1 ? `<label class="hp-check"><input type="checkbox" name="party"${settings.party ? ' checked' : ''}> Plan us as one party (apply together where the state allows it)</label>` : ''}
+          </div>
         </fieldset>
         <div class="hp-row">
           <button type="submit" class="btn btn-accent">Build my plan</button>
-          <button type="button" class="btn hp-btn-quiet" data-export>Copy my profile code</button>
-          <button type="button" class="btn hp-btn-quiet" data-import-open>Import a code</button>
+          <button type="button" class="hp-link-btn" data-export>Copy my profile code</button>
+          <button type="button" class="hp-link-btn" data-import-open>Import a code</button>
         </div>
         <div class="wp-code" data-code-box hidden>
           <label>Profile code<textarea rows="4" data-code spellcheck="false" autocomplete="off"></textarea></label>
           <p class="hf-hint">Paste a Western HuntPlan code (WHP-PROFILE) or an OR HuntPlan points code (ORHP-POINTS), then import it.</p>
           <div class="hp-row"><button type="button" class="btn btn-sm hp-btn-forest" data-import>Import</button><button type="button" class="hp-link-btn" data-code-close>Close</button></div>
         </div>
-      </form>
+      </form></details>
+      ${last ? '' : planPreview()}
+      </div>
       <p class="pl-status hp-status" role="status" aria-live="polite" hidden></p>
       <div class="pl-out wp-out"></div>
     </div>`;
     if (last) renderPlan(last);
   }
 
+  /** Big game first; birds, furbearers and small game behind one tap, open when one of them is picked. */
+  function speciesHTML() {
+    const picked = profile.preferences.species;
+    const all = speciesChoices();
+    if (!all.length) return '<span class="small">Choose a state first.</span>';
+    const chip = ([g, n]) => `<label class="hp-check"><input type="checkbox" name="species" value="${esc(g)}"${picked.includes(g) ? ' checked' : ''}> ${esc(g)} <span class="small">(${n.toLocaleString('en-US')})</span></label>`;
+    const big = all.filter(([g]) => E.BIG_GAME_GROUPS.includes(g));
+    const rest = all.filter(([g]) => !E.BIG_GAME_GROUPS.includes(g));
+    return `<div class="hp-checks wp-chips" role="group" aria-label="Big game and turkey" aria-describedby="wp-sp-hint">${big.map(chip).join('')}</div>
+      ${rest.length ? `<details class="wp-more" data-keep="species"${kept('species', rest.some(([g]) => picked.includes(g)))}><summary>Birds, small game and other species (${rest.length})</summary><div class="hp-checks wp-chips">${rest.map(chip).join('')}</div></details>` : ''}`;
+  }
+
   function hunterHTML(h, i) {
     const id = esc(h.id);
     const wanted = profile.preferences.species;
+    const held = Object.values(h.points || {}).flatMap(Object.values).reduce((n, v) => n + (v && typeof v === 'object' ? Object.keys(v).length : 1), 0);
     const pointsHTML = settings.states.map((slug) => {
       const m = metas.get(slug);
       if (!m) return '';
       const res = E.residencyFor(h, m.st);
-      const inputs = pointInputs(m, h, res, wanted, E.speciesMatches);
+      const inputs = pointInputs(m, h, res, wanted, E.speciesMatches, todayIso());
       const kinds = [...new Set(((m.planner && m.planner.point_systems) || []).map((s) => s.kind))];
       const none = kinds.every((k) => k === 'none');
       return `<fieldset class="acct-points wp-points"><legend>${esc(bySlug[slug].name)} <span class="small">(${esc(RES_WORDS[res] || res)})</span></legend>
@@ -171,7 +195,7 @@ async function init(root) {
         <label>Home state<select name="h-home" data-hunter="${id}"><option value="">Choose…</option>${US_STATES.map(([c, n]) => `<option value="${c}"${h.home_state === c ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
         <label>Age (optional)<input name="h-age" data-hunter="${id}" type="number" min="0" max="120" inputmode="numeric" value="${h.age ?? ''}"></label>
       </div>
-      <div class="hp-checks">
+      <div class="hp-checks wp-chips" role="group" aria-label="Weapons">
         ${E.WEAPONS.map((w) => `<label class="hp-check"><input type="checkbox" name="h-weapon" data-hunter="${id}" value="${esc(w)}"${h.weapons.includes(w) ? ' checked' : ''}> ${esc(w)}</label>`).join('')}
       </div>
       <div class="hp-checks">
@@ -180,7 +204,7 @@ async function init(root) {
         ${profile.hunters.length > 1 ? `<button type="button" class="hp-link-btn hp-danger-link" data-remove-hunter="${id}">Remove ${esc(h.name || `hunter ${i + 1}`)}</button>` : ''}
       </div>
       ${h.home_state ? '' : '<p class="hf-hint">Choose a home state so each state reads you as a resident or a nonresident.</p>'}
-      <details class="wp-points-box"${i === 0 ? ' open' : ''}><summary>Points in each state: ${esc(h.name || 'Hunter')}</summary>
+      <details class="wp-points-box" data-keep="points-${id}"${kept(`points-${h.id}`, i === 0 && wanted.length > 0 && !matchMedia('(max-width: 700px)').matches)}><summary>Points held: ${esc(h.name || 'Hunter')} <span class="small">(${held ? `${held} entered` : 'none entered yet'})</span></summary>
         <p class="hf-hint">Leave a box blank if you don’t know it. Blank is “not entered”, never zero.</p>
         ${pointsHTML || '<p class="small">Choose a state to enter points.</p>'}
       </details>
@@ -298,9 +322,10 @@ async function init(root) {
       setStatus(status, 'The plan could not be built from this data. Please report it on the Report data page.', 'error');
       return;
     }
-    last = { plan, suggestions, bundles, access, empty, failed, today };
+    last = { plan, suggestions, bundles, access, empty, failed, today, species: [...profile.preferences.species] };
     out.removeAttribute('aria-busy');
     renderPlan(last);
+    showBuilt();
     setStatus(status, [failed.length ? `Could not load: ${failed.join(', ')}.` : '', signedIn ? 'Plan built. Your entries are saved to your account.' : 'Plan built. Your entries are saved in this browser.'].filter(Boolean).join(' '), failed.length ? 'error' : 'success');
     if (signedIn) { clearTimeout(saveTimer); saveAccount(); }
     focusEl(root.querySelector('#wp-out-h'));
@@ -308,9 +333,17 @@ async function init(root) {
 
   /* ----------------------------------------------------------------- render -- */
 
+  /** After a plan is built the form folds away and the plan takes the page. */
+  function showBuilt() {
+    const start = root.querySelector('.wp-start');
+    start.classList.add('is-built');
+    start.querySelector('.wp-preview')?.remove();
+    start.querySelector('.wp-edit').open = false;
+  }
+
   const stName = (st) => (bySt[st] ? bySt[st].name : st);
   const isLocked = (st) => !last || last.access[st] !== 'included';
-  const lockBox = (title, items) => `<section class="pro-lock wp-lock"><div class="pro-lock-head"><span class="pill pill-pro">Pro</span><h4>${esc(title)}</h4></div>
+  const lockBox = (title, items, level = 'h6') => `<section class="pro-lock wp-lock"><div class="pro-lock-head"><span class="pill pill-pro">Pro</span><${level}>${esc(title)}</${level}></div>
     ${items && items.length ? `<ul class="checks">${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     <p class="pro-lock-cta"><span>Draw chances and draw history come with a subscription that covers the state.</span> <a class="btn btn-accent btn-sm" href="/pricing/">See plans</a>${signedIn ? '' : ` <a class="btn btn-ghost btn-ghost-dark btn-sm" href="${esc(signInHref())}">Sign in</a>`}</p></section>`;
   const lockInline = (what) => `<span class="wp-locked"><span class="pill pill-pro">Pro</span> ${esc(what)}</span>`;
@@ -388,15 +421,19 @@ async function init(root) {
     </li>`;
   }
 
-  const section = (title, body, { note = '' } = {}) => (body ? `<div class="wp-section"><h4>${esc(title)}</h4>${note ? `<p class="small">${note}</p>` : ''}${body}</div>` : '');
+  const section = (title, body, { note = '' } = {}) => (body ? `<div class="wp-section"><h6>${esc(title)}</h6>${note ? `<p class="small">${note}</p>` : ''}${body}</div>` : '');
   const lines = (ls, opts) => (ls && ls.length ? `<ul class="pl-apps">${ls.map((l) => lineHTML(l, opts)).join('')}</ul>` : '');
 
-  function costSummaryHTML(cost) {
+  function costSummaryHTML(cost, anyLocked) {
     if (!cost) return '';
     const inc = (rows) => (rows && rows.length ? `<div class="pl-grid-wrap"><table class="table"><thead><tr><th scope="col">State</th><th scope="col">Item</th><th scope="col">Amount</th><th scope="col">Counted</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r.state)}</td><td>${esc(r.name || r.kind)}${r.note ? ` <span class="small">${esc(r.note)}</span>` : ''}</td><td>${esc(r.amount_words || '')}</td><td>${esc(r.counted || '')}</td></tr>`).join('')}</tbody></table></div>` : '');
     // Over-the-counter lines are listed apart from the draw totals; say so beside the totals, not only under "What is counted".
     // (No summed figure here: a license shared by two over-the-counter lines would be counted twice.)
     const otc = cost.over_the_counter_total ? '<p class="small">The over-the-counter tags in this plan are not in these totals. Each shows its own cost above; you pay it only for the ones you buy.</p>' : '';
+    // With nothing counted, a $0 total would read as "free": say why there is no total instead.
+    if (!(cost.to_apply_includes || []).length && !(cost.if_all_drawn_includes || []).length) {
+      return `<p>No application is counted yet, so there is no total to show.${anyLocked ? ' Picking what to apply for uses draw results, which are part of Pro.' : ''}</p>${otc}${list(cost.not_included, 'small')}`;
+    }
     return `<p><strong>To apply this year:</strong> ${esc(cost.to_apply_words)} · <strong>If every tag is drawn:</strong> ${esc(cost.if_all_drawn_words)}</p>${otc}
       <p class="wp-label">${esc(cost.computed_label)}</p>
       <ul class="small">${Object.entries(cost.by_state || {}).map(([st, x]) => `<li>${esc(stName(st))}: to apply ${esc(x.to_apply_words)}, if drawn ${esc(x.if_all_drawn_words)}. ${esc(x.computed_label)}</li>`).join('')}</ul>
@@ -411,7 +448,7 @@ async function init(root) {
   }
   const longLines = (ls, py) => `<ul class="pl-apps">${ls.map((l) => lineHTML(l, { planYear: py, extra: reachHTML(l) })).join('')}</ul>`;
 
-  function hunterPlanHTML(H, sug, plan) {
+  function hunterPlanHTML(H, sug, plan, calendar = '') {
     const py = plan.plan_year;
     const st = H.short_term;
     const lockedAll = Object.keys(last.bundles).every(isLocked);
@@ -429,7 +466,7 @@ async function init(root) {
       section('Same-year rules', st.same_year_rules_in_words.length ? list(st.same_year_rules_in_words.map((r) => r.words).filter(Boolean)) : ''),
       section('Application limits', st.application_limits.length ? list(st.application_limits.map((r) => [r.words, r.applies_to].filter(Boolean).join(' '))) : ''),
       section('Deadlines, in date order', st.deadlines.length ? `<ol class="wp-deadlines">${st.deadlines.map((d) => `<li><strong>${esc(stName(d.state))}</strong> ${esc(deadlineText(d))}</li>`).join('')}</ol>` : ''),
-      section('What it costs', costSummaryHTML(st.cost)),
+      section('What it costs', costSummaryHTML(st.cost, anyLocked)),
       section('Over your budget', st.over_budget.length ? list(st.over_budget.map((o) => o.words)) : ''),
     ].join('');
 
@@ -453,21 +490,48 @@ async function init(root) {
     return `<section class="pl-hunter wp-hunter-plan" aria-labelledby="wp-h-${esc(H.hunter_id)}">
       <h3 id="wp-h-${esc(H.hunter_id)}">${esc(H.hunter_name)}</h3>
       <p class="small">${esc(H.strategy.title)}: ${esc(H.strategy.text)} Certainty: ${esc(H.threshold_pct)}%.</p>
-      <details class="wp-term" open><summary><h4 class="wp-term-h">This year (${esc(py)})</h4></summary>${shortBody || '<p class="pl-na">Nothing to apply for this year with your choices.</p>'}</details>
-      <details class="wp-term" open><summary><h4 class="wp-term-h">2 to 5 years (${esc(H.medium_term ? `${py + 1} to ${py + 4}` : '')})</h4></summary>${medBody}</details>
-      <details class="wp-term" open><summary><h4 class="wp-term-h">6 years and longer (${esc(H.long_term.from_year)} to ${esc(py + LONG_YEARS - 1)})</h4></summary>${longBody}</details>
-      <details class="wp-term"><summary><h4 class="wp-term-h">Other hunts that fit you</h4></summary>${anyLocked ? '<p class="small">Ranked from your weapons, months, species and costs only: draw chances are not used where they are locked.</p>' : ''}${sugBody}</details>
+      ${glanceHTML(H, s, plan)}
+      ${calendar}
+      <h4 class="wp-detail-h">The details</h4>
+      <details class="wp-term" open><summary><h5 class="wp-term-h">This year (${esc(py)})</h5></summary>${shortBody || '<p class="pl-na">Nothing to apply for this year with your choices.</p>'}</details>
+      <details class="wp-term"><summary><h5 class="wp-term-h">2 to 5 years (${esc(H.medium_term ? `${py + 1} to ${py + 4}` : '')})</h5></summary>${medBody}</details>
+      <details class="wp-term"><summary><h5 class="wp-term-h">6 years and longer (${esc(H.long_term.from_year)} to ${esc(py + LONG_YEARS - 1)})</h5></summary>${longBody}</details>
+      <details class="wp-term"><summary><h5 class="wp-term-h">Other hunts that fit you</h5></summary>${anyLocked ? '<p class="small">Ranked from your weapons, months, species and costs only: draw chances are not used where they are locked.</p>' : ''}${sugBody}</details>
       ${H.notes.length ? `<details class="pl-why"><summary>Notes</summary>${list(H.notes, 'small')}</details>` : ''}
     </section>`;
+  }
+
+  const planStates = () => Object.values(last.bundles).map((b) => ({
+    st: b.state, name: stName(b.state), locked: isLocked(b.state),
+    groups: last.species.filter((g) => (metas.get(bySt[b.state].slug).groups || {})[g]),
+  }));
+
+  /** The hunter's plan as pictures: the 20-year timeline, then what it costs. */
+  function glanceHTML(H, suggested, plan) {
+    const py = plan.plan_year;
+    const cost = H.short_term.cost;
+    const rows = timelineRows(H, { py, states: planStates(), groupOf: E.speciesGroup });
+    const notes = [
+      rows.some((r) => r.reach.length) ? esc(plan.rules.not_a_forecast) : '',
+      rows.some((r) => r.buy.length) ? `Point years follow your plan style, which looks ${esc(E.strategyFor(H.strategy.key).horizon_years)} years ahead.` : '',
+    ].filter(Boolean).join(' ');
+    const costs = [stateCostChart(cost, { py, nameOf: stName }), pointFeeChart(H.long_term.yearly_cost, { py })].filter(Boolean);
+    if (!costs.length) costs.push(huntCostChart([...H.short_term.over_the_counter, ...suggested], { nameOf: stName, resWords: RES_WORDS, labelOf: E.costLabel }));
+    return `${timelineChart(rows, { py, note: notes })}${costs.filter(Boolean).length > 1 ? `<div class="chart-grid">${costs.join('')}</div>` : costs.join('')}`;
+  }
+
+  /** The next deadline of every drawing these hunts use (the engine's nextDraw), one per draw id. */
+  function drawsOf(b) {
+    const draws = new Map();
+    for (const h of b.hunts) if (!h.stub) for (const d of h.draws || []) if (d.draw_id && !draws.has(d.draw_id)) draws.set(d.draw_id, E.nextDraw(b, d.draw_id, last.today));
+    return [...new Map([...draws.values()].filter(Boolean).map((d) => [d.draw_id, d])).values()];
   }
 
   function statesPanelHTML() {
     return Object.values(last.bundles).map((b) => {
       const m = metas.get(bySt[b.state].slug);
       const systems = ((m && m.planner && m.planner.point_systems) || []);
-      const draws = new Map();
-      for (const h of b.hunts) if (!h.stub) for (const d of h.draws || []) if (d.draw_id && !draws.has(d.draw_id)) draws.set(d.draw_id, E.nextDraw(b, d.draw_id, last.today));
-      const dl = [...new Map([...draws.values()].filter(Boolean).map((d) => [d.draw_id, d])).values()].sort((a, c) => String(a.apply_close || '9999').localeCompare(String(c.apply_close || '9999')));
+      const dl = drawsOf(b).sort((a, c) => String(a.apply_close || '9999').localeCompare(String(c.apply_close || '9999')));
       const limits = [...((m.planner && m.planner.same_year_limits) || []), ...((m.planner && m.planner.application_limits) || [])].map((l) => l.agency_words || (l.source && l.source.quote) || l.words).filter(Boolean);
       return `<details class="wp-state"><summary><strong>${esc(stName(b.state))}</strong> <span class="small">${esc(b.agency)}</span></summary>
         <h3>Point systems</h3>
@@ -491,13 +555,14 @@ async function init(root) {
     const out = root.querySelector('.pl-out');
     if (!out) return;
     const locked = Object.keys(last.bundles).filter(isLocked).map(stName);
+    const calendar = drawCalendar(Object.values(last.bundles).map((b) => ({ name: stName(b.state), windows: drawWindows(drawsOf(b), last.today) })), { species: last.species.join(', '), level: 'h4' });
     out.innerHTML = `<h2 class="pl-h" id="wp-out-h" tabindex="-1">Your plan</h2>
       <p>Planning the <strong>${esc(plan.plan_year)}</strong> season <span class="small">(${esc(plan.plan_year_basis)})</span>.</p>
       ${locked.length ? `<div class="callout" role="note"><span class="pill pill-pro">Pro</span> Draw chances, years until your points reach a hunt and earlier years are locked for ${esc(locked.join(', '))}. Deadlines, costs, point systems and rules are free. <a href="/pricing/">See plans</a></div>` : ''}
       ${Object.values(plan.hunts_year_notes || {}).length ? list(Object.values(plan.hunts_year_notes), 'small') : ''}
-      ${empty.length ? `<p class="small">No ${esc(profile.preferences.species.join(', '))} hunts in ${esc(empty.join(', '))}.</p>` : ''}
-      ${plan.hunters.map((H, i) => hunterPlanHTML(H, suggestions[i], plan)).join('')}
-      ${plan.parties.map((p) => `<section class="pl-party"><h3>${esc(p.name)}: applying together</h3>${isLockedAll() ? lockBox('Party plan', ['Hunts the whole party can draw this year, with party points by each state’s rule']) : (p.short_term.length ? `<ul class="pl-apps">${p.short_term.map((l) => lineHTML(l, { planYear: plan.plan_year, extra: `<span class="small">${esc(l.party_points && l.party_points.points !== null && l.party_points.points !== undefined ? `Party points: ${l.party_points.points} (${l.party_points.rule})` : (l.party_points && l.party_points.reason) || '')}${l.weapon_note ? ` · ${esc(l.weapon_note)}` : ''}</span>` })).join('')}</ul>` : '<p class="pl-na">No hunt the whole party can draw this year with these choices.</p>')}</section>`).join('')}
+      ${empty.length ? `<p class="small">No ${esc(last.species.join(', '))} hunts in ${esc(empty.join(', '))}.</p>` : ''}
+      ${plan.hunters.map((H, i) => hunterPlanHTML(H, suggestions[i], plan, i === 0 ? calendar : '')).join('')}
+      ${plan.parties.map((p) => `<section class="pl-party"><h3>${esc(p.name)}: applying together</h3>${isLockedAll() ? lockBox('Party plan', ['Hunts the whole party can draw this year, with party points by each state’s rule'], 'h4') : (p.short_term.length ? `<ul class="pl-apps">${p.short_term.map((l) => lineHTML(l, { planYear: plan.plan_year, extra: `<span class="small">${esc(l.party_points && l.party_points.points !== null && l.party_points.points !== undefined ? `Party points: ${l.party_points.points} (${l.party_points.rule})` : (l.party_points && l.party_points.reason) || '')}${l.weapon_note ? ` · ${esc(l.weapon_note)}` : ''}</span>` })).join('')}</ul>` : '<p class="pl-na">No hunt the whole party can draw this year with these choices.</p>')}</section>`).join('')}
       <h2 class="h-sub">Your states</h2>
       ${statesPanelHTML()}
       <details class="pl-why"><summary>How HuntPlan works these out</summary>${list(Object.values(plan.rules || {}), 'small')}</details>`;

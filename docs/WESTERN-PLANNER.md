@@ -41,6 +41,14 @@ checks this on the app's fixtures, and on all 11 real states when `HUNTPLAN_APP_
   chances, years until points reach a hunt, and the apply list that depends on them behind the Pro lock.
 - Pro: everything the engine returns. Years until are always marked "Not a forecast".
 
+## Pictures
+`public/js/planner-charts.js` draws what the engine returned and works nothing out: the 20-year timeline
+(`timelineRows` reads only over-the-counter lines for a locked state), this year's cost by state (`cost.by_state`),
+point fees by year (`yearly_cost`), the cost of hunts that fit when the draw picks are locked, and draw deadlines
+(`nextDraw`; a past date is hollow and marked "last printed", never moved to next year). The Five-Year Plan's chart of
+points held uses the points in its own plan. `src/charts-planner.mjs` draws the point-system table on `/plan/` and
+`/strategy/` at build time. Styles: `public/plan.css`. Tests: `tests/planner-charts.test.mjs`.
+
 ## Profile
 WHP-PROFILE (engine `profile.js`): hunters, parties, points per state in each state's own point systems, weapons,
 preferences. Kept in `localStorage` (`hp_western_profile`) and, when signed in, in D1 `western_profiles`
