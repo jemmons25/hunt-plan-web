@@ -32,7 +32,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LIVE_STATES } from './states.mjs';
 import { esc, pageHead, crumbs, disclaimerBlock } from './layout.mjs';
-import { stateCtx, isBlank, num, fmtPct, fmtDate, extLink, normKey, plural, NOT_PUBLISHED, HUNTS_CSS } from './hunt-common.mjs';
+import { stateCtx, isBlank, isDeer, num, fmtPct, fmtDate, extLink, normKey, plural, NOT_PUBLISHED, HUNTS_CSS } from './hunt-common.mjs';
+import { PCT_BINS, huntBin, huntBins, outlineSvg, pctBin, printedPrivate, unitHuntCodes } from './charts-units.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const LOCATOR_TOLERANCE = 4;
@@ -44,13 +45,7 @@ const PAD = 8;
 const LAYER_ROLE = { wildlifeManagementUnits: 'unit', easternOregonDeerHuntAreas: 'deer-area' };
 
 // Public-land shading bins (known public %, from land-ownership.json only).
-export const PUBLIC_BINS = [
-  [0, 20, '0–20%'],
-  [20, 40, '20–40%'],
-  [40, 60, '40–60%'],
-  [60, 80, '60–80%'],
-  [80, 100.0001, '80–100%'],
-];
+export const PUBLIC_BINS = PCT_BINS;
 
 // ---------------------------------------------------------------------------
 // Geometry
@@ -322,7 +317,8 @@ export function stateRegions(slug) {
       }
       const landRow = entry ? (entry.landOwnership || [])[0] : layer.role === 'unit' ? landFor(f.id) : null;
       const pubN = landRow && !isBlank(landRow.known_public_pct) ? num(landRow.known_public_pct) : null;
-      const hunts = entry ? (entry.hunts || []).filter((c) => ctx.huntByCode.has(String(c))).length : 0;
+      const priv = entry && layer.role === 'unit' ? printedPrivate(landRow) : null;
+      const codes = entry ? unitHuntCodes(ctx, entry) : [];
       regions.push({
         key: `${layer.role === 'deer-area' ? 'd' : 'u'}-${f.id}`,
         id: f.id,
@@ -332,8 +328,10 @@ export function stateRegions(slug) {
         label,
         code: layer.role === 'deer-area' ? `${f.id.slice(0, 2)}-${f.id.slice(2)}` : f.id,
         rings: f.rings,
-        hunts,
+        hunts: codes.length,
+        deerHunts: codes.filter((c) => isDeer(ctx.huntByCode.get(c).hunt.species)).length,
         pub: pubN,
+        priv,
         lp: labelPoint(f.rings),
       });
     }
@@ -348,20 +346,38 @@ export function stateRegions(slug) {
   return regions;
 }
 
-const pubBin = (p) => (p === null ? 'x' : String(PUBLIC_BINS.findIndex(([lo, hi]) => p >= lo && p < hi)));
+/** What the state's map can be shaded by, first = shown first. Every figure is free and as the agency's data has it. */
+function figuresFor(regions, s) {
+  const max = Math.max(1, ...regions.map((r) => r.hunts));
+  const out = [{
+    id: 'hunts', attr: 'h', label: 'Number of hunts', bins: huntBins(max).map((b) => b.label), missing: null,
+    bin: (r) => huntBin(huntBins(max), r.hunts), deerBin: (r) => huntBin(huntBins(max), r.deerHunts),
+    note: `Hunts listed for the unit in the ${s.name} app. A hunt listed under several units counts once in each. More hunts doesn’t mean more tags.`,
+  }];
+  if (regions.some((r) => r.pub !== null)) out.unshift({
+    id: 'pub', attr: 'p', label: 'Public land', bins: PCT_BINS.map((b) => b[2]), missing: NOT_PUBLISHED, bin: (r) => pctBin(r.pub),
+    note: `Share of each unit that is known public land, from the ${s.name} app’s land-ownership table (${s.agencyShort} unit boundaries over public land ownership layers). Private, unknown and tribal land are not public.`,
+  });
+  if (regions.some((r) => r.priv)) out.push({
+    id: 'priv', attr: 'v', label: 'Private land', bins: PCT_BINS.map((b) => b[2]), missing: `None printed`, bin: (r) => pctBin(r.priv ? r.priv.pct : null),
+    note: `The “Private” percent ${s.agencyShort} prints for each unit. ${s.agencyShort} publishes no public-land percent, so none is shown.`,
+  });
+  return out;
+}
 
 function regionTitle(r, s) {
   const bits = [r.label];
   if (r.entry) bits.push(plural(r.hunts, 'hunt'));
   else bits.push(`no hunts in the ${s.name} app`);
-  bits.push(r.pub === null ? `known public land: ${NOT_PUBLISHED.toLowerCase()}` : `${fmtPct(r.pub)} known public land`);
+  if (r.priv) bits.push(`${r.priv.printed} private land`);
+  else if (s.slug !== 'idaho') bits.push(r.pub === null ? `known public land: ${NOT_PUBLISHED.toLowerCase()}` : `${fmtPct(r.pub)} known public land`);
   return bits.join(' · ');
 }
 
 // ---------------------------------------------------------------------------
 // Statewide map
 
-function statewideSvg(ctx, g, regions) {
+function statewideSvg(ctx, g, regions, figures) {
   const { s, state } = ctx;
   const hasDeer = regions.some((r) => r.role === 'deer-area');
   const vbW = Math.ceil(g.width);
@@ -370,7 +386,9 @@ function statewideSvg(ctx, g, regions) {
   const shape = (r) => {
     const cls = ['r', r.entry && r.hunts ? 'on' : 'off', r.role === 'unit' && r.deerView ? 'west' : ''].filter(Boolean).join(' ');
     const t = esc(regionTitle(r, s));
-    const attrs = `class="${cls}" id="m-${esc(r.key)}" data-k="${esc(r.key)}" data-code="${esc(r.code)}" data-name="${esc(r.name)}" data-h="${r.hunts}" data-pub="${r.pub === null ? '' : esc(fmtPct(r.pub))}" data-b="${pubBin(r.pub)}"`;
+const west = r.role === 'unit' && r.deerView && hasDeer;
+    const figs = figures.map((f) => ` data-b${f.attr}="${f.bin(r)}"${west && f.deerBin ? ` data-bd="${f.deerBin(r)}"` : ''}`).join('');
+    const attrs = `class="${cls}" id="m-${esc(r.key)}" data-k="${esc(r.key)}" data-code="${esc(r.code)}" data-name="${esc(r.name)}" data-h="${r.hunts}"${west ? ` data-hd="${r.deerHunts}"` : ''}${r.pub === null ? '' : ` data-pub="${esc(fmtPct(r.pub))}"`}${r.priv ? ` data-priv="${esc(r.priv.printed)}"` : ''}${figs}`;
     const path = `<path d="${ringsToPath(g, r.rings)}"/>`;
     return r.entry
       ? `<a href="/${esc(r.entry.path)}" ${attrs} aria-label="${t}"><title>${t}</title>${path}</a>`
@@ -378,15 +396,17 @@ function statewideSvg(ctx, g, regions) {
   };
   const label = (r) => {
     const text = r.code;
+    // The figures whose shade is dark here, so the label turns white.
+    const dark = figures.filter((f) => f.bin(r) !== 'x' && Number(f.bin(r)) >= f.bins.length - 2).map((f) => f.attr).join(' ');
     const fs = Math.min(16 * scale, Math.max(7 * scale, r.lp.room * 0.75));
     if (r.lp.room * 2 < fs * 0.62 * text.length || r.lp.room < 4) return '';
-    return `<text class="${r.entry && r.hunts ? 'on' : 'off'}${r.role === 'unit' && r.deerView ? ' west' : ''}" x="${Math.round(sx(g, r.lp.point[0]))}" y="${Math.round(sy(g, r.lp.point[1]) + fs * 0.35)}" font-size="${Math.round(fs)}">${esc(text)}</text>`;
+    return `<text data-k="${esc(r.key)}"${r.role === 'unit' && r.deerView ? ' class="west"' : ''}${dark ? ` data-d="${dark}"` : ''} x="${Math.round(sx(g, r.lp.point[0]))}" y="${Math.round(sy(g, r.lp.point[1]) + fs * 0.35)}" font-size="${Math.round(fs)}">${esc(text)}</text>`;
   };
   const units = regions.filter((r) => r.role === 'unit');
   const deer = regions.filter((r) => r.role === 'deer-area');
   return `<svg class="statemap" viewBox="0 0 ${vbW} ${vbH}" role="group" aria-labelledby="map-title map-desc">
 <title id="map-title">${esc(s.name)} ${esc(s.slug === 'idaho' ? 'game management units' : 'hunting units')}</title>
-<desc id="map-desc">Each shape is a unit and links to its page. Units in green have at least one hunt in the ${esc(s.name)} app. The same units are listed as links under the map.</desc>
+<desc id="map-desc">Each shape is a unit and links to its page. The shade shows the figure picked above the map; the legend and the list under the map give the same figures as text. The same units are listed as links under the map.</desc>
 <g class="lyr lyr-units">${units.map(shape).join('')}</g>
 ${hasDeer ? `<g class="lyr lyr-deer">${deer.map(shape).join('')}</g>` : ''}
 <g class="lbl lbl-units" aria-hidden="true">${units.map(label).join('')}</g>
@@ -398,7 +418,7 @@ function regionList(regions, role, s) {
   const list = regions.filter((r) => r.role === role).sort((a, b) => String(a.code).localeCompare(String(b.code), 'en', { numeric: true }));
   return `<ul class="map-list">${list
     .map((r) => {
-      const meta = `${r.entry ? plural(r.hunts, 'hunt') : `no hunts in the ${s.name} app`}${r.pub === null ? '' : ` · ${fmtPct(r.pub)} public`}`;
+      const meta = `${r.entry ? plural(r.hunts, 'hunt') : `no hunts in the ${s.name} app`}${r.pub === null ? '' : ` · ${fmtPct(r.pub)} public`}${r.priv ? ` · ${r.priv.printed} private` : ''}`;
       const inner = `<strong>${esc(r.role === 'deer-area' ? r.name : r.label)}</strong><span>${esc(meta)}</span>`;
       return `<li data-k="${esc(r.key)}" data-q="${esc(`${r.code} ${normKey(r.code)} ${r.name} ${r.label}`.toLowerCase())}">${r.entry ? `<a href="/${esc(r.entry.path)}">${inner}</a>` : `<span class="map-list-off">${inner}</span>`}</li>`;
     })
@@ -408,24 +428,26 @@ function regionList(regions, role, s) {
 function attribution(ctx, g) {
   const { s } = ctx;
   const read = g.readOn ? fmtDate(g.readOn) : null;
-  return `<p class="map-attrib">Boundaries: ${esc(s.agency)} map data (${g.layers.map((l) => extLink(l.source, l.role === 'deer-area' ? '2026 Eastern Oregon Deer Hunt Areas' : s.slug === 'idaho' ? 'Game Units' : 'Wildlife Management Units')).join(', ')})${read ? `, read ${esc(read)}` : ''}, the same simplified lines the ${esc(s.name)} app uses (about 900 m). For choosing a unit only — not a legal boundary and not for navigation. Use ${esc(s.agencyShort)} maps and the regulations for exact boundary lines.</p>`;
+  return `<p class="map-attrib">Boundaries: ${esc(s.agency)} map data (${g.layers.map((l) => extLink(l.source, l.role === 'deer-area' ? '2026 Eastern Oregon Deer Hunt Areas' : s.slug === 'idaho' ? 'Game Units' : 'Wildlife Management Units')).join(', ')})${read ? `, read ${esc(read)}` : ''}, the same simplified lines the ${esc(s.name)} app uses (about 900 m). For choosing a unit only, not a legal boundary and not for navigation. Use ${esc(s.agencyShort)} maps and the regulations for exact boundary lines.</p>`;
 }
 
-function legend(ctx, regions) {
-  const hasPub = regions.some((r) => r.pub !== null);
-  const anyMissing = regions.some((r) => r.pub === null);
-  return `<div class="map-legend" aria-label="Legend">
-  <div class="lg-base"><h2>Legend</h2>
-    <p><span class="sw sw-on"></span>Has hunts in the ${esc(ctx.s.name)} app</p>
-    <p><span class="sw sw-off"></span>No hunts in the app</p>
-    <p><span class="sw sw-hl"></span>Hover, focus or search match</p>
-  </div>
-  ${hasPub ? `<div class="lg-pub"><h2>Known public land</h2>
-    ${PUBLIC_BINS.map(([, , t], i) => `<p><span class="sw sw-b${i}"></span>${esc(t)}</p>`).join('')}
-    ${anyMissing ? `<p><span class="sw sw-bx"></span>${esc(NOT_PUBLISHED)}</p>` : ''}
-    <p class="small">Share of each unit that is known public land, from the ${esc(ctx.s.name)} app’s land-ownership table (${esc(ctx.s.agencyShort)} unit boundaries over public land ownership layers). Private, unknown and tribal land are not public.</p>
-  </div>` : ''}
-</div>`;
+/**
+ * The legend is also a count: how many units fall in each group. Pressing a group picks its units out on the map and
+ * names them, so nothing depends on telling the shades apart.
+ */
+function legend(regions, figures) {
+  const hasDeer = regions.some((r) => r.role === 'deer-area');
+  const block = (f, layer) => {
+    const list = regions.filter((r) => (layer === 'deer' ? r.role === 'deer-area' || r.deerView : r.role === 'unit'));
+    const bin = (r) => (layer === 'deer' && r.role === 'unit' && f.deerBin ? f.deerBin(r) : f.bin(r));
+    const count = (b) => list.filter((r) => bin(r) === b).length;
+    const rows = [...f.bins.map((t, i) => [String(i), t]), ...(f.missing ? [['x', f.missing]] : [])].map(([b, t]) => [b, t, count(b)]);
+    const top = Math.max(...rows.map((x) => x[2]));
+    return `<div class="lg-block lg-${f.id} lg-${layer}"><h2>${esc(layer === 'deer' && f.deerBin ? 'Number of deer hunts' : f.label)}</h2>
+<div class="lg-rows">${rows.filter(([b, , n]) => n || (b !== 'x' && b !== '0')).map(([b, t, n]) => `<button type="button" class="lg-row" data-fig="${f.id}" data-bin="${b}" aria-pressed="false"${n ? '' : ' disabled'}><span class="sw sw-${f.attr}${b}"></span><span class="lg-t">${esc(t)}</span><span class="lg-bar" aria-hidden="true"><i style="width:${Math.round((n / top) * 100)}%"></i></span><span class="lg-n">${n}<span class="visually-hidden"> ${n === 1 ? 'unit' : 'units'}</span></span></button>`).join('')}</div>
+<p class="small">${esc(f.note)}</p></div>`;
+  };
+  return `<div class="map-legend" role="group" aria-label="Legend">${figures.map((f) => block(f, 'units') + (hasDeer ? block(f, 'deer') : '')).join('')}<p class="lg-pick small" role="status">Press a group to find its units on the map.</p></div>`;
 }
 
 function officialLinksBlock(ctx) {
@@ -461,7 +483,7 @@ ${HUNTS_CSS}${MAP_CSS}
     };
   }
   const hasDeer = regions.some((r) => r.role === 'deer-area');
-  const hasPub = regions.some((r) => r.pub !== null);
+  const figures = figuresFor(regions, s);
   const nUnits = regions.filter((r) => r.role === 'unit').length;
   const nDeer = regions.filter((r) => r.role === 'deer-area').length;
   const controls = `<div class="map-controls">
@@ -469,7 +491,9 @@ ${HUNTS_CSS}${MAP_CSS}
     <input type="radio" name="map-layer" id="ml-units" value="units" checked><label for="ml-units">Units (WMUs)</label>
     <input type="radio" name="map-layer" id="ml-deer" value="deer"><label for="ml-deer">2026 deer hunt areas</label>
   </fieldset>` : ''}
-  ${hasPub ? `<label class="map-check"><input type="checkbox" id="ml-pub"> Shade by known public land</label>` : ''}
+  <fieldset class="seg"><legend>Shade by</legend>
+    ${figures.map((f, i) => `<input type="radio" name="map-fig" id="ml-${f.id}" value="${f.id}"${i ? '' : ' checked'}><label for="ml-${f.id}">${esc(f.label)}</label>`).join('')}
+  </fieldset>
   <div class="map-search" hidden><label for="map-q">Find a unit</label><input type="search" id="map-q" placeholder="Unit number or name" autocomplete="off" aria-describedby="map-q-status"><span id="map-q-status" class="small" role="status" aria-live="polite"></span></div>
 </div>`;
   return {
@@ -483,19 +507,20 @@ ${HUNTS_CSS}${MAP_CSS}
 <section class="section section-tight"><div class="wrap map-layout" data-map-state="${esc(state)}">
   <div class="map-main">
     ${controls}
-    <div class="map-frame">${statewideSvg(ctx, g, regions)}<div class="map-tip" hidden></div></div>
+    <div class="map-frame"><div class="map-scroll">${statewideSvg(ctx, g, regions, figures)}</div><div class="map-tip" hidden></div></div>
+    <p class="map-tools" hidden><label class="map-check"><input type="checkbox" id="map-nums"> Print the figures on the map</label><button type="button" class="btn btn-sm btn-ghost btn-ghost-dark map-zoom" aria-pressed="false">Bigger map</button></p>
     ${attribution(ctx, g)}
   </div>
   <aside class="map-side">
-    ${legend(ctx, regions)}
-    <div class="side-card"><h3>${esc(s.name)}</h3><a href="/${state}/units/">All units</a><a href="/${state}/hunts/">All hunts</a><a href="/${state}/">${esc(s.name)} overview →</a></div>
+    ${legend(regions, figures)}
+    <div class="side-card"><h3>${esc(s.name)}</h3><a href="/${state}/units/">Sort and filter units</a><a href="/${state}/hunts/">All hunts</a><a href="/${state}/">${esc(s.name)} overview →</a></div>
   </aside>
   <div class="map-lists">
     <h2 class="h-sub" id="unit-list">${state === 'idaho' ? 'Game management units' : 'Wildlife management units'}</h2>
     ${regionList(regions, 'unit', s)}
     ${hasDeer ? `<h2 class="h-sub" id="deer-list">2026 deer hunt areas</h2><p class="small">In 2026 Eastern Oregon deer hunt areas replaced the old WMU-based mule deer hunt areas. West of them, deer hunts still use units 10–30.</p>${regionList(regions, 'deer-area', s)}` : ''}
     <h2 class="h-sub">Official ${esc(s.agencyShort)} unit maps</h2>
-    ${officialLinksBlock(ctx)}
+    <details class="map-more"><summary>Show the official map links</summary>${officialLinksBlock(ctx)}</details>
     ${disclaimerBlock()}
   </div>
 </div></section>
@@ -558,4 +583,68 @@ export function unitLocatorSvg(state, unitKey, opts = {}) {
   const svg = `<svg class="loc-svg" viewBox="0 0 ${vbW} ${vbH}" role="img" aria-labelledby="${id}-t"><title id="${id}-t">Where ${esc(what)} is in ${esc(s ? s.name : state)}</title>${locatorBackground(g)}${hits.map((r) => `<path class="loc-hl" d="${ringsToPath(g, r.rings)}"/>`).join('')}</svg>`;
   const link = opts.link === false ? '' : ` · <a href="/${esc(state)}/map/#m-${esc(hits[0].key)}">Statewide map</a>`;
   return `${MAP_CSS}<figure class="map-locator">${svg}<figcaption>${esc(opts.caption || what)}<span class="small">Simplified ${esc(s ? s.agencyShort : '')} boundaries${link}</span></figcaption></figure>`;
+}
+
+/** The region drawn for a unit or deer-area entry, or null. */
+export function regionFor(state, u) {
+  const regions = stateRegions(state);
+  return (regions && regions.find((r) => r.entry === u)) || null;
+}
+
+/** A unit's own outline as a small picture. '' without a shape. */
+export function unitOutline(state, u) {
+  const r = u && regionFor(state, u);
+  return r ? outlineSvg(r.rings, simplifyRing) : '';
+}
+
+/** The statewide map as one shaded picture (unit index). '' without shapes. */
+export function mapThumb(state) {
+  const g = stateGeometry(state);
+  const regions = stateRegions(state);
+  if (!g || !regions) return '';
+  const s = LIVE_STATES.find((x) => x.slug === state);
+  const f = figuresFor(regions, s)[0];
+  const units = regions.filter((r) => r.role === 'unit');
+  const what = f.id === 'pub' ? 'share of known public land' : 'number of hunts';
+  return `<svg class="map-thumb" viewBox="0 0 ${Math.ceil(g.width)} ${Math.ceil(g.height)}" width="${Math.ceil(g.width)}" height="${Math.ceil(g.height)}" role="img" aria-label="${esc(s.name)} units shaded by ${what}">${units.map((r) => `<path class="sw-${f.attr}${f.bin(r)}" d="${ringsToPath(g, r.rings.map((x) => simplifyRing(x, LOCATOR_TOLERANCE / 2)))}"/>`).join('')}</svg>
+<p class="thumb-key small">${esc(f.label)}: ${f.bins.map((t, i) => (units.some((r) => f.bin(r) === String(i)) ? `<span><span class="sw sw-${f.attr}${i}"></span>${esc(t)}</span>` : '')).join(' ')}</p>`;
+}
+
+/**
+ * The unit close up, with the units around it as links. The unit keeps every vertex of the app's layer; the ones
+ * around it are thinned to about a screen pixel. '' without a shape.
+ */
+export function unitAreaMap(state, u) {
+  const g = stateGeometry(state);
+  const me = regionFor(state, u);
+  if (!g || !me) return '';
+  const s = LIVE_STATES.find((x) => x.slug === state);
+  const box = (rings) => {
+    const p = rings.flat();
+    const xs = p.map(([x]) => sx(g, x));
+    const ys = p.map(([, y]) => sy(g, y));
+    return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  };
+  const [x0, y0, x1, y1] = box(me.rings);
+  const W = Math.round(Math.max((x1 - x0) * 2.1, (y1 - y0) * 2.1 * 1.45, 90));
+  const H = Math.round(W / 1.45);
+  const vx = Math.round((x0 + x1 - W) / 2);
+  const vy = Math.round((y0 + y1 - H) / 2);
+  const inView = (x, y) => x > vx && x < vx + W && y > vy && y < vy + H;
+  const near = stateRegions(state).filter(
+    (r) => r !== me && (u.kind === 'deer-area' ? r.role === 'deer-area' || r.deerView : r.role === 'unit') && r.rings.some((ring) => ring.some(([x, y]) => inView(sx(g, x), sy(g, y))))
+  );
+  const fs = W / 26;
+  const label = (r, cls) => {
+    const x = sx(g, r.lp.point[0]);
+    const y = sy(g, r.lp.point[1]);
+    if (r !== me && (x < vx + fs || x > vx + W - fs || y < vy + fs || y > vy + H - fs)) return '';
+    return `<text class="${cls}" x="${Math.round(x)}" y="${Math.round(y + fs * 0.35)}" font-size="${Math.round((r === me ? fs * 1.35 : fs) * 10) / 10}">${esc(r.code)}</text>`;
+  };
+  const shape = (r) => {
+    const path = `<path d="${ringsToPath(g, r.rings.map((ring) => simplifyRing(ring, W / 450)))}"/>`;
+    return r.entry ? `<a href="/${esc(r.entry.path)}" aria-label="${esc(r.label)}"><title>${esc(r.label)}</title>${path}</a>` : `<g>${path}</g>`;
+  };
+  return `${MAP_CSS}<figure class="unit-area"><svg viewBox="${vx} ${vy} ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="${esc(me.label)} and the units around it"><g class="ua-near">${near.map(shape).join('')}</g><path class="ua-me" d="${ringsToPath(g, me.rings)}"/><g class="ua-lbl" aria-hidden="true">${near.map((r) => label(r, '')).join('')}${label(me, 'me')}</g></svg>
+<figcaption class="small">Pick a unit around it to open its page. Simplified ${esc(s.agencyShort)} boundaries, not a legal boundary. <a href="/${esc(state)}/map/#m-${esc(me.key)}">See it on the ${esc(s.name)} map</a></figcaption></figure>`;
 }

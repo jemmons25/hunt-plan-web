@@ -205,19 +205,3 @@ export function idfgLandChart(managers) {
   if (sum > 0) parts.splice(parts.findIndex((p) => p.cls === 'c-private') < 0 ? parts.length : parts.length - 1, 0, { label: rest.length === 1 ? rest[0].manager : `${rest.length} other managers together`, cls: 'c-other', value: sum });
   return chartCard({ title: 'Who manages the land', body: splitBar(parts, { label: 'Percent of the area' }) });
 }
-
-/** The units with the most known public land (/oregon/units/). '' where the agency publishes no public-land percent. */
-export function publicLandChart(units, { top = 12 } = {}) {
-  const rows = units
-    .map((u) => ({ u, pct: u.landOwnership && u.landOwnership[0] && !isBlank(u.landOwnership[0].known_public_pct) ? num(u.landOwnership[0].known_public_pct) : null }))
-    .filter((x) => x.pct !== null)
-    .sort((a, b) => b.pct - a.pct);
-  if (rows.length < top) return '';
-  const pct = (n) => `${n.toLocaleString('en-US', { maximumFractionDigits: 1 })}%`;
-  return `${CHART_ASSETS}${chartCard({
-    title: `The ${top} units with the most public land`,
-    sub: 'Known public land, percent of the unit',
-    body: barList(rows.slice(0, top).map(({ u, pct: p }) => ({ label: u.label, href: `/${u.path}`, value: p, tip: `${u.label}: ${pct(p)} known public land` })), { format: pct, max: 100 }),
-    note: 'Public land isn’t always reachable: check access on the unit’s page.',
-  })}`;
-}
