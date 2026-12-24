@@ -32,7 +32,7 @@ import { execSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { SITE } from './site.config.mjs';
 import { layout, pageHead, setRoutes } from './src/layout.mjs';
-import { pages } from './src/pages.mjs';
+import { pages, emitSections } from './src/pages.mjs';
 
 const relative = process.argv.includes('--relative');
 const OUT = relative ? 'dist-preview' : 'dist';
@@ -119,6 +119,7 @@ write(
 const { dataIndex, dataVersion } = await emitData(OUT);
 const { emitWestern } = await import(pathToFileURL('src/western-emit.mjs').href);
 const westernIndex = emitWestern(OUT);
+emitSections(OUT); // section modules' data files (e.g. dist/data/w/<slug>/rules-index.json)
 
 // ---------------------------------------------------------------------------
 // Build version (spec §84)

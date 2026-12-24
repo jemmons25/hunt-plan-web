@@ -288,8 +288,13 @@ test('shards: every hunt once, public shards and Hunt Finder lists carry no paid
     // When dist/ was built, check its public western files too.
     if (existsSync(join('dist', 'data', 'w'))) {
       for (const slug of readdirSync(join('dist', 'data', 'w')).filter((n) => !n.endsWith('.json'))) {
-        const finder = JSON.parse(readFileSync(join('dist', 'data', 'w', slug, 'index.json'), 'utf8'));
-        for (const k of keysDeep(finder)) assert.ok(!banned.has(k), `dist ${slug}: ${k}`);
+        // index.json (Hunt Finder) for the hunt-page states; rules-index.json (src/rules-pages.mjs) for every
+        // cross-state slug, Idaho included.
+        for (const name of ['index.json', 'rules-index.json']) {
+          const file = join('dist', 'data', 'w', slug, name);
+          if (!existsSync(file)) continue;
+          for (const k of keysDeep(JSON.parse(readFileSync(file, 'utf8')))) assert.ok(!banned.has(k), `dist ${slug}/${name}: ${k}`);
+        }
       }
     }
   } finally {
