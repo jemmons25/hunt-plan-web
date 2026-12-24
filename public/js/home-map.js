@@ -88,7 +88,9 @@ function start(form) {
   });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    location.assign(finderHref({ species: picked('species'), month: picked('months') }));
+    // The button counts every state on the map, so the Hunt Finder opens with all of them (it starts with two).
+    const slug = mapView(counts, '', '').rows.map((r) => r.slug).join(',');
+    location.assign(finderHref({ slug, species: picked('species'), month: picked('months') }));
   });
   addEventListener('pageshow', draw); // the browser may bring back an earlier pick
   draw();
