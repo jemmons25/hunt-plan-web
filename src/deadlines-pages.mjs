@@ -328,6 +328,15 @@ export function dateHtml(v, ctx, { compact = false } = {}) {
   return parts.join('<br>');
 }
 
+/** A name for a scrollable table that is unique on its page (screen readers list these regions by name). */
+function tableLabel(ctx) {
+  const base = ctx.label || 'Draw details';
+  const seen = ctx.seen || (ctx.seen = new Map());
+  const n = (seen.get(base) || 0) + 1;
+  seen.set(base, n);
+  return n === 1 ? base : `${base} (${n})`;
+}
+
 /** Any record value as HTML: strings, lists, tables of like objects, nested facts, cites, dates. */
 export function value(v, ctx, depth = 0) {
   if (v == null || v === '') return `<span class="dl-none">Not published by ${esc(ctx.agency)}</span>`;
@@ -344,7 +353,7 @@ export function value(v, ctx, depth = 0) {
       const cols = keys.filter((k) => !['source', 'sources', 'file', 'page'].includes(k));
       const src = keys.some((k) => ['source', 'sources', 'file'].includes(k));
       if (cols.length && cols.length <= 7)
-        return `<div class="table-scroll" tabindex="0" role="region" aria-label="Draw details"><table class="table table-compact dl-sub"><thead><tr>${cols.map((k) => `<th scope="col">${esc(humanize(k))}</th>`).join('')}${src ? '<th scope="col">Source</th>' : ''}</tr></thead><tbody>${v
+        return `<div class="table-scroll" tabindex="0" role="region" aria-label="${esc(tableLabel(ctx))}"><table class="table table-compact dl-sub"><thead><tr>${cols.map((k) => `<th scope="col">${esc(humanize(k))}</th>`).join('')}${src ? '<th scope="col">Source</th>' : ''}</tr></thead><tbody>${v
           .map(
             (x) =>
               `<tr>${cols.map((k) => `<td>${k in x ? (Array.isArray(x[k]) && x[k].every((c) => typeof c === 'string') && k === 'row' ? txt(x[k].join(' | ')) : value(x[k], ctx, depth + 1)) : ''}</td>`).join('')}${
@@ -462,7 +471,7 @@ function calendarPage(states, orRows) {
   const speciesSet = new Map();
   let total = 0;
   for (const st of states) {
-    const ctx = { agency: st.agencyShort, files: sourceFiles(st.slug), slug: st.slug };
+    const ctx = { agency: st.agencyShort, files: sourceFiles(st.slug), slug: st.slug, seen: new Map() };
     const anchors = drawAnchors(st.draws);
     st.draws.forEach((rec, i) => {
       total++;
@@ -600,7 +609,7 @@ function drawCard(rec, anchor, ctx, anchorOf) {
       const rest = Object.fromEntries(Object.entries(v).filter(([kk]) => !['description', 'examples', 'pattern'].includes(kk)));
       if (!blank(rest)) parts.push(value(rest, ctx, 1));
       html = parts.join('<br>');
-    } else html = value(v, ctx);
+    } else html = value(v, { ...ctx, label: `${rec.draw_id ? `${rec.draw_id}: ` : ''}${humanize(k)}` });
     rows.push(`<div><dt>${esc(humanize(k))}</dt><dd>${html}</dd></div>`);
   }
   const yr = rec.season_year ?? rec.year;
@@ -615,7 +624,7 @@ ${sourcesHtml(rec, ctx)}
 }
 
 function statePage(st) {
-  const ctx = { agency: st.agency, files: sourceFiles(st.slug), slug: st.slug };
+  const ctx = { agency: st.agency, files: sourceFiles(st.slug), slug: st.slug, seen: new Map() };
   const anchors = drawAnchors(st.draws);
   const anchorOf = new Map();
   st.draws.forEach((d, i) => {
