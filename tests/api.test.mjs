@@ -32,7 +32,7 @@ import {
 import { hashPassword, verifyPassword, ITERATIONS } from '../functions/_lib/password.js';
 import { timingSafeEqual } from '../functions/_lib/crypto.js';
 import { _resetOfferingsCache, parseOfferingsJson, plansFromV2 } from '../functions/_lib/revenuecat.js';
-import { STATES } from '../src/states.mjs';
+import { STATES } from '../functions/_lib/states.js'; // the API registry (western states: coming-soon there)
 
 // ------------------------------------------------------------------ fake D1
 
@@ -411,7 +411,8 @@ test('entitlement mapping is config generated from the state registry', () => {
   let a = buildAccess(['state_oregon'], { plan: 'huntplan_oregon_annual', source: 'revenuecat' });
   assert.equal(a.states.oregon, 'included');
   assert.equal(a.states.idaho, 'locked');
-  assert.equal(a.states['new-mexico'], 'locked');
+  // The western states (New Mexico among them) are served by Access.western; Access.states keeps them coming-soon.
+  assert.equal(a.states['new-mexico'], 'coming-soon');
   for (const s of soon) assert.equal(a.states[s], 'coming-soon');
   assert.equal(a.plan, 'huntplan_oregon_annual');
   assert.equal(a.source, 'revenuecat');
@@ -423,7 +424,7 @@ test('entitlement mapping is config generated from the state registry', () => {
   a = buildAccess(['state_oregon', 'state_idaho']);
   assert.equal(a.states.oregon, 'included');
   assert.equal(a.states.idaho, 'included');
-  assert.equal(a.states['new-mexico'], 'locked');
+  assert.equal(a.states['new-mexico'], 'coming-soon');
 
   a = buildAccess([]);
   assert.equal(a.plan, null);
@@ -731,7 +732,7 @@ test('GET /api/hunt: public fields when locked, whole record when entitled (app 
   assert.equal(r.body.code, 'coming-soon');
   r = await call(huntOne, 'GET', '/api/hunt?state=new-mexico&code=x');
   assert.equal(r.status, 404);
-  assert.equal(r.body.code, 'no-data');
+  assert.equal(r.body.code, 'coming-soon', 'a western state has no app pack: its hunts are served by /api/w/hunt');
   assert.equal((await call(huntOne, 'POST', '/api/hunt?state=oregon&code=x', { body: {} })).status, 405);
 });
 

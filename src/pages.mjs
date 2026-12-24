@@ -4,6 +4,9 @@ import { esc, pageHead, crumbs, disclaimerBlock, DISCLAIMER } from './layout.mjs
 import { stateData, dataYearOf, changelogEntries } from './site-data.mjs';
 import { finderStates as finderStateList } from './finder-states.mjs';
 import { appData, appManifest, guidePages, guideSummary, officialLinks, extLink, isPublicUrl, ODDS_LEVELS } from './guide-pages.mjs';
+// Western states (src/western/states profiles): their state pages, /states/ and /draw-systems/ are in src/state-pages.mjs.
+import { stateCardHtml, stateCounts, isWesternEntry, sourceFilesOf } from './state-pages.mjs';
+import { westernState } from './western-data.mjs';
 
 // Hunt, unit and video pages live in src/hunt-pages.mjs (another area). Load it as a
 // namespace so the build keeps working while its exports change: extraPages() (the
@@ -17,7 +20,7 @@ try {
 // Section modules written by other areas, each exporting pages() → [{path, ...}]. Each is optional: a module
 // that does not exist yet is skipped, so the build works while they are written. Any other error is real and
 // stops the build. Their pages are added after this file's own; a duplicate path is skipped (first one wins).
-const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs'];
+const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs'];
 const SECTIONS = [];
 const PROFILE = typeof process !== 'undefined' && process.env.HUNTPLAN_BUILD_PROFILE === '1'; // build.mjs profile output
 for (const spec of SECTION_MODULES) {
@@ -141,6 +144,7 @@ const appNames0 = () => APPS_COVERED.filter((a) => a.state).map((a) => a.name).j
 const huntsLabel = (c) => (c ? `${fmtNum(c.hunts)} hunts` : '');
 
 const stateCard = (s) => {
+  if (s.status === 'available' && isWesternEntry(s)) return stateCardHtml(s);
   if (s.status !== 'available')
     return `<div class="state-card state-soon" aria-label="${esc(s.name)} — coming soon"><span class="state-abbr">${s.abbr}</span><span class="state-name">${esc(s.name)}</span><span class="pill pill-soon">Coming soon</span></div>`;
   const c = countsOf(s);
@@ -281,6 +285,10 @@ ${
             )}</span></div></li>`
           )
           .join('')}
+        ${(() => {
+          const w = LIVE_STATES.filter((x) => isWesternEntry(x) && stateCounts(x).source);
+          return w.length ? `<li class="muted-row"><span class="state-abbr sm">+</span><div><strong>${esc(String(w.length))} more western states on the website</strong><span>${esc(w.map((x) => x.name).join(', '))} — hunts, draws and rules, no app yet</span></div></li>` : '';
+        })()}
         ${SOON_STATES.length ? `<li class="muted-row"><span class="state-abbr sm">+</span><div><strong>More western states</strong><span>${esc(SOON_STATES.map((s) => s.name).join(', '))} — coming soon</span></div></li>` : ''}
       </ol>
       <p class="panel-note">Counts are read from the apps’ own data${syncedAt ? `, synced ${esc(fmtDate(syncedAt))}` : ''}. See <a href="/data-status/">Data status</a>.</p>
@@ -372,23 +380,10 @@ ${
     MARKETING_CSS
   );
 
-  // STATES -------------------------------------------------------------------
-  add(
-    'states/',
-    'States',
-    `HuntPlan states: ${LIVE_STATES.map((s) => s.name).join(', ')}, with more western states coming.`,
-    `${pageHead('States', 'Western states', 'Each state is its own system with its own draw rules. HuntPlan never forces one state’s logic onto another.')}
-<section class="section"><div class="wrap">
-  <h2 class="h-sub">Available now</h2>
-  <div class="state-grid">${LIVE_STATES.map(stateCard).join('')}</div>
-  <h2 class="h-sub">Coming soon</h2>
-  <div class="state-grid">${SOON_STATES.map(stateCard).join('')}</div>
-  ${disclaimerBlock()}
-</div></section>`
-  );
+  // STATES: /states/ and /draw-systems/ are in src/state-pages.mjs.
 
-  // STATE PAGES ---------------------------------------------------------------
-  for (const s of LIVE_STATES) {
+  // STATE PAGES (Oregon, Idaho; the western states' pages are in src/state-pages.mjs) ---------------------
+  for (const s of LIVE_STATES.filter((x) => !isWesternEntry(x))) {
     const d = appOf(s);
     const c = countsOf(s);
     const name = appNameOf(s);
@@ -679,6 +674,40 @@ ${app('pricing')}`
   );
 
   for (const s of LIVE_STATES) {
+    if (isWesternEntry(s)) {
+      // Western states: the profile's sources (src/western/states/<slug>.mjs), then every agency file the draw
+      // records cite (data/western/draw-sources.json) and the count of files behind the hunt pages.
+      const { drawFiles, huntFileCount } = sourceFilesOf(s.slug);
+      const draws = Object.entries(drawFiles);
+      const pub = (v) => (v && v !== 'not stated' ? esc(fmtDate(v) || v) : '<span class="small">Not stated</span>');
+      add(
+        `sources/${s.slug}/`,
+        `${s.name} Official Sources`,
+        `Official ${s.agency} sources behind HuntPlan’s ${s.name} draw rules, deadlines, hunts and regulations.`,
+        `${crumbs([['/', 'Home'], ['/sources/', 'Sources'], [`/sources/${s.slug}/`, s.name]])}
+${pageHead(`${s.name} · ${dataYearLabel(s)}`, `${esc(s.name)} official sources`, `Primary source: <a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agency)}</a>.`)}
+<section class="section"><div class="wrap">
+  <h2 class="h-sub" id="rules">The draw rules on the ${esc(s.name)} page</h2>
+  <p>Every line of the <a href="/${s.slug}/">${esc(s.name)} page</a>’s draw facts, strategy notes and gaps comes from these ${esc(s.agencyShort)} documents.</p>
+  <table class="table sp-source-table"><thead><tr><th>Document</th><th>Published</th></tr></thead><tbody>${(s.sources || [])
+    .map((x) => `<tr><td>${extLink(x.url, x.label)}</td><td>${pub(x.published)}</td></tr>`)
+    .join('')}</tbody></table>
+  ${
+    draws.length
+      ? `<h2 class="h-sub" id="draws">Draws and deadlines</h2>
+  <p class="small">The ${esc(fmtNum(draws.length))} ${esc(s.agencyShort)} files the <a href="/${s.slug}/draws/">${esc(s.name)} draw records</a> cite, with the date each was published and read.</p>
+  <table class="table"><thead><tr><th>Document</th><th>Published</th><th>Read</th></tr></thead><tbody>${draws
+    .map(([file, f]) => `<tr><td>${f.url && isPublicUrl(f.url) ? extLink(f.url, f.title || file) : esc(f.title || file)}</td><td>${pub(f.published)}</td><td>${esc(fmtDate(f.retrieved_utc || f.retrieved) || '')}</td></tr>`)
+    .join('')}</tbody></table>`
+      : ''
+  }
+  ${huntFileCount ? `<h2 class="h-sub" id="hunts">Hunts</h2><p>Each <a href="/${s.slug}/hunts/">${esc(s.name)} hunt page</a> links the ${esc(s.agencyShort)} files its lines come from: ${esc(fmtNum(huntFileCount))} agency files and pages in all.</p>` : ''}
+  <p class="small">When sources disagree, HuntPlan follows the agency’s current-year regulations and flags the conflict rather than guessing. See <a href="/methodology/">Data methodology</a> and <a href="/data-status/">Data status</a>. Found a problem? <a href="/report-data/">Report incorrect data</a>.</p>
+  ${disclaimerBlock()}
+</div></section>`
+      );
+      continue;
+    }
     const d = appOf(s);
     const reg = stateData(s.slug).sources;
     const appReg = (d && d.sources && Array.isArray(d.sources.registry) && d.sources.registry) || reg.filter((x) => /-app-/.test(x.id || ''));
@@ -787,6 +816,20 @@ ${LIVE_STATES.map((s) => {
   const d = appOf(s);
   const c = countsOf(s);
   const name = d ? appNameOf(s) : `HuntPlan ${s.name}`;
+  if (!d && isWesternEntry(s)) {
+    // No app for this state: say so, and point to the state's data on the website. Never a store link.
+    const w = stateCounts(s);
+    return `<article class="app-row">
+  <div>
+    <span class="status-pill">No app yet</span>
+    <h2 style="margin-top:.5em">${esc(name)}</h2>
+    <p>${esc(s.pointSystem)}${w.source ? ` · ${esc(fmtNum(w.hunts))} hunts and ${esc(fmtNum(w.draws))} draws on the website` : ''}</p>
+    <p class="small">No app yet — the website has the data.</p>
+    <p class="cta-row"><a class="btn btn-ghost btn-ghost-dark" href="/${s.slug}/">${esc(s.name)} on the website</a><a class="btn btn-ghost btn-ghost-dark" href="/apps/${s.slug}/">Details</a></p>
+  </div>
+  <div></div>
+</article>`;
+  }
   const id = (d && d.identity) || {};
   const store = appStoreUrl(id.appStoreId);
   const shots = screensOf(s.slug).length;
@@ -808,6 +851,43 @@ ${disclaimerBlock()}</div></section>`,
   );
 
   for (const s of LIVE_STATES) {
+    if (!appOf(s) && isWesternEntry(s)) {
+      // A western state with no app: the website has its data. No store link, price or screens are shown.
+      const w = stateCounts(s);
+      const st = w.source ? westernState(s.slug) : null;
+      const go = [
+        [`/${s.slug}/`, `${s.name} overview`],
+        [`/${s.slug}/hunts/`, w.hunts != null ? `${fmtNum(w.hunts)} ${s.name} hunts` : `${s.name} hunts`],
+        [`/${s.slug}/draws/`, 'Draws and deadlines'],
+        [`/${s.slug}/rules/`, 'Rules'],
+        [`/${s.slug}/glossary/`, 'Glossary'],
+        ['/plan/', 'Western planner'],
+      ].filter(([href]) => st || href === `/${s.slug}/`);
+      add(
+        `apps/${s.slug}/`,
+        `HuntPlan ${s.name}`,
+        `HuntPlan ${s.name}: no app yet. The website has ${s.name}’s hunts, draws, deadlines and rules from ${s.agencyShort}’s own files.`,
+        `${crumbs([['/', 'Home'], ['/apps/', 'Apps'], [`/apps/${s.slug}/`, s.name]])}
+${pageHead(`${esc(s.name)} · No app yet`, `HuntPlan ${esc(s.name)}`, esc(s.summary))}
+<section class="section"><div class="wrap state-layout">
+  <div>
+    <div class="callout"><strong>No app yet — the website has the data.</strong> There is no ${esc(s.name)} HuntPlan app in a store or in testing. ${st ? `Everything HuntPlan has for ${esc(s.name)} is on this website: ${esc(fmtNum(w.hunts))} hunts, ${esc(fmtNum(w.draws))} draws and sales, ${esc(fmtNum(w.rules))} rules sections and ${esc(fmtNum(w.glossary))} glossary terms, from ${esc(s.agency)}’s own files.` : `${esc(s.name)} data is not in this build yet.`}</div>
+    <h2 class="h-sub">${esc(s.name)} on the website</h2>
+    <p class="cta-row">${go.map(([href, label], i) => `<a class="btn ${i ? 'btn-ghost btn-ghost-dark' : 'btn-accent'} btn-sm" href="${href}">${esc(label)}</a>`).join(' ')}</p>
+    <h2 class="h-sub">Free and paid on the website</h2>
+    <p>Hunts, seasons, weapons, tag counts, draws, deadlines, fees and rules are free. Draw odds by residency and point level, applicants, history and harvest are part of the HuntPlan all-states plan. See <a href="/pricing/">Pricing</a>.</p>
+    <h2 class="h-sub">Data year and official sources</h2>
+    <p>${dataYearLabel(s)}. Information comes from the <a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agency)}</a>. See all <a href="/sources/${s.slug}/">${esc(s.name)} sources</a> and <a href="/data-status/">Data status</a>.</p>
+    ${disclaimerBlock()}
+  </div>
+  <aside class="side"><div class="side-card"><h3>Website links</h3><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/support/">Support</a><a href="/disclaimer/">Government disclaimer</a></div>
+  <div class="side-card"><h3>Apps you can use</h3><a href="/apps/">All HuntPlan apps →</a></div></aside>
+</div></section>`,
+        undefined,
+        MARKETING_CSS
+      );
+      continue;
+    }
     const d = appOf(s);
     const c = countsOf(s);
     const id = (d && d.identity) || {};
@@ -1004,6 +1084,11 @@ ${app('report')}`
       const d = stateData(s.slug);
       const y = dataYearOf(s);
       const info = d.years.find((x) => String(x.year) === String(y)) || {};
+      if (isWesternEntry(s)) {
+        const st = westernState(s.slug);
+        const m = (st && st.manifest) || {};
+        return `<tr><td><a href="/${s.slug}/">${esc(s.name)}</a></td><td>${st && y ? esc(y) : 'Data Coming Soon'}</td><td>${st ? `Imported from the agency’s files; check: ${esc(String(m.check || '').replace(/^.*;\s*/, '') || 'not run')}` : 'Not in this build'}</td><td>${m.generated ? esc(fmtDate(m.generated)) : '—'}</td><td><a href="/sources/${s.slug}/">${esc(fmtNum((s.sources || []).length))} documents</a></td></tr>`;
+      }
       return `<tr><td><a href="/${s.slug}/">${esc(s.name)}</a></td><td>${y ? esc(y) : 'Data Coming Soon'}</td><td>${y ? esc(info.status || 'Loaded') : 'No verified data loaded yet'}</td><td>${info.verifiedAt ? esc(fmtDate(info.verifiedAt)) : '—'}</td><td><a href="/sources/${s.slug}/">${d.sources.length ? `${d.sources.length} in registry` : esc(s.agencyShort)}</a></td></tr>`;
     }).join('')}</tbody>
   </table>

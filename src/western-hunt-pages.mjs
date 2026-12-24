@@ -76,7 +76,13 @@ export function westernPageMeta(slug) {
     agency,
     agencyShort: p.agencyShort || agency,
     agencyUrl: p.agencyUrl || sourceHome(sources),
-    unitTerm: typeof p.unitTerm === 'string' && p.unitTerm.trim() ? `${speciesLabel(p.unitTerm.trim())} / area` : null,
+    // A profile's unitTerm is { singular, plural } ("hunt area", "GMU"); an older string form keeps " / area".
+    unitTerm:
+      p.unitTerm && typeof p.unitTerm === 'object' && typeof p.unitTerm.singular === 'string' && p.unitTerm.singular.trim()
+        ? speciesLabel(p.unitTerm.singular.trim())
+        : typeof p.unitTerm === 'string' && p.unitTerm.trim()
+          ? `${speciesLabel(p.unitTerm.trim())} / area`
+          : null,
     commit: state.manifest.app && state.manifest.app.commit,
     generated: state.manifest.generated || null,
     sources,
