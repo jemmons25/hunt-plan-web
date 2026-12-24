@@ -14,6 +14,7 @@ import { CHART_ASSETS, deadlineChart, stateCharts, westSeasonChart, statesBarCha
 import { featuredTourHtml, mapCounts, pointTable, tracedLineHtml, westMap } from './charts-home.mjs';
 import { PLAN_CSS, pointSystemCharts } from './charts-planner.mjs';
 import { CHARTS_UI, PRICING_STYLES, coverageChart, coverageRows, featuredTour, stateCoverageChart } from './charts-pricing.mjs';
+import { TRUST_ASSETS, TRUST_CSS, bestTrace, coverageChart, dateWords, freshChart, loadedChart, publishedDate, sourceCardFacts, stateCoverageChart, traceFigure, trustStats } from './charts-trust.mjs';
 
 // Hunt, unit and video pages live in src/hunt-pages.mjs (another area). Load it as a
 // namespace so the build keeps working while its exports change: extraPages() (the
@@ -724,48 +725,65 @@ ${app('pricing')}`,
     'Official Data Sources',
     `The official state wildlife agency sources behind HuntPlan data for ${LIVE_STATES.map((s) => s.name).join(', ')}.`,
     `${pageHead('Sources', 'Official data sources', 'HuntPlan data comes from state wildlife agencies. These are the agencies, and the authorities you should always confirm with.')}
-<section class="section"><div class="wrap">
+<section class="section section-tight"><div class="wrap">
+  ${traceFigure(bestTrace([bestTrace()]) || bestTrace())}
+  <h2 class="h-sub">Pick a state to see its files</h2>
   <div class="source-grid">
   ${LIVE_STATES.map(
-    (s) => `<div class="source-card"><span class="state-abbr">${s.abbr}</span><h2>${esc(s.name)}</h2><p>${esc(s.agency)}</p><p><a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agencyUrl.replace(/^https:\/\//, '').replace(/\/$/, ''))}</a></p><a class="link-more" href="/sources/${s.slug}/">All ${esc(s.name)} sources →</a></div>`
+    (s) => `<div class="source-card"><span class="state-abbr">${s.abbr}</span><h2>${esc(s.name)}</h2><p>${esc(s.agency)}</p><p><a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agencyUrl.replace(/^https:\/\//, '').replace(/\/$/, ''))}</a></p>${sourceCardFacts(s)}<a class="link-more" href="/sources/${s.slug}/">All ${esc(s.name)} sources →</a></div>`
   ).join('')}
   </div>
+  <h2 class="h-sub">When the agencies published them</h2>
+  ${TRUST_ASSETS}
+  ${freshChart()}
   ${disclaimerBlock()}
-</div></section>`
+</div></section>`,
+    undefined,
+    TRUST_CSS
   );
 
+  // The charts at the top of a state's sources page (src/charts-trust.mjs).
+  const sourceCharts = (s) => `${TRUST_ASSETS}
+  ${traceFigure(s.slug)}
+  <h2 class="h-sub">What is in ${esc(s.name)}’s files</h2>
+  ${stateCoverageChart(s)}
+  ${freshChart({ only: s.slug })}`;
+  const pubText = (v) => (publishedDate(v) ? esc(dateWords(publishedDate(v))) : '<span class="small">Not stated</span>');
   for (const s of LIVE_STATES) {
     if (isWesternEntry(s)) {
       // Western states: the profile's sources (src/western/states/<slug>.mjs), then every agency file the draw
       // records cite (data/western/draw-sources.json) and the count of files behind the hunt pages.
       const { drawFiles, huntFileCount } = sourceFilesOf(s.slug);
       const draws = Object.entries(drawFiles);
-      const pub = (v) => (v && v !== 'not stated' ? esc(fmtDate(v) || v) : '<span class="small">Not stated</span>');
+      const pub = (v) => (v && v !== 'not stated' ? esc(/^\d{4}-\d{2}$/.test(v) ? dateWords(publishedDate(v)) : fmtDate(v) || v) : '<span class="small">Not stated</span>');
       add(
         `sources/${s.slug}/`,
         `${s.name} Official Sources`,
         `Official ${s.agency} sources behind HuntPlan’s ${s.name} draw rules, deadlines, hunts and regulations.`,
         `${crumbs([['/', 'Home'], ['/sources/', 'Sources'], [`/sources/${s.slug}/`, s.name]])}
 ${pageHead(`${s.name} · ${dataYearLabel(s)}`, `${esc(s.name)} official sources`, `Primary source: <a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agency)}</a>.`)}
-<section class="section"><div class="wrap">
+<section class="section section-tight"><div class="wrap">
+  ${sourceCharts(s)}
   <h2 class="h-sub" id="rules">The draw rules on the ${esc(s.name)} page</h2>
   <p>Every line of the <a href="/${s.slug}/">${esc(s.name)} page</a>’s draw facts, strategy notes and gaps comes from these ${esc(s.agencyShort)} documents.</p>
-  <table class="table sp-source-table"><thead><tr><th>Document</th><th>Published</th></tr></thead><tbody>${(s.sources || [])
-    .map((x) => `<tr><td>${extLink(x.url, x.label)}</td><td>${pub(x.published)}</td></tr>`)
+  <table class="table table-stack sp-source-table"><thead><tr><th>Document</th><th>Published</th></tr></thead><tbody>${(s.sources || [])
+    .map((x) => `<tr><td>${extLink(x.url, x.label)}</td><td data-label="Published">${pub(x.published)}</td></tr>`)
     .join('')}</tbody></table>
   ${
     draws.length
       ? `<h2 class="h-sub" id="draws">Draws and deadlines</h2>
   <p class="small">The ${esc(fmtNum(draws.length))} ${esc(s.agencyShort)} files the ${hasPage(`${s.slug}/draws/`) ? `<a href="/${s.slug}/draws/">${esc(s.name)} draw records</a>` : `${esc(s.name)} draw records`} cite, with the date each was published and read.</p>
-  <table class="table"><thead><tr><th>Document</th><th>Published</th><th>Read</th></tr></thead><tbody>${draws
-    .map(([file, f]) => `<tr><td>${f.url && isPublicUrl(f.url) ? extLink(f.url, f.title || file) : esc(f.title || file)}</td><td>${pub(f.published)}</td><td>${esc(fmtDate(f.retrieved_utc || f.retrieved) || '')}</td></tr>`)
+  <table class="table table-stack"><thead><tr><th>Document</th><th>Published</th><th>Read</th></tr></thead><tbody>${draws
+    .map(([file, f]) => `<tr><td>${f.url && isPublicUrl(f.url) ? extLink(f.url, f.title || file) : esc(f.title || file)}</td><td data-label="Published">${pub(f.published)}</td><td data-label="Read">${esc(fmtDate(f.retrieved_utc || f.retrieved) || '')}</td></tr>`)
     .join('')}</tbody></table>`
       : ''
   }
   ${huntFileCount && hasPage(`${s.slug}/hunts/`) ? `<h2 class="h-sub" id="hunts">Hunts</h2><p>Each <a href="/${s.slug}/hunts/">${esc(s.name)} hunt page</a> links the ${esc(s.agencyShort)} files its lines come from: ${esc(fmtNum(huntFileCount))} agency files and pages in all.</p>` : ''}
   <p class="small">When sources disagree, HuntPlan follows the agency’s current-year regulations and flags the conflict rather than guessing. See <a href="/methodology/">Data methodology</a> and <a href="/data-status/">Data status</a>. Found a problem? <a href="/report-data/">Report incorrect data</a>.</p>
   ${disclaimerBlock()}
-</div></section>`
+</div></section>`,
+        undefined,
+        TRUST_CSS
       );
       continue;
     }
@@ -820,7 +838,9 @@ ${pageHead(`${s.name} · ${dataYearLabel(s)}`, `${esc(s.name)} official sources`
       `Official ${s.agency} sources for ${s.name} regulations, hunt codes, draw data, quotas and harvest statistics used by HuntPlan.`,
       `${crumbs([['/', 'Home'], ['/sources/', 'Sources'], [`/sources/${s.slug}/`, s.name]])}
 ${pageHead(`${s.name} · ${dataYearLabel(s)}`, `${esc(s.name)} official sources`, `Primary source: <a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agency)}</a>.`)}
-<section class="section"><div class="wrap">
+<section class="section section-tight"><div class="wrap">
+  ${sourceCharts(s)}
+  <h2 class="h-sub">Where each kind of information comes from</h2>
   ${!d ? comingSoon(`${esc(s.name)} sources are listed with the verified data`, `Each source document will be listed here with its address, date and what it was used for once ${esc(s.name)} data is loaded from ${esc(s.agencyShort)}.`) : ''}
   <table class="table">
     <thead><tr><th>Information</th><th>What it covers</th><th>Source</th></tr></thead>
@@ -831,9 +851,9 @@ ${pageHead(`${s.name} · ${dataYearLabel(s)}`, `${esc(s.name)} official sources`
     rec.length
       ? `<h2 class="h-sub">Every agency file the app was built from</h2>
   <p class="small">The ${esc(appNameOf(s))} source record: ${fmtNum(rec.length)} ${esc(s.agencyShort)} files, each with its address, the date the agency published it, the date it was read and what it was used for. Updated each year from the new files.</p>
-  <table class="table"><thead><tr><th>Document</th><th>Published</th><th>Read</th><th>Used for</th></tr></thead><tbody>${rec
+  <table class="table table-stack"><thead><tr><th>Document</th><th>Published</th><th>Read</th><th>Used for</th></tr></thead><tbody>${rec
     .map(
-      (f) => `<tr><td>${extLink(f.final_url || f.url, f.title || f.file)}</td><td>${esc(f.published || '')}</td><td>${esc(fmtDate(f.retrieved_utc) || '')}</td><td class="small">${esc(cleanInternal(f.used_for))}</td></tr>`
+      (f) => `<tr><td>${extLink(f.final_url || f.url, f.title || f.file)}</td><td data-label="Published">${pubText(f.published)}</td><td data-label="Read">${esc(fmtDate(f.retrieved_utc) || '')}</td><td class="small" data-label="Used for">${esc(cleanInternal(f.used_for))}</td></tr>`
     )
     .join('')}</tbody></table>`
       : ''
@@ -854,7 +874,9 @@ ${pageHead(`${s.name} · ${dataYearLabel(s)}`, `${esc(s.name)} official sources`
   }
   <p class="small">When sources disagree, HuntPlan follows the agency’s current-year regulations and flags the conflict rather than guessing. See <a href="/methodology/">Data methodology</a> and <a href="/data-status/">Data status</a>. Found a problem? <a href="/report-data/">Report incorrect data</a>.</p>
   ${disclaimerBlock()}
-</div></section>`
+</div></section>`,
+      undefined,
+      TRUST_CSS
     );
   }
 
@@ -1133,16 +1155,24 @@ ${app('report')}`
   );
 
   // DATA STATUS (spec §83) -------------------------------------------------------
-  const log = changelogEntries();
+  const log = changelogEntries().filter((e, i, a) => a.findIndex((x) => x.date === e.date && x.state === e.state && x.summary === e.summary) === i);
   const stateName = (slug) => (STATES.find((x) => x.slug === slug) || {}).name || slug;
   add(
     'data-status/',
     'Data Status',
     'Which HuntPlan state data years are verified, when they were last checked, and what changed.',
-    `${pageHead('Data', 'Data status', 'Which data years are loaded for each state, when they were last verified against official sources, and what changed.')}
-<section class="section"><div class="wrap">
-  <table class="table">
-    <thead><tr><th>State</th><th>Data year</th><th>Status</th><th>Last verified</th><th>Sources</th></tr></thead>
+    `${pageHead('Data', 'Data status', 'What is loaded for each state, how much the agencies publish, how fresh their files are, and what changed.')}
+<section class="section section-tight"><div class="wrap">
+  ${TRUST_ASSETS}
+  ${trustStats()}
+  <h2 class="h-sub">What we hold</h2>
+  ${loadedChart()}
+  ${coverageChart()}
+  ${freshChart()}
+  ${traceFigure(bestTrace())}
+  <h2 class="h-sub" id="states">State by state</h2>
+  <table class="table tr-states">
+    <thead><tr><th>State</th><th>Data year</th><th>Status</th><th>Last checked</th><th>Sources</th></tr></thead>
     <tbody>${LIVE_STATES.map((s) => {
       const d = stateData(s.slug);
       const y = dataYearOf(s);
@@ -1150,15 +1180,16 @@ ${app('report')}`
       if (isWesternEntry(s)) {
         const st = westernState(s.slug);
         const m = (st && st.manifest) || {};
-        return `<tr><td><a href="/${s.slug}/">${esc(s.name)}</a></td><td>${st && y ? esc(y) : 'Data Coming Soon'}</td><td>${st ? `Imported from the agency’s files; check: ${esc(String(m.check || '').replace(/^.*;\s*/, '') || 'not run')}` : 'Not in this build'}</td><td>${m.generated ? esc(fmtDate(m.generated)) : '—'}</td><td><a href="/sources/${s.slug}/">${esc(fmtNum((s.sources || []).length))} documents</a></td></tr>`;
+        return `<tr><td><a href="/${s.slug}/">${esc(s.name)}</a></td><td>${st && y ? esc(y) : 'Data Coming Soon'}</td><td>${st ? `Imported from the agency’s files. ${esc(/problems: 0$/.test(m.check || '') ? 'The import check found no problems.' : String(m.check || '').replace(/^.*;\s*/, '') || 'Import check not run.')}` : 'Not in this build'}</td><td>${m.generated ? esc(fmtDate(m.generated)) : '—'}</td><td><a href="/sources/${s.slug}/">${esc(s.agencyShort)} files</a></td></tr>`;
       }
-      return `<tr><td><a href="/${s.slug}/">${esc(s.name)}</a></td><td>${y ? esc(y) : 'Data Coming Soon'}</td><td>${y ? esc(info.status || 'Loaded') : 'No verified data loaded yet'}</td><td>${info.verifiedAt ? esc(fmtDate(info.verifiedAt)) : '—'}</td><td><a href="/sources/${s.slug}/">${d.sources.length ? `${d.sources.length} in registry` : esc(s.agencyShort)}</a></td></tr>`;
+      return `<tr><td><a href="/${s.slug}/">${esc(s.name)}</a></td><td>${y ? esc(y) : 'Data Coming Soon'}</td><td>${y ? esc(String(info.status || 'Loaded').replace(/^./, (c) => c.toUpperCase())) : 'No verified data loaded yet'}</td><td>${info.verifiedAt ? esc(fmtDate(info.verifiedAt)) : '—'}</td><td><a href="/sources/${s.slug}/">${esc(s.agencyShort)} files</a></td></tr>`;
     }).join('')}</tbody>
   </table>
   <h2 class="h-sub" id="app-sync">App data sync</h2>
   ${
     appManifest() && (appManifest().states || []).length
       ? `<p>All hunt data on this website is copied, unchanged, from the HuntPlan apps. When the apps’ data is updated, the website is rebuilt from it.${appManifest().syncedAt ? ` Last sync: ${esc(fmtDate(appManifest().syncedAt))} (${esc(String(appManifest().syncedAt).slice(11, 16))} UTC).` : ''}</p>
+  <details class="tr-more"><summary>App versions, data versions and sync dates</summary>
   <table class="table">
     <thead><tr><th>State</th><th>App</th><th>Version (build)</th><th>Data version</th><th>Data checked</th><th>Hunts</th><th>Units</th><th>Videos</th><th>Synced</th><th>Commit</th></tr></thead>
     <tbody>${(appManifest().states || [])
@@ -1168,7 +1199,7 @@ ${app('report')}`
       })
       .join('')}</tbody>
   </table>
-  <p class="small">“Hunts” counts the hunts each app shows; where it differs, the second number is every hunt line in the app’s data. The commit is the app-data revision the website was built from.</p>`
+  <p class="small">“Hunts” counts the hunts each app shows; where it differs, the second number is every hunt line in the app’s data. The commit is the app-data revision the website was built from.</p></details>`
       : comingSoon('No app data synced yet', 'This table lists each app’s version, build and data version once the apps’ data is synced to the website.')
   }
   <h2 class="h-sub">Data changelog</h2>
@@ -1181,7 +1212,9 @@ ${app('report')}`
   }
   <p class="small">Website build ${esc(SITE.version)}. How verification works: <a href="/methodology/">Data methodology</a>. Found a problem? <a href="/report-data/">Report incorrect data</a>.</p>
   ${disclaimerBlock()}
-</div></section>`
+</div></section>`,
+    undefined,
+    TRUST_CSS
   );
 
   // SUPPORT ------------------------------------------------------------------
