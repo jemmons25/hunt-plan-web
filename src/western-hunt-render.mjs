@@ -20,6 +20,7 @@ import {
   crumbsFor, pageHead, disclaimerBlock,
 } from './hunt-html.mjs';
 import { codeSlug } from './western-slugs.mjs';
+import { PAID_TEXT_RE, lineHasPaidText } from './western-fields.mjs';
 
 export const TOKENS = Object.freeze({ title: '@@HP_TITLE@@', description: '@@HP_DESC@@', path: '@@HP_PATH@@', body: '@@HP_BODY@@' });
 
@@ -120,14 +121,15 @@ export function areaText(h) {
   return Array.isArray(h.units) && h.units.length ? h.units.join(', ') : NOT_PUBLISHED;
 }
 
-// Agency lines that also print a paid column. California's Big Game Hunting Digest row prints the 2025 estimated
-// hunter success (a percent) and the quota-filled mark (♦) next to the tag count; both are paid
-// (src/western-fields.mjs PAID_EXTRA_RE), so such a line is not quoted on the free page (file and page still are),
-// and the HuntPlan sentence about the ♦ mark is left out of the quota's plain words.
-const PAID_IN_LINE = { california: /\d\s?%|♦/ };
-const lineIsPaid = (meta, text) => !!(PAID_IN_LINE[meta.slug] && PAID_IN_LINE[meta.slug].test(String(text)));
+// Agency lines that also print a paid figure (a draw report line, California's Digest row with the hunter success
+// and the quota-filled mark ♦, Washington's "2025 APPS/AVG POINTS" column) are taken out of the public records at
+// build time (src/western-fields.mjs withholdPaidText marks the source `paid_line_withheld`); PAID_TEXT_RE is
+// checked again here, so such a line is never quoted on the free page (file and page still are).
+const lineIsPaid = (meta, text) => lineHasPaidText(meta.slug, text);
 const plainWords = (meta, text) =>
-  PAID_IN_LINE[meta.slug] ? String(text).split(/(?<=\.)\s+/).filter((x) => !PAID_IN_LINE[meta.slug].test(x)).join(' ') : String(text);
+  PAID_TEXT_RE[meta.slug] ? String(text).split(/(?<=\.)\s+/).filter((x) => !PAID_TEXT_RE[meta.slug].test(x)).join(' ') : String(text);
+const PAID_LINE_NOTE = 'This line also prints the agency’s draw or harvest figures (applicants, tags drawn or hunter success), which are part of HuntPlan Pro, so it is not quoted here.';
+const PAID_TEXT_NOTE = 'A sentence that gives a draw or harvest figure (such as a hunter success rate) is part of HuntPlan Pro, so it is left out here.';
 
 const scalar = (v) => (v === null || v === undefined || typeof v === 'object' ? null : v);
 const yesNo = (v) => (v === true ? 'Yes' : v === false ? 'No' : null);
@@ -142,7 +144,7 @@ function sourceItem(meta, src, { quote = true } = {}) {
   const where = [src.page != null ? `page ${esc(src.page)}` : null, rec && /^\d{4}-\d{2}-\d{2}/.test(String(rec.published || '')) ? `published ${esc(fmtDate(rec.published))}` : null].filter(Boolean).join(' · ');
   const text = src.line ?? src.quote ?? null;
   const paid = src.paid_line_withheld === true || (!isBlank(text) && lineIsPaid(meta, text));
-  return `<li>${rec ? extLink(rec.url, label) : esc(label)}${where ? ` · ${where}` : ''}${quote && !isBlank(text) && !paid ? `<br><code class="agency-line">${esc(text)}</code>` : ''}${quote && paid ? `<br><span class="small">This line also prints the agency's hunter success figures, which are part of the paid data, so it is not quoted here.</span>` : ''}</li>`;
+  return `<li>${rec ? extLink(rec.url, label) : esc(label)}${where ? ` · ${where}` : ''}${quote && !isBlank(text) && !paid ? `<br><code class="agency-line">${esc(text)}</code>` : ''}${quote && paid ? `<br><span class="small">${PAID_LINE_NOTE}</span>` : ''}</li>`;
 }
 
 function seasonsTable(h) {
@@ -410,7 +412,7 @@ ${HUNTS_CSS}
     ${drawsBlock(site, meta, h, draws)}
 
     <h2 class="h-sub">Official hunt description</h2>
-    ${descriptions.length ? `<blockquote class="official-desc">${descriptions.map((d) => `<p>${esc(d).replace(/\n+/g, '</p><p>')}</p>`).join('')}<footer>Official source: ${esc(meta.agency)}</footer></blockquote>` : `<p>Not published by ${esc(meta.agencyShort)} for this hunt. See the official source below.</p>`}
+    ${descriptions.length ? `<blockquote class="official-desc">${descriptions.map((d) => `<p>${esc(d).replace(/\n+/g, '</p><p>')}</p>`).join('')}<footer>Official source: ${esc(meta.agency)}</footer></blockquote>` : `<p>Not published by ${esc(meta.agencyShort)} for this hunt. See the official source below.</p>`}${(h.lines || []).some((l) => l && l.paid_text_withheld) ? `<p class="small">${PAID_TEXT_NOTE}</p>` : ''}
     ${uniqAreas.length > 1 || (areaLong && areaRows.length) ? `<h2 class="h-sub">Hunt area</h2>${uniqAreas.length > 1 ? `<p>${esc(meta.agencyShort)} lists this hunt under ${esc(plural(uniqAreas.length, 'area'))}. The tags, season and quota above are for the whole hunt.</p>` : ''}<ul class="link-list">${areaRows.map((a) => `<li>${esc(shown(a.area, '')).replace(/\n+/g, '<br>')}${a.units ? ` <span class="small">(${esc(a.units)})</span>` : ''}</li>`).join('')}</ul>` : ''}
 
     ${otherYearsBlock(meta, h)}

@@ -46,6 +46,7 @@ import { fileURLToPath } from 'node:url';
 import { HUNT_FINDER_FIELDS, PAID_ODDS_FIELDS, PAID_PLANNER_KEYS, isPaidFeatureKey } from '../src/western-fields.mjs';
 import { checkDistLimits, LIMITS } from './check-dist-limits.mjs';
 import { checkSealed } from './check-sealed.mjs';
+import { checkPaidText } from './check-paid-text.mjs';
 import { DEV_KEY_FILE } from './seal-data.mjs';
 import { isSealedDataPath } from '../functions/_lib/sealed.js';
 import { isDataPath } from '../functions/_middleware.js';
@@ -315,6 +316,15 @@ const files = walk(DIST);
   log(`paid data at rest: ${r.sealed} sealed file(s), ${r.plain} public file(s) under _data`);
   for (const p of r.problems.slice(0, 50)) fail('_data', p);
   if (r.problems.length > 50) fail('_data', `… and ${r.problems.length - 50} more`);
+}
+// Paid figures in public text (scripts/check-paid-text.mjs): the paid lines and each hunt's paid tuples, read
+// back from the sealed paid shards, are in no public shard, public JSON, static page or rendered hunt page, and no
+// working note is either.
+{
+  const r = await checkPaidText(DIST, { log });
+  for (const p of r.problems.slice(0, 50)) fail('paid-text', p);
+  const total = Object.values(r.counts).reduce((n, c) => n + c.problems, 0);
+  if (total > r.problems.length) fail('paid-text', `… and ${total - r.problems.length} more`);
 }
 {
   let reported = 0;

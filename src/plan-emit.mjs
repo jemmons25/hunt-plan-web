@@ -16,6 +16,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { CROSS_STATE } from './western-slugs.mjs';
 import { withholdPaidText } from './western-fields.mjs';
+import { textFilter } from './western-data.mjs';
 
 export const PLANNER_CACHE = join(process.cwd(), '.cache', 'western-planner');
 export const PART_BYTES = 6 * 1024 * 1024;
@@ -56,10 +57,14 @@ export function emitPlanner(out, { cache = PLANNER_CACHE, require = process.env.
     const paidBase = join(out, '_data', 'w', slug, 'planner');
     const groups = {};
     const paidIndex = {};
+    // Paid figures in agency lines and working notes leave the public files (src/western-fields.mjs
+    // withholdPaidText, the same search set as the hunt pages: src/western-data.mjs textFilter).
+    const filter = textFilter(slug);
+    const pubText = (value, success = false) => withholdPaidText(slug, value, { ...filter, success });
     for (const [g, info] of Object.entries(meta.groups)) {
       const pub = JSON.parse(readFileSync(join(dir, `pub-${info.file}.json`), 'utf8'));
       const paid = JSON.parse(readFileSync(join(dir, `paid-${info.file}.json`), 'utf8'));
-      const pubParts = partsBySize(withholdPaidText(slug, pub.hunts)); // California's Digest row figures stay paid
+      const pubParts = partsBySize(pubText(pub.hunts, true));
       pubParts.forEach((hunts, n) => { writeJson(join(pubBase, `pub-${info.file}-${n}.json`), { format: pub.format, st: meta.st, group: g, part: n, parts: pubParts.length, hunts }); files += 1; });
       // Paid: the hunts' odds and features in parts, then the history lines in parts (joinBundle merges them all).
       const paidItems = [...Object.entries(paid.hunts).map(([id, v]) => ({ t: 'h', id, v })), ...paid.history.map((v) => ({ t: 'y', v }))];
@@ -75,7 +80,7 @@ export function emitPlanner(out, { cache = PLANNER_CACHE, require = process.env.
       paidIndex[info.file] = { group: g, paid: paidParts.length };
     }
     const { groups: _g, ...rest } = meta;
-    writeJson(join(pubBase, 'meta.json'), { ...rest, slug, name, groups });
+    writeJson(join(pubBase, 'meta.json'), { ...pubText(rest), slug, name, groups });
     writeJson(join(paidBase, 'index.json'), { slug, st: meta.st, groups: paidIndex });
     files += 2;
     index.states[slug] = { st: meta.st, name, agency: meta.agency, hunts: (meta.order || []).length, groups: Object.fromEntries(Object.entries(groups).map(([g, x]) => [g, { file: x.file, hunts: x.hunts }])) };

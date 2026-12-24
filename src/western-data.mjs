@@ -36,7 +36,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CROSS_STATE, CROSS_STATE_SLUGS, WESTERN_SLUGS } from './western-slugs.mjs';
-import { withholdPaidText } from './western-fields.mjs';
+import { huntListingRows, huntRefs, paidTextIndex, withholdPaidText } from './western-fields.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 export const WESTERN_CACHE_DIR = () => resolve(process.env.HUNTPLAN_WESTERN_CACHE || join(ROOT, '.cache', 'western'));
@@ -100,14 +100,24 @@ export function westernState(slug, { includeIdahoHunts = false } = {}) {
   const v = load(slug, emptyHunts ? 'state-nohunts' : 'state', () => {
     const meta = readCache(slug, 'meta.json');
     if (!meta || !existsSync(join(WESTERN_CACHE_DIR(), slug, 'hunts.pub.json'))) return null;
-    // withholdPaidText: agency lines that also print a paid figure (California's Digest row) leave the public
-    // records here, so no public output built from them (shards, pages, lists) can carry the figure.
+    // withholdPaidText: agency text that also prints a paid figure (a draw report line, a Digest row, a statistics
+    // table, a success rate) and working notes leave the public records here, so no public output built from them
+    // (shards, pages, lists, rules, glossary, deadlines, planner) can carry them (src/western-fields.mjs).
+    const filter = (value, extra = {}) => withholdPaidText(slug, value, { ...textFilter(slug), ...extra });
     const pub = () =>
       load(slug, 'pub', () => {
         const doc = readCache(slug, 'hunts.pub.json');
-        return doc ? { ...doc, hunts: withholdPaidText(slug, doc.hunts), unattachedLines: withholdPaidText(slug, doc.unattachedLines || []) } : doc;
+        if (!doc) return doc;
+        const f = textFilter(slug);
+        const hunts = doc.hunts.map((h) => {
+          const before = { ...f.stats };
+          const out = withholdPaidText(slug, h, { ...f, success: true });
+          if (f.stats.lines !== before.lines || f.stats.texts !== before.texts) f.stats.hunts = (f.stats.hunts || 0) + 1;
+          return out;
+        });
+        return { ...doc, hunts, unattachedLines: withholdPaidText(slug, doc.unattachedLines || [], { ...f, success: true }) };
       });
-    const records = (name) => load(slug, `rec:${name}`, () => (readCache(slug, name) || { records: [] }).records || []);
+    const records = (name) => load(slug, `rec:${name}`, () => filter((readCache(slug, name) || { records: [] }).records || []));
     const o = { slug, st: entry.st.toUpperCase(), name: entry.name, manifest: meta };
     if (emptyHunts) Object.assign(o, { hunts: [], unattachedLines: [] });
     else {
@@ -118,10 +128,33 @@ export function westernState(slug, { includeIdahoHunts = false } = {}) {
     lazy(o, 'regulations', () => records('regulations.json'));
     lazy(o, 'glossary', () => records('glossary.json'));
     lazy(o, 'drawSystemsText', () => load(slug, 'drawSystemsText', () => readCache(slug, 'draw-systems.md', false) || null));
-    lazy(o, 'plannerPublic', () => load(slug, 'plannerPublic', () => readCache(slug, 'planner.pub.json') || null));
+    lazy(o, 'plannerPublic', () => load(slug, 'plannerPublic', () => filter(readCache(slug, 'planner.pub.json') || null)));
     return o;
   });
   return v || missing(slug);
+}
+
+/**
+ * The state's paid-text search set (src/western-fields.mjs paidTextIndex, built from hunts.paid.json and then let
+ * go) with its counters: { index, tuplesFor(huntRecord), stats: { lines, texts, notes, hunts } }. Also used by
+ * src/plan-emit.mjs for the planner's public files.
+ */
+export function textFilter(slug) {
+  return load(slug, 'textFilter', () => {
+    const paid = readCache(slug, 'hunts.paid.json');
+    const pubDoc = paid ? readCache(slug, 'hunts.pub.json') : null;
+    const publicRows = huntListingRows([...((pubDoc && pubDoc.hunts) || []), ...((pubDoc && pubDoc.unattachedLines) || []).map((l) => ({ lines: [l] }))]);
+    const index = paid ? paidTextIndex(paid.hunts, paid.state_paid, { publicRows }) : null;
+    const tuplesFor = (h) => (index ? huntRefs(h).flatMap((r) => index.tuplesByRef.get(r) || []) : []);
+    return { index, tuplesFor, stats: { lines: 0, texts: 0, notes: 0, hunts: 0 } };
+  });
+}
+
+/** What withholdPaidText took out so far, per state: { <slug>: { lines, texts, notes, hunts } }. */
+export function withheldStats() {
+  const out = {};
+  for (const [k, v] of cache) if (k.endsWith('|textFilter')) out[k.split('|')[0]] = { ...v.stats };
+  return out;
 }
 
 /** Paid data for one state: { hunts: { <code>: PaidHunt }, state: StatePaid }, or null. Build use only. */

@@ -198,6 +198,11 @@ const resChip = (r) => `<span class="chip chip-sm rules-res" data-res="${esc(r)}
 const yearText = (m) => (m.years.length ? m.years.join(', ') : '');
 const comingSoon = (slug, what) => wrap(`<div class="empty-state"><h2>Data Coming Soon</h2><p>${esc(nameOf(slug))} ${esc(what)} are not loaded in this build yet.</p></div>`);
 
+// Sections and glossary lines that print draw or harvest figures lose those lines in the public data
+// (src/western-fields.mjs withholdPaidText marks them paid_text_withheld / paid_line_withheld).
+const PAID_SECTION_NOTE = 'Part of this section gives draw or harvest figures (applicants, permits awarded, hunter success or the date a quota filled), which are part of HuntPlan Pro. Pro members see them in the Pro section of each hunt’s page. The full section is in the agency’s booklet below.';
+const PAID_LINE_NOTE = 'This line prints draw or harvest figures, which are part of HuntPlan Pro, so it is not quoted here.';
+
 function recordHtml(m, r) {
   const at = m.byId.get(r.id);
   const labels = arr(r.topic);
@@ -207,7 +212,8 @@ function recordHtml(m, r) {
   return `<article class="rules-rec" id="${esc(at.anchor)}" data-res="${esc(r.residency)}">
 <h2 class="rules-h"><a class="rules-self" href="#${esc(at.anchor)}">${vb(r.section)}</a></h2>
 ${chapter && !path.length ? `<p class="rules-path small">${vb(chapter)}</p>` : path.length > 1 ? `<p class="rules-path small">${path.map((x) => vb(x)).join(' › ')}</p>` : ''}
-${text ? `<div class="rules-text" data-verbatim>${esc(text)}</div>` : `<p class="rules-text rules-empty">The data file has this heading with no text under it. Read the section in the agency’s own booklet or page below.</p>`}
+${text ? `<div class="rules-text" data-verbatim>${esc(text)}</div>` : r.paid_text_withheld ? '' : `<p class="rules-text rules-empty">The data file has this heading with no text under it. Read the section in the agency’s own booklet or page below.</p>`}
+${r.paid_text_withheld ? `<p class="rules-text rules-empty rules-paid">${PAID_SECTION_NOTE}</p>` : ''}
 <p class="rules-src small"><strong>Source:</strong> ${sourceHtml(r.source, r.extra)}</p>
 <p class="rules-labels small"><span class="visually-hidden">HuntPlan labels: </span>${resChip(r.residency)} ${labels.length ? `Topics: ${labels.map((x) => esc(x)).join(' · ')}` : 'No topic label'}${arr(r.applies_to).length ? ` · Applies to: ${arr(r.applies_to).map((x) => esc(x)).join(', ')}` : ''}</p>
 </article>`;
@@ -319,6 +325,7 @@ const exampleHtml = (ex) => {
   if (!ex) return '';
   if (typeof ex === 'string') return `<p><strong>Example:</strong> ${vb(ex)}</p>`;
   const line = ex.line || ex.quote || ex.text;
+  if (!line && (ex.paid_line_withheld || ex.paid_text_withheld)) return `<p><strong>Example from the agency:</strong> <span class="small">${PAID_LINE_NOTE} (${sourceHtml(ex)})</span></p>`;
   return line ? `<p><strong>Example from the agency:</strong> “${vb(line)}” <span class="small">(${sourceHtml(ex)})</span></p>` : '';
 };
 
@@ -330,7 +337,7 @@ const otherDefs = (g) => {
       if (typeof o === 'string') return `<li>${vb(o)}</li>`;
       const txt = o.text || o.definition || o.quote || o.line || o.wording;
       const src = o.source && typeof o.source === 'object' ? o.source : o;
-      return `<li>${txt ? `“${vb(txt)}”` : ''} <span class="small">(${sourceHtml(src)})</span></li>`;
+      return `<li>${txt ? `“${vb(txt)}”` : o.paid_line_withheld || o.paid_text_withheld ? `<span class="small">${PAID_LINE_NOTE}</span>` : ''} <span class="small">(${sourceHtml(src)})</span></li>`;
     })
     .join('')}</ul></details>`;
 };
@@ -350,7 +357,7 @@ function termHtml(slug, entry, anchors) {
 ${arr(g.also_called).length ? `<p class="small"><strong>Also called:</strong> ${arr(g.also_called).map((x) => vb(x)).join(', ')}</p>` : ''}
 ${def
   ? `<div class="gl-def"><p class="gl-kicker">The agency’s definition</p><div class="rules-text" data-verbatim>${esc(def)}</div><p class="rules-src small"><strong>Source:</strong> ${sourceHtml(src)}</p></div>`
-  : `<div class="gl-def gl-none"><p class="gl-kicker">The agency’s definition</p><p>${esc(g.not_defined_reason || 'The agency does not define this term.')}</p>${src ? `<p class="rules-src small"><strong>Where the word is used:</strong> ${sourceHtml(src)}${src.line ? ` — “${vb(src.line)}”` : ''}</p>` : ''}</div>`}
+  : `<div class="gl-def gl-none"><p class="gl-kicker">The agency’s definition</p><p>${esc(g.not_defined_reason || 'The agency does not define this term.')}</p>${src ? `<p class="rules-src small"><strong>Where the word is used:</strong> ${sourceHtml(src)}${src.line ? ` — “${vb(src.line)}”` : src.paid_line_withheld ? ` — <span class="small">${PAID_LINE_NOTE}</span>` : ''}</p>` : ''}</div>`}
 ${otherDefs(g)}
 ${g.plain_words ? `<div class="gl-plain"><p class="gl-kicker">${esc(g.plain_words_label || 'In plain words, by HuntPlan')}</p><p>${vb(g.plain_words)}</p></div>` : ''}
 ${exampleHtml(g.example)}

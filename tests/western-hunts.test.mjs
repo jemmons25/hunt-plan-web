@@ -107,7 +107,7 @@ test('California Digest lines with hunter success are not quoted on the free pag
     const quoted = [...html.matchAll(/<code class="agency-line">([\s\S]*?)<\/code>/g)].map((m) => m[1]);
     for (const q of quoted) assert.doesNotMatch(q, /\d\s?%|♦/, `${h.code}: quoted line carries a paid column`);
     assert.ok(!html.includes('♦'), `${h.code}: no quota-filled mark`);
-    if (/hunter success figures/.test(html)) seen++;
+    if (/part of HuntPlan Pro, so it is not quoted here/.test(html)) seen++;
   }
   assert.ok(seen > 0, 'some California lines are held back');
 });

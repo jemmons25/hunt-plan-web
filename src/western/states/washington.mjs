@@ -47,7 +47,7 @@ export default {
     'WDFW does not say how a group’s average points are rounded.',
     'The booklet’s 2025 applications and average points are one figure for everyone, not split by residency or by point level.',
     'WDFW does not print what the multi-season tag “point” does; its rule says that drawing is random.',
-    'Draw results and harvest reports are on wdfw.wa.gov, which refused automated requests, so draw odds and harvest are not loaded yet.',
+    'WDFW posts its draw results and harvest reports on wdfw.wa.gov. HuntPlan has not loaded them yet, so Washington draw odds and harvest are not shown.',
   ],
   sources: [
     { label: 'WDFW 2026 Big Game Hunting Seasons & Regulations (PDF, eRegulations)', url: 'https://www.eregulations.com/assets/docs/resources/WA/26WAHD_LR2.pdf', published: '2026-05-21' },

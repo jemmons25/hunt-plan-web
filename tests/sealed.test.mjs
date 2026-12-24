@@ -11,7 +11,7 @@ import {
 } from '../functions/_lib/sealed.js';
 import { resolveBuildKey, sealBuffer, sealDataDir } from '../scripts/seal-data.mjs';
 import { checkSealed, paidInPublic } from '../scripts/check-sealed.mjs';
-import { withholdPaidText } from '../src/western-fields.mjs';
+import { huntRefs, paidTextIndex, withholdPaidText } from '../src/western-fields.mjs';
 import { TEST_PAID_KEY, sealedAssets } from './helpers/sealed-assets.mjs';
 
 const enc = (o) => new TextEncoder().encode(JSON.stringify(o));
@@ -177,6 +177,61 @@ test('withholdPaidText: California Digest success % and quota-filled figures lea
   assert.equal(out.odds[0].no_odds_reason, 'No drawing: sold over the counter.');
   assert.deepEqual(paidInPublic(out, 'california'), []);
   assert.ok(paidInPublic(hunt, 'california').length > 0);
-  // Other states unchanged (same object back).
-  assert.equal(withholdPaidText('utah', hunt), hunt);
+  // Other states: no California rule, so the Digest text stays (nothing in it is a working note).
+  assert.deepEqual(withholdPaidText('utah', hunt), hunt);
+});
+
+test('withholdPaidText: paid lines, paid tuples, report formats, success rates and working notes', () => {
+  // Paid side: a Wyoming-style odds record whose source line prints applicants / drawn / odds, a hunt listing
+  // line cited by an odds record (no figures: stays public), and a Washington-style APPS/AVG extra.
+  const paid = {
+    a: {
+      odds: [
+        { applicants_first_choice: 144, tags_available: 13, tags_drawn_first_choice: 13, by_point_level: [{ point_level: 14, applicants: 2, drawn: 2, odds_pct_published: 100 }],
+          source_lines: [{ file: 'r.pdf', line: '068    1      ANY ANTELOPE                 13        2       14              2        100.00%' }] },
+        { applicants_first_choice: null, source_lines: [{ file: 'h.html', line: 'Hunt Number: AC999 | Regulatory Year: 2026 | One (1) bull' }] },
+      ],
+      linesExtra: [{ _ref: 'hunts.json#7', extra: { '2025 APPS/AVG POINTS': '70/12', apps_avg_points: { as_printed: '70/12', applications: 70, average_points: 12 } } }],
+    },
+  };
+  const index = paidTextIndex(paid, {});
+  assert.equal(index.size, 1, 'only the line that prints the record’s own figures is paid');
+  const tuplesFor = (h) => huntRefs(h).flatMap((r) => index.tuplesByRef.get(r) || []);
+  const hunt = {
+    code: 'a',
+    lines: [{
+      _ref: 'hunts.json#7',
+      source: { file: 'b.pdf', page: 28, line: '1000 | Kelly Hill | Modern | Nov. 20-24 | GMU 105 | 5 | 70/12' },
+      description: 'Elk hunting is hard here, and usually averages around 20% success. The south slope is timbered.',
+      steps_note: { nonresident: 'Not open to nonresidents (closed_to_nonresidents; extra.null_reason or the basis on the record says why).' },
+    }],
+    draws: [{ source: { file: 'r.pdf', page: 13, quote: '068    1      ANY ANTELOPE                 13        2       14              2        100.00%' } }],
+    other: { line: 'Hunt Number: AC999 | Regulatory Year: 2026 | One (1) bull' },
+    odds: [{ residency: 'R', no_odds_reason: 'WDFW draw results not yet saved; Joe to download by hand' }],
+    gaps: ['WDFW pages Joe would have to save by hand: the results page.', 'The booklet prints $160; Joe to decide which one the app shows.'],
+  };
+  const stats = {};
+  const out = withholdPaidText('utah', hunt, { index, tuplesFor, success: true, stats });
+  assert.equal(out.lines[0].source.paid_line_withheld, true, 'the APPS/AVG tuple withholds the row');
+  assert.equal(out.lines[0].source.file, 'b.pdf');
+  assert.equal(out.lines[0].source.line, undefined);
+  assert.equal(out.draws[0].source.paid_line_withheld, true, 'the report line is a paid line');
+  assert.equal(out.other.line, hunt.other.line, 'a listing line with no figures stays');
+  assert.equal(out.lines[0].description, 'The south slope is timbered.');
+  assert.equal(out.lines[0].paid_text_withheld, true);
+  assert.equal(out.lines[0].steps_note.nonresident, 'Not open to nonresidents.');
+  assert.equal(out.odds[0].no_odds_reason, 'WDFW draw results not yet saved.');
+  assert.deepEqual(out.gaps, ['The booklet prints $160.']);
+  assert.ok(stats.lines === 2 && stats.texts === 1 && stats.notes >= 3, JSON.stringify(stats));
+  // Wyoming's report format (no paid record needed) and a regulation table row inside a longer text.
+  const wy = withholdPaidText('wyoming', { source: { file: 'lo.pdf', quote: '111    1      ANY ELK                      63                  6               0               0' }, plain: { line: '68 | 1 | Aug. 15 | Sep. 18 | 250 | Any antelope' } });
+  assert.equal(wy.source.paid_line_withheld, true);
+  assert.equal(wy.plain.line, '68 | 1 | Aug. 15 | Sep. 18 | 250 | Any antelope');
+  const akIndex = paidTextIndex({ t: { odds: [{ applicants_first_choice: 282, tags_available: 600, odds_pct_published: 100, source_lines: [{ line: 'TC505 282 600 100' }] }] } });
+  const reg = withholdPaidText('alaska', { section: 'Tier II Permit Statistics', text: 'The tables below show last year. Hunt Number Apps Received % Awarded TC505 282 600 100 TX117 15 1 7' }, { index: akIndex });
+  assert.equal(reg.text, 'The tables below show last year.');
+  assert.equal(reg.paid_text_withheld, true);
+  // Agency text that merely names a person or a place called Joe stays.
+  const place = withholdPaidText('washington', { text: 'E on Manson Boulevard to Lower Joe Creek Road; NE on Lower Joe Creek Road.' });
+  assert.equal(place.text, 'E on Manson Boulevard to Lower Joe Creek Road; NE on Lower Joe Creek Road.');
 });

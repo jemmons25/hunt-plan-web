@@ -58,6 +58,31 @@ only `residency`, `pool`, `year`, `odds_year` and the agency's `no_odds_reason`,
 `{R, NR, combined}`. `residency: "combined"` is never split. `computed_label`, `no_odds_reason`, `source`,
 `null_reasons` (split by the field they explain) are always kept.
 
+### 3a. Paid figures inside public text (`withholdPaidText`)
+
+Agency lines often print a paid figure next to public ones. Before anything is written, `src/western-data.mjs`
+(hunts, unattached lines, draws, regulations, glossary, planner notes) and `src/plan-emit.mjs` (planner `pub-*.json`
+and `meta.json`) pass every public record through `withholdPaidText(slug, value, textFilter(slug))`:
+
+- **Paid lines** (`paidTextIndex`, built from `hunts.paid.json`): every quoted line in a paid record (odds
+  `source_lines`, history, harvest) that prints two or more of that record's own paid figures. The hunts' own
+  listing rows (`lines[].source.line`) are never in the set.
+- **Paid tuples** per hunt: the figure cells of its paid `extra` (Washington `2025 APPS/AVG POINTS` "70/12",
+  California's Digest row applicants / max-point applicants / success), matched as consecutive numbers in a table
+  row (dates left out).
+- **Formats** (`PAID_TEXT_RE`): California's Digest success % and ♦ mark, Washington's trailing APPS/AVG cell,
+  Wyoming's draw-report lines (also the landowner reports, which have no paid record); `SUCCESS_TEXT_RE` for a
+  success rate in a hunt's prose (Utah's biologist notes).
+- **Working notes** (`INTERNAL_NOTE_RE`, `FIELD_NAME_RE`): who has to decide or download what, the work session,
+  refused hosts, scripts, internal files and field names. The parenthesis, clause or sentence is dropped.
+
+A quoted line is dropped whole and its object gets `paid_line_withheld: true` (the hunt page, glossary and rules
+pages keep the file and page and say the line is part of Pro). Prose loses only the sentence, and its object gets
+`paid_text_withheld: true` (a regulations section keeps its heading, source and other sentences, with a note).
+The paid shards keep everything. The build prints the counts per state. `scripts/check-paid-text.mjs` (run by
+`scripts/qa.mjs`) reads the paid lines and each hunt's tuples back from the sealed paid shards and fails if any
+public shard, public JSON, static page or rendered hunt page still holds one, or a working note.
+
 ## 4. Loader: `src/western-data.mjs`
 
 `westernSlugs()`, `crossStateSlugs()`, `westernState(slug)` → `{ slug, st, name, manifest, hunts, unattachedLines,

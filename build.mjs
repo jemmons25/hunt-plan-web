@@ -148,6 +148,12 @@ const { emitWesternHuntAssets } = await import(pathToFileURL('src/western-hunt-p
 const westernHuntPaths = emitWesternHuntAssets(OUT, all);
 const { emitPlanner } = await import(pathToFileURL('src/plan-emit.mjs').href);
 const plannerIndex = emitPlanner(OUT);
+{
+  // Paid figures and working notes taken out of public text (src/western-fields.mjs withholdPaidText).
+  const { withheldStats } = await import(pathToFileURL('src/western-data.mjs').href);
+  const w = Object.entries(withheldStats()).map(([slug, s]) => `${slug} ${s.lines} line(s), ${s.texts} sentence(s) on ${s.hunts} hunt(s), ${s.notes} note(s)`);
+  if (w.length) console.log(`withheld from public text: ${w.join('; ')}`);
+}
 
 // ---------------------------------------------------------------------------
 // Build version (spec §84)

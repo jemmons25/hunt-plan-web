@@ -468,3 +468,32 @@ test('GET /api/w/hunt: 403 subscription_required unless all_states or western; 2
     console.warn = realWarn;
   }
 });
+
+test('public records: the checkers’ paid figures and working notes are gone, file and page kept', { skip: skipData }, () => {
+  const text = (v) => JSON.stringify(v);
+  const hunt = (slug, code) => westernState(slug).hunts.find((h) => h.code === code);
+  // California Digest row without a % sign (applicants 839, max-point applicants 4, success 69.6).
+  const ca = hunt('california', '300');
+  assert.doesNotMatch(text(ca), /839 4 69\.6/);
+  assert.match(text(ca), /"paid_line_withheld":true/);
+  assert.doesNotMatch(text(westernState('california').glossary), /14% 950/);
+  // Washington's 2025 APPS/AVG POINTS column and the internal no-odds note.
+  const wa = hunt('washington', '1000');
+  assert.doesNotMatch(text(wa), /70\/12|Joe|by hand/);
+  assert.equal(wa.odds[0].no_odds_reason, 'WDFW draw results not yet saved.');
+  // Wyoming draw-report lines, on the hunt and in the glossary.
+  assert.doesNotMatch(text(hunt('wyoming', '068-1')), /ANY ANTELOPE\s+193\s+822|100\.00%/);
+  assert.doesNotMatch(text(westernState('wyoming').glossary), /ANY ELK\s+6\s+2\s+18\s+2|0\s+<\s*18\s+0\s+100\.00%/);
+  // Alaska's Tier II statistics table: heading and source stay, the rows go.
+  const ak = westernState('alaska').regulations.find((r) => r.id === 'AK-REG-S001-08');
+  assert.equal(ak.section, '2026 Tier II Permit Statistics');
+  assert.equal(ak.source.file, '2027-2028-subsistence-supplement.pdf');
+  assert.equal(ak.paid_text_withheld, true);
+  assert.doesNotMatch(ak.text, /TC505|282 600/);
+  // Utah's success rates in biologist notes, and its internal note on closed hunts.
+  const ut = westernState('utah').hunts;
+  assert.doesNotMatch(text(ut), /averages around \d+% success|closed_to_nonresidents; extra/);
+  // Montana glossary reasons and Colorado's stale draws note.
+  assert.doesNotMatch(text(westernState('montana').glossary), /work session|host is refused/);
+  assert.doesNotMatch(text(hunt('colorado', westernState('colorado').hunts[0].code)), /has no app\/draws\.json/);
+});
