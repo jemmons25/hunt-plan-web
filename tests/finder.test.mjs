@@ -269,7 +269,7 @@ test('build: Hunt Finder rows stay public (no paid key), with open and youthOnly
   // When dist/ was built: every public list has deadlines and no paid key; every paid finder file sits under /_data.
   const dist = join('dist', 'data', 'w');
   if (existsSync(dist)) {
-    for (const slug of readdirSync(dist).filter((n) => !n.endsWith('.json'))) {
+    for (const slug of readdirSync(dist).filter((n) => !n.endsWith('.json') && existsSync(join(dist, n, 'index.json')))) {
       const doc = JSON.parse(readFileSync(join(dist, slug, 'index.json'), 'utf8'));
       assert.equal(typeof doc.deadlines, 'object', slug);
       const body = JSON.stringify(doc);

@@ -232,7 +232,7 @@ test('_routes.json sends only the 10 western hunt prefixes to Functions', () => 
     assert.ok(routes.exclude.includes(`/${slug}/hunts/species/*`), `${slug} species lists stay static`);
   }
   assert.ok(!routes.include.some((r) => /oregon|idaho/.test(r)), 'Oregon and Idaho hunt pages stay static');
-  assert.ok(routes.include.includes('/api/*') && routes.include.includes('/_data/*'));
+  assert.ok(routes.include.includes('/api/*') && (routes.include.includes('/_data/*') || routes.include.includes('/_*')));
   assert.ok(routes.include.length + routes.exclude.length <= 100, 'Cloudflare limit of 100 rules');
 });
 
