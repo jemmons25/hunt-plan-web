@@ -6,8 +6,10 @@
 // in the apps; applicants, tags drawn, odds, projections, history and harvest are paid.
 
 import { LIVE_STATES } from './states.mjs';
-import { esc } from './layout.mjs';
+import { esc, NOT_PUBLISHED, isBlank, shown, num, fmtInt, fmtPct, plural, fmtDate, factsList, extLink, HUNTS_CSS, proLock } from './hunt-html.mjs';
 import { stateData, publicFields } from './site-data.mjs';
+
+export { NOT_PUBLISHED, isBlank, shown, num, fmtInt, fmtPct, plural, fmtDate, factsList, extLink, HUNTS_CSS, proLock };
 
 let dataMod = null;
 try {
@@ -40,71 +42,14 @@ export const slug = (v) =>
 
 export const normKey = (v) => String(v ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
-// ---------------------------------------------------------------------------
-// Value helpers. The app writes "N/A" (and "", null) when the agency published nothing. On the website that
-// reads "Not published"; nothing is ever turned into 0.
-
-export const NOT_PUBLISHED = 'Not published';
-export const isBlank = (v) =>
-  v === null || v === undefined || (typeof v === 'string' && (v.trim() === '' || /^n\/?a$/i.test(v.trim()))) || (Array.isArray(v) && !v.length);
-export const shown = (v, fallback = NOT_PUBLISHED) => (isBlank(v) ? fallback : Array.isArray(v) ? v.join(', ') : String(v));
-export const num = (v) => {
-  if (v === null || v === undefined || v === '') return null;
-  const n = Number(v);
-  return Number.isFinite(n) ? n : null;
-};
-// One shared formatter each: toLocaleString / toLocaleDateString build a new Intl formatter on every call, which
-// was the build's top hotspot (thousands of hunt pages) and costs CPU time in Functions. Same output.
-const INT_FMT = new Intl.NumberFormat('en-US');
-const DATE_FMT = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-const DATE_MEMO = new Map();
-export const fmtInt = (v) => {
-  const n = num(v);
-  return n === null ? null : INT_FMT.format(Math.round(n));
-};
-export const fmtPct = (v) => {
-  const n = num(v);
-  if (n === null) return null;
-  return `${n.toFixed(n % 1 === 0 ? 0 : n < 1 ? 2 : 1)}%`;
-};
-export const plural = (n, word, many = `${word}s`) => `${n.toLocaleString('en-US')} ${n === 1 ? word : many}`;
+// Value helpers ("Not published" for anything the agency did not publish; never 0) and the shared HTML pieces live
+// in src/hunt-html.mjs, which the western hunt-page Function also runs.
 export const mmss = (s) => {
   const n = num(s);
   if (n === null) return '';
   const m = Math.floor(n / 60);
   return `${m}:${String(Math.round(n % 60)).padStart(2, '0')}`;
 };
-const fmtIsoDate = (d) => {
-  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || ''));
-  if (!m) return d ? String(d) : null;
-  const key = m[0];
-  let out = DATE_MEMO.get(key);
-  if (out === undefined) {
-    out = DATE_FMT.format(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])));
-    if (DATE_MEMO.size < 5000) DATE_MEMO.set(key, out);
-  }
-  return out;
-};
-export const fmtDate = fmtIsoDate;
-
-/** Definition list (`.facts`) from [[label, value, rawHtml?]]; rows with value undefined are skipped. */
-export const factsList = (rows, cls = '') =>
-  `<dl class="facts ${cls}">${rows
-    .filter((r) => r && r[1] !== undefined)
-    .map(([k, v, html]) => `<div><dt>${esc(k)}</dt><dd>${html ? v : esc(shown(v))}</dd></div>`)
-    .join('')}</dl>`;
-
-export const extLink = (url, label) =>
-  /^https?:\/\//.test(String(url || '')) ? `<a href="${esc(url)}" rel="noopener">${esc(label || url)}</a>` : esc(label || '');
-
-export const HUNTS_CSS = '<link rel="stylesheet" href="/hunts.css">';
-
-export const proLock = (title, items, s, id = '', extraAttrs = '') =>
-  `<section class="pro-lock" ${id ? `id="${esc(id)}"` : ''} ${extraAttrs} aria-labelledby="${esc(id || 'pro')}-h">
-  <div class="pro-lock-head"><span class="pill pill-pro">Pro</span><h2 id="${esc(id || 'pro')}-h">${esc(title)}</h2></div>
-  <ul class="checks">${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-  <p class="pro-lock-cta"><span>Included with ${/^[AEIOU]/i.test(s.name) ? 'an' : 'a'} ${esc(s.name)} subscription, the same as Pro in the ${esc(s.name)} app.</span> <a class="btn btn-accent btn-sm" href="/pricing/">See plans</a> <a class="btn btn-ghost btn-ghost-dark btn-sm" href="/account/">Sign in</a></p>
-</section>`;
 
 // ---------------------------------------------------------------------------
 // Per-state public context (built once).

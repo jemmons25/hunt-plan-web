@@ -1,11 +1,9 @@
 import { SITE } from '../site.config.mjs';
 import { LIVE_STATES } from './states.mjs';
+import { esc, DISCLAIMER, disclaimerBlock, jsonLd, breadcrumbJsonLdFor, crumbsFor, pageHead } from './hunt-html.mjs';
 
-export const esc = (s) =>
-  String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-export const DISCLAIMER =
-  'HuntPlan is an independent hunting-planning service and is not affiliated with, endorsed by, or an official service of any state or federal wildlife agency. Regulations, season dates, hunt codes, draw information and other government-derived information should always be verified with the applicable wildlife agency before applying or hunting.';
+// Pure helpers live in src/hunt-html.mjs (also used by the western hunt-page Function); re-exported here.
+export { esc, DISCLAIMER, disclaimerBlock, jsonLd, pageHead };
 
 // Header nav. `wide` items are hidden on phones (they stay in the footer) so the phone row stays short.
 const NAV = [
@@ -30,29 +28,8 @@ const link = (href, label) => (has(href) ? `<a href="${href}">${esc(label)}</a>`
 
 export const LOGO = `<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26 12 9l5 9 3-5 9 13z" fill="currentColor"/><circle cx="23" cy="8" r="2.6" fill="var(--accent)"/></svg>`;
 
-export function disclaimerBlock() {
-  return `<aside class="disclaimer" role="note"><strong>Independent service.</strong> ${esc(DISCLAIMER)} <a href="/disclaimer/">Read more</a></aside>`;
-}
-
-// JSON-LD structured data. `<script type="application/ld+json">` is a data block,
-// not executable script, so it is unaffected by the CSP's script-src.
-export const jsonLd = (obj) =>
-  `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
-
-const absUrl = (href) => (/^https?:/.test(href) ? href : SITE.url + href);
-
 // BreadcrumbList for [[href, label], ...] (same shape as crumbs()).
-export const breadcrumbJsonLd = (items) =>
-  jsonLd({
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: items.map(([href, label], i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: String(label),
-      item: absUrl(href),
-    })),
-  });
+export const breadcrumbJsonLd = (items) => breadcrumbJsonLdFor(items, SITE.url);
 
 const homeJsonLd = () =>
   jsonLd({
@@ -154,19 +131,8 @@ ${body}
 `;
 }
 
-// Small helpers for page bodies
-export const pageHead = (eyebrow, h1, lead) => `
-<section class="page-head topo">
-  <div class="wrap">
-    ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}
-    <h1>${h1}</h1>
-    ${lead ? `<p class="lead">${lead}</p>` : ''}
-  </div>
-</section>`;
-
 // Visible breadcrumb trail + matching BreadcrumbList JSON-LD.
-export const crumbs = (items) =>
-  breadcrumbJsonLd(items) +
-  `<nav class="crumbs wrap" aria-label="Breadcrumb">${items
-    .map(([href, label], i) => (i === items.length - 1 ? `<span aria-current="page">${esc(label)}</span>` : `<a href="${href}">${esc(label)}</a>`))
-    .join('<span class="sep">/</span>')}</nav>`;
+export const crumbs = (items) => crumbsFor(items, SITE.url);
+
+/** True when the build has this route (or routes are not known yet). For page bodies rendered after setRoutes. */
+export const hasRoute = (href) => has(href);

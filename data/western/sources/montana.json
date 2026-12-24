@@ -1,0 +1,59 @@
+{
+ "slug": "montana",
+ "st": "MT",
+ "app": {
+  "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b"
+ },
+ "count": 8,
+ "missing": [],
+ "files": {
+  "2026-black-bear-final-for-web.pdf": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-black-bear-final-for-web.pdf",
+   "title": "2026 Montana Black Bear Hunting Regulations",
+   "published": "2026-04-27",
+   "retrieved": "2026-12-04T13:30:25Z"
+  },
+  "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+   "title": "2026 Montana Deer, Elk, Antelope Hunting Regulations",
+   "published": "2026-08-25",
+   "retrieved": "2026-12-04T13:30:00Z"
+  },
+  "2026-light-goose-regulations-final-for-web.pdf": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-light-goose-regulations-final-for-web.pdf",
+   "title": "2026 Light Goose Hunting Regulations",
+   "published": "not stated",
+   "retrieved": "2026-12-23T21:23:00Z"
+  },
+  "2026-lion-final-for-web.pdf": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-lion-final-for-web.pdf",
+   "title": "2026 Montana Mountain Lion Hunting Regulations",
+   "published": "2026-06-26",
+   "retrieved": "2026-12-04T13:30:28Z"
+  },
+  "2026-mig-bird--webless-final-for-web.pdf": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-mig-bird--webless-final-for-web.pdf",
+   "title": "2026 Migratory Bird Hunting Regulations",
+   "published": "not stated",
+   "retrieved": "2026-12-23T21:22:57Z"
+  },
+  "2026-msgb-final-for-web.pdf": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-msgb-final-for-web.pdf",
+   "title": "2026 Montana Moose, Sheep, Goat, Bison Hunting Regulations",
+   "published": "2026-03-23",
+   "retrieved": "2026-12-04T13:30:19Z"
+  },
+  "2026-upgbrd-final-for-web.pdf": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-upgbrd-final-for-web.pdf",
+   "title": "2026 Upland Game Bird Hunting Regulations",
+   "published": "not stated",
+   "retrieved": "2026-12-23T21:22:52Z"
+  },
+  "2026-wolf-and-furbearer-final-for-web.pdf": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-wolf-and-furbearer-final-for-web.pdf",
+   "title": "2026 Furbearer, Wolf, and Trapping Regulations",
+   "published": "2026-09-08",
+   "retrieved": "2026-12-04T13:33:29Z"
+  }
+ }
+}

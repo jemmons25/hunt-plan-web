@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/api/*", "/_*", "//*", "/%5F*", "/%5f*", "/%2F*", "/%2f*", "/%5C*", "/%5c*"],
-  "exclude": []
+  "include": ["/api/*", "/_*", "//*", "/%5F*", "/%5f*", "/%2F*", "/%2f*", "/%5C*", "/%5c*", "/alaska/hunts/*", "/arizona/hunts/*", "/california/hunts/*", "/colorado/hunts/*", "/montana/hunts/*", "/new-mexico/hunts/*", "/nevada/hunts/*", "/utah/hunts/*", "/washington/hunts/*", "/wyoming/hunts/*"],
+  "exclude": ["/alaska/hunts/", "/alaska/hunts/species/*", "/arizona/hunts/", "/arizona/hunts/species/*", "/california/hunts/", "/california/hunts/species/*", "/colorado/hunts/", "/colorado/hunts/species/*", "/montana/hunts/", "/montana/hunts/species/*", "/new-mexico/hunts/", "/new-mexico/hunts/species/*", "/nevada/hunts/", "/nevada/hunts/species/*", "/utah/hunts/", "/utah/hunts/species/*", "/washington/hunts/", "/washington/hunts/species/*", "/wyoming/hunts/", "/wyoming/hunts/species/*"]
 }

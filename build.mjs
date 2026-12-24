@@ -139,6 +139,10 @@ const { emitWestern } = await import(pathToFileURL('src/western-emit.mjs').href)
 const westernIndex = emitWestern(OUT);
 phase('emitWestern (western shards)');
 emitSections(OUT); // section modules' data files (e.g. dist/data/w/<slug>/rules-index.json)
+// Western hunt detail pages are rendered by functions/[state]/hunts/[code].js; it reads the page shell and each
+// state's page facts written here (src/western-hunt-pages.mjs). Their paths go into the sitemap.
+const { emitWesternHuntAssets } = await import(pathToFileURL('src/western-hunt-pages.mjs').href);
+const westernHuntPaths = emitWesternHuntAssets(OUT, all);
 
 // ---------------------------------------------------------------------------
 // Build version (spec §84)

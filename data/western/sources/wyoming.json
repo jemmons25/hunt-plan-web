@@ -1,0 +1,3011 @@
+{
+ "slug": "wyoming",
+ "st": "WY",
+ "app": {
+  "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b"
+ },
+ "count": 500,
+ "missing": [],
+ "files": {
+  "wgfd_huntplanner_antelope_NR_area001.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=1",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 1, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:00:15Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area002.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=2",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 2, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:00:19Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area003.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=3",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 3, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:00:21Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area004.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=4",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 4, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:00:24Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area005.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=5",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 5, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:00:26Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area006.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=6",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 6, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:00:30Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area007.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=7",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 7, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:00:33Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area008.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=8",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 8, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:00:35Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area009.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=9",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 9, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:00:38Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area010.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=10",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 10, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:00:42Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area011.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=11",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 11, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:00:45Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area015.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=15",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 15, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:00:47Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area016.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=16",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 16, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:00:49Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area017.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=17",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 17, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:00:52Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area018.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=18",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 18, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:00:55Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area019.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=19",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 19, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:00:57Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area020.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=20",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 20, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:01:00Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area021.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=21",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 21, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:01:02Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area022.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=22",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 22, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:01:06Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area023.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=23",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 23, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:01:08Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area024.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=24",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 24, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:01:12Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area025.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=25",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 25, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:01:14Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area026.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=26",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 26, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:01:17Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area027.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=27",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 27, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:01:19Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area029.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=29",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 29, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:01:22Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area030.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=30",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 30, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:01:25Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area031.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=31",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 31, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:01:27Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area032.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=32",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 32, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:01:30Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area034.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=34",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 34, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:01:33Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area037.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=37",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 37, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:01:36Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area038.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=38",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 38, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:01:38Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area042.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=42",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 42, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:01:41Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area043.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=43",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 43, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:01:44Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area044.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=44",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 44, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:01:47Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area045.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=45",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 45, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:01:50Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area046.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=46",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 46, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:01:53Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area047.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=47",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 47, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:01:55Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area048.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=48",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 48, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:01:58Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area050.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=50",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 50, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:02:00Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area051.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=51",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 51, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:02:04Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area052.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=52",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 52, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:02:07Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area053.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=53",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 53, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:02:09Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area055.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=55",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 55, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:02:13Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area056.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=56",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 56, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:02:16Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area057.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=57",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 57, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:02:18Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area058.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=58",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 58, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:02:21Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area059.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=59",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 59, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:02:23Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area060.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=60",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 60, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:02:26Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area061.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=61",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 61, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:02:29Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area062.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=62",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 62, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:02:32Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area063.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=63",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 63, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:02:35Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area064.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=64",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 64, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:02:38Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area065.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=65",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 65, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:02:42Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area066.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=66",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 66, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:02:45Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area067.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=67",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 67, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:02:48Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area068.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=68",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 68, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:02:52Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area069.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=69",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 69, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:02:55Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area070.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=70",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 70, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:02:57Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area071.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=71",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 71, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:03:00Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area072.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=72",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 72, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:03:04Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area073.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=73",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 73, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:03:07Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area074.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=74",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 74, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:03:10Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area075.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=75",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 75, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:03:13Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area076.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=76",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 76, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:03:16Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area077.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=77",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 77, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:03:19Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area078.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=78",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 78, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:03:22Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area079.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=79",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 79, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:03:24Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area080.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=80",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 80, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:03:27Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area081.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=81",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 81, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:03:31Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area082.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=82",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 82, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:03:34Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area083.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=83",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 83, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:03:38Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area084.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=84",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 84, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:03:41Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area086.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=86",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 86, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:03:48Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area087.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=87",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 87, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:03:50Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area088.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=88",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 88, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:03:54Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area089.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=89",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 89, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:03:57Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area090.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=90",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 90, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:04:00Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area091.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=91",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 91, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:04:02Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area092.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=92",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 92, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:04:05Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area093.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=93",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 93, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:04:08Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area094.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=94",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 94, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:04:12Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area095.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=95",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 95, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:04:15Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area096.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=96",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 96, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:04:18Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area097.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=97",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 97, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:04:21Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area098.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=98",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 98, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:04:23Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area099.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=99",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 99, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:04:26Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area100.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=100",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 100, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:04:30Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area101.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=101",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 101, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:04:33Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area102.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=102",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 102, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:04:36Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area103.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=103",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 103, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:04:39Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area106.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=106",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 106, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:04:42Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area107.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=107",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 107, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:04:45Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area108.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=108",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 108, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:04:49Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area109.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=109",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 109, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:04:52Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area111.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=111",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 111, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:04:57Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area112.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=112",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 112, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:05:18Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area113.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=113",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 113, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:05:22Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area114.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=114",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 114, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:05:25Z"
+  },
+  "wgfd_huntplanner_antelope_NR_area115.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/antelope-Hunting?res=NR&huntarea=115",
+   "title": "Wyoming Hunt Planner, Antelope Hunt Area 115, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:05:28Z"
+  },
+  "wgfd_huntplanner_bighornsheep_NR_area001.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/bighorn-sheep-Hunting?res=NR&huntarea=1",
+   "title": "Wyoming Hunt Planner, Bighorn Sheep Hunt Area 1, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:07:59Z"
+  },
+  "wgfd_huntplanner_bighornsheep_NR_area002.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/bighorn-sheep-Hunting?res=NR&huntarea=2",
+   "title": "Wyoming Hunt Planner, Bighorn Sheep Hunt Area 2, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:08:02Z"
+  },
+  "wgfd_huntplanner_bighornsheep_NR_area003.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/bighorn-sheep-Hunting?res=NR&huntarea=3",
+   "title": "Wyoming Hunt Planner, Bighorn Sheep Hunt Area 3, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:08:05Z"
+  },
+  "wgfd_huntplanner_bighornsheep_NR_area004.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/bighorn-sheep-Hunting?res=NR&huntarea=4",
+   "title": "Wyoming Hunt Planner, Bighorn Sheep Hunt Area 4, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:08:08Z"
+  },
+  "wgfd_huntplanner_bighornsheep_NR_area005.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/bighorn-sheep-Hunting?res=NR&huntarea=5",
+   "title": "Wyoming Hunt Planner, Bighorn Sheep Hunt Area 5, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:08:11Z"
+  },
+  "wgfd_huntplanner_bighornsheep_NR_area006.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/bighorn-sheep-Hunting?res=NR&huntarea=6",
+   "title": "Wyoming Hunt Planner, Bighorn Sheep Hunt Area 6, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:08:14Z"
+  },
+  "wgfd_huntplanner_bighornsheep_NR_area007.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/bighorn-sheep-Hunting?res=NR&huntarea=7",
+   "title": "Wyoming Hunt Planner, Bighorn Sheep Hunt Area 7, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:08:17Z"
+  },
+  "wgfd_huntplanner_bighornsheep_NR_area008.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/bighorn-sheep-Hunting?res=NR&huntarea=8",
+   "title": "Wyoming Hunt Planner, Bighorn Sheep Hunt Area 8, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:08:20Z"
+  },
+  "wgfd_huntplanner_bighornsheep_NR_area009.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/bighorn-sheep-Hunting?res=NR&huntarea=9",
+   "title": "Wyoming Hunt Planner, Bighorn Sheep Hunt Area 9, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:08:22Z"
+  },
+  "wgfd_huntplanner_bighornsheep_NR_area010.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/bighorn-sheep-Hunting?res=NR&huntarea=10",
+   "title": "Wyoming Hunt Planner, Bighorn Sheep Hunt Area 10, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:08:25Z"
+  },
+  "wgfd_huntplanner_bighornsheep_NR_area012.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/bighorn-sheep-Hunting?res=NR&huntarea=12",
+   "title": "Wyoming Hunt Planner, Bighorn Sheep Hunt Area 12, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:08:28Z"
+  },
+  "wgfd_huntplanner_bighornsheep_NR_area017.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/bighorn-sheep-Hunting?res=NR&huntarea=17",
+   "title": "Wyoming Hunt Planner, Bighorn Sheep Hunt Area 17, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:08:31Z"
+  },
+  "wgfd_huntplanner_bighornsheep_NR_area018.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/bighorn-sheep-Hunting?res=NR&huntarea=18",
+   "title": "Wyoming Hunt Planner, Bighorn Sheep Hunt Area 18, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:08:34Z"
+  },
+  "wgfd_huntplanner_bighornsheep_NR_area019.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/bighorn-sheep-Hunting?res=NR&huntarea=19",
+   "title": "Wyoming Hunt Planner, Bighorn Sheep Hunt Area 19, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:08:37Z"
+  },
+  "wgfd_huntplanner_bighornsheep_NR_area020.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/bighorn-sheep-Hunting?res=NR&huntarea=20",
+   "title": "Wyoming Hunt Planner, Bighorn Sheep Hunt Area 20, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:08:39Z"
+  },
+  "wgfd_huntplanner_bighornsheep_NR_area021.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/bighorn-sheep-Hunting?res=NR&huntarea=21",
+   "title": "Wyoming Hunt Planner, Bighorn Sheep Hunt Area 21, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:08:43Z"
+  },
+  "wgfd_huntplanner_bighornsheep_NR_area022.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/bighorn-sheep-Hunting?res=NR&huntarea=22",
+   "title": "Wyoming Hunt Planner, Bighorn Sheep Hunt Area 22, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:08:45Z"
+  },
+  "wgfd_huntplanner_bighornsheep_NR_area024.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/bighorn-sheep-Hunting?res=NR&huntarea=24",
+   "title": "Wyoming Hunt Planner, Bighorn Sheep Hunt Area 24, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:08:48Z"
+  },
+  "wgfd_huntplanner_bighornsheep_NR_area026.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/bighorn-sheep-Hunting?res=NR&huntarea=26",
+   "title": "Wyoming Hunt Planner, Bighorn Sheep Hunt Area 26, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:08:52Z"
+  },
+  "wgfd_huntplanner_bison_NR_area002.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/bison-Hunting?res=NR&huntarea=2",
+   "title": "Wyoming Hunt Planner, Bison Hunt Area 2, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:09:23Z"
+  },
+  "wgfd_huntplanner_deer_NR_area001.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=1",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 1, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:53:48Z"
+  },
+  "wgfd_huntplanner_deer_NR_area002.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=2",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 2, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:53:51Z"
+  },
+  "wgfd_huntplanner_deer_NR_area003.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=3",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 3, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:53:53Z"
+  },
+  "wgfd_huntplanner_deer_NR_area004.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=4",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 4, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:53:57Z"
+  },
+  "wgfd_huntplanner_deer_NR_area005.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=5",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 5, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:54:00Z"
+  },
+  "wgfd_huntplanner_deer_NR_area006.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=6",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 6, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:54:04Z"
+  },
+  "wgfd_huntplanner_deer_NR_area007.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=7",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 7, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:54:07Z"
+  },
+  "wgfd_huntplanner_deer_NR_area008.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=8",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 8, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:54:10Z"
+  },
+  "wgfd_huntplanner_deer_NR_area009.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=9",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 9, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:54:13Z"
+  },
+  "wgfd_huntplanner_deer_NR_area010.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=10",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 10, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:54:17Z"
+  },
+  "wgfd_huntplanner_deer_NR_area011.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=11",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 11, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:54:19Z"
+  },
+  "wgfd_huntplanner_deer_NR_area012.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=12",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 12, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:54:22Z"
+  },
+  "wgfd_huntplanner_deer_NR_area013.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=13",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 13, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:54:25Z"
+  },
+  "wgfd_huntplanner_deer_NR_area014.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=14",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 14, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:54:27Z"
+  },
+  "wgfd_huntplanner_deer_NR_area015.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=15",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 15, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:54:30Z"
+  },
+  "wgfd_huntplanner_deer_NR_area017.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=17",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 17, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:54:34Z"
+  },
+  "wgfd_huntplanner_deer_NR_area018.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=18",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 18, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:54:37Z"
+  },
+  "wgfd_huntplanner_deer_NR_area019.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=19",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 19, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:54:40Z"
+  },
+  "wgfd_huntplanner_deer_NR_area021.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=21",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 21, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:54:43Z"
+  },
+  "wgfd_huntplanner_deer_NR_area022.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=22",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 22, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:54:45Z"
+  },
+  "wgfd_huntplanner_deer_NR_area023.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=23",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 23, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:54:47Z"
+  },
+  "wgfd_huntplanner_deer_NR_area024.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=24",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 24, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:54:50Z"
+  },
+  "wgfd_huntplanner_deer_NR_area025.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=25",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 25, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:54:53Z"
+  },
+  "wgfd_huntplanner_deer_NR_area026.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=26",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 26, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:54:55Z"
+  },
+  "wgfd_huntplanner_deer_NR_area027.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=27",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 27, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:54:59Z"
+  },
+  "wgfd_huntplanner_deer_NR_area028.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=28",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 28, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:55:02Z"
+  },
+  "wgfd_huntplanner_deer_NR_area029.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=29",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 29, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:55:05Z"
+  },
+  "wgfd_huntplanner_deer_NR_area030.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=30",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 30, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:55:10Z"
+  },
+  "wgfd_huntplanner_deer_NR_area031.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=31",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 31, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:55:13Z"
+  },
+  "wgfd_huntplanner_deer_NR_area032.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=32",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 32, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:55:16Z"
+  },
+  "wgfd_huntplanner_deer_NR_area033.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=33",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 33, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:55:18Z"
+  },
+  "wgfd_huntplanner_deer_NR_area034.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=34",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 34, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:55:21Z"
+  },
+  "wgfd_huntplanner_deer_NR_area035.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=35",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 35, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:55:24Z"
+  },
+  "wgfd_huntplanner_deer_NR_area036.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=36",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 36, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:55:27Z"
+  },
+  "wgfd_huntplanner_deer_NR_area037.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=37",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 37, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:55:31Z"
+  },
+  "wgfd_huntplanner_deer_NR_area039.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=39",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 39, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:55:33Z"
+  },
+  "wgfd_huntplanner_deer_NR_area040.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=40",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 40, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:55:36Z"
+  },
+  "wgfd_huntplanner_deer_NR_area041.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=41",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 41, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:55:39Z"
+  },
+  "wgfd_huntplanner_deer_NR_area046.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=46",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 46, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:55:43Z"
+  },
+  "wgfd_huntplanner_deer_NR_area047.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=47",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 47, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:55:46Z"
+  },
+  "wgfd_huntplanner_deer_NR_area050.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=50",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 50, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:55:50Z"
+  },
+  "wgfd_huntplanner_deer_NR_area051.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=51",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 51, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:55:53Z"
+  },
+  "wgfd_huntplanner_deer_NR_area052.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=52",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 52, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:56:01Z"
+  },
+  "wgfd_huntplanner_deer_NR_area053.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=53",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 53, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:56:05Z"
+  },
+  "wgfd_huntplanner_deer_NR_area059.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=59",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 59, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:56:08Z"
+  },
+  "wgfd_huntplanner_deer_NR_area060.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=60",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 60, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:56:11Z"
+  },
+  "wgfd_huntplanner_deer_NR_area061.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=61",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 61, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:56:14Z"
+  },
+  "wgfd_huntplanner_deer_NR_area064.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=64",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 64, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:56:17Z"
+  },
+  "wgfd_huntplanner_deer_NR_area065.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=65",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 65, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:56:21Z"
+  },
+  "wgfd_huntplanner_deer_NR_area066.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=66",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 66, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:56:23Z"
+  },
+  "wgfd_huntplanner_deer_NR_area070.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=70",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 70, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:56:30Z"
+  },
+  "wgfd_huntplanner_deer_NR_area074.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=74",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 74, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:56:32Z"
+  },
+  "wgfd_huntplanner_deer_NR_area075.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=75",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 75, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:56:36Z"
+  },
+  "wgfd_huntplanner_deer_NR_area076.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=76",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 76, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:56:38Z"
+  },
+  "wgfd_huntplanner_deer_NR_area077.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=77",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 77, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:56:41Z"
+  },
+  "wgfd_huntplanner_deer_NR_area078.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=78",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 78, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:56:44Z"
+  },
+  "wgfd_huntplanner_deer_NR_area079.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=79",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 79, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:56:46Z"
+  },
+  "wgfd_huntplanner_deer_NR_area080.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=80",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 80, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:56:49Z"
+  },
+  "wgfd_huntplanner_deer_NR_area081.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=81",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 81, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:56:52Z"
+  },
+  "wgfd_huntplanner_deer_NR_area082.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=82",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 82, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:56:55Z"
+  },
+  "wgfd_huntplanner_deer_NR_area084.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=84",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 84, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:56:58Z"
+  },
+  "wgfd_huntplanner_deer_NR_area087.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=87",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 87, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:57:01Z"
+  },
+  "wgfd_huntplanner_deer_NR_area088.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=88",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 88, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:57:04Z"
+  },
+  "wgfd_huntplanner_deer_NR_area089.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=89",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 89, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:57:06Z"
+  },
+  "wgfd_huntplanner_deer_NR_area090.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=90",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 90, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:57:09Z"
+  },
+  "wgfd_huntplanner_deer_NR_area092.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=92",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 92, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:57:12Z"
+  },
+  "wgfd_huntplanner_deer_NR_area094.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=94",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 94, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:57:15Z"
+  },
+  "wgfd_huntplanner_deer_NR_area096.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=96",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 96, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:57:18Z"
+  },
+  "wgfd_huntplanner_deer_NR_area097.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=97",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 97, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:57:21Z"
+  },
+  "wgfd_huntplanner_deer_NR_area098.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=98",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 98, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:57:24Z"
+  },
+  "wgfd_huntplanner_deer_NR_area100.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=100",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 100, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:57:27Z"
+  },
+  "wgfd_huntplanner_deer_NR_area101.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=101",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 101, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:57:30Z"
+  },
+  "wgfd_huntplanner_deer_NR_area102.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=102",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 102, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:57:33Z"
+  },
+  "wgfd_huntplanner_deer_NR_area105.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=105",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 105, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:57:36Z"
+  },
+  "wgfd_huntplanner_deer_NR_area106.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=106",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 106, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:57:38Z"
+  },
+  "wgfd_huntplanner_deer_NR_area109.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=109",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 109, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:57:41Z"
+  },
+  "wgfd_huntplanner_deer_NR_area110.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=110",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 110, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:57:45Z"
+  },
+  "wgfd_huntplanner_deer_NR_area111.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=111",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 111, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:57:48Z"
+  },
+  "wgfd_huntplanner_deer_NR_area112.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=112",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 112, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:57:51Z"
+  },
+  "wgfd_huntplanner_deer_NR_area113.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=113",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 113, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:57:54Z"
+  },
+  "wgfd_huntplanner_deer_NR_area114.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=114",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 114, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:57:57Z"
+  },
+  "wgfd_huntplanner_deer_NR_area115.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=115",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 115, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:58:00Z"
+  },
+  "wgfd_huntplanner_deer_NR_area116.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=116",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 116, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:58:04Z"
+  },
+  "wgfd_huntplanner_deer_NR_area117.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=117",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 117, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:58:06Z"
+  },
+  "wgfd_huntplanner_deer_NR_area118.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=118",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 118, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:58:09Z"
+  },
+  "wgfd_huntplanner_deer_NR_area119.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=119",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 119, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:58:12Z"
+  },
+  "wgfd_huntplanner_deer_NR_area120.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=120",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 120, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:58:15Z"
+  },
+  "wgfd_huntplanner_deer_NR_area121.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=121",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 121, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:58:18Z"
+  },
+  "wgfd_huntplanner_deer_NR_area122.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=122",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 122, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:58:21Z"
+  },
+  "wgfd_huntplanner_deer_NR_area123.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=123",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 123, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:58:24Z"
+  },
+  "wgfd_huntplanner_deer_NR_area124.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=124",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 124, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:58:28Z"
+  },
+  "wgfd_huntplanner_deer_NR_area125.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=125",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 125, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:58:31Z"
+  },
+  "wgfd_huntplanner_deer_NR_area127.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=127",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 127, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:58:34Z"
+  },
+  "wgfd_huntplanner_deer_NR_area128.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=128",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 128, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:58:36Z"
+  },
+  "wgfd_huntplanner_deer_NR_area130.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=130",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 130, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:58:39Z"
+  },
+  "wgfd_huntplanner_deer_NR_area131.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=131",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 131, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:58:41Z"
+  },
+  "wgfd_huntplanner_deer_NR_area132.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=132",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 132, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:58:45Z"
+  },
+  "wgfd_huntplanner_deer_NR_area133.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=133",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 133, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:58:47Z"
+  },
+  "wgfd_huntplanner_deer_NR_area134.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=134",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 134, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:58:50Z"
+  },
+  "wgfd_huntplanner_deer_NR_area135.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=135",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 135, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:58:53Z"
+  },
+  "wgfd_huntplanner_deer_NR_area138.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=138",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 138, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:58:56Z"
+  },
+  "wgfd_huntplanner_deer_NR_area139.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=139",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 139, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:58:58Z"
+  },
+  "wgfd_huntplanner_deer_NR_area140.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=140",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 140, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:59:01Z"
+  },
+  "wgfd_huntplanner_deer_NR_area141.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=141",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 141, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:59:04Z"
+  },
+  "wgfd_huntplanner_deer_NR_area142.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=142",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 142, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:59:07Z"
+  },
+  "wgfd_huntplanner_deer_NR_area143.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=143",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 143, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:59:10Z"
+  },
+  "wgfd_huntplanner_deer_NR_area144.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=144",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 144, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:59:13Z"
+  },
+  "wgfd_huntplanner_deer_NR_area145.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=145",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 145, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:59:16Z"
+  },
+  "wgfd_huntplanner_deer_NR_area148.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=148",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 148, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:59:21Z"
+  },
+  "wgfd_huntplanner_deer_NR_area149.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=149",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 149, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:59:25Z"
+  },
+  "wgfd_huntplanner_deer_NR_area150.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=150",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 150, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:59:27Z"
+  },
+  "wgfd_huntplanner_deer_NR_area151.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=151",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 151, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:59:30Z"
+  },
+  "wgfd_huntplanner_deer_NR_area152.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=152",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 152, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:59:32Z"
+  },
+  "wgfd_huntplanner_deer_NR_area153.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=153",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 153, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:59:36Z"
+  },
+  "wgfd_huntplanner_deer_NR_area154.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=154",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 154, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:59:39Z"
+  },
+  "wgfd_huntplanner_deer_NR_area155.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=155",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 155, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:59:41Z"
+  },
+  "wgfd_huntplanner_deer_NR_area156.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=156",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 156, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:59:44Z"
+  },
+  "wgfd_huntplanner_deer_NR_area157.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=157",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 157, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:59:47Z"
+  },
+  "wgfd_huntplanner_deer_NR_area160.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=160",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 160, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:59:50Z"
+  },
+  "wgfd_huntplanner_deer_NR_area163.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=163",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 163, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:59:53Z"
+  },
+  "wgfd_huntplanner_deer_NR_area164.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=164",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 164, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:59:55Z"
+  },
+  "wgfd_huntplanner_deer_NR_area165.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=165",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 165, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:59:58Z"
+  },
+  "wgfd_huntplanner_deer_NR_area168.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=168",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 168, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:00:01Z"
+  },
+  "wgfd_huntplanner_deer_NR_area169.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=169",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 169, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:00:04Z"
+  },
+  "wgfd_huntplanner_deer_NR_area171.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR&huntarea=171",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 171, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:00:07Z"
+  },
+  "wgfd_huntplanner_deer_NR_index.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=NR",
+   "title": "Wyoming Hunt Planner, Deer hunt area list, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T22:53:43Z"
+  },
+  "wgfd_huntplanner_deer_R_area001.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=1",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 1, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:12:26Z"
+  },
+  "wgfd_huntplanner_deer_R_area002.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=2",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 2, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:12:30Z"
+  },
+  "wgfd_huntplanner_deer_R_area003.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=3",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 3, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:12:33Z"
+  },
+  "wgfd_huntplanner_deer_R_area004.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=4",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 4, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:12:36Z"
+  },
+  "wgfd_huntplanner_deer_R_area005.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=5",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 5, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:12:39Z"
+  },
+  "wgfd_huntplanner_deer_R_area006.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=6",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 6, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:12:43Z"
+  },
+  "wgfd_huntplanner_deer_R_area007.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=7",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 7, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:12:47Z"
+  },
+  "wgfd_huntplanner_deer_R_area008.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=8",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 8, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:12:50Z"
+  },
+  "wgfd_huntplanner_deer_R_area009.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=9",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 9, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:12:58Z"
+  },
+  "wgfd_huntplanner_deer_R_area011.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=11",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 11, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:13:01Z"
+  },
+  "wgfd_huntplanner_deer_R_area012.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=12",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 12, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:11:43Z"
+  },
+  "wgfd_huntplanner_deer_R_area013.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=13",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 13, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:13:04Z"
+  },
+  "wgfd_huntplanner_deer_R_area014.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=14",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 14, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:13:07Z"
+  },
+  "wgfd_huntplanner_deer_R_area015.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=15",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 15, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:13:11Z"
+  },
+  "wgfd_huntplanner_deer_R_area017.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=17",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 17, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:13:15Z"
+  },
+  "wgfd_huntplanner_deer_R_area018.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=18",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 18, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:13:19Z"
+  },
+  "wgfd_huntplanner_deer_R_area019.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=19",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 19, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:13:22Z"
+  },
+  "wgfd_huntplanner_deer_R_area021.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=21",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 21, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:13:26Z"
+  },
+  "wgfd_huntplanner_deer_R_area023.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=23",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 23, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:13:30Z"
+  },
+  "wgfd_huntplanner_deer_R_area024.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=24",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 24, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:13:33Z"
+  },
+  "wgfd_huntplanner_deer_R_area025.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=25",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 25, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:13:37Z"
+  },
+  "wgfd_huntplanner_deer_R_area026.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=26",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 26, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:13:40Z"
+  },
+  "wgfd_huntplanner_deer_R_area027.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=27",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 27, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:13:43Z"
+  },
+  "wgfd_huntplanner_deer_R_area028.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=28",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 28, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:13:47Z"
+  },
+  "wgfd_huntplanner_deer_R_area029.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=29",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 29, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:13:50Z"
+  },
+  "wgfd_huntplanner_deer_R_area030.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=30",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 30, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:13:53Z"
+  },
+  "wgfd_huntplanner_deer_R_area031.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=31",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 31, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:13:56Z"
+  },
+  "wgfd_huntplanner_deer_R_area032.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=32",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 32, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:13:58Z"
+  },
+  "wgfd_huntplanner_deer_R_area033.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=33",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 33, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:14:01Z"
+  },
+  "wgfd_huntplanner_deer_R_area035.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=35",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 35, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:14:04Z"
+  },
+  "wgfd_huntplanner_deer_R_area039.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=39",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 39, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:14:07Z"
+  },
+  "wgfd_huntplanner_deer_R_area040.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=40",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 40, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:14:11Z"
+  },
+  "wgfd_huntplanner_deer_R_area041.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=41",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 41, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:14:14Z"
+  },
+  "wgfd_huntplanner_deer_R_area046.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=46",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 46, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:14:17Z"
+  },
+  "wgfd_huntplanner_deer_R_area047.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=47",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 47, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:14:21Z"
+  },
+  "wgfd_huntplanner_deer_R_area050.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=50",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 50, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:14:24Z"
+  },
+  "wgfd_huntplanner_deer_R_area051.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=51",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 51, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:14:27Z"
+  },
+  "wgfd_huntplanner_deer_R_area052.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=52",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 52, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:14:30Z"
+  },
+  "wgfd_huntplanner_deer_R_area053.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=53",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 53, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:14:33Z"
+  },
+  "wgfd_huntplanner_deer_R_area059.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=59",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 59, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:14:37Z"
+  },
+  "wgfd_huntplanner_deer_R_area061.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=61",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 61, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:14:40Z"
+  },
+  "wgfd_huntplanner_deer_R_area064.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=64",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 64, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:14:43Z"
+  },
+  "wgfd_huntplanner_deer_R_area065.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=65",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 65, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:14:46Z"
+  },
+  "wgfd_huntplanner_deer_R_area066.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=66",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 66, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:14:49Z"
+  },
+  "wgfd_huntplanner_deer_R_area070.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=70",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 70, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:14:52Z"
+  },
+  "wgfd_huntplanner_deer_R_area074.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=74",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 74, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:14:55Z"
+  },
+  "wgfd_huntplanner_deer_R_area075.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=75",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 75, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:14:59Z"
+  },
+  "wgfd_huntplanner_deer_R_area076.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=76",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 76, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:15:02Z"
+  },
+  "wgfd_huntplanner_deer_R_area077.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=77",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 77, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:15:05Z"
+  },
+  "wgfd_huntplanner_deer_R_area082.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=82",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 82, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:15:08Z"
+  },
+  "wgfd_huntplanner_deer_R_area088.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=88",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 88, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:15:11Z"
+  },
+  "wgfd_huntplanner_deer_R_area092.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=92",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 92, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:15:14Z"
+  },
+  "wgfd_huntplanner_deer_R_area094.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=94",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 94, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:15:17Z"
+  },
+  "wgfd_huntplanner_deer_R_area096.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=96",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 96, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:15:21Z"
+  },
+  "wgfd_huntplanner_deer_R_area097.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=97",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 97, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:15:24Z"
+  },
+  "wgfd_huntplanner_deer_R_area098.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=98",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 98, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:15:27Z"
+  },
+  "wgfd_huntplanner_deer_R_area100.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=100",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 100, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:15:31Z"
+  },
+  "wgfd_huntplanner_deer_R_area105.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=105",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 105, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:15:34Z"
+  },
+  "wgfd_huntplanner_deer_R_area106.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=106",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 106, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:15:37Z"
+  },
+  "wgfd_huntplanner_deer_R_area110.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=110",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 110, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:15:40Z"
+  },
+  "wgfd_huntplanner_deer_R_area111.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=111",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 111, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:15:43Z"
+  },
+  "wgfd_huntplanner_deer_R_area112.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=112",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 112, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:15:47Z"
+  },
+  "wgfd_huntplanner_deer_R_area113.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=113",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 113, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:15:50Z"
+  },
+  "wgfd_huntplanner_deer_R_area114.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=114",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 114, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:15:53Z"
+  },
+  "wgfd_huntplanner_deer_R_area115.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=115",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 115, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:15:56Z"
+  },
+  "wgfd_huntplanner_deer_R_area121.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=121",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 121, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:15:59Z"
+  },
+  "wgfd_huntplanner_deer_R_area122.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=122",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 122, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:16:03Z"
+  },
+  "wgfd_huntplanner_deer_R_area123.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=123",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 123, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:16:06Z"
+  },
+  "wgfd_huntplanner_deer_R_area124.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=124",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 124, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:16:09Z"
+  },
+  "wgfd_huntplanner_deer_R_area127.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=127",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 127, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:16:13Z"
+  },
+  "wgfd_huntplanner_deer_R_area128.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=128",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 128, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:16:16Z"
+  },
+  "wgfd_huntplanner_deer_R_area130.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=130",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 130, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:16:19Z"
+  },
+  "wgfd_huntplanner_deer_R_area131.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=131",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 131, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:16:23Z"
+  },
+  "wgfd_huntplanner_deer_R_area132.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=132",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 132, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:16:26Z"
+  },
+  "wgfd_huntplanner_deer_R_area133.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=133",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 133, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:16:29Z"
+  },
+  "wgfd_huntplanner_deer_R_area134.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=134",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 134, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:16:32Z"
+  },
+  "wgfd_huntplanner_deer_R_area135.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=135",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 135, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:16:35Z"
+  },
+  "wgfd_huntplanner_deer_R_area138.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=138",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 138, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:16:38Z"
+  },
+  "wgfd_huntplanner_deer_R_area139.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=139",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 139, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:16:41Z"
+  },
+  "wgfd_huntplanner_deer_R_area140.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=140",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 140, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:16:44Z"
+  },
+  "wgfd_huntplanner_deer_R_area142.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=142",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 142, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:16:47Z"
+  },
+  "wgfd_huntplanner_deer_R_area143.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=143",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 143, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:16:49Z"
+  },
+  "wgfd_huntplanner_deer_R_area144.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=144",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 144, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:16:53Z"
+  },
+  "wgfd_huntplanner_deer_R_area145.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=145",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 145, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:16:56Z"
+  },
+  "wgfd_huntplanner_deer_R_area148.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=148",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 148, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:17:00Z"
+  },
+  "wgfd_huntplanner_deer_R_area149.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=149",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 149, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:17:04Z"
+  },
+  "wgfd_huntplanner_deer_R_area150.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=150",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 150, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:17:06Z"
+  },
+  "wgfd_huntplanner_deer_R_area151.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=151",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 151, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:17:09Z"
+  },
+  "wgfd_huntplanner_deer_R_area152.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=152",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 152, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:17:12Z"
+  },
+  "wgfd_huntplanner_deer_R_area153.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=153",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 153, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:17:15Z"
+  },
+  "wgfd_huntplanner_deer_R_area154.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=154",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 154, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:17:19Z"
+  },
+  "wgfd_huntplanner_deer_R_area155.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=155",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 155, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:17:22Z"
+  },
+  "wgfd_huntplanner_deer_R_area156.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=156",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 156, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:17:24Z"
+  },
+  "wgfd_huntplanner_deer_R_area157.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=157",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 157, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:17:28Z"
+  },
+  "wgfd_huntplanner_deer_R_area160.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=160",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 160, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:17:30Z"
+  },
+  "wgfd_huntplanner_deer_R_area163.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=163",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 163, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:17:33Z"
+  },
+  "wgfd_huntplanner_deer_R_area164.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=164",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 164, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:17:36Z"
+  },
+  "wgfd_huntplanner_deer_R_area168.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=168",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 168, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:17:38Z"
+  },
+  "wgfd_huntplanner_deer_R_area169.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=169",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 169, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:17:41Z"
+  },
+  "wgfd_huntplanner_deer_R_area171.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/deer-Hunting?res=R&huntarea=171",
+   "title": "Wyoming Hunt Planner, Deer Hunt Area 171, Resident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:17:44Z"
+  },
+  "wgfd_huntplanner_elk_NR_area001.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=1",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 1, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:37:31Z"
+  },
+  "wgfd_huntplanner_elk_NR_area002.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=2",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 2, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:37:33Z"
+  },
+  "wgfd_huntplanner_elk_NR_area003.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=3",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 3, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:37:36Z"
+  },
+  "wgfd_huntplanner_elk_NR_area006.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=6",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 6, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:37:37Z"
+  },
+  "wgfd_huntplanner_elk_NR_area007.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=7",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 7, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:37:39Z"
+  },
+  "wgfd_huntplanner_elk_NR_area008.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=8",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 8, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:37:42Z"
+  },
+  "wgfd_huntplanner_elk_NR_area009.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=9",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 9, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:37:44Z"
+  },
+  "wgfd_huntplanner_elk_NR_area010.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=10",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 10, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:37:47Z"
+  },
+  "wgfd_huntplanner_elk_NR_area011.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=11",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 11, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:37:49Z"
+  },
+  "wgfd_huntplanner_elk_NR_area012.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=12",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 12, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:37:52Z"
+  },
+  "wgfd_huntplanner_elk_NR_area013.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=13",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 13, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:37:55Z"
+  },
+  "wgfd_huntplanner_elk_NR_area015.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=15",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 15, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:37:57Z"
+  },
+  "wgfd_huntplanner_elk_NR_area016.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=16",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 16, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:38:00Z"
+  },
+  "wgfd_huntplanner_elk_NR_area019.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=19",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 19, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:38:03Z"
+  },
+  "wgfd_huntplanner_elk_NR_area021.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=21",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 21, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:38:05Z"
+  },
+  "wgfd_huntplanner_elk_NR_area022.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=22",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 22, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:38:08Z"
+  },
+  "wgfd_huntplanner_elk_NR_area023.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=23",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 23, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:38:10Z"
+  },
+  "wgfd_huntplanner_elk_NR_area024.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=24",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 24, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:38:13Z"
+  },
+  "wgfd_huntplanner_elk_NR_area025.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=25",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 25, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:38:16Z"
+  },
+  "wgfd_huntplanner_elk_NR_area027.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=27",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 27, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:38:19Z"
+  },
+  "wgfd_huntplanner_elk_NR_area028.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=28",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 28, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:38:22Z"
+  },
+  "wgfd_huntplanner_elk_NR_area030.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=30",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 30, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:38:24Z"
+  },
+  "wgfd_huntplanner_elk_NR_area031.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=31",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 31, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:38:27Z"
+  },
+  "wgfd_huntplanner_elk_NR_area032.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=32",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 32, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:38:30Z"
+  },
+  "wgfd_huntplanner_elk_NR_area033.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=33",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 33, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:38:33Z"
+  },
+  "wgfd_huntplanner_elk_NR_area034.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=34",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 34, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:38:36Z"
+  },
+  "wgfd_huntplanner_elk_NR_area035.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=35",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 35, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:38:38Z"
+  },
+  "wgfd_huntplanner_elk_NR_area036.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=36",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 36, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:38:41Z"
+  },
+  "wgfd_huntplanner_elk_NR_area037.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=37",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 37, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:38:44Z"
+  },
+  "wgfd_huntplanner_elk_NR_area038.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=38",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 38, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:38:46Z"
+  },
+  "wgfd_huntplanner_elk_NR_area039.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=39",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 39, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:38:48Z"
+  },
+  "wgfd_huntplanner_elk_NR_area040.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=40",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 40, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:38:51Z"
+  },
+  "wgfd_huntplanner_elk_NR_area041.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=41",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 41, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:38:53Z"
+  },
+  "wgfd_huntplanner_elk_NR_area045.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=45",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 45, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:38:57Z"
+  },
+  "wgfd_huntplanner_elk_NR_area047.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=47",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 47, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:39:00Z"
+  },
+  "wgfd_huntplanner_elk_NR_area048.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=48",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 48, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:39:03Z"
+  },
+  "wgfd_huntplanner_elk_NR_area049.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=49",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 49, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:39:05Z"
+  },
+  "wgfd_huntplanner_elk_NR_area051.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=51",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 51, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:39:08Z"
+  },
+  "wgfd_huntplanner_elk_NR_area054.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=54",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 54, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:39:13Z"
+  },
+  "wgfd_huntplanner_elk_NR_area055.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=55",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 55, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:39:15Z"
+  },
+  "wgfd_huntplanner_elk_NR_area056.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=56",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 56, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:39:18Z"
+  },
+  "wgfd_huntplanner_elk_NR_area058.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=58",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 58, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:39:20Z"
+  },
+  "wgfd_huntplanner_elk_NR_area059.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=59",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 59, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:39:23Z"
+  },
+  "wgfd_huntplanner_elk_NR_area060.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=60",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 60, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:39:26Z"
+  },
+  "wgfd_huntplanner_elk_NR_area061.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=61",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 61, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:39:29Z"
+  },
+  "wgfd_huntplanner_elk_NR_area062.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=62",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 62, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:39:31Z"
+  },
+  "wgfd_huntplanner_elk_NR_area063.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=63",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 63, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:39:33Z"
+  },
+  "wgfd_huntplanner_elk_NR_area064.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=64",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 64, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:39:36Z"
+  },
+  "wgfd_huntplanner_elk_NR_area065.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=65",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 65, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:39:39Z"
+  },
+  "wgfd_huntplanner_elk_NR_area066.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=66",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 66, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:39:42Z"
+  },
+  "wgfd_huntplanner_elk_NR_area067.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=67",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 67, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:39:44Z"
+  },
+  "wgfd_huntplanner_elk_NR_area068.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=68",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 68, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:39:47Z"
+  },
+  "wgfd_huntplanner_elk_NR_area069.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=69",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 69, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:39:49Z"
+  },
+  "wgfd_huntplanner_elk_NR_area070.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=70",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 70, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:39:52Z"
+  },
+  "wgfd_huntplanner_elk_NR_area071.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=71",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 71, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:39:56Z"
+  },
+  "wgfd_huntplanner_elk_NR_area073.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=73",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 73, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:40:03Z"
+  },
+  "wgfd_huntplanner_elk_NR_area075.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=75",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 75, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:40:06Z"
+  },
+  "wgfd_huntplanner_elk_NR_area077.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=77",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 77, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:40:09Z"
+  },
+  "wgfd_huntplanner_elk_NR_area078.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=78",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 78, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:40:12Z"
+  },
+  "wgfd_huntplanner_elk_NR_area080.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=80",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 80, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:40:19Z"
+  },
+  "wgfd_huntplanner_elk_NR_area081.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=81",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 81, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:40:21Z"
+  },
+  "wgfd_huntplanner_elk_NR_area082.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=82",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 82, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:40:24Z"
+  },
+  "wgfd_huntplanner_elk_NR_area083.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=83",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 83, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:40:28Z"
+  },
+  "wgfd_huntplanner_elk_NR_area084.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=84",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 84, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:40:31Z"
+  },
+  "wgfd_huntplanner_elk_NR_area085.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=85",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 85, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:40:33Z"
+  },
+  "wgfd_huntplanner_elk_NR_area086.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=86",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 86, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:40:36Z"
+  },
+  "wgfd_huntplanner_elk_NR_area087.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=87",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 87, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:40:39Z"
+  },
+  "wgfd_huntplanner_elk_NR_area088.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=88",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 88, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:40:42Z"
+  },
+  "wgfd_huntplanner_elk_NR_area089.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=89",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 89, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:40:45Z"
+  },
+  "wgfd_huntplanner_elk_NR_area090.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=90",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 90, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:40:48Z"
+  },
+  "wgfd_huntplanner_elk_NR_area091.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=91",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 91, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:40:52Z"
+  },
+  "wgfd_huntplanner_elk_NR_area092.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=92",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 92, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:40:54Z"
+  },
+  "wgfd_huntplanner_elk_NR_area093.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=93",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 93, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:40:57Z"
+  },
+  "wgfd_huntplanner_elk_NR_area094.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=94",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 94, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:41:00Z"
+  },
+  "wgfd_huntplanner_elk_NR_area095.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=95",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 95, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:41:03Z"
+  },
+  "wgfd_huntplanner_elk_NR_area096.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=96",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 96, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:41:06Z"
+  },
+  "wgfd_huntplanner_elk_NR_area097.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=97",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 97, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:41:09Z"
+  },
+  "wgfd_huntplanner_elk_NR_area098.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=98",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 98, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:41:11Z"
+  },
+  "wgfd_huntplanner_elk_NR_area099.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=99",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 99, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:41:14Z"
+  },
+  "wgfd_huntplanner_elk_NR_area100.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=100",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 100, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:41:17Z"
+  },
+  "wgfd_huntplanner_elk_NR_area102.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=102",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 102, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:41:20Z"
+  },
+  "wgfd_huntplanner_elk_NR_area103.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=103",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 103, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:41:23Z"
+  },
+  "wgfd_huntplanner_elk_NR_area104.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=104",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 104, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:41:26Z"
+  },
+  "wgfd_huntplanner_elk_NR_area105.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=105",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 105, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:41:29Z"
+  },
+  "wgfd_huntplanner_elk_NR_area106.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=106",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 106, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:41:33Z"
+  },
+  "wgfd_huntplanner_elk_NR_area107.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=107",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 107, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:41:36Z"
+  },
+  "wgfd_huntplanner_elk_NR_area108.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=108",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 108, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:41:40Z"
+  },
+  "wgfd_huntplanner_elk_NR_area110.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=110",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 110, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:41:42Z"
+  },
+  "wgfd_huntplanner_elk_NR_area111.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=111",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 111, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:41:45Z"
+  },
+  "wgfd_huntplanner_elk_NR_area113.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=113",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 113, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:41:48Z"
+  },
+  "wgfd_huntplanner_elk_NR_area116.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=116",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 116, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:41:51Z"
+  },
+  "wgfd_huntplanner_elk_NR_area117.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=117",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 117, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:41:54Z"
+  },
+  "wgfd_huntplanner_elk_NR_area118.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=118",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 118, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:41:57Z"
+  },
+  "wgfd_huntplanner_elk_NR_area120.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=120",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 120, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:42:00Z"
+  },
+  "wgfd_huntplanner_elk_NR_area122.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=122",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 122, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:42:03Z"
+  },
+  "wgfd_huntplanner_elk_NR_area123.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=123",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 123, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:42:06Z"
+  },
+  "wgfd_huntplanner_elk_NR_area124.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=124",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 124, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:42:09Z"
+  },
+  "wgfd_huntplanner_elk_NR_area125.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=125",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 125, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:42:12Z"
+  },
+  "wgfd_huntplanner_elk_NR_area126.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=126",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 126, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:42:14Z"
+  },
+  "wgfd_huntplanner_elk_NR_area128.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=128",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 128, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:42:25Z"
+  },
+  "wgfd_huntplanner_elk_NR_area129.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=129",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 129, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:42:28Z"
+  },
+  "wgfd_huntplanner_elk_NR_area130.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR&huntarea=130",
+   "title": "Wyoming Hunt Planner, Elk Hunt Area 130, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:42:31Z"
+  },
+  "wgfd_huntplanner_elk_NR_index.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/elk-Hunting?res=NR",
+   "title": "Wyoming Hunt Planner, Elk, Nonresident view, hunt area list (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:37:28Z"
+  },
+  "wgfd_huntplanner_moose_NR_area001.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=1",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 1, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:05:41Z"
+  },
+  "wgfd_huntplanner_moose_NR_area002.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=2",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 2, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:05:44Z"
+  },
+  "wgfd_huntplanner_moose_NR_area003.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=3",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 3, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:05:47Z"
+  },
+  "wgfd_huntplanner_moose_NR_area005.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=5",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 5, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:05:50Z"
+  },
+  "wgfd_huntplanner_moose_NR_area006.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=6",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 6, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:05:54Z"
+  },
+  "wgfd_huntplanner_moose_NR_area009.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=9",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 9, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:06:03Z"
+  },
+  "wgfd_huntplanner_moose_NR_area010.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=10",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 10, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:06:06Z"
+  },
+  "wgfd_huntplanner_moose_NR_area011.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=11",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 11, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:06:23Z"
+  },
+  "wgfd_huntplanner_moose_NR_area016.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=16",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 16, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:06:34Z"
+  },
+  "wgfd_huntplanner_moose_NR_area017.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=17",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 17, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:06:37Z"
+  },
+  "wgfd_huntplanner_moose_NR_area018.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=18",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 18, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:06:40Z"
+  },
+  "wgfd_huntplanner_moose_NR_area020.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=20",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 20, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:06:46Z"
+  },
+  "wgfd_huntplanner_moose_NR_area021.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=21",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 21, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:06:49Z"
+  },
+  "wgfd_huntplanner_moose_NR_area022.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=22",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 22, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:06:52Z"
+  },
+  "wgfd_huntplanner_moose_NR_area023.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=23",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 23, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:06:55Z"
+  },
+  "wgfd_huntplanner_moose_NR_area024.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=24",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 24, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:06:59Z"
+  },
+  "wgfd_huntplanner_moose_NR_area025.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=25",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 25, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:07:02Z"
+  },
+  "wgfd_huntplanner_moose_NR_area026.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=26",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 26, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:07:05Z"
+  },
+  "wgfd_huntplanner_moose_NR_area027.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=27",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 27, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:07:08Z"
+  },
+  "wgfd_huntplanner_moose_NR_area034.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=34",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 34, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:07:23Z"
+  },
+  "wgfd_huntplanner_moose_NR_area035.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=35",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 35, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:07:26Z"
+  },
+  "wgfd_huntplanner_moose_NR_area036.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=36",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 36, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:07:29Z"
+  },
+  "wgfd_huntplanner_moose_NR_area038.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=38",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 38, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:07:35Z"
+  },
+  "wgfd_huntplanner_moose_NR_area040.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=40",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 40, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:07:38Z"
+  },
+  "wgfd_huntplanner_moose_NR_area041.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=41",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 41, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:07:41Z"
+  },
+  "wgfd_huntplanner_moose_NR_area042.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=42",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 42, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:07:44Z"
+  },
+  "wgfd_huntplanner_moose_NR_area045.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/moose-Hunting?res=NR&huntarea=45",
+   "title": "Wyoming Hunt Planner, Moose Hunt Area 45, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:07:50Z"
+  },
+  "wgfd_huntplanner_mountaingoat_NR_area001.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/mountain-goat-Hunting?res=NR&huntarea=1",
+   "title": "Wyoming Hunt Planner, Mountain Goat Hunt Area 1, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:09:02Z"
+  },
+  "wgfd_huntplanner_mountaingoat_NR_area002.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/mountain-goat-Hunting?res=NR&huntarea=2",
+   "title": "Wyoming Hunt Planner, Mountain Goat Hunt Area 2, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:09:05Z"
+  },
+  "wgfd_huntplanner_mountaingoat_NR_area003.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/mountain-goat-Hunting?res=NR&huntarea=3",
+   "title": "Wyoming Hunt Planner, Mountain Goat Hunt Area 3, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:09:08Z"
+  },
+  "wgfd_huntplanner_turkey_NR_area001.html": {
+   "url": "https://wgfd.wyo.gov/Hunting/Hunt-Planner/turkey-Hunting?res=NR&huntarea=1",
+   "title": "Wyoming Hunt Planner, Turkey Hunt Area 1, Nonresident view (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:10:05Z"
+  },
+  "wgfd_media_32904.pdf": {
+   "url": "https://wgfd.wyo.gov/media/32904/download",
+   "title": "Chapter 42, Mountain Lion Hunting Seasons (Wyoming Game and Fish Commission)",
+   "published": "2025-07-16",
+   "retrieved": "2026-12-04T13:32:17Z"
+  },
+  "wgfd_media_33353.pdf": {
+   "url": "https://wgfd.wyo.gov/media/33353/download",
+   "title": "Chapter 3, Black Bear Hunting Seasons (Wyoming Game and Fish Commission)",
+   "published": "2026-01-13",
+   "retrieved": "2026-12-04T13:32:16Z"
+  },
+  "wgfd_media_33578.pdf": {
+   "url": "https://wgfd.wyo.gov/media/33578/download",
+   "title": "Black Bear, Wyoming Game and Fish Commission 2026 Regulations (hunting brochure)",
+   "published": "2026-03-25",
+   "retrieved": "2026-12-04T13:34:32Z"
+  },
+  "wgfd_media_33693.pdf": {
+   "url": "https://wgfd.wyo.gov/media/33693/download",
+   "title": "Chapter 5, Antelope Hunting Seasons, 2026 (Wyoming Game and Fish Commission)",
+   "published": "2026-04-22",
+   "retrieved": "2026-12-04T13:29:14Z"
+  },
+  "wgfd_media_33694.pdf": {
+   "url": "https://wgfd.wyo.gov/media/33694/download",
+   "title": "Chapter 6, Deer Hunting Seasons, 2026 (Wyoming Game and Fish Commission)",
+   "published": "2026-04-22",
+   "retrieved": "2026-12-04T13:29:15Z"
+  },
+  "wgfd_media_33695.pdf": {
+   "url": "https://wgfd.wyo.gov/media/33695/download",
+   "title": "Chapter 7, Elk Hunting Seasons, 2026 (Wyoming Game and Fish Commission)",
+   "published": "2026-04-22",
+   "retrieved": "2026-12-04T13:29:17Z"
+  },
+  "wgfd_media_33696.pdf": {
+   "url": "https://wgfd.wyo.gov/media/33696/download",
+   "title": "Chapter 8, Moose Hunting Seasons, 2026 (Wyoming Game and Fish Commission)",
+   "published": "2026-04-22",
+   "retrieved": "2026-12-04T13:29:18Z"
+  },
+  "wgfd_media_33697.pdf": {
+   "url": "https://wgfd.wyo.gov/media/33697/download",
+   "title": "Chapter 9, Bighorn Sheep and Mountain Goat Hunting Seasons, 2026 (Wyoming Game and Fish Commission)",
+   "published": "2026-04-22",
+   "retrieved": "2026-12-04T13:29:19Z"
+  },
+  "wgfd_media_33698.pdf": {
+   "url": "https://wgfd.wyo.gov/media/33698/download",
+   "title": "Chapter 11, Upland Game Bird and Small Game Hunting Seasons (Wyoming Game and Fish Commission); includes the pheasant hunt areas, the Springer permit hunts and the Pheasant Special Management Permit",
+   "published": "2026-04-22",
+   "retrieved": "2026-12-04T14:07:02Z"
+  },
+  "wgfd_media_33699.pdf": {
+   "url": "https://wgfd.wyo.gov/media/33699/download",
+   "title": "Chapter 14, Migratory Game Bird Hunting Seasons and Light Goose Conservation Order (Wyoming Game and Fish Commission); holds the limited quota and general sandhill crane seasons, quotas and hunt area descriptions",
+   "published": "2026-04-22",
+   "retrieved": "2026-12-04T14:01:00Z"
+  },
+  "wgfd_media_33700.pdf": {
+   "url": "https://wgfd.wyo.gov/media/33700/download",
+   "title": "Chapter 15, Wild Bison Recreational Hunting Seasons (Wyoming Game and Fish Commission)",
+   "published": "2026-04-22",
+   "retrieved": "2026-12-04T13:29:21Z"
+  },
+  "wgfd_media_33701.pdf": {
+   "url": "https://wgfd.wyo.gov/media/33701/download",
+   "title": "Chapter 20, Wild Turkey Hunting Seasons (Wyoming Game and Fish Commission)",
+   "published": "2026-04-22",
+   "retrieved": "2026-12-04T13:32:20Z"
+  },
+  "wgfd_media_33753.pdf": {
+   "url": "https://wgfd.wyo.gov/media/33753/download",
+   "title": "2026 Pheasant Season Date Chart",
+   "published": "not stated",
+   "retrieved": "2026-12-23T21:25:09Z"
+  },
+  "wgfd_media_33960.pdf": {
+   "url": "https://wgfd.wyo.gov/media/33960/download",
+   "title": "2026 Upland Game Bird and Small Game, Migratory Game Bird and Wild Turkey Hunting Brochure",
+   "published": "not stated",
+   "retrieved": "2026-12-23T21:24:34Z"
+  },
+  "wgfd_media_34010.pdf": {
+   "url": "https://wgfd.wyo.gov/media/34010/download",
+   "title": "Chapter 44, Regulation for Issuance of Licenses, Permits, Stamps, Tags, Preference Points and Competitive Raffle Chances (Wyoming Game and Fish Commission)",
+   "published": "2026-07-15",
+   "retrieved": "2026-12-04T13:29:09Z"
+  },
+  "wgfd_media_34011.pdf": {
+   "url": "https://wgfd.wyo.gov/media/34011/download",
+   "title": "Chapter 47, Gray Wolf Hunting Seasons (Wyoming Game and Fish Commission)",
+   "published": "2026-07-14",
+   "retrieved": "2026-12-04T13:32:19Z"
+  },
+  "wgfd_media_34090.pdf": {
+   "url": "https://wgfd.wyo.gov/media/34090/download",
+   "title": "2026-27 Furbearing Animal Hunting or Trapping Seasons Brochure",
+   "published": "not stated",
+   "retrieved": "2026-12-23T21:24:37Z"
+  },
+  "wgfd_media_34091.pdf": {
+   "url": "https://wgfd.wyo.gov/media/34091/download",
+   "title": "Gray Wolf, Wyoming Game and Fish Commission 2026 Regulations (hunting brochure)",
+   "published": "2026-08-11",
+   "retrieved": "2026-12-04T13:34:38Z"
+  },
+  "wgfd_media_34092.pdf": {
+   "url": "https://wgfd.wyo.gov/media/34092/download",
+   "title": "Mountain Lion, Wyoming Game and Fish Commission 2026 Regulations (hunting brochure)",
+   "published": "2026-08-11",
+   "retrieved": "2026-12-04T13:34:35Z"
+  },
+  "wgfd_page_license-fee-list.html": {
+   "url": "https://wgfd.wyo.gov/licenses-applications/license-fee-list",
+   "title": "License Fee List (WGFD web page)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:28:32Z"
+  },
+  "wgfd_regs_CH-4_SOS.pdf": {
+   "url": "https://wgfd.wyo.gov/sites/default/files/content/PDF/Regulations/CH-4_SOS.pdf",
+   "title": "Chapter 4, Furbearing Animal Hunting or Trapping Seasons (Wyoming Game and Fish Commission); Section 6 covers Limited Quota Furbearing Animal Trapping Area Permits and their drawing",
+   "published": "2021-07-14",
+   "retrieved": "2026-12-04T14:07:03Z"
+  }
+ }
+}

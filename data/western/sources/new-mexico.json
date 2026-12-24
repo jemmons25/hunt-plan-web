@@ -1,0 +1,53 @@
+{
+ "slug": "new-mexico",
+ "st": "NM",
+ "app": {
+  "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b"
+ },
+ "count": 7,
+ "missing": [],
+ "files": {
+  "2026-2027-NM-Hunting-Rules-and-Info.pdf": {
+   "url": "https://wildlife.dgf.nm.gov/download/2026-2027-new-mexico-hunting-rules-and-info/?wpdmdl=52826",
+   "title": "2026-2027 New Mexico Hunting Rules and Info",
+   "published": "2026-10-02",
+   "retrieved": "2026-12-04T13:28:41Z"
+  },
+  "2026-2027-NM-Migratory-Game-Bird-Rules-and-Info.pdf": {
+   "url": "https://wildlife.dgf.nm.gov/download/2026-2027-new-mexico-migratory-game-bird-hunting-rules-and-info/?wpdmdl=55779",
+   "title": "2026-2027 New Mexico Migratory Game Bird Hunting Rules and Info",
+   "published": "not stated",
+   "retrieved": "2026-12-23T21:25:33Z"
+  },
+  "2027-2028-NM-Hunting-Rules-and-Info.pdf": {
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "title": "2027-2028 New Mexico Hunting Rules and Info",
+   "published": "2026-11-18",
+   "retrieved": "2026-12-04T13:28:33Z"
+  },
+  "NMAC_19.31.12_barbary_sheep_oryx_ibex_official.html": {
+   "url": "https://www.srca.nm.gov/parts/title19/19.031.0012.html",
+   "title": "19.31.12 NMAC - Barbary Sheep, Oryx and Persian Ibex (official New Mexico Administrative Code copy)",
+   "published": "2023-04-01",
+   "retrieved": "2026-12-04T14:00:11Z"
+  },
+  "NMAC_19.31.13_deer_official.html": {
+   "url": "https://www.srca.nm.gov/parts/title19/19.031.0013.html",
+   "title": "19.31.13 NMAC - Deer (official New Mexico Administrative Code copy)",
+   "published": "2023-04-01",
+   "retrieved": "2026-12-04T14:00:07Z"
+  },
+  "NMAC_19.31.15_pronghorn_official.html": {
+   "url": "https://www.srca.nm.gov/parts/title19/19.031.0015.html",
+   "title": "19.31.15 NMAC - Pronghorn (official New Mexico Administrative Code copy)",
+   "published": "2023-04-01",
+   "retrieved": "2026-12-04T14:00:10Z"
+  },
+  "NMAC_19.31.16_turkey_official.html": {
+   "url": "https://www.srca.nm.gov/parts/title19/19.031.0016.html",
+   "title": "19.31.16 NMAC - Turkey (official New Mexico Administrative Code copy)",
+   "published": "2023-04-01",
+   "retrieved": "2026-12-04T14:00:14Z"
+  }
+ }
+}
