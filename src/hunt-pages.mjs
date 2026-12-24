@@ -175,6 +175,27 @@ ${src ? `<p class="small">Source: ${esc(src.file)}${src.page ? `, page ${esc(src
   return out.join('\n');
 }
 
+
+// The Idaho pack (app 528d8fb) puts IDFG's application codes and the tag quota line into each hunt's description, which
+// the app shows under "Regulation Description". The whole description stays paid here (it also carries the harvest
+// success rate), so only these two lines are copied out, word for word with the app's own labels. Both are free in the
+// app (codes and tag counts). Hunts without the lines (Oregon) show nothing.
+const APPLY_LINE_RE = /^(Application codes \(IDFG\)|Tag quota \([^)]*\)): (.+)$/;
+export function applyLines(details) {
+  const out = [];
+  for (const line of String((details && details.description) || '').split('\n')) {
+    const m = APPLY_LINE_RE.exec(line.trim());
+    if (m) out.push([m[1], m[2]]);
+  }
+  return out;
+}
+function applyLinesBlock(d) {
+  const rows = applyLines(d);
+  if (!rows.length) return '';
+  return `<h2 class="h-sub">Application codes and tag quota</h2>
+    ${factsList(rows.map(([k, v]) => (k.startsWith('Application codes') ? [k, `<ul class="checks">${v.split(' | ').map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`, true] : [k, v])))}`;
+}
+
 function huntBody(ctx, entry, full) {
   const { s, state } = ctx;
   const h = entry.hunt;
@@ -238,6 +259,7 @@ ${HUNTS_CSS}
     ${!isBlank(d.restrictionNotes) ? `<p class="callout"><strong>Restriction:</strong> ${esc(d.restrictionNotes)}</p>` : ''}
     ${d.cwdTestingRequired || !isBlank(d.specialRequirement) ? `<p class="callout"><strong>Special requirement:</strong> ${esc(shown(d.specialRequirement, 'CWD sampling required'))}</p>` : ''}
     ${!isBlank(d.huntNameNote) ? `<p class="small">${esc(d.huntNameNote)}</p>` : ''}
+    ${applyLinesBlock(full && full.details)}
     ${!s.hasPoints ? `<p class="small">${esc(s.name)} has no preference point system — controlled hunts are drawn at random.</p>` : ''}
 
     <div id="hunt-paid" class="hunt-paid" data-state="${esc(state)}" data-hunt-code="${esc(h.huntCode)}" data-hunt-id="${esc(h.id)}" data-year="${esc(year)}">

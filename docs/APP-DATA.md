@@ -67,7 +67,7 @@ After a sync run `node scripts/validate-data.mjs` (it also checks `data/app/`, s
 | `data/app/<slug>/projected-odds.json` | `data/*projected*.json` (Oregon 2027 projection) | **paid** |
 | `data/app/<slug>/harvest.json` | `data/*harvest*.json` | **paid** |
 | `data/app/<slug>/premium-hunts.json` | `data/premium_hunts*.json` | **paid** (Pro "Premium Hunts" screen) |
-| `data/app/<slug>/extra/<file>.json` | any other `data/*.json` (today: Oregon `deerTransitionGuide.json`) | decide per file; default paid |
+| `data/app/<slug>/extra/<file>.json` | any other `data/*.json` (today: Oregon `deerTransitionGuide.json`; Idaho `id_2026_draws`, `id_2026_glossary`, `id_2026_hunt_cards`, `id_2026_records_not_in_v1`) | decide per file; default paid (see "extra/ files") |
 | `data/sources/<slug>.json` | curated entries kept; `<slug>-app-*` entries regenerated | public |
 | `data/CHANGELOG.json` | one entry per changed state per sync | public |
 
@@ -248,6 +248,24 @@ All have `{ state, pack, from }` plus:
   entry per agency file with url, published, retrieved_utc, sha256, used_for), `regulationSources`, `officialLinks`,
   `dataHonesty`, `fileMetadata { <app path>: { meta | source | url | published | note … } }`,
   `documents: [{ path, text }]` (markdown).
+
+### `extra/` files
+
+Idaho (app commit 528d8fb) added four files that the app's core does not read yet. The website does not read them
+either; it shows what the app shows:
+
+| File | In the app | On the website |
+|---|---|---|
+| `id_2026_hunt_cards.json` (per hunt: application codes, youth rules, steps note, quota card) | no screen; the codes and quota line are also written into each hunt's `description`, shown under "Regulation Description" | not read. Hunt pages show the two lines from `description` ("Application codes (IDFG)" and "Tag quota (In plain words, by HuntPlan)") word for word (`src/hunt-pages.mjs` `applyLines`). `description` itself stays paid (it carries the harvest success rate) |
+| `id_2026_draws.json` (66 drawings and tag sales) | no screen; the Guide topics "Step by step: Idaho drawings" and "Quotas" are built from the same IDFG export (`states/id/scripts/build_id_guide_topics.py`) | not read; the Guide topics come through `guide.json` |
+| `id_2026_glossary.json` (162 IDFG terms) | no screen; the Guide topic "Definitions" is built from the same export | not read; the Definitions topic comes through `guide.json` |
+| `id_2026_records_not_in_v1.json` (80 hunts left out of version 1: turkey, swan, crane, landowner, DAV) | not shown (decision 10) | not read, not shown |
+
+`regulations.json` `REGULATION_SECTIONS` (all 3,186 IDFG rule sections) is in the same position: the app's comment
+says "Not read by the core yet", so the website does not show it either (the regulation-notes page reads only
+`REGULATION_NOTES` and `REGULATION_SOURCES`). When the app starts showing any of these, port that screen.
+`scripts/validate-data.mjs` checks every `extra/` file (wrapper, `record_count`) and that the Idaho hunt cards cover
+exactly the year's hunts and agree with each hunt's application-code and tag-quota lines.
 
 ## `data/app/manifest.json`
 

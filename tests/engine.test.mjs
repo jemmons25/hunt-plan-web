@@ -382,7 +382,7 @@ describe('buildMultiStatePlan', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Parity with the mobile apps. The app repo is read-only (APP_REPO_DIR, default ../app-ms); its own rules.js,
+// Parity with the mobile apps. The app repo is read-only (APP_REPO_DIR, else ../app-latest or ../app-ms; tests/app-checkout.mjs); its own rules.js,
 // plugins/nonResident and app/src/core/format.js are run in a node:vm sandbox (React Native imports stubbed) on the
 // app's own data/hunts.json records. The website engine runs on data/states/<state>/<year>.json (HuntYear.details).
 // Every hunt × residency × points 0..max(20, highest point row + 1) must give the same label AND detail text.
@@ -392,10 +392,11 @@ import { join as pathJoin, resolve as pathResolve, dirname as pathDirname } from
 import { fileURLToPath } from 'node:url';
 import * as orEngine from '../engine/oregon.js';
 import * as idEngine from '../engine/idaho.js';
+import { findAppCheckout } from './app-checkout.mjs';
 
 const HERE = pathDirname(fileURLToPath(import.meta.url));
-const APP_DIR = [process.env.APP_REPO_DIR, pathResolve(HERE, '../../app-ms'), pathResolve(HERE, '../../ORHUNTPLAN')]
-  .filter(Boolean).find((d) => existsSync(pathJoin(d, 'states/or/src/pack/rules.js')));
+const APP = findAppCheckout(HERE, ['states/or/src/pack/rules.js']);
+const APP_DIR = APP.dir;
 
 /** ESM → script: drop imports, un-export declarations; returns { src, names }. */
 function esmToScript(src) {
@@ -461,6 +462,10 @@ function parity(pack, slug, engine) {
 }
 
 describe('parity with the mobile apps (app rules run in a sandbox)', { skip: APP_DIR ? false : 'app repo not found (set APP_REPO_DIR)' }, () => {
+  test('the app checkout is the commit the website data was synced from', () => {
+    assert.ok(!APP.stale, APP.message);
+  });
+
   test('Oregon: every hunt × residency × points gives the app\'s label and detail', () => {
     const r = parity('or', 'oregon', orEngine);
     console.log(`# parity oregon: ${r.hunts} hunts, ${r.checks} checks, ${r.mismatches.length} mismatches`);
