@@ -17,6 +17,10 @@ import { esc, pageHead, crumbs, disclaimerBlock, jsonLd, DISCLAIMER } from './la
 import { stateCtx, HUNTS_CSS, proLock, seasonText, speciesOrder, weaponLabel, plural, slug, isBlank, shown } from './hunt-common.mjs';
 import { homeFacts } from './home-facts.mjs';
 import { westernManifest, westernState } from './western-data.mjs';
+import { RULES_CHART_ASSETS, entriesChart, mechanicsSection, speciesCharts, speciesIndexCharts, splitChart } from './charts-rules.mjs';
+import { statesBarChart } from './chart-data.mjs';
+import { filterBox } from './rules-pages.mjs';
+import { fromAppHunt } from '../public/js/finder-core.js';
 import { appData, officialLinks, extLink, ODDS_LEVELS, ODDS_GENERAL, ODDS_UNKNOWN } from './guide-pages.mjs';
 
 export const LEARN_CSS = '<link rel="stylesheet" href="/learn.css">';
@@ -130,7 +134,7 @@ const hasPremium = (ctx) => allPremium(ctx).length > 0;
 function huntTable(ctx, codes) {
   const rows = codes.map((c) => ctx.huntByCode.get(String(c))).filter(Boolean);
   if (!rows.length) return '';
-  return `<div class="table-scroll"><table class="table table-compact hunt-list"><thead><tr><th scope="col">Hunt</th><th scope="col">Name</th><th scope="col">Unit</th><th scope="col">Season</th><th scope="col">${esc(ctx.year || '')} tags</th></tr></thead><tbody>${rows
+  return `<div class="table-scroll"><table class="table table-compact hunt-list" data-sort><thead><tr><th scope="col">Hunt</th><th scope="col">Name</th><th scope="col">Unit</th><th scope="col">Season</th><th scope="col">${esc(ctx.year || '')} tags</th></tr></thead><tbody>${rows
     .map(({ code, hunt: h, path }) => {
       const d = h.details || {};
       const tags = d[`tagsAuthorized${h.year}`];
@@ -138,7 +142,7 @@ function huntTable(ctx, codes) {
       const unitCell = linked.length
         ? linked.map((u) => `<a href="/${u.path}">${esc(u.kind === 'deer-area' ? u.name : `Unit ${u.code}`)}</a>`).join(', ')
         : esc(shown(arr(h.units).length ? arr(h.units).map((u) => (/^[0-9]+[A-Z]?$/.test(u) ? `Unit ${u}` : u)).join(', ') : null));
-      return `<tr><td><a href="/${path}"><strong>${esc(h.huntCode)}</strong></a></td><td>${esc(h.name)}</td><td>${unitCell}</td><td>${esc(seasonText(h))}</td><td>${esc(shown(typeof tags === 'number' ? tags.toLocaleString('en-US') : tags))}</td></tr>`;
+      return `<tr><td><a href="/${path}"><strong>${esc(h.huntCode)}</strong></a></td><td>${esc(h.name)}</td><td>${unitCell}</td><td data-v="${esc(fromAppHunt(h, ctx.s).seasonStart ?? '')}">${esc(seasonText(h))}</td><td>${esc(shown(typeof tags === 'number' ? tags.toLocaleString('en-US') : tags))}</td></tr>`;
     })
     .join('')}</tbody></table></div>`;
 }
@@ -196,7 +200,7 @@ ${fromGuide(s, `/${s.slug}/guide/weapons/`)}`;
 
 function videoCards(ctx, videos) {
   if (!videos.length) return '';
-  return `<ul class="video-grid">${videos
+  return `<ul class="video-grid learn-strip">${videos
     .map((v) => {
       const home = ctx.videoHome.get(v.key);
       const href = home ? `/${home.path}#video` : null;
@@ -259,7 +263,7 @@ function speciesPage(ctx, species) {
   const nCtl = [...info.groups.controlled.values()].reduce((t, l) => t + l.length, 0);
   const nGen = n - nCtl;
   const weaponsTxt = [...info.weapons.entries()].sort((a, b) => b[1] - a[1]).map(([w, c]) => `${w} (${c})`).join(', ');
-  const drawLine = s.hasPoints ? (randomSpecies(s).includes(species) ? 'Random draw, no points (the app’s RANDOM_DRAW_SPECIES)' : 'Preference points') : 'Random draw, no preference points';
+  const drawLine = s.hasPoints ? (randomSpecies(s).includes(species) ? 'Random draw, points not used' : 'Preference points') : 'Random draw, no preference points';
 
   const groupHtml = (kind, title) => {
     const g = info.groups[kind];
@@ -305,9 +309,12 @@ ${videoCards(ctx, info.videos)}`
 
   const body = `${crumbs([['/', 'Home'], ['/states/', 'States'], [`/${state}/`, s.name], [`/${state}/species/`, 'Species'], [`/${path}`, label]])}
 ${pageHead(`${esc(s.name)} · ${esc(appName)}`, `${esc(s.name)} ${esc(label)} hunts`, `${meta.plain ? `${esc(meta.plain)}. ` : ''}${esc(plural(n, 'hunt'))} in the ${esc(appName)} app’s ${esc(year || '')} data, with the hunt code, unit, weapon, season and tag count for each. Always confirm with the <a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agency)}</a> before applying.`)}
-${HUNTS_CSS}${LEARN_CSS}
+${HUNTS_CSS}${LEARN_CSS}${RULES_CHART_ASSETS}
 <section class="section section-tight"><div class="wrap state-layout">
 <div class="hunt-main learn-main">
+<nav class="jump" aria-label="On this page">${jump.map(([h, l, c]) => `<a href="${h}">${esc(l)}${c != null ? ` <span>${esc(c)}</span>` : ''}</a>`).join('')}</nav>
+<h2 class="visually-hidden">${esc(label)} at a glance</h2>
+${speciesCharts(s, label, info.entries.map((e) => e.hunt), (h) => weaponLabel(ctx, h))}
 <dl class="facts learn-facts">
   <div><dt>Hunts</dt><dd>${esc(n.toLocaleString('en-US'))}</dd></div>
   <div><dt>Controlled / general</dt><dd>${esc(nCtl.toLocaleString('en-US'))} controlled · ${esc(nGen.toLocaleString('en-US'))} general season</dd></div>
@@ -317,14 +324,13 @@ ${HUNTS_CSS}${LEARN_CSS}
   ${info.premium.length ? `<div><dt>Premium hunts</dt><dd>${esc(info.premium.length)}</dd></div>` : ''}
   ${info.videos.length ? `<div><dt>Video tours</dt><dd>${esc(info.videos.length)}</dd></div>` : ''}
 </dl>
-<nav class="jump" aria-label="On this page">${jump.map(([h, l, c]) => `<a href="${h}">${esc(l)}${c != null ? ` <span>${esc(c)}</span>` : ''}</a>`).join('')}</nav>
+${videosHtml}
 ${proLock(`${label} draw odds and history`, PRO_ITEMS(s), s, 'species-lock')}
 ${groupHtml('controlled', 'Controlled hunts')}
 ${groupHtml('general', 'General season')}
 <p class="small">Tags are the ${esc(year || '')} tag numbers the ${esc(appName)} app holds, as the agency printed them. “Not published” means the agency printed none.</p>
 ${premiumHtml}
 ${unitsHtml}
-${videosHtml}
 ${drawRulesFor(s, info)}
 ${weaponRulesFor(s, info)}
 ${sourcesFor(ctx, info)}
@@ -359,8 +365,9 @@ function speciesIndex(ctx) {
     description: `Every species in the ${appName} app's ${year || ''} ${s.name} data, with how many hunts each has. Open a species for its hunt codes, units, seasons, tags and draw rules.`.replace(/\s+/g, ' '),
     body: `${crumbs([['/', 'Home'], ['/states/', 'States'], [`/${state}/`, s.name], [`/${state}/species/`, 'Species']])}
 ${pageHead(`${esc(s.name)} · ${esc(appName)}`, `${esc(s.name)} hunts by species`, `${esc(plural(ctx.huntEntries.length, 'hunt'))} across ${esc(order.length)} species in the ${esc(appName)} app’s ${esc(year || '')} data.`)}
-${LEARN_CSS}
-<section class="section section-tight"><div class="wrap"><div class="link-grid">${cards}</div>
+${LEARN_CSS}${RULES_CHART_ASSETS}
+<section class="section section-tight"><div class="wrap">${speciesIndexCharts(s, order.map((sp) => ({ label: speciesLabel(s, sp), href: `/${speciesPath(state, sp)}`, hunts: ctx.huntEntries.filter((e) => e.hunt.species === sp).map((e) => e.hunt) })))}
+<h2 class="h-sub">Pick a species</h2><div class="link-grid">${cards}</div>
 <p class="small">${s.hasPoints ? `${esc(s.name)} controlled hunts use preference points, except ${esc(randomSpecies(s).join(' and ') || 'the random-draw species')}, which are drawn at random.` : `${esc(s.name)} has no preference points: every controlled hunt is a random drawing.`} <a href="/${state}/guide/draw/">How the draw works →</a></p>
 ${disclaimerBlock()}</div></section>`,
     bodyClass: 'species-index',
@@ -395,16 +402,16 @@ function learnHub() {
       const topics = arr(g.GUIDE_TOPICS);
       const order = speciesOrder(ctx).filter((sp) => ctx.huntEntries.some((e) => e.hunt.species === sp));
       return `<article class="learn-state" aria-labelledby="learn-${esc(s.slug)}">
-<h2 id="learn-${esc(s.slug)}">${esc(s.name)}</h2>
+<h3 id="learn-${esc(s.slug)}">${esc(s.name)}</h3>
 <p class="learn-pill"><span class="pill ${s.hasPoints ? 'pill-points' : 'pill-random'}">${esc(s.hasPoints ? s.pointSystem || 'Preference points' : 'No preference points')}</span></p>
 <dl class="facts learn-glance">${atAGlance(s)
         .map(([k, t, href]) => `<div><dt>${esc(k)}</dt><dd>${esc(t)} <a class="small" href="${href}">More</a></dd></div>`)
         .join('')}</dl>
 ${fromGuide(s, `/${s.slug}/guide/`)}
-<h3>Guide topics</h3>
+<h4>Guide topics</h4>
 <ul class="learn-links">${topics.map((t) => `<li><a href="/${s.slug}/guide/${t.key}/">${esc(t.title)}</a> <span class="small">${esc(t.summary)}</span></li>`).join('')}
 <li><a href="/${s.slug}/guide/weapons/">Weapon guide</a></li><li><a href="/${s.slug}/guide/draw-rules/">Draw rules</a></li><li><a href="/${s.slug}/guide/regulations/">Regulation notes</a></li></ul>
-${order.length ? `<h3>Species</h3><ul class="learn-chips">${order.map((sp) => `<li><a href="/${speciesPath(s.slug, sp)}">${esc(speciesLabel(s, sp))} <span>${esc(ctx.huntEntries.filter((e) => e.hunt.species === sp).length)}</span></a></li>`).join('')}</ul>` : ''}
+${order.length ? `<h4>Species</h4><ul class="learn-chips">${order.map((sp) => `<li><a href="/${speciesPath(s.slug, sp)}">${esc(speciesLabel(s, sp))} <span>${esc(ctx.huntEntries.filter((e) => e.hunt.species === sp).length)}</span></a></li>`).join('')}</ul>` : ''}
 <p class="small"><a href="/${s.slug}/hunts/">All hunts</a> · <a href="/${s.slug}/units/">Units</a>${ctx.videos.size ? ` · <a href="/${s.slug}/videos/">Video tours</a>` : ''}${hasPremium(ctx) ? ` · <a href="/${s.slug}/premium-hunts/">Premium Hunts</a>` : ''}</p>
 </article>`;
     })
@@ -415,9 +422,15 @@ ${order.length ? `<h3>Species</h3><ul class="learn-chips">${order.map((sp) => `<
     title: 'Learn: How Western Draw Hunts Work, State by State',
     description: `How the controlled hunt draw works in ${states.map((s) => s.name).join(' and ')}: points or no points, choices, groups, nonresident limits and leftover tags, in the HuntPlan apps' own words.`,
     body: `${crumbs([['/', 'Home'], ['/learn/', 'Learn']])}
-${pageHead('Learn', 'How the draw works, state by state', 'Each state runs its own drawing. Here is each one at a glance, in the words of its HuntPlan app’s Guide, with links to the full guide pages and every species.')}
-${LEARN_CSS}
+${pageHead('Learn', 'How the draw works, state by state', 'Points mean different things in different states. See what yours do before you spend another year building them.')}
+${LEARN_CSS}${RULES_CHART_ASSETS}
 <section class="section section-tight"><div class="wrap">
+<nav class="learn-chips" aria-label="On this page"><a href="#systems">Draw types</a><a href="#splits">Who gets the tags</a><a href="#entries">Your entries</a><a href="#guides">Oregon and Idaho guides</a></nav>
+${mechanicsSection()}
+${splitChart((drawStep(LIVE_STATES.find((s) => s.slug === 'oregon'), 'ic_trend') || {}).text)}
+${entriesChart()}
+<h2 class="h-sub" id="guides">${esc(states.map((s) => s.name).join(' and '))} in detail</h2>
+<p>In the words of each state’s HuntPlan app, with links to the full guide pages and every species.</p>
 <div class="learn-states">${cards}</div>
 <h2 class="h-sub">The odds words the apps use</h2>
 ${levels}
@@ -610,14 +623,15 @@ function faqPage() {
     body: `${ld}
 ${crumbs([['/', 'Home'], ['/learn/', 'Learn'], ['/faq/', 'FAQ']])}
 ${pageHead('Learn', 'Frequently asked questions', 'State answers are the HuntPlan apps’ own text or a count of the records HuntPlan holds. Always confirm with the state wildlife agency before applying.')}
-${HUNTS_CSS}${LEARN_CSS}
+${HUNTS_CSS}${LEARN_CSS}${RULES_CHART_ASSETS}
 <section class="section section-tight"><div class="wrap learn-faq">
+${filterBox('Search the questions', '.faq > details', '.faq-group')}
 <nav class="jump" aria-label="Topics">${groups.map((g) => `<a href="#${esc(slug(g.name))}">${esc(g.name)} <span>${esc(g.items.length)}</span></a>`).join('')}</nav>
 ${groups
   .map(
-    (g) => `<h2 class="h-sub" id="${esc(slug(g.name))}">${esc(g.name)}</h2><div class="faq">${g.items
+    (g, i) => `<section class="faq-group"><h2 class="h-sub" id="${esc(slug(g.name))}">${esc(g.name)}</h2><div class="faq">${g.items
       .map((it) => `<details><summary>${esc(it.q)}</summary><div class="faq-a">${it.a}${it.cite ? `<p class="small learn-cite">${esc(it.cite)}</p>` : ''}</div></details>`)
-      .join('')}</div>`
+      .join('')}</div>${i === 0 ? statesBarChart(homeFacts(LIVE_STATES.filter((s) => appData(s.slug)).map((s) => ({ slug: s.slug, st: s.abbr, name: s.name, agency: s.agency, hunts: stateCtx(s.slug).huntEntries.length }))).states) : ''}</section>`
   )
   .join('\n')}
 <p>More in the <a href="/learn/">Learn hub</a> and the <a href="/support/">Support center</a>.</p>
