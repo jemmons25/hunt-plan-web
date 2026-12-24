@@ -2,6 +2,7 @@ import { SITE, ACCESS } from '../site.config.mjs';
 import { STATES, LIVE_STATES, SOON_STATES, SOURCE_CATEGORIES, APPS_COVERED, APP_SCREENS } from './states.mjs';
 import { esc, pageHead, crumbs, disclaimerBlock, DISCLAIMER } from './layout.mjs';
 import { stateData, dataYearOf, changelogEntries } from './site-data.mjs';
+import { finderStates as finderStateList } from './finder-states.mjs';
 import { appData, appManifest, guidePages, guideSummary, officialLinks, extLink, isPublicUrl, ODDS_LEVELS } from './guide-pages.mjs';
 
 // Hunt, unit and video pages live in src/hunt-pages.mjs (another area). Load it as a
@@ -462,19 +463,32 @@ ${pageHead(`${esc(s.agencyShort)} draw · ${dataYearLabel(s)}${d ? ` · ${esc(na
   }
 
   // HUNT FINDER / STRATEGY / FIVE-YEAR / ACCOUNT (app tier) --------------------
-  const finderStates = LIVE_STATES.map((s) => ({ slug: s.slug, name: s.name, hasPoints: !!s.hasPoints, species: s.species, dataYear: dataYearOf(s) }));
-  const statesWithHunts = LIVE_STATES.filter((s) => huntIndex(s.slug).length);
+  // Oregon and Idaho from their app packs, plus every western state in this build (src/finder-states.mjs).
+  const finderStates = finderStateList(LIVE_STATES, { dataYearOf, huntCount: (slug) => huntIndex(slug).length });
+  // The Five-Year Planner keeps its own list (the app-pack states), as before.
+  const plannerStates = LIVE_STATES.map((s) => ({ slug: s.slug, name: s.name, hasPoints: !!s.hasPoints, species: s.species, dataYear: dataYearOf(s) }));
+  const statesWithHunts = finderStates;
+  const finderStateLink = (s) => {
+    if (hasPage(`${s.slug}/hunts/`)) return `/${s.slug}/hunts/`;
+    if (s.source === 'app') return `/${s.slug}/#hunts`;
+    return null;
+  };
   add(
     'hunts/',
     'Hunt Finder',
-    'Search western draw hunts by state, species, weapon, unit or official hunt code.',
-    `${pageHead('Hunt Finder', 'Find hunts by state, species or hunt code', 'Search by the hunt code printed in the regulations, or filter by state, species, weapon, unit and residency.')}
+    'Search western hunts in every state at once by species, weapon, residency, season month, tags, deadline or official hunt code.',
+    `${pageHead('Hunt Finder', 'Find hunts in every western state', 'Search by the hunt code printed in the regulations, or filter by state, species, weapons, residency, season months and more.')}
 <section class="section"><div class="wrap">
   <div id="hunt-finder" data-states='${esc(JSON.stringify(finderStates))}'>
     ${
       statesWithHunts.length
         ? `<h2 class="h-sub">Browse hunts by state</h2><ul class="checks">${statesWithHunts
-            .map((s) => `<li><a href="/${s.slug}/${hasPage(`${s.slug}/hunts/`) ? 'hunts/' : '#hunts'}">${esc(s.name)} hunts</a> · ${dataYearLabel(s)} · ${fmtNum(huntIndex(s.slug).length)} hunt codes</li>`)
+            .map((s) => {
+              const href = finderStateLink(s);
+              const label = `${esc(s.name)} hunts`;
+              const year = s.source === 'app' ? dataYearLabel(LIVE_STATES.find((x) => x.slug === s.slug)) : s.dataYear ? `${esc(s.dataYear)} data` : '';
+              return `<li>${href ? `<a href="${href}">${label}</a>` : label}${year ? ` · ${year}` : ''} · ${fmtNum(s.count)} hunt codes</li>`;
+            })
             .join('')}</ul><p class="small">Search, filters, saving and comparison need JavaScript turned on.</p>`
         : comingSoon('Hunt data is being verified', 'The Hunt Finder fills in as each state’s data year is verified against official agency sources. Every hunt will show its hunt code, data year and source.')
     }
@@ -547,7 +561,7 @@ ${app('compare')}`
       <li>Updates as each year’s draw results come in</li>
     </ul>
   </div>
-  <div id="planner" data-states='${esc(JSON.stringify(finderStates))}'>
+  <div id="planner" data-states='${esc(JSON.stringify(plannerStates))}'>
     <div class="empty-state">
       <h2>Your Five-Year Plan</h2>
       <p>The planner runs in your browser and saves to your HuntPlan account. Turn on JavaScript and <a href="/account/">sign in</a> to build a plan. It uses verified data only — never projections dressed up as facts. Where data hasn’t been verified, it shows Data Coming Soon.</p>
