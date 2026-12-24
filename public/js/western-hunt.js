@@ -9,7 +9,8 @@
 // Nothing is estimated or filled in: a missing value reads "Not published".
 
 import { api, esc, getMe } from './lib.js';
-import { chartCard, oddsColumns, yearLines } from './charts.js';
+import { chartCard, yearLines } from './charts.js';
+import { focusTables, levelChart, levelLabel, levelOrder, levelPools, pctText, statTiles } from './huntpage-charts.js';
 
 const NP = 'Not published';
 const blank = (v) => v === null || v === undefined || (typeof v === 'string' && (v.trim() === '' || /^n\/?a$/i.test(v.trim())));
@@ -20,7 +21,7 @@ const flat = (v) =>
     .map(([k, x]) => `${k.replace(/_/g, ' ')} ${isNum(x) ? x.toLocaleString('en-US') : x}`)
     .join(', ');
 const int = (v) => (isNum(v) ? Math.round(v).toLocaleString('en-US') : blank(v) ? NP : v && typeof v === 'object' ? esc(flat(v) || NP) : esc(v));
-const pct = (v) => (isNum(v) ? `${v.toLocaleString('en-US', { maximumFractionDigits: 2 })}%` : blank(v) ? NP : esc(v));
+const pct = (v, drawn) => (isNum(v) ? pctText(v, drawn, 2) : blank(v) ? NP : esc(v));
 const txt = (v) => (blank(v) ? NP : esc(typeof v === 'object' ? flat(v) || NP : v));
 const RES = { R: 'Residents', NR: 'Nonresidents', combined: 'Residents and nonresidents (published together)' };
 const RES_WORD = { resident: 'Residents', nonresident: 'Nonresidents', combined: 'Residents and nonresidents (published together)' };
@@ -42,42 +43,53 @@ const srcLine = (s) => {
 
 /* ---------------------------------------------------------------- odds -- */
 
-function oddsRecord(o) {
-  const head = `${RES[o.residency] || esc(o.residency)}${blank(o.pool) ? '' : ` · ${esc(o.pool)}`}`;
-  if (!blank(o.no_odds_reason)) return `<h4>${head}</h4><p>${esc(o.no_odds_reason)}</p>`;
-  const computed = isNum(o.drawn_pct_computed);
-  const cols = ['Applied (1st choice)', 'Tags', 'Drew (1st choice)', 'Odds (agency)'];
-  const row = [int(o.applicants_first_choice), int(o.tags_available), int(o.tags_drawn_first_choice), pct(o.odds_pct_published)];
-  if (!blank(o.lowest_point_level_drawn)) {
-    cols.push('Lowest point level drawn');
-    row.push(int(o.lowest_point_level_drawn));
-  }
-  if (computed) {
-    cols.push('Worked out by HuntPlan');
-    row.push(pct(o.drawn_pct_computed));
-  }
-  const out = [`<h4>${head}</h4>`, table(cols, [row])];
-  if (computed) out.push(small(o.computed_label || 'Worked out by HuntPlan from the agency’s counts. Not published by the agency.'));
+function pointLevels(o) {
   const bpl = Array.isArray(o.by_point_level) ? o.by_point_level : [];
-  if (bpl.length) {
-    const anyComputed = bpl.some((r) => isNum(r.drawn_pct_computed));
-    const weighted = bpl.some((r) => r.extra && isNum(r.extra.weighted_points));
-    // The agency's own percent, or HuntPlan's worked-out one named as such; never a mix of the two in one chart.
-    const own = bpl.filter((r) => isNum(r.odds_pct_published)).length;
-    const key = own ? 'odds_pct_published' : 'drawn_pct_computed';
-    const levels = bpl.filter((r) => isNum(r.point_level) && isNum(r[key]));
-    // Two rows for one level (the agency prints pools or choices apart) can't share a column, so no chart then.
-    if (new Set(levels.map((r) => r.point_level)).size === levels.length)
-      out.push(chartCard({ title: 'Odds by point level', sub: own ? 'The agency’s own percent' : 'Worked out by HuntPlan from the agency’s counts', level: 'h5', body: oddsColumns(levels.map((r) => ({ points: r.point_level, pct: r[key] }))) }));
-    const h = ['Point level', ...(weighted ? ['Weighted points'] : []), 'Applicants', 'Drew', 'Odds (agency)', ...(anyComputed ? ['Worked out by HuntPlan'] : [])];
-    const rows = [...bpl]
-      .sort((a, b) => (Number(b.point_level) || 0) - (Number(a.point_level) || 0))
-      .map((r) => [esc(r.point_level), ...(weighted ? [int(r.extra && r.extra.weighted_points)] : []), int(r.applicants), int(r.drawn), pct(r.odds_pct_published), ...(anyComputed ? [pct(r.drawn_pct_computed)] : [])]);
-    out.push(`<details><summary>By point level (${bpl.length} rows)</summary>${table(h, rows)}${anyComputed ? small(o.computed_label) : ''}</details>`);
+  if (!bpl.length) return '';
+  const anyComputed = bpl.some((r) => isNum(r.drawn_pct_computed));
+  const weighted = bpl.some((r) => r.extra && isNum(r.extra.weighted_points));
+  const pools = levelPools(bpl);
+  const pooled = pools.length > 1;
+  const h = [...(pooled ? ['Pool'] : []), 'Point level', ...(weighted ? ['Weighted points'] : []), 'Applicants', 'Drew', 'Odds (agency)', ...(anyComputed ? ['Worked out by HuntPlan'] : [])];
+  const rows = pools.flatMap(([pool, list]) =>
+    [...list]
+      .sort((a, b) => levelOrder(b) - levelOrder(a))
+      .map((r) => [...(pooled ? [txt(pool)] : []), esc(levelLabel(r)), ...(weighted ? [int(r.extra && r.extra.weighted_points)] : []), int(r.applicants), int(r.drawn), pct(r.odds_pct_published, r.drawn), ...(anyComputed ? [pct(r.drawn_pct_computed, r.drawn)] : [])])
+  );
+  return `${pools.map(([pool, list]) => levelChart(list, { pool })).join('')}<details><summary>By point level (${bpl.length} ${bpl.length === 1 ? 'row' : 'rows'})</summary>${table(h, rows)}${anyComputed ? small(o.computed_label) : ''}</details>`;
+}
+
+/** Which draw a record is, when an agency runs several for one group (Wyoming's random and special price draws). */
+const poolName = (o) => {
+  const name = String((!blank(o.pool) && o.pool) || (typeof o.drawing === 'string' && o.drawing) || (o.extra && typeof o.extra.drawing === 'string' && o.state === 'WY' && o.extra.drawing) || '').trim();
+  return name.replace(/^(non-?)?residents?\b\s*/i, '').replace(/^(\w)/, (c) => c.toUpperCase());
+};
+const headOf = (group, o) => `${esc(group)}${poolName(o) ? ` · ${esc(poolName(o))}` : ''}`;
+
+function oddsRecord(o) {
+  const head = headOf(RES[o.residency] || o.residency, o);
+  // A record with a reason instead of odds can still hold the agency's counts (California prints who applied, never
+  // who drew): the reason first, then what is published.
+  const reason = !blank(o.no_odds_reason);
+  const counts = [o.applicants_first_choice, o.tags_available, o.tags_drawn_first_choice].some(isNum);
+  const computed = isNum(o.drawn_pct_computed) && !reason;
+  const out = [`<h4>${head}</h4>`];
+  // A few reasons end in a working note for the people who load the data ("; Joe to download by hand"): not for readers.
+  if (reason) out.push(`<p>${esc(String(o.no_odds_reason).replace(/;\s*Joe to\b[^.;]*/g, ''))}</p>`);
+  if (!reason || counts) {
+    const drew = o.tags_drawn_first_choice;
+    const tiles = [['Applied (1st choice)', int(o.applicants_first_choice)], ['Tags', int(o.tags_available)]];
+    if (!reason || isNum(drew)) tiles.push(['Drew (1st choice)', int(drew)]);
+    if (!reason) tiles.push(['Odds (agency)', pct(o.odds_pct_published, drew), isNum(o.odds_pct_published)]);
+    if (computed) tiles.push(['Worked out by HuntPlan', pct(o.drawn_pct_computed, drew), !isNum(o.odds_pct_published)]);
+    if (!blank(o.lowest_point_level_drawn)) tiles.push(['Lowest point level drawn', int(o.lowest_point_level_drawn)]);
+    out.push(statTiles(tiles));
   }
+  if (computed) out.push(small(o.computed_label || 'Worked out by HuntPlan from the agency’s counts. Not published by the agency.'));
+  if (!reason || counts) out.push(pointLevels(o));
   const notes = o.extra && Array.isArray(o.extra.notes) ? o.extra.notes : [];
-  if (notes.length) out.push(`<ul class="small">${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`);
-  if (o.extra && !blank(o.extra.drawn_pct_computed_null_reason) && !computed) out.push(small(o.extra.drawn_pct_computed_null_reason));
+  if (notes.length) out.push(`<details class="small"><summary>How to read these figures</summary><ul class="small">${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></details>`);
+  if (o.extra && !blank(o.extra.drawn_pct_computed_null_reason) && !computed && !reason) out.push(small(o.extra.drawn_pct_computed_null_reason));
   const lines = Array.isArray(o.source_lines) ? o.source_lines : [];
   if (lines.length) out.push(`<details class="small"><summary>Agency lines (${lines.length})</summary>${lines.map(srcLine).join('')}</details>`);
   return out.join('');
@@ -109,7 +121,18 @@ function historyBlock(history) {
   const parts = history.map((h) => {
     const years = Array.isArray(h.years) ? [...h.years].sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0)) : [];
     if (!years.length) return '';
-    const rows = years.map((y) => [esc(y.year), txt(y.draw), int(y.applicants), int(y.tags), int(y.drawn), blank(y.lowest_point_level_drawn) ? txt(y.lowest_point_level_drawn_label) : int(y.lowest_point_level_drawn), txt(y.drawn_out_at_printed)]);
+    // Columns only some agencies print show up only where one does.
+    const cols = [
+      ['Year', (y) => esc(y.year), true],
+      ['Draw', (y) => txt(y.draw), years.some((y) => !blank(y.draw))],
+      ['Applicants', (y) => int(y.applicants), true],
+      ['Tags', (y) => int(y.tags), true],
+      ['Drew', (y) => int(y.drawn), true],
+      ['Odds (agency)', (y) => pct(y.odds_pct_published, y.drawn), years.some((y) => isNum(y.odds_pct_published))],
+      ['Lowest point level drawn', (y) => int(blank(y.lowest_point_level_drawn) ? y.lowest_point_level_drawn_printed : y.lowest_point_level_drawn), years.some((y) => !blank(y.lowest_point_level_drawn) || !blank(y.lowest_point_level_drawn_printed))],
+      ['As printed', (y) => txt(y.drawn_out_at_printed), years.some((y) => !blank(y.drawn_out_at_printed))],
+    ].filter((c) => c[2]);
+    const rows = years.map((y) => cols.map((c) => c[1](y)));
     // One figure a year only: an agency with several draws in a year keeps the table alone.
     const single = new Set(years.map((y) => y.year)).size === years.length;
     const line = (name, cls, key) => ({ name, cls, points: years.map((y) => ({ year: Number(y.year), value: y[key] })) });
@@ -118,7 +141,7 @@ function historyBlock(history) {
       : '';
     const first = years[0] || {};
     const meaning = [first.applicants_meaning && `Applicants: ${first.applicants_meaning}.`, first.tags_meaning && `Tags: ${first.tags_meaning}.`, first.drawn_meaning && `Drew: ${first.drawn_meaning}.`].filter(Boolean).join(' ');
-    return `<h4>${esc(RES_WORD[h.residency] || h.residency || 'All applicants')}</h4>${chart}${table(['Year', 'Draw', 'Applicants', 'Tags', 'Drew', 'Lowest point level drawn', 'As printed'], rows)}${small(meaning)}${small(h.match_basis)}`;
+    return `<h4>${headOf(RES_WORD[h.residency] || h.residency || 'All applicants', h)}</h4>${chart}${table(cols.map((c) => c[0]), rows)}${small(meaning)}${small([].concat(h.match_basis || []).join('; '))}`;
   });
   return section('Draw history', parts.join(''));
 }
@@ -202,9 +225,9 @@ export function render(el, data) {
   const history = Array.isArray(h.history) ? h.history : [];
   const agency = el.dataset.agency || 'the agency';
   const inner = [oddsBlocks(odds), historyBlock(history), harvestBlock(h.features), withheldBlock(h.withheld)].filter(Boolean).join('');
-  el.innerHTML = `<section class="paid-panel" aria-labelledby="paid-h"><div class="pro-lock-head"><span class="pill pill-pro">Pro</span><h2 id="paid-h">Draw odds, history and harvest</h2></div>
+  el.innerHTML = focusTables(`<section class="paid-panel" aria-labelledby="paid-h"><div class="pro-lock-head"><span class="pill pill-pro">Pro</span><h2 id="paid-h">Draw odds, history and harvest</h2></div>
 ${inner || `<p>${NP} by ${esc(agency)}: no draw or harvest figures for this hunt in HuntPlan's data.</p>`}
-<p class="small">Odds are ${esc(agency)}'s own figures from past draws, not a promise of a tag. Confirm with the agency before applying.</p></section>`;
+<p class="small">Odds are ${esc(agency)}'s own figures from past draws, not a promise of a tag. Confirm with the agency before applying.</p></section>`, 'Pro table');
 }
 
 async function lock(el, r) {

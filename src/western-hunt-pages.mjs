@@ -20,6 +20,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE } from '../site.config.mjs';
 import { layout, crumbs, hasRoute } from './layout.mjs';
 import { esc, pageHead, disclaimerBlock, HUNTS_CSS, plural } from './hunt-html.mjs';
+import { proKindsFor } from './pro-kinds.mjs';
 import { westernSlugs, westernState } from './western-data.mjs';
 import { codeSlug } from './western-slugs.mjs';
 import { TOKENS, speciesLabel, kindGroup, kindLabel, huntId, huntPath, seasonSummary, tagsSummary } from './western-hunt-render.mjs';
@@ -248,7 +249,7 @@ export function emitWesternHuntAssets(out, pages) {
   for (const slug of westernSlugs()) {
     const state = westernState(slug);
     if (!state) continue;
-    write(join(out, '_data', 'w', slug, 'pub', 'page.json'), westernPageMeta(slug));
+    write(join(out, '_data', 'w', slug, 'pub', 'page.json'), { ...westernPageMeta(slug), pro: proKindsFor(slug) });
     for (const h of state.hunts) paths.push(huntPath(slug, h.code));
   }
   return paths;
