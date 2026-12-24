@@ -180,7 +180,7 @@ async function init(root) {
         ${profile.hunters.length > 1 ? `<button type="button" class="hp-link-btn hp-danger-link" data-remove-hunter="${id}">Remove ${esc(h.name || `hunter ${i + 1}`)}</button>` : ''}
       </div>
       ${h.home_state ? '' : '<p class="hf-hint">Choose a home state so each state reads you as a resident or a nonresident.</p>'}
-      <details class="wp-points-box"${i === 0 ? ' open' : ''}><summary>${esc(h.name || 'Hunter')}’s points in each state</summary>
+      <details class="wp-points-box"${i === 0 ? ' open' : ''}><summary>Points in each state: ${esc(h.name || 'Hunter')}</summary>
         <p class="hf-hint">Leave a box blank if you don’t know it. Blank is “not entered”, never zero.</p>
         ${pointsHTML || '<p class="small">Choose a state to enter points.</p>'}
       </details>
@@ -394,7 +394,10 @@ async function init(root) {
   function costSummaryHTML(cost) {
     if (!cost) return '';
     const inc = (rows) => (rows && rows.length ? `<div class="pl-grid-wrap"><table class="table"><thead><tr><th scope="col">State</th><th scope="col">Item</th><th scope="col">Amount</th><th scope="col">Counted</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r.state)}</td><td>${esc(r.name || r.kind)}${r.note ? ` <span class="small">${esc(r.note)}</span>` : ''}</td><td>${esc(r.amount_words || '')}</td><td>${esc(r.counted || '')}</td></tr>`).join('')}</tbody></table></div>` : '');
-    return `<p><strong>To apply this year:</strong> ${esc(cost.to_apply_words)} · <strong>If every tag is drawn:</strong> ${esc(cost.if_all_drawn_words)}</p>
+    // Over-the-counter lines are listed apart from the draw totals; say so beside the totals, not only under "What is counted".
+    // (No summed figure here: a license shared by two over-the-counter lines would be counted twice.)
+    const otc = cost.over_the_counter_total ? '<p class="small">The over-the-counter tags in this plan are not in these totals. Each shows its own cost above; you pay it only for the ones you buy.</p>' : '';
+    return `<p><strong>To apply this year:</strong> ${esc(cost.to_apply_words)} · <strong>If every tag is drawn:</strong> ${esc(cost.if_all_drawn_words)}</p>${otc}
       <p class="wp-label">${esc(cost.computed_label)}</p>
       <ul class="small">${Object.entries(cost.by_state || {}).map(([st, x]) => `<li>${esc(stName(st))}: to apply ${esc(x.to_apply_words)}, if drawn ${esc(x.if_all_drawn_words)}. ${esc(x.computed_label)}</li>`).join('')}</ul>
       <details><summary>What is counted</summary><p class="small">${esc(cost.to_apply_means)}</p>${inc(cost.to_apply_includes)}<p class="small">${esc(cost.if_all_drawn_means)}</p>${inc(cost.if_all_drawn_includes)}${list(cost.not_included, 'small')}</details>`;

@@ -250,7 +250,6 @@ export function pages() {
       const stateHref = (slug) => [`/${slug}/`, `/${slug}/hunts/`, `/${slug}/rules/`].find(has) || '/states/';
       const compareHref = ['/draw-systems/', '/states/compare/', '/compare/', '/states/draw-systems/'].find(has) || null;
       const rulesHref = (slug) => (slug === 'oregon' ? '/oregon/guide/regulations/' : `/${slug}/rules/`);
-      const hasPoints = (r) => (r.kinds || []).some((k) => k !== KIND_WORDS.none);
       const num = (n) => (typeof n === 'number' ? fmtNum(n) : '');
       const plural = (n, one, many = `${one}s`) => `${fmtNum(n)} ${n === 1 ? one : many}`;
       const asOf = facts.generated ? fmtDate(facts.generated) : '';
@@ -266,19 +265,14 @@ export function pages() {
       ].filter(([href]) => has(href));
 
       const statCell = (n, label, cls = '') => (n ? `<div class="stat${cls}"><strong>${esc(fmtNum(n))}</strong><span>${esc(label)}</span></div>` : '');
-      const kindsText = (r) => (r.kinds && r.kinds.length ? r.kinds.join(' · ') : 'Data Coming Soon');
-
-      const card = (r) => {
-        const pts = hasPoints(r);
-        const line = [r.hunts ? `${fmtNum(r.hunts)} hunts` : '', r.draws ? plural(r.draws, 'draw record') : '', r.regulations ? plural(r.regulations, 'rules section') : ''].filter(Boolean).join(' · ');
-        return `<a class="state-card" href="${stateHref(r.slug)}">
-        <span class="state-abbr">${esc(r.st)}</span>
-        <span class="state-name">${esc(r.name)}</span>
-        ${r.kinds && r.kinds.length ? `<span class="pill ${pts ? 'pill-points' : 'pill-random'}">${esc(r.kinds[0])}</span>` : '<span class="pill pill-soon">Data Coming Soon</span>'}
-        <span class="state-species">${esc(line || 'Data Coming Soon')}</span>
-        <span class="state-go">Explore ${esc(r.name)} →</span>
-      </a>`;
+      // "Preference points · No points" read as a contradiction: a state that also runs draws without points says so.
+      const kindsText = (r) => {
+        const k = r.kinds || [];
+        if (!k.length) return 'Data Coming Soon';
+        const pts = k.filter((x) => x !== KIND_WORDS.none);
+        return pts.length && pts.length < k.length ? `${pts.join(' · ')}; some draws use no points` : k.join(' · ');
       };
+
 
       return `
 <section class="hero topo">
@@ -349,7 +343,7 @@ ${tools.length ? `<section class="section section-alt" aria-labelledby="home-too
 
 <section class="section" aria-labelledby="home-compare">
   <div class="wrap">
-    <div class="section-head"><div><p class="eyebrow">Draw systems compared</p><h2 class="h-section" id="home-compare">How each state draws</h2></div>${compareHref ? `<a class="link-more" href="${compareHref}">Compare in full →</a>` : go('/plan/', 'Point systems in the planner →')}</div>
+    <div class="section-head"><div><p class="eyebrow">Draw systems compared</p><h2 class="h-section" id="home-compare">How each state draws</h2></div><p class="home-links">${compareHref ? `<a class="link-more" href="${compareHref}">Compare in full →</a>` : go('/plan/', 'Point systems in the planner →')}${go('/states/', 'All states →')}</p></div>
     <div class="table-scroll"><table class="table home-compare">
       <thead><tr><th scope="col">State</th><th scope="col">How the draw works</th><th scope="col">Hunts</th><th scope="col">Draw records</th><th scope="col">Rules sections</th></tr></thead>
       <tbody>${facts.states
@@ -406,13 +400,6 @@ ${
     : ''
 }
 
-<section class="section${totalVideos ? '' : ' section-alt'}" aria-labelledby="home-states">
-  <div class="wrap">
-    <div class="section-head"><div><p class="eyebrow">States</p><h2 class="h-section" id="home-states">${T.states} western states, each on its own terms</h2></div><a class="link-more" href="/states/">All states →</a></div>
-    <div class="state-grid home-states">${facts.states.map(card).join('')}</div>
-  </div>
-</section>
-
 <section class="section section-alt">
   <div class="wrap split home-trust">
     <div class="trust">
@@ -439,7 +426,6 @@ ${
     <div class="cta-row" style="justify-content:center">
       ${go('/deadlines/', 'See this year’s deadlines', 'btn btn-accent')}
       ${go('/plan/', 'Open the planner', 'btn btn-ghost')}
-      ${storeButton(orStore, orName)}
     </div>
   </div>
 </section>

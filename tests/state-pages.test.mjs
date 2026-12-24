@@ -178,7 +178,7 @@ test('/states/: 12 cards, tile map of real slugs, the comparison table from draw
   for (const s of LIVE_STATES)
     for (const k of COMPARE_KEYS) {
       const v = (s.drawFacts.find(([x]) => x === k) || [])[1];
-      if (v) assert.ok(html.includes(`<td>${escHtml(v)}</td>`), `${s.slug} ${k}`);
+      if (v) assert.ok(html.includes(`<td data-label="${escHtml(k)}">${escHtml(v)}</td>`), `${s.slug} ${k}`); // data-label: the column name on a phone
     }
 });
 

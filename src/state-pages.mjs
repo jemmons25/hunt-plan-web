@@ -206,7 +206,7 @@ const BY_WORDS = {
   next_applicant_in_line: 'to the next applicant in line',
   score_rank: 'by score',
   youth_reserved: 'held for youth',
-  youth_first_then_not_stated: 'to youth first, then as the agency does not state',
+  youth_first_then_not_stated: 'to youth first; the agency does not say how the rest are given out',
   lifetime_license_holders_first: 'to lifetime license holders first',
 };
 const byWords = (by) => (by == null ? '' : BY_WORDS[by] || String(by).replace(/_/g, ' '));
@@ -214,10 +214,14 @@ const RESIDENCY_WORDS = { both: 'Residents and nonresidents', resident: 'Residen
 
 function splitLine(t) {
   if (!isObj(t)) return typeof t === 'string' ? verbatim(t) : '';
-  const share = typeof t.share_pct === 'number' ? `${t.share_pct}% ` : '';
+  const q = typeof t.share_qualifier === 'string' ? t.share_qualifier.trim() : '';
+  const shortQ = q && q.length <= 12; // "up to", "at least": read before the share; a longer note follows the line
+  const share = typeof t.share_pct === 'number' ? `${shortQ ? `${q} ` : ''}${t.share_pct}% ` : '';
   const how = byWords(t.by);
+  // The record's own "when" (e.g. which licenses) tells apart lines that would otherwise read the same.
+  const note = [typeof t.when === 'string' && t.when ? t.when : '', q && !(shortQ && share) ? q : ''].filter(Boolean);
   const words = typeof t.agency_words === 'string' && t.agency_words ? ` <span class="small">“${verbatim(t.agency_words)}”</span>` : '';
-  const text = `${share}${esc(how)}`.trim();
+  const text = `${share}${esc(how)}${note.length ? ` <span class="small">(${note.map(verbatim).join('; ')})</span>` : ''}`.trim();
   return text || words ? `${text}${words}` : '';
 }
 
@@ -277,10 +281,10 @@ export function deadlineRows(draws) {
 function deadlinesTable(s, rows, undated) {
   if (!rows.length)
     return `<p class="dl-none">${esc(s.agencyShort)} has no full dates published in this data yet.${undated ? ` ${esc(plural(undated, 'draw'))} print only a month, a rule or last season’s dates: see <a href="/${s.slug}/draws/">every ${esc(s.name)} draw</a>.` : ''}</p>`;
-  return `<div class="table-scroll"><table class="table table-compact dl-table sp-deadlines" id="sp-deadlines"><thead><tr><th scope="col">Date</th><th scope="col">What</th><th scope="col">Draw or sale</th><th scope="col">Who</th><th scope="col">Applications open</th></tr></thead><tbody>
+  return `<div class="table-scroll"><table class="table table-compact table-stack dl-table sp-deadlines" id="sp-deadlines"><thead><tr><th scope="col">Date</th><th scope="col">What</th><th scope="col">Draw or sale</th><th scope="col">Who</th><th scope="col">Applications open</th></tr></thead><tbody>
 ${rows
   .map(
-    (r) => `<tr class="dl-row" data-date="${esc(r.date)}"><td class="dl-when"><time datetime="${esc(r.date)}">${esc(fmtDate(r.date) || r.date)}</time>${r.time ? `<br><span class="small">${verbatim(r.time)}</span>` : ''}</td><td>${esc(r.label)}</td><td><a href="/${s.slug}/draws/#${esc(r.anchor)}">${verbatim(r.rec.name || r.rec.draw_id || 'Draw')}</a>${arr(r.rec.species).length ? `<br><span class="small">${esc(arr(r.rec.species).join(', '))}</span>` : ''}</td><td>${esc(resLabel(r.rec.residency))}</td><td>${r.open ? `<time datetime="${esc(r.open)}">${esc(fmtDate(r.open) || r.open)}</time>` : '<span class="dl-none">—</span>'}</td></tr>`
+    (r) => `<tr class="dl-row" data-date="${esc(r.date)}"><td class="dl-when"><time datetime="${esc(r.date)}">${esc(fmtDate(r.date) || r.date)}</time>${r.time ? `<br><span class="small">${verbatim(r.time)}</span>` : ''}</td><td>${esc(r.label)}</td><td><a href="/${s.slug}/draws/#${esc(r.anchor)}">${verbatim(r.rec.name || r.rec.draw_id || 'Draw')}</a>${arr(r.rec.species).length ? `<br><span class="small">${esc(arr(r.rec.species).join(', '))}</span>` : ''}</td><td data-label="Who">${esc(resLabel(r.rec.residency))}</td><td data-label="Applications open">${r.open ? `<time datetime="${esc(r.open)}">${esc(fmtDate(r.open) || r.open)}</time>` : '<span class="dl-none">—</span>'}</td></tr>`
   )
   .join('\n')}
 </tbody></table></div>
@@ -427,10 +431,10 @@ const factCell = (s, key) => {
 
 /** "How each state's draw works": one row per state, the profile's drawFacts in COMPARE_KEYS order. */
 export function comparisonTable(states = LIVE_STATES, { id = 'compare', withPoints = true } = {}) {
-  return `<div class="table-scroll"><table class="table table-compact ds-compare" id="${esc(id)}">
+  return `<div class="table-scroll"><table class="table table-compact table-stack ds-compare" id="${esc(id)}">
 <thead><tr><th scope="col">State</th>${withPoints ? '<th scope="col">Point system</th>' : ''}${COMPARE_KEYS.map((k) => `<th scope="col">${esc(k)}</th>`).join('')}</tr></thead>
 <tbody>${states
-    .map((s) => `<tr data-state="${esc(s.slug)}"><th scope="row"><a href="/${s.slug}/">${esc(s.name)}</a></th>${withPoints ? `<td>${esc(s.pointSystem)}</td>` : ''}${COMPARE_KEYS.map((k) => `<td>${factCell(s, k)}</td>`).join('')}</tr>`)
+    .map((s) => `<tr data-state="${esc(s.slug)}"><th scope="row"><a href="/${s.slug}/">${esc(s.name)}</a></th>${withPoints ? `<td data-label="Point system">${esc(s.pointSystem)}</td>` : ''}${COMPARE_KEYS.map((k) => `<td data-label="${esc(k)}">${factCell(s, k)}</td>`).join('')}</tr>`)
     .join('\n')}</tbody></table></div>`;
 }
 

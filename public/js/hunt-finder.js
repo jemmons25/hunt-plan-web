@@ -72,6 +72,7 @@ async function init(root) {
 
   root.innerHTML = `
   <div class="hf">
+    <a class="hf-skip" href="#hf-results">Skip the filters to the hunts</a>
     <form class="hf-filters" role="search" aria-label="Hunt search" novalidate>
       <label class="hf-code-field">Hunt code or name
         <input type="search" name="code" autocomplete="off" spellcheck="false" placeholder="e.g. a hunt code from the regulations" aria-describedby="hf-code-hint">
@@ -109,7 +110,7 @@ async function init(root) {
       <label class="hp-check hf-unpublished"><input type="checkbox" name="unpublished"> Also show hunts where a filtered figure isn’t published (marked “Not published by …”)</label>
     </form>
     <div class="hf-notices"></div>
-    <p class="hf-count" role="status" aria-live="polite"></p>
+    <p class="hf-count" id="hf-results" tabindex="-1" role="status" aria-live="polite"></p>
     <div class="hf-layout">
       <div class="hf-results"><h2 class="visually-hidden">Hunts</h2><ul class="hf-list" aria-label="Hunts"></ul>
         <div class="hf-more" hidden><button type="button" class="btn btn-sm hp-btn-forest" data-more></button></div></div>
@@ -445,6 +446,14 @@ async function init(root) {
     </li>`;
   }
 
+  // A result card names its first source; the rest fold behind "N more" (the hunt details list every one).
+  function sourceShortHTML(h, sources) {
+    const ids = Array.isArray(h.sourceIds) ? h.sourceIds : [];
+    if (ids.length <= 2) return sourceHTML(h, sources);
+    const rest = ids.slice(1);
+    return `${sourceHTML({ sourceIds: ids.slice(0, 1) }, sources)} <details class="hp-src-more"><summary>and ${rest.length} more sources</summary>${sourceHTML({ sourceIds: rest }, sources)}</details>`;
+  }
+
   function itemHTML(h, r, notes) {
     const s = bySlug[r.state] || {};
     const inCompare = getCompare().some((x) => x.id === h.id);
@@ -466,7 +475,7 @@ async function init(root) {
           ${s.hasPoints ? `<div><dt>Target points</dt><dd>${tp === null ? esc((h.appOdds && h.appOdds.targetLabel) || '—') : tp}</dd></div>` : `<div><dt>Applicants${resKey() ? ` (${fmtResidency(resKey()).toLowerCase()})` : ''}</dt><dd>${fmtNum(h.applicants && h.applicants[resKey() || 'total'])}</dd></div>`}
         </dl>` : `${isNum(h.tags) || tagsText(h) !== '—' ? `<dl class="hf-stats"><div><dt>Tags</dt><dd>${tagsText(h)}</dd></div></dl>` : ''}${lockHTML(s.name, { compact: true })}`}
       ${notesHTML(notes)}
-      <p class="hp-prov">Data year ${esc(h.year || r.year || '—')} · Source: ${sourceHTML(h, r.sources)}</p>
+      <p class="hp-prov">Data year ${esc(h.year || r.year || '—')} · Source: ${sourceShortHTML(h, r.sources)}</p>
       <div class="hf-actions">
         <label class="hp-check"><input type="checkbox" data-compare="${esc(h.id)}" data-state="${esc(r.state)}"${inCompare ? ' checked' : ''}> Compare</label>
         ${saveButton(h)}

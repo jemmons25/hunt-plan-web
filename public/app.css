@@ -10,6 +10,11 @@
 .hp-code { font: 600 .95rem ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; letter-spacing: .02em; background: var(--sand); color: var(--forest); border-radius: 5px; padding: 1px 7px; white-space: nowrap; text-decoration: none; }
 a.hp-code:hover { background: #ddd0b4; color: var(--forest); }
 .hp-prov { font-size: .82rem; color: var(--muted); margin: 8px 0 0; overflow-wrap: anywhere; }
+.hp-src-more { display: inline; }
+.hp-src-more summary { display: inline; cursor: pointer; color: var(--forest); font-weight: 600; }
+.hp-src-more[open] summary { margin-bottom: 4px; }
+.hf-skip { display: none; }
+@media (max-width: 1023px) { .hf-skip { display: inline-block; margin: 0 0 10px; font-weight: 600; } }
 .hf-hint { font-weight: 400; font-size: .82rem; color: var(--muted); }
 
 .hp-btn-quiet { background: var(--paper); color: var(--forest); border-color: #c9bea6; }

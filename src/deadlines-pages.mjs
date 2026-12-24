@@ -425,12 +425,12 @@ function calendarRow(st, rec, anchor, ctx) {
 <td class="dl-when">${sd ? `<time datetime="${sd}">${esc(fmtDay(sd))}</time>` : '<span class="dl-none">No date</span>'}</td>
 <td><a href="/${st.slug}/draws/">${esc(st.name)}</a></td>
 <td><a href="/${st.slug}/draws/#${anchor}"><strong>${txt(rec.name || rec.draw_id)}</strong></a><br><span class="chip chip-sm">${esc(rec.kind || 'draw')}</span> <span class="small">${esc(resLabel(rec.residency))}${species.length ? ` · ${esc(species.join(', '))}` : ''}</span>${rec.what_you_apply_for ? `<br><span class="small">${txt(rec.what_you_apply_for)}</span>` : ''}</td>
-<td>${cell('apply_open')}</td>
-<td>${cell('apply_close')}${rec.modify_withdraw_by ? `<br><span class="small">Change or withdraw by: ${dateHtml(rec.modify_withdraw_by, ctx, { compact: true })}</span>` : ''}</td>
-<td>${cell('results')}</td>
-<td>${cell('buy_by')}${extra.length ? `<br>${extra.map((d) => `<span class="small">${esc(d.label)}: <time datetime="${d.date}">${esc(fmtDay(d.date))}</time>${d.time || d.time_zone ? ` ${txt([d.time, d.time_zone].filter(Boolean).join(' '))}` : ''}</span>`).join('<br>')}` : ''}</td>
-<td class="small">${fee.none ? txt(fee.none) : `${fee.items.map(txt).join('<br>')}${fee.more ? `<br><a href="/${st.slug}/draws/#${anchor}">and ${fee.more} more</a>` : ''}`}</td>
-<td class="small">${srcUrls.slice(0, 3).map((u) => `<a href="${esc(u.url)}" rel="noopener">${esc(u.title)}</a>`).join('<br>') || `<span class="dl-none">No source link</span>`}<br><a href="/${st.slug}/draws/#${anchor}">Full draw details</a></td>
+<td data-label="Apply opens">${cell('apply_open')}</td>
+<td data-label="Apply closes">${cell('apply_close')}${rec.modify_withdraw_by ? `<br><span class="small">Change or withdraw by: ${dateHtml(rec.modify_withdraw_by, ctx, { compact: true })}</span>` : ''}</td>
+<td data-label="Results">${cell('results')}</td>
+<td data-label="Buy by">${cell('buy_by')}${extra.length ? `<br>${extra.map((d) => `<span class="small">${esc(d.label)}: <time datetime="${d.date}">${esc(fmtDay(d.date))}</time>${d.time || d.time_zone ? ` ${txt([d.time, d.time_zone].filter(Boolean).join(' '))}` : ''}</span>`).join('<br>')}` : ''}</td>
+<td class="small" data-label="Fees">${fee.none ? txt(fee.none) : `${fee.items.map(txt).join('<br>')}${fee.more ? `<br><a href="/${st.slug}/draws/#${anchor}">and ${fee.more} more</a>` : ''}`}</td>
+<td class="small" data-label="Sources">${srcUrls.slice(0, 3).map((u) => `<a href="${esc(u.url)}" rel="noopener">${esc(u.title)}</a>`).join('<br>') || `<span class="dl-none">No source link</span>`}<br><a href="/${st.slug}/draws/#${anchor}">Full draw details</a></td>
 </tr>`,
   };
 }
@@ -441,8 +441,8 @@ function oregonCalendarRow(r) {
 <td><a href="/oregon/">Oregon</a></td>
 <td><strong>${esc(r.title)}</strong><br><span class="chip chip-sm">${esc(r.kind)}</span> <span class="small">${esc(r.what)}</span></td>
 <td colspan="4"><span class="small">As printed in OR HuntPlan: ${quote(r.text)}</span><br><span class="small">The app prints no year, so this line has no calendar date and no calendar download.</span></td>
-<td class="small"><a href="/oregon/guide/draw-rules/">Fees in the Oregon guide</a></td>
-<td class="small">${r.url ? `<a href="${esc(r.url)}" rel="noopener">${esc(r.urlLabel)}</a><br>` : ''}<a href="/oregon/guide/draw-rules/">Oregon draw rules</a><br><span class="small">From: ${esc(r.where)}</span></td>
+<td class="small" data-label="Fees"><a href="/oregon/guide/draw-rules/">Fees in the Oregon guide</a></td>
+<td class="small" data-label="Sources">${r.url ? `<a href="${esc(r.url)}" rel="noopener">${esc(r.urlLabel)}</a><br>` : ''}<a href="/oregon/guide/draw-rules/">Oregon draw rules</a><br><span class="small">From: ${esc(r.where)}</span></td>
 </tr>`;
 }
 
@@ -493,12 +493,12 @@ ${pageHead('Deadlines', 'Draw deadlines in every state', `Every draw period, sal
   </form>
   <h2 class="h-sub" id="dated">Dates the agencies have published</h2>
   <p class="small">Sorted by each draw’s application deadline, or its first published date when there is no deadline.</p>
-  <div class="table-scroll"><table class="table table-compact dl-table" id="dl-dated">${TABLE_HEAD}<tbody>
+  <div class="table-scroll"><table class="table table-compact table-stack dl-table" id="dl-dated">${TABLE_HEAD}<tbody>
 ${datedHtml}
 </tbody></table></div>
   <h2 class="h-sub" id="undated">No date published yet</h2>
   <p class="small">The agency hasn’t printed a full date for these yet (often next season’s dates aren’t out), or it prints only a month or a rule, such as “seven days after the draw.” Each line shows what the agency did print, and last season’s dates where it gave them.</p>
-  <div class="table-scroll"><table class="table table-compact dl-table" id="dl-undated">${TABLE_HEAD}<tbody>
+  <div class="table-scroll"><table class="table table-compact table-stack dl-table" id="dl-undated">${TABLE_HEAD}<tbody>
 ${undatedHtml}
 </tbody></table></div>
 </div></section>

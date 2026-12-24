@@ -9,7 +9,8 @@
 .dl-today td { background: var(--sand); color: var(--forest); font-weight: 600; border-top: 3px solid var(--accent-dk); }
 .dl-past td { color: var(--muted); }
 .dl-none { color: var(--muted); font-style: italic; }
-.dl-time { white-space: nowrap; }
+/* Some agencies print a long note with the time, so times wrap like any other text. */
+.dl-time { white-space: normal; }
 .dl-cite q { color: var(--muted); }
 .dl-ics { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0; list-style: none; margin: 0 0 18px; }
 .dl-jump { columns: 2 320px; column-gap: 28px; }

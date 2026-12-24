@@ -31,3 +31,5 @@
 @media (max-width: 560px) { .facts.facts-tight div { grid-template-columns: 1fr; gap: 2px; } }
 .sp-deadlines .dl-next td { background: var(--sand); }
 .sp-deadlines .dl-next .dl-when::after { content: " · next"; color: var(--accent-dk); font-weight: 700; }
+/* The state page's short deadline list fits its column; only the all-states table on /deadlines/ needs the wide layout. */
+.table.sp-deadlines { min-width: 0; table-layout: auto; }
