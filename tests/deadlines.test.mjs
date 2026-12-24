@@ -198,3 +198,36 @@ test('Oregon lines come from the app and never get a calendar date', () => {
     assert.ok(!/\b20\d\d\b/.test(r.text), 'the app prints no year (if it ever does, give Oregon real events)');
   }
 });
+
+test('state draws page: the calendar button counts the events its .ics file holds', { skip: skipData }, () => {
+  const byPath = new Map(pages().map((p) => [p.path, p]));
+  for (const st of drawStates()) {
+    const p = byPath.get(`${st.slug}/draws/`);
+    if (!p) continue;
+    const m = p.body.match(/\(\.ics, ([\d,]+) dates\)/);
+    assert.ok(m, `${st.slug}: calendar button with a count`);
+    assert.equal(Number(m[1].replace(/,/g, '')), stateEvents(st).length, `${st.slug}: button count = events in ${st.slug}.ics`);
+  }
+});
+
+test('/deadlines/ shows an undated date field by its agency words, as the state draws page does (CO fall turkey licenses)', { skip: skipData }, () => {
+  const html = pages().find((p) => p.path === 'deadlines/').body;
+  const co = drawStates().find((s) => s.slug === 'colorado');
+  const rec = co && co.draws.find((d) => d.draw_id === 'CO-TURKEY-FALL-2027');
+  assert.ok(rec && rec.licenses_by && !rec.licenses_by.date, 'source: licenses_by has no date, only CPW text');
+  const words = rec.licenses_by.text.replace(/&/g, '&amp;').replace(/'/g, '&#39;').slice(0, 50);
+  assert.ok(html.includes(words), '/deadlines/ carries the note');
+  const row = html.split('<tr class="dl-row"').find((r) => r.includes(words));
+  assert.match(row, /Licenses issued: /);
+});
+
+test('New Mexico: the site writes the agency by the profile’s current name', { skip: skipData }, () => {
+  const nm = drawStates().find((s) => s.slug === 'new-mexico');
+  assert.equal(nm.agency, 'New Mexico Department of Wildlife');
+  assert.equal(nm.agencyShort, 'NMDOW');
+  const p = pages().find((x) => x.path === 'new-mexico/draws/');
+  assert.ok(!p.description.includes('Game and Fish'), 'meta description');
+  // Outside quoted agency text (data-verbatim / <q>), the old name is not written.
+  const own = p.body.replace(/<q[^>]*>[\s\S]*?<\/q>/g, '').replace(/<[^>]+data-verbatim[^>]*>[^<]*<\/[^>]+>/g, '');
+  assert.ok(!own.includes('Department of Game and Fish'), 'page text');
+});

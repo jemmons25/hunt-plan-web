@@ -3,6 +3,7 @@
 // (src/western-data.mjs, /data/w/<slug>/index.json). A western state's list loads only when it is picked.
 import { WESTERN } from './western-slugs.mjs';
 import { westernState } from './western-data.mjs';
+import { agencyName } from './western-agency.mjs';
 
 // planner/normalize.js stateHasNoPoints (copied unchanged): a state with no points has point systems and not one of
 // them is a points kind or says how many points a year can be earned.
@@ -35,7 +36,7 @@ export function finderStates(appStates, { dataYearOf = () => null, huntCount = (
       species: [],
       dataYear: Math.max(...st.hunts.map((h) => Number(h.year) || 0)) || null,
       source: 'western',
-      agency: (st.manifest && st.manifest.agency) || (st.plannerPublic && st.plannerPublic.agency) || null,
+      agency: agencyName(w.slug, (st.manifest && st.manifest.agency) || (st.plannerPublic && st.plannerPublic.agency)),
       count: st.hunts.length,
     });
   }

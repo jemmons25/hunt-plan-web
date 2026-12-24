@@ -212,6 +212,9 @@ const BY_WORDS = {
 const byWords = (by) => (by == null ? '' : BY_WORDS[by] || String(by).replace(/_/g, ' '));
 const RESIDENCY_WORDS = { both: 'Residents and nonresidents', resident: 'Residents', nonresident: 'Nonresidents', R: 'Residents', NR: 'Nonresidents' };
 
+/** HuntPlan's own planner note as reader text: drops a trailing internal id like "(CO-PREF-DEER-ELK)" or "(see costs)". */
+const plainNote = (s) => String(s).replace(/\s*\((?:[A-Z0-9]+(?:-[A-Z0-9]+)+|see costs)\)\s*(?=[.]?$)/, '').trim();
+
 function splitLine(t) {
   if (!isObj(t)) return typeof t === 'string' ? verbatim(t) : '';
   const q = typeof t.share_qualifier === 'string' ? t.share_qualifier.trim() : '';
@@ -219,7 +222,10 @@ function splitLine(t) {
   const share = typeof t.share_pct === 'number' ? `${shortQ ? `${q} ` : ''}${t.share_pct}% ` : '';
   const how = byWords(t.by);
   // The record's own "when" (e.g. which licenses) tells apart lines that would otherwise read the same.
-  const note = [typeof t.when === 'string' && t.when ? t.when : '', q && !(shortQ && share) ? q : ''].filter(Boolean);
+  // HuntPlan's own note on the line (Colorado's hybrid draw: where the rest of the licenses go), without the
+  // internal system id it ends with.
+  const own = typeof t.note === 'string' ? plainNote(t.note) : '';
+  const note = [typeof t.when === 'string' && t.when ? t.when : '', q && !(shortQ && share) ? plainNote(q) : '', own].filter(Boolean);
   const words = typeof t.agency_words === 'string' && t.agency_words ? ` <span class="small">“${verbatim(t.agency_words)}”</span>` : '';
   const text = `${share}${esc(how)}${note.length ? ` <span class="small">(${note.map(verbatim).join('; ')})</span>` : ''}`.trim();
   return text || words ? `${text}${words}` : '';
@@ -247,7 +253,8 @@ export function pointSystemHtml(p, agency) {
   if (buy && buy.allowed === true) {
     const fee = (v) => (typeof v === 'number' ? `$${v.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2 })}` : typeof v === 'string' && v ? v : '');
     const fees = [fee(buy.fee_resident) ? `${fee(buy.fee_resident)} resident` : '', fee(buy.fee_nonresident) ? `${fee(buy.fee_nonresident)} nonresident` : ''].filter(Boolean).join(', ');
-    rows.push(['Buy a point without applying', `Yes${fees ? `: ${esc(fees)}` : ''}${typeof buy.when === 'string' && buy.when ? ` <span class="small">(${verbatim(buy.when)})</span>` : ''}`]);
+    const feeNote = typeof buy.fee_note === 'string' && buy.fee_note ? plainNote(buy.fee_note) : '';
+    rows.push(['Buy a point without applying', `Yes${fees ? `: ${esc(fees)}` : ''}${typeof buy.when === 'string' && buy.when ? ` <span class="small">(${verbatim(buy.when)})</span>` : ''}${feeNote ? `<br><span class="small">${verbatim(feeNote)}</span>` : ''}`]);
   } else if (buy && buy.allowed === false) rows.push(['Buy a point without applying', 'No']);
   if (isObj(p.party_rule) && typeof p.party_rule.agency_words === 'string') rows.push(['Party applications', `“${verbatim(p.party_rule.agency_words)}”`]);
   return `<article class="ps-card">

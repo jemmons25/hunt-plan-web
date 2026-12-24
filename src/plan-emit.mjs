@@ -16,6 +16,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { CROSS_STATE } from './western-slugs.mjs';
 import { withholdPaidText } from './western-fields.mjs';
+import { agencyName } from './western-agency.mjs';
 
 export const PLANNER_CACHE = join(process.cwd(), '.cache', 'western-planner');
 export const PART_BYTES = 6 * 1024 * 1024;
@@ -75,10 +76,10 @@ export function emitPlanner(out, { cache = PLANNER_CACHE, require = process.env.
       paidIndex[info.file] = { group: g, paid: paidParts.length };
     }
     const { groups: _g, ...rest } = meta;
-    writeJson(join(pubBase, 'meta.json'), { ...rest, slug, name, groups });
+    writeJson(join(pubBase, 'meta.json'), { ...rest, agency: agencyName(slug, rest.agency), slug, name, groups });
     writeJson(join(paidBase, 'index.json'), { slug, st: meta.st, groups: paidIndex });
     files += 2;
-    index.states[slug] = { st: meta.st, name, agency: meta.agency, hunts: (meta.order || []).length, groups: Object.fromEntries(Object.entries(groups).map(([g, x]) => [g, { file: x.file, hunts: x.hunts }])) };
+    index.states[slug] = { st: meta.st, name, agency: agencyName(slug, meta.agency), hunts: (meta.order || []).length, groups: Object.fromEntries(Object.entries(groups).map(([g, x]) => [g, { file: x.file, hunts: x.hunts }])) };
   }
   if (missing.length) {
     const msg = `western planner inputs missing for ${missing.join(', ')} (run scripts/sync-western-planner.mjs --app-dir <ORHUNTPLAN checkout>)`;

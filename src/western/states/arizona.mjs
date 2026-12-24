@@ -32,7 +32,7 @@ export default {
     ['How tags are split', 'Up to 20% of each hunt’s tags to the highest bonus point holders (bighorn sheep and bison: up to 20% of all hunts statewide); the rest at random'],
     ['Choices', 'Up to five hunt choices for one kind of animal; the bonus pass looks only at first and second choices, then the random passes go to choices 1–2, then 3–5'],
     ['Extra points', 'A permanent hunter education point, and a loyalty point after applying five years in a row for that animal'],
-    ['Nonresidents', 'No more than 10% (rounded down) of each hunt’s tags; bighorn sheep and bison counted statewide; at most half of the nonresident share in the bonus pass'],
+    ['Nonresidents', 'Deer, elk, pronghorn, javelina, turkey and sandhill crane: no more than 10% of each hunt’s tags, rounded down. Bighorn sheep and bison: no more than one tag or 10% of the tags in the draw, whichever is greater, and never more than half or more than two tags in any one hunt. At most half of the nonresident share goes in the bonus pass'],
     ['Three draws a year', 'Pronghorn and elk (deadline Feb. 3, 2026), Fall (June 2, 2026) and Spring (Oct. 6, 2026)'],
     ['Once in a lifetime', 'Bighorn sheep (each kind) and bison'],
   ],
@@ -50,7 +50,7 @@ export default {
     population_management: 'Population management (Supplemental Hunter Pool)',
   },
   residencyNote:
-    'A resident must have lived in Arizona as their true, fixed and permanent home for six months before applying (active-duty military have their own rules); nonresidents are held to the 10% cap and use AZGFD’s own nonresident rows and prices.',
+    'A resident must have lived in Arizona as their true, fixed and permanent home for six months before applying (active-duty military have their own rules); nonresidents are held to AZGFD’s nonresident caps and use AZGFD’s own nonresident rows and prices.',
   gaps: [
     'AZGFD does not mark which hunts are closed to nonresidents; HuntPlan works it out from rule R12-4-114 E and labels it.',
     'AZGFD prints no public land share for units; land shares are measured by HuntPlan from federal maps and labelled.',
@@ -80,7 +80,7 @@ export default {
     'drawFacts[1]': 'RULES_SHEET.md §2: R12-4-114 C.2.a and C.2.d, 2026-27-Arizona-Hunting-Regulations.pdf p.93',
     'drawFacts[2]': 'DRAW_SYSTEMS.md summary row "Up to 5 hunt choices; bonus pass uses 1st and 2nd choices only"; R12-4-114 C.2.c and C.2.d (p.93)',
     'drawFacts[3]': 'RULES_SHEET.md §1: R12-4-107 J (permanent hunter education point) and L.1 (loyalty point, five-year period), p.89',
-    'drawFacts[4]': 'RULES_SHEET.md §5: R12-4-114 E.1, E.2 and G, p.94; DRAW_SYSTEMS.md summary row',
+    'drawFacts[4]': 'RULES_SHEET.md §5; DRAW_SYSTEMS.md AZ "Nonresident limits" (E.2 and G, p.94). R12-4-114 E.1, 2026-27-Arizona-Hunting-Regulations.pdf p.94 (regulations.json AZ-2026-27-p093-r12-4-114-amended-amendments-to-e2-are-effective): "1. For bighorn sheep and bison, no more than one hunt permit-tag or 10% of the total hunt permit-tags, whichever is greater, for bighorn sheep or bison in any computer draw. The Department shall not make available more than 50% nor more than two bighorn sheep or bison hunt permit-tags of the total in any hunt number." E.2: "no more than 10%, rounded down to the next lowest number, of the total hunt permit-tags in any hunt number." G: "The Department shall not issue under subsection (C)(2)(c), more than half of the hunt permit-tags made available to nonresidents under subsection (E)."',
     'drawFacts[5]': 'RULES_SHEET.md §6: cover-page deadlines in 2026-Pronghorn-and-Elk-Regulations_251223.pdf p.1, 2026-27-Arizona-Hunting-Regulations.pdf p.5, 2027-Spring-Regulations.pdf p.1',
     'drawFacts[6]': 'RULES_SHEET.md §8: R12-4-104 J (p.88); "One (1) bison in a lifetime." p.43',
     'strategyNotes[0]': 'R12-4-114 C.2.c (p.93): "The Department shall issue the reserved hunt permit-tags for hunt numbers that eligible applicants designate as their first or second choices."',

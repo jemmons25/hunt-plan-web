@@ -9,6 +9,7 @@ import { westernManifest } from './western-data.mjs';
 import { CROSS_STATE } from './western-slugs.mjs';
 import { PLANNER_CACHE } from './plan-emit.mjs';
 import { KIND_WORDS } from './plan-pages.mjs';
+import { agencyName } from './western-agency.mjs';
 
 // Order the planner's point kinds from "points matter most" to "no points"; "other" only shows when it is all there is.
 const KIND_ORDER = ['preference', 'weighted', 'hybrid', 'bonus_squared', 'bonus', 'loyalty', 'none', 'other'];
@@ -53,7 +54,7 @@ export function homeFacts(appStates = []) {
       slug: e.slug,
       st: e.st.toUpperCase(),
       name: e.name,
-      agency: (m && m.agency) || prev.agency || null,
+      agency: agencyName(e.slug, (m && m.agency) || prev.agency),
       // Idaho's hunt pages are its app pack's; its draws, rules and glossary come from the western import.
       hunts: prev.appPack ? prev.hunts : m && m.huntPages !== false ? num(c.hunts) : null,
       draws: num(c.draws),
