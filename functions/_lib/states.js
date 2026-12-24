@@ -1,10 +1,20 @@
-// State registry for the API. Uses the single source of truth in src/states.mjs
-// (plain data, no imports — bundles cleanly into Pages Functions).
+// State registry for the API. Uses the single source of truth in src/states.mjs (plain data plus the western
+// state profiles it imports — bundles cleanly into Pages Functions).
+//
+// This is the registry of the app-pack API (/api/hunts, /api/hunt) and of Access.states. The western states are
+// live on the website, but their data and access go through /api/w/* and Access.western (functions/_lib/western.js,
+// entitlements.js), so here they stay "coming-soon": they have no app pack, a state_<slug> entitlement never
+// unlocks them, and Access.states keeps its meaning (docs/WESTERN-DATA.md §6).
 
 import { STATES as ALL_STATES } from '../../src/states.mjs';
 import { WESTERN_SLUGS } from '../../src/western-slugs.mjs';
 
-export const STATES = ALL_STATES.map(({ slug, name, status, dataYear }) => ({ slug, name, status, dataYear: dataYear ?? null }));
+export const STATES = ALL_STATES.map(({ slug, name, status, dataYear }) => ({
+  slug,
+  name,
+  status: WESTERN_SLUGS.includes(slug) ? 'coming-soon' : status,
+  dataYear: WESTERN_SLUGS.includes(slug) ? null : dataYear ?? null,
+}));
 export const STATE_SLUGS = STATES.map((s) => s.slug);
 
 export function getState(slug) {

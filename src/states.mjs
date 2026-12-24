@@ -5,6 +5,33 @@
 // status: 'available' | 'coming-soon'
 // dataYear: null until verified data is loaded — pages then show "Data Coming Soon"
 // rather than inventing values (spec §99).
+//
+// Order: Oregon, Idaho, then the western states alphabetically. The western states' entries are their profiles
+// (src/western/states/<slug>.mjs, every line traced to the agency in its `cite`), with `cite` left out (it is for
+// reviewers, never rendered) and `app` null while no app exists (a profile's app with no name). Their extra keys:
+// unitTerm { singular, plural }, huntKinds, residencyNote, gaps [], sources [{ label, url, published }].
+// Their website data (hunts, draws, rules, glossary) comes from src/western-data.mjs, not data/states/.
+
+import alaska from './western/states/alaska.mjs';
+import arizona from './western/states/arizona.mjs';
+import california from './western/states/california.mjs';
+import colorado from './western/states/colorado.mjs';
+import montana from './western/states/montana.mjs';
+import newMexico from './western/states/new-mexico.mjs';
+import nevada from './western/states/nevada.mjs';
+import utah from './western/states/utah.mjs';
+import washington from './western/states/washington.mjs';
+import wyoming from './western/states/wyoming.mjs';
+
+/** A western profile as a registry entry: no `cite`, and `app: null` until an app exists. */
+function fromProfile(p) {
+  const { cite, ...rest } = p; // eslint-disable-line no-unused-vars
+  return { ...rest, app: p.app && p.app.name ? p.app : null, western: true };
+}
+
+const WESTERN_PROFILES = [alaska, arizona, california, colorado, montana, nevada, newMexico, utah, washington, wyoming]
+  .map(fromProfile)
+  .sort((a, b) => a.name.localeCompare(b.name));
 
 export const STATES = [
   {
@@ -74,40 +101,8 @@ export const STATES = [
       'Plan a general-season fallback for years you don’t draw.',
     ],
   },
-  {
-    slug: 'new-mexico',
-    name: 'New Mexico',
-    abbr: 'NM',
-    status: 'available',
-    // No New Mexico pack in the app repo yet: no verified data, every page shows Data Coming Soon.
-    dataYear: null,
-    agency: 'New Mexico Department of Game and Fish',
-    agencyShort: 'NMDGF',
-    agencyUrl: 'https://wildlife.dgf.nm.gov/',
-    pointSystem: 'No preference point system',
-    hasPoints: false,
-    species: ['Elk', 'Deer', 'Pronghorn', 'Oryx', 'Ibex', 'Bighorn sheep', 'Barbary sheep'],
-    app: null,
-    summary:
-      'New Mexico runs a random draw with no preference points. HuntPlan does not have verified New Mexico data yet: hunt codes, quotas and odds will appear only after they are loaded from NMDGF’s own reports.',
-    drawFacts: [
-      ['Draw type', 'Random draw'],
-      ['Points', 'No Preference Point System'],
-      ['Data', 'Data Coming Soon'],
-    ],
-    strategyNotes: [
-      'Read odds by residency pool, not overall applicant counts.',
-      'Apply every year — there is no point to lose by sitting out, but nothing builds either.',
-    ],
-  },
-  { slug: 'wyoming', name: 'Wyoming', abbr: 'WY', status: 'coming-soon' },
-  { slug: 'montana', name: 'Montana', abbr: 'MT', status: 'coming-soon' },
-  { slug: 'colorado', name: 'Colorado', abbr: 'CO', status: 'coming-soon' },
-  { slug: 'arizona', name: 'Arizona', abbr: 'AZ', status: 'coming-soon' },
-  { slug: 'utah', name: 'Utah', abbr: 'UT', status: 'coming-soon' },
-  { slug: 'nevada', name: 'Nevada', abbr: 'NV', status: 'coming-soon' },
-  { slug: 'washington', name: 'Washington', abbr: 'WA', status: 'coming-soon' },
-  { slug: 'california', name: 'California', abbr: 'CA', status: 'coming-soon' },
+  // The 10 western states: their profiles (src/western/states/<slug>.mjs), alphabetical.
+  ...WESTERN_PROFILES,
 ];
 
 export const LIVE_STATES = STATES.filter((s) => s.status === 'available');
