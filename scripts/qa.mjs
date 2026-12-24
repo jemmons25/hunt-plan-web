@@ -308,6 +308,10 @@ const routeOf = (f) => {
   const rel = f.slice(DIST.length).replace(/\\/g, '/');
   return rel.endsWith('/index.html') ? rel.slice(0, -'index.html'.length) : rel;
 };
+// Data-file text shown unchanged (marked data-verbatim, e.g. agency text on the rules and glossary pages) is left out
+// of the banned-placeholder check: an agency may print "TBD" and that text is never edited. Marked elements hold text
+// only (no child tags).
+const VERBATIM_RE = /<([a-z0-9]+)\b[^>]*\sdata-verbatim\b[^>]*>[^<]*<\/\1>/gi;
 const visibleText = (html) =>
   html
     .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
@@ -337,7 +341,7 @@ for (const f of htmlFiles) {
   if (/href="javascript:/i.test(html)) fail(route, 'javascript: URL');
 
   // Banned strings in visible text and attribute values.
-  const text = visibleText(html);
+  const text = visibleText(html.replace(VERBATIM_RE, ' '));
   for (const [re, label] of BAD_TEXT) {
     const m = text.match(re);
     if (m) fail(route, `contains "${label}" in text: …${text.slice(Math.max(0, m.index - 40), m.index + 40).trim()}…`);
@@ -899,7 +903,12 @@ if (!pw) {
           .filter((el) => !['hidden', 'submit', 'button', 'reset', 'image'].includes(el.type))
           .filter((el) => !(el.labels && el.labels.length) && !el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby') && !el.title)
           .map((el) => el.name || el.id || el.tagName.toLowerCase());
-        const t = document.body ? document.body.innerText : '';
+        let t = document.body ? document.body.innerText : '';
+        if (document.querySelector('[data-verbatim]')) {
+          const clone = document.body.cloneNode(true);
+          for (const el of clone.querySelectorAll('[data-verbatim], script, style, [hidden]')) el.remove();
+          t = clone.textContent;
+        }
         return { overflow: de.scrollWidth - de.clientWidth, imgs, unlabeled, text: t };
       });
       if (info.overflow > 1) fail(route, `horizontal overflow at 1366px (${info.overflow}px)`);

@@ -1,0 +1,52 @@
+/* Rules and glossary pages (src/rules-pages.mjs). Uses the design tokens in /styles.css. */
+
+.rules-main { min-width: 0; overflow-wrap: anywhere; max-width: 920px; }
+.rules-note { color: var(--muted); }
+.rules-list { margin: 16px 0 24px; }
+.rules-rec, .gl-term, .gl-state { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--olive); border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 20px; margin: 0 0 12px; }
+.rules-rec[hidden] { display: none; }
+.rules-rec .rules-h, .gl-term .rules-h, .gl-state h3 { font-size: 1.05rem; margin: 0 0 6px; }
+.rules-self { color: inherit; text-decoration: none; }
+.rules-self:hover, .rules-self:focus-visible { text-decoration: underline; }
+.rules-path { color: var(--muted); margin: 0 0 6px; }
+.rules-text { white-space: pre-line; margin: 0 0 8px; }
+.rules-empty { color: var(--muted); font-style: italic; }
+.rules-src, .rules-labels { color: var(--muted); margin: 0 0 4px; }
+.rules-src cite { font-style: normal; font-weight: 600; color: var(--ink); }
+.rules-labels .chip { margin-right: 4px; }
+.rules-pager { margin: 12px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.rules-pager a, .rules-pager [aria-current] { display: inline-block; min-width: 2.2em; text-align: center; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+.rules-pager [aria-current] { background: var(--forest); color: var(--cream); border-color: var(--forest); font-weight: 600; }
+.rules-topics td:not(:first-child), .rules-topics th:not(:first-child) { text-align: right; white-space: nowrap; }
+
+/* Filter and search */
+.rules-filter fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 16px; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 16px; background: var(--paper); }
+.rules-filter legend { font-weight: 600; padding: 0 6px; }
+.rules-search { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; margin: 16px 0 24px; }
+.rules-search .h-sub { margin-top: 0; }
+.rules-search-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
+.rules-search label { display: grid; gap: 4px; font-weight: 600; font-size: .9rem; }
+.rules-search input, .rules-search select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; min-width: 0; }
+.rules-results { padding-left: 1.4em; margin: 8px 0 0; }
+.rules-results li { margin-bottom: 10px; }
+.rules-results .small { display: block; color: var(--muted); }
+.rules-results p { margin: 2px 0 0; }
+.rules-results mark { background: var(--sand); color: inherit; padding: 0 1px; }
+@media (max-width: 760px) { .rules-search-row { grid-template-columns: 1fr; } }
+
+/* Glossary */
+.gl-kicker { font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--olive); margin: 8px 0 2px; }
+.gl-def { margin-bottom: 6px; }
+.gl-none p:not(.gl-kicker) { color: var(--muted); }
+.gl-plain { background: var(--sand); border-radius: 6px; padding: 6px 12px; margin: 8px 0; }
+.gl-plain p { margin: 0 0 4px; }
+.gl-more summary { cursor: pointer; font-weight: 600; font-size: .9rem; margin: 6px 0; }
+.gl-group { margin-bottom: 24px; }
+.gl-index { columns: 3 220px; padding-left: 1.2em; margin: 0 0 20px; }
+.gl-index li { break-inside: avoid; margin-bottom: 2px; }
+.gl-index .small { color: var(--muted); }
+.rules-jump .learn-chips a { font-size: .82rem; padding: 4px 10px; }
+
+@media (max-width: 540px) {
+  .rules-rec, .gl-term, .gl-state { padding: 12px 14px; }
+}
