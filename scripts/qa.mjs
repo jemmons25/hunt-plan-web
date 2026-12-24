@@ -317,6 +317,8 @@ const visibleText = (html) =>
     .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
     .replace(/<!--[\s\S]*?-->/g, ' ')
+    // Agency text quoted verbatim (src/deadlines-pages.mjs marks it data-verbatim) may print "TBD" or "NA".
+    .replace(/<(q|span) data-verbatim>[^<]*<\/\1>/g, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&[a-z#0-9]+;/gi, ' ')
     .replace(/\s+/g, ' ');
@@ -903,11 +905,14 @@ if (!pw) {
           .filter((el) => !['hidden', 'submit', 'button', 'reset', 'image'].includes(el.type))
           .filter((el) => !(el.labels && el.labels.length) && !el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby') && !el.title)
           .map((el) => el.name || el.id || el.tagName.toLowerCase());
-        let t = document.body ? document.body.innerText : '';
-        if (document.querySelector('[data-verbatim]')) {
-          const clone = document.body.cloneNode(true);
-          for (const el of clone.querySelectorAll('[data-verbatim], script, style, [hidden]')) el.remove();
-          t = clone.textContent;
+        // Agency text quoted verbatim ([data-verbatim], src/deadlines-pages.mjs) may print "TBD" or "null": not ours.
+        let t = '';
+        if (document.body) {
+          const marks = [...document.querySelectorAll('[data-verbatim]')];
+          const saved = marks.map((el) => el.textContent);
+          marks.forEach((el) => (el.textContent = ''));
+          t = document.body.innerText;
+          marks.forEach((el, i) => (el.textContent = saved[i]));
         }
         return { overflow: de.scrollWidth - de.clientWidth, imgs, unlabeled, text: t };
       });

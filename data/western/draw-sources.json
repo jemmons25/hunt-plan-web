@@ -1,0 +1,1196 @@
+{
+ "app": {
+  "repo": "jemmons25/ORHUNTPLAN",
+  "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b"
+ },
+ "states": {
+  "alaska": {
+   "st": "AK",
+   "from": "state-data/ak/sources/source_record.json",
+   "files": {
+    "2026-2027-draw-supplement.pdf": {
+     "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2026-2027-draw-supplement.pdf",
+     "title": "2026-2027 Alaska Drawing Permit Hunt Supplement",
+     "published": "2026-04-01",
+     "retrieved_utc": "2026-12-04T13:30:27Z"
+    },
+    "2026-2027-subsistence-supplement.pdf": {
+     "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2026-2027-subsistence-supplement.pdf",
+     "title": "2026-2027 Subsistence Permit Hunt Supplement (Tier I, Tier II, Community Harvest)",
+     "published": "2025-10-28",
+     "retrieved_utc": "2026-12-24T01:40:19Z"
+    },
+    "2026-2027_alaska_hunting_regulations_complete.pdf": {
+     "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/regulations_complete.pdfF4FABFEA04F84DC3012883459CAC68B5536D84B54ADFAC1BE626F863AC94BC83/regulations_complete.pdf",
+     "title": "2026-2027 Alaska Hunting Regulations No. 67 (entire booklet, 144 pages)",
+     "published": "2026-07-09",
+     "retrieved_utc": "2026-12-04T13:34:02Z"
+    },
+    "2026-2027_alaska_waterfowl_migratory_bird_hunting_regulations.pdf": {
+     "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/waterfowl.pdfD77F74C300466BB4351620EC22A444400D33A06F5838137808E472C0EB1BF96D/waterfowl.pdf",
+     "title": "Waterfowl/Migratory Bird Hunting Regulations (ADF&G, linked from the Hunting Regulations page)",
+     "published": "2026-06-03",
+     "retrieved_utc": "2026-12-23T21:24:40Z"
+    },
+    "2027-2028-draw-supplement.pdf": {
+     "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2027-2028-draw-supplement.pdf",
+     "title": "2027-2028 Alaska Drawing Permit Hunt Supplement",
+     "published": "2026-12-03",
+     "retrieved_utc": "2026-12-04T13:29:01Z"
+    },
+    "2027-2028-subsistence-supplement.pdf": {
+     "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/license/huntlicense/pdfs/2027-2028-subsistence-supplement.pdf359F3A3B0DB7D8CD13881BC0478CF175D845293AE782FCF239536C1113502F9D/2027-2028-subsistence-supplement.pdf",
+     "title": "2027-2028 Alaska Subsistence Permit Hunt Supplement (Tier I, Tier II, Community Harvest)",
+     "published": "2026-10-26",
+     "retrieved_utc": "2026-12-04T13:54:30Z"
+    }
+   }
+  },
+  "arizona": {
+   "st": "AZ",
+   "from": "state-data/az/sources/source_record.json",
+   "files": {
+    "2026-27-Arizona-Hunting-Regulations.pdf": {
+     "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/04081122/2026-27-Arizona-Hunting-Regulations.pdf",
+     "title": "2026-2027 Arizona Hunting Regulations (AZGFD booklet; copy in the portal bucket)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T17:44:28Z"
+    },
+    "2026-27-Dove-and-Pigeon-Regulations.pdf": {
+     "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/04082836/2026-27-Dove-and-Pigeon-Regulations.pdf",
+     "title": "2026-2027 Arizona Dove and Band-tailed Pigeon Regulations (AZGFD booklet)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T21:23:48Z"
+    },
+    "2026-27-Waterfowl-and-Snipe-Regulations_web.pdf": {
+     "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/04082841/2026-27-Waterfowl-and-Snipe-Regulations_web.pdf",
+     "title": "2026-2027 Arizona Waterfowl and Snipe Regulations (AZGFD booklet)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T21:23:50Z"
+    },
+    "2026-Elk-Informational-Handout.pdf": {
+     "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/01/02103720/2026-Elk-Informational-Handout.pdf",
+     "title": "2026 Elk Informational Handout (AZGFD)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T17:44:33Z"
+    },
+    "2026-Pronghorn-and-Elk-Regulations_251223.pdf": {
+     "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/12/23143704/2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+     "title": "2026 Pronghorn and Elk Hunt Draw Information (AZGFD regulations booklet)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T17:44:26Z"
+    },
+    "2027-Spring-Regulations.pdf": {
+     "url": "https://azgfd-live-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/09/08084903/2027-Spring-Regulations.pdf",
+     "title": "2027 Spring Turkey, Javelina, Bison, Bear and Raptor Capture Hunt Draw Information (AZGFD booklet)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T17:44:31Z"
+    },
+    "26-0723-Law-and-Rules-Book.pdf": {
+     "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/07/23151541/26-0723-Law-and-Rules-Book.pdf",
+     "title": "Arizona Game and Fish Laws and Rules book (AZGFD, file dated 26-0723)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T17:44:36Z"
+    }
+   }
+  },
+  "california": {
+   "st": "CA",
+   "from": "state-data/ca/sources/source_record.json",
+   "files": {
+    "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf": {
+     "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=200602&inline",
+     "title": "2026 California Big Game Hunting Digest",
+     "published": "2026-04-17",
+     "retrieved_utc": "2026-12-04T13:28:41Z"
+    },
+    "CA_Available_Deer_Tags_doc30896.pdf": {
+     "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=30896&inline",
+     "title": "Available Deer Tags List",
+     "published": "2026-12-02",
+     "retrieved_utc": "2026-12-04T13:28:50Z"
+    },
+    "CA_Bear_Tag_Flyer_Additional_Regulations_doc101713.pdf": {
+     "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=101713",
+     "title": "Additional Regulations - Bear Tag Flyer",
+     "published": "2026-07-03",
+     "retrieved_utc": "2026-12-04T13:36:03Z"
+    },
+    "CA_Deer_Tag_Classification_List_doc153938.pdf": {
+     "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=153938&inline",
+     "title": "2026 Deer Tag Classification List",
+     "published": "2026-03-16",
+     "retrieved_utc": "2026-12-04T13:28:48Z"
+    },
+    "CA_List_of_PLM_Properties_Offering_Tags_doc95078.pdf": {
+     "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=95078",
+     "title": "List of PLM Properties Offering Tags",
+     "published": "2026-06-16",
+     "retrieved_utc": "2026-12-04T13:36:01Z"
+    },
+    "CA_Mammal_Hunting_Regulations_booklet_doc202568.pdf": {
+     "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=202568&inline",
+     "title": "2026-2027 California Mammal Hunting Regulations booklet",
+     "published": "2026-10-27",
+     "retrieved_utc": "2026-12-04T13:28:47Z"
+    },
+    "CA_SHARE_2026_Elk_Hunt_General_Information_doc100240.pdf": {
+     "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=100240",
+     "title": "SHARE 2026 Elk Hunt General Information",
+     "published": "2026-06-09",
+     "retrieved_utc": "2026-12-04T13:55:55Z"
+    },
+    "CA_Waterfowl_Upland_Game_Lands_Regulations_booklet_doc203137.pdf": {
+     "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=203137&inline",
+     "title": "2026-2027 Waterfowl, Upland Game Hunting and Department Lands Use Regulations booklet",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T21:23:50Z"
+    },
+    "wildlife.ca.gov_Hunting_Bear.html": {
+     "url": "https://wildlife.ca.gov/Hunting/Bear",
+     "title": "CDFW page: Hunting/Bear",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:30:31Z"
+    },
+    "wildlife.ca.gov_Hunting_PLM.html": {
+     "url": "https://wildlife.ca.gov/Hunting/PLM",
+     "title": "CDFW page: Hunting/PLM",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:30:33Z"
+    },
+    "wildlife.ca.gov_Hunting_SHARE.html": {
+     "url": "https://wildlife.ca.gov/Hunting/SHARE",
+     "title": "CDFW page: Hunting/SHARE",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:30:26Z"
+    },
+    "wildlife.ca.gov_Hunting_Special-Hunts.html": {
+     "url": "https://wildlife.ca.gov/Hunting/Special-Hunts",
+     "title": "CDFW web page: Special Hunts",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T22:42:32Z"
+    },
+    "wildlife.ca.gov_Hunting_Special-Hunts_Deer.html": {
+     "url": "https://wildlife.ca.gov/Hunting/Special-Hunts/Deer",
+     "title": "CDFW web page: Special Hunts - Deer",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T22:42:57Z"
+    },
+    "wildlife.ca.gov_Hunting_Special-Hunts_Wild-Pig.html": {
+     "url": "https://wildlife.ca.gov/Hunting/Special-Hunts/Wild-Pig",
+     "title": "CDFW web page: Special Hunts - Wild-Pig",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T22:42:54Z"
+    },
+    "wildlife.ca.gov_Hunting_Wild-Pig.html": {
+     "url": "https://wildlife.ca.gov/Hunting/Wild-Pig",
+     "title": "CDFW Wild Pig Hunting page (links to wild pig take reports)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:37:08Z"
+    },
+    "wildlife.ca.gov_Licensing_Hunting_Big-Game.html": {
+     "url": "https://wildlife.ca.gov/Licensing/Hunting/Big-Game",
+     "title": "CDFW Big Game Hunting (licensing page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:28:05Z"
+    },
+    "wildlife.ca.gov_Licensing_Hunting_Fundraising.html": {
+     "url": "https://wildlife.ca.gov/Licensing/Hunting/Fundraising",
+     "title": "CDFW page: Licensing/Hunting/Fundraising",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:30:24Z"
+    },
+    "wildlife.ca.gov_Licensing_Hunting_Items.html": {
+     "url": "https://wildlife.ca.gov/Licensing/Hunting/Items",
+     "title": "CDFW Hunting License Items and Fees page",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:28:28Z"
+    },
+    "wildlife.ca.gov_Publications_Hunting-Digest.html": {
+     "url": "https://wildlife.ca.gov/Publications/Hunting-Digest",
+     "title": "CDFW Hunting Digest publications page",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:28:25Z"
+    }
+   }
+  },
+  "colorado": {
+   "st": "CO",
+   "from": "state-data/co/sources/source_record.json",
+   "files": {
+    "cpw_regs_2027_turkey-brochure.pdf": {
+     "url": "https://cpw.widen.net/content/g0ofyas5kc/pdf/turkey.pdf",
+     "title": "2027 Colorado Turkey brochure",
+     "published": "2026-12-14",
+     "retrieved_utc": "2026-12-24T00:39:09Z"
+    },
+    "cpw_regs_big-game-brochure.pdf": {
+     "url": "https://cpw.widen.net/s/5wvx7rggrd/colorado-big-game-hunting-brochure",
+     "title": "2026 Colorado Big Game hunting brochure (PDF title '2026 Big Game Web Brochure'; current edition linked from CPW pages)",
+     "published": "2026-02",
+     "retrieved_utc": "2026-12-04T13:53:48Z"
+    },
+    "cpw_regs_chapter-w-2_big-game.pdf": {
+     "url": "https://cpw.widen.net/content/bw0r7vszga/pdf/Chapter-W-2--Big-Game-Regulations.pdf",
+     "title": "Chapter W-2 - Big Game (2 CCR 406-2), Parks and Wildlife Commission regulations",
+     "published": "2026-11-04",
+     "retrieved_utc": "2026-12-04T13:53:32Z"
+    },
+    "cpw_regs_chapter-w-3_furbearers-small-game-turkey.pdf": {
+     "url": "https://cpw.widen.net/content/i9bfmcv761/pdf/Ch03.pdf",
+     "title": "Chapter W-3 - Furbearers and Small Game, Except Migratory Birds (Parks and Wildlife Commission regulations; #322 Wild Turkey)",
+     "published": "2026-11-04",
+     "retrieved_utc": "2026-12-04T14:16:00Z"
+    },
+    "cpw_regs_mountain-lion-brochure.pdf": {
+     "url": "https://cpw.widen.net/content/52bjv0ihao/pdf/Colorado-Mountain-Lion-Hunting-brochure.pdf",
+     "title": "Colorado Mountain Lion hunting brochure",
+     "published": "2026-03-13",
+     "retrieved_utc": "2026-12-04T13:54:04Z"
+    },
+    "cpw_regs_sheep-and-goat-brochure.pdf": {
+     "url": "https://cpw.widen.net/content/z2h9subprn/pdf/Colorado-Sheep-and-Goat-brochure.pdf",
+     "title": "2026 Colorado Sheep and Goat hunting brochure (current edition linked from CPW pages)",
+     "published": "2026-02-11",
+     "retrieved_utc": "2026-12-04T13:53:52Z"
+    },
+    "cpw_regs_small-game-waterfowl-brochure.pdf": {
+     "url": "https://cpw.widen.net/content/fxhixb1r1q/pdf/Colorado-Small-Game--Waterfowl-Brochure.pdf",
+     "title": "2026-2027 Colorado Small Game & Waterfowl brochure (current edition linked from CPW's Rules and Regulations page)",
+     "published": "2026-08-21",
+     "retrieved_utc": "2026-12-23T21:24:04Z"
+    },
+    "cpw_regs_turkey-brochure.pdf": {
+     "url": "https://cpw.widen.net/content/g0ofyas5kc/pdf/Colorado-Turkey-Hunting-Brochure.pdf",
+     "title": "2026 Colorado Turkey hunting brochure (current edition linked from CPW's Rules and Regulations page)",
+     "published": "2025-12-16",
+     "retrieved_utc": "2026-12-04T14:15:56Z"
+    }
+   }
+  },
+  "montana": {
+   "st": "MT",
+   "from": "state-data/mt/sources/source_record.json",
+   "files": {
+    "2026-black-bear-final-for-web.pdf": {
+     "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-black-bear-final-for-web.pdf",
+     "title": "2026 Montana Black Bear Hunting Regulations",
+     "published": "2026-04-27",
+     "retrieved_utc": "2026-12-04T13:30:25Z"
+    },
+    "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf": {
+     "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+     "title": "2026 Montana Deer, Elk, Antelope Hunting Regulations",
+     "published": "2026-08-25",
+     "retrieved_utc": "2026-12-04T13:30:00Z"
+    },
+    "2026-lion-final-for-web.pdf": {
+     "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-lion-final-for-web.pdf",
+     "title": "2026 Montana Mountain Lion Hunting Regulations",
+     "published": "2026-06-26",
+     "retrieved_utc": "2026-12-04T13:30:28Z"
+    },
+    "2026-mig-bird--webless-final-for-web.pdf": {
+     "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-mig-bird--webless-final-for-web.pdf",
+     "title": "2026 Migratory Bird Hunting Regulations",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T21:22:57Z"
+    },
+    "2026-msgb-final-for-web.pdf": {
+     "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-msgb-final-for-web.pdf",
+     "title": "2026 Montana Moose, Sheep, Goat, Bison Hunting Regulations",
+     "published": "2026-03-23",
+     "retrieved_utc": "2026-12-04T13:30:19Z"
+    },
+    "2026-upgbrd-final-for-web.pdf": {
+     "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-upgbrd-final-for-web.pdf",
+     "title": "2026 Upland Game Bird Hunting Regulations",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T21:22:52Z"
+    },
+    "2026-wolf-and-furbearer-final-for-web.pdf": {
+     "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-wolf-and-furbearer-final-for-web.pdf",
+     "title": "2026 Furbearer, Wolf, and Trapping Regulations",
+     "published": "2026-09-08",
+     "retrieved_utc": "2026-12-04T13:33:29Z"
+    },
+    "arm_12_3_601.html": {
+     "url": "https://rules.mt.gov/api/policy-library-public/collections/aec52c46-128e-4279-9068-8af5d5432d74/policies/f4a4adc3-a08c-4e9f-b00d-feae552356b7/document/09a52903-103c-4302-a55f-3156b5810116",
+     "title": "ARM 12.3.601 APPLICATION FOR DRAWINGS (official text, version AMD 2025-297, in effect from 2025-12-06)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T13:33:52Z"
+    },
+    "arm_12_3_602.html": {
+     "url": "https://rules.mt.gov/api/policy-library-public/collections/aec52c46-128e-4279-9068-8af5d5432d74/policies/60f61c5d-cb5d-4d08-91b2-9a620685d993/document/0c3465b0-5960-42f2-a439-2256ffb27a94",
+     "title": "ARM 12.3.602 PARTY APPLICATIONS (official text, version 53121, in effect from 2022-03-12)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T13:33:56Z"
+    },
+    "arm_12_3_603.html": {
+     "url": "https://rules.mt.gov/api/policy-library-public/collections/aec52c46-128e-4279-9068-8af5d5432d74/policies/270373bc-3330-4640-9c33-e00e6c033708/document/588a6123-12f1-4153-b1b2-3e25205b1619",
+     "title": "ARM 12.3.603 BONUS POINTS (official text, version AMD 2025-297, in effect from 2025-12-06)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T13:34:00Z"
+    },
+    "arm_12_3_621.html": {
+     "url": "https://rules.mt.gov/api/policy-library-public/collections/aec52c46-128e-4279-9068-8af5d5432d74/policies/b1a0a90a-44c0-412d-bf28-3a1cc9ef0610/document/7bb5fa62-7758-4c5f-84c5-2237756125c0",
+     "title": "ARM 12.3.621 MOOSE, SHEEP, AND GOAT - SEVEN-YEAR WAIT REQUIREMENT (official text, version AMD 2025-297, in effect from 2025-12-06)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T13:34:19Z"
+    },
+    "arm_12_3_623.html": {
+     "url": "https://rules.mt.gov/api/policy-library-public/collections/aec52c46-128e-4279-9068-8af5d5432d74/policies/45a480a4-3b42-4986-bbdb-44556c8c34d7/document/e9679d78-2da4-45a9-91a0-1e60eca02060",
+     "title": "ARM 12.3.623 RESIDENT SUPER-TAG HUNTING LICENSE (official text, version NEW 12-624, in effect from 2024-09-07)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T21:34:51Z"
+    },
+    "bonus-points-faq--final-updated.pdf": {
+     "url": "https://fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/bonus-points-faq--final-updated.pdf",
+     "title": "Bonus Points FAQ",
+     "published": "2024-03-06",
+     "retrieved_utc": "2026-12-04T13:29:36Z"
+    },
+    "fwp_page_alternates-list.html": {
+     "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/alternatesList.html",
+     "title": "Alternate's List (FWP web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:29:21Z"
+    },
+    "fwp_page_application-drawing-dates.html": {
+     "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/application-drawing-dates",
+     "title": "Applications & Drawing Dates (FWP web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:28:34Z"
+    },
+    "fwp_page_bonus-points.html": {
+     "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/bonus-points",
+     "title": "Bonus and Preference Points (FWP web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:28:32Z"
+    },
+    "fwp_page_combination-license-priority-pool.html": {
+     "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/combination-license-priority-pool",
+     "title": "Nonresident Combination License Priority Pool for Montana Landowners (FWP web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:29:22Z"
+    },
+    "fwp_page_hunt-roster.html": {
+     "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/hunt-roster",
+     "title": "Hunt Roster (FWP web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:29:19Z"
+    },
+    "fwp_page_landowner-preference-sponsor.html": {
+     "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/landowner-preference-sponsor",
+     "title": "Landowner Preference & Sponsors (FWP web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:28:42Z"
+    },
+    "fwp_page_licenseandpermitfaq.html": {
+     "url": "https://fwp.mt.gov/buyandapply/licenseandpermitfaq",
+     "title": "Licenses & Permits FAQ (FWP web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:32:52Z"
+    },
+    "fwp_page_native-come-home-to-hunt.html": {
+     "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/native-come-home-to-hunt-licenses",
+     "title": "Nonresident Native and Come Home to Hunt (FWP web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:29:24Z"
+    },
+    "fwp_page_nonresident-fees.html": {
+     "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/fees",
+     "title": "Nonresident Licenses and Fees (FWP web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:29:12Z"
+    },
+    "fwp_page_nonresident-student-license.html": {
+     "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/student-license",
+     "title": "Nonresident College Student (FWP web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:29:25Z"
+    },
+    "fwp_page_refunds.html": {
+     "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/refunds",
+     "title": "License Refunds (FWP web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:29:16Z"
+    },
+    "fwp_page_supertag.html": {
+     "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/supertag",
+     "title": "SuperTag Lottery (FWP web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:28:43Z"
+    },
+    "fwp_page_surplus-licenses.html": {
+     "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/surplus-licenses",
+     "title": "Surplus Licenses (FWP web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:29:18Z"
+    }
+   }
+  },
+  "new-mexico": {
+   "st": "NM",
+   "from": "state-data/nm/sources/source_record.json",
+   "files": {
+    "2026-2027-NM-Hunting-Rules-and-Info.pdf": {
+     "url": "https://wildlife.dgf.nm.gov/download/2026-2027-new-mexico-hunting-rules-and-info/?wpdmdl=52826",
+     "title": "2026-2027 New Mexico Hunting Rules and Info",
+     "published": "2026-10-02",
+     "retrieved_utc": "2026-12-04T13:28:41Z"
+    },
+    "2026-2027-NM-Migratory-Game-Bird-Rules-and-Info.pdf": {
+     "url": "https://wildlife.dgf.nm.gov/download/2026-2027-new-mexico-migratory-game-bird-hunting-rules-and-info/?wpdmdl=55779",
+     "title": "2026-2027 New Mexico Migratory Game Bird Hunting Rules and Info",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T21:25:33Z"
+    },
+    "2027-2028-Hunt-Code-Key.pdf": {
+     "url": "https://wildlife.dgf.nm.gov/download/2027-2028-hunt-code-key/?wpdmdl=57569",
+     "title": "2027-2028 Hunt Code Key",
+     "published": "2026-11-18",
+     "retrieved_utc": "2026-12-04T13:28:58Z"
+    },
+    "2027-2028-NM-Hunting-Rules-and-Info.pdf": {
+     "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+     "title": "2027-2028 New Mexico Hunting Rules and Info",
+     "published": "2026-11-18",
+     "retrieved_utc": "2026-12-04T13:28:33Z"
+    },
+    "26-27-Big-Game-Draw-FAQ.pdf": {
+     "url": "https://wildlife.dgf.nm.gov/download/26-27-big-game-draw-frequently-asked-questions/?wpdmdl=53341",
+     "title": "26-27 Big Game Draw Frequently Asked Questions",
+     "published": "2025-12-30",
+     "retrieved_utc": "2026-12-04T13:28:50Z"
+    },
+    "NM_2026_bear_turkey_draw_odds.xlsx": {
+     "url": "https://wildlife.dgf.nm.gov/download/2026-bear-and-turkey-draw-odds-report/?wpdmdl=55353",
+     "title": "2026 Bear and Turkey Draw Odds Report (2026DRAW1_odds.xlsx)",
+     "published": "2026-05-26",
+     "retrieved_utc": "2026-12-04T13:28:47Z"
+    },
+    "applications-and-draw-information.html": {
+     "url": "https://wildlife.dgf.nm.gov/hunting/applications-and-draw-information/",
+     "title": "Applications and Draw Information - NMDGF web page",
+     "published": "2026-12-01",
+     "retrieved_utc": "2026-12-04T13:28:06Z"
+    },
+    "enhancement-hunts.html": {
+     "url": "https://wildlife.dgf.nm.gov/hunting/applications-and-draw-information/enhancement-hunts/",
+     "title": "Enhancement Hunts - NMDOW web page",
+     "published": "2026-07-14",
+     "retrieved_utc": "2026-12-04T13:30:50Z"
+    },
+    "event_deadline-for-special-military-veteran-hunt-applications.html": {
+     "url": "https://wildlife.dgf.nm.gov/event/deadline-for-special-military-veteran-hunt-applications/",
+     "title": "NMDOW calendar event: Deadline for special military/veteran hunt applications",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T23:15:22Z"
+    },
+    "event_deadline-pheasant-sandhill-crane.html": {
+     "url": "https://wildlife.dgf.nm.gov/event/deadline-to-apply-for-pheasant-and-sandhill-crane-draw-permits/",
+     "title": "Deadline to apply for pheasant and Sandhill crane draw permits (NMDOW calendar event)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T22:54:15Z"
+    },
+    "event_draw-application-deadline.html": {
+     "url": "https://wildlife.dgf.nm.gov/event/draw-application-deadline/",
+     "title": "Draw application deadline - NMDOW calendar event",
+     "published": "2026-12-03",
+     "retrieved_utc": "2026-12-04T13:30:44Z"
+    },
+    "event_draw-application-opens-pheasant-sandhill-crane.html": {
+     "url": "https://wildlife.dgf.nm.gov/event/draw-application-opens-for-pheasant-sandhill-crane-permits/",
+     "title": "Draw application opens for pheasant, Sandhill crane permits (NMDOW calendar event)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T22:54:10Z"
+    },
+    "news_leftover-draw-licenses-go-on-sale-july-8-2026.html": {
+     "url": "https://wildlife.dgf.nm.gov/leftover-draw-licenses-go-on-sale-july-8-2026/",
+     "title": "Leftover draw licenses go on sale July 8 - NMDOW news release",
+     "published": "2026-07-07",
+     "retrieved_utc": "2026-12-04T13:30:40Z"
+    },
+    "news_youth-encouragement-elk-license-sale-begins-july-22-2026.html": {
+     "url": "https://wildlife.dgf.nm.gov/youth-encouragement-elk-license-sale-begins-july-22-2026/",
+     "title": "Youth encouragement Elk license sale begins July 22 - NMDOW news release",
+     "published": "2026-07-21",
+     "retrieved_utc": "2026-12-04T13:30:42Z"
+    }
+   }
+  },
+  "nevada": {
+   "st": "NV",
+   "from": "state-data/nv/sources/source_record.json",
+   "files": {
+    "2026-Big-Game-Application-FAQ.pdf": {
+     "url": "https://www.ndow.org/wp-content/uploads/2026/03/2026-Big-Game-Application-FAQ.pdf",
+     "title": "NDOW 2026 Big Game Application FAQ",
+     "published": "2026-02-03",
+     "retrieved_utc": "2026-12-04T13:30:11Z"
+    },
+    "2026-Nevada-Remaining-Tags-UPDATED.pdf": {
+     "url": "https://www.ndow.org/wp-content/uploads/2026/06/2026-Nevada-Remaining-Tags-UPDATED.pdf",
+     "title": "2026 Remaining Big Game Draw Tag List (tags left after the main draw)",
+     "published": "2026-06-08",
+     "retrieved_utc": "2026-12-04T13:31:53Z"
+    },
+    "2027-heritage-season-fundraising-schedule.pdf": {
+     "url": "https://www.ndow.org/wp-content/uploads/2026/11/2027-heritage-season-fundraising-schedule.pdf",
+     "title": "2027 heritage season fundraising schedule",
+     "published": "2026-11-23",
+     "retrieved_utc": "2026-12-23T22:57:18Z"
+    },
+    "26NVBG_LR3.pdf": {
+     "url": "https://www.eregulations.com/assets/docs/resources/NV/26NVBG_LR3.pdf",
+     "title": "2026-2027 Nevada Big Game Seasons, Applications & Hunting Regulations (NDOW booklet, PDF as published on eRegulations)",
+     "published": "2026-06-26",
+     "retrieved_utc": "2026-12-04T13:29:25Z"
+    },
+    "26NVSG_LR.pdf": {
+     "url": "https://www.eregulations.com/assets/docs/guides/26NVSG_LR.pdf",
+     "title": "2026-2027 Nevada Small Game Seasons and Regulations (NDOW booklet, PDF as published on eRegulations)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T21:25:19Z"
+    },
+    "CR-25-04-A2-Heritage-Tag-Vendors-Seasons-and-Quotas-ADA.pdf": {
+     "url": "https://www.ndow.org/wp-content/uploads/2025/08/CR-25-04-A2-Heritage-Tag-Vendors-Seasons-and-Quotas-ADA.pdf",
+     "title": "Commission Regulation 25-04 Amendment 2 - 2026 Heritage Tag Vendors, Seasons and Quotas",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T14:42:36Z"
+    },
+    "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf": {
+     "url": "https://www.ndow.org/wp-content/uploads/2026/08/CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+     "title": "Commission Regulation 26-01 Amendment 1 - 2026-2027 Application Deadlines and Draw Result Dates",
+     "published": "2026-08-19",
+     "retrieved_utc": "2026-12-04T13:52:46Z"
+    },
+    "CR-26-02-2026-Tag-Application-Eligibility-and-Tag-Limits-NBWC-Approved-January-2026.pdf": {
+     "url": "https://www.ndow.org/wp-content/uploads/2026/01/CR-26-02-2026-Tag-Application-Eligibility-and-Tag-Limits-NBWC-Approved-January-2026.pdf",
+     "title": "Commission Regulation 26-02: 2026 Tag Application Eligibility and Tag Limits (approved January 2026)",
+     "published": "2026-01",
+     "retrieved_utc": "2026-12-04T13:30:13Z"
+    },
+    "CR-26-03-2026-Dream-Tag-Seasons-and-Quotas-NBWC-Approved-January-2026.pdf": {
+     "url": "https://www.ndow.org/wp-content/uploads/2026/01/CR-26-03-2026-Dream-Tag-Seasons-and-Quotas-NBWC-Approved-January-2026.pdf",
+     "title": "Commission Regulation 26-03: 2026 Dream Tag Seasons and Quotas",
+     "published": "2026-01",
+     "retrieved_utc": "2026-12-04T13:30:18Z"
+    },
+    "CR-26-09-2026-2027-NR-Guided-Seasons-and-Quotas-NBWC-Approved-January-2026.pdf": {
+     "url": "https://www.ndow.org/wp-content/uploads/2026/01/CR-26-09-2026-2027-NR-Guided-Seasons-and-Quotas-NBWC-Approved-January-2026.pdf",
+     "title": "Commission Regulation 26-09: 2026-2027 Nonresident Guided Mule Deer Seasons and Quotas (approved January 2026)",
+     "published": "2026-01-26",
+     "retrieved_utc": "2026-12-04T13:34:02Z"
+    },
+    "CR-26-11-2026-2027-Big-Game-Quota-NBWC-Approved-May-2026.pdf": {
+     "url": "https://www.ndow.org/wp-content/uploads/2026/08/CR-26-11-2026-2027-Big-Game-Quota-NBWC-Approved-May-2026.pdf",
+     "title": "Commission Regulation 26-11: 2026-2027 Big Game Quotas (approved May 2026)",
+     "published": "2026-05-09",
+     "retrieved_utc": "2026-12-04T13:30:21Z"
+    },
+    "CR25-07-2025-2026-and-2026-2027-Big-Game-Seasons.pdf": {
+     "url": "https://www.ndow.org/wp-content/uploads/2025/07/CR25-07-2025-2026-and-2026-2027-Big-Game-Seasons.pdf",
+     "title": "Commission Regulation 25-07: 2025-2026 and 2026-2027 Big Game Seasons (original, before Amendment 1)",
+     "published": "2025-07-29",
+     "retrieved_utc": "2026-12-04T13:31:52Z"
+    },
+    "ereg_nv_big-game_application-process.html": {
+     "url": "https://www.eregulations.com/nevada/hunting/big-game/application-process",
+     "title": "Nevada Big Game Hunting regulations (eRegulations republication of NDOW booklet): application-process",
+     "published": "2026-03-10",
+     "retrieved_utc": "2026-12-04T13:28:18Z"
+    },
+    "ereg_nv_big-game_big-game-tag-information.html": {
+     "url": "https://www.eregulations.com/nevada/hunting/big-game/big-game-tag-information",
+     "title": "Nevada Big Game Hunting regulations (eRegulations republication of NDOW booklet): big-game-tag-information",
+     "published": "2026-03-10",
+     "retrieved_utc": "2026-12-04T13:28:20Z"
+    },
+    "ereg_nv_big-game_federal-rules-regulations.html": {
+     "url": "https://www.eregulations.com/nevada/hunting/big-game/federal-rules-regulations",
+     "title": "Nevada Big Game Hunting regulations (eRegulations republication of NDOW booklet): federal-rules-regulations",
+     "published": "2026-03-10",
+     "retrieved_utc": "2026-12-04T14:00:52Z"
+    },
+    "ereg_nv_big-game_licenses-tag-fees.html": {
+     "url": "https://www.eregulations.com/nevada/hunting/big-game/licenses-tag-fees",
+     "title": "Nevada Big Game Hunting regulations (eRegulations republication of NDOW booklet): licenses-tag-fees",
+     "published": "2026-03-10",
+     "retrieved_utc": "2026-12-04T13:28:21Z"
+    },
+    "ereg_nv_big-game_mountain-lion.html": {
+     "url": "https://www.eregulations.com/nevada/hunting/big-game/mountain-lion",
+     "title": "Nevada Big Game Hunting regulations (eRegulations republication of NDOW booklet): mountain-lion",
+     "published": "2026-03-10",
+     "retrieved_utc": "2026-12-04T13:28:35Z"
+    },
+    "ereg_nv_small-game_migratory-game-bird-seasons.html": {
+     "url": "https://www.eregulations.com/nevada/hunting/small-game/migratory-game-bird-seasons",
+     "title": "Nevada Small Game Hunting regulations (eRegulations republication of NDOW 2026-27 small game booklet): migratory-game-bird-seasons",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T21:26:58Z"
+    },
+    "ereg_nv_small-game_wild-turkey-seasons.html": {
+     "url": "https://www.eregulations.com/nevada/hunting/small-game/wild-turkey-seasons",
+     "title": "Nevada Small Game Hunting regulations (eRegulations republication of NDOW 2026-27 small game booklet): wild-turkey-seasons",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T21:25:08Z"
+    },
+    "leg_NAC-502.html": {
+     "url": "https://www.leg.state.nv.us/nac/NAC-502.html",
+     "title": "Nevada Administrative Code, Chapter 502 - Hunting, Fishing and Trapping; Miscellaneous Protective Measures (Nevada Legislature's site)",
+     "published": "2026-11-02",
+     "retrieved_utc": "2026-12-04T13:50:51Z"
+    },
+    "leg_NRS-502.html": {
+     "url": "https://www.leg.state.nv.us/nrs/NRS-502.html",
+     "title": "Nevada Revised Statutes, Chapter 502 - Licenses, Tags and Permits (Nevada Legislature's site)",
+     "published": "2026-04-15",
+     "retrieved_utc": "2026-12-04T13:50:53Z"
+    },
+    "ndow_apply-buy-hunting.html": {
+     "url": "https://www.ndow.org/apply-buy/apply-buy-hunting/",
+     "title": "NDOW Apply & Buy: Hunting licenses, tags and permits page",
+     "published": "2026-11-23",
+     "retrieved_utc": "2026-12-04T13:29:16Z"
+    }
+   }
+  },
+  "utah": {
+   "st": "UT",
+   "from": "state-data/ut/sources/source_record.json",
+   "files": {
+    "2026_antlerless_guidebook.pdf": {
+     "url": "https://wildlife.utah.gov/guidebooks/antlerless_guidebook.pdf",
+     "title": "2026 Utah Antlerless Application Guidebook",
+     "published": "2026-05-29",
+     "retrieved_utc": "2026-12-04T13:28:55Z"
+    },
+    "2026_biggameapp.pdf": {
+     "url": "https://wildlife.utah.gov/guidebooks/biggameapp.pdf",
+     "title": "2026 Utah Big Game Application Guidebook",
+     "published": "2026-01-30",
+     "retrieved_utc": "2026-12-04T13:28:49Z"
+    },
+    "2026_field_regs.pdf": {
+     "url": "https://wildlife.utah.gov/guidebooks/field_regs.pdf",
+     "title": "2026 Utah Big Game Field Regulations Guidebook",
+     "published": "2026-05-29",
+     "retrieved_utc": "2026-12-04T13:28:52Z"
+    },
+    "25_landowner_general-season_buck_deer_odds.pdf": {
+     "url": "https://wildlife.utah.gov/pdf/bg/2025/25_landowner_general-season_buck_deer_odds.pdf",
+     "title": "Landowner Draw Odds for 2025 (heading printed on each page; covers elk, limited-entry pronghorn, general-season deer and limited-entry deer landowner vouchers; PDF title: 'Drawing odds | Landowner general-season buck deer draw results | 2025')",
+     "published": "2025-07-09",
+     "retrieved_utc": "2026-12-04T13:31:02Z"
+    },
+    "black-bear-cougar-furbearer-guidebook.pdf": {
+     "url": "https://wildlife.utah.gov/guidebooks/black-bear-cougar-furbearer-guidebook.pdf",
+     "title": "Utah Black Bear, Cougar and Furbearer Guidebook",
+     "published": "2026-01-15",
+     "retrieved_utc": "2026-12-04T13:28:58Z"
+    },
+    "dates_limited-entry-buck-deer-2027.pdf": {
+     "url": "https://wildlife.utah.gov/pdf/dates/limited-entry-buck-deer-2027.pdf",
+     "title": "Utah DWR: limited-entry-buck-deer-2027 (2027 hunt dates approved by the Wildlife Board, wildlife.utah.gov/dates)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T23:10:46Z"
+    },
+    "page_dates_2026-12-23.html": {
+     "url": "https://wildlife.utah.gov/dates",
+     "title": "Utah DWR: approved season dates for 2027 big game hunts (wildlife.utah.gov/dates)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T23:10:21Z"
+    },
+    "page_dedicatedhunters_apply.html": {
+     "url": "https://wildlife.utah.gov/dedicatedhunters/apply",
+     "title": "How to apply to the program - Dedicated Hunters (DWR web page)",
+     "published": "2026-04-15",
+     "retrieved_utc": "2026-12-04T13:32:29Z"
+    },
+    "page_draw_2026-12-23.html": {
+     "url": "https://wildlife.utah.gov/draw",
+     "title": "Utah DWR: Utah draw application system overview (wildlife.utah.gov/draw)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T23:09:53Z"
+    },
+    "page_licenses_permits.html": {
+     "url": "https://wildlife.utah.gov/licenses/permits",
+     "title": "Utah's hunting permit drawings: What they are and how they work (DWR web page)",
+     "published": "2026-09-24",
+     "retrieved_utc": "2026-12-04T13:30:01Z"
+    },
+    "page_licenses_points.html": {
+     "url": "https://wildlife.utah.gov/licenses/points",
+     "title": "Bonus points and preference points (DWR web page)",
+     "published": "2026-04-13",
+     "retrieved_utc": "2026-12-04T13:30:03Z"
+    },
+    "page_remainingpermits_2026-12-23.html": {
+     "url": "https://wildlife.utah.gov/remainingpermits",
+     "title": "Utah DWR: Remaining and over-the-counter permits (wildlife.utah.gov/remainingpermits)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T23:09:55Z"
+    },
+    "page_sportsmanpermits_2026-12-23.html": {
+     "url": "https://wildlife.utah.gov/sportsmanpermits",
+     "title": "Utah DWR: Sportsman permits (wildlife.utah.gov/sportsmanpermits)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T23:09:57Z"
+    },
+    "rule_r657-41.html": {
+     "url": "https://wildlife.utah.gov/rules/r657-41",
+     "title": "Utah Admin. Rule R657-41: Conservation and sportsman permits (DWR web copy)",
+     "published": "2025-10-22",
+     "retrieved_utc": "2026-12-04T13:30:35Z"
+    },
+    "rule_r657-43.html": {
+     "url": "https://wildlife.utah.gov/rules/r657-43",
+     "title": "Utah Admin. Rule R657-43: Landowner permits (DWR web copy)",
+     "published": "2026-06-23",
+     "retrieved_utc": "2026-12-04T13:32:34Z"
+    },
+    "rule_r657-55a.html": {
+     "url": "https://wildlife.utah.gov/rules/r657-55a",
+     "title": "Utah Administrative Rule R657-55a (Division of Wildlife Resources web page)",
+     "published": "2025-07-08",
+     "retrieved_utc": "2026-12-23T21:33:40Z"
+    },
+    "rule_r657-62.html": {
+     "url": "https://wildlife.utah.gov/rules/r657-62",
+     "title": "Utah Admin. Rule R657-62: Drawing application procedures (DWR web copy)",
+     "published": "2026-11-25",
+     "retrieved_utc": "2026-12-04T13:30:27Z"
+    },
+    "ud2026_drawodds_sportsman_mht22.json": {
+     "url": "https://www.utahdraws.com/internetsales/Home/DrawOddsData?drawName=Sportsman&licenseYear=2026&masterHuntTypeID=22",
+     "title": "Utah Draw System draw odds, Sportsman drawing, license year 2026, Sportsman Deer (DrawOddsData)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T15:01:50Z"
+    },
+    "waterfowl-upland-game-turkey-guidebook.pdf": {
+     "url": "https://wildlife.utah.gov/guidebooks/waterfowl-upland-game-turkey-guidebook.pdf",
+     "title": "Utah Waterfowl, Upland Game and Turkey Guidebook",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T21:23:03Z"
+    }
+   }
+  },
+  "washington": {
+   "st": "WA",
+   "from": "state-data/wa/sources/source_record.json",
+   "files": {
+    "26WAGB-LR2.pdf": {
+     "url": "https://www.eregulations.com/assets/docs/resources/WA/26WAGB-LR2_2026-09-09-205915_glxw.pdf",
+     "title": "2026-2027 Washington Game Bird Hunting Regulations (WDFW Game Bird and Small Game pamphlet, PDF hosted by eRegulations)",
+     "published": "2026-09-09",
+     "retrieved_utc": "2026-12-23T21:32:04Z"
+    },
+    "26WAHD_LR2.pdf": {
+     "url": "https://www.eregulations.com/assets/docs/resources/WA/26WAHD_LR2.pdf",
+     "title": "Washington Big Game Hunting Seasons & Regulations 2026 (WDFW pamphlet, PDF hosted by eRegulations)",
+     "published": "2026-05-21",
+     "retrieved_utc": "2026-12-04T13:29:22Z"
+    },
+    "ereg_wa_gamebird_license-fees-information.html": {
+     "url": "https://www.eregulations.com/washington/hunting/game-bird/license-fees-information",
+     "title": "License Fees & Information (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+     "published": "2026-10-16",
+     "retrieved_utc": "2026-12-23T21:28:54Z"
+    },
+    "ereg_wa_hunting_bighorn-sheep-special-permits.html": {
+     "url": "https://www.eregulations.com/washington/hunting/bighorn-sheep-special-permits",
+     "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: bighorn-sheep-special-permits",
+     "published": "2026-09-28",
+     "retrieved_utc": "2026-12-04T13:28:46Z"
+    },
+    "ereg_wa_hunting_cougar-general-seasons.html": {
+     "url": "https://www.eregulations.com/washington/hunting/cougar-general-seasons",
+     "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: cougar-general-seasons",
+     "published": "2026-05-01",
+     "retrieved_utc": "2026-12-04T13:28:58Z"
+    },
+    "ereg_wa_hunting_elk-general-information.html": {
+     "url": "https://www.eregulations.com/washington/hunting/elk-general-information",
+     "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: elk-general-information",
+     "published": "2026-05-01",
+     "retrieved_utc": "2026-12-04T13:28:33Z"
+    },
+    "ereg_wa_hunting_license-information-requirements.html": {
+     "url": "https://www.eregulations.com/washington/hunting/license-information-requirements",
+     "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: license-information-requirements",
+     "published": "2026-09-28",
+     "retrieved_utc": "2026-12-04T13:28:26Z"
+    },
+    "ereg_wa_hunting_license-tags-permit-fees.html": {
+     "url": "https://www.eregulations.com/washington/hunting/license-tags-permit-fees",
+     "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: license-tags-permit-fees",
+     "published": "2026-09-28",
+     "retrieved_utc": "2026-12-04T13:28:23Z"
+    },
+    "ereg_wa_hunting_raffle-permit-hunts.html": {
+     "url": "https://www.eregulations.com/washington/hunting/raffle-permit-hunts",
+     "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: raffle-permit-hunts",
+     "published": "2026-05-01",
+     "retrieved_utc": "2026-12-04T13:28:28Z"
+    },
+    "ereg_wa_hunting_special-permit-application-instructions.html": {
+     "url": "https://www.eregulations.com/washington/hunting/special-permit-application-instructions",
+     "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: special-permit-application-instructions",
+     "published": "2026-09-28",
+     "retrieved_utc": "2026-12-04T13:28:21Z"
+    },
+    "rcw_77.32_full_chapter.html": {
+     "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=77.32&full=true",
+     "title": "Chapter 77.32 RCW Licenses (full chapter)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T05:43:33Z"
+    },
+    "wac_220-220_full_chapter.html": {
+     "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-220&full=true",
+     "title": "Chapter 220-220 WAC General recreational licensing rules (full chapter)",
+     "published": "2026-06-23",
+     "retrieved_utc": "2026-12-23T05:43:28Z"
+    },
+    "wac_220-412-080.html": {
+     "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-412-080",
+     "title": "WAC 220-412-080 Special hunting season permits (Washington Administrative Code, Washington State Legislature)",
+     "published": "2026-08-27",
+     "retrieved_utc": "2026-12-04T13:48:57Z"
+    },
+    "wac_220-412-090.html": {
+     "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-412-090",
+     "title": "WAC 220-412-090 Multi-season deer and elk tags (Washington Administrative Code, Washington State Legislature)",
+     "published": "2026-04-07",
+     "retrieved_utc": "2026-12-04T13:56:40Z"
+    },
+    "wac_220-412_full_chapter.html": {
+     "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-412&full=true",
+     "title": "Chapter 220-412 WAC, Wildlife - Hunting - Permits, complete chapter (Washington Administrative Code, Washington State Legislature)",
+     "published": "2026-10-22",
+     "retrieved_utc": "2026-12-04T13:48:54Z"
+    },
+    "wac_220-413_full_chapter.html": {
+     "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-413&full=true",
+     "title": "Chapter 220-413 WAC, Wildlife - Hunting - General rules, complete chapter (Washington Administrative Code, Washington State Legislature)",
+     "published": "2026-08-27",
+     "retrieved_utc": "2026-12-04T13:49:24Z"
+    },
+    "wac_220-416_full_chapter.html": {
+     "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-416&full=true",
+     "title": "Chapter 220-416 WAC, Wildlife - Hunting - Small game, birds, and other wildlife, complete chapter (Washington Administrative Code, Washington State Legislature)",
+     "published": "2026-04-07",
+     "retrieved_utc": "2026-12-23T21:27:34Z"
+    }
+   }
+  },
+  "wyoming": {
+   "st": "WY",
+   "from": "state-data/wy/sources/source_record.json",
+   "files": {
+    "wgfd_draw_2026_leftover_bighornsheep_leftoverdraw_res_m33974.pdf": {
+     "url": "https://wgfd.wyo.gov/media/33974/download?inline",
+     "title": "Demand Report - Resident Leftover, Bighorn Sheep (State of Wyoming, Wyoming Game and Fish, Fiscal Division; report dated 07/07/2026)",
+     "published": "2026-07-07",
+     "retrieved_utc": "2026-12-04T13:31:56Z"
+    },
+    "wgfd_media_31721.pdf": {
+     "url": "https://wgfd.wyo.gov/media/31721/download",
+     "title": "2026 Wyoming Game and Fish Department Hunting License Application Information (21 pages; linked as 'Application Booklet' on the WGFD Licenses & Applications page)",
+     "published": "2026-02-23",
+     "retrieved_utc": "2026-12-04T13:30:12Z"
+    },
+    "wgfd_media_32904.pdf": {
+     "url": "https://wgfd.wyo.gov/media/32904/download",
+     "title": "Chapter 42, Mountain Lion Hunting Seasons (Wyoming Game and Fish Commission)",
+     "published": "2025-07-16",
+     "retrieved_utc": "2026-12-04T13:32:17Z"
+    },
+    "wgfd_media_33353.pdf": {
+     "url": "https://wgfd.wyo.gov/media/33353/download",
+     "title": "Chapter 3, Black Bear Hunting Seasons (Wyoming Game and Fish Commission)",
+     "published": "2026-01-13",
+     "retrieved_utc": "2026-12-04T13:32:16Z"
+    },
+    "wgfd_media_33578.pdf": {
+     "url": "https://wgfd.wyo.gov/media/33578/download",
+     "title": "Black Bear, Wyoming Game and Fish Commission 2026 Regulations (hunting brochure)",
+     "published": "2026-03-25",
+     "retrieved_utc": "2026-12-04T13:34:32Z"
+    },
+    "wgfd_media_33695.pdf": {
+     "url": "https://wgfd.wyo.gov/media/33695/download",
+     "title": "Chapter 7, Elk Hunting Seasons, 2026 (Wyoming Game and Fish Commission)",
+     "published": "2026-04-22",
+     "retrieved_utc": "2026-12-04T13:29:17Z"
+    },
+    "wgfd_media_33698.pdf": {
+     "url": "https://wgfd.wyo.gov/media/33698/download",
+     "title": "Chapter 11, Upland Game Bird and Small Game Hunting Seasons (Wyoming Game and Fish Commission); includes the pheasant hunt areas, the Springer permit hunts and the Pheasant Special Management Permit",
+     "published": "2026-04-22",
+     "retrieved_utc": "2026-12-04T14:07:02Z"
+    },
+    "wgfd_media_33699.pdf": {
+     "url": "https://wgfd.wyo.gov/media/33699/download",
+     "title": "Chapter 14, Migratory Game Bird Hunting Seasons and Light Goose Conservation Order (Wyoming Game and Fish Commission); holds the limited quota and general sandhill crane seasons, quotas and hunt area descriptions",
+     "published": "2026-04-22",
+     "retrieved_utc": "2026-12-04T14:01:00Z"
+    },
+    "wgfd_media_33700.pdf": {
+     "url": "https://wgfd.wyo.gov/media/33700/download",
+     "title": "Chapter 15, Wild Bison Recreational Hunting Seasons (Wyoming Game and Fish Commission)",
+     "published": "2026-04-22",
+     "retrieved_utc": "2026-12-04T13:29:21Z"
+    },
+    "wgfd_media_33701.pdf": {
+     "url": "https://wgfd.wyo.gov/media/33701/download",
+     "title": "Chapter 20, Wild Turkey Hunting Seasons (Wyoming Game and Fish Commission)",
+     "published": "2026-04-22",
+     "retrieved_utc": "2026-12-04T13:32:20Z"
+    },
+    "wgfd_media_33850.pdf": {
+     "url": "https://wgfd.wyo.gov/media/33850/download",
+     "title": "2026 Regulation brochure for antelope, deer and elk (WGFD)",
+     "published": "2026-06-15",
+     "retrieved_utc": "2026-12-04T13:29:12Z"
+    },
+    "wgfd_media_33960.pdf": {
+     "url": "https://wgfd.wyo.gov/media/33960/download",
+     "title": "2026 Upland Game Bird and Small Game, Migratory Game Bird and Wild Turkey Hunting Brochure",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T21:24:34Z"
+    },
+    "wgfd_media_34010.pdf": {
+     "url": "https://wgfd.wyo.gov/media/34010/download",
+     "title": "Chapter 44, Regulation for Issuance of Licenses, Permits, Stamps, Tags, Preference Points and Competitive Raffle Chances (Wyoming Game and Fish Commission)",
+     "published": "2026-07-15",
+     "retrieved_utc": "2026-12-04T13:29:09Z"
+    },
+    "wgfd_media_34090.pdf": {
+     "url": "https://wgfd.wyo.gov/media/34090/download",
+     "title": "2026-27 Furbearing Animal Hunting or Trapping Seasons Brochure",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T21:24:37Z"
+    },
+    "wgfd_media_34091.pdf": {
+     "url": "https://wgfd.wyo.gov/media/34091/download",
+     "title": "Gray Wolf, Wyoming Game and Fish Commission 2026 Regulations (hunting brochure)",
+     "published": "2026-08-11",
+     "retrieved_utc": "2026-12-04T13:34:38Z"
+    },
+    "wgfd_media_34092.pdf": {
+     "url": "https://wgfd.wyo.gov/media/34092/download",
+     "title": "Mountain Lion, Wyoming Game and Fish Commission 2026 Regulations (hunting brochure)",
+     "published": "2026-08-11",
+     "retrieved_utc": "2026-12-04T13:34:35Z"
+    },
+    "wgfd_news_commissioners-vote-increase-nr-preference-point-prices.html": {
+     "url": "https://wgfd.wyo.gov/news-events/commissioners-vote-increase-non-resident-preference-point-prices",
+     "title": "Commissioners vote to increase non-resident preference point prices (WGFD news release)",
+     "published": "2026-04-21",
+     "retrieved_utc": "2026-12-04T13:31:28Z"
+    },
+    "wgfd_page_application-dates-deadlines.html": {
+     "url": "https://wgfd.wyo.gov/licenses-applications/application-dates-deadlines",
+     "title": "Application Dates & Deadlines (WGFD web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:28:11Z"
+    },
+    "wgfd_page_landowner-licenses.html": {
+     "url": "https://wgfd.wyo.gov/licenses-applications/landowner-licenses",
+     "title": "Landowner Licenses (WGFD web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:28:44Z"
+    },
+    "wgfd_page_leftover-licenses.html": {
+     "url": "https://wgfd.wyo.gov/licenses-applications/leftover-licenses",
+     "title": "Leftover Licenses (WGFD web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:28:33Z"
+    },
+    "wgfd_page_license-fee-list.html": {
+     "url": "https://wgfd.wyo.gov/licenses-applications/license-fee-list",
+     "title": "License Fee List (WGFD web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:28:32Z"
+    },
+    "wgfd_page_licenses-applications.html": {
+     "url": "https://wgfd.wyo.gov/licenses-applications",
+     "title": "Licenses & Applications (WGFD web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:28:38Z"
+    },
+    "wgfd_page_licensing-and-applications-faqs.html": {
+     "url": "https://wgfd.wyo.gov/licenses-applications/licensing-and-applications-faqs",
+     "title": "Licensing and Applications FAQs (WGFD web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:28:36Z"
+    },
+    "wgfd_page_preference-points.html": {
+     "url": "https://wgfd.wyo.gov/hunting-trapping/preference-points",
+     "title": "Preference Points (WGFD web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:28:35Z"
+    },
+    "wgfd_page_understanding-draw.html": {
+     "url": "https://wgfd.wyo.gov/wyoming-wildlife/wyoming-wildlife-magazine/understanding-draw",
+     "title": "Understanding the Draw (Wyoming Wildlife magazine article, WGFD web page)",
+     "published": "2024-04-01",
+     "retrieved_utc": "2026-12-04T13:31:25Z"
+    },
+    "wgfd_page_wyoming-super-tag-raffle.html": {
+     "url": "https://wgfd.wyo.gov/licenses-applications/wyoming-super-tag-raffle",
+     "title": "Wyoming Super Tag Raffle (WGFD web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:28:41Z"
+    },
+    "wgfd_regs_CH-4_SOS.pdf": {
+     "url": "https://wgfd.wyo.gov/sites/default/files/content/PDF/Regulations/CH-4_SOS.pdf",
+     "title": "Chapter 4, Furbearing Animal Hunting or Trapping Seasons (Wyoming Game and Fish Commission); Section 6 covers Limited Quota Furbearing Animal Trapping Area Permits and their drawing",
+     "published": "2021-07-14",
+     "retrieved_utc": "2026-12-04T14:07:03Z"
+    }
+   }
+  },
+  "idaho": {
+   "st": "ID",
+   "from": "state-data/id/sources/source_record.json",
+   "files": {
+    "130104.pdf": {
+     "url": "https://files.dfm.idaho.gov/dfm-admin-website/rules/current/13/130104.pdf",
+     "title": "IDAPA 13.01.04 Rules Governing Licensing (current)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-20T12:50:51Z"
+    },
+    "130108.pdf": {
+     "url": "https://files.dfm.idaho.gov/dfm-admin-website/rules/current/13/130108.pdf",
+     "title": "IDAPA 13.01.08 Rules Governing Taking of Big Game Animals (current)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-20T12:50:54Z"
+    },
+    "2026_lap_brochure_web.pdf": {
+     "url": "https://idfg.idaho.gov/sites/default/files/2026_lap_brochure_web.pdf",
+     "title": "Idaho 2026 Landowner Appreciation Program - Deer, Elk, Pronghorn and Bear",
+     "published": "2026-04-22",
+     "retrieved_utc": "2026-12-04T13:29:28Z"
+    },
+    "lph_brochure_2026_final_web.pdf": {
+     "url": "https://idfg.idaho.gov/sites/default/files/lph_brochure_2026_final_web.pdf",
+     "title": "Idaho 2026 Landowner Permission Hunts Deer, Elk, and Pronghorn",
+     "published": "2026-06-02",
+     "retrieved_utc": "2026-12-04T13:29:30Z"
+    },
+    "page_licenses_controlled_apply.html": {
+     "url": "https://idfg.idaho.gov/licenses/controlled/apply",
+     "title": "Controlled hunt Application Information (web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:28:19Z"
+    },
+    "page_licenses_tag_controlled.html": {
+     "url": "https://idfg.idaho.gov/licenses/tag/controlled",
+     "title": "Controlled Hunt Information (web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:28:17Z"
+    },
+    "page_licenses_tag_otc.html": {
+     "url": "https://idfg.idaho.gov/licenses/tag/otc",
+     "title": "General Season (OTC) Tag Information (web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:28:22Z"
+    },
+    "page_licenses_tag_quotas_nonresident.html": {
+     "url": "https://idfg.idaho.gov/licenses/tag/quotas/nonresident",
+     "title": "Nonresident General Season Deer and Elk Tags (web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:28:23Z"
+    },
+    "page_licenses_tag_second.html": {
+     "url": "https://idfg.idaho.gov/licenses/tag/second",
+     "title": "Second Tags (web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:28:26Z"
+    },
+    "page_second_application_period_unclaimed_leftover.html": {
+     "url": "https://idfg.idaho.gov/item/tag/controlled-hunt/big-game/unclaimed",
+     "title": "Second Application Period and Unclaimed / Leftover Controlled Hunt Tags (web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:29:45Z"
+    },
+    "page_superhunt.html": {
+     "url": "https://idfg.idaho.gov/superhunt",
+     "title": "Super Hunt (web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:28:30Z"
+    },
+    "page_tag_quotas-resident.html": {
+     "url": "https://idfg.idaho.gov/tag/quotas-resident",
+     "title": "Resident Elk Tag Quotas (web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:28:33Z"
+    },
+    "page_tag_returns.html": {
+     "url": "https://idfg.idaho.gov/tag/returns",
+     "title": "Returned Sold-Out Tags (web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:29:47Z"
+    },
+    "page_tag_returns_2026-12-23.html": {
+     "url": "https://idfg.idaho.gov/tag/returns",
+     "title": "IDFG Returned Sold-Out Tags page (fetched again for 2027 sale dates)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T22:57:29Z"
+    },
+    "sage-grouse-seasons-rules-2026-2027.pdf": {
+     "url": "https://idfg.idaho.gov/sites/default/files/sage-grouse-seasons-rules-2026-2027.pdf",
+     "title": "Idaho 2026-2027 Sage-grouse Seasons and Rules (full)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-23T22:57:10Z"
+    },
+    "seasons-rules-big-game-2026.pdf": {
+     "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+     "title": "Idaho Big Game 2026 Seasons and Rules",
+     "published": "2026-09-03",
+     "retrieved_utc": "2026-12-04T13:28:09Z"
+    },
+    "seasons-rules-big-game-2026_rev2026-12-08.pdf": {
+     "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+     "title": "Idaho Big Game 2026 Seasons & Rules (revision of Dec 8, 2026)",
+     "published": "2026-12-08",
+     "retrieved_utc": "2026-12-23T17:38:46Z"
+    },
+    "seasons-rules-big-game-supplemental-proclamation-2026-2.pdf": {
+     "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2026-2.pdf",
+     "title": "2026 Nonresident General Tags and Tags Allocated to Outfitters (Nonresident Supplemental Proclamation)",
+     "published": "2025-10-28",
+     "retrieved_utc": "2026-12-04T13:28:12Z"
+    },
+    "seasons-rules-big-game-supplemental-proclamation-2027.pdf": {
+     "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+     "title": "2027 Nonresident Supplement for General Season Deer and Elk (Nonresident Supplemental Proclamation)",
+     "published": "2026-10-16",
+     "retrieved_utc": "2026-12-04T13:28:14Z"
+    },
+    "seasons-rules-migratory-2026-27.pdf": {
+     "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+     "title": "Idaho Migratory Game Bird 2026-2027 Seasons & Rules",
+     "published": "2026-11-20",
+     "retrieved_utc": "2026-12-04T13:54:30Z"
+    },
+    "seasons-rules-moose-sheep-goat-2025-26.pdf": {
+     "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+     "title": "Idaho Moose, Bighorn Sheep & Mountain Goat 2025 & 2026 Seasons & Rules",
+     "published": "2026-03-30",
+     "retrieved_utc": "2026-12-04T13:29:21Z"
+    },
+    "seasons-rules-upland-game-2026-2027_0.pdf": {
+     "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+     "title": "Idaho Upland Game, Turkey & Furbearer 2026 & 2027 Seasons & Rules",
+     "published": "2026-10-28",
+     "retrieved_utc": "2026-12-04T13:54:28Z"
+    }
+   }
+  }
+ }
+}

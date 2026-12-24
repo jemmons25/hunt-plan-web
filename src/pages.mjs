@@ -16,7 +16,7 @@ try {
 // Section modules written by other areas, each exporting pages() → [{path, ...}]. Each is optional: a module
 // that does not exist yet is skipped, so the build works while they are written. Any other error is real and
 // stops the build. Their pages are added after this file's own; a duplicate path is skipped (first one wins).
-const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs'];
+const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs'];
 const SECTIONS = [];
 const PROFILE = typeof process !== 'undefined' && process.env.HUNTPLAN_BUILD_PROFILE === '1'; // build.mjs profile output
 for (const spec of SECTION_MODULES) {
@@ -31,6 +31,11 @@ for (const spec of SECTION_MODULES) {
 /** Section modules that also write data files export emit(outDir); build.mjs calls this once after the pages. */
 export function emitSections(out) {
   for (const [, mod] of SECTIONS) if (typeof mod.emit === 'function') mod.emit(out);
+}
+
+/** Static non-page files from section modules that export files() → [{ path, content }] (e.g. dist/deadlines/*.ics). */
+export function sectionFiles() {
+  return SECTIONS.flatMap(([, mod]) => (typeof mod.files === 'function' ? mod.files() : []));
 }
 
 const huntIndex = (slug) => (typeof HP.huntIndex === 'function' ? HP.huntIndex(slug) : []);

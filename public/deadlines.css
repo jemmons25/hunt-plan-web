@@ -1,0 +1,32 @@
+/* Draw deadlines (/deadlines/, /<state>/draws/). Same tokens as styles.css and hunts.css; no new colors or fonts. */
+.dl-table { min-width: 1240px; table-layout: fixed; }
+.dl-c-date { width: 112px; } .dl-c-state { width: 96px; } .dl-c-draw { width: 250px; } .dl-c-d { width: 150px; }
+.dl-c-fee { width: 170px; } .dl-c-src { width: 190px; }
+.dl-table td { overflow-wrap: anywhere; }
+.dl-table td { font-size: .86rem; }
+.dl-table .dl-when { white-space: nowrap; font-weight: 600; }
+.dl-month th { background: var(--cream); color: var(--forest); font-family: var(--font-head); font-size: 1rem; }
+.dl-today td { background: var(--sand); color: var(--forest); font-weight: 600; border-top: 3px solid var(--accent-dk); }
+.dl-past td { color: var(--muted); }
+.dl-none { color: var(--muted); font-style: italic; }
+.dl-time { white-space: nowrap; }
+.dl-cite q { color: var(--muted); }
+.dl-ics { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0; list-style: none; margin: 0 0 18px; }
+.dl-jump { columns: 2 320px; column-gap: 28px; }
+.dl-jump li { break-inside: avoid; margin-bottom: 4px; }
+.dl-draw { margin: 0 0 22px; }
+.dl-draw h3 { margin-top: 0; }
+.dl-list { margin: 0; padding-left: 18px; }
+.dl-kv { margin: 4px 0 0; }
+.dl-kv div { display: grid; grid-template-columns: minmax(110px, 160px) 1fr; gap: 10px; padding: 3px 0; border-bottom: 1px dotted var(--line); }
+.dl-kv div:last-child { border-bottom: 0; }
+.dl-kv dt { font-weight: 600; color: var(--forest); }
+.dl-kv dd { margin: 0; }
+.dl-steps { padding-left: 22px; }
+.dl-steps > li { margin-bottom: 12px; }
+.dl-sub { min-width: 0; }
+.dl-sources summary { cursor: pointer; font-weight: 600; color: var(--forest); }
+.dl-filters[hidden] { display: none; }
+.dl-filters .tool-field { flex: 0 1 240px; }
+.dl-count { margin: 0; align-self: center; }
+@media (max-width: 560px) { .dl-kv div { grid-template-columns: 1fr; gap: 0; } }

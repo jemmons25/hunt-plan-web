@@ -47,6 +47,11 @@
   Cache-Control: public, max-age=86400
   Content-Type: application/manifest+json
 
+# Draw-date calendars (src/deadlines-pages.mjs files()). Rebuilt with the data, so keep them short-lived.
+/deadlines/*.ics
+  Content-Type: text/calendar; charset=utf-8
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
 /version.json
   Cache-Control: no-store
 
