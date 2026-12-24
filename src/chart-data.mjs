@@ -130,7 +130,7 @@ export function speciesByStateChart() {
   const states = withData();
   const count = (s, g) => chartHunts(s.slug).filter((h) => h.group === g).length;
   const rows = BIG_GAME_GROUPS.map(cap)
-    .map((g) => ({ label: g, values: states.map((s) => count(s, g)) }))
+    .map((g) => ({ label: g === 'Bighorn sheep' ? 'Bighorn and Dall sheep' : g, values: states.map((s) => count(s, g)) }))
     .sort((a, b) => b.values.filter(Boolean).length - a.values.filter(Boolean).length || b.values.reduce((x, y) => x + y, 0) - a.values.reduce((x, y) => x + y, 0));
   if (!states.length) return '';
   return chartCard({

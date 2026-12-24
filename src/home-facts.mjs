@@ -5,7 +5,7 @@
 // and the page leaves that figure out.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { westernManifest } from './western-data.mjs';
+import { westernManifest, westernState } from './western-data.mjs';
 import { CROSS_STATE } from './western-slugs.mjs';
 import { PLANNER_CACHE } from './plan-emit.mjs';
 import { KIND_WORDS } from './plan-pages.mjs';
@@ -22,6 +22,12 @@ function plannerMeta(slug) {
   } catch {
     return null;
   }
+}
+
+/** Hunts of the current season, as the Hunt Finder counts them (New Mexico also keeps its earlier hunt numbers). */
+function currentHunts(slug) {
+  const st = westernState(slug);
+  return st ? st.hunts.filter((h) => h.current !== false).length : null;
 }
 
 /** The plain-words point kinds of a state's draws, from the planner's point systems: ['Preference points', ...] or null. */
@@ -56,7 +62,7 @@ export function homeFacts(appStates = []) {
       name: e.name,
       agency: agencyName(e.slug, (m && m.agency) || prev.agency),
       // Idaho's hunt pages are its app pack's; its draws, rules and glossary come from the western import.
-      hunts: prev.appPack ? prev.hunts : m && m.huntPages !== false ? num(c.hunts) : null,
+      hunts: prev.appPack ? prev.hunts : m && m.huntPages !== false ? currentHunts(e.slug) ?? num(c.hunts) : null,
       draws: num(c.draws),
       regulations: num(c.regulations),
       glossary: num(c.glossary),

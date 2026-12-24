@@ -27,6 +27,7 @@
 .ch-cols.has-on li:not(.is-on) .ch-fill { background: #a9b8a0; }
 .ch-cols.has-on li.is-on .ch-fill { background: var(--hot); }
 .ch-cols.has-on li.is-on .ch-tick { color: var(--ink); font-weight: 700; }
+.ch-cols li:has(> .ch-tick.visually-hidden) .ch-col { margin-bottom: 1.6em; }
 .ch-cols li.is-past .ch-fill { background: #c9c0ae; }
 .ch-cols li:hover .ch-fill, .ch-cols li.is-tip .ch-fill { filter: brightness(.82); }
 .ch-months .ch-fill { background: var(--hot); }

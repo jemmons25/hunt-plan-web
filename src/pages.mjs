@@ -14,7 +14,7 @@ import { CHART_ASSETS, deadlineChart, stateCharts, westSeasonChart, statesBarCha
 import { featuredTourHtml, mapCounts, pointTable, tracedLineHtml, westMap } from './charts-home.mjs';
 import { PLAN_CSS, pointSystemCharts } from './charts-planner.mjs';
 import { CHARTS_UI, PRICING_STYLES, coverageChart, coverageRows, featuredTour, stateCoverageChart } from './charts-pricing.mjs';
-import { TRUST_ASSETS, TRUST_CSS, bestTrace, coverageChart, dateWords, freshChart, loadedChart, publishedDate, sourceCardFacts, stateCoverageChart, traceFigure, trustStats } from './charts-trust.mjs';
+import { TRUST_ASSETS, TRUST_CSS, bestTrace, coverageChart as fieldCoverageChart, dateWords, freshChart, loadedChart, publishedDate, sourceCardFacts, stateCoverageChart as stateFieldChart, traceFigure, trustStats } from './charts-trust.mjs';
 
 // Hunt, unit and video pages live in src/hunt-pages.mjs (another area). Load it as a
 // namespace so the build keeps working while its exports change: extraPages() (the
@@ -746,7 +746,7 @@ ${app('pricing')}`,
   const sourceCharts = (s) => `${TRUST_ASSETS}
   ${traceFigure(s.slug)}
   <h2 class="h-sub">What is in ${esc(s.name)}’s files</h2>
-  ${stateCoverageChart(s)}
+  ${stateFieldChart(s)}
   ${freshChart({ only: s.slug })}`;
   const pubText = (v) => (publishedDate(v) ? esc(dateWords(publishedDate(v))) : '<span class="small">Not stated</span>');
   for (const s of LIVE_STATES) {
@@ -1167,7 +1167,7 @@ ${app('report')}`
   ${trustStats()}
   <h2 class="h-sub">What we hold</h2>
   ${loadedChart()}
-  ${coverageChart()}
+  ${fieldCoverageChart()}
   ${freshChart()}
   ${traceFigure(bestTrace())}
   <h2 class="h-sub" id="states">State by state</h2>

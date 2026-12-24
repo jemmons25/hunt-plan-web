@@ -7,6 +7,8 @@ separate chart data and no charting library.
 |---|---|
 | `public/js/charts.js` | The markup: bars, columns, split bar, heat table, season strip, tag comparison, odds by point level, lines by year. Pure strings, used by the build, by the western hunt-page Function and by the Pro panels in the browser |
 | `src/chart-data.mjs` | The figures for the free charts, counted from the public hunt rows |
+| `src/charts-<area>.mjs` | The figures and markup only one kind of page uses: home, states, statepage, huntlists, huntpage, units, planner, rules, pricing, trust |
+| `public/js/finder-charts.js`, `planner-charts.js`, `huntpage-charts.js`, `deadlines-core.js`, `tools-charts.js` | Charts redrawn in the browser from the page's own data |
 | `public/charts.css`, `public/js/charts-ui.js` | Look, tooltips, grow-in |
 | `tests/charts.test.mjs` | Counts, bins, dates, escaping |
 
