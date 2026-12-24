@@ -9,6 +9,7 @@ import { LIVE_STATES } from './states.mjs';
 import { esc, NOT_PUBLISHED, isBlank, shown, num, fmtInt, fmtPct, plural, fmtDate, factsList, extLink, HUNTS_CSS, proLock } from './hunt-html.mjs';
 import { stateData, publicFields } from './site-data.mjs';
 import { landChart } from './chart-data.mjs';
+import { appFacts, listHead, seasonAttr, tagAttr } from './charts-huntlists.mjs';
 
 export { NOT_PUBLISHED, isBlank, shown, num, fmtInt, fmtPct, plural, fmtDate, factsList, extLink, HUNTS_CSS, proLock };
 
@@ -376,15 +377,29 @@ export function tagCountText(h) {
   return text;
 }
 
-/** Hunt list table rows linking to hunt pages. */
-export function huntRowsTable(ctx, codes, { showSpecies = true } = {}) {
+/**
+ * Hunt list table rows linking to hunt pages. `sortFor` = the id of the table's heading: adds the sort keys that
+ * public/js/huntlists-table.js reads (hunt list pages, with src/charts-huntlists.mjs listTools and LIST_STYLES).
+ */
+export function huntRowsTable(ctx, codes, { showSpecies = true, sortFor = '' } = {}) {
   const rows = codes.map((c) => ctx.huntByCode.get(String(c))).filter(Boolean);
   if (!rows.length) return '';
+  if (sortFor)
+    return `<div class="hl-box" data-for="${esc(sortFor)}"><table class="table table-compact hunt-list hl">${listHead(['h', 'n', 'w', 's', 't'], { t: `${ctx.year || ''} tags`.trim() })}<tbody>${rows
+      .map(({ hunt: h, path }) => {
+        const tags = shown(tagCountText(h));
+        const f = huntFacts(ctx, h);
+        return `<tr><td><a href="/${path}">${esc(h.huntCode)}</a></td><td>${esc(h.name)}</td><td>${esc(shown(weaponLabel(ctx, h)))}</td><td${seasonAttr(f)}>${esc(seasonText(h))}</td><td${tagAttr(f, tags)}>${esc(tags)}</td></tr>`;
+      })
+      .join('')}</tbody></table></div>`;
   return `<div class="table-scroll"><table class="table table-compact hunt-list"><thead><tr><th>Hunt</th><th>Name</th>${showSpecies ? '<th>Species</th>' : ''}<th>Weapon</th><th>Season</th><th>${esc(ctx.year || '')} tags</th></tr></thead><tbody>${rows
     .map(({ hunt: h, path }) => {
       return `<tr><td><a href="/${path}"><strong>${esc(h.huntCode)}</strong></a></td><td>${esc(h.name)}</td>${showSpecies ? `<td>${esc(h.species)}</td>` : ''}<td>${esc(weaponLabel(ctx, h))}</td><td>${esc(seasonText(h))}</td><td>${esc(shown(tagCountText(h)))}</td></tr>`;
     })
     .join('')}</tbody></table></div>`;
 }
+
+/** A hunt's record for the hunt list charts and sort keys. */
+export const huntFacts = (ctx, h) => appFacts(h, ctx.s, { weapon: weaponLabel(ctx, h), tagText: tagCountText(h) });
 
 export const stateCtxs = () => LIVE_STATES.map((s) => stateCtx(s.slug));

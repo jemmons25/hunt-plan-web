@@ -12,13 +12,14 @@ import { esc, pageHead, crumbs, disclaimerBlock } from './layout.mjs';
 import { stateData } from './site-data.mjs';
 import {
   stateCtx, huntSlug, isBlank, shown, fmtInt, fmtDate, factsList, extLink, HUNTS_CSS, proLock, landRowForHunt, landPanel,
-  tmaList, wildernessList, videoTour, speciesOrder, weaponLabel, seasonText, huntRowsTable, tagCountText, isDeer, plural, NOT_PUBLISHED, appFile,
+  tmaList, wildernessList, videoTour, speciesOrder, weaponLabel, seasonText, huntRowsTable, tagCountText, isDeer, plural, NOT_PUBLISHED, appFile, huntFacts,
 } from './hunt-common.mjs';
 import { unitPages } from './unit-pages.mjs';
 import { videoPages } from './video-pages.mjs';
 import { premiumPages } from './premium-pages.mjs';
 import { unitLocatorSvg } from './map-pages.mjs';
 import { idfgLandChart, tagBinsBySpecies } from './chart-data.mjs';
+import { LIST_SCRIPTS, LIST_STYLES, listTools, speciesCharts, speciesIndex } from './charts-huntlists.mjs';
 import { fromAppHunt } from '../public/js/finder-core.js';
 import { CHART_ASSETS, chartCard, seasonStrip, tagCompare } from '../public/js/charts.js';
 
@@ -362,18 +363,22 @@ function huntIndexPage(ctx) {
     if (!bySp.has(e.hunt.species)) bySp.set(e.hunt.species, []);
     bySp.get(e.hunt.species).push(e.code);
   }
-  const groups = order.filter((sp) => bySp.has(sp));
+  const recs = new Map(ctx.huntEntries.map((e) => [e.code, huntFacts(ctx, e.hunt)]));
+  const groups = order.filter((sp) => bySp.has(sp)).map((sp) => ({ label: sp, id: huntSlug(sp), codes: bySp.get(sp), recs: bySp.get(sp).map((c) => recs.get(c)) }));
   return {
     path: `${state}/hunts/`,
     title: `${s.name} hunts ${ctx.year} — every hunt code by species`,
     description: `All ${ctx.huntEntries.length} ${s.name} hunts in the ${ctx.year} data, grouped by species, with weapon, season dates and tag numbers from ${s.agencyShort}.`,
     bodyClass: 'hunt-index',
+    styles: LIST_STYLES,
     body: `${crumbs([['/', 'Home'], ['/states/', 'States'], [`/${state}/`, s.name], [`/${state}/hunts/`, 'Hunts']])}
-${pageHead(`${esc(s.name)} · ${esc(ctx.year)} data`, `${esc(s.name)} hunts`, `${esc(ctx.huntEntries.length.toLocaleString('en-US'))} hunts from the ${esc(s.name)} app, grouped by species. Use your browser's find (Ctrl+F / ⌘F) to search this page, or the <a href="/hunts/">Hunt Finder</a> to filter.`)}
-${HUNTS_CSS}
+${pageHead(`${esc(s.name)} · ${esc(ctx.year)} data`, `${esc(s.name)} hunts`, `${esc(ctx.huntEntries.length.toLocaleString('en-US'))} hunts from the ${esc(s.name)} app, grouped by species. Sort and filter them here, or search every state in the <a href="/hunts/">Hunt Finder</a>.`)}
+${LIST_SCRIPTS}
 <section class="section section-tight"><div class="wrap">
-  <nav class="jump" aria-label="Species">${groups.map((sp) => `<a href="#${esc(huntSlug(sp))}">${esc(sp)} <span>${bySp.get(sp).length}</span></a>`).join('')}</nav>
-  ${groups.map((sp) => `<h2 class="h-sub" id="${esc(huntSlug(sp))}">${esc(sp)} <span class="count">${esc(plural(bySp.get(sp).length, 'hunt'))}</span></h2>${huntRowsTable(ctx, bySp.get(sp), { showSpecies: false })}`).join('\n')}
+  ${speciesIndex(groups.map((g) => ({ label: g.label, href: `#${g.id}`, count: g.codes.length, recs: g.recs })), { state: s.name })}
+  ${ctx.videos.size ? `<p class="hl-video"><a class="btn btn-ghost btn-ghost-dark btn-sm" href="/${state}/videos/">Watch the unit video tours</a></p>` : ''}
+  ${listTools([...recs.values()])}
+  ${groups.map((g) => `<section class="hl-species"><h2 class="h-sub" id="${esc(g.id)}">${esc(g.label)} <span class="count">${esc(plural(g.codes.length, 'hunt'))}</span></h2>${speciesCharts({ recs: g.recs, label: g.label.toLowerCase(), level: 'h3' })}${huntRowsTable(ctx, g.codes, { sortFor: g.id })}</section>`).join('\n')}
   ${ctx.hidden ? `<p class="small">${esc(plural(ctx.hidden, 'hunt line'))} the ${esc(s.name)} app does not show yet (over-the-counter only species) are left out here too.</p>` : ''}
   <p class="small">Seasons, weapons and tag counts are free. Draw odds, applicants, history and harvest are part of a <a href="/pricing/">${esc(s.name)} subscription</a>.</p>
   ${disclaimerBlock()}
