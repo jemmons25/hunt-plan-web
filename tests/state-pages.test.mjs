@@ -120,7 +120,7 @@ test('every western state page: summary, facts, notes, species, gaps, sources, a
     assert.ok(!/apps\.apple\.com|play\.google\.com/.test(html), `${slug}: no store link`);
     has(`href="/sources/${slug}/"`, 'sources page link');
     has('href="/plan/"', 'planner link');
-    has(`href="/deadlines/?state=${slug}"`, 'deadlines link');
+    if (!skipData) has(`href="/deadlines/?state=${slug}"`, 'deadlines link'); // /deadlines/ exists only with the western data
     for (const w of PAID_WORDS) assert.ok(!html.includes(w), `${slug}: no paid field "${w}"`);
     assert.ok(!/class="[^"]*\bodds-/.test(html) && !/data-odds/.test(html), `${slug}: no odds widgets on the free state page`);
   }
