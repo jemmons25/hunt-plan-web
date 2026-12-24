@@ -143,6 +143,42 @@ function harvestBlock(f) {
   return section('Harvest', out.join(''));
 }
 
+/* ------------------------------------------------------------ withheld -- */
+
+// Agency text left off the free page because it prints a paid figure (src/western-fields.mjs withholdPaidText),
+// kept verbatim on the paid record's `withheld` list with its source: a quoted line, a sentence of the agency's
+// prose, or a whole field (California's quota-filled date and the agency-texts-disagree note).
+const where = (s) => (s && typeof s === 'object' ? [s.file, s.page != null ? `page ${s.page}` : null, s.sheet, s.table].filter((x) => !blank(x)).join(', ') : '');
+
+function fieldValue(v, key) {
+  if (blank(v)) return '';
+  if (typeof v !== 'object') return `<p class="small"><strong>${esc(String(key).replace(/_/g, ' '))}:</strong> ${esc(v)}</p>`;
+  if (Array.isArray(v)) return v.map((x) => fieldValue(x, key)).join('');
+  const parts = [];
+  for (const [k, x] of Object.entries(v)) {
+    if (blank(x) || /^_/.test(k)) continue;
+    if ((k === 'source' || /_source$/.test(k)) && typeof x === 'object' && !Array.isArray(x)) parts.push(srcLine(x));
+    else if (/^(note|plain_words|text)$/.test(k) && typeof x === 'string') parts.push(`<p>${esc(x)}</p>`);
+    else if (!['file', 'page', 'url'].includes(k)) parts.push(fieldValue(x, k));
+  }
+  if (v.file || v.url) parts.push(srcLine(v));
+  return parts.join('');
+}
+
+function withheldBlock(list) {
+  if (!Array.isArray(list) || !list.length) return '';
+  const items = list.map((w) => {
+    const src = where(w.source);
+    const from = src ? `<p class="small">Source: ${esc(src)}</p>` : '';
+    if (w.kind === 'field') {
+      const key = (w.paths && w.paths[0] ? w.paths[0].split('.').pop() : '').replace(/\[\d+\]$/, '');
+      return `<li>${fieldValue(w.value, key)}${w.value && typeof w.value === 'object' && (w.value.source || w.value.file) ? '' : from}</li>`;
+    }
+    return `<li>${w.kind === 'sentence' ? `<p>${esc(w.text)}</p>` : `<code class="agency-line">${esc(w.text)}</code>`}${from}</li>`;
+  });
+  return section('Agency text with draw figures', `<p class="small">These lines and sentences print draw or harvest figures, so the free page leaves them out. They are shown here as the agency printed them.</p><ul class="source-list">${items.join('')}</ul>`);
+}
+
 /* --------------------------------------------------------------- panel -- */
 
 /** Fill the mount point with the paid panel (exported for tests). */
@@ -151,7 +187,7 @@ export function render(el, data) {
   const odds = Array.isArray(h.odds) ? h.odds : [];
   const history = Array.isArray(h.history) ? h.history : [];
   const agency = el.dataset.agency || 'the agency';
-  const inner = [oddsBlocks(odds), historyBlock(history), harvestBlock(h.features)].filter(Boolean).join('');
+  const inner = [oddsBlocks(odds), historyBlock(history), harvestBlock(h.features), withheldBlock(h.withheld)].filter(Boolean).join('');
   el.innerHTML = `<section class="paid-panel" aria-labelledby="paid-h"><div class="pro-lock-head"><span class="pill pill-pro">Pro</span><h2 id="paid-h">Draw odds, history and harvest</h2></div>
 ${inner || `<p>${NP} by ${esc(agency)}: no draw or harvest figures for this hunt in HuntPlan's data.</p>`}
 <p class="small">Odds are ${esc(agency)}'s own figures from past draws, not a promise of a tag. Confirm with the agency before applying.</p></section>`;

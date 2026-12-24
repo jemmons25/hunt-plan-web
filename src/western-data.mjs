@@ -39,7 +39,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CROSS_STATE, CROSS_STATE_SLUGS, WESTERN_SLUGS } from './western-slugs.mjs';
-import { huntListingRows, huntRefs, paidTextIndex, withholdPaidText } from './western-fields.mjs';
+import {
+  holdsPaidLine, huntListingRows, huntRefs, normText, numberTokens, paidTextIndex, proShownTexts, withheldCollector, withheldTexts, withholdPaidText,
+} from './western-fields.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 export const WESTERN_CACHE_DIR = () => resolve(process.env.HUNTPLAN_WESTERN_CACHE || join(ROOT, '.cache', 'western'));
@@ -106,7 +108,8 @@ export function westernState(slug, { includeIdahoHunts = false } = {}) {
     // withholdPaidText: agency text that also prints a paid figure (a draw report line, a Digest row, a statistics
     // table, a success rate) and working notes leave the public records here, so no public output built from them
     // (shards, pages, lists, rules, glossary, deadlines, planner) can carry them (src/western-fields.mjs).
-    const filter = (value, extra = {}) => withholdPaidText(slug, value, { ...textFilter(slug), ...extra });
+    // Everything taken out (working notes aside) is kept for the paid side: per hunt on f.withheld.hunts (the
+    // PaidHunt `withheld` list), other records on f.withheld.state (src/western-fields.mjs withheldCollector).
     const pub = () =>
       load(slug, 'pub', () => {
         const doc = readCache(slug, 'hunts.pub.json');
@@ -114,13 +117,32 @@ export function westernState(slug, { includeIdahoHunts = false } = {}) {
         const f = textFilter(slug);
         const hunts = doc.hunts.map((h) => {
           const before = { ...f.stats };
-          const out = withholdPaidText(slug, h, { ...f, success: true });
+          const c = withheldCollector();
+          const out = withholdPaidText(slug, h, { ...f, success: true, onWithhold: c.onWithhold });
           if (f.stats.lines !== before.lines || f.stats.texts !== before.texts) f.stats.hunts = (f.stats.hunts || 0) + 1;
+          if (c.items.length) f.withheld.hunts.set(h.code, c.items);
+          // tags_as_printed is only the agency's word for an unlimited tag count ("Unlimited", "UNL"), as
+          // scripts/sync-western-data.mjs mergeLines writes it now; an older cache also carried other quota text
+          // there (Montana's lion harvest quota "Male Quota - | … | Overall Quota UNL"), which the Quota box shows.
+          if (out.tags_as_printed != null && !/^\s*(unlimited|unl)\.?\s*$/i.test(String(out.tags_as_printed))) out.tags_as_printed = null;
           return out;
         });
-        return { ...doc, hunts, unattachedLines: withholdPaidText(slug, doc.unattachedLines || [], { ...f, success: true }) };
+        const c = withheldCollector({ file: 'hunts.json' });
+        const unattachedLines = withholdPaidText(slug, doc.unattachedLines || [], { ...f, success: true, onWithhold: c.onWithhold });
+        f.withheld.state.push(...c.items);
+        return { ...doc, hunts, unattachedLines };
       });
-    const records = (name) => load(slug, `rec:${name}`, () => filter((readCache(slug, name) || { records: [] }).records || []));
+    // Regulations, glossary, draws, planner notes: a withheld text that no hunt's Pro section shows is marked
+    // paid_not_in_pro, so its page says it is left out because it prints draw figures, not "part of Pro".
+    const filter = (value, file) => {
+      const f = textFilter(slug);
+      const c = withheldCollector({ file });
+      const notInPro = emptyHunts ? null : ((texts) => { pub(); return !texts.every((t) => proHolds(slug, t)); }); // (hunts read only then)
+      const out = withholdPaidText(slug, value, { ...f, onWithhold: c.onWithhold, notInPro });
+      f.withheld.state.push(...c.items);
+      return out;
+    };
+    const records = (name) => load(slug, `rec:${name}${emptyHunts ? ':nohunts' : ''}`, () => filter((readCache(slug, name) || { records: [] }).records || [], name));
     const o = { slug, st: entry.st.toUpperCase(), name: entry.name, manifest: meta };
     if (emptyHunts) Object.assign(o, { hunts: [], unattachedLines: [] });
     else {
@@ -131,7 +153,7 @@ export function westernState(slug, { includeIdahoHunts = false } = {}) {
     lazy(o, 'regulations', () => records('regulations.json'));
     lazy(o, 'glossary', () => records('glossary.json'));
     lazy(o, 'drawSystemsText', () => load(slug, 'drawSystemsText', () => readCache(slug, 'draw-systems.md', false) || null));
-    lazy(o, 'plannerPublic', () => load(slug, 'plannerPublic', () => filter(readCache(slug, 'planner.pub.json') || null)));
+    lazy(o, 'plannerPublic', () => load(slug, emptyHunts ? 'plannerPublic:nohunts' : 'plannerPublic', () => filter(readCache(slug, 'planner.pub.json') || null, 'planner.json')));
     return o;
   });
   return v || missing(slug);
@@ -149,8 +171,57 @@ export function textFilter(slug) {
     const publicRows = huntListingRows([...((pubDoc && pubDoc.hunts) || []), ...((pubDoc && pubDoc.unattachedLines) || []).map((l) => ({ lines: [l] }))]);
     const index = paid ? paidTextIndex(paid.hunts, paid.state_paid, { publicRows }) : null;
     const tuplesFor = (h) => (index ? huntRefs(h).flatMap((r) => index.tuplesByRef.get(r) || []) : []);
-    return { index, tuplesFor, stats: { lines: 0, texts: 0, notes: 0, hunts: 0 } };
+    // The agency texts hunt pages' Pro sections show (odds agency lines, harvest source lines).
+    const shown = new Set();
+    for (const h of Object.values((paid && paid.hunts) || {})) proShownTexts(h, shown);
+    return { index, tuplesFor, shown, stats: { lines: 0, texts: 0, notes: 0, hunts: 0 }, withheld: { hunts: new Map(), state: [] } };
   });
+}
+
+/** A line index (the paidTextIndex form) over a set of normalised texts with two or more numbers. */
+function lineIndex(texts) {
+  const lines = new Set();
+  const byPair = new Map();
+  for (const n of texts) {
+    const t = numberTokens(n);
+    if (t.length < 2 || n.length < 6) continue;
+    lines.add(n);
+    const k = `${t[0]} ${t[1]}`;
+    if (!byPair.has(k)) byPair.set(k, []);
+    byPair.get(k).push(n);
+  }
+  return { lines, byPair, size: lines.size };
+}
+
+/** True when a hunt page's Pro section shows this text: it is one of the agency lines Pro shows or one of the
+ * hunts' withheld texts, or it holds one of those lines (a statistics table whose rows Pro shows). */
+export function proHolds(slug, text) {
+  void westernState(slug)?.hunts; // the hunts' withheld lists first
+  const f = textFilter(slug);
+  const all = load(slug, 'proTexts', () => {
+    const set = new Set(f.shown);
+    for (const items of f.withheld.hunts.values()) for (const w of items) for (const t of withheldTexts(w)) set.add(t);
+    return { set, index: lineIndex(set) };
+  });
+  const n = normText(text);
+  return all.set.has(n) || holdsPaidLine(all.index, n);
+}
+
+/** The withheld items of one hunt (PaidHunt `withheld`, before dropping what Pro already shows), or []. */
+export function huntWithheld(slug, code) {
+  westernState(slug)?.hunts;
+  return textFilter(slug).withheld.hunts.get(code) || [];
+}
+
+/** The state's withheld items that belong to no hunt (regulations, glossary, draws, planner notes, unattached
+ * hunt lines). Read after the state's records and planner notes were loaded. */
+export function stateWithheld(slug) {
+  return textFilter(slug).withheld.state;
+}
+
+/** Record more state-level withheld items (src/plan-emit.mjs, for the planner's public files). */
+export function addStateWithheld(slug, items) {
+  textFilter(slug).withheld.state.push(...items);
 }
 
 /** What withholdPaidText took out so far, per state: { <slug>: { lines, texts, notes, hunts } }. */

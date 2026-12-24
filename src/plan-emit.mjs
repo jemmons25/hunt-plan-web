@@ -15,8 +15,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { CROSS_STATE } from './western-slugs.mjs';
-import { withholdPaidText } from './western-fields.mjs';
-import { textFilter } from './western-data.mjs';
+import { withheldCollector, withheldTexts, withholdPaidText } from './western-fields.mjs';
+import { proHolds, textFilter, westernState } from './western-data.mjs';
 import { agencyName } from './western-agency.mjs';
 
 export const PLANNER_CACHE = join(process.cwd(), '.cache', 'western-planner');
@@ -61,7 +61,12 @@ export function emitPlanner(out, { cache = PLANNER_CACHE, require = process.env.
     // Paid figures in agency lines and working notes leave the public files (src/western-fields.mjs
     // withholdPaidText, the same search set as the hunt pages: src/western-data.mjs textFilter).
     const filter = textFilter(slug);
-    const pubText = (value, success = false) => withholdPaidText(slug, value, { ...filter, success });
+    // Everything withheld here must be shown by a hunt page's Pro section (the planner's text comes from the same
+    // hunts), so Pro keeps it; the build stops if one is not (src/western-data.mjs proHolds).
+    const kept = withheldCollector({ file: 'planner' });
+    const hasHunts = !CROSS_STATE.find((s) => s.slug === slug)?.huntPagesFromAppPack;
+    if (hasHunts) void westernState(slug)?.hunts;
+    const pubText = (value, success = false) => withholdPaidText(slug, value, { ...filter, success, onWithhold: kept.onWithhold });
     for (const [g, info] of Object.entries(meta.groups)) {
       const pub = JSON.parse(readFileSync(join(dir, `pub-${info.file}.json`), 'utf8'));
       const paid = JSON.parse(readFileSync(join(dir, `paid-${info.file}.json`), 'utf8'));
@@ -81,7 +86,15 @@ export function emitPlanner(out, { cache = PLANNER_CACHE, require = process.env.
       paidIndex[info.file] = { group: g, paid: paidParts.length };
     }
     const { groups: _g, ...rest } = meta;
-    writeJson(join(pubBase, 'meta.json'), { ...pubText(rest), agency: agencyName(slug, rest.agency), slug, name, groups });
+    // The agency's name where the site writes it (meta.agency, meta.planner.agency) is the profile's
+    // (src/western-agency.mjs); computed_label is the engine's label and stays as it is.
+    const pubMeta = pubText(rest);
+    if (pubMeta.planner && typeof pubMeta.planner === 'object' && typeof pubMeta.planner.agency === 'string') pubMeta.planner = { ...pubMeta.planner, agency: agencyName(slug, pubMeta.planner.agency) };
+    writeJson(join(pubBase, 'meta.json'), { ...pubMeta, agency: agencyName(slug, rest.agency), slug, name, groups });
+    if (hasHunts) {
+      const lost = kept.items.filter((w) => !withheldTexts(w).every((t) => proHolds(slug, t)));
+      if (lost.length) throw new Error(`emitPlanner: ${slug}: ${lost.length} withheld planner text(s) that no hunt's Pro section holds, e.g. ${JSON.stringify(lost[0]).slice(0, 300)}`);
+    }
     writeJson(join(paidBase, 'index.json'), { slug, st: meta.st, groups: paidIndex });
     files += 2;
     index.states[slug] = { st: meta.st, name, agency: agencyName(slug, meta.agency), hunts: (meta.order || []).length, groups: Object.fromEntries(Object.entries(groups).map(([g, x]) => [g, { file: x.file, hunts: x.hunts }])) };

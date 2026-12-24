@@ -235,3 +235,33 @@ test('withholdPaidText: paid lines, paid tuples, report formats, success rates a
   const place = withholdPaidText('washington', { text: 'E on Manson Boulevard to Lower Joe Creek Road; NE on Lower Joe Creek Road.' });
   assert.equal(place.text, 'E on Manson Boulevard to Lower Joe Creek Road; NE on Lower Joe Creek Road.');
 });
+
+test('withholdPaidText: working-note pointers go, brackets stay balanced, agency words stay', () => {
+  const w = (s) => withholdPaidText('washington', { n: s }).n;
+  // California M6: the sheep clause that only pointed at point_systems goes with its pointer.
+  assert.equal(w('Statewide: one nonresident may be drawn a year for elk and one for pronghorn; bighorn sheep, see point_systems. Deer: no nonresident cap is printed.'),
+    'Statewide: one nonresident may be drawn a year for elk and one for pronghorn. Deer: no nonresident cap is printed.');
+  // California M7: a nested parenthesis is never cut open.
+  assert.equal(w('Opens with the deer zone the hunter is in (the Digest’s words above; Title 14 section 365(b) in extra.regulation_season_text). The open date differs.'),
+    'Opens with the deer zone the hunter is in (the Digest’s words above). The open date differs.');
+  // Washington / Alaska draw notes: field pointers, `backticked` fields and data/*.json files.
+  assert.equal(w('Each hunt group has its own deadline; see `periods`.'), 'Each hunt group has its own deadline.');
+  assert.equal(w('Hunts in this drawing: the 851 special permit hunts in data/WA_2026_hunts.json (deer 450, elk 353), each with this draw_id in `draws`.'),
+    'Hunts in this drawing: the 851 special permit hunts (deer 450, elk 353), each with this draw_id.');
+  assert.equal(w('Every general season line in data/WA_2026_hunts.json has the fee rows in extra.otc.prices; they are not repeated here.'), undefined);
+  assert.equal(w('See extra.otc on each general season hunt (booklet pages 9 and 10, quoted line by line).'), undefined);
+  assert.equal(w('FWP prints a nonresident price, nonresident season dates or nonresident eligibility for this license: see extra.sale.quotes'),
+    'FWP prints a nonresident price, nonresident season dates or nonresident eligibility for this license.');
+  for (const s of ['Hunters 12 and older (see page 4).', 'Title 14 section 365(b) applies (the Digest, page 9).']) assert.equal(w(s), s);
+});
+
+test('withholdPaidText: onWithhold gives each withheld item its path, record and source', () => {
+  const got = [];
+  withholdPaidText('california', { _ref: 'hunts.json#9', quota: { agency_texts_disagree: { note: 'The D9 row prints 9/9/2025; page 9 prints 9/19/2025.', source: { file: 'd.pdf', page: 9, line: 'D9 zone- tag quota filled on 9/19/2025' } } } },
+    { onWithhold: (kind, v, at) => got.push({ kind, v, at }) });
+  assert.equal(got.length, 1);
+  assert.equal(got[0].kind, 'fields');
+  assert.equal(got[0].at.path, 'quota.agency_texts_disagree');
+  assert.equal(got[0].at.ref, 'hunts.json#9');
+  assert.deepEqual(got[0].at.source, { file: 'd.pdf', page: 9 });
+});

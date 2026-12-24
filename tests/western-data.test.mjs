@@ -18,9 +18,9 @@ import * as entitlementsApi from '../functions/api/entitlements.js';
 import * as westernHunt from '../functions/api/w/hunt.js';
 import { buildAccess, defaultEntitlementMap, entitlementMap, westernIncluded } from '../functions/_lib/entitlements.js';
 import { normalizeWesternCode } from '../functions/_lib/western.js';
-import { _resetWesternCache, westernManifest, westernPaid, westernSlugs, westernState, WESTERN_CACHE_DIR } from '../src/western-data.mjs';
+import { _resetWesternCache, textFilter, westernManifest, westernPaid, westernSlugs, westernState, WESTERN_CACHE_DIR } from '../src/western-data.mjs';
 import { emitWestern, huntFinderRow } from '../src/western-emit.mjs';
-import { HUNT_FINDER_FIELDS, PAID_EXTRA_RE, PAID_ODDS_FIELDS, PAID_QUOTA_RE, PUBLIC_ODDS_FIELDS, isPaidFeatureKey } from '../src/western-fields.mjs';
+import { HUNT_FINDER_FIELDS, PAID_EXTRA_RE, PAID_ODDS_FIELDS, PAID_QUOTA_RE, PUBLIC_ODDS_FIELDS, isPaidFeatureKey, withholdPaidText } from '../src/western-fields.mjs';
 import { CROSS_STATE, WESTERN_SLUGS, codeSlug } from '../src/western-slugs.mjs';
 import { assignCodes, drawSystemsSection, kindOf } from '../scripts/sync-western-data.mjs';
 import { TEST_PAID_KEY, sealedAssets } from './helpers/sealed-assets.mjs';
@@ -496,4 +496,68 @@ test('public records: the checkers’ paid figures and working notes are gone, f
   // Montana glossary reasons and Colorado's stale draws note.
   assert.doesNotMatch(text(westernState('montana').glossary), /work session|host is refused/);
   assert.doesNotMatch(text(hunt('colorado', westernState('colorado').hunts[0].code)), /has no app\/draws\.json/);
+});
+
+test('withheld agency text: every line, sentence and field taken out of public records is in the paid shards', { skip: skipData }, () => {
+  const out = mkdtempSync(join(tmpdir(), 'western-withheld-'));
+  const slugs = ['utah', 'wyoming', 'california', 'washington', 'alaska'];
+  const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
+  const stringsOf = (v, acc = []) => {
+    if (typeof v === 'string') acc.push(norm(v));
+    else if (typeof v === 'number') acc.push(String(v));
+    else if (Array.isArray(v)) v.forEach((x) => stringsOf(x, acc));
+    else if (v && typeof v === 'object') Object.values(v).forEach((x) => stringsOf(x, acc));
+    return acc;
+  };
+  try {
+    emitWestern(out, { slugs, require: true });
+    for (const slug of slugs) {
+      const base = join(out, '_data', 'w', slug, 'paid');
+      const paidHunts = {};
+      for (const f of readdirSync(base).filter((n) => /^\d{3}\.json$/.test(n))) Object.assign(paidHunts, JSON.parse(readFileSync(join(base, f), 'utf8')).hunts);
+      const state = JSON.parse(readFileSync(join(base, 'state.json'), 'utf8'));
+      const stateItems = state.parts.withheld.files.flatMap((f) => JSON.parse(readFileSync(join(base, f), 'utf8')).records);
+      const stateText = new Set(stringsOf(stateItems));
+      // Withhold again from the cache, independently of the build's collector, and look for each item.
+      const filter = textFilter(slug);
+      const raw = cachedJson(slug, 'hunts.pub.json').hunts;
+      let checked = 0;
+      for (const h of raw) {
+        const taken = [];
+        withholdPaidText(slug, h, { index: filter.index, tuplesFor: filter.tuplesFor, success: true, onWithhold: (kind, v) => { if (kind !== 'notes') taken.push(v); } });
+        if (!taken.length) continue;
+        const paidText = new Set(stringsOf(paidHunts[h.code]));
+        const shownWithheld = (paidHunts[h.code].withheld || []).filter((w) => w.kind !== 'field').map((w) => norm(w.text));
+        for (const v of taken) {
+          for (const t of stringsOf(v)) {
+            checked++;
+            // (a sentence inside a longer withheld text is shown once, in the longer one)
+            assert.ok(paidText.has(t) || shownWithheld.some((x) => x.includes(t)), `${slug} ${h.code}: withheld text not in its paid record: ${t.slice(0, 120)}`);
+          }
+        }
+        assert.ok((paidHunts[h.code].withheld || []).every((w) => w.source === null || typeof w.source === 'object'));
+      }
+      for (const name of ['regulations.json', 'glossary.json', 'draws.json']) {
+        const recs = cachedJson(slug, name).records || [];
+        withholdPaidText(slug, recs, { index: filter.index, tuplesFor: filter.tuplesFor, onWithhold: (kind, v) => {
+          if (kind === 'notes') return;
+          for (const t of stringsOf(v)) { checked++; assert.ok(stateText.has(t), `${slug} ${name}: withheld text not in paid state.withheld: ${t.slice(0, 120)}`); }
+        } });
+      }
+      if (slug === 'utah') {
+        const withSentence = Object.values(paidHunts).filter((p) => (p.withheld || []).some((w) => w.kind === 'sentence' && /success/i.test(w.text)));
+        assert.equal(withSentence.length, 6, 'Utah: the six success sentences are in Pro');
+      }
+      if (['utah', 'wyoming'].includes(slug)) assert.ok(checked > 0, `${slug}: some text is withheld`);
+    }
+    // Rules and glossary notes say "part of Pro" only when a hunt's Pro section shows the text.
+    const tier2 = westernState('alaska').regulations.find((r) => r.id === 'AK-REG-S001-08');
+    assert.equal(tier2.paid_text_withheld, true);
+    assert.equal(tier2.paid_not_in_pro, undefined, 'Alaska Tier II rows: Pro shows them on the hunts');
+    const wyGloss = westernState('wyoming').glossary.find((g) => /leftover quota/i.test(g.term));
+    assert.ok(wyGloss && !/"paid_not_in_pro":true/.test(JSON.stringify(wyGloss)), 'Wyoming "Leftover quota" example: Pro holds the line');
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+    _resetWesternCache();
+  }
 });

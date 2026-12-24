@@ -107,7 +107,10 @@ export const INTERNAL_NOTE_RE = new RegExp(
 /** Data field names in reader-facing text ("see point_systems", "(closed_to_nonresidents; extra.null_reason …)"):
  * the parenthesis or "see …" clause that names one is taken out; a sentence that needs it to make sense stays. */
 export const FIELD_NAME_RE =
-  /\b(?:closed_to_nonresidents|null_reason|no_odds_reason|point_systems|tags_null_reason|draw_ids)\b|\bextra\.[a-z_]+/;
+  /\b(?:closed_to_nonresidents|null_reason|no_odds_reason|point_systems|tags_null_reason|draw_ids)\b|\bextra\.[a-z_]+|`[a-z_][a-z0-9_.]*`|(?<![\w/])data\/[\w.-]+\.json\b/;
+
+/** A sentence that only points the reader at a data field ("see extra.otc …", "Prices are in extra.otc.prices"). */
+const POINTER_RE = new RegExp(String.raw`^\W*see\b|\bsee\s+(?:the\s+\w+[’']?\s+)?(?:${FIELD_NAME_RE.source})|\b(?:is|are|kept|listed|given)\s+in\s+(?:${FIELD_NAME_RE.source})`, 'i');
 
 const NOTE_OR_FIELD_RE = new RegExp(`${INTERNAL_NOTE_RE.source}|${FIELD_NAME_RE.source}`);
 
@@ -282,17 +285,98 @@ const PAID_TEXT_OBJECT_KEYS = new Set(['mark_source', 'agency_texts_disagree']);
 const SEGMENT_SPLIT = /((?<=[.!?])\s+|\s*<br\s*\/?>\s*|\n+)/i;
 const capitalise = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
-/** A working note taken out of one sentence: its parentheses, then its clauses; null when nothing is left. A
- * sentence whose only problem is a field name it cannot do without is kept as it is. */
+/** Split text at a separator regex, only outside brackets ((), []): → [piece, sep, piece, sep, …, piece]. */
+function splitTop(text, sepRe) {
+  const out = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === '(' || c === '[') depth++;
+    else if ((c === ')' || c === ']') && depth > 0) depth--;
+    else if (depth === 0) {
+      const m = sepRe.exec(text.slice(i));
+      if (m && m.index === 0 && m[0].length) {
+        out.push(text.slice(start, i), m[0]);
+        i += m[0].length - 1;
+        start = i + 1;
+      }
+    }
+  }
+  out.push(text.slice(start));
+  return out;
+}
+
+/** The top-level bracket groups of a text: [{ start, end }] (end exclusive), nesting kept whole. */
+function bracketGroups(text) {
+  const out = [];
+  let depth = 0;
+  let start = -1;
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === '(') { if (depth++ === 0) start = i; }
+    else if (text[i] === ')' && depth > 0 && --depth === 0) out.push({ start, end: i + 1 });
+  }
+  return out;
+}
+
+const balanced = (t) => {
+  let d = 0;
+  for (const c of t) { if (c === '(') d++; else if (c === ')' && --d < 0) return false; }
+  return d === 0;
+};
+
+/** A working note taken out of one sentence: the parts of its parentheses that name a field or hold a note (a
+ * group with nothing else in it goes whole), then its clauses; null when nothing is left. Brackets are never cut
+ * open: groups go whole or keep their own brackets, and clauses are split only outside brackets. A sentence whose
+ * only problem is a field name it cannot do without is kept as it is. */
 function dropInternal(seg) {
-  const s = seg.replace(/\s*\([^()]*\)/g, (m) => (NOTE_OR_FIELD_RE.test(m) ? '' : m));
+  let s = seg;
+  for (const g of bracketGroups(seg).reverse()) {
+    const inner = seg.slice(g.start + 1, g.end - 1);
+    if (!NOTE_OR_FIELD_RE.test(inner)) continue;
+    const parts = splitTop(inner, /^\s*;\s*/);
+    const kept = parts.filter((x, i) => i % 2 === 0 && x.trim() && !NOTE_OR_FIELD_RE.test(x));
+    let from = g.start;
+    while (from > 0 && /\s/.test(s[from - 1])) from--;
+    s = kept.length ? `${s.slice(0, g.start)}(${kept.join('; ')})${s.slice(g.end)}` : `${s.slice(0, from)}${s.slice(g.end)}`;
+  }
+  // "… in data/<file>.json" names HuntPlan's own data file: the phrase goes (not after "is" / "are").
+  s = s.replace(/(\b(?!(?:is|are|was|were)\b)\w+)\s+(?:in|from)\s+data\/[\w.-]+\.json\b/g, '$1');
+  // "… words in `who` and `age_rule`", "each quote in `sources` is …": the phrase that names the fields goes (not
+  // after "is" / "are", where the sentence needs it: "the quotes are in the draw record's `requires`").
+  s = s.replace(/(\b(?!(?:is|are|was|were)\b)\w+)\s+in\s+`[^`]+`(?:\s*(?:,|and|or)\s*`[^`]+`)*/g, '$1');
   if (!NOTE_OR_FIELD_RE.test(s)) return s;
   const t = s.trim();
   const end = /[.!?]$/.test(t) ? t.slice(-1) : '';
-  const clauses = t.replace(/[.!?]$/, '').split(/\s*;\s*|,\s+so\s+|,\s+(?=see\b)/);
+  // Clauses: "; " and ", so " split; a ", see <field>" tail goes with the few words it points from
+  // ("…; bighorn sheep, see point_systems" is dropped whole); the sentence's first clause or a longer statement
+  // before it stays ("Over the counter, see extra.otc" → "Over the counter.").
+  const clauses = splitTop(t.replace(/[.!?]$/, ''), /^(?:\s*;\s*|,\s+so\s+)/).filter((_, i) => i % 2 === 0).flatMap((c, n) => {
+    const p = splitTop(c, /^[,:]\s+(?=see\b)/);
+    if (p.length < 3) return [c];
+    const head = p[0];
+    const rest = p.filter((_, i) => i % 2 === 0).slice(1);
+    if (!rest.some((x) => NOTE_OR_FIELD_RE.test(x))) return [c];
+    const words = head.trim().split(/\s+/).length;
+    // (after a colon the head must be a statement of its own: "Category list as printed: see …" goes whole)
+    return /^:/.test(p[1]) ? (words >= 8 ? [head, ...rest] : [c]) : n === 0 || words >= 4 ? [head, ...rest] : [c];
+  }).map((c) => {
+    // A clause whose field name sits in its last comma phrases (", each with this draw_id in `draws`") keeps
+    // the statement before them.
+    if (!NOTE_OR_FIELD_RE.test(c)) return c;
+    const p = splitTop(c, /^,\s+/).filter((_, i) => i % 2 === 0);
+    while (p.length > 1 && NOTE_OR_FIELD_RE.test(p[p.length - 1]) && /^(?:each|which|see|where|listed|kept|with)\b/i.test(p[p.length - 1].trim())) p.pop();
+    const head = p.join(', ');
+    return !NOTE_OR_FIELD_RE.test(head) && head.trim().split(/\s+/).length >= 4 ? head : c;
+  });
   const kept = clauses.filter((c) => !NOTE_OR_FIELD_RE.test(c));
-  if (!kept.length) return INTERNAL_NOTE_RE.test(s) ? null : seg;
+  // A working note that introduces a list ("Pages Joe would have to save by hand: …; …") goes whole.
+  if (INTERNAL_NOTE_RE.test(clauses[0]) && /:\s/.test(clauses[0])) return null;
+  // A clause that leans on a dropped one ("…; they are not repeated here") goes with it.
+  if (kept.length && kept[0] !== clauses[0] && /^\s*(?:they|it)\b/i.test(kept[0])) return null;
+  if (!kept.length) return INTERNAL_NOTE_RE.test(s) || POINTER_RE.test(seg) ? null : s;
   const out = kept.join('; ') + (end || '.');
+  if (!balanced(out) && balanced(seg)) return seg;
   return NOTE_OR_FIELD_RE.test(clauses[0]) ? capitalise(out) : out;
 }
 
@@ -311,15 +395,16 @@ function dropInternal(seg) {
 export function withholdPaidText(slug, value, opts = {}) {
   const re = PAID_TEXT_RE[slug] || null;
   const { index = null, success = false, stats = null } = opts;
-  const count = (k, text) => {
+  // onWithhold(kind, text, at): at = { path, ref (nearest `_ref`), source (nearest file / page / url) }.
+  const count = (k, text, at) => {
     if (stats) stats[k] = (stats[k] || 0) + 1;
-    if (opts.onWithhold) opts.onWithhold(k, text);
+    if (opts.onWithhold) opts.onWithhold(k, text, at);
   };
   let tuples = opts.tuples || null;
   const lineIsPaid = (s) => (re && re.test(s)) || holdsPaidLine(index, s) || holdsTuple(tuples, s);
   const segIsPaid = (s) => (re && re.test(s)) || holdsPaidLine(index, s) || (success && SUCCESS_TEXT_RE.test(s));
   // → { text, paid } (text null when nothing is left)
-  const cleanText = (s) => {
+  const cleanText = (s, at, sink = null) => {
     if (!((re && re.test(s)) || SUCCESS_TEXT_RE.test(s) || NOTE_OR_FIELD_RE.test(s) || (index && index.size && numberTokens(s).length >= 2))) return { text: s, paid: false };
     const parts = s.split(SEGMENT_SPLIT);
     let paid = false;
@@ -328,12 +413,12 @@ export function withholdPaidText(slug, value, opts = {}) {
     for (let i = 0; i < parts.length; i += 2) {
       let seg = parts[i];
       const sep = parts[i + 1] || '';
-      if (seg.trim() && segIsPaid(seg)) { paid = true; changed = true; count('texts', seg); continue; }
+      if (seg.trim() && segIsPaid(seg)) { paid = true; changed = true; count('texts', seg.trim(), at()); if (sink) sink.push(seg.trim()); continue; }
       if (seg.trim() && NOTE_OR_FIELD_RE.test(seg)) {
         const d = dropInternal(seg);
         if (d !== seg) {
           changed = true;
-          count('notes', seg);
+          count('notes', seg, at());
           if (d === null) continue;
           seg = d;
         }
@@ -344,19 +429,36 @@ export function withholdPaidText(slug, value, opts = {}) {
     const text = kept.join('').replace(/\s*<br\s*\/?>\s*$/i, '').trim();
     return { text: text || null, paid };
   };
-  const walk = (v, key) => {
+  // Where a withheld value sat: its path, the nearest record `_ref` and the nearest source (file, page, url).
+  const where = (path, anc) => () => {
+    let ref = null;
+    let source = null;
+    for (let i = anc.length - 1; i >= 0 && (!ref || !source); i--) {
+      const o = anc[i];
+      if (!ref && typeof o._ref === 'string') ref = o._ref;
+      // (a regulation, glossary term or draw names itself by its id, term or draw_id)
+      if (!ref) for (const k of ['id', 'draw_id', 'term']) if (typeof o[k] === 'string' && !anc.slice(0, i).some((x) => x && typeof x === 'object' && !Array.isArray(x) && (x.code || x.record_id))) { ref = `${k}:${o[k]}`; break; }
+      if (!source) {
+        const c = typeof o.file === 'string' || typeof o.url === 'string' ? o : o.source && typeof o.source === 'object' && (o.source.file || o.source.url) ? o.source : null;
+        if (c) source = Object.fromEntries(['file', 'page', 'url', 'sheet', 'table', 'section'].filter((k) => c[k] != null && typeof c[k] !== 'object').map((k) => [k, c[k]]));
+      }
+    }
+    return { path, ref, source };
+  };
+  const walk = (v, key, path, anc) => {
     if (Array.isArray(v)) {
       const out = [];
-      for (const x of v) {
+      v.forEach((x, i) => {
+        const p = `${path}[${i}]`;
         if (typeof x === 'string') {
-          if (PLUMBING_KEY_RE.test(key || '')) { out.push(x); continue; }
-          if (LINE_KEY_RE.test(key || '') && lineIsPaid(x)) { count('lines', x); continue; }
-          const r = cleanText(x);
+          if (PLUMBING_KEY_RE.test(key || '')) { out.push(x); return; }
+          if (LINE_KEY_RE.test(key || '') && lineIsPaid(x)) { count('lines', x, where(p, anc)()); return; }
+          const r = cleanText(x, where(p, anc));
           if (r.text !== null) out.push(r.text);
-          continue;
+          return;
         }
-        out.push(walk(x, key));
-      }
+        out.push(walk(x, key, p, anc));
+      });
       return out;
     }
     if (!v || typeof v !== 'object') return v;
@@ -365,24 +467,98 @@ export function withholdPaidText(slug, value, opts = {}) {
     const saved = tuples;
     if (swap) tuples = opts.tuplesFor(v);
     const out = {};
+    const a = [...anc, v];
+    const mine = []; // the texts withheld from this object's own string keys
     for (const [k, x] of Object.entries(v)) {
-      if (re && PAID_TEXT_KEY_RE.test(k)) continue;
-      if (re && PAID_TEXT_OBJECT_KEYS.has(k) && x && typeof x === 'object' && (re.test(JSON.stringify(x)) || /♦/.test(JSON.stringify(x)))) continue;
+      const p = path ? `${path}.${k}` : k;
+      if (re && PAID_TEXT_KEY_RE.test(k)) { count('fields', x, where(p, a)()); continue; }
+      if (re && PAID_TEXT_OBJECT_KEYS.has(k) && x && typeof x === 'object' && (re.test(JSON.stringify(x)) || /♦/.test(JSON.stringify(x)))) { count('fields', x, where(p, [...a, x])()); continue; }
       if (typeof x === 'string') {
         if (PLUMBING_KEY_RE.test(k)) { out[k] = x; continue; }
-        if (LINE_KEY_RE.test(k) && lineIsPaid(x)) { out.paid_line_withheld = true; count('lines', x); continue; }
-        const r = cleanText(x);
+        if (LINE_KEY_RE.test(k) && lineIsPaid(x)) { out.paid_line_withheld = true; count('lines', x, where(p, a)()); mine.push(x); continue; }
+        const r = cleanText(x, where(p, a), mine);
         if (r.paid && !/reason$/.test(k)) out.paid_text_withheld = true; // (a reason just loses the sentence)
         if (r.text !== null) out[k] = r.text;
         continue;
       }
-      out[k] = walk(x, k);
+      out[k] = walk(x, k, p, a);
     }
+    // notInPro(texts): true when Pro does not show these withheld texts (pages then say so instead of "part of Pro").
+    if (opts.notInPro && mine.length && (out.paid_line_withheld || out.paid_text_withheld) && opts.notInPro(mine)) out.paid_not_in_pro = true;
     if (swap) tuples = saved;
     return out;
   };
-  return walk(value, null);
+  return walk(value, null, '', []);
 }
 
 /** One public line's paid status where only the state is known (the Function's last check before quoting). */
 export const lineHasPaidText = (slug, text) => !!(PAID_TEXT_RE[slug] && PAID_TEXT_RE[slug].test(String(text)));
+
+// ---------------------------------------------------------------------------
+// Withheld text kept for Pro
+//
+// Every line, sentence or field withholdPaidText takes out of a public record (working notes aside) is kept,
+// verbatim and with where it came from, in the paid data: a hunt's items on its PaidHunt `withheld` list (shown
+// in the Pro section of the hunt page by public/js/western-hunt.js), other records' items (regulations, glossary,
+// draws, planner notes) on the state's paid `withheld` list. Items Pro already shows (an odds record's agency
+// lines, the harvest source line) are not repeated.
+
+/** The agency texts the Pro section of a hunt page shows from one PaidHunt (odds source lines, harvest source),
+ * normalised. */
+export function proShownTexts(paidHunt, out = new Set()) {
+  const add = (s) => { if (s && typeof s === 'object') for (const k of ['line', 'total_line', 'quote']) if (typeof s[k] === 'string') out.add(normText(s[k])); };
+  for (const o of (paidHunt && paidHunt.odds) || []) for (const s of o.source_lines || []) add(s);
+  const f = paidHunt && paidHunt.features;
+  if (f && f.harvest && typeof f.harvest === 'object') add(f.harvest.source);
+  for (const w of (paidHunt && paidHunt.withheld) || []) for (const t of withheldTexts(w)) out.add(t);
+  return out;
+}
+
+/** The normalised texts of one withheld item (its text, or every string of a withheld field's value). */
+export function withheldTexts(item) {
+  const out = [];
+  const walk = (v) => {
+    if (typeof v === 'string') { if (v.trim()) out.push(normText(v)); }
+    else if (typeof v === 'number') out.push(String(v));
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === 'object') for (const x of Object.values(v)) walk(x);
+  };
+  walk(item && 'text' in item ? item.text : item && item.value);
+  return out;
+}
+
+const WITHHELD_KIND = { lines: 'line', texts: 'sentence', fields: 'field' };
+
+/** A collector for withholdPaidText's onWithhold: → { onWithhold, items }. Items with the same kind and text are
+ * kept once, with every path they were taken from. Working notes are not kept (they are not agency text). */
+export function withheldCollector(extra = {}) {
+  const items = [];
+  const seen = new Map();
+  const onWithhold = (kind, value, at = {}) => {
+    const k = WITHHELD_KIND[kind];
+    if (!k) return;
+    const key = `${k}\u0000${typeof value === 'string' ? normText(value) : JSON.stringify(value)}`;
+    const prev = seen.get(key);
+    if (prev) { if (at.path && !prev.paths.includes(at.path)) prev.paths.push(at.path); return; }
+    const item = { kind: k, ...extra, paths: at.path ? [at.path] : [], ref: at.ref ?? null, source: at.source ?? null, ...(k === 'field' ? { value } : { text: value }) };
+    seen.set(key, item);
+    items.push(item);
+  };
+  return { onWithhold, items };
+}
+
+/** The withheld items of one hunt that its paid record does not already show in Pro. */
+export function withheldForPro(items, paidHunt) {
+  const shown = proShownTexts({ ...paidHunt, withheld: [] });
+  const list = (items || []).filter((w) => w.kind === 'field' || !shown.has(normText(w.text)));
+  // A text held whole inside a longer withheld text of the same hunt ("This hunt usually has 100% success …" in
+  // "Biologist Notes: This hunt usually has 100% success …") is shown once, in the longer one, with both paths.
+  const copy = list.map((w) => ({ ...w, paths: [...w.paths] }));
+  return copy.filter((w) => {
+    if (w.kind === 'field') return true;
+    const n = normText(w.text);
+    const outer = copy.find((o) => o !== w && o.kind !== 'field' && normText(o.text) !== n && normText(o.text).includes(n));
+    if (outer) { for (const p of w.paths) if (!outer.paths.includes(p)) outer.paths.push(p); return false; }
+    return true;
+  });
+}

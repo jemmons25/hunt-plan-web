@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import * as lib from './western-data.mjs';
 import { WESTERN_SHARD_SIZE, shardName } from './western-slugs.mjs';
-import { HUNT_FINDER_FIELDS } from './western-fields.mjs';
+import { HUNT_FINDER_FIELDS, withheldForPro } from './western-fields.mjs';
 import { finderDeadlines, finderOpen, finderPaidRow, finderYouth } from './finder-emit.mjs';
 import { agencyName } from './western-agency.mjs';
 // ---------------------------------------------------------------------------
@@ -15,7 +15,8 @@ import { agencyName } from './western-agency.mjs';
 //   dist/_data/w/<slug>/pub/draws.json         the state's draws.json records (hunt pages name each draw)
 //   dist/_data/w/<slug>/paid/<shard>.json      { slug, shard, hunts: { <code>: PaidHunt } }  same shard numbers
 //   dist/_data/w/<slug>/paid/state.json        state-level paid data; its list fields (history and odds not tied
-//                                              to one hunt) are in paid/state-<key>-<n>.json, named in `parts`
+//                                              to one hunt, `withheld` agency text of other records) are in
+//                                              paid/state-<key>-<n>.json, named in `parts`
 //   dist/_data/w/<slug>/paid/finder.json       { slug, hunts: { <code>: paid Hunt Finder row } } (src/finder-emit.mjs;
 //                                              GET /api/w/finder for entitled users)
 //   dist/data/w/<slug>/index.json              public Hunt Finder list (compact, no paid field) + `deadlines`
@@ -56,7 +57,10 @@ export function emitWestern(out, { slugs = lib.westernSlugs(), require = process
         codes[h.code] = shardName(n);
         pub[h.code] = h;
         if (!paid.hunts[h.code]) throw new Error(`emitWestern: ${slug} ${h.code} has no paid record`);
-        pd[h.code] = paid.hunts[h.code];
+        // Agency text withheld from the public record (paid figures) and not shown by Pro already: kept here,
+        // verbatim with its source, and shown in the hunt page's Pro section (public/js/western-hunt.js).
+        const withheld = withheldForPro(lib.huntWithheld(slug, h.code), paid.hunts[h.code]);
+        pd[h.code] = withheld.length ? { ...paid.hunts[h.code], withheld } : paid.hunts[h.code];
         finderPaid[h.code] = finderPaidRow(paid.hunts[h.code], h);
       }
       writeJson(join(base, 'pub', `${shardName(n)}.json`), { slug, shard: shardName(n), hunts: pub });
@@ -68,7 +72,10 @@ export function emitWestern(out, { slugs = lib.westernSlugs(), require = process
     // State-level paid lines: lists go into parts of at most ~4 MB (Arizona's unmatched history is ~25 MB, and
     // Cloudflare Pages takes files up to 25 MiB); state.json names the parts.
     const stateDoc = { slug, parts: {} };
-    for (const [key, value] of Object.entries(paid.state)) {
+    // Withheld agency text that belongs to no hunt (regulations, glossary, draws, planner notes, unattached lines).
+    void state.regulations, void state.glossary, void state.plannerPublic;
+    const stateWithheld = lib.stateWithheld(slug);
+    for (const [key, value] of Object.entries({ ...paid.state, withheld: stateWithheld })) {
       if (!Array.isArray(value)) {
         stateDoc[key] = value;
         continue;

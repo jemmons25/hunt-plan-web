@@ -97,12 +97,23 @@ and `meta.json`) pass every public record through `withholdPaidText(slug, value,
   Wyoming's draw-report lines (also the landowner reports, which have no paid record); `SUCCESS_TEXT_RE` for a
   success rate in a hunt's prose (Utah's biologist notes).
 - **Working notes** (`INTERNAL_NOTE_RE`, `FIELD_NAME_RE`): who has to decide or download what, the work session,
-  refused hosts, scripts, internal files and field names. The parenthesis, clause or sentence is dropped.
+  refused hosts, scripts, internal files and field names (`extra.…`, `` `sources` ``, `data/<file>.json`). The
+  part of the parenthesis, the phrase ("in `sources`"), the clause or the sentence is dropped; brackets are never
+  cut open, and a sentence that only points at a field ("see extra.otc …") goes whole. Agency text has no such
+  names, so it is never cut.
 
 A quoted line is dropped whole and its object gets `paid_line_withheld: true` (the hunt page, glossary and rules
 pages keep the file and page and say the line is part of Pro). Prose loses only the sentence, and its object gets
 `paid_text_withheld: true` (a regulations section keeps its heading, source and other sentences, with a note).
-The paid shards keep everything. The build prints the counts per state. `scripts/check-paid-text.mjs` (run by
+The paid shards keep everything withheld, verbatim with its source: each line, sentence or field taken out of a
+hunt is on its PaidHunt `withheld` list (`[{ kind: line | sentence | field, paths, ref, source, text | value }]`,
+`src/western-fields.mjs withheldCollector` / `withheldForPro`, leaving out lines Pro already shows from the odds
+records) and the hunt page's Pro section shows it (`public/js/western-hunt.js`, "Agency text with draw figures").
+Items of regulations, glossary terms, draws and unattached lines are on the state's paid `withheld` list
+(`paid/state.json` parts). A rules section or glossary line says "part of HuntPlan Pro" only when a hunt's Pro
+section shows the text (`proHolds`); otherwise it is marked `paid_not_in_pro` and the note says it is left out
+because it prints draw figures. The planner's withheld text must be held by Pro too, or `emitPlanner` stops. The
+build prints the counts per state. `scripts/check-paid-text.mjs` (run by
 `scripts/qa.mjs`) reads the paid lines and each hunt's tuples back from the sealed paid shards and fails if any
 public shard, public JSON, static page or rendered hunt page still holds one, or a working note.
 
