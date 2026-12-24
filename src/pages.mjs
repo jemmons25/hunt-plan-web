@@ -13,6 +13,7 @@ import { applyDeadlines } from './deadlines-pages.mjs';
 import { CHART_ASSETS, deadlineChart, stateCharts, westSeasonChart, statesBarChart } from './chart-data.mjs';
 import { featuredTourHtml, mapCounts, pointTable, tracedLineHtml, westMap } from './charts-home.mjs';
 import { PLAN_CSS, pointSystemCharts } from './charts-planner.mjs';
+import { CHARTS_UI, PRICING_STYLES, coverageChart, coverageRows, featuredTour, stateCoverageChart } from './charts-pricing.mjs';
 
 // Hunt, unit and video pages live in src/hunt-pages.mjs (another area). Load it as a
 // namespace so the build keeps working while its exports change: extraPages() (the
@@ -633,13 +634,53 @@ ${app('account')}`,
     const n = facts.states.filter((r) => !r.appPack).map((r) => r.name);
     return n.length > 1 ? `${n.slice(0, -1).join(', ')} and ${n[n.length - 1]}` : n.join('');
   })();
+  // What Pro holds today, counted from the build's own paid records (src/charts-pricing.mjs). Counts of hunts only.
+  const cover = coverageRows();
+  const orCover = cover.find((r) => r.slug === 'oregon');
+  const restCover = cover.filter((r) => r.slug !== 'oregon');
+  const restWith = (k) => {
+    const l = restCover.filter((r) => k(r) > 0);
+    return [fmtNum(l.reduce((n, r) => n + k(r), 0)), l.length];
+  };
+  const [restDraw, restDrawStates] = restWith((r) => r.full + r.part);
+  const [restYears, restYearStates] = restWith((r) => r.years);
+  const [restHarvest, restHarvestStates] = restWith((r) => r.harvest);
   add(
     'pricing/',
     'Pricing & Plans',
     `${priceLine}. What stays free in every state, what Pro includes, renewal terms, and Pro for the other western states.`,
     `${pageHead('Pricing &amp; Plans', 'Free to start. Pro when you’re ready.', 'The price of the HuntPlan app you can buy today, what stays free in every state, and how Pro works for the other western states.')}
+<section class="section section-offers"><div class="wrap">
+  <div class="offers">
+    <article class="offer"><h2>HuntPlan website</h2><p class="offer-price">Free</p><p class="offer-sub">Every western state, on this website.</p>
+      <ul class="checks"><li><strong>${esc(fmtNum(T.hunts))} hunts</strong> in ${esc(T.huntStates)} states: seasons, weapons and tag counts as published</li><li>Draw deadlines, fees, point rules and regulations</li>${totalVideos ? `<li>${esc(fmtNum(totalVideos))} narrated Oregon map tours</li>` : ''}<li>The Western planner</li></ul>
+      <a class="btn btn-ghost btn-ghost-dark" href="/hunts/">Find a hunt</a></article>
+    <article class="offer offer-main"><h2>${esc(orName)} Pro</h2><p class="offer-price">$1.99 <small>/ month</small></p><p class="offer-sub">or <strong>$12.99 / year</strong>. Oregon, in the app.</p>
+      <ul class="checks">${orCover ? `<li><strong>Odds at your points.</strong> ${esc(fmtNum(orCover.full))} of ${esc(fmtNum(orCover.hunts))} Oregon hunts have draw results</li><li><strong>Harvest success</strong> for ${esc(fmtNum(orCover.harvest))} hunts</li>` : ''}<li><strong>My Hunt Plan.</strong> A 5- or 10-year plan with first and second choices</li><li>Party planning and saved hunts</li></ul>
+      ${orStore ? storeButton(orStore, orName) : ''}</article>
+    <article class="offer"><h2>All states (Western access)</h2><p class="offer-price">No price yet</p><p class="offer-sub">Pro for every western state, on this website.</p>
+      ${restDrawStates ? `<ul class="checks"><li><strong>Draw results</strong> for ${esc(restDraw)} hunts in ${esc(restDrawStates)} states outside Oregon</li><li><strong>Two or more years</strong> of results for ${esc(restYears)} hunts in ${esc(restYearStates)} states</li><li><strong>Harvest success</strong> for ${esc(restHarvest)} hunts in ${esc(restHarvestStates)} states</li></ul>` : ''}
+      ${cover.length ? '<a class="btn btn-ghost btn-ghost-dark" href="#coverage">Check your state</a>' : ''}</article>
+  </div>
+  <p class="offer-terms">Subscriptions renew automatically until cancelled. <a href="#terms">Read the renewal terms</a> or <a href="/billing-help/">how to cancel</a>.</p>
+</div></section>
+${
+  cover.length
+    ? `<section class="section section-alt" id="coverage"><div class="wrap">
+  <h2 class="h-section">What Pro covers in your state</h2>
+  <p>These counts come from the agency records HuntPlan holds. They are redrawn each time the data is updated.</p>
+  ${coverageChart(cover, { soldIn: pricedApps.map((s) => s.slug) })}
+</div></section>`
+    : ''
+}
+<section class="section section-dark topo" aria-labelledby="pro-screens"><div class="wrap">
+  <h2 class="h-section" id="pro-screens">What it looks like</h2>
+  ${phoneGallery('oregon', `${orName} screens`, { pick: ['find-hunts.webp', 'draw-odds.webp', 'my-hunt-plan.webp', 'hunt-map.webp'], fit: true })}
+  ${screensNote('oregon', orName)}
+  <p class="cta-row"><a class="btn btn-ghost" href="/apps/oregon/">See every screen</a></p>
+</div></section>
 <section class="section"><div class="wrap">
-  <h2 class="h-sub">${esc(orId.appName || 'OR HuntPlan')} Pro — in-app subscription</h2>
+  <h2 class="h-sub" id="terms">${esc(orId.appName || 'OR HuntPlan')} Pro — in-app subscription</h2>
   <div class="plans">
     <div class="plan"><h3>${esc(orId.appNameSpaced || 'OR Hunt Plan')} Pro Monthly</h3><p class="price">$1.99 / month</p><p>Billed by Apple or Google through the app. Product <code>${esc((orId.productIds && orId.productIds.monthly) || '')}</code>.</p></div>
     <div class="plan plan-featured"><h3>${esc(orId.appNameSpaced || 'OR Hunt Plan')} Pro Yearly</h3><p class="price">$12.99 / year</p><p>Billed by Apple or Google through the app. Product <code>${esc((orId.productIds && orId.productIds.yearly) || '')}</code>.</p></div>
@@ -653,9 +694,9 @@ ${app('account')}`,
   </div>
 
   <h2 class="h-sub">What’s free and what Pro adds</h2>
-  <div class="split">
-    <div><h3>Free</h3><ul class="checks">${ACCESS.public.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-    <div><h3>Pro</h3><ul class="checks">${ACCESS.paid.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="plans">
+    <div class="plan"><h3>Free</h3><ul class="checks">${ACCESS.public.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="plan plan-featured"><h3>Pro</h3><ul class="checks">${ACCESS.paid.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
   </div>
 
   <h2 class="h-sub">Pro for the other western states</h2>
@@ -671,7 +712,10 @@ ${app('account')}`,
     <strong>Before you subscribe.</strong> Every plan shows its exact price, billing period, included states and renewal terms before purchase. Subscriptions renew automatically until cancelled; you can cancel any time through the store or account you subscribed with. See <a href="/billing-help/">Subscription &amp; billing help</a>, the <a href="/terms/">Terms of Use</a>${orId.urls && orId.urls.appleEula ? `, Apple’s <a href="${esc(orId.urls.appleEula)}" rel="noopener">standard EULA</a> for App Store purchases` : ''} and the <a href="/privacy/">Privacy Policy</a>.
   </div>
 </div></section>
-${app('pricing')}`
+${CHARTS_UI}
+${app('pricing')}`,
+    'page-pricing',
+    PRICING_STYLES
   );
 
   // SOURCES ------------------------------------------------------------------
@@ -823,6 +867,9 @@ ${pageHead(`${s.name} · ${dataYearLabel(s)}`, `${esc(s.name)} official sources`
     const id = d.identity || {};
     return id.appStoreId ? 'On the App Store' : 'Not yet in a store';
   };
+  // States with no app: say so, and point to their data on the website. Never a store link.
+  const webStates = LIVE_STATES.filter((s) => !appOf(s) && isWesternEntry(s)).map((s) => [s, stateCounts(s)]).sort((a, b) => (b[1].hunts || 0) - (a[1].hunts || 0));
+  const webMost = Math.max(1, ...webStates.map(([, w]) => w.hunts || 0));
   add(
     'apps/',
     'HuntPlan Apps',
@@ -832,24 +879,10 @@ ${pageHead(`${s.name} · ${dataYearLabel(s)}`, `${esc(s.name)} official sources`
 <div class="callout"><strong>Where each state stands.</strong> ${statesWithApp
       .map((s) => (s.app && s.app.released ? `${esc(appNameOf(s))} is on the App Store, with Pro in the app.` : `${esc(appNameOf(s))} is built and in testing, not released yet.`))
       .join(' ')} Every other western state — ${esc(facts.states.filter((r) => !r.appPack).map((r) => r.name).join(', '))} — is on this website: hunts, deadlines, point rules and regulations are free, and Pro odds come with HuntPlan’s all-states (Western) access, which has no price yet. <a href="/pricing/">Pricing</a></div>
-${LIVE_STATES.map((s) => {
+${LIVE_STATES.filter((s) => appOf(s) || !isWesternEntry(s)).map((s) => {
   const d = appOf(s);
   const c = countsOf(s);
   const name = d ? appNameOf(s) : `HuntPlan ${s.name}`;
-  if (!d && isWesternEntry(s)) {
-    // No app for this state: say so, and point to the state's data on the website. Never a store link.
-    const w = stateCounts(s);
-    return `<article class="app-row">
-  <div>
-    <span class="status-pill">No app yet</span>
-    <h2 style="margin-top:.5em">${esc(name)}</h2>
-    <p>${esc(s.pointSystem)}${w.source ? ` · ${esc(fmtNum(w.hunts))} hunts and ${esc(fmtNum(w.draws))} draws on the website` : ''}</p>
-    <p class="small">No app yet — the website has the data.</p>
-    <p class="cta-row"><a class="btn btn-ghost btn-ghost-dark" href="/${s.slug}/">${esc(s.name)} on the website</a><a class="btn btn-ghost btn-ghost-dark" href="/apps/${s.slug}/">Details</a></p>
-  </div>
-  <div></div>
-</article>`;
-  }
   const id = (d && d.identity) || {};
   const store = appStoreUrl(id.appStoreId);
   const shots = screensOf(s.slug).length;
@@ -865,9 +898,14 @@ ${LIVE_STATES.map((s) => {
   ${shots ? phoneGallery(s.slug, `${name} screens`, { pick, fit: true }) : '<div></div>'}
 </article>`;
 }).join('')}
+<h2 class="h-section" id="website">No app yet: use the website</h2>
+<p>These states have no app. Their hunts, seasons, tags, deadlines and rules are free here. The bars compare the number of hunts.</p>
+<ul class="web-states">${webStates
+      .map(([s, w]) => `<li><span class="state-abbr" aria-hidden="true">${esc(s.abbr)}</span><div><h3>${esc(s.name)}</h3><p>${w.source ? `<strong>${esc(fmtNum(w.hunts))} hunts</strong> · ${esc(fmtNum(w.draws))} draws · ` : ''}${esc(s.pointSystem)}</p></div>${w.source ? `<span class="cv-track" aria-hidden="true"><span class="c-usfs" style="width:${Math.round((w.hunts / webMost) * 1000) / 10}%"></span></span>` : ''}<div class="web-links"><a href="/${s.slug}/">${esc(s.name)} on the website</a><a href="/apps/${s.slug}/">Details<span class="visually-hidden"> for ${esc(s.name)}</span></a></div></li>`)
+      .join('')}</ul>
 ${disclaimerBlock()}</div></section>`,
     undefined,
-    MARKETING_CSS
+    PRICING_STYLES
   );
 
   for (const s of LIVE_STATES) {
@@ -895,6 +933,7 @@ ${pageHead(`${esc(s.name)} · No app yet`, `HuntPlan ${esc(s.name)}`, esc(s.summ
     <h2 class="h-sub">${esc(s.name)} on the website</h2>
     <p class="cta-row">${go.map(([href, label], i) => `<a class="btn ${i ? 'btn-ghost btn-ghost-dark' : 'btn-accent'} btn-sm" href="${href}">${esc(label)}</a>`).join(' ')}</p>
     <h2 class="h-sub">Free and paid on the website</h2>
+    ${stateCoverageChart(s.slug)}
     <p>Hunts, seasons, weapons, tag counts, draws, deadlines, fees and rules are free. Draw odds by residency and point level, applicants, history and harvest are part of the HuntPlan all-states plan. See <a href="/pricing/">Pricing</a>.</p>
     <h2 class="h-sub">Data year and official sources</h2>
     <p>${dataYearLabel(s)}. Information comes from the <a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agency)}</a>. See all <a href="/sources/${s.slug}/">${esc(s.name)} sources</a> and <a href="/data-status/">Data status</a>.</p>
@@ -902,9 +941,10 @@ ${pageHead(`${esc(s.name)} · No app yet`, `HuntPlan ${esc(s.name)}`, esc(s.summ
   </div>
   <aside class="side"><div class="side-card"><h3>Website links</h3><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/support/">Support</a><a href="/disclaimer/">Government disclaimer</a></div>
   <div class="side-card"><h3>Apps you can use</h3><a href="/apps/">All HuntPlan apps →</a></div></aside>
-</div></section>`,
+</div></section>
+${CHARTS_UI}`,
         undefined,
-        MARKETING_CSS
+        PRICING_STYLES
       );
       continue;
     }
@@ -983,8 +1023,10 @@ ${
       .map(([k, v, pro]) => `<li><h3>${esc(k)}${pro ? '<span class="tag-pro">Pro</span>' : ''}</h3><p>${esc(v)}</p></li>`)
       .join('')}</ul>
     ${c.videos ? `<p>${esc(fmtNum(c.videos))} narrated unit videos (${esc(fmtNum(c.videoParts))} parts): ${esc(videoPartTitles(s).join(' · '))}.${hasPage(`${s.slug}/videos/`) ? ` <a href="/${s.slug}/videos/">Watch them →</a>` : ''}</p>` : `<p class="small">No unit videos for ${esc(s.name)} yet.</p>`}
+    ${featuredTour(s.slug)}
     <h2 class="h-sub">Supported species</h2>${speciesTags(s)}
     <h2 class="h-sub">Free and Pro</h2>
+    ${stateCoverageChart(s.slug)}
     <p>Free: Hunt Finder cards (odds for your points and residency, seasons, rules, tags), the Guide, and three full hunt pages every 12 hours. Pro (entitlement <code>${esc(id.entitlement || 'pro')}</code>) unlocks the rest.</p>
     ${isOr ? `<h3>What ${esc(name)} Pro includes, as the app lists it</h3><ul class="checks">${OR_PAYWALL.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     ${
@@ -1004,9 +1046,10 @@ ${
     <a href="/privacy/">Privacy Policy</a><a href="/privacy-choices/">Privacy choices</a><a href="/terms/">Terms of Use</a>${id.urls && id.urls.appleEula ? extLink(id.urls.appleEula, 'Apple EULA') : ''}<a href="/support/">Support</a><a href="/delete-account/">Data deletion</a><a href="/disclaimer/">Government disclaimer</a>
   </div>
   <div class="side-card"><h3>${esc(s.name)}</h3><a href="/${s.slug}/">${esc(s.name)} overview →</a>${d && d.guide ? `<a href="/${s.slug}/guide/">${esc(s.name)} guide →</a>` : ''}</div></aside>
-</div></section>`,
+</div></section>
+${CHARTS_UI}`,
       undefined,
-      MARKETING_CSS
+      PRICING_STYLES
     );
   }
 
