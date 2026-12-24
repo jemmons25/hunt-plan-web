@@ -53,9 +53,14 @@ export const num = (v) => {
   const n = Number(v);
   return Number.isFinite(n) ? n : null;
 };
+// One shared formatter each: toLocaleString / toLocaleDateString build a new Intl formatter on every call, which
+// was the build's top hotspot (thousands of hunt pages) and costs CPU time in Functions. Same output.
+const INT_FMT = new Intl.NumberFormat('en-US');
+const DATE_FMT = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const DATE_MEMO = new Map();
 export const fmtInt = (v) => {
   const n = num(v);
-  return n === null ? null : Math.round(n).toLocaleString('en-US');
+  return n === null ? null : INT_FMT.format(Math.round(n));
 };
 export const fmtPct = (v) => {
   const n = num(v);
@@ -72,7 +77,13 @@ export const mmss = (s) => {
 const fmtIsoDate = (d) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || ''));
   if (!m) return d ? String(d) : null;
-  return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  const key = m[0];
+  let out = DATE_MEMO.get(key);
+  if (out === undefined) {
+    out = DATE_FMT.format(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])));
+    if (DATE_MEMO.size < 5000) DATE_MEMO.set(key, out);
+  }
+  return out;
 };
 export const fmtDate = fmtIsoDate;
 

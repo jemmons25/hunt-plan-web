@@ -77,7 +77,16 @@ and warns once; pages then show Data Coming Soon. Record shapes are documented a
 | `dist/data/w/<slug>/index.json` | public | Hunt Finder list: `HUNT_FINDER_FIELDS` only |
 
 The build prints the dist file count and fails over 19,000 (Cloudflare Pages: 20,000 files, 25 MiB per file;
-the emitter refuses any file over 20 MiB). With `HUNTPLAN_REQUIRE_WESTERN=1` (set by CI after the import) a
+the emitter refuses any file over 20 MiB). The same limits (plus no file over 24 MiB and the _headers /
+_redirects / _routes.json rule counts) are in `scripts/check-dist-limits.mjs`, run by `build.mjs`, `scripts/qa.mjs`
+and both workflows before any upload.
+
+Sitemap: `dist/sitemap.xml` is a sitemap index (`src/sitemap.mjs`) of `sitemap-pages.xml` (static pages) and
+`sitemap-hunts-<slug>.xml` (every code in `_data/w/<slug>/pub/index.json`, as `/<slug>/hunts/<code>/`), at most
+45,000 URLs per part. The hunt parts are written only once `functions/<state>/hunts/[code].js` exists.
+`HUNTPLAN_BUILD_PROFILE=1 node build.mjs` prints the time and memory of each build step and section module.
+`node scripts/qa.mjs --no-build --functions` runs `wrangler pages dev dist` and checks Function-rendered hunt
+pages (`QA_FN_SAMPLE`, default 3 per state) and that every spelling of `/_data/…` is blocked. With `HUNTPLAN_REQUIRE_WESTERN=1` (set by CI after the import) a
 missing cache fails the build.
 
 ## 6. Functions

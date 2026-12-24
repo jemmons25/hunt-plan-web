@@ -18,6 +18,7 @@ try {
 // stops the build. Their pages are added after this file's own; a duplicate path is skipped (first one wins).
 const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs'];
 const SECTIONS = [];
+const PROFILE = typeof process !== 'undefined' && process.env.HUNTPLAN_BUILD_PROFILE === '1'; // build.mjs profile output
 for (const spec of SECTION_MODULES) {
   try {
     SECTIONS.push([spec, await import(spec)]);
@@ -1264,7 +1265,10 @@ ${legalWrap(`
   addAll(guidePages());
   for (const [spec, mod] of SECTIONS) {
     if (typeof mod.pages !== 'function') throw new Error(`${spec} must export pages()`);
-    addAll(mod.pages());
+    const t = PROFILE && performance.now();
+    const list = mod.pages();
+    if (PROFILE) console.log(`[profile] ${spec}: ${Array.isArray(list) ? list.length : 0} pages in ${Math.round(performance.now() - t)} ms, rss ${Math.round(process.memoryUsage().rss / 1048576)} MB`);
+    addAll(list);
   }
   return P;
 }

@@ -169,6 +169,11 @@ jobs:
           CF_PAGES_COMMIT_SHA: ${{ github.sha }}
         run: npm run build
 
+      # Cloudflare Pages takes at most 20,000 files and 25 MiB a file per deploy (and 100 _headers / _routes.json
+      # rules). Fails over 19,000 files or any file over 24 MiB, so a bigger data sync can't break the deploy.
+      - name: Check Cloudflare Pages limits (file count, file size)
+        run: node scripts/check-dist-limits.mjs dist
+
       - name: Cache Playwright browser
         uses: actions/cache@v4
         with:
@@ -227,6 +232,7 @@ jobs:
             npm test
           fi
           npm run build
+          node scripts/check-dist-limits.mjs dist
           if [ "${{ steps.commit.outputs.rebased }}" = "true" ]; then node scripts/qa.mjs --no-build; fi
 
       # Deploys on a push, on "Run workflow" (unless unticked), and when synced data changed. A daily or app
@@ -301,6 +307,8 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
+          # Last check right before the upload: wrangler would otherwise fail half way through a too-big deploy.
+          node scripts/check-dist-limits.mjs dist
           SHA=$(git rev-parse HEAD)
           MSG=$(git log -1 --pretty=%s | head -c 300)
           npx wrangler pages deploy dist --project-name hunt-plan --branch main \
