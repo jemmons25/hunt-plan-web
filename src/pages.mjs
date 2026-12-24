@@ -10,8 +10,9 @@ import { stateCardHtml, stateCounts, isWesternEntry, sourceFilesOf, deadlineRows
 import { STATE_PAGE_STYLES, fold, keyFigures, tourFeature } from './charts-statepage.mjs';
 import { westernState } from './western-data.mjs';
 import { applyDeadlines } from './deadlines-pages.mjs';
-import { CHART_ASSETS, deadlineChart, stateCharts, westSeasonChart } from './chart-data.mjs';
+import { CHART_ASSETS, deadlineChart, stateCharts, westSeasonChart, statesBarChart } from './chart-data.mjs';
 import { featuredTourHtml, mapCounts, pointTable, tracedLineHtml, westMap } from './charts-home.mjs';
+import { PLAN_CSS, pointSystemCharts } from './charts-planner.mjs';
 
 // Hunt, unit and video pages live in src/hunt-pages.mjs (another area). Load it as a
 // namespace so the build keeps working while its exports change: extraPages() (the
@@ -524,13 +525,16 @@ ${CHART_ASSETS}`
     'strategy/',
     'Strategy',
     'How HuntPlan builds a multi-state western draw strategy: first choices, second choices, long shots, point building and annual opportunity.',
-    `${pageHead('Strategy', 'The strategy is the product', 'The statistics are the input. HuntPlan’s job is to turn them into decisions you can apply with.')}
+    `${pageHead('Strategy', 'The strategy is the product', 'Draw numbers are the input. Turning them into a list you can apply with is the job.')}
 <section class="section"><div class="wrap">
-  <h2 class="visually-hidden">Three kinds of applications</h2>
+  <h2>Where do points matter?</h2>
+  <p>Start here. A state that saves your points rewards a long plan. A state with no points gives everyone a new chance each year.</p>
+  ${PLAN_CSS}${pointSystemCharts()}
+  <h2 class="h-sub">Three kinds of applications</h2>
   <div class="steps three">
     <div class="step"><h3>Realistic draws</h3><p>Hunts you can expect to draw in the next year or two, based on how each state’s draw actually works.</p></div>
-    <div class="step"><h3>Long shots</h3><p>Quality hunts worth an application every year — Oregon Premium Hunts, New Mexico top units, Idaho trophy hunts.</p></div>
-    <div class="step"><h3>Point building</h3><p>Where to build points, how many it historically took, and when to stop building and burn them.</p></div>
+    <div class="step"><h3>Long shots</h3><p>Quality hunts worth an application every year, such as Oregon Premium Hunts, New Mexico top units and Idaho trophy hunts.</p></div>
+    <div class="step"><h3>Point building</h3><p>Where to build points, how many it took in past draws, and when to stop building and use them.</p></div>
   </div>
   <h2 class="h-sub">Questions HuntPlan answers</h2>
   <ul class="checks two-col">
@@ -542,35 +546,35 @@ ${CHART_ASSETS}`
   </ul>
   ${
     statesWithHunts.length
-      ? `<div class="callout"><strong>Strategy tools.</strong> Personalized recommendations use verified hunt data and are included with a state subscription. Build yours in the <a href="/five-year-plan/">Five-Year Planner</a>.</div>`
+      ? `<div class="callout"><strong>Strategy tools.</strong> Personalized recommendations use verified hunt data and are included with a state subscription. Build yours in the <a href="/plan/">Western planner</a> for 11 western states, or the <a href="/five-year-plan/">Five-Year Plan</a> for Oregon.</div>`
       : comingSoon('Strategy tools open with the first verified data year', 'Personalized recommendations require verified hunt data. They’ll be available to subscribers as each state’s data is loaded.')
   }
   ${disclaimerBlock()}
 </div></section>`
   );
 
+  // This planner's engine reads the states that have their own app data; /plan/ covers the other western states.
+  const fiveStates = plannerStates.filter((s) => statesWithApp.some((x) => x.slug === s.slug));
+  const fiveNames = fiveStates.map((s) => s.name).join(' and ');
   add(
     'five-year-plan/',
     'Five-Year Plan',
     'Plan your western hunting applications five years out: point building, expected draws and annual long shots.',
-    `${pageHead('Five-Year Plan', 'Plan the next five years', 'Most great western hunts take years to set up. The Five-Year Plan lays out each year across every state you apply in.')}
-<section class="section"><div class="wrap split">
-  <div>
-    <ul class="checks">
-      <li>Year-by-year view of every state and hunter</li>
-      <li>Projected point totals in point states</li>
-      <li>Annual random-draw entries kept in the plan</li>
-      <li>Season overlaps flagged across states</li>
-      <li>Updates as each year’s draw results come in</li>
-    </ul>
-    <div class="callout"><strong>Hunting other western states?</strong> The <a href="/plan/">Western planner</a> plans 11 more states for the next 20 years: points in every state, deadlines, costs and same-year rules.</div>
-  </div>
-  <div id="planner" data-states='${esc(JSON.stringify(plannerStates))}'>
+    `${pageHead('Five-Year Plan', 'Plan the next five years', `Most great hunts take years to set up. Lay out ${fiveNames}, one column per year.`)}
+<section class="section section-tight"><div class="wrap">
+  <ul class="fy-get">
+    <li><strong>Year by year</strong> What each hunter does in each state, every year.</li>
+    <li><strong>Points in view</strong> The points you hold each year, and the year the plan uses them.</li>
+    <li><strong>No surprises</strong> Season overlaps flagged across states.</li>
+  </ul>
+  <div class="callout"><strong>Hunting other western states?</strong> The <a href="/plan/">Western planner</a> covers 11 states for the next 20 years, with deadlines and costs.</div>
+  <div id="planner" data-states='${esc(JSON.stringify(fiveStates))}'>
     <div class="empty-state">
       <h2>Your Five-Year Plan</h2>
-      <p>The planner runs in your browser and saves to your HuntPlan account. Turn on JavaScript and <a href="/account/">sign in</a> to build a plan. It uses verified data only — never projections dressed up as facts. Where data hasn’t been verified, it shows Data Coming Soon.</p>
+      <p>The planner runs in your browser. Turn on JavaScript, then add a hunter to build a plan. Draw odds in the plan come with a state subscription. Entries stay in this browser, or in your account when you <a href="/account/">sign in</a>.</p>
     </div>
   </div>
+  ${PLAN_CSS}${CHART_ASSETS}
 </div><div class="wrap">${disclaimerBlock()}</div></section>
 ${app('planner')}`
   );
