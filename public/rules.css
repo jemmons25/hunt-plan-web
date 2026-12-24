@@ -50,3 +50,23 @@
 @media (max-width: 540px) {
   .rules-rec, .gl-term, .gl-state { padding: 12px 14px; }
 }
+
+/* Topic cards on a state's rules page, and the closed section lists */
+.rules-subjects { columns: 2; column-gap: 18px; margin: 14px 0 28px; }
+.rules-subject { break-inside: avoid; margin: 0 0 18px; padding: 16px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; scroll-margin-top: 90px; }
+.rules-subject:target { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.rules-subject h3 { font-size: 1.1rem; margin: 0 0 6px; }
+.rules-subject ul { list-style: none; margin: 0; padding: 0; }
+.rules-subject li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; border-top: 1px solid var(--line); padding: 4px 0; }
+.rules-subject li a { padding: 6px 0; } .rules-subject li strong { padding-top: 6px; font-variant-numeric: tabular-nums; }
+.rules-subject li .small { grid-column: 1 / -1; color: var(--muted); padding-bottom: 4px; }
+.rules-toc { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 0 16px; margin: 0 0 10px; }
+.rules-toc summary { cursor: pointer; font-weight: 600; padding: 11px 0; }
+.rules-toc ol, .rules-toc ul { margin: 0 0 14px; } .rules-toc li { padding: 3px 0; }
+.learn-states.rules-hub { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.learn-states.rules-hub h3 { font-size: 1.25rem; margin: 0 0 4px; }
+@media (max-width: 1000px) { .learn-states.rules-hub { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .rules-subjects { columns: 1; } .learn-states.rules-hub { grid-template-columns: minmax(0, 1fr); } }
+.rules-subject li a { display: block; } .rules-subject li a::first-letter { text-transform: uppercase; }
+.rules-filter label { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; }
+.rules-filter input { width: 20px; height: 20px; margin: 0; }

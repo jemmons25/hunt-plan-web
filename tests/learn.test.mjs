@@ -86,9 +86,9 @@ test('no paid fields in output', () => {
   }
 });
 
-test('only JSON-LD scripts, no inline script', () => {
+test('only JSON-LD scripts and script files, no inline script', () => {
   for (const p of list) {
-    for (const m of p.body.matchAll(/<script\b([^>]*)>/g)) assert.match(m[1], /type="application\/ld\+json"/, `${p.path}: inline <script${m[1]}>`);
+    for (const m of p.body.matchAll(/<script\b([^>]*)>/g)) assert.match(m[1], /type="application\/ld\+json"|^ type="module" src="\/js\/[\w-]+\.js"$/, `${p.path}: inline <script${m[1]}>`);
   }
 });
 
@@ -119,4 +119,12 @@ test('species pages list every hunt the app shows, with its tag count', () => {
   assert.ok(page.body.includes(`<td>${sample.details.tagsAuthorized2026.toLocaleString('en-US')}</td>`), 'tag count shown');
   // Idaho hunts the app hides get no species page.
   assert.ok(!list.some((p) => /^idaho\/(mountain-lion|gray-wolf)\/$/.test(p.path)));
+});
+
+test('hunt tables can be sorted by season: every dated season carries its start day', () => {
+  const page = list.find((p) => p.path === 'oregon/elk/').body;
+  assert.match(page, /<table class="table table-compact hunt-list" data-sort>/);
+  const cells = [...page.matchAll(/<td data-v="(\d*)">([^<]*)<\/td>/g)];
+  assert.ok(cells.length > 100);
+  for (const [, v, text] of cells) if (/^[A-Z][a-z]+\.? \d+ - /.test(text)) assert.ok(v, text);
 });
