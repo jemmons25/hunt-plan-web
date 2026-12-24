@@ -231,3 +231,23 @@ test('apps and sources pages for states without an app: no store link, the websi
 function escHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
+
+test('profile wording kept to the agency: AZ sheep and bison nonresident rule, WA random share, CO "up to 20%"', () => {
+  const az = Object.fromEntries(profiles.arizona.drawFacts);
+  assert.match(az.Nonresidents, /one tag or 10%[^.]*whichever is greater/);
+  assert.match(az.Nonresidents, /more than half or more than two tags in any one hunt/);
+  assert.match(profiles.arizona.cite['drawFacts[4]'], /whichever is greater/);
+  const wa = Object.fromEntries(profiles.washington.drawFacts);
+  assert.doesNotMatch(wa['How tags are split'], /no separate random pool/);
+  assert.match(wa['How tags are split'], /does not say/);
+});
+
+test('point-system cards: share qualifier, line notes and fee notes shown; internal ids dropped', { skip: skipData }, () => {
+  const html = bodyOf('colorado/');
+  assert.match(html, /up to 20% by random drawing among applicants with at least 5 points/);
+  assert.ok(html.includes('the rest of the hunt code&#39;s licenses go by the preference-point draw'), 'hybrid line note');
+  assert.ok(html.includes('the application fee and a qualifying license are still needed'), 'fee note');
+  assert.ok(!html.includes('(CO-PREF-DEER-ELK-PRONGHORN-BEAR)') && !html.includes('(CO-HYBRID-DRAW)') && !html.includes('(see costs)'), 'no internal ids');
+  assert.ok(html.includes('returned license that took five or more points'), 'reissue "when" kept');
+  assert.ok(!html.includes('then as the agency does not state'), 'secondary draw wording');
+});

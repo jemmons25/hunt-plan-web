@@ -24,6 +24,7 @@ import { HUNTS_CSS, fmtDate } from './hunt-common.mjs';
 import { westernState } from './western-data.mjs';
 import { CROSS_STATE, codeSlug } from './western-slugs.mjs';
 import { appData } from './guide-pages.mjs';
+import { agencyName, agencyShortName } from './western-agency.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const DRAW_SOURCES = join(ROOT, 'data', 'western', 'draw-sources.json');
@@ -51,7 +52,7 @@ function sourceFiles(slug) {
 }
 
 // Short agency names for the calendar's narrow cells (the draw pages use the full name from the manifest).
-const AGENCY_SHORT = { AK: 'ADF&G', AZ: 'AZGFD', CA: 'CDFW', CO: 'CPW', ID: 'IDFG', MT: 'FWP', NM: 'NMDGF', NV: 'NDOW', UT: 'UDWR', WA: 'WDFW', WY: 'WGFD' };
+const AGENCY_SHORT = { AK: 'ADF&G', AZ: 'AZGFD', CA: 'CDFW', CO: 'CPW', ID: 'IDFG', MT: 'FWP', NM: 'NMDOW', NV: 'NDOW', UT: 'UDWR', WA: 'WDFW', WY: 'WGFD' };
 
 const RES_LABEL = { R: 'Residents', NR: 'Nonresidents', both: 'Residents and nonresidents' };
 export const resLabel = (r) => RES_LABEL[r] || r || '';
@@ -79,8 +80,8 @@ export function drawStates() {
       slug: e.slug,
       st: e.st.toUpperCase(),
       name: e.name,
-      agency: (s.manifest && s.manifest.agency) || `${e.name} wildlife agency`,
-      agencyShort: AGENCY_SHORT[e.st.toUpperCase()] || (s.manifest && s.manifest.agency) || `${e.name} wildlife agency`,
+      agency: agencyName(e.slug, s.manifest && s.manifest.agency) || `${e.name} wildlife agency`,
+      agencyShort: agencyShortName(e.slug, AGENCY_SHORT[e.st.toUpperCase()] || (s.manifest && s.manifest.agency)) || `${e.name} wildlife agency`,
       generated: (s.manifest && s.manifest.generated) || null,
       draws: arr(s.draws),
     });
@@ -400,6 +401,9 @@ export function feeSummary(rec, agency, max = 6) {
 
 const speciesKey = (s) => String(s).toLowerCase();
 
+// Date fields that have their own column on /deadlines/ (modify_withdraw_by sits under Apply closes).
+const CALENDAR_COLUMNS = ['apply_open', 'apply_close', 'results', 'buy_by', 'modify_withdraw_by'];
+
 function calendarRow(st, rec, anchor, ctx) {
   const dates = drawDates(rec);
   const sd = sortDate(rec, dates);
@@ -413,6 +417,9 @@ function calendarRow(st, rec, anchor, ctx) {
     return html;
   };
   const extra = dates.filter((d) => !['apply_open', 'apply_close', 'results', 'buy_by', 'modify_withdraw_by'].includes(d.path) && !d.path.startsWith('last_published') && !/^(apply_open|apply_close|results|buy_by)\.last_published/.test(d.path));
+  // Date fields with no column and no date, but with the agency's own words (CPW's "licenses issued" note): shown as
+  // printed, the way /<slug>/draws/ shows them.
+  const undatedExtra = DATE_FIELDS.filter(([k]) => !CALENDAR_COLUMNS.includes(k) && isObj(rec[k]) && !(typeof rec[k].date === 'string' && ISO.test(rec[k].date)) && !blank(rec[k].as_printed ?? rec[k].text ?? rec[k].note ?? rec[k].reason));
   const srcUrls = [];
   for (const d of dates) for (const c of d.cites) if (c.file && ctx.files[c.file] && !srcUrls.some((u) => u.url === ctx.files[c.file].url)) srcUrls.push({ url: ctx.files[c.file].url, title: ctx.files[c.file].title || c.file });
   if (!srcUrls.length) {
@@ -428,7 +435,7 @@ function calendarRow(st, rec, anchor, ctx) {
 <td data-label="Apply opens">${cell('apply_open')}</td>
 <td data-label="Apply closes">${cell('apply_close')}${rec.modify_withdraw_by ? `<br><span class="small">Change or withdraw by: ${dateHtml(rec.modify_withdraw_by, ctx, { compact: true })}</span>` : ''}</td>
 <td data-label="Results">${cell('results')}</td>
-<td data-label="Buy by">${cell('buy_by')}${extra.length ? `<br>${extra.map((d) => `<span class="small">${esc(d.label)}: <time datetime="${d.date}">${esc(fmtDay(d.date))}</time>${d.time || d.time_zone ? ` ${txt([d.time, d.time_zone].filter(Boolean).join(' '))}` : ''}</span>`).join('<br>')}` : ''}</td>
+<td data-label="Buy by">${cell('buy_by')}${extra.length ? `<br>${extra.map((d) => `<span class="small">${esc(d.label)}: <time datetime="${d.date}">${esc(fmtDay(d.date))}</time>${d.time || d.time_zone ? ` ${txt([d.time, d.time_zone].filter(Boolean).join(' '))}` : ''}</span>`).join('<br>')}` : ''}${undatedExtra.length ? `<br>${undatedExtra.map(([k, label]) => `<span class="small">${esc(label)}: ${dateHtml(rec[k], ctx, { compact: true })}</span>`).join('<br>')}` : ''}</td>
 <td class="small" data-label="Fees">${fee.none ? txt(fee.none) : `${fee.items.map(txt).join('<br>')}${fee.more ? `<br><a href="/${st.slug}/draws/#${anchor}">and ${fee.more} more</a>` : ''}`}</td>
 <td class="small" data-label="Sources">${srcUrls.slice(0, 3).map((u) => `<a href="${esc(u.url)}" rel="noopener">${esc(u.title)}</a>`).join('<br>') || `<span class="dl-none">No source link</span>`}<br><a href="/${st.slug}/draws/#${anchor}">Full draw details</a></td>
 </tr>`,
@@ -614,7 +621,8 @@ function statePage(st) {
   st.draws.forEach((d, i) => {
     if (d.draw_id && !anchorOf.has(d.draw_id)) anchorOf.set(d.draw_id, anchors[i]);
   });
-  const events = st.draws.reduce((n, d) => n + drawDates(d).length, 0);
+  // The same events the .ics file holds (stateEvents drops repeated "last published" dates), so the count matches.
+  const events = stateEvents(st).length;
   const order = st.draws.map((d, i) => ({ d, i, sd: sortDate(d) })).sort((a, b) => (a.sd || '9999').localeCompare(b.sd || '9999') || a.i - b.i);
   const jump = order.map(({ d, i, sd }) => `<li><a href="#${anchors[i]}">${txt(d.name || d.draw_id)}</a> <span class="small">${sd ? esc(fmtDay(sd)) : 'no date published yet'}</span></li>`).join('');
   // The crumb goes through /deadlines/, which this module always builds (a state's own page may come from another area).

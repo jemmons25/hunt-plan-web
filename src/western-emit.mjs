@@ -5,6 +5,7 @@ import * as lib from './western-data.mjs';
 import { WESTERN_SHARD_SIZE, shardName } from './western-slugs.mjs';
 import { HUNT_FINDER_FIELDS } from './western-fields.mjs';
 import { finderDeadlines, finderOpen, finderPaidRow, finderYouth } from './finder-emit.mjs';
+import { agencyName } from './western-agency.mjs';
 // ---------------------------------------------------------------------------
 // emitWestern(): the 10 new western states from .cache/western (scripts/sync-western-data.mjs; docs/WESTERN-DATA.md).
 //
@@ -97,7 +98,7 @@ export function emitWestern(out, { slugs = lib.westernSlugs(), require = process
       slug,
       st: state.st,
       commit,
-      agency: state.manifest.agency || null,
+      agency: agencyName(slug, state.manifest.agency),
       count: state.hunts.length,
       hunts: state.hunts.map((h) => huntFinderRow(h, drawsById)),
       deadlines: finderDeadlines(state.draws),

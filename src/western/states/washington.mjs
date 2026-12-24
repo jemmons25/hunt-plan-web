@@ -17,11 +17,11 @@ export default {
   species: ['deer', 'elk', 'moose', 'bighorn sheep', 'mountain goat', 'black bear', 'cougar', 'turkey'],
   app: { name: null, platforms: [], released: false },
   summary:
-    'Washington special permits are drawn with a weighted-point system: each application earns one point in that species category, and hunters who have not been selected before get a better chance. WDFW does not print the formula, and its booklet and rules set aside no share of permits for top point holders or for residents. General seasons for deer, elk, black bear and cougar need no drawing: you buy the licence and tag over the counter.',
+    'Washington special permits are drawn with a weighted-point system: each application earns one point in that species category, and hunters who have not been selected before get a better chance. WDFW does not print the formula, and its booklet and rules describe no share of permits set aside for top point holders or for residents. General seasons for deer, elk, black bear and cougar need no drawing: you buy the licence and tag over the counter.',
   drawFacts: [
     ['Draw type', 'One weighted-point special permit drawing, done by computer'],
     ['Points', 'One point per application, kept separately for each species category. Drawn in a category: those points go to zero. Points cannot be moved to another person or category'],
-    ['How tags are split', 'No share held for the most points and no separate random pool. WDFW does not print how the points are weighted'],
+    ['How tags are split', 'WDFW’s booklet and rules describe no share held for the most points, and WDFW does not say whether any permits go by a plain random draw. WDFW does not print how the points are weighted'],
     ['Choices', 'One application per category, with up to 4 hunt choices (2 in Quality Deer and Quality Elk)'],
     ['Groups', 'Up to 8 for deer and elk, 2 for goat, moose and bighorn sheep, 4 for turkey. The group’s points are averaged'],
     ['Nonresidents', 'No nonresident cap or share in WDFW’s booklet or rules: one permit number per hunt, for everybody. A nonresident application costs $152.30 (resident $9.61, or $18.72 in a quality category)'],
@@ -65,7 +65,7 @@ export default {
       'DRAW_SYSTEMS.md WA: "A weighted-point permit drawing system is used. Applicants who have not been selected in the past have a better chance..." and "Each application earns one point" (26WAHD_LR2.pdf p.20); "no top-point share found"; "Nonresident limits: none found". Over the counter: STATUS.md item 5 and draws.json WA-LICENSE-BIG-GAME-2026 ("Sold over the counter; no drawing.").',
     'drawFacts[0]': 'WAC 220-412-080(4)(d): "Permits will be drawn by computer selection using a weighted point selection system." (DRAW_SYSTEMS.md WA)',
     'drawFacts[1]': '26WAHD_LR2.pdf p.20: "Points accumulate within each species category. Each application earns one point. When selected, a hunter\'s points for that category resets to zero. Points cannot be transferred between individuals or categories." (DRAW_SYSTEMS.md WA)',
-    'drawFacts[2]': 'DRAW_SYSTEMS.md WA: "one weighted drawing; no top-point share found"; planner.json point_systems how_tags_are_split_null_reason: "No share is set aside for the highest point holders and no second random pool is described"; entries_formula_null_reason.',
+    'drawFacts[2]': 'DRAW_SYSTEMS.md WA: "one weighted drawing; no top-point share found"; planner.json point_systems how_tags_are_split_null_reason: "No share is set aside for the highest point holders and no second random pool is described"; entries_formula_null_reason. DRAW_SYSTEMS.md WA: "Random share: not stated by WDFW."',
     'drawFacts[3]': 'WAC 220-412-080(4)(c): "four choices for all categories except the quality category for deer and elk will allow two choices"; (4)(b) "only one application ... for each category" (RULES_SHEET.md 4.4).',
     'drawFacts[4]': 'RULES_SHEET.md 3.1, booklet p.19 (PDF 21): "8 - Deer & Elk", "2 - Goat, Moose, & Bighorn Sheep", "4 - Turkey"; planner.json party_rule: "The points accumulated by each hunter in the group are averaged and applied to the group application."',
     'drawFacts[5]': 'DRAW_SYSTEMS.md WA "Nonresident limits: none found in WDFW\'s booklet or rule chapters"; RULES_SHEET.md 5.1 (one permit number per hunt) and 5.4 ($152.30 vs $9.61 or $18.72 quality).',

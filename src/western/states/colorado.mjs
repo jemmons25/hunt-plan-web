@@ -54,7 +54,7 @@ export default {
     'youth extension': 'Youth extended season',
   },
   residencyNote:
-    'Residents and nonresidents apply in the same draws, but nonresidents are held to CPW’s caps per hunt code (20 or 25 percent for deer, elk, pronghorn and bear, 10 percent for moose, sheep and goat), and CPW prints resident and nonresident results in separate columns.',
+    'Residents and nonresidents apply in the same draws, but nonresidents are held to CPW’s caps (up to 20 or 25 percent of a hunt code for deer, elk, pronghorn and bear; no more than 10 percent of moose, sheep and goat licenses), and CPW prints resident and nonresident results in separate columns.',
   gaps: [
     'CPW prints no draw odds percent. Any percent shown is worked out from CPW’s own applicant and license counts and labelled that way.',
     'Second, third and fourth choice results are printed only as totals, not by point level.',

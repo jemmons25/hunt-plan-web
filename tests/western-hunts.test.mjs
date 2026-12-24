@@ -77,6 +77,32 @@ test('hunt pages render for real hunts in every western state', { skip: skipData
   console.log(`# rendered ${times.length} hunt pages, ${avg.toFixed(2)} ms average, ${Math.max(...times).toFixed(1)} ms slowest`);
 });
 
+test('"Before you apply" lists every agency quote behind the steps note (Arizona 2001: five)', { skip: skipData }, () => {
+  const az = westernState('arizona');
+  const meta = westernPageMeta('arizona');
+  const h = az.hunts.find((x) => String(x.hunt_id ?? x.code) === '2001');
+  assert.ok(h, 'Arizona hunt 2001');
+  const src = h.lines[0].steps_note.source;
+  assert.ok(Array.isArray(src) && src.length === 5, 'AZ keeps the five quotes in steps_note.source');
+  const html = renderHuntPage({ site: SITE, meta, hunt: h, draws: az.draws }).html;
+  const block = html.split('Before you apply')[1].split('</details>')[0];
+  assert.match(block, /Agency lines \(5\)/);
+  assert.equal((block.match(/<li>/g) || []).length, 5);
+  for (const q of src) assert.ok(block.includes(q.quote.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').slice(0, 60)), `quote on page: ${q.quote.slice(0, 40)}`);
+  // Every state: the count in the summary is the number of quotes listed, and no list is empty.
+  for (const slug of westernSlugs()) {
+    const state = westernState(slug);
+    const m = westernPageMeta(slug);
+    for (const x of sampleHunts(state)) {
+      const page = renderHuntPage({ site: SITE, meta: m, hunt: x, draws: state.draws }).html;
+      const mm = page.match(/Agency lines \((\d+)\)<\/summary><ul class="source-list">([\s\S]*?)<\/ul>/);
+      if (!mm) continue;
+      assert.equal((mm[2].match(/<li>/g) || []).length, Number(mm[1]), `${slug} ${x.code}: count matches list`);
+      assert.ok(Number(mm[1]) > 0, `${slug} ${x.code}: list not empty`);
+    }
+  }
+});
+
 test('no paid figure from the paid record reaches the free page', { skip: skipData }, () => {
   // Odds and history values are numbers that could be anywhere, so check exact odds sentences instead: the paid
   // record's computed labels and its odds notes never appear in the free HTML.

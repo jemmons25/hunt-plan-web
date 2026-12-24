@@ -24,6 +24,7 @@ import { dirname, join } from 'node:path';
 import { esc, pageHead, crumbs, disclaimerBlock } from './layout.mjs';
 import { crossStateSlugs, westernState } from './western-data.mjs';
 import { CROSS_STATE, codeSlug } from './western-slugs.mjs';
+import { agencyName } from './western-agency.mjs';
 
 export const RULES_CSS = '/rules.css';
 export const PAGE_TEXT = 120000; // characters of agency text per topic page (one long section may exceed it)
@@ -91,7 +92,7 @@ export function rulesModel(slug) {
       t.counts = countRes(t.records);
     }
     const years = [...new Set(st.regulations.map((r) => r.year).filter(Boolean))].sort();
-    m = { slug, name: st.name, st: st.st, agency: (st.manifest && st.manifest.agency) || '', years, records: st.regulations, topics: list, byId, glossary: st.glossary, state: st };
+    m = { slug, name: st.name, st: st.st, agency: agencyName(slug, st.manifest && st.manifest.agency) || '', years, records: st.regulations, topics: list, byId, glossary: st.glossary, state: st };
   }
   models.set(slug, m);
   return m;

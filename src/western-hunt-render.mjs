@@ -225,21 +225,44 @@ ${!isBlank(y.plain_words) && typeof y.plain_words === 'string' ? `<p class="smal
 ${y.source ? `<ul class="source-list">${sourceItem(meta, y.source)}</ul>` : ''}`;
 }
 
+// Every agency quote behind a steps note, once each. `source` and `sources` may each be one record or a list
+// (Arizona keeps a list in `source`; Alaska and California repeat `source` inside `sources`), and Washington
+// keeps a list under each residency.
+export function stepsSources(s) {
+  if (!s || typeof s !== 'object') return [];
+  const out = [];
+  const seen = new Set();
+  const add = (x) => {
+    if (Array.isArray(x)) return x.forEach(add);
+    if (!x || typeof x !== 'object') return;
+    const k = JSON.stringify(x);
+    if (seen.has(k)) return;
+    seen.add(k);
+    out.push(x);
+  };
+  add(s.sources);
+  add(s.source);
+  for (const r of [s.resident, s.nonresident]) if (r && typeof r === 'object' && !Array.isArray(r)) add(r.sources);
+  return out;
+}
+
 function stepsBlock(meta, h) {
   const s = h.lines && h.lines[0] && h.lines[0].steps_note;
   if (!s || typeof s !== 'object') return '';
+  // A residency note is either the plain-words string or { line, sources } (Washington).
+  const noteText = (v) => (typeof v === 'string' ? v : v && typeof v === 'object' && typeof v.line === 'string' ? v.line : null);
   const rows = [
-    ['Residents', typeof s.resident === 'string' ? s.resident : null],
-    ['Nonresidents', typeof s.nonresident === 'string' ? s.nonresident : null],
+    ['Residents', noteText(s.resident)],
+    ['Nonresidents', noteText(s.nonresident)],
   ].filter((r) => !isBlank(r[1]));
   const none = typeof s.none_reason === 'string' ? s.none_reason : typeof s.reason === 'string' ? s.reason : null;
   if (!rows.length && !none) return '';
-  const srcs = Array.isArray(s.sources) && s.sources.length ? s.sources : s.source ? [s.source] : [];
+  const items = stepsSources(s).map((x) => sourceItem(meta, x)).filter(Boolean);
   return `<h2 class="h-sub">Before you apply</h2>
 ${rows.length ? factsList(rows) : ''}
 ${none ? `<p class="small">${esc(none)}</p>` : ''}
 ${typeof s.label === 'string' && !isBlank(s.label) ? `<p class="small">${esc(s.label.replace(/`/g, ''))}</p>` : ''}
-${srcs.length ? `<details class="small"><summary>Agency lines (${esc(srcs.length)})</summary><ul class="source-list">${srcs.map((x) => sourceItem(meta, x)).join('')}</ul></details>` : ''}`;
+${items.length ? `<details class="small"><summary>Agency lines (${esc(items.length)})</summary><ul class="source-list">${items.join('')}</ul></details>` : ''}`;
 }
 
 const when = (w) => {
