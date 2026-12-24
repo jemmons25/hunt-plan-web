@@ -7,7 +7,8 @@ import { homeFacts } from './home-facts.mjs';
 import { KIND_WORDS } from './plan-pages.mjs';
 import { appData, appManifest, guidePages, guideSummary, officialLinks, extLink, isPublicUrl, ODDS_LEVELS } from './guide-pages.mjs';
 // Western states (src/western/states profiles): their state pages, /states/ and /draw-systems/ are in src/state-pages.mjs.
-import { stateCardHtml, stateCounts, isWesternEntry, sourceFilesOf } from './state-pages.mjs';
+import { stateCardHtml, stateCounts, isWesternEntry, sourceFilesOf, deadlineRows, deadlinesTable, nextDeadline } from './state-pages.mjs';
+import { STATE_PAGE_STYLES, fold, keyFigures, tourFeature } from './charts-statepage.mjs';
 import { westernState } from './western-data.mjs';
 import { applyDeadlines } from './deadlines-pages.mjs';
 import { CHART_ASSETS, deadlineChart, stateCharts, statesBarChart, westSeasonChart } from './chart-data.mjs';
@@ -465,11 +466,30 @@ ${
     const nrBullets = (d && d.rules && d.rules.nonResident && d.rules.nonResident.nonResidentStateInfoBullets) || [];
     const huntLinks = [
       hasPage(`${s.slug}/hunts/`) ? `<a class="btn btn-accent btn-sm" href="/${s.slug}/hunts/">All ${c ? esc(fmtNum(c.hunts)) + ' ' : ''}${esc(s.name)} hunts</a>` : '',
-      hasPage(`${s.slug}/units/`) ? `<a class="btn btn-ghost btn-ghost-dark btn-sm" href="/${s.slug}/units/">${c && c.units ? esc(fmtNum(c.units)) + ' ' : ''}units</a>` : '',
-      hasPage(`${s.slug}/videos/`) && c && c.videos ? `<a class="btn btn-ghost btn-ghost-dark btn-sm" href="/${s.slug}/videos/">${esc(fmtNum(c.videos))} unit videos</a>` : '',
-      hasPage(`${s.slug}/premium-hunts/`) ? `<a class="btn btn-ghost btn-ghost-dark btn-sm" href="/${s.slug}/premium-hunts/">Premium Hunts</a>` : '',
-      d && d.guide ? `<a class="btn btn-ghost btn-ghost-dark btn-sm" href="/${s.slug}/guide/">Guide</a>` : '',
+      hasPage(`${s.slug}/premium-hunts/`) ? `<a class="btn btn-ghost btn-sm" href="/${s.slug}/premium-hunts/">Premium Hunts</a>` : '',
+      d && d.guide ? `<a class="btn btn-ghost btn-sm" href="/${s.slug}/guide/">Guide</a>` : '',
     ].filter(Boolean);
+    // Idaho's draws are in the shared draw records, with dates; Oregon's only dates are the app's own lines (no year printed).
+    const draws = (westernState(s.slug) || {}).draws || [];
+    const dated = deadlineRows(draws);
+    const apply = steps.find((x) => x.icon === 'ic_calendar');
+    const next = dated.length ? nextDeadline(s, dated) : apply ? { title: 'Application deadline', date: apply.title, text: apply.text, href: '#deadlines', link: 'Key dates' } : null;
+    const band = c
+      ? keyFigures({
+          next,
+          figures: [
+            { label: 'Hunts', value: fmtNum(c.hunts), href: hasPage(`${s.slug}/hunts/`) ? `/${s.slug}/hunts/` : '', link: 'See them' },
+            { label: 'Units', value: fmtNum(c.units), href: hasPage(`${s.slug}/units/`) ? `/${s.slug}/units/` : '', link: 'Browse units' },
+            c.videos
+              ? { label: 'Narrated unit videos', value: fmtNum(c.videos), href: hasPage(`${s.slug}/videos/`) ? `/${s.slug}/videos/` : '', link: `Watch all ${fmtNum(c.videoParts)} parts` }
+              : { label: 'Dated draws and sales', value: dated.length ? fmtNum(dated.length) : '', href: '#deadlines', link: 'See the dates' },
+            { label: 'Species', value: fmtNum(speciesOf(s).list.length), href: '#hunts', link: 'Hunts for each' },
+          ],
+          actions: huntLinks.join(' '),
+          note: `${c.huntLines !== c.hunts ? `The app’s data has ${esc(fmtNum(c.huntLines))} hunt lines. The app does not show ${esc(fmtNum(c.huntLines - c.hunts))} of them, so neither does this site. ` : ''}Data year ${esc(dataYearOf(s) || '')} · app data ${esc(c.dataVersion || '')}.${c.videos ? '' : ' No narrated unit videos yet.'} See <a href="/data-status/">Data status</a>.`,
+        })
+      : '';
+    const points = (l) => `<ul class="checks">${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
     add(
       `${s.slug}/`,
       `${s.name} Hunt Planning`,
@@ -478,39 +498,29 @@ ${
         : `${s.name} big game draw planning. ${s.name} data is coming soon.`,
       `${crumbs([['/', 'Home'], ['/states/', 'States'], [`/${s.slug}/`, s.name]])}
 ${pageHead(`${esc(s.agencyShort)} draw · ${dataYearLabel(s)}${d ? ` · ${esc(name)}` : ''}`, `${esc(s.name)} hunt planning`, esc(s.summary))}
-<section class="section"><div class="wrap state-layout">
+${band}
+<section class="section sp-main"><div class="wrap">
+  ${!s.hasPoints ? `<div class="callout"><strong>No Preference Point System.</strong> ${esc(s.name)} does not use preference or bonus points for its draw. Every application is a fresh chance each year.</div>` : ''}
+  ${stateCharts({ ...s, dataYear: dataYearOf(s) })}
+</div></section>
+${tourFeature(s)}
+<section class="section sp-main"><div class="wrap">
+  ${dates.length || dated.length ? `<h2 class="h-sub" id="deadlines">Key dates</h2>` : ''}
+  ${dates.length ? `<dl class="facts">${dates.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+  ${dated.length ? `${deadlinesTable(s, dated, draws.length - dated.length)}<p class="cta-row"><a class="btn btn-sm btn-ghost btn-ghost-dark" href="/${s.slug}/draws/">Every ${esc(s.name)} draw</a> <a class="btn btn-sm btn-ghost btn-ghost-dark" href="/deadlines/${s.slug}.ics" download>${esc(s.name)} dates for your calendar (.ics)</a></p>` : ''}
+  <h2 class="h-sub" id="draw">How ${esc(s.name)} draws</h2>
+  ${
+    steps.length
+      ? `<div class="steps sp-steps">${steps.map((st) => `<div class="step"><h3>${esc(st.title)}</h3><p>${esc(st.text)}</p></div>`).join('')}</div>`
+      : `<dl class="facts">${s.drawFacts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`
+  }
+</div>
+<div class="wrap state-layout sp-layout">
   <div style="min-width:0">
-    ${!s.hasPoints ? `<div class="callout"><strong>No Preference Point System.</strong> ${esc(s.name)} does not use preference or bonus points for its draw. Every application is a fresh chance each year.</div>` : ''}
-    ${
-      c
-        ? `<dl class="facts">
-      <div><dt>Hunts in ${esc(name)}</dt><dd>${esc(fmtNum(c.hunts))}${c.huntLines !== c.hunts ? ` <span class="small">(of ${esc(fmtNum(c.huntLines))} hunt lines in the app’s data; the app does not show the other ${esc(fmtNum(c.huntLines - c.hunts))}, so neither does this site)</span>` : ''}</dd></div>
-      <div><dt>Units</dt><dd>${esc(fmtNum(c.units))}</dd></div>
-      <div><dt>Narrated unit videos</dt><dd>${c.videos ? `${esc(fmtNum(c.videos))} (${esc(fmtNum(c.videoParts))} parts)` : 'None yet'}</dd></div>
-      <div><dt>Data year</dt><dd>${esc(dataYearOf(s) || '')} · app data ${esc(c.dataVersion || '')}</dd></div>
-    </dl>
-    ${huntLinks.length ? `<p class="cta-row">${huntLinks.join(' ')}</p>` : ''}`
-        : ''
-    }
-    ${stateCharts({ ...s, dataYear: dataYearOf(s) })}
-    <h2 class="h-sub">How ${esc(s.name)} draws</h2>
-    ${
-      steps.length
-        ? `<div class="steps">${steps.map((st) => `<div class="step"><h3>${esc(st.title)}</h3><p>${esc(st.text)}</p></div>`).join('')}</div>`
-        : `<dl class="facts">${s.drawFacts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`
-    }
-    ${
-      drawTopic
-        ? (drawTopic.sections || [])
-            .filter((sec) => (sec.points || []).length)
-            .map((sec) => `<h3>${esc(sec.heading)}</h3><ul class="checks">${sec.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`)
-            .join('')
-        : ''
-    }
-    ${nrBullets.length ? `<h3>Nonresidents</h3><ul class="checks">${nrBullets.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${drawTopic ? (drawTopic.sections || []).filter((sec) => (sec.points || []).length).map((sec) => fold(sec.heading, points(sec.points), { count: `${sec.points.length} ${sec.points.length === 1 ? 'rule' : 'rules'}` })).join('') : ''}
+    ${nrBullets.length ? fold('Nonresidents', points(nrBullets), { count: `${nrBullets.length} ${nrBullets.length === 1 ? 'rule' : 'rules'}` }) : ''}
     ${d && d.guide ? `<p><a href="/${s.slug}/guide/draw-rules/">Full ${esc(s.name)} draw rules${d.rules && d.rules.rulesMarkdown ? ', with the agency’s own words' : ''} →</a></p>` : ''}
     <p class="small">Draw rules as the ${esc(d ? name : 'HuntPlan')} app applies them. Confirm current rules with the <a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agency)}</a> before applying.</p>
-    ${dates.length ? `<h2 class="h-sub" id="dates">Key dates</h2><dl class="facts">${dates.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
     <h2 class="h-sub" id="hunts">${esc(s.name)} hunts</h2>
     ${huntTable(s) || comingSoon(`${esc(s.name)} hunt data is being verified`, `Hunt codes, quotas and draw odds will appear here once the data year is verified against ${esc(s.agencyShort)} sources. HuntPlan never shows estimated or placeholder hunts.`)}
     ${d && d.guide ? `<h2 class="h-sub">The ${esc(s.name)} guide</h2>${guideSummary(s)}` : ''}
@@ -524,7 +534,10 @@ ${pageHead(`${esc(s.agencyShort)} draw · ${dataYearLabel(s)}${d ? ` · ${esc(na
     <div class="side-card"><h3>${esc(d ? name : `${s.name} app`)}</h3>${d ? `<p>${esc(s.app && s.app.released ? 'On the App Store' : 'Not yet in a store')}</p>` : '<p>No app yet</p>'}<a href="/apps/${s.slug}/">${esc(d ? name : `HuntPlan ${s.name}`)} →</a></div>
   </aside>
 </div>
-<div class="wrap">${disclaimerBlock()}</div></section>`
+<div class="wrap">${disclaimerBlock()}</div></section>
+<script type="module" src="/js/state-page.js"></script>`,
+      'state-page',
+      { styles: STATE_PAGE_STYLES }
     );
   }
 

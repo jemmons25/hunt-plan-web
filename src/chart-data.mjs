@@ -13,6 +13,8 @@ import {
   CHART_ASSETS, HUNT_YEAR, MONTHS, MONTH_NAMES, barList, chartCard, columns, heatKey, heatTable, splitBar, tagBins, tagColumns,
 } from '../public/js/charts.js';
 
+import { finderHref, halfAtOrUnder, huntsByWeapon } from './charts-statepage.mjs';
+
 export { CHART_ASSETS };
 
 const COLS = HUNT_YEAR.map((m) => MONTHS[m - 1]);
@@ -54,23 +56,41 @@ export function tagBinsBySpecies(slug) {
   return out;
 }
 
-/** The three charts on a state's page. '' without data. */
+/** The charts on a state's page. Species and weapons open the Hunt Finder with that filter. '' without data. */
 export function stateCharts(s) {
   const hunts = chartHunts(s.slug);
   if (!hunts.length) return '';
-  const total = hunts.length.toLocaleString('en-US');
-  const groups = bySpeciesGroup(hunts);
-  const undated = hunts.filter((h) => !h.months.length).length;
+  const n = (v) => v.toLocaleString('en-US');
+  // A group named for another animal takes the agency's own name (Alaska's sheep are all Dall sheep).
+  const named = (g) => {
+    const own = [...new Set(g.list.map((h) => h.species))];
+    const word = g.label.toLowerCase().split(' ')[0];
+    return g.label !== OTHER && own.length === 1 && own[0] && !own[0].toLowerCase().includes(word) ? cap(own[0]) : g.label;
+  };
+  const groups = bySpeciesGroup(hunts).map((g) => ({ ...g, label: named(g), href: g.label === OTHER ? `/${s.slug}/hunts/` : finderHref(s.slug, { species: g.label.toLowerCase() }) }));
+  const dated = hunts.filter((h) => h.months.length).length;
+  const undated = hunts.length - dated;
   const bins = tagBins(hunts.map((h) => h.tags));
   const tagged = bins.reduce((a, b) => a + b, 0);
+  const half = halfAtOrUnder(hunts.map((h) => h.tags));
+  const weapons = huntsByWeapon(s.slug);
+  const byMonth = monthCounts(hunts);
+  const top = Math.max(...byMonth);
+  const busiest = byMonth.filter((v) => v === top).length === 1 ? COL_NAMES[byMonth.indexOf(top)] : '';
   return `${CHART_ASSETS}
 <h2 class="h-sub" id="charts">${esc(s.name)} at a glance</h2>
-<div class="chart-grid">
-${chartCard({ title: 'Hunts by species', sub: `${total} ${s.dataYear ? '' : 'current '}hunts, counted by hunt number`, body: barList(groups.map((g) => ({ label: g.label, value: g.list.length, tip: `${g.label}: ${plural(g.list.length, 'hunt')}` }))) })}
-${chartCard({ title: 'How many tags a hunt has', sub: `Number of hunts, by the size of the hunt’s tag number`, body: tagColumns(bins), note: `${esc(plural(tagged, 'hunt'))} with a published tag number.${hunts.length > tagged ? ` ${esc((hunts.length - tagged).toLocaleString('en-US'))} more print none, print “unlimited”, or print a different number for each area.` : ''}` })}
+<div class="chart-grid sp-charts">
+${chartCard({ title: 'What you can hunt', sub: `${n(hunts.length)} ${s.dataYear ? '' : 'current '}hunts by species. Pick one to see its hunts.`, body: barList(groups.map((g) => ({ label: g.label, href: g.href, value: g.list.length, tip: `${g.label}: ${plural(g.list.length, 'hunt')}` }))) })}
+${chartCard({
+    title: 'What you can carry',
+    sub: 'Hunts by weapon, from the agency’s own weapon words',
+    body: barList(weapons.rows.map((w) => ({ label: w.label, href: finderHref(s.slug, { weapons: w.weapon }), value: w.count, tip: `${w.label}: ${plural(w.count, 'hunt')}` }))),
+    note: `A hunt open to two weapons counts in both.${weapons.unread ? ` ${esc(plural(weapons.unread, 'hunt'))} with no weapon the chart can read ${weapons.unread === 1 ? 'is' : 'are'} left out.` : ''}`,
+  })}
+${chartCard({ title: 'How many tags a hunt has', sub: half === null ? '' : `Half of the hunts with a tag number have ${n(half)} ${half === 1 ? 'tag' : 'tags'} or fewer.`, body: tagged ? tagColumns(bins) : '', note: `Each column counts hunts, not tags: ${esc(plural(tagged, 'hunt'))} with a published tag number.${hunts.length > tagged ? ` ${esc(n(hunts.length - tagged))} more print none, print “unlimited”, or print a different number for each area.` : ''}` })}
 ${chartCard({
     title: 'When the seasons run',
-    sub: 'Hunts with at least one season day in the month',
+    sub: `${busiest ? `${busiest} is the busiest month: ${n(top)} of the ${n(dated)} hunts with dates have a season day in it.` : 'Hunts with at least one season day in the month'}`,
     cls: 'chart-wide',
     body: heatTable(groups.map((g) => ({ label: g.label, values: monthCounts(g.list) })), COLS, { corner: 'Species', caption: `${s.name} hunts open in each month, by species`, colNames: COL_NAMES, perRow: true }),
     note: `${heatKey('Fewer', 'More')} Each species is shaded against its own busiest month. A hunt open in two months counts in both.${undated ? ` ${esc(plural(undated, 'hunt'))} with no season dates the charts can read ${undated === 1 ? 'is' : 'are'} left out.` : ''}`,

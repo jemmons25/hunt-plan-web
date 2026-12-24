@@ -5,6 +5,8 @@ import * as C from '../public/js/charts.js';
 import { bySpeciesGroup, chartHunts, deadlineChart, idfgLandChart, landChart, tagBinsBySpecies } from '../src/chart-data.mjs';
 import { applyDeadlines } from '../src/deadlines-pages.mjs';
 import { stateCtx } from '../src/hunt-common.mjs';
+import { drawPools, featuredTours, finderHref, halfAtOrUnder, huntsByWeapon, poolsBar } from '../src/charts-statepage.mjs';
+import { parseFilters } from '../public/js/finder-core.js';
 import { westernState } from '../src/western-data.mjs';
 
 const day = (iso) => Date.parse(`${iso}T00:00:00Z`) / 86400000;
@@ -74,4 +76,36 @@ test('deadline chart: 12 months from now, last season’s dates left out', () =>
 
 test('western states: earlier hunt numbers are not counted', { skip: !westernState('new-mexico') && 'no western data' }, () => {
   assert.equal(chartHunts('new-mexico').length, westernState('new-mexico').hunts.filter((h) => h.current !== false).length);
+});
+
+test('points or random bar: only plain shares that make 100, like shares joined', () => {
+  assert.deepEqual(drawPools([{ share_pct: 75, by: 'points_rank' }, { share_pct: 25, by: 'random_no_points' }]).map((p) => [p.label, p.pct]), [['Most points first', 75], ['Random', 25]]);
+  assert.deepEqual(drawPools([{ share_pct: 84, by: 'random' }, { share_pct: 16, by: 'random_no_points' }]).map((p) => p.pct), [100]);
+  assert.equal(drawPools([{ share_pct: 20, share_qualifier: 'up to', by: 'random' }, { share_pct: 80, by: 'points_rank' }]), null);
+  assert.equal(drawPools([{ share_pct: 75, by: 'points_rank' }]), null, 'a missing share is not filled in');
+  assert.equal(drawPools([{ share_pct: null, by: 'points_rank' }, { share_pct: 100, by: 'random' }]), null);
+  assert.equal(drawPools([{ share_pct: 100, by: 'first_come_first_served' }]), null);
+  assert.equal(poolsBar(undefined), '');
+});
+
+test('state page: weapon counts, the half-way tag number and Hunt Finder links', () => {
+  const { rows, unread } = huntsByWeapon('oregon');
+  const all = stateCtx('oregon').hunts.length;
+  assert.ok(rows.length && rows.every((r) => r.count > 0 && r.count <= all) && unread < all);
+  assert.equal(halfAtOrUnder([9, null, 1, 5, 'Unlimited']), 5);
+  assert.equal(halfAtOrUnder([1, 2, 3, 4]), 2);
+  assert.equal(halfAtOrUnder([null]), null);
+  const f = parseFilters(new URL(finderHref('new-mexico', { species: 'barbary sheep', weapons: 'archery' }), 'https://x.test').searchParams, ['new-mexico', 'utah']);
+  assert.deepEqual([f.states, f.species, f.weapons], [['new-mexico'], 'barbary sheep', ['archery']]);
+});
+
+test('Oregon’s featured tours are real tours with their own hunts and unit page', () => {
+  const ctx = stateCtx('oregon');
+  const tours = featuredTours(ctx);
+  assert.equal(tours.length, 5);
+  for (const t of tours) {
+    assert.ok(ctx.videos.has(t.v.key) && t.hunts > 0);
+    assert.match(t.href, /^\/oregon\/units\/[a-z0-9-]+\/#video$/);
+  }
+  assert.deepEqual(featuredTours(stateCtx('idaho')), []);
 });

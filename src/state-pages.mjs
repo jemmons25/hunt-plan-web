@@ -27,6 +27,7 @@ import { KIND_WORDS } from './plan-pages.mjs';
 import { appData } from './guide-pages.mjs';
 import { fmtDate } from './hunt-common.mjs';
 import { CHART_ASSETS, speciesByStateChart, stateCharts } from './chart-data.mjs';
+import { STATE_PAGE_STYLES, fold, keyFigures, poolsBar } from './charts-statepage.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const STYLES = ['/hunts.css', '/deadlines.css', '/states.css'];
@@ -237,6 +238,12 @@ function splitLine(t) {
 
 const listOrText = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string' && x) : typeof v === 'string' && v ? [v] : []);
 
+/** "Points a year, waiting periods and party applications": what a closed fold holds. */
+const sentence = (keys) => {
+  const k = keys.map((x) => x.replace(/^Buy a point/, 'Buying a point')).map((x, i) => (i ? x[0].toLowerCase() + x.slice(1) : x));
+  return k.length > 1 ? `${k.slice(0, -1).join(', ')} and ${k[k.length - 1]}` : k[0] || '';
+};
+
 export function pointSystemHtml(p, agency) {
   const a = isObj(p.applies_to) ? p.applies_to : {};
   const species = arr(a.species).filter((x) => typeof x === 'string');
@@ -246,6 +253,7 @@ export function pointSystemHtml(p, agency) {
   if (licenses.length) rows.push(['Licenses', verbatim(licenses.join('; '))]);
   if (a.residency) rows.push(['Who', esc(RESIDENCY_WORDS[a.residency] || a.residency)]);
   const split = arr(p.how_tags_are_split).map(splitLine).filter(Boolean);
+  const bar = poolsBar(p.how_tags_are_split);
   if (split.length) rows.push(['How tags are split', split.join('<br>')]);
   else if (typeof p.how_tags_are_split_null_reason === 'string') rows.push(['How tags are split', verbatim(p.how_tags_are_split_null_reason)]);
   if (typeof p.points_per_year_max === 'number') rows.push(['Points a year', esc(p.points_per_year_max === 0 ? 'None' : `At most ${p.points_per_year_max}`)]);
@@ -261,18 +269,28 @@ export function pointSystemHtml(p, agency) {
     rows.push(['Buy a point without applying', `Yes${fees ? `: ${esc(fees)}` : ''}${typeof buy.when === 'string' && buy.when ? ` <span class="small">(${verbatim(buy.when)})</span>` : ''}${feeNote ? `<br><span class="small">${verbatim(feeNote)}</span>` : ''}`]);
   } else if (buy && buy.allowed === false) rows.push(['Buy a point without applying', 'No']);
   if (isObj(p.party_rule) && typeof p.party_rule.agency_words === 'string') rows.push(['Party applications', `“${verbatim(p.party_rule.agency_words)}”`]);
+  // In the open: the species, who, and how the tags are split (a bar when the agency's shares make 100, else its words).
+  const open = rows.filter(([k]) => k === 'Species' || k === 'Who' || (k === 'How tags are split' && !bar));
+  const more = rows.filter((r) => !open.includes(r));
+  const list = (r) => `<dl class="facts facts-tight">${r.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   return `<article class="ps-card">
     <h3>${verbatim(cap(p.agency_name || p.system_id))} <span class="chip chip-sm">${esc(KIND_WORDS[p.kind] || p.kind || '')}</span></h3>
-    ${rows.length ? `<dl class="facts facts-tight">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>` : `<p class="small">Not published by ${esc(agency)}</p>`}
+    ${bar}
+    ${rows.length ? '' : `<p class="small">Not published by ${esc(agency)}</p>`}
+    ${open.length ? list(open) : ''}
+    ${more.length ? `<details class="ps-more"><summary>${esc(sentence(more.map(([k]) => k)))}</summary>${list(more)}</details>` : ''}
   </article>`;
 }
 
 // ---------------------------------------------------------------------------
 // Next published deadlines (draws.json)
 
+/** "8 p.m. MT". Some records hold a note instead of a zone ("not printed (…)"): said in plain words. */
+const timeWords = (d) => (d.time && /^not printed/i.test(d.time_zone || '') ? `${d.time} (no time zone printed)` : [d.time, d.time_zone].filter(Boolean).join(' '));
+
 /**
  * One row per draw that publishes a date of its own (never a "last published" date of an earlier season):
- * { date, label, open, rec, anchor }, sorted by date. The date is the application deadline, else the draw's first
+ * { date, label, apply, time, open, rec, anchor }, sorted by date (`apply`: the application deadline of a draw or a points purchase). The date is the application deadline, else the draw's first
  * own published date.
  */
 export function deadlineRows(draws) {
@@ -284,18 +302,19 @@ export function deadlineRows(draws) {
     const close = own.find((d) => d.path === 'apply_close');
     const first = close || [...own].sort((a, b) => a.date.localeCompare(b.date))[0];
     const open = own.find((d) => d.path === 'apply_open');
-    out.push({ date: first.date, label: first.label, time: [first.time, first.time_zone].filter(Boolean).join(' '), open: open && open !== first ? open.date : null, rec, anchor: anchors[i] });
+    out.push({ date: first.date, label: first.label, apply: first === close && /draw|points/i.test(rec.kind || ''), time: timeWords(first), open: open && open !== first ? open.date : null, rec, anchor: anchors[i] });
   });
   return out.sort((a, b) => a.date.localeCompare(b.date) || String(a.rec.name || '').localeCompare(String(b.rec.name || '')));
 }
 
-function deadlinesTable(s, rows, undated) {
+/** The state's dated draws as a table (state-page.js folds the past ones and reads the next one from it). */
+export function deadlinesTable(s, rows, undated) {
   if (!rows.length)
     return `<p class="dl-none">${esc(s.agencyShort)} has no full dates published in this data yet.${undated ? ` ${esc(plural(undated, 'draw'))} print only a month, a rule or last season’s dates: see <a href="/${s.slug}/draws/">every ${esc(s.name)} draw</a>.` : ''}</p>`;
-  return `<div class="table-scroll"><table class="table table-compact table-stack dl-table sp-deadlines" id="sp-deadlines"><thead><tr><th scope="col">Date</th><th scope="col">What</th><th scope="col">Draw or sale</th><th scope="col">Who</th><th scope="col">Applications open</th></tr></thead><tbody>
+  return `<div class="table-scroll" tabindex="0" role="region" aria-label="${esc(s.name)} dates"><table class="table table-compact table-stack dl-table sp-deadlines" id="sp-deadlines"><thead><tr><th scope="col">Date</th><th scope="col">What</th><th scope="col">Draw or sale</th><th scope="col">Who</th><th scope="col">Applications open</th></tr></thead><tbody>
 ${rows
   .map(
-    (r) => `<tr class="dl-row" data-date="${esc(r.date)}"><td class="dl-when"><time datetime="${esc(r.date)}">${esc(fmtDate(r.date) || r.date)}</time>${r.time ? `<br><span class="small">${verbatim(r.time)}</span>` : ''}</td><td>${esc(r.label)}</td><td><a href="/${s.slug}/draws/#${esc(r.anchor)}">${verbatim(r.rec.name || r.rec.draw_id || 'Draw')}</a>${arr(r.rec.species).length ? `<br><span class="small">${esc(arr(r.rec.species).join(', '))}</span>` : ''}</td><td data-label="Who">${esc(resLabel(r.rec.residency))}</td><td data-label="Applications open">${r.open ? `<time datetime="${esc(r.open)}">${esc(fmtDate(r.open) || r.open)}</time>` : '<span class="dl-none">—</span>'}</td></tr>`
+    (r) => `<tr class="dl-row" data-date="${esc(r.date)}"${r.apply ? ' data-apply' : ''}><td class="dl-when"><time datetime="${esc(r.date)}">${esc(fmtDate(r.date) || r.date)}</time>${r.time ? `<br><span class="small">${verbatim(r.time)}</span>` : ''}</td><td>${esc(r.label)}</td><td><a href="/${s.slug}/draws/#${esc(r.anchor)}">${verbatim(r.rec.name || r.rec.draw_id || 'Draw')}</a>${arr(r.rec.species).length ? `<br><span class="small">${esc(arr(r.rec.species).join(', '))}</span>` : ''}</td><td data-label="Who">${esc(resLabel(r.rec.residency))}</td><td data-label="Applications open">${r.open ? `<time datetime="${esc(r.open)}">${esc(fmtDate(r.open) || r.open)}</time>` : '<span class="dl-none">—</span>'}</td></tr>`
   )
   .join('\n')}
 </tbody></table></div>
@@ -308,6 +327,10 @@ ${rows
 /** A profile source's date in words: "published Feb 23, 2026", the profile's own note, or "publication date not stated". */
 export const publishedWords = (v) =>
   !v || /^not stated$/i.test(v) ? 'publication date not stated' : /^\d{4}-\d{2}(-\d{2})?$/.test(v) ? `published ${fmtDate(v) || v}` : String(v);
+
+/** The next-deadline tile: filled in the browser from the page's deadline table; without JS it points there. */
+export const nextDeadline = (s, rows) =>
+  rows.length ? { title: 'Next draw or points deadline', date: 'See the dates', text: `${s.agencyShort} has published ${plural(rows.length, 'date')} for its draws and sales.`, href: '#deadlines', link: `All ${s.name} dates`, live: true } : null;
 
 const linkIf = (href, html) => (hasRoute(href) ? html : '');
 
@@ -326,59 +349,56 @@ function westernStatePage(s) {
     title: `${s.name} Hunt Planning`,
     description: `${s.name} hunt planning from ${s.agencyShort}’s own data: ${[c.hunts != null ? plural(c.hunts, 'hunt') : '', c.draws != null ? plural(c.draws, 'draw and sale', 'draws and sales') : ''].filter(Boolean).join(', ')}${c.hunts != null || c.draws != null ? ', ' : ''}${s.pointSystem.toLowerCase()}, deadlines and official sources.`.slice(0, 300),
     bodyClass: 'state-page',
-    styles: STYLES,
+    styles: STATE_PAGE_STYLES,
     get body() {
       const huntLinks = [
         linkIf(`/${s.slug}/hunts/`, `<a class="btn btn-accent btn-sm" href="/${s.slug}/hunts/">All ${c.hunts != null ? `${esc(num(c.hunts))} ` : ''}${esc(s.name)} hunts</a>`),
-        linkIf(`/${s.slug}/draws/`, `<a class="btn btn-ghost btn-ghost-dark btn-sm" href="/${s.slug}/draws/">Draws and deadlines</a>`),
-        linkIf(`/${s.slug}/rules/`, `<a class="btn btn-ghost btn-ghost-dark btn-sm" href="/${s.slug}/rules/">Rules</a>`),
-        linkIf(`/${s.slug}/glossary/`, `<a class="btn btn-ghost btn-ghost-dark btn-sm" href="/${s.slug}/glossary/">Glossary</a>`),
-        linkIf('/plan/', `<a class="btn btn-ghost btn-ghost-dark btn-sm" href="/plan/">Western planner</a>`),
-        linkIf('/deadlines/', `<a class="btn btn-ghost btn-ghost-dark btn-sm" href="/deadlines/?state=${encodeURIComponent(s.slug)}">All deadlines</a>`),
+        linkIf('/plan/', `<a class="btn btn-ghost btn-sm" href="/plan/">Western planner</a>`),
+        linkIf('/deadlines/', `<a class="btn btn-ghost btn-sm" href="/deadlines/?state=${encodeURIComponent(s.slug)}">All deadlines</a>`),
       ].filter(Boolean);
-      const facts = st
-        ? [
-            ['Hunts', c.hunts != null ? `${esc(num(c.hunts))}${c.lines != null && c.lines !== c.hunts ? ` (${esc(num(c.lines))} lines in ${esc(s.agencyShort || 'the agency')}'s files)` : ''}${linkIf(`/${s.slug}/hunts/`, ` · <a href="/${s.slug}/hunts/">see them</a>`)}` : ''],
-            ['Draws and sales', c.draws != null ? `${esc(num(c.draws))}${linkIf(`/${s.slug}/draws/`, ` · <a href="/${s.slug}/draws/">dates and fees</a>`)}` : ''],
-            ['Rules sections', c.rules != null ? `${esc(num(c.rules))}${linkIf(`/${s.slug}/rules/`, ` · <a href="/${s.slug}/rules/">read them</a>`)}` : ''],
-            ['Glossary terms', c.glossary != null ? `${esc(num(c.glossary))}${linkIf(`/${s.slug}/glossary/`, ` · <a href="/${s.slug}/glossary/">look one up</a>`)}` : ''],
-            ['Data year', esc(s.dataYear || '')],
-            ['Hunts are listed by', esc(cap(unit))],
-          ].filter(([, v]) => v)
-        : [];
+      const tile = (label, n, sec, link) => ({ label, value: num(n), href: hasRoute(`/${s.slug}/${sec}/`) ? `/${s.slug}/${sec}/` : '', link });
+      const band = st
+        ? keyFigures({
+            next: nextDeadline(s, rows),
+            figures: [tile('Hunts', c.hunts, 'hunts', 'See them'), tile('Draws and sales', c.draws, 'draws', 'Dates and fees'), tile('Rules sections', c.rules, 'rules', 'Read them'), tile('Glossary terms', c.glossary, 'glossary', 'Look one up')],
+            actions: huntLinks.join(' '),
+            note: `${c.lines != null && c.lines !== c.hunts ? `The ${esc(num(c.hunts))} hunts are ${esc(num(c.lines))} lines in ${esc(s.agencyShort || 'the agency')}’s files. ` : ''}Hunts are listed by ${esc(unit)}. ${s.dataYear ? `Data year ${esc(s.dataYear)}. ` : ''}Counts from ${esc(agency)}’s own files as imported${st.manifest && st.manifest.generated ? ` (${esc(fmtDate(st.manifest.generated))})` : ''}. See <a href="/data-status/">Data status</a>.`,
+          })
+        : '';
+      const facts = arr(s.drawFacts);
+      const factList = (l) => `<dl class="facts">${l.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+      const main = facts.filter(([k]) => COMPARE_KEYS.includes(k));
+      const others = facts.filter(([k]) => !COMPARE_KEYS.includes(k));
       return `${crumbs([['/', 'Home'], ['/states/', 'States'], [`/${s.slug}/`, s.name]])}
 ${pageHead(`${esc(s.agencyShort)} draw · ${s.dataYear ? `${esc(s.dataYear)} data` : 'Data Coming Soon'}`, `${esc(s.name)} hunt planning`, esc(s.summary))}
-<section class="section"><div class="wrap state-layout">
+${band}
+<section class="section sp-main"><div class="wrap">
+  ${!s.hasPoints ? `<div class="callout"><strong>No Preference Point System.</strong> ${esc(s.name)} does not use preference or bonus points for its draw: ${esc(s.pointSystem)}.</div>` : ''}
+  ${st ? stateCharts(s) : `<div class="empty-state"><span class="pill pill-soon">Data Coming Soon</span><h2>${esc(s.name)} data is not in this build</h2><p>Hunts, draws and rules appear here once ${esc(s.agencyShort)}’s data is imported. HuntPlan never shows estimated or placeholder hunts.</p></div>`}
+  <h2 class="h-sub" id="deadlines">Next published deadlines</h2>
+  ${st ? deadlinesTable(s, rows, undated) : `<p class="dl-none">Not in this build yet.</p>`}
+  ${rows.length || undated ? `<p class="cta-row">${linkIf(`/${s.slug}/draws/`, `<a class="btn btn-sm btn-ghost btn-ghost-dark" href="/${s.slug}/draws/">Every ${esc(s.name)} draw</a>`)}${draws.length ? ` <a class="btn btn-sm btn-ghost btn-ghost-dark" href="/deadlines/${s.slug}.ics" download>${esc(s.name)} dates for your calendar (.ics)</a>` : ''}</p>` : ''}
+</div>
+<div class="wrap state-layout sp-layout">
   <div style="min-width:0">
-    ${!s.hasPoints ? `<div class="callout"><strong>No Preference Point System.</strong> ${esc(s.name)} does not use preference or bonus points for its draw: ${esc(s.pointSystem)}.</div>` : ''}
-    ${
-      st
-        ? `<dl class="facts" id="counts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
-    ${huntLinks.length ? `<p class="cta-row sp-links">${huntLinks.join(' ')}</p>` : ''}
-    <p class="small">Counts from ${esc(agency)}’s own files as imported${st.manifest && st.manifest.generated ? ` (${esc(fmtDate(st.manifest.generated))})` : ''}. See <a href="/data-status/">Data status</a>.</p>`
-        : `<div class="empty-state"><span class="pill pill-soon">Data Coming Soon</span><h2>${esc(s.name)} data is not in this build</h2><p>Hunts, draws and rules appear here once ${esc(s.agencyShort)}’s data is imported. HuntPlan never shows estimated or placeholder hunts.</p></div>`
-    }
-    ${st ? stateCharts(s) : ''}
     <h2 class="h-sub" id="draw">How ${esc(s.name)} draws</h2>
-    <dl class="facts">${arr(s.drawFacts).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-    ${s.residencyNote ? `<h3>Residents and nonresidents</h3><p>${esc(s.residencyNote)}</p>` : ''}
+    ${main.length ? factList(main) : ''}
+    ${others.length ? fold(sentence(others.map(([k]) => k)), factList(others)) : ''}
+    ${s.residencyNote ? fold('Residents and nonresidents', `<p>${esc(s.residencyNote)}</p>`) : ''}
     ${linkIf('/draw-systems/', `<p><a href="/draw-systems/#${s.slug}">${esc(s.name)} in the draw systems comparison, in ${esc(s.agencyShort)}’s own words →</a></p>`)}
     <h2 class="h-sub" id="strategy">Strategy notes</h2>
     <ul class="checks">${arr(s.strategyNotes).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     <p class="small">Draw rules as ${esc(agency)} publishes them. Confirm current rules with <a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agencyShort)}</a> before applying.</p>
-    <h2 class="h-sub" id="deadlines">Next published deadlines</h2>
-    ${st ? deadlinesTable(s, rows, undated) : `<p class="dl-none">Not in this build yet.</p>`}
-    ${rows.length || undated ? `<p class="cta-row">${linkIf(`/${s.slug}/draws/`, `<a class="btn btn-sm btn-ghost btn-ghost-dark" href="/${s.slug}/draws/">Every ${esc(s.name)} draw</a>`)}${draws.length ? ` <a class="btn btn-sm btn-ghost btn-ghost-dark" href="/deadlines/${s.slug}.ics" download>${esc(s.name)} dates for your calendar (.ics)</a>` : ''}</p>` : ''}
     <h2 class="h-sub" id="points">${esc(s.name)} point systems</h2>
     ${
       systems.length
-        ? `<p>${esc(plural(systems.length, 'point system'))}, named the way ${esc(s.agencyShort)} names them. ${linkIf('/plan/', `The <a href="/plan/">Western planner</a> tracks your points in each one.`)}</p>
+        ? `<p>${esc(plural(systems.length, 'draw or point system'))}, named the way ${esc(s.agencyShort)} names them. ${linkIf('/plan/', `The <a href="/plan/">Western planner</a> tracks your points in each one.`)}</p>
     <div class="ps-grid">${systems.map((p) => pointSystemHtml(p, s.agencyShort)).join('\n')}</div>`
         : `<p class="dl-none">Not in this build yet.</p>`
     }
     <h2 class="h-sub" id="gaps">What ${esc(s.agencyShort)} doesn’t publish</h2>
     <p>HuntPlan never fills these in. Where a page needs one of them, it says it isn’t published.</p>
-    <ul class="checks sp-gaps">${arr(s.gaps).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+    <ul class="sp-gaps">${arr(s.gaps).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     <h2 class="h-sub" id="sources">Official sources</h2>
     <ul class="link-list sp-sources">${arr(s.sources).map((x) => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x.label)}</a> <span class="small">· ${esc(publishedWords(x.published))}</span></li>`).join('')}</ul>
     <p><a href="/sources/${s.slug}/">All ${esc(s.name)} sources →</a></p>
