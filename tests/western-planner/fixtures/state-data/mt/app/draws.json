@@ -1,0 +1,2938 @@
+{
+ "state": "MT",
+ "file": null,
+ "format": null,
+ "join_key_used": "hunt_id",
+ "fixture_of": {
+  "path": "/home/user/huntplan-states/MTHUNTPLAN/data/MT_2026_draws.json",
+  "records_selected": 12,
+  "original_indexes": [
+   2,
+   4,
+   18,
+   22,
+   28,
+   32,
+   34,
+   36,
+   50,
+   54,
+   60,
+   67
+  ],
+  "selection": "410-20 elk, 410-21 elk, 250-46 elk, 411-general-elk-2 elk, 004-00 elk"
+ },
+ "agency": "Montana Fish, Wildlife & Parks",
+ "record_count": 12,
+ "records": [
+  {
+   "state": "MT",
+   "draw_id": "MT-ELK-PERMIT-2026",
+   "name": "Elk Permit drawing",
+   "kind": "draw",
+   "status": "held",
+   "species": [
+    "elk"
+   ],
+   "residency": "both",
+   "season_year": 2026,
+   "apply_open": {
+    "date": "2026-03-01",
+    "time": "05:00",
+    "time_zone": "MST",
+    "as_printed": "Applications open online on March 1, 2026, at 5 am MST.",
+    "note": null
+   },
+   "apply_close": {
+    "date": "2026-04-01",
+    "time": "23:45",
+    "time_zone": "MST",
+    "as_printed": "The deadline to submit your application is April 1, 2026, at 11:45 pm MST.",
+    "note": null
+   },
+   "results": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "Drawing Date: Mid-April",
+    "note": "FWP prints a part of a month, not a date"
+   },
+   "buy_by": null,
+   "refund_rules": "Elk permits are nonrefundable.",
+   "what_you_apply_for": "An elk permit for one license/permit number, used with a General Elk License.",
+   "code_format": {
+    "pattern": "^\\d{3}-\\d{2}$",
+    "description": "FWP's 5-digit license/permit number, printed in the hunting district tables as three digits, a hyphen and two digits (the first digit is the region). The hunt table may print the license type in front ('Deer B License: 100-00') or a '*' after it (moose, sheep, goat: the '*' marks the licenses nonresidents may apply for); the application takes the number.",
+    "examples": [
+     "101-50",
+     "441-20",
+     "799-21"
+    ]
+   },
+   "takes_codes": true,
+   "choices": "First, second and third choices (FWP's Drawing Statistics Reports count applicants by 1st, 2nd and 3rd choice); a 'first and only choice' license allows no second or third choice.",
+   "points": "Bonus points (first choice only). FWP squares the bonus points before the drawing; they count only if you buy a bonus point with this application ($2 resident, $20 nonresident). FWP's own examples differ: the 2026 booklet says 3 existing points give 10 chances (3 squared + 1), FWP's license FAQ page says 3 saved points plus the one bought this year give 17 chances (4 squared + 1). The rule (ARM 12.3.603(3)) says the points count only if a point is bought with the application and gives no example. Both examples are quoted; HuntPlan does not choose between them. Points go to zero when you draw your first choice (see the bonus point record for the wording of the rule and the booklet).",
+   "who_can_apply": "Residents with a current General Elk License; nonresidents who hold or apply for an Elk or Big Game Combination License.",
+   "blocks": "An elk permit adds no second elk.",
+   "if_not_drawn": "MT-SURPLUS-2026 (surplus list sign-up June 15 - July 15), unless first-and-only.",
+   "group_rules": "Parties of 2 to 5 people; the party draws or fails together; all members choose the same opportunity and the same point choice; party bonus points are the average rounded to the nearest whole number. No party when using landowner preference.",
+   "fees": [
+    {
+     "item": "Elk Permit - Drawing",
+     "resident": "$9.00",
+     "nonresident": "$9.00",
+     "as_printed": null
+    },
+    {
+     "item": "Bonus point with the application",
+     "resident": "$2",
+     "nonresident": "$20",
+     "as_printed": null
+    }
+   ],
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": null,
+   "notes": [],
+   "sources": {
+    "apply_open": [
+     {
+      "file": "fwp_page_application-drawing-dates.html",
+      "page": null,
+      "quote": "Elk Permits (resident and nonresident) Availability: Special Drawing Application Dates: Applications open online on March 1, 2026, at 5 am MST."
+     }
+    ],
+    "apply_close": [
+     {
+      "file": "arm_12_3_601.html",
+      "page": null,
+      "quote": "(2) The application deadline for elk and deer permit drawings is April 1."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 14,
+      "quote": "Elk permits are allotted by drawing only. The application deadline is April 1."
+     }
+    ],
+    "results": [
+     {
+      "file": "fwp_page_application-drawing-dates.html",
+      "page": null,
+      "quote": "Elk Permits (resident and nonresident) Availability: Special Drawing Application Dates: Applications open online on March 1, 2026, at 5 am MST. The deadline to submit your application is April 1, 2026, at 11:45 pm MST. Drawing Date: Mid-April"
+     }
+    ],
+    "code_format": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 5,
+      "quote": "Find 5 digit code for license/permit— Pages 48-123"
+     },
+     {
+      "file": "fwp_page_licenseandpermitfaq.html",
+      "page": null,
+      "quote": "Not writing the correct 5-digit number for the hunting district opportunity."
+     }
+    ],
+    "choices": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 12,
+      "quote": "A person applying for a \"first and only choice\" license/permit is limited to that specific license/permit only for that species and will not be allowed to select a second and third license/permit opportunity when applying."
+     }
+    ],
+    "points": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "Bonus points essentially offer you additional drawing chances and are used for first-choice drawings only."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "Bonus points are mathematically squared prior to the drawing. That means if you have 3 existing bonus points those points will be squared and added to your original application, giving you a total of 10 chances in the drawing"
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "All accumulated bonus points, including the one purchased at the time of application, will be used in the current year’s drawing if that person elects to purchase a bonus point."
+     },
+     {
+      "file": "fwp_page_licenseandpermitfaq.html",
+      "page": null,
+      "quote": "For example, if you have accumulated 3 bonus points from prior years and purchase one when you apply this year, you'll have 17 total chances in the drawing; your 4 bonus points will be squared"
+     },
+     {
+      "file": "arm_12_3_603.html",
+      "page": null,
+      "quote": "(3) The department may only apply accumulated bonus points to an applicant’s chance to obtain a license or permit during a drawing if the applicant purchases a bonus point when applying for the license or permit."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "the $20 (nonresident) or $2 (resident) bonus point fee for each license/ permit will be added to the total."
+     }
+    ],
+    "group_rules": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 12,
+      "quote": "In Montana, a “party” means a group of 2-5 persons applying together to obtain a license or permit. If successful, each hunter must harvest their own game."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 12,
+      "quote": "All party members must select the same opportunity type and bonus or preference point participation."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "Bonus points for party applications are the average of their individual base bonus points rounded to the nearest whole number."
+     },
+     {
+      "file": "arm_12_3_602.html",
+      "page": null,
+      "quote": "(1) All valid applications will be considered as a single application for purposes of the primary drawing; that is, all members will either be successful or unsuccessful."
+     },
+     {
+      "file": "fwp_page_landowner-preference-sponsor.html",
+      "page": null,
+      "quote": "Landowner Preference applies to your first-choice permit only. If using Landowner Preference, party applications are not allowed."
+     }
+    ],
+    "notes": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 12,
+      "quote": "All license purchases and applications are final and cannot be changed or withdrawn. (ARM 12.3.601)"
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 12,
+      "quote": "By state law, nonresidents are limited to, but not guaranteed, 10 percent of the license and/or permit quota."
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 14,
+      "quote": "Residents must hold a General Elk License before applying for an elk permit. Nonresidents must hold or apply for an Elk or Big Game Elk Combination License before applying for an elk permit."
+     }
+    ],
+    "refund_rules": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 10,
+      "quote": "Elk permits are nonrefundable."
+     }
+    ],
+    "blocks": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 14,
+      "quote": "They do not allow a hunter to harvest an additional elk."
+     }
+    ],
+    "fees": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 10,
+      "quote": "Elk Permit - Drawing only $9.00 $9.00 $9.00 April 1"
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "kind": "license",
+     "what": "Buy the Conservation License for the license year",
+     "draw_id": null,
+     "license": "Conservation License",
+     "when": "must buy before applying",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "Each new license year, a new Conservation License is required to purchase any fishing, trapping, or hunting license(s), or to apply for licenses/permits.",
+      "quote": "Each new license year, a new Conservation License is required to purchase any fishing, trapping, or hunting license(s), or to apply for licenses/permits."
+     }
+    },
+    {
+     "step": 2,
+     "residency": "both",
+     "kind": "license",
+     "what": "Buy the Base Hunting License",
+     "draw_id": null,
+     "license": "Base Hunting License",
+     "when": "must buy before applying",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "A required prerequisite for hunting or applying for a permit or license.",
+      "quote": "A required prerequisite for hunting or applying for a permit or license."
+     }
+    },
+    {
+     "step": 3,
+     "residency": "both",
+     "kind": "test or course",
+     "what": "If born after Jan. 1, 1985: show proof of a hunter education course (Montana's, or an approved course from another state or province)",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "If you were born after Jan. 1, 1985, you are required to show proof of completing a Montana hunter safety and education course or an approved hunter safety course from any other state or province prior to applying for or purchasing a hunting license, whether the hunting license is for the rifle or archery season.",
+      "quote": "If you were born after Jan. 1, 1985, you are required to show proof of completing a Montana hunter safety and education course or an approved hunter safety course from any other state or province prior to applying for or purchasing a hunting license, whether the hunting license is for the rifle or archery season."
+     }
+    },
+    {
+     "step": 4,
+     "residency": "resident",
+     "kind": "license",
+     "what": "Hold a current General Elk License",
+     "draw_id": "MT-R-GENERAL-2026",
+     "license": "General Elk License",
+     "when": "must already hold",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 14,
+      "line": "Residents must hold a General Elk License before applying for an elk permit.",
+      "quote": "Residents must hold a General Elk License before applying for an elk permit."
+     },
+     "also": [
+      {
+       "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+       "page": 10,
+       "line": "Residents must have current year General Elk License to apply.",
+       "quote": "Residents must have current year General Elk License to apply."
+      }
+     ]
+    },
+    {
+     "step": 5,
+     "residency": "nonresident",
+     "kind": "drawing",
+     "what": "Draw (or already hold) a Big Game Combination or Elk Combination License",
+     "draw_id": "MT-NR-COMBO-2026",
+     "license": "Elk or Big Game Elk Combination License (FWP's wording on page 14; page 12 says 'Big Game or Elk Combination License')",
+     "when": "same application, decided first",
+     "if_not_met": "FWP: \"In Montana, nonresidents must be successful in the nonresident combo drawing to move on to the drawing for specific permits.\" FWP does not say, in the files read, what happens to the permit application fee or to permit bonus points when the combination license is not drawn.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 14,
+      "line": "Nonresidents must hold or apply for an Elk or Big Game Elk Combination License before applying for an elk permit.",
+      "quote": "Nonresidents must hold or apply for an Elk or Big Game Elk Combination License before applying for an elk permit."
+     },
+     "points": {
+      "text": "Preference points count in the nonresident combination drawing (75% of the licenses in order of points, 25% at random to applicants with none)",
+      "source": {
+       "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+       "page": 15,
+       "line": "75% of Nonresident Combination Licenses are awarded to applicants in the order of which applicants hold the greatest number of preference points. The other 25% are awarded to applicants who do not hold any preference points via random drawing.",
+       "quote": "75% of Nonresident Combination Licenses are awarded to applicants in the order of which applicants hold the greatest number of preference points. The other 25% are awarded to applicants who do not hold any preference points via random drawing."
+      }
+     },
+     "also": [
+      {
+       "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+       "page": 12,
+       "line": "Nonresidents must apply for a Big Game or Elk Combination License when applying for an elk permit.",
+       "quote": "Nonresidents must apply for a Big Game or Elk Combination License when applying for an elk permit."
+      },
+      {
+       "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+       "page": 42,
+       "line": "The nonresident combo are the nonresident licenses you must hold to draw specific deer or elk permits.",
+       "quote": "The nonresident combo are the nonresident licenses you must hold to draw specific deer or elk permits."
+      },
+      {
+       "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+       "page": 42,
+       "line": "Nonresident combos are drawn based on preference points. Preference points are applied differently than bonus points.",
+       "quote": "Nonresident combos are drawn based on preference points. Preference points are applied differently than bonus points."
+      },
+      {
+       "file": "fwp_page_bonus-points.html",
+       "page": null,
+       "line": "If you apply for a combination license and an elk permit, you will have the opportunity to select the 80% refund option.",
+       "quote": "If you apply for a combination license and an elk permit, you will have the opportunity to select the 80% refund option."
+      },
+      {
+       "file": "fwp_page_bonus-points.html",
+       "page": null,
+       "line": "If you select that option and are successful in the combination license drawing but unsuccessful in the elk permit drawing, you will receive an 80% refund of your license fee.",
+       "quote": "If you select that option and are successful in the combination license drawing but unsuccessful in the elk permit drawing, you will receive an 80% refund of your license fee."
+      }
+     ]
+    },
+    {
+     "step": 6,
+     "residency": "both",
+     "kind": "points",
+     "what": "Bonus points (optional) count in the permit drawing",
+     "draw_id": null,
+     "license": null,
+     "when": "with the license",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "line": "Bonus points can increase your chances to draw a license or permit.",
+      "quote": "Bonus points can increase your chances to draw a license or permit."
+     },
+     "points": {
+      "text": "Bonus points count in the deer and elk permit drawings, not in the combination drawing",
+      "source": {
+       "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+       "page": 15,
+       "line": "Bonus points can increase your chances to draw a license or permit.",
+       "quote": "Bonus points can increase your chances to draw a license or permit."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "state": "MT",
+   "draw_id": "MT-NR-COMBO-2026",
+   "name": "Nonresident combination license drawing (Big Game Combination, Elk Combination, Deer Combination)",
+   "kind": "draw",
+   "status": "held",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "residency": "NR",
+   "season_year": 2026,
+   "apply_open": {
+    "date": "2026-03-01",
+    "time": "05:00",
+    "time_zone": "MST",
+    "as_printed": "Applications open online on March 1, 2026, at 5 am MST.",
+    "note": null
+   },
+   "apply_close": {
+    "date": "2026-04-01",
+    "time": "23:45",
+    "time_zone": "MST",
+    "as_printed": "The deadline to submit your application is April 1, 2026, at 11:45 pm MST.",
+    "note": null
+   },
+   "results": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "Drawing Date: Mid-April",
+    "note": "FWP prints a month part, not a date"
+   },
+   "buy_by": null,
+   "refund_rules": "Any-reason refund for a drawn nonresident combination license: 80% by August 1; 50% after that, up to the general season (without a bow license) or the archery opener (with one). The booklet says 'returned prior to Aug. 1st'; the refunds page says 'Postmarked on or before August 1'. Both are quoted.",
+   "what_you_apply_for": "One of FWP's three nonresident general combination licenses: Big Game Combination (general deer, general elk, upland bird, season fishing), Elk Combination, or Deer Combination. There is no district number: the license is statewide.",
+   "code_format": {
+    "pattern": null,
+    "description": "No number: the hunter picks the license by its name as FWP prints it ('Big Game Combination', 'Elk Combination', 'Deer Combination'). Hunts carry that name as the application_code.",
+    "examples": [
+     "Big Game Combination",
+     "Elk Combination",
+     "Deer Combination"
+    ]
+   },
+   "takes_codes": true,
+   "choices": "One license only: 'An applicant may apply for only one Combination license.' No first, second or third choice.",
+   "points": "Preference points (nonresident combination licenses only): 75% of licenses go in order of preference points, 25% at random to applicants with no points; $100 per point, bought with the application; no one may hold more than 3; an outfitter client may buy a second point; points are lost when you draw or if you skip a year.",
+   "who_can_apply": "Nonresidents. Nonresidents who want a deer or elk permit must apply for (or hold) the matching combination license first.",
+   "blocks": "Only one combination license a year. Nonresidents must draw the combination license before they can draw a deer or elk permit.",
+   "if_not_drawn": "MT-NR-ALTERNATES-2026 (list for returned combination licenses, May 1 - June 1); the preference point is kept.",
+   "group_rules": "Parties of up to 5; FWP averages the party's preference points to three decimals; a party gets one entry.",
+   "fees": [
+    {
+     "item": "Big Game Combination - Drawing",
+     "resident": null,
+     "nonresident": "$1,312.00",
+     "as_printed": null
+    },
+    {
+     "item": "Elk Combination - Drawing",
+     "resident": null,
+     "nonresident": "$1,112.00",
+     "as_printed": null
+    },
+    {
+     "item": "Deer Combination - Drawing",
+     "resident": null,
+     "nonresident": "$760.00",
+     "as_printed": null
+    },
+    {
+     "item": "Preference point",
+     "resident": null,
+     "nonresident": "$100",
+     "as_printed": null
+    }
+   ],
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": null,
+   "notes": [
+    "FWP's rule ARM 12.3.601(1) names 'B-10 and B-11 license drawings' with an April 1 deadline. The 2026 booklets and pages do not use those names; HuntPlan does not say which licenses they are.",
+    "Drawing status 'RELEASED' (FWP's words, DEA booklet PDF page 42): unsuccessful in the primary phase but successful later from licenses returned by hunters who did not draw their permit."
+   ],
+   "sources": {
+    "apply_open": [
+     {
+      "file": "fwp_page_application-drawing-dates.html",
+      "page": null,
+      "quote": "Elk Combination — General (nonresident) Availability: Special Drawing Application Dates: Applications open online on March 1, 2026, at 5 am MST. The deadline to submit your application is April 1, 2026, at 11:45 pm MST."
+     }
+    ],
+    "apply_close": [
+     {
+      "file": "fwp_page_application-drawing-dates.html",
+      "page": null,
+      "quote": "Deer Combination — General (nonresident) Availability: Special Drawing Application Dates: Applications open online on March 1, 2026, at 5 am MST. The deadline to submit your application is April 1, 2026, at 11:45 pm MST. Drawing Date: Mid-April"
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 5,
+      "quote": "Deadline for deer/elk permits and Nonresident Combination License applications is April 1."
+     },
+     {
+      "file": "fwp_page_nonresident-fees.html",
+      "page": null,
+      "quote": "Applications open online on March 1, 2026, at 5:00 a.m. MST. The deadline to submit your combination application is April 1, 2026, at 11:45 p.m. MST"
+     },
+     {
+      "file": "arm_12_3_601.html",
+      "page": null,
+      "quote": "(1) The application deadline for B-10 and B-11 license drawings is April 1."
+     }
+    ],
+    "results": [
+     {
+      "file": "fwp_page_application-drawing-dates.html",
+      "page": null,
+      "quote": "Drawing Date: Mid-April"
+     }
+    ],
+    "refund_rules": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 16,
+      "quote": "FWP may issue, for any reason, an 80% refund for Nonresident Combination Licenses obtained through a drawing if returned prior to Aug. 1st."
+     },
+     {
+      "file": "fwp_page_refunds.html",
+      "page": null,
+      "quote": "80% refund - Postmarked on or before August 1 of the license year"
+     },
+     {
+      "file": "fwp_page_refunds.html",
+      "page": null,
+      "quote": "50% refund without a bow license - Postmarked after August 1 of the license year, but on or before the general big game hunting season ( on or before October 23, 2026 )"
+     },
+     {
+      "file": "fwp_page_refunds.html",
+      "page": null,
+      "quote": "50% refund with a bow license - Postmarked after August 1 but before opening of archery season ( on or before September 4, 2026 )"
+     },
+     {
+      "file": "fwp_page_bonus-points.html",
+      "page": null,
+      "quote": "If you apply for a combination license and an elk permit, you will have the opportunity to select the 80% refund option."
+     }
+    ],
+    "what_you_apply_for": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 11,
+      "quote": "Big Game Combination: Includes General Deer, General Elk, Upland Bird (excluding turkey), and Season Fishing licenses."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "quote": "Big Game (deer and elk) Combination license (17,000 issued), or a – Deer Combination License (4,600 issued), or a – Landowner Sponsored License (2,000 issued)."
+     }
+    ],
+    "choices": [
+     {
+      "file": "fwp_page_nonresident-fees.html",
+      "page": null,
+      "quote": "An applicant may apply for only one Combination license."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "quote": "Nonresidents can apply for only one of these combo licenses each year."
+     }
+    ],
+    "points": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "75% of Nonresident Combination Licenses are awarded to applicants in the order of which applicants hold the greatest number of preference points. The other 25% are awarded to applicants who do not hold any preference points via random drawing."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "If you elect to purchase a preference point, select “YES” on the preference point question. The additional $100 fee will be added to your total."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "No one may hold more than three preference points."
+     },
+     {
+      "file": "fwp_page_bonus-points.html",
+      "page": null,
+      "quote": "Any accumulated preference points are lost if the applicant does not apply for a nonresident combination license in consecutive years, or if you are successful at obtaining a combination license."
+     },
+     {
+      "file": "fwp_page_bonus-points.html",
+      "page": null,
+      "quote": "Outfitter clients are eligible to purchase second preference point for an additional $100 at the time of application."
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 12,
+      "quote": "Nonresidents must apply for a Big Game or Deer Combination License when applying for a deer permit."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 12,
+      "quote": "Nonresidents must apply for a Big Game or Elk Combination License when applying for an elk permit."
+     }
+    ],
+    "blocks": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 42,
+      "quote": "In Montana, nonresidents must be successful in the nonresident combo drawing to move on to the drawing for specific permits."
+     }
+    ],
+    "group_rules": [
+     {
+      "file": "fwp_page_bonus-points.html",
+      "page": null,
+      "quote": "Preference points for party applications are the average of their individual preference points rounded to the third decimal point."
+     },
+     {
+      "file": "fwp_page_bonus-points.html",
+      "page": null,
+      "quote": "A party receives one entry into the draw, the odds for the group are the same as they are for a single applicant."
+     }
+    ],
+    "fees": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 11,
+      "quote": "Big Game Combination- Drawing $1,312.00"
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 11,
+      "quote": "Elk Combination- Drawing $1,112.00"
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 11,
+      "quote": "Deer Combination- Drawing $760.00"
+     }
+    ],
+    "if_not_drawn": [
+     {
+      "file": "fwp_page_alternates-list.html",
+      "page": null,
+      "quote": "Hunters can add their names to the Alternates List from May 1 until June 1, 2026, through MyFWP ."
+     }
+    ],
+    "notes": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 42,
+      "quote": "“Released” status indicates you were initially unsuccessful in the primary phase of the drawing, but ultimately successful at a later phase from a pool of licenses returned by hunters electing to return their license because they didn’t draw their permit."
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "kind": "license",
+     "what": "Buy the Conservation License for the license year",
+     "draw_id": null,
+     "license": "Conservation License",
+     "when": "must buy before applying",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "Each new license year, a new Conservation License is required to purchase any fishing, trapping, or hunting license(s), or to apply for licenses/permits.",
+      "quote": "Each new license year, a new Conservation License is required to purchase any fishing, trapping, or hunting license(s), or to apply for licenses/permits."
+     }
+    },
+    {
+     "step": 2,
+     "residency": "both",
+     "kind": "license",
+     "what": "Buy the Base Hunting License",
+     "draw_id": null,
+     "license": "Base Hunting License",
+     "when": "must buy before applying",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "A required prerequisite for hunting or applying for a permit or license.",
+      "quote": "A required prerequisite for hunting or applying for a permit or license."
+     }
+    },
+    {
+     "step": 3,
+     "residency": "both",
+     "kind": "test or course",
+     "what": "If born after Jan. 1, 1985: show proof of a hunter education course (Montana's, or an approved course from another state or province)",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "If you were born after Jan. 1, 1985, you are required to show proof of completing a Montana hunter safety and education course or an approved hunter safety course from any other state or province prior to applying for or purchasing a hunting license, whether the hunting license is for the rifle or archery season.",
+      "quote": "If you were born after Jan. 1, 1985, you are required to show proof of completing a Montana hunter safety and education course or an approved hunter safety course from any other state or province prior to applying for or purchasing a hunting license, whether the hunting license is for the rifle or archery season."
+     }
+    },
+    {
+     "step": 4,
+     "residency": "nonresident",
+     "kind": "limit",
+     "what": "Apply for only one of the Big Game, Elk or Deer Combination Licenses a year",
+     "draw_id": null,
+     "license": null,
+     "when": "limit while applying or buying",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "Nonresidents can apply for only one of these combo licenses each year.",
+      "quote": "Nonresidents can apply for only one of these combo licenses each year."
+     }
+    },
+    {
+     "step": 5,
+     "residency": "nonresident",
+     "kind": "points",
+     "what": "Preference points (optional) count in this drawing",
+     "draw_id": null,
+     "license": null,
+     "when": "with the license",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "line": "75% of Nonresident Combination Licenses are awarded to applicants in the order of which applicants hold the greatest number of preference points. The other 25% are awarded to applicants who do not hold any preference points via random drawing.",
+      "quote": "75% of Nonresident Combination Licenses are awarded to applicants in the order of which applicants hold the greatest number of preference points. The other 25% are awarded to applicants who do not hold any preference points via random drawing."
+     },
+     "points": {
+      "text": "Preference points count in the nonresident combination drawing (75% of the licenses in order of points, 25% at random to applicants with none)",
+      "source": {
+       "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+       "page": 15,
+       "line": "75% of Nonresident Combination Licenses are awarded to applicants in the order of which applicants hold the greatest number of preference points. The other 25% are awarded to applicants who do not hold any preference points via random drawing.",
+       "quote": "75% of Nonresident Combination Licenses are awarded to applicants in the order of which applicants hold the greatest number of preference points. The other 25% are awarded to applicants who do not hold any preference points via random drawing."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "state": "MT",
+   "draw_id": "MT-ELK-B-2026",
+   "name": "Elk B License drawing",
+   "kind": "draw",
+   "status": "held",
+   "species": [
+    "elk"
+   ],
+   "residency": "both",
+   "season_year": 2026,
+   "apply_open": {
+    "date": "2026-03-01",
+    "time": "05:00",
+    "time_zone": "MST",
+    "as_printed": "Applications open online on March 1, 2026, at 5 am MST.",
+    "note": null
+   },
+   "apply_close": {
+    "date": "2026-06-01",
+    "time": "23:45",
+    "time_zone": "MST",
+    "as_printed": "The deadline to submit your application is June 1, 2026, at 11:45 pm MST.",
+    "note": null
+   },
+   "results": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "Drawing Date: Mid-June",
+    "note": "FWP prints a part of a month, not a date"
+   },
+   "buy_by": null,
+   "refund_rules": null,
+   "what_you_apply_for": "An Elk B License (antlerless) for one license number.",
+   "code_format": {
+    "pattern": "^\\d{3}-\\d{2}$",
+    "description": "FWP's 5-digit license/permit number, printed in the hunting district tables as three digits, a hyphen and two digits (the first digit is the region). The hunt table may print the license type in front ('Deer B License: 100-00') or a '*' after it (moose, sheep, goat: the '*' marks the licenses nonresidents may apply for); the application takes the number.",
+    "examples": [
+     "100-00",
+     "313-00",
+     "799-00"
+    ]
+   },
+   "takes_codes": true,
+   "choices": "First, second and third choices (FWP's Drawing Statistics Reports count applicants by 1st, 2nd and 3rd choice); a 'first and only choice' license allows no second or third choice.",
+   "points": "Bonus points (first choice only). FWP squares the bonus points before the drawing; they count only if you buy a bonus point with this application ($2 resident, $20 nonresident). FWP's own examples differ: the 2026 booklet says 3 existing points give 10 chances (3 squared + 1), FWP's license FAQ page says 3 saved points plus the one bought this year give 17 chances (4 squared + 1). The rule (ARM 12.3.603(3)) says the points count only if a point is bought with the application and gives no example. Both examples are quoted; HuntPlan does not choose between them. Points go to zero when you draw your first choice (see the bonus point record for the wording of the rule and the booklet).",
+   "who_can_apply": "Residents and nonresidents with a Conservation License and Base Hunting License; up to three elk licenses a year, one of them general.",
+   "blocks": null,
+   "if_not_drawn": "MT-SURPLUS-2026; MT-OTC-B-2026 for unlimited (UNL) Elk B licenses.",
+   "group_rules": "Parties of 2 to 5 people; the party draws or fails together; all members choose the same opportunity and the same point choice; party bonus points are the average rounded to the nearest whole number. No party when using landowner preference.",
+   "fees": [
+    {
+     "item": "Elk B License - Drawing only",
+     "resident": "$25.00",
+     "nonresident": "$275.00 (includes drawing fee)",
+     "as_printed": null
+    },
+    {
+     "item": "Bonus point with the application",
+     "resident": "$2",
+     "nonresident": "$20",
+     "as_printed": null
+    }
+   ],
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": null,
+   "notes": [],
+   "sources": {
+    "apply_open": [
+     {
+      "file": "fwp_page_application-drawing-dates.html",
+      "page": null,
+      "quote": "Elk B — Drawing (resident and nonresident) Availability: Special Drawing Application Dates: Applications open online on March 1, 2026, at 5 am MST."
+     }
+    ],
+    "apply_close": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 14,
+      "quote": "A limited elk B license is obtained only through the drawing and has an application deadline date of June 1."
+     }
+    ],
+    "results": [
+     {
+      "file": "fwp_page_application-drawing-dates.html",
+      "page": null,
+      "quote": "Elk B — Drawing (resident and nonresident) Availability: Special Drawing Application Dates: Applications open online on March 1, 2026, at 5 am MST. The deadline to submit your application is June 1, 2026, at 11:45 pm MST. Drawing Date: Mid-June"
+     }
+    ],
+    "code_format": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 5,
+      "quote": "Find 5 digit code for license/permit— Pages 48-123"
+     },
+     {
+      "file": "fwp_page_licenseandpermitfaq.html",
+      "page": null,
+      "quote": "Not writing the correct 5-digit number for the hunting district opportunity."
+     }
+    ],
+    "choices": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 12,
+      "quote": "A person applying for a \"first and only choice\" license/permit is limited to that specific license/permit only for that species and will not be allowed to select a second and third license/permit opportunity when applying."
+     }
+    ],
+    "points": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "Bonus points essentially offer you additional drawing chances and are used for first-choice drawings only."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "Bonus points are mathematically squared prior to the drawing. That means if you have 3 existing bonus points those points will be squared and added to your original application, giving you a total of 10 chances in the drawing"
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "All accumulated bonus points, including the one purchased at the time of application, will be used in the current year’s drawing if that person elects to purchase a bonus point."
+     },
+     {
+      "file": "fwp_page_licenseandpermitfaq.html",
+      "page": null,
+      "quote": "For example, if you have accumulated 3 bonus points from prior years and purchase one when you apply this year, you'll have 17 total chances in the drawing; your 4 bonus points will be squared"
+     },
+     {
+      "file": "arm_12_3_603.html",
+      "page": null,
+      "quote": "(3) The department may only apply accumulated bonus points to an applicant’s chance to obtain a license or permit during a drawing if the applicant purchases a bonus point when applying for the license or permit."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "the $20 (nonresident) or $2 (resident) bonus point fee for each license/ permit will be added to the total."
+     }
+    ],
+    "group_rules": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 12,
+      "quote": "In Montana, a “party” means a group of 2-5 persons applying together to obtain a license or permit. If successful, each hunter must harvest their own game."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 12,
+      "quote": "All party members must select the same opportunity type and bonus or preference point participation."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "Bonus points for party applications are the average of their individual base bonus points rounded to the nearest whole number."
+     },
+     {
+      "file": "arm_12_3_602.html",
+      "page": null,
+      "quote": "(1) All valid applications will be considered as a single application for purposes of the primary drawing; that is, all members will either be successful or unsuccessful."
+     },
+     {
+      "file": "fwp_page_landowner-preference-sponsor.html",
+      "page": null,
+      "quote": "Landowner Preference applies to your first-choice permit only. If using Landowner Preference, party applications are not allowed."
+     }
+    ],
+    "notes": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 12,
+      "quote": "All license purchases and applications are final and cannot be changed or withdrawn. (ARM 12.3.601)"
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 12,
+      "quote": "By state law, nonresidents are limited to, but not guaranteed, 10 percent of the license and/or permit quota."
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 14,
+      "quote": "The only prerequisites for the elk B license are a Conservation License and Base Hunting License."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 14,
+      "quote": "A hunter may possess a total of three elk licenses in a year, only one of which can be a General Elk License."
+     }
+    ],
+    "fees": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 10,
+      "quote": "Elk B License - Drawing only $25.00 $25.00 $25.00 June 1"
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 11,
+      "quote": "Elk B - Drawing $275.00 June 1 Antlerless elk- includes drawing fee."
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "kind": "license",
+     "what": "The only prerequisites FWP prints for an Elk B License: Conservation License and Base Hunting License",
+     "draw_id": null,
+     "license": "Conservation License; Base Hunting License",
+     "when": "must buy before applying",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 14,
+      "line": "The only prerequisites for the elk B license are a Conservation License and Base Hunting License.",
+      "quote": "The only prerequisites for the elk B license are a Conservation License and Base Hunting License."
+     }
+    },
+    {
+     "step": 2,
+     "residency": "both",
+     "kind": "limit",
+     "what": "Up to three elk licenses a year, only one of them a General Elk License",
+     "draw_id": null,
+     "license": null,
+     "when": "limit while applying or buying",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 14,
+      "line": "A hunter may possess a total of three elk licenses in a year, only one of which can be a General Elk License.",
+      "quote": "A hunter may possess a total of three elk licenses in a year, only one of which can be a General Elk License."
+     }
+    },
+    {
+     "step": 3,
+     "residency": "both",
+     "kind": "test or course",
+     "what": "If born after Jan. 1, 1985: show proof of a hunter education course (Montana's, or an approved course from another state or province)",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "If you were born after Jan. 1, 1985, you are required to show proof of completing a Montana hunter safety and education course or an approved hunter safety course from any other state or province prior to applying for or purchasing a hunting license, whether the hunting license is for the rifle or archery season.",
+      "quote": "If you were born after Jan. 1, 1985, you are required to show proof of completing a Montana hunter safety and education course or an approved hunter safety course from any other state or province prior to applying for or purchasing a hunting license, whether the hunting license is for the rifle or archery season."
+     }
+    }
+   ]
+  },
+  {
+   "state": "MT",
+   "draw_id": "MT-OTC-B-2026",
+   "name": "Over-the-counter Deer B and Elk B Licenses (unlimited quota, 'OTC: Jun 15')",
+   "kind": "over the counter",
+   "status": "published",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "residency": "both",
+   "season_year": 2026,
+   "apply_open": {
+    "date": "2026-06-15",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "Purchase beginning June 15.",
+    "note": null
+   },
+   "apply_close": null,
+   "results": null,
+   "buy_by": null,
+   "refund_rules": null,
+   "what_you_apply_for": "Nothing to apply for: buy the numbered Deer B or Elk B License the booklet marks 'OTC: Jun 15' (UNL quota).",
+   "code_format": {
+    "pattern": "^\\d{3}-\\d{2}$",
+    "description": "FWP's 5-digit license/permit number, printed in the hunting district tables as three digits, a hyphen and two digits (the first digit is the region). The hunt table may print the license type in front ('Deer B License: 100-00') or a '*' after it (moose, sheep, goat: the '*' marks the licenses nonresidents may apply for); the application takes the number.",
+    "examples": [
+     "170-00",
+     "217-01",
+     "399-00"
+    ]
+   },
+   "takes_codes": true,
+   "choices": null,
+   "points": null,
+   "who_can_apply": "Residents and nonresidents, within the per-hunter license limits.",
+   "blocks": null,
+   "if_not_drawn": null,
+   "group_rules": null,
+   "fees": [
+    {
+     "item": "Deer B License - OTC",
+     "resident": "$10.00",
+     "nonresident": "$75.00",
+     "as_printed": null
+    },
+    {
+     "item": "Elk B License - OTC",
+     "resident": "$20.00",
+     "nonresident": "$270.00",
+     "as_printed": null
+    }
+   ],
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": null,
+   "notes": [
+    "The 2026 booklet highlights: 'Over-the-counter Deer B and Elk B License purchase date changed to June 15.'"
+   ],
+   "sources": {
+    "apply_open": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 10,
+      "quote": "Purchase beginning June 15."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 5,
+      "quote": "Over-the-counter Deer B and Elk B License purchase date changed to June 15."
+     }
+    ],
+    "fees": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 10,
+      "quote": "Deer B License - OTC $10.00 $10.00 $10.00"
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 10,
+      "quote": "Elk B License - OTC $20.00 $20.00 $20.00"
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 11,
+      "quote": "Elk B - OTC $270.00"
+     }
+    ],
+    "what_you_apply_for": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 14,
+      "quote": "UNL elk B licenses have no limit on the number of licenses sold and are available from license ambassadors and FWP Online Licensing."
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "kind": "license",
+     "what": "Buy the Conservation License for the license year",
+     "draw_id": null,
+     "license": "Conservation License",
+     "when": "must buy before applying",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "Each new license year, a new Conservation License is required to purchase any fishing, trapping, or hunting license(s), or to apply for licenses/permits.",
+      "quote": "Each new license year, a new Conservation License is required to purchase any fishing, trapping, or hunting license(s), or to apply for licenses/permits."
+     }
+    },
+    {
+     "step": 2,
+     "residency": "both",
+     "kind": "license",
+     "what": "Buy the Base Hunting License",
+     "draw_id": null,
+     "license": "Base Hunting License",
+     "when": "must buy before applying",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "A required prerequisite for hunting or applying for a permit or license.",
+      "quote": "A required prerequisite for hunting or applying for a permit or license."
+     }
+    },
+    {
+     "step": 3,
+     "residency": "both",
+     "kind": "test or course",
+     "what": "If born after Jan. 1, 1985: show proof of a hunter education course (Montana's, or an approved course from another state or province)",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "If you were born after Jan. 1, 1985, you are required to show proof of completing a Montana hunter safety and education course or an approved hunter safety course from any other state or province prior to applying for or purchasing a hunting license, whether the hunting license is for the rifle or archery season.",
+      "quote": "If you were born after Jan. 1, 1985, you are required to show proof of completing a Montana hunter safety and education course or an approved hunter safety course from any other state or province prior to applying for or purchasing a hunting license, whether the hunting license is for the rifle or archery season."
+     }
+    },
+    {
+     "step": 4,
+     "residency": "resident",
+     "kind": "limit",
+     "what": "Up to three deer licenses in all (two Deer B plus the general license, or three Deer B)",
+     "draw_id": null,
+     "license": null,
+     "when": "limit while applying or buying",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "A resident hunter may possess a total of three deer licenses. This total can include two deer B licenses and one general deer license, or three deer B licenses.",
+      "quote": "A resident hunter may possess a total of three deer licenses. This total can include two deer B licenses and one general deer license, or three deer B licenses."
+     }
+    },
+    {
+     "step": 5,
+     "residency": "nonresident",
+     "kind": "limit",
+     "what": "Two Deer B Licenses with a Nonresident Combination License; one without",
+     "draw_id": "MT-NR-COMBO-2026",
+     "license": "Nonresident Combination License",
+     "when": "limit while applying or buying",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 14,
+      "line": "Nonresident hunters who hold a Non resident Combination License may possess a total of two deer B licenses. Nonresident hunters who do not hold a Nonresident Combination License may possess a total of one deer B license.",
+      "quote": "Nonresident hunters who hold a Non resident Combination License may possess a total of two deer B licenses. Nonresident hunters who do not hold a Nonresident Combination License may possess a total of one deer B license."
+     }
+    },
+    {
+     "step": 6,
+     "residency": "both",
+     "kind": "eligibility",
+     "what": "No order is required between the General Deer License and Deer B Licenses",
+     "draw_id": null,
+     "license": null,
+     "when": "eligibility",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "There is no particular order in which the general deer and deer B licenses must be purchased or used.",
+      "quote": "There is no particular order in which the general deer and deer B licenses must be purchased or used."
+     }
+    },
+    {
+     "step": 7,
+     "residency": "both",
+     "kind": "limit",
+     "what": "Up to three elk licenses a year, only one of them a General Elk License",
+     "draw_id": null,
+     "license": null,
+     "when": "limit while applying or buying",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 14,
+      "line": "A hunter may possess a total of three elk licenses in a year, only one of which can be a General Elk License.",
+      "quote": "A hunter may possess a total of three elk licenses in a year, only one of which can be a General Elk License."
+     }
+    }
+   ]
+  },
+  {
+   "state": "MT",
+   "draw_id": "MT-SURPLUS-2026",
+   "name": "Surplus License List (Deer Permit, Elk Permit, Deer B, Elk B)",
+   "kind": "leftover sale",
+   "status": "held",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "residency": "both",
+   "season_year": 2026,
+   "apply_open": {
+    "date": "2026-06-15",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "6/15/2026 - 7/15/2026",
+    "note": null
+   },
+   "apply_close": {
+    "date": "2026-07-15",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "6/15/2026 - 7/15/2026",
+    "note": null
+   },
+   "results": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "Once the sign-up period is closed, the list will be randomized and hunters at the top of the list will be contacted via email",
+    "note": null
+   },
+   "buy_by": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "Hunters must finalize the purchase of the license/permit within the timeframe specified in the email (typically a five day window)",
+    "note": null
+   },
+   "refund_rules": null,
+   "what_you_apply_for": "A place on a randomized list to buy licenses or permits left after the drawing; no fee to sign up. Left-over licenses may then be sold over the counter.",
+   "code_format": {
+    "pattern": "^\\d{3}-\\d{2}$",
+    "description": "FWP's 5-digit license/permit number, printed in the hunting district tables as three digits, a hyphen and two digits (the first digit is the region). The hunt table may print the license type in front ('Deer B License: 100-00') or a '*' after it (moose, sheep, goat: the '*' marks the licenses nonresidents may apply for); the application takes the number.",
+    "examples": [
+     "101-50",
+     "100-00"
+    ]
+   },
+   "takes_codes": true,
+   "choices": "Deer B: up to two through the list; Elk B: one through the list.",
+   "points": "None used. 'Obtaining a license from this list has no effect on your existing bonus points.'",
+   "who_can_apply": "Residents and nonresidents, through MyFWP.",
+   "blocks": "First-and-only permits never go to surplus.",
+   "if_not_drawn": "Remaining surplus licenses may be sold over the counter after the surplus dates.",
+   "group_rules": null,
+   "fees": [],
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": "Which licenses and permits go to the surplus list depends on what is left after each drawing, which FWP shows only during the sign-up; the hunts carry their drawing, whose if_not_drawn names this list.",
+   "notes": [],
+   "sources": {
+    "apply_open": [
+     {
+      "file": "fwp_page_surplus-licenses.html",
+      "page": null,
+      "quote": "Deer Permit 6/15/2026 - 7/15/2026 Elk Permit 6/15/2026 - 7/15/2026 Deer B License 6/15/2026 - 7/15/2026 Elk B License 6/15/2026 - 7/15/2026"
+     }
+    ],
+    "results": [
+     {
+      "file": "fwp_page_surplus-licenses.html",
+      "page": null,
+      "quote": "Once the sign-up period is closed, the list will be randomized and hunters at the top of the list will be contacted via email with instructions to finalize their purchase."
+     }
+    ],
+    "buy_by": [
+     {
+      "file": "fwp_page_surplus-licenses.html",
+      "page": null,
+      "quote": "Hunters must finalize the purchase of the license/permit within the timeframe specified in the email (typically a five day window), otherwise, your opportunity will be offered to the next hunter on the randomized list."
+     }
+    ],
+    "points": [
+     {
+      "file": "fwp_page_surplus-licenses.html",
+      "page": null,
+      "quote": "Obtaining a license from this list has no effect on your existing bonus points."
+     }
+    ],
+    "blocks": [
+     {
+      "file": "fwp_page_surplus-licenses.html",
+      "page": null,
+      "quote": "*First-and-only permits do not go to surplus. Your only opportunity to obtain a first-and-only permit is through the drawing.*"
+     }
+    ],
+    "if_not_drawn": [
+     {
+      "file": "fwp_page_surplus-licenses.html",
+      "page": null,
+      "quote": "After the surplus purchase dates listed in the table shown above have closed, remaining unsold surplus licenses may be made available to purchase over-the-counter at any license sale providers."
+     }
+    ],
+    "choices": [
+     {
+      "file": "fwp_page_surplus-licenses.html",
+      "page": null,
+      "quote": "Hunters electing Deer B license opportunities will have the option to purchase two through the Surplus List."
+     },
+     {
+      "file": "fwp_page_surplus-licenses.html",
+      "page": null,
+      "quote": "Hunters electing Elk B license opportunities through the Surplus License List may only purchase one."
+     }
+    ],
+    "apply_close": [
+     {
+      "file": "fwp_page_surplus-licenses.html",
+      "page": null,
+      "quote": "Deer Permit 6/15/2026 - 7/15/2026 Elk Permit 6/15/2026 - 7/15/2026 Deer B License 6/15/2026 - 7/15/2026 Elk B License 6/15/2026 - 7/15/2026"
+     }
+    ]
+   },
+   "requires": [],
+   "requires_none_reason": "Montana FWP's surplus pages print no prerequisite of their own; the license being bought keeps its own steps (see the draw record for that license)."
+  },
+  {
+   "state": "MT",
+   "draw_id": "MT-BONUS-POINT-ONLY-2026",
+   "name": "Bonus point purchase without applying",
+   "kind": "points only",
+   "status": "held",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn",
+    "moose",
+    "bighorn sheep",
+    "mountain goat",
+    "black bear",
+    "swan"
+   ],
+   "residency": "both",
+   "season_year": 2026,
+   "apply_open": {
+    "date": "2026-07-01",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "between July 1 and Sept. 30 of the current year if you did not apply for that license type",
+    "note": null
+   },
+   "apply_close": {
+    "date": "2026-09-30",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "between July 1 and Sept. 30 of the current year if you did not apply for that license type",
+    "note": null
+   },
+   "results": null,
+   "buy_by": null,
+   "refund_rules": null,
+   "what_you_apply_for": "One bonus point per license type (FWP's word in the booklet; 'species' in the rule) for a hunter who did not apply for that license type this year.",
+   "code_format": null,
+   "takes_codes": false,
+   "choices": null,
+   "points": "Bonus point wording, quoted from each text: the booklet says points are deleted on drawing the first choice 'for that specific license type' and one point may be bought 'per license type per year'; the rule ARM 12.3.603 says points are 'non-transferable between applicants or species', accumulate 'until the applicant is successful in drawing a permit or license for a species in their first-choice district', and are 'reduced to zero for that species only'; FWP's bonus point FAQ says one point 'per species opportunity per year' and that drawing a second or third choice does not cost the points. HuntPlan quotes all of them and does not choose.",
+   "who_can_apply": "Residents and nonresidents of an age eligible to apply; not for a license type the hunter applied for this year.",
+   "blocks": null,
+   "if_not_drawn": null,
+   "group_rules": null,
+   "fees": [
+    {
+     "item": "Bonus point without applying",
+     "resident": "$15 per species",
+     "nonresident": "$25 per species; $75 for moose, sheep and goat",
+     "as_printed": null
+    }
+   ],
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": "A point purchase, not a hunt.",
+   "notes": [],
+   "sources": {
+    "apply_open": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "You may purchase one bonus point per license type per year, either at the time of application or between July 1 and Sept. 30 of the current year if you did not apply for that license type."
+     }
+    ],
+    "points": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "A person chooses to participate in the bonus point system for a drawing AND is successful in drawing their firstchoice opportunity, resulting in deletion of bonus points for that specific license type."
+     },
+     {
+      "file": "arm_12_3_603.html",
+      "page": null,
+      "quote": "(1) Bonus points are non-refundable and non-transferable between applicants or species."
+     },
+     {
+      "file": "arm_12_3_603.html",
+      "page": null,
+      "quote": "(5) An applicant’s bonus points accumulate until the applicant is successful in drawing a permit or license for a species in their first-choice district, including landowner preference applications."
+     },
+     {
+      "file": "arm_12_3_603.html",
+      "page": null,
+      "quote": "(6) If an applicant is successful in drawing a permit or license for a species, the applicant’s bonus points are reduced to zero for that species only."
+     },
+     {
+      "file": "bonus-points-faq--final-updated.pdf",
+      "page": 1,
+      "quote": "You can only purchase one bonus point per species opportunity per year."
+     },
+     {
+      "file": "bonus-points-faq--final-updated.pdf",
+      "page": 1,
+      "quote": "You don’t lose bonus points for successfully drawing your second or third choice permit."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "Bonus points essentially offer you additional drawing chances and are used for first-choice drawings only."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "Bonus points are mathematically squared prior to the drawing. That means if you have 3 existing bonus points those points will be squared and added to your original application, giving you a total of 10 chances in the drawing"
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "All accumulated bonus points, including the one purchased at the time of application, will be used in the current year’s drawing if that person elects to purchase a bonus point."
+     },
+     {
+      "file": "fwp_page_licenseandpermitfaq.html",
+      "page": null,
+      "quote": "For example, if you have accumulated 3 bonus points from prior years and purchase one when you apply this year, you'll have 17 total chances in the drawing; your 4 bonus points will be squared"
+     },
+     {
+      "file": "arm_12_3_603.html",
+      "page": null,
+      "quote": "(3) The department may only apply accumulated bonus points to an applicant’s chance to obtain a license or permit during a drawing if the applicant purchases a bonus point when applying for the license or permit."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "the $20 (nonresident) or $2 (resident) bonus point fee for each license/ permit will be added to the total."
+     }
+    ],
+    "fees": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "The fee to purchase a bonus point without applying is $15 per species for residents, and the nonresident fees are $25 per species with the exception of moose, sheep, and goat, which are $75 per species."
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "To purchase a bonus point, applicants must be of eligible age to apply for licenses or permits."
+     }
+    ],
+    "apply_close": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "You may purchase one bonus point per license type per year, either at the time of application or between July 1 and Sept. 30 of the current year if you did not apply for that license type."
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "kind": "eligibility",
+     "what": "Be of an age eligible to apply for licenses or permits",
+     "draw_id": null,
+     "license": null,
+     "when": "eligibility",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "line": "To purchase a bonus point, applicants must be of eligible age to apply for licenses or permits.",
+      "quote": "To purchase a bonus point, applicants must be of eligible age to apply for licenses or permits."
+     },
+     "points": {
+      "text": "Bonus points are for special permits and licenses, not the nonresident combination drawing",
+      "source": {
+       "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+       "page": 15,
+       "line": "Bonus points can increase your chances to draw a license or permit.",
+       "quote": "Bonus points can increase your chances to draw a license or permit."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "state": "MT",
+   "draw_id": "MT-PREFERENCE-POINT-ONLY-2026",
+   "name": "Nonresident combination preference point purchase without applying",
+   "kind": "points only",
+   "status": "published",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "residency": "NR",
+   "season_year": 2026,
+   "apply_open": {
+    "date": "2026-07-01",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "between July 1 and Dec. 31",
+    "note": null
+   },
+   "apply_close": {
+    "date": "2026-12-31",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "between July 1 and Dec. 31",
+    "note": null
+   },
+   "results": null,
+   "buy_by": null,
+   "refund_rules": null,
+   "what_you_apply_for": "One preference point ($100) for a nonresident who did not apply for a combination license this year.",
+   "code_format": null,
+   "takes_codes": false,
+   "choices": null,
+   "points": "Preference points; no one may hold more than three.",
+   "who_can_apply": "Nonresidents who did not apply for a combination license this year (those who applied could buy the point only with the application).",
+   "blocks": null,
+   "if_not_drawn": null,
+   "group_rules": null,
+   "fees": [
+    {
+     "item": "Preference point",
+     "resident": null,
+     "nonresident": "$100",
+     "as_printed": null
+    }
+   ],
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": "A point purchase, not a hunt.",
+   "notes": [],
+   "sources": {
+    "apply_open": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "Those who do not apply for a combination license may purchase one preference point for $100 between July 1 and Dec. 31."
+     },
+     {
+      "file": "fwp_page_bonus-points.html",
+      "page": null,
+      "quote": "Those who do not apply for a combination license may purchase one preference point for $100 over the counter from July 1 through December 31."
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "fwp_page_bonus-points.html",
+      "page": null,
+      "quote": "Those who apply for a combination license cannot purchase a preference point later in the year. Their only opportunity to purchase it is at the time of application."
+     }
+    ],
+    "apply_close": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "Those who do not apply for a combination license may purchase one preference point for $100 between July 1 and Dec. 31."
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "residency": "nonresident",
+     "kind": "eligibility",
+     "what": "Not applied for a combination license this year (applicants buy the point only with their application)",
+     "draw_id": null,
+     "license": null,
+     "when": "eligibility",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "fwp_page_bonus-points.html",
+      "page": null,
+      "line": "Those who apply for a combination license cannot purchase a preference point later in the year. Their only opportunity to purchase it is at the time of application.",
+      "quote": "Those who apply for a combination license cannot purchase a preference point later in the year. Their only opportunity to purchase it is at the time of application."
+     },
+     "points": {
+      "text": "Preference points are for the nonresident combination drawing",
+      "source": {
+       "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+       "page": 15,
+       "line": "75% of Nonresident Combination Licenses are awarded to applicants in the order of which applicants hold the greatest number of preference points. The other 25% are awarded to applicants who do not hold any preference points via random drawing.",
+       "quote": "75% of Nonresident Combination Licenses are awarded to applicants in the order of which applicants hold the greatest number of preference points. The other 25% are awarded to applicants who do not hold any preference points via random drawing."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "state": "MT",
+   "draw_id": "MT-R-GENERAL-2026",
+   "name": "Resident general licenses (General Deer, General Elk, Sportsman's) — over the counter",
+   "kind": "over the counter",
+   "status": "published",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "residency": "R",
+   "season_year": 2026,
+   "apply_open": {
+    "date": "2026-03-01",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "The general license year begins March 1 of each year.",
+    "note": "FWP's FAQ page also says 'Over-the-counter licenses are typically available to purchase mid-August.' Both are quoted; FWP does not say which licenses the second sentence means."
+   },
+   "apply_close": {
+    "date": "2027-02-28",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "The Montana license year begins on March 1 and runs through the last day of February of the following year.",
+    "note": "end of the 2026 license year"
+   },
+   "results": null,
+   "buy_by": null,
+   "refund_rules": null,
+   "what_you_apply_for": "Nothing to apply for: residents buy the General Deer License and General Elk License (or a Sportsman's License that includes them) over the counter.",
+   "code_format": {
+    "pattern": null,
+    "description": "No number: FWP's license name.",
+    "examples": [
+     "General Deer License",
+     "General Elk License"
+    ]
+   },
+   "takes_codes": true,
+   "choices": null,
+   "points": null,
+   "who_can_apply": "Montana residents (FWP's residency test); one General Deer License and one General Elk License a year.",
+   "blocks": null,
+   "if_not_drawn": null,
+   "group_rules": null,
+   "fees": [
+    {
+     "item": "General Deer License",
+     "resident": "$16.00 (18-61); $8.00 youth 12-17 or senior 62+; $8.00 disabled",
+     "nonresident": null,
+     "as_printed": null
+    },
+    {
+     "item": "General Elk License",
+     "resident": "$20.00 (18-61); $10.00 youth 12-17 or senior 62+; $10.00 disabled",
+     "nonresident": null,
+     "as_printed": null
+    },
+    {
+     "item": "Sportsman's without bear",
+     "resident": "$64.50 (18-61); $32.25 youth 12-17 or senior 62+; $64.50 disabled",
+     "nonresident": null,
+     "as_printed": null
+    },
+    {
+     "item": "Sportsman's with bear",
+     "resident": "$79.50 (all three columns)",
+     "nonresident": null,
+     "as_printed": null
+    }
+   ],
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": null,
+   "notes": [],
+   "sources": {
+    "apply_open": [
+     {
+      "file": "fwp_page_licenseandpermitfaq.html",
+      "page": null,
+      "quote": "The general license year begins March 1 of each year. Over-the-counter licenses are typically available to purchase mid-August."
+     },
+     {
+      "file": "fwp_page_licenseandpermitfaq.html",
+      "page": null,
+      "quote": "General licenses are purchased over the counter for residents, and nonresidents must apply through a limited drawing from March 1 to April."
+     }
+    ],
+    "apply_close": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "quote": "The Montana license year begins on March 1 and runs through the last day of February of the following year."
+     }
+    ],
+    "fees": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 10,
+      "quote": "General License $16.00 $8.00 $8.00"
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 10,
+      "quote": "General License $20.00 $10.00 $10.00"
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 10,
+      "quote": "Sportsman's with bear $79.50 $79.50 $79.50"
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 10,
+      "quote": "Sportsman's without bear $64.50 $32.25 $64.50"
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "quote": "Hunters may hold only one General Deer License."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 14,
+      "quote": "Hunters may hold only one General Elk License."
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "kind": "license",
+     "what": "Buy the Conservation License for the license year",
+     "draw_id": null,
+     "license": "Conservation License",
+     "when": "must buy before applying",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "Each new license year, a new Conservation License is required to purchase any fishing, trapping, or hunting license(s), or to apply for licenses/permits.",
+      "quote": "Each new license year, a new Conservation License is required to purchase any fishing, trapping, or hunting license(s), or to apply for licenses/permits."
+     }
+    },
+    {
+     "step": 2,
+     "residency": "both",
+     "kind": "license",
+     "what": "Buy the Base Hunting License",
+     "draw_id": null,
+     "license": "Base Hunting License",
+     "when": "must buy before applying",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "A required prerequisite for hunting or applying for a permit or license.",
+      "quote": "A required prerequisite for hunting or applying for a permit or license."
+     }
+    },
+    {
+     "step": 3,
+     "residency": "both",
+     "kind": "test or course",
+     "what": "If born after Jan. 1, 1985: show proof of a hunter education course (Montana's, or an approved course from another state or province)",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "If you were born after Jan. 1, 1985, you are required to show proof of completing a Montana hunter safety and education course or an approved hunter safety course from any other state or province prior to applying for or purchasing a hunting license, whether the hunting license is for the rifle or archery season.",
+      "quote": "If you were born after Jan. 1, 1985, you are required to show proof of completing a Montana hunter safety and education course or an approved hunter safety course from any other state or province prior to applying for or purchasing a hunting license, whether the hunting license is for the rifle or archery season."
+     }
+    },
+    {
+     "step": 4,
+     "residency": "resident",
+     "kind": "eligibility",
+     "what": "Meet FWP's residency test",
+     "draw_id": null,
+     "license": null,
+     "when": "eligibility",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 12,
+      "line": "To be a lawful Montana resident and eli gible to purchase any Montana resident fishing, hunting, and trapping licenses, you must:",
+      "quote": "To be a lawful Montana resident and eli gible to purchase any Montana resident fishing, hunting, and trapping licenses, you must:"
+     }
+    },
+    {
+     "step": 5,
+     "residency": "resident",
+     "kind": "limit",
+     "what": "One General Deer License and one General Elk License",
+     "draw_id": null,
+     "license": null,
+     "when": "limit while applying or buying",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "Hunters may hold only one General Deer License.",
+      "quote": "Hunters may hold only one General Deer License."
+     },
+     "also": [
+      {
+       "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+       "page": 14,
+       "line": "Hunters may hold only one General Elk License.",
+       "quote": "Hunters may hold only one General Elk License."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "state": "MT",
+   "draw_id": "MT-BONUS-POINT-ONLY-2027",
+   "name": "Bonus point purchase without applying",
+   "kind": "points only",
+   "status": "not out yet",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn",
+    "moose",
+    "bighorn sheep",
+    "mountain goat",
+    "black bear",
+    "swan"
+   ],
+   "residency": "both",
+   "season_year": 2027,
+   "apply_open": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": null,
+    "note": "not out yet: FWP has not posted its 2027 application dates"
+   },
+   "apply_close": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": null,
+    "note": "not out yet: FWP has not posted its 2027 application dates"
+   },
+   "results": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": null,
+    "note": "not out yet"
+   },
+   "buy_by": null,
+   "refund_rules": null,
+   "what_you_apply_for": "One bonus point per license type (FWP's word in the booklet; 'species' in the rule) for a hunter who did not apply for that license type this year.",
+   "code_format": null,
+   "takes_codes": false,
+   "choices": null,
+   "points": "Bonus point wording, quoted from each text: the booklet says points are deleted on drawing the first choice 'for that specific license type' and one point may be bought 'per license type per year'; the rule ARM 12.3.603 says points are 'non-transferable between applicants or species', accumulate 'until the applicant is successful in drawing a permit or license for a species in their first-choice district', and are 'reduced to zero for that species only'; FWP's bonus point FAQ says one point 'per species opportunity per year' and that drawing a second or third choice does not cost the points. HuntPlan quotes all of them and does not choose.",
+   "who_can_apply": "Residents and nonresidents of an age eligible to apply; not for a license type the hunter applied for this year.",
+   "blocks": null,
+   "if_not_drawn": null,
+   "group_rules": null,
+   "fees": [
+    {
+     "item": "Bonus point without applying",
+     "resident": "$15 per species",
+     "nonresident": "$25 per species; $75 for moose, sheep and goat",
+     "as_printed": null
+    }
+   ],
+   "landowners_only": false,
+   "last_published": {
+    "season_year": 2026,
+    "draw_id": "MT-BONUS-POINT-ONLY-2026",
+    "apply_open": "between July 1 and Sept. 30 of the current year if you did not apply for that license type",
+    "apply_close": "between July 1 and Sept. 30 of the current year if you did not apply for that license type",
+    "results": null,
+    "buy_by": null,
+    "label": "2026 dates (FWP's 2026 page and booklets); the 2027 dates are not out yet"
+   },
+   "hunts_not_listed_reason": "FWP has not published the 2027 hunting district tables or final 2027 quotas; the hunts files hold the 2026 licenses, which point to the 2026 drawing.",
+   "notes": [
+    "Not out yet: FWP has not posted its 2027 dates page or 2027 booklets (checked 2026-12-23). The fees, rules and codes shown are the 2026 ones and may change."
+   ],
+   "sources": {
+    "points": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "A person chooses to participate in the bonus point system for a drawing AND is successful in drawing their firstchoice opportunity, resulting in deletion of bonus points for that specific license type."
+     },
+     {
+      "file": "arm_12_3_603.html",
+      "page": null,
+      "quote": "(1) Bonus points are non-refundable and non-transferable between applicants or species."
+     },
+     {
+      "file": "arm_12_3_603.html",
+      "page": null,
+      "quote": "(5) An applicant’s bonus points accumulate until the applicant is successful in drawing a permit or license for a species in their first-choice district, including landowner preference applications."
+     },
+     {
+      "file": "arm_12_3_603.html",
+      "page": null,
+      "quote": "(6) If an applicant is successful in drawing a permit or license for a species, the applicant’s bonus points are reduced to zero for that species only."
+     },
+     {
+      "file": "bonus-points-faq--final-updated.pdf",
+      "page": 1,
+      "quote": "You can only purchase one bonus point per species opportunity per year."
+     },
+     {
+      "file": "bonus-points-faq--final-updated.pdf",
+      "page": 1,
+      "quote": "You don’t lose bonus points for successfully drawing your second or third choice permit."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "Bonus points essentially offer you additional drawing chances and are used for first-choice drawings only."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "Bonus points are mathematically squared prior to the drawing. That means if you have 3 existing bonus points those points will be squared and added to your original application, giving you a total of 10 chances in the drawing"
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "All accumulated bonus points, including the one purchased at the time of application, will be used in the current year’s drawing if that person elects to purchase a bonus point."
+     },
+     {
+      "file": "fwp_page_licenseandpermitfaq.html",
+      "page": null,
+      "quote": "For example, if you have accumulated 3 bonus points from prior years and purchase one when you apply this year, you'll have 17 total chances in the drawing; your 4 bonus points will be squared"
+     },
+     {
+      "file": "arm_12_3_603.html",
+      "page": null,
+      "quote": "(3) The department may only apply accumulated bonus points to an applicant’s chance to obtain a license or permit during a drawing if the applicant purchases a bonus point when applying for the license or permit."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "the $20 (nonresident) or $2 (resident) bonus point fee for each license/ permit will be added to the total."
+     }
+    ],
+    "fees": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "The fee to purchase a bonus point without applying is $15 per species for residents, and the nonresident fees are $25 per species with the exception of moose, sheep, and goat, which are $75 per species."
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "To purchase a bonus point, applicants must be of eligible age to apply for licenses or permits."
+     }
+    ],
+    "last_published": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "You may purchase one bonus point per license type per year, either at the time of application or between July 1 and Sept. 30 of the current year if you did not apply for that license type."
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "kind": "eligibility",
+     "what": "Be of an age eligible to apply for licenses or permits",
+     "draw_id": null,
+     "license": null,
+     "when": "eligibility",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "line": "To purchase a bonus point, applicants must be of eligible age to apply for licenses or permits.",
+      "quote": "To purchase a bonus point, applicants must be of eligible age to apply for licenses or permits."
+     },
+     "points": {
+      "text": "Bonus points are for special permits and licenses, not the nonresident combination drawing",
+      "source": {
+       "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+       "page": 15,
+       "line": "Bonus points can increase your chances to draw a license or permit.",
+       "quote": "Bonus points can increase your chances to draw a license or permit."
+      }
+     },
+     "note": "Printed for 2026; the 2027 booklets are not out yet."
+    }
+   ]
+  },
+  {
+   "state": "MT",
+   "draw_id": "MT-ELK-PERMIT-2027",
+   "name": "Elk Permit drawing",
+   "kind": "draw",
+   "status": "not out yet",
+   "species": [
+    "elk"
+   ],
+   "residency": "both",
+   "season_year": 2027,
+   "apply_open": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": null,
+    "note": "not out yet: FWP has not posted its 2027 application dates"
+   },
+   "apply_close": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "April 1",
+    "note": "ARM 12.3.601(2) sets this date every year; FWP has not posted its 2027 time or page yet."
+   },
+   "results": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": null,
+    "note": "not out yet"
+   },
+   "buy_by": null,
+   "refund_rules": "Elk permits are nonrefundable.",
+   "what_you_apply_for": "An elk permit for one license/permit number, used with a General Elk License.",
+   "code_format": {
+    "pattern": "^\\d{3}-\\d{2}$",
+    "description": "FWP's 5-digit license/permit number, printed in the hunting district tables as three digits, a hyphen and two digits (the first digit is the region). The hunt table may print the license type in front ('Deer B License: 100-00') or a '*' after it (moose, sheep, goat: the '*' marks the licenses nonresidents may apply for); the application takes the number.",
+    "examples": [
+     "101-50",
+     "441-20",
+     "799-21"
+    ]
+   },
+   "takes_codes": true,
+   "choices": "First, second and third choices (FWP's Drawing Statistics Reports count applicants by 1st, 2nd and 3rd choice); a 'first and only choice' license allows no second or third choice.",
+   "points": "Bonus points (first choice only). FWP squares the bonus points before the drawing; they count only if you buy a bonus point with this application ($2 resident, $20 nonresident). FWP's own examples differ: the 2026 booklet says 3 existing points give 10 chances (3 squared + 1), FWP's license FAQ page says 3 saved points plus the one bought this year give 17 chances (4 squared + 1). The rule (ARM 12.3.603(3)) says the points count only if a point is bought with the application and gives no example. Both examples are quoted; HuntPlan does not choose between them. Points go to zero when you draw your first choice (see the bonus point record for the wording of the rule and the booklet).",
+   "who_can_apply": "Residents with a current General Elk License; nonresidents who hold or apply for an Elk or Big Game Combination License.",
+   "blocks": "An elk permit adds no second elk.",
+   "if_not_drawn": "MT-SURPLUS-2026 (surplus list sign-up June 15 - July 15), unless first-and-only.",
+   "group_rules": "Parties of 2 to 5 people; the party draws or fails together; all members choose the same opportunity and the same point choice; party bonus points are the average rounded to the nearest whole number. No party when using landowner preference.",
+   "fees": [
+    {
+     "item": "Elk Permit - Drawing",
+     "resident": "$9.00",
+     "nonresident": "$9.00",
+     "as_printed": null
+    },
+    {
+     "item": "Bonus point with the application",
+     "resident": "$2",
+     "nonresident": "$20",
+     "as_printed": null
+    }
+   ],
+   "landowners_only": false,
+   "last_published": {
+    "season_year": 2026,
+    "draw_id": "MT-ELK-PERMIT-2026",
+    "apply_open": "Applications open online on March 1, 2026, at 5 am MST.",
+    "apply_close": "The deadline to submit your application is April 1, 2026, at 11:45 pm MST.",
+    "results": "Drawing Date: Mid-April",
+    "buy_by": null,
+    "label": "2026 dates (FWP's 2026 page and booklets); the 2027 dates are not out yet"
+   },
+   "hunts_not_listed_reason": "FWP has not published the 2027 hunting district tables or final 2027 quotas; the hunts files hold the 2026 licenses, which point to the 2026 drawing.",
+   "notes": [
+    "Not out yet: FWP has not posted its 2027 dates page or 2027 booklets (checked 2026-12-23). The fees, rules and codes shown are the 2026 ones and may change."
+   ],
+   "sources": {
+    "apply_open": [
+     {
+      "file": "fwp_page_application-drawing-dates.html",
+      "page": null,
+      "quote": "Elk Permits (resident and nonresident) Availability: Special Drawing Application Dates: Applications open online on March 1, 2026, at 5 am MST."
+     }
+    ],
+    "apply_close": [
+     {
+      "file": "arm_12_3_601.html",
+      "page": null,
+      "quote": "(2) The application deadline for elk and deer permit drawings is April 1."
+     }
+    ],
+    "results": [
+     {
+      "file": "fwp_page_application-drawing-dates.html",
+      "page": null,
+      "quote": "Elk Permits (resident and nonresident) Availability: Special Drawing Application Dates: Applications open online on March 1, 2026, at 5 am MST. The deadline to submit your application is April 1, 2026, at 11:45 pm MST. Drawing Date: Mid-April"
+     }
+    ],
+    "code_format": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 5,
+      "quote": "Find 5 digit code for license/permit— Pages 48-123"
+     },
+     {
+      "file": "fwp_page_licenseandpermitfaq.html",
+      "page": null,
+      "quote": "Not writing the correct 5-digit number for the hunting district opportunity."
+     }
+    ],
+    "choices": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 12,
+      "quote": "A person applying for a \"first and only choice\" license/permit is limited to that specific license/permit only for that species and will not be allowed to select a second and third license/permit opportunity when applying."
+     }
+    ],
+    "points": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "Bonus points essentially offer you additional drawing chances and are used for first-choice drawings only."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "Bonus points are mathematically squared prior to the drawing. That means if you have 3 existing bonus points those points will be squared and added to your original application, giving you a total of 10 chances in the drawing"
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "All accumulated bonus points, including the one purchased at the time of application, will be used in the current year’s drawing if that person elects to purchase a bonus point."
+     },
+     {
+      "file": "fwp_page_licenseandpermitfaq.html",
+      "page": null,
+      "quote": "For example, if you have accumulated 3 bonus points from prior years and purchase one when you apply this year, you'll have 17 total chances in the drawing; your 4 bonus points will be squared"
+     },
+     {
+      "file": "arm_12_3_603.html",
+      "page": null,
+      "quote": "(3) The department may only apply accumulated bonus points to an applicant’s chance to obtain a license or permit during a drawing if the applicant purchases a bonus point when applying for the license or permit."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "the $20 (nonresident) or $2 (resident) bonus point fee for each license/ permit will be added to the total."
+     }
+    ],
+    "group_rules": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 12,
+      "quote": "In Montana, a “party” means a group of 2-5 persons applying together to obtain a license or permit. If successful, each hunter must harvest their own game."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 12,
+      "quote": "All party members must select the same opportunity type and bonus or preference point participation."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "Bonus points for party applications are the average of their individual base bonus points rounded to the nearest whole number."
+     },
+     {
+      "file": "arm_12_3_602.html",
+      "page": null,
+      "quote": "(1) All valid applications will be considered as a single application for purposes of the primary drawing; that is, all members will either be successful or unsuccessful."
+     },
+     {
+      "file": "fwp_page_landowner-preference-sponsor.html",
+      "page": null,
+      "quote": "Landowner Preference applies to your first-choice permit only. If using Landowner Preference, party applications are not allowed."
+     }
+    ],
+    "notes": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 12,
+      "quote": "All license purchases and applications are final and cannot be changed or withdrawn. (ARM 12.3.601)"
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 12,
+      "quote": "By state law, nonresidents are limited to, but not guaranteed, 10 percent of the license and/or permit quota."
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 14,
+      "quote": "Residents must hold a General Elk License before applying for an elk permit. Nonresidents must hold or apply for an Elk or Big Game Elk Combination License before applying for an elk permit."
+     }
+    ],
+    "refund_rules": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 10,
+      "quote": "Elk permits are nonrefundable."
+     }
+    ],
+    "blocks": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 14,
+      "quote": "They do not allow a hunter to harvest an additional elk."
+     }
+    ],
+    "fees": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 10,
+      "quote": "Elk Permit - Drawing only $9.00 $9.00 $9.00 April 1"
+     }
+    ],
+    "last_published": [
+     {
+      "file": "arm_12_3_601.html",
+      "page": null,
+      "quote": "(2) The application deadline for elk and deer permit drawings is April 1."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 14,
+      "quote": "Elk permits are allotted by drawing only. The application deadline is April 1."
+     },
+     {
+      "file": "fwp_page_application-drawing-dates.html",
+      "page": null,
+      "quote": "Elk Permits (resident and nonresident) Availability: Special Drawing Application Dates: Applications open online on March 1, 2026, at 5 am MST."
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "kind": "license",
+     "what": "Buy the Conservation License for the license year",
+     "draw_id": null,
+     "license": "Conservation License",
+     "when": "must buy before applying",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "Each new license year, a new Conservation License is required to purchase any fishing, trapping, or hunting license(s), or to apply for licenses/permits.",
+      "quote": "Each new license year, a new Conservation License is required to purchase any fishing, trapping, or hunting license(s), or to apply for licenses/permits."
+     },
+     "note": "Printed for 2026; the 2027 booklets are not out yet."
+    },
+    {
+     "step": 2,
+     "residency": "both",
+     "kind": "license",
+     "what": "Buy the Base Hunting License",
+     "draw_id": null,
+     "license": "Base Hunting License",
+     "when": "must buy before applying",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "A required prerequisite for hunting or applying for a permit or license.",
+      "quote": "A required prerequisite for hunting or applying for a permit or license."
+     },
+     "note": "Printed for 2026; the 2027 booklets are not out yet."
+    },
+    {
+     "step": 3,
+     "residency": "both",
+     "kind": "test or course",
+     "what": "If born after Jan. 1, 1985: show proof of a hunter education course (Montana's, or an approved course from another state or province)",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "If you were born after Jan. 1, 1985, you are required to show proof of completing a Montana hunter safety and education course or an approved hunter safety course from any other state or province prior to applying for or purchasing a hunting license, whether the hunting license is for the rifle or archery season.",
+      "quote": "If you were born after Jan. 1, 1985, you are required to show proof of completing a Montana hunter safety and education course or an approved hunter safety course from any other state or province prior to applying for or purchasing a hunting license, whether the hunting license is for the rifle or archery season."
+     },
+     "note": "Printed for 2026; the 2027 booklets are not out yet."
+    },
+    {
+     "step": 4,
+     "residency": "resident",
+     "kind": "license",
+     "what": "Hold a current General Elk License",
+     "draw_id": "MT-R-GENERAL-2026",
+     "license": "General Elk License",
+     "when": "must already hold",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 14,
+      "line": "Residents must hold a General Elk License before applying for an elk permit.",
+      "quote": "Residents must hold a General Elk License before applying for an elk permit."
+     },
+     "also": [
+      {
+       "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+       "page": 10,
+       "line": "Residents must have current year General Elk License to apply.",
+       "quote": "Residents must have current year General Elk License to apply."
+      }
+     ],
+     "note": "Printed for 2026; the 2027 booklets are not out yet."
+    },
+    {
+     "step": 5,
+     "residency": "nonresident",
+     "kind": "drawing",
+     "what": "Draw (or already hold) a Big Game Combination or Elk Combination License",
+     "draw_id": "MT-NR-COMBO-2027",
+     "license": "Elk or Big Game Elk Combination License (FWP's wording on page 14; page 12 says 'Big Game or Elk Combination License')",
+     "when": "same application, decided first",
+     "if_not_met": "FWP: \"In Montana, nonresidents must be successful in the nonresident combo drawing to move on to the drawing for specific permits.\" FWP does not say, in the files read, what happens to the permit application fee or to permit bonus points when the combination license is not drawn.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 14,
+      "line": "Nonresidents must hold or apply for an Elk or Big Game Elk Combination License before applying for an elk permit.",
+      "quote": "Nonresidents must hold or apply for an Elk or Big Game Elk Combination License before applying for an elk permit."
+     },
+     "points": {
+      "text": "Preference points count in the nonresident combination drawing (75% of the licenses in order of points, 25% at random to applicants with none)",
+      "source": {
+       "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+       "page": 15,
+       "line": "75% of Nonresident Combination Licenses are awarded to applicants in the order of which applicants hold the greatest number of preference points. The other 25% are awarded to applicants who do not hold any preference points via random drawing.",
+       "quote": "75% of Nonresident Combination Licenses are awarded to applicants in the order of which applicants hold the greatest number of preference points. The other 25% are awarded to applicants who do not hold any preference points via random drawing."
+      }
+     },
+     "also": [
+      {
+       "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+       "page": 12,
+       "line": "Nonresidents must apply for a Big Game or Elk Combination License when applying for an elk permit.",
+       "quote": "Nonresidents must apply for a Big Game or Elk Combination License when applying for an elk permit."
+      },
+      {
+       "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+       "page": 42,
+       "line": "The nonresident combo are the nonresident licenses you must hold to draw specific deer or elk permits.",
+       "quote": "The nonresident combo are the nonresident licenses you must hold to draw specific deer or elk permits."
+      },
+      {
+       "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+       "page": 42,
+       "line": "Nonresident combos are drawn based on preference points. Preference points are applied differently than bonus points.",
+       "quote": "Nonresident combos are drawn based on preference points. Preference points are applied differently than bonus points."
+      },
+      {
+       "file": "fwp_page_bonus-points.html",
+       "page": null,
+       "line": "If you apply for a combination license and an elk permit, you will have the opportunity to select the 80% refund option.",
+       "quote": "If you apply for a combination license and an elk permit, you will have the opportunity to select the 80% refund option."
+      },
+      {
+       "file": "fwp_page_bonus-points.html",
+       "page": null,
+       "line": "If you select that option and are successful in the combination license drawing but unsuccessful in the elk permit drawing, you will receive an 80% refund of your license fee.",
+       "quote": "If you select that option and are successful in the combination license drawing but unsuccessful in the elk permit drawing, you will receive an 80% refund of your license fee."
+      }
+     ],
+     "note": "Printed for 2026; the 2027 booklets are not out yet."
+    },
+    {
+     "step": 6,
+     "residency": "both",
+     "kind": "points",
+     "what": "Bonus points (optional) count in the permit drawing",
+     "draw_id": null,
+     "license": null,
+     "when": "with the license",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "line": "Bonus points can increase your chances to draw a license or permit.",
+      "quote": "Bonus points can increase your chances to draw a license or permit."
+     },
+     "points": {
+      "text": "Bonus points count in the deer and elk permit drawings, not in the combination drawing",
+      "source": {
+       "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+       "page": 15,
+       "line": "Bonus points can increase your chances to draw a license or permit.",
+       "quote": "Bonus points can increase your chances to draw a license or permit."
+      }
+     },
+     "note": "Printed for 2026; the 2027 booklets are not out yet."
+    }
+   ]
+  },
+  {
+   "state": "MT",
+   "draw_id": "MT-NR-COMBO-2027",
+   "name": "Nonresident combination license drawing (Big Game Combination, Elk Combination, Deer Combination)",
+   "kind": "draw",
+   "status": "not out yet",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "residency": "NR",
+   "season_year": 2027,
+   "apply_open": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": null,
+    "note": "not out yet: FWP has not posted its 2027 application dates"
+   },
+   "apply_close": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "April 1",
+    "note": "ARM 12.3.601(1) ('B-10 and B-11 license drawings')  sets this date every year; FWP has not posted its 2027 time or page yet. The booklets do not name the B-10 and B-11 licenses."
+   },
+   "results": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": null,
+    "note": "not out yet"
+   },
+   "buy_by": null,
+   "refund_rules": "Any-reason refund for a drawn nonresident combination license: 80% by August 1; 50% after that, up to the general season (without a bow license) or the archery opener (with one). The booklet says 'returned prior to Aug. 1st'; the refunds page says 'Postmarked on or before August 1'. Both are quoted.",
+   "what_you_apply_for": "One of FWP's three nonresident general combination licenses: Big Game Combination (general deer, general elk, upland bird, season fishing), Elk Combination, or Deer Combination. There is no district number: the license is statewide.",
+   "code_format": {
+    "pattern": null,
+    "description": "No number: the hunter picks the license by its name as FWP prints it ('Big Game Combination', 'Elk Combination', 'Deer Combination'). Hunts carry that name as the application_code.",
+    "examples": [
+     "Big Game Combination",
+     "Elk Combination",
+     "Deer Combination"
+    ]
+   },
+   "takes_codes": true,
+   "choices": "One license only: 'An applicant may apply for only one Combination license.' No first, second or third choice.",
+   "points": "Preference points (nonresident combination licenses only): 75% of licenses go in order of preference points, 25% at random to applicants with no points; $100 per point, bought with the application; no one may hold more than 3; an outfitter client may buy a second point; points are lost when you draw or if you skip a year.",
+   "who_can_apply": "Nonresidents. Nonresidents who want a deer or elk permit must apply for (or hold) the matching combination license first.",
+   "blocks": "Only one combination license a year. Nonresidents must draw the combination license before they can draw a deer or elk permit.",
+   "if_not_drawn": "MT-NR-ALTERNATES-2026 (list for returned combination licenses, May 1 - June 1); the preference point is kept.",
+   "group_rules": "Parties of up to 5; FWP averages the party's preference points to three decimals; a party gets one entry.",
+   "fees": [
+    {
+     "item": "Big Game Combination - Drawing",
+     "resident": null,
+     "nonresident": "$1,312.00",
+     "as_printed": null
+    },
+    {
+     "item": "Elk Combination - Drawing",
+     "resident": null,
+     "nonresident": "$1,112.00",
+     "as_printed": null
+    },
+    {
+     "item": "Deer Combination - Drawing",
+     "resident": null,
+     "nonresident": "$760.00",
+     "as_printed": null
+    },
+    {
+     "item": "Preference point",
+     "resident": null,
+     "nonresident": "$100",
+     "as_printed": null
+    }
+   ],
+   "landowners_only": false,
+   "last_published": {
+    "season_year": 2026,
+    "draw_id": "MT-NR-COMBO-2026",
+    "apply_open": "Applications open online on March 1, 2026, at 5 am MST.",
+    "apply_close": "The deadline to submit your application is April 1, 2026, at 11:45 pm MST.",
+    "results": "Drawing Date: Mid-April",
+    "buy_by": null,
+    "label": "2026 dates (FWP's 2026 page and booklets); the 2027 dates are not out yet"
+   },
+   "hunts_not_listed_reason": "FWP has not published the 2027 hunting district tables or final 2027 quotas; the hunts files hold the 2026 licenses, which point to the 2026 drawing.",
+   "notes": [
+    "Not out yet: FWP has not posted its 2027 dates page or 2027 booklets (checked 2026-12-23). The fees, rules and codes shown are the 2026 ones and may change."
+   ],
+   "sources": {
+    "apply_open": [
+     {
+      "file": "fwp_page_application-drawing-dates.html",
+      "page": null,
+      "quote": "Elk Combination — General (nonresident) Availability: Special Drawing Application Dates: Applications open online on March 1, 2026, at 5 am MST. The deadline to submit your application is April 1, 2026, at 11:45 pm MST."
+     }
+    ],
+    "apply_close": [
+     {
+      "file": "arm_12_3_601.html",
+      "page": null,
+      "quote": "(1) The application deadline for B-10 and B-11 license drawings is April 1."
+     }
+    ],
+    "results": [
+     {
+      "file": "fwp_page_application-drawing-dates.html",
+      "page": null,
+      "quote": "Drawing Date: Mid-April"
+     }
+    ],
+    "refund_rules": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 16,
+      "quote": "FWP may issue, for any reason, an 80% refund for Nonresident Combination Licenses obtained through a drawing if returned prior to Aug. 1st."
+     },
+     {
+      "file": "fwp_page_refunds.html",
+      "page": null,
+      "quote": "80% refund - Postmarked on or before August 1 of the license year"
+     },
+     {
+      "file": "fwp_page_refunds.html",
+      "page": null,
+      "quote": "50% refund without a bow license - Postmarked after August 1 of the license year, but on or before the general big game hunting season ( on or before October 23, 2026 )"
+     },
+     {
+      "file": "fwp_page_refunds.html",
+      "page": null,
+      "quote": "50% refund with a bow license - Postmarked after August 1 but before opening of archery season ( on or before September 4, 2026 )"
+     },
+     {
+      "file": "fwp_page_bonus-points.html",
+      "page": null,
+      "quote": "If you apply for a combination license and an elk permit, you will have the opportunity to select the 80% refund option."
+     }
+    ],
+    "what_you_apply_for": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 11,
+      "quote": "Big Game Combination: Includes General Deer, General Elk, Upland Bird (excluding turkey), and Season Fishing licenses."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "quote": "Big Game (deer and elk) Combination license (17,000 issued), or a – Deer Combination License (4,600 issued), or a – Landowner Sponsored License (2,000 issued)."
+     }
+    ],
+    "choices": [
+     {
+      "file": "fwp_page_nonresident-fees.html",
+      "page": null,
+      "quote": "An applicant may apply for only one Combination license."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "quote": "Nonresidents can apply for only one of these combo licenses each year."
+     }
+    ],
+    "points": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "75% of Nonresident Combination Licenses are awarded to applicants in the order of which applicants hold the greatest number of preference points. The other 25% are awarded to applicants who do not hold any preference points via random drawing."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "If you elect to purchase a preference point, select “YES” on the preference point question. The additional $100 fee will be added to your total."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "No one may hold more than three preference points."
+     },
+     {
+      "file": "fwp_page_bonus-points.html",
+      "page": null,
+      "quote": "Any accumulated preference points are lost if the applicant does not apply for a nonresident combination license in consecutive years, or if you are successful at obtaining a combination license."
+     },
+     {
+      "file": "fwp_page_bonus-points.html",
+      "page": null,
+      "quote": "Outfitter clients are eligible to purchase second preference point for an additional $100 at the time of application."
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 12,
+      "quote": "Nonresidents must apply for a Big Game or Deer Combination License when applying for a deer permit."
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 12,
+      "quote": "Nonresidents must apply for a Big Game or Elk Combination License when applying for an elk permit."
+     }
+    ],
+    "blocks": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 42,
+      "quote": "In Montana, nonresidents must be successful in the nonresident combo drawing to move on to the drawing for specific permits."
+     }
+    ],
+    "group_rules": [
+     {
+      "file": "fwp_page_bonus-points.html",
+      "page": null,
+      "quote": "Preference points for party applications are the average of their individual preference points rounded to the third decimal point."
+     },
+     {
+      "file": "fwp_page_bonus-points.html",
+      "page": null,
+      "quote": "A party receives one entry into the draw, the odds for the group are the same as they are for a single applicant."
+     }
+    ],
+    "fees": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 11,
+      "quote": "Big Game Combination- Drawing $1,312.00"
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 11,
+      "quote": "Elk Combination- Drawing $1,112.00"
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 11,
+      "quote": "Deer Combination- Drawing $760.00"
+     }
+    ],
+    "if_not_drawn": [
+     {
+      "file": "fwp_page_alternates-list.html",
+      "page": null,
+      "quote": "Hunters can add their names to the Alternates List from May 1 until June 1, 2026, through MyFWP ."
+     }
+    ],
+    "notes": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 42,
+      "quote": "“Released” status indicates you were initially unsuccessful in the primary phase of the drawing, but ultimately successful at a later phase from a pool of licenses returned by hunters electing to return their license because they didn’t draw their permit."
+     }
+    ],
+    "last_published": [
+     {
+      "file": "fwp_page_application-drawing-dates.html",
+      "page": null,
+      "quote": "Deer Combination — General (nonresident) Availability: Special Drawing Application Dates: Applications open online on March 1, 2026, at 5 am MST. The deadline to submit your application is April 1, 2026, at 11:45 pm MST. Drawing Date: Mid-April"
+     },
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 5,
+      "quote": "Deadline for deer/elk permits and Nonresident Combination License applications is April 1."
+     },
+     {
+      "file": "fwp_page_nonresident-fees.html",
+      "page": null,
+      "quote": "Applications open online on March 1, 2026, at 5:00 a.m. MST. The deadline to submit your combination application is April 1, 2026, at 11:45 p.m. MST"
+     },
+     {
+      "file": "arm_12_3_601.html",
+      "page": null,
+      "quote": "(1) The application deadline for B-10 and B-11 license drawings is April 1."
+     },
+     {
+      "file": "fwp_page_application-drawing-dates.html",
+      "page": null,
+      "quote": "Elk Combination — General (nonresident) Availability: Special Drawing Application Dates: Applications open online on March 1, 2026, at 5 am MST. The deadline to submit your application is April 1, 2026, at 11:45 pm MST."
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "kind": "license",
+     "what": "Buy the Conservation License for the license year",
+     "draw_id": null,
+     "license": "Conservation License",
+     "when": "must buy before applying",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "Each new license year, a new Conservation License is required to purchase any fishing, trapping, or hunting license(s), or to apply for licenses/permits.",
+      "quote": "Each new license year, a new Conservation License is required to purchase any fishing, trapping, or hunting license(s), or to apply for licenses/permits."
+     },
+     "note": "Printed for 2026; the 2027 booklets are not out yet."
+    },
+    {
+     "step": 2,
+     "residency": "both",
+     "kind": "license",
+     "what": "Buy the Base Hunting License",
+     "draw_id": null,
+     "license": "Base Hunting License",
+     "when": "must buy before applying",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "A required prerequisite for hunting or applying for a permit or license.",
+      "quote": "A required prerequisite for hunting or applying for a permit or license."
+     },
+     "note": "Printed for 2026; the 2027 booklets are not out yet."
+    },
+    {
+     "step": 3,
+     "residency": "both",
+     "kind": "test or course",
+     "what": "If born after Jan. 1, 1985: show proof of a hunter education course (Montana's, or an approved course from another state or province)",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "If you were born after Jan. 1, 1985, you are required to show proof of completing a Montana hunter safety and education course or an approved hunter safety course from any other state or province prior to applying for or purchasing a hunting license, whether the hunting license is for the rifle or archery season.",
+      "quote": "If you were born after Jan. 1, 1985, you are required to show proof of completing a Montana hunter safety and education course or an approved hunter safety course from any other state or province prior to applying for or purchasing a hunting license, whether the hunting license is for the rifle or archery season."
+     },
+     "note": "Printed for 2026; the 2027 booklets are not out yet."
+    },
+    {
+     "step": 4,
+     "residency": "nonresident",
+     "kind": "limit",
+     "what": "Apply for only one of the Big Game, Elk or Deer Combination Licenses a year",
+     "draw_id": null,
+     "license": null,
+     "when": "limit while applying or buying",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 13,
+      "line": "Nonresidents can apply for only one of these combo licenses each year.",
+      "quote": "Nonresidents can apply for only one of these combo licenses each year."
+     },
+     "note": "Printed for 2026; the 2027 booklets are not out yet."
+    },
+    {
+     "step": 5,
+     "residency": "nonresident",
+     "kind": "points",
+     "what": "Preference points (optional) count in this drawing",
+     "draw_id": null,
+     "license": null,
+     "when": "with the license",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "line": "75% of Nonresident Combination Licenses are awarded to applicants in the order of which applicants hold the greatest number of preference points. The other 25% are awarded to applicants who do not hold any preference points via random drawing.",
+      "quote": "75% of Nonresident Combination Licenses are awarded to applicants in the order of which applicants hold the greatest number of preference points. The other 25% are awarded to applicants who do not hold any preference points via random drawing."
+     },
+     "points": {
+      "text": "Preference points count in the nonresident combination drawing (75% of the licenses in order of points, 25% at random to applicants with none)",
+      "source": {
+       "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+       "page": 15,
+       "line": "75% of Nonresident Combination Licenses are awarded to applicants in the order of which applicants hold the greatest number of preference points. The other 25% are awarded to applicants who do not hold any preference points via random drawing.",
+       "quote": "75% of Nonresident Combination Licenses are awarded to applicants in the order of which applicants hold the greatest number of preference points. The other 25% are awarded to applicants who do not hold any preference points via random drawing."
+      }
+     },
+     "note": "Printed for 2026; the 2027 booklets are not out yet."
+    }
+   ]
+  },
+  {
+   "state": "MT",
+   "draw_id": "MT-PREFERENCE-POINT-ONLY-2027",
+   "name": "Nonresident combination preference point purchase without applying",
+   "kind": "points only",
+   "status": "not out yet",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "residency": "NR",
+   "season_year": 2027,
+   "apply_open": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": null,
+    "note": "not out yet: FWP has not posted its 2027 application dates"
+   },
+   "apply_close": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": null,
+    "note": "not out yet: FWP has not posted its 2027 application dates"
+   },
+   "results": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": null,
+    "note": "not out yet"
+   },
+   "buy_by": null,
+   "refund_rules": null,
+   "what_you_apply_for": "One preference point ($100) for a nonresident who did not apply for a combination license this year.",
+   "code_format": null,
+   "takes_codes": false,
+   "choices": null,
+   "points": "Preference points; no one may hold more than three.",
+   "who_can_apply": "Nonresidents who did not apply for a combination license this year (those who applied could buy the point only with the application).",
+   "blocks": null,
+   "if_not_drawn": null,
+   "group_rules": null,
+   "fees": [
+    {
+     "item": "Preference point",
+     "resident": null,
+     "nonresident": "$100",
+     "as_printed": null
+    }
+   ],
+   "landowners_only": false,
+   "last_published": {
+    "season_year": 2026,
+    "draw_id": "MT-PREFERENCE-POINT-ONLY-2026",
+    "apply_open": "between July 1 and Dec. 31",
+    "apply_close": "between July 1 and Dec. 31",
+    "results": null,
+    "buy_by": null,
+    "label": "2026 dates (FWP's 2026 page and booklets); the 2027 dates are not out yet"
+   },
+   "hunts_not_listed_reason": "FWP has not published the 2027 hunting district tables or final 2027 quotas; the hunts files hold the 2026 licenses, which point to the 2026 drawing.",
+   "notes": [
+    "Not out yet: FWP has not posted its 2027 dates page or 2027 booklets (checked 2026-12-23). The fees, rules and codes shown are the 2026 ones and may change."
+   ],
+   "sources": {
+    "who_can_apply": [
+     {
+      "file": "fwp_page_bonus-points.html",
+      "page": null,
+      "quote": "Those who apply for a combination license cannot purchase a preference point later in the year. Their only opportunity to purchase it is at the time of application."
+     }
+    ],
+    "last_published": [
+     {
+      "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "quote": "Those who do not apply for a combination license may purchase one preference point for $100 between July 1 and Dec. 31."
+     },
+     {
+      "file": "fwp_page_bonus-points.html",
+      "page": null,
+      "quote": "Those who do not apply for a combination license may purchase one preference point for $100 over the counter from July 1 through December 31."
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "residency": "nonresident",
+     "kind": "eligibility",
+     "what": "Not applied for a combination license this year (applicants buy the point only with their application)",
+     "draw_id": null,
+     "license": null,
+     "when": "eligibility",
+     "if_not_met": "Montana Fish, Wildlife & Parks does not say.",
+     "source": {
+      "file": "fwp_page_bonus-points.html",
+      "page": null,
+      "line": "Those who apply for a combination license cannot purchase a preference point later in the year. Their only opportunity to purchase it is at the time of application.",
+      "quote": "Those who apply for a combination license cannot purchase a preference point later in the year. Their only opportunity to purchase it is at the time of application."
+     },
+     "points": {
+      "text": "Preference points are for the nonresident combination drawing",
+      "source": {
+       "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+       "page": 15,
+       "line": "75% of Nonresident Combination Licenses are awarded to applicants in the order of which applicants hold the greatest number of preference points. The other 25% are awarded to applicants who do not hold any preference points via random drawing.",
+       "quote": "75% of Nonresident Combination Licenses are awarded to applicants in the order of which applicants hold the greatest number of preference points. The other 25% are awarded to applicants who do not hold any preference points via random drawing."
+      }
+     },
+     "note": "Printed for 2026; the 2027 booklets are not out yet."
+    }
+   ]
+  }
+ ]
+}

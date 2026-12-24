@@ -1,0 +1,4612 @@
+{
+ "state": "AK",
+ "agency": "Alaska Department of Fish and Game",
+ "built_utc": "2026-12-24T03:24:05Z",
+ "format": "_shared/PLANNER_FORMAT.md",
+ "built_by": "_planner/AK/scripts/build_a.py (read A); checked by build_b.py (read B), compare.py and check.py",
+ "computed_label": "Worked out by HuntPlan from Alaska Department of Fish and Game's published numbers. Not published by Alaska Department of Fish and Game.",
+ "key_note": "state-data keeps the 2026 and the 2027 record of one ADF&G hunt number under one hunt_key, and the planner engine shows them as one hunt. So history and hunt_features have one line per hunt_key (record_key = hunt_key, never repeated): the newest year's record is the current hunt, and hunt_features.by_year keeps each year's season, bag, permits and draws.",
+ "point_systems": [
+  {
+   "system_id": "AK-DRAWING-RANDOM",
+   "agency_name": "Drawing permit hunts (random drawing)",
+   "kind": "none",
+   "applies_to": {
+    "species": [
+     "bison",
+     "black bear",
+     "brown bear",
+     "caribou",
+     "dall sheep",
+     "elk",
+     "moose",
+     "mountain goat",
+     "muskox"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "AK-2026-DRAWING",
+     "AK-2027-DRAWING"
+    ]
+   },
+   "how_tags_are_split": [
+    {
+     "share_pct": null,
+     "by": "random_no_points",
+     "share_note": "ADF&G prints no percent: every permit of a hunt number is drawn at random, hunt number by hunt number."
+    }
+   ],
+   "first_choice_only": null,
+   "first_choice_only_reason": "Alaska has no points and no first-choice pool. ADF&G: choice order only decides which permit you keep if drawn for two hunts of one species; it does not change the chance.",
+   "points_per_year_max": null,
+   "points_per_year_max_reason": "Alaska's drawing has no points of any kind.",
+   "buy_without_applying": {
+    "allowed": false,
+    "draw_id": null,
+    "fee_resident": null,
+    "fee_nonresident": null,
+    "reason": "There are no points to buy."
+   },
+   "points_lost_when": null,
+   "points_lost_when_reason": "No points exist, so none are lost.",
+   "waiting_period_years": null,
+   "waiting_period_years_reason": "No general waiting period. Hunt-by-hunt rules are in waiting_rules, in ADF&G's words.",
+   "applications_per_species_max": 6,
+   "entries_formula": null,
+   "entries_formula_reason": "ADF&G prints no entries formula: each application gets one random draw number for its hunt.",
+   "party_rule": {
+    "kind": "all_or_none",
+    "how": "shared draw number",
+    "max_group_size": 2,
+    "words": "Two hunters may apply together; the party shares one random draw number per hunt, and if drawn both get permits. A party does not change the odds, and it counts against both hunters' six applications.",
+    "source": [
+     {
+      "file": "2027-2028-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 1,
+      "quote": "A hunter may apply individually OR two (2) hunters desiring to hunt together may apply as a party."
+     },
+     {
+      "file": "2027-2028-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 3,
+      "quote": "Party hunt applications receive one draw number for each hunt, meaning both applicants share a single random draw number for each hunt in the party application."
+     },
+     {
+      "file": "adfg_huntlicense_drawfaqs.html",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": null,
+      "quote": "Party applications do not increase your odds of winning."
+     },
+     {
+      "file": "adfg_huntlicense_drawfaqs.html",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": null,
+      "quote": "Party applications count against the total applications for that species for both party members."
+     },
+     {
+      "file": "2027-2028-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 2,
+      "quote": "A party application counts as two applications (one for each party member)."
+     },
+     {
+      "file": "2027-2028-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 1,
+      "quote": "If either member of the party is ineligible for any reason, the entire application is invalid, and neither hunter will be entered into the drawing."
+     },
+     {
+      "file": "2027-2028-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 1,
+      "quote": "Residents and nonresidents applying as a party need to verify that the hunt they are applying for is open to both residencies and any applicable guide requirements are met for the nonresident."
+     },
+     {
+      "file": "2027-2028-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 2,
+      "quote": "Two nonresidents intending to hunt with a resident relative may not apply as a party; only one permit is issued per hunt to a nonresident hunting with a resident relative."
+     }
+    ],
+    "last_permit_words": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 3,
+     "quote": "In hunts where 10 or more drawing permits are available, and in a situation where the final drawing permit is to be awarded and the final draw number belongs to two applicants that applied as a party, both applicants will receive a permit, resulting in one additional permit being issued above what was listed in this supplement."
+    },
+    "not_printed": "What happens when the last permit falls to a party in a hunt with fewer than 10 permits: the supplement says only 'this may differ slightly when it comes to party applications'."
+   },
+   "nonresident_share": {
+    "words": "No statewide nonresident percent. Most hunts are open to both; where ADF&G splits them it prints separate hunt numbers with their own permits. Two printed exceptions set a limit inside one hunt number.",
+    "source": [
+     {
+      "file": "adfg_huntlicense_draw.html",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": null,
+      "quote": "Most drawing hunts are available to both residents and nonresidents."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 7,
+      "quote": "Hunts are open to residents (R), nonresidents (N), and both residents and nonresidents (B), as shown in the far left column of the unit pages."
+     },
+     {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 7,
+      "quote": "When there isn’t enough game, nonresident hunters are restricted or eliminated first."
+     },
+     {
+      "file": "2027-2028-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 18,
+      "quote": "TMA - 10% of permits are allocated to nonresidents."
+     },
+     {
+      "file": "2027-2028-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 2,
+      "quote": "A maximum of four nonresidents guided by resident relatives will be awarded permits for each season, with a maximum total of eight permits per regulatory year."
+     }
+    ],
+    "not_printed": "How the Tok sheep and Kodiak relative-guided limits are applied inside the random draw."
+   },
+   "waiting_rules": [
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 1,
+     "quote": "You may not be awarded a permit for the exact same drawing hunt (Ex: DS102) two years in a row."
+    },
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 1,
+     "quote": "No person may receive more than one Drawing permit per species per regulatory year."
+    },
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 4,
+     "quote": "A resident who wins a bison Drawing permit hunt is ineligible to apply for another bison permit for 10 years. A nonresident who wins a bison Drawing permit hunt is ineligible to apply for another bison permit."
+    },
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 1,
+     "quote": "All hunters that were issued any KCUA moose Drawing permit last year are ineligible to receive a Drawing permit for any KCUA moose hunt this year."
+    },
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 2,
+     "quote": "Applicants successfully drawn for a fall Kodiak bear hunt are ineligible to draw another Kodiak bear permit the following spring."
+    }
+   ],
+   "source": [
+    {
+     "file": "adfg_huntlicense_drawfaqs.html",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": null,
+     "quote": "Alaska uses a random drawing process to distribute hunting permits in cases where there are fewer permits than the number of hunters applying for that hunt."
+    },
+    {
+     "file": "adfg_huntlicense_drawfaqs.html",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": null,
+     "quote": "Because this year's drawing does not use information about those that were drawn in previous years, it is possible that some people will be drawn more than others, by random luck."
+    },
+    {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 15,
+     "quote": "Permits are awarded by random lottery."
+    },
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 3,
+     "quote": "Permits are assigned to applicants with the lowest draw numbers, up to the number of permits allocated for that particular hunt."
+    },
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 1,
+     "quote": "Applicants may submit up to six applications (individual or party) per species, regardless of how many separate orders are placed."
+    },
+    {
+     "file": "adfg_huntlicense_drawfaqs.html",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": null,
+     "quote": "Choice order does NOT affect your chances of being awarded a permit."
+    },
+    {
+     "file": "akleg_5_AAC_92.050_required_permit_hunt_conditions.html",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": null,
+     "quote": "the department shall issue registration permits in the order applications are received, and drawing permits on a lottery basis"
+    }
+   ]
+  },
+  {
+   "system_id": "AK-TIER2-SCORED",
+   "agency_name": "Tier II subsistence permit (scored application)",
+   "kind": "other",
+   "applies_to": {
+    "species": [
+     "caribou",
+     "moose",
+     "muskox"
+    ],
+    "residency": "resident",
+    "draw_ids": [
+     "AK-2026-TIER2",
+     "AK-2027-TIER2"
+    ]
+   },
+   "how_tags_are_split": [
+    {
+     "share_pct": null,
+     "by": "score_rank",
+     "share_note": "Permits go to the highest scores on the application's questions; ADF&G prints the scoring, not a percent."
+    }
+   ],
+   "first_choice_only": null,
+   "first_choice_only_reason": "Not a point system that carries over; each application is scored on its own.",
+   "points_per_year_max": null,
+   "points_per_year_max_reason": "Tier II 'points' are a score for one application (up to 140), not points saved from year to year.",
+   "score_max": 140,
+   "buy_without_applying": {
+    "allowed": false,
+    "draw_id": null,
+    "fee_resident": null,
+    "fee_nonresident": null,
+    "reason": "Nothing to buy; residents only."
+   },
+   "points_lost_when": null,
+   "points_lost_when_reason": "No points are saved.",
+   "waiting_period_years": null,
+   "waiting_period_years_reason": "None printed for Tier II as a whole.",
+   "entries_formula": null,
+   "entries_formula_reason": "Not a drawing by entries; permits go by score.",
+   "party_rule": null,
+   "party_rule_reason": "ADF&G prints household limits for Tier II (for example one Tier II moose permit per household), not party applications.",
+   "pct_awarded_meaning": {
+    "file": "2025-2026_subsistence_supplement.pdf",
+    "folder": "_planner/AK/sources/raw",
+    "page": 1,
+    "quote": "The column titled % Awarded gives the percentage of applicants receiving a permit."
+   },
+   "source": [
+    {
+     "file": "2027-2028-subsistence-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 1,
+     "quote": "Each Tier II application is scored based on the applicant’s answers to questions 15-19. Up to 140 points are possible."
+    },
+    {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 15,
+     "quote": "Applications are scored based on responses to the questionnaire and permits are issued to those with the highest scores."
+    },
+    {
+     "file": "adfg_huntlicense_tier.html",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": null,
+     "quote": "Tier I & II subsistence permits are available to Alaska residents only."
+    }
+   ]
+  },
+  {
+   "system_id": "AK-TIER1",
+   "agency_name": "Tier I subsistence permit",
+   "kind": "none",
+   "applies_to": {
+    "species": [
+     "caribou"
+    ],
+    "residency": "resident",
+    "draw_ids": [
+     "AK-2026-TIER1-NELCHINA",
+     "AK-2027-TIER1-NELCHINA"
+    ]
+   },
+   "how_tags_are_split": [
+    {
+     "share_pct": null,
+     "by": "everyone_who_applies",
+     "share_note": "ADF&G: everyone is issued a permit."
+    }
+   ],
+   "first_choice_only": null,
+   "first_choice_only_reason": "No drawing.",
+   "points_per_year_max": null,
+   "points_per_year_max_reason": "No points.",
+   "buy_without_applying": {
+    "allowed": false,
+    "draw_id": null,
+    "fee_resident": null,
+    "fee_nonresident": null,
+    "reason": "No points."
+   },
+   "points_lost_when": null,
+   "points_lost_when_reason": "No points.",
+   "waiting_period_years": null,
+   "waiting_period_years_reason": "None printed.",
+   "entries_formula": null,
+   "entries_formula_reason": "No drawing.",
+   "party_rule": null,
+   "party_rule_reason": "No drawing.",
+   "source": [
+    {
+     "file": "adfg_huntlicense_tier.html",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": null,
+     "quote": "hunts are allowed where it is anticipated that a reasonable opportunity can be provided to all residents who desire to engage in that subsistence use, so everyone is issued a permit."
+    }
+   ]
+  },
+  {
+   "system_id": "AK-REGISTRATION",
+   "agency_name": "Registration permit",
+   "kind": "none",
+   "applies_to": {
+    "species": [],
+    "residency": "both",
+    "draw_ids": [
+     "AK-2026-REGISTRATION"
+    ]
+   },
+   "how_tags_are_split": [
+    {
+     "share_pct": null,
+     "by": "first_come_or_unlimited",
+     "share_note": "Usually unlimited; a few first come, first served."
+    }
+   ],
+   "first_choice_only": null,
+   "first_choice_only_reason": "No drawing.",
+   "points_per_year_max": null,
+   "points_per_year_max_reason": "No points.",
+   "buy_without_applying": {
+    "allowed": false,
+    "draw_id": null,
+    "fee_resident": null,
+    "fee_nonresident": null,
+    "reason": "No points."
+   },
+   "points_lost_when": null,
+   "points_lost_when_reason": "No points.",
+   "waiting_period_years": null,
+   "waiting_period_years_reason": "None printed as a whole.",
+   "entries_formula": null,
+   "entries_formula_reason": "No drawing.",
+   "party_rule": null,
+   "party_rule_reason": "No drawing.",
+   "source": [
+    {
+     "file": "adfg_huntlicense_registration.html",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": null,
+     "quote": "Most registration hunts are available for both residents and nonresidents. Generally registration hunts do not limit the number of permits and seasons are closed by emergency order if a harvest goal is met. A few registration hunts limit the number of permits on a first-come, first-serve basis."
+    }
+   ]
+  },
+  {
+   "system_id": "AK-TARGETED",
+   "agency_name": "Targeted hunt",
+   "kind": "other",
+   "applies_to": {
+    "species": [],
+    "residency": "resident",
+    "draw_ids": [
+     "AK-2026-TARGETED"
+    ]
+   },
+   "how_tags_are_split": [
+    {
+     "share_pct": null,
+     "by": "lottery_order",
+     "share_note": "ADF&G's booklet says a random lottery sets the order after a set window; that sentence sits behind a picture on page 15 and is not quoted here."
+    }
+   ],
+   "first_choice_only": null,
+   "first_choice_only_reason": "Not printed.",
+   "points_per_year_max": null,
+   "points_per_year_max_reason": "No points.",
+   "buy_without_applying": {
+    "allowed": false,
+    "draw_id": null,
+    "fee_resident": null,
+    "fee_nonresident": null,
+    "reason": "No points."
+   },
+   "points_lost_when": null,
+   "points_lost_when_reason": "No points.",
+   "waiting_period_years": null,
+   "waiting_period_years_reason": "None printed.",
+   "entries_formula": null,
+   "entries_formula_reason": "Not printed.",
+   "party_rule": null,
+   "party_rule_reason": "Not printed.",
+   "source": [
+    {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 15,
+     "quote": "Targeted hunts are similar to Registration hunts but require hunters to apply only during a specific time."
+    }
+   ]
+  },
+  {
+   "system_id": "AK-HARVEST-TICKET",
+   "agency_name": "General season (harvest ticket)",
+   "kind": "none",
+   "applies_to": {
+    "species": [
+     "black bear",
+     "caribou",
+     "deer",
+     "moose",
+     "dall sheep"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "AK-2026-HARVEST-TICKET"
+    ]
+   },
+   "how_tags_are_split": [
+    {
+     "share_pct": null,
+     "by": "over_the_counter",
+     "share_note": "No drawing, no quota printed; free harvest ticket."
+    }
+   ],
+   "first_choice_only": null,
+   "first_choice_only_reason": "No drawing.",
+   "points_per_year_max": null,
+   "points_per_year_max_reason": "No points.",
+   "buy_without_applying": {
+    "allowed": false,
+    "draw_id": null,
+    "fee_resident": null,
+    "fee_nonresident": null,
+    "reason": "No points."
+   },
+   "points_lost_when": null,
+   "points_lost_when_reason": "No points.",
+   "waiting_period_years": null,
+   "waiting_period_years_reason": "None.",
+   "entries_formula": null,
+   "entries_formula_reason": "No drawing.",
+   "party_rule": null,
+   "party_rule_reason": "No drawing.",
+   "source": [
+    {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 14,
+     "quote": "General season hunts are the least restrictive hunts."
+    },
+    {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 14,
+     "quote": "Harvest tickets are required in general season hunts for caribou, Sitka black-tailed deer, moose, and sheep in all units. Harvest tickets are also required in general season hunts for black bear in Units 1-7, 11-16, and 20. Harvest tickets are free and available online, from license vendors, and at ADF&G offices."
+    },
+    {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 14,
+     "quote": "Harvest tickets are not required or valid for hunts where permits are required."
+    }
+   ]
+  },
+  {
+   "system_id": "AK-NR-GUIDE",
+   "agency_name": "Nonresident guide or close-relative requirement",
+   "kind": "other",
+   "requirement": true,
+   "applies_to": {
+    "species": [
+     "brown bear",
+     "dall sheep",
+     "mountain goat"
+    ],
+    "residency": "nonresident",
+    "draw_ids": []
+   },
+   "nonresident_alien": {
+    "species": "all big game",
+    "words": "A nonresident alien needs an Alaska-licensed guide for any big game species."
+   },
+   "how_tags_are_split": [],
+   "first_choice_only": null,
+   "first_choice_only_reason": "A requirement, not a drawing.",
+   "points_per_year_max": null,
+   "points_per_year_max_reason": "A requirement, not a point system.",
+   "buy_without_applying": null,
+   "points_lost_when": null,
+   "points_lost_when_reason": "Not a point system.",
+   "waiting_period_years": null,
+   "waiting_period_years_reason": "Not a point system.",
+   "entries_formula": null,
+   "entries_formula_reason": "Not a drawing.",
+   "party_rule": null,
+   "party_rule_reason": "Not a drawing.",
+   "source": [
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 1,
+     "quote": "Nonresidents who are citizens of the United States are required to be personally accompanied in the field by an Alaska-licensed guide OR an Alaska resident relative 19 years of age or older within the second-degree of kindred* when hunting brown/grizzly bear, Dall sheep, or mountain goat."
+    },
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 1,
+     "quote": "Nonresidents who are not citizens of the United States (nonresident aliens) are required to be personally accompanied in the field by an Alaska-licensed guide when hunting any big game species."
+    },
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 1,
+     "quote": "All nonresidents hunting big game species that require an Alaska-licensed guide must have a signed guide-client contract before or at the time of application."
+    },
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 1,
+     "quote": "Having successfully obtained a permit does not guarantee the availability of a guide."
+    },
+    {
+     "file": "akleg_AS_16.05.407-408_nonresident_guide_requirement.html",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": null,
+     "quote": "It is unlawful for a nonresident to hunt, pursue, or take brown bear, grizzly bear, mountain goat, or sheep in this state, unless personally accompanied by"
+    }
+   ]
+  },
+  {
+   "system_id": "AK-LOCKING-TAG",
+   "agency_name": "Big game locking-tag",
+   "kind": "other",
+   "requirement": true,
+   "applies_to": {
+    "species": [],
+    "residency": "both",
+    "draw_ids": [
+     "AK-2026-LICENSES-TAGS"
+    ]
+   },
+   "how_tags_are_split": [],
+   "first_choice_only": null,
+   "first_choice_only_reason": "A purchase, not a drawing.",
+   "points_per_year_max": null,
+   "points_per_year_max_reason": "Not a point system.",
+   "buy_without_applying": null,
+   "points_lost_when": null,
+   "points_lost_when_reason": "Not a point system.",
+   "waiting_period_years": null,
+   "waiting_period_years_reason": "Not a point system.",
+   "entries_formula": null,
+   "entries_formula_reason": "Not a drawing.",
+   "party_rule": null,
+   "party_rule_reason": "Not a drawing.",
+   "source": [
+    {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 9,
+     "quote": "Residents hunting for most species are not required to obtain a locking-tag, but may be required to obtain a harvest ticket or permit."
+    },
+    {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 10,
+     "quote": "All nonresidents, regardless of age, must have appropriate licenses and big game locking-tags."
+    },
+    {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 10,
+     "quote": "A big game locking-tag may be used for a species of equal or lesser value."
+    },
+    {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 24,
+     "quote": "Resident hunters must possess a $25 locking-tag to hunt brown/grizzly bear in Units 1-10, 14, and 15 (however, no locking-tag is required for Registration hunt RB525 in Units 9 and 10 or subsistence hunt RB502 in Unit 9)."
+    },
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 1,
+     "quote": "For hunts that take place in two calendar years, permit winners will need to purchase a locking-tag (if applicable) and hunting license for each calendar year they plan to hunt."
+    }
+   ]
+  }
+ ],
+ "same_year_limits": [
+  {
+   "limit_id": "AK-21E-MOOSE",
+   "kind": "one_of",
+   "hunt_ids": [
+    "DM837",
+    "DM839"
+   ],
+   "draw_ids": [],
+   "species": [
+    "moose"
+   ],
+   "applies_to": {
+    "residency": "both",
+    "words": "everyone applying for these hunt numbers"
+   },
+   "agency_words": "Applicants for 21E moose draw hunts may only apply for DM837 OR DM839, but not both.",
+   "except": {
+    "words": "However, they may apply up to 6 times for either hunt."
+   },
+   "note": "A limit between two hunt numbers inside one drawing (hunt_ids), not between draws.",
+   "source": {
+    "file": "2027-2028-draw-supplement.pdf",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "page": 1,
+    "quote": "Applicants for 21E moose draw hunts may only apply for DM837 OR DM839, but not both."
+   }
+  },
+  {
+   "limit_id": "AK-19C-FAREWELL-MOOSE",
+   "kind": "one_of",
+   "hunt_ids": [
+    "DM681",
+    "DM682"
+   ],
+   "draw_ids": [],
+   "species": [
+    "moose"
+   ],
+   "applies_to": {
+    "residency": "both",
+    "words": "everyone applying for these hunt numbers"
+   },
+   "agency_words": "Applicants for 19C Farewell moose draw hunts may only apply for DM681 OR DM682, but not both.",
+   "except": {
+    "words": "However, they may apply up to 6 times for either hunt."
+   },
+   "source": {
+    "file": "2027-2028-draw-supplement.pdf",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "page": 1,
+    "quote": "Applicants for 19C Farewell moose draw hunts may only apply for DM681 OR DM682, but not both."
+   }
+  }
+ ],
+ "application_limits": [
+  {
+   "limit_id": "AK-KCUA-GUIDED-NR-MOOSE",
+   "kind": "max_applications",
+   "max": 1,
+   "per": "limit",
+   "hunt_ids": [
+    "DM823",
+    "DM825"
+   ],
+   "draw_ids": [],
+   "species": [
+    "moose"
+   ],
+   "residency": "nonresident",
+   "guided_only": true,
+   "hunt_ids_basis": {
+    "file": "2027-2028-draw-supplement.pdf",
+    "page": [
+     15
+    ],
+    "words": "The Koyukuk Controlled Use Area moose hunts whose row label in the 2027-2028 supplement reads 'Nonresidents Guided Only'.",
+    "labels": {
+     "DM823": "Nonresidents Guided Only",
+     "DM825": "Nonresidents Guided Only",
+     "DM827": "Nonresidents Nonguided Only",
+     "DM828": "Residents Only",
+     "DM829": "Nonresidents Nonguided Only",
+     "DM830": "Residents Only"
+    }
+   },
+   "applies_to": "guided nonresidents, Koyukuk Controlled Use Area moose hunts",
+   "agency_words": "Guided nonresident moose hunters may not submit more than one application for a KCUA moose hunt.",
+   "source": {
+    "file": "2027-2028-draw-supplement.pdf",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "page": 1,
+    "quote": "Guided nonresident moose hunters may not submit more than one application for a KCUA moose hunt."
+   }
+  },
+  {
+   "limit_id": "AK-UNIT23-NR-MOOSE",
+   "kind": "max_applications",
+   "max": 1,
+   "per": "limit",
+   "hunt_ids": [],
+   "draw_ids": [],
+   "species": [
+    "moose"
+   ],
+   "residency": "nonresident",
+   "words_only_reason": "ADF&G's drawing supplements read here (2022-2023 to 2027-2028) list no moose drawing hunt in Unit 23, so the rule names no hunt this year; it is kept in ADF&G's words.",
+   "applies_to": "nonresident moose drawing hunts in Unit 23",
+   "agency_words": "apply for more than one moose drawing permit for a nonresident in Unit 23 per regulatory year; or",
+   "source": {
+    "file": "akleg_5_AAC_92.050_required_permit_hunt_conditions.html",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "page": null,
+    "quote": "apply for more than one moose drawing permit for a nonresident in Unit 23 per regulatory year; or"
+   }
+  },
+  {
+   "limit_id": "AK-KODIAK-GUIDED-NR",
+   "kind": "max_applications",
+   "max": 1,
+   "per": "limit",
+   "per_season": [
+    "spring",
+    "fall"
+   ],
+   "hunt_ids": [
+    "DB131",
+    "DB132",
+    "DB133",
+    "DB134",
+    "DB135",
+    "DB136",
+    "DB137",
+    "DB138",
+    "DB139",
+    "DB140",
+    "DB141",
+    "DB142",
+    "DB143",
+    "DB144",
+    "DB145",
+    "DB146",
+    "DB147",
+    "DB148",
+    "DB149",
+    "DB150",
+    "DB151",
+    "DB152",
+    "DB153",
+    "DB154",
+    "DB155",
+    "DB156",
+    "DB157",
+    "DB158",
+    "DB191",
+    "DB192",
+    "DB193",
+    "DB101",
+    "DB102",
+    "DB103",
+    "DB104",
+    "DB105",
+    "DB106",
+    "DB107",
+    "DB108",
+    "DB109",
+    "DB110",
+    "DB111",
+    "DB112",
+    "DB113",
+    "DB114",
+    "DB115",
+    "DB116",
+    "DB117",
+    "DB118",
+    "DB119",
+    "DB120",
+    "DB121",
+    "DB122",
+    "DB123",
+    "DB124",
+    "DB125",
+    "DB126",
+    "DB127",
+    "DB128",
+    "DB161",
+    "DB162",
+    "DB163"
+   ],
+   "hunt_seasons": {
+    "DB131": "spring",
+    "DB132": "spring",
+    "DB133": "spring",
+    "DB134": "spring",
+    "DB135": "spring",
+    "DB136": "spring",
+    "DB137": "spring",
+    "DB138": "spring",
+    "DB139": "spring",
+    "DB140": "spring",
+    "DB141": "spring",
+    "DB142": "spring",
+    "DB143": "spring",
+    "DB144": "spring",
+    "DB145": "spring",
+    "DB146": "spring",
+    "DB147": "spring",
+    "DB148": "spring",
+    "DB149": "spring",
+    "DB150": "spring",
+    "DB151": "spring",
+    "DB152": "spring",
+    "DB153": "spring",
+    "DB154": "spring",
+    "DB155": "spring",
+    "DB156": "spring",
+    "DB157": "spring",
+    "DB158": "spring",
+    "DB191": "spring",
+    "DB192": "spring",
+    "DB193": "spring",
+    "DB101": "fall",
+    "DB102": "fall",
+    "DB103": "fall",
+    "DB104": "fall",
+    "DB105": "fall",
+    "DB106": "fall",
+    "DB107": "fall",
+    "DB108": "fall",
+    "DB109": "fall",
+    "DB110": "fall",
+    "DB111": "fall",
+    "DB112": "fall",
+    "DB113": "fall",
+    "DB114": "fall",
+    "DB115": "fall",
+    "DB116": "fall",
+    "DB117": "fall",
+    "DB118": "fall",
+    "DB119": "fall",
+    "DB120": "fall",
+    "DB121": "fall",
+    "DB122": "fall",
+    "DB123": "fall",
+    "DB124": "fall",
+    "DB125": "fall",
+    "DB126": "fall",
+    "DB127": "fall",
+    "DB128": "fall",
+    "DB161": "fall",
+    "DB162": "fall",
+    "DB163": "fall"
+   },
+   "draw_ids": [],
+   "species": [
+    "brown bear"
+   ],
+   "residency": "nonresident",
+   "guided_only": true,
+   "hunt_ids_basis": {
+    "file": "2027-2028-draw-supplement.pdf",
+    "page": 2,
+    "words": "The DB100 series in the Kodiak table column 'Nonresidents and Nonresident Aliens Hunting with an Alaska-licensed Guide', each under its 'Fall' or 'Spring' column heading."
+   },
+   "applies_to": "nonresidents hunting with a registered guide, Kodiak brown bear, one for spring and one for fall",
+   "agency_words": "Nonresidents hunting with a registered guide may not submit more than one application for one Kodiak brown bear hunt for the spring of 2027, and may not submit more than one application for one hunt for the fall of 2027.",
+   "source": {
+    "file": "2027-2028-draw-supplement.pdf",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "page": 1,
+    "quote": "Nonresidents hunting with a registered guide may not submit more than one application for one Kodiak brown bear hunt for the spring of 2027, and may not submit more than one application for one hunt for the fall of 2027."
+   }
+  },
+  {
+   "limit_id": "AK-UNIT8-GOAT-GUIDED-NR",
+   "kind": "max_applications",
+   "max": 1,
+   "per": "limit",
+   "hunt_ids": [
+    "DG461",
+    "DG462",
+    "DG463",
+    "DG464",
+    "DG466",
+    "DG468",
+    "DG469"
+   ],
+   "draw_ids": [],
+   "species": [
+    "mountain goat"
+   ],
+   "residency": "nonresident",
+   "guided_only": true,
+   "hunt_ids_basis": {
+    "file": "2027-2028-draw-supplement.pdf",
+    "page": [
+     6
+    ],
+    "words": "The Unit 8 goat hunts whose row label in the 2027-2028 supplement reads 'Nonresidents Guided Only' (not 'Nonresidents guided by resident relatives Only').",
+    "labels": {
+     "DG451": "Nonresidents guided by resident relatives Only",
+     "DG458": "Nonresidents guided by resident relatives Only",
+     "DG461": "Nonresidents Guided Only",
+     "DG462": "Nonresidents Guided Only",
+     "DG463": "Nonresidents Guided Only",
+     "DG464": "Nonresidents Guided Only",
+     "DG466": "Nonresidents Guided Only",
+     "DG468": "Nonresidents Guided Only",
+     "DG469": "Nonresidents Guided Only",
+     "DG471": "Residents Only",
+     "DG472": "Residents Only",
+     "DG473": "Residents Only",
+     "DG474": "Residents Only",
+     "DG476": "Residents Only",
+     "DG478": "Residents Only",
+     "DG479": "Residents Only"
+    }
+   },
+   "applies_to": "nonresidents hunting with a registered guide, Unit 8 goat",
+   "agency_words": "Nonresidents hunting with a registered guide may not submit more than one application for one Unit 8 goat hunt.",
+   "source": {
+    "file": "2027-2028-draw-supplement.pdf",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "page": 1,
+    "quote": "Nonresidents hunting with a registered guide may not submit more than one application for one Unit 8 goat hunt."
+   }
+  },
+  {
+   "limit_id": "AK-SIX-PER-SPECIES",
+   "kind": "max_applications",
+   "max": 6,
+   "hunt_ids": [],
+   "draw_ids": [
+    "AK-2027-DRAWING"
+   ],
+   "species": [],
+   "applies_to": "every drawing applicant, per species (Kodiak brown bear, KCUA and 21E moose excepted as printed on page 1)",
+   "agency_words": "Applicants may submit up to six applications (individual or party) per species, regardless of how many separate orders are placed.",
+   "source": {
+    "file": "2027-2028-draw-supplement.pdf",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "page": 1,
+    "quote": "Applicants may submit up to six applications (individual or party) per species, regardless of how many separate orders are placed."
+   }
+  }
+ ],
+ "history_years_published": {
+  "drawing": [
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "tier_ii": [
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "residency_note": "ADF&G prints one line per hunt number. A hunt number for residents only is resident applications; for nonresidents only, nonresident applications; a hunt number open to both is one combined line, never split."
+ },
+ "drawing_totals_as_printed": [
+  {
+   "edition_file": "2023-2024_draw_supplement.pdf",
+   "drawing_year_of_table": 2022,
+   "applications_received_text": "385,956",
+   "rejected_pct_text": "3.5",
+   "words": "'Last year, approximately N applications were received for Drawing permit hunts. About P% of these were rejected' (page 20 of the edition)."
+  },
+  {
+   "edition_file": "2024-2025_draw_supplement.pdf",
+   "drawing_year_of_table": 2023,
+   "applications_received_text": "343,218",
+   "rejected_pct_text": "2",
+   "words": "'Last year, approximately N applications were received for Drawing permit hunts. About P% of these were rejected' (page 20 of the edition)."
+  },
+  {
+   "edition_file": "2025-2026_draw_supplement.pdf",
+   "drawing_year_of_table": 2024,
+   "applications_received_text": "365,861",
+   "rejected_pct_text": "1.5",
+   "words": "'Last year, approximately N applications were received for Drawing permit hunts. About P% of these were rejected' (page 20 of the edition)."
+  },
+  {
+   "edition_file": "2026-2027-draw-supplement.pdf",
+   "drawing_year_of_table": 2025,
+   "applications_received_text": "364,911",
+   "rejected_pct_text": "1.6",
+   "words": "'Last year, approximately N applications were received for Drawing permit hunts. About P% of these were rejected' (page 20 of the edition)."
+  },
+  {
+   "edition_file": "2027-2028-draw-supplement.pdf",
+   "drawing_year_of_table": 2026,
+   "applications_received_text": "364,935",
+   "rejected_pct_text": "1.6",
+   "words": "'Last year, approximately N applications were received for Drawing permit hunts. About P% of these were rejected' (page 20 of the edition)."
+  }
+ ],
+ "deadlines": "see state-data/ak/app/draws.json (draw_ids); until the app has draws.json, AKHUNTPLAN/data/AK_2026_draws.json and AK_2027_draws.json",
+ "hunt_list_second_occurrences": {
+  "2022": [
+   [
+    "DM770",
+    11
+   ]
+  ],
+  "2023": [
+   [
+    "DM770",
+    11
+   ]
+  ],
+  "2024": [
+   [
+    "DM336",
+    7
+   ],
+   [
+    "DM770",
+    11
+   ]
+  ],
+  "2025": [
+   [
+    "DM335",
+    7
+   ],
+   [
+    "DM336",
+    7
+   ],
+   [
+    "DM337",
+    7
+   ],
+   [
+    "DM348",
+    7
+   ],
+   [
+    "DM339",
+    7
+   ]
+  ],
+  "2026": [
+   [
+    "DM348",
+    7
+   ],
+   [
+    "DM654",
+    12
+   ]
+  ],
+  "2027": [
+   [
+    "DM348",
+    7
+   ],
+   [
+    "DM654",
+    12
+   ],
+   [
+    "DM818",
+    16
+   ]
+  ]
+ },
+ "gaps": [
+  "Alaska has no points of any kind, so 'points needed last year', 'years until your points reach it' and odds by point level do not exist for Alaska. ADF&G prints, per hunt number, applications received, permits available and % drawn.",
+  "ADF&G counts applications, not people: one person may send up to six applications per species, even all for the same hunt. No figure gives a per-person chance.",
+  "ADF&G does not print how many permits were drawn, only 'Permits Available' (which ADF&G says may differ from what was advertised) and '% Drawn'. '% Drawn' is printed as a whole number or '<1'; '<1' is kept as text.",
+  "Residents and nonresidents are not split inside a hunt number. A hunt number open to both has one combined line in every year.",
+  "Earlier years are joined to a current hunt only where ADF&G printed the same unit-and-area cell for that hunt number that year. 565 year lines of current hunt numbers were not joined because the printed description changed (kept in history_not_matched with both descriptions). The comparison is of the unit-and-area cell (with its residency and weapon labels), not the full hunt-area boundary paragraph, which this round did not read.",
+  "Tier II: 'points' are a score of up to 140 for one application, not saved points. ADF&G prints % Awarded per hunt; it does not print the score needed.",
+  "The 2027 drawing results are not out yet (expected February 19, 2027).",
+  "Public land: ADF&G publishes no public-land share. The measured land-manager shares are for the whole Game Management Unit, not the hunt area, and BLM's map says it does not show ownership. Joe: decide which BLM manager names count as public (Native corporation land is private; much National Park land is closed to hunting).",
+  "Wilderness and roads: ADF&G does not mark hunts as wilderness or roadless. The unit's measured wilderness share and Census highway miles are given, labelled as measured, unit-wide.",
+  "Trophy: ADF&G prints no trophy, quality or premium designation. Legal-animal rules (for example 50-inch antlers or 4 brow tines, full-curl rams) are rules for what may be taken, not quality scores. ADF&G's 2025 Horn/Antler Study size classes are shown where the hunt is joined; ADF&G does not say what is measured.",
+  "Harvest success is ADF&G's 2025 figure, shown only where the 2025 hunt of the same number is joined by description; registration hunts' earlier descriptions were not read, so their 2025 line is kept for reference only. Deer success is not printed; general season lines are statewide (moose, sheep, caribou, black bear).",
+  "Nonresident license: the booklet prints $160 and AS 16.05.340(a) prints 130 (the statute also prints a $30 surcharge on each nonresident hunting license). Both kept as printed; Joe to decide which one the app shows.",
+  "Same-year limits in Alaska are between hunt numbers inside one drawing (21E moose: DM837 or DM839; 19C Farewell moose: DM681 or DM682); they are in same_year_limits with hunt_ids. Caps on how many applications may be sent are in application_limits (kind max_applications) with hunt_ids read from ADF&G's own 2027-2028 tables: KCUA guided nonresident moose (the hunts labelled 'Nonresidents Guided Only'), Unit 8 goat guided nonresidents (the same label, not 'guided by resident relatives'), Kodiak guided nonresident brown bear (the DB100 series, each marked spring or fall from its column heading). The Unit 23 nonresident moose cap stays in ADF&G's words: the supplements list no moose drawing hunt in Unit 23.",
+  "2027-2028 permit numbers: state-data has no permit count for most 2027 drawing and Tier II hunts (the reason is kept in hunts.json); the numbers are printed in the 2027-2028 supplements.",
+  "Some hunt-list cells could not be read the same way by the two separate readings (tables with no row rules, the JBER 'Qualified Disabled Veterans' badge, map labels); those cells are listed in work/list_disagreements.json and no year is joined through them, so those hunts show fewer earlier years than ADF&G printed.",
+  "Hunt numbers in ADF&G's results that are not in state-data hunts.json (or only as another kind of hunt) are kept in history_not_matched with no hunt_id."
+ ],
+ "fixture_note": "Test fixture built by planner/tools/build_fixtures.mjs from the agency files named in fixture_of; not the state's planner.json (that is _planner/<ST>/planner.json, written by the planner-data job).",
+ "fixture_of": {
+  "path": "/home/user/huntplan-states/_planner/AK/planner.json",
+  "history_indexes": [
+   179,
+   180,
+   184,
+   185,
+   186,
+   187,
+   188,
+   235,
+   236
+  ],
+  "hunt_features_indexes": [
+   743,
+   744,
+   749,
+   750,
+   751,
+   752,
+   753,
+   766,
+   885,
+   886
+  ],
+  "costs_indexes": [
+   0,
+   1,
+   3,
+   6,
+   14,
+   23,
+   35,
+   47
+  ],
+  "history_files": 0
+ },
+ "history": [
+  {
+   "hunt_id": "DM160",
+   "hunt_key": "DM160",
+   "hunt_year": 2027,
+   "record_key": "DM160",
+   "state_data_years": [
+    2027,
+    2026
+   ],
+   "residency": "nonresident",
+   "residency_basis": {
+    "words": "Nonresidents only",
+    "source": "AK_web_hunt_details_DM160_latest.html",
+    "note": "Residency of the current hunt (ADF&G's hunt page). An earlier year is joined only where that year's printed description of the hunt, with its residency labels, is the same, so it is the same pool."
+   },
+   "pool": "random drawing",
+   "match": "same code and description",
+   "match_basis": "Same ADF&G hunt number, and the same 'Game Management Unit, Area' cell (Kodiak: area and column) in that year's Drawing Permit Hunt Supplement as in the current one (the same printed words, in any order; hyphens, dashes, commas, periods and '(see page N)' not counted), and no NEW! mark on the hunt in a later supplement",
+   "years": [
+    {
+     "year": 2026,
+     "applicants": 384,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 2,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 1,
+     "odds_pct_published_text": "1",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 20,
+      "line": "DM160 384 2 1",
+      "description_compared": {
+       "that_year": "6A, Cape Suckling to Palm Point Nonresidents Only",
+       "that_year_file": "2026-2027-draw-supplement.pdf",
+       "that_year_page": 7,
+       "current": "6A, Cape Suckling to Palm Point Nonresidents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    },
+    {
+     "year": 2025,
+     "applicants": 407,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 2,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": null,
+     "odds_pct_published_text": "<1",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 20,
+      "line": "DM160 407 2 <1",
+      "description_compared": {
+       "that_year": "6A, Cape Suckling to Palm Point Nonresidents Only",
+       "that_year_file": "2025-2026_draw_supplement.pdf",
+       "that_year_page": 7,
+       "current": "6A, Cape Suckling to Palm Point Nonresidents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    }
+   ],
+   "years_not_joined": []
+  },
+  {
+   "hunt_id": "DM167",
+   "hunt_key": "DM167",
+   "hunt_year": 2027,
+   "record_key": "DM167",
+   "state_data_years": [
+    2027,
+    2026
+   ],
+   "residency": "resident",
+   "residency_basis": {
+    "words": "Alaska residents only",
+    "source": "AK_web_hunt_details_DM167_latest.html",
+    "note": "Residency of the current hunt (ADF&G's hunt page). An earlier year is joined only where that year's printed description of the hunt, with its residency labels, is the same, so it is the same pool."
+   },
+   "pool": "random drawing",
+   "match": "same code and description",
+   "match_basis": "Same ADF&G hunt number, and the same 'Game Management Unit, Area' cell (Kodiak: area and column) in that year's Drawing Permit Hunt Supplement as in the current one (the same printed words, in any order; hyphens, dashes, commas, periods and '(see page N)' not counted), and no NEW! mark on the hunt in a later supplement",
+   "years": [
+    {
+     "year": 2026,
+     "applicants": 2199,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 8,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": null,
+     "odds_pct_published_text": "<1",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 20,
+      "line": "DM167 2199 8 <1",
+      "description_compared": {
+       "that_year": "6C Residents Only",
+       "that_year_file": "2026-2027-draw-supplement.pdf",
+       "that_year_page": 7,
+       "current": "6C Residents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    },
+    {
+     "year": 2025,
+     "applicants": 2311,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 8,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": null,
+     "odds_pct_published_text": "<1",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 20,
+      "line": "DM167 2311 8 <1",
+      "description_compared": {
+       "that_year": "6C, Residents Only",
+       "that_year_file": "2025-2026_draw_supplement.pdf",
+       "that_year_page": 7,
+       "current": "6C Residents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    },
+    {
+     "year": 2024,
+     "applicants": 2246,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 8,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": null,
+     "odds_pct_published_text": "<1",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2025-2026_draw_supplement.pdf",
+      "folder": "_planner/AK/sources/raw",
+      "page": 20,
+      "line": "DM167 2246 8 <1",
+      "description_compared": {
+       "that_year": "6C, Residents Only",
+       "that_year_file": "2024-2025_draw_supplement.pdf",
+       "that_year_page": 7,
+       "current": "6C Residents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    },
+    {
+     "year": 2023,
+     "applicants": 1860,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 10,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 1,
+     "odds_pct_published_text": "1",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2024-2025_draw_supplement.pdf",
+      "folder": "_planner/AK/sources/raw",
+      "page": 20,
+      "line": "DM167 1860 10 1",
+      "description_compared": {
+       "that_year": "6C, Residents Only",
+       "that_year_file": "2023-2024_draw_supplement.pdf",
+       "that_year_page": 7,
+       "current": "6C Residents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    },
+    {
+     "year": 2022,
+     "applicants": 2067,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 10,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": null,
+     "odds_pct_published_text": "<1",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2023-2024_draw_supplement.pdf",
+      "folder": "_planner/AK/sources/raw",
+      "page": 20,
+      "line": "DM167 2067 10 <1",
+      "description_compared": {
+       "that_year": "6C, Residents Only",
+       "that_year_file": "2022-2023_draw_supplement.pdf",
+       "that_year_page": 7,
+       "current": "6C Residents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    }
+   ],
+   "years_not_joined": []
+  },
+  {
+   "hunt_id": "DM335",
+   "hunt_key": "DM335",
+   "hunt_year": 2027,
+   "record_key": "DM335",
+   "state_data_years": [
+    2027,
+    2026
+   ],
+   "residency": "nonresident",
+   "residency_basis": {
+    "words": "Nonresidents only",
+    "source": "AK_web_hunt_details_DM335_latest.html",
+    "note": "Residency of the current hunt (ADF&G's hunt page). An earlier year is joined only where that year's printed description of the hunt, with its residency labels, is the same, so it is the same pool."
+   },
+   "pool": "random drawing",
+   "match": "same code and description",
+   "match_basis": "Same ADF&G hunt number, and the same 'Game Management Unit, Area' cell (Kodiak: area and column) in that year's Drawing Permit Hunt Supplement as in the current one (the same printed words, in any order; hyphens, dashes, commas, periods and '(see page N)' not counted), and no NEW! mark on the hunt in a later supplement",
+   "years": [
+    {
+     "year": 2026,
+     "applicants": 353,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 15,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 4,
+     "odds_pct_published_text": "4",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 20,
+      "line": "DM335 353 15 4",
+      "description_compared": {
+       "that_year": "13A Nonresidents Only",
+       "that_year_file": "2026-2027-draw-supplement.pdf",
+       "that_year_page": 7,
+       "current": "13A Nonresidents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    },
+    {
+     "year": 2024,
+     "applicants": 390,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 15,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 4,
+     "odds_pct_published_text": "4",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2025-2026_draw_supplement.pdf",
+      "folder": "_planner/AK/sources/raw",
+      "page": 20,
+      "line": "DM335 390 15 4",
+      "description_compared": {
+       "that_year": "13A Nonresidents Only",
+       "that_year_file": "2024-2025_draw_supplement.pdf",
+       "that_year_page": 7,
+       "current": "13A Nonresidents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    },
+    {
+     "year": 2023,
+     "applicants": 377,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 15,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 4,
+     "odds_pct_published_text": "4",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2024-2025_draw_supplement.pdf",
+      "folder": "_planner/AK/sources/raw",
+      "page": 20,
+      "line": "DM335 377 15 4",
+      "description_compared": {
+       "that_year": "13A Nonresidents Only",
+       "that_year_file": "2023-2024_draw_supplement.pdf",
+       "that_year_page": 7,
+       "current": "13A Nonresidents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    },
+    {
+     "year": 2022,
+     "applicants": 371,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 15,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 4,
+     "odds_pct_published_text": "4",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2023-2024_draw_supplement.pdf",
+      "folder": "_planner/AK/sources/raw",
+      "page": 20,
+      "line": "DM335 371 15 4",
+      "description_compared": {
+       "that_year": "13A Nonresidents Only",
+       "that_year_file": "2022-2023_draw_supplement.pdf",
+       "that_year_page": 7,
+       "current": "13A Nonresidents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    }
+   ],
+   "years_not_joined": [
+    {
+     "year": 2025,
+     "reason": "The two separate readings of ADF&G's hunt list (read A and read B) do not agree on this hunt's printed description in the 2025-2026 supplement, so it is not joined."
+    }
+   ]
+  },
+  {
+   "hunt_id": "DM336",
+   "hunt_key": "DM336",
+   "hunt_year": 2027,
+   "record_key": "DM336",
+   "state_data_years": [
+    2027,
+    2026
+   ],
+   "residency": "nonresident",
+   "residency_basis": {
+    "words": "Nonresidents only",
+    "source": "AK_web_hunt_details_DM336_latest.html",
+    "note": "Residency of the current hunt (ADF&G's hunt page). An earlier year is joined only where that year's printed description of the hunt, with its residency labels, is the same, so it is the same pool."
+   },
+   "pool": "random drawing",
+   "match": "same code and description",
+   "match_basis": "Same ADF&G hunt number, and the same 'Game Management Unit, Area' cell (Kodiak: area and column) in that year's Drawing Permit Hunt Supplement as in the current one (the same printed words, in any order; hyphens, dashes, commas, periods and '(see page N)' not counted), and no NEW! mark on the hunt in a later supplement",
+   "years": [
+    {
+     "year": 2026,
+     "applicants": 521,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 25,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 5,
+     "odds_pct_published_text": "5",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 20,
+      "line": "DM336 521 25 5",
+      "description_compared": {
+       "that_year": "13B Nonresidents Only",
+       "that_year_file": "2026-2027-draw-supplement.pdf",
+       "that_year_page": 7,
+       "current": "13B Nonresidents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    },
+    {
+     "year": 2025,
+     "applicants": 401,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 25,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 6,
+     "odds_pct_published_text": "6",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 20,
+      "line": "DM336 401 25 6",
+      "description_compared": {
+       "that_year": "13B Nonresidents Only",
+       "that_year_file": "2025-2026_draw_supplement.pdf",
+       "that_year_page": 7,
+       "current": "13B Nonresidents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    },
+    {
+     "year": 2024,
+     "applicants": 325,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 10,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 3,
+     "odds_pct_published_text": "3",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2025-2026_draw_supplement.pdf",
+      "folder": "_planner/AK/sources/raw",
+      "page": 20,
+      "line": "DM336 325 10 3",
+      "description_compared": {
+       "that_year": "13B Nonresidents Only",
+       "that_year_file": "2024-2025_draw_supplement.pdf",
+       "that_year_page": 7,
+       "current": "13B Nonresidents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    },
+    {
+     "year": 2023,
+     "applicants": 360,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 25,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 7,
+     "odds_pct_published_text": "7",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2024-2025_draw_supplement.pdf",
+      "folder": "_planner/AK/sources/raw",
+      "page": 20,
+      "line": "DM336 360 25 7",
+      "description_compared": {
+       "that_year": "13B Nonresidents Only",
+       "that_year_file": "2023-2024_draw_supplement.pdf",
+       "that_year_page": 7,
+       "current": "13B Nonresidents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    },
+    {
+     "year": 2022,
+     "applicants": 474,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 25,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 5,
+     "odds_pct_published_text": "5",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2023-2024_draw_supplement.pdf",
+      "folder": "_planner/AK/sources/raw",
+      "page": 20,
+      "line": "DM336 474 25 5",
+      "description_compared": {
+       "that_year": "13B Nonresidents Only",
+       "that_year_file": "2022-2023_draw_supplement.pdf",
+       "that_year_page": 7,
+       "current": "13B Nonresidents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    }
+   ],
+   "years_not_joined": []
+  },
+  {
+   "hunt_id": "DM337",
+   "hunt_key": "DM337",
+   "hunt_year": 2027,
+   "record_key": "DM337",
+   "state_data_years": [
+    2027,
+    2026
+   ],
+   "residency": "nonresident",
+   "residency_basis": {
+    "words": "Nonresidents only",
+    "source": "AK_web_hunt_details_DM337_latest.html",
+    "note": "Residency of the current hunt (ADF&G's hunt page). An earlier year is joined only where that year's printed description of the hunt, with its residency labels, is the same, so it is the same pool."
+   },
+   "pool": "random drawing",
+   "match": "same code and description",
+   "match_basis": "Same ADF&G hunt number, and the same 'Game Management Unit, Area' cell (Kodiak: area and column) in that year's Drawing Permit Hunt Supplement as in the current one (the same printed words, in any order; hyphens, dashes, commas, periods and '(see page N)' not counted), and no NEW! mark on the hunt in a later supplement",
+   "years": [
+    {
+     "year": 2026,
+     "applicants": 63,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 15,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 24,
+     "odds_pct_published_text": "24",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 20,
+      "line": "DM337 63 15 24",
+      "description_compared": {
+       "that_year": "13C Nonresidents Only",
+       "that_year_file": "2026-2027-draw-supplement.pdf",
+       "that_year_page": 7,
+       "current": "13C Nonresidents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    },
+    {
+     "year": 2025,
+     "applicants": 154,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 25,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 16,
+     "odds_pct_published_text": "16",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 20,
+      "line": "DM337 154 25 16",
+      "description_compared": {
+       "that_year": "13C Nonresidents Only",
+       "that_year_file": "2025-2026_draw_supplement.pdf",
+       "that_year_page": 7,
+       "current": "13C Nonresidents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    },
+    {
+     "year": 2024,
+     "applicants": 166,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 15,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 9,
+     "odds_pct_published_text": "9",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2025-2026_draw_supplement.pdf",
+      "folder": "_planner/AK/sources/raw",
+      "page": 20,
+      "line": "DM337 166 15 9",
+      "description_compared": {
+       "that_year": "13C Nonresidents Only",
+       "that_year_file": "2024-2025_draw_supplement.pdf",
+       "that_year_page": 7,
+       "current": "13C Nonresidents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    },
+    {
+     "year": 2023,
+     "applicants": 179,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 25,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 14,
+     "odds_pct_published_text": "14",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2024-2025_draw_supplement.pdf",
+      "folder": "_planner/AK/sources/raw",
+      "page": 20,
+      "line": "DM337 179 25 14",
+      "description_compared": {
+       "that_year": "13C Nonresidents Only",
+       "that_year_file": "2023-2024_draw_supplement.pdf",
+       "that_year_page": 7,
+       "current": "13C Nonresidents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    },
+    {
+     "year": 2022,
+     "applicants": 248,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 25,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 10,
+     "odds_pct_published_text": "10",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2023-2024_draw_supplement.pdf",
+      "folder": "_planner/AK/sources/raw",
+      "page": 20,
+      "line": "DM337 248 25 10",
+      "description_compared": {
+       "that_year": "13C Nonresidents Only",
+       "that_year_file": "2022-2023_draw_supplement.pdf",
+       "that_year_page": 7,
+       "current": "13C Nonresidents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    }
+   ],
+   "years_not_joined": []
+  },
+  {
+   "hunt_id": "DM338",
+   "hunt_key": "DM338",
+   "hunt_year": 2027,
+   "record_key": "DM338",
+   "state_data_years": [
+    2027,
+    2026
+   ],
+   "residency": "nonresident",
+   "residency_basis": {
+    "words": "Nonresidents only",
+    "source": "AK_web_hunt_details_DM338_latest.html",
+    "note": "Residency of the current hunt (ADF&G's hunt page). An earlier year is joined only where that year's printed description of the hunt, with its residency labels, is the same, so it is the same pool."
+   },
+   "pool": "random drawing",
+   "match": "same code and description",
+   "match_basis": "Same ADF&G hunt number, and the same 'Game Management Unit, Area' cell (Kodiak: area and column) in that year's Drawing Permit Hunt Supplement as in the current one (the same printed words, in any order; hyphens, dashes, commas, periods and '(see page N)' not counted), and no NEW! mark on the hunt in a later supplement",
+   "years": [
+    {
+     "year": 2026,
+     "applicants": 434,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 25,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 6,
+     "odds_pct_published_text": "6",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 20,
+      "line": "DM338 434 25 6",
+      "description_compared": {
+       "that_year": "13D Nonresidents Only",
+       "that_year_file": "2026-2027-draw-supplement.pdf",
+       "that_year_page": 7,
+       "current": "13D Nonresidents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    },
+    {
+     "year": 2025,
+     "applicants": 480,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 25,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 5,
+     "odds_pct_published_text": "5",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 20,
+      "line": "DM338 480 25 5",
+      "description_compared": {
+       "that_year": "13D Nonresidents Only",
+       "that_year_file": "2025-2026_draw_supplement.pdf",
+       "that_year_page": 7,
+       "current": "13D Nonresidents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    },
+    {
+     "year": 2024,
+     "applicants": 510,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 25,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 5,
+     "odds_pct_published_text": "5",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2025-2026_draw_supplement.pdf",
+      "folder": "_planner/AK/sources/raw",
+      "page": 20,
+      "line": "DM338 510 25 5",
+      "description_compared": {
+       "that_year": "13D Nonresidents Only",
+       "that_year_file": "2024-2025_draw_supplement.pdf",
+       "that_year_page": 7,
+       "current": "13D Nonresidents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    },
+    {
+     "year": 2023,
+     "applicants": 458,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 25,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 5,
+     "odds_pct_published_text": "5",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2024-2025_draw_supplement.pdf",
+      "folder": "_planner/AK/sources/raw",
+      "page": 20,
+      "line": "DM338 458 25 5",
+      "description_compared": {
+       "that_year": "13D Nonresidents Only",
+       "that_year_file": "2023-2024_draw_supplement.pdf",
+       "that_year_page": 7,
+       "current": "13D Nonresidents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    },
+    {
+     "year": 2022,
+     "applicants": 496,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 25,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 5,
+     "odds_pct_published_text": "5",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2023-2024_draw_supplement.pdf",
+      "folder": "_planner/AK/sources/raw",
+      "page": 20,
+      "line": "DM338 496 25 5",
+      "description_compared": {
+       "that_year": "13D Nonresidents Only",
+       "that_year_file": "2022-2023_draw_supplement.pdf",
+       "that_year_page": 7,
+       "current": "13D Nonresidents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    }
+   ],
+   "years_not_joined": []
+  },
+  {
+   "hunt_id": "DM339",
+   "hunt_key": "DM339",
+   "hunt_year": 2027,
+   "record_key": "DM339",
+   "state_data_years": [
+    2027,
+    2026
+   ],
+   "residency": "nonresident",
+   "residency_basis": {
+    "words": "Nonresidents only",
+    "source": "AK_web_hunt_details_DM339_latest.html",
+    "note": "Residency of the current hunt (ADF&G's hunt page). An earlier year is joined only where that year's printed description of the hunt, with its residency labels, is the same, so it is the same pool."
+   },
+   "pool": "random drawing",
+   "match": "same code and description",
+   "match_basis": "Same ADF&G hunt number, and the same 'Game Management Unit, Area' cell (Kodiak: area and column) in that year's Drawing Permit Hunt Supplement as in the current one (the same printed words, in any order; hyphens, dashes, commas, periods and '(see page N)' not counted), and no NEW! mark on the hunt in a later supplement",
+   "years": [
+    {
+     "year": 2026,
+     "applicants": 746,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 25,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 3,
+     "odds_pct_published_text": "3",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 20,
+      "line": "DM339 746 25 3",
+      "description_compared": {
+       "that_year": "Nonresidents Only",
+       "that_year_file": "2026-2027-draw-supplement.pdf",
+       "that_year_page": 7,
+       "current": "Nonresidents Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 7
+      }
+     }
+    }
+   ],
+   "years_not_joined": [
+    {
+     "year": 2022,
+     "reason": "ADF&G's printed description of this hunt number that year differs from the current one (compared as the same printed words in any order, not counting hyphens, dashes, commas, periods and '(see page N)')."
+    },
+    {
+     "year": 2023,
+     "reason": "ADF&G's printed description of this hunt number that year differs from the current one (compared as the same printed words in any order, not counting hyphens, dashes, commas, periods and '(see page N)')."
+    },
+    {
+     "year": 2024,
+     "reason": "ADF&G's printed description of this hunt number that year differs from the current one (compared as the same printed words in any order, not counting hyphens, dashes, commas, periods and '(see page N)')."
+    },
+    {
+     "year": 2025,
+     "reason": "ADF&G's printed description of this hunt number that year differs from the current one (compared as the same printed words in any order, not counting hyphens, dashes, commas, periods and '(see page N)')."
+    }
+   ]
+  },
+  {
+   "hunt_id": "DM837",
+   "hunt_key": "DM837",
+   "hunt_year": 2027,
+   "record_key": "DM837",
+   "state_data_years": [
+    2027,
+    2026
+   ],
+   "residency": "nonresident",
+   "residency_basis": {
+    "words": "Nonresidents only",
+    "source": "AK_web_hunt_details_DM837_latest.html",
+    "note": "Residency of the current hunt (ADF&G's hunt page). An earlier year is joined only where that year's printed description of the hunt, with its residency labels, is the same, so it is the same pool."
+   },
+   "pool": "random drawing",
+   "match": "same code and description",
+   "match_basis": "Same ADF&G hunt number, and the same 'Game Management Unit, Area' cell (Kodiak: area and column) in that year's Drawing Permit Hunt Supplement as in the current one (the same printed words, in any order; hyphens, dashes, commas, periods and '(see page N)' not counted), and no NEW! mark on the hunt in a later supplement",
+   "years": [
+    {
+     "year": 2026,
+     "applicants": 1066,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 42,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 4,
+     "odds_pct_published_text": "4",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 20,
+      "line": "DM837 1066 42 4",
+      "description_compared": {
+       "that_year": "21E Nonresidents Nonguided Only Nonresidents Guided Only",
+       "that_year_file": "2026-2027-draw-supplement.pdf",
+       "that_year_page": 17,
+       "current": "21E Nonresidents Nonguided Only Nonresidents Guided Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 17
+      }
+     }
+    },
+    {
+     "year": 2025,
+     "applicants": 884,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 42,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 5,
+     "odds_pct_published_text": "5",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 20,
+      "line": "DM837 884 42 5",
+      "description_compared": {
+       "that_year": "21E Nonresidents Nonguided Only Nonresidents Guided Only",
+       "that_year_file": "2025-2026_draw_supplement.pdf",
+       "that_year_page": 16,
+       "current": "21E Nonresidents Nonguided Only Nonresidents Guided Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 17
+      }
+     }
+    },
+    {
+     "year": 2024,
+     "applicants": 913,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 42,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 5,
+     "odds_pct_published_text": "5",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2025-2026_draw_supplement.pdf",
+      "folder": "_planner/AK/sources/raw",
+      "page": 20,
+      "line": "DM837 913 42 5",
+      "description_compared": {
+       "that_year": "21E Nonresidents Nonguided Only Nonresidents Guided Only",
+       "that_year_file": "2024-2025_draw_supplement.pdf",
+       "that_year_page": 16,
+       "current": "21E Nonresidents Nonguided Only Nonresidents Guided Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 17
+      }
+     }
+    },
+    {
+     "year": 2023,
+     "applicants": 615,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 42,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 7,
+     "odds_pct_published_text": "7",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2024-2025_draw_supplement.pdf",
+      "folder": "_planner/AK/sources/raw",
+      "page": 20,
+      "line": "DM837 615 42 7",
+      "description_compared": {
+       "that_year": "21E Nonresidents Nonguided Only Nonresidents Guided Only",
+       "that_year_file": "2023-2024_draw_supplement.pdf",
+       "that_year_page": 16,
+       "current": "21E Nonresidents Nonguided Only Nonresidents Guided Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 17
+      }
+     }
+    },
+    {
+     "year": 2022,
+     "applicants": 514,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 42,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 8,
+     "odds_pct_published_text": "8",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2023-2024_draw_supplement.pdf",
+      "folder": "_planner/AK/sources/raw",
+      "page": 20,
+      "line": "DM837 514 42 8",
+      "description_compared": {
+       "that_year": "21E Nonresidents Nonguided Only Nonresidents Guided Only",
+       "that_year_file": "2022-2023_draw_supplement.pdf",
+       "that_year_page": 16,
+       "current": "21E Nonresidents Nonguided Only Nonresidents Guided Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 17
+      }
+     }
+    }
+   ],
+   "years_not_joined": []
+  },
+  {
+   "hunt_id": "DM839",
+   "hunt_key": "DM839",
+   "hunt_year": 2027,
+   "record_key": "DM839",
+   "state_data_years": [
+    2027,
+    2026
+   ],
+   "residency": "nonresident",
+   "residency_basis": {
+    "words": "Nonresidents only",
+    "source": "AK_web_hunt_details_DM839_latest.html",
+    "note": "Residency of the current hunt (ADF&G's hunt page). An earlier year is joined only where that year's printed description of the hunt, with its residency labels, is the same, so it is the same pool."
+   },
+   "pool": "random drawing",
+   "match": "same code and description",
+   "match_basis": "Same ADF&G hunt number, and the same 'Game Management Unit, Area' cell (Kodiak: area and column) in that year's Drawing Permit Hunt Supplement as in the current one (the same printed words, in any order; hyphens, dashes, commas, periods and '(see page N)' not counted), and no NEW! mark on the hunt in a later supplement",
+   "years": [
+    {
+     "year": 2026,
+     "applicants": 84,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 18,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 21,
+     "odds_pct_published_text": "21",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 20,
+      "line": "DM839 84 18 21",
+      "description_compared": {
+       "that_year": "21E Nonresidents Nonguided Only Nonresidents Guided Only",
+       "that_year_file": "2026-2027-draw-supplement.pdf",
+       "that_year_page": 17,
+       "current": "21E Nonresidents Nonguided Only Nonresidents Guided Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 17
+      }
+     }
+    },
+    {
+     "year": 2025,
+     "applicants": 75,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 18,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 24,
+     "odds_pct_published_text": "24",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "folder": "AKHUNTPLAN/sources/raw",
+      "page": 20,
+      "line": "DM839 75 18 24",
+      "description_compared": {
+       "that_year": "21E Nonresidents Nonguided Only Nonresidents Guided Only",
+       "that_year_file": "2025-2026_draw_supplement.pdf",
+       "that_year_page": 16,
+       "current": "21E Nonresidents Nonguided Only Nonresidents Guided Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 17
+      }
+     }
+    },
+    {
+     "year": 2024,
+     "applicants": 118,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 18,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 15,
+     "odds_pct_published_text": "15",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2025-2026_draw_supplement.pdf",
+      "folder": "_planner/AK/sources/raw",
+      "page": 20,
+      "line": "DM839 118 18 15",
+      "description_compared": {
+       "that_year": "21E Nonresidents Nonguided Only Nonresidents Guided Only",
+       "that_year_file": "2024-2025_draw_supplement.pdf",
+       "that_year_page": 16,
+       "current": "21E Nonresidents Nonguided Only Nonresidents Guided Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 17
+      }
+     }
+    },
+    {
+     "year": 2023,
+     "applicants": 118,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 18,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 15,
+     "odds_pct_published_text": "15",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2024-2025_draw_supplement.pdf",
+      "folder": "_planner/AK/sources/raw",
+      "page": 20,
+      "line": "DM839 118 18 15",
+      "description_compared": {
+       "that_year": "21E Nonresidents Nonguided Only Nonresidents Guided Only",
+       "that_year_file": "2023-2024_draw_supplement.pdf",
+       "that_year_page": 16,
+       "current": "21E Nonresidents Nonguided Only Nonresidents Guided Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 17
+      }
+     }
+    },
+    {
+     "year": 2022,
+     "applicants": 116,
+     "applicants_are": "applications (ADF&G counts applications; one person may send up to six per species)",
+     "tags": 18,
+     "drawn": null,
+     "drawn_null_reason": "ADF&G prints applications, permits available and the percent, not the number drawn.",
+     "odds_pct_published": 16,
+     "odds_pct_published_text": "16",
+     "odds_pct_meaning": "% Drawn",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "exclusive_guide_area_mark": null,
+     "source": {
+      "file": "2023-2024_draw_supplement.pdf",
+      "folder": "_planner/AK/sources/raw",
+      "page": 20,
+      "line": "DM839 116 18 16",
+      "description_compared": {
+       "that_year": "21E Nonresidents Nonguided Only Nonresidents Guided Only",
+       "that_year_file": "2022-2023_draw_supplement.pdf",
+       "that_year_page": 16,
+       "current": "21E Nonresidents Nonguided Only Nonresidents Guided Only",
+       "current_file": "2027-2028-draw-supplement.pdf",
+       "current_page": 17
+      }
+     }
+    }
+   ],
+   "years_not_joined": []
+  }
+ ],
+ "costs": [
+  {
+   "cost_id": "AK-R-HUNTING-LICENSE",
+   "residency": "resident",
+   "item": "license",
+   "species": null,
+   "amount": 45,
+   "required_for": [
+    "resident hunting license (18-59)"
+   ],
+   "draw_ids": [
+    "AK-2026-DRAWING",
+    "AK-2027-DRAWING",
+    "AK-2026-TIER2",
+    "AK-2027-TIER2",
+    "AK-2026-REGISTRATION",
+    "AK-2026-HARVEST-TICKET",
+    "AK-2026-LICENSES-TAGS"
+   ],
+   "note": "Booklet page 9: 17 or under, no license required; 60 or over, free permanent ID. AS 16.05.340(a) prints 35 for the resident hunting license; see the statute line in costs (AK-R-HUNTING-LICENSE-STATUTE).",
+   "source": {
+    "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "page": 9,
+    "line": "Hunting.........................................$45"
+   },
+   "name": "Resident license fees: Hunting",
+   "name_basis": "booklet page 9: heading 'Resident license fees' and the line 'Hunting.........................................$45'",
+   "nonresident_alien_only": false
+  },
+  {
+   "cost_id": "AK-NR-HUNTING-LICENSE",
+   "residency": "nonresident",
+   "item": "license",
+   "species": null,
+   "amount": 160,
+   "required_for": [
+    "nonresident hunting license"
+   ],
+   "draw_ids": [
+    "AK-2026-DRAWING",
+    "AK-2027-DRAWING",
+    "AK-2026-TIER2",
+    "AK-2027-TIER2",
+    "AK-2026-REGISTRATION",
+    "AK-2026-HARVEST-TICKET",
+    "AK-2026-LICENSES-TAGS"
+   ],
+   "note": "The booklet prints $160; AS 16.05.340(a) prints 130 (kept as AK-NR-HUNTING-LICENSE-STATUTE). Both are kept as printed; HuntPlan does not reconcile them. The statute also prints a $30 intensive management surcharge on each nonresident hunting license (AS 16.05.340(k)); the booklet does not say whether its price includes it. Joe to decide which one the app shows.",
+   "source": {
+    "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "page": 10,
+    "line": "Hunting (all game)........................$160"
+   },
+   "name": "Nonresident license fees: Hunting (all game)",
+   "name_basis": "booklet page 10: heading 'Nonresident license fees' and the line 'Hunting (all game)........................$160'",
+   "nonresident_alien_only": false
+  },
+  {
+   "cost_id": "AK-ALIEN-HUNTING-LICENSE",
+   "residency": "nonresident",
+   "item": "license",
+   "species": null,
+   "amount": 630,
+   "required_for": [
+    "nonresident alien hunting license"
+   ],
+   "draw_ids": [
+    "AK-2026-DRAWING",
+    "AK-2027-DRAWING",
+    "AK-2026-TIER2",
+    "AK-2027-TIER2",
+    "AK-2026-REGISTRATION",
+    "AK-2026-HARVEST-TICKET",
+    "AK-2026-LICENSES-TAGS"
+   ],
+   "note": "AS 16.05.340(a) prints 600.",
+   "source": {
+    "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "page": 10,
+    "line": "Alien hunting................................$630"
+   },
+   "name": "Nonresident license fees: Alien hunting",
+   "name_basis": "booklet page 10: heading 'Nonresident license fees' and the line 'Alien hunting................................$630'",
+   "nonresident_alien_only": true,
+   "residency_detail": "nonresident alien (not a U.S. citizen); the format's residency word is nonresident"
+  },
+  {
+   "cost_id": "AK-ALIEN-HUNTING-LICENSE-STATUTE",
+   "residency": "nonresident",
+   "item": "license",
+   "species": null,
+   "amount": 600,
+   "required_for": [],
+   "draw_ids": [],
+   "statute_figure": true,
+   "optional": true,
+   "note": "The statute's figure, kept as printed beside the booklet's price; not added to any total (the booklet's price is the one ADF&G charges).",
+   "source": {
+    "file": "akleg_AS_16.05.330-430_licenses_fees_residency.html",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "page": null,
+    "line": "(20) Nonresident alien hunting license ..... 600"
+   },
+   "name": "AS 16.05.340(a): Nonresident alien hunting license",
+   "name_basis": "the statute's line '(20) Nonresident alien hunting license ..... 600'",
+   "nonresident_alien_only": true,
+   "residency_detail": "nonresident alien (not a U.S. citizen); the format's residency word is nonresident"
+  },
+  {
+   "cost_id": "AK-2026-DRAW-APP-MOOSE",
+   "residency": "both",
+   "item": "application fee",
+   "species": "moose",
+   "amount": 5,
+   "per": "each application",
+   "required_for": [
+    "AK-2026-DRAWING"
+   ],
+   "draw_ids": [
+    "AK-2026-DRAWING"
+   ],
+   "name": "Draw hunt application fee (moose)",
+   "name_basis": "ADF&G: 'a fee each time you apply for a draw hunt' (supplement page 1)",
+   "note": "All applications submitted are final and application fees will not be refunded.",
+   "note_source": {
+    "file": "2026-2027-draw-supplement.pdf",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "page": 1,
+    "quote": "All applications submitted are final and application fees will not be refunded."
+   },
+   "source": {
+    "file": "2026-2027-draw-supplement.pdf",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "page": 1,
+    "quote": "In addition to the cost of your hunting license, there is a fee each time you apply for a draw hunt. For black bear, brown bear, caribou, elk, moose, mountain goat, and Dall sheep hunts, the fee is $5. For bison and muskox hunts, the fee is $10."
+   }
+  },
+  {
+   "cost_id": "AK-2027-DRAW-APP-MOOSE",
+   "residency": "both",
+   "item": "application fee",
+   "species": "moose",
+   "amount": 5,
+   "per": "each application",
+   "required_for": [
+    "AK-2027-DRAWING"
+   ],
+   "draw_ids": [
+    "AK-2027-DRAWING"
+   ],
+   "name": "Draw hunt application fee (moose)",
+   "name_basis": "ADF&G: 'a fee each time you apply for a draw hunt' (supplement page 1)",
+   "note": "All applications submitted are final and application fees will not be refunded.",
+   "note_source": {
+    "file": "2027-2028-draw-supplement.pdf",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "page": 1,
+    "quote": "All applications submitted are final and application fees will not be refunded."
+   },
+   "source": {
+    "file": "2027-2028-draw-supplement.pdf",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "page": 1,
+    "quote": "In addition to the cost of your hunting license, there is a fee each time you apply for a draw hunt. For black bear, brown bear, caribou, elk, moose, mountain goat, and Dall sheep hunts, the fee is $5. For bison and muskox hunts, the fee is $10."
+   }
+  },
+  {
+   "cost_id": "AK-ALIEN-TAG-MOOSE",
+   "residency": "nonresident",
+   "item": "tag",
+   "species": "moose",
+   "amount": 1000,
+   "required_for": [
+    "nonresident alien moose locking-tag"
+   ],
+   "draw_ids": [
+    "AK-2026-LICENSES-TAGS"
+   ],
+   "note": "Booklet: '*guide required' (every nonresident alien tag).",
+   "source": {
+    "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "page": 10,
+    "line": "*Moose......................................$1,000"
+   },
+   "name": "Nonresident alien locking-tags fees: Moose",
+   "name_basis": "booklet page 10: heading 'Nonresident alien locking-tags fees' and the line '*Moose......................................$1,000'",
+   "nonresident_alien_only": true,
+   "residency_detail": "nonresident alien (not a U.S. citizen); the format's residency word is nonresident"
+  },
+  {
+   "cost_id": "AK-NR-TAG-MOOSE",
+   "residency": "nonresident",
+   "item": "tag",
+   "species": "moose",
+   "amount": 800,
+   "required_for": [
+    "nonresident moose locking-tag"
+   ],
+   "draw_ids": [
+    "AK-2026-LICENSES-TAGS"
+   ],
+   "note": null,
+   "source": {
+    "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "page": 10,
+    "line": "Moose.........................................$800"
+   },
+   "name": "Nonresident locking-tag fees: Moose",
+   "name_basis": "booklet page 10: heading 'Nonresident locking-tag fees' and the line 'Moose.........................................$800'",
+   "nonresident_alien_only": false
+  }
+ ],
+ "hunt_features": [
+  {
+   "hunt_id": "DM160",
+   "hunt_key": "DM160",
+   "year": 2027,
+   "record_key": "DM160",
+   "name": "DM160 6A, Cape Suckling to Palm Point",
+   "species": "moose",
+   "units": [
+    "06A"
+   ],
+   "season_type": "controlled",
+   "hunt_kind_agency_label": "Draw",
+   "weapon": "any legal weapon",
+   "weapon_null_reason": null,
+   "season_months": [
+    9,
+    10,
+    11
+   ],
+   "season_months_basis": "months covered by ADF&G's open and close dates",
+   "season_months_null_reason": null,
+   "bag": "One Bull",
+   "residency": "nonresident",
+   "who_may_apply_words": "Nonresidents only",
+   "draw_ids": [
+    "AK-2027-DRAWING",
+    "AK-2027-UNDERSUBSCRIBED"
+   ],
+   "harvest_success_published": null,
+   "harvest_success_source": null,
+   "harvest_success_published_reason": "ADF&G prints no percent success for this line.",
+   "trophy_or_quality": null,
+   "trophy_or_quality_reason": "ADF&G prints no quality, premium or trophy designation for Alaska hunts. Legal-animal rules such as '50-inch antlers or 4 brow tines' are rules for a legal animal, not trophy scores. Where ADF&G's 2025 Horn/Antler Study counts exist for the same hunt they are in trophy_indicators.",
+   "public_land_pct_published": null,
+   "public_land_pct_published_reason": "ADF&G does not publish a public-land share for any hunt or unit.",
+   "public_land_measured_by_unit": [
+    {
+     "unit": "06A",
+     "unit_profile": "6",
+     "area_sq_mi": 9964,
+     "ownership_pct": {
+      "Forest Service": 53.6,
+      "State": 15.7,
+      "Bureau of Land Management": 15.6,
+      "National Park Service": 7.3,
+      "Alaska Native Lands Patented or Interim Conveyed": 5.4,
+      "Undetermined": 1.7,
+      "Local Government": 0.4,
+      "Private": 0.2
+     }
+    }
+   ],
+   "public_land_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure. Land managers named exactly as BLM's Alaska map names them; BLM says the map 'does not demonstrate or infer land ownership'. 'Alaska Native Lands Patented or Interim Conveyed' and 'Alaska Native Allotment' are private land (booklet page 8: Native corporations are the largest private landowners).",
+   "public_land_measured_null_reason": null,
+   "wilderness": null,
+   "wilderness_reason": "ADF&G's hunt texts do not mark hunts as wilderness or roadless. The unit's measured share of designated wilderness is in wilderness_measured_by_unit.",
+   "wilderness_measured_by_unit": [
+    {
+     "unit_profile": "6",
+     "wilderness_pct_of_land_measured": 7.4,
+     "wilderness_names": [
+      "Wrangell-St. Elias Wilderness"
+     ]
+    }
+   ],
+   "wilderness_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure.",
+   "road_access_measured_by_unit": [
+    {
+     "unit_profile": "6",
+     "census_highway_miles_measured": 81,
+     "highways": [
+      "the Copper River Highway (Alaska Route 10)",
+      "the Richardson Highway (Alaska Route 4)"
+     ]
+    }
+   ],
+   "road_access_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure. Census primary and secondary roads only; local roads are not counted.",
+   "otc": false,
+   "otc_basis": "Not a general season hunt (controlled).",
+   "youth_only": false,
+   "youth_only_basis": "Not marked as a youth hunt.",
+   "tags_available": null,
+   "tags_nonresident": null,
+   "tags_null_reason": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+   "closed_to_nonresidents": false,
+   "points_needed_last_year": null,
+   "points_needed_last_year_reason": "Alaska has no points; ADF&G's results give applications, permits and % drawn.",
+   "landowner_or_private_only": null,
+   "landowner_or_private_only_reason": "ADF&G has no landowner or private-land-only hunts in these files.",
+   "guide_required_reason": "Not read as a guided-only hunt; ADF&G's guide rule for this species and residency is in guide_rule.",
+   "cost_ids": {
+    "resident": [],
+    "nonresident": [
+     "AK-NR-HUNTING-LICENSE",
+     "AK-2027-DRAW-APP-MOOSE",
+     "AK-NR-TAG-MOOSE"
+    ],
+    "nonresident_alien": [
+     "AK-ALIEN-HUNTING-LICENSE",
+     "AK-2027-DRAW-APP-MOOSE",
+     "AK-ALIEN-TAG-MOOSE"
+    ]
+   },
+   "cost_note": "Booklet page 10: the nonresident small game license lists 'Small game: grouse, hare (other than Belgian hare), ptarmigan, waterfowl, crane, and snipe'; it is offered as the cheaper choice for hunts with no locking-tag, check that it covers the species. Resident brown bear locking-tag: only in Units 1-10, 14 and 15 (booklet page 24); resident muskox tags only in the nonsubsistence hunts listed on booklet page 9 (not added here). A resident 17 or under needs no license; 60 or over, a free permanent ID (booklet page 9).",
+   "null_reasons": {
+    "harvest_success_published": "ADF&G prints no percent success for this line.",
+    "trophy_or_quality": "ADF&G prints no quality, premium or trophy designation for Alaska hunts. Legal-animal rules such as '50-inch antlers or 4 brow tines' are rules for a legal animal, not trophy scores. Where ADF&G's 2025 Horn/Antler Study counts exist for the same hunt they are in trophy_indicators.",
+    "public_land_pct_published": "ADF&G does not publish a public-land share for any hunt or unit.",
+    "wilderness": "ADF&G's hunt texts do not mark hunts as wilderness or roadless. The unit's measured share of designated wilderness is in wilderness_measured_by_unit.",
+    "tags": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+    "points_needed_last_year": "Alaska has no points; ADF&G's results give applications, permits and % drawn.",
+    "landowner_or_private_only": "ADF&G has no landowner or private-land-only hunts in these files.",
+    "guide_required": "Not read as a guided-only hunt; ADF&G's guide rule for this species and residency is in guide_rule."
+   },
+   "deadline": "see state-data/ak draws (draw_ids) and AKHUNTPLAN/data/AK_<year>_draws.json",
+   "source": {
+    "file": "AK_web_hunt_details_DM160_latest.html",
+    "page": null,
+    "line": "Hunt Number: DM160 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: One Bull | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: 6A, Cape Suckling to Palm Point | Season Dates: 09/01/2027 - 11/30/2027 | Residency Restrictions: Nonresidents only",
+    "from": "state-data/ak/app/hunts.json"
+   },
+   "state_data_years": [
+    2027,
+    2026
+   ],
+   "by_year": [
+    {
+     "year": 2027,
+     "season_type": "controlled",
+     "season_months": [
+      9,
+      10,
+      11
+     ],
+     "bag": "One Bull",
+     "tags_available": null,
+     "draw_ids": [
+      "AK-2027-DRAWING",
+      "AK-2027-UNDERSUBSCRIBED"
+     ],
+     "source": {
+      "file": "AK_web_hunt_details_DM160_latest.html",
+      "page": null
+     }
+    },
+    {
+     "year": 2026,
+     "season_type": "controlled",
+     "season_months": [
+      9,
+      10,
+      11
+     ],
+     "bag": "One Bull",
+     "tags_available": 2,
+     "draw_ids": [
+      "AK-2026-DRAWING",
+      "AK-2026-UNDERSUBSCRIBED"
+     ],
+     "source": {
+      "file": "AK_web_hunt_details_DM160_RY2026.html",
+      "page": null
+     }
+    }
+   ],
+   "by_year_note": "ADF&G prints hunt DM160 for 2027 and 2026; state-data keeps them under one hunt_key. The fields above are the 2027 hunt's; each year is in by_year.",
+   "guide_rule": {
+    "nonresident": null,
+    "nonresident_alien": "Alaska-licensed guide (any big game)",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 1,
+     "quote": "Nonresidents who are not citizens of the United States (nonresident aliens) are required to be personally accompanied in the field by an Alaska-licensed guide when hunting any big game species."
+    }
+   },
+   "guide_required": null
+  },
+  {
+   "hunt_id": "DM167",
+   "hunt_key": "DM167",
+   "year": 2027,
+   "record_key": "DM167",
+   "name": "DM167 6C, West Copper River Delta",
+   "species": "moose",
+   "units": [
+    "06C"
+   ],
+   "season_type": "controlled",
+   "hunt_kind_agency_label": "Draw",
+   "weapon": "any legal weapon",
+   "weapon_null_reason": null,
+   "season_months": [
+    9,
+    10
+   ],
+   "season_months_basis": "months covered by ADF&G's open and close dates",
+   "season_months_null_reason": null,
+   "bag": "One Bull",
+   "residency": "resident",
+   "who_may_apply_words": "Alaska residents only",
+   "draw_ids": [
+    "AK-2027-DRAWING",
+    "AK-2027-UNDERSUBSCRIBED"
+   ],
+   "harvest_success_published": 100,
+   "harvest_success_source": {
+    "year": 2025,
+    "file": "AK_web_harvest_moose_RY2025_d.html",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "line": "DM167 | 8 | 5 | 5 | 0 | 5 | 100%",
+    "percent_success_text": "100%",
+    "hunters": 5,
+    "harvest": 5,
+    "loaded_in": "AKHUNTPLAN/data/AK_2025_harvest_by_hunt.json"
+   },
+   "harvest_success_published_reason": null,
+   "trophy_indicators": [
+    {
+     "kind": "ADF&G Horn/Antler Study size classes, 2025 harvest of this hunt",
+     "classes": {
+      "Unknown": 2,
+      "Spike / Fork": 0,
+      "<20": 0,
+      "20 - <25": 0,
+      "25 - <30": 0,
+      "30 - <35": 0,
+      "35 - <40": 0,
+      "40 - <45": 2,
+      "45 - <50": 0,
+      "50 - <55": 1,
+      "55 - <60": 0,
+      "60 - <65": 0,
+      "65+": 0
+     },
+     "agency_labels_kept": true,
+     "note": "Counts under ADF&G's own column labels. ADF&G's page does not say what is measured. Not a HuntPlan score.",
+     "source": "AK_dwc_generalreport_moose_RY2025_490_hunt_DM167.html"
+    }
+   ],
+   "trophy_or_quality": null,
+   "trophy_or_quality_reason": "ADF&G prints no quality, premium or trophy designation for Alaska hunts. Legal-animal rules such as '50-inch antlers or 4 brow tines' are rules for a legal animal, not trophy scores. Where ADF&G's 2025 Horn/Antler Study counts exist for the same hunt they are in trophy_indicators.",
+   "public_land_pct_published": null,
+   "public_land_pct_published_reason": "ADF&G does not publish a public-land share for any hunt or unit.",
+   "public_land_measured_by_unit": [
+    {
+     "unit": "06C",
+     "unit_profile": "6",
+     "area_sq_mi": 9964,
+     "ownership_pct": {
+      "Forest Service": 53.6,
+      "State": 15.7,
+      "Bureau of Land Management": 15.6,
+      "National Park Service": 7.3,
+      "Alaska Native Lands Patented or Interim Conveyed": 5.4,
+      "Undetermined": 1.7,
+      "Local Government": 0.4,
+      "Private": 0.2
+     }
+    }
+   ],
+   "public_land_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure. Land managers named exactly as BLM's Alaska map names them; BLM says the map 'does not demonstrate or infer land ownership'. 'Alaska Native Lands Patented or Interim Conveyed' and 'Alaska Native Allotment' are private land (booklet page 8: Native corporations are the largest private landowners).",
+   "public_land_measured_null_reason": null,
+   "wilderness": null,
+   "wilderness_reason": "ADF&G's hunt texts do not mark hunts as wilderness or roadless. The unit's measured share of designated wilderness is in wilderness_measured_by_unit.",
+   "wilderness_measured_by_unit": [
+    {
+     "unit_profile": "6",
+     "wilderness_pct_of_land_measured": 7.4,
+     "wilderness_names": [
+      "Wrangell-St. Elias Wilderness"
+     ]
+    }
+   ],
+   "wilderness_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure.",
+   "road_access_measured_by_unit": [
+    {
+     "unit_profile": "6",
+     "census_highway_miles_measured": 81,
+     "highways": [
+      "the Copper River Highway (Alaska Route 10)",
+      "the Richardson Highway (Alaska Route 4)"
+     ]
+    }
+   ],
+   "road_access_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure. Census primary and secondary roads only; local roads are not counted.",
+   "otc": false,
+   "otc_basis": "Not a general season hunt (controlled).",
+   "youth_only": false,
+   "youth_only_basis": "Not marked as a youth hunt.",
+   "tags_available": null,
+   "tags_nonresident": null,
+   "tags_null_reason": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+   "closed_to_nonresidents": true,
+   "points_needed_last_year": null,
+   "points_needed_last_year_reason": "Alaska has no points; ADF&G's results give applications, permits and % drawn.",
+   "landowner_or_private_only": null,
+   "landowner_or_private_only_reason": "ADF&G has no landowner or private-land-only hunts in these files.",
+   "guide_required_reason": "Residents only: no guide rule.",
+   "cost_ids": {
+    "resident": [
+     "AK-R-HUNTING-LICENSE",
+     "AK-2027-DRAW-APP-MOOSE"
+    ],
+    "nonresident": [],
+    "nonresident_alien": []
+   },
+   "cost_note": "Booklet page 10: the nonresident small game license lists 'Small game: grouse, hare (other than Belgian hare), ptarmigan, waterfowl, crane, and snipe'; it is offered as the cheaper choice for hunts with no locking-tag, check that it covers the species. Resident brown bear locking-tag: only in Units 1-10, 14 and 15 (booklet page 24); resident muskox tags only in the nonsubsistence hunts listed on booklet page 9 (not added here). A resident 17 or under needs no license; 60 or over, a free permanent ID (booklet page 9).",
+   "null_reasons": {
+    "trophy_or_quality": "ADF&G prints no quality, premium or trophy designation for Alaska hunts. Legal-animal rules such as '50-inch antlers or 4 brow tines' are rules for a legal animal, not trophy scores. Where ADF&G's 2025 Horn/Antler Study counts exist for the same hunt they are in trophy_indicators.",
+    "public_land_pct_published": "ADF&G does not publish a public-land share for any hunt or unit.",
+    "wilderness": "ADF&G's hunt texts do not mark hunts as wilderness or roadless. The unit's measured share of designated wilderness is in wilderness_measured_by_unit.",
+    "tags": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+    "points_needed_last_year": "Alaska has no points; ADF&G's results give applications, permits and % drawn.",
+    "landowner_or_private_only": "ADF&G has no landowner or private-land-only hunts in these files.",
+    "guide_required": "Residents only: no guide rule."
+   },
+   "deadline": "see state-data/ak draws (draw_ids) and AKHUNTPLAN/data/AK_<year>_draws.json",
+   "source": {
+    "file": "AK_web_hunt_details_DM167_latest.html",
+    "page": null,
+    "line": "Hunt Number: DM167 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: One Bull | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: 6C, West Copper River Delta | Season Dates: 09/01/2027 - 10/31/2027 | Residency Restrictions: Alaska residents only",
+    "from": "state-data/ak/app/hunts.json"
+   },
+   "state_data_years": [
+    2027,
+    2026
+   ],
+   "by_year": [
+    {
+     "year": 2027,
+     "season_type": "controlled",
+     "season_months": [
+      9,
+      10
+     ],
+     "bag": "One Bull",
+     "tags_available": null,
+     "draw_ids": [
+      "AK-2027-DRAWING",
+      "AK-2027-UNDERSUBSCRIBED"
+     ],
+     "source": {
+      "file": "AK_web_hunt_details_DM167_latest.html",
+      "page": null
+     }
+    },
+    {
+     "year": 2026,
+     "season_type": "controlled",
+     "season_months": [
+      9,
+      10
+     ],
+     "bag": "One Bull",
+     "tags_available": 8,
+     "draw_ids": [
+      "AK-2026-DRAWING",
+      "AK-2026-UNDERSUBSCRIBED"
+     ],
+     "source": {
+      "file": "AK_web_hunt_details_DM167_RY2026.html",
+      "page": null
+     }
+    }
+   ],
+   "by_year_note": "ADF&G prints hunt DM167 for 2027 and 2026; state-data keeps them under one hunt_key. The fields above are the 2027 hunt's; each year is in by_year.",
+   "guide_rule": null,
+   "guide_required": null
+  },
+  {
+   "hunt_id": "DM335",
+   "hunt_key": "DM335",
+   "year": 2027,
+   "record_key": "DM335",
+   "name": "DM335 Unit 13A",
+   "species": "moose",
+   "units": [
+    "13A"
+   ],
+   "season_type": "controlled",
+   "hunt_kind_agency_label": "Draw",
+   "weapon": "any legal weapon",
+   "weapon_null_reason": null,
+   "season_months": [
+    9
+   ],
+   "season_months_basis": "months covered by ADF&G's open and close dates",
+   "season_months_null_reason": null,
+   "bag": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+   "residency": "nonresident",
+   "who_may_apply_words": "Nonresidents only",
+   "draw_ids": [
+    "AK-2027-DRAWING",
+    "AK-2027-UNDERSUBSCRIBED"
+   ],
+   "harvest_success_published": null,
+   "harvest_success_source": null,
+   "harvest_success_published_reason": "ADF&G's 2025 hunt of this number is not joined to the current hunt (no 2025 result line joined by number and description), so its harvest is not shown.",
+   "harvest_2025_same_number": {
+    "note": "Same ADF&G hunt number in 2025; not joined (reason above). Shown for reference only.",
+    "percent_success_text": "40%",
+    "source": {
+     "file": "AK_web_harvest_moose_RY2025_d.html",
+     "line": "DM335 | 15 | 10 | 4 | 0 | 4 | 40%"
+    }
+   },
+   "trophy_or_quality": null,
+   "trophy_or_quality_reason": "ADF&G prints no quality, premium or trophy designation for Alaska hunts. Legal-animal rules such as '50-inch antlers or 4 brow tines' are rules for a legal animal, not trophy scores. Where ADF&G's 2025 Horn/Antler Study counts exist for the same hunt they are in trophy_indicators.",
+   "public_land_pct_published": null,
+   "public_land_pct_published_reason": "ADF&G does not publish a public-land share for any hunt or unit.",
+   "public_land_measured_by_unit": [
+    {
+     "unit": "13A",
+     "unit_profile": "13",
+     "area_sq_mi": 22969,
+     "ownership_pct": {
+      "State": 64,
+      "Bureau of Land Management": 17.1,
+      "Alaska Native Lands Patented or Interim Conveyed": 7.9,
+      "National Park Service": 6.3,
+      "Forest Service": 2.3,
+      "Undetermined": 1.4,
+      "Private": 0.7,
+      "Local Government": 0.2,
+      "Alaska Native Allotment": 0.2
+     }
+    }
+   ],
+   "public_land_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure. Land managers named exactly as BLM's Alaska map names them; BLM says the map 'does not demonstrate or infer land ownership'. 'Alaska Native Lands Patented or Interim Conveyed' and 'Alaska Native Allotment' are private land (booklet page 8: Native corporations are the largest private landowners).",
+   "public_land_measured_null_reason": null,
+   "wilderness": null,
+   "wilderness_reason": "ADF&G's hunt texts do not mark hunts as wilderness or roadless. The unit's measured share of designated wilderness is in wilderness_measured_by_unit.",
+   "wilderness_measured_by_unit": [
+    {
+     "unit_profile": "13",
+     "wilderness_pct_of_land_measured": 1.8,
+     "wilderness_names": [
+      "Denali Wilderness"
+     ]
+    }
+   ],
+   "wilderness_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure.",
+   "road_access_measured_by_unit": [
+    {
+     "unit_profile": "13",
+     "census_highway_miles_measured": 646,
+     "highways": [
+      "the Richardson Highway",
+      "the Denali Highway (Alaska Route 8)",
+      "the Glenn Highway (Alaska Route 1)",
+      "the Tok Cutoff",
+      "the Parks Highway",
+      "the Edgerton Highway",
+      "the Old Richardson Highway",
+      "the Old Glenn Highway (Alaska Route 1)",
+      "Alaska Route 3"
+     ]
+    }
+   ],
+   "road_access_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure. Census primary and secondary roads only; local roads are not counted.",
+   "otc": false,
+   "otc_basis": "Not a general season hunt (controlled).",
+   "youth_only": false,
+   "youth_only_basis": "Not marked as a youth hunt.",
+   "tags_available": null,
+   "tags_nonresident": null,
+   "tags_null_reason": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+   "closed_to_nonresidents": false,
+   "points_needed_last_year": null,
+   "points_needed_last_year_reason": "Alaska has no points; ADF&G's results give applications, permits and % drawn.",
+   "landowner_or_private_only": null,
+   "landowner_or_private_only_reason": "ADF&G has no landowner or private-land-only hunts in these files.",
+   "guide_required_reason": "Not read as a guided-only hunt; ADF&G's guide rule for this species and residency is in guide_rule.",
+   "cost_ids": {
+    "resident": [],
+    "nonresident": [
+     "AK-NR-HUNTING-LICENSE",
+     "AK-2027-DRAW-APP-MOOSE",
+     "AK-NR-TAG-MOOSE"
+    ],
+    "nonresident_alien": [
+     "AK-ALIEN-HUNTING-LICENSE",
+     "AK-2027-DRAW-APP-MOOSE",
+     "AK-ALIEN-TAG-MOOSE"
+    ]
+   },
+   "cost_note": "Booklet page 10: the nonresident small game license lists 'Small game: grouse, hare (other than Belgian hare), ptarmigan, waterfowl, crane, and snipe'; it is offered as the cheaper choice for hunts with no locking-tag, check that it covers the species. Resident brown bear locking-tag: only in Units 1-10, 14 and 15 (booklet page 24); resident muskox tags only in the nonsubsistence hunts listed on booklet page 9 (not added here). A resident 17 or under needs no license; 60 or over, a free permanent ID (booklet page 9).",
+   "null_reasons": {
+    "harvest_success_published": "ADF&G's 2025 hunt of this number is not joined to the current hunt (no 2025 result line joined by number and description), so its harvest is not shown.",
+    "trophy_or_quality": "ADF&G prints no quality, premium or trophy designation for Alaska hunts. Legal-animal rules such as '50-inch antlers or 4 brow tines' are rules for a legal animal, not trophy scores. Where ADF&G's 2025 Horn/Antler Study counts exist for the same hunt they are in trophy_indicators.",
+    "public_land_pct_published": "ADF&G does not publish a public-land share for any hunt or unit.",
+    "wilderness": "ADF&G's hunt texts do not mark hunts as wilderness or roadless. The unit's measured share of designated wilderness is in wilderness_measured_by_unit.",
+    "tags": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+    "points_needed_last_year": "Alaska has no points; ADF&G's results give applications, permits and % drawn.",
+    "landowner_or_private_only": "ADF&G has no landowner or private-land-only hunts in these files.",
+    "guide_required": "Not read as a guided-only hunt; ADF&G's guide rule for this species and residency is in guide_rule."
+   },
+   "deadline": "see state-data/ak draws (draw_ids) and AKHUNTPLAN/data/AK_<year>_draws.json",
+   "source": {
+    "file": "AK_web_hunt_details_DM335_latest.html",
+    "page": null,
+    "line": "Hunt Number: DM335 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: Unit 13A | Season Dates: 09/01/2027 - 09/20/2027 | Residency Restrictions: Nonresidents only",
+    "from": "state-data/ak/app/hunts.json"
+   },
+   "state_data_years": [
+    2027,
+    2026
+   ],
+   "by_year": [
+    {
+     "year": 2027,
+     "season_type": "controlled",
+     "season_months": [
+      9
+     ],
+     "bag": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+     "tags_available": null,
+     "draw_ids": [
+      "AK-2027-DRAWING",
+      "AK-2027-UNDERSUBSCRIBED"
+     ],
+     "source": {
+      "file": "AK_web_hunt_details_DM335_latest.html",
+      "page": null
+     }
+    },
+    {
+     "year": 2026,
+     "season_type": "controlled",
+     "season_months": [
+      9
+     ],
+     "bag": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+     "tags_available": 15,
+     "draw_ids": [
+      "AK-2026-DRAWING",
+      "AK-2026-UNDERSUBSCRIBED"
+     ],
+     "source": {
+      "file": "AK_web_hunt_details_DM335_RY2026.html",
+      "page": null
+     }
+    }
+   ],
+   "by_year_note": "ADF&G prints hunt DM335 for 2027 and 2026; state-data keeps them under one hunt_key. The fields above are the 2027 hunt's; each year is in by_year.",
+   "guide_rule": {
+    "nonresident": null,
+    "nonresident_alien": "Alaska-licensed guide (any big game)",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 1,
+     "quote": "Nonresidents who are not citizens of the United States (nonresident aliens) are required to be personally accompanied in the field by an Alaska-licensed guide when hunting any big game species."
+    }
+   },
+   "guide_required": null
+  },
+  {
+   "hunt_id": "DM336",
+   "hunt_key": "DM336",
+   "year": 2027,
+   "record_key": "DM336",
+   "name": "DM336 Unit 13B",
+   "species": "moose",
+   "units": [
+    "13B"
+   ],
+   "season_type": "controlled",
+   "hunt_kind_agency_label": "Draw",
+   "weapon": "any legal weapon",
+   "weapon_null_reason": null,
+   "season_months": [
+    9
+   ],
+   "season_months_basis": "months covered by ADF&G's open and close dates",
+   "season_months_null_reason": null,
+   "bag": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+   "residency": "nonresident",
+   "who_may_apply_words": "Nonresidents only",
+   "draw_ids": [
+    "AK-2027-DRAWING",
+    "AK-2027-UNDERSUBSCRIBED"
+   ],
+   "harvest_success_published": 39,
+   "harvest_success_source": {
+    "year": 2025,
+    "file": "AK_web_harvest_moose_RY2025_d.html",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "line": "DM336 | 26 | 18 | 7 | 0 | 7 | 39%",
+    "percent_success_text": "39%",
+    "hunters": 18,
+    "harvest": 7,
+    "loaded_in": "AKHUNTPLAN/data/AK_2025_harvest_by_hunt.json"
+   },
+   "harvest_success_published_reason": null,
+   "trophy_indicators": [
+    {
+     "kind": "ADF&G Horn/Antler Study size classes, 2025 harvest of this hunt",
+     "classes": {
+      "Unknown": 0,
+      "Spike / Fork": 0,
+      "<20": 0,
+      "20 - <25": 0,
+      "25 - <30": 0,
+      "30 - <35": 0,
+      "35 - <40": 0,
+      "40 - <45": 0,
+      "45 - <50": 0,
+      "50 - <55": 3,
+      "55 - <60": 1,
+      "60 - <65": 3,
+      "65+": 0
+     },
+     "agency_labels_kept": true,
+     "note": "Counts under ADF&G's own column labels. ADF&G's page does not say what is measured. Not a HuntPlan score.",
+     "source": "AK_dwc_generalreport_moose_RY2025_490_hunt_DM336.html"
+    }
+   ],
+   "trophy_or_quality": null,
+   "trophy_or_quality_reason": "ADF&G prints no quality, premium or trophy designation for Alaska hunts. Legal-animal rules such as '50-inch antlers or 4 brow tines' are rules for a legal animal, not trophy scores. Where ADF&G's 2025 Horn/Antler Study counts exist for the same hunt they are in trophy_indicators.",
+   "public_land_pct_published": null,
+   "public_land_pct_published_reason": "ADF&G does not publish a public-land share for any hunt or unit.",
+   "public_land_measured_by_unit": [
+    {
+     "unit": "13B",
+     "unit_profile": "13",
+     "area_sq_mi": 22969,
+     "ownership_pct": {
+      "State": 64,
+      "Bureau of Land Management": 17.1,
+      "Alaska Native Lands Patented or Interim Conveyed": 7.9,
+      "National Park Service": 6.3,
+      "Forest Service": 2.3,
+      "Undetermined": 1.4,
+      "Private": 0.7,
+      "Local Government": 0.2,
+      "Alaska Native Allotment": 0.2
+     }
+    }
+   ],
+   "public_land_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure. Land managers named exactly as BLM's Alaska map names them; BLM says the map 'does not demonstrate or infer land ownership'. 'Alaska Native Lands Patented or Interim Conveyed' and 'Alaska Native Allotment' are private land (booklet page 8: Native corporations are the largest private landowners).",
+   "public_land_measured_null_reason": null,
+   "wilderness": null,
+   "wilderness_reason": "ADF&G's hunt texts do not mark hunts as wilderness or roadless. The unit's measured share of designated wilderness is in wilderness_measured_by_unit.",
+   "wilderness_measured_by_unit": [
+    {
+     "unit_profile": "13",
+     "wilderness_pct_of_land_measured": 1.8,
+     "wilderness_names": [
+      "Denali Wilderness"
+     ]
+    }
+   ],
+   "wilderness_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure.",
+   "road_access_measured_by_unit": [
+    {
+     "unit_profile": "13",
+     "census_highway_miles_measured": 646,
+     "highways": [
+      "the Richardson Highway",
+      "the Denali Highway (Alaska Route 8)",
+      "the Glenn Highway (Alaska Route 1)",
+      "the Tok Cutoff",
+      "the Parks Highway",
+      "the Edgerton Highway",
+      "the Old Richardson Highway",
+      "the Old Glenn Highway (Alaska Route 1)",
+      "Alaska Route 3"
+     ]
+    }
+   ],
+   "road_access_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure. Census primary and secondary roads only; local roads are not counted.",
+   "otc": false,
+   "otc_basis": "Not a general season hunt (controlled).",
+   "youth_only": false,
+   "youth_only_basis": "Not marked as a youth hunt.",
+   "tags_available": null,
+   "tags_nonresident": null,
+   "tags_null_reason": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+   "closed_to_nonresidents": false,
+   "points_needed_last_year": null,
+   "points_needed_last_year_reason": "Alaska has no points; ADF&G's results give applications, permits and % drawn.",
+   "landowner_or_private_only": null,
+   "landowner_or_private_only_reason": "ADF&G has no landowner or private-land-only hunts in these files.",
+   "guide_required_reason": "Not read as a guided-only hunt; ADF&G's guide rule for this species and residency is in guide_rule.",
+   "cost_ids": {
+    "resident": [],
+    "nonresident": [
+     "AK-NR-HUNTING-LICENSE",
+     "AK-2027-DRAW-APP-MOOSE",
+     "AK-NR-TAG-MOOSE"
+    ],
+    "nonresident_alien": [
+     "AK-ALIEN-HUNTING-LICENSE",
+     "AK-2027-DRAW-APP-MOOSE",
+     "AK-ALIEN-TAG-MOOSE"
+    ]
+   },
+   "cost_note": "Booklet page 10: the nonresident small game license lists 'Small game: grouse, hare (other than Belgian hare), ptarmigan, waterfowl, crane, and snipe'; it is offered as the cheaper choice for hunts with no locking-tag, check that it covers the species. Resident brown bear locking-tag: only in Units 1-10, 14 and 15 (booklet page 24); resident muskox tags only in the nonsubsistence hunts listed on booklet page 9 (not added here). A resident 17 or under needs no license; 60 or over, a free permanent ID (booklet page 9).",
+   "null_reasons": {
+    "trophy_or_quality": "ADF&G prints no quality, premium or trophy designation for Alaska hunts. Legal-animal rules such as '50-inch antlers or 4 brow tines' are rules for a legal animal, not trophy scores. Where ADF&G's 2025 Horn/Antler Study counts exist for the same hunt they are in trophy_indicators.",
+    "public_land_pct_published": "ADF&G does not publish a public-land share for any hunt or unit.",
+    "wilderness": "ADF&G's hunt texts do not mark hunts as wilderness or roadless. The unit's measured share of designated wilderness is in wilderness_measured_by_unit.",
+    "tags": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+    "points_needed_last_year": "Alaska has no points; ADF&G's results give applications, permits and % drawn.",
+    "landowner_or_private_only": "ADF&G has no landowner or private-land-only hunts in these files.",
+    "guide_required": "Not read as a guided-only hunt; ADF&G's guide rule for this species and residency is in guide_rule."
+   },
+   "deadline": "see state-data/ak draws (draw_ids) and AKHUNTPLAN/data/AK_<year>_draws.json",
+   "source": {
+    "file": "AK_web_hunt_details_DM336_latest.html",
+    "page": null,
+    "line": "Hunt Number: DM336 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: Unit 13B | Season Dates: 09/01/2027 - 09/20/2027 | Residency Restrictions: Nonresidents only",
+    "from": "state-data/ak/app/hunts.json"
+   },
+   "state_data_years": [
+    2027,
+    2026
+   ],
+   "by_year": [
+    {
+     "year": 2027,
+     "season_type": "controlled",
+     "season_months": [
+      9
+     ],
+     "bag": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+     "tags_available": null,
+     "draw_ids": [
+      "AK-2027-DRAWING",
+      "AK-2027-UNDERSUBSCRIBED"
+     ],
+     "source": {
+      "file": "AK_web_hunt_details_DM336_latest.html",
+      "page": null
+     }
+    },
+    {
+     "year": 2026,
+     "season_type": "controlled",
+     "season_months": [
+      9
+     ],
+     "bag": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+     "tags_available": 25,
+     "draw_ids": [
+      "AK-2026-DRAWING",
+      "AK-2026-UNDERSUBSCRIBED"
+     ],
+     "source": {
+      "file": "AK_web_hunt_details_DM336_RY2026.html",
+      "page": null
+     }
+    }
+   ],
+   "by_year_note": "ADF&G prints hunt DM336 for 2027 and 2026; state-data keeps them under one hunt_key. The fields above are the 2027 hunt's; each year is in by_year.",
+   "guide_rule": {
+    "nonresident": null,
+    "nonresident_alien": "Alaska-licensed guide (any big game)",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 1,
+     "quote": "Nonresidents who are not citizens of the United States (nonresident aliens) are required to be personally accompanied in the field by an Alaska-licensed guide when hunting any big game species."
+    }
+   },
+   "guide_required": null
+  },
+  {
+   "hunt_id": "DM337",
+   "hunt_key": "DM337",
+   "year": 2027,
+   "record_key": "DM337",
+   "name": "DM337 Unit 13C",
+   "species": "moose",
+   "units": [
+    "13C"
+   ],
+   "season_type": "controlled",
+   "hunt_kind_agency_label": "Draw",
+   "weapon": "any legal weapon",
+   "weapon_null_reason": null,
+   "season_months": [
+    9
+   ],
+   "season_months_basis": "months covered by ADF&G's open and close dates",
+   "season_months_null_reason": null,
+   "bag": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+   "residency": "nonresident",
+   "who_may_apply_words": "Nonresidents only",
+   "draw_ids": [
+    "AK-2027-DRAWING",
+    "AK-2027-UNDERSUBSCRIBED"
+   ],
+   "harvest_success_published": 25,
+   "harvest_success_source": {
+    "year": 2025,
+    "file": "AK_web_harvest_moose_RY2025_d.html",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "line": "DM337 | 25 | 12 | 3 | 0 | 3 | 25%",
+    "percent_success_text": "25%",
+    "hunters": 12,
+    "harvest": 3,
+    "loaded_in": "AKHUNTPLAN/data/AK_2025_harvest_by_hunt.json"
+   },
+   "harvest_success_published_reason": null,
+   "trophy_indicators": [
+    {
+     "kind": "ADF&G Horn/Antler Study size classes, 2025 harvest of this hunt",
+     "classes": {
+      "Unknown": 0,
+      "Spike / Fork": 0,
+      "<20": 0,
+      "20 - <25": 0,
+      "25 - <30": 0,
+      "30 - <35": 0,
+      "35 - <40": 0,
+      "40 - <45": 0,
+      "45 - <50": 0,
+      "50 - <55": 3,
+      "55 - <60": 0,
+      "60 - <65": 0,
+      "65+": 0
+     },
+     "agency_labels_kept": true,
+     "note": "Counts under ADF&G's own column labels. ADF&G's page does not say what is measured. Not a HuntPlan score.",
+     "source": "AK_dwc_generalreport_moose_RY2025_490_hunt_DM337.html"
+    }
+   ],
+   "trophy_or_quality": null,
+   "trophy_or_quality_reason": "ADF&G prints no quality, premium or trophy designation for Alaska hunts. Legal-animal rules such as '50-inch antlers or 4 brow tines' are rules for a legal animal, not trophy scores. Where ADF&G's 2025 Horn/Antler Study counts exist for the same hunt they are in trophy_indicators.",
+   "public_land_pct_published": null,
+   "public_land_pct_published_reason": "ADF&G does not publish a public-land share for any hunt or unit.",
+   "public_land_measured_by_unit": [
+    {
+     "unit": "13C",
+     "unit_profile": "13",
+     "area_sq_mi": 22969,
+     "ownership_pct": {
+      "State": 64,
+      "Bureau of Land Management": 17.1,
+      "Alaska Native Lands Patented or Interim Conveyed": 7.9,
+      "National Park Service": 6.3,
+      "Forest Service": 2.3,
+      "Undetermined": 1.4,
+      "Private": 0.7,
+      "Local Government": 0.2,
+      "Alaska Native Allotment": 0.2
+     }
+    }
+   ],
+   "public_land_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure. Land managers named exactly as BLM's Alaska map names them; BLM says the map 'does not demonstrate or infer land ownership'. 'Alaska Native Lands Patented or Interim Conveyed' and 'Alaska Native Allotment' are private land (booklet page 8: Native corporations are the largest private landowners).",
+   "public_land_measured_null_reason": null,
+   "wilderness": null,
+   "wilderness_reason": "ADF&G's hunt texts do not mark hunts as wilderness or roadless. The unit's measured share of designated wilderness is in wilderness_measured_by_unit.",
+   "wilderness_measured_by_unit": [
+    {
+     "unit_profile": "13",
+     "wilderness_pct_of_land_measured": 1.8,
+     "wilderness_names": [
+      "Denali Wilderness"
+     ]
+    }
+   ],
+   "wilderness_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure.",
+   "road_access_measured_by_unit": [
+    {
+     "unit_profile": "13",
+     "census_highway_miles_measured": 646,
+     "highways": [
+      "the Richardson Highway",
+      "the Denali Highway (Alaska Route 8)",
+      "the Glenn Highway (Alaska Route 1)",
+      "the Tok Cutoff",
+      "the Parks Highway",
+      "the Edgerton Highway",
+      "the Old Richardson Highway",
+      "the Old Glenn Highway (Alaska Route 1)",
+      "Alaska Route 3"
+     ]
+    }
+   ],
+   "road_access_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure. Census primary and secondary roads only; local roads are not counted.",
+   "otc": false,
+   "otc_basis": "Not a general season hunt (controlled).",
+   "youth_only": false,
+   "youth_only_basis": "Not marked as a youth hunt.",
+   "tags_available": null,
+   "tags_nonresident": null,
+   "tags_null_reason": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+   "closed_to_nonresidents": false,
+   "points_needed_last_year": null,
+   "points_needed_last_year_reason": "Alaska has no points; ADF&G's results give applications, permits and % drawn.",
+   "landowner_or_private_only": null,
+   "landowner_or_private_only_reason": "ADF&G has no landowner or private-land-only hunts in these files.",
+   "guide_required_reason": "Not read as a guided-only hunt; ADF&G's guide rule for this species and residency is in guide_rule.",
+   "cost_ids": {
+    "resident": [],
+    "nonresident": [
+     "AK-NR-HUNTING-LICENSE",
+     "AK-2027-DRAW-APP-MOOSE",
+     "AK-NR-TAG-MOOSE"
+    ],
+    "nonresident_alien": [
+     "AK-ALIEN-HUNTING-LICENSE",
+     "AK-2027-DRAW-APP-MOOSE",
+     "AK-ALIEN-TAG-MOOSE"
+    ]
+   },
+   "cost_note": "Booklet page 10: the nonresident small game license lists 'Small game: grouse, hare (other than Belgian hare), ptarmigan, waterfowl, crane, and snipe'; it is offered as the cheaper choice for hunts with no locking-tag, check that it covers the species. Resident brown bear locking-tag: only in Units 1-10, 14 and 15 (booklet page 24); resident muskox tags only in the nonsubsistence hunts listed on booklet page 9 (not added here). A resident 17 or under needs no license; 60 or over, a free permanent ID (booklet page 9).",
+   "null_reasons": {
+    "trophy_or_quality": "ADF&G prints no quality, premium or trophy designation for Alaska hunts. Legal-animal rules such as '50-inch antlers or 4 brow tines' are rules for a legal animal, not trophy scores. Where ADF&G's 2025 Horn/Antler Study counts exist for the same hunt they are in trophy_indicators.",
+    "public_land_pct_published": "ADF&G does not publish a public-land share for any hunt or unit.",
+    "wilderness": "ADF&G's hunt texts do not mark hunts as wilderness or roadless. The unit's measured share of designated wilderness is in wilderness_measured_by_unit.",
+    "tags": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+    "points_needed_last_year": "Alaska has no points; ADF&G's results give applications, permits and % drawn.",
+    "landowner_or_private_only": "ADF&G has no landowner or private-land-only hunts in these files.",
+    "guide_required": "Not read as a guided-only hunt; ADF&G's guide rule for this species and residency is in guide_rule."
+   },
+   "deadline": "see state-data/ak draws (draw_ids) and AKHUNTPLAN/data/AK_<year>_draws.json",
+   "source": {
+    "file": "AK_web_hunt_details_DM337_latest.html",
+    "page": null,
+    "line": "Hunt Number: DM337 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: Unit 13C | Season Dates: 09/01/2027 - 09/20/2027 | Residency Restrictions: Nonresidents only",
+    "from": "state-data/ak/app/hunts.json"
+   },
+   "state_data_years": [
+    2027,
+    2026
+   ],
+   "by_year": [
+    {
+     "year": 2027,
+     "season_type": "controlled",
+     "season_months": [
+      9
+     ],
+     "bag": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+     "tags_available": null,
+     "draw_ids": [
+      "AK-2027-DRAWING",
+      "AK-2027-UNDERSUBSCRIBED"
+     ],
+     "source": {
+      "file": "AK_web_hunt_details_DM337_latest.html",
+      "page": null
+     }
+    },
+    {
+     "year": 2026,
+     "season_type": "controlled",
+     "season_months": [
+      9
+     ],
+     "bag": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+     "tags_available": 15,
+     "draw_ids": [
+      "AK-2026-DRAWING",
+      "AK-2026-UNDERSUBSCRIBED"
+     ],
+     "source": {
+      "file": "AK_web_hunt_details_DM337_RY2026.html",
+      "page": null
+     }
+    }
+   ],
+   "by_year_note": "ADF&G prints hunt DM337 for 2027 and 2026; state-data keeps them under one hunt_key. The fields above are the 2027 hunt's; each year is in by_year.",
+   "guide_rule": {
+    "nonresident": null,
+    "nonresident_alien": "Alaska-licensed guide (any big game)",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 1,
+     "quote": "Nonresidents who are not citizens of the United States (nonresident aliens) are required to be personally accompanied in the field by an Alaska-licensed guide when hunting any big game species."
+    }
+   },
+   "guide_required": null
+  },
+  {
+   "hunt_id": "DM338",
+   "hunt_key": "DM338",
+   "year": 2027,
+   "record_key": "DM338",
+   "name": "DM338 Unit 13D",
+   "species": "moose",
+   "units": [
+    "13D"
+   ],
+   "season_type": "controlled",
+   "hunt_kind_agency_label": "Draw",
+   "weapon": "any legal weapon",
+   "weapon_null_reason": null,
+   "season_months": [
+    9
+   ],
+   "season_months_basis": "months covered by ADF&G's open and close dates",
+   "season_months_null_reason": null,
+   "bag": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+   "residency": "nonresident",
+   "who_may_apply_words": "Nonresidents only",
+   "draw_ids": [
+    "AK-2027-DRAWING",
+    "AK-2027-UNDERSUBSCRIBED"
+   ],
+   "harvest_success_published": 17,
+   "harvest_success_source": {
+    "year": 2025,
+    "file": "AK_web_harvest_moose_RY2025_d.html",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "line": "DM338 | 25 | 18 | 3 | 0 | 3 | 17%",
+    "percent_success_text": "17%",
+    "hunters": 18,
+    "harvest": 3,
+    "loaded_in": "AKHUNTPLAN/data/AK_2025_harvest_by_hunt.json"
+   },
+   "harvest_success_published_reason": null,
+   "trophy_indicators": [
+    {
+     "kind": "ADF&G Horn/Antler Study size classes, 2025 harvest of this hunt",
+     "classes": {
+      "Unknown": 0,
+      "Spike / Fork": 0,
+      "<20": 0,
+      "20 - <25": 0,
+      "25 - <30": 0,
+      "30 - <35": 0,
+      "35 - <40": 0,
+      "40 - <45": 0,
+      "45 - <50": 0,
+      "50 - <55": 2,
+      "55 - <60": 1,
+      "60 - <65": 0,
+      "65+": 0
+     },
+     "agency_labels_kept": true,
+     "note": "Counts under ADF&G's own column labels. ADF&G's page does not say what is measured. Not a HuntPlan score.",
+     "source": "AK_dwc_generalreport_moose_RY2025_490_hunt_DM338.html"
+    }
+   ],
+   "trophy_or_quality": null,
+   "trophy_or_quality_reason": "ADF&G prints no quality, premium or trophy designation for Alaska hunts. Legal-animal rules such as '50-inch antlers or 4 brow tines' are rules for a legal animal, not trophy scores. Where ADF&G's 2025 Horn/Antler Study counts exist for the same hunt they are in trophy_indicators.",
+   "public_land_pct_published": null,
+   "public_land_pct_published_reason": "ADF&G does not publish a public-land share for any hunt or unit.",
+   "public_land_measured_by_unit": [
+    {
+     "unit": "13D",
+     "unit_profile": "13",
+     "area_sq_mi": 22969,
+     "ownership_pct": {
+      "State": 64,
+      "Bureau of Land Management": 17.1,
+      "Alaska Native Lands Patented or Interim Conveyed": 7.9,
+      "National Park Service": 6.3,
+      "Forest Service": 2.3,
+      "Undetermined": 1.4,
+      "Private": 0.7,
+      "Local Government": 0.2,
+      "Alaska Native Allotment": 0.2
+     }
+    }
+   ],
+   "public_land_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure. Land managers named exactly as BLM's Alaska map names them; BLM says the map 'does not demonstrate or infer land ownership'. 'Alaska Native Lands Patented or Interim Conveyed' and 'Alaska Native Allotment' are private land (booklet page 8: Native corporations are the largest private landowners).",
+   "public_land_measured_null_reason": null,
+   "wilderness": null,
+   "wilderness_reason": "ADF&G's hunt texts do not mark hunts as wilderness or roadless. The unit's measured share of designated wilderness is in wilderness_measured_by_unit.",
+   "wilderness_measured_by_unit": [
+    {
+     "unit_profile": "13",
+     "wilderness_pct_of_land_measured": 1.8,
+     "wilderness_names": [
+      "Denali Wilderness"
+     ]
+    }
+   ],
+   "wilderness_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure.",
+   "road_access_measured_by_unit": [
+    {
+     "unit_profile": "13",
+     "census_highway_miles_measured": 646,
+     "highways": [
+      "the Richardson Highway",
+      "the Denali Highway (Alaska Route 8)",
+      "the Glenn Highway (Alaska Route 1)",
+      "the Tok Cutoff",
+      "the Parks Highway",
+      "the Edgerton Highway",
+      "the Old Richardson Highway",
+      "the Old Glenn Highway (Alaska Route 1)",
+      "Alaska Route 3"
+     ]
+    }
+   ],
+   "road_access_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure. Census primary and secondary roads only; local roads are not counted.",
+   "otc": false,
+   "otc_basis": "Not a general season hunt (controlled).",
+   "youth_only": false,
+   "youth_only_basis": "Not marked as a youth hunt.",
+   "tags_available": null,
+   "tags_nonresident": null,
+   "tags_null_reason": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+   "closed_to_nonresidents": false,
+   "points_needed_last_year": null,
+   "points_needed_last_year_reason": "Alaska has no points; ADF&G's results give applications, permits and % drawn.",
+   "landowner_or_private_only": null,
+   "landowner_or_private_only_reason": "ADF&G has no landowner or private-land-only hunts in these files.",
+   "guide_required_reason": "Not read as a guided-only hunt; ADF&G's guide rule for this species and residency is in guide_rule.",
+   "cost_ids": {
+    "resident": [],
+    "nonresident": [
+     "AK-NR-HUNTING-LICENSE",
+     "AK-2027-DRAW-APP-MOOSE",
+     "AK-NR-TAG-MOOSE"
+    ],
+    "nonresident_alien": [
+     "AK-ALIEN-HUNTING-LICENSE",
+     "AK-2027-DRAW-APP-MOOSE",
+     "AK-ALIEN-TAG-MOOSE"
+    ]
+   },
+   "cost_note": "Booklet page 10: the nonresident small game license lists 'Small game: grouse, hare (other than Belgian hare), ptarmigan, waterfowl, crane, and snipe'; it is offered as the cheaper choice for hunts with no locking-tag, check that it covers the species. Resident brown bear locking-tag: only in Units 1-10, 14 and 15 (booklet page 24); resident muskox tags only in the nonsubsistence hunts listed on booklet page 9 (not added here). A resident 17 or under needs no license; 60 or over, a free permanent ID (booklet page 9).",
+   "null_reasons": {
+    "trophy_or_quality": "ADF&G prints no quality, premium or trophy designation for Alaska hunts. Legal-animal rules such as '50-inch antlers or 4 brow tines' are rules for a legal animal, not trophy scores. Where ADF&G's 2025 Horn/Antler Study counts exist for the same hunt they are in trophy_indicators.",
+    "public_land_pct_published": "ADF&G does not publish a public-land share for any hunt or unit.",
+    "wilderness": "ADF&G's hunt texts do not mark hunts as wilderness or roadless. The unit's measured share of designated wilderness is in wilderness_measured_by_unit.",
+    "tags": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+    "points_needed_last_year": "Alaska has no points; ADF&G's results give applications, permits and % drawn.",
+    "landowner_or_private_only": "ADF&G has no landowner or private-land-only hunts in these files.",
+    "guide_required": "Not read as a guided-only hunt; ADF&G's guide rule for this species and residency is in guide_rule."
+   },
+   "deadline": "see state-data/ak draws (draw_ids) and AKHUNTPLAN/data/AK_<year>_draws.json",
+   "source": {
+    "file": "AK_web_hunt_details_DM338_latest.html",
+    "page": null,
+    "line": "Hunt Number: DM338 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: Unit 13D | Season Dates: 09/01/2027 - 09/20/2027 | Residency Restrictions: Nonresidents only",
+    "from": "state-data/ak/app/hunts.json"
+   },
+   "state_data_years": [
+    2027,
+    2026
+   ],
+   "by_year": [
+    {
+     "year": 2027,
+     "season_type": "controlled",
+     "season_months": [
+      9
+     ],
+     "bag": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+     "tags_available": null,
+     "draw_ids": [
+      "AK-2027-DRAWING",
+      "AK-2027-UNDERSUBSCRIBED"
+     ],
+     "source": {
+      "file": "AK_web_hunt_details_DM338_latest.html",
+      "page": null
+     }
+    },
+    {
+     "year": 2026,
+     "season_type": "controlled",
+     "season_months": [
+      9
+     ],
+     "bag": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+     "tags_available": 25,
+     "draw_ids": [
+      "AK-2026-DRAWING",
+      "AK-2026-UNDERSUBSCRIBED"
+     ],
+     "source": {
+      "file": "AK_web_hunt_details_DM338_RY2026.html",
+      "page": null
+     }
+    }
+   ],
+   "by_year_note": "ADF&G prints hunt DM338 for 2027 and 2026; state-data keeps them under one hunt_key. The fields above are the 2027 hunt's; each year is in by_year.",
+   "guide_rule": {
+    "nonresident": null,
+    "nonresident_alien": "Alaska-licensed guide (any big game)",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 1,
+     "quote": "Nonresidents who are not citizens of the United States (nonresident aliens) are required to be personally accompanied in the field by an Alaska-licensed guide when hunting any big game species."
+    }
+   },
+   "guide_required": null
+  },
+  {
+   "hunt_id": "DM339",
+   "hunt_key": "DM339",
+   "year": 2027,
+   "record_key": "DM339",
+   "name": "DM339 Unit 13E",
+   "species": "moose",
+   "units": [
+    "13E"
+   ],
+   "season_type": "controlled",
+   "hunt_kind_agency_label": "Draw",
+   "weapon": "any legal weapon",
+   "weapon_null_reason": null,
+   "season_months": [
+    9
+   ],
+   "season_months_basis": "months covered by ADF&G's open and close dates",
+   "season_months_null_reason": null,
+   "bag": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+   "residency": "nonresident",
+   "who_may_apply_words": "Nonresidents only",
+   "draw_ids": [
+    "AK-2027-DRAWING",
+    "AK-2027-UNDERSUBSCRIBED"
+   ],
+   "harvest_success_published": null,
+   "harvest_success_source": null,
+   "harvest_success_published_reason": "ADF&G's 2025 hunt of this number is not joined to the current hunt (no 2025 result line joined by number and description), so its harvest is not shown.",
+   "harvest_2025_same_number": {
+    "note": "Same ADF&G hunt number in 2025; not joined (reason above). Shown for reference only.",
+    "percent_success_text": "18%",
+    "source": {
+     "file": "AK_web_harvest_moose_RY2025_d.html",
+     "line": "DM339 | 25 | 17 | 3 | 0 | 3 | 18%"
+    }
+   },
+   "trophy_or_quality": null,
+   "trophy_or_quality_reason": "ADF&G prints no quality, premium or trophy designation for Alaska hunts. Legal-animal rules such as '50-inch antlers or 4 brow tines' are rules for a legal animal, not trophy scores. Where ADF&G's 2025 Horn/Antler Study counts exist for the same hunt they are in trophy_indicators.",
+   "public_land_pct_published": null,
+   "public_land_pct_published_reason": "ADF&G does not publish a public-land share for any hunt or unit.",
+   "public_land_measured_by_unit": [
+    {
+     "unit": "13E",
+     "unit_profile": "13",
+     "area_sq_mi": 22969,
+     "ownership_pct": {
+      "State": 64,
+      "Bureau of Land Management": 17.1,
+      "Alaska Native Lands Patented or Interim Conveyed": 7.9,
+      "National Park Service": 6.3,
+      "Forest Service": 2.3,
+      "Undetermined": 1.4,
+      "Private": 0.7,
+      "Local Government": 0.2,
+      "Alaska Native Allotment": 0.2
+     }
+    }
+   ],
+   "public_land_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure. Land managers named exactly as BLM's Alaska map names them; BLM says the map 'does not demonstrate or infer land ownership'. 'Alaska Native Lands Patented or Interim Conveyed' and 'Alaska Native Allotment' are private land (booklet page 8: Native corporations are the largest private landowners).",
+   "public_land_measured_null_reason": null,
+   "wilderness": null,
+   "wilderness_reason": "ADF&G's hunt texts do not mark hunts as wilderness or roadless. The unit's measured share of designated wilderness is in wilderness_measured_by_unit.",
+   "wilderness_measured_by_unit": [
+    {
+     "unit_profile": "13",
+     "wilderness_pct_of_land_measured": 1.8,
+     "wilderness_names": [
+      "Denali Wilderness"
+     ]
+    }
+   ],
+   "wilderness_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure.",
+   "road_access_measured_by_unit": [
+    {
+     "unit_profile": "13",
+     "census_highway_miles_measured": 646,
+     "highways": [
+      "the Richardson Highway",
+      "the Denali Highway (Alaska Route 8)",
+      "the Glenn Highway (Alaska Route 1)",
+      "the Tok Cutoff",
+      "the Parks Highway",
+      "the Edgerton Highway",
+      "the Old Richardson Highway",
+      "the Old Glenn Highway (Alaska Route 1)",
+      "Alaska Route 3"
+     ]
+    }
+   ],
+   "road_access_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure. Census primary and secondary roads only; local roads are not counted.",
+   "otc": false,
+   "otc_basis": "Not a general season hunt (controlled).",
+   "youth_only": false,
+   "youth_only_basis": "Not marked as a youth hunt.",
+   "tags_available": null,
+   "tags_nonresident": null,
+   "tags_null_reason": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+   "closed_to_nonresidents": false,
+   "points_needed_last_year": null,
+   "points_needed_last_year_reason": "Alaska has no points; ADF&G's results give applications, permits and % drawn.",
+   "landowner_or_private_only": null,
+   "landowner_or_private_only_reason": "ADF&G has no landowner or private-land-only hunts in these files.",
+   "guide_required_reason": "Not read as a guided-only hunt; ADF&G's guide rule for this species and residency is in guide_rule.",
+   "cost_ids": {
+    "resident": [],
+    "nonresident": [
+     "AK-NR-HUNTING-LICENSE",
+     "AK-2027-DRAW-APP-MOOSE",
+     "AK-NR-TAG-MOOSE"
+    ],
+    "nonresident_alien": [
+     "AK-ALIEN-HUNTING-LICENSE",
+     "AK-2027-DRAW-APP-MOOSE",
+     "AK-ALIEN-TAG-MOOSE"
+    ]
+   },
+   "cost_note": "Booklet page 10: the nonresident small game license lists 'Small game: grouse, hare (other than Belgian hare), ptarmigan, waterfowl, crane, and snipe'; it is offered as the cheaper choice for hunts with no locking-tag, check that it covers the species. Resident brown bear locking-tag: only in Units 1-10, 14 and 15 (booklet page 24); resident muskox tags only in the nonsubsistence hunts listed on booklet page 9 (not added here). A resident 17 or under needs no license; 60 or over, a free permanent ID (booklet page 9).",
+   "null_reasons": {
+    "harvest_success_published": "ADF&G's 2025 hunt of this number is not joined to the current hunt (no 2025 result line joined by number and description), so its harvest is not shown.",
+    "trophy_or_quality": "ADF&G prints no quality, premium or trophy designation for Alaska hunts. Legal-animal rules such as '50-inch antlers or 4 brow tines' are rules for a legal animal, not trophy scores. Where ADF&G's 2025 Horn/Antler Study counts exist for the same hunt they are in trophy_indicators.",
+    "public_land_pct_published": "ADF&G does not publish a public-land share for any hunt or unit.",
+    "wilderness": "ADF&G's hunt texts do not mark hunts as wilderness or roadless. The unit's measured share of designated wilderness is in wilderness_measured_by_unit.",
+    "tags": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+    "points_needed_last_year": "Alaska has no points; ADF&G's results give applications, permits and % drawn.",
+    "landowner_or_private_only": "ADF&G has no landowner or private-land-only hunts in these files.",
+    "guide_required": "Not read as a guided-only hunt; ADF&G's guide rule for this species and residency is in guide_rule."
+   },
+   "deadline": "see state-data/ak draws (draw_ids) and AKHUNTPLAN/data/AK_<year>_draws.json",
+   "source": {
+    "file": "AK_web_hunt_details_DM339_latest.html",
+    "page": null,
+    "line": "Hunt Number: DM339 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: Unit 13E | Season Dates: 09/01/2027 - 09/20/2027 | Residency Restrictions: Nonresidents only",
+    "from": "state-data/ak/app/hunts.json"
+   },
+   "state_data_years": [
+    2027,
+    2026
+   ],
+   "by_year": [
+    {
+     "year": 2027,
+     "season_type": "controlled",
+     "season_months": [
+      9
+     ],
+     "bag": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+     "tags_available": null,
+     "draw_ids": [
+      "AK-2027-DRAWING",
+      "AK-2027-UNDERSUBSCRIBED"
+     ],
+     "source": {
+      "file": "AK_web_hunt_details_DM339_latest.html",
+      "page": null
+     }
+    },
+    {
+     "year": 2026,
+     "season_type": "controlled",
+     "season_months": [
+      9
+     ],
+     "bag": "Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side.",
+     "tags_available": 25,
+     "draw_ids": [
+      "AK-2026-DRAWING",
+      "AK-2026-UNDERSUBSCRIBED"
+     ],
+     "source": {
+      "file": "AK_web_hunt_details_DM339_RY2026.html",
+      "page": null
+     }
+    }
+   ],
+   "by_year_note": "ADF&G prints hunt DM339 for 2027 and 2026; state-data keeps them under one hunt_key. The fields above are the 2027 hunt's; each year is in by_year.",
+   "guide_rule": {
+    "nonresident": null,
+    "nonresident_alien": "Alaska-licensed guide (any big game)",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 1,
+     "quote": "Nonresidents who are not citizens of the United States (nonresident aliens) are required to be personally accompanied in the field by an Alaska-licensed guide when hunting any big game species."
+    }
+   },
+   "guide_required": null
+  },
+  {
+   "hunt_id": "DM421",
+   "hunt_key": "DM421",
+   "year": 2027,
+   "record_key": "DM421",
+   "name": "DM421 14C, JBER Qualified Disabled Veterans",
+   "species": "moose",
+   "units": [
+    "14C"
+   ],
+   "season_type": "controlled",
+   "hunt_kind_agency_label": "Draw",
+   "weapon": "muzzleloader",
+   "weapon_null_reason": null,
+   "season_months": [
+    1,
+    9,
+    10,
+    11,
+    12
+   ],
+   "season_months_basis": "months covered by ADF&G's open and close dates",
+   "season_months_null_reason": null,
+   "bag": "Either sex; calf moose are legal in this hunt. A wounded moose counts towards your bag limit.",
+   "residency": "combined",
+   "who_may_apply_words": "Hunt available to Nonresidents Hunt available to Alaska residents",
+   "draw_ids": [
+    "AK-2027-DRAWING",
+    "AK-2027-UNDERSUBSCRIBED"
+   ],
+   "harvest_success_published": null,
+   "harvest_success_source": null,
+   "harvest_success_published_reason": "ADF&G's 2025 hunt of this number is not joined to the current hunt (no 2025 result line joined by number and description), so its harvest is not shown.",
+   "harvest_2025_same_number": {
+    "note": "Same ADF&G hunt number in 2025; not joined (reason above). Shown for reference only.",
+    "percent_success_text": "67%",
+    "source": {
+     "file": "AK_web_harvest_moose_RY2025_d.html",
+     "line": "DM421 | 3 | 3 | 2 | 0 | 2 | 67%"
+    }
+   },
+   "trophy_or_quality": null,
+   "trophy_or_quality_reason": "ADF&G prints no quality, premium or trophy designation for Alaska hunts. Legal-animal rules such as '50-inch antlers or 4 brow tines' are rules for a legal animal, not trophy scores. Where ADF&G's 2025 Horn/Antler Study counts exist for the same hunt they are in trophy_indicators.",
+   "public_land_pct_published": null,
+   "public_land_pct_published_reason": "ADF&G does not publish a public-land share for any hunt or unit.",
+   "public_land_measured_by_unit": [
+    {
+     "unit": "14C",
+     "unit_profile": "14C",
+     "area_sq_mi": 1929,
+     "ownership_pct": {
+      "State": 56.7,
+      "Forest Service": 13.3,
+      "Bureau of Land Management": 9.6,
+      "Private": 6.6,
+      "Alaska Native Lands Patented or Interim Conveyed": 5.5,
+      "Air Force": 4.9,
+      "Local Government": 1.3,
+      "Army": 1.1,
+      "Undetermined": 0.8,
+      "Federal Aviation Administration": 0.1
+     }
+    }
+   ],
+   "public_land_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure. Land managers named exactly as BLM's Alaska map names them; BLM says the map 'does not demonstrate or infer land ownership'. 'Alaska Native Lands Patented or Interim Conveyed' and 'Alaska Native Allotment' are private land (booklet page 8: Native corporations are the largest private landowners).",
+   "public_land_measured_null_reason": null,
+   "wilderness": null,
+   "wilderness_reason": "ADF&G's hunt texts do not mark hunts as wilderness or roadless. The unit's measured share of designated wilderness is in wilderness_measured_by_unit.",
+   "wilderness_measured_by_unit": [
+    {
+     "unit_profile": "14C",
+     "wilderness_pct_of_land_measured": 0,
+     "wilderness_names": []
+    }
+   ],
+   "wilderness_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure.",
+   "road_access_measured_by_unit": [
+    {
+     "unit_profile": "14C",
+     "census_highway_miles_measured": 118,
+     "highways": [
+      "the Glenn Highway (Alaska Route 1)",
+      "the Seward Highway (Alaska Route 1)"
+     ]
+    }
+   ],
+   "road_access_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure. Census primary and secondary roads only; local roads are not counted.",
+   "otc": false,
+   "otc_basis": "Not a general season hunt (controlled).",
+   "youth_only": false,
+   "youth_only_basis": "Not marked as a youth hunt.",
+   "tags_available": null,
+   "tags_nonresident": null,
+   "tags_null_reason": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+   "closed_to_nonresidents": false,
+   "points_needed_last_year": null,
+   "points_needed_last_year_reason": "Alaska has no points; ADF&G's results give applications, permits and % drawn.",
+   "landowner_or_private_only": null,
+   "landowner_or_private_only_reason": "ADF&G has no landowner or private-land-only hunts in these files.",
+   "guide_required_reason": "Not read as a guided-only hunt; ADF&G's guide rule for this species and residency is in guide_rule.",
+   "cost_ids": {
+    "resident": [
+     "AK-R-HUNTING-LICENSE",
+     "AK-2027-DRAW-APP-MOOSE"
+    ],
+    "nonresident": [
+     "AK-NR-HUNTING-LICENSE",
+     "AK-2027-DRAW-APP-MOOSE",
+     "AK-NR-TAG-MOOSE"
+    ],
+    "nonresident_alien": [
+     "AK-ALIEN-HUNTING-LICENSE",
+     "AK-2027-DRAW-APP-MOOSE",
+     "AK-ALIEN-TAG-MOOSE"
+    ]
+   },
+   "cost_note": "Booklet page 10: the nonresident small game license lists 'Small game: grouse, hare (other than Belgian hare), ptarmigan, waterfowl, crane, and snipe'; it is offered as the cheaper choice for hunts with no locking-tag, check that it covers the species. Resident brown bear locking-tag: only in Units 1-10, 14 and 15 (booklet page 24); resident muskox tags only in the nonsubsistence hunts listed on booklet page 9 (not added here). A resident 17 or under needs no license; 60 or over, a free permanent ID (booklet page 9).",
+   "null_reasons": {
+    "harvest_success_published": "ADF&G's 2025 hunt of this number is not joined to the current hunt (no 2025 result line joined by number and description), so its harvest is not shown.",
+    "trophy_or_quality": "ADF&G prints no quality, premium or trophy designation for Alaska hunts. Legal-animal rules such as '50-inch antlers or 4 brow tines' are rules for a legal animal, not trophy scores. Where ADF&G's 2025 Horn/Antler Study counts exist for the same hunt they are in trophy_indicators.",
+    "public_land_pct_published": "ADF&G does not publish a public-land share for any hunt or unit.",
+    "wilderness": "ADF&G's hunt texts do not mark hunts as wilderness or roadless. The unit's measured share of designated wilderness is in wilderness_measured_by_unit.",
+    "tags": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+    "points_needed_last_year": "Alaska has no points; ADF&G's results give applications, permits and % drawn.",
+    "landowner_or_private_only": "ADF&G has no landowner or private-land-only hunts in these files.",
+    "guide_required": "Not read as a guided-only hunt; ADF&G's guide rule for this species and residency is in guide_rule."
+   },
+   "deadline": "see state-data/ak draws (draw_ids) and AKHUNTPLAN/data/AK_<year>_draws.json",
+   "source": {
+    "file": "AK_web_hunt_details_DM421_latest.html",
+    "page": null,
+    "line": "Hunt Number: DM421 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Either sex; calf moose are legal in this hunt. A wounded moose counts towards your bag limit. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: 14C, JBER Qualified Disabled Veterans | Season Dates: 09/01/2027 - 01/15/2028 | Residency Restrictions: Hunt available to Nonresidents Hunt available to Alaska residents",
+    "from": "state-data/ak/app/hunts.json"
+   },
+   "state_data_years": [
+    2027,
+    2026
+   ],
+   "by_year": [
+    {
+     "year": 2027,
+     "season_type": "controlled",
+     "season_months": [
+      1,
+      9,
+      10,
+      11,
+      12
+     ],
+     "bag": "Either sex; calf moose are legal in this hunt. A wounded moose counts towards your bag limit.",
+     "tags_available": null,
+     "draw_ids": [
+      "AK-2027-DRAWING",
+      "AK-2027-UNDERSUBSCRIBED"
+     ],
+     "source": {
+      "file": "AK_web_hunt_details_DM421_latest.html",
+      "page": null
+     }
+    },
+    {
+     "year": 2026,
+     "season_type": "controlled",
+     "season_months": [
+      1,
+      9,
+      10,
+      11,
+      12
+     ],
+     "bag": "Either sex; calf moose are legal in this hunt",
+     "tags_available": 3,
+     "draw_ids": [
+      "AK-2026-DRAWING",
+      "AK-2026-UNDERSUBSCRIBED"
+     ],
+     "source": {
+      "file": "AK_web_hunt_details_DM421_RY2026.html",
+      "page": null
+     }
+    }
+   ],
+   "by_year_note": "ADF&G prints hunt DM421 for 2027 and 2026; state-data keeps them under one hunt_key. The fields above are the 2027 hunt's; each year is in by_year.",
+   "guide_rule": {
+    "nonresident": null,
+    "nonresident_alien": "Alaska-licensed guide (any big game)",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 1,
+     "quote": "Nonresidents who are not citizens of the United States (nonresident aliens) are required to be personally accompanied in the field by an Alaska-licensed guide when hunting any big game species."
+    }
+   },
+   "guide_required": null
+  },
+  {
+   "hunt_id": "DM837",
+   "hunt_key": "DM837",
+   "year": 2027,
+   "record_key": "DM837",
+   "name": "DM837 21E - Middle Yukon",
+   "species": "moose",
+   "units": [
+    "21E"
+   ],
+   "season_type": "controlled",
+   "hunt_kind_agency_label": "Draw",
+   "weapon": "any legal weapon",
+   "weapon_null_reason": null,
+   "season_months": [
+    9
+   ],
+   "season_months_basis": "months covered by ADF&G's open and close dates",
+   "season_months_null_reason": null,
+   "bag": "Bull with 50-inch antlers or antlers with 4 or more brow tines on at least one side.",
+   "residency": "nonresident",
+   "who_may_apply_words": "Nonresidents only",
+   "draw_ids": [
+    "AK-2027-DRAWING",
+    "AK-2027-UNDERSUBSCRIBED"
+   ],
+   "harvest_success_published": 69,
+   "harvest_success_source": {
+    "year": 2025,
+    "file": "AK_web_harvest_moose_RY2025_d.html",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "line": "DM837 | 43 | 36 | 25 | 0 | 25 | 69%",
+    "percent_success_text": "69%",
+    "hunters": 36,
+    "harvest": 25,
+    "loaded_in": "AKHUNTPLAN/data/AK_2025_harvest_by_hunt.json"
+   },
+   "harvest_success_published_reason": null,
+   "trophy_indicators": [
+    {
+     "kind": "ADF&G Horn/Antler Study size classes, 2025 harvest of this hunt",
+     "classes": {
+      "Unknown": 0,
+      "Spike / Fork": 0,
+      "<20": 0,
+      "20 - <25": 0,
+      "25 - <30": 0,
+      "30 - <35": 0,
+      "35 - <40": 0,
+      "40 - <45": 0,
+      "45 - <50": 1,
+      "50 - <55": 4,
+      "55 - <60": 11,
+      "60 - <65": 6,
+      "65+": 3
+     },
+     "agency_labels_kept": true,
+     "note": "Counts under ADF&G's own column labels. ADF&G's page does not say what is measured. Not a HuntPlan score.",
+     "source": "AK_dwc_generalreport_moose_RY2025_490_hunt_DM837.html"
+    }
+   ],
+   "trophy_or_quality": null,
+   "trophy_or_quality_reason": "ADF&G prints no quality, premium or trophy designation for Alaska hunts. Legal-animal rules such as '50-inch antlers or 4 brow tines' are rules for a legal animal, not trophy scores. Where ADF&G's 2025 Horn/Antler Study counts exist for the same hunt they are in trophy_indicators.",
+   "public_land_pct_published": null,
+   "public_land_pct_published_reason": "ADF&G does not publish a public-land share for any hunt or unit.",
+   "public_land_measured_by_unit": [
+    {
+     "unit": "21E",
+     "unit_profile": "21",
+     "area_sq_mi": 43167,
+     "ownership_pct": {
+      "Bureau of Land Management": 32.9,
+      "State": 28.3,
+      "Fish and Wildlife Service": 26.8,
+      "Alaska Native Lands Patented or Interim Conveyed": 10.6,
+      "Undetermined": 1,
+      "Alaska Native Allotment": 0.3
+     }
+    }
+   ],
+   "public_land_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure. Land managers named exactly as BLM's Alaska map names them; BLM says the map 'does not demonstrate or infer land ownership'. 'Alaska Native Lands Patented or Interim Conveyed' and 'Alaska Native Allotment' are private land (booklet page 8: Native corporations are the largest private landowners).",
+   "public_land_measured_null_reason": null,
+   "wilderness": null,
+   "wilderness_reason": "ADF&G's hunt texts do not mark hunts as wilderness or roadless. The unit's measured share of designated wilderness is in wilderness_measured_by_unit.",
+   "wilderness_measured_by_unit": [
+    {
+     "unit_profile": "21",
+     "wilderness_pct_of_land_measured": 5.6,
+     "wilderness_names": [
+      "Innoko Wilderness",
+      "Koyukuk Wilderness"
+     ]
+    }
+   ],
+   "wilderness_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure.",
+   "road_access_measured_by_unit": [
+    {
+     "unit_profile": "21",
+     "census_highway_miles_measured": 0,
+     "highways": []
+    }
+   ],
+   "road_access_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure. Census primary and secondary roads only; local roads are not counted.",
+   "otc": false,
+   "otc_basis": "Not a general season hunt (controlled).",
+   "youth_only": false,
+   "youth_only_basis": "Not marked as a youth hunt.",
+   "tags_available": null,
+   "tags_nonresident": null,
+   "tags_null_reason": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+   "closed_to_nonresidents": false,
+   "points_needed_last_year": null,
+   "points_needed_last_year_reason": "Alaska has no points; ADF&G's results give applications, permits and % drawn.",
+   "landowner_or_private_only": null,
+   "landowner_or_private_only_reason": "ADF&G has no landowner or private-land-only hunts in these files.",
+   "guide_required_reason": "Not read as a guided-only hunt; ADF&G's guide rule for this species and residency is in guide_rule.",
+   "cost_ids": {
+    "resident": [],
+    "nonresident": [
+     "AK-NR-HUNTING-LICENSE",
+     "AK-2027-DRAW-APP-MOOSE",
+     "AK-NR-TAG-MOOSE"
+    ],
+    "nonresident_alien": [
+     "AK-ALIEN-HUNTING-LICENSE",
+     "AK-2027-DRAW-APP-MOOSE",
+     "AK-ALIEN-TAG-MOOSE"
+    ]
+   },
+   "cost_note": "Booklet page 10: the nonresident small game license lists 'Small game: grouse, hare (other than Belgian hare), ptarmigan, waterfowl, crane, and snipe'; it is offered as the cheaper choice for hunts with no locking-tag, check that it covers the species. Resident brown bear locking-tag: only in Units 1-10, 14 and 15 (booklet page 24); resident muskox tags only in the nonsubsistence hunts listed on booklet page 9 (not added here). A resident 17 or under needs no license; 60 or over, a free permanent ID (booklet page 9).",
+   "null_reasons": {
+    "trophy_or_quality": "ADF&G prints no quality, premium or trophy designation for Alaska hunts. Legal-animal rules such as '50-inch antlers or 4 brow tines' are rules for a legal animal, not trophy scores. Where ADF&G's 2025 Horn/Antler Study counts exist for the same hunt they are in trophy_indicators.",
+    "public_land_pct_published": "ADF&G does not publish a public-land share for any hunt or unit.",
+    "wilderness": "ADF&G's hunt texts do not mark hunts as wilderness or roadless. The unit's measured share of designated wilderness is in wilderness_measured_by_unit.",
+    "tags": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+    "points_needed_last_year": "Alaska has no points; ADF&G's results give applications, permits and % drawn.",
+    "landowner_or_private_only": "ADF&G has no landowner or private-land-only hunts in these files.",
+    "guide_required": "Not read as a guided-only hunt; ADF&G's guide rule for this species and residency is in guide_rule."
+   },
+   "deadline": "see state-data/ak draws (draw_ids) and AKHUNTPLAN/data/AK_<year>_draws.json",
+   "source": {
+    "file": "AK_web_hunt_details_DM837_latest.html",
+    "page": null,
+    "line": "Hunt Number: DM837 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch antlers or antlers with 4 or more brow tines on at least one side. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: 21E - Middle Yukon | Season Dates: 09/05/2027 - 09/25/2027 | Residency Restrictions: Nonresidents only",
+    "from": "state-data/ak/app/hunts.json"
+   },
+   "state_data_years": [
+    2027,
+    2026
+   ],
+   "by_year": [
+    {
+     "year": 2027,
+     "season_type": "controlled",
+     "season_months": [
+      9
+     ],
+     "bag": "Bull with 50-inch antlers or antlers with 4 or more brow tines on at least one side.",
+     "tags_available": null,
+     "draw_ids": [
+      "AK-2027-DRAWING",
+      "AK-2027-UNDERSUBSCRIBED"
+     ],
+     "source": {
+      "file": "AK_web_hunt_details_DM837_latest.html",
+      "page": null
+     }
+    },
+    {
+     "year": 2026,
+     "season_type": "controlled",
+     "season_months": [
+      9
+     ],
+     "bag": "Bull with 50-inch antlers or antlers with 4 or more brow tines on at least one side.",
+     "tags_available": 42,
+     "draw_ids": [
+      "AK-2026-DRAWING",
+      "AK-2026-UNDERSUBSCRIBED"
+     ],
+     "source": {
+      "file": "AK_web_hunt_details_DM837_RY2026.html",
+      "page": null
+     }
+    }
+   ],
+   "by_year_note": "ADF&G prints hunt DM837 for 2027 and 2026; state-data keeps them under one hunt_key. The fields above are the 2027 hunt's; each year is in by_year.",
+   "guide_rule": {
+    "nonresident": null,
+    "nonresident_alien": "Alaska-licensed guide (any big game)",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 1,
+     "quote": "Nonresidents who are not citizens of the United States (nonresident aliens) are required to be personally accompanied in the field by an Alaska-licensed guide when hunting any big game species."
+    }
+   },
+   "guide_required": null
+  },
+  {
+   "hunt_id": "DM839",
+   "hunt_key": "DM839",
+   "year": 2027,
+   "record_key": "DM839",
+   "name": "DM839 21E - Middle Yukon",
+   "species": "moose",
+   "units": [
+    "21E"
+   ],
+   "season_type": "controlled",
+   "hunt_kind_agency_label": "Draw",
+   "weapon": "any legal weapon",
+   "weapon_null_reason": null,
+   "season_months": [
+    9
+   ],
+   "season_months_basis": "months covered by ADF&G's open and close dates",
+   "season_months_null_reason": null,
+   "bag": "Bull with 50-inch antlers or antlers with 4 or more brow tines on at least one side.",
+   "residency": "nonresident",
+   "who_may_apply_words": "Nonresidents only",
+   "draw_ids": [
+    "AK-2027-DRAWING",
+    "AK-2027-UNDERSUBSCRIBED"
+   ],
+   "harvest_success_published": 64,
+   "harvest_success_source": {
+    "year": 2025,
+    "file": "AK_web_harvest_moose_RY2025_d.html",
+    "folder": "AKHUNTPLAN/sources/raw",
+    "line": "DM839 | 18 | 14 | 9 | 0 | 9 | 64%",
+    "percent_success_text": "64%",
+    "hunters": 14,
+    "harvest": 9,
+    "loaded_in": "AKHUNTPLAN/data/AK_2025_harvest_by_hunt.json"
+   },
+   "harvest_success_published_reason": null,
+   "trophy_indicators": [
+    {
+     "kind": "ADF&G Horn/Antler Study size classes, 2025 harvest of this hunt",
+     "classes": {
+      "Unknown": 0,
+      "Spike / Fork": 0,
+      "<20": 0,
+      "20 - <25": 0,
+      "25 - <30": 0,
+      "30 - <35": 0,
+      "35 - <40": 0,
+      "40 - <45": 0,
+      "45 - <50": 0,
+      "50 - <55": 0,
+      "55 - <60": 0,
+      "60 - <65": 4,
+      "65+": 5
+     },
+     "agency_labels_kept": true,
+     "note": "Counts under ADF&G's own column labels. ADF&G's page does not say what is measured. Not a HuntPlan score.",
+     "source": "AK_dwc_generalreport_moose_RY2025_490_hunt_DM839.html"
+    }
+   ],
+   "trophy_or_quality": null,
+   "trophy_or_quality_reason": "ADF&G prints no quality, premium or trophy designation for Alaska hunts. Legal-animal rules such as '50-inch antlers or 4 brow tines' are rules for a legal animal, not trophy scores. Where ADF&G's 2025 Horn/Antler Study counts exist for the same hunt they are in trophy_indicators.",
+   "public_land_pct_published": null,
+   "public_land_pct_published_reason": "ADF&G does not publish a public-land share for any hunt or unit.",
+   "public_land_measured_by_unit": [
+    {
+     "unit": "21E",
+     "unit_profile": "21",
+     "area_sq_mi": 43167,
+     "ownership_pct": {
+      "Bureau of Land Management": 32.9,
+      "State": 28.3,
+      "Fish and Wildlife Service": 26.8,
+      "Alaska Native Lands Patented or Interim Conveyed": 10.6,
+      "Undetermined": 1,
+      "Alaska Native Allotment": 0.3
+     }
+    }
+   ],
+   "public_land_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure. Land managers named exactly as BLM's Alaska map names them; BLM says the map 'does not demonstrate or infer land ownership'. 'Alaska Native Lands Patented or Interim Conveyed' and 'Alaska Native Allotment' are private land (booklet page 8: Native corporations are the largest private landowners).",
+   "public_land_measured_null_reason": null,
+   "wilderness": null,
+   "wilderness_reason": "ADF&G's hunt texts do not mark hunts as wilderness or roadless. The unit's measured share of designated wilderness is in wilderness_measured_by_unit.",
+   "wilderness_measured_by_unit": [
+    {
+     "unit_profile": "21",
+     "wilderness_pct_of_land_measured": 5.6,
+     "wilderness_names": [
+      "Innoko Wilderness",
+      "Koyukuk Wilderness"
+     ]
+    }
+   ],
+   "wilderness_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure.",
+   "road_access_measured_by_unit": [
+    {
+     "unit_profile": "21",
+     "census_highway_miles_measured": 0,
+     "highways": []
+    }
+   ],
+   "road_access_measured_label": "Measured by HuntPlan (AKHUNTPLAN/data/AK_unit_profiles.json) from BLM, FWS, USFS, NPS and Census map files, for the whole Game Management Unit, not the hunt area. Not an ADF&G figure. Census primary and secondary roads only; local roads are not counted.",
+   "otc": false,
+   "otc_basis": "Not a general season hunt (controlled).",
+   "youth_only": false,
+   "youth_only_basis": "Not marked as a youth hunt.",
+   "tags_available": null,
+   "tags_nonresident": null,
+   "tags_null_reason": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+   "closed_to_nonresidents": false,
+   "points_needed_last_year": null,
+   "points_needed_last_year_reason": "Alaska has no points; ADF&G's results give applications, permits and % drawn.",
+   "landowner_or_private_only": null,
+   "landowner_or_private_only_reason": "ADF&G has no landowner or private-land-only hunts in these files.",
+   "guide_required_reason": "Not read as a guided-only hunt; ADF&G's guide rule for this species and residency is in guide_rule.",
+   "cost_ids": {
+    "resident": [],
+    "nonresident": [
+     "AK-NR-HUNTING-LICENSE",
+     "AK-2027-DRAW-APP-MOOSE",
+     "AK-NR-TAG-MOOSE"
+    ],
+    "nonresident_alien": [
+     "AK-ALIEN-HUNTING-LICENSE",
+     "AK-2027-DRAW-APP-MOOSE",
+     "AK-ALIEN-TAG-MOOSE"
+    ]
+   },
+   "cost_note": "Booklet page 10: the nonresident small game license lists 'Small game: grouse, hare (other than Belgian hare), ptarmigan, waterfowl, crane, and snipe'; it is offered as the cheaper choice for hunts with no locking-tag, check that it covers the species. Resident brown bear locking-tag: only in Units 1-10, 14 and 15 (booklet page 24); resident muskox tags only in the nonsubsistence hunts listed on booklet page 9 (not added here). A resident 17 or under needs no license; 60 or over, a free permanent ID (booklet page 9).",
+   "null_reasons": {
+    "trophy_or_quality": "ADF&G prints no quality, premium or trophy designation for Alaska hunts. Legal-animal rules such as '50-inch antlers or 4 brow tines' are rules for a legal animal, not trophy scores. Where ADF&G's 2025 Horn/Antler Study counts exist for the same hunt they are in trophy_indicators.",
+    "public_land_pct_published": "ADF&G does not publish a public-land share for any hunt or unit.",
+    "wilderness": "ADF&G's hunt texts do not mark hunts as wilderness or roadless. The unit's measured share of designated wilderness is in wilderness_measured_by_unit.",
+    "tags": "The 2027 hunt page prints no permit number ('Refer to the 2027-2028 drawing hunt supplement'). The number is in 2027-2028-draw-supplement.pdf, which was not loaded for permit numbers.",
+    "points_needed_last_year": "Alaska has no points; ADF&G's results give applications, permits and % drawn.",
+    "landowner_or_private_only": "ADF&G has no landowner or private-land-only hunts in these files.",
+    "guide_required": "Not read as a guided-only hunt; ADF&G's guide rule for this species and residency is in guide_rule."
+   },
+   "deadline": "see state-data/ak draws (draw_ids) and AKHUNTPLAN/data/AK_<year>_draws.json",
+   "source": {
+    "file": "AK_web_hunt_details_DM839_latest.html",
+    "page": null,
+    "line": "Hunt Number: DM839 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch antlers or antlers with 4 or more brow tines on at least one side. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: 21E - Middle Yukon | Season Dates: 09/05/2027 - 09/25/2027 | Residency Restrictions: Nonresidents only",
+    "from": "state-data/ak/app/hunts.json"
+   },
+   "state_data_years": [
+    2027,
+    2026
+   ],
+   "by_year": [
+    {
+     "year": 2027,
+     "season_type": "controlled",
+     "season_months": [
+      9
+     ],
+     "bag": "Bull with 50-inch antlers or antlers with 4 or more brow tines on at least one side.",
+     "tags_available": null,
+     "draw_ids": [
+      "AK-2027-DRAWING",
+      "AK-2027-UNDERSUBSCRIBED"
+     ],
+     "source": {
+      "file": "AK_web_hunt_details_DM839_latest.html",
+      "page": null
+     }
+    },
+    {
+     "year": 2026,
+     "season_type": "controlled",
+     "season_months": [
+      9
+     ],
+     "bag": "Bull with 50-inch antlers or antlers with 4 or more brow tines on at least one side.",
+     "tags_available": 18,
+     "draw_ids": [
+      "AK-2026-DRAWING",
+      "AK-2026-UNDERSUBSCRIBED"
+     ],
+     "source": {
+      "file": "AK_web_hunt_details_DM839_RY2026.html",
+      "page": null
+     }
+    }
+   ],
+   "by_year_note": "ADF&G prints hunt DM839 for 2027 and 2026; state-data keeps them under one hunt_key. The fields above are the 2027 hunt's; each year is in by_year.",
+   "guide_rule": {
+    "nonresident": null,
+    "nonresident_alien": "Alaska-licensed guide (any big game)",
+    "source": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "folder": "AKHUNTPLAN/sources/raw",
+     "page": 1,
+     "quote": "Nonresidents who are not citizens of the United States (nonresident aliens) are required to be personally accompanied in the field by an Alaska-licensed guide when hunting any big game species."
+    }
+   },
+   "guide_required": null
+  }
+ ],
+ "fixture_dropped": [
+  "history_not_matched (588 lines; never shown beside a hunt)"
+ ]
+}

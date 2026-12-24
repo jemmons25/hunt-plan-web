@@ -1,0 +1,71 @@
+{
+ "slug": "washington",
+ "st": "WA",
+ "app": {
+  "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b"
+ },
+ "count": 10,
+ "missing": [],
+ "files": {
+  "2026-Big-Game-Errata_5.21.26.pdf": {
+   "url": "https://www.eregulations.com/assets/docs/resources/WA/2026-Big-Game-Errata_5.21.26.pdf",
+   "title": "2026 Corrections to Regulations (Big Game errata dated 5.21.26, hosted by eRegulations)",
+   "published": "2026-05-21",
+   "retrieved": "2026-12-04T13:30:57Z"
+  },
+  "26WAHD_LR2.pdf": {
+   "url": "https://www.eregulations.com/assets/docs/resources/WA/26WAHD_LR2.pdf",
+   "title": "Washington Big Game Hunting Seasons & Regulations 2026 (WDFW pamphlet, PDF hosted by eRegulations)",
+   "published": "2026-05-21",
+   "retrieved": "2026-12-04T13:29:22Z"
+  },
+  "ereg_wa_gamebird_eastern-washington-goose-management-areas.html": {
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/eastern-washington-goose-management-areas",
+   "title": "Eastern Washington Goose Management Areas (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "published": "2026-07-23",
+   "retrieved": "2026-12-23T21:26:04Z"
+  },
+  "ereg_wa_gamebird_falconry.html": {
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/falconry",
+   "title": "Falconry (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "published": "2026-07-23",
+   "retrieved": "2026-12-23T21:29:45Z"
+  },
+  "ereg_wa_gamebird_migratory-game-bird-seasons.html": {
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/migratory-game-bird-seasons",
+   "title": "Migratory Game Bird Seasons (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "published": "2026-07-23",
+   "retrieved": "2026-12-23T21:25:36Z"
+  },
+  "ereg_wa_gamebird_resident-game-bird-seasons.html": {
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/resident-game-bird-seasons",
+   "title": "Resident Game Bird Seasons (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "published": "2026-07-23",
+   "retrieved": "2026-12-23T21:25:38Z"
+  },
+  "ereg_wa_gamebird_small-game-seasons.html": {
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/small-game-seasons",
+   "title": "Small Game Seasons (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "published": "2026-07-23",
+   "retrieved": "2026-12-23T21:30:17Z"
+  },
+  "ereg_wa_gamebird_western-washington-goose-management-areas.html": {
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/western-washington-goose-management-areas",
+   "title": "Western Washington Goose Management Areas (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "published": "2026-07-23",
+   "retrieved": "2026-12-23T21:29:51Z"
+  },
+  "ereg_wa_gamebird_wild-turkey-seasons.html": {
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/wild-turkey-seasons",
+   "title": "Wild Turkey Seasons (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "published": "2026-09-09",
+   "retrieved": "2026-12-23T21:31:52Z"
+  },
+  "wac_220-412_full_chapter.html": {
+   "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-412&full=true",
+   "title": "Chapter 220-412 WAC, Wildlife - Hunting - Permits, complete chapter (Washington Administrative Code, Washington State Legislature)",
+   "published": "2026-10-22",
+   "retrieved": "2026-12-04T13:48:54Z"
+  }
+ }
+}

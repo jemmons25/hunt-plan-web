@@ -61,6 +61,17 @@ Paid fields: everything else. `src/data.mjs` exports `publicFields(hunt)`. `func
 | `dist/_data/<state>/<year>/hunts/<slugify(huntCode)>.json` | blocked | one full HuntYear (all `details`) + `appOdds` (654 + 850 files, mostly 5–40 KB) |
 | `dist/_data/<state>/app/{draw-odds,projected-odds,harvest,premium-hunts}.json`, `app/extra/*` | blocked | the paid app datasets from `data/app/<state>/` |
 | `dist/_data/<state>/sources.json` | blocked | `Source[]` (for `/api/hunt`) |
+| `dist/_data/w/<slug>/{pub,paid}/…`, `dist/data/w/<slug>/index.json` | blocked / public | the 10 western states, sharded; see docs/WESTERN-DATA.md |
+
+**Paid data at rest.** "blocked" is not enough on its own: the static asset server resolves some spellings
+(`/oregon/..%2F_data/…`) before any Function runs, so any static file can be downloaded. The last build step
+(`scripts/seal-data.mjs`) therefore encrypts every file under `dist/_data/` with AES-256-GCM and `PAID_DATA_KEY`,
+except the public ones (`/_data/index.json`, `/_data/w/index.json`, `/_data/w/site.json`, `/_data/w/<slug>/pub/*`).
+Envelope: `"HPD"` + version byte `1` + random 12-byte IV + ciphertext + 16-byte tag; the additional data is
+`"HPD1:" + <path>`, so a file moved to another path does not decrypt. The Functions read every `/_data` file through
+`functions/_lib/sealed.js` `readDataJson()` (imported CryptoKey kept per isolate; a plain file on a sealed path is
+refused). `scripts/check-sealed.mjs` (build, QA, deploy step) fails on an unencrypted paid file or on a paid key /
+paid agency text in a public one. Key setup: docs/INSTALL.md "Paid data key".
 
 `appOdds` = `{ maxPoints, Resident: [label at 0 … maxPoints points], Nonresident: [...], target: { Resident, Nonresident }, poolStart: {...}, targetLabel }` for Oregon (`maxPoints` = max(20, highest point row + 1); above it the app's label does not change) and `{ maxPoints: 0, Resident: [label], Nonresident: [label], secondChoicePct }` for Idaho. Labels are the apps' own (`"12%"`, `"0.6%"`, `"NO APPS"`, `"N/A"`, `"GEN"`, `"Unavailable"`, `"Varies by unit"`). Made by `engine/<state>.js` `oddsTable(hunt)`.
 
@@ -113,13 +124,16 @@ Idaho and New Mexico adapters must never produce points.
 | POST /api/revenuecat/webhook | Authorization header = `REVENUECAT_WEBHOOK_AUTH` | updates cached entitlements |
 | GET /api/hunts?state=&year=&huntCode= | optional | reads `/_data/<state>/<year>/index.json` (never the full data) → `{state, year, status, verifiedAt, access, paid, hunts, sources}`; public fields for all; when entitled every top-level field + `pointKey` + `appOdds` |
 | GET /api/hunt?state=&code=[&year=] (or `&id=`) | optional | `{state, year, status, verifiedAt, access: "included"\|"locked", paid, hunt, sources}`; `hunt` = `publicFields` (incl. public `details`) when locked, the whole record (all `details`, `appOdds`) when entitled; 404 `{code: "not-found"\|"no-data"\|"coming-soon"}` |
-| GET/POST/DELETE /api/saved-hunts | session | `{huntId,note}` |
+| GET /api/w/hunt?state=&code= | session + `all_states` or `western` | western state's paid fields (docs/WESTERN-DATA.md); 403 `subscription_required` otherwise |
+| GET /api/w/planner?state=&group=&part= | session + the state included (western: `all_states` or `western`; Idaho: `state_idaho` or `all_states`) | one paid part of a state's Western planner inputs (odds records, paid hunt features, planner history lines) from `/_data/w/<slug>/planner/` (docs/WESTERN-PLANNER.md); 403 `subscription_required`, 404 `not-found`/`no-data`, 400 bad input; `cache-control: private, no-store` |
+| GET /api/w/finder?state= | session + `all_states` or `western` | Hunt Finder Pro filter figures for one western state; 403 otherwise |
+| GET/POST/DELETE /api/saved-hunts | session | `{huntId,note}`; western hunts `w:<slug>:<code>` (answers add `state`, `code`) |
 | GET/PUT /api/plans | session | Five-Year plan JSON per hunter profile |
-| GET/PUT /api/profile | session | hunter profiles `[{id,name,residency,points}]` |
+| GET/PUT /api/profile | session | hunter profiles `[{id,name,residency,points}]`; also `western` (the Western planner's WHP-PROFILE, D1 `western_profiles`, strict validation in `functions/_lib/western-profile.js`, `null` deletes it; a PUT without `profiles` leaves the hunter profiles alone) and `westernUpdatedAt` |
 | POST /api/report-data | – | `{state,huntCode,year,issue,explanation,source,email?}` → `{ok:true,id}` |
 | POST /api/account/delete | session + `{confirm:"DELETE"}` | hard-deletes user + all rows, clears cookie → `{ok:true}` |
 
-`Access` = `{ states: { [slug]: "included" | "locked" | "coming-soon" }, plan: string|null, source: "revenuecat"|"none" }`.
+`Access` = `{ states: { [slug]: "included" | "locked" | "coming-soon" }, western: { [slug]: "included" | "locked" }, plan: string|null, source: "revenuecat"|"none" }` (`western`: the 10 western states, included only via `all_states` or `western`; docs/WESTERN-DATA.md).
 Entitlement IDs are config, not hardcoded in logic: `state_<slug_with_underscores>`, `all_states`, and the apps' existing entitlements in `APP_ENTITLEMENTS` (see `functions/_lib/entitlements.js`): OR HuntPlan's RevenueCat entitlement `pro` (alias `OR Hunt Plan Pro`, products `orhuntplan_pro_monthly` / `orhuntplan_pro_yearly`, from `states/or/src/pack/identity.js`) → `["oregon"]`. A map key may be an entitlement ID or a product ID (an entitlement unlocks the states of its ID and of the product it was bought with). `REVENUECAT_ENTITLEMENT_MAP` (JSON) is merged over the defaults, e.g. `{"pro": []}` turns the app mapping off. Functions keep parsed `/_data` files per isolate (LRU, 300 files).
 RevenueCat app user ID = HuntPlan user id (one customer ID across web, iOS, Android).
 
@@ -142,6 +156,7 @@ Static pages render a mount element; `public/js/<name>.js` enhances it. Without 
 | /account/ | `<div id="account-app">` | `/js/account.js` (sign in/up, My Access, profiles, saved hunts, delete account) |
 | /account/reset/ | `<div id="reset-app">` | `/js/account.js` |
 | /five-year-plan/ | `<div id="planner">` | `/js/planner.js` |
+| /plan/ | `<div id="western-plan">` | `/js/western-plan.js` (engine: `/engine/western/`, docs/WESTERN-PLANNER.md) |
 | /pricing/ | `<div id="plans" data-src="/api/offerings">` | `/js/pricing.js` |
 | /report-data/ | `<form id="report-form">` | `/js/report.js` (POST /api/report-data, mailto fallback) |
 

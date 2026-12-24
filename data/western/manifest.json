@@ -1,0 +1,864 @@
+{
+  "format": "huntplan-western-manifest/1",
+  "generatedBy": "scripts/sync-western-data.mjs",
+  "app": {
+    "repo": "jemmons25/ORHUNTPLAN",
+    "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b"
+  },
+  "generated": "2026-12-24T03:31:29Z",
+  "shared": {
+    "state-data/_shared/DRAW_SYSTEMS.md": {
+      "sha256": "3a23ffd35eb8a80571fc6a8c9c971c0a6d3f1e556dfddb2853031e718b1ee567",
+      "bytes": 56489
+    },
+    "state-data/_shared/APP_FORMAT.md": {
+      "sha256": "617477e0024b09abd2bf319929deca26ef0d232abd1a6330e2e5b33a01f5ffee",
+      "bytes": 5523
+    },
+    "state-data/_shared/PLANNER_FORMAT.md": {
+      "sha256": "18637b883b481a3a3d63040c9a706d886802bf4af7dc9eb63c7802551c73840c",
+      "bytes": 9392
+    }
+  },
+  "states": {
+    "alaska": {
+      "st": "AK",
+      "agency": "Alaska Department of Fish and Game",
+      "joinKey": "hunt_key",
+      "check": "AK: hunts 1613 (no id 0), odds 2540, regulations 999, draws 18, glossary 168, join key hunt_key; problems: 0",
+      "generated": "2026-12-24T03:24:05Z",
+      "huntPages": true,
+      "files": {
+        "state-data/ak/app/check.txt": {
+          "sha256": "82a55f46c644fa308af4402b28cb954215a4da4726ecb9acb0aadf1e63df7a28",
+          "bytes": 110
+        },
+        "state-data/ak/app/hunts.json": {
+          "sha256": "7e6d34a6bacb3368619247a2a1a27cd895b34cc4a3d4c2b32a7e674922badb52",
+          "bytes": 13772789,
+          "records": 1613
+        },
+        "state-data/ak/app/odds.json": {
+          "sha256": "2c2de4c4c2620baa6333c001258622e14e044ef6c1fca976a3d917893ee12bc9",
+          "bytes": 3188436,
+          "records": 2540
+        },
+        "state-data/ak/app/draws.json": {
+          "sha256": "3c680f009d00a8fcfebaa8c5a87e1833f35e3466383ebdd4945df5dbec6d2389",
+          "bytes": 125300,
+          "records": 18
+        },
+        "state-data/ak/app/regulations.json": {
+          "sha256": "10a5815747f821bf316961f73b4bf274598ca3e7f41521df3a9399dcd39cbb40",
+          "bytes": 1559797,
+          "records": 999
+        },
+        "state-data/ak/app/glossary.json": {
+          "sha256": "d2447d4965f46448de9cf1f70d49d3a790e82108bc2b2a7a41f093919c5ba7f8",
+          "bytes": 155675,
+          "records": 168
+        },
+        "planner-data/ak/planner.json": {
+          "sha256": "ce1b70418ca95dcf161562169c18b836f5acb412b381f62d6375d10023e5b063",
+          "bytes": 10935933,
+          "records": {
+            "point_systems": 8,
+            "history": 301,
+            "costs": 56,
+            "hunt_features": 1169
+          }
+        }
+      },
+      "counts": {
+        "hunt_records": 1613,
+        "hunts": 1169,
+        "hunt_lines_attached": 1613,
+        "hunt_lines_unattached": 0,
+        "hunts_current": 1169,
+        "hunts_with_other_years": 444,
+        "odds_records": 2540,
+        "odds_attached": 2540,
+        "odds_unattached": 0,
+        "odds_by_residency": {
+          "R": 915,
+          "NR": 927,
+          "combined": 698
+        },
+        "odds_with_computed_label": 0,
+        "odds_with_no_odds_reason": 1790,
+        "draws": 18,
+        "regulations": 999,
+        "glossary": 168,
+        "planner_history": 301,
+        "planner_history_attached": 301,
+        "planner_history_unattached": 0,
+        "planner_hunt_features": 1169,
+        "planner_hunt_features_attached": 1169,
+        "planner_hunt_features_unattached": 0
+      },
+      "drawSystemsSection": "d0180d72abd09389050f799aab13b9a66088b63c702d7767bb836f1cec5d6b9c"
+    },
+    "arizona": {
+      "st": "AZ",
+      "agency": "Arizona Game and Fish Department",
+      "joinKey": "hunt_key",
+      "check": "AZ: hunts 1313 (no id 0), odds 2626, regulations 1062, draws 23, glossary 143, join key hunt_key; problems: 0",
+      "generated": "2026-12-24T02:28:39Z",
+      "huntPages": true,
+      "files": {
+        "state-data/az/app/check.txt": {
+          "sha256": "29f788d0a42406d46fe6ea5915fe8807c01beafa7fae9cb9dfff4f94adcbd16d",
+          "bytes": 111
+        },
+        "state-data/az/app/hunts.json": {
+          "sha256": "056cea0af4e352594cc8a5c3d8a79016c7afd418b8faf7a91e87586c664aba69",
+          "bytes": 9454095,
+          "records": 1313
+        },
+        "state-data/az/app/odds.json": {
+          "sha256": "24f020a0af2cc452174b747ecfed853ac8083803231276441fe2749f654681bc",
+          "bytes": 18522761,
+          "records": 2626
+        },
+        "state-data/az/app/draws.json": {
+          "sha256": "bfed07b9035641ec862396833684caadd338b2a66a296a301dbbbc6a24b20c40",
+          "bytes": 539562,
+          "records": 23
+        },
+        "state-data/az/app/regulations.json": {
+          "sha256": "97633f807def5df5e1a2381cf62fa201661a3232f15acdb3969b6319c489236b",
+          "bytes": 2884251,
+          "records": 1062
+        },
+        "state-data/az/app/glossary.json": {
+          "sha256": "419a4834d4137cdbb05ea7c4f20b4cd64d7ab17cccc559709f67a1d69be7e648",
+          "bytes": 185058,
+          "records": 143
+        },
+        "planner-data/az/planner.json": {
+          "sha256": "332badf6117865e240cf9e306941dd0d3ad625754c09c6446d7d529407b564fb",
+          "bytes": 48414093,
+          "records": {
+            "point_systems": 5,
+            "history": 6947,
+            "costs": 45,
+            "hunt_features": 1313
+          }
+        }
+      },
+      "counts": {
+        "hunt_records": 1313,
+        "hunts": 1313,
+        "hunt_lines_attached": 1313,
+        "hunt_lines_unattached": 0,
+        "hunts_current": 1313,
+        "hunts_with_other_years": 0,
+        "odds_records": 2626,
+        "odds_attached": 2626,
+        "odds_unattached": 0,
+        "odds_by_residency": {
+          "R": 1313,
+          "NR": 1313
+        },
+        "odds_with_computed_label": 1420,
+        "odds_with_no_odds_reason": 1298,
+        "draws": 23,
+        "regulations": 1062,
+        "glossary": 143,
+        "planner_history": 6947,
+        "planner_history_attached": 2011,
+        "planner_history_unattached": 4936,
+        "planner_hunt_features": 1313,
+        "planner_hunt_features_attached": 1313,
+        "planner_hunt_features_unattached": 0
+      },
+      "drawSystemsSection": "bc3ecdf82ffa786e270d84e3f386bc2cba07fb39f6a2168b6d4af986e42625f1"
+    },
+    "california": {
+      "st": "CA",
+      "agency": "California Department of Fish and Wildlife",
+      "joinKey": "hunt_id",
+      "check": "CA: hunts 232 (no id 0), odds 232, regulations 803, draws 34, glossary 125, join key hunt_id; problems: 0",
+      "generated": "2026-12-24T03:30:34Z",
+      "huntPages": true,
+      "files": {
+        "state-data/ca/app/check.txt": {
+          "sha256": "1b1d8950208f8b0374db7b3445e4b865ee9430be70e217edb10a882f4d2b9e92",
+          "bytes": 107
+        },
+        "state-data/ca/app/hunts.json": {
+          "sha256": "ef42dc155b773a392ea3013f93fc97fb79ce3a23c99d39a5c99f75ec222ca033",
+          "bytes": 2249466,
+          "records": 232
+        },
+        "state-data/ca/app/odds.json": {
+          "sha256": "bf3bb467336a398ccf89ff80ec900476c2455c7ac8c69626d258a96cfb7bd669",
+          "bytes": 1303738,
+          "records": 232
+        },
+        "state-data/ca/app/draws.json": {
+          "sha256": "6f4f4d39299d4a9dc95f983d70a728302217826aaa3a325057f3d49b73fd9706",
+          "bytes": 346034,
+          "records": 34
+        },
+        "state-data/ca/app/regulations.json": {
+          "sha256": "ffb46dcf0dc5f0714dbf039ca3248017bac77b087dc725f9d9f31591229f51c5",
+          "bytes": 1639967,
+          "records": 803
+        },
+        "state-data/ca/app/glossary.json": {
+          "sha256": "f5bb5a3fbdf9f857c66ce707e7a0e9f065e91ac31c80b9ce1bacdd40e228b8bd",
+          "bytes": 145677,
+          "records": 125
+        },
+        "planner-data/ca/planner.json": {
+          "sha256": "97ea8e0ba96c37c56885dc37fd56e36966f716d8db29d78ae3d96fe01a8d39b8",
+          "bytes": 5012518,
+          "records": {
+            "point_systems": 6,
+            "history": 235,
+            "costs": 24,
+            "hunt_features": 232
+          }
+        }
+      },
+      "counts": {
+        "hunt_records": 232,
+        "hunts": 232,
+        "hunt_lines_attached": 232,
+        "hunt_lines_unattached": 0,
+        "hunts_current": 232,
+        "hunts_with_other_years": 0,
+        "odds_records": 232,
+        "odds_attached": 232,
+        "odds_unattached": 0,
+        "odds_by_residency": {
+          "combined": 232
+        },
+        "odds_with_computed_label": 82,
+        "odds_with_no_odds_reason": 150,
+        "draws": 34,
+        "regulations": 803,
+        "glossary": 125,
+        "planner_history": 235,
+        "planner_history_attached": 200,
+        "planner_history_unattached": 35,
+        "planner_hunt_features": 232,
+        "planner_hunt_features_attached": 232,
+        "planner_hunt_features_unattached": 0
+      },
+      "drawSystemsSection": "9ac8924312a2d972e5f614652a5155d3eb4bd531983629b830c6453e4c6cac1d"
+    },
+    "colorado": {
+      "st": "CO",
+      "agency": "Colorado Parks and Wildlife",
+      "joinKey": "hunt_id",
+      "check": "CO: hunts 4034 (no id 0), odds 8068, regulations 2271, draws 24, glossary 137, join key hunt_id; problems: 0",
+      "generated": "2026-12-24T03:31:29Z",
+      "huntPages": true,
+      "files": {
+        "state-data/co/app/check.txt": {
+          "sha256": "d7ef4a72c407be5479a260e8c590fdca35c82d1b9d004e47415aeada21c731b4",
+          "bytes": 110
+        },
+        "state-data/co/app/hunts.json": {
+          "sha256": "1c3d43c6079e507835d9718e0251b2a54a7488f57527ce4275112b7861b1eb91",
+          "bytes": 41892308,
+          "records": 4034
+        },
+        "state-data/co/app/odds.json": {
+          "sha256": "de9fc82bb6fbb7747ca4cde04b1c5e53b8bc0d75d831b306d472fca41569797c",
+          "bytes": 39168246,
+          "records": 8068
+        },
+        "state-data/co/app/draws.json": {
+          "sha256": "bdb384e42d56a772e5c7b8e827a2b83a1a509a1389e8cdcf3e6c698ecf357595",
+          "bytes": 147892,
+          "records": 24
+        },
+        "state-data/co/app/regulations.json": {
+          "sha256": "7b106a8bf07167ba3d2e5a11076e191e5d75b6d6218ddaad06ab04b1add6f33d",
+          "bytes": 3125957,
+          "records": 2271
+        },
+        "state-data/co/app/glossary.json": {
+          "sha256": "2706d80e288df9615e19d0d60211d0248581119cd11afdc3b989f401023e1cec",
+          "bytes": 143379,
+          "records": 137
+        },
+        "planner-data/co/planner.json": {
+          "sha256": "7e108d68087e60507ff0d66edc2958c92f4fa96ce9a46f3d2191b9e1192590f6",
+          "bytes": 63739418,
+          "records": {
+            "point_systems": 11,
+            "history": 5666,
+            "costs": 26,
+            "hunt_features": 4034
+          }
+        }
+      },
+      "counts": {
+        "hunt_records": 4034,
+        "hunts": 4034,
+        "hunt_lines_attached": 4034,
+        "hunt_lines_unattached": 0,
+        "hunts_current": 4034,
+        "hunts_with_other_years": 0,
+        "odds_records": 8068,
+        "odds_attached": 8068,
+        "odds_unattached": 0,
+        "odds_by_residency": {
+          "R": 4034,
+          "NR": 4034
+        },
+        "odds_with_computed_label": 5798,
+        "odds_with_no_odds_reason": 2270,
+        "draws": 24,
+        "regulations": 2271,
+        "glossary": 137,
+        "planner_history": 5666,
+        "planner_history_attached": 5666,
+        "planner_history_unattached": 0,
+        "planner_hunt_features": 4034,
+        "planner_hunt_features_attached": 4034,
+        "planner_hunt_features_unattached": 0
+      },
+      "drawSystemsSection": "a4564116f778d2b8cdaa13e68b01f3158da3ef4abfd3a98c80775e265c476f2c"
+    },
+    "montana": {
+      "st": "MT",
+      "agency": "Montana Fish, Wildlife & Parks",
+      "joinKey": "hunt_id",
+      "check": "MT: hunts 1846 (no id 0), odds 2854, regulations 1704, draws 74, glossary 150, join key hunt_id; problems: 0",
+      "generated": "2026-12-24T02:57:47Z",
+      "huntPages": true,
+      "files": {
+        "state-data/mt/app/check.txt": {
+          "sha256": "c94bc176e48a373d1d2587e5d15cd08d3c260761bbfed29e3c6ce850ccb9c52c",
+          "bytes": 110
+        },
+        "state-data/mt/app/hunts.json": {
+          "sha256": "ea20774e2500712f71345f607d51d2b745f4a6ae291b1b6e6959016b2568c3f2",
+          "bytes": 13653974,
+          "records": 1846
+        },
+        "state-data/mt/app/odds.json": {
+          "sha256": "6ebcbeada39c772bbb1e5f7c3ec9459fa5a3f8d522917e0b5eaeae3c9857899b",
+          "bytes": 9333521,
+          "records": 2854
+        },
+        "state-data/mt/app/draws.json": {
+          "sha256": "267cda430665eb02eb3b32b198089a80134b79b54e4450d95850f816ad15089d",
+          "bytes": 563302,
+          "records": 74
+        },
+        "state-data/mt/app/regulations.json": {
+          "sha256": "39ee29315c6b5b28e131a6b9e555e9eb9de4839d7768d5e74ae05e261e60de62",
+          "bytes": 2565963,
+          "records": 1704
+        },
+        "state-data/mt/app/glossary.json": {
+          "sha256": "f23e6cf09bd5c3c16121fa486e1b13c3fa9a15c6b2481d960c3de0e6ae495c9d",
+          "bytes": 152927,
+          "records": 150
+        },
+        "planner-data/mt/planner.json": {
+          "sha256": "b22668b49e2d347574799e0b2673b9f69cb1990367d5e781e5e110d85b5704ad",
+          "bytes": 26920124,
+          "records": {
+            "point_systems": 2,
+            "history": 1175,
+            "costs": 51,
+            "hunt_features": 1427
+          }
+        }
+      },
+      "counts": {
+        "hunt_records": 1846,
+        "hunts": 1455,
+        "hunt_lines_attached": 1846,
+        "hunt_lines_unattached": 0,
+        "hunts_current": 1455,
+        "hunts_with_other_years": 0,
+        "odds_records": 2854,
+        "odds_attached": 2854,
+        "odds_unattached": 0,
+        "odds_by_residency": {
+          "R": 1427,
+          "NR": 1427
+        },
+        "odds_with_computed_label": 1637,
+        "odds_with_no_odds_reason": 1189,
+        "draws": 74,
+        "regulations": 1704,
+        "glossary": 150,
+        "planner_history": 1175,
+        "planner_history_attached": 1050,
+        "planner_history_unattached": 125,
+        "planner_hunt_features": 1427,
+        "planner_hunt_features_attached": 1427,
+        "planner_hunt_features_unattached": 0
+      },
+      "drawSystemsSection": "3044d2b741bcb13ef4db0f2939186edc5d8e46d713351d52dfc22e28725642fd"
+    },
+    "new-mexico": {
+      "st": "NM",
+      "agency": "New Mexico Department of Game and Fish",
+      "joinKey": "hunt_key",
+      "check": "NM: hunts 2667 (no id 0), odds 6127, regulations 868, draws 44, glossary 262, join key hunt_key; problems: 0",
+      "generated": "2026-12-24T01:48:53Z",
+      "huntPages": true,
+      "files": {
+        "state-data/nm/app/check.txt": {
+          "sha256": "abe57d2efa16411417e8880b37bf8dd1993808f5cbda90af96382fb269194068",
+          "bytes": 110
+        },
+        "state-data/nm/app/hunts.json": {
+          "sha256": "03e1f97932b7c6b4be37f3c1fcd15364cd49d973e5dcf20d0fec94d8e2a97157",
+          "bytes": 17550767,
+          "records": 2667
+        },
+        "state-data/nm/app/odds.json": {
+          "sha256": "0bae36c19717fe9316688a87464ee07ac43b216c1cf4f2ea65f21e543b9f190a",
+          "bytes": 12812839,
+          "records": 6127
+        },
+        "state-data/nm/app/draws.json": {
+          "sha256": "0291dee348e649b80b4ecfe301a0857e6dd648a85c767a98471813f19c09994d",
+          "bytes": 321119,
+          "records": 44
+        },
+        "state-data/nm/app/regulations.json": {
+          "sha256": "e402c64e1af5ea6b6ece79b390caba08e2135889dc6de37c42abf054a8c20cfa",
+          "bytes": 1353796,
+          "records": 868
+        },
+        "state-data/nm/app/glossary.json": {
+          "sha256": "c395adfc7734bf9dcbcc7545210179b353ca6bbf87322514f19fb5321c0e03e3",
+          "bytes": 255702,
+          "records": 262
+        },
+        "planner-data/nm/planner.json": {
+          "sha256": "d69100bb4b88f789efc826d73e8ff979abc0fef82ebd16ee1d57d6b45b2a46d7",
+          "bytes": 29719614,
+          "records": {
+            "point_systems": 2,
+            "history": 3686,
+            "costs": 102,
+            "hunt_features": 2600
+          }
+        }
+      },
+      "counts": {
+        "hunt_records": 2667,
+        "hunts": 2600,
+        "hunt_lines_attached": 2667,
+        "hunt_lines_unattached": 0,
+        "hunts_current": 1505,
+        "hunts_with_other_years": 0,
+        "odds_records": 6127,
+        "odds_attached": 6127,
+        "odds_unattached": 0,
+        "odds_by_residency": {
+          "R": 2600,
+          "NR": 2600,
+          "combined": 927
+        },
+        "odds_with_computed_label": 2113,
+        "odds_with_no_odds_reason": 3494,
+        "draws": 44,
+        "regulations": 868,
+        "glossary": 262,
+        "planner_history": 3686,
+        "planner_history_attached": 2751,
+        "planner_history_unattached": 935,
+        "planner_hunt_features": 2600,
+        "planner_hunt_features_attached": 2600,
+        "planner_hunt_features_unattached": 0
+      },
+      "drawSystemsSection": "b73646eb1d3d675cdd4cb112e385c7e69dd883bec2c654c575c747e638de74b8"
+    },
+    "nevada": {
+      "st": "NV",
+      "agency": "Nevada Department of Wildlife",
+      "joinKey": "hunt_id",
+      "check": "NV: hunts 1139 (no id 0), odds 2278, regulations 958, draws 41, glossary 128, join key hunt_id; problems: 0",
+      "generated": "2026-12-24T02:32:28Z",
+      "huntPages": true,
+      "files": {
+        "state-data/nv/app/check.txt": {
+          "sha256": "8e4b8f07ca564febd3aa989fe26f89656a266edd7269d19086891e174aff2cdb",
+          "bytes": 109
+        },
+        "state-data/nv/app/hunts.json": {
+          "sha256": "a6bfe9eda5e9b98c683ea65d8aa8a3b599d8d0c53af794bc87ddc0a24e64f6a7",
+          "bytes": 8350278,
+          "records": 1139
+        },
+        "state-data/nv/app/odds.json": {
+          "sha256": "c33a3011125e07502b710b6b702ff8e854c792fbdee9bd0aade3340d5f473e3b",
+          "bytes": 7239470,
+          "records": 2278
+        },
+        "state-data/nv/app/draws.json": {
+          "sha256": "7320f603a8618160a3e00d4040b69600d552a0a955fff2e65390f24f26ec0221",
+          "bytes": 397103,
+          "records": 41
+        },
+        "state-data/nv/app/regulations.json": {
+          "sha256": "93235652ca04e10ebb1d14bc09a5d478d9720439056e3f834ab515780397ec63",
+          "bytes": 1921718,
+          "records": 958
+        },
+        "state-data/nv/app/glossary.json": {
+          "sha256": "2dce3c0c8abae6e3cba196d26d30ba3d9d9e0d7ac6933f05ad555a15b98e2bcc",
+          "bytes": 138658,
+          "records": 128
+        },
+        "planner-data/nv/planner.json": {
+          "sha256": "85eda90681bb3740d136dc2679d0c610a1e5207ca7e70131bf622d7fc2b734a6",
+          "bytes": 19326236,
+          "records": {
+            "point_systems": 8,
+            "history": 2044,
+            "costs": 33,
+            "hunt_features": 1092
+          }
+        }
+      },
+      "counts": {
+        "hunt_records": 1139,
+        "hunts": 1092,
+        "hunt_lines_attached": 1092,
+        "hunt_lines_unattached": 47,
+        "hunts_current": 1092,
+        "hunts_with_other_years": 0,
+        "odds_records": 2278,
+        "odds_attached": 2184,
+        "odds_unattached": 94,
+        "odds_by_residency": {
+          "R": 1139,
+          "NR": 1139
+        },
+        "odds_with_computed_label": 911,
+        "odds_with_no_odds_reason": 1367,
+        "draws": 41,
+        "regulations": 958,
+        "glossary": 128,
+        "planner_history": 2044,
+        "planner_history_attached": 881,
+        "planner_history_unattached": 1163,
+        "planner_hunt_features": 1092,
+        "planner_hunt_features_attached": 1092,
+        "planner_hunt_features_unattached": 0
+      },
+      "drawSystemsSection": "cd06e2f0f50b1e0118ede6e4edd3b0c834ec780ad17dcdecc62b411652ba47b1"
+    },
+    "utah": {
+      "st": "UT",
+      "agency": "Utah Division of Wildlife Resources",
+      "joinKey": "hunt_id",
+      "check": "UT: hunts 1444 (no id 0), odds 2865, regulations 1916, draws 37, glossary 167, join key hunt_id; problems: 0",
+      "generated": "2026-12-24T03:31:06Z",
+      "huntPages": true,
+      "files": {
+        "state-data/ut/app/check.txt": {
+          "sha256": "3061528c8e35dd73d50e5caecd22ea75346821f940aebfe0e5c3a5260ae941d0",
+          "bytes": 110
+        },
+        "state-data/ut/app/hunts.json": {
+          "sha256": "982cd2546affa36141ea90ff77ad783ece1277b53f9d4bfafb4e10e0838e9089",
+          "bytes": 24293582,
+          "records": 1444
+        },
+        "state-data/ut/app/odds.json": {
+          "sha256": "237c0a47af6b485cef6a4850af6617e7de54202eb2e55b7205004d7bfba852e8",
+          "bytes": 20675222,
+          "records": 2865
+        },
+        "state-data/ut/app/draws.json": {
+          "sha256": "b85d340a3088fe08429dd438e57cbce9f0eea053659f5e9cdfe0e51c81ad145c",
+          "bytes": 278254,
+          "records": 37
+        },
+        "state-data/ut/app/regulations.json": {
+          "sha256": "a17a34f52809c4a399cf8642b1fe0a98ca9d6db16cee96a02662f905b4cfb6c5",
+          "bytes": 3441386,
+          "records": 1916
+        },
+        "state-data/ut/app/glossary.json": {
+          "sha256": "b327b24a399d63547166f62a8557fbf65e1a5baed9c6c6f5fb8cae235aab5595",
+          "bytes": 227879,
+          "records": 167
+        },
+        "planner-data/ut/planner.json": {
+          "sha256": "d06592dd625955c0bcc36bcc5ba8700242376df78a62744805a789c33e9e3cda",
+          "bytes": 30961684,
+          "records": {
+            "point_systems": 14,
+            "history": 2142,
+            "costs": 116,
+            "hunt_features": 1444
+          }
+        }
+      },
+      "counts": {
+        "hunt_records": 1444,
+        "hunts": 1444,
+        "hunt_lines_attached": 1444,
+        "hunt_lines_unattached": 0,
+        "hunts_current": 1444,
+        "hunts_with_other_years": 0,
+        "odds_records": 2865,
+        "odds_attached": 2865,
+        "odds_unattached": 0,
+        "odds_by_residency": {
+          "R": 1421,
+          "NR": 1421,
+          "combined": 23
+        },
+        "odds_with_computed_label": 1739,
+        "odds_with_no_odds_reason": 1154,
+        "draws": 37,
+        "regulations": 1916,
+        "glossary": 167,
+        "planner_history": 2142,
+        "planner_history_attached": 2142,
+        "planner_history_unattached": 0,
+        "planner_hunt_features": 1444,
+        "planner_hunt_features_attached": 1444,
+        "planner_hunt_features_unattached": 0
+      },
+      "drawSystemsSection": "d7c896f203a02e3a702beee73aff679628bfe8d7b59eb78cf02c1bad4b762b09"
+    },
+    "washington": {
+      "st": "WA",
+      "agency": "Washington Department of Fish and Wildlife",
+      "joinKey": "hunt_key",
+      "check": "WA: hunts 1112 (no id 0), odds 2224, regulations 853, draws 21, glossary 231, join key hunt_key; problems: 0",
+      "generated": "2026-12-24T01:55:14Z",
+      "huntPages": true,
+      "files": {
+        "state-data/wa/app/check.txt": {
+          "sha256": "4b7feb01c7cc8671f6469e487d07927674d5fcd49b57da45346c61e94f3527e5",
+          "bytes": 110
+        },
+        "state-data/wa/app/hunts.json": {
+          "sha256": "e58ef078990097c6ec8bc78318b24ff755b49c48aeebe1162122bd79d356ae36",
+          "bytes": 14248959,
+          "records": 1112
+        },
+        "state-data/wa/app/odds.json": {
+          "sha256": "36991c466d5c6c492f125861c421b7794c4a8085bfdf2334c98a48a5b2d0abab",
+          "bytes": 2433320,
+          "records": 2224
+        },
+        "state-data/wa/app/draws.json": {
+          "sha256": "07d8436cdb62290ee8f01f3d79f59206ad6bb03104809e3089679b57c5673d5e",
+          "bytes": 163255,
+          "records": 21
+        },
+        "state-data/wa/app/regulations.json": {
+          "sha256": "9dac1229348a36b0c825542a93a855cedb834951551485f075dd684eeacbc211",
+          "bytes": 2046153,
+          "records": 853
+        },
+        "state-data/wa/app/glossary.json": {
+          "sha256": "da74f1c593226bc43ad7b584ce141f98d7a9d1ad25b0623e45b600d90710a263",
+          "bytes": 309693,
+          "records": 231
+        },
+        "planner-data/wa/planner.json": {
+          "sha256": "b5ea8b9c6e9b3ee5fdeb8550ab99fda8d427c9d7dbf7694e95a4846a23860e42",
+          "bytes": 8919136,
+          "records": {
+            "point_systems": 9,
+            "history": 2017,
+            "costs": 52,
+            "hunt_features": 1112
+          }
+        }
+      },
+      "counts": {
+        "hunt_records": 1112,
+        "hunts": 1112,
+        "hunt_lines_attached": 1112,
+        "hunt_lines_unattached": 0,
+        "hunts_current": 1112,
+        "hunts_with_other_years": 0,
+        "odds_records": 2224,
+        "odds_attached": 2224,
+        "odds_unattached": 0,
+        "odds_by_residency": {
+          "R": 1112,
+          "NR": 1112
+        },
+        "odds_with_computed_label": 0,
+        "odds_with_no_odds_reason": 2224,
+        "draws": 21,
+        "regulations": 853,
+        "glossary": 231,
+        "planner_history": 2017,
+        "planner_history_attached": 847,
+        "planner_history_unattached": 1170,
+        "planner_hunt_features": 1112,
+        "planner_hunt_features_attached": 1112,
+        "planner_hunt_features_unattached": 0
+      },
+      "drawSystemsSection": "c946277ab973301d10e057d7536add6d82aa6881115b275fe8ea59b11ed4878f"
+    },
+    "wyoming": {
+      "st": "WY",
+      "agency": "Wyoming Game and Fish Department",
+      "joinKey": "hunt_id",
+      "check": "WY: hunts 1063 (no id 0), odds 3329, regulations 548, draws 100, glossary 335, join key hunt_id; problems: 0",
+      "generated": "2026-12-24T03:23:57Z",
+      "huntPages": true,
+      "files": {
+        "state-data/wy/app/check.txt": {
+          "sha256": "15827945feae1d6838d3d62e27e01834c5bf9c0acac6ed39d829d6bad8db38f4",
+          "bytes": 110
+        },
+        "state-data/wy/app/hunts.json": {
+          "sha256": "f8e69533496000895889fc0e84aa9231365058e59ecf6224e0418049da96a758",
+          "bytes": 15812812,
+          "records": 1063
+        },
+        "state-data/wy/app/odds.json": {
+          "sha256": "46a9b690c8ed8372bade62ac090055f0f1f383d548606064843ba82114437e4d",
+          "bytes": 5992478,
+          "records": 3329
+        },
+        "state-data/wy/app/draws.json": {
+          "sha256": "0838cb5d495ad44174fe58bf9d3606185a5f85a248f10256ab5a7f904e7a27ee",
+          "bytes": 1013583,
+          "records": 100
+        },
+        "state-data/wy/app/regulations.json": {
+          "sha256": "72d2de6306cfe442ea96455a0c83a499917e68d901b7196918948488b69efcc6",
+          "bytes": 1817190,
+          "records": 548
+        },
+        "state-data/wy/app/glossary.json": {
+          "sha256": "84e60e1dbc6038f3a858ddf3a85e9e53a529c0d6ce3fbdec4468d6728b8f0f2c",
+          "bytes": 353058,
+          "records": 335
+        },
+        "planner-data/wy/planner.json": {
+          "sha256": "666a8ed4cef4e1902fe2d0dffbc68d685b756fd53614cd08b84eda7d6a623d86",
+          "bytes": 31652651,
+          "records": {
+            "point_systems": 3,
+            "history": 3182,
+            "costs": 41,
+            "hunt_features": 1061
+          }
+        }
+      },
+      "counts": {
+        "hunt_records": 1063,
+        "hunts": 1063,
+        "hunt_lines_attached": 1063,
+        "hunt_lines_unattached": 0,
+        "hunts_current": 1063,
+        "hunts_with_other_years": 0,
+        "odds_records": 3329,
+        "odds_attached": 3329,
+        "odds_unattached": 0,
+        "odds_by_residency": {
+          "R": 1121,
+          "NR": 2199,
+          "combined": 9
+        },
+        "odds_with_computed_label": 752,
+        "odds_with_no_odds_reason": 701,
+        "draws": 100,
+        "regulations": 548,
+        "glossary": 335,
+        "planner_history": 3182,
+        "planner_history_attached": 2594,
+        "planner_history_unattached": 588,
+        "planner_hunt_features": 1061,
+        "planner_hunt_features_attached": 1061,
+        "planner_hunt_features_unattached": 0
+      },
+      "drawSystemsSection": "84501e22acd71c3695c5d3f092e75d3dfbf3418338dfc0b326effad55ab44513"
+    },
+    "idaho": {
+      "st": "ID",
+      "agency": "Idaho Department of Fish and Game",
+      "joinKey": "hunt_id",
+      "check": "ID: hunts 930 (no id 0), odds 1860, regulations 3186, draws 66, glossary 162, join key hunt_id; problems: 0",
+      "generated": "2026-12-24T03:25:50Z",
+      "huntPages": false,
+      "files": {
+        "state-data/id/app/check.txt": {
+          "sha256": "f761fb48389b0797aeaaf8b9f4d03ea682aad5b0ad120a762de1ad98a3cd8a13",
+          "bytes": 109
+        },
+        "state-data/id/app/hunts.json": {
+          "sha256": "6ae69dc1268a0edf24ad1728e70133815fc2d6912348b3a692b1fa203389a1ae",
+          "bytes": 9037113,
+          "records": 930
+        },
+        "state-data/id/app/odds.json": {
+          "sha256": "6e7e8a523137d8accb31fdb87862965cab6a51299ba7966f85baef548820b378",
+          "bytes": 2954495,
+          "records": 1860
+        },
+        "state-data/id/app/draws.json": {
+          "sha256": "0e3a19575b7c84e03e5f49beb1ac0f423655aba8938a498eb6971c161168781c",
+          "bytes": 600959,
+          "records": 66
+        },
+        "state-data/id/app/regulations.json": {
+          "sha256": "fe80b3044337c2c8d4145b9a4dd6ae86fa3ba46d1425556b448a821f6e6ecbf3",
+          "bytes": 3382102,
+          "records": 3186
+        },
+        "state-data/id/app/glossary.json": {
+          "sha256": "698241983d310edfcc0b5ef7dd6fe90e8fdf5c139f3ed2ae5856a98c8593d7cd",
+          "bytes": 199726,
+          "records": 162
+        },
+        "planner-data/id/planner.json": {
+          "sha256": "cb3a7573d50d2a7e05bad63614d11256fbfd14aa36c0681cb1d0fc143ed860de",
+          "bytes": 14838860,
+          "records": {
+            "point_systems": 3,
+            "history": 1227,
+            "costs": 45,
+            "hunt_features": 930
+          }
+        }
+      },
+      "counts": {
+        "hunt_records": 930,
+        "hunts": 930,
+        "hunt_lines_attached": 930,
+        "hunt_lines_unattached": 0,
+        "hunts_current": 930,
+        "hunts_with_other_years": 0,
+        "odds_records": 1860,
+        "odds_attached": 1860,
+        "odds_unattached": 0,
+        "odds_by_residency": {
+          "R": 930,
+          "NR": 930
+        },
+        "odds_with_computed_label": 1202,
+        "odds_with_no_odds_reason": 580,
+        "draws": 66,
+        "regulations": 3186,
+        "glossary": 162,
+        "planner_history": 1227,
+        "planner_history_attached": 1227,
+        "planner_history_unattached": 0,
+        "planner_hunt_features": 930,
+        "planner_hunt_features_attached": 930,
+        "planner_hunt_features_unattached": 0
+      },
+      "drawSystemsSection": "1cad1a09bf80e84ead66f0e5f7ce26f5cc9bc92fa95de1050670185de1d53b63"
+    }
+  }
+}

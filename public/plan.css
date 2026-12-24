@@ -1,0 +1,41 @@
+/* Western planner (/plan/, public/js/western-plan.js). Built from the site's own variables and the planner
+   classes in app.css (pl-*, hp-*) and the Pro lock in hunts.css; no new colours or fonts. */
+.wp-state-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin: 14px 0 22px; }
+.wp-state-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.wp-state-card h3 { font-size: 1.1rem; margin-bottom: 2px; }
+.wp-state-card details summary { cursor: pointer; font-weight: 600; color: var(--forest-2); font-size: .9rem; }
+.wp-kinds { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+.wp-systems { padding-left: 1.1em; margin: 6px 0; font-size: .9rem; }
+.wp-systems li + li { margin-top: 6px; }
+.wp-systems p { margin: 2px 0; }
+.wp-hunter { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); padding: 14px 16px; display: grid; gap: 12px; }
+.wp-hunter + .wp-hunter { margin-top: 12px; }
+.wp-points-box summary { cursor: pointer; font-weight: 600; color: var(--forest-2); }
+.wp-points-box[open] summary { margin-bottom: 8px; }
+.wp-points { margin-top: 10px; }
+.wp-points label { display: grid; gap: 2px; font-size: .88rem; }
+.wp-sub { font: 600 .95rem var(--font-body); margin: 14px 0 6px; }
+.wp-strategy { display: grid; gap: 4px; margin-top: 12px; }
+.wp-code { display: grid; gap: 8px; }
+.wp-code textarea { width: 100%; font: .85rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.wp-term { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 8px; }
+.wp-term > summary { cursor: pointer; list-style-position: outside; }
+.wp-term-h { display: inline; font-size: 1.15rem; margin: 0; }
+.wp-section { margin-top: 14px; }
+.wp-section h4 { font-size: 1rem; margin-bottom: 6px; }
+.wp-line details { font-size: .86rem; }
+.wp-line details summary { cursor: pointer; color: var(--forest-2); font-weight: 600; }
+.wp-line ul { margin: 4px 0; padding-left: 1.2em; }
+.wp-line p { margin: 0; }
+.wp-flag { justify-self: start; font-size: .8rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: #fbefd9; color: #74430f; }
+.wp-why, .wp-chance, .wp-years, .wp-cost, .wp-reach { font-size: .88rem; }
+.wp-label { display: block; font-size: .78rem; color: var(--muted); font-style: italic; }
+.wp-forecast { font-size: .8rem; color: var(--muted); }
+.wp-locked { display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; color: var(--muted); }
+.wp-lock { margin: 12px 0; padding: 16px 18px; }
+.wp-lock h4 { font-size: 1.05rem; margin: 0; }
+.wp-deadlines { padding-left: 1.4em; margin: 4px 0; font-size: .9rem; }
+.wp-state { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; margin-top: 10px; }
+.wp-state summary { cursor: pointer; }
+.wp-state h3 { font: 600 .8rem var(--font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--olive); margin: 12px 0 4px; }
+.wp-earlier table { font-size: .82rem; }

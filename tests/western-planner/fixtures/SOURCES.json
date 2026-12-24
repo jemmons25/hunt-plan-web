@@ -1,0 +1,298 @@
+{
+ "built_by": "planner/tools/build_fixtures.mjs",
+ "built_utc": "2026-12-24T03:27:07.716Z",
+ "note": "Test fixture built by planner/tools/build_fixtures.mjs from the agency files named in fixture_of; not the state's planner.json (that is _planner/<ST>/planner.json, written by the planner-data job).",
+ "slices": [
+  {
+   "state": "MT",
+   "hunts": "/home/user/huntplan-states/MTHUNTPLAN/app/hunts.json",
+   "odds": "/home/user/huntplan-states/MTHUNTPLAN/app/odds.json",
+   "draws": "/home/user/huntplan-states/MTHUNTPLAN/data/MT_2026_draws.json",
+   "picks": [
+    "410-20 elk",
+    "410-21 elk",
+    "250-46 elk",
+    "411-general-elk-2 elk",
+    "004-00 elk"
+   ],
+   "draw_ids": [
+    "MT-PREFERENCE-POINT-ONLY-2026",
+    "MT-PREFERENCE-POINT-ONLY-2027",
+    "MT-BONUS-POINT-ONLY-2026",
+    "MT-BONUS-POINT-ONLY-2027",
+    "MT-ELK-PERMIT-2027",
+    "MT-NR-COMBO-2027",
+    "MT-SURPLUS-2026",
+    "MT-ELK-PERMIT-2026",
+    "MT-NR-COMBO-2026",
+    "MT-OTC-B-2026",
+    "MT-R-GENERAL-2026",
+    "MT-ELK-B-2026"
+   ]
+  },
+  {
+   "state": "ID",
+   "hunts": "/home/user/huntplan-states/IDHUNTPLAN/app/hunts.json",
+   "odds": "/home/user/huntplan-states/IDHUNTPLAN/app/odds.json",
+   "draws": "/home/user/huntplan-states/IDHUNTPLAN/data/ID_2026_draws.json",
+   "picks": [
+    "3001 moose",
+    "2121 elk",
+    "2128 elk",
+    "Panhandle A elk",
+    "8503 black bear",
+    "1001 deer"
+   ],
+   "draw_ids": [
+    "ID-CH-EXTRA-1-2026",
+    "ID-DEPREDATION-2026",
+    "ID-CH-1-2026",
+    "ID-CH-2-2026",
+    "ID-CH-LEFTOVER-2026",
+    "ID-CH-1-2027",
+    "ID-CH-MSG-1-2026",
+    "ID-CH-MSG-2-2026",
+    "ID-CH-MSG-LEFTOVER-2026",
+    "ID-CH-MSG-1-2027",
+    "ID-NR-GENERAL-2026-1",
+    "ID-NR-GENERAL-2026-2",
+    "ID-NR-GENERAL-2027-1",
+    "ID-NR-GENERAL-2027-2",
+    "ID-NR-DAV-2026",
+    "ID-NR-DAV-2027",
+    "ID-R-GENERAL-2026",
+    "ID-NR-SECOND-TAGS-2026",
+    "ID-RETURNED-TAG-SALES-2026",
+    "ID-NR-JR-MENTORED-2026",
+    "ID-R-GENERAL-2027",
+    "ID-NR-SECOND-TAGS-2027",
+    "ID-RETURNED-TAG-SALES-2027",
+    "ID-NR-JR-MENTORED-2027"
+   ]
+  },
+  {
+   "state": "NM",
+   "hunts": "/home/user/orhuntplan/state-data/nm/app/hunts.json",
+   "odds": "/home/user/orhuntplan/state-data/nm/app/odds.json",
+   "draws": "/home/user/orhuntplan/state-data/nm/app/draws.json",
+   "picks": [
+    "BER-1-100 bear",
+    "BER-1-100-Y2027 bear",
+    "ELK-3-204 elk",
+    "DER-3-286 deer",
+    "ELK-2-B1-ES-PUB elk",
+    "DER-30-B1-FAD-PUB deer"
+   ],
+   "draw_ids": [
+    "NM-DRAW2-BIG-GAME-2026",
+    "NM-DRAW1-BEAR-TURKEY-2026",
+    "NM-DRAW2-BIG-GAME-2027",
+    "NM-DRAW1-BEAR-TURKEY-2027"
+   ]
+  },
+  {
+   "state": "WY",
+   "hunts": "/home/user/orhuntplan/state-data/wy/app/hunts.json",
+   "odds": "/home/user/orhuntplan/state-data/wy/app/odds.json",
+   "draws": "/home/user/huntplan-states/WYHUNTPLAN/data/WY_2026_draws.json",
+   "picks": [
+    "007-1 elk",
+    "007-2 elk",
+    "002-GEN elk",
+    "025-1 moose"
+   ],
+   "draw_ids": [
+    "WY-POINTS-NR-EDA-2026",
+    "WY-POINTS-NR-EDA-2027",
+    "WY-NR-ELK-REGULAR-2027",
+    "WY-NR-ELK-SPECIAL-2027",
+    "WY-POINTS-MOOSE-SHEEP-2026",
+    "WY-POINTS-MOOSE-SHEEP-2027",
+    "WY-NR-MOOSE-2027",
+    "WY-R-ELK-2026",
+    "WY-OTC-R-GENERAL-ELK-DEER-2026",
+    "WY-NR-ELK-REGULAR-2026",
+    "WY-NR-ELK-SPECIAL-2026",
+    "WY-NR-LANDOWNER-ELK-2026",
+    "WY-R-LANDOWNER-2026",
+    "WY-LEFTOVER-2026",
+    "WY-NR-MOOSE-2026",
+    "WY-R-MOOSE-2026",
+    "WY-R-MOOSE-2027"
+   ]
+  },
+  {
+   "state": "NV",
+   "hunts": "/home/user/orhuntplan/state-data/nv/app/hunts.json",
+   "odds": "/home/user/orhuntplan/state-data/nv/app/odds.json",
+   "draws": "/home/user/huntplan-states/NVHUNTPLAN/data/NV_2026_draws.json",
+   "picks": [
+    "2251 pronghorn",
+    "4256 elk"
+   ],
+   "draw_ids": [
+    "NV-BG-MAIN-2027",
+    "NV-BG-POINTS-2026",
+    "NV-BG-MAIN-2026",
+    "NV-BG-SILVER-STATE-2027",
+    "NV-BG-NR-GUIDED-2027",
+    "NV-BG-SILVER-STATE-2026",
+    "NV-BG-NR-GUIDED-2026"
+   ]
+  },
+  {
+   "state": "UT",
+   "hunts": "/home/user/huntplan-states/UTHUNTPLAN/app/hunts.json",
+   "odds": "/home/user/huntplan-states/UTHUNTPLAN/app/odds.json",
+   "draws": "/home/user/huntplan-states/UTHUNTPLAN/data/UT_2026_draws.json",
+   "picks": [
+    "EB3000 elk",
+    "DB1502 deer",
+    "DB1000 deer"
+   ],
+   "draw_ids": [
+    "UT-BIGGAME-2026",
+    "UT-BIGGAME-2027",
+    "UT-REMAINING-JUL7-2026"
+   ]
+  },
+  {
+   "state": "WY",
+   "hunts": "/home/user/orhuntplan/state-data/wy/app/hunts.json",
+   "odds": "/home/user/orhuntplan/state-data/wy/app/odds.json",
+   "draws": "/home/user/huntplan-states/WYHUNTPLAN/data/WY_2026_draws.json",
+   "picks": [
+    "001-1 elk",
+    "001-1 bighorn sheep",
+    "016-4 elk"
+   ],
+   "draw_ids": [
+    "WY-NR-LANDOWNER-ELK-2026",
+    "WY-R-LANDOWNER-2026",
+    "WY-NR-ELK-REGULAR-2026",
+    "WY-NR-ELK-SPECIAL-2026",
+    "WY-R-ELK-2026",
+    "WY-LEFTOVER-2026",
+    "WY-NR-SHEEP-2026",
+    "WY-R-SHEEP-2026"
+   ]
+  },
+  {
+   "state": "MT",
+   "hunts": "/home/user/huntplan-states/MTHUNTPLAN/app/hunts.json",
+   "odds": "/home/user/huntplan-states/MTHUNTPLAN/app/odds.json",
+   "draws": "/home/user/huntplan-states/MTHUNTPLAN/data/MT_2026_draws.json",
+   "picks": [
+    "100-00 deer",
+    "100-00 elk",
+    "004-01 deer"
+   ],
+   "draw_ids": [
+    "MT-DEER-B-2026",
+    "MT-ELK-B-2026",
+    "MT-NR-COMBO-2026"
+   ]
+  },
+  {
+   "state": "NV",
+   "hunts": "/home/user/orhuntplan/state-data/nv/app/hunts.json",
+   "odds": "/home/user/orhuntplan/state-data/nv/app/odds.json",
+   "draws": "/home/user/orhuntplan/state-data/nv/app/draws.json",
+   "picks": [
+    "2251 pronghorn",
+    "1106 mule deer",
+    "1331 mule deer"
+   ],
+   "draw_ids": [
+    "NV-BG-MAIN-2026",
+    "NV-BG-SILVER-STATE-2026",
+    "NV-BG-NR-GUIDED-2026"
+   ]
+  },
+  {
+   "state": "AK",
+   "hunts": "/home/user/orhuntplan/state-data/ak/app/hunts.json",
+   "odds": "/home/user/orhuntplan/state-data/ak/app/odds.json",
+   "draws": "/home/user/orhuntplan/state-data/ak/app/draws.json",
+   "picks": [
+    "DM160 moose",
+    "DM167 moose",
+    "DM335 moose",
+    "DM336 moose",
+    "DM337 moose",
+    "DM338 moose",
+    "DM339 moose",
+    "DM421 moose",
+    "DM837 moose",
+    "DM839 moose"
+   ],
+   "draw_ids": [
+    "AK-2026-DRAWING",
+    "AK-2026-UNDERSUBSCRIBED",
+    "AK-2027-DRAWING",
+    "AK-2027-UNDERSUBSCRIBED",
+    "AK-2026-LICENSES-TAGS"
+   ]
+  },
+  {
+   "state": "WA",
+   "hunts": "/home/user/orhuntplan/state-data/wa/app/hunts.json",
+   "odds": "/home/user/orhuntplan/state-data/wa/app/odds.json",
+   "draws": "/home/user/orhuntplan/state-data/wa/app/draws.json",
+   "picks": [
+    "GEN-ELK-ARCHERY-GENERAL-ELK-SEASONS-01 elk",
+    "GEN-ELK-MUZZLELOADER-GENERAL-ELK-SEASONS-01 elk",
+    "2046 elk",
+    "2069 elk"
+   ],
+   "draw_ids": [
+    "WA-SPECIAL-PERMIT-2026",
+    "WA-SPECIAL-POINTS-2026",
+    "WA-LICENSE-BIG-GAME-2026",
+    "WA-MULTI-SEASON-2026"
+   ]
+  },
+  {
+   "state": "CA",
+   "hunts": "/home/user/orhuntplan/state-data/ca/app/hunts.json",
+   "odds": "/home/user/orhuntplan/state-data/ca/app/odds.json",
+   "draws": "/home/user/orhuntplan/state-data/ca/app/draws.json",
+   "picks": [
+    "396 elk",
+    "A31 deer"
+   ],
+   "draw_ids": [
+    "CA-DEER-RESTRICTED-2026",
+    "CA-BGD-DEER-2026",
+    "CA-BGD-DEER-JUNIOR2-2026",
+    "CA-BGD-ELK-2026"
+   ]
+  },
+  {
+   "state": "CA",
+   "hunts": "/home/user/orhuntplan/state-data/ca/app/hunts.json",
+   "odds": "/home/user/orhuntplan/state-data/ca/app/odds.json",
+   "draws": "/home/user/orhuntplan/state-data/ca/app/draws.json",
+   "picks": [
+    "C deer"
+   ],
+   "draw_ids": [
+    "CA-BGD-DEER-2026",
+    "CA-DEER-LEFTOVER-2026"
+   ]
+  },
+  {
+   "state": "AZ",
+   "hunts": "/home/user/orhuntplan/state-data/az/app/hunts.json",
+   "odds": "/home/user/orhuntplan/state-data/az/app/odds.json",
+   "draws": "/home/user/orhuntplan/state-data/az/app/draws.json",
+   "picks": [
+    "3163 elk"
+   ],
+   "draw_ids": [
+    "AZ-PE-2026",
+    "AZ-PE-FIRSTCOME-2026"
+   ]
+  }
+ ]
+}

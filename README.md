@@ -25,11 +25,12 @@ Runs stay green until these are done; each run's summary says what was skipped. 
 1. GitHub secrets `CLOUDFLARE_API_TOKEN` (Pages: Edit + D1: Edit) and `CLOUDFLARE_ACCOUNT_ID` → the site deploys.
 2. `npx wrangler login` and `npm run db:create` once; put the `database_id` in `wrangler.toml` via a pull request → accounts work, migrations run on every deploy.
 3. GitHub secret `APP_REPO_TOKEN` + *Read and write* workflow permissions → app data syncs.
-4. Server secrets (`SESSION_SECRET`, `REVENUECAT_*`, …) as GitHub secrets → **Actions → Set Cloudflare Pages secrets**.
-5. Turn off Cloudflare's own Git builds if the project is Git-connected.
-6. **Actions → Sync app data and deploy → Run workflow** with *require_deploy* ticked → green, no warnings.
-7. `WEBSITE_DISPATCH_TOKEN` + notify file in the app repo → app pushes update the site.
-8. RevenueCat webhook → [docs/REVENUECAT.md](docs/REVENUECAT.md).
+4. Paid data key: run `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"` once and add the output as GitHub secret `PAID_DATA_KEY` → the build encrypts the Pro data with it; a deploy without it stops ([docs/INSTALL.md](docs/INSTALL.md#paid-data-key)).
+5. Server secrets (`SESSION_SECRET`, `REVENUECAT_*`, …, and `PAID_DATA_KEY`) as GitHub secrets → **Actions → Set Cloudflare Pages secrets** (environment *both*).
+6. Turn off Cloudflare's own Git builds if the project is Git-connected.
+7. **Actions → Sync app data and deploy → Run workflow** with *require_deploy* ticked → green, no warnings.
+8. `WEBSITE_DISPATCH_TOKEN` + notify file in the app repo → app pushes update the site.
+9. RevenueCat webhook → [docs/REVENUECAT.md](docs/REVENUECAT.md).
 
 Workflows: `sync-and-deploy.yml` (main: sync, check, migrate, deploy), `ci.yml` (pull requests: check, then preview at `https://pr-<n>.hunt-plan.pages.dev`), `set-pages-secrets.yml` (manual: copy server secrets to Cloudflare).
 

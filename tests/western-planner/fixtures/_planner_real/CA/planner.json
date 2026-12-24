@@ -1,0 +1,2754 @@
+{
+ "state": "CA",
+ "agency": "California Department of Fish and Wildlife",
+ "built_utc": "2026-12-24T01:55:04Z",
+ "format": "_shared/PLANNER_FORMAT.md",
+ "built_by": "_planner/CA/scripts/build_planner.py",
+ "computed_label": "Worked out by HuntPlan from California Department of Fish and Wildlife's published numbers. Not published by California Department of Fish and Wildlife.",
+ "from_files": [
+  "state-data/ca/app/hunts.json",
+  "state-data/ca/app/odds.json",
+  "state-data/ca/app/draws.json",
+  "CAHUNTPLAN/data/CA_unit_profiles.json",
+  "CAHUNTPLAN/data/CA_2025_harvest_by_hunt_deer.json",
+  "_planner/CA/build/CA_read_a.json (CDFW drawing statistics 2022-2026 and Digest deer tables 2022-2025)"
+ ],
+ "residency_note": "California publishes no separate resident and nonresident draw odds or applicant counts. Every history record is 'combined'.",
+ "point_systems": [
+  {
+   "system_id": "CA-PREF-DEER-PREMIUM",
+   "agency_name": "preference point (Modified Preference Point System)",
+   "kind": "preference",
+   "applies_to": {
+    "species": [
+     "deer"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "CA-BGD-DEER-2026",
+     "CA-POINTS-2026"
+    ]
+   },
+   "how_tags_are_split": [
+    {
+     "share_pct": 90,
+     "by": "points_rank"
+    },
+    {
+     "share_pct": 10,
+     "by": "random_no_points"
+    }
+   ],
+   "split_note": "Premium deer hunts. Under 10 tags: exactly one tag is drawn at random. CDFW prints each hunt's own split (Tag Quota, Preference Point Tag Quota, Random Tag Quota) in its drawing statistics; HuntPlan uses those printed numbers, never a percent it works out.",
+   "first_choice_only": true,
+   "first_choice_note": "Points count only on the first choice. Second and third choices are drawn after all first choices, by random number, with points ignored, and do not cost points.",
+   "points_per_year_max": 1,
+   "buy_without_applying": {
+    "allowed": true,
+    "draw_id": "CA-POINTS-2026",
+    "code": "PD",
+    "fee_resident": null,
+    "fee_nonresident": null,
+    "fee_note": "No separate point fee is printed. A point needs the annual hunting license and the First-Deer Tag Drawing Application (see costs)."
+   },
+   "points_lost_when": "You lose all accumulated deer preference points when you are drawn for a premium tag as your first choice, whether or not the hunt fills. Points for a species go to zero after five years in a row of not applying for that species (CDFW: \"You also lose all accumulated preference points for any species if you do not participate in the drawing for that species for five (5) consecutive years.\").",
+   "waiting_period_years": null,
+   "waiting_period_note": "No waiting period is printed for deer.",
+   "source": [
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 20,
+     "quote": "Under a Modified Preference Point System drawing, tag quotas for each hunt are split into two portions: one portion awarded by preference point drawings; the other portion awarded in Draw-By-Choice drawings."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+     "page": 35,
+     "quote": "Preference Point Drawings. Tags are awarded based on the following order of priority: an applicant’s hunt choice (first choice only for deer), accumulated point totals by species (highest to lowest), and computer-generated random number (lowest to highest)."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+     "page": 35,
+     "quote": "Draw-By-Choice Drawings. Tags are awarded according to an applicant’s hunt choice and computer-generated random number (lowest to highest), without consideration of accumulated points."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+     "page": 36,
+     "quote": "No applicant shall earn more than one (1) preference point per species, per drawing, for use in future drawings. Preference points are accumulated by species and shall not be transferred to another species or another person. Preference points are not zone or hunt specific."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 18,
+     "quote": "For the 2026 Big Game Drawing, 24 is the maximum number of preference points for any species a hunter can have. The CDFW started tracking preference points in 2002."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 68,
+     "quote": "You also lose all accumulated preference points for any species if you do not participate in the drawing for that species for five (5) consecutive years."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 21,
+     "quote": "Ninety percent (90%) of the individual zone or hunt tag quota shall be awarded using a Preference Point drawing."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 21,
+     "quote": "Ten percent (10%) of the individual zone or hunt tag quota shall be awarded using a Draw-by-Choice drawing."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 21,
+     "quote": "For zones or hunts with quotas less than ten (10) tags, one (1) tag shall be awarded using a Draw-by-Choice drawing."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/wildlife.ca.gov_Licensing_Hunting_Big-Game.html",
+     "page": null,
+     "quote": "Yes. If you are not drawn for your first choice premium tag, you earn one preference point, even if you are drawn for a premium tag as your second or third choice."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/wildlife.ca.gov_Licensing_Hunting_Big-Game.html",
+     "page": null,
+     "quote": "Yes. If you are drawn for your first choice premium tag, you lose all your deer preference points, whether or not the tag quota fills for that zone or hunt."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 68,
+     "quote": "To earn a preference point for deer the code is PD, elk is 499, pronghorn is 799 and bighorn sheep is 599."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 17,
+     "quote": "First Choice – Premium Deer Hunts or PD (Point Deer) – The preference point code may be used as the first choice to obtain a preference point without competing in the first choice round of the drawing."
+    }
+   ],
+   "party_rule": {
+    "method": "average",
+    "decimals": null,
+    "rounding": "not rounded (CDFW: 'Point averages shall not be rounded.')",
+    "source": [
+     {
+      "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 20,
+      "quote": "Determine the preference point value for party applications by averaging all party members’ preference points (total preference points of the party divided by the number of party members). Preference point averages are not rounded up or down."
+     },
+     {
+      "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+      "page": 36,
+      "quote": "For party applications, the department shall use the average preference point value of all party members"
+     },
+     {
+      "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+      "page": 36,
+      "quote": "No more than six persons shall apply together as a party for premium deer license tags."
+     }
+    ],
+    "party_size": "up to 6, residents and nonresidents together"
+   },
+   "entries_formula": null,
+   "entries_formula_null_reason": "A preference point system: applicants are ranked by points, then by random number. CDFW prints no formula that gives extra entries for points."
+  },
+  {
+   "system_id": "CA-PREF-DEER-APPRENTICE",
+   "agency_name": "preference point (apprentice deer hunts, J codes)",
+   "kind": "preference",
+   "applies_to": {
+    "species": [
+     "deer"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "CA-BGD-DEER-2026",
+     "CA-BGD-DEER-JUNIOR2-2026"
+    ],
+    "hunts": "apprentice deer hunts (hunt codes starting with J), juniors only"
+   },
+   "how_tags_are_split": [
+    {
+     "share_pct": 50,
+     "by": "points_rank"
+    },
+    {
+     "share_pct": 50,
+     "by": "random_no_points"
+    }
+   ],
+   "first_choice_only": true,
+   "points_per_year_max": 1,
+   "buy_without_applying": {
+    "allowed": true,
+    "draw_id": "CA-POINTS-2026",
+    "code": "PD",
+    "fee_resident": null,
+    "fee_nonresident": null,
+    "fee_note": "Same deer point as the premium deer system."
+   },
+   "points_lost_when": "Junior hunters with two deer applications lose all deer points if either application is drawn on its first choice. Points for a species go to zero after five years in a row of not applying for that species (CDFW: \"You also lose all accumulated preference points for any species if you do not participate in the drawing for that species for five (5) consecutive years.\").",
+   "waiting_period_years": null,
+   "source": [
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 21,
+     "quote": "Fifty percent (50%) of the hunt tag quota shall be awarded through a Preference Point drawing."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 21,
+     "quote": "Fifty percent (50%) of the hunt tag quota shall be awarded through a Draw-By-Choice drawing."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 67,
+     "quote": "Junior hunters submitting two applications in the drawing will earn one preference point if they are unsuccessful in their first choice tag on both applications. If they are successful in their first choice tag on either application their preference points will be reset to zero."
+    }
+   ],
+   "party_rule": {
+    "method": "average",
+    "decimals": null,
+    "rounding": "not rounded (CDFW: 'Point averages shall not be rounded.')",
+    "source": [
+     {
+      "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 20,
+      "quote": "Determine the preference point value for party applications by averaging all party members’ preference points (total preference points of the party divided by the number of party members). Preference point averages are not rounded up or down."
+     },
+     {
+      "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+      "page": 36,
+      "quote": "For party applications, the department shall use the average preference point value of all party members"
+     },
+     {
+      "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+      "page": 36,
+      "quote": "No more than six persons shall apply together as a party for premium deer license tags."
+     }
+    ],
+    "party_size": "up to 6, residents and nonresidents together"
+   },
+   "entries_formula": null,
+   "entries_formula_null_reason": "A preference point system: applicants are ranked by points, then by random number. CDFW prints no formula that gives extra entries for points."
+  },
+  {
+   "system_id": "CA-PREF-ELK",
+   "agency_name": "preference point (Modified Preference Point System)",
+   "kind": "preference",
+   "applies_to": {
+    "species": [
+     "elk"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "CA-BGD-ELK-2026",
+     "CA-POINTS-2026"
+    ]
+   },
+   "how_tags_are_split": [
+    {
+     "quota": 1,
+     "by_points": 0,
+     "random": 1
+    },
+    {
+     "quota": 2,
+     "by_points": 1,
+     "random": 1
+    },
+    {
+     "quota": 3,
+     "by_points": 2,
+     "random": 1
+    },
+    {
+     "quota": "4 or more",
+     "share_pct": 75,
+     "by": "points_rank",
+     "rest": "random_no_points"
+    }
+   ],
+   "split_note": "As CDFW prints it: 1 tag random; 2 tags 1 by points and 1 random; 3 tags 2 by points and 1 random; 4 or more, 75 percent by points and the rest random. CDFW prints each hunt's own split in its drawing statistics.",
+   "first_choice_only": null,
+   "first_choice_note": "One hunt choice only on the elk, pronghorn and bighorn sheep applications; there is no second choice.",
+   "points_per_year_max": 1,
+   "buy_without_applying": {
+    "allowed": true,
+    "draw_id": "CA-POINTS-2026",
+    "code": "499",
+    "fee_resident": null,
+    "fee_nonresident": null,
+    "fee_note": "No separate point fee is printed. A point needs the annual hunting license and the species' tag drawing application (see costs)."
+   },
+   "points_lost_when": "You lose all accumulated elk preference points if you are drawn for and pay for the tag (a hunter drawn who does not buy the tag keeps the points). Points for a species go to zero after five years in a row of not applying for that species (CDFW: \"You also lose all accumulated preference points for any species if you do not participate in the drawing for that species for five (5) consecutive years.\").",
+   "waiting_period_years": null,
+   "waiting_period_note": "No waiting period is printed.",
+   "nonresident_limit_note": "Only one nonresident may be drawn a year for elk and one for pronghorn; nonresidents cannot apply as a party.",
+   "source": [
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 20,
+     "quote": "Under a Modified Preference Point System drawing, tag quotas for each hunt are split into two portions: one portion awarded by preference point drawings; the other portion awarded in Draw-By-Choice drawings."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+     "page": 35,
+     "quote": "Preference Point Drawings. Tags are awarded based on the following order of priority: an applicant’s hunt choice (first choice only for deer), accumulated point totals by species (highest to lowest), and computer-generated random number (lowest to highest)."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+     "page": 35,
+     "quote": "Draw-By-Choice Drawings. Tags are awarded according to an applicant’s hunt choice and computer-generated random number (lowest to highest), without consideration of accumulated points."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+     "page": 36,
+     "quote": "No applicant shall earn more than one (1) preference point per species, per drawing, for use in future drawings. Preference points are accumulated by species and shall not be transferred to another species or another person. Preference points are not zone or hunt specific."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 18,
+     "quote": "For the 2026 Big Game Drawing, 24 is the maximum number of preference points for any species a hunter can have. The CDFW started tracking preference points in 2002."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 68,
+     "quote": "You also lose all accumulated preference points for any species if you do not participate in the drawing for that species for five (5) consecutive years."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 21,
+     "quote": "For quotas of one (1), the tag shall be awarded using a Draw-By-Choice drawing."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 21,
+     "quote": "For quotas of two (2), one (1) tag shall be awarded using a Preference Point drawing, and one (1) tag shall be awarded using a Draw-By-Choice drawing."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 21,
+     "quote": "For quotas of three (3), two (2) tags shall be awarded using a Preference Point drawing, and one (1) tag shall be awarded using a Draw-By-Choice drawing."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 21,
+     "quote": "For quotas of four (4) or more, seventy-five percent (75%) of the quota shall be awarded using a Preference Point drawing. The remaining portion of the quota shall be awarded using a Draw-by-Choice drawing."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 68,
+     "quote": "Elk, pronghorn and bighorn sheep - You lose all accumulated preference points for a species if you are drawn for and pay for the tag."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/wildlife.ca.gov_Licensing_Hunting_Big-Game.html",
+     "page": null,
+     "quote": "No. If you do not purchase the tag, you will not lose your preference points for that species."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 68,
+     "quote": "To earn a preference point for deer the code is PD, elk is 499, pronghorn is 799 and bighorn sheep is 599."
+    }
+   ],
+   "party_rule": {
+    "method": "average",
+    "decimals": null,
+    "rounding": "not rounded (CDFW: 'Point averages shall not be rounded.')",
+    "source": [
+     {
+      "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 20,
+      "quote": "Determine the preference point value for party applications by averaging all party members’ preference points (total preference points of the party divided by the number of party members). Preference point averages are not rounded up or down."
+     },
+     {
+      "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+      "page": 36,
+      "quote": "For party applications, the department shall use the average preference point value of all party members"
+     },
+     {
+      "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+      "page": 36,
+      "quote": "No more than two residents shall apply together as a party for elk license tags. Nonresidents shall not apply as a party for elk license tags."
+     }
+    ],
+    "party_size": "up to 2, residents only"
+   },
+   "entries_formula": null,
+   "entries_formula_null_reason": "A preference point system: applicants are ranked by points, then by random number. CDFW prints no formula that gives extra entries for points."
+  },
+  {
+   "system_id": "CA-PREF-PRONGHORN",
+   "agency_name": "preference point (Modified Preference Point System)",
+   "kind": "preference",
+   "applies_to": {
+    "species": [
+     "pronghorn"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "CA-BGD-PRONGHORN-2026",
+     "CA-POINTS-2026"
+    ]
+   },
+   "how_tags_are_split": [
+    {
+     "quota": 1,
+     "by_points": 0,
+     "random": 1
+    },
+    {
+     "quota": 2,
+     "by_points": 1,
+     "random": 1
+    },
+    {
+     "quota": 3,
+     "by_points": 2,
+     "random": 1
+    },
+    {
+     "quota": "4 or more",
+     "share_pct": 75,
+     "by": "points_rank",
+     "rest": "random_no_points"
+    }
+   ],
+   "split_note": "As CDFW prints it: 1 tag random; 2 tags 1 by points and 1 random; 3 tags 2 by points and 1 random; 4 or more, 75 percent by points and the rest random. CDFW prints each hunt's own split in its drawing statistics.",
+   "first_choice_only": null,
+   "first_choice_note": "One hunt choice only on the elk, pronghorn and bighorn sheep applications; there is no second choice.",
+   "points_per_year_max": 1,
+   "buy_without_applying": {
+    "allowed": true,
+    "draw_id": "CA-POINTS-2026",
+    "code": "799",
+    "fee_resident": null,
+    "fee_nonresident": null,
+    "fee_note": "No separate point fee is printed. A point needs the annual hunting license and the species' tag drawing application (see costs)."
+   },
+   "points_lost_when": "You lose all accumulated pronghorn preference points if you are drawn for and pay for the tag (a hunter drawn who does not buy the tag keeps the points). Points for a species go to zero after five years in a row of not applying for that species (CDFW: \"You also lose all accumulated preference points for any species if you do not participate in the drawing for that species for five (5) consecutive years.\").",
+   "waiting_period_years": null,
+   "waiting_period_note": "No waiting period is printed.",
+   "nonresident_limit_note": "Only one nonresident may be drawn a year for elk and one for pronghorn; nonresidents cannot apply as a party.",
+   "source": [
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 20,
+     "quote": "Under a Modified Preference Point System drawing, tag quotas for each hunt are split into two portions: one portion awarded by preference point drawings; the other portion awarded in Draw-By-Choice drawings."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+     "page": 35,
+     "quote": "Preference Point Drawings. Tags are awarded based on the following order of priority: an applicant’s hunt choice (first choice only for deer), accumulated point totals by species (highest to lowest), and computer-generated random number (lowest to highest)."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+     "page": 35,
+     "quote": "Draw-By-Choice Drawings. Tags are awarded according to an applicant’s hunt choice and computer-generated random number (lowest to highest), without consideration of accumulated points."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+     "page": 36,
+     "quote": "No applicant shall earn more than one (1) preference point per species, per drawing, for use in future drawings. Preference points are accumulated by species and shall not be transferred to another species or another person. Preference points are not zone or hunt specific."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 18,
+     "quote": "For the 2026 Big Game Drawing, 24 is the maximum number of preference points for any species a hunter can have. The CDFW started tracking preference points in 2002."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 68,
+     "quote": "You also lose all accumulated preference points for any species if you do not participate in the drawing for that species for five (5) consecutive years."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 21,
+     "quote": "For quotas of one (1), the tag shall be awarded using a Draw-By-Choice drawing."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 21,
+     "quote": "For quotas of two (2), one (1) tag shall be awarded using a Preference Point drawing, and one (1) tag shall be awarded using a Draw-By-Choice drawing."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 21,
+     "quote": "For quotas of three (3), two (2) tags shall be awarded using a Preference Point drawing, and one (1) tag shall be awarded using a Draw-By-Choice drawing."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 21,
+     "quote": "For quotas of four (4) or more, seventy-five percent (75%) of the quota shall be awarded using a Preference Point drawing. The remaining portion of the quota shall be awarded using a Draw-by-Choice drawing."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 68,
+     "quote": "Elk, pronghorn and bighorn sheep - You lose all accumulated preference points for a species if you are drawn for and pay for the tag."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/wildlife.ca.gov_Licensing_Hunting_Big-Game.html",
+     "page": null,
+     "quote": "No. If you do not purchase the tag, you will not lose your preference points for that species."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 68,
+     "quote": "To earn a preference point for deer the code is PD, elk is 499, pronghorn is 799 and bighorn sheep is 599."
+    }
+   ],
+   "party_rule": {
+    "method": "average",
+    "decimals": null,
+    "rounding": "not rounded (CDFW: 'Point averages shall not be rounded.')",
+    "source": [
+     {
+      "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 20,
+      "quote": "Determine the preference point value for party applications by averaging all party members’ preference points (total preference points of the party divided by the number of party members). Preference point averages are not rounded up or down."
+     },
+     {
+      "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+      "page": 36,
+      "quote": "For party applications, the department shall use the average preference point value of all party members"
+     },
+     {
+      "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+      "page": 36,
+      "quote": "No more than two residents shall apply together as a party for pronghorn antelope license tags. Nonresidents shall not apply as a party for pronghorn antelope license tags."
+     }
+    ],
+    "party_size": "up to 2, residents only"
+   },
+   "entries_formula": null,
+   "entries_formula_null_reason": "A preference point system: applicants are ranked by points, then by random number. CDFW prints no formula that gives extra entries for points."
+  },
+  {
+   "system_id": "CA-PREF-BIGHORN-SHEEP",
+   "agency_name": "preference point (Modified Preference Point System)",
+   "kind": "preference",
+   "applies_to": {
+    "species": [
+     "bighorn sheep"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "CA-BGD-SHEEP-2026",
+     "CA-POINTS-2026"
+    ]
+   },
+   "how_tags_are_split": [
+    {
+     "quota": 1,
+     "by_points": 0,
+     "random": 1
+    },
+    {
+     "quota": 2,
+     "by_points": 1,
+     "random": 1
+    },
+    {
+     "quota": 3,
+     "by_points": 2,
+     "random": 1
+    },
+    {
+     "quota": "4 or more",
+     "share_pct": 75,
+     "by": "points_rank",
+     "rest": "random_no_points"
+    }
+   ],
+   "split_note": "As CDFW prints it: 1 tag random; 2 tags 1 by points and 1 random; 3 tags 2 by points and 1 random; 4 or more, 75 percent by points and the rest random. CDFW prints each hunt's own split in its drawing statistics.",
+   "first_choice_only": null,
+   "first_choice_note": "One hunt choice only on the elk, pronghorn and bighorn sheep applications; there is no second choice.",
+   "points_per_year_max": 1,
+   "buy_without_applying": {
+    "allowed": true,
+    "draw_id": "CA-POINTS-2026",
+    "code": "599",
+    "fee_resident": null,
+    "fee_nonresident": null,
+    "fee_note": "No separate point fee is printed. A point needs the annual hunting license and the species' tag drawing application (see costs)."
+   },
+   "points_lost_when": "You lose all accumulated bighorn sheep preference points if you are drawn for and pay for the tag (a hunter drawn who does not buy the tag keeps the points). Points for a species go to zero after five years in a row of not applying for that species (CDFW: \"You also lose all accumulated preference points for any species if you do not participate in the drawing for that species for five (5) consecutive years.\").",
+   "waiting_period_years": null,
+   "waiting_period_note": "Bighorn sheep: once in a lifetime through the drawing (an applicant must never have drawn a California bighorn sheep tag). No waiting period is printed.",
+   "nonresident_limit_note": "CDFW's texts disagree: the Digest says not more than 10 percent of sheep tags go to nonresidents; CDFW's Big Game page says one nonresident a year.",
+   "source": [
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 20,
+     "quote": "Under a Modified Preference Point System drawing, tag quotas for each hunt are split into two portions: one portion awarded by preference point drawings; the other portion awarded in Draw-By-Choice drawings."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+     "page": 35,
+     "quote": "Preference Point Drawings. Tags are awarded based on the following order of priority: an applicant’s hunt choice (first choice only for deer), accumulated point totals by species (highest to lowest), and computer-generated random number (lowest to highest)."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+     "page": 35,
+     "quote": "Draw-By-Choice Drawings. Tags are awarded according to an applicant’s hunt choice and computer-generated random number (lowest to highest), without consideration of accumulated points."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+     "page": 36,
+     "quote": "No applicant shall earn more than one (1) preference point per species, per drawing, for use in future drawings. Preference points are accumulated by species and shall not be transferred to another species or another person. Preference points are not zone or hunt specific."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 18,
+     "quote": "For the 2026 Big Game Drawing, 24 is the maximum number of preference points for any species a hunter can have. The CDFW started tracking preference points in 2002."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 68,
+     "quote": "You also lose all accumulated preference points for any species if you do not participate in the drawing for that species for five (5) consecutive years."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 21,
+     "quote": "For quotas of one (1), the tag shall be awarded using a Draw-By-Choice drawing."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 21,
+     "quote": "For quotas of two (2), one (1) tag shall be awarded using a Preference Point drawing, and one (1) tag shall be awarded using a Draw-By-Choice drawing."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 21,
+     "quote": "For quotas of three (3), two (2) tags shall be awarded using a Preference Point drawing, and one (1) tag shall be awarded using a Draw-By-Choice drawing."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 21,
+     "quote": "For quotas of four (4) or more, seventy-five percent (75%) of the quota shall be awarded using a Preference Point drawing. The remaining portion of the quota shall be awarded using a Draw-by-Choice drawing."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 68,
+     "quote": "Elk, pronghorn and bighorn sheep - You lose all accumulated preference points for a species if you are drawn for and pay for the tag."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/wildlife.ca.gov_Licensing_Hunting_Big-Game.html",
+     "page": null,
+     "quote": "No. If you do not purchase the tag, you will not lose your preference points for that species."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 68,
+     "quote": "To earn a preference point for deer the code is PD, elk is 499, pronghorn is 799 and bighorn sheep is 599."
+    }
+   ],
+   "party_rule": {
+    "method": "not allowed",
+    "source": [
+     {
+      "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+      "page": 36,
+      "quote": "Applicants shall not apply as a party for bighorn sheep license tags."
+     }
+    ]
+   },
+   "entries_formula": null,
+   "entries_formula_null_reason": "A preference point system: applicants are ranked by points, then by random number. CDFW prints no formula that gives extra entries for points."
+  },
+  {
+   "system_id": "CA-SHARE-RANDOM",
+   "agency_name": "SHARE random drawing (no points)",
+   "kind": "none",
+   "applies_to": {
+    "species": [
+     "elk",
+     "deer",
+     "other"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "CA-SHARE-ELK-2026",
+     "CA-SHARE-OTHER-2026"
+    ]
+   },
+   "how_tags_are_split": [
+    {
+     "share_pct": 100,
+     "by": "random_no_points"
+    }
+   ],
+   "first_choice_only": null,
+   "points_per_year_max": 0,
+   "buy_without_applying": {
+    "allowed": false,
+    "draw_id": null,
+    "fee_resident": null,
+    "fee_nonresident": null
+   },
+   "points_lost_when": "No points are used, gained or lost.",
+   "waiting_period_years": null,
+   "party_rule": null,
+   "party_rule_null_reason": "SHARE party rules are not loaded here (SHARE has its own application system).",
+   "entries_formula": null,
+   "entries_formula_null_reason": "A random drawing; every application has one chance.",
+   "source": [
+    {
+     "file": "CAHUNTPLAN/sources/raw/wildlife.ca.gov_Hunting_SHARE.html",
+     "page": null,
+     "quote": "A non-refundable $15.12 application fee is charged for each Access Permit application."
+    }
+   ],
+   "note": "SHARE hunts are private-land access hunts drawn apart from the Big Game Drawing. CDFW's SHARE 2026 elk sheet says the permits are issued by a random draw and preference points are not gained or lost (CAHUNTPLAN inventory)."
+  }
+ ],
+ "same_year_limits": [
+  {
+   "limit_id": "CA-ONE-APPLICATION-ELK",
+   "kind": "one_of",
+   "draw_ids": [
+    "CA-BGD-ELK-2026"
+   ],
+   "species": [
+    "elk"
+   ],
+   "agency_words": "Except for apprentice deer hunt applicants, applicants shall not submit more than one drawing application for each species during the same license year.",
+   "applies_to": "both",
+   "note": "One elk application a year, with one hunt choice on it, so only one elk hunt can be applied for in a year.",
+   "source": [
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+     "page": 36,
+     "quote": "Except for apprentice deer hunt applicants, applicants shall not submit more than one drawing application for each species during the same license year."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 42,
+     "quote": "By law, you may only submit one application for each species. Any person submitting multiple applications for the same species will be rejected from the drawing and may be prosecuted."
+    }
+   ]
+  },
+  {
+   "limit_id": "CA-ONE-APPLICATION-PRONGHORN",
+   "kind": "one_of",
+   "draw_ids": [
+    "CA-BGD-PRONGHORN-2026"
+   ],
+   "species": [
+    "pronghorn"
+   ],
+   "agency_words": "Except for apprentice deer hunt applicants, applicants shall not submit more than one drawing application for each species during the same license year.",
+   "applies_to": "both",
+   "note": "One pronghorn application a year, with one hunt choice on it, so only one pronghorn hunt can be applied for in a year.",
+   "source": [
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+     "page": 36,
+     "quote": "Except for apprentice deer hunt applicants, applicants shall not submit more than one drawing application for each species during the same license year."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 42,
+     "quote": "By law, you may only submit one application for each species. Any person submitting multiple applications for the same species will be rejected from the drawing and may be prosecuted."
+    }
+   ]
+  },
+  {
+   "limit_id": "CA-ONE-APPLICATION-SHEEP",
+   "kind": "one_of",
+   "draw_ids": [
+    "CA-BGD-SHEEP-2026"
+   ],
+   "species": [
+    "bighorn sheep"
+   ],
+   "agency_words": "Except for apprentice deer hunt applicants, applicants shall not submit more than one drawing application for each species during the same license year.",
+   "applies_to": "both",
+   "note": "One bighorn sheep application a year, with one hunt choice on it, so only one bighorn sheep hunt can be applied for in a year.",
+   "source": [
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_T14_362_adopted_regulatory_language_doc224022.pdf",
+     "page": 36,
+     "quote": "Except for apprentice deer hunt applicants, applicants shall not submit more than one drawing application for each species during the same license year."
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 42,
+     "quote": "By law, you may only submit one application for each species. Any person submitting multiple applications for the same species will be rejected from the drawing and may be prosecuted."
+    }
+   ]
+  }
+ ],
+ "same_year_limits_note": "CDFW prints no rule that applying for one species bars applying for another: a hunter may apply for deer, elk, pronghorn and bighorn sheep in the same year. Deer: one First-Deer Tag Drawing Application with up to three hunt choices (points count on the first choice only); junior hunters may also send a Second-Deer Tag Drawing Application for apprentice hunts; a hunter may hold one premium deer tag and two deer tags a year (Digest pages 15-16). Not written as a blocking limit, because the three deer choices are on one application.",
+ "cost_notes": [
+  {
+   "note": "CDFW's texts disagree on the elk, pronghorn and bighorn sheep application fee: the fee tables (Digest page 7, Regulations booklet page 7, the Fees web page) print $8.38; one sentence on Digest page 42 says $8.13. The fee-table figure is used in costs.",
+   "source": {
+    "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+    "page": 42,
+    "quote": "All applicants must submit the $8.13 nonrefundable processing fee for their application."
+   }
+  },
+  {
+   "note": "License fees already include CDFW's application fee; agents add a handling fee.",
+   "source": {
+    "file": "CAHUNTPLAN/sources/raw/wildlife.ca.gov_Licensing_Hunting_Items.html",
+    "page": null,
+    "quote": "License fees include a 3% nonrefundable application fee, not to exceed $7.50 per item."
+   }
+  }
+ ],
+ "deadlines": "see state-data/ca/app/draws.json (draw_ids)",
+ "gaps": [
+  "CDFW publishes no separate resident and nonresident drawing figures. Every applicant and tag count in history is for all applicants together (residency 'combined').",
+  "CDFW prints no drawn count at any point level, for any species or year. The planner cannot give 'drawn out of applicants at your points' for California.",
+  "Elk, pronghorn and bighorn sheep: CDFW prints no tags drawn and no lowest point drawn for any year; only applicants at each point value and the tag quota split. 'Points needed last year' is not published for these species.",
+  "Deer: what was drawn (by the preference pool and by 1st, 2nd and 3rd choice in the random pool, and the highest and lowest point value that drew) is printed one year later in the next Digest. History has it for the 2022 to 2025 drawings; the 2026 drawing results will be in the 2027 Digest, which is not out.",
+  "History covers the drawings of 2022 to 2026 (five published years). Earlier drawing statistics exist on CDFW's page back to 2017; not loaded.",
+  "Hunter success: the 2026 Digest prints a 2025 success percent per hunt; elk harvest by hunt stops at 2022 and pronghorn at 2023 in CDFW's reports. No hunter-days by hunt are published.",
+  "Public land: CDFW publishes no public land share and no harvest split by land ownership. The measured share from public map layers is labelled as HuntPlan's measurement.",
+  "Wilderness or roadless: CDFW does not designate hunts this way; only a measured share from federal wilderness outlines is given.",
+  "Trophy indicators: only CDFW's deer tag class (premium, restricted, unrestricted) and the 2025 deer antler-class counts. No ages or buck:doe or bull:cow ratios by hunt are loaded. Tooth age lists exist (CAHUNTPLAN/sources/raw) but they cover only animals whose tooth was turned in.",
+  "Agency texts disagree (shown both ways in point_systems and costs): the elk, pronghorn and sheep application fee ($8.38 in the fee tables, $8.13 in one sentence) and the bighorn sheep nonresident limit (10 percent or one a year).",
+  "2027 fees, quotas and dates are not published yet.",
+  "CDFW's Digest deer drawing results table and its drawing statistics files disagree for these codes (the Digest line prints another code's quota and applicants; drawing results not used): 2024 A19; 2024 A20; 2024 A21; 2024 A24."
+ ],
+ "fixture_note": "Test fixture built by planner/tools/build_fixtures.mjs from the agency files named in fixture_of; not the state's planner.json (that is _planner/<ST>/planner.json, written by the planner-data job).",
+ "fixture_of": {
+  "path": "/home/user/huntplan-states/_planner/CA/planner.json",
+  "history_indexes": [
+   171
+  ],
+  "hunt_features_indexes": [
+   0
+  ],
+  "costs_indexes": [
+   0,
+   1,
+   3,
+   4
+  ],
+  "history_files": 0
+ },
+ "history": [
+  {
+   "hunt_id": "C",
+   "agency_code": "C",
+   "species": "deer",
+   "residency": "combined",
+   "match": "same code and description",
+   "match_note": "Same hunt code, and the description CDFW printed that year is the same (case, spacing and dash style ignored) as the hunt's 2026 Digest name or its 2026 drawing statistics description.",
+   "residency_note": "CDFW publishes no separate resident and nonresident drawing figures: every number is for all applicants together.",
+   "years": [
+    {
+     "year": 2026,
+     "applicants": 6504,
+     "applicants_basis": "first-choice applicants (CDFW: 'Total 1st Choice Applicants' / 'Total Applicants' on the deer files)",
+     "tags": 8150,
+     "tags_basis": "CDFW's Tag Quota for the drawing",
+     "tags_by_points": 7335,
+     "tags_random": 815,
+     "drawn": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [
+      {
+       "point_level": "24",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "23",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "23>22",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "22",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "21",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "20",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "20>19",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "19",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "19>18",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "18",
+       "applicants": 1,
+       "drawn": null
+      },
+      {
+       "point_level": "18>17",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "17",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "17>16",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "16",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "15",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "15>14",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "14",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "14>13",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "13",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "13>12",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "12",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "12>11",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "11",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "11>10",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "10",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "10>9",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "9",
+       "applicants": 2,
+       "drawn": null
+      },
+      {
+       "point_level": "9>8",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "8",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "8>7",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "7",
+       "applicants": 5,
+       "drawn": null
+      },
+      {
+       "point_level": "7>6",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "6",
+       "applicants": 4,
+       "drawn": null
+      },
+      {
+       "point_level": "6>5",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "5",
+       "applicants": 5,
+       "drawn": null
+      },
+      {
+       "point_level": "5>4",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "4",
+       "applicants": 19,
+       "drawn": null
+      },
+      {
+       "point_level": "4>3",
+       "applicants": 4,
+       "drawn": null
+      },
+      {
+       "point_level": "3",
+       "applicants": 30,
+       "drawn": null
+      },
+      {
+       "point_level": "3>2",
+       "applicants": 5,
+       "drawn": null
+      },
+      {
+       "point_level": "2",
+       "applicants": 64,
+       "drawn": null
+      },
+      {
+       "point_level": "2>1",
+       "applicants": 21,
+       "drawn": null
+      },
+      {
+       "point_level": "1",
+       "applicants": 332,
+       "drawn": null
+      },
+      {
+       "point_level": "1>0",
+       "applicants": 217,
+       "drawn": null
+      },
+      {
+       "point_level": "0",
+       "applicants": 5795,
+       "drawn": null
+      }
+     ],
+     "by_point_level_note": "Point values as CDFW prints them, sorted highest first (CDFW splits them across several files; source.files lists which values each line holds). Labels such as '8>7' or '2-3' and halves such as '7.5' are party averages that fall between whole points (CDFW: preference point averages are not rounded up). CDFW prints no drawn count at any point value.",
+     "source": {
+      "agency": "California Department of Fish and Wildlife",
+      "files": [
+       {
+        "file": "CAHUNTPLAN/sources/raw/CA_2026_draw_deer_zone_hunts_pts_0_to_7_points_doc247742.pdf",
+        "page": 1,
+        "line": "C C Zones General Seasons - Buck 8,150 7,335 815 6,504 0 5 0 4 0 5 0 19 4 30 5 64 21 332 217 5,795",
+        "point_levels_in_this_line": [
+         "8>7",
+         "7",
+         "7>6",
+         "6",
+         "6>5",
+         "5",
+         "5>4",
+         "4",
+         "4>3",
+         "3",
+         "3>2",
+         "2",
+         "2>1",
+         "1",
+         "1>0",
+         "0"
+        ]
+       },
+       {
+        "file": "CAHUNTPLAN/sources/raw/CA_2026_draw_deer_zone_hunts_pts_16_to_24_points_doc247744.pdf",
+        "page": 1,
+        "line": "C C Zones General Seasons - Buck 8,150 7,335 815 6,504 0 0 0 0 0 0 0 0 0 1 0 0 0 0",
+        "point_levels_in_this_line": [
+         "24",
+         "23",
+         "23>22",
+         "22",
+         "21",
+         "20",
+         "20>19",
+         "19",
+         "19>18",
+         "18",
+         "18>17",
+         "17",
+         "17>16",
+         "16"
+        ]
+       },
+       {
+        "file": "CAHUNTPLAN/sources/raw/CA_2026_draw_deer_zone_hunts_pts_8_to_15_points_doc247743.pdf",
+        "page": 1,
+        "line": "C C Zones General Seasons - Buck 8,150 7,335 815 6,504 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0",
+        "point_levels_in_this_line": [
+         "15",
+         "15>14",
+         "14",
+         "14>13",
+         "13",
+         "13>12",
+         "12",
+         "12>11",
+         "11",
+         "11>10",
+         "10",
+         "10>9",
+         "9",
+         "9>8",
+         "8"
+        ]
+       }
+      ]
+     },
+     "drawn_null_reason": "CDFW prints the deer drawing results one year later, in the next Digest; the 2027 Digest is not out yet.",
+     "agency_description": "C Zones General Seasons - Buck"
+    },
+    {
+     "year": 2025,
+     "applicants": 5965,
+     "applicants_basis": "first-choice applicants (CDFW: 'Total 1st Choice Applicants' / 'Total Applicants' on the deer files)",
+     "tags": 8150,
+     "tags_basis": "CDFW's Tag Quota for the drawing",
+     "tags_by_points": 7335,
+     "tags_random": 815,
+     "drawn": null,
+     "lowest_point_level_drawn": 0,
+     "by_point_level": [
+      {
+       "point_level": "23",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "22",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "22>21",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "21",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "21>20",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "20",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "20>19",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "19",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "19>18",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "18",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "18>17",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "17",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "17>16",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "16",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "16>15",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "15",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "15>14",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "14",
+       "applicants": 1,
+       "drawn": null
+      },
+      {
+       "point_level": "14>13",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "13",
+       "applicants": 1,
+       "drawn": null
+      },
+      {
+       "point_level": "13>12",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "12",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "12>11",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "11",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "11>10",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "10",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "10>9",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "9",
+       "applicants": 1,
+       "drawn": null
+      },
+      {
+       "point_level": "9>8",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "8",
+       "applicants": 2,
+       "drawn": null
+      },
+      {
+       "point_level": "8>7",
+       "applicants": 2,
+       "drawn": null
+      },
+      {
+       "point_level": "7",
+       "applicants": 4,
+       "drawn": null
+      },
+      {
+       "point_level": "7>6",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "6",
+       "applicants": 2,
+       "drawn": null
+      },
+      {
+       "point_level": "6>5",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "5",
+       "applicants": 13,
+       "drawn": null
+      },
+      {
+       "point_level": "5>4",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "4",
+       "applicants": 25,
+       "drawn": null
+      },
+      {
+       "point_level": "4>3",
+       "applicants": 3,
+       "drawn": null
+      },
+      {
+       "point_level": "3",
+       "applicants": 47,
+       "drawn": null
+      },
+      {
+       "point_level": "3>2",
+       "applicants": 18,
+       "drawn": null
+      },
+      {
+       "point_level": "2",
+       "applicants": 90,
+       "drawn": null
+      },
+      {
+       "point_level": "2>1",
+       "applicants": 22,
+       "drawn": null
+      },
+      {
+       "point_level": "1",
+       "applicants": 312,
+       "drawn": null
+      },
+      {
+       "point_level": "1>0",
+       "applicants": 197,
+       "drawn": null
+      },
+      {
+       "point_level": "0",
+       "applicants": 5225,
+       "drawn": null
+      }
+     ],
+     "by_point_level_note": "Point values as CDFW prints them, sorted highest first (CDFW splits them across several files; source.files lists which values each line holds). Labels such as '8>7' or '2-3' and halves such as '7.5' are party averages that fall between whole points (CDFW: preference point averages are not rounded up). CDFW prints no drawn count at any point value.",
+     "source": {
+      "agency": "California Department of Fish and Wildlife",
+      "files": [
+       {
+        "file": "_planner/CA/sources/raw/CA_2025_Deer_Tag_Drawing_Statistics_Zone_Hunts_by_Point_Values_0_to_7_Points_doc242669.pdf",
+        "page": 1,
+        "line": "C C Zones General Seasons - Buck 8,150 7,335 815 5,965 2 4 0 2 0 13 0 25 3 47 18 90 22 312 197 5,225",
+        "point_levels_in_this_line": [
+         "8>7",
+         "7",
+         "7>6",
+         "6",
+         "6>5",
+         "5",
+         "5>4",
+         "4",
+         "4>3",
+         "3",
+         "3>2",
+         "2",
+         "2>1",
+         "1",
+         "1>0",
+         "0"
+        ]
+       },
+       {
+        "file": "_planner/CA/sources/raw/CA_2025_Deer_Tag_Drawing_Statistics_Zone_Hunts_by_Point_Values_16_to_23_Points_doc242671.pdf",
+        "page": 1,
+        "line": "C C Zones General Seasons - Buck 8,150 7,335 815 5,965 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0",
+        "point_levels_in_this_line": [
+         "23",
+         "22",
+         "22>21",
+         "21",
+         "21>20",
+         "20",
+         "20>19",
+         "19",
+         "19>18",
+         "18",
+         "18>17",
+         "17",
+         "17>16",
+         "16",
+         "16>15"
+        ]
+       },
+       {
+        "file": "_planner/CA/sources/raw/CA_2025_Deer_Tag_Drawing_Statistics_Zone_Hunts_by_Point_Values_8_to_15_Points_doc242670.pdf",
+        "page": 1,
+        "line": "C C Zones General Seasons - Buck 8,150 7,335 815 5,965 0 0 1 0 1 0 0 0 0 0 0 0 1 0 2",
+        "point_levels_in_this_line": [
+         "15",
+         "15>14",
+         "14",
+         "14>13",
+         "13",
+         "13>12",
+         "12",
+         "12>11",
+         "11",
+         "11>10",
+         "10",
+         "10>9",
+         "9",
+         "9>8",
+         "8"
+        ]
+       },
+       {
+        "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+        "page": 29,
+        "line": "C 8,150 7,335 815 5,965 0 5,965 14 0 2,185 0 2,185 0"
+       }
+      ]
+     },
+     "drawn_note": "CDFW prints what was drawn by pool and by choice (below); it prints no single 'drawn' count.",
+     "deer_drawing_results": {
+      "tags_awarded_preference": 5965,
+      "highest_point_awarded_preference": 14,
+      "lowest_point_awarded_preference": 0,
+      "tags_awarded_random": 2185,
+      "random_to_1st_choice": 0,
+      "random_to_2nd_choice": 2185,
+      "random_to_3rd_choice": 0,
+      "first_choice_max_point_applicants": 0,
+      "total_first_choice_applicants": 5965
+     },
+     "lowest_point_level_basis": "CDFW's 'Lowest Point Value Awarded Tag in Preference Drawing' (a party average can be a fraction).",
+     "drawn_first_choice_computed": 5965,
+     "drawn_first_choice_formula": "Total Tags Awarded by Preference Drawing + Tags Awarded to 1st Choice Applicants (random drawing)",
+     "computed_label": "Worked out by HuntPlan from California Department of Fish and Wildlife's published numbers. Not published by California Department of Fish and Wildlife.",
+     "digest_agrees_with_statistics_file": true,
+     "agency_description": "C Zones General Seasons - Buck"
+    },
+    {
+     "year": 2024,
+     "applicants": 6913,
+     "applicants_basis": "first-choice applicants (CDFW: 'Total 1st Choice Applicants' / 'Total Applicants' on the deer files)",
+     "tags": 8150,
+     "tags_basis": "CDFW's Tag Quota for the drawing",
+     "tags_by_points": 7335,
+     "tags_random": 815,
+     "drawn": null,
+     "lowest_point_level_drawn": 0,
+     "by_point_level": [
+      {
+       "point_level": "22",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "21",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "21>20",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "20",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "20>19",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "19",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "19>18",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "18",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "18>17",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "17",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "17>16",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "16",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "16>15",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "15",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "15>14",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "14",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "14>13",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "13",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "13>12",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "12",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "12>11",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "11",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "11>10",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "10",
+       "applicants": 1,
+       "drawn": null
+      },
+      {
+       "point_level": "10>9",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "9",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "9>8",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "8",
+       "applicants": 1,
+       "drawn": null
+      },
+      {
+       "point_level": "8>7",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "7",
+       "applicants": 2,
+       "drawn": null
+      },
+      {
+       "point_level": "7>6",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "6",
+       "applicants": 4,
+       "drawn": null
+      },
+      {
+       "point_level": "6>5",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "5",
+       "applicants": 10,
+       "drawn": null
+      },
+      {
+       "point_level": "5>4",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "4",
+       "applicants": 21,
+       "drawn": null
+      },
+      {
+       "point_level": "4>3",
+       "applicants": 3,
+       "drawn": null
+      },
+      {
+       "point_level": "3",
+       "applicants": 54,
+       "drawn": null
+      },
+      {
+       "point_level": "3>2",
+       "applicants": 17,
+       "drawn": null
+      },
+      {
+       "point_level": "2",
+       "applicants": 108,
+       "drawn": null
+      },
+      {
+       "point_level": "2>1",
+       "applicants": 19,
+       "drawn": null
+      },
+      {
+       "point_level": "1",
+       "applicants": 359,
+       "drawn": null
+      },
+      {
+       "point_level": "1>0",
+       "applicants": 213,
+       "drawn": null
+      },
+      {
+       "point_level": "0",
+       "applicants": 6101,
+       "drawn": null
+      }
+     ],
+     "by_point_level_note": "Point values as CDFW prints them, sorted highest first (CDFW splits them across several files; source.files lists which values each line holds). Labels such as '8>7' or '2-3' and halves such as '7.5' are party averages that fall between whole points (CDFW: preference point averages are not rounded up). CDFW prints no drawn count at any point value.",
+     "source": {
+      "agency": "California Department of Fish and Wildlife",
+      "files": [
+       {
+        "file": "_planner/CA/sources/raw/CA_2024_Deer_Tag_Drawing_Statistics_Zone_Hunts_by_Point_Values_0_to_7_Points_doc229491.pdf",
+        "page": 1,
+        "line": "C C Zones General Seasons - Buck 8,150 7,335 815 6,913 2 0 4 0 10 0 21 3 54 17 108 19 359 213 6,101",
+        "point_levels_in_this_line": [
+         "7",
+         "7>6",
+         "6",
+         "6>5",
+         "5",
+         "5>4",
+         "4",
+         "4>3",
+         "3",
+         "3>2",
+         "2",
+         "2>1",
+         "1",
+         "1>0",
+         "0"
+        ]
+       },
+       {
+        "file": "_planner/CA/sources/raw/CA_2024_Deer_Tag_Drawing_Statistics_Zone_Hunts_by_Point_Values_15_to_22_Points_doc229493.pdf",
+        "page": 1,
+        "line": "C C Zones General Seasons - Buck 8,150 7,335 815 6,913 0 0 0 0 0 0 0 0 0 0 0 0 0 0",
+        "point_levels_in_this_line": [
+         "22",
+         "21",
+         "21>20",
+         "20",
+         "20>19",
+         "19",
+         "19>18",
+         "18",
+         "18>17",
+         "17",
+         "17>16",
+         "16",
+         "16>15",
+         "15"
+        ]
+       },
+       {
+        "file": "_planner/CA/sources/raw/CA_2024_Deer_Tag_Drawing_Statistics_Zone_Hunts_by_Point_Values_8_to_14_Points_doc229492.pdf",
+        "page": 1,
+        "line": "C C Zones General Seasons - Buck 8,150 7,335 815 6,913 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0",
+        "point_levels_in_this_line": [
+         "15>14",
+         "14",
+         "14>13",
+         "13",
+         "13>12",
+         "12",
+         "12>11",
+         "11",
+         "11>10",
+         "10",
+         "10>9",
+         "9",
+         "9>8",
+         "8",
+         "8>7"
+        ]
+       },
+       {
+        "file": "_planner/CA/sources/raw/CA_2025_Big_Game_Hunting_Digest_doc243703.pdf",
+        "page": 27,
+        "line": "C 8,150 7,335 815 6,913 0 6,913 10 0 1,237 0 1,237 0"
+       }
+      ]
+     },
+     "drawn_note": "CDFW prints what was drawn by pool and by choice (below); it prints no single 'drawn' count.",
+     "deer_drawing_results": {
+      "tags_awarded_preference": 6913,
+      "highest_point_awarded_preference": 10,
+      "lowest_point_awarded_preference": 0,
+      "tags_awarded_random": 1237,
+      "random_to_1st_choice": 0,
+      "random_to_2nd_choice": 1237,
+      "random_to_3rd_choice": 0,
+      "first_choice_max_point_applicants": 0,
+      "total_first_choice_applicants": 6913
+     },
+     "lowest_point_level_basis": "CDFW's 'Lowest Point Value Awarded Tag in Preference Drawing' (a party average can be a fraction).",
+     "drawn_first_choice_computed": 6913,
+     "drawn_first_choice_formula": "Total Tags Awarded by Preference Drawing + Tags Awarded to 1st Choice Applicants (random drawing)",
+     "computed_label": "Worked out by HuntPlan from California Department of Fish and Wildlife's published numbers. Not published by California Department of Fish and Wildlife.",
+     "digest_agrees_with_statistics_file": true,
+     "agency_description": "C Zones General Seasons - Buck"
+    },
+    {
+     "year": 2023,
+     "applicants": 6840,
+     "applicants_basis": "first-choice applicants (CDFW: 'Total 1st Choice Applicants' / 'Total Applicants' on the deer files)",
+     "tags": 8150,
+     "tags_basis": "CDFW's Tag Quota for the drawing",
+     "tags_by_points": 7335,
+     "tags_random": 815,
+     "drawn": null,
+     "lowest_point_level_drawn": 0,
+     "by_point_level": [
+      {
+       "point_level": "21",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "20",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "20>19",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "19",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "19>18",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "18",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "18>17",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "17",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "17>16",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "16",
+       "applicants": 1,
+       "drawn": null
+      },
+      {
+       "point_level": "16>15",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "15",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "15>14",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "14",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "14>13",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "13",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "13>12",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "12",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "12>11",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "11",
+       "applicants": 1,
+       "drawn": null
+      },
+      {
+       "point_level": "11>10",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "10",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "10>9",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "9",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "9>8",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "8",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "8>7",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "7",
+       "applicants": 6,
+       "drawn": null
+      },
+      {
+       "point_level": "7>6",
+       "applicants": 2,
+       "drawn": null
+      },
+      {
+       "point_level": "6",
+       "applicants": 7,
+       "drawn": null
+      },
+      {
+       "point_level": "6>5",
+       "applicants": 2,
+       "drawn": null
+      },
+      {
+       "point_level": "5",
+       "applicants": 6,
+       "drawn": null
+      },
+      {
+       "point_level": "5>4",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "4",
+       "applicants": 28,
+       "drawn": null
+      },
+      {
+       "point_level": "4>3",
+       "applicants": 13,
+       "drawn": null
+      },
+      {
+       "point_level": "3",
+       "applicants": 56,
+       "drawn": null
+      },
+      {
+       "point_level": "3>2",
+       "applicants": 20,
+       "drawn": null
+      },
+      {
+       "point_level": "2",
+       "applicants": 107,
+       "drawn": null
+      },
+      {
+       "point_level": "2>1",
+       "applicants": 36,
+       "drawn": null
+      },
+      {
+       "point_level": "1",
+       "applicants": 391,
+       "drawn": null
+      },
+      {
+       "point_level": "1>0",
+       "applicants": 211,
+       "drawn": null
+      },
+      {
+       "point_level": "0",
+       "applicants": 5953,
+       "drawn": null
+      }
+     ],
+     "by_point_level_note": "Point values as CDFW prints them, sorted highest first (CDFW splits them across several files; source.files lists which values each line holds). Labels such as '8>7' or '2-3' and halves such as '7.5' are party averages that fall between whole points (CDFW: preference point averages are not rounded up). CDFW prints no drawn count at any point value.",
+     "source": {
+      "agency": "California Department of Fish and Wildlife",
+      "files": [
+       {
+        "file": "_planner/CA/sources/raw/CA_2023_Deer_Tag_Drawing_Statistics_Zone_Hunts_by_Point_Value_0_to_6_Points_doc218681.pdf",
+        "page": 1,
+        "line": "C C Zones General Seasons - Buck 8,150 7,335 815 6,840 2 7 2 6 0 28 13 56 20 107 36 391 211 5,953",
+        "point_levels_in_this_line": [
+         "7>6",
+         "6",
+         "6>5",
+         "5",
+         "5>4",
+         "4",
+         "4>3",
+         "3",
+         "3>2",
+         "2",
+         "2>1",
+         "1",
+         "1>0",
+         "0"
+        ]
+       },
+       {
+        "file": "_planner/CA/sources/raw/CA_2023_Deer_Tag_Drawing_Statistics_Zone_Hunts_by_Point_Value_15_to_21_Points_doc218683.pdf",
+        "page": 1,
+        "line": "C C ZONES GENERAL SEASONS - BUCK 8,150 7,335 815 6,840 0 0 0 0 0 0 0 0 0 1 0 0",
+        "point_levels_in_this_line": [
+         "21",
+         "20",
+         "20>19",
+         "19",
+         "19>18",
+         "18",
+         "18>17",
+         "17",
+         "17>16",
+         "16",
+         "16>15",
+         "15"
+        ]
+       },
+       {
+        "file": "_planner/CA/sources/raw/CA_2023_Deer_Tag_Drawing_Statistics_Zone_Hunts_by_Point_Value_7_to_14_Points_doc218682.pdf",
+        "page": 1,
+        "line": "C C ZONES GENERAL SEASONS - BUCK 8,150 7,335 815 6,840 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 6",
+        "point_levels_in_this_line": [
+         "15>14",
+         "14",
+         "14>13",
+         "13",
+         "13>12",
+         "12",
+         "12>11",
+         "11",
+         "11>10",
+         "10",
+         "10>9",
+         "9",
+         "9>8",
+         "8",
+         "8>7",
+         "7"
+        ]
+       },
+       {
+        "file": "_planner/CA/sources/raw/CA_2024_Big_Game_Hunting_Digest_doc231077.pdf",
+        "page": 27,
+        "line": "C 8,150 7,335 815 6,840 0 6,840 16 0 1310 0 1310 0"
+       }
+      ]
+     },
+     "drawn_note": "CDFW prints what was drawn by pool and by choice (below); it prints no single 'drawn' count.",
+     "deer_drawing_results": {
+      "tags_awarded_preference": 6840,
+      "highest_point_awarded_preference": 16,
+      "lowest_point_awarded_preference": 0,
+      "tags_awarded_random": 1310,
+      "random_to_1st_choice": 0,
+      "random_to_2nd_choice": 1310,
+      "random_to_3rd_choice": 0,
+      "first_choice_max_point_applicants": 0,
+      "total_first_choice_applicants": 6840
+     },
+     "lowest_point_level_basis": "CDFW's 'Lowest Point Value Awarded Tag in Preference Drawing' (a party average can be a fraction).",
+     "drawn_first_choice_computed": 6840,
+     "drawn_first_choice_formula": "Total Tags Awarded by Preference Drawing + Tags Awarded to 1st Choice Applicants (random drawing)",
+     "computed_label": "Worked out by HuntPlan from California Department of Fish and Wildlife's published numbers. Not published by California Department of Fish and Wildlife.",
+     "digest_agrees_with_statistics_file": true,
+     "agency_description": "C Zones General Seasons - Buck"
+    },
+    {
+     "year": 2022,
+     "applicants": 6360,
+     "applicants_basis": "first-choice applicants (CDFW: 'Total 1st Choice Applicants' / 'Total Applicants' on the deer files)",
+     "tags": 8150,
+     "tags_basis": "CDFW's Tag Quota for the drawing",
+     "tags_by_points": 7335,
+     "tags_random": 815,
+     "drawn": null,
+     "lowest_point_level_drawn": 0,
+     "by_point_level": [
+      {
+       "point_level": "20",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "20>19",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "19",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "19>18",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "18",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "18>17",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "17",
+       "applicants": 3,
+       "drawn": null
+      },
+      {
+       "point_level": "17>16",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "16",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "16>15",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "15",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "15>14",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "14",
+       "applicants": 1,
+       "drawn": null
+      },
+      {
+       "point_level": "14>13",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "13",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "13>12",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "12",
+       "applicants": 1,
+       "drawn": null
+      },
+      {
+       "point_level": "12>11",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "11",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "11>10",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "10",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "10>9",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "9",
+       "applicants": 1,
+       "drawn": null
+      },
+      {
+       "point_level": "9>8",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "8",
+       "applicants": 5,
+       "drawn": null
+      },
+      {
+       "point_level": "8>7",
+       "applicants": 2,
+       "drawn": null
+      },
+      {
+       "point_level": "7",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "7>6",
+       "applicants": 0,
+       "drawn": null
+      },
+      {
+       "point_level": "6",
+       "applicants": 4,
+       "drawn": null
+      },
+      {
+       "point_level": "6>5",
+       "applicants": 5,
+       "drawn": null
+      },
+      {
+       "point_level": "5",
+       "applicants": 6,
+       "drawn": null
+      },
+      {
+       "point_level": "5>4",
+       "applicants": 3,
+       "drawn": null
+      },
+      {
+       "point_level": "4",
+       "applicants": 19,
+       "drawn": null
+      },
+      {
+       "point_level": "4>3",
+       "applicants": 7,
+       "drawn": null
+      },
+      {
+       "point_level": "3",
+       "applicants": 43,
+       "drawn": null
+      },
+      {
+       "point_level": "3>2",
+       "applicants": 17,
+       "drawn": null
+      },
+      {
+       "point_level": "2",
+       "applicants": 100,
+       "drawn": null
+      },
+      {
+       "point_level": "2>1",
+       "applicants": 61,
+       "drawn": null
+      },
+      {
+       "point_level": "1",
+       "applicants": 396,
+       "drawn": null
+      },
+      {
+       "point_level": "1>0",
+       "applicants": 231,
+       "drawn": null
+      },
+      {
+       "point_level": "0",
+       "applicants": 5455,
+       "drawn": null
+      }
+     ],
+     "by_point_level_note": "Point values as CDFW prints them, sorted highest first (CDFW splits them across several files; source.files lists which values each line holds). Labels such as '8>7' or '2-3' and halves such as '7.5' are party averages that fall between whole points (CDFW: preference point averages are not rounded up). CDFW prints no drawn count at any point value.",
+     "source": {
+      "agency": "California Department of Fish and Wildlife",
+      "files": [
+       {
+        "file": "_planner/CA/sources/raw/CA_2022_Deer_Tag_Drawing_Statistics_Zone_Hunts_by_Point_Value_0_to_9_Points_doc207824.pdf",
+        "page": 1,
+        "line": "C C Zones General Seasons - Buck 8,150 7,335 815 6,360 0 1 0 5 2 0 0 4 5 6 3 19 7 43 17 100 61 396 231 5,455",
+        "point_levels_in_this_line": [
+         "10>9",
+         "9",
+         "9>8",
+         "8",
+         "8>7",
+         "7",
+         "7>6",
+         "6",
+         "6>5",
+         "5",
+         "5>4",
+         "4",
+         "4>3",
+         "3",
+         "3>2",
+         "2",
+         "2>1",
+         "1",
+         "1>0",
+         "0"
+        ]
+       },
+       {
+        "file": "_planner/CA/sources/raw/CA_2022_Deer_Tag_Drawing_Statistics_Zone_Hunts_by_Point_Value_10_to_20_Points_doc207825.pdf",
+        "page": 1,
+        "line": "C Buck 8,150 7,335 815 6,360 0 0 0 0 0 0 3 0 0 0 0 0 1 0 0 0 1 0 0 0 0",
+        "point_levels_in_this_line": [
+         "20",
+         "20>19",
+         "19",
+         "19>18",
+         "18",
+         "18>17",
+         "17",
+         "17>16",
+         "16",
+         "16>15",
+         "15",
+         "15>14",
+         "14",
+         "14>13",
+         "13",
+         "13>12",
+         "12",
+         "12>11",
+         "11",
+         "11>10",
+         "10"
+        ]
+       },
+       {
+        "file": "_planner/CA/sources/raw/CA_2023_Big_Game_Hunting_Digest_doc221986.pdf",
+        "page": 24,
+        "line": "C 8,150 7,335 815 6,360 0 6,360 17 0 1,790 0 1,790 0"
+       }
+      ]
+     },
+     "drawn_note": "CDFW prints what was drawn by pool and by choice (below); it prints no single 'drawn' count.",
+     "deer_drawing_results": {
+      "tags_awarded_preference": 6360,
+      "highest_point_awarded_preference": 17,
+      "lowest_point_awarded_preference": 0,
+      "tags_awarded_random": 1790,
+      "random_to_1st_choice": 0,
+      "random_to_2nd_choice": 1790,
+      "random_to_3rd_choice": 0,
+      "first_choice_max_point_applicants": 0,
+      "total_first_choice_applicants": 6360
+     },
+     "lowest_point_level_basis": "CDFW's 'Lowest Point Value Awarded Tag in Preference Drawing' (a party average can be a fraction).",
+     "drawn_first_choice_computed": 6360,
+     "drawn_first_choice_formula": "Total Tags Awarded by Preference Drawing + Tags Awarded to 1st Choice Applicants (random drawing)",
+     "computed_label": "Worked out by HuntPlan from California Department of Fish and Wildlife's published numbers. Not published by California Department of Fish and Wildlife.",
+     "digest_agrees_with_statistics_file": true,
+     "agency_description": "C Zones General Seasons - Buck"
+    }
+   ]
+  }
+ ],
+ "costs": [
+  {
+   "cost_id": "CA-2026-LICENSE-RES",
+   "residency": "resident",
+   "item": "license",
+   "species": null,
+   "name": "Resident Hunting License",
+   "amount": 64.54,
+   "currency": "USD",
+   "license_year": "July 1, 2026 to June 30, 2027",
+   "draw_ids": [
+    "CA-BGD-DEER-2026",
+    "CA-BGD-DEER-JUNIOR2-2026",
+    "CA-BGD-ELK-2026",
+    "CA-BGD-PRONGHORN-2026",
+    "CA-BGD-SHEEP-2026",
+    "CA-POINTS-2026",
+    "CA-DEER-UNRESTRICTED-2026",
+    "CA-DEER-RESTRICTED-2026",
+    "CA-DEER-LEFTOVER-2026",
+    "CA-BEAR-TAG-2026",
+    "CA-WILD-PIG-2026",
+    "CA-SHARE-ELK-2026",
+    "CA-SHARE-OTHER-2026"
+   ],
+   "required_for": [
+    "CA-BGD-DEER-2026",
+    "CA-BGD-DEER-JUNIOR2-2026",
+    "CA-BGD-ELK-2026",
+    "CA-BGD-PRONGHORN-2026",
+    "CA-BGD-SHEEP-2026",
+    "CA-POINTS-2026",
+    "CA-DEER-UNRESTRICTED-2026",
+    "CA-DEER-RESTRICTED-2026",
+    "CA-DEER-LEFTOVER-2026",
+    "CA-BEAR-TAG-2026",
+    "CA-WILD-PIG-2026",
+    "CA-SHARE-ELK-2026",
+    "CA-SHARE-OTHER-2026"
+   ],
+   "source": {
+    "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+    "page": 7,
+    "quote": "Resident Hunting License $64.54"
+   }
+  },
+  {
+   "cost_id": "CA-2026-LICENSE-NR",
+   "residency": "nonresident",
+   "item": "license",
+   "species": null,
+   "name": "Nonresident Hunting License",
+   "amount": 225.46,
+   "currency": "USD",
+   "license_year": "July 1, 2026 to June 30, 2027",
+   "draw_ids": [
+    "CA-BGD-DEER-2026",
+    "CA-BGD-DEER-JUNIOR2-2026",
+    "CA-BGD-ELK-2026",
+    "CA-BGD-PRONGHORN-2026",
+    "CA-BGD-SHEEP-2026",
+    "CA-POINTS-2026",
+    "CA-DEER-UNRESTRICTED-2026",
+    "CA-DEER-RESTRICTED-2026",
+    "CA-DEER-LEFTOVER-2026",
+    "CA-BEAR-TAG-2026",
+    "CA-WILD-PIG-2026",
+    "CA-SHARE-ELK-2026",
+    "CA-SHARE-OTHER-2026"
+   ],
+   "required_for": [
+    "CA-BGD-DEER-2026",
+    "CA-BGD-DEER-JUNIOR2-2026",
+    "CA-BGD-ELK-2026",
+    "CA-BGD-PRONGHORN-2026",
+    "CA-BGD-SHEEP-2026",
+    "CA-POINTS-2026",
+    "CA-DEER-UNRESTRICTED-2026",
+    "CA-DEER-RESTRICTED-2026",
+    "CA-DEER-LEFTOVER-2026",
+    "CA-BEAR-TAG-2026",
+    "CA-WILD-PIG-2026",
+    "CA-SHARE-ELK-2026",
+    "CA-SHARE-OTHER-2026"
+   ],
+   "source": {
+    "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+    "page": 7,
+    "quote": "Nonresident Hunting License $225.46"
+   }
+  },
+  {
+   "cost_id": "CA-2026-DEER-APP-RES",
+   "residency": "resident",
+   "item": "application fee",
+   "species": "deer",
+   "name": "Resident 1st Deer Tag/Application (the application and the tag)",
+   "amount": 42.38,
+   "currency": "USD",
+   "license_year": "July 1, 2026 to June 30, 2027",
+   "draw_ids": [
+    "CA-BGD-DEER-2026",
+    "CA-POINTS-2026",
+    "CA-DEER-UNRESTRICTED-2026",
+    "CA-DEER-RESTRICTED-2026",
+    "CA-DEER-LEFTOVER-2026"
+   ],
+   "required_for": [
+    "CA-BGD-DEER-2026",
+    "CA-POINTS-2026",
+    "CA-DEER-UNRESTRICTED-2026",
+    "CA-DEER-RESTRICTED-2026",
+    "CA-DEER-LEFTOVER-2026"
+   ],
+   "source": {
+    "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+    "page": 7,
+    "quote": "Resident 1st Deer Tag/Application $42.38"
+   },
+   "note": "CDFW: the deer tag and the drawing application are one item, paid when applying (and when buying an over-the-counter deer tag)."
+  },
+  {
+   "cost_id": "CA-2026-DEER-APP-NR",
+   "residency": "nonresident",
+   "item": "application fee",
+   "species": "deer",
+   "name": "Nonresident 1st Deer Tag/Application (the application and the tag)",
+   "amount": 377.35,
+   "currency": "USD",
+   "license_year": "July 1, 2026 to June 30, 2027",
+   "draw_ids": [
+    "CA-BGD-DEER-2026",
+    "CA-POINTS-2026",
+    "CA-DEER-UNRESTRICTED-2026",
+    "CA-DEER-RESTRICTED-2026",
+    "CA-DEER-LEFTOVER-2026"
+   ],
+   "required_for": [
+    "CA-BGD-DEER-2026",
+    "CA-POINTS-2026",
+    "CA-DEER-UNRESTRICTED-2026",
+    "CA-DEER-RESTRICTED-2026",
+    "CA-DEER-LEFTOVER-2026"
+   ],
+   "source": {
+    "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+    "page": 7,
+    "quote": "Nonresident 1st Deer Tag/Application $377.35"
+   },
+   "note": "CDFW: the deer tag and the drawing application are one item, paid when applying (and when buying an over-the-counter deer tag)."
+  }
+ ],
+ "hunt_features": [
+  {
+   "hunt_id": "C",
+   "species": "deer",
+   "name": "C1 Zone General Seasons - Buck; C2 Zone General Seasons - Buck; C3 Zone General Seasons - Buck; C4 Zone General Seasons - Buck",
+   "weapon": "general methods",
+   "weapon_groups": [
+    "rifle / any legal weapon (CDFW: general methods)"
+   ],
+   "weapon_groups_label": "HuntPlan's grouping of CDFW's weapon words, for the weapon filter and the 'Not one of your weapons' flag.",
+   "season_months": [
+    9,
+    10
+   ],
+   "season_months_basis": "Every month from each season's open date to its close date in hunts.json (CDFW's printed dates).",
+   "bag": "One buck, forked horn (see subsection 351(a)) or better, per tag.",
+   "season_type": "controlled",
+   "draw_ids": [
+    "CA-BGD-DEER-2026",
+    "CA-DEER-LEFTOVER-2026"
+   ],
+   "deadline": "see the draw_ids in state-data/ca/app/draws.json",
+   "tags_total": 8150,
+   "tags_nonresident": null,
+   "tags_nonresident_note": "CDFW prints no nonresident share of a hunt's tags. Statewide: one nonresident may be drawn a year for elk and one for pronghorn; bighorn sheep, see point_systems. Deer: no nonresident cap is printed.",
+   "closed_to_nonresidents": false,
+   "source": {
+    "file": "state-data/ca/app/hunts.json",
+    "hunt_id": "C",
+    "agency_source": {
+     "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 32,
+     "line": "C1 Zone General Seasons - Buck Sep 19 - Oct 18 For Archery Deer C2 Zone General Seasons - Buck Seasons in the C Sep 19 - Oct 25 C 31% 8,150 ♦ C3 Zone General Seasons - Buck Zones See Hunt Sep 19 - Oct 25 A-1 C4 Zone General Seasons - Buck Sep 19 - Oct 4"
+    }
+   },
+   "otc": false,
+   "otc_basis": "season_type 'controlled' in hunts.json",
+   "youth_only": false,
+   "youth_source": {
+    "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+    "page": 15,
+    "line": "Applicants for deer tags must be at least 12 years of age on or before July 1 of the license year for which they are applying or at the time of application if they are applying after July 1."
+   },
+   "trophy_or_quality": {
+    "cdfw_deer_tag_class": "premium",
+    "antler_class_reported_bucks_2025": [
+     {
+      "zone_or_hunt": "C1",
+      "counts": {
+       "Spike Bucks": 0,
+       "2-Point Bucks": 53,
+       "3-Point Bucks": 75,
+       "4-Point Bucks": 50,
+       "5-Point or > Bucks": 10
+      },
+      "line": "Zone C1       C1          8,150 (c)       0     0.0%        53    28.2%         75     39.9%         50    26.6%         10     5.3%         188         188         0       188"
+     },
+     {
+      "zone_or_hunt": "C2",
+      "counts": {
+       "Spike Bucks": 0,
+       "2-Point Bucks": 109,
+       "3-Point Bucks": 112,
+       "4-Point Bucks": 67,
+       "5-Point or > Bucks": 13
+      },
+      "line": "Zone C2       C2          8,150 (c)       0     0.0%       109    36.2%        112     37.2%         67    22.3%         13     4.3%         301         301         0       301"
+     },
+     {
+      "zone_or_hunt": "C3",
+      "counts": {
+       "Spike Bucks": 0,
+       "2-Point Bucks": 128,
+       "3-Point Bucks": 151,
+       "4-Point Bucks": 93,
+       "5-Point or > Bucks": 15
+      },
+      "line": "Zone C3       C3          8,150 (c)       0     0.0%       128    33.1%        151     39.0%         93    24.0%         15     3.9%         387         387         0       387"
+     },
+     {
+      "zone_or_hunt": "C4",
+      "counts": {
+       "Spike Bucks": 0,
+       "2-Point Bucks": 314,
+       "3-Point Bucks": 258,
+       "4-Point Bucks": 156,
+       "5-Point or > Bucks": 20
+      },
+      "line": "Zone C4       C4          8,150 (c)       0     0.0%       314    42.0%        258     34.5%        156    20.9%         20     2.7%         748         748         0       748"
+     }
+    ],
+    "antler_class_note": "CDFW's 2025 Deer Harvest Report, Table 2 (reported bucks by antler class; CDFW also prints the percent for each class on the same line)."
+   },
+   "trophy_or_quality_source": [
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_Deer_Tag_Classification_List_doc153938.pdf",
+     "page": 1,
+     "quote": null
+    },
+    {
+     "file": "CAHUNTPLAN/sources/raw/CA_2025_Deer_Harvest_Report_doc245246.pdf",
+     "page": 6,
+     "quote": null
+    }
+   ],
+   "harvest_success_published": 31,
+   "harvest_success_year": 2025,
+   "harvest_success_source": {
+    "file": "CAHUNTPLAN/sources/raw/CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+    "page": 32,
+    "line": "C1 Zone General Seasons - Buck Sep 19 - Oct 18 For Archery Deer C2 Zone General Seasons - Buck Seasons in the C Sep 19 - Oct 25 C 31% 8,150 ♦ C3 Zone General Seasons - Buck Zones See Hunt Sep 19 - Oct 25 A-1 C4 Zone General Seasons - Buck Sep 19 - Oct 4",
+    "column": "2025 Estimated Hunter Success",
+    "as_printed": "31%"
+   },
+   "public_land_pct_published": null,
+   "public_land_pct_published_null_reason": "CDFW publishes no public land share for any hunt or zone.",
+   "public_land_pct_measured": 32.7,
+   "public_land_pct_measured_label": "Measured by HuntPlan from public map layers (land ownership and wilderness outlines) inside CDFW's hunt outline. Not published by California Department of Fish and Wildlife.",
+   "computed_label": "Worked out by HuntPlan from California Department of Fish and Wildlife's published numbers. Not published by California Department of Fish and Wildlife.",
+   "public_land_pct_measured_basis": "Sum of the named public owners in the unit profile's ownership_pct (undetermined on the BLM map 67.1, Forest Service 26.5, National Park Service 2.4, state wildlife land 1.6, Bureau of Land Management 1.5, other state land 0.3, Fish and Wildlife Service 0.2, private 0.1, California state parks 0.1, Bureau of Reclamation 0.1); private, tribal, military and the share BLM's map leaves undetermined are not counted as public. Public land is not always open to hunting (for example most National Park Service land).",
+   "ownership_pct_measured": {
+    "undetermined on the BLM map": 67.1,
+    "Forest Service": 26.5,
+    "National Park Service": 2.4,
+    "state wildlife land": 1.6,
+    "Bureau of Land Management": 1.5,
+    "other state land": 0.3,
+    "Fish and Wildlife Service": 0.2,
+    "private": 0.1,
+    "California state parks": 0.1,
+    "Bureau of Reclamation": 0.1
+   },
+   "public_land_source": {
+    "file": "CAHUNTPLAN/data/CA_unit_profiles.json",
+    "recap": "deer_zone_C",
+    "layers": "gis_blm_ca_sma_part_*.geojson (BLM California Surface Management Agency and Land Status)"
+   },
+   "wilderness": null,
+   "wilderness_measured_pct": 1.8,
+   "wilderness_measured": [
+    {
+     "name": "Ishi Wilderness",
+     "pct_of_unit": 0.9
+    }
+   ],
+   "wilderness_null_reason": "CDFW prints no wilderness or roadless designation for its hunts; the measured share from federal wilderness outlines is shown instead, labelled as measured.",
+   "harvest_public_land_pct_published": null,
+   "landowner_or_private_land_only": false,
+   "landowner_or_private_land_note": "Hunts in the Big Game Drawing and over-the-counter tags are not landowner hunts. Private-land hunts (SHARE, PLM, cooperative deer) are separate draws with no hunt records here.",
+   "cost_ids": {
+    "resident": [
+     "CA-2026-LICENSE-RES",
+     "CA-2026-DEER-APP-RES"
+    ],
+    "nonresident": [
+     "CA-2026-LICENSE-NR",
+     "CA-2026-DEER-APP-NR"
+    ]
+   },
+   "null_reasons": {
+    "public_land_pct_published": "CDFW publishes no public land share for any hunt or zone.",
+    "wilderness": "CDFW prints no wilderness or roadless designation for its hunts; the measured share from federal wilderness outlines is shown instead, labelled as measured."
+   }
+  }
+ ]
+}

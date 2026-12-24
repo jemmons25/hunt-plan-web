@@ -2,7 +2,13 @@ import { SITE, ACCESS } from '../site.config.mjs';
 import { STATES, LIVE_STATES, SOON_STATES, SOURCE_CATEGORIES, APPS_COVERED, APP_SCREENS } from './states.mjs';
 import { esc, pageHead, crumbs, disclaimerBlock, DISCLAIMER } from './layout.mjs';
 import { stateData, dataYearOf, changelogEntries } from './site-data.mjs';
+import { finderStates as finderStateList } from './finder-states.mjs';
+import { homeFacts } from './home-facts.mjs';
+import { KIND_WORDS } from './plan-pages.mjs';
 import { appData, appManifest, guidePages, guideSummary, officialLinks, extLink, isPublicUrl, ODDS_LEVELS } from './guide-pages.mjs';
+// Western states (src/western/states profiles): their state pages, /states/ and /draw-systems/ are in src/state-pages.mjs.
+import { stateCardHtml, stateCounts, isWesternEntry, sourceFilesOf } from './state-pages.mjs';
+import { westernState } from './western-data.mjs';
 
 // Hunt, unit and video pages live in src/hunt-pages.mjs (another area). Load it as a
 // namespace so the build keeps working while its exports change: extraPages() (the
@@ -16,8 +22,9 @@ try {
 // Section modules written by other areas, each exporting pages() → [{path, ...}]. Each is optional: a module
 // that does not exist yet is skipped, so the build works while they are written. Any other error is real and
 // stops the build. Their pages are added after this file's own; a duplicate path is skipped (first one wins).
-const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs'];
+const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs'];
 const SECTIONS = [];
+const PROFILE = typeof process !== 'undefined' && process.env.HUNTPLAN_BUILD_PROFILE === '1'; // build.mjs profile output
 for (const spec of SECTION_MODULES) {
   try {
     SECTIONS.push([spec, await import(spec)]);
@@ -25,6 +32,16 @@ for (const spec of SECTION_MODULES) {
     const file = spec.slice(2);
     if (!(err && err.code === 'ERR_MODULE_NOT_FOUND' && String(err.message).includes(file))) throw err;
   }
+}
+
+/** Section modules that also write data files export emit(outDir); build.mjs calls this once after the pages. */
+export function emitSections(out) {
+  for (const [, mod] of SECTIONS) if (typeof mod.emit === 'function') mod.emit(out);
+}
+
+/** Static non-page files from section modules that export files() → [{ path, content }] (e.g. dist/deadlines/*.ics). */
+export function sectionFiles() {
+  return SECTIONS.flatMap(([, mod]) => (typeof mod.files === 'function' ? mod.files() : []));
 }
 
 const huntIndex = (slug) => (typeof HP.huntIndex === 'function' ? HP.huntIndex(slug) : []);
@@ -129,6 +146,7 @@ const appNames0 = () => APPS_COVERED.filter((a) => a.state).map((a) => a.name).j
 const huntsLabel = (c) => (c ? `${fmtNum(c.hunts)} hunts` : '');
 
 const stateCard = (s) => {
+  if (s.status === 'available' && isWesternEntry(s)) return stateCardHtml(s);
   if (s.status !== 'available')
     return `<div class="state-card state-soon" aria-label="${esc(s.name)} — coming soon"><span class="state-abbr">${s.abbr}</span><span class="state-name">${esc(s.name)}</span><span class="pill pill-soon">Coming soon</span></div>`;
   const c = countsOf(s);
@@ -204,96 +222,158 @@ export function pages() {
   const priceLine = 'OR HuntPlan Pro: $1.99 a month or $12.99 a year, in the app';
 
   // HOME ---------------------------------------------------------------------
+  // Western HuntPlan: every figure is a count of records this build holds (src/home-facts.mjs). The body is built
+  // last (see the end of pages()), once every section module has added its pages, so it links only to pages that exist.
   const homeCounts = statesWithApp.map((s) => [s, countsOf(s)]);
   const totalVideos = homeCounts.reduce((n, [, c]) => n + (c.videos || 0), 0);
   const totalParts = homeCounts.reduce((n, [, c]) => n + (c.videoParts || 0), 0);
   const orParts = OR ? videoPartTitles(OR) : [];
   const orVideoSpecies = OR ? videoSpeciesCounts(OR) : {};
+  const ID = LIVE_STATES.find((s) => s.slug === 'idaho');
+  const facts = homeFacts(
+    [OR, ID]
+      .filter((s) => s && countsOf(s))
+      .map((s) => ({ slug: s.slug, st: s.abbr, name: s.name, agency: s.agency, hunts: countsOf(s).hunts, kinds: s.slug === 'oregon' ? [s.pointSystem] : null }))
+  );
+  const T = facts.totals;
+  const orName = orId.appName || 'OR HuntPlan';
+  const idName = ID && appOf(ID) ? appNameOf(ID) : null;
+  const idReleased = !!(ID && ID.app && ID.app.released);
+  const homeDescription = `Western HuntPlan: plan out-of-state hunts in ${T.states} western states — ${fmtNum(T.hunts)} hunts, every draw deadline, each state’s point system and rules, and a 20-year plan, from each wildlife agency’s own records.`;
   add(
     '',
     'Home',
-    SITE.description,
-    `
+    homeDescription,
+    (paths) => {
+      const has = (href) => paths.has(String(href).replace(/^\/+/, ''));
+      const go = (href, label, cls = 'link-more') => (has(href) ? `<a${cls ? ` class="${cls}"` : ''} href="${href}">${label}</a>` : cls ? '' : label);
+      const stateHref = (slug) => [`/${slug}/`, `/${slug}/hunts/`, `/${slug}/rules/`].find(has) || '/states/';
+      const compareHref = ['/draw-systems/', '/states/compare/', '/compare/', '/states/draw-systems/'].find(has) || null;
+      const rulesHref = (slug) => (slug === 'oregon' ? '/oregon/guide/regulations/' : `/${slug}/rules/`);
+      const num = (n) => (typeof n === 'number' ? fmtNum(n) : '');
+      const plural = (n, one, many = `${one}s`) => `${fmtNum(n)} ${n === 1 ? one : many}`;
+      const asOf = facts.generated ? fmtDate(facts.generated) : '';
+
+      // Tool cards: [href, icon, title, text, link label]. A card whose page is not in this build is left out.
+      const tools = [
+        ['/hunts/', icon.find, 'Hunt Finder', `Search ${fmtNum(T.hunts)} hunts in ${T.huntStates} states at once by species, weapon, residency, season month, tags and deadline — or type the hunt code printed in the regulations.`, 'Find a hunt'],
+        ['/deadlines/', icon.years, 'Draw deadlines', `${plural(T.draws, 'draw record')} from ${T.drawStates} agencies in one list: when applications open, the deadline, results and the last day to pay. Add them to your calendar.`, 'See every deadline'],
+        ['/plan/', icon.plan, 'Western planner', 'Enter your party and your points in every state. See what to apply for this year, where your points reach in 2 to 5 years, and what to hold for in years 6 to 20.', 'Build your plan'],
+        ['/rules/', icon.code, 'Rules & glossary', `${plural(T.regulations, 'rules section')} and ${plural(T.glossary, 'glossary term')}, in each agency’s own words, grouped by topic. The same word can mean different things in different states, so each state’s definition stays its own.`, 'Read the rules'],
+        [compareHref || '/states/', icon.odds, 'Draw systems compared', 'Preference points, bonus points, weighted points or a straight random draw. See how each state runs its drawing before you spend a dollar on points.', 'Compare the states'],
+        ['/apps/', icon.shield, 'The app tools', `${esc(orName)} puts your real odds, a year-by-year hunt plan, second choices and narrated unit videos on your phone${idName ? `. ${esc(idName)} is built and ${idReleased ? 'in stores' : 'not released yet'}` : ''}.`, 'See the apps'],
+      ].filter(([href]) => has(href));
+
+      const statCell = (n, label, cls = '') => (n ? `<div class="stat${cls}"><strong>${esc(fmtNum(n))}</strong><span>${esc(label)}</span></div>` : '');
+      // "Preference points · No points" read as a contradiction: a state that also runs draws without points says so.
+      const kindsText = (r) => {
+        const k = r.kinds || [];
+        if (!k.length) return 'Data Coming Soon';
+        const pts = k.filter((x) => x !== KIND_WORDS.none);
+        return pts.length && pts.length < k.length ? `${pts.join(' · ')}; some draws use no points` : k.join(' · ');
+      };
+
+
+      return `
 <section class="hero topo">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">${statesWithApp.map((s) => esc(appNameOf(s))).join(' · ')} · ${statesWithApp.map((s) => esc(s.name)).join(' and ')} draw planning</p>
+      <p class="eyebrow">Western HuntPlan · ${T.states} states, one plan</p>
       <h1>Draw Smarter.<br>Scout Harder.<br><span class="accent">Hunt More.</span></h1>
-      <p class="lead">HuntPlan is the home of ${esc(orId.appName || 'OR HuntPlan')}, the Oregon draw-odds and hunt planning app, and the HuntPlan state apps. Every hunt comes from the wildlife agency’s own tables, and every chance is shown for your own points and residency — down to the hunt number you put on the application.</p>
+      <p class="lead">Plan your out-of-state hunts in ${T.states} western states from one place: every hunt, every draw deadline, each state’s point system and rules, and a plan that runs from this year’s applications to the hunt you draw in 20 years. Every figure comes from the state wildlife agency’s own records.</p>
       <div class="cta-row">
-        ${storeButton(orStore, orId.appName || 'OR HuntPlan')}
-        <a class="btn btn-ghost" href="/states/">Explore States</a>
+        ${go('/plan/', 'Plan the next 20 years', 'btn btn-accent')}
+        ${go('/hunts/', 'Find a hunt', 'btn btn-ghost')}
       </div>
     </div>
-    ${(() => {
-      const sc = screensOf('oregon').find((x) => x.file === 'home.webp');
-      return sc ? `<div class="hero-phone">${phoneFig('oregon', sc, { caption: false, eager: true })}</div>` : '';
-    })()}
-  </div>
-</section>
-
-${
-  screensOf('oregon').length
-    ? `<section class="screens-section" aria-labelledby="see-the-app">
-  <div class="wrap">
-    <div class="screens-head">
-      <div>
-        <p class="eyebrow">See the app</p>
-        <h2 class="h-section" id="see-the-app">${esc(orId.appName || 'OR HuntPlan')}, screen by screen</h2>
-        <p>From “what can I draw?” to a hunt page, the point table, the unit’s video tour and a plan for the next ten years.</p>
+    <div class="hero-panel" aria-label="What is on Western HuntPlan today">
+      <div class="panel-head"><span>On HuntPlan today</span><span class="pill pill-points">${T.states} states</span></div>
+      <div class="stat-grid">
+        ${statCell(T.hunts, `hunts in ${T.huntStates} states`, ' stat-wide')}
+        ${statCell(T.draws, 'draw and deadline records')}
+        ${statCell(T.regulations, 'rules sections')}
+        ${statCell(T.glossary, 'glossary terms')}
+        ${statCell(T.states, 'state wildlife agencies')}
       </div>
-      ${storeButton(orStore, orId.appName || 'OR HuntPlan')}
-    </div>
-    ${phoneGallery('oregon', `${orId.appName || 'OR HuntPlan'} screens`, { pick: ['find-hunts.webp', 'hunt-detail.webp', 'draw-odds.webp', 'unit-video.webp', 'my-hunt-plan.webp', 'hunt-map.webp', 'guide.webp'] })}
-    ${screensNote('oregon', orId.appName || 'OR HuntPlan')}
-  </div>
-</section>`
-    : ''
-}
-
-<section class="section section-alt">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">In the apps today</p>
-      <h2 class="h-section">One app per state, each from the agency’s own tables</h2>
-      <p>Every number in the apps comes from the state wildlife agency’s published regulations, draw results and harvest reports. If the agency didn’t publish it, the app says so.</p>
-      <a class="link-more" href="/apps/">All HuntPlan apps →</a>
-    </div>
-    <div class="hero-panel" aria-label="What is loaded in the HuntPlan apps today">
-      <div class="panel-head"><span>In the apps today</span><span class="pill pill-points">${esc(homeCounts.map(([s]) => dataYearOf(s)).filter(Boolean)[0] || '')} data</span></div>
-      <ol class="plan-steps">
-        ${homeCounts
-          .map(
-            ([s, c]) => `<li><span class="state-abbr sm">${s.abbr}</span><div><strong>${esc(appNameOf(s))} · ${esc(s.name)}</strong><span>${esc(
-              [huntsLabel(c), c.units ? `${fmtNum(c.units)} units` : '', c.videos ? `${fmtNum(c.videos)} narrated unit videos` : '', s.hasPoints ? 'preference points' : 'no points, random draw'].filter(Boolean).join(' · ')
-            )}</span></div></li>`
-          )
-          .join('')}
-        ${SOON_STATES.length ? `<li class="muted-row"><span class="state-abbr sm">+</span><div><strong>More western states</strong><span>${esc(SOON_STATES.map((s) => s.name).join(', '))} — coming soon</span></div></li>` : ''}
-      </ol>
-      <p class="panel-note">Counts are read from the apps’ own data${syncedAt ? `, synced ${esc(fmtDate(syncedAt))}` : ''}. See <a href="/data-status/">Data status</a>.</p>
+      <p class="panel-note">Counted when this site was built from each agency’s records${asOf ? `, imported ${esc(asOf)}` : ''}. See <a href="/data-status/">Data status</a>.</p>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <p class="eyebrow">What the app does</p>
-    <h2 class="h-section">Someone who doesn’t know the regulations can see what they can draw — simply</h2>
-    <div class="steps">
-      <div class="step">${icon.find}<h3>Find Hunts</h3><p>Answer plain questions — who is hunting, what animal, how you hunt, your points, how sure you want to be, what you want to take, public land and when — and get hunts grouped by your chance, each with a one-sentence reason. Sort by best chance, best use of your points, harvest success, most tags, earliest season or most public land.</p></div>
-      <div class="step">${icon.odds}<h3>Your real odds</h3><p>Every chance comes from the agency’s draw results for your residency, in five plain words: ${ODDS_LEVELS.map(([w]) => esc(w)).join(', ')}. No result at your level? The app says “Odds not available” instead of guessing.</p></div>
-      <div class="step">${icon.plan}<h3>My Hunt Plan</h3><p>Pick a strategy — hunt as soon as I can, hunt every year, save for a top hunt, balanced 5 or 10 years, youth hunter first — and get a year-by-year plan with first and second choices for every hunter in your party.</p></div>
-      <div class="step">${icon.years}<h3>Second choices &amp; draw apps</h3><p>Each hunter’s choices with second-choice odds, so a second choice goes only where tags are usually left after every first choice.</p></div>
-    </div>
-    <div class="steps">
-      <div class="step">${icon.code}<h3>Projected odds (Oregon)</h3><p>Target points, the 50% level and projected 2027 draw odds — always labeled as a projection from ODFW’s 2025 and 2026 draw reports, never as a published number.</p></div>
-      <div class="step">${icon.find}<h3>Maps &amp; land</h3><p>Unit maps, official map links, public land and access notes, wilderness and travel management areas, and private-timber access permits.</p></div>
-      <div class="step">${icon.shield}<h3>The Guide — free</h3><p>How the draw works, reading your chance, who can apply, the words you will see and what each weapon season needs. <a href="/${OR ? OR.slug : 'oregon'}/guide/">Read it here</a>.</p></div>
-      <div class="step">${icon.years}<h3>Premium Hunts (Oregon)</h3><p>Oregon’s separate long-shot premium tag drawing, kept apart from your point plan.</p></div>
+    <p class="eyebrow">${T.states} states, one plan</p>
+    <h2 class="h-section">Every state you hunt is a new draw to learn. Learn them all in one place.</h2>
+    <div class="steps three home-story">
+      <div class="step">${icon.odds}<h3>Every state draws differently</h3><p>Some states sort you by points, some square your bonus points, some draw at random and some hold tags back for nonresidents. HuntPlan keeps each state’s own system and never forces one state’s rules onto another.</p></div>
+      <div class="step">${icon.years}<h3>One place for all of it</h3><p>Hunts, deadlines, fees, point rules and regulations for ${T.states} states, side by side. Search them together, put every deadline on one calendar and plan your points across states in one plan.</p></div>
+      <div class="step">${icon.shield}<h3>The agency’s numbers, not ours</h3><p>Residents and nonresidents each come from the agency’s own table. Where an agency didn’t publish a number, the page says so instead of guessing.</p></div>
     </div>
   </div>
 </section>
+
+${tools.length ? `<section class="section section-alt" aria-labelledby="home-tools">
+  <div class="wrap">
+    <div class="section-head"><div><p class="eyebrow">The tools</p><h2 class="h-section" id="home-tools">Everything you need between “where should I apply?” and opening day</h2></div></div>
+    <div class="steps three home-tools">${tools
+      .map(([href, ic, h, p, cta]) => `<a class="step tool-card" href="${href}">${ic}<h3>${esc(h)}</h3><p>${p}</p><span class="tool-go">${esc(cta)} →</span></a>`)
+      .join('')}</div>
+  </div>
+</section>` : ''}
+
+<section class="section-dark topo" aria-labelledby="home-how">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">How out-of-state hunters use it</p>
+      <h2 class="h-section" id="home-how">Apply this year. Build points. Land the long hunt.</h2>
+      <ol class="plan-steps home-walk">
+        <li><span class="state-abbr sm">1</span><div><strong>Apply now</strong><span>Open the ${go('/deadlines/', 'deadline calendar', '')} to see which draws are open, then use the ${go('/hunts/', 'Hunt Finder', '')} as a nonresident to find hunts you can apply for this year, including the ones sold over the counter.</span></div></li>
+        <li><span class="state-abbr sm">2</span><div><strong>Build points</strong><span>Put your points in every state into the ${go('/plan/', 'Western planner', '')}. It shows where a point-only purchase keeps you in line, what it costs and which hunts your points reach in 2 to 5 years.</span></div></li>
+        <li><span class="state-abbr sm">3</span><div><strong>Plan the long hunt</strong><span>Pick the once-in-a-lifetime hunts worth waiting for and keep building toward them, years 6 to 20, while you hunt other states in between.</span></div></li>
+      </ol>
+    </div>
+    <div class="timeline home-timeline" aria-label="A 20-year plan, in three parts">
+      <div class="tl-year"><span class="tl-label">This year</span><span class="tl-bar tl-draw">Apply where you can draw</span></div>
+      <div class="tl-year"><span class="tl-label">Years 2–5</span><span class="tl-bar tl-long-shot">Hunts your points reach</span></div>
+      <div class="tl-year"><span class="tl-label">Years 6–20</span><span class="tl-bar tl-build">Hold for the big one</span></div>
+      <p class="panel-note">The planner reads each state’s point rules and the agency’s latest draw results. It never forecasts next year’s numbers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="home-compare">
+  <div class="wrap">
+    <div class="section-head"><div><p class="eyebrow">Draw systems compared</p><h2 class="h-section" id="home-compare">How each state draws</h2></div><p class="home-links">${compareHref ? `<a class="link-more" href="${compareHref}">Compare in full →</a>` : go('/plan/', 'Point systems in the planner →')}${go('/states/', 'All states →')}</p></div>
+    <div class="table-scroll"><table class="table home-compare">
+      <thead><tr><th scope="col">State</th><th scope="col">How the draw works</th><th scope="col">Hunts</th><th scope="col">Draw records</th><th scope="col">Rules sections</th></tr></thead>
+      <tbody>${facts.states
+        .map(
+          (r) => `<tr><th scope="row"><a href="${stateHref(r.slug)}">${esc(r.name)}</a></th><td data-label="Draw">${esc(kindsText(r))}</td><td data-label="Hunts">${r.hunts ? (has(`/${r.slug}/hunts/`) ? `<a href="/${r.slug}/hunts/">${num(r.hunts)}</a>` : num(r.hunts)) : '—'}</td><td data-label="Draw records">${r.draws ? (has(`/${r.slug}/draws/`) ? `<a href="/${r.slug}/draws/">${num(r.draws)}</a>` : num(r.draws)) : has('/deadlines/') ? '<a href="/deadlines/">See deadlines</a>' : '—'}</td><td data-label="Rules sections">${r.regulations ? (has(rulesHref(r.slug)) ? `<a href="${rulesHref(r.slug)}">${num(r.regulations)}</a>` : num(r.regulations)) : has(rulesHref(r.slug)) ? `<a href="${rulesHref(r.slug)}">Regulation notes</a>` : '—'}</td></tr>`
+        )
+        .join('')}</tbody>
+    </table></div>
+    <p class="small">Point systems as the planner reads them from each agency${facts.states.some((r) => r.slug === 'oregon') ? `; Oregon’s from the ${esc(orName)} Guide` : ''}. A state can run more than one drawing.</p>
+  </div>
+</section>
+
+${
+  screensOf('oregon').length
+    ? `<section class="screens-section section-alt" aria-labelledby="see-the-app">
+  <div class="wrap">
+    <div class="screens-head">
+      <div>
+        <p class="eyebrow">The app tools</p>
+        <h2 class="h-section" id="see-the-app">${esc(orName)}, screen by screen</h2>
+        <p>Oregon has the full HuntPlan app today: what you can draw, a hunt page, the point table, the unit’s video tour and a plan for the next ten years.${idName ? ` ${esc(idName)} is built from the same code${idReleased ? '.' : ' and is not released yet.'}` : ''} Every other state is here on the website.</p>
+      </div>
+      ${storeButton(orStore, orName)}
+    </div>
+    ${phoneGallery('oregon', `${orName} screens`, { pick: ['find-hunts.webp', 'hunt-detail.webp', 'draw-odds.webp', 'unit-video.webp', 'my-hunt-plan.webp', 'hunt-map.webp', 'guide.webp'] })}
+    ${screensNote('oregon', orName)}
+  </div>
+</section>`
+    : ''
+}
 
 ${
   totalVideos
@@ -302,12 +382,12 @@ ${
     <div>
       <p class="eyebrow">Narrated unit videos</p>
       <h2 class="h-section">${fmtNum(totalVideos)} narrated unit tours, ${fmtNum(totalParts)} parts</h2>
-      <p>Open a hunt in ${esc(orId.appName || 'the app')} and the unit’s video tour is right there: ${esc(
+      <p>Open an Oregon hunt in ${esc(orName)} and the unit’s video tour is right there: ${esc(
         Object.entries(orVideoSpecies)
           .map(([sp, n]) => `${fmtNum(n)} ${sp} units`)
           .join(' and ')
       )}. Each tour comes in ${fmtNum(orParts.length)} parts.</p>
-      ${hasPage(`${OR.slug}/videos/`) ? `<a class="btn btn-accent" href="/${OR.slug}/videos/">Watch the ${esc(OR.name)} unit tours</a>` : ''}
+      ${OR && has(`/${OR.slug}/videos/`) ? `<a class="btn btn-accent" href="/${OR.slug}/videos/">Watch the ${esc(OR.name)} unit tours</a>` : ''}
     </div>
     <div class="timeline" aria-label="The parts of every unit video">
       ${orParts
@@ -321,62 +401,44 @@ ${
 }
 
 <section class="section section-alt">
-  <div class="wrap">
-    <div class="section-head"><div><p class="eyebrow">States</p><h2 class="h-section">Every state draws differently. HuntPlan treats them that way.</h2></div><a class="link-more" href="/states/">All states →</a></div>
-    <div class="state-grid">${STATES.slice(0, 6).map(stateCard).join('')}</div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Subscriptions</p>
-      <h2 class="h-section">Free to start. Pro when you’re ready.</h2>
-      <p>Hunt Finder cards — odds for your points, seasons, rules and tags — are always free, the Guide is free, and the free plan opens three full hunt pages every 12 hours. Pro unlocks My Hunt Plan, draw applications, full odds tables and history, saved and target hunts, and the research tools.</p>
-      <p><strong>${esc(priceLine)}</strong>, billed by Apple or Google. Multi-state plans for the website are announced at launch.</p>
-      <a class="btn btn-ghost" href="/pricing/">Pricing &amp; plans</a>
-    </div>
+  <div class="wrap split home-trust">
     <div class="trust">
       ${icon.shield}
-      <h3>Real agency data only. Independent of the agencies.</h3>
-      <p>Hunt lists, seasons and tags come from the agencies’ regulations; odds from their published draw results; harvest from their harvest reports. If the agency didn’t publish it, the app says it isn’t available. HuntPlan is not a government agency and does not replace official regulations.</p>
-      <a class="link-more" href="/sources/">Official sources →</a>
+      <h3>Agency data only. Independent of the agencies.</h3>
+      <p>Hunt lists, seasons and tags come from each agency’s regulations; draw results from its published draw reports; deadlines and fees from its application pages. Residents and nonresidents each come from their own table. When HuntPlan works a number out from the agency’s counts, it says “Worked out by HuntPlan”. When the agency didn’t publish it, the page says “Not published”.</p>
+      <p class="small">HuntPlan is independent. It is not affiliated with or endorsed by any state or federal wildlife agency; always check the agency’s regulations before you apply or hunt.</p>
+      <p class="home-links"><a class="link-more" href="/sources/">Official sources →</a><a class="link-more" href="/methodology/">How we check the data →</a></p>
+    </div>
+    <div>
+      <p class="eyebrow">Free and Pro</p>
+      <h2 class="h-section">Free to plan. Pro for the odds.</h2>
+      <p>Hunts, seasons, tags, deadlines, fees, point rules and regulations are free for every state. Draw odds at your points, earlier years’ results and harvest success are Pro.</p>
+      <p><strong>${esc(priceLine)}</strong>, billed by Apple or Google. Pro for the other western states comes with the all-states access, which has no price yet.</p>
+      <a class="btn btn-ghost btn-ghost-dark" href="/pricing/">Pricing &amp; plans</a>
     </div>
   </div>
 </section>
 
 <section class="section cta-band topo">
   <div class="wrap center">
-    <h2 class="h-section">Build your HuntPlan</h2>
-    <p class="lead">Stop guessing on application day.</p>
+    <h2 class="h-section" style="margin-inline:auto">Build your western HuntPlan</h2>
+    <p class="lead">Stop guessing on application day. Start with this year’s deadlines.</p>
     <div class="cta-row" style="justify-content:center">
-      ${storeButton(orStore, orId.appName || 'OR HuntPlan')}
-      <a class="btn btn-ghost" href="/hunts/">Open the Hunt Finder</a>
+      ${go('/deadlines/', 'See this year’s deadlines', 'btn btn-accent')}
+      ${go('/plan/', 'Open the planner', 'btn btn-ghost')}
     </div>
   </div>
 </section>
-<div class="wrap">${disclaimerBlock()}</div>`,
+<div class="wrap">${disclaimerBlock()}</div>`;
+    },
     'home',
     MARKETING_CSS
   );
 
-  // STATES -------------------------------------------------------------------
-  add(
-    'states/',
-    'States',
-    `HuntPlan states: ${LIVE_STATES.map((s) => s.name).join(', ')}, with more western states coming.`,
-    `${pageHead('States', 'Western states', 'Each state is its own system with its own draw rules. HuntPlan never forces one state’s logic onto another.')}
-<section class="section"><div class="wrap">
-  <h2 class="h-sub">Available now</h2>
-  <div class="state-grid">${LIVE_STATES.map(stateCard).join('')}</div>
-  <h2 class="h-sub">Coming soon</h2>
-  <div class="state-grid">${SOON_STATES.map(stateCard).join('')}</div>
-  ${disclaimerBlock()}
-</div></section>`
-  );
+  // STATES: /states/ and /draw-systems/ are in src/state-pages.mjs.
 
-  // STATE PAGES ---------------------------------------------------------------
-  for (const s of LIVE_STATES) {
+  // STATE PAGES (Oregon, Idaho; the western states' pages are in src/state-pages.mjs) ---------------------
+  for (const s of LIVE_STATES.filter((x) => !isWesternEntry(x))) {
     const d = appOf(s);
     const c = countsOf(s);
     const name = appNameOf(s);
@@ -451,19 +513,32 @@ ${pageHead(`${esc(s.agencyShort)} draw · ${dataYearLabel(s)}${d ? ` · ${esc(na
   }
 
   // HUNT FINDER / STRATEGY / FIVE-YEAR / ACCOUNT (app tier) --------------------
-  const finderStates = LIVE_STATES.map((s) => ({ slug: s.slug, name: s.name, hasPoints: !!s.hasPoints, species: s.species, dataYear: dataYearOf(s) }));
-  const statesWithHunts = LIVE_STATES.filter((s) => huntIndex(s.slug).length);
+  // Oregon and Idaho from their app packs, plus every western state in this build (src/finder-states.mjs).
+  const finderStates = finderStateList(LIVE_STATES, { dataYearOf, huntCount: (slug) => huntIndex(slug).length });
+  // The Five-Year Planner keeps its own list (the app-pack states), as before.
+  const plannerStates = LIVE_STATES.map((s) => ({ slug: s.slug, name: s.name, hasPoints: !!s.hasPoints, species: s.species, dataYear: dataYearOf(s) }));
+  const statesWithHunts = finderStates;
+  const finderStateLink = (s) => {
+    if (hasPage(`${s.slug}/hunts/`)) return `/${s.slug}/hunts/`;
+    if (s.source === 'app') return `/${s.slug}/#hunts`;
+    return null;
+  };
   add(
     'hunts/',
-    'Hunt Finder',
-    'Search western draw hunts by state, species, weapon, unit or official hunt code.',
-    `${pageHead('Hunt Finder', 'Find hunts by state, species or hunt code', 'Search by the hunt code printed in the regulations, or filter by state, species, weapon, unit and residency.')}
+    `Hunt Finder: search hunts in ${finderStates.length} western states`,
+    `Search ${fmtNum(T.hunts)} western hunts in ${finderStates.length} states at once by species, weapon, residency, season month, tags, deadline or official hunt code, from each wildlife agency’s own records.`,
+    `${pageHead('Hunt Finder', 'Find hunts in every western state', 'Search by the hunt code printed in the regulations, or filter by state, species, weapons, residency, season months and more.')}
 <section class="section"><div class="wrap">
   <div id="hunt-finder" data-states='${esc(JSON.stringify(finderStates))}'>
     ${
       statesWithHunts.length
         ? `<h2 class="h-sub">Browse hunts by state</h2><ul class="checks">${statesWithHunts
-            .map((s) => `<li><a href="/${s.slug}/${hasPage(`${s.slug}/hunts/`) ? 'hunts/' : '#hunts'}">${esc(s.name)} hunts</a> · ${dataYearLabel(s)} · ${fmtNum(huntIndex(s.slug).length)} hunt codes</li>`)
+            .map((s) => {
+              const href = finderStateLink(s);
+              const label = `${esc(s.name)} hunts`;
+              const year = s.source === 'app' ? dataYearLabel(LIVE_STATES.find((x) => x.slug === s.slug)) : s.dataYear ? `${esc(s.dataYear)} data` : '';
+              return `<li>${href ? `<a href="${href}">${label}</a>` : label}${year ? ` · ${year}` : ''} · ${fmtNum(s.count)} hunt codes</li>`;
+            })
             .join('')}</ul><p class="small">Search, filters, saving and comparison need JavaScript turned on.</p>`
         : comingSoon('Hunt data is being verified', 'The Hunt Finder fills in as each state’s data year is verified against official agency sources. Every hunt will show its hunt code, data year and source.')
     }
@@ -535,8 +610,9 @@ ${app('compare')}`
       <li>Season overlaps flagged across states</li>
       <li>Updates as each year’s draw results come in</li>
     </ul>
+    <div class="callout"><strong>Hunting other western states?</strong> The <a href="/plan/">Western planner</a> plans 11 more states for the next 20 years: points in every state, deadlines, costs and same-year rules.</div>
   </div>
-  <div id="planner" data-states='${esc(JSON.stringify(finderStates))}'>
+  <div id="planner" data-states='${esc(JSON.stringify(plannerStates))}'>
     <div class="empty-state">
       <h2>Your Five-Year Plan</h2>
       <p>The planner runs in your browser and saves to your HuntPlan account. Turn on JavaScript and <a href="/account/">sign in</a> to build a plan. It uses verified data only — never projections dressed up as facts. Where data hasn’t been verified, it shows Data Coming Soon.</p>
@@ -595,11 +671,16 @@ ${app('account')}`,
 
   // PRICING ------------------------------------------------------------------
   const pricedApps = statesWithApp.filter((s) => s.app && s.app.released);
+  const idApp = statesWithApp.find((s) => !(s.app && s.app.released));
+  const westernNames = (() => {
+    const n = facts.states.filter((r) => !r.appPack).map((r) => r.name);
+    return n.length > 1 ? `${n.slice(0, -1).join(', ')} and ${n[n.length - 1]}` : n.join('');
+  })();
   add(
     'pricing/',
     'Pricing & Plans',
-    `${priceLine}. Free features, what Pro includes, renewal terms, and HuntPlan multi-state plans.`,
-    `${pageHead('Pricing &amp; Plans', 'Free to start. Pro when you’re ready.', 'Prices for the HuntPlan app you can buy today, what stays free, and the plans coming to the website.')}
+    `${priceLine}. What stays free in every state, what Pro includes, renewal terms, and Pro for the other western states.`,
+    `${pageHead('Pricing &amp; Plans', 'Free to start. Pro when you’re ready.', 'The price of the HuntPlan app you can buy today, what stays free in every state, and how Pro works for the other western states.')}
 <section class="section"><div class="wrap">
   <h2 class="h-sub">${esc(orId.appName || 'OR HuntPlan')} Pro — in-app subscription</h2>
   <div class="plans">
@@ -620,13 +701,13 @@ ${app('account')}`,
     <div><h3>Pro</h3><ul class="checks">${ACCESS.paid.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
   </div>
 
-  <h2 class="h-sub">HuntPlan multi-state plans</h2>
-  <p>One HuntPlan account for the website and every state app, with a single-state plan, a three-state plan and an all-states plan. Prices are announced at launch. Existing ${esc(orId.appName || 'OR HuntPlan')} Pro subscribers keep what they bought.</p>
+  <h2 class="h-sub">Pro for the other western states</h2>
+  <p>${esc(orId.appName || 'OR HuntPlan')} is the HuntPlan app you can buy today, and its Pro is priced above.${idApp ? ` ${esc(appNameOf(idApp))} is built but not released, so it has no price yet.` : ''} ${esc(westernNames)} are on this website now: hunts, seasons, tags, deadlines, fees, point rules and regulations are free.</p>
+  <p>Pro data for those states — draw odds at your points, earlier years’ draw results and harvest success — comes with HuntPlan’s all-states (Western) access. <strong>That access has no price yet.</strong> When it goes on sale, its price, billing period and included states show here, read from the store. HuntPlan never lists a price before it is set. Existing ${esc(orId.appName || 'OR HuntPlan')} Pro subscribers keep what they bought.</p>
   <div id="plans" data-src="/api/offerings">
     <div class="plans">
-      <div class="plan"><h3>Single state</h3><p>One HuntPlan state you pick.</p><p class="price">Announced at launch</p></div>
-      <div class="plan"><h3>Three states</h3><p>Any three HuntPlan states.</p><p class="price">Announced at launch</p></div>
-      <div class="plan plan-featured"><h3>All states</h3><p>Every live state, new states included.</p><p class="price">Announced at launch</p></div>
+      <div class="plan"><h3>${esc(orId.appNameSpaced || 'OR Hunt Plan')} Pro</h3><p>Oregon, in the ${esc(orId.appName || 'OR HuntPlan')} app.</p><p class="price">$1.99 / month or $12.99 / year</p></div>
+      <div class="plan plan-featured"><h3>All states (Western access)</h3><p>Pro for every western state on HuntPlan, on this website.</p><p class="price">No price yet</p></div>
     </div>
   </div>
   <div class="callout">
@@ -653,6 +734,40 @@ ${app('pricing')}`
   );
 
   for (const s of LIVE_STATES) {
+    if (isWesternEntry(s)) {
+      // Western states: the profile's sources (src/western/states/<slug>.mjs), then every agency file the draw
+      // records cite (data/western/draw-sources.json) and the count of files behind the hunt pages.
+      const { drawFiles, huntFileCount } = sourceFilesOf(s.slug);
+      const draws = Object.entries(drawFiles);
+      const pub = (v) => (v && v !== 'not stated' ? esc(fmtDate(v) || v) : '<span class="small">Not stated</span>');
+      add(
+        `sources/${s.slug}/`,
+        `${s.name} Official Sources`,
+        `Official ${s.agency} sources behind HuntPlan’s ${s.name} draw rules, deadlines, hunts and regulations.`,
+        `${crumbs([['/', 'Home'], ['/sources/', 'Sources'], [`/sources/${s.slug}/`, s.name]])}
+${pageHead(`${s.name} · ${dataYearLabel(s)}`, `${esc(s.name)} official sources`, `Primary source: <a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agency)}</a>.`)}
+<section class="section"><div class="wrap">
+  <h2 class="h-sub" id="rules">The draw rules on the ${esc(s.name)} page</h2>
+  <p>Every line of the <a href="/${s.slug}/">${esc(s.name)} page</a>’s draw facts, strategy notes and gaps comes from these ${esc(s.agencyShort)} documents.</p>
+  <table class="table sp-source-table"><thead><tr><th>Document</th><th>Published</th></tr></thead><tbody>${(s.sources || [])
+    .map((x) => `<tr><td>${extLink(x.url, x.label)}</td><td>${pub(x.published)}</td></tr>`)
+    .join('')}</tbody></table>
+  ${
+    draws.length
+      ? `<h2 class="h-sub" id="draws">Draws and deadlines</h2>
+  <p class="small">The ${esc(fmtNum(draws.length))} ${esc(s.agencyShort)} files the ${hasPage(`${s.slug}/draws/`) ? `<a href="/${s.slug}/draws/">${esc(s.name)} draw records</a>` : `${esc(s.name)} draw records`} cite, with the date each was published and read.</p>
+  <table class="table"><thead><tr><th>Document</th><th>Published</th><th>Read</th></tr></thead><tbody>${draws
+    .map(([file, f]) => `<tr><td>${f.url && isPublicUrl(f.url) ? extLink(f.url, f.title || file) : esc(f.title || file)}</td><td>${pub(f.published)}</td><td>${esc(fmtDate(f.retrieved_utc || f.retrieved) || '')}</td></tr>`)
+    .join('')}</tbody></table>`
+      : ''
+  }
+  ${huntFileCount && hasPage(`${s.slug}/hunts/`) ? `<h2 class="h-sub" id="hunts">Hunts</h2><p>Each <a href="/${s.slug}/hunts/">${esc(s.name)} hunt page</a> links the ${esc(s.agencyShort)} files its lines come from: ${esc(fmtNum(huntFileCount))} agency files and pages in all.</p>` : ''}
+  <p class="small">When sources disagree, HuntPlan follows the agency’s current-year regulations and flags the conflict rather than guessing. See <a href="/methodology/">Data methodology</a> and <a href="/data-status/">Data status</a>. Found a problem? <a href="/report-data/">Report incorrect data</a>.</p>
+  ${disclaimerBlock()}
+</div></section>`
+      );
+      continue;
+    }
     const d = appOf(s);
     const reg = stateData(s.slug).sources;
     const appReg = (d && d.sources && Array.isArray(d.sources.registry) && d.sources.registry) || reg.filter((x) => /-app-/.test(x.id || ''));
@@ -754,13 +869,30 @@ ${pageHead(`${s.name} · ${dataYearLabel(s)}`, `${esc(s.name)} official sources`
   add(
     'apps/',
     'HuntPlan Apps',
-    `HuntPlan state apps: ${statesWithApp.map((s) => appNameOf(s)).join(', ')}.`,
+    `HuntPlan apps: ${statesWithApp.map((s) => `${appNameOf(s)} (${s.app && s.app.released ? 'on the App Store' : 'built, not released yet'})`).join(', ')}. Every other western state is on the HuntPlan website.`,
     `${pageHead('Apps', 'HuntPlan apps', 'One app per state, each built the same way: the same screens, the same plain words, the state’s own data and rules.')}
 <section class="section"><div class="wrap">
+<div class="callout"><strong>Where each state stands.</strong> ${statesWithApp
+      .map((s) => (s.app && s.app.released ? `${esc(appNameOf(s))} is on the App Store, with Pro in the app.` : `${esc(appNameOf(s))} is built and in testing, not released yet.`))
+      .join(' ')} Every other western state — ${esc(facts.states.filter((r) => !r.appPack).map((r) => r.name).join(', '))} — is on this website: hunts, deadlines, point rules and regulations are free, and Pro odds come with HuntPlan’s all-states (Western) access, which has no price yet. <a href="/pricing/">Pricing</a></div>
 ${LIVE_STATES.map((s) => {
   const d = appOf(s);
   const c = countsOf(s);
   const name = d ? appNameOf(s) : `HuntPlan ${s.name}`;
+  if (!d && isWesternEntry(s)) {
+    // No app for this state: say so, and point to the state's data on the website. Never a store link.
+    const w = stateCounts(s);
+    return `<article class="app-row">
+  <div>
+    <span class="status-pill">No app yet</span>
+    <h2 style="margin-top:.5em">${esc(name)}</h2>
+    <p>${esc(s.pointSystem)}${w.source ? ` · ${esc(fmtNum(w.hunts))} hunts and ${esc(fmtNum(w.draws))} draws on the website` : ''}</p>
+    <p class="small">No app yet — the website has the data.</p>
+    <p class="cta-row"><a class="btn btn-ghost btn-ghost-dark" href="/${s.slug}/">${esc(s.name)} on the website</a><a class="btn btn-ghost btn-ghost-dark" href="/apps/${s.slug}/">Details</a></p>
+  </div>
+  <div></div>
+</article>`;
+  }
   const id = (d && d.identity) || {};
   const store = appStoreUrl(id.appStoreId);
   const shots = screensOf(s.slug).length;
@@ -782,6 +914,43 @@ ${disclaimerBlock()}</div></section>`,
   );
 
   for (const s of LIVE_STATES) {
+    if (!appOf(s) && isWesternEntry(s)) {
+      // A western state with no app: the website has its data. No store link, price or screens are shown.
+      const w = stateCounts(s);
+      const st = w.source ? westernState(s.slug) : null;
+      const go = [
+        [`/${s.slug}/`, `${s.name} overview`],
+        [`/${s.slug}/hunts/`, w.hunts != null ? `${fmtNum(w.hunts)} ${s.name} hunts` : `${s.name} hunts`],
+        [`/${s.slug}/draws/`, 'Draws and deadlines'],
+        [`/${s.slug}/rules/`, 'Rules'],
+        [`/${s.slug}/glossary/`, 'Glossary'],
+        ['/plan/', 'Western planner'],
+      ].filter(([href]) => st || href === `/${s.slug}/`);
+      add(
+        `apps/${s.slug}/`,
+        `HuntPlan ${s.name}`,
+        `HuntPlan ${s.name}: no app yet. The website has ${s.name}’s hunts, draws, deadlines and rules from ${s.agencyShort}’s own files.`,
+        `${crumbs([['/', 'Home'], ['/apps/', 'Apps'], [`/apps/${s.slug}/`, s.name]])}
+${pageHead(`${esc(s.name)} · No app yet`, `HuntPlan ${esc(s.name)}`, esc(s.summary))}
+<section class="section"><div class="wrap state-layout">
+  <div>
+    <div class="callout"><strong>No app yet — the website has the data.</strong> There is no ${esc(s.name)} HuntPlan app in a store or in testing. ${st ? `Everything HuntPlan has for ${esc(s.name)} is on this website: ${esc(fmtNum(w.hunts))} hunts, ${esc(fmtNum(w.draws))} draws and sales, ${esc(fmtNum(w.rules))} rules sections and ${esc(fmtNum(w.glossary))} glossary terms, from ${esc(s.agency)}’s own files.` : `${esc(s.name)} data is not in this build yet.`}</div>
+    <h2 class="h-sub">${esc(s.name)} on the website</h2>
+    <p class="cta-row">${go.map(([href, label], i) => `<a class="btn ${i ? 'btn-ghost btn-ghost-dark' : 'btn-accent'} btn-sm" href="${href}">${esc(label)}</a>`).join(' ')}</p>
+    <h2 class="h-sub">Free and paid on the website</h2>
+    <p>Hunts, seasons, weapons, tag counts, draws, deadlines, fees and rules are free. Draw odds by residency and point level, applicants, history and harvest are part of the HuntPlan all-states plan. See <a href="/pricing/">Pricing</a>.</p>
+    <h2 class="h-sub">Data year and official sources</h2>
+    <p>${dataYearLabel(s)}. Information comes from the <a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agency)}</a>. See all <a href="/sources/${s.slug}/">${esc(s.name)} sources</a> and <a href="/data-status/">Data status</a>.</p>
+    ${disclaimerBlock()}
+  </div>
+  <aside class="side"><div class="side-card"><h3>Website links</h3><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/support/">Support</a><a href="/disclaimer/">Government disclaimer</a></div>
+  <div class="side-card"><h3>Apps you can use</h3><a href="/apps/">All HuntPlan apps →</a></div></aside>
+</div></section>`,
+        undefined,
+        MARKETING_CSS
+      );
+      continue;
+    }
     const d = appOf(s);
     const c = countsOf(s);
     const id = (d && d.identity) || {};
@@ -978,6 +1147,11 @@ ${app('report')}`
       const d = stateData(s.slug);
       const y = dataYearOf(s);
       const info = d.years.find((x) => String(x.year) === String(y)) || {};
+      if (isWesternEntry(s)) {
+        const st = westernState(s.slug);
+        const m = (st && st.manifest) || {};
+        return `<tr><td><a href="/${s.slug}/">${esc(s.name)}</a></td><td>${st && y ? esc(y) : 'Data Coming Soon'}</td><td>${st ? `Imported from the agency’s files; check: ${esc(String(m.check || '').replace(/^.*;\s*/, '') || 'not run')}` : 'Not in this build'}</td><td>${m.generated ? esc(fmtDate(m.generated)) : '—'}</td><td><a href="/sources/${s.slug}/">${esc(fmtNum((s.sources || []).length))} documents</a></td></tr>`;
+      }
       return `<tr><td><a href="/${s.slug}/">${esc(s.name)}</a></td><td>${y ? esc(y) : 'Data Coming Soon'}</td><td>${y ? esc(info.status || 'Loaded') : 'No verified data loaded yet'}</td><td>${info.verifiedAt ? esc(fmtDate(info.verifiedAt)) : '—'}</td><td><a href="/sources/${s.slug}/">${d.sources.length ? `${d.sources.length} in registry` : esc(s.agencyShort)}</a></td></tr>`;
     }).join('')}</tbody>
   </table>
@@ -1264,7 +1438,13 @@ ${legalWrap(`
   addAll(guidePages());
   for (const [spec, mod] of SECTIONS) {
     if (typeof mod.pages !== 'function') throw new Error(`${spec} must export pages()`);
-    addAll(mod.pages());
+    const t = PROFILE && performance.now();
+    const list = mod.pages();
+    if (PROFILE) console.log(`[profile] ${spec}: ${Array.isArray(list) ? list.length : 0} pages in ${Math.round(performance.now() - t)} ms, rss ${Math.round(process.memoryUsage().rss / 1048576)} MB`);
+    addAll(list);
   }
+  // Pages whose body links only to routes that exist (the homepage): built now that every path is known.
+  const paths = new Set(P.map((p) => p.path));
+  for (const p of P) if (typeof p.body === 'function') p.body = p.body(paths);
   return P;
 }

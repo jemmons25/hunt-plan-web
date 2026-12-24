@@ -1,0 +1,340 @@
+{
+ "state": "CA",
+ "file": "odds",
+ "format": "_shared/APP_FORMAT.md",
+ "join_key_used": "hunt_id",
+ "fixture_of": {
+  "path": "/home/user/orhuntplan/state-data/ca/app/odds.json",
+  "records_selected": 1,
+  "original_indexes": [
+   0
+  ],
+  "selection": "C deer"
+ },
+ "record_count": 1,
+ "records": [
+  {
+   "state": "CA",
+   "year": 2026,
+   "odds_year": 2025,
+   "hunt_id": "C",
+   "species": "deer",
+   "residency": "combined",
+   "pool": null,
+   "applicants_first_choice": 5965,
+   "tags_available": 8150,
+   "tags_drawn_first_choice": 5965,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 100,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by California Department of Fish and Wildlife.",
+   "lowest_point_level_drawn": 0,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 29,
+     "line": "C 8,150 7,335 815 5,965 0 5,965 14 0 2,185 0 2,185 0"
+    },
+    {
+     "file": "CA_2026_draw_deer_zone_hunts_pts_0_to_7_points_doc247742.pdf",
+     "page": 1,
+     "line": "C C Zones General Seasons - Buck 8,150 7,335 815 6,504 0 5 0 4 0 5 0 19 4 30 5 64 21 332 217 5,795"
+    },
+    {
+     "file": "CA_2026_draw_deer_zone_hunts_pts_8_to_15_points_doc247743.pdf",
+     "page": 1,
+     "line": "C C Zones General Seasons - Buck 8,150 7,335 815 6,504 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0"
+    },
+    {
+     "file": "CA_2026_draw_deer_zone_hunts_pts_16_to_24_points_doc247744.pdf",
+     "page": 1,
+     "line": "C C Zones General Seasons - Buck 8,150 7,335 815 6,504 0 0 0 0 0 0 0 0 0 1 0 0 0 0"
+    }
+   ],
+   "extra": {
+    "residency_note": "CDFW publishes one set of drawing figures for all applicants; it never separates residents from nonresidents. These figures are residents and nonresidents together.",
+    "nonresident_rule": "Nonresidents apply in the same deer drawing and buy the same deer tags as residents, at the nonresident price. No nonresident quota, cap or separate pool for deer is printed in the Digest or the booklet (rules sheet 5.5).",
+    "nonresident_limit": null,
+    "nonresident_can_apply": true,
+    "odds_year_note": "Last year's drawing (2025): the newest table CDFW has published of tags actually given. The 2026 applicants are in latest_applicants; CDFW has not printed who drew in 2026.",
+    "tags_drawn_first_choice_basis": "Added by HuntPlan from two CDFW figures on the same printed line: tags given by the preference point drawing (first choices only, rules sheet 2.6) plus random tags given to 1st choice applicants.",
+    "tags_drawn_parts": {
+     "preference_point_drawing": 5965,
+     "random_drawing_1st_choice": 0,
+     "random_drawing_2nd_choice": 2185,
+     "random_drawing_3rd_choice": 0,
+     "random_drawing_total": 2185,
+     "preference_point_tag_quota": 7335,
+     "random_tag_quota": 815
+    },
+    "by_point_level_note": "CDFW does not print 2025 applicants or tags by point value in this table; it prints only the highest and lowest point value that drew in the preference drawing.",
+    "highest_point_level_drawn": 14,
+    "lowest_point_level_basis": "Printed by CDFW: 'Lowest Point Value Awarded Tag in Preference Drawing' (2025). Random tags can go to any point level, including 0.",
+    "latest_applicants": {
+     "year": 2026,
+     "applicants_first_choice": 6504,
+     "tags_available": 8150,
+     "preference_point_tags": 7335,
+     "random_tags": 815,
+     "applicants_column_as_printed": "Total 1st Choice Applicants",
+     "by_point_level": [
+      {
+       "point_level": 24,
+       "applicants": 0,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 23,
+       "applicants": 0,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 22,
+       "applicants": 0,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 21,
+       "applicants": 0,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 20,
+       "applicants": 0,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 19,
+       "applicants": 0,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 18,
+       "applicants": 1,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 17,
+       "applicants": 0,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 16,
+       "applicants": 0,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 15,
+       "applicants": 0,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 14,
+       "applicants": 0,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 13,
+       "applicants": 0,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 12,
+       "applicants": 0,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 11,
+       "applicants": 0,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 10,
+       "applicants": 0,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 9,
+       "applicants": 2,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 8,
+       "applicants": 0,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 7,
+       "applicants": 5,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 6,
+       "applicants": 4,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 5,
+       "applicants": 5,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 4,
+       "applicants": 19,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 3,
+       "applicants": 30,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 2,
+       "applicants": 64,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 1,
+       "applicants": 332,
+       "drawn": null,
+       "drawn_pct_computed": null
+      },
+      {
+       "point_level": 0,
+       "applicants": 5795,
+       "drawn": null,
+       "drawn_pct_computed": null
+      }
+     ],
+     "party_average_columns": [
+      {
+       "column": "23 > 22 points",
+       "applicants": 0
+      },
+      {
+       "column": "20 > 19 points",
+       "applicants": 0
+      },
+      {
+       "column": "19 > 18 points",
+       "applicants": 0
+      },
+      {
+       "column": "18 > 17 points",
+       "applicants": 0
+      },
+      {
+       "column": "17 > 16 points",
+       "applicants": 0
+      },
+      {
+       "column": "15 > 14 points",
+       "applicants": 0
+      },
+      {
+       "column": "14 > 13 points",
+       "applicants": 0
+      },
+      {
+       "column": "13 > 12 points",
+       "applicants": 0
+      },
+      {
+       "column": "12 > 11 points",
+       "applicants": 0
+      },
+      {
+       "column": "11 > 10 points",
+       "applicants": 0
+      },
+      {
+       "column": "10 > 9 points",
+       "applicants": 0
+      },
+      {
+       "column": "9 > 8 points",
+       "applicants": 0
+      },
+      {
+       "column": "8 > 7 points",
+       "applicants": 0
+      },
+      {
+       "column": "7 > 6 points",
+       "applicants": 0
+      },
+      {
+       "column": "6 > 5 points",
+       "applicants": 0
+      },
+      {
+       "column": "5 > 4 points",
+       "applicants": 0
+      },
+      {
+       "column": "4 > 3 points",
+       "applicants": 4
+      },
+      {
+       "column": "3 > 2 points",
+       "applicants": 5
+      },
+      {
+       "column": "2 > 1 points",
+       "applicants": 21
+      },
+      {
+       "column": "1 > 0 points",
+       "applicants": 217
+      }
+     ],
+     "drawn_not_published_reason": "CDFW's 2026 drawing statistics print applicants only, not who drew.",
+     "source_lines": [
+      {
+       "file": "CA_2026_draw_deer_zone_hunts_pts_0_to_7_points_doc247742.pdf",
+       "page": 1,
+       "line": "C C Zones General Seasons - Buck 8,150 7,335 815 6,504 0 5 0 4 0 5 0 19 4 30 5 64 21 332 217 5,795"
+      },
+      {
+       "file": "CA_2026_draw_deer_zone_hunts_pts_8_to_15_points_doc247743.pdf",
+       "page": 1,
+       "line": "C C Zones General Seasons - Buck 8,150 7,335 815 6,504 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0"
+      },
+      {
+       "file": "CA_2026_draw_deer_zone_hunts_pts_16_to_24_points_doc247744.pdf",
+       "page": 1,
+       "line": "C C Zones General Seasons - Buck 8,150 7,335 815 6,504 0 0 0 0 0 0 0 0 0 1 0 0 0 0"
+      }
+     ]
+    },
+    "computed": true,
+    "drawn_pct_formula": "tags_drawn_first_choice / applicants_first_choice x 100, rounded to 1 decimal"
+   }
+  }
+ ]
+}

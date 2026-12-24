@@ -1,0 +1,1153 @@
+{
+ "state": "AK",
+ "file": "draws",
+ "format": "_shared/APP_FORMAT.md",
+ "join_key_used": "hunt_key",
+ "fixture_of": {
+  "path": "/home/user/orhuntplan/state-data/ak/app/draws.json",
+  "records_selected": 5,
+  "original_indexes": [
+   0,
+   1,
+   9,
+   12,
+   13
+  ],
+  "selection": "DM160 moose, DM167 moose, DM335 moose, DM336 moose, DM337 moose, DM338 moose, DM339 moose, DM421 moose, DM837 moose, DM839 moose"
+ },
+ "agency": null,
+ "record_count": 5,
+ "records": [
+  {
+   "draw_id": "AK-2026-DRAWING",
+   "name": "2026-2027 Drawing permit hunts (one application period)",
+   "kind": "draw",
+   "status": "finished (results were announced)",
+   "species": [
+    "bison",
+    "black bear",
+    "brown bear",
+    "caribou",
+    "dall sheep",
+    "elk",
+    "moose",
+    "mountain goat",
+    "muskox",
+    "emperor goose"
+   ],
+   "residency": "both",
+   "season_year": 2026,
+   "apply_open": {
+    "date": "2025-11-01",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "The online application period begins November 1 and ends December 15, 2025 at 5 p.m. (AKST).",
+    "note": null
+   },
+   "apply_close": {
+    "date": "2025-12-15",
+    "time": "17:00",
+    "time_zone": "AKST",
+    "as_printed": "The online application period begins November 1 and ends December 15, 2025 at 5 p.m. (AKST).",
+    "note": null
+   },
+   "results": {
+    "date": "2026-02-20",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "Drawing results will be announced on the third Friday of February.",
+    "note": "Date worked out by HuntPlan from ADF&G's words; ADF&G prints the weekday rule, not the date."
+   },
+   "buy_by": "No separate payment step is printed: the application fee is paid when applying, and a winner needs the hunting license (and, for nonresidents and some hunts, the locking-tag) before hunting. For hunts that take place in two calendar years, permit winners will need to purchase a locking-tag (if applicable) and hunting license for each calendar year they plan to hunt.",
+   "refund_rules": "All applications submitted are final and application fees will not be refunded. Application fees will not be refunded if the antlerless moose hunts are not authorized.",
+   "what_you_apply_for": "Each hunt is assigned a unique hunt number. Use only hunt numbers listed in this supplement.",
+   "code_format": {
+    "pattern": "^[DY][A-Z]\\d{3}$",
+    "description": "ADF&G's hunt number: D (or Y for youth hunts), a species letter, three digits. Youth Drawing hunts are designated with a Y instead of a D.",
+    "examples": [
+     "DM628",
+     "DS102",
+     "YM412"
+    ]
+   },
+   "takes_codes": true,
+   "choices": "Applicants may submit up to six applications (individual or party) per species, regardless of how many separate orders are placed. if you exceed six, all applications for that species will be rejected. In those situations, the individual is awarded one permit for the species, based upon how they ranked their choices on their permit application.",
+   "points": "None. Alaska has no points: A computer then randomly assigns a “draw number” to each hunt on each valid application.",
+   "who_can_apply": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger). All hunters must be 10 years of age or older by the starting date of the hunt to obtain a permit. Nonresidents who will become residents by the starting date of the hunt may apply for resident hunts; however, they must purchase a nonresident big game hunting license in order to apply for those hunts.",
+   "blocks": "No person may receive more than one Drawing permit per species per regulatory year. You may not be awarded a permit for the exact same drawing hunt (Ex: DS102) two years in a row. If you fail to report on a Drawing, Registration (including Tier I, Nelchina caribou), Targeted, or Tier II permit, even if you claim the postal service lost your report, you will be ineligible to receive any permits for the next regulatory year, including all Drawing hunts listed in this supplement. All hunters that were issued any KCUA moose Drawing permit last year are ineligible to receive a Drawing permit for any KCUA moose hunt this year. Applicants successfully drawn for a fall Kodiak bear hunt are ineligible to draw another Kodiak bear permit the following spring.",
+   "nonresident_rules": "Nonresidents who are citizens of the United States are required to be personally accompanied in the field by an Alaska-licensed guide OR an Alaska resident relative 19 years of age or older within the second-degree of kindred* when hunting brown/grizzly bear, Dall sheep, or mountain goat. Nonresidents who are not citizens of the United States (nonresident aliens) are required to be personally accompanied in the field by an Alaska-licensed guide when hunting any big game species. All nonresidents hunting big game species that require an Alaska-licensed guide must have a signed guide-client contract before or at the time of application.",
+   "if_not_drawn": "Undersubscribed Drawing hunts are hunts that had fewer applicants than available permits. See the undersubscribed sale; registration hunts and general season hunts need no drawing.",
+   "next_draw_ids": [
+    "AK-2026-UNDERSUBSCRIBED",
+    "AK-2026-REGISTRATION",
+    "AK-2026-HARVEST-TICKET"
+   ],
+   "group_rules": "A hunter may apply individually OR two (2) hunters desiring to hunt together may apply as a party. If either member of the party is ineligible for any reason, the entire application is invalid, and neither hunter will be entered into the drawing.",
+   "fees": [
+    {
+     "item": "drawing application, per hunt applied for",
+     "amount": "$5 (black bear, brown bear, caribou, elk, moose, mountain goat, Dall sheep); $10 (bison, muskox)",
+     "residency": "both",
+     "source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "quote": "In addition to the cost of your hunting license, there is a fee each time you apply for a draw hunt. For black bear, brown bear, caribou, elk, moose, mountain goat, and Dall sheep hunts, the fee is $5. For bison and muskox hunts, the fee is $10."
+     }
+    }
+   ],
+   "alternative_to_online": "If you need an alternative to applying online, contact your local ADF&G office by 5 p.m. (AKST) November 21 and we will provide accommodation.",
+   "landowners_only": false,
+   "last_published": null,
+   "sources": {
+    "apply": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "The online application period begins November 1 and ends December 15, 2025 at 5 p.m. (AKST)."
+    },
+    "results": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "Drawing results will be announced on the third Friday of February."
+    },
+    "fees": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "In addition to the cost of your hunting license, there is a fee each time you apply for a draw hunt. For black bear, brown bear, caribou, elk, moose, mountain goat, and Dall sheep hunts, the fee is $5. For bison and muskox hunts, the fee is $10."
+    },
+    "refund": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "All applications submitted are final and application fees will not be refunded."
+    },
+    "refund2": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "Application fees will not be refunded if the antlerless moose hunts are not authorized."
+    },
+    "license": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+    },
+    "age": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "All hunters must be 10 years of age or older by the starting date of the hunt to obtain a permit."
+    },
+    "code": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "Each hunt is assigned a unique hunt number. Use only hunt numbers listed in this supplement."
+    },
+    "choices": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "Applicants may submit up to six applications (individual or party) per species, regardless of how many separate orders are placed."
+    },
+    "choices2": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "if you exceed six, all applications for that species will be rejected."
+    },
+    "one_per_species": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "No person may receive more than one Drawing permit per species per regulatory year."
+    },
+    "same_hunt": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "You may not be awarded a permit for the exact same drawing hunt (Ex: DS102) two years in a row."
+    },
+    "report": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "If you fail to report on a Drawing, Registration (including Tier I, Nelchina caribou), Targeted, or Tier II permit, even if you claim the postal service lost your report, you will be ineligible to receive any permits for the next regulatory year, including all Drawing hunts listed in this supplement."
+    },
+    "kcua": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "All hunters that were issued any KCUA moose Drawing permit last year are ineligible to receive a Drawing permit for any KCUA moose hunt this year."
+    },
+    "party": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "A hunter may apply individually OR two (2) hunters desiring to hunt together may apply as a party."
+    },
+    "party2": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "If either member of the party is ineligible for any reason, the entire application is invalid, and neither hunter will be entered into the drawing."
+    },
+    "guide": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "Nonresidents who are citizens of the United States are required to be personally accompanied in the field by an Alaska-licensed guide OR an Alaska resident relative 19 years of age or older within the second-degree of kindred* when hunting brown/grizzly bear, Dall sheep, or mountain goat."
+    },
+    "alien": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "Nonresidents who are not citizens of the United States (nonresident aliens) are required to be personally accompanied in the field by an Alaska-licensed guide when hunting any big game species."
+    },
+    "contract": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "All nonresidents hunting big game species that require an Alaska-licensed guide must have a signed guide-client contract before or at the time of application."
+    },
+    "future_res": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "Nonresidents who will become residents by the starting date of the hunt may apply for resident hunts; however, they must purchase a nonresident big game hunting license in order to apply for those hunts."
+    },
+    "undersub": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "Undersubscribed Drawing hunts are hunts that had fewer applicants than available permits."
+    },
+    "random": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 3,
+     "quote": "A computer then randomly assigns a “draw number” to each hunt on each valid application."
+    },
+    "choice_order": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 3,
+     "quote": "In those situations, the individual is awarded one permit for the species, based upon how they ranked their choices on their permit application."
+    },
+    "youth": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "Youth Drawing hunts are designated with a Y instead of a D."
+    },
+    "mail": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "If you need an alternative to applying online, contact your local ADF&G office by 5 p.m. (AKST) November 21 and we will provide accommodation."
+    },
+    "kodiak": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 2,
+     "quote": "Applicants successfully drawn for a fall Kodiak bear hunt are ineligible to draw another Kodiak bear permit the following spring."
+    },
+    "locking": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "For hunts that take place in two calendar years, permit winners will need to purchase a locking-tag (if applicable) and hunting license for each calendar year they plan to hunt."
+    }
+   },
+   "notes": [
+    "Supplement: 2026-2027-draw-supplement.pdf."
+   ],
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "what": "Have (or have applied for) an Alaska big game hunting license before applying; Alaska residents 17 and younger are exempt",
+     "draw_id": "AK-2026-LICENSES-TAGS",
+     "license": "Alaska big game hunting license",
+     "when": "must buy before applying",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger).",
+      "quote": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     }
+    },
+    {
+     "step": 2,
+     "residency": "both",
+     "what": "Be 10 or older by the start of the hunt",
+     "draw_id": null,
+     "license": null,
+     "when": "by the starting date of the hunt",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "All hunters must be 10 years of age or older by the starting date of the hunt to obtain a permit.",
+      "quote": "All hunters must be 10 years of age or older by the starting date of the hunt to obtain a permit."
+     }
+    },
+    {
+     "step": 3,
+     "residency": "both",
+     "what": "Have returned every Drawing, Registration, Targeted and Tier II permit report from last regulatory year",
+     "draw_id": null,
+     "license": null,
+     "when": "must already have done",
+     "if_not_met": "If you fail to report on a Drawing, Registration (including Tier I, Nelchina caribou), Targeted, or Tier II permit, even if you claim the postal service lost your report, you will be ineligible to receive any permits for the next regulatory year, including all Drawing hunts listed in this supplement.",
+     "source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "If you fail to report on a Drawing, Registration (including Tier I, Nelchina caribou), Targeted, or Tier II permit, even if you claim the postal service lost your report, you will be ineligible to receive any permits for the next regulatory year, including all Drawing hunts listed in this supplement.",
+      "quote": "If you fail to report on a Drawing, Registration (including Tier I, Nelchina caribou), Targeted, or Tier II permit, even if you claim the postal service lost your report, you will be ineligible to receive any permits for the next regulatory year, including all Drawing hunts listed in this supplement."
+     }
+    },
+    {
+     "step": 4,
+     "residency": "both",
+     "what": "Youth Drawing hunts (Y numbers): be 10-17 by the start of the hunt, with Basic Hunter Education",
+     "draw_id": null,
+     "license": null,
+     "when": "same application",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "Only youth who will be 10-17 years old by the starting date of the hunt are eligible to apply, and can only hunt a youth permit while they are 10-17 years old.",
+      "quote": "Only youth who will be 10-17 years old by the starting date of the hunt are eligible to apply, and can only hunt a youth permit while they are 10-17 years old."
+     }
+    },
+    {
+     "step": 5,
+     "residency": "nonresident",
+     "what": "Nonresident who will be a resident by the start of the hunt: buy a nonresident big game hunting license to apply for resident hunts",
+     "draw_id": null,
+     "license": "nonresident big game hunting license",
+     "when": "must buy before applying",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "Nonresidents who will become residents by the starting date of the hunt may apply for resident hunts; however, they must purchase a nonresident big game hunting license in order to apply for those hunts.",
+      "quote": "Nonresidents who will become residents by the starting date of the hunt may apply for resident hunts; however, they must purchase a nonresident big game hunting license in order to apply for those hunts."
+     }
+    },
+    {
+     "step": 6,
+     "residency": "nonresident",
+     "what": "Brown/grizzly bear, Dall sheep or mountain goat: hunt with an Alaska-licensed guide or a resident relative 19 or older within second-degree of kindred",
+     "draw_id": null,
+     "license": null,
+     "when": "in the field",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "Nonresidents who are citizens of the United States are required to be personally accompanied in the field by an Alaska-licensed guide OR an Alaska resident relative 19 years of age or older within the second-degree of kindred* when hunting brown/grizzly bear, Dall sheep, or mountain goat.",
+      "quote": "Nonresidents who are citizens of the United States are required to be personally accompanied in the field by an Alaska-licensed guide OR an Alaska resident relative 19 years of age or older within the second-degree of kindred* when hunting brown/grizzly bear, Dall sheep, or mountain goat."
+     }
+    },
+    {
+     "step": 7,
+     "residency": "nonresident",
+     "what": "Guided species: have a signed guide-client contract with a guide registered for the Guide Use Area before or at the time of application",
+     "draw_id": null,
+     "license": null,
+     "when": "before or at the time of application",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "All nonresidents hunting big game species that require an Alaska-licensed guide must have a signed guide-client contract before or at the time of application.",
+      "quote": "All nonresidents hunting big game species that require an Alaska-licensed guide must have a signed guide-client contract before or at the time of application."
+     }
+    },
+    {
+     "step": 8,
+     "residency": "nonresident",
+     "what": "Hunting with a resident relative instead of a guide: choose that option on the application",
+     "draw_id": null,
+     "license": null,
+     "when": "same application",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "do not need an Alaska-licensed guide, but must select the appropriate option on the application.",
+      "quote": "do not need an Alaska-licensed guide, but must select the appropriate option on the application."
+     }
+    },
+    {
+     "step": 9,
+     "residency": "nonresident",
+     "what": "Nonresident alien (not a U.S. citizen): an Alaska-licensed guide for any big game",
+     "draw_id": null,
+     "license": null,
+     "when": "in the field",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "Nonresidents who are not citizens of the United States (nonresident aliens) are required to be personally accompanied in the field by an Alaska-licensed guide when hunting any big game species.",
+      "quote": "Nonresidents who are not citizens of the United States (nonresident aliens) are required to be personally accompanied in the field by an Alaska-licensed guide when hunting any big game species."
+     }
+    },
+    {
+     "step": 10,
+     "residency": "both",
+     "what": "Units 7, 13, 14, 15 and 20: Basic Hunter Education (born after January 1, 1986 and 18 or older; under 18 see the supplement)",
+     "draw_id": null,
+     "license": null,
+     "when": "before hunting",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "If you were born after January 1, 1986 and are 18 years old or older, you must have successfully completed a Basic Hunter Education course before you hunt in the units listed above.",
+      "quote": "If you were born after January 1, 1986 and are 18 years old or older, you must have successfully completed a Basic Hunter Education course before you hunt in the units listed above."
+     }
+    },
+    {
+     "step": 11,
+     "residency": "both",
+     "what": "Some hunts or hunt areas: Basic Hunter Education for every permit winner, whatever the age",
+     "draw_id": null,
+     "license": null,
+     "when": "before hunting",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "some hunts or hunt areas require Basic Hunter Education, regardless of the age of the applicant. For those hunts, permit winners must have successfully completed a Basic Hunter Education course prior to hunting.",
+      "quote": "some hunts or hunt areas require Basic Hunter Education, regardless of the age of the applicant. For those hunts, permit winners must have successfully completed a Basic Hunter Education course prior to hunting."
+     }
+    },
+    {
+     "step": 12,
+     "residency": "nonresident",
+     "what": "Buy the species' locking-tag before hunting",
+     "draw_id": "AK-2026-LICENSES-TAGS",
+     "license": "nonresident big game locking-tag",
+     "when": "must buy before hunting",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 10,
+      "line": "Nonresident and nonresident alien hunters must buy the appropriate locking-tag before hunting a big game animal.",
+      "quote": "Nonresident and nonresident alien hunters must buy the appropriate locking-tag before hunting a big game animal."
+     }
+    }
+   ],
+   "state": "AK",
+   "year": 2026
+  },
+  {
+   "draw_id": "AK-2026-UNDERSUBSCRIBED",
+   "name": "2026-2027 undersubscribed Drawing permits",
+   "kind": "leftover sale",
+   "status": "past",
+   "species": [
+    "any species with an undersubscribed Drawing hunt"
+   ],
+   "residency": "both",
+   "season_year": 2026,
+   "apply_open": {
+    "date": "2026-03-06",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "If undersubscribed permits are available, information about the permits will be posted online at hunt. alaska.gov on the first Friday in March.",
+    "note": "Date worked out by HuntPlan from ADF&G's words; ADF&G prints the weekday rule, not the date. This is when the information is posted; how and where each permit is issued is set per hunt."
+   },
+   "apply_close": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "not printed",
+    "note": "ADF&G prints no closing date for the statewide undersubscribed permits."
+   },
+   "results": null,
+   "buy_by": null,
+   "refund_rules": null,
+   "what_you_apply_for": "If undersubscribed permits are available, information about the permits will be posted online at hunt. alaska.gov on the first Friday in March. Contact the local ADF&G office nearest the hunt for more information.",
+   "code_format": {
+    "pattern": "^[DY][A-Z]\\d{3}$",
+    "description": "The same Drawing hunt number (which hunts are undersubscribed is posted later; these examples are hunt numbers of this year's drawing).",
+    "examples": [
+     "DM628",
+     "DS102",
+     "YM412"
+    ]
+   },
+   "takes_codes": true,
+   "choices": null,
+   "points": "None (Alaska has no points).",
+   "who_can_apply": "Hunters are able to obtain undersubscribed permits for the same species of a Drawing permit for the same regulatory year.",
+   "blocks": "This restriction does not apply to those who received an undersubscribed Drawing permit. (the rule against the same drawing hunt two years in a row)",
+   "if_not_drawn": null,
+   "next_draw_ids": [],
+   "group_rules": null,
+   "fees": [],
+   "landowners_only": false,
+   "last_published": null,
+   "sources": {
+    "post": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "If undersubscribed permits are available, information about the permits will be posted online at hunt. alaska.gov on the first Friday in March."
+    },
+    "same": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "Hunters are able to obtain undersubscribed permits for the same species of a Drawing permit for the same regulatory year."
+    },
+    "office": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "Contact the local ADF&G office nearest the hunt for more information."
+    },
+    "exception": {
+     "file": "2026-2027-draw-supplement.pdf",
+     "page": 1,
+     "quote": "This restriction does not apply to those who received an undersubscribed Drawing permit."
+    }
+   },
+   "notes": [],
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "what": "The Drawing happens first; only hunts with fewer applicants than permits have undersubscribed permits",
+     "draw_id": "AK-2026-DRAWING",
+     "license": null,
+     "when": "after the drawing",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "Undersubscribed Drawing hunts are hunts that had fewer applicants than available permits.",
+      "quote": "Undersubscribed Drawing hunts are hunts that had fewer applicants than available permits."
+     }
+    },
+    {
+     "step": 2,
+     "residency": "both",
+     "what": "Have (or have applied for) an Alaska big game hunting license; Alaska residents 17 and younger are exempt",
+     "draw_id": "AK-2026-LICENSES-TAGS",
+     "license": "Alaska big game hunting license",
+     "when": "must buy before applying",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger).",
+      "quote": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     }
+    },
+    {
+     "step": 3,
+     "residency": "nonresident",
+     "what": "Guided species: guide or resident relative, as in the Drawing",
+     "draw_id": null,
+     "license": null,
+     "when": "in the field",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2026-2027-draw-supplement.pdf",
+      "page": 1,
+      "line": "Nonresidents who are citizens of the United States are required to be personally accompanied in the field by an Alaska-licensed guide OR an Alaska resident relative 19 years of age or older within the second-degree of kindred* when hunting brown/grizzly bear, Dall sheep, or mountain goat.",
+      "quote": "Nonresidents who are citizens of the United States are required to be personally accompanied in the field by an Alaska-licensed guide OR an Alaska resident relative 19 years of age or older within the second-degree of kindred* when hunting brown/grizzly bear, Dall sheep, or mountain goat."
+     }
+    }
+   ],
+   "state": "AK",
+   "year": 2026
+  },
+  {
+   "draw_id": "AK-2026-LICENSES-TAGS",
+   "name": "Hunting licenses and big game locking-tags (over the counter)",
+   "kind": "over the counter",
+   "status": "sold for the calendar year",
+   "species": [
+    "all"
+   ],
+   "residency": "both",
+   "season_year": 2026,
+   "apply_open": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "Licenses and big game locking-tags are available online at: hunt.alaska.gov",
+    "note": null
+   },
+   "apply_close": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "not printed",
+    "note": null
+   },
+   "results": null,
+   "buy_by": "Nonresident and nonresident alien hunters must buy the appropriate locking-tag before hunting a big game animal.",
+   "refund_rules": null,
+   "what_you_apply_for": "A hunting license (residents 18-59; every nonresident) and, for nonresidents, the species' locking-tag; fees are on booklet pages 9 and 10 (the hunts' extra.otc quotes each line).",
+   "code_format": {
+    "pattern": null,
+    "description": "No hunt number: the license or locking-tag is bought by its name as printed on booklet pages 9-10 (for example 'Hunting (all game)', 'Moose').",
+    "examples": [
+     "Hunting (all game)",
+     "Small game",
+     "Moose"
+    ]
+   },
+   "takes_codes": false,
+   "choices": null,
+   "points": "None (Alaska has no points).",
+   "who_can_apply": "All nonresidents, regardless of age, must have appropriate licenses and big game locking-tags. Hunting licenses and big game locking-tags are valid for a specific calendar year.",
+   "blocks": null,
+   "nonresident_rules": "Guide-required species are marked '*guide required' on booklet page 10 (AS 16.05.407, .408).",
+   "if_not_drawn": null,
+   "next_draw_ids": [],
+   "group_rules": null,
+   "fees": [],
+   "fees_note": "See extra.otc on each general season hunt (booklet pages 9 and 10, quoted line by line).",
+   "landowners_only": false,
+   "last_published": null,
+   "sources": {
+    "res": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 9,
+     "quote": "Licenses and big game locking-tags are available online at: hunt.alaska.gov"
+    },
+    "nr_all": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 10,
+     "quote": "All nonresidents, regardless of age, must have appropriate licenses and big game locking-tags. Hunting licenses and big game locking-tags are valid for a specific calendar year."
+    },
+    "nr_tag": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 10,
+     "quote": "Nonresident and nonresident alien hunters must buy the appropriate locking-tag before hunting a big game animal."
+    },
+    "nr_guide": {
+     "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+     "page": 10,
+     "quote": "*guide required"
+    }
+   },
+   "notes": [],
+   "requires": [],
+   "requires_none_reason": "ADF&G prints no step before buying a hunting license or locking-tag (who needs which is on booklet pages 9-10, quoted on the hunts' steps_note).",
+   "state": "AK",
+   "year": 2026
+  },
+  {
+   "draw_id": "AK-2027-DRAWING",
+   "name": "2027-2028 Drawing permit hunts (one application period)",
+   "kind": "draw",
+   "status": "applications closed; results not out yet",
+   "species": [
+    "bison",
+    "black bear",
+    "brown bear",
+    "caribou",
+    "dall sheep",
+    "elk",
+    "moose",
+    "mountain goat",
+    "muskox",
+    "emperor goose"
+   ],
+   "residency": "both",
+   "season_year": 2027,
+   "apply_open": {
+    "date": "2026-11-01",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "The online application period begins November 1 and ends December 15, 2026 at 5 p.m. (AKST).",
+    "note": null
+   },
+   "apply_close": {
+    "date": "2026-12-15",
+    "time": "17:00",
+    "time_zone": "AKST",
+    "as_printed": "The online application period begins November 1 and ends December 15, 2026 at 5 p.m. (AKST).",
+    "note": null
+   },
+   "results": {
+    "date": "2027-02-19",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "Drawing results will be announced on the third Friday of February.",
+    "note": "Date worked out by HuntPlan from ADF&G's words; ADF&G prints the weekday rule, not the date."
+   },
+   "buy_by": "No separate payment step is printed: the application fee is paid when applying, and a winner needs the hunting license (and, for nonresidents and some hunts, the locking-tag) before hunting. For hunts that take place in two calendar years, permit winners will need to purchase a locking-tag (if applicable) and hunting license for each calendar year they plan to hunt.",
+   "refund_rules": "All applications submitted are final and application fees will not be refunded. Application fees will not be refunded if the antlerless moose hunts are not authorized.",
+   "what_you_apply_for": "Each hunt is assigned a unique hunt number. Use only hunt numbers listed in this supplement.",
+   "code_format": {
+    "pattern": "^[DY][A-Z]\\d{3}$",
+    "description": "ADF&G's hunt number: D (or Y for youth hunts), a species letter, three digits. Youth Drawing hunts are designated with a Y instead of a D.",
+    "examples": [
+     "DM210",
+     "DS102",
+     "DB231"
+    ]
+   },
+   "takes_codes": true,
+   "choices": "Applicants may submit up to six applications (individual or party) per species, regardless of how many separate orders are placed. if you exceed six, all applications for that species will be rejected. In those situations, the individual is awarded one permit for the species, based upon how they ranked their choices on their permit application.",
+   "points": "None. Alaska has no points: A computer then randomly assigns a “draw number” to each hunt on each valid application.",
+   "who_can_apply": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger). All hunters must be 10 years of age or older by the starting date of the hunt to obtain a permit. Nonresidents who will become residents by the starting date of the hunt may apply for resident hunts; however, they must purchase a nonresident big game hunting license in order to apply for those hunts.",
+   "blocks": "No person may receive more than one Drawing permit per species per regulatory year. You may not be awarded a permit for the exact same drawing hunt (Ex: DS102) two years in a row. If you fail to report on a Drawing, Registration (including Tier I, Nelchina caribou), Targeted, or Tier II permit, even if you claim the postal service lost your report, you will be ineligible to receive any permits for the next regulatory year, including all Drawing hunts listed in this supplement. All hunters that were issued any KCUA moose Drawing permit last year are ineligible to receive a Drawing permit for any KCUA moose hunt this year. Applicants successfully drawn for a fall Kodiak bear hunt are ineligible to draw another Kodiak bear permit the following spring.",
+   "nonresident_rules": "Nonresidents who are citizens of the United States are required to be personally accompanied in the field by an Alaska-licensed guide OR an Alaska resident relative 19 years of age or older within the second-degree of kindred* when hunting brown/grizzly bear, Dall sheep, or mountain goat. Nonresidents who are not citizens of the United States (nonresident aliens) are required to be personally accompanied in the field by an Alaska-licensed guide when hunting any big game species. All nonresidents hunting big game species that require an Alaska-licensed guide must have a signed guide-client contract before or at the time of application.",
+   "if_not_drawn": "Undersubscribed Drawing hunts are hunts that had fewer applicants than available permits. See the undersubscribed sale; registration hunts and general season hunts need no drawing.",
+   "next_draw_ids": [
+    "AK-2027-UNDERSUBSCRIBED",
+    "AK-2026-REGISTRATION",
+    "AK-2026-HARVEST-TICKET"
+   ],
+   "group_rules": "A hunter may apply individually OR two (2) hunters desiring to hunt together may apply as a party. If either member of the party is ineligible for any reason, the entire application is invalid, and neither hunter will be entered into the drawing.",
+   "fees": [
+    {
+     "item": "drawing application, per hunt applied for",
+     "amount": "$5 (black bear, brown bear, caribou, elk, moose, mountain goat, Dall sheep); $10 (bison, muskox)",
+     "residency": "both",
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "quote": "In addition to the cost of your hunting license, there is a fee each time you apply for a draw hunt. For black bear, brown bear, caribou, elk, moose, mountain goat, and Dall sheep hunts, the fee is $5. For bison and muskox hunts, the fee is $10."
+     }
+    }
+   ],
+   "alternative_to_online": "If you need an alternative to applying online, contact your local ADF&G office by 5 p.m. (AKST) November 20 and we will provide accommodation.",
+   "landowners_only": false,
+   "last_published": null,
+   "sources": {
+    "apply": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "The online application period begins November 1 and ends December 15, 2026 at 5 p.m. (AKST)."
+    },
+    "results": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "Drawing results will be announced on the third Friday of February."
+    },
+    "fees": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "In addition to the cost of your hunting license, there is a fee each time you apply for a draw hunt. For black bear, brown bear, caribou, elk, moose, mountain goat, and Dall sheep hunts, the fee is $5. For bison and muskox hunts, the fee is $10."
+    },
+    "refund": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "All applications submitted are final and application fees will not be refunded."
+    },
+    "refund2": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "Application fees will not be refunded if the antlerless moose hunts are not authorized."
+    },
+    "license": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+    },
+    "age": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "All hunters must be 10 years of age or older by the starting date of the hunt to obtain a permit."
+    },
+    "code": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "Each hunt is assigned a unique hunt number. Use only hunt numbers listed in this supplement."
+    },
+    "choices": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "Applicants may submit up to six applications (individual or party) per species, regardless of how many separate orders are placed."
+    },
+    "choices2": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "if you exceed six, all applications for that species will be rejected."
+    },
+    "one_per_species": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "No person may receive more than one Drawing permit per species per regulatory year."
+    },
+    "same_hunt": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "You may not be awarded a permit for the exact same drawing hunt (Ex: DS102) two years in a row."
+    },
+    "report": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "If you fail to report on a Drawing, Registration (including Tier I, Nelchina caribou), Targeted, or Tier II permit, even if you claim the postal service lost your report, you will be ineligible to receive any permits for the next regulatory year, including all Drawing hunts listed in this supplement."
+    },
+    "kcua": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "All hunters that were issued any KCUA moose Drawing permit last year are ineligible to receive a Drawing permit for any KCUA moose hunt this year."
+    },
+    "party": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "A hunter may apply individually OR two (2) hunters desiring to hunt together may apply as a party."
+    },
+    "party2": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "If either member of the party is ineligible for any reason, the entire application is invalid, and neither hunter will be entered into the drawing."
+    },
+    "guide": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "Nonresidents who are citizens of the United States are required to be personally accompanied in the field by an Alaska-licensed guide OR an Alaska resident relative 19 years of age or older within the second-degree of kindred* when hunting brown/grizzly bear, Dall sheep, or mountain goat."
+    },
+    "alien": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "Nonresidents who are not citizens of the United States (nonresident aliens) are required to be personally accompanied in the field by an Alaska-licensed guide when hunting any big game species."
+    },
+    "contract": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "All nonresidents hunting big game species that require an Alaska-licensed guide must have a signed guide-client contract before or at the time of application."
+    },
+    "future_res": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "Nonresidents who will become residents by the starting date of the hunt may apply for resident hunts; however, they must purchase a nonresident big game hunting license in order to apply for those hunts."
+    },
+    "undersub": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "Undersubscribed Drawing hunts are hunts that had fewer applicants than available permits."
+    },
+    "random": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 3,
+     "quote": "A computer then randomly assigns a “draw number” to each hunt on each valid application."
+    },
+    "choice_order": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 3,
+     "quote": "In those situations, the individual is awarded one permit for the species, based upon how they ranked their choices on their permit application."
+    },
+    "youth": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "Youth Drawing hunts are designated with a Y instead of a D."
+    },
+    "mail": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "If you need an alternative to applying online, contact your local ADF&G office by 5 p.m. (AKST) November 20 and we will provide accommodation."
+    },
+    "kodiak": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 2,
+     "quote": "Applicants successfully drawn for a fall Kodiak bear hunt are ineligible to draw another Kodiak bear permit the following spring."
+    },
+    "locking": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "For hunts that take place in two calendar years, permit winners will need to purchase a locking-tag (if applicable) and hunting license for each calendar year they plan to hunt."
+    }
+   },
+   "notes": [
+    "Supplement: 2027-2028-draw-supplement.pdf.",
+    "The 2027 drawing's application period (November 1 - December 15, 2026) closed before this file was written (2026-12-23)."
+   ],
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "what": "Have (or have applied for) an Alaska big game hunting license before applying; Alaska residents 17 and younger are exempt",
+     "draw_id": null,
+     "license": "Alaska big game hunting license",
+     "when": "must buy before applying",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger).",
+      "quote": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     }
+    },
+    {
+     "step": 2,
+     "residency": "both",
+     "what": "Be 10 or older by the start of the hunt",
+     "draw_id": null,
+     "license": null,
+     "when": "by the starting date of the hunt",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "All hunters must be 10 years of age or older by the starting date of the hunt to obtain a permit.",
+      "quote": "All hunters must be 10 years of age or older by the starting date of the hunt to obtain a permit."
+     }
+    },
+    {
+     "step": 3,
+     "residency": "both",
+     "what": "Have returned every Drawing, Registration, Targeted and Tier II permit report from last regulatory year",
+     "draw_id": null,
+     "license": null,
+     "when": "must already have done",
+     "if_not_met": "If you fail to report on a Drawing, Registration (including Tier I, Nelchina caribou), Targeted, or Tier II permit, even if you claim the postal service lost your report, you will be ineligible to receive any permits for the next regulatory year, including all Drawing hunts listed in this supplement.",
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "If you fail to report on a Drawing, Registration (including Tier I, Nelchina caribou), Targeted, or Tier II permit, even if you claim the postal service lost your report, you will be ineligible to receive any permits for the next regulatory year, including all Drawing hunts listed in this supplement.",
+      "quote": "If you fail to report on a Drawing, Registration (including Tier I, Nelchina caribou), Targeted, or Tier II permit, even if you claim the postal service lost your report, you will be ineligible to receive any permits for the next regulatory year, including all Drawing hunts listed in this supplement."
+     }
+    },
+    {
+     "step": 4,
+     "residency": "both",
+     "what": "Youth Drawing hunts (Y numbers): be 10-17 by the start of the hunt, with Basic Hunter Education",
+     "draw_id": null,
+     "license": null,
+     "when": "same application",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "Only youth who will be 10-17 years old by the starting date of the hunt are eligible to apply, and can only hunt a youth permit while they are 10-17 years old.",
+      "quote": "Only youth who will be 10-17 years old by the starting date of the hunt are eligible to apply, and can only hunt a youth permit while they are 10-17 years old."
+     }
+    },
+    {
+     "step": 5,
+     "residency": "nonresident",
+     "what": "Nonresident who will be a resident by the start of the hunt: buy a nonresident big game hunting license to apply for resident hunts",
+     "draw_id": null,
+     "license": "nonresident big game hunting license",
+     "when": "must buy before applying",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "Nonresidents who will become residents by the starting date of the hunt may apply for resident hunts; however, they must purchase a nonresident big game hunting license in order to apply for those hunts.",
+      "quote": "Nonresidents who will become residents by the starting date of the hunt may apply for resident hunts; however, they must purchase a nonresident big game hunting license in order to apply for those hunts."
+     }
+    },
+    {
+     "step": 6,
+     "residency": "nonresident",
+     "what": "Brown/grizzly bear, Dall sheep or mountain goat: hunt with an Alaska-licensed guide or a resident relative 19 or older within second-degree of kindred",
+     "draw_id": null,
+     "license": null,
+     "when": "in the field",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "Nonresidents who are citizens of the United States are required to be personally accompanied in the field by an Alaska-licensed guide OR an Alaska resident relative 19 years of age or older within the second-degree of kindred* when hunting brown/grizzly bear, Dall sheep, or mountain goat.",
+      "quote": "Nonresidents who are citizens of the United States are required to be personally accompanied in the field by an Alaska-licensed guide OR an Alaska resident relative 19 years of age or older within the second-degree of kindred* when hunting brown/grizzly bear, Dall sheep, or mountain goat."
+     }
+    },
+    {
+     "step": 7,
+     "residency": "nonresident",
+     "what": "Guided species: have a signed guide-client contract with a guide registered for the Guide Use Area before or at the time of application",
+     "draw_id": null,
+     "license": null,
+     "when": "before or at the time of application",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "All nonresidents hunting big game species that require an Alaska-licensed guide must have a signed guide-client contract before or at the time of application.",
+      "quote": "All nonresidents hunting big game species that require an Alaska-licensed guide must have a signed guide-client contract before or at the time of application."
+     }
+    },
+    {
+     "step": 8,
+     "residency": "nonresident",
+     "what": "Hunting with a resident relative instead of a guide: choose that option on the application",
+     "draw_id": null,
+     "license": null,
+     "when": "same application",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "do not need an Alaska-licensed guide, but must select the appropriate option on the application.",
+      "quote": "do not need an Alaska-licensed guide, but must select the appropriate option on the application."
+     }
+    },
+    {
+     "step": 9,
+     "residency": "nonresident",
+     "what": "Nonresident alien (not a U.S. citizen): an Alaska-licensed guide for any big game",
+     "draw_id": null,
+     "license": null,
+     "when": "in the field",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "Nonresidents who are not citizens of the United States (nonresident aliens) are required to be personally accompanied in the field by an Alaska-licensed guide when hunting any big game species.",
+      "quote": "Nonresidents who are not citizens of the United States (nonresident aliens) are required to be personally accompanied in the field by an Alaska-licensed guide when hunting any big game species."
+     }
+    },
+    {
+     "step": 10,
+     "residency": "both",
+     "what": "Units 7, 13, 14, 15 and 20: Basic Hunter Education (born after January 1, 1986 and 18 or older; under 18 see the supplement)",
+     "draw_id": null,
+     "license": null,
+     "when": "before hunting",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "If you were born after January 1, 1986 and are 18 years old or older, you must have successfully completed a Basic Hunter Education course before you hunt in the units listed above.",
+      "quote": "If you were born after January 1, 1986 and are 18 years old or older, you must have successfully completed a Basic Hunter Education course before you hunt in the units listed above."
+     }
+    },
+    {
+     "step": 11,
+     "residency": "both",
+     "what": "Some hunts or hunt areas: Basic Hunter Education for every permit winner, whatever the age",
+     "draw_id": null,
+     "license": null,
+     "when": "before hunting",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "some hunts or hunt areas require Basic Hunter Education, regardless of the age of the applicant. For those hunts, permit winners must have successfully completed a Basic Hunter Education course prior to hunting.",
+      "quote": "some hunts or hunt areas require Basic Hunter Education, regardless of the age of the applicant. For those hunts, permit winners must have successfully completed a Basic Hunter Education course prior to hunting."
+     }
+    },
+    {
+     "step": 12,
+     "residency": "nonresident",
+     "what": "Buy the species' locking-tag before hunting",
+     "draw_id": null,
+     "license": "nonresident big game locking-tag",
+     "when": "must buy before hunting",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2026-2027_alaska_hunting_regulations_complete.pdf",
+      "page": 10,
+      "line": "Nonresident and nonresident alien hunters must buy the appropriate locking-tag before hunting a big game animal.",
+      "quote": "Nonresident and nonresident alien hunters must buy the appropriate locking-tag before hunting a big game animal."
+     }
+    }
+   ],
+   "state": "AK",
+   "year": 2027
+  },
+  {
+   "draw_id": "AK-2027-UNDERSUBSCRIBED",
+   "name": "2027-2028 undersubscribed Drawing permits",
+   "kind": "leftover sale",
+   "status": "not yet (after the drawing)",
+   "species": [
+    "any species with an undersubscribed Drawing hunt"
+   ],
+   "residency": "both",
+   "season_year": 2027,
+   "apply_open": {
+    "date": "2027-03-05",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "If undersubscribed permits are available, information about the permits will be posted online at hunt. alaska.gov on the first Friday in March.",
+    "note": "Date worked out by HuntPlan from ADF&G's words; ADF&G prints the weekday rule, not the date. This is when the information is posted; how and where each permit is issued is set per hunt."
+   },
+   "apply_close": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "not printed",
+    "note": "ADF&G prints no closing date for the statewide undersubscribed permits."
+   },
+   "results": null,
+   "buy_by": null,
+   "refund_rules": null,
+   "what_you_apply_for": "If undersubscribed permits are available, information about the permits will be posted online at hunt. alaska.gov on the first Friday in March. Contact the local ADF&G office nearest the hunt for more information.",
+   "code_format": {
+    "pattern": "^[DY][A-Z]\\d{3}$",
+    "description": "The same Drawing hunt number (which hunts are undersubscribed is posted later; these examples are hunt numbers of this year's drawing).",
+    "examples": [
+     "DM210",
+     "DS102",
+     "DB231"
+    ]
+   },
+   "takes_codes": true,
+   "choices": null,
+   "points": "None (Alaska has no points).",
+   "who_can_apply": "Hunters are able to obtain undersubscribed permits for the same species of a Drawing permit for the same regulatory year.",
+   "blocks": "This restriction does not apply to those who received an undersubscribed Drawing permit. (the rule against the same drawing hunt two years in a row)",
+   "if_not_drawn": null,
+   "next_draw_ids": [],
+   "group_rules": null,
+   "fees": [],
+   "landowners_only": false,
+   "last_published": null,
+   "sources": {
+    "post": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "If undersubscribed permits are available, information about the permits will be posted online at hunt. alaska.gov on the first Friday in March."
+    },
+    "same": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "Hunters are able to obtain undersubscribed permits for the same species of a Drawing permit for the same regulatory year."
+    },
+    "office": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "Contact the local ADF&G office nearest the hunt for more information."
+    },
+    "exception": {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 1,
+     "quote": "This restriction does not apply to those who received an undersubscribed Drawing permit."
+    }
+   },
+   "notes": [],
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "what": "The Drawing happens first; only hunts with fewer applicants than permits have undersubscribed permits",
+     "draw_id": "AK-2027-DRAWING",
+     "license": null,
+     "when": "after the drawing",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "Undersubscribed Drawing hunts are hunts that had fewer applicants than available permits.",
+      "quote": "Undersubscribed Drawing hunts are hunts that had fewer applicants than available permits."
+     }
+    },
+    {
+     "step": 2,
+     "residency": "both",
+     "what": "Have (or have applied for) an Alaska big game hunting license; Alaska residents 17 and younger are exempt",
+     "draw_id": null,
+     "license": "Alaska big game hunting license",
+     "when": "must buy before applying",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger).",
+      "quote": "You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger)."
+     }
+    },
+    {
+     "step": 3,
+     "residency": "nonresident",
+     "what": "Guided species: guide or resident relative, as in the Drawing",
+     "draw_id": null,
+     "license": null,
+     "when": "in the field",
+     "if_not_met": "ADF&G does not say",
+     "source": {
+      "file": "2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "line": "Nonresidents who are citizens of the United States are required to be personally accompanied in the field by an Alaska-licensed guide OR an Alaska resident relative 19 years of age or older within the second-degree of kindred* when hunting brown/grizzly bear, Dall sheep, or mountain goat.",
+      "quote": "Nonresidents who are citizens of the United States are required to be personally accompanied in the field by an Alaska-licensed guide OR an Alaska resident relative 19 years of age or older within the second-degree of kindred* when hunting brown/grizzly bear, Dall sheep, or mountain goat."
+     }
+    }
+   ],
+   "state": "AK",
+   "year": 2027
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "slug": "nevada",
+ "st": "NV",
+ "app": {
+  "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b"
+ },
+ "count": 13,
+ "missing": [],
+ "files": {
+  "CR-25-04-A2-Heritage-Tag-Vendors-Seasons-and-Quotas-ADA.pdf": {
+   "url": "https://www.ndow.org/wp-content/uploads/2025/08/CR-25-04-A2-Heritage-Tag-Vendors-Seasons-and-Quotas-ADA.pdf",
+   "title": "Commission Regulation 25-04 Amendment 2 - 2026 Heritage Tag Vendors, Seasons and Quotas",
+   "published": "not stated",
+   "retrieved": "2026-12-04T14:42:36Z"
+  },
+  "CR-26-03-2026-Dream-Tag-Seasons-and-Quotas-NBWC-Approved-January-2026.pdf": {
+   "url": "https://www.ndow.org/wp-content/uploads/2026/01/CR-26-03-2026-Dream-Tag-Seasons-and-Quotas-NBWC-Approved-January-2026.pdf",
+   "title": "Commission Regulation 26-03: 2026 Dream Tag Seasons and Quotas",
+   "published": "2026-01",
+   "retrieved": "2026-12-04T13:30:18Z"
+  },
+  "CR-26-05-2026-Partnership-in-Wildlife-Seasons-and-Quotas-NBWC-Approved-January-2026.pdf": {
+   "url": "https://www.ndow.org/wp-content/uploads/2026/01/CR-26-05-2026-Partnership-in-Wildlife-Seasons-and-Quotas-NBWC-Approved-January-2026.pdf",
+   "title": "Commission Regulation 26-05: 2026 Partnership in Wildlife Seasons and Quotas",
+   "published": "2026-01",
+   "retrieved": "2026-12-04T13:30:17Z"
+  },
+  "CR-26-06-2026-Silver-State-Seasons-and-Quotas-NBWC-Approved-January-2026.pdf": {
+   "url": "https://www.ndow.org/wp-content/uploads/2026/01/CR-26-06-2026-Silver-State-Seasons-and-Quotas-NBWC-Approved-January-2026.pdf",
+   "title": "Commission Regulation 26-06: 2026 Silver State Seasons and Quotas",
+   "published": "2026-01",
+   "retrieved": "2026-12-04T13:30:15Z"
+  },
+  "CR-26-08-2026-2027-Mountain-Lion-Seasons-2026-NBWC-Approved-January-2026.pdf": {
+   "url": "https://www.ndow.org/wp-content/uploads/2026/01/CR-26-08-2026-2027-Mountain-Lion-Seasons-2026-NBWC-Approved-January-2026.pdf",
+   "title": "Commission Regulation 26-08: 2026-2027 Mountain Lion Seasons (approved January 2026)",
+   "published": "2026-01-26",
+   "retrieved": "2026-12-04T13:34:03Z"
+  },
+  "CR-26-09-2026-2027-NR-Guided-Seasons-and-Quotas-NBWC-Approved-January-2026.pdf": {
+   "url": "https://www.ndow.org/wp-content/uploads/2026/01/CR-26-09-2026-2027-NR-Guided-Seasons-and-Quotas-NBWC-Approved-January-2026.pdf",
+   "title": "Commission Regulation 26-09: 2026-2027 Nonresident Guided Mule Deer Seasons and Quotas (approved January 2026)",
+   "published": "2026-01-26",
+   "retrieved": "2026-12-04T13:34:02Z"
+  },
+  "CR-26-11-2026-2027-Big-Game-Quota-NBWC-Approved-May-2026.pdf": {
+   "url": "https://www.ndow.org/wp-content/uploads/2026/08/CR-26-11-2026-2027-Big-Game-Quota-NBWC-Approved-May-2026.pdf",
+   "title": "Commission Regulation 26-11: 2026-2027 Big Game Quotas (approved May 2026)",
+   "published": "2026-05-09",
+   "retrieved": "2026-12-04T13:30:21Z"
+  },
+  "CR-26-12-2026-Black-Bear-Seasons-and-Quotas-NBWC-Approved-May-2026.pdf": {
+   "url": "https://www.ndow.org/wp-content/uploads/2026/08/CR-26-12-2026-Black-Bear-Seasons-and-Quotas-NBWC-Approved-May-2026.pdf",
+   "title": "Commission Regulation 26-12: 2026 Black Bear Seasons and Quotas (approved May 2026)",
+   "published": "2026-08-28",
+   "retrieved": "2026-12-04T13:31:50Z"
+  },
+  "ereg_nv_big-game_mountain-lion.html": {
+   "url": "https://www.eregulations.com/nevada/hunting/big-game/mountain-lion",
+   "title": "Nevada Big Game Hunting regulations (eRegulations republication of NDOW booklet): mountain-lion",
+   "published": "2026-03-10",
+   "retrieved": "2026-12-04T13:28:35Z"
+  },
+  "ereg_nv_small-game_furbearer-regulations.html": {
+   "url": "https://www.eregulations.com/nevada/hunting/small-game/furbearer-regulations",
+   "title": "Nevada Small Game Hunting regulations (eRegulations republication of NDOW 2026-27 small game booklet): furbearer-regulations",
+   "published": "not stated",
+   "retrieved": "2026-12-23T21:24:35Z"
+  },
+  "ereg_nv_small-game_migratory-game-bird-seasons.html": {
+   "url": "https://www.eregulations.com/nevada/hunting/small-game/migratory-game-bird-seasons",
+   "title": "Nevada Small Game Hunting regulations (eRegulations republication of NDOW 2026-27 small game booklet): migratory-game-bird-seasons",
+   "published": "not stated",
+   "retrieved": "2026-12-23T21:26:58Z"
+  },
+  "ereg_nv_small-game_upland-game-bird-rabbit-dove-crow.html": {
+   "url": "https://www.eregulations.com/nevada/hunting/small-game/upland-game-bird-rabbit-dove-crow",
+   "title": "Nevada Small Game Hunting regulations (eRegulations republication of NDOW 2026-27 small game booklet): upland-game-bird-rabbit-dove-crow",
+   "published": "not stated",
+   "retrieved": "2026-12-23T21:24:56Z"
+  },
+  "ereg_nv_small-game_wild-turkey-seasons.html": {
+   "url": "https://www.eregulations.com/nevada/hunting/small-game/wild-turkey-seasons",
+   "title": "Nevada Small Game Hunting regulations (eRegulations republication of NDOW 2026-27 small game booklet): wild-turkey-seasons",
+   "published": "not stated",
+   "retrieved": "2026-12-23T21:25:08Z"
+  }
+ }
+}

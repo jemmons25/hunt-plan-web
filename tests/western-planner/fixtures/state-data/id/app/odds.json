@@ -1,0 +1,573 @@
+{
+ "state": "ID",
+ "file": "odds",
+ "format": "_shared/APP_FORMAT.md",
+ "join_key_used": "hunt_id",
+ "fixture_of": {
+  "path": "/home/user/huntplan-states/IDHUNTPLAN/app/odds.json",
+  "records_selected": 12,
+  "original_indexes": [
+   0,
+   1,
+   616,
+   617,
+   630,
+   631,
+   930,
+   931,
+   938,
+   939,
+   1606,
+   1607
+  ],
+  "selection": "3001 moose, 2121 elk, 2128 elk, Panhandle A elk, 8503 black bear, 1001 deer"
+ },
+ "record_count": 12,
+ "records": [
+  {
+   "state": "ID",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "1001",
+   "species": "deer",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": 1255,
+   "tags_available": 60,
+   "tags_drawn_first_choice": 54,
+   "odds_pct_published": 4,
+   "drawn_pct_computed": 4.3,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Idaho Department of Fish and Game.",
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "odds_2026_deer_draw1.json",
+     "page": null,
+     "line": "{\"Yr\":\"2026\",\"CHunt\":1001,\"CHuntArea\":\"1-1\",\"AreaID\":271,\"Draw\":1,\"PermitAvailable\":60,\"SuccChoice1\":60,\"SuccChoice2\":0,\"ApplChoice1\":1422,\"ApplChoice2\":123,\"ResApp\":1255,\"NonResApp\":167,\"ResPermit\":54,\"NonResPermit\":6,\"PermitTotal\":60,\"PercChoice1\":4,\"PercChoice2\":0,\"PercRes1\":4,\"PercNonRes1\":4}"
+    }
+   ],
+   "extra": {
+    "season_type": "controlled",
+    "odds_year_note": "The 2026 drawing, held in July 2026 for the 2026 seasons (elk 2280-2287 are hunted January-February 2027).",
+    "computed": true,
+    "tags_available_note": "The hunt's permits in the drawing (one number for residents and nonresidents together); Idaho prints no separate resident or nonresident tag number.",
+    "drawing": "1st drawing (controlled hunt drawing; random, no points)",
+    "agency_fields": {
+     "applicants": "ResApp",
+     "tags_drawn": "ResPermit",
+     "odds_pct_published": "PercRes1"
+    }
+   }
+  },
+  {
+   "state": "ID",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "1001",
+   "species": "deer",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 167,
+   "tags_available": 60,
+   "tags_drawn_first_choice": 6,
+   "odds_pct_published": 4,
+   "drawn_pct_computed": 3.6,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Idaho Department of Fish and Game.",
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "odds_2026_deer_draw1.json",
+     "page": null,
+     "line": "{\"Yr\":\"2026\",\"CHunt\":1001,\"CHuntArea\":\"1-1\",\"AreaID\":271,\"Draw\":1,\"PermitAvailable\":60,\"SuccChoice1\":60,\"SuccChoice2\":0,\"ApplChoice1\":1422,\"ApplChoice2\":123,\"ResApp\":1255,\"NonResApp\":167,\"ResPermit\":54,\"NonResPermit\":6,\"PermitTotal\":60,\"PercChoice1\":4,\"PercChoice2\":0,\"PercRes1\":4,\"PercNonRes1\":4}"
+    }
+   ],
+   "extra": {
+    "season_type": "controlled",
+    "odds_year_note": "The 2026 drawing, held in July 2026 for the 2026 seasons (elk 2280-2287 are hunted January-February 2027).",
+    "computed": true,
+    "tags_available_note": "The hunt's permits in the drawing (one number for residents and nonresidents together); Idaho prints no separate resident or nonresident tag number.",
+    "drawing": "1st drawing (controlled hunt drawing; random, no points)",
+    "agency_fields": {
+     "applicants": "NonResApp",
+     "tags_drawn": "NonResPermit",
+     "odds_pct_published": "PercNonRes1"
+    }
+   }
+  },
+  {
+   "state": "ID",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "2121",
+   "species": "elk",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": 252,
+   "tags_available": 40,
+   "tags_drawn_first_choice": 36,
+   "odds_pct_published": 14,
+   "drawn_pct_computed": 14.3,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Idaho Department of Fish and Game.",
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "odds_2026_elk_draw1.json",
+     "page": null,
+     "line": "{\"Yr\":\"2026\",\"CHunt\":2121,\"CHuntArea\":\"18\",\"AreaID\":194,\"Draw\":1,\"PermitAvailable\":40,\"SuccChoice1\":40,\"SuccChoice2\":0,\"ApplChoice1\":384,\"ApplChoice2\":112,\"ResApp\":252,\"NonResApp\":132,\"ResPermit\":36,\"NonResPermit\":4,\"PermitTotal\":40,\"PercChoice1\":10,\"PercChoice2\":0,\"PercRes1\":14,\"PercNonRes1\":3}"
+    }
+   ],
+   "extra": {
+    "season_type": "controlled",
+    "odds_year_note": "The 2026 drawing, held in July 2026 for the 2026 seasons (elk 2280-2287 are hunted January-February 2027).",
+    "computed": true,
+    "tags_available_note": "The hunt's permits in the drawing (one number for residents and nonresidents together); Idaho prints no separate resident or nonresident tag number.",
+    "drawing": "1st drawing (controlled hunt drawing; random, no points)",
+    "agency_fields": {
+     "applicants": "ResApp",
+     "tags_drawn": "ResPermit",
+     "odds_pct_published": "PercRes1"
+    }
+   }
+  },
+  {
+   "state": "ID",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "2121",
+   "species": "elk",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 132,
+   "tags_available": 40,
+   "tags_drawn_first_choice": 4,
+   "odds_pct_published": 3,
+   "drawn_pct_computed": 3,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Idaho Department of Fish and Game.",
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "odds_2026_elk_draw1.json",
+     "page": null,
+     "line": "{\"Yr\":\"2026\",\"CHunt\":2121,\"CHuntArea\":\"18\",\"AreaID\":194,\"Draw\":1,\"PermitAvailable\":40,\"SuccChoice1\":40,\"SuccChoice2\":0,\"ApplChoice1\":384,\"ApplChoice2\":112,\"ResApp\":252,\"NonResApp\":132,\"ResPermit\":36,\"NonResPermit\":4,\"PermitTotal\":40,\"PercChoice1\":10,\"PercChoice2\":0,\"PercRes1\":14,\"PercNonRes1\":3}"
+    }
+   ],
+   "extra": {
+    "season_type": "controlled",
+    "odds_year_note": "The 2026 drawing, held in July 2026 for the 2026 seasons (elk 2280-2287 are hunted January-February 2027).",
+    "computed": true,
+    "tags_available_note": "The hunt's permits in the drawing (one number for residents and nonresidents together); Idaho prints no separate resident or nonresident tag number.",
+    "drawing": "1st drawing (controlled hunt drawing; random, no points)",
+    "agency_fields": {
+     "applicants": "NonResApp",
+     "tags_drawn": "NonResPermit",
+     "odds_pct_published": "PercNonRes1"
+    }
+   }
+  },
+  {
+   "state": "ID",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "2128",
+   "species": "elk",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": 87,
+   "tags_available": 60,
+   "tags_drawn_first_choice": 56,
+   "odds_pct_published": 64,
+   "drawn_pct_computed": 64.4,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Idaho Department of Fish and Game.",
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "odds_2026_elk_draw1.json",
+     "page": null,
+     "line": "{\"Yr\":\"2026\",\"CHunt\":2128,\"CHuntArea\":\"10A\",\"AreaID\":2827,\"Draw\":1,\"PermitAvailable\":60,\"SuccChoice1\":60,\"SuccChoice2\":0,\"ApplChoice1\":97,\"ApplChoice2\":52,\"ResApp\":87,\"NonResApp\":10,\"ResPermit\":56,\"NonResPermit\":4,\"PermitTotal\":60,\"PercChoice1\":62,\"PercChoice2\":0,\"PercRes1\":64,\"PercNonRes1\":40}"
+    },
+    {
+     "file": "odds_2026_elk_draw2.json",
+     "page": null,
+     "line": "{\"Yr\":\"2026\",\"CHunt\":2128,\"CHuntArea\":\"10A\",\"AreaID\":2827,\"Draw\":2,\"PermitAvailable\":4,\"SuccChoice1\":4,\"SuccChoice2\":0,\"ApplChoice1\":19,\"ApplChoice2\":0,\"ResApp\":18,\"NonResApp\":1,\"ResPermit\":4,\"NonResPermit\":0,\"PermitTotal\":4,\"PercChoice1\":21,\"PercChoice2\":0,\"PercRes1\":22,\"PercNonRes1\":0}"
+    }
+   ],
+   "extra": {
+    "season_type": "controlled",
+    "odds_year_note": "The 2026 drawing, held in July 2026 for the 2026 seasons (elk 2280-2287 are hunted January-February 2027).",
+    "computed": true,
+    "tags_available_note": "The hunt's permits in the drawing (one number for residents and nonresidents together); Idaho prints no separate resident or nonresident tag number.",
+    "drawing": "1st drawing (controlled hunt drawing; random, no points)",
+    "agency_fields": {
+     "applicants": "ResApp",
+     "tags_drawn": "ResPermit",
+     "odds_pct_published": "PercRes1"
+    },
+    "second_drawing": {
+     "applicants_first_choice": 18,
+     "tags_available": 4,
+     "tags_drawn_first_choice": 4,
+     "odds_pct_published": 22,
+     "drawn_pct_computed": 22.2,
+     "computed": true,
+     "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Idaho Department of Fish and Game.",
+     "note": "IDFG's 2nd drawing for unclaimed tags (August application period). Kept apart from the 1st drawing; never added to it."
+    }
+   }
+  },
+  {
+   "state": "ID",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "2128",
+   "species": "elk",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 10,
+   "tags_available": 60,
+   "tags_drawn_first_choice": 4,
+   "odds_pct_published": 40,
+   "drawn_pct_computed": 40,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Idaho Department of Fish and Game.",
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "odds_2026_elk_draw1.json",
+     "page": null,
+     "line": "{\"Yr\":\"2026\",\"CHunt\":2128,\"CHuntArea\":\"10A\",\"AreaID\":2827,\"Draw\":1,\"PermitAvailable\":60,\"SuccChoice1\":60,\"SuccChoice2\":0,\"ApplChoice1\":97,\"ApplChoice2\":52,\"ResApp\":87,\"NonResApp\":10,\"ResPermit\":56,\"NonResPermit\":4,\"PermitTotal\":60,\"PercChoice1\":62,\"PercChoice2\":0,\"PercRes1\":64,\"PercNonRes1\":40}"
+    },
+    {
+     "file": "odds_2026_elk_draw2.json",
+     "page": null,
+     "line": "{\"Yr\":\"2026\",\"CHunt\":2128,\"CHuntArea\":\"10A\",\"AreaID\":2827,\"Draw\":2,\"PermitAvailable\":4,\"SuccChoice1\":4,\"SuccChoice2\":0,\"ApplChoice1\":19,\"ApplChoice2\":0,\"ResApp\":18,\"NonResApp\":1,\"ResPermit\":4,\"NonResPermit\":0,\"PermitTotal\":4,\"PercChoice1\":21,\"PercChoice2\":0,\"PercRes1\":22,\"PercNonRes1\":0}"
+    }
+   ],
+   "extra": {
+    "season_type": "controlled",
+    "odds_year_note": "The 2026 drawing, held in July 2026 for the 2026 seasons (elk 2280-2287 are hunted January-February 2027).",
+    "computed": true,
+    "tags_available_note": "The hunt's permits in the drawing (one number for residents and nonresidents together); Idaho prints no separate resident or nonresident tag number.",
+    "drawing": "1st drawing (controlled hunt drawing; random, no points)",
+    "agency_fields": {
+     "applicants": "NonResApp",
+     "tags_drawn": "NonResPermit",
+     "odds_pct_published": "PercNonRes1"
+    },
+    "second_drawing": {
+     "applicants_first_choice": 1,
+     "tags_available": 4,
+     "tags_drawn_first_choice": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "computed": true,
+     "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Idaho Department of Fish and Game.",
+     "note": "IDFG's 2nd drawing for unclaimed tags (August application period). Kept apart from the 1st drawing; never added to it."
+    }
+   }
+  },
+  {
+   "state": "ID",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "8503",
+   "species": "black bear",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": 395,
+   "tags_available": 100,
+   "tags_drawn_first_choice": 95,
+   "odds_pct_published": 24,
+   "drawn_pct_computed": 24.1,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Idaho Department of Fish and Game.",
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "odds_2026_bear_draw1.json",
+     "page": null,
+     "line": "{\"Yr\":\"2026\",\"CHunt\":8503,\"CHuntArea\":\"32A\",\"AreaID\":213,\"Draw\":1,\"PermitAvailable\":100,\"SuccChoice1\":100,\"SuccChoice2\":0,\"ApplChoice1\":416,\"ApplChoice2\":224,\"ResApp\":395,\"NonResApp\":21,\"ResPermit\":95,\"NonResPermit\":5,\"PermitTotal\":100,\"PercChoice1\":24,\"PercChoice2\":0,\"PercRes1\":24,\"PercNonRes1\":24}"
+    },
+    {
+     "file": "odds_2026_bear_draw2.json",
+     "page": null,
+     "line": "{\"Yr\":\"2026\",\"CHunt\":8503,\"CHuntArea\":\"32A\",\"AreaID\":213,\"Draw\":2,\"PermitAvailable\":10,\"SuccChoice1\":10,\"SuccChoice2\":0,\"ApplChoice1\":168,\"ApplChoice2\":42,\"ResApp\":160,\"NonResApp\":8,\"ResPermit\":10,\"NonResPermit\":0,\"PermitTotal\":10,\"PercChoice1\":6,\"PercChoice2\":0,\"PercRes1\":6,\"PercNonRes1\":0}"
+    }
+   ],
+   "extra": {
+    "season_type": "controlled",
+    "odds_year_note": "The 2026 drawing, held in July 2026 for the 2026 seasons (elk 2280-2287 are hunted January-February 2027).",
+    "computed": true,
+    "tags_available_note": "The hunt's permits in the drawing (one number for residents and nonresidents together); Idaho prints no separate resident or nonresident tag number.",
+    "drawing": "1st drawing (controlled hunt drawing; random, no points)",
+    "agency_fields": {
+     "applicants": "ResApp",
+     "tags_drawn": "ResPermit",
+     "odds_pct_published": "PercRes1"
+    },
+    "second_drawing": {
+     "applicants_first_choice": 160,
+     "tags_available": 10,
+     "tags_drawn_first_choice": 10,
+     "odds_pct_published": 6,
+     "drawn_pct_computed": 6.2,
+     "computed": true,
+     "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Idaho Department of Fish and Game.",
+     "note": "IDFG's 2nd drawing for unclaimed tags (August application period). Kept apart from the 1st drawing; never added to it."
+    }
+   }
+  },
+  {
+   "state": "ID",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "8503",
+   "species": "black bear",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 21,
+   "tags_available": 100,
+   "tags_drawn_first_choice": 5,
+   "odds_pct_published": 24,
+   "drawn_pct_computed": 23.8,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Idaho Department of Fish and Game.",
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "odds_2026_bear_draw1.json",
+     "page": null,
+     "line": "{\"Yr\":\"2026\",\"CHunt\":8503,\"CHuntArea\":\"32A\",\"AreaID\":213,\"Draw\":1,\"PermitAvailable\":100,\"SuccChoice1\":100,\"SuccChoice2\":0,\"ApplChoice1\":416,\"ApplChoice2\":224,\"ResApp\":395,\"NonResApp\":21,\"ResPermit\":95,\"NonResPermit\":5,\"PermitTotal\":100,\"PercChoice1\":24,\"PercChoice2\":0,\"PercRes1\":24,\"PercNonRes1\":24}"
+    },
+    {
+     "file": "odds_2026_bear_draw2.json",
+     "page": null,
+     "line": "{\"Yr\":\"2026\",\"CHunt\":8503,\"CHuntArea\":\"32A\",\"AreaID\":213,\"Draw\":2,\"PermitAvailable\":10,\"SuccChoice1\":10,\"SuccChoice2\":0,\"ApplChoice1\":168,\"ApplChoice2\":42,\"ResApp\":160,\"NonResApp\":8,\"ResPermit\":10,\"NonResPermit\":0,\"PermitTotal\":10,\"PercChoice1\":6,\"PercChoice2\":0,\"PercRes1\":6,\"PercNonRes1\":0}"
+    }
+   ],
+   "extra": {
+    "season_type": "controlled",
+    "odds_year_note": "The 2026 drawing, held in July 2026 for the 2026 seasons (elk 2280-2287 are hunted January-February 2027).",
+    "computed": true,
+    "tags_available_note": "The hunt's permits in the drawing (one number for residents and nonresidents together); Idaho prints no separate resident or nonresident tag number.",
+    "drawing": "1st drawing (controlled hunt drawing; random, no points)",
+    "agency_fields": {
+     "applicants": "NonResApp",
+     "tags_drawn": "NonResPermit",
+     "odds_pct_published": "PercNonRes1"
+    },
+    "second_drawing": {
+     "applicants_first_choice": 8,
+     "tags_available": 10,
+     "tags_drawn_first_choice": 0,
+     "odds_pct_published": 0,
+     "drawn_pct_computed": 0,
+     "computed": true,
+     "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Idaho Department of Fish and Game.",
+     "note": "IDFG's 2nd drawing for unclaimed tags (August application period). Kept apart from the 1st drawing; never added to it."
+    }
+   }
+  },
+  {
+   "state": "ID",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "3001",
+   "species": "moose",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": 174,
+   "tags_available": 10,
+   "tags_drawn_first_choice": 9,
+   "odds_pct_published": 5,
+   "drawn_pct_computed": 5.2,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Idaho Department of Fish and Game.",
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "odds_2026_moose_draw1.json",
+     "page": null,
+     "line": "{\"Yr\":\"2026\",\"CHunt\":3001,\"CHuntArea\":\"1-1\",\"AreaID\":312,\"Draw\":1,\"PermitAvailable\":10,\"SuccChoice1\":10,\"SuccChoice2\":0,\"ApplChoice1\":214,\"ApplChoice2\":76,\"ResApp\":174,\"NonResApp\":40,\"ResPermit\":9,\"NonResPermit\":1,\"PermitTotal\":10,\"PercChoice1\":5,\"PercChoice2\":0,\"PercRes1\":5,\"PercNonRes1\":2}"
+    }
+   ],
+   "extra": {
+    "season_type": "controlled",
+    "odds_year_note": "The 2026 drawing, held in July 2026 for the 2026 seasons (elk 2280-2287 are hunted January-February 2027).",
+    "computed": true,
+    "tags_available_note": "The hunt's permits in the drawing (one number for residents and nonresidents together); Idaho prints no separate resident or nonresident tag number.",
+    "drawing": "1st drawing (controlled hunt drawing; random, no points)",
+    "agency_fields": {
+     "applicants": "ResApp",
+     "tags_drawn": "ResPermit",
+     "odds_pct_published": "PercRes1"
+    }
+   }
+  },
+  {
+   "state": "ID",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "3001",
+   "species": "moose",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 40,
+   "tags_available": 10,
+   "tags_drawn_first_choice": 1,
+   "odds_pct_published": 2,
+   "drawn_pct_computed": 2.5,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Idaho Department of Fish and Game.",
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "odds_2026_moose_draw1.json",
+     "page": null,
+     "line": "{\"Yr\":\"2026\",\"CHunt\":3001,\"CHuntArea\":\"1-1\",\"AreaID\":312,\"Draw\":1,\"PermitAvailable\":10,\"SuccChoice1\":10,\"SuccChoice2\":0,\"ApplChoice1\":214,\"ApplChoice2\":76,\"ResApp\":174,\"NonResApp\":40,\"ResPermit\":9,\"NonResPermit\":1,\"PermitTotal\":10,\"PercChoice1\":5,\"PercChoice2\":0,\"PercRes1\":5,\"PercNonRes1\":2}"
+    }
+   ],
+   "extra": {
+    "season_type": "controlled",
+    "odds_year_note": "The 2026 drawing, held in July 2026 for the 2026 seasons (elk 2280-2287 are hunted January-February 2027).",
+    "computed": true,
+    "tags_available_note": "The hunt's permits in the drawing (one number for residents and nonresidents together); Idaho prints no separate resident or nonresident tag number.",
+    "drawing": "1st drawing (controlled hunt drawing; random, no points)",
+    "agency_fields": {
+     "applicants": "NonResApp",
+     "tags_drawn": "NonResPermit",
+     "odds_pct_published": "PercNonRes1"
+    }
+   }
+  },
+  {
+   "state": "ID",
+   "year": 2026,
+   "odds_year": null,
+   "hunt_id": "Panhandle A",
+   "species": "elk",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "Residents do not draw for general elk tags: zone tags are sold over the counter (capped zones over the counter on set sale dates until the quota is sold). IDFG publishes no draw odds for them.",
+   "source_lines": [
+    {
+     "file": "page_licenses_tag_otc.html",
+     "page": null,
+     "line": "Residents may also purchase deer and elk receipts that can be redeemed for the general season or controlled hunt tags after the controlled hunt drawings have been released."
+    },
+    {
+     "file": "page_tag_quotas-resident.html",
+     "page": null,
+     "line": "Capped Elk zone tags have a limited number of tags available. Residents can purchase these tags over-the-counter during the designated sale dates during the year."
+    },
+    {
+     "file": "130104.pdf",
+     "page": 5,
+     "line": "NR Draw Hunt. Controlled hunt framework in which tags are available to residents over the counter but are issued by drawing by lot to nonresidents."
+    }
+   ],
+   "extra": {
+    "season_type": "general"
+   }
+  },
+  {
+   "state": "ID",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "Panhandle A",
+   "species": "elk",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 965,
+   "tags_available": 657,
+   "tags_drawn_first_choice": 657,
+   "odds_pct_published": 68,
+   "drawn_pct_computed": 68.1,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Idaho Department of Fish and Game.",
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "nonresident-draw-data-and-descriptions_2026-draw.pdf",
+     "page": 2,
+     "line": "Panhandle A 657 965 657 68% 656 0 0% 274 0 0% 274 0 0% 327 0 0%"
+    }
+   ],
+   "extra": {
+    "season_type": "general",
+    "odds_year_note": "2026 was the first year of the nonresident general season tag draw.",
+    "computed": true,
+    "applicants_note": "IDFG prints applications by choice, not a count of people: applicants_first_choice is the number who put this zone tag as their 1st choice.",
+    "drawing": "nonresident general season tag draw (five choices; random, no points)",
+    "by_choice": [
+     {
+      "choice": 1,
+      "applicants": 965,
+      "drawn": 657,
+      "odds_pct_published": 68
+     },
+     {
+      "choice": 2,
+      "applicants": 656,
+      "drawn": 0,
+      "odds_pct_published": 0
+     },
+     {
+      "choice": 3,
+      "applicants": 274,
+      "drawn": 0,
+      "odds_pct_published": 0
+     },
+     {
+      "choice": 4,
+      "applicants": 274,
+      "drawn": 0,
+      "odds_pct_published": 0
+     },
+     {
+      "choice": 5,
+      "applicants": 327,
+      "drawn": 0,
+      "odds_pct_published": 0
+     }
+    ],
+    "tags_available_note": "IDFG's '# of Tags' for the zone tag in this draw. Outfitter allocated tags are not shown in the tables below."
+   }
+  }
+ ]
+}

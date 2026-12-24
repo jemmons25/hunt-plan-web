@@ -9,6 +9,7 @@
     "validate-data": "node scripts/validate-data.mjs",
     "sync": "node scripts/sync-app-data.mjs",
     "sync:check": "node scripts/sync-app-data.mjs --check",
+    "sync:western": "node scripts/sync-western-data.mjs",
     "qa": "node scripts/qa.mjs",
     "dev": "node build.mjs && wrangler pages dev dist",
     "db:migrate:local": "wrangler d1 migrations apply huntplan --local",

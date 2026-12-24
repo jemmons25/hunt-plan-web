@@ -12,7 +12,7 @@
 // App User ID = HuntPlan user id for the website's own customer. App purchases (anonymous app customers) are
 // linked to an account through app_links (docs/APP-LINK.md) and are only ever read, never deleted, from here.
 
-import { STATE_SLUGS } from './states.js';
+import { STATE_SLUGS, WESTERN_SLUGS } from './states.js';
 
 const API = 'https://api.revenuecat.com';
 
@@ -87,7 +87,7 @@ export async function deleteSubscriber(env, appUserId) {
 function cleanStates(value) {
   if (value === 'all') return 'all';
   if (Array.isArray(value)) {
-    const s = value.filter((v) => STATE_SLUGS.includes(v));
+    const s = value.filter((v) => STATE_SLUGS.includes(v) || WESTERN_SLUGS.includes(v));
     return s.length ? [...new Set(s)] : null;
   }
   return null;
@@ -175,6 +175,8 @@ export function plansFromV2(offeringsBody, entitlementsBody, entitlementMapping)
       else {
         const s = new Set();
         ents.forEach((e) => Array.isArray(entitlementMapping[e]) && entitlementMapping[e].forEach((x) => s.add(x)));
+        // An entitlement mapped to "western" (entitlements.js WESTERN) unlocks the western states.
+        if (ents.some((e) => entitlementMapping[e] === 'western')) WESTERN_SLUGS.forEach((x) => s.add(x));
         states = s.size ? [...s] : null;
       }
     }

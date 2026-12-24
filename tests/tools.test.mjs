@@ -6,7 +6,9 @@
 //    plus App.js's tool functions extracted from App.js at test time). The website's engine/tools run on the website's
 //    data (data/states/<state>/2026.json HuntYear.details). Every tool is compared across all hunts and realistic
 //    inputs; the target is 0 mismatches.
-// The app repo is read-only (APP_REPO_DIR, default ../app-ms); the parity part is skipped when it is not found.
+// The app repo is read-only (APP_REPO_DIR, else ../app-latest, ../app-ms, ../ORHUNTPLAN; see tests/app-checkout.mjs);
+// the parity part is skipped when it is not found, and fails first with a clear message when the checkout is not at
+// the commit data/app was synced from.
 import { test, describe, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync } from 'node:fs';
@@ -17,12 +19,13 @@ import vm from 'node:vm';
 import { transformModule } from '../scripts/lib/pack-sandbox.mjs';
 import { createTools, TOOLS, toolAppliesTo, toolByKey, TOOL_STATE_SLUGS } from '../engine/tools/index.js';
 import { CORE_NAMES, CORE_PACK_NAMES } from '../engine/tools/core.js';
+import { findAppCheckout } from './app-checkout.mjs';
 import { TOOL_RECORD_FIELDS, toolRecord } from '../engine/tools/fields.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WEB = resolve(HERE, '..');
-const APP_DIR = [process.env.APP_REPO_DIR, resolve(HERE, '../../app-ms'), resolve(HERE, '../../ORHUNTPLAN')]
-  .filter(Boolean).find((d) => existsSync(join(d, 'app/App.js')) && existsSync(join(d, 'states/or/src/pack/rules.js')));
+const APP = findAppCheckout(HERE, ['app/App.js', 'states/or/src/pack/rules.js']);
+const APP_DIR = APP.dir;
 const STATES = { oregon: 'or', idaho: 'id' };
 
 // ---------------------------------------------------------------------------
@@ -217,6 +220,10 @@ function parties(pack, slug) {
 }
 
 describe('parity with the mobile apps: planning tools', { skip: APP_DIR ? false : 'app repo not found (set APP_REPO_DIR)' }, () => {
+  test('the app checkout is the commit the website data was synced from', () => {
+    assert.ok(!APP.stale, APP.message);
+  });
+
   const ctx = {};
   before(() => {
     for (const [slug, code] of Object.entries(STATES)) {

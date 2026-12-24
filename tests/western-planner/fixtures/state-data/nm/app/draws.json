@@ -1,0 +1,2069 @@
+{
+ "state": "NM",
+ "file": "draws",
+ "format": "_shared/APP_FORMAT.md",
+ "join_key_used": "hunt_key",
+ "fixture_of": {
+  "path": "/home/user/orhuntplan/state-data/nm/app/draws.json",
+  "records_selected": 4,
+  "original_indexes": [
+   0,
+   1,
+   20,
+   21
+  ],
+  "selection": "BER-1-100 bear, BER-1-100-Y2027 bear, ELK-3-204 elk, DER-3-286 deer, ELK-2-B1-ES-PUB elk, DER-30-B1-FAD-PUB deer"
+ },
+ "agency": null,
+ "record_count": 4,
+ "records": [
+  {
+   "state": "NM",
+   "year": 2026,
+   "draw_id": "NM-DRAW1-BEAR-TURKEY-2026",
+   "name": "Bear and turkey draw permits (2026-27)",
+   "kind": "draw",
+   "status": "held",
+   "species": [
+    "bear",
+    "turkey"
+   ],
+   "residency": "both",
+   "season_year": "2026-27",
+   "apply_open": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": null,
+    "status": "not out yet",
+    "note": "The booklet and the pages saved print only the deadline, not the first day applications are taken."
+   },
+   "apply_close": {
+    "date": "2026-02-11",
+    "time": "before 5 p.m.",
+    "time_zone": "Mountain Time (MT)",
+    "as_printed": "Feb. 11 ... Applications must be completed before 5 p.m. Mountain Time (MT).",
+    "status": "published",
+    "note": null
+   },
+   "results": {
+    "date": "2026-02-18",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "Feb. 18 Results for Bear and Turkey Draw Permits are available online, by telephone and at NMDOW offices.",
+    "status": "published",
+    "note": null
+   },
+   "buy_by": null,
+   "refund_rules": null,
+   "what_you_apply_for": "A bear or turkey draw permit by hunt code. No licence is needed to apply; if drawn, buy the over-the-counter Bear License or Turkey License (and a Game-Hunting License) to validate the permit.",
+   "code_format": {
+    "pattern": "^BER-[12]-1\\d\\d$ (bear); ^TUR-\\d-1\\d\\d$ (turkey)",
+    "description": "species - sporting-arm digit - three-digit hunt number; the booklet prints the dashes as en dashes",
+    "examples": [
+     "BER-1-100",
+     "BER-2-106",
+     "TUR-1-106"
+    ],
+    "printed_exceptions": []
+   },
+   "takes_codes": true,
+   "choices": "First, second and third choices (the draw matches them in that order).",
+   "points": "None: New Mexico has no preference or bonus points.",
+   "who_can_apply": "Residents and nonresidents; only New Mexico residents may apply for WMA bear draw permits.",
+   "blocks": null,
+   "if_not_drawn": "Bear: the hunter may still hunt the over-the-counter bear season. Turkey: over-the-counter spring and fall turkey licences are sold (separate record).",
+   "group_rules": "Bear: only one hunter per application. Turkey: up to two hunters per application.",
+   "fees": "Application fee only: $7 resident, $13 nonresident. If drawn, the over-the-counter Bear License ($58 / $360) or Turkey License ($35 / $125) is bought separately.",
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": null,
+   "notes": [
+    "NMDOW's FAQ calls this 'Draw 1' (bear and turkey) and the big-game draw 'Draw 2'.",
+    "The 2026-27 booklet prints the bear and turkey codes with en dashes (BER–1–100); NMDOW's 2026 bear and turkey draw report prints them with hyphens (BER-1-100). Hunts carry the hyphen form and the printed form."
+   ],
+   "sources": {
+    "apply_close": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 10,
+      "quote": "Feb. 11 Deadline to apply for Bear and Turkey Draw Permits. Applications must be completed before 5 p.m. Mountain Time (MT)."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 126,
+      "quote": "Deadline to apply for bear draw permits is Feb. 11, 2026. Only one hunter may apply per application."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 119,
+      "quote": "The deadline to apply for turkey draw permits is Feb. 11, 2026. Up to two hunters may apply per application."
+     }
+    ],
+    "results": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 10,
+      "quote": "Feb. 18 Results for Bear and Turkey Draw Permits are available online, by telephone and at NMDOW offices."
+     }
+    ],
+    "what_you_apply_for": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "To apply for Bear, Sandhill Crane, Pheasant or Turkey Draw Permits, no license purchase is required."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 8,
+      "quote": "All successful Bear, Turkey, Pheasant and Sandhill Crane Draw Permit applicants must validate their draw permit by purchasing the appropriate over-the-counter (OTC) license."
+     }
+    ],
+    "choices": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "the system matches the first, second then third choices on the application"
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 126,
+      "quote": "Only New Mexico residents may apply for WMA bear draw permits."
+     }
+    ],
+    "group_rules": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 126,
+      "quote": "Deadline to apply for bear draw permits is Feb. 11, 2026. Only one hunter may apply per application."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 119,
+      "quote": "The deadline to apply for turkey draw permits is Feb. 11, 2026. Up to two hunters may apply per application."
+     }
+    ],
+    "fees": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 17,
+      "quote": "Bear Permit (application fee only1) $7 $13"
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 17,
+      "quote": "Turkey Permit (application fee only1) $7 $13"
+     }
+    ],
+    "points": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "New Mexico does not grant preference to previously unsuccessful applicants."
+     }
+    ],
+    "if_not_drawn": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 126,
+      "quote": "Hunters may hunt during the over-the-counter season if they have not taken a bear during their draw hunt."
+     }
+    ],
+    "code_format": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 126,
+      "quote": "BER–1–100"
+     },
+     {
+      "file": "NM_2026_bear_turkey_draw_odds.xlsx",
+      "page": null,
+      "quote": "BER-1-100"
+     }
+    ],
+    "apply_open": [],
+    "notes": [
+     {
+      "file": "26-27-Big-Game-Draw-FAQ.pdf",
+      "page": 5,
+      "quote": "Draw 1 species (bear and turkey)"
+     }
+    ],
+    "points_by_step": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "New Mexico does not grant preference to previously unsuccessful applicants."
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "step_id": "CIN",
+     "residency": "both",
+     "what": "Have a NMDOW account with a customer identification number (CIN)",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "a NMDOW account with a customer ID (CIN)",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 12,
+      "line": null,
+      "quote": "Each individual purchasing a license or applying for a draw hunt must have a NMDOW account with a customer identification number (CIN)."
+     }
+    },
+    {
+     "step": 2,
+     "step_id": "HARVEST",
+     "residency": "both",
+     "what": "File every required harvest report for the last license year",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": null,
+     "if_not_met": "Failure to report by the deadline(s) will result in rejection of all draw applications.",
+     "short": "every harvest report from last year filed, or all draw applications are rejected",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 6,
+      "line": null,
+      "quote": "Failure to report by the deadline(s) will result in rejection of all draw applications."
+     }
+    },
+    {
+     "step": 3,
+     "step_id": "HE-17",
+     "residency": "both",
+     "what": "Hunters 17 and younger: a Hunter Education number (New Mexico or another state) or a New Mexico mentor-youth number before buying the Game-Hunting License",
+     "draw_id": null,
+     "license": "Hunter Education number or mentor-youth number",
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "17 and younger: a Hunter Education or mentor-youth number before buying the Game-Hunting License",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 23,
+      "line": null,
+      "quote": "Before purchasing a Game-Hunting License, all hunters 17 years of age and younger must obtain a Hunter Education number issued by New Mexico or another state or possess a New Mexico mentor-youth number."
+     }
+    },
+    {
+     "step": 4,
+     "step_id": "YOUTH-ONLY",
+     "residency": "both",
+     "what": "Youth-only hunts: be 17 or younger on opening day and have a Hunter Education number or mentor-youth number",
+     "draw_id": null,
+     "license": "Hunter Education number or mentor-youth number",
+     "when": "must already hold",
+     "when_detail": "must already qualify",
+     "applies_to": "youth_only",
+     "if_not_met": "NMDOW does not say",
+     "short": "youth-only hunt: 17 or younger on opening day, with a Hunter Education or mentor-youth number",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 19,
+      "line": null,
+      "quote": "To qualify for youth-only hunts, applicants must be 17 years of age or younger on opening day of the hunt and must possess a Hunter Education number or mentor-"
+     }
+    },
+    {
+     "step": 5,
+     "step_id": "MI",
+     "residency": "both",
+     "what": "Mobility-impaired-only hunts: MI certification by NMDOW before applying",
+     "draw_id": null,
+     "license": "MI certification (MI card)",
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": "mi_only",
+     "if_not_met": "NMDOW does not say",
+     "short": "MI-only hunt: NMDOW's MI certification before applying",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 19,
+      "line": null,
+      "quote": "MI certification by NMDOW is required prior to submitting an application for MI-only pronghorn, oryx, elk or deer draw hunts."
+     }
+    },
+    {
+     "step": 6,
+     "step_id": "VCNP",
+     "residency": "both",
+     "what": "Valles Caldera National Preserve hunts: a special-use permit and an orientation before hunting",
+     "draw_id": null,
+     "license": "special-use permit",
+     "when": "after drawing, before hunting",
+     "when_detail": "after drawing, before hunting",
+     "applies_to": "vcnp",
+     "if_not_met": "NMDOW does not say",
+     "short": "Valles Caldera: special-use permit and orientation before hunting",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 44,
+      "line": null,
+      "quote": "Hunters must obtain a special-use permit and are required to attend an orientation before hunting on VCNP."
+     }
+    },
+    {
+     "step": 7,
+     "step_id": "PERMIT-VALIDATE",
+     "residency": "both",
+     "what": "After drawing a bear, turkey, pheasant or sandhill crane permit: buy the OTC license to validate it",
+     "draw_id": null,
+     "license": "the species' over-the-counter license",
+     "when": "after drawing, before hunting",
+     "when_detail": "after drawing, before hunting",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "after drawing: buy the OTC license to validate the permit",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 8,
+      "line": null,
+      "quote": "All successful Bear, Turkey, Pheasant and Sandhill Crane Draw Permit applicants must validate their draw permit by purchasing the appropriate over-the-counter (OTC) license."
+     }
+    },
+    {
+     "step": 8,
+     "step_id": "BT-AFTER",
+     "residency": "both",
+     "what": "Bear and turkey permits: successful applicants buy the Game-Hunting License (or Game-Hunting & Fishing License), the OTC license and stamps",
+     "draw_id": null,
+     "license": "Game-Hunting License; bear or turkey OTC license",
+     "when": "after drawing, before hunting",
+     "when_detail": "after drawing, before hunting",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "bear/turkey permit: then buy the Game-Hunting License, the OTC license and stamps",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 17,
+      "line": null,
+      "quote": "Successful applicants must purchase a 2026–27 Game-Hunting License or a Game-Hunting & Fishing License, plus the applicable over-the-counter license and stamp(s) beginning March 25."
+     }
+    },
+    {
+     "step": 9,
+     "step_id": "HMAV",
+     "residency": "both",
+     "what": "Hunters 18 and older: the Habitat Management and Access Validation (HMAV)",
+     "draw_id": null,
+     "license": "HMAV",
+     "when": "must hold while hunting",
+     "when_detail": "must hold while hunting",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "18 and older: the HMAV",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 14,
+      "line": null,
+      "quote": "A Habitat Management and Access Validation (HMAV) must be purchased and possessed by all hunters, trappers or anglers, except individuals 17 years of age and younger"
+     }
+    },
+    {
+     "step": 10,
+     "step_id": "HABITAT-STAMP",
+     "residency": "both",
+     "what": "On Forest Service or BLM land: a Habitat Stamp",
+     "draw_id": null,
+     "license": "Habitat Stamp",
+     "when": "must hold while hunting",
+     "when_detail": "must hold while hunting",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "on Forest Service or BLM land: a Habitat Stamp",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 12,
+      "line": null,
+      "quote": "All hunters and anglers on any Forest Service or Bureau of Land Management lands must possess a Habitat Stamp."
+     }
+    }
+   ],
+   "points_by_step": "no points: New Mexico does not grant preference to previously unsuccessful applicants.",
+   "hunts_linked": 15
+  },
+  {
+   "state": "NM",
+   "year": 2026,
+   "draw_id": "NM-DRAW2-BIG-GAME-2026",
+   "name": "Big-game draw (2026-27): Barbary sheep, bighorn sheep, deer, elk, ibex, javelina, pronghorn, oryx",
+   "kind": "draw",
+   "status": "held",
+   "species": [
+    "barbary sheep",
+    "bighorn sheep",
+    "deer",
+    "elk",
+    "ibex",
+    "javelina",
+    "pronghorn",
+    "oryx"
+   ],
+   "residency": "both",
+   "season_year": "2026-27",
+   "apply_open": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": null,
+    "status": "not out yet",
+    "note": "The booklet and the pages saved print only the deadline, not the first day applications are taken."
+   },
+   "apply_close": {
+    "date": "2026-03-18",
+    "time": "before 5 p.m.",
+    "time_zone": "Mountain Daylight Time (MDT)",
+    "as_printed": "Mar. 18 ... Applications must be completed before 5 p.m. Mountain Daylight Time (MDT).",
+    "status": "published",
+    "note": null
+   },
+   "results": {
+    "date": "2026-04-22",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "April 22 Big-game draw results are available online, by telephone or at NMDOW offices.",
+    "status": "published",
+    "note": null
+   },
+   "buy_by": "Paid when applying: the application fee and the full licence fee for each species, plus a nonrefundable Game-Hunting License (or Game-Hunting & Fishing License) and HMAV if applicable.",
+   "refund_rules": "Unsuccessful applicants get the draw licence fee back, not the application fee or any other licence fee; refunds are processed shortly after the April results. The highest fee of the hunt choices is charged; if a lower-fee hunt is drawn, the difference is refunded.",
+   "what_you_apply_for": "Draw licences by hunt code for Barbary sheep, bighorn sheep, deer, elk, ibex, javelina, pronghorn and oryx, and private-land only deer in Units 2A, 2B, 2C, 4 and 5A (with a landowner's authorization code).",
+   "code_format": {
+    "pattern": "^(DER|ELK|ANT|BHS|IBX|BBY|ORX|JAV)-\\d-\\d{3,4}$",
+    "description": "species - sporting-arm digit - hunt number (the 2026-27 codes)",
+    "examples": [
+     "DER-1-700",
+     "ELK-1-444",
+     "BHS-1-201"
+    ],
+    "printed_exceptions": []
+   },
+   "takes_codes": true,
+   "choices": "First, second and third choice hunt codes. Deer and elk: an optional fourth choice (any hunt with the same sporting arm as the first choice, in one quadrant). A fifth choice puts the applicant on the population management hunt list. Bighorn sheep: up to three BHS hunt codes.",
+   "points": "None: New Mexico has no preference or bonus points.",
+   "who_can_apply": "Residents and nonresidents. Quotas: at least 84% of each hunt's licences to residents, 10% to residents and nonresidents applying with a New Mexico registered outfitter, 6% to nonresidents without an outfitter; 100% residents for antlerless elk and hunts held only on WMAs.",
+   "blocks": "All required harvest reports must be in, or all draw applications are rejected. Bighorn: one Rocky Mountain ram and one desert ram licence in a lifetime. Elk: a hunter can't hold both a Private-Land Elk License and a Draw Elk License in the same licence year. Once-in-a-lifetime hunts: see once_in_a_lifetime_rules.",
+   "if_not_drawn": "The draw licence fee is refunded (not the application or Game-Hunting licence fees). Unsuccessful applicants are not notified; they can check their NMDOW account. Leftover licences and youth encouragement elk licences are sold later in the year (separate records).",
+   "group_rules": "Up to four hunters per application for deer, elk, pronghorn, Barbary sheep and javelina; up to two for ibex and oryx; one for bighorn sheep; one per application for private-land only hunts in Unit 5A.",
+   "fees": "Every draw licence fee includes a nonrefundable application fee of $7 (resident) or $13 (nonresident); the licence fees are on booklet page 17.",
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": null,
+   "notes": [
+    "NMDOW's FAQ calls this 'Draw 2'.",
+    "Population management hunts (fifth choice) have their own record.",
+    "Premium statewide deer and elk hunts are drawn in this draw and are subject to quota."
+   ],
+   "sources": {
+    "apply_open": [],
+    "apply_close": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 10,
+      "quote": "Mar. 18 Deadline to apply for draw licenses for Barbary sheep, bighorn sheep, deer, elk, ibex, javelina, pronghorn, oryx and private-land only deer in Units 2A, 2B, 2C, 4 and 5A. Applications must be completed before 5 p.m. Mountain Daylight Time (MDT)."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 52,
+      "quote": "The deadline to apply for deer draw licenses is March 18, 2026."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 70,
+      "quote": "Deadline to apply for elk draw licenses is March 18, 2026."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 95,
+      "quote": "The deadline to apply for pronghorn licenses is March 18, 2026."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 106,
+      "quote": "The deadline to apply for Bighorn Sheep Draw Licenses is March 18, 2026."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 109,
+      "quote": "The deadline to apply for ibex draw licenses is March 18, 2026."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 111,
+      "quote": "The deadline to apply for Barbary sheep draw licenses is March 18, 2026."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 114,
+      "quote": "The deadline to apply for oryx draw licenses is March 18, 2026."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 122,
+      "quote": "The deadline to apply for javelina draw licenses is March 18, 2026."
+     },
+     {
+      "file": "event_draw-application-deadline.html",
+      "page": null,
+      "quote": "March 18 is the deadline to apply for draw licenses for Barbary sheep, bighorn sheep, deer, elk, ibex, javelina, pronghorn, oryx and private-land-only deer in Units 2A, 2B, 2C, 4 and 5A."
+     }
+    ],
+    "results": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 10,
+      "quote": "April 22 Big-game draw results are available online, by telephone or at NMDOW offices."
+     }
+    ],
+    "buy_by": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "Application and full license fees for each species are charged at the time the application is submitted."
+     }
+    ],
+    "refund_rules": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "Unsuccessful draw applicants will be refunded the draw license fee, but not the application or any other license fee."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 8,
+      "quote": "Draw license fee refunds for unsuccessful applicants will be processed shortly after draw results are released in April."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 52,
+      "quote": "The highest fee for any hunt choice must be paid at the time of application. If a lower fee hunt is drawn, the difference will be refunded."
+     }
+    ],
+    "what_you_apply_for": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "When applying for draw licenses for Barbary sheep, bighorn sheep, deer, elk, ibex, javelina, oryx and pronghorn, hunters must purchase a nonrefundable 2026–2027 Game-Hunting License or Game-Hunting & Fishing License and HMAV if applicable."
+     }
+    ],
+    "choices": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "the system matches the first, second then third choices on the application"
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "If a fourth-choice hunt is entered for deer or elk, the applicant may be awarded any hunt for the same sporting arm as the first choice on the application that has not allocated all available licenses."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 42,
+      "quote": "must select the fifth-choice option on their draw application for the appropriate species."
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "A minimum of 84% of draw licenses are awarded to New Mexico residents."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "10% of draw licenses are awarded to residents and non-residents applying with a New Mexico registered outfitter."
+     },
+     {
+      "file": "applications-and-draw-information.html",
+      "page": null,
+      "quote": "6% of draw licenses are awarded to nonresidents applying without a New Mexico registered outfitter."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "100% of draw licenses for antlerless elk and hunts held exclusively on Wildlife Management Areas are awarded to New Mexico residents."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "It is extremely unlikely for an outfitted applicant to draw a hunt code with six or fewer licenses"
+     }
+    ],
+    "blocks": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 10,
+      "quote": "Failure to report for these species by this date will result in rejection of all draw applications."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 106,
+      "quote": "Hunters are eligible to draw one Rocky Mountain bighorn sheep ram license and one desert bighorn sheep ram license in a lifetime."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 72,
+      "quote": "Hunters may not hold both a Private-Land Elk License and a Draw Elk License in the same license year"
+     }
+    ],
+    "if_not_drawn": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "Unsuccessful draw applicants will be refunded the draw license fee, but not the application or any other license fee."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "Unsuccessful applicants will not be notified, but may check their NMDOW account online."
+     }
+    ],
+    "group_rules": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 52,
+      "quote": "Up to four hunters may apply per application."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 109,
+      "quote": "Up to two hunters may apply per application."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 106,
+      "quote": "Only one hunter may apply per application."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 53,
+      "quote": "When applying for private–land only hunts in Unit 5A, only one person per"
+     }
+    ],
+    "fees": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 17,
+      "quote": "All draw license fees include a nonrefundable application fee (residents: $7; non-residents: $13). Nonresidents are ineligible to apply for antlerless elk and WMA draw hunts."
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 17,
+      "quote": "Standard (S) $60 $398"
+     }
+    ],
+    "points": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "New Mexico does not grant preference to previously unsuccessful applicants."
+     }
+    ],
+    "code_format": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 55,
+      "quote": "DER-1-700"
+     },
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 106,
+      "quote": "BHS-1-201"
+     }
+    ],
+    "notes": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 43,
+      "quote": "The hunts are available through the draw and are subject to quota"
+     }
+    ],
+    "points_by_step": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "New Mexico does not grant preference to previously unsuccessful applicants."
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "step_id": "CIN",
+     "residency": "both",
+     "what": "Have a NMDOW account with a customer identification number (CIN)",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "a NMDOW account with a customer ID (CIN)",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 12,
+      "line": null,
+      "quote": "Each individual purchasing a license or applying for a draw hunt must have a NMDOW account with a customer identification number (CIN)."
+     }
+    },
+    {
+     "step": 2,
+     "step_id": "GHL-DRAW",
+     "residency": "both",
+     "what": "Buy a Game-Hunting License or Game-Hunting & Fishing License, and the HMAV if applicable, as part of the application",
+     "draw_id": null,
+     "license": "Game-Hunting License or Game-Hunting & Fishing License; HMAV",
+     "when": "must buy before applying",
+     "when_detail": "with the application",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "buy the Game-Hunting License (and HMAV if it applies) with the application",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "line": null,
+      "quote": "When applying for draw licenses for Barbary sheep, bighorn sheep, deer, elk, ibex, javelina, oryx and pronghorn, hunters must purchase a nonrefundable 2026–2027 Game-Hunting License or Game-Hunting & Fishing License and HMAV if applicable."
+     }
+    },
+    {
+     "step": 3,
+     "step_id": "HARVEST",
+     "residency": "both",
+     "what": "File every required harvest report for the last license year",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": null,
+     "if_not_met": "Failure to report by the deadline(s) will result in rejection of all draw applications.",
+     "short": "every harvest report from last year filed, or all draw applications are rejected",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 6,
+      "line": null,
+      "quote": "Failure to report by the deadline(s) will result in rejection of all draw applications."
+     }
+    },
+    {
+     "step": 4,
+     "step_id": "HE-17",
+     "residency": "both",
+     "what": "Hunters 17 and younger: a Hunter Education number (New Mexico or another state) or a New Mexico mentor-youth number before buying the Game-Hunting License",
+     "draw_id": null,
+     "license": "Hunter Education number or mentor-youth number",
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "17 and younger: a Hunter Education or mentor-youth number before buying the Game-Hunting License",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 23,
+      "line": null,
+      "quote": "Before purchasing a Game-Hunting License, all hunters 17 years of age and younger must obtain a Hunter Education number issued by New Mexico or another state or possess a New Mexico mentor-youth number."
+     }
+    },
+    {
+     "step": 5,
+     "step_id": "HE-OTHER-STATE",
+     "residency": "both",
+     "what": "A Hunter Education number from another state counts only for hunters 9 and older",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "another state's Hunter Education number counts only at age 9 and older",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 23,
+      "line": null,
+      "quote": "Hunter Education numbers issued by other states are no longer valid for hunters younger than 9 years of age."
+     }
+    },
+    {
+     "step": 6,
+     "step_id": "YOUTH-ONLY",
+     "residency": "both",
+     "what": "Youth-only hunts: be 17 or younger on opening day and have a Hunter Education number or mentor-youth number",
+     "draw_id": null,
+     "license": "Hunter Education number or mentor-youth number",
+     "when": "must already hold",
+     "when_detail": "must already qualify",
+     "applies_to": "youth_only",
+     "if_not_met": "NMDOW does not say",
+     "short": "youth-only hunt: 17 or younger on opening day, with a Hunter Education or mentor-youth number",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 19,
+      "line": null,
+      "quote": "To qualify for youth-only hunts, applicants must be 17 years of age or younger on opening day of the hunt and must possess a Hunter Education number or mentor-"
+     }
+    },
+    {
+     "step": 7,
+     "step_id": "MI",
+     "residency": "both",
+     "what": "Mobility-impaired-only hunts: MI certification by NMDOW before applying",
+     "draw_id": null,
+     "license": "MI certification (MI card)",
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": "mi_only",
+     "if_not_met": "NMDOW does not say",
+     "short": "MI-only hunt: NMDOW's MI certification before applying",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 19,
+      "line": null,
+      "quote": "MI certification by NMDOW is required prior to submitting an application for MI-only pronghorn, oryx, elk or deer draw hunts."
+     }
+    },
+    {
+     "step": 8,
+     "step_id": "MILITARY",
+     "residency": "both",
+     "what": "Military-only and veteran oryx hunts: proof of service received by NMDOW before applying",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": "military_or_veteran",
+     "if_not_met": "NMDOW does not say",
+     "short": "military-only or veteran hunt: proof of service in to NMDOW before applying",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 8,
+      "line": null,
+      "quote": "Proof of service for all military-only hunts and veteran oryx hunts must be received by NMDOW prior to draw application."
+     }
+    },
+    {
+     "step": 9,
+     "step_id": "VET-DD214",
+     "residency": "resident",
+     "what": "Resident veteran oryx hunt: send the DD-214 showing honorable discharge before applying",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": "veteran_oryx",
+     "if_not_met": "NMDOW does not say",
+     "short": "veteran oryx hunt: DD-214 to NMDOW before applying",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 116,
+      "line": null,
+      "quote": "Applicants must provide their DD-214 demonstrating honorable discharge to verify eligibility prior to application."
+     }
+    },
+    {
+     "step": 10,
+     "step_id": "FORT-BLISS-FEES",
+     "residency": "nonresident",
+     "what": "Nonresident active-duty personnel stationed at Fort Bliss who want resident fees on Fort Bliss draw hunts: send proof of assignment before applying, each year",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": "fort_bliss",
+     "if_not_met": "NMDOW does not say",
+     "short": "stationed at Fort Bliss (resident fees on Fort Bliss draw hunts): proof of assignment before applying, each year",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 22,
+      "line": null,
+      "quote": "Each year, prior to application, proof of assignment must be submitted"
+     }
+    },
+    {
+     "step": 11,
+     "step_id": "PVT-DEER-DRAW",
+     "residency": "both",
+     "what": "Private-land only deer in Units 2A, 2B, 2C, 4 and 5A: an authorization code and a hunt code from the landowner, then apply in the public draw",
+     "draw_id": null,
+     "license": "landowner authorization code and hunt code",
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": "pvt_deer_draw",
+     "if_not_met": "NMDOW does not say",
+     "short": "private-land deer in 2A, 2B, 2C, 4, 5A: landowner's authorization code and hunt code, then apply in the draw",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 53,
+      "line": null,
+      "quote": "To hunt deer only on private land in these units, hunters must obtain an authorization code and a hunt code from the landowner and must apply through the regular public draw."
+     }
+    },
+    {
+     "step": 12,
+     "step_id": "WSMR-FTBLISS-HE",
+     "residency": "both",
+     "what": "Hunts on White Sands Missile Range or Fort Bliss (GMUs 19 and 28, parts of 34): proof of passing a state-certified Hunter Education course; mentor-youth hunters are not eligible",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "when_detail": "must already qualify",
+     "applies_to": "wsmr_or_fort_bliss",
+     "if_not_met": "Mentor-youth hunters are not eligible.",
+     "short": "WSMR / Fort Bliss: proof of a state-certified Hunter Education course (no mentor-youth)",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 23,
+      "line": null,
+      "quote": "All hunters, regardless of age, on White Sands Missile Range (WSMR) and Fort Bliss – including all of GMUs 19 and 28 and portions of GMU 34 – are required to have proof of passing a state-certified Hunter Education course."
+     }
+    },
+    {
+     "step": 13,
+     "step_id": "WSMR-SECURITY",
+     "residency": "both",
+     "what": "White Sands Missile Range hunts: after drawing, a security-background check for the hunter and guests",
+     "draw_id": null,
+     "license": null,
+     "when": "after drawing, before hunting",
+     "when_detail": "after drawing, before hunting",
+     "applies_to": "wsmr",
+     "if_not_met": "NMDOW does not say",
+     "short": "WSMR: after drawing, a security-background check",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 114,
+      "line": null,
+      "quote": "Hunters who successfully draw a WSMR hunt, and their guests, must first complete a security-background check to be allowed on WSMR."
+     }
+    },
+    {
+     "step": 14,
+     "step_id": "VCNP",
+     "residency": "both",
+     "what": "Valles Caldera National Preserve hunts: a special-use permit and an orientation before hunting",
+     "draw_id": null,
+     "license": "special-use permit",
+     "when": "after drawing, before hunting",
+     "when_detail": "after drawing, before hunting",
+     "applies_to": "vcnp",
+     "if_not_met": "NMDOW does not say",
+     "short": "Valles Caldera: special-use permit and orientation before hunting",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 44,
+      "line": null,
+      "quote": "Hunters must obtain a special-use permit and are required to attend an orientation before hunting on VCNP."
+     }
+    },
+    {
+     "step": 15,
+     "step_id": "ELK-ONE",
+     "residency": "both",
+     "what": "Elk: not both a Private-Land Elk License and a Draw Elk License in the same license year",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "when_detail": "must already qualify",
+     "applies_to": "elk",
+     "if_not_met": "NMDOW does not say",
+     "short": "not both a private-land and a draw elk license in one license year",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 72,
+      "line": null,
+      "quote": "Hunters may not hold both a Private-Land Elk License and a Draw Elk License in the same license year"
+     }
+    },
+    {
+     "step": 16,
+     "step_id": "HMAV",
+     "residency": "both",
+     "what": "Hunters 18 and older: the Habitat Management and Access Validation (HMAV)",
+     "draw_id": null,
+     "license": "HMAV",
+     "when": "must hold while hunting",
+     "when_detail": "must hold while hunting",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "18 and older: the HMAV",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 14,
+      "line": null,
+      "quote": "A Habitat Management and Access Validation (HMAV) must be purchased and possessed by all hunters, trappers or anglers, except individuals 17 years of age and younger"
+     }
+    },
+    {
+     "step": 17,
+     "step_id": "HABITAT-STAMP",
+     "residency": "both",
+     "what": "On Forest Service or BLM land: a Habitat Stamp",
+     "draw_id": null,
+     "license": "Habitat Stamp",
+     "when": "must hold while hunting",
+     "when_detail": "must hold while hunting",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "on Forest Service or BLM land: a Habitat Stamp",
+     "source": {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "page": 12,
+      "line": null,
+      "quote": "All hunters and anglers on any Forest Service or Bureau of Land Management lands must possess a Habitat Stamp."
+     }
+    }
+   ],
+   "points_by_step": "no points: New Mexico does not grant preference to previously unsuccessful applicants.",
+   "hunts_linked": 923
+  },
+  {
+   "state": "NM",
+   "year": 2027,
+   "draw_id": "NM-DRAW1-BEAR-TURKEY-2027",
+   "name": "Bear and turkey draw permits (2027-28)",
+   "kind": "draw",
+   "status": "published",
+   "species": [
+    "bear",
+    "turkey"
+   ],
+   "residency": "both",
+   "season_year": "2027-28",
+   "apply_open": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": null,
+    "status": "not out yet",
+    "note": "The booklet and the pages saved print only the deadline, not the first day applications are taken."
+   },
+   "apply_close": {
+    "date": "2027-02-10",
+    "time": "before 5 p.m.",
+    "time_zone": "Mountain Time (MT)",
+    "as_printed": "Feb. 10 ... Applications must be completed before 5 p.m. Mountain Time (MT).",
+    "status": "published",
+    "note": null
+   },
+   "results": {
+    "date": "2027-02-17",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "Feb. 17 Results for Bear and Turkey Draw Permits are available online, by telephone and at NMDOW offices.",
+    "status": "published",
+    "note": null
+   },
+   "buy_by": null,
+   "refund_rules": null,
+   "what_you_apply_for": "A bear or turkey draw permit by hunt code. No licence is needed to apply; if drawn, buy the over-the-counter Bear License or Turkey License (and a Game-Hunting License) to validate the permit.",
+   "code_format": {
+    "pattern": "^BER-[12]-1\\d\\d$ (bear, old style kept); ^TUR-[0-9A-Z]{1,4}-S\\d-BT-(PUB|YTH)$ (turkey, new style)",
+    "description": "bear draw codes keep the old style; turkey codes are new style: species - area - sporting arm and hunt number - bag - hunt type",
+    "examples": [
+     "BER-1-100",
+     "TUR-C26-S1-BT-PUB",
+     "TUR-2A-S1-BT-YTH"
+    ],
+    "printed_exceptions": [
+     "TUR 55-S1-BT-PUB"
+    ]
+   },
+   "takes_codes": true,
+   "choices": "First, second and third choices (the draw matches them in that order).",
+   "points": "None: New Mexico has no preference or bonus points.",
+   "who_can_apply": "Residents and nonresidents; only New Mexico residents may apply for WMA bear draw permits.",
+   "blocks": null,
+   "if_not_drawn": "Bear: the hunter may still hunt the over-the-counter bear season. Turkey: over-the-counter spring and fall turkey licences are sold (separate record).",
+   "group_rules": "Bear: only one hunter per application. Turkey: up to two hunters per application.",
+   "fees": "Application fee only: $7 resident, $13 nonresident. If drawn, the over-the-counter Bear License ($58 / $360) or Turkey License ($35 / $125) is bought separately.",
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": null,
+   "notes": [
+    "One turkey code is printed with a space (TUR 55-S1-BT-PUB); it is kept exactly as printed."
+   ],
+   "sources": {
+    "apply_close": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 10,
+      "quote": "Feb. 10 Deadline to apply for Bear and Turkey Draw Permits. Applications must be completed before 5 p.m. Mountain Time (MT)."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 136,
+      "quote": "Deadline to apply for bear draw permits is Feb. 10, 2027. Only one hunter may apply per application."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 129,
+      "quote": "The deadline to apply for turkey draw permits is Feb. 10, 2027. Up to two hunters may apply per application."
+     }
+    ],
+    "results": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 10,
+      "quote": "Feb. 17 Results for Bear and Turkey Draw Permits are available online, by telephone and at NMDOW offices."
+     }
+    ],
+    "what_you_apply_for": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "To apply for Bear, Sandhill Crane, Pheasant or Turkey Draw Permits, no license purchase is required."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 8,
+      "quote": "All successful Bear, Turkey, Pheasant and Sandhill Crane Draw Permit applicants must validate their draw permit by purchasing the appropriate OTC license."
+     }
+    ],
+    "choices": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "the system matches the first, second, then third choices on the application"
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 136,
+      "quote": "Only New Mexico residents may apply for WMA bear draw permits."
+     }
+    ],
+    "group_rules": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 136,
+      "quote": "Deadline to apply for bear draw permits is Feb. 10, 2027. Only one hunter may apply per application."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 129,
+      "quote": "The deadline to apply for turkey draw permits is Feb. 10, 2027. Up to two hunters may apply per application."
+     }
+    ],
+    "fees": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 17,
+      "quote": "Bear Permit (application fee only1) $7 $13"
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 17,
+      "quote": "Turkey Permit (application fee only1) $7 $13"
+     }
+    ],
+    "points": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "New Mexico does not grant preference to previously unsuccessful applicants."
+     }
+    ],
+    "if_not_drawn": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 136,
+      "quote": "Hunters may hunt during the over-the-counter season if they have not taken a bear during their draw hunt."
+     }
+    ],
+    "code_format": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 136,
+      "quote": "BER-1-100"
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 130,
+      "quote": "TUR-C26-S1-BT-PUB"
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 130,
+      "quote": "TUR 55-S1-BT-PUB"
+     }
+    ],
+    "apply_open": [],
+    "points_by_step": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "New Mexico does not grant preference to previously unsuccessful applicants."
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "step_id": "CIN",
+     "residency": "both",
+     "what": "Have a NMDOW account with a customer identification number (CIN)",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "a NMDOW account with a customer ID (CIN)",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 12,
+      "line": null,
+      "quote": "Each individual purchasing a license or applying for a draw hunt must have a NMDOW account with a customer identification number (CIN)."
+     }
+    },
+    {
+     "step": 2,
+     "step_id": "HARVEST",
+     "residency": "both",
+     "what": "File every required harvest report for the last license year",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": null,
+     "if_not_met": "Failure to report by the deadline(s) will result in rejection of all draw applications.",
+     "short": "every harvest report from last year filed, or all draw applications are rejected",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 7,
+      "line": null,
+      "quote": "Failure to report by the deadline(s) will result in rejection of all draw applications."
+     }
+    },
+    {
+     "step": 3,
+     "step_id": "HE-17",
+     "residency": "both",
+     "what": "Hunters 17 and younger: a Hunter Education number (New Mexico or another state) or a New Mexico mentor-youth number before buying the Game-Hunting License",
+     "draw_id": null,
+     "license": "Hunter Education number or mentor-youth number",
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "17 and younger: a Hunter Education or mentor-youth number before buying the Game-Hunting License",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 23,
+      "line": null,
+      "quote": "Before purchasing a Game-Hunting License, all hunters 17 years of age and younger must obtain a Hunter Education number issued by New Mexico or another state or possess a New Mexico mentor-youth number."
+     }
+    },
+    {
+     "step": 4,
+     "step_id": "YOUTH-ONLY",
+     "residency": "both",
+     "what": "Youth-only hunts: be 17 or younger on opening day and have a Hunter Education number or mentor-youth number",
+     "draw_id": null,
+     "license": "Hunter Education number or mentor-youth number",
+     "when": "must already hold",
+     "when_detail": "must already qualify",
+     "applies_to": "youth_only",
+     "if_not_met": "NMDOW does not say",
+     "short": "youth-only hunt: 17 or younger on opening day, with a Hunter Education or mentor-youth number",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 19,
+      "line": null,
+      "quote": "To qualify for youth-only hunts, applicants must be 17 years of age or younger on opening day of the hunt and must possess a Hunter Education number or mentor-"
+     }
+    },
+    {
+     "step": 5,
+     "step_id": "MI",
+     "residency": "both",
+     "what": "Mobility-impaired-only hunts: MI certification by NMDOW before applying",
+     "draw_id": null,
+     "license": "MI certification (MI card)",
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": "mi_only",
+     "if_not_met": "NMDOW does not say",
+     "short": "MI-only hunt: NMDOW's MI certification before applying",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 19,
+      "line": null,
+      "quote": "MI certification by NMDOW is required prior to submitting an application for MI-only pronghorn, oryx, elk or deer draw hunts."
+     }
+    },
+    {
+     "step": 6,
+     "step_id": "VCNP",
+     "residency": "both",
+     "what": "Valles Caldera National Preserve hunts: a special-use permit and an orientation before hunting",
+     "draw_id": null,
+     "license": "special-use permit",
+     "when": "after drawing, before hunting",
+     "when_detail": "after drawing, before hunting",
+     "applies_to": "vcnp",
+     "if_not_met": "NMDOW does not say",
+     "short": "Valles Caldera: special-use permit and orientation before hunting",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 45,
+      "line": null,
+      "quote": "Hunters must obtain a special-use permit and are required to attend an orientation before hunting on VCNP."
+     }
+    },
+    {
+     "step": 7,
+     "step_id": "PERMIT-VALIDATE",
+     "residency": "both",
+     "what": "After drawing a bear, turkey, pheasant or sandhill crane permit: buy the OTC license to validate it",
+     "draw_id": null,
+     "license": "the species' over-the-counter license",
+     "when": "after drawing, before hunting",
+     "when_detail": "after drawing, before hunting",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "after drawing: buy the OTC license to validate the permit",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 8,
+      "line": null,
+      "quote": "All successful Bear, Turkey, Pheasant and Sandhill Crane Draw Permit applicants must validate their draw permit by purchasing the appropriate OTC license."
+     }
+    },
+    {
+     "step": 8,
+     "step_id": "BT-AFTER",
+     "residency": "both",
+     "what": "Bear and turkey permits: successful applicants buy the Game-Hunting License (or Game-Hunting & Fishing License), the OTC license and stamps",
+     "draw_id": null,
+     "license": "Game-Hunting License; bear or turkey OTC license",
+     "when": "after drawing, before hunting",
+     "when_detail": "after drawing, before hunting",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "bear/turkey permit: then buy the Game-Hunting License, the OTC license and stamps",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 17,
+      "line": null,
+      "quote": "Successful applicants must purchase a 2027–28 Game-Hunting License or a Game-Hunting & Fishing License, plus the applicable over-the-counter license and stamp(s) beginning March 24."
+     }
+    },
+    {
+     "step": 9,
+     "step_id": "HMAV",
+     "residency": "both",
+     "what": "Hunters 18 and older: the Habitat Management and Access Validation (HMAV)",
+     "draw_id": null,
+     "license": "HMAV",
+     "when": "must hold while hunting",
+     "when_detail": "must hold while hunting",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "18 and older: the HMAV",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 14,
+      "line": null,
+      "quote": "A Habitat Management and Access Validation (HMAV) must be purchased and possessed by all hunters, trappers or anglers, except individuals 17 years of age and younger"
+     }
+    },
+    {
+     "step": 10,
+     "step_id": "HABITAT-STAMP",
+     "residency": "both",
+     "what": "On Forest Service or BLM land: a Habitat Stamp",
+     "draw_id": null,
+     "license": "Habitat Stamp",
+     "when": "must hold while hunting",
+     "when_detail": "must hold while hunting",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "on Forest Service or BLM land: a Habitat Stamp",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 12,
+      "line": null,
+      "quote": "All hunters and anglers on any Forest Service or Bureau of Land Management lands must possess a Habitat Stamp."
+     }
+    }
+   ],
+   "points_by_step": "no points: New Mexico does not grant preference to previously unsuccessful applicants.",
+   "hunts_linked": 15
+  },
+  {
+   "state": "NM",
+   "year": 2027,
+   "draw_id": "NM-DRAW2-BIG-GAME-2027",
+   "name": "Big-game draw (2027-28): Barbary sheep, bighorn sheep, deer, elk, ibex, javelina, pronghorn, oryx",
+   "kind": "draw",
+   "status": "published",
+   "species": [
+    "barbary sheep",
+    "bighorn sheep",
+    "deer",
+    "elk",
+    "ibex",
+    "javelina",
+    "pronghorn",
+    "oryx"
+   ],
+   "residency": "both",
+   "season_year": "2027-28",
+   "apply_open": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": null,
+    "status": "not out yet",
+    "note": "The booklet and the pages saved print only the deadline, not the first day applications are taken."
+   },
+   "apply_close": {
+    "date": "2027-03-17",
+    "time": "before 5 p.m.",
+    "time_zone": "Mountain Daylight Time (MDT)",
+    "as_printed": "Mar. 17 ... Applications must be completed before 5 p.m. Mountain Daylight Time (MDT).",
+    "status": "published",
+    "note": null
+   },
+   "results": {
+    "date": "2027-04-21",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "April 21 Big-game draw results are available online, by telephone or at NMDOW offices.",
+    "status": "published",
+    "note": null
+   },
+   "buy_by": "Paid when applying: the application fee and the full licence fee for each species, plus a nonrefundable Game-Hunting License (or Game-Hunting & Fishing License) and HMAV if applicable.",
+   "refund_rules": "Unsuccessful applicants get the draw licence fee back, not the application fee or any other licence fee; refunds are processed shortly after the April results. The highest fee of the hunt choices is charged; if a lower-fee hunt is drawn, the difference is refunded.",
+   "what_you_apply_for": "Draw licences by hunt code for Barbary sheep, bighorn sheep, deer, elk, ibex, javelina, pronghorn and oryx, and private-land only deer in Units 2A, 2B, 2C, 4 and 5A (with a landowner's authorization code).",
+   "code_format": {
+    "pattern": "^(DER|ELK|PRG|IBX|BBY|ORX|JAV)-[0-9A-Z]{1,6}-[BMPRS]\\d{0,2}-[A-Z0-9/]+-(PUB|YTH|MOB|MIL|VET)$; bighorn: ^BHS-(RM|D)-[RB]-(RAM|EWE)-PUB$",
+    "description": "new for 2027-28: species - hunt area - sporting arm and hunt number - bag limit - hunt type (key on booklet page 171)",
+    "examples": [
+     "DER-2B-R3-FAD-PUB",
+     "ELK-15-B1-ES-PUB",
+     "BHS-RM-R-RAM-PUB"
+    ],
+    "printed_exceptions": []
+   },
+   "takes_codes": true,
+   "choices": "First, second and third choice hunt codes. Deer and elk: an optional fourth choice (any hunt with the same sporting arm as the first choice, in one quadrant). A fifth choice puts the applicant on the population management hunt list. Bighorn sheep: up to three BHS hunt codes, and for each code up to three hunt areas and dates.",
+   "points": "None: New Mexico has no preference or bonus points.",
+   "who_can_apply": "Residents and nonresidents. Quotas: at least 84% of each hunt's licences to residents, 10% to residents and nonresidents applying with a New Mexico registered outfitter, 6% to nonresidents without an outfitter; 100% residents for antlerless elk and hunts held only on WMAs.",
+   "blocks": "All required harvest reports must be in, or all draw applications are rejected. Bighorn: one Rocky Mountain ram and one desert ram licence in a lifetime. Elk: a hunter can't hold both a Private-Land Elk License and a Draw Elk License in the same licence year. Once-in-a-lifetime hunts: see once_in_a_lifetime_rules.",
+   "if_not_drawn": "The draw licence fee is refunded (not the application or Game-Hunting licence fees). Unsuccessful applicants are not notified; they can check their NMDOW account. Leftover licences and youth encouragement elk licences are sold later in the year (separate records).",
+   "group_rules": "Up to four hunters per application for deer, elk, pronghorn, Barbary sheep and javelina; up to two for ibex and oryx; one for bighorn sheep; one per application for private-land only hunts in Unit 5A.",
+   "fees": "Every draw licence fee includes a nonrefundable application fee of $7 (resident) or $13 (nonresident); the licence fees are on booklet page 17.",
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": null,
+   "notes": [
+    "NMDOW's FAQ calls this 'Draw 2'.",
+    "Population management hunts (fifth choice) have their own record.",
+    "Premium statewide deer and elk hunts are drawn in this draw and are subject to quota."
+   ],
+   "sources": {
+    "apply_open": [],
+    "apply_close": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 10,
+      "quote": "Mar. 17 Deadline to apply for draw licenses for Barbary sheep, bighorn sheep, deer, elk, ibex, javelina, pronghorn, oryx and private-land only deer in Units 2A, 2B, 2C, 4 and 5A. Applications must be completed before 5 p.m. Mountain Daylight Time (MDT)."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 53,
+      "quote": "The deadline to apply for deer draw licenses is March 17, 2027."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 77,
+      "quote": "Deadline to apply for elk draw licenses is March 17, 2027."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 101,
+      "quote": "The deadline to apply for pronghorn licenses is March 17, 2027."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 116,
+      "quote": "The deadline to apply for Bighorn Sheep Draw Licenses is March 17, 2027."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 119,
+      "quote": "The deadline to apply for ibex draw licenses is March 17, 2027."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 121,
+      "quote": "The deadline to apply for Barbary sheep draw licenses is March 17, 2027."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 124,
+      "quote": "The deadline to apply for oryx draw licenses is March 17, 2027."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 132,
+      "quote": "The deadline to apply for javelina draw licenses is March 17, 2027."
+     }
+    ],
+    "results": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 10,
+      "quote": "April 21 Big-game draw results are available online, by telephone or at NMDOW offices."
+     }
+    ],
+    "buy_by": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "Application and full license fees for each species are charged at the time the application is submitted."
+     }
+    ],
+    "refund_rules": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "Unsuccessful draw applicants will be refunded the draw license fee, but not the application or any other license fee."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 8,
+      "quote": "Draw license fee refunds for unsuccessful applicants will be processed shortly after draw results are released in April."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 53,
+      "quote": "The highest fee for any hunt choice must be paid at the time of application. If a lower fee hunt is drawn, the difference will be refunded."
+     }
+    ],
+    "what_you_apply_for": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "When applying for draw licenses for Barbary sheep, bighorn sheep, deer, elk, ibex, javelina, oryx and pronghorn, hunters must purchase a nonrefundable 2027–2028 Game-Hunting License or Game-Hunting & Fishing License and HMAV if applicable."
+     }
+    ],
+    "choices": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "the system matches the first, second, then third choices on the application"
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "If a fourth-choice hunt is entered for deer or elk, the applicant may be awarded any hunt for the same sporting arm as the first choice on the application that has not allocated all available licenses."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 43,
+      "quote": "must select the fifth-choice option on their draw application for the appropriate species."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 116,
+      "quote": "For each BHS hunt code chosen, applicants may select up to three hunt areas and hunt dates for that hunt code."
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "A minimum of 84% of draw licenses are awarded to New Mexico residents."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "10% of draw licenses are awarded to residents and non-residents applying with a New Mexico registered outfitter."
+     },
+     {
+      "file": "applications-and-draw-information.html",
+      "page": null,
+      "quote": "6% of draw licenses are awarded to nonresidents applying without a New Mexico registered outfitter."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "100% of draw licenses for antlerless elk and hunts held exclusively on Wildlife Management Areas are awarded to New Mexico residents."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "It is extremely unlikely for an outfitted applicant to draw a hunt code with six or fewer licenses"
+     }
+    ],
+    "blocks": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 10,
+      "quote": "Failure to report for these species by this date will result in rejection of all draw applications."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 116,
+      "quote": "Hunters are eligible to draw one Rocky Mountain bighorn sheep ram license and one desert bighorn sheep ram license in a lifetime."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 79,
+      "quote": "Hunters can't hold both a Private-Land Elk License and a Draw Elk License"
+     }
+    ],
+    "if_not_drawn": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "Unsuccessful draw applicants will be refunded the draw license fee, but not the application or any other license fee."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "Unsuccessful applicants will not be notified, but may check their NMDOW account online."
+     }
+    ],
+    "group_rules": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 53,
+      "quote": "Up to four hunters may apply per application."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 119,
+      "quote": "Up to two hunters may apply per application."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 116,
+      "quote": "Only one hunter may apply per application."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 54,
+      "quote": "When applying for private–land only hunts in Unit 5A, only one person per"
+     }
+    ],
+    "fees": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 17,
+      "quote": "All draw license fees include a nonrefundable application fee (residents: $7; non-residents: $13). Nonresidents are ineligible to apply for antlerless elk and WMA draw hunts."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 17,
+      "quote": "Standard (S) $60 $398"
+     }
+    ],
+    "points": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "New Mexico does not grant preference to previously unsuccessful applicants."
+     }
+    ],
+    "code_format": [
+     {
+      "file": "2027-2028-Hunt-Code-Key.pdf",
+      "page": 1,
+      "quote": "Hunt codes now show the species, hunt location, sporting arm and season, bag limit and the hunt type."
+     },
+     {
+      "file": "2027-2028-Hunt-Code-Key.pdf",
+      "page": 1,
+      "quote": "DER-2B-R3-FAD-PUB is a fork-antlered deer hunt"
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 88,
+      "quote": "ELK-15-B1-ES-PUB"
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 116,
+      "quote": "BHS-RM-R-RAM-PUB"
+     }
+    ],
+    "notes": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 44,
+      "quote": "The hunts are available through the draw and are subject to quota"
+     }
+    ],
+    "points_by_step": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "quote": "New Mexico does not grant preference to previously unsuccessful applicants."
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "step_id": "CIN",
+     "residency": "both",
+     "what": "Have a NMDOW account with a customer identification number (CIN)",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "a NMDOW account with a customer ID (CIN)",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 12,
+      "line": null,
+      "quote": "Each individual purchasing a license or applying for a draw hunt must have a NMDOW account with a customer identification number (CIN)."
+     }
+    },
+    {
+     "step": 2,
+     "step_id": "GHL-DRAW",
+     "residency": "both",
+     "what": "Buy a Game-Hunting License or Game-Hunting & Fishing License, and the HMAV if applicable, as part of the application",
+     "draw_id": null,
+     "license": "Game-Hunting License or Game-Hunting & Fishing License; HMAV",
+     "when": "must buy before applying",
+     "when_detail": "with the application",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "buy the Game-Hunting License (and HMAV if it applies) with the application",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 18,
+      "line": null,
+      "quote": "When applying for draw licenses for Barbary sheep, bighorn sheep, deer, elk, ibex, javelina, oryx and pronghorn, hunters must purchase a nonrefundable 2027–2028 Game-Hunting License or Game-Hunting & Fishing License and HMAV if applicable."
+     }
+    },
+    {
+     "step": 3,
+     "step_id": "HARVEST",
+     "residency": "both",
+     "what": "File every required harvest report for the last license year",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": null,
+     "if_not_met": "Failure to report by the deadline(s) will result in rejection of all draw applications.",
+     "short": "every harvest report from last year filed, or all draw applications are rejected",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 7,
+      "line": null,
+      "quote": "Failure to report by the deadline(s) will result in rejection of all draw applications."
+     }
+    },
+    {
+     "step": 4,
+     "step_id": "HE-17",
+     "residency": "both",
+     "what": "Hunters 17 and younger: a Hunter Education number (New Mexico or another state) or a New Mexico mentor-youth number before buying the Game-Hunting License",
+     "draw_id": null,
+     "license": "Hunter Education number or mentor-youth number",
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "17 and younger: a Hunter Education or mentor-youth number before buying the Game-Hunting License",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 23,
+      "line": null,
+      "quote": "Before purchasing a Game-Hunting License, all hunters 17 years of age and younger must obtain a Hunter Education number issued by New Mexico or another state or possess a New Mexico mentor-youth number."
+     }
+    },
+    {
+     "step": 5,
+     "step_id": "HE-OTHER-STATE",
+     "residency": "both",
+     "what": "A Hunter Education number from another state counts only for hunters 9 and older",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "another state's Hunter Education number counts only at age 9 and older",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 23,
+      "line": null,
+      "quote": "Hunter Education numbers issued by other states are no longer valid for hunters younger than 9 years of age."
+     }
+    },
+    {
+     "step": 6,
+     "step_id": "YOUTH-ONLY",
+     "residency": "both",
+     "what": "Youth-only hunts: be 17 or younger on opening day and have a Hunter Education number or mentor-youth number",
+     "draw_id": null,
+     "license": "Hunter Education number or mentor-youth number",
+     "when": "must already hold",
+     "when_detail": "must already qualify",
+     "applies_to": "youth_only",
+     "if_not_met": "NMDOW does not say",
+     "short": "youth-only hunt: 17 or younger on opening day, with a Hunter Education or mentor-youth number",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 19,
+      "line": null,
+      "quote": "To qualify for youth-only hunts, applicants must be 17 years of age or younger on opening day of the hunt and must possess a Hunter Education number or mentor-"
+     }
+    },
+    {
+     "step": 7,
+     "step_id": "MI",
+     "residency": "both",
+     "what": "Mobility-impaired-only hunts: MI certification by NMDOW before applying",
+     "draw_id": null,
+     "license": "MI certification (MI card)",
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": "mi_only",
+     "if_not_met": "NMDOW does not say",
+     "short": "MI-only hunt: NMDOW's MI certification before applying",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 19,
+      "line": null,
+      "quote": "MI certification by NMDOW is required prior to submitting an application for MI-only pronghorn, oryx, elk or deer draw hunts."
+     }
+    },
+    {
+     "step": 8,
+     "step_id": "MILITARY",
+     "residency": "both",
+     "what": "Military-only and veteran oryx hunts: proof of service received by NMDOW before applying",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": "military_or_veteran",
+     "if_not_met": "NMDOW does not say",
+     "short": "military-only or veteran hunt: proof of service in to NMDOW before applying",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 8,
+      "line": null,
+      "quote": "Proof of service for all military-only hunts and veteran oryx hunts must be received by NMDOW prior to draw application."
+     }
+    },
+    {
+     "step": 9,
+     "step_id": "VET-DD214",
+     "residency": "resident",
+     "what": "Resident veteran oryx hunt: send the DD-214 showing honorable discharge before applying",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": "veteran_oryx",
+     "if_not_met": "NMDOW does not say",
+     "short": "veteran oryx hunt: DD-214 to NMDOW before applying",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 126,
+      "line": null,
+      "quote": "Applicants must provide their DD-214 demonstrating honorable discharge to verify eligibility prior to application"
+     }
+    },
+    {
+     "step": 10,
+     "step_id": "FORT-BLISS-FEES",
+     "residency": "nonresident",
+     "what": "Nonresident active-duty personnel stationed at Fort Bliss who want resident fees on Fort Bliss draw hunts: send proof of assignment before applying, each year",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": "fort_bliss",
+     "if_not_met": "NMDOW does not say",
+     "short": "stationed at Fort Bliss (resident fees on Fort Bliss draw hunts): proof of assignment before applying, each year",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 22,
+      "line": null,
+      "quote": "Each year, prior to application, proof of assignment must be submitted"
+     }
+    },
+    {
+     "step": 11,
+     "step_id": "OUTFITTER-CONTRACT",
+     "residency": "both",
+     "what": "Applying in the 10% outfitter pool: the outfitter contract signed and dated before applying",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": "outfitter_pool",
+     "if_not_met": "If you draw a 10% pool license, it is not valid unless your outfitter or their guide is physically with you in the field for at least the first two days",
+     "short": "applying with an outfitter (10% pool): contract signed and dated before applying",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 27,
+      "line": null,
+      "quote": "Contracts must be signed and dated prior to applying for draw hunts."
+     }
+    },
+    {
+     "step": 12,
+     "step_id": "PVT-DEER-DRAW",
+     "residency": "both",
+     "what": "Private-land only deer in Units 2A, 2B, 2C, 4 and 5A: an authorization code and a hunt code from the landowner, then apply in the public draw",
+     "draw_id": null,
+     "license": "landowner authorization code and hunt code",
+     "when": "must already hold",
+     "when_detail": "must have before applying",
+     "applies_to": "pvt_deer_draw",
+     "if_not_met": "NMDOW does not say",
+     "short": "private-land deer in 2A, 2B, 2C, 4, 5A: landowner's authorization code and hunt code, then apply in the draw",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 54,
+      "line": null,
+      "quote": "To hunt deer only on private land in these units, hunters must obtain an authorization code and a hunt code from the landowner and must apply through the regular public draw."
+     }
+    },
+    {
+     "step": 13,
+     "step_id": "WSMR-FTBLISS-HE",
+     "residency": "both",
+     "what": "Hunts on White Sands Missile Range or Fort Bliss (GMUs 19 and 28, parts of 34): proof of passing a state-certified Hunter Education course; mentor-youth hunters are not eligible",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "when_detail": "must already qualify",
+     "applies_to": "wsmr_or_fort_bliss",
+     "if_not_met": "Mentor-youth hunters are not eligible.",
+     "short": "WSMR / Fort Bliss: proof of a state-certified Hunter Education course (no mentor-youth)",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 23,
+      "line": null,
+      "quote": "All hunters, regardless of age, on White Sands Missile Range (WSMR) and Fort Bliss – including all of GMUs 19 and 28 and portions of GMU 34 – are required to have proof of passing a state-certified Hunter Education course."
+     }
+    },
+    {
+     "step": 14,
+     "step_id": "WSMR-SECURITY",
+     "residency": "both",
+     "what": "White Sands Missile Range hunts: after drawing, a security-background check for the hunter and guests",
+     "draw_id": null,
+     "license": null,
+     "when": "after drawing, before hunting",
+     "when_detail": "after drawing, before hunting",
+     "applies_to": "wsmr",
+     "if_not_met": "NMDOW does not say",
+     "short": "WSMR: after drawing, a security-background check",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 124,
+      "line": null,
+      "quote": "Hunters who successfully draw a WSMR hunt, and their guests, must first complete a security-background check to be allowed on WSMR."
+     }
+    },
+    {
+     "step": 15,
+     "step_id": "VCNP",
+     "residency": "both",
+     "what": "Valles Caldera National Preserve hunts: a special-use permit and an orientation before hunting",
+     "draw_id": null,
+     "license": "special-use permit",
+     "when": "after drawing, before hunting",
+     "when_detail": "after drawing, before hunting",
+     "applies_to": "vcnp",
+     "if_not_met": "NMDOW does not say",
+     "short": "Valles Caldera: special-use permit and orientation before hunting",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 45,
+      "line": null,
+      "quote": "Hunters must obtain a special-use permit and are required to attend an orientation before hunting on VCNP."
+     }
+    },
+    {
+     "step": 16,
+     "step_id": "ELK-ONE",
+     "residency": "both",
+     "what": "Elk: not both a Private-Land Elk License and a Draw Elk License in the same license year",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "when_detail": "must already qualify",
+     "applies_to": "elk",
+     "if_not_met": "NMDOW does not say",
+     "short": "not both a private-land and a draw elk license in one license year",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 79,
+      "line": null,
+      "quote": "Hunters can't hold both a Private-Land Elk License and a Draw Elk License in the same license year"
+     }
+    },
+    {
+     "step": 17,
+     "step_id": "HMAV",
+     "residency": "both",
+     "what": "Hunters 18 and older: the Habitat Management and Access Validation (HMAV)",
+     "draw_id": null,
+     "license": "HMAV",
+     "when": "must hold while hunting",
+     "when_detail": "must hold while hunting",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "18 and older: the HMAV",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 14,
+      "line": null,
+      "quote": "A Habitat Management and Access Validation (HMAV) must be purchased and possessed by all hunters, trappers or anglers, except individuals 17 years of age and younger"
+     }
+    },
+    {
+     "step": 18,
+     "step_id": "HABITAT-STAMP",
+     "residency": "both",
+     "what": "On Forest Service or BLM land: a Habitat Stamp",
+     "draw_id": null,
+     "license": "Habitat Stamp",
+     "when": "must hold while hunting",
+     "when_detail": "must hold while hunting",
+     "applies_to": null,
+     "if_not_met": "NMDOW does not say",
+     "short": "on Forest Service or BLM land: a Habitat Stamp",
+     "source": {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "page": 12,
+      "line": null,
+      "quote": "All hunters and anglers on any Forest Service or Bureau of Land Management lands must possess a Habitat Stamp."
+     }
+    }
+   ],
+   "points_by_step": "no points: New Mexico does not grant preference to previously unsuccessful applicants.",
+   "hunts_linked": 929
+  }
+ ]
+}

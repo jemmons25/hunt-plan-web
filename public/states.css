@@ -1,0 +1,35 @@
+/* /states/, /draw-systems/ and the western state pages (src/state-pages.mjs). Site colors and fonts only. */
+.states-top { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 28px; align-items: start; margin-bottom: 10px; }
+@media (max-width: 800px) { .states-top { grid-template-columns: 1fr; } }
+.tile-map { margin: 0; }
+.tile-map svg { width: 100%; height: auto; display: block; }
+.tile rect { fill: var(--forest); stroke: var(--paper); stroke-width: 2; transition: fill .15s; }
+.tile.tile-random rect { fill: var(--olive); }
+.tile:hover rect, .tile:focus rect { fill: var(--accent-dk); }
+.tile:focus { outline: none; }
+.tile:focus-visible rect { stroke: var(--accent); stroke-width: 4; }
+.tile text { fill: var(--cream); pointer-events: none; }
+.tile .tile-abbr { font: 700 22px var(--font-head); letter-spacing: .04em; }
+.tile .tile-name { font: 500 11px var(--font-body); }
+.tile-key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-left: 6px; }
+.tile-key-points { background: var(--forest); }
+.tile-key-random { background: var(--olive); }
+.ds-compare th[scope="row"] { white-space: nowrap; }
+.ds-compare td { min-width: 180px; vertical-align: top; }
+.ds-state { margin-top: 26px; padding-top: 6px; border-top: 1px solid var(--line); }
+.ds-state h2 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ds-words summary { cursor: pointer; font-weight: 600; color: var(--forest); margin: 6px 0 10px; }
+.ds-text { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; }
+.ds-quote { margin: 0 0 10px; padding: 2px 0 2px 14px; border-left: 3px solid var(--sand); color: var(--muted); }
+.ds-quote p { margin: 0; }
+.ds-text code, .ps-card code { font-size: .85em; word-break: break-word; }
+.ps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; margin: 10px 0 18px; }
+@media (max-width: 420px) { .ps-grid { grid-template-columns: 1fr; } }
+.ps-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; min-width: 0; }
+.ps-card h3 { font-size: 1.05rem; margin: 0 0 8px; }
+.facts.facts-tight div { grid-template-columns: 150px 1fr; padding: 8px 12px; gap: 10px; }
+@media (max-width: 560px) { .facts.facts-tight div { grid-template-columns: 1fr; gap: 2px; } }
+.sp-deadlines .dl-next td { background: var(--sand); }
+.sp-deadlines .dl-next .dl-when::after { content: " · next"; color: var(--accent-dk); font-weight: 700; }
+/* The state page's short deadline list fits its column; only the all-states table on /deadlines/ needs the wide layout. */
+.table.sp-deadlines { min-width: 0; table-layout: auto; }

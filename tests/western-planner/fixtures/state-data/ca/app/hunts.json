@@ -1,0 +1,640 @@
+{
+ "state": "CA",
+ "file": "hunts",
+ "format": "_shared/APP_FORMAT.md",
+ "join_key_used": "hunt_id",
+ "fixture_of": {
+  "path": "/home/user/orhuntplan/state-data/ca/app/hunts.json",
+  "records_selected": 2,
+  "original_indexes": [
+   82,
+   101
+  ],
+  "selection": "396 elk, A31 deer"
+ },
+ "record_count": 2,
+ "records": [
+  {
+   "state": "CA",
+   "year": 2026,
+   "hunt_id": "A31",
+   "name": "Los Angeles Archery Either-sex",
+   "species": "deer",
+   "units": [
+    "A31"
+   ],
+   "area_text": "That portion of Los Angeles County within Zone D-11 (see subsection 360(a)(10)(A)).",
+   "weapon": "archery",
+   "season_dates": [
+    {
+     "open": "2026-09-26",
+     "close": "2026-12-31",
+     "text": "Sep 26 - Dec 31",
+     "season": "archery"
+    }
+   ],
+   "bag_limit": "One either-sex deer (see subsection 351(c)) per tag.",
+   "season_type": "general",
+   "tags_total": 1000,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "A31 Good access on public land except closures in Angeles National Forest (858) 467-4201. Closure information: (626) 574-5200. Kendyl R.",
+   "source": {
+    "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+    "page": 39,
+    "line": "A31 Los Angeles Archery Either-sex 16% 1,000 7/30/2025 Sep 26 - Dec 31 N/A"
+   },
+   "draws": [
+    {
+     "draw_id": "CA-DEER-RESTRICTED-2026",
+     "application_code": "A31",
+     "choice_note": "Buy tag A31 on request (from April 15, 2026) until the quota fills. As a Second-Deer Tag, wait until 8 a.m. August 2, 2026 if you have a pending drawing application or a premium or restricted first tag.",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 39,
+      "quote": "A31 Los Angeles Archery Either-sex 16% 1,000 7/30/2025 Sep 26 - Dec 31 N/A",
+      "code_rule": {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 18,
+       "quote": "See page 32 for deer hunt codes."
+      }
+     }
+    },
+    {
+     "draw_id": "CA-BGD-DEER-2026",
+     "application_code": "A31",
+     "choice_note": "Second or third choice only on the First-Deer Tag Drawing Application (enter A31).",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 39,
+      "quote": "A31 Los Angeles Archery Either-sex 16% 1,000 7/30/2025 Sep 26 - Dec 31 N/A",
+      "code_rule": {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 18,
+       "quote": "See page 32 for deer hunt codes."
+      }
+     }
+    },
+    {
+     "draw_id": "CA-BGD-DEER-JUNIOR2-2026",
+     "application_code": "A31",
+     "choice_note": "Junior hunters: second or third choice only on the Second-Deer Tag Drawing Application (enter A31), and ONLY if the junior was issued an unrestricted deer tag as First-Deer Tag or has no pending First-Deer Tag Drawing Application.",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 39,
+      "quote": "A31 Los Angeles Archery Either-sex 16% 1,000 7/30/2025 Sep 26 - Dec 31 N/A",
+      "code_rule": {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 18,
+       "quote": "See page 32 for deer hunt codes."
+      }
+     }
+    }
+   ],
+   "youth": {
+    "youth_only": false,
+    "min_age": 12,
+    "max_age": null,
+    "who": "Applicants for deer tags must be at least 12 years of age on or before July 1 of the license year for which they are applying or at the time of application if they are applying after July 1.",
+    "residency": "both",
+    "source": {
+     "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 15,
+     "line": "Applicants for deer tags must be at least 12 years of age on or before July 1 of the license year for which they are applying or at the time of application if they are applying after July 1."
+    },
+    "age_rule": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 15,
+      "line": "Applicants for deer tags must be at least 12 years of age on or before July 1 of the license year for which they are applying or at the time of application if they are applying after July 1."
+     }
+    ],
+    "residency_basis": [
+     {
+      "file": "wildlife.ca.gov_Licensing_Hunting_Items.html",
+      "page": null,
+      "line": "Required for any resident or nonresident less than 16 years of age who takes birds or mammals."
+     }
+    ],
+    "note": "Not a youth-only hunt. CDFW's minimum age for this species' tag or validation. A hunter under 16 hunts on a Junior Hunting License (resident or nonresident).",
+    "ages_note": "min_age and max_age are whole years written by HuntPlan from CDFW's words in `who` and `age_rule` (for example 'less than 16 years of age as of July 1' is written max_age 15); the words are CDFW's."
+   },
+   "steps_note": {
+    "resident": "California hunting license (hunter education on file) and the deer tag, bought on request; 12 or older; a Second-Deer Tag needs the First-Deer Tag bought first or at the same time (Digest p15). As a Second-Deer Tag with a premium or restricted first tag: wait until 8 a.m. August 2, 2026 (p39).",
+    "nonresident": "Nonresident Hunting License (the Two-Day license is not valid for deer) and the deer tag, bought on request; 12 or older; a Second-Deer Tag needs the First-Deer Tag first (Digest p10, p15). As a Second-Deer Tag with a premium or restricted first tag: wait until 8 a.m. August 2, 2026 (p39).",
+    "source": {
+     "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 15,
+     "quote": "In addition to a valid California hunting license, deer tags are also required and must be in possession when taking deer."
+    },
+    "sources": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 15,
+      "quote": "In addition to a valid California hunting license, deer tags are also required and must be in possession when taking deer."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 15,
+      "quote": "Applicants for deer tags must be at least 12 years of age on or before July 1 of the license year for which they are applying or at the time of application if they are applying after July 1."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 10,
+      "quote": "A 2-Day Nonresident California Hunting License is not valid to hunt bighorn sheep, bear, deer, elk, or pronghorn."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 15,
+      "quote": "A First-Deer Tag Drawing Application or First-Deer Tag must be purchased before or at the same time as a Second-Deer Tag Drawing Application (junior hunters only) or Second-Deer Tag."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 39,
+      "quote": "Hunters who have a premium or restricted First Deer Tag will have to wait until August 2, 2026 at 8 a.m. to apply for a restricted deer hunt tag as their Second Deer Tag."
+     }
+    ]
+   },
+   "quota": {
+    "kind": "first_come_cap",
+    "number": 1000,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": "Restricted and unrestricted deer tags are issued upon request until the tag quota for the hunt is filled.",
+    "how_to_check": "CDFW's Available Deer Tags list ('As of December 2, 2026, at 9 AM, the following deer tag item is available for purchase:'), and: 'It is not necessary to have the drawing notice to claim an available tag; hunters may go to any CDFW license sales office, license agent, online or by telephone sales to claim available deer tags.'",
+    "plain_words": "1,000 tags, sold on request (no drawing) until they run out. Last year they ran out on 7/30/2025. A Second-Deer Tag holder with a premium or restricted first tag must wait until 8 a.m. August 2, 2026 for this restricted tag.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 39,
+     "line": "A31 Los Angeles Archery Either-sex 16% 1,000 7/30/2025 Sep 26 - Dec 31 N/A"
+    },
+    "rule_source": {
+     "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 16,
+     "line": "Each hunt has a tag quota – the total number of tags that can be issued."
+    },
+    "deer_tag_class": "restricted",
+    "date_tag_quota_filled_as_printed": "7/30/2025",
+    "nonresident_note": "No nonresident share: nonresidents apply for and buy the same deer tags (no nonresident quota, cap or pool is printed).",
+    "closes_when_source": {
+     "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 15,
+     "line": "Restricted and unrestricted deer tags are issued upon request until the tag quota for the hunt is filled."
+    },
+    "how_to_check_sources": [
+     {
+      "file": "CA_Available_Deer_Tags_doc30896.pdf",
+      "page": 1,
+      "line": "As of December 2, 2026, at 9 AM, the following deer tag item is available for purchase:"
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 20,
+      "line": "It is not necessary to have the drawing notice to claim an available tag; hunters may go to any CDFW license sales office, license agent, online or by telephone sales to claim available deer tags."
+     }
+    ],
+    "rule_sources": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 17,
+      "line": "Are any hunt that filled on or before the first business day after August 1 of the previous year."
+     }
+    ]
+   },
+   "extra": {
+    "deer_tag_class": "restricted",
+    "digest_table": "2026 RESTRICTED DEER HUNTS",
+    "digest_section": "AREA-SPECIFIC ARCHERY HUNTS",
+    "zones_named_in_hunt_name": [],
+    "units_valid": [],
+    "2025 Estimated Hunter Success (as printed)": "16%",
+    "Date Tag Quota Filled (as printed)": "7/30/2025",
+    "digest_season_notes": {
+     "general": "N/A"
+    },
+    "regulation_cite": "T14 CCR §361(b)(26)",
+    "regulation_title": "A-31 (Los Angeles Archery Either-Sex Deer Hunt).",
+    "regulation_season_text": "The season for hunt A-31 (Los Angeles Archery Either-Sex Deer Hunt) shall open on the fourth Saturday in September and extend through December 31.",
+    "regulation_number_of_tags_text": "1,000.",
+    "regulation_special_conditions": null,
+    "regulation_parts_as_printed": null,
+    "quota_check": "Digest and booklet agree",
+    "units_basis": "CDFW gives this additional hunt its own hunt area, named by the hunt code; the boundary is area_text. The zones the area text names are in extra.within_zones.",
+    "within_zones": [
+     "D11"
+    ],
+    "nonresident_rule": {
+     "rule": "Nonresidents apply in the same deer drawing and buy the same deer tags as residents, at the nonresident price. No nonresident quota, cap or separate pool for deer is printed in the Digest or the booklet (rules sheet 5.5).",
+     "quotes": [
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 7,
+       "line": "Nonresident 1st Deer Tag/Application $377.35"
+      },
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 7,
+       "line": "Nonresident 2nd Deer Tag/Application $377.35"
+      },
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 20,
+       "line": "Unsuccessful nonresidents may request a refund of the difference between the fees paid for a nonresident and a resident Deer Tag Drawing Application, if the application was submitted and a deer tag was not issued or if a nonresident deer tag is issued, and all of the following conditions are met:"
+      },
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 10,
+       "line": "A 2-Day Nonresident California Hunting License is not valid to hunt bighorn sheep, bear, deer, elk, or pronghorn."
+      }
+     ]
+    },
+    "over_the_counter": {
+     "deer_tag_class": "restricted",
+     "listed_by_cdfw": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 17,
+      "line": "Restricted Deer Tags for 2026 are: Area-Specific Archery Hunt: A31"
+     },
+     "how_sold": [
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 15,
+       "line": "Restricted and unrestricted deer tags are issued upon request until the tag quota for the hunt is filled."
+      },
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 17,
+       "line": "Are any hunt that filled on or before the first business day after August 1 of the previous year."
+      },
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 17,
+       "line": "Restricted tags are issued upon request until the tag quota for the hunt is filled."
+      },
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 17,
+       "line": "Second-Deer Tag applicants may also obtain a restricted deer hunt tag at any time, if you do not have a pending drawing application, have not been issued a premium deer hunt tag or restricted deer hunt tag as a First-Deer Tag."
+      },
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 39,
+       "line": "Hunters who have a premium or restricted First Deer Tag will have to wait until August 2, 2026 at 8 a.m. to apply for a restricted deer hunt tag as their Second Deer Tag."
+      }
+     ],
+     "who_may_buy": "residents and nonresidents",
+     "who_may_buy_basis": [
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 7,
+       "line": "Resident 1st Deer Tag/Application $42.38"
+      },
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 7,
+       "line": "Nonresident 1st Deer Tag/Application $377.35"
+      },
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 15,
+       "line": "Applicants for deer tags must be at least 12 years of age on or before July 1 of the license year for which they are applying or at the time of application if they are applying after July 1."
+      },
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 10,
+       "line": "A 2-Day Nonresident California Hunting License is not valid to hunt bighorn sheep, bear, deer, elk, or pronghorn."
+      }
+     ],
+     "quota_or_cap": {
+      "tags_total": 1000,
+      "regulation_number_of_tags_text": "1,000.",
+      "regulation_cite": "T14 CCR §361(b)(26)",
+      "quota_check": "Digest and booklet agree",
+      "digest_table_row": {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 39,
+       "line": "A31 Los Angeles Archery Either-sex 16% 1,000 7/30/2025 Sep 26 - Dec 31 N/A"
+      },
+      "date_quota_filled_last_year_as_printed": "7/30/2025"
+     },
+     "where_sold": [
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 15,
+       "line": "Applicants may purchase deer tags or apply in the annual Big Game Drawing at any CDFW license sales office, license agent, online at licenses.wildlife.ca.gov/ internetsales/ or by telephone sales at (800) 565-1458."
+      },
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 20,
+       "line": "It is not necessary to have the drawing notice to claim an available tag; hunters may go to any CDFW license sales office, license agent, online or by telephone sales to claim available deer tags."
+      },
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 39,
+       "line": "The restricted deer hunt tag will be available at CDFW license agents, online and telephone sales until tag quotas fill."
+      },
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 15,
+       "line": "Allow 15 days to receive license items purchased online or by telephone."
+      }
+     ],
+     "when_sold": [
+      {
+       "file": "CA_Deer_Tag_Classification_List_doc153938.pdf",
+       "page": 1,
+       "line": "2026 hunting license, deer tag drawing applications and deer tags will be available for purchase beginning April 15, 2026."
+      },
+      {
+       "file": "CA_Deer_Tag_Classification_List_doc153938.pdf",
+       "page": 1,
+       "line": "Use a 1ST DEER TAG to purchase a Restricted Deer Tag starting April 15."
+      },
+      {
+       "file": "CA_Deer_Tag_Classification_List_doc153938.pdf",
+       "page": 1,
+       "line": "Use a 2ND DEER TAG to purchase a Restricted Deer Tag starting August 2 if you have a pending Deer Tag Drawing Application or were issued a Premium Deer Tag or Restricted Deer Tag as your 1ST DEER TAG."
+      }
+     ],
+     "price": {
+      "resident": [
+       {
+        "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+        "page": 7,
+        "line": "Resident 1st Deer Tag/Application $42.38"
+       },
+       {
+        "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+        "page": 7,
+        "line": "Resident 2nd Deer Tag/Application $52.92"
+       }
+      ],
+      "nonresident": [
+       {
+        "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+        "page": 7,
+        "line": "Nonresident 1st Deer Tag/Application $377.35"
+       },
+       {
+        "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+        "page": 7,
+        "line": "Nonresident 2nd Deer Tag/Application $377.35"
+       }
+      ],
+      "hunting_license_resident": {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 7,
+       "line": "Resident Hunting License $64.54"
+      },
+      "hunting_license_nonresident": {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 7,
+       "line": "Nonresident Hunting License $225.46"
+      },
+      "hunting_license_junior": {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 7,
+       "line": "Junior Hunting License $17.02"
+      }
+     },
+     "license_needed": [
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 15,
+       "line": "In addition to a valid California hunting license, deer tags are also required and must be in possession when taking deer."
+      }
+     ],
+     "per_hunter_limit": [
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 15,
+       "line": "Hunters may obtain two deer tags per license year."
+      }
+     ],
+     "labels_note": "who_may_buy is HuntPlan's label; every other value is CDFW's text with its source."
+    },
+    "data_file": "CA_2026_hunts.json"
+   }
+  },
+  {
+   "state": "CA",
+   "year": 2026,
+   "hunt_id": "396",
+   "name": "Bishop Period 2 Apprentice – General – Bull",
+   "species": "elk",
+   "units": [
+    "Bishop"
+   ],
+   "area_text": "The tag shall be valid in the area described in subsection 364(d)(5)(A).",
+   "weapon": "general methods",
+   "season_dates": [
+    {
+     "open": "2026-10-03",
+     "close": "2026-10-11",
+     "text": "Oct 03 - Oct 11"
+    }
+   ],
+   "bag_limit": "Each elk tag is valid only for one elk per season and only in the hunt area drawn, and an individual shall only be eligible for one elk tag per season through section 364.",
+   "season_type": "controlled",
+   "tags_total": 1,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Hunt code 315. Good access to public land. (760) 872-1171.",
+   "source": {
+    "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+    "page": 48,
+    "line": "396 Bishop Period 2 Apprentice – General – Bull - - - - - - 1 Oct 03 - Oct 11"
+   },
+   "draws": [
+    {
+     "draw_id": "CA-BGD-ELK-2026",
+     "application_code": "396",
+     "choice_note": "Enter 396 as the one Hunt Choice on the Elk Tag Drawing Application.",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 48,
+      "quote": "396 Bishop Period 2 Apprentice – General – Bull - - - - - - 1 Oct 03 - Oct 11",
+      "code_rule": {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 18,
+       "quote": "Elk Tag Drawing Application, see page 48 for elk hunt codes."
+      }
+     }
+    }
+   ],
+   "youth": {
+    "youth_only": true,
+    "min_age": 12,
+    "max_age": 15,
+    "who": "Applicants must be under 16 years of age and possess a Junior Hunting License. If drawn, junior hunters must be accompanied when hunting, by a licensed adult chaperone at least 18 years of age.",
+    "residency": "both",
+    "source": {
+     "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 48,
+     "line": "Apprentice Hunts - Applicants must be under 16 years of age and possess a Junior Hunting License. Licensed adult chaperone required (T14 CCR"
+    },
+    "age_rule": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 42,
+      "line": "Applicants must be 12 years of age or older on or before July 1, 2026"
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 48,
+      "line": "Apprentice Hunts - Applicants must be under 16 years of age and possess a Junior Hunting License. Licensed adult chaperone required (T14 CCR"
+     }
+    ],
+    "adult": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 42,
+      "line": "If drawn, junior hunters must be accompanied when hunting, by a licensed adult chaperone at least 18 years of age."
+     }
+    ],
+    "residency_basis": [
+     {
+      "file": "wildlife.ca.gov_Licensing_Hunting_Items.html",
+      "page": null,
+      "line": "Required for any resident or nonresident less than 16 years of age who takes birds or mammals."
+     }
+    ],
+    "ages_note": "min_age and max_age are whole years written by HuntPlan from CDFW's words in `who` and `age_rule` (for example 'less than 16 years of age as of July 1' is written max_age 15); the words are CDFW's."
+   },
+   "steps_note": {
+    "resident": "Apprentice hunt: under 16 with a 2026-27 Junior Hunting License, no more than three elk points; a licensed adult chaperone 18+ must go along (Digest p42, p48).",
+    "nonresident": "Apprentice hunt: under 16 with a 2026-27 Junior Hunting License, no more than three elk points; a licensed adult chaperone 18+ must go along (Digest p42, p48).",
+    "source": {
+     "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 42,
+     "quote": "Applicants must possess a valid 2026-27 California Junior Hunting License. If drawn, junior hunters must be accompanied when hunting, by a licensed adult chaperone at least 18 years of age."
+    },
+    "sources": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 42,
+      "quote": "Applicants must possess a valid 2026-27 California Junior Hunting License. If drawn, junior hunters must be accompanied when hunting, by a licensed adult chaperone at least 18 years of age."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 48,
+      "quote": "Three is the maximum preference points an apprentice hunter could have and be eligible for an apprentice hunt."
+     }
+    ]
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 1,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": null,
+    "plain_words": "1 tag for this hunt in 2026, given out by the Big Game Drawing. Only one nonresident in the whole state is drawn for elk each year, across all elk hunts.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 48,
+     "line": "396 Bishop Period 2 Apprentice – General – Bull - - - - - - 1 Oct 03 - Oct 11"
+    },
+    "rule_source": {
+     "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 16,
+     "line": "Each hunt has a tag quota – the total number of tags that can be issued."
+    },
+    "last_year": {
+     "2025 Tag Quota": null,
+     "Preference Point Quota": null,
+     "Random Quota": null,
+     "note": "As printed in the same row ('-' printed for a new hunt is null). The 2026 split is not printed per hunt."
+    },
+    "split_rule_source": {
+     "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 21,
+     "line": "For quotas of four (4) or more, seventy-five percent (75%) of the quota shall be awarded using a Preference Point drawing."
+    },
+    "nonresident_rule": "Only one nonresident may be drawn for an elk or pronghorn tag annually.",
+    "nonresident_rule_source": {
+     "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 42,
+     "line": "Only one nonresident may be drawn for an elk or pronghorn tag annually."
+    },
+    "nonresident_group": "statewide: one nonresident elk tag a year across all elk hunts"
+   },
+   "extra": {
+    "zone": "Bishop",
+    "zone_match": "zone name and weapon section of the Digest name matched to the regulation hunt title",
+    "digest_section": "Apprentice Hunts - Applicants must be under 16 years of age and possess a Junior Hunting License. Licensed adult chaperone required (T14 CCR §708.11(b)(2)). Three is the maximum preference points an apprentice hunter could have and be eligible for an apprentice hunt.",
+    "digest_row_values": {
+     "2025 Tag Quota": null,
+     "Preference Point Quota": null,
+     "Random Quota": null,
+     "Total Applicants": null,
+     "Maximum Point Applicants": null,
+     "2025 Hunter Success (%)": null,
+     "2026 Tag Quota": 1
+    },
+    "also_printed_in": [],
+    "regulation_cite": "T14 CCR §364(e)(5)",
+    "regulation_title": "Bishop General Methods Tule Elk Apprentice Hunt",
+    "booklet_table_row": {
+     "page": 85,
+     "section": "Apprentice Hunts",
+     "name": "Bishop Period 2 Apprentice – General – Bull",
+     "quota": 1,
+     "dates_text": "Oct 03 - Oct 11",
+     "line": "Bishop Period 2 Apprentice – General – Bull 1 Oct 03 - Oct 11"
+    },
+    "quota_check": "Digest and booklet table agree",
+    "dates_check": "Digest and booklet table agree",
+    "tag_type_in_hunt_name": "Bull",
+    "regulation_special_conditions": "Only persons possessing valid ju-nior hunting licenses may apply for Apprentice Hunt license tags. Apprentice Hunter tagholders under 18 years of age shall be accompanied by a nonhunt-ing, licensed adult chaperone 18 years of age or older while hunting.",
+    "regulation_section_heading": "Department Administered General Methods Apprentice Elk Hunts",
+    "description_source": {
+     "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 45,
+     "line": "Bishop / Tinemaha Mountain / West Tinemaha Hunt code 315. Good access to public land. (760) 872-1171."
+    },
+    "description_note": "The Digest's paragraph for Bishop lists hunt codes 315; this hunt's code 396 is not among them. The paragraph is the zone's description and is kept as printed. The Digest prints one paragraph under the headings Bishop, Tinemaha Mountain, West Tinemaha together.",
+    "nonresident_rule": {
+     "rule": "Open to nonresidents, but only one nonresident may be drawn for elk and one for pronghorn each year (statewide, not per hunt), and nonresidents cannot apply as a party. Apprentice hunts need a Junior Hunting License, which residents and nonresidents under 16 both buy.",
+     "nonresident_limit": "one nonresident drawn per species per year, statewide",
+     "quotes": [
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 42,
+       "line": "Only one nonresident may be drawn for an elk or pronghorn tag annually."
+      },
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 42,
+       "line": "Up to two residents may apply as a party. Nonresidents cannot apply as a party for elk or pronghorn tags."
+      },
+      {
+       "file": "wildlife.ca.gov_Licensing_Hunting_Big-Game.html",
+       "page": null,
+       "line": "Any person (resident or nonresident) who is at least 12 years old as of July 1 of the license year for which they are applying with a valid annual California hunting license."
+      },
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 10,
+       "line": "A 2-Day Nonresident California Hunting License is not valid to hunt bighorn sheep, bear, deer, elk, or pronghorn."
+      },
+      {
+       "file": "wildlife.ca.gov_Licensing_Hunting_Items.html",
+       "page": null,
+       "line": "Required for any resident or nonresident less than 16 years of age who takes birds or mammals."
+      }
+     ]
+    },
+    "data_file": "CA_2026_hunts.json"
+   }
+  }
+ ]
+}

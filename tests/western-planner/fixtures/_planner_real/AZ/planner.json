@@ -1,0 +1,650 @@
+{
+ "state": "AZ",
+ "agency": "Arizona Game and Fish Department",
+ "built_utc": "2026-12-24T02:23:00Z",
+ "format": "_shared/PLANNER_FORMAT.md",
+ "built_by": "_planner/AZ/scripts/build_a.py (read A); read B by build_b.py; compared by compare.py; checked by check.py",
+ "computed_label": "Worked out by HuntPlan from Arizona Game and Fish Department's published numbers. Not published by Arizona Game and Fish Department.",
+ "point_systems": [
+  {
+   "system_id": "AZ-BONUS",
+   "agency_name": "bonus point",
+   "kind": "bonus",
+   "applies_to": {
+    "species": [
+     "bear",
+     "bighorn sheep",
+     "bison",
+     "deer",
+     "elk",
+     "javelina",
+     "pronghorn",
+     "sandhill crane",
+     "turkey"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "AZ-PE-2026",
+     "AZ-FALL-2026",
+     "AZ-SPRING-2027",
+     "AZ-PE-BONUS-2026",
+     "AZ-FALL-BONUS-2026",
+     "AZ-SPRING-BONUS-2027"
+    ]
+   },
+   "how_tags_are_split": [
+    {
+     "share_pct": 20,
+     "share_is_maximum": true,
+     "by": "points_rank",
+     "words": "up to 20% of each hunt number's tags (for bighorn sheep and bison, up to 20% of all hunt numbers combined statewide) go first to first- and second-choice applicants with the most bonus points (the bonus pass)",
+     "source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 93,
+      "quote": "The Department shall reserve a maximum of 20% of the hunt permit-tags for each hunt number, except as established under subsection (C)(2)(b), for bear, deer, elk, javelina, pronghorn, Sandhill crane, and turkey and reserve a maximum of 20% of the hunt permit-tags for all hunt numbers combined statewide for bighorn sheep and bison to issue to persons who have bonus points",
+      "where": "R12-4-114 C.2.a"
+     }
+    }
+   ],
+   "rest_of_tags": {
+    "share_pct": null,
+    "share_pct_null_reason": "AZGFD prints no fixed share for the rest: it is every tag not given out in the bonus pass.",
+    "by": "bonus_random",
+    "words": "the rest at random, first to first and second choices, then to third, fourth and fifth choices; each bonus point adds one more random number and only the lowest number counts",
+    "source": {
+     "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+     "page": 93,
+     "quote": "The Department shall ensure that all unreserved hunt permit-tags are issued by random selection: i. First, to hunt numbers designated by eligible applicants as their first or second choices; and ii. Next, to hunt numbers designated by eligible applicants as their third, fourth, or fifth choices.",
+     "where": "R12-4-114 C.2.d"
+    }
+   },
+   "how_tags_are_split_note": "Joe's note said 75/25. AZGFD's own rule (R12-4-114 C.2.a) says \"a maximum of 20%\"; only that is recorded here.",
+   "small_hunts": {
+    "words": "a hunt number with 2 to 4 tags has one tag set aside for the bonus pass",
+    "source": {
+     "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+     "page": 93,
+     "quote": "For bear, deer, elk, javelina, pronghorn, Sandhill crane, and turkey, the Department shall reserve one hunt permit-tag for any hunt number with fewer than five, but more than one, hunt permit-tags",
+     "where": "R12-4-114 C.2.b"
+    }
+   },
+   "first_choice_only": false,
+   "first_choice_only_basis": "the bonus pass is for first and second choices (R12-4-114 C.2.c); bonus points add random numbers in every pass (C.2.e)",
+   "choices_max": 5,
+   "choices_basis": {
+    "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+    "page": 93,
+    "quote": "The Department shall ensure that all unreserved hunt permit-tags are issued by random selection: i. First, to hunt numbers designated by eligible applicants as their first or second choices; and ii. Next, to hunt numbers designated by eligible applicants as their third, fourth, or fifth choices.",
+    "where": "R12-4-114 C.2.d"
+   },
+   "points_per_year_max": null,
+   "points_per_year_max_null_reason": "AZGFD's limit is one bonus point per genus per drawing, not per year; turkey, javelina and bison are drawn in more than one drawing a year.",
+   "points_per_drawing_max": 1,
+   "points_per_drawing_source": {
+    "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+    "page": 24,
+    "quote": "A bonus point hunt number is established within each applicable Commission Order. You may obtain only one bonus point per genus per drawing.",
+    "where": "Obtaining a Bonus Point Only"
+   },
+   "points_max_held": null,
+   "points_max_held_null_reason": "AZGFD prints no limit on points held.",
+   "entries_formula": {
+    "square": false,
+    "per_point": 1,
+    "plus": 1,
+    "words": "one random number for the application plus one more for each group bonus point, including the hunter education and loyalty points; only the lowest number is used",
+    "source": {
+     "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+     "page": 93,
+     "quote": "A random number is assigned to each application; an additional random number is assigned to each application for each group bonus point, including the Education and Loyalty bonus points. Only the lowest random number generated for an application is used in the computer draw process. A new random number is generated for each application for each pass of the computer draw.",
+     "where": "R12-4-114 C.2.e"
+    }
+   },
+   "extra_points": [
+    {
+     "name": "hunter education (permanent) bonus point",
+     "words": "one permanent point per genus after a first hunter education or conservation education course",
+     "source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 89,
+      "quote": "The Department shall award one permanent bonus point for each genus upon a person’s first graduation from either: 1. A Department-sanctioned Arizona Hunter Education Course completed after January 1, 1980, or 2. The Department’s Arizona Conservation Education Course completed after January 1, 2021.",
+      "where": "R12-4-107 J"
+     }
+    },
+    {
+     "name": "loyalty bonus point",
+     "words": "one point per genus after applying every year for five years in a row; lost in any year you do not apply for that genus",
+     "source": [
+      {
+       "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+       "page": 89,
+       "quote": "An applicant who submits a valid application at least once a year for a hunt permit-tag or a bonus point for a specific genus consecutively for a five-year period shall accrue a loyalty bonus point for that genus.",
+       "where": "R12-4-107 L.1"
+      },
+      {
+       "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+       "page": 89,
+       "quote": "An applicant who fails to apply in any calendar year for a hunt permit-tag or bonus point for the genus for which the loyalty bonus point was accrued shall forfeit the loyalty bonus point for that genus.",
+       "where": "R12-4-107 L.3"
+      }
+     ]
+    }
+   ],
+   "earn_point_when": {
+    "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+    "page": 24,
+    "quote": "Unsuccessful, valid applications will be awarded bonus points.",
+    "where": "What if I’m not Drawn?"
+   },
+   "buy_without_applying": {
+    "allowed": true,
+    "draw_ids": [
+     "AZ-PE-BONUS-2026",
+     "AZ-FALL-BONUS-2026",
+     "AZ-SPRING-BONUS-2027"
+    ],
+    "fee_resident": 13,
+    "fee_nonresident": 15,
+    "fee_words": "Bonus Point $13 resident, $15 nonresident (AZGFD fee table, PDF page 7); a license is also needed",
+    "cost_ids": {
+     "resident": [
+      "AZ-POINT-R"
+     ],
+     "nonresident": [
+      "AZ-POINT-NR"
+     ]
+    },
+    "source": [
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 24,
+      "quote": "A bonus point hunt number is established within each applicable Commission Order. You may obtain only one bonus point per genus per drawing.",
+      "where": "Obtaining a Bonus Point Only"
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 24,
+      "quote": "A bonus point costs you only the license fee (if needed) and the application fee per applicant.",
+      "where": "Obtaining a Bonus Point Only"
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 24,
+      "quote": "If you apply for a bonus point only using the established bonus point hunt number, you may NOT submit another application for the same genus.",
+      "where": "Obtaining a Bonus Point Only"
+     }
+    ]
+   },
+   "points_lost_when": "Bonus points for a genus are used up when you are drawn for that genus, when you do not apply for that genus for five years in a row, or when you buy a surrendered tag; they come back if you surrender or transfer the tag by AZGFD's rule. The hunter education and loyalty points follow their own rules.",
+   "points_lost_source": [
+    {
+     "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+     "page": 89,
+     "quote": "a person’s accumulated bonus points for a genus are expended if: 1. The person is issued a hunt permit-tag for that genus in a computer draw; 2. The person fails to submit a Hunt Permit-tag Application for that genus for five consecutive years; or 3. The person purchases a surrendered tag as prescribed under R12-4-118(F)(1), (2), or (3).",
+     "where": "R12-4-107 F"
+    },
+    {
+     "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+     "page": 89,
+     "quote": "the Department shall restore any expended bonus points to a person who surrenders or transfers a tag in compliance with R12-4-118 or R12-4-121.",
+     "where": "R12-4-107 G"
+    },
+    {
+     "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+     "page": 89,
+     "quote": "An applicant issued a first-come, first-served hunt permit-tag under R12-4-114(C)(2)(e) after the computer draw does not expend bonus points for that genus.",
+     "where": "R12-4-107 H"
+    }
+   ],
+   "points_transfer": {
+    "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+    "page": 89,
+    "quote": "The Department shall not transfer bonus points between persons or genera.",
+    "where": "R12-4-107"
+   },
+   "waiting_period_years": null,
+   "waiting_period_null_reason": "AZGFD prints no waiting period after a draw; bighorn sheep (each sub-species) and bison have a lifetime bag limit instead (R12-4-104 J).",
+   "lifetime_limits": {
+    "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+    "page": 88,
+    "quote": "A person shall not apply for a hunt permit-tag for: 1. Rocky Mountain or desert bighorn sheep if the person has met the lifetime bag limit for that sub-species. 2. Bison if the person has met the lifetime bag limit for that species.",
+    "where": "R12-4-104 J"
+   },
+   "party_rule": {
+    "kind": "group",
+    "method": "average_rounded",
+    "decimals": 0,
+    "half_rule": "up",
+    "max_party_size": 4,
+    "all_or_none": true,
+    "words": "up to four people on one application; the group's points are the average, rounded to the nearest whole number (.5 rounds up); no one in the group is drawn unless there are tags for all",
+    "source": [
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 88,
+      "quote": "All members of a group shall apply for the same hunt numbers and in the same order of preference. 1. No more than four persons may apply as a group. 2. The Department shall not issue a hunt permit-tag to any group member unless sufficient hunt permit-tags are available for all group members.",
+      "where": "R12-4-104 I"
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 88,
+      "quote": "When processing a “group” application, as defined under R12-4-104, the Department shall use the average number of bonus points accumulated by all persons in the group, rounded to the nearest whole number.",
+      "where": "R12-4-107"
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 89,
+      "quote": "average number of bonus points is equal to or greater than .5, the total will be rounded to the next higher number.",
+      "where": "R12-4-107"
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 24,
+      "quote": "If any applicant in a group is rejected for any reason, all other applicants in that group will also be rejected and no bonus points will be awarded.",
+      "where": "What Happens to My Application?"
+     }
+    ]
+   },
+   "nonresidents": {
+    "words": "deer, elk, pronghorn, javelina, turkey and sandhill crane: no more than 10% of each hunt number's tags, rounded down (one tag at most in a hunt of 10 or fewer for antlered deer, bull elk, pronghorn, sandhill crane or turkey; a one-tag hunt is for residents only). Bighorn sheep and bison: no more than one tag or 10% over the whole draw, and no more than half or two of any hunt's tags. In the bonus pass, no more than half of the nonresident tags. AZGFD's draw reports print each hunt's nonresident tags; HuntPlan uses those and never works out a nonresident number from this rule.",
+    "source": [
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 94,
+      "quote": "For bighorn sheep and bison, no more than one hunt permit-tag or 10% of the total hunt permit-tags, whichever is greater, for bighorn sheep or bison in any computer draw. The Department shall not make available more than 50% nor more than two bighorn sheep or bison hunt permit-tags of the total in any hunt number.",
+      "where": "R12-4-114 E.1"
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 94,
+      "quote": "For antlerless deer, antlerless elk, antlered deer, any deer, any elk, bull elk, javelina, pronghorn, Sandhill crane, or turkey, no more than 10%, rounded down to the next lowest number, of the total hunt permit-tags in any hunt number. If a hunt number for antlered deer, bull elk, pronghorn, Sandhill crane, or turkey has 10 or fewer hunt permit-tags, no more than one hunt permit-tag will be made available unless the hunt number has only one hunt permit-tag, then that tag shall only be available to a resident.",
+      "where": "R12-4-114 E.2"
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 94,
+      "quote": "The Department shall not issue under subsection (C)(2)(c), more than half of the hunt permit-tags made available to nonresidents under subsection (E).",
+      "where": "R12-4-114 G"
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 94,
+      "quote": "The Commission may, at a public meeting, increase the number of hunt permit-tags issued to nonresidents in a computer draw when necessary to meet management objectives.",
+      "where": "R12-4-114 F"
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 93,
+      "quote": "Amendments to E2 are effective July 1, 2026",
+      "where": "R12-4-114 heading note"
+     }
+    ]
+   },
+   "license_to_apply": {
+    "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+    "page": 24,
+    "quote": "An applicant must have possession of a valid license at the time of entry and the deadline of the application period per R12-4-104.",
+    "where": "Qualifications"
+   },
+   "point_level_as_printed": "Group Bonus Points (AZGFD's Bonus Point Report)",
+   "source": [
+    {
+     "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+     "page": 88,
+     "quote": "The bonus point system grants a person one random number entry in each computer draw for bear, bighorn sheep, bison, deer, elk, javelina, pronghorn, Sandhill crane, or turkey for each bonus point that person has accumulated under this Section.",
+     "where": "R12-4-107 B"
+    },
+    {
+     "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+     "page": 93,
+     "quote": "A random number is assigned to each application; an additional random number is assigned to each application for each group bonus point, including the Education and Loyalty bonus points. Only the lowest random number generated for an application is used in the computer draw process. A new random number is generated for each application for each pass of the computer draw.",
+     "where": "R12-4-114 C.2.e"
+    },
+    {
+     "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+     "page": 93,
+     "quote": "The Department shall reserve a maximum of 20% of the hunt permit-tags for each hunt number, except as established under subsection (C)(2)(b), for bear, deer, elk, javelina, pronghorn, Sandhill crane, and turkey and reserve a maximum of 20% of the hunt permit-tags for all hunt numbers combined statewide for bighorn sheep and bison to issue to persons who have bonus points",
+     "where": "R12-4-114 C.2.a"
+    },
+    {
+     "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+     "page": 93,
+     "quote": "The Department shall issue the reserved hunt permit-tags for hunt numbers that eligible applicants designate as their first or second choices. The Department shall issue the reserved hunt permit-tags by random selection: i. First, to eligible applicants with the highest number of bonus points for that genus;",
+     "where": "R12-4-114 C.2.c"
+    },
+    {
+     "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+     "page": 93,
+     "quote": "The Department shall ensure that all unreserved hunt permit-tags are issued by random selection: i. First, to hunt numbers designated by eligible applicants as their first or second choices; and ii. Next, to hunt numbers designated by eligible applicants as their third, fourth, or fifth choices.",
+     "where": "R12-4-114 C.2.d"
+    }
+   ]
+  },
+  {
+   "system_id": "AZ-FIRSTCOME",
+   "agency_name": "first-come, first-served leftover hunt permit-tag",
+   "kind": "none",
+   "applies_to": {
+    "species": [
+     "bear",
+     "bighorn sheep",
+     "bison",
+     "deer",
+     "elk",
+     "javelina",
+     "pronghorn",
+     "sandhill crane",
+     "turkey"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "AZ-PE-FIRSTCOME-2026",
+     "AZ-FALL-FIRSTCOME-2026",
+     "AZ-SPRING-FIRSTCOME-2027"
+    ]
+   },
+   "how_tags_are_split": [],
+   "first_choice_only": null,
+   "points_per_year_max": 0,
+   "buy_without_applying": {
+    "allowed": false
+   },
+   "points_lost_when": null,
+   "waiting_period_years": null,
+   "waiting_period_null_reason": "no draw",
+   "party_rule_null_reason": "AZGFD's files say nothing about groups for leftover first-come tags",
+   "words": "Leftover tags after a draw are sold first come, first served; bonus points are not used or spent.",
+   "source": [
+    {
+     "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+     "page": 93,
+     "quote": "If the bag limit is more than one per calendar year, or if there are unissued hunt permit-tags remaining after the random computer draw, the Department shall ensure these hunt permit-tags are available on a first-come, first-served basis as specified in the annual hunt permit-tag application schedule.",
+     "where": "R12-4-114 C.2.f"
+    },
+    {
+     "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+     "page": 89,
+     "quote": "An applicant issued a first-come, first-served hunt permit-tag under R12-4-114(C)(2)(e) after the computer draw does not expend bonus points for that genus.",
+     "where": "R12-4-107 H"
+    }
+   ]
+  },
+  {
+   "system_id": "AZ-NONPERMIT",
+   "agency_name": "nonpermit-tag (over the counter)",
+   "kind": "none",
+   "applies_to": {
+    "species": [
+     "deer",
+     "elk",
+     "bear",
+     "javelina",
+     "mountain lion",
+     "turkey",
+     "raptors (falconry capture)"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "AZ-OTC-ARCHERY-DEER-R-2026",
+     "AZ-OTC-ARCHERY-DEER-NR-2026",
+     "AZ-OTC-ELK-2026",
+     "AZ-OTC-NONPERMIT-2026",
+     "AZ-OTC-NONPERMIT-2027",
+     "AZ-COMPANION-2026"
+    ]
+   },
+   "how_tags_are_split": [],
+   "first_choice_only": null,
+   "points_per_year_max": 0,
+   "buy_without_applying": {
+    "allowed": false
+   },
+   "points_lost_when": null,
+   "waiting_period_years": null,
+   "waiting_period_null_reason": "no draw",
+   "party_rule": {
+    "kind": "none",
+    "method": "not allowed",
+    "words": "no group applications: not a draw"
+   },
+   "words": "Bought, not drawn; no points.",
+   "source": [
+    {
+     "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+     "page": 24,
+     "quote": "Big game tags not issued through the drawing process are called nonpermit-tags.",
+     "where": "The Draw"
+    },
+    {
+     "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+     "page": 93,
+     "quote": "If the Commission establishes a big game season for which a hunt number is not assigned, the Department or its authorized agent, or both, shall sell nonpermit-tags.",
+     "where": "R12-4-114 B"
+    }
+   ]
+  },
+  {
+   "system_id": "AZ-SUPPLEMENTAL",
+   "agency_name": "supplemental hunt (population management, hunter pool)",
+   "kind": "none",
+   "applies_to": {
+    "species": [
+     "bear",
+     "bison",
+     "deer",
+     "elk",
+     "javelina"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "AZ-POOL-2026"
+    ]
+   },
+   "how_tags_are_split": [],
+   "first_choice_only": null,
+   "points_per_year_max": 0,
+   "buy_without_applying": {
+    "allowed": false
+   },
+   "points_lost_when": null,
+   "waiting_period_years": null,
+   "waiting_period_null_reason": "no draw",
+   "party_rule": {
+    "kind": "none",
+    "method": "not allowed",
+    "words": "no group applications: not a draw"
+   },
+   "words": "The draw and bonus point rules do not apply to supplemental hunts.",
+   "source": [
+    {
+     "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+     "page": 94,
+     "quote": "The provisions of R12-4-104, R12-4-107, R12-4-114, and R12-4- 609 do not apply to a supplemental hunt.",
+     "where": "R12-4-115 E"
+    }
+   ]
+  },
+  {
+   "system_id": "AZ-LICENSE-ONLY",
+   "agency_name": "license-only seasons",
+   "kind": "none",
+   "applies_to": {
+    "species": [
+     "small game",
+     "predatory and fur-bearing mammals",
+     "other birds and mammals",
+     "migratory game birds"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "AZ-LICENSE-2026"
+    ]
+   },
+   "how_tags_are_split": [],
+   "first_choice_only": null,
+   "points_per_year_max": 0,
+   "buy_without_applying": {
+    "allowed": false
+   },
+   "points_lost_when": null,
+   "waiting_period_years": null,
+   "waiting_period_null_reason": "no draw",
+   "party_rule": {
+    "kind": "none",
+    "method": "not allowed",
+    "words": "no group applications: not a draw"
+   },
+   "words": "A license (and any stamp printed) is all that is needed; no draw and no points.",
+   "source": [
+    {
+     "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+     "page": 7,
+     "quote": "Allows take of small game, fur-bearing animals, predatory animals, nongame animals, and upland game birds.",
+     "where": "General Hunting row"
+    }
+   ]
+  }
+ ],
+ "same_year_limits": [
+  {
+   "limit_id": "AZ-ONE-APPLICATION-PER-GENUS",
+   "kind": "words_only",
+   "rule": {
+    "if_applied": [
+     "any AZGFD draw, one genus"
+    ],
+    "cannot_apply": [
+     "a second application for the same genus in that calendar year"
+    ],
+    "except": [
+     "genera drawn in more than one drawing a year (turkey, javelina, bison: spring and fall)",
+     "leftover tags after the draw when the bag limit is one a year"
+    ]
+   },
+   "applies_to": "everyone",
+   "agency_words": "No person, including youth, may submit more than one valid application per genus of wildlife in any calendar year, except as specified in R12-4-104(H), when genera are drawn in multiple drawings; however the annual bag limit still applies.",
+   "engine_note": "One application can hold up to five hunt numbers of one genus, so this is not a limit on hunts in a plan; kept as words.",
+   "source": [
+    {
+     "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+     "page": 88,
+     "quote": "An applicant shall submit only one valid application per genus of wildlife for any calendar year, except: 1. If the bag limit is one per calendar year, an unsuccessful applicant may re-apply for remaining hunt permit-tags in unfilled hunt areas, as specified in the hunt permit-tag application schedule.",
+     "where": "R12-4-104 H"
+    },
+    {
+     "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+     "page": 24,
+     "quote": "No person, including youth, may submit more than one valid application per genus of wildlife in any calendar year, except as specified in R12-4-104(H), when genera are drawn in multiple drawings; however the annual bag limit still applies.",
+     "where": "Applying for a Hunt"
+    }
+   ]
+  },
+  {
+   "limit_id": "AZ-BONUS-ONLY-OR-HUNT",
+   "kind": "words_only",
+   "rule": {
+    "if_applied": [
+     "AZ-PE-BONUS-2026",
+     "AZ-FALL-BONUS-2026",
+     "AZ-SPRING-BONUS-2027"
+    ],
+    "cannot_apply": [
+     "a hunt application for the same genus in the same draw"
+    ]
+   },
+   "applies_to": "everyone",
+   "agency_words": "If you apply for a bonus point only using the established bonus point hunt number, you may NOT submit another application for the same genus.",
+   "source": [
+    {
+     "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+     "page": 24,
+     "quote": "If you apply for a bonus point only using the established bonus point hunt number, you may NOT submit another application for the same genus.",
+     "where": "Obtaining a Bonus Point Only"
+    }
+   ]
+  },
+  {
+   "limit_id": "AZ-LIFETIME-SHEEP-BISON",
+   "kind": "words_only",
+   "rule": {
+    "if_applied": [
+     "a bighorn sheep hunt after taking the lifetime limit of that sub-species",
+     "a bison hunt after taking the lifetime limit"
+    ],
+    "cannot_apply": [
+     "that species (sub-species for sheep)"
+    ]
+   },
+   "applies_to": "everyone",
+   "agency_words": "A person shall not apply for a hunt permit-tag for: 1. Rocky Mountain or desert bighorn sheep if the person has met the lifetime bag limit for that sub-species. 2. Bison if the person has met the lifetime bag limit for that species.",
+   "source": [
+    {
+     "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+     "page": 88,
+     "quote": "A person shall not apply for a hunt permit-tag for: 1. Rocky Mountain or desert bighorn sheep if the person has met the lifetime bag limit for that sub-species. 2. Bison if the person has met the lifetime bag limit for that species.",
+     "where": "R12-4-104 J"
+    }
+   ]
+  },
+  {
+   "limit_id": "AZ-GROUP-SAME-HUNTS",
+   "kind": "words_only",
+   "rule": {
+    "if_applied": [
+     "a group application"
+    ],
+    "cannot_apply": [
+     "different hunt numbers or order for any group member"
+    ]
+   },
+   "applies_to": "groups",
+   "agency_words": "All members of a group shall apply for the same hunt numbers and in the same order of preference. 1. No more than four persons may apply as a group. 2. The Department shall not issue a hunt permit-tag to any group member unless sufficient hunt permit-tags are available for all group members.",
+   "source": [
+    {
+     "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+     "page": 88,
+     "quote": "All members of a group shall apply for the same hunt numbers and in the same order of preference. 1. No more than four persons may apply as a group. 2. The Department shall not issue a hunt permit-tag to any group member unless sufficient hunt permit-tags are available for all group members.",
+     "where": "R12-4-104 I"
+    }
+   ]
+  }
+ ],
+ "deadlines": "see state-data/az/app/draws.json (draw_ids); not in the app folder yet: AZHUNTPLAN/data/AZ_2026_draws.json",
+ "gaps": [
+  "Arizona's bonus pass is \"a maximum of 20%\" of each hunt's tags (R12-4-114), not 75/25. The rest are drawn at random, with one extra random number for each bonus point.",
+  "History is AZGFD's own Bonus Point Report (by point level, residents and nonresidents) and Draw Reports for the 2022 to 2026 draws, from AZGFD's own storage files. www.azgfd.com refuses automated requests and was not used.",
+  "Hunt lines with history, by residency and year: combined 2022: 11, 2023: 302, 2024: 273, 2025: 482; nonresident 2022: 11, 2023: 302, 2024: 273, 2025: 482, 2026: 733; resident 2022: 11, 2023: 302, 2024: 273, 2025: 482, 2026: 733.",
+  "Not matched (kept, not shown in the app): Fall draw 2022: 636; Fall draw 2023: 354; Fall draw 2024: 370; Fall draw 2025: 312; Fall draw 2026: 34; Pronghorn and Elk draw 2022: 660; Pronghorn and Elk draw 2023: 506; Pronghorn and Elk draw 2024: 542; Pronghorn and Elk draw 2025: 260; Pronghorn and Elk draw 2026: 138; Spring draw 2022: 398; Spring draw 2023: 226; Spring draw 2024: 214; Spring draw 2025: 178; Spring draw 2026: 108. A year is not matched when AZGFD's description of that hunt number that year (units, weapon, hunt kind, animal) differs from the current one, or when AZGFD's description that year was not found.",
+  "AZGFD's 2022 Draw Odds files were found for bighorn sheep only, so 2022 hunts of every other species cannot be checked and are not matched.",
+  "There are no 2026 Draw Odds files in AZGFD's storage yet. The 2026 pronghorn-elk and fall draws are joined because they are the draws for the current booklets; the 2026 spring draw is joined by comparing AZGFD's 2026 and 2027 spring booklets line by line.",
+  "Point levels are AZGFD's 'Group Bonus Points' (a group's average), and the drawn count at each level is the tags issued in the bonus pass and the 1-2 pass to first- and second-choice applicants. AZGFD does not print, by point level, who was drawn as a third, fourth or fifth choice.",
+  "AZGFD's Bonus Point Report and its Draw Report sometimes print slightly different applicant counts for the same hunt (for example 2025 elk hunt 3001: 9,767 and 9,764 resident first-choice applicants). Both are kept as printed, each with its own source.",
+  "In AZGFD's 2022 reports the 'Total' column is smaller than the resident column on many lines; AZGFD does not say why. Only the resident and nonresident columns are used.",
+  "2023 elk hunt 3059 (and 3063) in the pronghorn-elk Bonus Point Report: AZGFD printed two rows on top of each other on page 43; those rows cannot be read and the lowest level drawn is left blank for those hunts that year.",
+  "The 2024 fall Bonus Point Report was stored twice by AZGFD; the later copy, titled 2024, is used (the first is titled 2023).",
+  "AZGFD prints a nonresident 'Permits Available' of -1 on one line (2022 fall hunt 6032); it is kept as printed.",
+  "Youth-only hunt prices: AZGFD's fee table prints higher numbers in the youth columns marked \"(for Youth-Only hunts)\", while its text says youth-only fees are discounted. Joe should read printed page 5 of the 2026-27 booklet; until then youth-only hunts list only the license.",
+  "AZGFD prints no price for supplemental (hunter pool) hunts, companion tags, or the Hopi and military hunts (no hunt number, ----).",
+  "AZGFD publishes no public land share. The land shares shown are measured by HuntPlan from federal map files and labelled as measured.",
+  "Trophy figures: only AZGFD's own 2025 harvest columns (elk 'Ave. Points'; bighorn 'Mean Score' and 'Mean Age'; deer '% Buck' and '% Spike'). AZGFD prints the column headings without definitions. There is no HuntPlan trophy score.",
+  "The 2025 elk harvest summary is marked 'PRELIMINARY RESULTS' by AZGFD.",
+  "Draw Odds percent is AZGFD's own figure for first choice, residents and nonresidents together; it is kept as a separate 'combined' history line.",
+  "AZGFD's 2023 spring Draw Report says nonresidents who hold an Arizona lifetime hunting or combination license are counted as nonresidents in its tables but are not held to the 10% nonresident limit.",
+  "Some current hunts name a hunt area with no unit list (for example \"Show Low Creek Hunt Area\"); AZGFD's Draw Odds give units for them, so earlier years of those hunts cannot be checked and are not matched.",
+  "AZGFD's 2024 deer and bighorn sheep Draw Odds files print one unit cell as a 5-digit number (for example 45482, a spreadsheet date); those lines are not matched.",
+  "Bonus points: one per genus per drawing, so turkey, javelina and bison can earn two a year (spring and fall).",
+  "state-data/az/app has no draws.json yet; the engine reads AZHUNTPLAN/data/AZ_2026_draws.json and the hunts' draw_ids come from planner.json hunt_features.",
+  "Hunt numbers printed twice in one year's Draw Odds files (not matched): 2023 1152; 2023 3005; 2024 6054; 2025 6028; 2025 6029; 2025 4032; 2025 4033; 2025 4062."
+ ],
+ "fixture_note": "Test fixture built by planner/tools/build_fixtures.mjs from the agency files named in fixture_of; not the state's planner.json (that is _planner/<ST>/planner.json, written by the planner-data job).",
+ "fixture_of": {
+  "path": "/home/user/huntplan-states/_planner/AZ/planner.json",
+  "history_indexes": [],
+  "hunt_features_indexes": [],
+  "costs_indexes": [],
+  "history_files": 0
+ },
+ "history": [],
+ "costs": [],
+ "hunt_features": []
+}

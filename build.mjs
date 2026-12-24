@@ -8,16 +8,19 @@
 // returns a real 200 page — no SPA catch-all, and unknown URLs get a real 404.
 //
 // Outputs besides pages:
-//   dist/engine/**                 copy of engine/ (browser imports /engine/index.js, /engine/plan.js)
+//   dist/engine/**                 copy of engine/ (browser imports /engine/index.js, /engine/plan.js,
+//                                  /engine/western/index.js for /plan/)
 //   dist/_data/**                  paid data (full hunt records, odds tables, paid app datasets). NOT public:
 //                                  functions/_middleware.js blocks direct /_data/* requests; Functions read
 //                                  it via env.ASSETS. Layout: see emitData() below and docs/ARCHITECTURE.md.
 //   dist/data/<state>/<year>.json  public fields only (src/data.mjs publicFields)
 //   dist/data/sources/<state>.json public source registry for a state
 //   dist/data/index.json           { states: { <state>: [years] } }
+//   dist/data/w/<slug>/planner/    Western planner public inputs; paid parts in dist/_data/w/<slug>/planner/
+//                                  (src/plan-emit.mjs, from .cache/western-planner; docs/WESTERN-PLANNER.md)
 //   dist/version.json              { version, builtAt, commit, dataVersion } (spec §84)
 //   dist/404.html, dist/500.html   error pages (noindex)
-//   dist/sitemap.xml, robots.txt
+//   dist/sitemap.xml (index) + sitemap-*.xml, robots.txt   src/sitemap.mjs
 //
 // Preview mode note: --relative rewrites root-absolute href/src/action attributes
 // (including <script src="/js/...">) to relative paths. ES-module `import` statements
@@ -32,9 +35,16 @@ import { execSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { SITE } from './site.config.mjs';
 import { layout, pageHead, setRoutes } from './src/layout.mjs';
-import { pages } from './src/pages.mjs';
+import { pages, emitSections, sectionFiles } from './src/pages.mjs';
 
 const relative = process.argv.includes('--relative');
+// HUNTPLAN_BUILD_PROFILE=1 prints the time and memory of each build step (and of each section module, from
+// src/pages.mjs), to find the slow part when the site grows. Output is unchanged.
+const PROFILE = process.env.HUNTPLAN_BUILD_PROFILE === '1';
+const T0 = performance.now();
+const phase = (name) => {
+  if (PROFILE) console.log(`[profile] ${name}: ${((performance.now() - T0) / 1000).toFixed(1)} s, rss ${Math.round(process.memoryUsage().rss / 1048576)} MB`);
+};
 const OUT = relative ? 'dist-preview' : 'dist';
 
 rmSync(OUT, { recursive: true, force: true });
@@ -79,7 +89,9 @@ function relativize(html, path) {
   });
 }
 
+phase('copy public + engine');
 const all = pages();
+phase(`pages() (${all.length} pages)`);
 setRoutes(all.map((p) => p.path));
 const write = (file, html, path) => {
   const out = join(OUT, file);
@@ -88,6 +100,14 @@ const write = (file, html, path) => {
 };
 
 for (const p of all) write(join(p.path, 'index.html'), layout(p), p.path);
+phase('write pages');
+// Non-page files from section modules (src/pages.mjs sectionFiles), e.g. dist/deadlines/<slug>.ics. Written as is.
+for (const f of sectionFiles()) {
+  if (!/^[\w./-]+$/.test(f.path) || f.path.includes('..')) throw new Error(`bad section file path: ${f.path}`);
+  const out = join(OUT, f.path);
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, f.content);
+}
 
 // Error pages (Cloudflare Pages serves /404.html with a real 404 status).
 const btnRow = `<div class="cta-row"><a class="btn btn-accent" href="/">HuntPlan home</a><a class="btn btn-ghost btn-ghost-dark" href="/states/">Explore states</a><a class="btn btn-ghost btn-ghost-dark" href="/support/">Support</a></div>`;
@@ -117,6 +137,23 @@ write(
 // ---------------------------------------------------------------------------
 // Hunt data — see emitData() at the end of this file.
 const { dataIndex, dataVersion } = await emitData(OUT);
+phase('emitData (Oregon, Idaho)');
+const { emitWestern } = await import(pathToFileURL('src/western-emit.mjs').href);
+const westernIndex = emitWestern(OUT);
+phase('emitWestern (western shards)');
+emitSections(OUT); // section modules' data files (e.g. dist/data/w/<slug>/rules-index.json)
+// Western hunt detail pages are rendered by functions/[state]/hunts/[code].js; it reads the page shell and each
+// state's page facts written here (src/western-hunt-pages.mjs). Their paths go into the sitemap.
+const { emitWesternHuntAssets } = await import(pathToFileURL('src/western-hunt-pages.mjs').href);
+const westernHuntPaths = emitWesternHuntAssets(OUT, all);
+const { emitPlanner } = await import(pathToFileURL('src/plan-emit.mjs').href);
+const plannerIndex = emitPlanner(OUT);
+{
+  // Paid figures and working notes taken out of public text (src/western-fields.mjs withholdPaidText).
+  const { withheldStats } = await import(pathToFileURL('src/western-data.mjs').href);
+  const w = Object.entries(withheldStats()).map(([slug, s]) => `${slug} ${s.lines} line(s), ${s.texts} sentence(s) on ${s.hunts} hunt(s), ${s.notes} note(s)`);
+  if (w.length) console.log(`withheld from public text: ${w.join('; ')}`);
+}
 
 // ---------------------------------------------------------------------------
 // Build version (spec §84)
@@ -144,25 +181,51 @@ writeFileSync(
   )
 );
 
-// sitemap.xml + robots.txt (noindex pages excluded)
+// Sitemap index + parts (src/sitemap.mjs) and robots.txt. noindex pages are left out; the western states'
+// Function-rendered hunt pages (/<slug>/hunts/<code>/) are listed from the shard indexes written above, once
+// functions/ has the route that renders them.
 const today = builtAt.slice(0, 10);
 const indexed = all.filter((p) => !p.noindex);
-writeFileSync(
-  join(OUT, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed
-    .map((p) => `  <url><loc>${SITE.url}/${p.path}</loc><lastmod>${today}</lastmod></url>`)
-    .join('\n')}\n</urlset>\n`
-);
+const { writeSitemaps, functionHuntPaths, hasHuntFunction } = await import(pathToFileURL('src/sitemap.mjs').href);
+let huntPaths = {};
+if (hasHuntFunction('functions')) huntPaths = functionHuntPaths(OUT);
+else if (Object.keys(westernIndex.states).length) console.warn('warning: no functions/<state>/hunts/[code].js yet; western hunt detail pages left out of the sitemap');
+phase('version.json');
+const sitemap = writeSitemaps(OUT, { siteUrl: SITE.url, today, pagePaths: indexed.map((p) => p.path), huntPaths });
 writeFileSync(
   join(OUT, 'robots.txt'),
   `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /_data/\n\nSitemap: ${SITE.url}/sitemap.xml\n`
 );
 
 console.log(
-  `Built ${all.length} pages (${indexed.length} in sitemap) + 404/500 into ${OUT}/ (site URL ${SITE.url}); ` +
+  `Built ${all.length} pages (${sitemap.urls} URLs in ${sitemap.files.length} sitemap file(s)) + 404/500 into ${OUT}/ (site URL ${SITE.url}); ` +
     `data: ${Object.keys(dataIndex.states).length} state(s)`
 );
 if (!existsSync(join(OUT, '_headers'))) console.warn('warning: _headers missing');
+{
+  // Paid data at rest: every file under dist/_data/ except the public list in functions/_lib/sealed.js is
+  // AES-256-GCM encrypted with PAID_DATA_KEY (scripts/seal-data.mjs), then checked (scripts/check-sealed.mjs).
+  // Runs last among the data steps: the sitemap above reads the plain pub/ indexes.
+  const { sealBuild } = await import(pathToFileURL('scripts/seal-data.mjs').href);
+  const { checkSealed } = await import(pathToFileURL('scripts/check-sealed.mjs').href);
+  sealBuild(OUT);
+  const c = checkSealed(OUT);
+  for (const p of c.problems.slice(0, 50)) console.error(`error: ${p}`);
+  if (c.problems.length) {
+    console.error(`error: ${c.problems.length} paid-data problem(s) under ${OUT}/_data (scripts/check-sealed.mjs)`);
+    process.exitCode = 1;
+  }
+  phase('seal paid data');
+}
+{
+  // Cloudflare Pages limits (20,000 files, 25 MiB a file, _headers / _routes.json rules): scripts/check-dist-limits.mjs.
+  const { checkDistLimits, LIMITS } = await import(pathToFileURL('scripts/check-dist-limits.mjs').href);
+  const r = checkDistLimits(OUT);
+  console.log(`dist file count: ${r.files} (limit ${LIMITS.files}; western states: ${Object.keys(westernIndex.states).length}; planner states: ${Object.keys(plannerIndex.states).length})`);
+  for (const p of r.problems) console.error(`error: ${p}`);
+  if (r.problems.length) process.exitCode = 1;
+  phase('sitemaps + limits check (done)');
+}
 
 // ---------------------------------------------------------------------------
 // emitData(): hunt data for the site and the API (owned by the engine/API work; keep other build steps out).
@@ -244,3 +307,4 @@ async function emitData(out) {
   writeFileSync(join(out, 'data', 'index.json'), JSON.stringify(dataIndex, null, 2));
   return { dataIndex, dataVersion };
 }
+

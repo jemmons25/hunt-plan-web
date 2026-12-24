@@ -16,6 +16,8 @@
 //     also use the app's "random" / "other" draw types
 //   - data/app/manifest.json against data/schema/app-manifest.schema.json; every file it lists exists and parses;
 //     every data/app/<state>/*.json names its state and the app files it came from
+//   - data/app/<state>/extra/*.json: wraps the app file under "data", record_count matches; Idaho hunt cards cover
+//     exactly the year's hunts and agree with each hunt's application-code and tag-quota lines
 //   - no API key, token or secret anywhere under data/ (key names and store/GitHub key formats)
 // Warnings (exit 0): sources used by hunts that still have no year/retrievedAt, year mismatches,
 // unresolved conflicts.
@@ -378,6 +380,58 @@ export function validateAll(opts = {}) {
         if (doc.state !== state) errors.push(`${path}: state "${doc.state}" does not match directory "${state}"`);
         if (typeof doc.pack !== 'string' || !Array.isArray(doc.from)) errors.push(`${path}: needs "pack" and "from" (the app files it came from)`);
         for (const s of findSecrets(doc)) errors.push(`${path}: ${s} looks like an API key or secret — never copy keys from the app`);
+      }
+    }
+  }
+
+  // data/app/<state>/extra/: app data files the app's core does not read yet (Idaho: id_2026_*.json). The website does
+  // not read them either (docs/APP-DATA.md "extra/ files"); it shows the same lines the app shows, from each hunt's
+  // description. Checked here so a bad sync is caught: each file wraps the app file under "data"; the Idaho hunt cards
+  // cover exactly the hunts in data/states/idaho/<year>.json, and every application code on a card (except the DAV
+  // codes the app leaves out of version 1) is printed in that hunt's "Application codes (IDFG)" line.
+  if (existsSync(appDir)) {
+    for (const entry of readdirSync(appDir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const extraDir = join(appDir, entry.name, 'extra');
+      if (!existsSync(extraDir)) continue;
+      for (const name of readdirSync(extraDir).filter((f) => f.endsWith('.json')).sort()) {
+        const path = join(extraDir, name);
+        const doc = read(path);
+        if (!doc || typeof doc !== 'object') continue;
+        if (!doc.data || typeof doc.data !== 'object') { errors.push(`${path}: needs "data" (the app file as it is)`); continue; }
+        const recs = doc.data.records;
+        if (recs !== undefined && !Array.isArray(recs)) errors.push(`${path}: data.records must be a list`);
+        if (Array.isArray(recs) && Number.isInteger(doc.data.record_count) && doc.data.record_count !== recs.length) {
+          errors.push(`${path}: record_count ${doc.data.record_count} but ${recs.length} records`);
+        }
+        const m = /^id_(\d{4})_hunt_cards\.json$/.exec(name);
+        if (entry.name !== 'idaho' || !m) continue;
+        const yearPath = join(dir, 'states', 'idaho', `${m[1]}.json`);
+        const yearDoc = existsSync(yearPath) ? read(yearPath) : undefined;
+        const cards = doc.data.hunts;
+        if (!cards || typeof cards !== 'object') { errors.push(`${path}: data.hunts missing`); continue; }
+        if (!yearDoc || !Array.isArray(yearDoc.hunts)) { errors.push(`${path}: no data/states/idaho/${m[1]}.json to check the cards against`); continue; }
+        const hunts = new Map(yearDoc.hunts.map((h) => [String(h.huntCode), h]));
+        for (const code of Object.keys(cards)) if (!hunts.has(code)) errors.push(`${path}: card for hunt ${code}, which is not in ${m[1]}.json`);
+        for (const [code, h] of hunts) {
+          const card = cards[code];
+          if (!card) { errors.push(`${path}: no card for hunt ${code}`); continue; }
+          const line = String((h.details && h.details.description) || '').split('\n').find((l) => l.startsWith('Application codes (IDFG): '));
+          const printed = new Set((line || '').match(/[A-Z0-9]+/g) || []);
+          for (const dr of Array.isArray(card.draws) ? card.draws : []) {
+            if (dr.application_code == null) {
+              if (!dr.null_reason) errors.push(`${path}: hunt ${code} ${dr.draw_id}: no code and no reason`);
+              continue;
+            }
+            if (/DAV/.test(String(dr.draw_id))) continue;
+            if (!printed.has(String(dr.application_code))) errors.push(`${path}: hunt ${code} ${dr.draw_id}: code ${dr.application_code} is not in the hunt's "Application codes (IDFG)" line`);
+          }
+          const pw = card.quota && card.quota.plain_words;
+          if (pw) {
+            const q = String(h.details.description).split('\n').find((l) => l.startsWith('Tag quota ('));
+            if (!q || !q.endsWith(`: ${pw}`)) errors.push(`${path}: hunt ${code}: the card's quota words differ from the hunt's "Tag quota" line`);
+          }
+        }
       }
     }
   }

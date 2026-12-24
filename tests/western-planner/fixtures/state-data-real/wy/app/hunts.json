@@ -1,0 +1,1639 @@
+{
+ "state": "WY",
+ "file": "hunts",
+ "format": "_shared/APP_FORMAT.md",
+ "join_key_used": "hunt_id",
+ "fixture_of": {
+  "path": "/home/user/orhuntplan/state-data/wy/app/hunts.json",
+  "records_selected": 3,
+  "original_indexes": [
+   273,
+   308,
+   840
+  ],
+  "selection": "001-1 elk, 001-1 bighorn sheep, 016-4 elk"
+ },
+ "record_count": 3,
+ "records": [
+  {
+   "state": "WY",
+   "year": 2026,
+   "hunt_id": "001-1",
+   "name": "Black Hills",
+   "species": "elk",
+   "units": [
+    "1"
+   ],
+   "area_text": "Area 1. Black Hills. Beginning where the north boundary of the Black Hills National Forest crosses the Wyoming-South Dakota state line; southerly along said line to U.S.F.S. Road 807; northwesterly along said road to Moskee; northerly along the Moskee Road to its junction with U.S.F.S. Road 863; northerly along said road to the Black Hills National Forest boundary marker and one-quarter (1/4) mile south of Ranch A; easterly along said boundary to the Wyoming-South Dakota state line.",
+   "weapon": "any legal weapon",
+   "season_dates": [
+    {
+     "open": "2026-09-01",
+     "close": "2026-09-30",
+     "text": "Sep. 1 - Sep. 30",
+     "kind": "special archery season",
+     "limitations": "Any elk",
+     "year_inferred": true,
+     "page": 1
+    },
+    {
+     "open": "2026-10-15",
+     "close": "2026-11-30",
+     "text": "Oct. 15 - Nov. 30",
+     "kind": "regular season",
+     "limitations": "Any elk",
+     "year_inferred": true,
+     "page": 1
+    }
+   ],
+   "bag_limit": "one (1) elk per license",
+   "season_type": "controlled",
+   "tags_total": 100,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Any elk",
+   "source": {
+    "file": "wgfd_media_33695.pdf",
+    "page": 1,
+    "line": "1 | 1 | Sep. 1 | Sep. 30 | Oct. 15 | Nov. 30 | 100 | Any elk"
+   },
+   "draws": [
+    {
+     "draw_id": "WY-NR-LANDOWNER-ELK-2026",
+     "application_code": "001-1",
+     "code_source": {
+      "file": "wgfd_huntplanner_elk_NR_area001.html",
+      "page": null,
+      "quote": "001-1 | Oct. 15 - Nov. 30 | Sep. 1 - Sep. 30 | Any elk",
+      "heading": "Apply For | Season Dates | Archery Dates | License Limitations",
+      "note": "row of the Hunt Planner license table"
+     },
+     "report_hunt_area": "001",
+     "report_hunt_type": "1",
+     "table_code": {
+      "hunt_area": "1",
+      "type": "1",
+      "source": {
+       "file": "wgfd_media_33695.pdf",
+       "page": 1,
+       "chapter": "Chapter 7, Elk Hunting Seasons"
+      },
+      "which": "the hunt table: the season chapter prints the hunt area and the type in two columns"
+     },
+     "pools_in_2026_reports": [
+      {
+       "pool": "NR Landowner PP Draw",
+       "report": "Demand Report - Non-Resident Elk",
+       "quota_printed": 12,
+       "source": {
+        "file": "wgfd_draw_2026_elk_lo_nrpp_m33774.pdf",
+        "page": 1,
+        "quote": "001    1      ANY ELK                      12        0      < 1              0        100.00%"
+       }
+      },
+      {
+       "pool": "NR Landowner Random Draw",
+       "report": "Demand Report - Non-Resident Elk",
+       "quota_printed": 4,
+       "source": {
+        "file": "wgfd_draw_2026_elk_lo_nrrand_m33775.pdf",
+        "page": 1,
+        "quote": "001    1      ANY ELK                       4                  0               0               0"
+       }
+      }
+     ],
+     "choice_note": "Pick hunt area 001, type 1 (WGFD's Hunt Planner prints it as 001-1). Usable as your first, second or third choice."
+    },
+    {
+     "draw_id": "WY-R-LANDOWNER-2026",
+     "application_code": "001-1",
+     "code_source": {
+      "file": "wgfd_huntplanner_elk_NR_area001.html",
+      "page": null,
+      "quote": "001-1 | Oct. 15 - Nov. 30 | Sep. 1 - Sep. 30 | Any elk",
+      "heading": "Apply For | Season Dates | Archery Dates | License Limitations",
+      "note": "row of the Hunt Planner license table"
+     },
+     "report_hunt_area": "001",
+     "report_hunt_type": "1",
+     "table_code": {
+      "hunt_area": "1",
+      "type": "1",
+      "source": {
+       "file": "wgfd_media_33695.pdf",
+       "page": 1,
+       "chapter": "Chapter 7, Elk Hunting Seasons"
+      },
+      "which": "the hunt table: the season chapter prints the hunt area and the type in two columns"
+     },
+     "pools_in_2026_reports": [
+      {
+       "pool": "Res Landowner Draw",
+       "report": "Demand Report - Resident Elk",
+       "quota_printed": 84,
+       "source": {
+        "file": "wgfd_draw_2026_elk_lo_res_m33893.pdf",
+        "page": 1,
+        "quote": "001    1      ANY ELK                      84                  1               0               0"
+       }
+      }
+     ],
+     "choice_note": "Pick hunt area 001, type 1 (WGFD's Hunt Planner prints it as 001-1). Usable as your first, second or third choice."
+    },
+    {
+     "draw_id": "WY-NR-ELK-REGULAR-2026",
+     "application_code": "001-1",
+     "code_source": {
+      "file": "wgfd_huntplanner_elk_NR_area001.html",
+      "page": null,
+      "quote": "001-1 | Oct. 15 - Nov. 30 | Sep. 1 - Sep. 30 | Any elk",
+      "heading": "Apply For | Season Dates | Archery Dates | License Limitations",
+      "note": "row of the Hunt Planner license table"
+     },
+     "report_hunt_area": "001",
+     "report_hunt_type": "1",
+     "table_code": {
+      "hunt_area": "1",
+      "type": "1",
+      "source": {
+       "file": "wgfd_media_33695.pdf",
+       "page": 1,
+       "chapter": "Chapter 7, Elk Hunting Seasons"
+      },
+      "which": "the hunt table: the season chapter prints the hunt area and the type in two columns"
+     },
+     "pools_in_2026_reports": [
+      {
+       "pool": "Nonresident Preference Point",
+       "report": "Demand Report - Non-Resident Elk",
+       "quota_printed": 6,
+       "source": {
+        "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+        "page": 1,
+        "quote": "001    1      ANY ELK                       6        2       18              2        100.00%"
+       }
+      },
+      {
+       "pool": "Nonresident Random",
+       "report": "Demand Report - Non-Resident Elk",
+       "quota_printed": 1,
+       "source": {
+        "file": "wgfd_draw_2026_elk_randdraw_nr_m33779.pdf",
+        "page": 1,
+        "quote": "001    1      ANY ELK                       1                375              61              21"
+       }
+      }
+     ],
+     "choice_note": "Pick hunt area 001, type 1 (WGFD's Hunt Planner prints it as 001-1). Usable as your first, second or third choice. Preference points count only if it is your first choice."
+    },
+    {
+     "draw_id": "WY-NR-ELK-SPECIAL-2026",
+     "application_code": "001-1",
+     "code_source": {
+      "file": "wgfd_huntplanner_elk_NR_area001.html",
+      "page": null,
+      "quote": "001-1 | Oct. 15 - Nov. 30 | Sep. 1 - Sep. 30 | Any elk",
+      "heading": "Apply For | Season Dates | Archery Dates | License Limitations",
+      "note": "row of the Hunt Planner license table"
+     },
+     "report_hunt_area": "001",
+     "report_hunt_type": "1",
+     "table_code": {
+      "hunt_area": "1",
+      "type": "1",
+      "source": {
+       "file": "wgfd_media_33695.pdf",
+       "page": 1,
+       "chapter": "Chapter 7, Elk Hunting Seasons"
+      },
+      "which": "the hunt table: the season chapter prints the hunt area and the type in two columns"
+     },
+     "pools_in_2026_reports": [
+      {
+       "pool": "Nonresident Special Preference Point",
+       "report": "Demand Report - Non-Resident Elk",
+       "quota_printed": 5,
+       "source": {
+        "file": "wgfd_draw_2026_elk_pps_nrspec_m33776.pdf",
+        "page": 1,
+        "quote": "001    1      ANY ELK                       5        5       15              8         62.50%"
+       }
+      },
+      {
+       "pool": "Nonresident Special Random",
+       "report": "Demand Report - Non-Resident Elk",
+       "quota_printed": 1,
+       "source": {
+        "file": "wgfd_draw_2026_elk_randdraw_nrspec_m33778.pdf",
+        "page": 1,
+        "quote": "001    1      ANY ELK                       1                 77               5               0"
+       }
+      }
+     ],
+     "choice_note": "Pick hunt area 001, type 1 (WGFD's Hunt Planner prints it as 001-1). Usable as your first, second or third choice. Preference points count only if it is your first choice."
+    },
+    {
+     "draw_id": "WY-R-ELK-2026",
+     "application_code": "001-1",
+     "code_source": {
+      "file": "wgfd_huntplanner_elk_NR_area001.html",
+      "page": null,
+      "quote": "001-1 | Oct. 15 - Nov. 30 | Sep. 1 - Sep. 30 | Any elk",
+      "heading": "Apply For | Season Dates | Archery Dates | License Limitations",
+      "note": "row of the Hunt Planner license table"
+     },
+     "report_hunt_area": "001",
+     "report_hunt_type": "1",
+     "table_code": {
+      "hunt_area": "1",
+      "type": "1",
+      "source": {
+       "file": "wgfd_media_33695.pdf",
+       "page": 1,
+       "chapter": "Chapter 7, Elk Hunting Seasons"
+      },
+      "which": "the hunt table: the season chapter prints the hunt area and the type in two columns"
+     },
+     "pools_in_2026_reports": [
+      {
+       "pool": "Resident",
+       "report": "Demand Report - Resident Elk",
+       "quota_printed": 83,
+       "source": {
+        "file": "wgfd_draw_2026_elk_randdraw_res_m33894.pdf",
+        "page": 1,
+        "quote": "001    1      ANY ELK                      83                975             183             123"
+       }
+      }
+     ],
+     "choice_note": "Pick hunt area 001, type 1 (WGFD's Hunt Planner prints it as 001-1). Usable as your first, second or third choice."
+    },
+    {
+     "draw_id": "WY-LEFTOVER-2026",
+     "application_code": "001-1",
+     "code_source": {
+      "file": "wgfd_huntplanner_elk_NR_area001.html",
+      "page": null,
+      "quote": "001-1 | Oct. 15 - Nov. 30 | Sep. 1 - Sep. 30 | Any elk",
+      "heading": "Apply For | Season Dates | Archery Dates | License Limitations",
+      "note": "row of the Hunt Planner license table"
+     },
+     "report_hunt_area": "001",
+     "report_hunt_type": "1",
+     "table_code": {
+      "hunt_area": "1",
+      "type": "1",
+      "source": {
+       "file": "wgfd_media_33695.pdf",
+       "page": 1,
+       "chapter": "Chapter 7, Elk Hunting Seasons"
+      },
+      "which": "the hunt table: the season chapter prints the hunt area and the type in two columns"
+     },
+     "pools_in_2026_reports": [
+      {
+       "pool": "Leftover Draw",
+       "report": "Demand Report - Non-Resident Leftover Elk",
+       "quota_printed": 0,
+       "source": {
+        "file": "wgfd_draw_2026_leftover_elk_leftoverdraw_nr_m33971.pdf",
+        "page": 1,
+        "quote": "001    1      ANY ELK                       0                  0               0               0"
+       }
+      }
+     ],
+     "choice_note": "Pick hunt area 001, type 1 (WGFD's Hunt Planner prints it as 001-1). WGFD's 2026 report for this drawing prints a quota of 0 for this hunt."
+    }
+   ],
+   "youth": {
+    "youth_only": false,
+    "min_age": 11,
+    "max_age": 17,
+    "who": "Section 5. Youth Elk Hunters. Youth hunters who possess a full price elk license valid for the taking of an antlered elk may take either an antlered elk as specified in Section 2 of this Chapter or may take an antlerless elk in the hunt area(s) where their license is valid. Hunt areas within Grand Teton National Park (Hunt Area 75) and the National Elk Refuge (Hunt Area 77) are excluded from this provision.",
+    "residency": "not stated",
+    "source": {
+     "file": "wgfd_media_33695.pdf",
+     "page": 24,
+     "line": "Section 5. Youth Elk Hunters. Youth hunters who possess a full price elk license valid for the taking of an antlered elk may take either an antlered elk as specified in Section 2 of this Chapter or may take an antlerless elk in the hunt area(s) where their license is valid. Hunt areas within Grand Teton National Park (Hunt Area 75) and the National Elk Refuge (Hunt Area 77) are excluded from this provision."
+    },
+    "note": "Chapter 7 Section 5 applies to youth hunters holding a full price elk license valid for an antlered elk. min_age 11 and max_age 17 from WGFD's definition of a big game youth license (at least 11 and turning 12 by the end of the calendar year; under 18 at the time of application): wgfd_media_33850.pdf page 5"
+   },
+   "steps_note": {
+    "resident": "WGFD requires: conservation stamp before hunting; hunter safety certificate for firearm hunting if born on or after Jan. 1, 1966; archery license as well for the special archery season.",
+    "nonresident": "WGFD requires: conservation stamp before hunting; hunter safety certificate for firearm hunting if born on or after Jan. 1, 1966; archery license as well for the special archery season; in designated wilderness, a licensed professional or resident guide.",
+    "source": [
+     {
+      "file": "wgfd_media_33850.pdf",
+      "page": 6,
+      "quote": "Hunters and anglers must purchase a conservation stamp prior to hunting and fishing in Wyoming."
+     },
+     {
+      "file": "wgfd_media_33850.pdf",
+      "page": 9,
+      "quote": "Except as otherwise provided, no person born on or after January 1, 1966, may take wildlife by the use of firearms on land other than that of their own family, unless that person can demonstrate they have obtained a certificate of competency and safety in the use and handling of firearms."
+     },
+     {
+      "file": "wgfd_media_31721.pdf",
+      "page": 16,
+      "quote": "Hunters holding general or limited quota hunting licenses may hunt with archery equipment during special archery seasons if they first obtain an archery license in addition to their valid hunting license."
+     },
+     {
+      "file": "wgfd_media_33850.pdf",
+      "page": 9,
+      "quote": "No nonresident shall hunt big or trophy game animals on any designated wilderness area, as defined by federal or state law, in Wyoming unless accompanied by a licensed professional guide or a resident guide."
+     }
+    ],
+    "none_reason": null
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 100,
+    "female_limit": null,
+    "resident": 83,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": null,
+    "plain_words": "The 2026 season table sets 100 licenses for this hunt area and type. By Chapter 44, 16% of full price limited quota elk licenses are made available to nonresidents in the initial drawing; each 2026 drawing report prints its own quota for this hunt.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "wgfd_media_33695.pdf",
+     "page": 1,
+     "line": "1 | 1 | Sep. 1 | Sep. 30 | Oct. 15 | Nov. 30 | 100 | Any elk"
+    },
+    "resident_kind": null,
+    "nonresident_kind": null,
+    "resident_pct": null,
+    "nonresident_pct": 16,
+    "pools_2026": [
+     {
+      "residency": "R",
+      "drawing": "Resident",
+      "report": "Demand Report - Resident Elk",
+      "season_heading": null,
+      "quota": 83,
+      "source": {
+       "file": "wgfd_draw_2026_elk_randdraw_res_m33894.pdf",
+       "page": 1,
+       "line": "001    1      ANY ELK                      83                975             183             123"
+      }
+     },
+     {
+      "residency": "NR",
+      "drawing": "Nonresident Preference Point",
+      "report": "Demand Report - Non-Resident Elk",
+      "season_heading": null,
+      "quota": 6,
+      "source": {
+       "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+       "page": 1,
+       "line": "001    1      ANY ELK                       6        2       18              2        100.00%"
+      }
+     },
+     {
+      "residency": "NR",
+      "drawing": "Nonresident Random",
+      "report": "Demand Report - Non-Resident Elk",
+      "season_heading": null,
+      "quota": 1,
+      "source": {
+       "file": "wgfd_draw_2026_elk_randdraw_nr_m33779.pdf",
+       "page": 1,
+       "line": "001    1      ANY ELK                       1                375              61              21"
+      }
+     },
+     {
+      "residency": "NR",
+      "drawing": "Nonresident Special Preference Point",
+      "report": "Demand Report - Non-Resident Elk",
+      "season_heading": null,
+      "quota": 5,
+      "source": {
+       "file": "wgfd_draw_2026_elk_pps_nrspec_m33776.pdf",
+       "page": 1,
+       "line": "001    1      ANY ELK                       5        5       15              8         62.50%"
+      }
+     },
+     {
+      "residency": "NR",
+      "drawing": "Nonresident Special Random",
+      "report": "Demand Report - Non-Resident Elk",
+      "season_heading": null,
+      "quota": 1,
+      "source": {
+       "file": "wgfd_draw_2026_elk_randdraw_nrspec_m33778.pdf",
+       "page": 1,
+       "line": "001    1      ANY ELK                       1                 77               5               0"
+      }
+     }
+    ],
+    "leftover_2026": [
+     {
+      "residency": "NR",
+      "quota": 0,
+      "report": "Demand Report - Non-Resident Leftover Elk",
+      "source": {
+       "file": "wgfd_draw_2026_leftover_elk_leftoverdraw_nr_m33971.pdf",
+       "page": 1,
+       "line": "001    1      ANY ELK                       0                  0               0               0"
+      }
+     },
+     {
+      "residency": "R",
+      "quota": 0,
+      "report": "Demand Report - Resident Leftover Elk",
+      "source": {
+       "file": "wgfd_draw_2026_leftover_elk_leftoverdraw_res_m33973.pdf",
+       "page": 1,
+       "line": "001    1      ANY ELK                       0                  0               0               0"
+      }
+     }
+    ],
+    "rules": [
+     {
+      "key": "PCT_ELK",
+      "file": "wgfd_media_34010.pdf",
+      "page": 11,
+      "line": "Chapter 44, Section 4(b)(vii)",
+      "quote": "Sixteen percent (16%) of the total available full price limited quota elk licenses shall be made available to nonresidents in the initial drawing."
+     },
+     {
+      "key": "ELK_84",
+      "file": "wgfd_media_34010.pdf",
+      "page": 11,
+      "line": "Chapter 44, Section 4(b)(vii)(B)",
+      "quote": "(B) Following the nonresident elk initial drawings, quotas for resident limited quota full price and reduced price cow/calf elk licenses shall be the greater of the elk quotas established by Commission regulations less any elk licenses currently issued to nonresidents or eighty-four (84%) percent of the quota established by Commission regulations in the initial drawing."
+     },
+     {
+      "key": "SPLIT_7525",
+      "file": "wgfd_media_31721.pdf",
+      "page": 12,
+      "line": "Big Game Preference Points",
+      "quote": "Seventy-five percent (75%) of available licenses in each hunt area and license type will be allocated to the preference point drawing."
+     },
+     {
+      "key": "SPLIT_25",
+      "file": "wgfd_media_31721.pdf",
+      "page": 12,
+      "line": "Big Game Preference Points",
+      "quote": "The remaining twenty-five percent (25%) of available licenses will be allocated in a random drawing regardless of preference points."
+     },
+     {
+      "key": "LANDOWNER_TOTAL",
+      "file": "wgfd_media_34010.pdf",
+      "page": 17,
+      "line": "Chapter 44, Section 8",
+      "quote": "Landowner license applicants shall be drawn first in each respective resident and nonresident initial drawing and shall be drawn against the total quota available in each respective hunt area."
+     },
+     {
+      "key": "SPLIT_4060",
+      "file": "wgfd_media_34010.pdf",
+      "page": 8,
+      "line": "Chapter 44, Section 4(b)(ii)",
+      "quote": "The licenses remaining after the initial drawing for nonresident landowner licenses shall be allocated forty percent (40%) to the nonresident special license drawing and sixty percent (60%) to the nonresident regular license drawing."
+     },
+     {
+      "key": "SPECIAL_ELK",
+      "file": "wgfd_media_31721.pdf",
+      "page": 10,
+      "line": "Elk",
+      "quote": "Wyoming statute sets aside 40% of nonresident elk licenses for applicants paying a higher fee."
+     },
+     {
+      "key": "LEFTOVER",
+      "file": "wgfd_media_34010.pdf",
+      "page": 32,
+      "line": "Chapter 44, Section 20",
+      "quote": "Limited quota licenses that were not issued through the initial drawings shall be offered in a leftover drawing."
+     },
+     {
+      "key": "LEFTOVER_SAME",
+      "file": "wgfd_media_34010.pdf",
+      "page": 32,
+      "line": "Chapter 44, Section 20(c)",
+      "quote": "(c) Both residents and nonresidents shall draw against the same quota."
+     }
+    ],
+    "null_reason": "The season table prints one quota per hunt. resident / nonresident are copied only when one 2026 drawing report prints a quota for that residency; 1 resident and 4 nonresident drawing reports print one here (pools_2026), and they are not added together."
+   },
+   "extra": {
+    "chapter": "Chapter 7, Elk Hunting Seasons",
+    "section": 2,
+    "agency_species_word": "elk",
+    "hunt_area_printed": "1",
+    "hunt_area_code": "001",
+    "type_printed": "1",
+    "license_class": "limited quota",
+    "quota_printed": "100",
+    "season_line_count": 1,
+    "season_lines": [
+     {
+      "page": 1,
+      "row_on_page": 1,
+      "hunt_area_printed": "1",
+      "type_printed": "1",
+      "special_archery_opens": "Sep. 1",
+      "special_archery_closes": "Sep. 30",
+      "regular_opens": "Oct. 15",
+      "regular_closes": "Nov. 30",
+      "quota_printed": "100",
+      "limitations": "Any elk",
+      "line": "1 | 1 | Sep. 1 | Sep. 30 | Oct. 15 | Nov. 30 | 100 | Any elk"
+     }
+    ],
+    "weapon_basis": "Chapter 2 Section 2 definition of Regular Hunting Seasons (legal weapons); special archery season dates are for legal archery equipment",
+    "bag_limit_source": {
+     "file": "wgfd_media_33692.pdf",
+     "page": 5
+    },
+    "area_names": [
+     {
+      "area": "1",
+      "name": "Black Hills",
+      "description_page": 26
+     }
+    ],
+    "area_text_source": {
+     "file": "wgfd_media_33695.pdf",
+     "section": 9
+    },
+    "closed_to_nonresidents_basis": "Listed in the 2026 nonresident drawing reports with a quota above 0 (for example Demand Report - Non-Resident Elk / NR Landowner PP Draw, quota 12).",
+    "nonresident_wilderness_guide": {
+     "rule": "No nonresident shall hunt big or trophy game animals on any designated wilderness area, as defined by federal or state law, in Wyoming unless accompanied by a licensed professional guide or a resident guide. There shall be at least one (1) licensed professional guide or resident guide accompanying each two (2) nonresident hunters.",
+     "rule_source": {
+      "file": "wgfd_media_33850.pdf",
+      "page": 9,
+      "section": "Guides Required; Exceptions. Issuance of Resident Guide License"
+     },
+     "statute": "W.S. 23-2-401(a) (wyoleg_title23.pdf)",
+     "designated_wilderness_in_hunt_areas": [],
+     "wilderness_basis": "Measured by HuntPlan from the U.S. Forest Service wilderness map (data/WY_unit_profiles.json); WGFD does not publish which hunt areas hold designated wilderness."
+    },
+    "null_reason": {
+     "tags_resident": "The 2026 season tables print one quota per hunt, not split by residency.",
+     "tags_nonresident": "The 2026 season tables print one quota per hunt, not split by residency (nonresident quotas are printed only for the region general licenses)."
+    },
+    "closed_to_nonresidents_source_lines": [
+     {
+      "file": "wgfd_draw_2026_elk_lo_nrpp_m33774.pdf",
+      "page": 1,
+      "line": "001    1      ANY ELK                      12        0      < 1              0        100.00%"
+     },
+     {
+      "file": "wgfd_draw_2026_elk_lo_nrpp_m33774.pdf",
+      "page": 1,
+      "line": "                                           12        3        0              3        100.00%"
+     },
+     {
+      "file": "wgfd_draw_2026_elk_lo_nrrand_m33775.pdf",
+      "page": 1,
+      "line": "001    1      ANY ELK                       4                  0               0               0"
+     },
+     {
+      "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+      "page": 1,
+      "line": "001    1      ANY ELK                       6        2       18              2        100.00%"
+     },
+     {
+      "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+      "page": 1,
+      "line": "                                            4        0     < 18              0        100.00%"
+     },
+     {
+      "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+      "page": 1,
+      "line": "                                            4        4       17              5         80.00%"
+     }
+    ],
+    "data_file": "WY_2026_hunts.json"
+   }
+  },
+  {
+   "state": "WY",
+   "year": 2026,
+   "hunt_id": "016-4",
+   "name": "Shirley Mountain",
+   "species": "elk",
+   "units": [
+    "16"
+   ],
+   "area_text": "Area 16. Shirley Mountain. Beginning at the junction of Interstate Highway 80 and the North Platte River; northeasterly down said river to Wyoming Highway 220 at Government Bridge; northeasterly along said highway to the Bolton Creek Road (Natrona County Road 404); southeasterly along said road to the Bates Hole Stock Trail (Natrona County Road 403); southeasterly along said road to Wyoming Highway 487; southerly along said highway to the Shirley Ridge Road (Carbon County Road 2E); easterly and southerly along said road to the Little Medicine Bow River; southerly and southwesterly along said river to Wyoming Highway 487; southerly along said highway to U.S. Highway 30-287 at the town of Medicine Bow; southwesterly along said highway to Interstate Highway 80; westerly along said interstate to the North Platte River.",
+   "weapon": "any legal weapon",
+   "season_dates": [
+    {
+     "open": "2026-08-15",
+     "close": "2026-09-30",
+     "text": "Aug. 15 - Sep. 30",
+     "kind": "regular season",
+     "limitations": "Antlerless elk valid on private land; also valid on or within one-half (1/2) mile of irrigated land",
+     "year_inferred": true,
+     "page": 3
+    },
+    {
+     "open": "2026-09-01",
+     "close": "2026-09-30",
+     "text": "Sep. 1 - Sep. 30",
+     "kind": "special archery season",
+     "limitations": "Antlerless elk valid in the entire area",
+     "year_inferred": true,
+     "page": 3
+    },
+    {
+     "open": "2026-10-01",
+     "close": "2027-01-31",
+     "text": "Oct. 1 - Jan. 31",
+     "kind": "regular season",
+     "limitations": "Antlerless elk valid in the entire area",
+     "year_inferred": true,
+     "page": 3
+    }
+   ],
+   "bag_limit": "one (1) elk per license",
+   "season_type": "controlled",
+   "tags_total": 300,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "regular season Aug. 15 - Sep. 30: Antlerless elk valid on private land; also valid on or within one-half (1/2) mile of irrigated land | special archery Sep. 1 - Sep. 30; regular season Oct. 1 - Jan. 31: Antlerless elk valid in the entire area",
+   "source": {
+    "file": "wgfd_media_33695.pdf",
+    "page": 3,
+    "line": "16 | 4 |  |  | Aug. 15 | Sep. 30 | 300 | Antlerless elk valid on private land; also valid on or within one-half (1/2) mile of irrigated land\n16 | 4 | Sep. 1 | Sep. 30 | Oct. 1 | Jan. 31 |  | Antlerless elk valid in the entire area"
+   },
+   "draws": [
+    {
+     "draw_id": "WY-NR-LANDOWNER-ELK-2026",
+     "application_code": "016-4",
+     "code_source": {
+      "file": "wgfd_huntplanner_elk_NR_area016.html",
+      "page": null,
+      "quote": "016-4 | Aug. 15 - Sep. 30 | - | Antlerless elk valid on private land; also valid on or within one-half (1/2) mile of irrigated land",
+      "heading": "Apply For | Season Dates | Archery Dates | License Limitations",
+      "note": "row of the Hunt Planner license table"
+     },
+     "report_hunt_area": "016",
+     "report_hunt_type": "4",
+     "table_code": {
+      "hunt_area": "16",
+      "type": "4",
+      "source": {
+       "file": "wgfd_media_33695.pdf",
+       "page": 3,
+       "chapter": "Chapter 7, Elk Hunting Seasons"
+      },
+      "which": "the hunt table: the season chapter prints the hunt area and the type in two columns"
+     },
+     "pools_in_2026_reports": [
+      {
+       "pool": "NR Landowner PP Draw",
+       "report": "Demand Report - Non-Resident Elk",
+       "quota_printed": 36,
+       "source": {
+        "file": "wgfd_draw_2026_elk_lo_nrpp_m33774.pdf",
+        "page": 2,
+        "quote": "016    4      ANTLERLESS ELK               36        0      < 1              0        100.00%"
+       }
+      },
+      {
+       "pool": "NR Landowner Random Draw",
+       "report": "Demand Report - Non-Resident Elk",
+       "quota_printed": 12,
+       "source": {
+        "file": "wgfd_draw_2026_elk_lo_nrrand_m33775.pdf",
+        "page": 1,
+        "quote": "016    4      ANTLERLESS ELK               12                  0               0               0"
+       }
+      }
+     ],
+     "choice_note": "Pick hunt area 016, type 4 (WGFD's Hunt Planner prints it as 016-4). Usable as your first, second or third choice."
+    },
+    {
+     "draw_id": "WY-R-LANDOWNER-2026",
+     "application_code": "016-4",
+     "code_source": {
+      "file": "wgfd_huntplanner_elk_NR_area016.html",
+      "page": null,
+      "quote": "016-4 | Aug. 15 - Sep. 30 | - | Antlerless elk valid on private land; also valid on or within one-half (1/2) mile of irrigated land",
+      "heading": "Apply For | Season Dates | Archery Dates | License Limitations",
+      "note": "row of the Hunt Planner license table"
+     },
+     "report_hunt_area": "016",
+     "report_hunt_type": "4",
+     "table_code": {
+      "hunt_area": "16",
+      "type": "4",
+      "source": {
+       "file": "wgfd_media_33695.pdf",
+       "page": 3,
+       "chapter": "Chapter 7, Elk Hunting Seasons"
+      },
+      "which": "the hunt table: the season chapter prints the hunt area and the type in two columns"
+     },
+     "pools_in_2026_reports": [
+      {
+       "pool": "Res Landowner Draw",
+       "report": "Demand Report - Resident Elk",
+       "quota_printed": 252,
+       "source": {
+        "file": "wgfd_draw_2026_elk_lo_res_m33893.pdf",
+        "page": 1,
+        "quote": "016    4      ANTLERLESS ELK              252                  0               0               0"
+       }
+      }
+     ],
+     "choice_note": "Pick hunt area 016, type 4 (WGFD's Hunt Planner prints it as 016-4). Usable as your first, second or third choice."
+    },
+    {
+     "draw_id": "WY-NR-ELK-REGULAR-2026",
+     "application_code": "016-4",
+     "code_source": {
+      "file": "wgfd_huntplanner_elk_NR_area016.html",
+      "page": null,
+      "quote": "016-4 | Aug. 15 - Sep. 30 | - | Antlerless elk valid on private land; also valid on or within one-half (1/2) mile of irrigated land",
+      "heading": "Apply For | Season Dates | Archery Dates | License Limitations",
+      "note": "row of the Hunt Planner license table"
+     },
+     "report_hunt_area": "016",
+     "report_hunt_type": "4",
+     "table_code": {
+      "hunt_area": "16",
+      "type": "4",
+      "source": {
+       "file": "wgfd_media_33695.pdf",
+       "page": 3,
+       "chapter": "Chapter 7, Elk Hunting Seasons"
+      },
+      "which": "the hunt table: the season chapter prints the hunt area and the type in two columns"
+     },
+     "pools_in_2026_reports": [
+      {
+       "pool": "Nonresident Preference Point",
+       "report": "Demand Report - Non-Resident Elk",
+       "quota_printed": 30,
+       "source": {
+        "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+        "page": 3,
+        "quote": "016    4      ANTLERLESS ELK               30        2        6              2        100.00%"
+       }
+      },
+      {
+       "pool": "Nonresident Random",
+       "report": "Demand Report - Non-Resident Elk",
+       "quota_printed": 10,
+       "source": {
+        "file": "wgfd_draw_2026_elk_randdraw_nr_m33779.pdf",
+        "page": 1,
+        "quote": "016    4      ANTLERLESS ELK               10                 26              19               4"
+       }
+      }
+     ],
+     "choice_note": "Pick hunt area 016, type 4 (WGFD's Hunt Planner prints it as 016-4). Usable as your first, second or third choice. Preference points count only if it is your first choice."
+    },
+    {
+     "draw_id": "WY-NR-ELK-SPECIAL-2026",
+     "application_code": "016-4",
+     "code_source": {
+      "file": "wgfd_huntplanner_elk_NR_area016.html",
+      "page": null,
+      "quote": "016-4 | Aug. 15 - Sep. 30 | - | Antlerless elk valid on private land; also valid on or within one-half (1/2) mile of irrigated land",
+      "heading": "Apply For | Season Dates | Archery Dates | License Limitations",
+      "note": "row of the Hunt Planner license table"
+     },
+     "report_hunt_area": "016",
+     "report_hunt_type": "4",
+     "table_code": {
+      "hunt_area": "16",
+      "type": "4",
+      "source": {
+       "file": "wgfd_media_33695.pdf",
+       "page": 3,
+       "chapter": "Chapter 7, Elk Hunting Seasons"
+      },
+      "which": "the hunt table: the season chapter prints the hunt area and the type in two columns"
+     },
+     "pools_in_2026_reports": [
+      {
+       "pool": "Nonresident Special Preference Point",
+       "report": "Demand Report - Non-Resident Elk",
+       "quota_printed": 15,
+       "source": {
+        "file": "wgfd_draw_2026_elk_pps_nrspec_m33776.pdf",
+        "page": 2,
+        "quote": "016    4      ANTLERLESS ELK               15        0      < 1              0        100.00%"
+       }
+      },
+      {
+       "pool": "Nonresident Special Random",
+       "report": "Demand Report - Non-Resident Elk",
+       "quota_printed": 5,
+       "source": {
+        "file": "wgfd_draw_2026_elk_randdraw_nrspec_m33778.pdf",
+        "page": 1,
+        "quote": "016    4      ANTLERLESS ELK                5                  0               1               1"
+       }
+      }
+     ],
+     "choice_note": "Pick hunt area 016, type 4 (WGFD's Hunt Planner prints it as 016-4). Usable as your first, second or third choice. Preference points count only if it is your first choice."
+    },
+    {
+     "draw_id": "WY-R-ELK-2026",
+     "application_code": "016-4",
+     "code_source": {
+      "file": "wgfd_huntplanner_elk_NR_area016.html",
+      "page": null,
+      "quote": "016-4 | Aug. 15 - Sep. 30 | - | Antlerless elk valid on private land; also valid on or within one-half (1/2) mile of irrigated land",
+      "heading": "Apply For | Season Dates | Archery Dates | License Limitations",
+      "note": "row of the Hunt Planner license table"
+     },
+     "report_hunt_area": "016",
+     "report_hunt_type": "4",
+     "table_code": {
+      "hunt_area": "16",
+      "type": "4",
+      "source": {
+       "file": "wgfd_media_33695.pdf",
+       "page": 3,
+       "chapter": "Chapter 7, Elk Hunting Seasons"
+      },
+      "which": "the hunt table: the season chapter prints the hunt area and the type in two columns"
+     },
+     "pools_in_2026_reports": [
+      {
+       "pool": "Resident",
+       "report": "Demand Report - Resident Elk",
+       "quota_printed": 252,
+       "source": {
+        "file": "wgfd_draw_2026_elk_randdraw_res_m33894.pdf",
+        "page": 1,
+        "quote": "016    4      ANTLERLESS ELK              252                251             295             120"
+       }
+      }
+     ],
+     "choice_note": "Pick hunt area 016, type 4 (WGFD's Hunt Planner prints it as 016-4). Usable as your first, second or third choice."
+    },
+    {
+     "draw_id": "WY-LEFTOVER-2026",
+     "application_code": "016-4",
+     "code_source": {
+      "file": "wgfd_huntplanner_elk_NR_area016.html",
+      "page": null,
+      "quote": "016-4 | Aug. 15 - Sep. 30 | - | Antlerless elk valid on private land; also valid on or within one-half (1/2) mile of irrigated land",
+      "heading": "Apply For | Season Dates | Archery Dates | License Limitations",
+      "note": "row of the Hunt Planner license table"
+     },
+     "report_hunt_area": "016",
+     "report_hunt_type": "4",
+     "table_code": {
+      "hunt_area": "16",
+      "type": "4",
+      "source": {
+       "file": "wgfd_media_33695.pdf",
+       "page": 3,
+       "chapter": "Chapter 7, Elk Hunting Seasons"
+      },
+      "which": "the hunt table: the season chapter prints the hunt area and the type in two columns"
+     },
+     "pools_in_2026_reports": [
+      {
+       "pool": "Leftover Draw",
+       "report": "Demand Report - Non-Resident Leftover Elk",
+       "quota_printed": 0,
+       "source": {
+        "file": "wgfd_draw_2026_leftover_elk_leftoverdraw_nr_m33971.pdf",
+        "page": 1,
+        "quote": "016    4      ANTLERLESS ELK                0                  0               0               0"
+       }
+      }
+     ],
+     "choice_note": "Pick hunt area 016, type 4 (WGFD's Hunt Planner prints it as 016-4). WGFD's 2026 report for this drawing prints a quota of 0 for this hunt."
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "WGFD requires: conservation stamp before hunting; hunter safety certificate for firearm hunting if born on or after Jan. 1, 1966; archery license as well for the special archery season.",
+    "nonresident": "WGFD requires: conservation stamp before hunting; hunter safety certificate for firearm hunting if born on or after Jan. 1, 1966; archery license as well for the special archery season; in designated wilderness, a licensed professional or resident guide.",
+    "source": [
+     {
+      "file": "wgfd_media_33850.pdf",
+      "page": 6,
+      "quote": "Hunters and anglers must purchase a conservation stamp prior to hunting and fishing in Wyoming."
+     },
+     {
+      "file": "wgfd_media_33850.pdf",
+      "page": 9,
+      "quote": "Except as otherwise provided, no person born on or after January 1, 1966, may take wildlife by the use of firearms on land other than that of their own family, unless that person can demonstrate they have obtained a certificate of competency and safety in the use and handling of firearms."
+     },
+     {
+      "file": "wgfd_media_31721.pdf",
+      "page": 16,
+      "quote": "Hunters holding general or limited quota hunting licenses may hunt with archery equipment during special archery seasons if they first obtain an archery license in addition to their valid hunting license."
+     },
+     {
+      "file": "wgfd_media_33850.pdf",
+      "page": 9,
+      "quote": "No nonresident shall hunt big or trophy game animals on any designated wilderness area, as defined by federal or state law, in Wyoming unless accompanied by a licensed professional guide or a resident guide."
+     }
+    ],
+    "none_reason": null
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 300,
+    "female_limit": null,
+    "resident": 252,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": null,
+    "plain_words": "The 2026 season table sets 300 licenses for this hunt area and type. By Chapter 44, 16% of full price limited quota elk licenses are made available to nonresidents in the initial drawing; each 2026 drawing report prints its own quota for this hunt.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "wgfd_media_33695.pdf",
+     "page": 3,
+     "line": "16 | 4 |  |  | Aug. 15 | Sep. 30 | 300 | Antlerless elk valid on private land; also valid on or within one-half (1/2) mile of irrigated land\n16 | 4 | Sep. 1 | Sep. 30 | Oct. 1 | Jan. 31 |  | Antlerless elk valid in the entire area"
+    },
+    "resident_kind": null,
+    "nonresident_kind": null,
+    "resident_pct": null,
+    "nonresident_pct": 16,
+    "pools_2026": [
+     {
+      "residency": "R",
+      "drawing": "Resident",
+      "report": "Demand Report - Resident Elk",
+      "season_heading": null,
+      "quota": 252,
+      "source": {
+       "file": "wgfd_draw_2026_elk_randdraw_res_m33894.pdf",
+       "page": 1,
+       "line": "016    4      ANTLERLESS ELK              252                251             295             120"
+      }
+     },
+     {
+      "residency": "NR",
+      "drawing": "Nonresident Preference Point",
+      "report": "Demand Report - Non-Resident Elk",
+      "season_heading": null,
+      "quota": 30,
+      "source": {
+       "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+       "page": 3,
+       "line": "016    4      ANTLERLESS ELK               30        2        6              2        100.00%"
+      }
+     },
+     {
+      "residency": "NR",
+      "drawing": "Nonresident Random",
+      "report": "Demand Report - Non-Resident Elk",
+      "season_heading": null,
+      "quota": 10,
+      "source": {
+       "file": "wgfd_draw_2026_elk_randdraw_nr_m33779.pdf",
+       "page": 1,
+       "line": "016    4      ANTLERLESS ELK               10                 26              19               4"
+      }
+     },
+     {
+      "residency": "NR",
+      "drawing": "Nonresident Special Preference Point",
+      "report": "Demand Report - Non-Resident Elk",
+      "season_heading": null,
+      "quota": 15,
+      "source": {
+       "file": "wgfd_draw_2026_elk_pps_nrspec_m33776.pdf",
+       "page": 2,
+       "line": "016    4      ANTLERLESS ELK               15        0      < 1              0        100.00%"
+      }
+     },
+     {
+      "residency": "NR",
+      "drawing": "Nonresident Special Random",
+      "report": "Demand Report - Non-Resident Elk",
+      "season_heading": null,
+      "quota": 5,
+      "source": {
+       "file": "wgfd_draw_2026_elk_randdraw_nrspec_m33778.pdf",
+       "page": 1,
+       "line": "016    4      ANTLERLESS ELK                5                  0               1               1"
+      }
+     }
+    ],
+    "leftover_2026": [
+     {
+      "residency": "NR",
+      "quota": 0,
+      "report": "Demand Report - Non-Resident Leftover Elk",
+      "source": {
+       "file": "wgfd_draw_2026_leftover_elk_leftoverdraw_nr_m33971.pdf",
+       "page": 1,
+       "line": "016    4      ANTLERLESS ELK                0                  0               0               0"
+      }
+     },
+     {
+      "residency": "R",
+      "quota": 0,
+      "report": "Demand Report - Resident Leftover Elk",
+      "source": {
+       "file": "wgfd_draw_2026_leftover_elk_leftoverdraw_res_m33973.pdf",
+       "page": 1,
+       "line": "016    4      ANTLERLESS ELK                0                  0               0               0"
+      }
+     }
+    ],
+    "rules": [
+     {
+      "key": "PCT_ELK",
+      "file": "wgfd_media_34010.pdf",
+      "page": 11,
+      "line": "Chapter 44, Section 4(b)(vii)",
+      "quote": "Sixteen percent (16%) of the total available full price limited quota elk licenses shall be made available to nonresidents in the initial drawing."
+     },
+     {
+      "key": "ELK_84",
+      "file": "wgfd_media_34010.pdf",
+      "page": 11,
+      "line": "Chapter 44, Section 4(b)(vii)(B)",
+      "quote": "(B) Following the nonresident elk initial drawings, quotas for resident limited quota full price and reduced price cow/calf elk licenses shall be the greater of the elk quotas established by Commission regulations less any elk licenses currently issued to nonresidents or eighty-four (84%) percent of the quota established by Commission regulations in the initial drawing."
+     },
+     {
+      "key": "SPLIT_7525",
+      "file": "wgfd_media_31721.pdf",
+      "page": 12,
+      "line": "Big Game Preference Points",
+      "quote": "Seventy-five percent (75%) of available licenses in each hunt area and license type will be allocated to the preference point drawing."
+     },
+     {
+      "key": "SPLIT_25",
+      "file": "wgfd_media_31721.pdf",
+      "page": 12,
+      "line": "Big Game Preference Points",
+      "quote": "The remaining twenty-five percent (25%) of available licenses will be allocated in a random drawing regardless of preference points."
+     },
+     {
+      "key": "LANDOWNER_TOTAL",
+      "file": "wgfd_media_34010.pdf",
+      "page": 17,
+      "line": "Chapter 44, Section 8",
+      "quote": "Landowner license applicants shall be drawn first in each respective resident and nonresident initial drawing and shall be drawn against the total quota available in each respective hunt area."
+     },
+     {
+      "key": "SPLIT_4060",
+      "file": "wgfd_media_34010.pdf",
+      "page": 8,
+      "line": "Chapter 44, Section 4(b)(ii)",
+      "quote": "The licenses remaining after the initial drawing for nonresident landowner licenses shall be allocated forty percent (40%) to the nonresident special license drawing and sixty percent (60%) to the nonresident regular license drawing."
+     },
+     {
+      "key": "SPECIAL_ELK",
+      "file": "wgfd_media_31721.pdf",
+      "page": 10,
+      "line": "Elk",
+      "quote": "Wyoming statute sets aside 40% of nonresident elk licenses for applicants paying a higher fee."
+     },
+     {
+      "key": "LEFTOVER",
+      "file": "wgfd_media_34010.pdf",
+      "page": 32,
+      "line": "Chapter 44, Section 20",
+      "quote": "Limited quota licenses that were not issued through the initial drawings shall be offered in a leftover drawing."
+     },
+     {
+      "key": "LEFTOVER_SAME",
+      "file": "wgfd_media_34010.pdf",
+      "page": 32,
+      "line": "Chapter 44, Section 20(c)",
+      "quote": "(c) Both residents and nonresidents shall draw against the same quota."
+     }
+    ],
+    "null_reason": "The season table prints one quota per hunt. resident / nonresident are copied only when one 2026 drawing report prints a quota for that residency; 1 resident and 4 nonresident drawing reports print one here (pools_2026), and they are not added together."
+   },
+   "extra": {
+    "chapter": "Chapter 7, Elk Hunting Seasons",
+    "section": 2,
+    "agency_species_word": "elk",
+    "hunt_area_printed": "16",
+    "hunt_area_code": "016",
+    "type_printed": "4",
+    "license_class": "limited quota",
+    "quota_printed": "300",
+    "season_line_count": 2,
+    "season_lines": [
+     {
+      "page": 3,
+      "row_on_page": 3,
+      "hunt_area_printed": "16",
+      "type_printed": "4",
+      "special_archery_opens": null,
+      "special_archery_closes": null,
+      "regular_opens": "Aug. 15",
+      "regular_closes": "Sep. 30",
+      "quota_printed": "300",
+      "limitations": "Antlerless elk valid on private land; also valid on or within one-half (1/2) mile of irrigated land",
+      "line": "16 | 4 |  |  | Aug. 15 | Sep. 30 | 300 | Antlerless elk valid on private land; also valid on or within one-half (1/2) mile of irrigated land"
+     },
+     {
+      "page": 3,
+      "row_on_page": 4,
+      "hunt_area_printed": "16",
+      "type_printed": "4",
+      "special_archery_opens": "Sep. 1",
+      "special_archery_closes": "Sep. 30",
+      "regular_opens": "Oct. 1",
+      "regular_closes": "Jan. 31",
+      "quota_printed": null,
+      "limitations": "Antlerless elk valid in the entire area",
+      "line": "16 | 4 | Sep. 1 | Sep. 30 | Oct. 1 | Jan. 31 |  | Antlerless elk valid in the entire area"
+     }
+    ],
+    "weapon_basis": "Chapter 2 Section 2 definition of Regular Hunting Seasons (legal weapons); special archery season dates are for legal archery equipment",
+    "bag_limit_source": {
+     "file": "wgfd_media_33692.pdf",
+     "page": 5
+    },
+    "area_names": [
+     {
+      "area": "16",
+      "name": "Shirley Mountain",
+      "description_page": 28
+     }
+    ],
+    "area_text_source": {
+     "file": "wgfd_media_33695.pdf",
+     "section": 9
+    },
+    "closed_to_nonresidents_basis": "Listed in the 2026 nonresident drawing reports with a quota above 0 (for example Demand Report - Non-Resident Elk / NR Landowner PP Draw, quota 36).",
+    "nonresident_wilderness_guide": {
+     "rule": "No nonresident shall hunt big or trophy game animals on any designated wilderness area, as defined by federal or state law, in Wyoming unless accompanied by a licensed professional guide or a resident guide. There shall be at least one (1) licensed professional guide or resident guide accompanying each two (2) nonresident hunters.",
+     "rule_source": {
+      "file": "wgfd_media_33850.pdf",
+      "page": 9,
+      "section": "Guides Required; Exceptions. Issuance of Resident Guide License"
+     },
+     "statute": "W.S. 23-2-401(a) (wyoleg_title23.pdf)",
+     "designated_wilderness_in_hunt_areas": [],
+     "wilderness_basis": "Measured by HuntPlan from the U.S. Forest Service wilderness map (data/WY_unit_profiles.json); WGFD does not publish which hunt areas hold designated wilderness."
+    },
+    "null_reason": {
+     "tags_resident": "The 2026 season tables print one quota per hunt, not split by residency.",
+     "tags_nonresident": "The 2026 season tables print one quota per hunt, not split by residency (nonresident quotas are printed only for the region general licenses)."
+    },
+    "closed_to_nonresidents_source_lines": [
+     {
+      "file": "wgfd_draw_2026_elk_lo_nrpp_m33774.pdf",
+      "page": 2,
+      "line": "016    4      ANTLERLESS ELK               36        0      < 1              0        100.00%"
+     },
+     {
+      "file": "wgfd_draw_2026_elk_lo_nrpp_m33774.pdf",
+      "page": 2,
+      "line": "                                           36        0        0              0        100.00%"
+     },
+     {
+      "file": "wgfd_draw_2026_elk_lo_nrrand_m33775.pdf",
+      "page": 1,
+      "line": "016    4      ANTLERLESS ELK               12                  0               0               0"
+     },
+     {
+      "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+      "page": 3,
+      "line": "016    4      ANTLERLESS ELK               30        2        6              2        100.00%"
+     },
+     {
+      "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+      "page": 3,
+      "line": "                                           28        0      < 6              0        100.00%"
+     },
+     {
+      "file": "wgfd_draw_2026_elk_pps_nr_m33777.pdf",
+      "page": 3,
+      "line": "                                           28        0        5              0        100.00%"
+     }
+    ],
+    "data_file": "WY_2026_hunts.json"
+   }
+  },
+  {
+   "state": "WY",
+   "year": 2026,
+   "hunt_id": "001-1",
+   "name": "Clark's Fork",
+   "species": "bighorn sheep",
+   "units": [
+    "1"
+   ],
+   "area_text": "Area 1. Clark's Fork. All of the drainage of the Clark's Fork River north of Sunlight Creek and north of the Clark's Fork River below its confluence with Sunlight Creek; and the drainage of Soda Butte Creek outside of Yellowstone National Park.",
+   "weapon": "any legal weapon",
+   "season_dates": [
+    {
+     "open": "2026-08-15",
+     "close": "2026-08-31",
+     "text": "Aug. 15 - Aug. 31",
+     "kind": "special archery season",
+     "limitations": "Any ram",
+     "year_inferred": true,
+     "page": 1
+    },
+    {
+     "open": "2026-09-01",
+     "close": "2026-10-31",
+     "text": "Sep. 1 - Oct. 31",
+     "kind": "regular season",
+     "limitations": "Any ram",
+     "year_inferred": true,
+     "page": 1
+    }
+   ],
+   "bag_limit": "one (1) bighorn sheep per license",
+   "season_type": "controlled",
+   "tags_total": 15,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Any ram",
+   "source": {
+    "file": "wgfd_media_33697.pdf",
+    "page": 1,
+    "line": "1 | 1 | Aug. 15 | Aug. 31 | Sep. 1 | Oct. 31 | 15 | Any ram"
+   },
+   "draws": [
+    {
+     "draw_id": "WY-NR-SHEEP-2026",
+     "application_code": "001-1",
+     "code_source": {
+      "file": "wgfd_huntplanner_bighornsheep_NR_area001.html",
+      "page": null,
+      "quote": "001-1 | Sep. 1 - Oct. 31 | Aug. 15 - Aug. 31 | Any ram (13 residents, 1 nonresident)",
+      "heading": "Apply For | Season Dates | Archery Dates | License Limitations",
+      "note": "row of the Hunt Planner license table"
+     },
+     "report_hunt_area": "001",
+     "report_hunt_type": "1",
+     "table_code": {
+      "hunt_area": "1",
+      "type": "1",
+      "source": {
+       "file": "wgfd_media_33697.pdf",
+       "page": 1,
+       "chapter": "Chapter 9, Bighorn Sheep and Mountain Goat Hunting Seasons"
+      },
+      "which": "the hunt table: the season chapter prints the hunt area and the type in two columns"
+     },
+     "pools_in_2026_reports": [
+      {
+       "pool": "Nonresident Preference Point",
+       "report": "Demand Report - Non-Resident Bighorn Sheep",
+       "quota_printed": 1,
+       "source": {
+        "file": "wgfd_draw_2026_bighornsheep_pps_nr_m33782.pdf",
+        "page": 1,
+        "quote": "001    1      ANY RAM                       1        1       26              6         16.67%"
+       }
+      },
+      {
+       "pool": "Nonresident Random",
+       "report": "Demand Report - Non-Resident Bighorn Sheep",
+       "quota_printed": 0,
+       "source": {
+        "file": "wgfd_draw_2026_bighornsheep_randdraw_nr_m33784.pdf",
+        "page": 1,
+        "quote": "001    1      ANY RAM                       0                 40               0               0"
+       }
+      }
+     ],
+     "choice_note": "Pick hunt area 001, type 1 (WGFD's Hunt Planner prints it as 001-1). One choice only."
+    },
+    {
+     "draw_id": "WY-R-SHEEP-2026",
+     "application_code": "001-1",
+     "code_source": {
+      "file": "wgfd_huntplanner_bighornsheep_NR_area001.html",
+      "page": null,
+      "quote": "001-1 | Sep. 1 - Oct. 31 | Aug. 15 - Aug. 31 | Any ram (13 residents, 1 nonresident)",
+      "heading": "Apply For | Season Dates | Archery Dates | License Limitations",
+      "note": "row of the Hunt Planner license table"
+     },
+     "report_hunt_area": "001",
+     "report_hunt_type": "1",
+     "table_code": {
+      "hunt_area": "1",
+      "type": "1",
+      "source": {
+       "file": "wgfd_media_33697.pdf",
+       "page": 1,
+       "chapter": "Chapter 9, Bighorn Sheep and Mountain Goat Hunting Seasons"
+      },
+      "which": "the hunt table: the season chapter prints the hunt area and the type in two columns"
+     },
+     "pools_in_2026_reports": [
+      {
+       "pool": "Resident Preference Point",
+       "report": "Demand Report - Resident Bighorn Sheep",
+       "quota_printed": 10,
+       "source": {
+        "file": "wgfd_draw_2026_bighornsheep_pps_res_m33783.pdf",
+        "page": 1,
+        "quote": "001    1      ANY RAM                      10        1       24              1        100.00%"
+       }
+      },
+      {
+       "pool": "Resident Random",
+       "report": "Demand Report - Resident Bighorn Sheep",
+       "quota_printed": 3,
+       "source": {
+        "file": "wgfd_draw_2026_bighornsheep_randdraw_res_m33785.pdf",
+        "page": 1,
+        "quote": "001    1      ANY RAM                       3                319               0               0"
+       }
+      }
+     ],
+     "choice_note": "Pick hunt area 001, type 1 (WGFD's Hunt Planner prints it as 001-1). One choice only."
+    },
+    {
+     "draw_id": "WY-LEFTOVER-2026",
+     "application_code": "001-1",
+     "code_source": {
+      "file": "wgfd_huntplanner_bighornsheep_NR_area001.html",
+      "page": null,
+      "quote": "001-1 | Sep. 1 - Oct. 31 | Aug. 15 - Aug. 31 | Any ram (13 residents, 1 nonresident)",
+      "heading": "Apply For | Season Dates | Archery Dates | License Limitations",
+      "note": "row of the Hunt Planner license table"
+     },
+     "report_hunt_area": "001",
+     "report_hunt_type": "1",
+     "table_code": {
+      "hunt_area": "1",
+      "type": "1",
+      "source": {
+       "file": "wgfd_media_33697.pdf",
+       "page": 1,
+       "chapter": "Chapter 9, Bighorn Sheep and Mountain Goat Hunting Seasons"
+      },
+      "which": "the hunt table: the season chapter prints the hunt area and the type in two columns"
+     },
+     "pools_in_2026_reports": [
+      {
+       "pool": "Bighorn Sheep / Resident Random",
+       "report": "Demand Report - Resident Leftover",
+       "quota_printed": 0,
+       "source": {
+        "file": "wgfd_draw_2026_leftover_bighornsheep_leftoverdraw_res_m33974.pdf",
+        "page": 1,
+        "quote": "001    1      ANY RAM                       0                  0              0               0"
+       }
+      }
+     ],
+     "choice_note": "Pick hunt area 001, type 1 (WGFD's Hunt Planner prints it as 001-1). WGFD's 2026 report for this drawing prints a quota of 0 for this hunt."
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "WGFD requires: conservation stamp before hunting; hunter safety certificate for firearm hunting if born on or after Jan. 1, 1966; archery license as well for the special archery season; bighorn sheep Type 1 or 2 is once in a lifetime.",
+    "nonresident": "WGFD requires: conservation stamp before hunting; hunter safety certificate for firearm hunting if born on or after Jan. 1, 1966; archery license as well for the special archery season; in designated wilderness, a licensed professional or resident guide; bighorn sheep Type 1 or 2 is once in a lifetime.",
+    "source": [
+     {
+      "file": "wgfd_media_33850.pdf",
+      "page": 6,
+      "quote": "Hunters and anglers must purchase a conservation stamp prior to hunting and fishing in Wyoming."
+     },
+     {
+      "file": "wgfd_media_33850.pdf",
+      "page": 9,
+      "quote": "Except as otherwise provided, no person born on or after January 1, 1966, may take wildlife by the use of firearms on land other than that of their own family, unless that person can demonstrate they have obtained a certificate of competency and safety in the use and handling of firearms."
+     },
+     {
+      "file": "wgfd_media_31721.pdf",
+      "page": 16,
+      "quote": "Hunters holding general or limited quota hunting licenses may hunt with archery equipment during special archery seasons if they first obtain an archery license in addition to their valid hunting license."
+     },
+     {
+      "file": "wgfd_media_33850.pdf",
+      "page": 9,
+      "quote": "No nonresident shall hunt big or trophy game animals on any designated wilderness area, as defined by federal or state law, in Wyoming unless accompanied by a licensed professional guide or a resident guide."
+     },
+     {
+      "file": "wgfd_media_31721.pdf",
+      "page": 7,
+      "quote": "A bighorn sheep Type 1 or Type 2 license is an once-in-a-lifetime license. If you drew a bighorn sheep license after 2017, you may not apply again."
+     }
+    ],
+    "none_reason": null
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 15,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": null,
+    "plain_words": "The 2026 season table sets 15 licenses for this hunt area and type. By Chapter 44, 90% of full price bighorn sheep licenses are offered to residents in the initial drawing; each 2026 drawing report prints its own quota for this hunt.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "wgfd_media_33697.pdf",
+     "page": 1,
+     "line": "1 | 1 | Aug. 15 | Aug. 31 | Sep. 1 | Oct. 31 | 15 | Any ram"
+    },
+    "resident_kind": null,
+    "nonresident_kind": null,
+    "resident_pct": 90,
+    "nonresident_pct": null,
+    "pools_2026": [
+     {
+      "residency": "R",
+      "drawing": "Resident Preference Point",
+      "report": "Demand Report - Resident Bighorn Sheep",
+      "season_heading": null,
+      "quota": 10,
+      "source": {
+       "file": "wgfd_draw_2026_bighornsheep_pps_res_m33783.pdf",
+       "page": 1,
+       "line": "001    1      ANY RAM                      10        1       24              1        100.00%"
+      }
+     },
+     {
+      "residency": "R",
+      "drawing": "Resident Random",
+      "report": "Demand Report - Resident Bighorn Sheep",
+      "season_heading": null,
+      "quota": 3,
+      "source": {
+       "file": "wgfd_draw_2026_bighornsheep_randdraw_res_m33785.pdf",
+       "page": 1,
+       "line": "001    1      ANY RAM                       3                319               0               0"
+      }
+     },
+     {
+      "residency": "NR",
+      "drawing": "Nonresident Preference Point",
+      "report": "Demand Report - Non-Resident Bighorn Sheep",
+      "season_heading": null,
+      "quota": 1,
+      "source": {
+       "file": "wgfd_draw_2026_bighornsheep_pps_nr_m33782.pdf",
+       "page": 1,
+       "line": "001    1      ANY RAM                       1        1       26              6         16.67%"
+      }
+     },
+     {
+      "residency": "NR",
+      "drawing": "Nonresident Random",
+      "report": "Demand Report - Non-Resident Bighorn Sheep",
+      "season_heading": null,
+      "quota": 0,
+      "source": {
+       "file": "wgfd_draw_2026_bighornsheep_randdraw_nr_m33784.pdf",
+       "page": 1,
+       "line": "001    1      ANY RAM                       0                 40               0               0"
+      }
+     }
+    ],
+    "leftover_2026": [
+     {
+      "residency": "R",
+      "quota": 0,
+      "report": "Demand Report - Resident Leftover",
+      "source": {
+       "file": "wgfd_draw_2026_leftover_bighornsheep_leftoverdraw_res_m33974.pdf",
+       "page": 1,
+       "line": "001    1      ANY RAM                       0                  0              0               0"
+      }
+     }
+    ],
+    "rules": [
+     {
+      "key": "PCT_SHEEP",
+      "file": "wgfd_media_34010.pdf",
+      "page": 10,
+      "line": "Chapter 44, Section 4(b)(v)",
+      "quote": "Ninety percent (90%) of the total available limited quota full price bighorn sheep licenses shall be offered to residents in the initial drawing."
+     },
+     {
+      "key": "PCT_SHEEP_BOOK",
+      "file": "wgfd_media_31721.pdf",
+      "page": 8,
+      "line": "Bighorn Sheep",
+      "quote": "According to Wyoming statute, 90% of Wyoming bighorn sheep hunting licenses must be issued to residents and 10% to nonresidents."
+     },
+     {
+      "key": "SPLIT_7525",
+      "file": "wgfd_media_31721.pdf",
+      "page": 12,
+      "line": "Big Game Preference Points",
+      "quote": "Seventy-five percent (75%) of available licenses in each hunt area and license type will be allocated to the preference point drawing."
+     },
+     {
+      "key": "SPLIT_25",
+      "file": "wgfd_media_31721.pdf",
+      "page": 12,
+      "line": "Big Game Preference Points",
+      "quote": "The remaining twenty-five percent (25%) of available licenses will be allocated in a random drawing regardless of preference points."
+     },
+     {
+      "key": "LEFTOVER",
+      "file": "wgfd_media_34010.pdf",
+      "page": 32,
+      "line": "Chapter 44, Section 20",
+      "quote": "Limited quota licenses that were not issued through the initial drawings shall be offered in a leftover drawing."
+     },
+     {
+      "key": "LEFTOVER_SAME",
+      "file": "wgfd_media_34010.pdf",
+      "page": 32,
+      "line": "Chapter 44, Section 20(c)",
+      "quote": "(c) Both residents and nonresidents shall draw against the same quota."
+     }
+    ],
+    "null_reason": "The season table prints one quota per hunt. resident / nonresident are copied only when one 2026 drawing report prints a quota for that residency; 2 resident and 2 nonresident drawing reports print one here (pools_2026), and they are not added together."
+   },
+   "extra": {
+    "chapter": "Chapter 9, Bighorn Sheep and Mountain Goat Hunting Seasons",
+    "section": 3,
+    "agency_species_word": "bighorn sheep",
+    "hunt_area_printed": "1",
+    "hunt_area_code": "001",
+    "type_printed": "1",
+    "license_class": "limited quota",
+    "quota_printed": "15",
+    "season_line_count": 1,
+    "season_lines": [
+     {
+      "page": 1,
+      "row_on_page": 1,
+      "hunt_area_printed": "1",
+      "type_printed": "1",
+      "special_archery_opens": "Aug. 15",
+      "special_archery_closes": "Aug. 31",
+      "regular_opens": "Sep. 1",
+      "regular_closes": "Oct. 31",
+      "quota_printed": "15",
+      "limitations": "Any ram",
+      "line": "1 | 1 | Aug. 15 | Aug. 31 | Sep. 1 | Oct. 31 | 15 | Any ram"
+     }
+    ],
+    "weapon_basis": "Chapter 2 Section 2 definition of Regular Hunting Seasons (legal weapons); special archery season dates are for legal archery equipment",
+    "bag_limit_source": {
+     "file": "wgfd_media_33692.pdf",
+     "page": 5
+    },
+    "area_names": [
+     {
+      "area": "1",
+      "name": "Clark's Fork",
+      "description_page": 4
+     }
+    ],
+    "area_text_source": {
+     "file": "wgfd_media_33697.pdf",
+     "section": 6
+    },
+    "closed_to_nonresidents_basis": "Listed in the 2026 nonresident drawing reports with a quota above 0 (for example Demand Report - Non-Resident Bighorn Sheep / Nonresident Preference Point, quota 1).",
+    "nonresident_wilderness_guide": {
+     "rule": "No nonresident shall hunt big or trophy game animals on any designated wilderness area, as defined by federal or state law, in Wyoming unless accompanied by a licensed professional guide or a resident guide. There shall be at least one (1) licensed professional guide or resident guide accompanying each two (2) nonresident hunters.",
+     "rule_source": {
+      "file": "wgfd_media_33850.pdf",
+      "page": 9,
+      "section": "Guides Required; Exceptions. Issuance of Resident Guide License"
+     },
+     "statute": "W.S. 23-2-401(a) (wyoleg_title23.pdf)",
+     "designated_wilderness_in_hunt_areas": [
+      {
+       "hunt_area": "1",
+       "name": "North Absaroka Wilderness",
+       "pct_of_hunt_area": 30.3
+      },
+      {
+       "hunt_area": "1",
+       "name": "Absaroka-Beartooth Wilderness",
+       "pct_of_hunt_area": 5.4
+      }
+     ],
+     "wilderness_basis": "Measured by HuntPlan from the U.S. Forest Service wilderness map (data/WY_unit_profiles.json); WGFD does not publish which hunt areas hold designated wilderness."
+    },
+    "null_reason": {
+     "tags_resident": "The 2026 season tables print one quota per hunt, not split by residency.",
+     "tags_nonresident": "The 2026 season tables print one quota per hunt, not split by residency (nonresident quotas are printed only for the region general licenses)."
+    },
+    "closed_to_nonresidents_source_lines": [
+     {
+      "file": "wgfd_draw_2026_bighornsheep_pps_nr_m33782.pdf",
+      "page": 1,
+      "line": "001    1      ANY RAM                       1        1       26              6         16.67%"
+     },
+     {
+      "file": "wgfd_draw_2026_bighornsheep_pps_nr_m33782.pdf",
+      "page": 1,
+      "line": "                                            0              < 26             35          0.00%"
+     },
+     {
+      "file": "wgfd_draw_2026_bighornsheep_randdraw_nr_m33784.pdf",
+      "page": 1,
+      "line": "001    1      ANY RAM                       0                 40               0               0"
+     }
+    ],
+    "data_file": "WY_2026_hunts.json"
+   }
+  }
+ ]
+}

@@ -145,3 +145,47 @@ export function targetPointsFor(h, residency) {
   const v = t ? t[appResidency(residency)] : null;
   return isNum(v) ? v : null;
 }
+
+/* ------------------------------------------------------------ western states -- */
+// The 10 western states (docs/WESTERN-DATA.md): the public Hunt Finder list is /data/w/<slug>/index.json (static,
+// loaded only when the state is picked); the Pro filter figures come from GET /api/w/finder?state=<slug>, asked
+// for only when /api/me says the state is included (Access.western), never put in a public file.
+
+const westernCache = new Map();
+const westernPaidCache = new Map();
+
+/** Access to a western state from /api/me: "included" | "locked" | null (signed out / unavailable). */
+export async function westernAccessFor(slug) {
+  const me = await getMe();
+  return me && me.access ? ((me.access.western || {})[slug] === 'included' ? 'included' : 'locked') : null;
+}
+
+/**
+ * One western state's Hunt Finder list. Resolves to { state, kind: 'ok' | 'coming-soon' | 'unavailable', index,
+ * access, error }. `index` = { slug, st, agency, count, hunts: rows, deadlines: { <draw_id>: … } }.
+ */
+export function loadWesternIndex(slug) {
+  if (!westernCache.has(slug)) {
+    westernCache.set(slug, (async () => {
+      const [index, access] = await Promise.all([getJSON(`/data/w/${encodeURIComponent(slug)}/index.json`), westernAccessFor(slug)]);
+      if (!index || !Array.isArray(index.hunts)) {
+        westernCache.delete(slug); // allow a retry
+        return { state: slug, kind: 'unavailable', index: null, access, error: 'Data unavailable' };
+      }
+      return { state: slug, kind: index.hunts.length ? 'ok' : 'coming-soon', index, access, error: null };
+    })());
+  }
+  return westernCache.get(slug);
+}
+
+/** Pro filter figures for a western state: { ok, hunts: { <code>: row } } (GET /api/w/finder), never throws. */
+export function loadWesternFinderPaid(slug) {
+  if (!westernPaidCache.has(slug)) {
+    westernPaidCache.set(slug, api(`/api/w/finder?${new URLSearchParams({ state: slug })}`).then((r) => {
+      if (r.ok && r.data && r.data.paid && r.data.hunts) return { ok: true, hunts: r.data.hunts };
+      westernPaidCache.delete(slug);
+      return { ok: false, hunts: null, error: r.error, status: r.status };
+    }));
+  }
+  return westernPaidCache.get(slug);
+}

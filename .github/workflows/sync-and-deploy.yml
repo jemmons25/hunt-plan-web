@@ -59,6 +59,10 @@ jobs:
       APP_REPO_REF: ${{ vars.APP_REPO_REF || 'multi-state' }}
       # Syncing only on non-push triggers: a push deploys exactly what is committed on main.
       DO_SYNC: ${{ github.event_name != 'push' }}
+      # The paid data under dist/_data is encrypted with this key at build time (scripts/seal-data.mjs); the
+      # same value must be the Cloudflare Pages secret PAID_DATA_KEY (set-pages-secrets.yml). Without it the
+      # build uses a throw-away key and "Check deploy settings" stops the deploy.
+      PAID_DATA_KEY: ${{ secrets.PAID_DATA_KEY }}
     steps:
       - name: Check out main
         uses: actions/checkout@v4
@@ -104,18 +108,60 @@ jobs:
           node scripts/sync-app-data.mjs --ref "$APP_REPO_REF"
           echo "skipped=false" >> "$GITHUB_OUTPUT"
 
+      # Western states (docs/WESTERN-DATA.md): the app repo's one-format files, imported into .cache/western/ for
+      # the build. A push checks out ORHUNTPLAN at the commit in data/western/manifest.json and fails if any
+      # source checksum differs (--check). A sync run (app push, daily, Run workflow) reads the tip of
+      # APP_REPO_REF and rewrites the manifest, which the commit step below commits only after every check passed.
+      - name: Import western states' data from jemmons25/ORHUNTPLAN
+        env:
+          GITHUB_TOKEN: ${{ secrets.APP_REPO_TOKEN }}
+        run: |
+          if [ -z "$GITHUB_TOKEN" ]; then
+            echo "::warning title=Western data not imported::Secret APP_REPO_TOKEN is not set, so the western states' data (data/western/manifest.json) cannot be read. The build shows those states as Data Coming Soon."
+            {
+              echo "### ⚠️ Western data import skipped"
+              echo "Add the repository secret \`APP_REPO_TOKEN\` (docs/AUTO-SYNC.md step 1). The western states build as Data Coming Soon."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$DO_SYNC" = "true" ]; then
+            WESTERN_REF="$APP_REPO_REF"
+          else
+            WESTERN_REF=$(node -p "require('./data/western/manifest.json').app.commit")
+          fi
+          # Sparse, blob-less checkout of only what the import reads. The token goes in a per-command header,
+          # never into the URL or .git/config, and is never printed.
+          APP="$RUNNER_TEMP/orhuntplan"
+          rm -rf "$APP" && git init -q "$APP"
+          git -C "$APP" remote add origin https://github.com/jemmons25/ORHUNTPLAN.git
+          git -C "$APP" sparse-checkout set --no-cone '/state-data/*/app/' '/state-data/_shared/*.md' '/planner-data/*/planner.json' '/planner/*.js' '/planner/models/' '/planner/test/'
+          AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          git -C "$APP" -c http.extraheader="$AUTH" fetch -q --depth 1 --filter=blob:none origin "$WESTERN_REF"
+          git -C "$APP" -c http.extraheader="$AUTH" checkout -q FETCH_HEAD
+          echo "ORHUNTPLAN at $(git -C "$APP" rev-parse HEAD) for the western states"
+          if [ "$DO_SYNC" = "true" ]; then
+            node scripts/sync-western-data.mjs --app-dir "$APP"
+            node scripts/sync-western-planner.mjs --app-dir "$APP"
+          else
+            node scripts/sync-western-data.mjs --app-dir "$APP" --check
+            node scripts/sync-western-planner.mjs --app-dir "$APP" --check
+          fi
+          # From here on the build must have the western data, and the tests compare it with the app files.
+          echo "HUNTPLAN_REQUIRE_WESTERN=1" >> "$GITHUB_ENV"
+          echo "HUNTPLAN_APP_DIR=$APP" >> "$GITHUB_ENV"
+
       - name: What changed in data/
         id: changes
         run: |
-          if [ -n "$(git status --porcelain -- data/)" ]; then
+          if [ -n "$(git status --porcelain -- data/ engine/western/ tests/western-planner/)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "### App data changed" >> "$GITHUB_STEP_SUMMARY"
-            git status --short -- data/ | head -50 | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
+            git status --short -- data/ engine/western/ tests/western-planner/ | head -50 | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "### No app data changes" >> "$GITHUB_STEP_SUMMARY"
           fi
-          git status --short -- data/ | head -50
+          git status --short -- data/ engine/western/ tests/western-planner/ | head -50
 
       - name: Validate data
         run: npm run validate-data
@@ -128,6 +174,11 @@ jobs:
           GITHUB_SHA: ${{ github.sha }}
           CF_PAGES_COMMIT_SHA: ${{ github.sha }}
         run: npm run build
+
+      # Cloudflare Pages takes at most 20,000 files and 25 MiB a file per deploy (and 100 _headers / _routes.json
+      # rules). Fails over 19,000 files or any file over 24 MiB, so a bigger data sync can't break the deploy.
+      - name: Check Cloudflare Pages limits (file count, file size)
+        run: node scripts/check-dist-limits.mjs dist
 
       - name: Cache Playwright browser
         uses: actions/cache@v4
@@ -157,7 +208,7 @@ jobs:
         run: |
           git config user.name "huntplan-sync[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data/
+          git add -A data/ engine/western/ tests/western-planner/
           COMMIT=$(node -e "try{const m=require('./data/app/manifest.json');console.log((m.commit||'').slice(0,7))}catch{console.log('')}")
           STATES=$(node -e "try{const m=require('./data/app/manifest.json');console.log((m.states||[]).map(s=>s.slug).join(', '))}catch{console.log('')}")
           git commit -m "Sync app data from ORHUNTPLAN ${APP_REPO_REF}@${COMMIT}" \
@@ -187,6 +238,7 @@ jobs:
             npm test
           fi
           npm run build
+          node scripts/check-dist-limits.mjs dist
           if [ "${{ steps.commit.outputs.rebased }}" = "true" ]; then node scripts/qa.mjs --no-build; fi
 
       # Deploys on a push, on "Run workflow" (unless unticked), and when synced data changed. A daily or app
@@ -201,6 +253,7 @@ jobs:
           REQUIRE_DEPLOY: ${{ github.event_name == 'workflow_dispatch' && inputs.require_deploy }}
           HAS_CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
           HAS_CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+          HAS_PAID_KEY: ${{ secrets.PAID_DATA_KEY != '' }}
         run: |
           if [ "$WANT_DEPLOY" != "true" ]; then
             echo "run=false" >> "$GITHUB_OUTPUT"
@@ -218,6 +271,15 @@ jobs:
             fi
             echo "::warning title=Deploy skipped::$MSG"
             exit 0
+          fi
+          if [ "$HAS_PAID_KEY" != "true" ]; then
+            # The build encrypted the paid data with a throw-away key: the live Functions could not read it.
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            MSG="PAID_DATA_KEY is not set, so this build's paid data can't be read by the live site. Add the repository secret PAID_DATA_KEY (docs/INSTALL.md, Paid data key), run 'Set Cloudflare Pages secrets', then run this workflow again."
+            echo "### ❌ Not deployed: PAID_DATA_KEY missing" >> "$GITHUB_STEP_SUMMARY"
+            echo "$MSG" >> "$GITHUB_STEP_SUMMARY"
+            echo "::error title=PAID_DATA_KEY missing::$MSG"
+            exit 1
           fi
           echo "run=true" >> "$GITHUB_OUTPUT"
           # The D1 id in wrangler.toml is not a secret; the all-zero placeholder means "not created yet".
@@ -261,6 +323,10 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
+          # Last check right before the upload: wrangler would otherwise fail half way through a too-big deploy.
+          node scripts/check-dist-limits.mjs dist
+          # And that every paid file is encrypted (never upload plaintext paid data).
+          node scripts/check-sealed.mjs dist
           SHA=$(git rev-parse HEAD)
           MSG=$(git log -1 --pretty=%s | head -c 300)
           npx wrangler pages deploy dist --project-name hunt-plan --branch main \

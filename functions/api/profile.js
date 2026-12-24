@@ -7,14 +7,27 @@
 //             vacationDays, longShotTolerance, annualHunt, createdAt, updatedAt }
 // Send an existing `id` to keep that profile (and its Five-Year plan); omit it to
 // create one. Profiles left out of the list are deleted along with their plans.
+//
+// The Western planner (/plan/) keeps one more profile per account: the WHP-PROFILE the app repo's planner engine
+// reads (hunters in the party, home states, weapons, points in every state's own point systems, parties,
+// preferences, saved hunts). Table western_profiles (migrations/0003_western_profiles.sql).
+//   GET                    → { profiles, western: WHP-PROFILE | null, westernUpdatedAt }
+//   PUT { western }         → stores it (strictly checked: functions/_lib/western-profile.js); `western: null`
+//                             deletes it. `profiles` may be sent too; without `profiles` the hunter profiles are
+//                             left as they are.
 import { uuid } from '../_lib/crypto.js';
 import { getDb, iso, now, parseJsonColumn } from '../_lib/db.js';
 import { HttpError, json, methods, readJson } from '../_lib/http.js';
+import { LIMITS, rateLimit } from '../_lib/ratelimit.js';
 import { requireSession } from '../_lib/session.js';
 import { STATE_SLUGS } from '../_lib/states.js';
 import * as v from '../_lib/validate.js';
+import { cleanWesternProfile } from '../_lib/western-profile.js';
 
 export const MAX_PROFILES = 20;
+
+// Bucket for this endpoint (kept here so the shared table in _lib/ratelimit.js needs no edit).
+Object.assign(LIMITS, { 'profile-write': LIMITS['profile-write'] || { limit: 60, windowSec: 600 } });
 const RELATIONSHIPS = ['self', 'spouse', 'child', 'family', 'partner', 'other'];
 const TOLERANCE = ['low', 'medium', 'high'];
 const HOME_STATE_RE = /^[A-Za-z][A-Za-z -]{0,39}$/;
@@ -97,25 +110,51 @@ async function list(db, userId) {
   return results.map(out);
 }
 
+async function westernOf(db, userId) {
+  const row = await db.prepare('SELECT data, updated_at FROM western_profiles WHERE user_id = ?').bind(userId).first();
+  return { western: row ? parseJsonColumn(row.data, null) : null, westernUpdatedAt: row ? iso(row.updated_at) : null };
+}
+
 export const onRequest = methods({
   async GET(context) {
     const { user } = await requireSession(context);
-    return json({ profiles: await list(getDb(context.env), user.id) });
+    const db = getDb(context.env);
+    return json({ profiles: await list(db, user.id), ...(await westernOf(db, user.id)) });
   },
 
   async PUT(context) {
     const { user } = await requireSession(context);
+    // Each PUT writes up to ~200 KB to D1; a cap per account keeps a script from burning the database's writes.
+    await rateLimit(context, 'profile-write', user.id);
     const db = getDb(context.env);
-    const body = await readJson(context.request, 64 * 1024);
-    if (!Array.isArray(body.profiles)) throw new HttpError(400, 'profiles must be a list', { field: 'profiles' });
-    if (body.profiles.length > MAX_PROFILES) throw new HttpError(400, `At most ${MAX_PROFILES} hunter profiles`, { field: 'profiles' });
-    const profiles = body.profiles.map(cleanProfile);
+    const body = await readJson(context.request, 160 * 1024);
+    const hasWestern = Object.prototype.hasOwnProperty.call(body, 'western');
+    const hasProfiles = body.profiles !== undefined;
+    if ((hasProfiles || !hasWestern) && !Array.isArray(body.profiles)) throw new HttpError(400, 'profiles must be a list', { field: 'profiles' });
+    if (hasProfiles && body.profiles.length > MAX_PROFILES) throw new HttpError(400, `At most ${MAX_PROFILES} hunter profiles`, { field: 'profiles' });
+    // Check everything before writing anything, then write in one batch: a bad hunter profile must not leave a
+    // new Western profile stored (or the other way round).
+    const profiles = hasProfiles ? body.profiles.map(cleanProfile) : null;
+    const western = hasWestern && body.western !== null ? cleanWesternProfile(body.western) : null;
+    const stmts = [];
+    const t = now();
+    if (hasWestern) {
+      stmts.push(
+        western === null
+          ? db.prepare('DELETE FROM western_profiles WHERE user_id = ?').bind(user.id)
+          : db
+              .prepare('INSERT INTO western_profiles (user_id, data, updated_at) VALUES (?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at')
+              .bind(user.id, JSON.stringify(western), t),
+      );
+    }
+    if (!profiles) {
+      await db.batch(stmts);
+      return json({ profiles: await list(db, user.id), ...(await westernOf(db, user.id)) });
+    }
 
     const { results } = await db.prepare('SELECT id FROM hunter_profiles WHERE user_id = ?').bind(user.id).all();
     const owned = new Set(results.map((r) => r.id));
     const keep = new Set();
-    const t = now();
-    const stmts = [];
     profiles.forEach((p, position) => {
       // Only ids this user already owns are honoured; anything else becomes a new profile.
       const id = p.id && owned.has(p.id) && !keep.has(p.id) ? p.id : uuid();
@@ -143,6 +182,6 @@ export const onRequest = methods({
       }
     }
     if (stmts.length) await db.batch(stmts);
-    return json({ profiles: await list(db, user.id) });
+    return json({ profiles: await list(db, user.id), ...(await westernOf(db, user.id)) });
   },
 });

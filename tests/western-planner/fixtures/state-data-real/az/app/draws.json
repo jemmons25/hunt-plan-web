@@ -1,0 +1,1780 @@
+{
+ "state": "AZ",
+ "file": "draws",
+ "format": "_shared/APP_FORMAT.md",
+ "join_key_used": "hunt_key",
+ "fixture_of": {
+  "path": "/home/user/orhuntplan/state-data/az/app/draws.json",
+  "records_selected": 2,
+  "original_indexes": [
+   0,
+   2
+  ],
+  "selection": "3163 elk"
+ },
+ "agency": null,
+ "record_count": 2,
+ "records": [
+  {
+   "state": "AZ",
+   "year": 2026,
+   "draw_id": "AZ-PE-2026",
+   "name": "Pronghorn and elk hunt permit-tag draw (Hunt Permit-tag Application Schedule – Winter 2026)",
+   "kind": "draw",
+   "status": "published",
+   "species": [
+    "pronghorn",
+    "elk"
+   ],
+   "residency": "both",
+   "season_year": 2026,
+   "apply_open": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": null,
+    "note": "Opens January (no date printed): \"1. The Department will accept Hunt Permit-tag Applications for big game listed above in early to mid-January, unless otherwise not\""
+   },
+   "apply_close": {
+    "date": "2026-02-03",
+    "time": "23:59",
+    "time_zone": "Arizona time",
+    "as_printed": "Feb. 3, 2026",
+    "note": "Online deadline 11:59 p.m. Arizona time; may be extended only for a Department system failure (note 2)."
+   },
+   "results": {
+    "date": "2026-04-01",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "April 1, 2026",
+    "note": "Hunt permit-tags mailed out by this date. Results are posted to each applicant's free AZGFD portal account; no posting date is printed."
+   },
+   "buy_by": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": null,
+    "note": "No separate pay-by date: the card on the application is charged if drawn; a declined card means the application is not drawn. AZGFD posts the deadline to update card details on its website."
+   },
+   "refund_rules": "Application fees and a license bought with a valid application are not refunded. Drawn tags are not refunded; a tag can be surrendered through PointGuard to get bonus points back (see AZ-POINTGUARD-2026).",
+   "what_you_apply_for": "AZGFD hunt numbers from the booklet's Commission Order tables, or a bonus point hunt number instead (see AZ-PE-BONUS-2026).",
+   "code_format": {
+    "pattern": "^\\d{4}$",
+    "description": "AZGFD hunt number as printed in the Hunt No. column",
+    "examples": [
+     {
+      "code": "2001",
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 12,
+      "line": "2001 Sep 4 - Sep 13, 2026 1 Buck pronghorn 32"
+     },
+     {
+      "code": "2002",
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 12,
+      "line": "2002 Sep 4 - Sep 13, 2026 2A Buck pronghorn 15"
+     },
+     {
+      "code": "2003",
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 12,
+      "line": "2003 Sep 4 - Sep 13, 2026 2C Buck pronghorn 5"
+     }
+    ]
+   },
+   "takes_codes": true,
+   "choices": "Up to five hunt numbers for one genus on one application, in order of preference; the bonus pass looks only at first and second choices. A general hunt and another weapon type hunt for the same genus can be on one application if in the same numerical series.",
+   "points": "Bonus points (Arizona's only kind of draw point; no preference points). Each bonus point for the genus, plus the permanent hunter education point and any loyalty point, gives one more random number and only the lowest number counts. Up to 20% of each hunt number's tags go first to applicants with the most bonus points who chose the hunt first or second (R12-4-114 C.2.a and C.2.c); the rest go by random number, first and second choices before third, fourth and fifth. A valid unsuccessful application earns one bonus point; drawing a tag spends the genus's bonus points (not the education or loyalty point). Nonresidents: at most half of their share in the bonus pass (R12-4-114 G). The 10% cap is in R12-4-114 E.2, but the booklet marks E2 as amended effective July 1, 2026, after this March 2026 draw, and the earlier E2 text is not in AZGFD's files, so HuntPlan does not state the nonresident share for this draw.",
+   "points_by_step": [
+    {
+     "step": "1. bonus pass (up to 20%)",
+     "what": "Reserved tags go to first- and second-choice applicants with the most bonus points for the genus, then the next highest, and so on.",
+     "source": [
+      {
+       "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+       "page": 93,
+       "line": "a. The Department shall reserve a maximum of 20% of the hunt permit-tags for each hunt number, except as established under subsection (C)(2)(b), for bear, deer, elk, javelina, pronghorn, Sandhill cran",
+       "quote": "a. The Department shall reserve a maximum of 20% of the hunt permit-tags for each hunt number, except as established under subsection (C)(2)(b), for bear, deer, elk, javelina, pronghorn, Sandhill crane, and turkey and reserve a maximum of 20% of the hunt permit-tags for all hunt numbers combined statewide for bighorn sheep and bison to issue to persons who have bonus points and shall issue the hunt permit-tags as established under subsection (C)(2)(c).",
+       "regulations_id": "AZ-2026-27-p093-r12-4-114-amended-amendments-to-e2-are-effective",
+       "law_and_rules_book": {
+        "file": "26-0723-Law-and-Rules-Book.pdf",
+        "page": 135,
+        "regulations_id": "AZ-LAWBOOK-p135-r12-4-114-issuance-of-nonpermit-tags-and-hunt-pe"
+       }
+      },
+      {
+       "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+       "page": 93,
+       "line": "c. The Department shall issue the reserved hunt permit-tags for hunt numbers that eligible applicants designate as their first or second choices. The Department shall issue the reserved hunt permit-ta",
+       "quote": "c. The Department shall issue the reserved hunt permit-tags for hunt numbers that eligible applicants designate as their first or second choices. The Department shall issue the reserved hunt permit-tags by random selection: i. First, to eligible applicants with the highest number of bonus points for that genus;",
+       "regulations_id": "AZ-2026-27-p093-r12-4-114-amended-amendments-to-e2-are-effective",
+       "law_and_rules_book": {
+        "file": "26-0723-Law-and-Rules-Book.pdf",
+        "page": 135,
+        "regulations_id": "AZ-LAWBOOK-p135-r12-4-114-issuance-of-nonpermit-tags-and-hunt-pe"
+       }
+      }
+     ]
+    },
+    {
+     "step": "2. random pass, choices 1 and 2",
+     "what": "All tags not issued in the bonus pass, by random number, to first and second choices.",
+     "source": [
+      {
+       "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+       "page": 93,
+       "line": "d. The Department shall ensure that all unreserved hunt permit-tags are issued by random selection: i. First, to hunt numbers designated by eligible applicants as their first or second choices; and ii",
+       "quote": "d. The Department shall ensure that all unreserved hunt permit-tags are issued by random selection: i. First, to hunt numbers designated by eligible applicants as their first or second choices; and ii. Next, to hunt numbers designated by eligible applicants as their third, fourth, or fifth choices.",
+       "regulations_id": "AZ-2026-27-p093-r12-4-114-amended-amendments-to-e2-are-effective",
+       "law_and_rules_book": {
+        "file": "26-0723-Law-and-Rules-Book.pdf",
+        "page": 135,
+        "regulations_id": "AZ-LAWBOOK-p135-r12-4-114-issuance-of-nonpermit-tags-and-hunt-pe"
+       }
+      }
+     ]
+    },
+    {
+     "step": "3. random pass, choices 3 to 5",
+     "what": "Then to third, fourth and fifth choices.",
+     "source": [
+      {
+       "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+       "page": 93,
+       "line": "d. The Department shall ensure that all unreserved hunt permit-tags are issued by random selection: i. First, to hunt numbers designated by eligible applicants as their first or second choices; and ii",
+       "quote": "d. The Department shall ensure that all unreserved hunt permit-tags are issued by random selection: i. First, to hunt numbers designated by eligible applicants as their first or second choices; and ii. Next, to hunt numbers designated by eligible applicants as their third, fourth, or fifth choices.",
+       "regulations_id": "AZ-2026-27-p093-r12-4-114-amended-amendments-to-e2-are-effective",
+       "law_and_rules_book": {
+        "file": "26-0723-Law-and-Rules-Book.pdf",
+        "page": 135,
+        "regulations_id": "AZ-LAWBOOK-p135-r12-4-114-issuance-of-nonpermit-tags-and-hunt-pe"
+       }
+      }
+     ]
+    },
+    {
+     "step": "random numbers",
+     "what": "One random number per application plus one per bonus point (education and loyalty points included); lowest counts; new numbers each pass.",
+     "source": [
+      {
+       "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+       "page": 93,
+       "line": "A random number is assigned to each application; an additional random number is assigned to each application for each group bonus point, including the Education and Loyalty bonus points. Only the lowe",
+       "quote": "A random number is assigned to each application; an additional random number is assigned to each application for each group bonus point, including the Education and Loyalty bonus points. Only the lowest random number generated for an application is used in the computer draw process. A new random number is generated for each application for each pass of the computer draw.",
+       "regulations_id": "AZ-2026-27-p093-r12-4-114-amended-amendments-to-e2-are-effective",
+       "law_and_rules_book": {
+        "file": "26-0723-Law-and-Rules-Book.pdf",
+        "page": 135,
+        "regulations_id": "AZ-LAWBOOK-p135-r12-4-114-issuance-of-nonpermit-tags-and-hunt-pe"
+       }
+      },
+      {
+       "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+       "page": 88,
+       "line": "B. The bonus point system grants a person one random number entry in each computer draw for bear, bighorn sheep, bison, deer, elk, javelina, pronghorn, Sandhill crane, or turkey for each bonus point t",
+       "quote": "B. The bonus point system grants a person one random number entry in each computer draw for bear, bighorn sheep, bison, deer, elk, javelina, pronghorn, Sandhill crane, or turkey for each bonus point that person has accumulated under this Section.",
+       "regulations_id": "AZ-2026-27-p088-r12-4-107-amended-bonus-point-system",
+       "law_and_rules_book": {
+        "file": "26-0723-Law-and-Rules-Book.pdf",
+        "page": 122,
+        "regulations_id": "AZ-LAWBOOK-p122-r12-4-107-bonus-point-system"
+       }
+      }
+     ]
+    },
+    {
+     "step": "nonresidents in the bonus pass",
+     "what": "No more than half of the nonresident share is issued in the bonus pass.",
+     "source": [
+      {
+       "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+       "page": 93,
+       "line": "G. The Department shall not issue under subsection (C)(2)(c), more than half of the hunt permit-tags made available to nonresidents under subsection (E).",
+       "quote": "G. The Department shall not issue under subsection (C)(2)(c), more than half of the hunt permit-tags made available to nonresidents under subsection (E).",
+       "regulations_id": "AZ-2026-27-p093-r12-4-114-amended-amendments-to-e2-are-effective",
+       "law_and_rules_book": {
+        "file": "26-0723-Law-and-Rules-Book.pdf",
+        "page": 136,
+        "regulations_id": "AZ-LAWBOOK-p135-r12-4-114-issuance-of-nonpermit-tags-and-hunt-pe"
+       }
+      }
+     ]
+    },
+    {
+     "step": "if not drawn",
+     "what": "A valid unsuccessful application earns one bonus point for the genus.",
+     "source": [
+      {
+       "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+       "page": 88,
+       "line": "C. The Department shall award one bonus point to an applicant who submits a valid Hunt Permit-tag Application provided the following apply: 1. The application is unsuccessful in the computer draw or t",
+       "quote": "C. The Department shall award one bonus point to an applicant who submits a valid Hunt Permit-tag Application provided the following apply: 1. The application is unsuccessful in the computer draw or the application is for a bonus point only;",
+       "regulations_id": "AZ-2026-27-p088-r12-4-107-amended-bonus-point-system",
+       "law_and_rules_book": {
+        "file": "26-0723-Law-and-Rules-Book.pdf",
+        "page": 122,
+        "regulations_id": "AZ-LAWBOOK-p122-r12-4-107-bonus-point-system"
+       }
+      },
+      {
+       "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+       "page": 8,
+       "line": "Unsuccessful, valid applications will be awarded bonus points.",
+       "quote": "Unsuccessful, valid applications will be awarded bonus points.",
+       "regulations_id": "AZ-2026PE-p008-customers-will-receive-draw-results-online-throu"
+      }
+     ]
+    },
+    {
+     "step": "if drawn",
+     "what": "The genus's bonus points are spent (expended); education and loyalty points are kept.",
+     "source": [
+      {
+       "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+       "page": 88,
+       "line": "a person’s accumulated bonus points for a genus are expended if: 1. The person is issued a hunt permit-tag for that genus in a computer draw; 2. The person fails to submit a Hunt Permit-tag Applicatio",
+       "quote": "a person’s accumulated bonus points for a genus are expended if: 1. The person is issued a hunt permit-tag for that genus in a computer draw; 2. The person fails to submit a Hunt Permit-tag Application for that genus for five consecutive years; or",
+       "regulations_id": "AZ-2026-27-p088-r12-4-107-amended-bonus-point-system",
+       "law_and_rules_book": {
+        "file": "26-0723-Law-and-Rules-Book.pdf",
+        "page": 122,
+        "regulations_id": "AZ-LAWBOOK-p122-r12-4-107-bonus-point-system"
+       }
+      }
+     ]
+    },
+    {
+     "step": "loyalty bonus point",
+     "what": "Apply for the genus at least once a year five years running to earn it; miss a year and it is lost.",
+     "source": [
+      {
+       "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+       "page": 88,
+       "line": "1. An applicant who submits a valid application at least once a year for a hunt permit-tag or a bonus point for a specific genus consecutively for a five-year period shall accrue a loyalty bonus point",
+       "quote": "1. An applicant who submits a valid application at least once a year for a hunt permit-tag or a bonus point for a specific genus consecutively for a five-year period shall accrue a loyalty bonus point for that genus.",
+       "regulations_id": "AZ-2026-27-p088-r12-4-107-amended-bonus-point-system",
+       "law_and_rules_book": {
+        "file": "26-0723-Law-and-Rules-Book.pdf",
+        "page": 123,
+        "regulations_id": "AZ-LAWBOOK-p122-r12-4-107-bonus-point-system"
+       }
+      },
+      {
+       "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+       "page": 88,
+       "line": "3. An applicant who fails to apply in any calendar year for a hunt permit-tag or bonus point for the genus for which the loyalty bonus point was accrued shall forfeit the loyalty bonus point for that ",
+       "quote": "3. An applicant who fails to apply in any calendar year for a hunt permit-tag or bonus point for the genus for which the loyalty bonus point was accrued shall forfeit the loyalty bonus point for that genus.",
+       "regulations_id": "AZ-2026-27-p088-r12-4-107-amended-bonus-point-system",
+       "law_and_rules_book": {
+        "file": "26-0723-Law-and-Rules-Book.pdf",
+        "page": 123,
+        "regulations_id": "AZ-LAWBOOK-p122-r12-4-107-bonus-point-system"
+       }
+      }
+     ]
+    },
+    {
+     "step": "hunter education bonus point",
+     "what": "One permanent bonus point for each genus on first graduation from hunter education (after Jan. 1, 1980) or the conservation education course (after Jan. 1, 2021); paperwork in 30 days before the deadline.",
+     "source": [
+      {
+       "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+       "page": 88,
+       "line": "J. The Department shall award one permanent bonus point for each genus upon a person’s first graduation from either: 1. A Department-sanctioned Arizona Hunter Education Course completed after January ",
+       "quote": "J. The Department shall award one permanent bonus point for each genus upon a person’s first graduation from either: 1. A Department-sanctioned Arizona Hunter Education Course completed after January 1, 1980, or 2. The Department’s Arizona Conservation Education Course completed after January 1, 2021.",
+       "regulations_id": "AZ-2026-27-p088-r12-4-107-amended-bonus-point-system",
+       "law_and_rules_book": {
+        "file": "26-0723-Law-and-Rules-Book.pdf",
+        "page": 122,
+        "regulations_id": "AZ-LAWBOOK-p122-r12-4-107-bonus-point-system"
+       }
+      },
+      {
+       "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+       "page": 88,
+       "line": "Course paperwork must be received by the Department no less than 30 days before the computer draw application deadline, as specified in the hunt permit-tag application schedule in order for the Depart",
+       "quote": "Course paperwork must be received by the Department no less than 30 days before the computer draw application deadline, as specified in the hunt permit-tag application schedule in order for the Department to assign hunter education bonus points in the next computer draw.",
+       "regulations_id": "AZ-2026-27-p088-r12-4-107-amended-bonus-point-system",
+       "law_and_rules_book": {
+        "file": "26-0723-Law-and-Rules-Book.pdf",
+        "page": 122,
+        "regulations_id": "AZ-LAWBOOK-p122-r12-4-107-bonus-point-system"
+       }
+      }
+     ]
+    },
+    {
+     "step": "youth (C.2.a)",
+     "what": "An unsuccessful applicant age 10 or younger applying for a hunt for wildlife other than big game still gets a bonus point.",
+     "source": [
+      {
+       "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+       "page": 88,
+       "line": "a. The applicant is age 10 or younger, and is applying for a hunt wildlife other than big game; or",
+       "quote": "a. The applicant is age 10 or younger, and is applying for a hunt wildlife other than big game; or",
+       "regulations_id": "AZ-2026-27-p088-r12-4-107-amended-bonus-point-system",
+       "law_and_rules_book": {
+        "file": "26-0723-Law-and-Rules-Book.pdf",
+        "page": 122,
+        "regulations_id": "AZ-LAWBOOK-p122-r12-4-107-bonus-point-system"
+       }
+      }
+     ]
+    },
+    {
+     "step": "group",
+     "what": "A group uses the average of its members' bonus points, rounded.",
+     "source": [
+      {
+       "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+       "page": 88,
+       "line": "2. When processing a “group” application, as defined under R12-4-104, the Department shall use the average number of bonus points accumulated by all persons in the group, rounded to the nearest whole ",
+       "quote": "2. When processing a “group” application, as defined under R12-4-104, the Department shall use the average number of bonus points accumulated by all persons in the group, rounded to the nearest whole number.",
+       "regulations_id": "AZ-2026-27-p088-r12-4-107-amended-bonus-point-system",
+       "law_and_rules_book": {
+        "file": "26-0723-Law-and-Rules-Book.pdf",
+        "page": 122,
+        "regulations_id": "AZ-LAWBOOK-p122-r12-4-107-bonus-point-system"
+       }
+      }
+     ]
+    }
+   ],
+   "who_can_apply": "Residents and nonresidents with a valid hunting license (nonresidents: Combination Hunt and Fish), 10 or older by the hunt (big game), hunter education if 9 to 13, under the genus bag limit; not open to anyone who has taken the lifetime bag limit for that bighorn sheep subspecies or bison.",
+   "blocks": "One valid application per genus a calendar year (a bonus-point-only application counts). Reaching the bag limit for a genus stops further applications for it that year. Bighorn sheep (each subspecies) and bison: once the lifetime bag limit is taken, no more applications.",
+   "if_not_drawn": "A valid unsuccessful application earns one bonus point. Leftover tags then go first come, first served (see AZ-PE-FIRSTCOME-2026).",
+   "next_draw_ids": [
+    "AZ-PE-FIRSTCOME-2026"
+   ],
+   "group_rules": "Up to four people may apply as a group, with the same hunt numbers in the same order; no one in the group is drawn unless there are tags for all; if one is rejected, all are rejected and no bonus points are awarded. The group uses the average of its bonus points.",
+   "fees": {
+    "application_fee": {
+     "resident": "$13",
+     "nonresident": "$15",
+     "note": "Prices in the table include the application fee."
+    },
+    "tags_as_printed": [
+     {
+      "row": [
+       "Pronghorn Hunt Permit-tag",
+       "$103",
+       "$565",
+       "$103",
+       "$565"
+      ],
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 5
+     },
+     {
+      "row": [
+       "Elk Hunt Permit-tag",
+       "$148",
+       "$665",
+       "$63 7 (for Youth-Only hunts)",
+       "$65 7 (for Youth-Only hunts)"
+      ],
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 5
+     }
+    ],
+    "license_rows_as_printed": [
+     {
+      "row": [
+       "General Hunting 1",
+       "Allows take of small game, fur-bearing animals, predatory animals, nongame animals, and upland game birds. A valid tag or stamp is required for the take of big game animals and migratory game birds.",
+       "$37",
+       "Not available. See Combination."
+      ],
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 5
+     },
+     {
+      "row": [
+       "Combination Hunt and Fish 1,2",
+       "Allows take of all aquatic wildlife statewide, including Community Fishing waters, small game, fur-bearing animals, predatory animals, nongame animals, and upland game birds. A valid tag or stamp is required for the take of big game animals and migratory game birds.",
+       "$57",
+       "$160"
+      ],
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 5
+     },
+     {
+      "row": [
+       "Youth Combination Hunt and Fish 1,2 (ages 10–17)",
+       "Allows take of all aquatic wildlife statewide, including Community Fishing waters, small game, fur-bearing animals, predatory animals, nongame animals, migratory birds and upland game birds. A valid tag is required for the take of big game animals.",
+       "$5",
+       "$5"
+      ],
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 5
+     }
+    ]
+   },
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": null,
+   "hunts_referencing": 320,
+   "notes": [
+    "The 2026 pronghorn and elk draw ran before July 1, 2026, when the amendments to R12-4-114 E2 took effect; the E2 text in force for it is not in AZGFD's files."
+   ],
+   "plain_words_label": "In plain words, by HuntPlan",
+   "plain_words_note": "Fields written as sentences are HuntPlan's short restatements of the AZGFD quotes in `sources`; the quotes are AZGFD's own words, each found on the cited PDF page.",
+   "sources": {
+    "apply_open": [
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 4,
+      "line": "1. The Department will accept Hunt Permit-tag Applications for big game listed above in early to mid-January, unless otherwise not",
+      "quote": "1. The Department will accept Hunt Permit-tag Applications for big game listed above in early to mid-January, unless otherwise not",
+      "regulations_id": "AZ-2026PE-p004-hunt-permit-tag-application-schedule-winter-2026"
+     },
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 8,
+      "line": "The application service will be available in early to mid-January.",
+      "quote": "The application service will be available in early to mid-January.",
+      "regulations_id": "AZ-2026PE-p008-applying-for-a-hunt"
+     }
+    ],
+    "apply_close": [
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 4,
+      "line": "Deadline 11:59 p.m. (Arizona time):",
+      "quote": "Deadline 11:59 p.m. (Arizona time):",
+      "regulations_id": "AZ-2026PE-p004-hunt-permit-tag-application-schedule-winter-2026"
+     },
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 4,
+      "line": "Pronghorn (See note 1) Feb. 3, 2026 April 1, 2026",
+      "quote": "Pronghorn (See note 1) Feb. 3, 2026 April 1, 2026",
+      "regulations_id": "AZ-2026PE-p004-hunt-permit-tag-application-schedule-winter-2026",
+      "cells": [
+       "Pronghorn",
+       "(See note 1)",
+       "Feb. 3, 2026",
+       "April 1, 2026"
+      ]
+     },
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 4,
+      "line": "Elk (See note 1) Feb. 3, 2026 April 1, 2026",
+      "quote": "Elk (See note 1) Feb. 3, 2026 April 1, 2026",
+      "regulations_id": "AZ-2026PE-p004-hunt-permit-tag-application-schedule-winter-2026",
+      "cells": [
+       "Elk",
+       "(See note 1)",
+       "Feb. 3, 2026",
+       "April 1, 2026"
+      ]
+     },
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 4,
+      "line": "eadline dates may be extended in the event of a Department",
+      "quote": "eadline dates may be extended in the event of a Department",
+      "regulations_id": "AZ-2026PE-p004-hunt-permit-tag-application-schedule-winter-2026"
+     }
+    ],
+    "results": [
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 4,
+      "line": "Hunt permit-tags mailed out by:",
+      "quote": "Hunt permit-tags mailed out by:",
+      "regulations_id": "AZ-2026PE-p004-hunt-permit-tag-application-schedule-winter-2026"
+     },
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 4,
+      "line": "Pronghorn (See note 1) Feb. 3, 2026 April 1, 2026",
+      "quote": "Pronghorn (See note 1) Feb. 3, 2026 April 1, 2026",
+      "regulations_id": "AZ-2026PE-p004-hunt-permit-tag-application-schedule-winter-2026",
+      "cells": [
+       "Pronghorn",
+       "(See note 1)",
+       "Feb. 3, 2026",
+       "April 1, 2026"
+      ]
+     },
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 9,
+      "line": "so everyone — including youth — can view their draw results online as soon as they are posted.",
+      "quote": "so everyone — including youth — can view their draw results online as soon as they are posted.",
+      "regulations_id": "AZ-2026PE-p009-want-to-know-if-you-were-drawn"
+     }
+    ],
+    "buy_by": [
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 4,
+      "line": "If your payment is declined at the time of the draw, your application will not be drawn.",
+      "quote": "If your payment is declined at the time of the draw, your application will not be drawn.",
+      "regulations_id": "AZ-2026PE-p004-hunt-permit-tag-application-schedule-winter-2026"
+     },
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 4,
+      "line": "The Department will provide notice on its website when the deadline to update credit cards is finalized.",
+      "quote": "The Department will provide notice on its website when the deadline to update credit cards is finalized.",
+      "regulations_id": "AZ-2026PE-p004-hunt-permit-tag-application-schedule-winter-2026"
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "1. When applying electronically: a. The permit application fee; and b. The license fee, when the applicant does not possess a valid license at the time of application. The applicant shall submit payme",
+      "quote": "1. When applying electronically: a. The permit application fee; and b. The license fee, when the applicant does not possess a valid license at the time of application. The applicant shall submit payment in U.S. currency using valid credit or debit card. c. If an applicant is successful in the computer draw, the Department shall charge the hunt permit-tag fee using the credit or debit card furnished by the applicant.",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     }
+    ],
+    "refund_rules": [
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "The Department shall not refund: 1. A permit application fee. 2. A license fee submitted with a valid application for a hunt permit-tag or bonus point.",
+      "quote": "The Department shall not refund: 1. A permit application fee. 2. A license fee submitted with a valid application for a hunt permit-tag or bonus point.",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     }
+    ],
+    "what_you_apply_for": [
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 93,
+      "line": "C. If the number of hunt permits for a species in a particular hunt area must be limited, a Commission Order establishes a hunt number for that hunt area and a hunt permit-tag is required to take the ",
+      "quote": "C. If the number of hunt permits for a species in a particular hunt area must be limited, a Commission Order establishes a hunt number for that hunt area and a hunt permit-tag is required to take the species in that hunt area.",
+      "regulations_id": "AZ-2026-27-p093-r12-4-114-amended-amendments-to-e2-are-effective",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 135,
+       "regulations_id": "AZ-LAWBOOK-p135-r12-4-114-issuance-of-nonpermit-tags-and-hunt-pe"
+      }
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "G. An applicant shall apply for a specific hunt or a bonus point by the current hunt number.",
+      "quote": "G. An applicant shall apply for a specific hunt or a bonus point by the current hunt number.",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     }
+    ],
+    "choices": [
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 93,
+      "line": "d. The Department shall ensure that all unreserved hunt permit-tags are issued by random selection: i. First, to hunt numbers designated by eligible applicants as their first or second choices; and ii",
+      "quote": "d. The Department shall ensure that all unreserved hunt permit-tags are issued by random selection: i. First, to hunt numbers designated by eligible applicants as their first or second choices; and ii. Next, to hunt numbers designated by eligible applicants as their third, fourth, or fifth choices.",
+      "regulations_id": "AZ-2026-27-p093-r12-4-114-amended-amendments-to-e2-are-effective",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 135,
+       "regulations_id": "AZ-LAWBOOK-p135-r12-4-114-issuance-of-nonpermit-tags-and-hunt-pe"
+      }
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "1. An applicant shall make all hunt choices for the same genus within one application.",
+      "quote": "1. An applicant shall make all hunt choices for the same genus within one application.",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     },
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 8,
+      "line": "You can select a general hunt as your first choice and another weapon type hunt for the same genus as another choice on the same application — just be sure they are in the same numerical series.",
+      "quote": "You can select a general hunt as your first choice and another weapon type hunt for the same genus as another choice on the same application — just be sure they are in the same numerical series.",
+      "regulations_id": "AZ-2026PE-p008-applying-for-a-hunt"
+     }
+    ],
+    "points": [
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 88,
+      "line": "B. The bonus point system grants a person one random number entry in each computer draw for bear, bighorn sheep, bison, deer, elk, javelina, pronghorn, Sandhill crane, or turkey for each bonus point t",
+      "quote": "B. The bonus point system grants a person one random number entry in each computer draw for bear, bighorn sheep, bison, deer, elk, javelina, pronghorn, Sandhill crane, or turkey for each bonus point that person has accumulated under this Section.",
+      "regulations_id": "AZ-2026-27-p088-r12-4-107-amended-bonus-point-system",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 122,
+       "regulations_id": "AZ-LAWBOOK-p122-r12-4-107-bonus-point-system"
+      }
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 93,
+      "line": "a. The Department shall reserve a maximum of 20% of the hunt permit-tags for each hunt number, except as established under subsection (C)(2)(b), for bear, deer, elk, javelina, pronghorn, Sandhill cran",
+      "quote": "a. The Department shall reserve a maximum of 20% of the hunt permit-tags for each hunt number, except as established under subsection (C)(2)(b), for bear, deer, elk, javelina, pronghorn, Sandhill crane, and turkey and reserve a maximum of 20% of the hunt permit-tags for all hunt numbers combined statewide for bighorn sheep and bison to issue to persons who have bonus points and shall issue the hunt permit-tags as established under subsection (C)(2)(c).",
+      "regulations_id": "AZ-2026-27-p093-r12-4-114-amended-amendments-to-e2-are-effective",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 135,
+       "regulations_id": "AZ-LAWBOOK-p135-r12-4-114-issuance-of-nonpermit-tags-and-hunt-pe"
+      }
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 93,
+      "line": "A random number is assigned to each application; an additional random number is assigned to each application for each group bonus point, including the Education and Loyalty bonus points. Only the lowe",
+      "quote": "A random number is assigned to each application; an additional random number is assigned to each application for each group bonus point, including the Education and Loyalty bonus points. Only the lowest random number generated for an application is used in the computer draw process. A new random number is generated for each application for each pass of the computer draw.",
+      "regulations_id": "AZ-2026-27-p093-r12-4-114-amended-amendments-to-e2-are-effective",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 135,
+       "regulations_id": "AZ-LAWBOOK-p135-r12-4-114-issuance-of-nonpermit-tags-and-hunt-pe"
+      }
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 88,
+      "line": "C. The Department shall award one bonus point to an applicant who submits a valid Hunt Permit-tag Application provided the following apply: 1. The application is unsuccessful in the computer draw or t",
+      "quote": "C. The Department shall award one bonus point to an applicant who submits a valid Hunt Permit-tag Application provided the following apply: 1. The application is unsuccessful in the computer draw or the application is for a bonus point only;",
+      "regulations_id": "AZ-2026-27-p088-r12-4-107-amended-bonus-point-system",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 122,
+       "regulations_id": "AZ-LAWBOOK-p122-r12-4-107-bonus-point-system"
+      }
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 88,
+      "line": "a person’s accumulated bonus points for a genus are expended if: 1. The person is issued a hunt permit-tag for that genus in a computer draw; 2. The person fails to submit a Hunt Permit-tag Applicatio",
+      "quote": "a person’s accumulated bonus points for a genus are expended if: 1. The person is issued a hunt permit-tag for that genus in a computer draw; 2. The person fails to submit a Hunt Permit-tag Application for that genus for five consecutive years; or",
+      "regulations_id": "AZ-2026-27-p088-r12-4-107-amended-bonus-point-system",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 122,
+       "regulations_id": "AZ-LAWBOOK-p122-r12-4-107-bonus-point-system"
+      }
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 93,
+      "line": "G. The Department shall not issue under subsection (C)(2)(c), more than half of the hunt permit-tags made available to nonresidents under subsection (E).",
+      "quote": "G. The Department shall not issue under subsection (C)(2)(c), more than half of the hunt permit-tags made available to nonresidents under subsection (E).",
+      "regulations_id": "AZ-2026-27-p093-r12-4-114-amended-amendments-to-e2-are-effective",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 136,
+       "regulations_id": "AZ-LAWBOOK-p135-r12-4-114-issuance-of-nonpermit-tags-and-hunt-pe"
+      }
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 93,
+      "line": "2. For antlerless deer, antlerless elk, antlered deer, any deer, any elk, bull elk, javelina, pronghorn, Sandhill crane, or turkey, no more than 10%, rounded down to the next lowest number, of the tot",
+      "quote": "2. For antlerless deer, antlerless elk, antlered deer, any deer, any elk, bull elk, javelina, pronghorn, Sandhill crane, or turkey, no more than 10%, rounded down to the next lowest number, of the total hunt permit-tags in any hunt number. If a hunt number for antlered deer, bull elk, pronghorn, Sandhill crane, or turkey has 10 or fewer hunt permit-tags, no more than one hunt permit-tag will be made available unless the hunt number has only one hunt permit-tag, then that tag shall only be available to a resident.",
+      "regulations_id": "AZ-2026-27-p093-r12-4-114-amended-amendments-to-e2-are-effective",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 135,
+       "regulations_id": "AZ-LAWBOOK-p135-r12-4-114-issuance-of-nonpermit-tags-and-hunt-pe"
+      }
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 93,
+      "line": "Amendments to E2 are effective July 1, 2026",
+      "quote": "Amendments to E2 are effective July 1, 2026"
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "1. Hunt permit-tag for big game if the person: a. Is at least 10 years of age at the start of the hunt for which the person is applying;",
+      "quote": "1. Hunt permit-tag for big game if the person: a. Is at least 10 years of age at the start of the hunt for which the person is applying;",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "b. Has successfully completed a Department-sanctioned hunter education course by the start date of the hunt for which the person is applying, when the person is between 9 and 14 years of age;",
+      "quote": "b. Has successfully completed a Department-sanctioned hunter education course by the start date of the hunt for which the person is applying, when the person is between 9 and 14 years of age;",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "parts": [
+       {
+        "quote": "b. Has successfully completed a Department-sanctioned hunter education course by the start date of",
+        "page": 87
+       },
+       {
+        "quote": "the hunt for which the person is applying, when the person is between 9 and 14 years of age;",
+        "page": 87
+       }
+      ],
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "c. Has not reached the bag limit established under subsection (J) for that genus; and",
+      "quote": "c. Has not reached the bag limit established under subsection (J) for that genus; and",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "J. A person shall not apply for a hunt permit-tag for: 1. Rocky Mountain or desert bighorn sheep if the person has met the lifetime bag limit for that sub-species. 2. Bison if the person has met the l",
+      "quote": "J. A person shall not apply for a hunt permit-tag for: 1. Rocky Mountain or desert bighorn sheep if the person has met the lifetime bag limit for that sub-species. 2. Bison if the person has met the lifetime bag limit for that species.",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     },
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 8,
+      "line": "An applicant must have possession of a valid license at the time of entry and the deadline of the application period per R12-4-104. Youth applying for big game hunts must be licensed. If an applicant ",
+      "quote": "An applicant must have possession of a valid license at the time of entry and the deadline of the application period per R12-4-104. Youth applying for big game hunts must be licensed. If an applicant does not have a license that meets that requirement, he or she must purchase the license at the time of application.",
+      "regulations_id": "AZ-2026PE-p008-qualifications"
+     },
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 5,
+      "line": "General Hunting 1 Allows take of small game, fur-bearing animals, predatory animals, nongame animals, and upland game birds. A valid tag or stamp is required for the take of big game animals and migra",
+      "quote": "General Hunting 1 Allows take of small game, fur-bearing animals, predatory animals, nongame animals, and upland game birds. A valid tag or stamp is required for the take of big game animals and migratory game birds. $37 Not available. See Combination.",
+      "regulations_id": "AZ-2026PE-p005-hunt-permit-tag-and-license-fee-information",
+      "cells": [
+       "General Hunting 1",
+       "Allows take of small game, fur-bearing animals, predatory animals, nongame animals, and upland game birds. A valid tag or stamp is required for the take of big game animals and migratory game birds.",
+       "$37",
+       "Not available. See Combination."
+      ]
+     }
+    ],
+    "blocks": [
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "H. An applicant shall submit only one valid application per genus of wildlife for any calendar year, except:",
+      "quote": "H. An applicant shall submit only one valid application per genus of wildlife for any calendar year, except:",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     },
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 8,
+      "line": "No person, including youth, may submit more than one valid application per genus of wildlife in any calendar year, except as specified in R12-4-104(H), when genera are drawn in multiple drawings; howe",
+      "quote": "No person, including youth, may submit more than one valid application per genus of wildlife in any calendar year, except as specified in R12-4-104(H), when genera are drawn in multiple drawings; however the annual bag limit still applies.",
+      "regulations_id": "AZ-2026PE-p008-applying-for-a-hunt"
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "J. A person shall not apply for a hunt permit-tag for: 1. Rocky Mountain or desert bighorn sheep if the person has met the lifetime bag limit for that sub-species. 2. Bison if the person has met the l",
+      "quote": "J. A person shall not apply for a hunt permit-tag for: 1. Rocky Mountain or desert bighorn sheep if the person has met the lifetime bag limit for that sub-species. 2. Bison if the person has met the lifetime bag limit for that species.",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "3. Any species when the person has reached the bag limit for that species during the same calendar year for which the hunt permit-tag applies.",
+      "quote": "3. Any species when the person has reached the bag limit for that species during the same calendar year for which the hunt permit-tag applies.",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "2. For genera that have multiple draws within a single calendar year, a person who successfully draws a hunt permit-tag during an earlier season may apply for a later season for the same genus if the ",
+      "quote": "2. For genera that have multiple draws within a single calendar year, a person who successfully draws a hunt permit-tag during an earlier season may apply for a later season for the same genus if the person has not taken the bag limit for that genus during a preceding hunt in the same calendar year.",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     }
+    ],
+    "if_not_drawn": [
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 8,
+      "line": "Unsuccessful, valid applications will be awarded bonus points.",
+      "quote": "Unsuccessful, valid applications will be awarded bonus points.",
+      "regulations_id": "AZ-2026PE-p008-customers-will-receive-draw-results-online-throu"
+     },
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 8,
+      "line": "Big game hunt permit-tags remaining after the drawing will be issued on a first-come, first-served basis as specified in the Hunt Permit-tag Application Schedule on page 2. First-come permit-tag resul",
+      "quote": "Big game hunt permit-tags remaining after the drawing will be issued on a first-come, first-served basis as specified in the Hunt Permit-tag Application Schedule on page 2. First-come permit-tag results are not posted.",
+      "regulations_id": "AZ-2026PE-p008-customers-will-receive-draw-results-online-throu"
+     }
+    ],
+    "group_rules": [
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "I. All members of a group shall apply for the same hunt numbers and in the same order of preference. 1. No more than four persons may apply as a group. 2. The Department shall not issue a hunt permit-",
+      "quote": "I. All members of a group shall apply for the same hunt numbers and in the same order of preference. 1. No more than four persons may apply as a group. 2. The Department shall not issue a hunt permit-tag to any group member unless sufficient hunt permit-tags are available for all group members.",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     },
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 8,
+      "line": "If any applicant in a group is rejected for any reason, all other applicants in that group will also be rejected and no bonus points will be awarded.",
+      "quote": "If any applicant in a group is rejected for any reason, all other applicants in that group will also be rejected and no bonus points will be awarded.",
+      "regulations_id": "AZ-2026PE-p008-what-happens-to-my-application"
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 88,
+      "line": "2. When processing a “group” application, as defined under R12-4-104, the Department shall use the average number of bonus points accumulated by all persons in the group, rounded to the nearest whole ",
+      "quote": "2. When processing a “group” application, as defined under R12-4-104, the Department shall use the average number of bonus points accumulated by all persons in the group, rounded to the nearest whole number.",
+      "regulations_id": "AZ-2026-27-p088-r12-4-107-amended-bonus-point-system",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 122,
+       "regulations_id": "AZ-LAWBOOK-p122-r12-4-107-bonus-point-system"
+      }
+     }
+    ],
+    "fees": [
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 5,
+      "line": "prices shown include a $13 application fee per applicant",
+      "quote": "prices shown include a $13 application fee per applicant",
+      "regulations_id": "AZ-2026PE-p005-hunt-permit-tag-and-license-fee-information"
+     },
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 5,
+      "line": "and a $15 application fee per applicant for non-residents.",
+      "quote": "and a $15 application fee per applicant for non-residents.",
+      "regulations_id": "AZ-2026PE-p005-hunt-permit-tag-and-license-fee-information"
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "what": "A hunting license valid on the last day of the application deadline (buy it with the application if you don't have one)",
+     "short": "hunting license valid on deadline day (or buy it with the application)",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "an appropriate hunting license (General Hunting, Combination Hunt and Fish, or Youth Combination Hunt and Fish; not the Short-term Combination license)",
+     "when": "must already hold",
+     "if_not_met": "If an applicant does not possess an appropriate hunting license that meets the requirements of this subsection, the applicant shall purchase the license at the time of application.",
+     "if_not_met_source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "If an applicant does not possess an appropriate hunting license that meets the requirements of this subsection, the applicant shall purchase the license at the time of application.",
+      "quote": "If an applicant does not possess an appropriate hunting license that meets the requirements of this subsection, the applicant shall purchase the license at the time of application.",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     },
+     "source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "K. To participate in: 1. The computer draw system, an applicant shall possess an appropriate hunting license that shall be valid, either: a. On the last day of the application deadline for that comput",
+      "quote": "K. To participate in: 1. The computer draw system, an applicant shall possess an appropriate hunting license that shall be valid, either: a. On the last day of the application deadline for that computer draw, as established by the hunt permit-tag application schedule published by the Department, or",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     }
+    },
+    {
+     "step": 2,
+     "residency": "nonresident",
+     "what": "Nonresidents: the Combination Hunt and Fish license (the General Hunting license is \"Not available\" to nonresidents)",
+     "short": "nonresident Combination Hunt and Fish license",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "Combination Hunt and Fish (nonresident)",
+     "when": "must buy before applying",
+     "if_not_met": "An applicant must have possession of a valid license at the time of entry and the deadline of the application period per R12-4-104. Youth applying for big game hunts must be licensed. If an applicant does not have a license that meets that requirement, he or she must purchase the license at the time of application.",
+     "if_not_met_source": {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 8,
+      "line": "An applicant must have possession of a valid license at the time of entry and the deadline of the application period per R12-4-104. Youth applying for big game hunts must be licensed. If an applicant ",
+      "quote": "An applicant must have possession of a valid license at the time of entry and the deadline of the application period per R12-4-104. Youth applying for big game hunts must be licensed. If an applicant does not have a license that meets that requirement, he or she must purchase the license at the time of application.",
+      "regulations_id": "AZ-2026PE-p008-qualifications"
+     },
+     "source": {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 5,
+      "line": "General Hunting 1 Allows take of small game, fur-bearing animals, predatory animals, nongame animals, and upland game birds. A valid tag or stamp is required for the take of big game animals and migra",
+      "quote": "General Hunting 1 Allows take of small game, fur-bearing animals, predatory animals, nongame animals, and upland game birds. A valid tag or stamp is required for the take of big game animals and migratory game birds. $37 Not available. See Combination.",
+      "regulations_id": "AZ-2026PE-p005-hunt-permit-tag-and-license-fee-information",
+      "cells": [
+       "General Hunting 1",
+       "Allows take of small game, fur-bearing animals, predatory animals, nongame animals, and upland game birds. A valid tag or stamp is required for the take of big game animals and migratory game birds.",
+       "$37",
+       "Not available. See Combination."
+      ]
+     }
+    },
+    {
+     "step": 3,
+     "residency": "both",
+     "what": "Age: at least 10 years old at the start of the hunt applied for",
+     "short": "10 or older by the hunt",
+     "applies_only_to": "Big game hunts",
+     "draw_id": null,
+     "license": null,
+     "when": "rules out",
+     "if_not_met": "L. The Department shall reject as invalid a Hunt Permit-Tag Application not prepared or submitted in accordance with this Section or not prepared in a legible manner.",
+     "if_not_met_source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "L. The Department shall reject as invalid a Hunt Permit-Tag Application not prepared or submitted in accordance with this Section or not prepared in a legible manner.",
+      "quote": "L. The Department shall reject as invalid a Hunt Permit-Tag Application not prepared or submitted in accordance with this Section or not prepared in a legible manner.",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     },
+     "source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "1. Hunt permit-tag for big game if the person: a. Is at least 10 years of age at the start of the hunt for which the person is applying;",
+      "quote": "1. Hunt permit-tag for big game if the person: a. Is at least 10 years of age at the start of the hunt for which the person is applying;",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     }
+    },
+    {
+     "step": 4,
+     "residency": "both",
+     "what": "Hunter education: a Department-sanctioned hunter education course by the hunt's start date, for applicants between 9 and 14",
+     "short": "hunter education if 9 to 13",
+     "applies_only_to": "Big game hunts",
+     "draw_id": null,
+     "license": "Hunter Education Course completion card",
+     "when": "must already hold",
+     "if_not_met": "No one under the age of 14 may hunt big game without having completed a Hunter Education Course.",
+     "if_not_met_source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 8,
+      "line": "No one under the age of 14 may hunt big game without having completed a Hunter Education Course.",
+      "quote": "No one under the age of 14 may hunt big game without having completed a Hunter Education Course.",
+      "regulations_id": "AZ-2026-27-p008-who-can-go"
+     },
+     "source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "b. Has successfully completed a Department-sanctioned hunter education course by the start date of the hunt for which the person is applying, when the person is between 9 and 14 years of age;",
+      "quote": "b. Has successfully completed a Department-sanctioned hunter education course by the start date of the hunt for which the person is applying, when the person is between 9 and 14 years of age;",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "parts": [
+       {
+        "quote": "b. Has successfully completed a Department-sanctioned hunter education course by the start date of",
+        "page": 87
+       },
+       {
+        "quote": "the hunt for which the person is applying, when the person is between 9 and 14 years of age;",
+        "page": 87
+       }
+      ],
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     }
+    },
+    {
+     "step": 5,
+     "residency": "both",
+     "what": "Not over the bag limit for the genus this year; bighorn sheep and bison: not already taken the lifetime bag limit",
+     "short": "not over the bag limit (sheep/bison: lifetime)",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": null,
+     "when": "rules out",
+     "if_not_met": "L. The Department shall reject as invalid a Hunt Permit-Tag Application not prepared or submitted in accordance with this Section or not prepared in a legible manner.",
+     "if_not_met_source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "L. The Department shall reject as invalid a Hunt Permit-Tag Application not prepared or submitted in accordance with this Section or not prepared in a legible manner.",
+      "quote": "L. The Department shall reject as invalid a Hunt Permit-Tag Application not prepared or submitted in accordance with this Section or not prepared in a legible manner.",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     },
+     "source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "c. Has not reached the bag limit established under subsection (J) for that genus; and",
+      "quote": "c. Has not reached the bag limit established under subsection (J) for that genus; and",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     }
+    },
+    {
+     "step": 6,
+     "residency": "both",
+     "what": "Only one valid application per genus a calendar year (exceptions in R12-4-104 H)",
+     "short": "one application per genus a year",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": null,
+     "when": "rules out",
+     "if_not_met": "L. The Department shall reject as invalid a Hunt Permit-Tag Application not prepared or submitted in accordance with this Section or not prepared in a legible manner.",
+     "if_not_met_source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "L. The Department shall reject as invalid a Hunt Permit-Tag Application not prepared or submitted in accordance with this Section or not prepared in a legible manner.",
+      "quote": "L. The Department shall reject as invalid a Hunt Permit-Tag Application not prepared or submitted in accordance with this Section or not prepared in a legible manner.",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     },
+     "source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "H. An applicant shall submit only one valid application per genus of wildlife for any calendar year, except:",
+      "quote": "H. An applicant shall submit only one valid application per genus of wildlife for any calendar year, except:",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     }
+    },
+    {
+     "step": 7,
+     "residency": "both",
+     "what": "Not suspended or revoked in Arizona",
+     "short": "not suspended or revoked",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": null,
+     "when": "rules out",
+     "if_not_met": "AZGFD does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "d. Is not suspended or revoked in this state as a result of an action under A.R.S. §§ 17-340 or 17-502 at the time the person submits an application.",
+      "quote": "d. Is not suspended or revoked in this state as a result of an action under A.R.S. §§ 17-340 or 17-502 at the time the person submits an application.",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     }
+    },
+    {
+     "step": 8,
+     "residency": "both",
+     "what": "A credit or debit card that is charged for the tag if drawn",
+     "short": "card that works at draw time",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": null,
+     "when": "on the application",
+     "if_not_met": "If your payment is declined at the time of the draw, your application will not be drawn.",
+     "if_not_met_source": {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 4,
+      "line": "If your payment is declined at the time of the draw, your application will not be drawn.",
+      "quote": "If your payment is declined at the time of the draw, your application will not be drawn.",
+      "regulations_id": "AZ-2026PE-p004-hunt-permit-tag-application-schedule-winter-2026"
+     },
+     "source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "1. When applying electronically: a. The permit application fee; and b. The license fee, when the applicant does not possess a valid license at the time of application. The applicant shall submit payme",
+      "quote": "1. When applying electronically: a. The permit application fee; and b. The license fee, when the applicant does not possess a valid license at the time of application. The applicant shall submit payment in U.S. currency using valid credit or debit card. c. If an applicant is successful in the computer draw, the Department shall charge the hunt permit-tag fee using the credit or debit card furnished by the applicant.",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     }
+    },
+    {
+     "step": 9,
+     "residency": "both",
+     "what": "A Pioneer license (the table heading reads \"PIONEER LICENSE REQUIRED, SEE R12-4-318\")",
+     "short": "Pioneer license required (R12-4-318)",
+     "applies_only_to": "Pioneer one-horned bighorn sheep hunts",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "AZGFD does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 42,
+      "line": "PIONEER LICENSE REQUIRED, SEE R12-4-318",
+      "quote": "PIONEER LICENSE REQUIRED, SEE R12-4-318"
+     }
+    },
+    {
+     "step": 10,
+     "residency": "both",
+     "what": "A Challenged Hunter Access Mobility Permit (CHAMP), R12-4-217",
+     "short": "CHAMP permit required (R12-4-217)",
+     "applies_only_to": "CHAMP hunts",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "AZGFD does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 32,
+      "line": "CHALLENGED HUNTER ACCESS MOBILITY PERMIT REQUIRED, SEE R12-4-217",
+      "quote": "CHALLENGED HUNTER ACCESS MOBILITY PERMIT REQUIRED, SEE R12-4-217"
+     }
+    },
+    {
+     "step": 11,
+     "residency": "both",
+     "what": "Youth only: eligible up to the 18th birthday",
+     "short": "youth only",
+     "applies_only_to": "Youth-only hunts",
+     "draw_id": null,
+     "license": null,
+     "when": "rules out",
+     "if_not_met": "AZGFD does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "26-0723-Law-and-Rules-Book.pdf",
+      "page": 195,
+      "line": "A “youth-only hunt” shall be under the age of 18.",
+      "quote": "A “youth-only hunt” shall be under the age of 18.",
+      "regulations_id": "AZ-LAWBOOK-p195-r12-4-318-seasons-for-lawfully-taking-wild-mamma"
+     }
+    },
+    {
+     "step": 12,
+     "residency": "both",
+     "what": "Hopi Tribal members only; Hopi hunt numbers come from the Hopi Tribe",
+     "short": "Hopi Tribal members only (note 31)",
+     "applies_only_to": "Hopi Trust lands hunts (note 31)",
+     "draw_id": null,
+     "license": null,
+     "when": "rules out",
+     "if_not_met": "AZGFD does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 69,
+      "line": "Non-Hopi Tribal members cannot apply for these hunts.",
+      "quote": "Non-Hopi Tribal members cannot apply for these hunts.",
+      "regulations_id": "AZ-2026-27-p069-note-31"
+     }
+    },
+    {
+     "step": 13,
+     "residency": "both",
+     "what": "Qualify as a Camp Navajo 'Authorized Participant'; hunt numbers come from the National Guard website",
+     "short": "Camp Navajo Authorized Participants only (note 5)",
+     "applies_only_to": "Camp Navajo hunts (note 5)",
+     "draw_id": null,
+     "license": null,
+     "when": "rules out",
+     "if_not_met": "AZGFD does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 67,
+      "line": "who meet the qualifications as ‘Authorized Participants’ according to the installation hunting policies outlined on the National Guard Website.",
+      "quote": "who meet the qualifications as ‘Authorized Participants’ according to the installation hunting policies outlined on the National Guard Website.",
+      "regulations_id": "AZ-2026-27-p067-note-5"
+     }
+    },
+    {
+     "step": 14,
+     "residency": "both",
+     "what": "Military and Fort Huachuca civilian personnel holding a valid Fort Huachuca post hunting permit",
+     "short": "Fort Huachuca personnel with a post hunting permit only (note 8)",
+     "applies_only_to": "Fort Huachuca hunts (note 8)",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "AZGFD does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 67,
+      "line": "open to hunting only to properly licensed military and Fort Huachuca civilian personnel holding a valid Fort Huachuca post hunting permit.",
+      "quote": "open to hunting only to properly licensed military and Fort Huachuca civilian personnel holding a valid Fort Huachuca post hunting permit.",
+      "regulations_id": "AZ-2026-27-p067-note-8",
+      "parts": [
+       {
+        "quote": "open to hunting only to properly licensed military and Fort",
+        "page": 67
+       },
+       {
+        "quote": "Huachuca civilian personnel holding a valid Fort Huachuca post hunting permit.",
+        "page": 67
+       }
+      ]
+     }
+    }
+   ],
+   "requires_none_reason": null,
+   "requires_note": "Arizona prints no draw that must be won first and no license a nonresident must draw before applying; the steps are the license, age, hunter education, bag limit and one-application-per-genus rules that apply to everyone, the nonresident license type, and the hunt-only conditions marked applies_only_to.",
+   "nonresident_limits": {
+    "rule": "R12-4-114 E, G",
+    "plain_words": "Nonresidents: at most half of their share in the bonus pass (R12-4-114 G). The 10% cap is in R12-4-114 E.2, but the booklet marks E2 as amended effective July 1, 2026, after this March 2026 draw, and the earlier E2 text is not in AZGFD's files, so HuntPlan does not state the nonresident share for this draw.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": [
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 93,
+      "line": "2. For antlerless deer, antlerless elk, antlered deer, any deer, any elk, bull elk, javelina, pronghorn, Sandhill crane, or turkey, no more than 10%, rounded down to the next lowest number, of the tot",
+      "quote": "2. For antlerless deer, antlerless elk, antlered deer, any deer, any elk, bull elk, javelina, pronghorn, Sandhill crane, or turkey, no more than 10%, rounded down to the next lowest number, of the total hunt permit-tags in any hunt number. If a hunt number for antlered deer, bull elk, pronghorn, Sandhill crane, or turkey has 10 or fewer hunt permit-tags, no more than one hunt permit-tag will be made available unless the hunt number has only one hunt permit-tag, then that tag shall only be available to a resident.",
+      "regulations_id": "AZ-2026-27-p093-r12-4-114-amended-amendments-to-e2-are-effective",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 135,
+       "regulations_id": "AZ-LAWBOOK-p135-r12-4-114-issuance-of-nonpermit-tags-and-hunt-pe"
+      }
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 93,
+      "line": "1. For bighorn sheep and bison, no more than one hunt permit-tag or 10% of the total hunt permit-tags, whichever is greater, for bighorn sheep or bison in any computer draw. The Department shall not m",
+      "quote": "1. For bighorn sheep and bison, no more than one hunt permit-tag or 10% of the total hunt permit-tags, whichever is greater, for bighorn sheep or bison in any computer draw. The Department shall not make available more than 50% nor more than two bighorn sheep or bison hunt permit-tags of the total in any hunt number.",
+      "regulations_id": "AZ-2026-27-p093-r12-4-114-amended-amendments-to-e2-are-effective",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 135,
+       "regulations_id": "AZ-LAWBOOK-p135-r12-4-114-issuance-of-nonpermit-tags-and-hunt-pe"
+      }
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 93,
+      "line": "G. The Department shall not issue under subsection (C)(2)(c), more than half of the hunt permit-tags made available to nonresidents under subsection (E).",
+      "quote": "G. The Department shall not issue under subsection (C)(2)(c), more than half of the hunt permit-tags made available to nonresidents under subsection (E).",
+      "regulations_id": "AZ-2026-27-p093-r12-4-114-amended-amendments-to-e2-are-effective",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 136,
+       "regulations_id": "AZ-LAWBOOK-p135-r12-4-114-issuance-of-nonpermit-tags-and-hunt-pe"
+      }
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 93,
+      "line": "F. The Commission may, at a public meeting, increase the number of hunt permit-tags issued to nonresidents in a computer draw when necessary to meet management objectives.",
+      "quote": "F. The Commission may, at a public meeting, increase the number of hunt permit-tags issued to nonresidents in a computer draw when necessary to meet management objectives.",
+      "regulations_id": "AZ-2026-27-p093-r12-4-114-amended-amendments-to-e2-are-effective",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 135,
+       "regulations_id": "AZ-LAWBOOK-p135-r12-4-114-issuance-of-nonpermit-tags-and-hunt-pe"
+      }
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 93,
+      "line": "Amendments to E2 are effective July 1, 2026",
+      "quote": "Amendments to E2 are effective July 1, 2026"
+     }
+    ]
+   }
+  },
+  {
+   "state": "AZ",
+   "year": 2026,
+   "draw_id": "AZ-PE-FIRSTCOME-2026",
+   "name": "First come: leftover hunt permit-tags after the Pronghorn and Elk draw",
+   "kind": "first-come",
+   "status": "published",
+   "species": [
+    "pronghorn",
+    "elk"
+   ],
+   "residency": "both",
+   "season_year": 2026,
+   "apply_open": {
+    "date": "2026-03-16",
+    "time": "08:00",
+    "time_zone": "Arizona time",
+    "as_printed": "March 16, 2026",
+    "note": "By mail on or after this date; at Department offices from March 23, 2026 (8:00 a.m. Arizona time)."
+   },
+   "apply_close": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": null,
+    "note": "No closing date printed; permits are issued while they last."
+   },
+   "results": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": null,
+    "note": "First-come results are not posted; a successful applicant gets the tag in the mail within 10-15 business days."
+   },
+   "buy_by": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": null,
+    "note": "Paid with the application (a completed application at an office, or by mail)."
+   },
+   "refund_rules": null,
+   "what_you_apply_for": "The hunt number of a hunt with permits left after the draw (AZGFD's leftover list, online or at offices).",
+   "code_format": {
+    "pattern": "^\\d{4}$",
+    "description": "AZGFD hunt number as printed in the Hunt No. column",
+    "examples": [
+     {
+      "code": "2001",
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 12,
+      "line": "2001 Sep 4 - Sep 13, 2026 1 Buck pronghorn 32"
+     },
+     {
+      "code": "2002",
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 12,
+      "line": "2002 Sep 4 - Sep 13, 2026 2A Buck pronghorn 15"
+     },
+     {
+      "code": "2003",
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 12,
+      "line": "2003 Sep 4 - Sep 13, 2026 2C Buck pronghorn 5"
+     }
+    ]
+   },
+   "takes_codes": true,
+   "choices": "AZGFD does not print a number of choices for first-come applications.",
+   "points": "No bonus points are used, spent or earned: a first-come tag does not expend bonus points, and an unsuccessful first-come application earns none.",
+   "points_by_step": [
+    {
+     "step": "drawn",
+     "what": "Bonus points are not spent.",
+     "source": [
+      {
+       "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+       "page": 88,
+       "line": "H. An applicant issued a first-come, first-served hunt permit-tag under R12-4-114(C)(2)(e) after the computer draw does not expend bonus points for that genus.",
+       "quote": "H. An applicant issued a first-come, first-served hunt permit-tag under R12-4-114(C)(2)(e) after the computer draw does not expend bonus points for that genus.",
+       "regulations_id": "AZ-2026-27-p088-r12-4-107-amended-bonus-point-system",
+       "law_and_rules_book": {
+        "file": "26-0723-Law-and-Rules-Book.pdf",
+        "page": 122,
+        "regulations_id": "AZ-LAWBOOK-p122-r12-4-107-bonus-point-system"
+       }
+      }
+     ]
+    },
+    {
+     "step": "not successful",
+     "what": "No bonus point.",
+     "source": [
+      {
+       "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+       "page": 88,
+       "line": "I. An applicant who is unsuccessful for a first-come, first-served hunt permit-tag made available by the Department after the computer draw is not eligible to receive a bonus point.",
+       "quote": "I. An applicant who is unsuccessful for a first-come, first-served hunt permit-tag made available by the Department after the computer draw is not eligible to receive a bonus point.",
+       "regulations_id": "AZ-2026-27-p088-r12-4-107-amended-bonus-point-system",
+       "parts": [
+        {
+         "quote": "I. An applicant who is unsuccessful for a first-come, first-served hunt permit-tag made available by the Department",
+         "page": 88
+        },
+        {
+         "quote": "after the computer draw is not eligible to receive a bonus point.",
+         "page": 88
+        }
+       ],
+       "law_and_rules_book": {
+        "file": "26-0723-Law-and-Rules-Book.pdf",
+        "page": 122,
+        "regulations_id": "AZ-LAWBOOK-p122-r12-4-107-bonus-point-system"
+       }
+      },
+      {
+       "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+       "page": 88,
+       "line": "3. The application is not for a hunt permit-tag leftover after the computer draw and available on a first-come, first-served basis as established under R12-4-114;",
+       "quote": "3. The application is not for a hunt permit-tag leftover after the computer draw and available on a first-come, first-served basis as established under R12-4-114;",
+       "regulations_id": "AZ-2026-27-p088-r12-4-107-amended-bonus-point-system",
+       "law_and_rules_book": {
+        "file": "26-0723-Law-and-Rules-Book.pdf",
+        "page": 122,
+        "regulations_id": "AZ-LAWBOOK-p122-r12-4-107-bonus-point-system"
+       }
+      }
+     ]
+    }
+   ],
+   "who_can_apply": "Residents and nonresidents with a valid license, one application per genus (javelina excepted), within the bag limit.",
+   "blocks": "No person, youth included, may submit more than one valid first-come application per genus (javelina excepted).",
+   "if_not_drawn": "AZGFD prints no later sale for these tags; surrendered tags may also be offered first come (R12-4-118 F.4).",
+   "next_draw_ids": [],
+   "group_rules": null,
+   "fees": null,
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": null,
+   "hunts_referencing": 282,
+   "notes": [],
+   "plain_words_label": "In plain words, by HuntPlan",
+   "plain_words_note": "Fields written as sentences are HuntPlan's short restatements of the AZGFD quotes in `sources`; the quotes are AZGFD's own words, each found on the cited PDF page.",
+   "sources": {
+    "apply_open": [
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 4,
+      "line": "Applications accepted by mail on or after 8:00 a.m. (Arizona time):",
+      "quote": "Applications accepted by mail on or after 8:00 a.m. (Arizona time):",
+      "regulations_id": "AZ-2026PE-p004-hunt-permit-tag-application-schedule-winter-2026"
+     },
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 4,
+      "line": "Permits available for purchase with a completed application at all Department offices after 8:00 a.m. (Arizona time):",
+      "quote": "Permits available for purchase with a completed application at all Department offices after 8:00 a.m. (Arizona time):",
+      "regulations_id": "AZ-2026PE-p004-hunt-permit-tag-application-schedule-winter-2026"
+     },
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 4,
+      "line": "Pronghorn March 16, 2026 March 23, 2026",
+      "quote": "Pronghorn March 16, 2026 March 23, 2026",
+      "regulations_id": "AZ-2026PE-p004-hunt-permit-tag-application-schedule-winter-2026",
+      "cells": [
+       "Pronghorn",
+       "March 16, 2026",
+       "March 23, 2026"
+      ]
+     },
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 4,
+      "line": "Elk March 16, 2026 March 23, 2026",
+      "quote": "Elk March 16, 2026 March 23, 2026",
+      "regulations_id": "AZ-2026PE-p004-hunt-permit-tag-application-schedule-winter-2026",
+      "cells": [
+       "Elk",
+       "March 16, 2026",
+       "March 23, 2026"
+      ]
+     }
+    ],
+    "results": [
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 8,
+      "line": "Big game hunt permit-tags remaining after the drawing will be issued on a first-come, first-served basis as specified in the Hunt Permit-tag Application Schedule on page 2. First-come permit-tag resul",
+      "quote": "Big game hunt permit-tags remaining after the drawing will be issued on a first-come, first-served basis as specified in the Hunt Permit-tag Application Schedule on page 2. First-come permit-tag results are not posted.",
+      "regulations_id": "AZ-2026PE-p008-customers-will-receive-draw-results-online-throu"
+     }
+    ],
+    "what_you_apply_for": [
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 93,
+      "line": "f. If the bag limit is more than one per calendar year, or if there are unissued hunt permit-tags remaining after the random computer draw, the Department shall ensure these hunt permit-tags are avail",
+      "quote": "f. If the bag limit is more than one per calendar year, or if there are unissued hunt permit-tags remaining after the random computer draw, the Department shall ensure these hunt permit-tags are available on a first-come, first-served basis as specified in the annual hunt permit-tag application schedule.",
+      "regulations_id": "AZ-2026-27-p093-r12-4-114-amended-amendments-to-e2-are-effective",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 135,
+       "regulations_id": "AZ-LAWBOOK-p135-r12-4-114-issuance-of-nonpermit-tags-and-hunt-pe"
+      }
+     },
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 4,
+      "line": "3. First come permits are issued if available and will sell very quick",
+      "quote": "3. First come permits are issued if available and will sell very quick",
+      "regulations_id": "AZ-2026PE-p004-hunt-permit-tag-application-schedule-winter-2026"
+     }
+    ],
+    "points": [
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 88,
+      "line": "H. An applicant issued a first-come, first-served hunt permit-tag under R12-4-114(C)(2)(e) after the computer draw does not expend bonus points for that genus.",
+      "quote": "H. An applicant issued a first-come, first-served hunt permit-tag under R12-4-114(C)(2)(e) after the computer draw does not expend bonus points for that genus.",
+      "regulations_id": "AZ-2026-27-p088-r12-4-107-amended-bonus-point-system",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 122,
+       "regulations_id": "AZ-LAWBOOK-p122-r12-4-107-bonus-point-system"
+      }
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 88,
+      "line": "I. An applicant who is unsuccessful for a first-come, first-served hunt permit-tag made available by the Department after the computer draw is not eligible to receive a bonus point.",
+      "quote": "I. An applicant who is unsuccessful for a first-come, first-served hunt permit-tag made available by the Department after the computer draw is not eligible to receive a bonus point.",
+      "regulations_id": "AZ-2026-27-p088-r12-4-107-amended-bonus-point-system",
+      "parts": [
+       {
+        "quote": "I. An applicant who is unsuccessful for a first-come, first-served hunt permit-tag made available by the Department",
+        "page": 88
+       },
+       {
+        "quote": "after the computer draw is not eligible to receive a bonus point.",
+        "page": 88
+       }
+      ],
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 122,
+       "regulations_id": "AZ-LAWBOOK-p122-r12-4-107-bonus-point-system"
+      }
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 88,
+      "line": "3. The application is not for a hunt permit-tag leftover after the computer draw and available on a first-come, first-served basis as established under R12-4-114;",
+      "quote": "3. The application is not for a hunt permit-tag leftover after the computer draw and available on a first-come, first-served basis as established under R12-4-114;",
+      "regulations_id": "AZ-2026-27-p088-r12-4-107-amended-bonus-point-system",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 122,
+       "regulations_id": "AZ-LAWBOOK-p122-r12-4-107-bonus-point-system"
+      }
+     }
+    ],
+    "blocks": [
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 4,
+      "line": "may submit more than one valid application per genus for the First Come process, with the exception of javelina",
+      "quote": "may submit more than one valid application per genus for the First Come process, with the exception of javelina",
+      "regulations_id": "AZ-2026PE-p004-hunt-permit-tag-application-schedule-winter-2026"
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "1. If the bag limit is one per calendar year, an unsuccessful applicant may re-apply for remaining hunt permit-tags in unfilled hunt areas, as specified in the hunt permit-tag application schedule.",
+      "quote": "1. If the bag limit is one per calendar year, an unsuccessful applicant may re-apply for remaining hunt permit-tags in unfilled hunt areas, as specified in the hunt permit-tag application schedule.",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "3. If the bag limit is more than one per calendar year, a person may apply for remaining hunt permit-tags in unfilled hunt areas as specified in the hunt permit-tag application schedule.",
+      "quote": "3. If the bag limit is more than one per calendar year, a person may apply for remaining hunt permit-tags in unfilled hunt areas as specified in the hunt permit-tag application schedule.",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     }
+    ],
+    "buy_by": [
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 4,
+      "line": "To submit first come applications by U.S. mail only, please send to: 5000 W. Carefree Highway, Phoenix, AZ 85086, ATTN: DRAW/FIRST COME.",
+      "quote": "To submit first come applications by U.S. mail only, please send to: 5000 W. Carefree Highway, Phoenix, AZ 85086, ATTN: DRAW/FIRST COME.",
+      "regulations_id": "AZ-2026PE-p004-hunt-permit-tag-application-schedule-winter-2026"
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "what": "Permits left after the draw",
+     "short": "tags left after the draw",
+     "applies_only_to": null,
+     "draw_id": "AZ-PE-2026",
+     "license": null,
+     "when": "after that draw",
+     "if_not_met": "AZGFD does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 8,
+      "line": "Big game hunt permit-tags remaining after the drawing will be issued on a first-come, first-served basis as specified in the Hunt Permit-tag Application Schedule on page 2. First-come permit-tag resul",
+      "quote": "Big game hunt permit-tags remaining after the drawing will be issued on a first-come, first-served basis as specified in the Hunt Permit-tag Application Schedule on page 2. First-come permit-tag results are not posted.",
+      "regulations_id": "AZ-2026PE-p008-customers-will-receive-draw-results-online-throu"
+     }
+    },
+    {
+     "step": 2,
+     "residency": "both",
+     "what": "A valid hunting license (nonresidents: Combination Hunt and Fish)",
+     "short": "hunting license",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "hunting license",
+     "when": "must already hold",
+     "if_not_met": "If an applicant does not possess an appropriate hunting license that meets the requirements of this subsection, the applicant shall purchase the license at the time of application.",
+     "if_not_met_source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "If an applicant does not possess an appropriate hunting license that meets the requirements of this subsection, the applicant shall purchase the license at the time of application.",
+      "quote": "If an applicant does not possess an appropriate hunting license that meets the requirements of this subsection, the applicant shall purchase the license at the time of application.",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     },
+     "source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "K. To participate in: 1. The computer draw system, an applicant shall possess an appropriate hunting license that shall be valid, either: a. On the last day of the application deadline for that comput",
+      "quote": "K. To participate in: 1. The computer draw system, an applicant shall possess an appropriate hunting license that shall be valid, either: a. On the last day of the application deadline for that computer draw, as established by the hunt permit-tag application schedule published by the Department, or",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     }
+    },
+    {
+     "step": 3,
+     "residency": "both",
+     "what": "One first-come application per genus (javelina excepted)",
+     "short": "one first-come application per genus",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": null,
+     "when": "rules out",
+     "if_not_met": "AZGFD does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 4,
+      "line": "may submit more than one valid application per genus for the First Come process, with the exception of javelina",
+      "quote": "may submit more than one valid application per genus for the First Come process, with the exception of javelina",
+      "regulations_id": "AZ-2026PE-p004-hunt-permit-tag-application-schedule-winter-2026"
+     }
+    },
+    {
+     "step": 4,
+     "residency": "both",
+     "what": "Not over the bag limit for the genus",
+     "short": "within the bag limit",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": null,
+     "when": "rules out",
+     "if_not_met": "L. The Department shall reject as invalid a Hunt Permit-Tag Application not prepared or submitted in accordance with this Section or not prepared in a legible manner.",
+     "if_not_met_source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "L. The Department shall reject as invalid a Hunt Permit-Tag Application not prepared or submitted in accordance with this Section or not prepared in a legible manner.",
+      "quote": "L. The Department shall reject as invalid a Hunt Permit-Tag Application not prepared or submitted in accordance with this Section or not prepared in a legible manner.",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     },
+     "source": {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "line": "3. Any species when the person has reached the bag limit for that species during the same calendar year for which the hunt permit-tag applies.",
+      "quote": "3. Any species when the person has reached the bag limit for that species during the same calendar year for which the hunt permit-tag applies.",
+      "regulations_id": "AZ-2026-27-p087-r12-4-104-amended-application-procedures-for-iss",
+      "law_and_rules_book": {
+       "file": "26-0723-Law-and-Rules-Book.pdf",
+       "page": 116,
+       "regulations_id": "AZ-LAWBOOK-p116-r12-4-104-application-procedures-for-issuance-of"
+      }
+     }
+    }
+   ],
+   "requires_none_reason": null,
+   "requires_note": null
+  }
+ ]
+}

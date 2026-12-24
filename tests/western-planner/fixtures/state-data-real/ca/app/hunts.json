@@ -1,0 +1,262 @@
+{
+ "state": "CA",
+ "file": "hunts",
+ "format": "_shared/APP_FORMAT.md",
+ "join_key_used": "hunt_id",
+ "fixture_of": {
+  "path": "/home/user/orhuntplan/state-data/ca/app/hunts.json",
+  "records_selected": 1,
+  "original_indexes": [
+   0
+  ],
+  "selection": "C deer"
+ },
+ "record_count": 1,
+ "records": [
+  {
+   "state": "CA",
+   "year": 2026,
+   "hunt_id": "C",
+   "name": "C1 Zone General Seasons - Buck; C2 Zone General Seasons - Buck; C3 Zone General Seasons - Buck; C4 Zone General Seasons - Buck",
+   "species": "deer",
+   "units": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "area_text": "Shall include all of Zones C-1, C-2, C-3, and C-4 (see subsections 360(a)(3)(A)1. through 4.). 1. Zone C-1. In that portion of Siskiyou County within a line beginning at the California-Oregon state line and its intersection with Interstate 5; south on Interstate 5 to Highway 97 at Weed; north and east on Highway 97 to the intersection with the California-Oregon state line; west on the California-Oregon state line to the point of beginning. 2. Zone C-2. In those portions of Shasta and Siskiyou counties within a line beginning at the junction of Interstate 5 and Highway 89 south of the town of Mt. Shasta; east and south on Highway 89 to the Pit River at Lake Britton; west and south along the Pit River to Interstate 5 at Shasta Lake; north on Interstate 5 to the point of beginning. 3. Zone C-3. In that portion of Shasta County within a line beginning at the intersection of Cottonwood Creek and Interstate 5 at Cottonwood; north on Interstate 5 to the Pit River at Shasta Lake; east and north on the Pit River to Highway 89 at Lake Britton; south on Highway 89 to Highway 44 at Old Station; south and west on Highway 44 to the North Fork of Battle Creek; southwest on the North Fork of Battle Creek to Battle Creek; west on Battle Creek to the Sacramento River; north on the Sacramento River to the mouth of Cottonwood Creek; west on Cottonwood Creek to the point of beginning. 4. Zone C-4. In those portions of Butte, Glenn, Lassen, Plumas, Shasta, and Tehama counties within a line beginning at the junction of Interstate 5 and Cottonwood Creek at Cottonwood; east on Cottonwood Creek to the Sacramento River; south on the Sacramento River to Battle Creek; east on Battle Creek to the North Fork of Battle Creek; northeast on the North Fork of Battle Creek to Highway 44; east on Highway 44 to Highway 89 at the north entrance of Lassen Volcanic National Park; north and east on Highway 89 and 44 to the junction of Highway 44 at Old Station; south and east on Highway 44 to Highway 36 west of Susanville; west on Highway 36 to Highway 147 near Westwood; south on Highway 147 to Highway 89; south on Highway 89 to Highway 70; south-west on Highway 70 to Highway 162 at Oroville; west on Highway 162 to Interstate 5; north on Interstate 5 to Cottonwood Creek to the point of beginning.",
+   "weapon": "general methods",
+   "season_dates": [
+    {
+     "open": "2026-09-19",
+     "close": "2026-10-18",
+     "text": "Sep 19 - Oct 18",
+     "season": "general",
+     "unit": "C1"
+    },
+    {
+     "open": "2026-09-19",
+     "close": "2026-10-25",
+     "text": "Sep 19 - Oct 25",
+     "season": "general",
+     "unit": "C2"
+    },
+    {
+     "open": "2026-09-19",
+     "close": "2026-10-25",
+     "text": "Sep 19 - Oct 25",
+     "season": "general",
+     "unit": "C3"
+    },
+    {
+     "open": "2026-09-19",
+     "close": "2026-10-04",
+     "text": "Sep 19 - Oct 4",
+     "season": "general",
+     "unit": "C4"
+    }
+   ],
+   "bag_limit": "One buck, forked horn (see subsection 351(a)) or better, per tag.",
+   "season_type": "controlled",
+   "tags_total": 8150,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "C Tag is valid in zones C1, C2, C3 and C4 General Seasons only.",
+   "source": {
+    "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+    "page": 32,
+    "line": "C1 Zone General Seasons - Buck Sep 19 - Oct 18 For Archery Deer C2 Zone General Seasons - Buck Seasons in the C Sep 19 - Oct 25 C 31% 8,150 ♦ C3 Zone General Seasons - Buck Zones See Hunt Sep 19 - Oct 25 A-1 C4 Zone General Seasons - Buck Sep 19 - Oct 4"
+   },
+   "draws": [
+    {
+     "draw_id": "CA-BGD-DEER-2026",
+     "application_code": "C",
+     "choice_note": "Enter C as 1st choice (preference points count only for the first choice) or as 2nd or 3rd choice on the First-Deer Tag Drawing Application.",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 32,
+      "quote": "C 31% 8,150 ♦",
+      "code_rule": {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 18,
+       "quote": "See page 32 for deer hunt codes."
+      }
+     }
+    },
+    {
+     "draw_id": "CA-DEER-LEFTOVER-2026",
+     "application_code": "C",
+     "choice_note": "Only if C tags remain after the drawing: first come from 8:00 a.m. July 2, 2026.",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 32,
+      "quote": "C 31% 8,150 ♦",
+      "code_rule": {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 18,
+       "quote": "See page 32 for deer hunt codes."
+      }
+     }
+    }
+   ],
+   "youth": {
+    "youth_only": false,
+    "min_age": 12,
+    "max_age": null,
+    "who": "Applicants for deer tags must be at least 12 years of age on or before July 1 of the license year for which they are applying or at the time of application if they are applying after July 1.",
+    "residency": "both",
+    "source": {
+     "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 15,
+     "line": "Applicants for deer tags must be at least 12 years of age on or before July 1 of the license year for which they are applying or at the time of application if they are applying after July 1."
+    },
+    "age_rule": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 15,
+      "line": "Applicants for deer tags must be at least 12 years of age on or before July 1 of the license year for which they are applying or at the time of application if they are applying after July 1."
+     }
+    ],
+    "residency_basis": [
+     {
+      "file": "wildlife.ca.gov_Licensing_Hunting_Items.html",
+      "page": null,
+      "line": "Required for any resident or nonresident less than 16 years of age who takes birds or mammals."
+     }
+    ],
+    "note": "Not a youth-only hunt. CDFW's minimum age for this species' tag or validation. A hunter under 16 hunts on a Junior Hunting License (resident or nonresident).",
+    "ages_note": "min_age and max_age are whole years written by HuntPlan from CDFW's words in `who` and `age_rule` (for example 'less than 16 years of age as of July 1' is written max_age 15); the words are CDFW's."
+   },
+   "steps_note": {
+    "resident": "Buy a 2026-27 Resident Hunting License (hunter education on file) and the First-Deer Tag Drawing Application; 12 or older by July 1, 2026 (Digest p15, p18).",
+    "nonresident": "Buy a 2026-27 Nonresident Hunting License (the Two-Day license is not valid for deer) and the First-Deer Tag Drawing Application; 12 or older by July 1, 2026 (Digest p10, p15, p18).",
+    "source": {
+     "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 18,
+     "quote": "You will need to purchase a California hunting license and the appropriate Big Game Drawing Tag Applications:"
+    },
+    "sources": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 18,
+      "quote": "You will need to purchase a California hunting license and the appropriate Big Game Drawing Tag Applications:"
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 15,
+      "quote": "Applicants for deer tags must be at least 12 years of age on or before July 1 of the license year for which they are applying or at the time of application if they are applying after July 1."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 18,
+      "quote": "Hunter education information must already be on file in your ALDS profile."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 10,
+      "quote": "A 2-Day Nonresident California Hunting License is not valid to hunt bighorn sheep, bear, deer, elk, or pronghorn."
+     }
+    ]
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 8150,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": null,
+    "plain_words": "8,150 tags for this hunt, given out by the Big Game Drawing (premium deer tags are issued by drawing). Last year all its tags were given out in the drawing (♦). If tags are left after the drawing, they go first come from 8:00 a.m. July 2, 2026.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 32,
+     "line": "C1 Zone General Seasons - Buck Sep 19 - Oct 18 For Archery Deer C2 Zone General Seasons - Buck Seasons in the C Sep 19 - Oct 25 C 31% 8,150 ♦ C3 Zone General Seasons - Buck Zones See Hunt Sep 19 - Oct 25 A-1 C4 Zone General Seasons - Buck Sep 19 - Oct 4"
+    },
+    "rule_source": {
+     "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 16,
+     "line": "Each hunt has a tag quota – the total number of tags that can be issued."
+    },
+    "deer_tag_class": "premium",
+    "date_tag_quota_filled_as_printed": "♦",
+    "nonresident_note": "No nonresident share: nonresidents apply for and buy the same deer tags (no nonresident quota, cap or pool is printed).",
+    "rule_sources": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 15,
+      "line": "Premium deer tags are issued by drawing."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 16,
+      "line": "Are any hunt where the quota filled on or before the first business day after July 1, of the previous year."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 17,
+      "line": "If any premium deer hunt tags remain after the Big Game Drawing, First-Deer Tag applicants may apply for any leftover premium deer hunt tags starting at 8:00 a.m. on July 2, 2026."
+     }
+    ],
+    "mark_source": {
+     "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 32,
+     "line": "♦ – Tag quota filled in the 2025 Big Game Drawing conducted on June 10, 2024."
+    }
+   },
+   "extra": {
+    "deer_tag_class": "premium",
+    "digest_table": "2026 PREMIUM DEER HUNTS",
+    "digest_section": "GENERAL ZONES",
+    "zones_named_in_hunt_name": [],
+    "units_valid": [
+     "C1",
+     "C2",
+     "C3",
+     "C4"
+    ],
+    "2025 Estimated Hunter Success (as printed)": "31%",
+    "Date Tag Quota Filled (as printed)": "♦",
+    "digest_season_notes": {
+     "archery": "For Archery Deer Seasons in the C Zones See Hunt A-1"
+    },
+    "regulation_cite": "T14 CCR §360(a)(3)",
+    "regulation_title": "Zone C.",
+    "regulation_season_text": "The seasons for the C Zone shall be those specified for the areas described as C-1, C-2, C-3, and C-4 (see subsections 360(a)(3)(B)1. through 4.). 1. Zone C-1. The season in Zone C-1 shall open on the third Saturday in September and extend for 30 consecutive days. 2. Zone C-2. The season in Zone C-2 shall open on the third Saturday in September and extend for 37 consecutive days. 3. Zone C-3. The season in Zone C-3 shall open on the third Saturday in September and extend for 37 consecutive days. 4. Zone C-4. The season in Zone C-4 shall open on the third Saturday in September and extend for 16 consecutive days.",
+    "regulation_number_of_tags_text": "8,150. Zone C tags are valid in Zones C-1, C-2, C-3, and C-4 during the general sea-son only as described above in subsections 360(a) (3)(B)1. through 4.",
+    "regulation_special_conditions": null,
+    "regulation_parts_as_printed": null,
+    "quota_check": "Digest and booklet agree",
+    "nonresident_rule": {
+     "rule": "Nonresidents apply in the same deer drawing and buy the same deer tags as residents, at the nonresident price. No nonresident quota, cap or separate pool for deer is printed in the Digest or the booklet (rules sheet 5.5).",
+     "quotes": [
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 7,
+       "line": "Nonresident 1st Deer Tag/Application $377.35"
+      },
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 7,
+       "line": "Nonresident 2nd Deer Tag/Application $377.35"
+      },
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 20,
+       "line": "Unsuccessful nonresidents may request a refund of the difference between the fees paid for a nonresident and a resident Deer Tag Drawing Application, if the application was submitted and a deer tag was not issued or if a nonresident deer tag is issued, and all of the following conditions are met:"
+      },
+      {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 10,
+       "line": "A 2-Day Nonresident California Hunting License is not valid to hunt bighorn sheep, bear, deer, elk, or pronghorn."
+      }
+     ]
+    },
+    "data_file": "CA_2026_hunts.json"
+   }
+  }
+ ]
+}

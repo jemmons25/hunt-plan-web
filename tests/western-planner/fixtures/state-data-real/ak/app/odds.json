@@ -1,0 +1,1692 @@
+{
+ "state": "AK",
+ "file": "odds",
+ "format": "_shared/APP_FORMAT.md",
+ "join_key_used": "hunt_key",
+ "fixture_of": {
+  "path": "/home/user/orhuntplan/state-data/ak/app/odds.json",
+  "records_selected": 38,
+  "original_indexes": [
+   231,
+   232,
+   233,
+   234,
+   240,
+   241,
+   242,
+   243,
+   244,
+   245,
+   246,
+   247,
+   248,
+   249,
+   274,
+   391,
+   392,
+   393,
+   394,
+   2059,
+   2060,
+   2061,
+   2062,
+   2068,
+   2069,
+   2070,
+   2071,
+   2072,
+   2073,
+   2074,
+   2075,
+   2076,
+   2077,
+   2082,
+   2206,
+   2207,
+   2208,
+   2209
+  ],
+  "selection": "DM160 moose, DM167 moose, DM335 moose, DM336 moose, DM337 moose, DM338 moose, DM339 moose, DM421 moose, DM837 moose, DM839 moose"
+ },
+ "record_count": 38,
+ "records": [
+  {
+   "state": "AK",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "DM160",
+   "species": "moose",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 384,
+   "tags_available": 2,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": 1,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 20,
+     "line": "DM160 384 2 1"
+    },
+    {
+     "file": "AK_web_hunt_details_DM160_RY2026.html",
+     "page": null,
+     "line": "Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM160",
+    "huntplan_key": "DM160",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": false,
+    "odds_pct_published_text": "1",
+    "drawn_pct_computed_null_reason": "ADF&G does not print how many permits were drawn, so drawn ÷ applicants cannot be worked out. The app shows ADF&G's own '% Drawn'.",
+    "notes": [
+     "ADF&G's 'Apps Received' counts applications, not people: one person may send up to six applications for one species, even all six for the same hunt. ADF&G does not say how many people applied.",
+     "Alaska has no first and second choice split: ADF&G says choice order does not change the chance of being drawn. applicants_first_choice holds all applications received for the hunt number.",
+     "Alaska has no preference or bonus points; the drawing is random by hunt number (rules sheet, heading 1)."
+    ],
+    "agency_hunt_id": "DM160"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "odds_year": null,
+   "hunt_id": "DM160",
+   "species": "moose",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "Not open to residents. ADF&G: 'Nonresidents only'.",
+   "source_lines": [
+    {
+     "file": "AK_web_hunt_details_DM160_RY2026.html",
+     "page": null,
+     "line": "Hunt Number: DM160 | Regulatory Year: 2026 | Hunt Type: Draw | Species: Moose | Legal Animal: One Bull | Number of Permits: Residency Number of Permits Alaska residents To be announced Nonresidents Up to 2 permits Total Number of Permits Available 2 permits | GMU, Area: 6A, Cape Suckling to Palm Point | Season Dates: 09/01/2026 - 11/30/2026 | Residency Restrictions: Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM160",
+    "huntplan_key": "DM160",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": null,
+    "odds_pct_published_text": null,
+    "drawn_pct_computed_null_reason": null,
+    "notes": [],
+    "agency_hunt_id": "DM160"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "DM167",
+   "species": "moose",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": 2199,
+   "tags_available": 8,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 20,
+     "line": "DM167 2199 8 <1"
+    },
+    {
+     "file": "AK_web_hunt_details_DM167_RY2026.html",
+     "page": null,
+     "line": "Alaska residents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM167",
+    "huntplan_key": "DM167",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Alaska residents only",
+    "odds_is_last_years_draw": false,
+    "odds_pct_published_text": "<1",
+    "drawn_pct_computed_null_reason": "ADF&G does not print how many permits were drawn, so drawn ÷ applicants cannot be worked out. The app shows ADF&G's own '% Drawn'.",
+    "notes": [
+     "ADF&G's 'Apps Received' counts applications, not people: one person may send up to six applications for one species, even all six for the same hunt. ADF&G does not say how many people applied.",
+     "Alaska has no first and second choice split: ADF&G says choice order does not change the chance of being drawn. applicants_first_choice holds all applications received for the hunt number.",
+     "Alaska has no preference or bonus points; the drawing is random by hunt number (rules sheet, heading 1).",
+     "ADF&G prints '<1' for this hunt: less than 1 percent. No number is stored."
+    ],
+    "agency_hunt_id": "DM167"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "odds_year": null,
+   "hunt_id": "DM167",
+   "species": "moose",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "Not open to nonresidents. ADF&G: 'Alaska residents only'.",
+   "source_lines": [
+    {
+     "file": "AK_web_hunt_details_DM167_RY2026.html",
+     "page": null,
+     "line": "Hunt Number: DM167 | Regulatory Year: 2026 | Hunt Type: Draw | Species: Moose | Legal Animal: One Bull | Number of Permits: Residency Number of Permits Nonresidents To be announced Alaska residents Up to 8 permits Total Number of Permits Available 8 permits | GMU, Area: 6C, West Copper River Delta | Season Dates: 09/01/2026 - 10/31/2026 | Residency Restrictions: Alaska residents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM167",
+    "huntplan_key": "DM167",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Alaska residents only",
+    "odds_is_last_years_draw": null,
+    "odds_pct_published_text": null,
+    "drawn_pct_computed_null_reason": null,
+    "notes": [],
+    "agency_hunt_id": "DM167"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "DM335",
+   "species": "moose",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 353,
+   "tags_available": 15,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": 4,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 20,
+     "line": "DM335 353 15 4"
+    },
+    {
+     "file": "AK_web_hunt_details_DM335_RY2026.html",
+     "page": null,
+     "line": "Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM335",
+    "huntplan_key": "DM335",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": false,
+    "odds_pct_published_text": "4",
+    "drawn_pct_computed_null_reason": "ADF&G does not print how many permits were drawn, so drawn ÷ applicants cannot be worked out. The app shows ADF&G's own '% Drawn'.",
+    "notes": [
+     "ADF&G's 'Apps Received' counts applications, not people: one person may send up to six applications for one species, even all six for the same hunt. ADF&G does not say how many people applied.",
+     "Alaska has no first and second choice split: ADF&G says choice order does not change the chance of being drawn. applicants_first_choice holds all applications received for the hunt number.",
+     "Alaska has no preference or bonus points; the drawing is random by hunt number (rules sheet, heading 1)."
+    ],
+    "agency_hunt_id": "DM335"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "odds_year": null,
+   "hunt_id": "DM335",
+   "species": "moose",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "Not open to residents. ADF&G: 'Nonresidents only'.",
+   "source_lines": [
+    {
+     "file": "AK_web_hunt_details_DM335_RY2026.html",
+     "page": null,
+     "line": "Hunt Number: DM335 | Regulatory Year: 2026 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Residency Number of Permits Alaska residents To be announced Nonresidents Up to 15 permits Total Number of Permits Available 15 permits | GMU, Area: Unit 13A | Season Dates: 09/01/2026 - 09/20/2026 | Residency Restrictions: Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM335",
+    "huntplan_key": "DM335",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": null,
+    "odds_pct_published_text": null,
+    "drawn_pct_computed_null_reason": null,
+    "notes": [],
+    "agency_hunt_id": "DM335"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "DM336",
+   "species": "moose",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 521,
+   "tags_available": 25,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": 5,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 20,
+     "line": "DM336 521 25 5"
+    },
+    {
+     "file": "AK_web_hunt_details_DM336_RY2026.html",
+     "page": null,
+     "line": "Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM336",
+    "huntplan_key": "DM336",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": false,
+    "odds_pct_published_text": "5",
+    "drawn_pct_computed_null_reason": "ADF&G does not print how many permits were drawn, so drawn ÷ applicants cannot be worked out. The app shows ADF&G's own '% Drawn'.",
+    "notes": [
+     "ADF&G's 'Apps Received' counts applications, not people: one person may send up to six applications for one species, even all six for the same hunt. ADF&G does not say how many people applied.",
+     "Alaska has no first and second choice split: ADF&G says choice order does not change the chance of being drawn. applicants_first_choice holds all applications received for the hunt number.",
+     "Alaska has no preference or bonus points; the drawing is random by hunt number (rules sheet, heading 1)."
+    ],
+    "agency_hunt_id": "DM336"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "odds_year": null,
+   "hunt_id": "DM336",
+   "species": "moose",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "Not open to residents. ADF&G: 'Nonresidents only'.",
+   "source_lines": [
+    {
+     "file": "AK_web_hunt_details_DM336_RY2026.html",
+     "page": null,
+     "line": "Hunt Number: DM336 | Regulatory Year: 2026 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Residency Number of Permits Alaska residents To be announced Nonresidents Up to 25 permits Total Number of Permits Available 25 permits | GMU, Area: Unit 13B | Season Dates: 09/01/2026 - 09/20/2026 | Residency Restrictions: Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM336",
+    "huntplan_key": "DM336",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": null,
+    "odds_pct_published_text": null,
+    "drawn_pct_computed_null_reason": null,
+    "notes": [],
+    "agency_hunt_id": "DM336"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "DM337",
+   "species": "moose",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 63,
+   "tags_available": 15,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": 24,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 20,
+     "line": "DM337 63 15 24"
+    },
+    {
+     "file": "AK_web_hunt_details_DM337_RY2026.html",
+     "page": null,
+     "line": "Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM337",
+    "huntplan_key": "DM337",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": false,
+    "odds_pct_published_text": "24",
+    "drawn_pct_computed_null_reason": "ADF&G does not print how many permits were drawn, so drawn ÷ applicants cannot be worked out. The app shows ADF&G's own '% Drawn'.",
+    "notes": [
+     "ADF&G's 'Apps Received' counts applications, not people: one person may send up to six applications for one species, even all six for the same hunt. ADF&G does not say how many people applied.",
+     "Alaska has no first and second choice split: ADF&G says choice order does not change the chance of being drawn. applicants_first_choice holds all applications received for the hunt number.",
+     "Alaska has no preference or bonus points; the drawing is random by hunt number (rules sheet, heading 1)."
+    ],
+    "agency_hunt_id": "DM337"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "odds_year": null,
+   "hunt_id": "DM337",
+   "species": "moose",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "Not open to residents. ADF&G: 'Nonresidents only'.",
+   "source_lines": [
+    {
+     "file": "AK_web_hunt_details_DM337_RY2026.html",
+     "page": null,
+     "line": "Hunt Number: DM337 | Regulatory Year: 2026 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Residency Number of Permits Alaska residents To be announced Nonresidents Up to 15 permits Total Number of Permits Available 15 permits | GMU, Area: Unit 13C | Season Dates: 09/01/2026 - 09/20/2026 | Residency Restrictions: Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM337",
+    "huntplan_key": "DM337",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": null,
+    "odds_pct_published_text": null,
+    "drawn_pct_computed_null_reason": null,
+    "notes": [],
+    "agency_hunt_id": "DM337"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "DM338",
+   "species": "moose",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 434,
+   "tags_available": 25,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": 6,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 20,
+     "line": "DM338 434 25 6"
+    },
+    {
+     "file": "AK_web_hunt_details_DM338_RY2026.html",
+     "page": null,
+     "line": "Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM338",
+    "huntplan_key": "DM338",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": false,
+    "odds_pct_published_text": "6",
+    "drawn_pct_computed_null_reason": "ADF&G does not print how many permits were drawn, so drawn ÷ applicants cannot be worked out. The app shows ADF&G's own '% Drawn'.",
+    "notes": [
+     "ADF&G's 'Apps Received' counts applications, not people: one person may send up to six applications for one species, even all six for the same hunt. ADF&G does not say how many people applied.",
+     "Alaska has no first and second choice split: ADF&G says choice order does not change the chance of being drawn. applicants_first_choice holds all applications received for the hunt number.",
+     "Alaska has no preference or bonus points; the drawing is random by hunt number (rules sheet, heading 1)."
+    ],
+    "agency_hunt_id": "DM338"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "odds_year": null,
+   "hunt_id": "DM338",
+   "species": "moose",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "Not open to residents. ADF&G: 'Nonresidents only'.",
+   "source_lines": [
+    {
+     "file": "AK_web_hunt_details_DM338_RY2026.html",
+     "page": null,
+     "line": "Hunt Number: DM338 | Regulatory Year: 2026 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Residency Number of Permits Alaska residents To be announced Nonresidents Up to 25 permits Total Number of Permits Available 25 permits | GMU, Area: Unit 13D | Season Dates: 09/01/2026 - 09/20/2026 | Residency Restrictions: Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM338",
+    "huntplan_key": "DM338",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": null,
+    "odds_pct_published_text": null,
+    "drawn_pct_computed_null_reason": null,
+    "notes": [],
+    "agency_hunt_id": "DM338"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "DM339",
+   "species": "moose",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 746,
+   "tags_available": 25,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": 3,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 20,
+     "line": "DM339 746 25 3"
+    },
+    {
+     "file": "AK_web_hunt_details_DM339_RY2026.html",
+     "page": null,
+     "line": "Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM339",
+    "huntplan_key": "DM339",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": false,
+    "odds_pct_published_text": "3",
+    "drawn_pct_computed_null_reason": "ADF&G does not print how many permits were drawn, so drawn ÷ applicants cannot be worked out. The app shows ADF&G's own '% Drawn'.",
+    "notes": [
+     "ADF&G's 'Apps Received' counts applications, not people: one person may send up to six applications for one species, even all six for the same hunt. ADF&G does not say how many people applied.",
+     "Alaska has no first and second choice split: ADF&G says choice order does not change the chance of being drawn. applicants_first_choice holds all applications received for the hunt number.",
+     "Alaska has no preference or bonus points; the drawing is random by hunt number (rules sheet, heading 1)."
+    ],
+    "agency_hunt_id": "DM339"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "odds_year": null,
+   "hunt_id": "DM339",
+   "species": "moose",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "Not open to residents. ADF&G: 'Nonresidents only'.",
+   "source_lines": [
+    {
+     "file": "AK_web_hunt_details_DM339_RY2026.html",
+     "page": null,
+     "line": "Hunt Number: DM339 | Regulatory Year: 2026 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Residency Number of Permits Alaska residents To be announced Nonresidents Up to 25 permits Total Number of Permits Available 25 permits | GMU, Area: Unit 13E | Season Dates: 09/01/2026 - 09/20/2026 | Residency Restrictions: Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM339",
+    "huntplan_key": "DM339",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": null,
+    "odds_pct_published_text": null,
+    "drawn_pct_computed_null_reason": null,
+    "notes": [],
+    "agency_hunt_id": "DM339"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "DM421",
+   "species": "moose",
+   "residency": "combined",
+   "pool": null,
+   "applicants_first_choice": 292,
+   "tags_available": 3,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": 1,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 20,
+     "line": "DM421 292 3 1"
+    },
+    {
+     "file": "AK_web_hunt_details_DM421_RY2026.html",
+     "page": null,
+     "line": "Hunt available to Nonresidents Hunt available to Alaska residents"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM421",
+    "huntplan_key": "DM421",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Hunt available to Nonresidents Hunt available to Alaska residents",
+    "odds_is_last_years_draw": false,
+    "odds_pct_published_text": "1",
+    "drawn_pct_computed_null_reason": "ADF&G does not print how many permits were drawn, so drawn ÷ applicants cannot be worked out. The app shows ADF&G's own '% Drawn'.",
+    "notes": [
+     "ADF&G's 'Apps Received' counts applications, not people: one person may send up to six applications for one species, even all six for the same hunt. ADF&G does not say how many people applied.",
+     "Alaska has no first and second choice split: ADF&G says choice order does not change the chance of being drawn. applicants_first_choice holds all applications received for the hunt number.",
+     "Alaska has no preference or bonus points; the drawing is random by hunt number (rules sheet, heading 1).",
+     "ADF&G prints one line for this hunt number. It is one shared pool for residents and nonresidents, so the figures count both together; HuntPlan does not split them."
+    ],
+    "agency_hunt_id": "DM421"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "DM837",
+   "species": "moose",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 1066,
+   "tags_available": 42,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": 4,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 20,
+     "line": "DM837 1066 42 4"
+    },
+    {
+     "file": "AK_web_hunt_details_DM837_RY2026.html",
+     "page": null,
+     "line": "Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM837",
+    "huntplan_key": "DM837",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": false,
+    "odds_pct_published_text": "4",
+    "drawn_pct_computed_null_reason": "ADF&G does not print how many permits were drawn, so drawn ÷ applicants cannot be worked out. The app shows ADF&G's own '% Drawn'.",
+    "notes": [
+     "ADF&G's 'Apps Received' counts applications, not people: one person may send up to six applications for one species, even all six for the same hunt. ADF&G does not say how many people applied.",
+     "Alaska has no first and second choice split: ADF&G says choice order does not change the chance of being drawn. applicants_first_choice holds all applications received for the hunt number.",
+     "Alaska has no preference or bonus points; the drawing is random by hunt number (rules sheet, heading 1)."
+    ],
+    "agency_hunt_id": "DM837"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "odds_year": null,
+   "hunt_id": "DM837",
+   "species": "moose",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "Not open to residents. ADF&G: 'Nonresidents only'.",
+   "source_lines": [
+    {
+     "file": "AK_web_hunt_details_DM837_RY2026.html",
+     "page": null,
+     "line": "Hunt Number: DM837 | Regulatory Year: 2026 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch antlers or antlers with 4 or more brow tines on at least one side. | Number of Permits: Residency Number of Permits Alaska residents To be announced Nonresidents Up to 42 permits Total Number of Permits Available 42 permits | GMU, Area: 21E - Middle Yukon | Season Dates: 09/05/2026 - 09/25/2026 | Residency Restrictions: Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM837",
+    "huntplan_key": "DM837",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": null,
+    "odds_pct_published_text": null,
+    "drawn_pct_computed_null_reason": null,
+    "notes": [],
+    "agency_hunt_id": "DM837"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "DM839",
+   "species": "moose",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 84,
+   "tags_available": 18,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": 21,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 20,
+     "line": "DM839 84 18 21"
+    },
+    {
+     "file": "AK_web_hunt_details_DM839_RY2026.html",
+     "page": null,
+     "line": "Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM839",
+    "huntplan_key": "DM839",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": false,
+    "odds_pct_published_text": "21",
+    "drawn_pct_computed_null_reason": "ADF&G does not print how many permits were drawn, so drawn ÷ applicants cannot be worked out. The app shows ADF&G's own '% Drawn'.",
+    "notes": [
+     "ADF&G's 'Apps Received' counts applications, not people: one person may send up to six applications for one species, even all six for the same hunt. ADF&G does not say how many people applied.",
+     "Alaska has no first and second choice split: ADF&G says choice order does not change the chance of being drawn. applicants_first_choice holds all applications received for the hunt number.",
+     "Alaska has no preference or bonus points; the drawing is random by hunt number (rules sheet, heading 1)."
+    ],
+    "agency_hunt_id": "DM839"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2026,
+   "odds_year": null,
+   "hunt_id": "DM839",
+   "species": "moose",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "Not open to residents. ADF&G: 'Nonresidents only'.",
+   "source_lines": [
+    {
+     "file": "AK_web_hunt_details_DM839_RY2026.html",
+     "page": null,
+     "line": "Hunt Number: DM839 | Regulatory Year: 2026 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch antlers or antlers with 4 or more brow tines on at least one side. | Number of Permits: Residency Number of Permits Alaska residents To be announced Nonresidents Up to 18 permits Total Number of Permits Available 18 permits | GMU, Area: 21E - Middle Yukon | Season Dates: 09/05/2026 - 09/25/2026 | Residency Restrictions: Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM839",
+    "huntplan_key": "DM839",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": null,
+    "odds_pct_published_text": null,
+    "drawn_pct_computed_null_reason": null,
+    "notes": [],
+    "agency_hunt_id": "DM839"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "odds_year": 2026,
+   "hunt_id": "DM160",
+   "species": "moose",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 384,
+   "tags_available": 2,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": 1,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 20,
+     "line": "DM160 384 2 1"
+    },
+    {
+     "file": "AK_web_hunt_details_DM160_RY2026.html",
+     "page": null,
+     "line": "Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM160",
+    "huntplan_key": "DM160",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": true,
+    "odds_pct_published_text": "1",
+    "drawn_pct_computed_null_reason": "ADF&G does not print how many permits were drawn, so drawn ÷ applicants cannot be worked out. The app shows ADF&G's own '% Drawn'.",
+    "notes": [
+     "ADF&G's 'Apps Received' counts applications, not people: one person may send up to six applications for one species, even all six for the same hunt. ADF&G does not say how many people applied.",
+     "Alaska has no first and second choice split: ADF&G says choice order does not change the chance of being drawn. applicants_first_choice holds all applications received for the hunt number.",
+     "Alaska has no preference or bonus points; the drawing is random by hunt number (rules sheet, heading 1).",
+     "These are last year's figures (the 2026 drawing). ADF&G expects the 2027 drawing results on Friday, February 19 (2027)."
+    ],
+    "agency_hunt_id": "DM160"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "odds_year": null,
+   "hunt_id": "DM160",
+   "species": "moose",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "Not open to residents. ADF&G: 'Nonresidents only'.",
+   "source_lines": [
+    {
+     "file": "AK_web_hunt_details_DM160_latest.html",
+     "page": null,
+     "line": "Hunt Number: DM160 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: One Bull | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: 6A, Cape Suckling to Palm Point | Season Dates: 09/01/2027 - 11/30/2027 | Residency Restrictions: Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM160",
+    "huntplan_key": "DM160",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": null,
+    "odds_pct_published_text": null,
+    "drawn_pct_computed_null_reason": null,
+    "notes": [],
+    "agency_hunt_id": "DM160"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "odds_year": 2026,
+   "hunt_id": "DM167",
+   "species": "moose",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": 2199,
+   "tags_available": 8,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 20,
+     "line": "DM167 2199 8 <1"
+    },
+    {
+     "file": "AK_web_hunt_details_DM167_RY2026.html",
+     "page": null,
+     "line": "Alaska residents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM167",
+    "huntplan_key": "DM167",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Alaska residents only",
+    "odds_is_last_years_draw": true,
+    "odds_pct_published_text": "<1",
+    "drawn_pct_computed_null_reason": "ADF&G does not print how many permits were drawn, so drawn ÷ applicants cannot be worked out. The app shows ADF&G's own '% Drawn'.",
+    "notes": [
+     "ADF&G's 'Apps Received' counts applications, not people: one person may send up to six applications for one species, even all six for the same hunt. ADF&G does not say how many people applied.",
+     "Alaska has no first and second choice split: ADF&G says choice order does not change the chance of being drawn. applicants_first_choice holds all applications received for the hunt number.",
+     "Alaska has no preference or bonus points; the drawing is random by hunt number (rules sheet, heading 1).",
+     "These are last year's figures (the 2026 drawing). ADF&G expects the 2027 drawing results on Friday, February 19 (2027).",
+     "ADF&G prints '<1' for this hunt: less than 1 percent. No number is stored."
+    ],
+    "agency_hunt_id": "DM167"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "odds_year": null,
+   "hunt_id": "DM167",
+   "species": "moose",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "Not open to nonresidents. ADF&G: 'Alaska residents only'.",
+   "source_lines": [
+    {
+     "file": "AK_web_hunt_details_DM167_latest.html",
+     "page": null,
+     "line": "Hunt Number: DM167 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: One Bull | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: 6C, West Copper River Delta | Season Dates: 09/01/2027 - 10/31/2027 | Residency Restrictions: Alaska residents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM167",
+    "huntplan_key": "DM167",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Alaska residents only",
+    "odds_is_last_years_draw": null,
+    "odds_pct_published_text": null,
+    "drawn_pct_computed_null_reason": null,
+    "notes": [],
+    "agency_hunt_id": "DM167"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "odds_year": 2026,
+   "hunt_id": "DM335",
+   "species": "moose",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 353,
+   "tags_available": 15,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": 4,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 20,
+     "line": "DM335 353 15 4"
+    },
+    {
+     "file": "AK_web_hunt_details_DM335_RY2026.html",
+     "page": null,
+     "line": "Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM335",
+    "huntplan_key": "DM335",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": true,
+    "odds_pct_published_text": "4",
+    "drawn_pct_computed_null_reason": "ADF&G does not print how many permits were drawn, so drawn ÷ applicants cannot be worked out. The app shows ADF&G's own '% Drawn'.",
+    "notes": [
+     "ADF&G's 'Apps Received' counts applications, not people: one person may send up to six applications for one species, even all six for the same hunt. ADF&G does not say how many people applied.",
+     "Alaska has no first and second choice split: ADF&G says choice order does not change the chance of being drawn. applicants_first_choice holds all applications received for the hunt number.",
+     "Alaska has no preference or bonus points; the drawing is random by hunt number (rules sheet, heading 1).",
+     "These are last year's figures (the 2026 drawing). ADF&G expects the 2027 drawing results on Friday, February 19 (2027)."
+    ],
+    "agency_hunt_id": "DM335"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "odds_year": null,
+   "hunt_id": "DM335",
+   "species": "moose",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "Not open to residents. ADF&G: 'Nonresidents only'.",
+   "source_lines": [
+    {
+     "file": "AK_web_hunt_details_DM335_latest.html",
+     "page": null,
+     "line": "Hunt Number: DM335 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: Unit 13A | Season Dates: 09/01/2027 - 09/20/2027 | Residency Restrictions: Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM335",
+    "huntplan_key": "DM335",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": null,
+    "odds_pct_published_text": null,
+    "drawn_pct_computed_null_reason": null,
+    "notes": [],
+    "agency_hunt_id": "DM335"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "odds_year": 2026,
+   "hunt_id": "DM336",
+   "species": "moose",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 521,
+   "tags_available": 25,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": 5,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 20,
+     "line": "DM336 521 25 5"
+    },
+    {
+     "file": "AK_web_hunt_details_DM336_RY2026.html",
+     "page": null,
+     "line": "Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM336",
+    "huntplan_key": "DM336",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": true,
+    "odds_pct_published_text": "5",
+    "drawn_pct_computed_null_reason": "ADF&G does not print how many permits were drawn, so drawn ÷ applicants cannot be worked out. The app shows ADF&G's own '% Drawn'.",
+    "notes": [
+     "ADF&G's 'Apps Received' counts applications, not people: one person may send up to six applications for one species, even all six for the same hunt. ADF&G does not say how many people applied.",
+     "Alaska has no first and second choice split: ADF&G says choice order does not change the chance of being drawn. applicants_first_choice holds all applications received for the hunt number.",
+     "Alaska has no preference or bonus points; the drawing is random by hunt number (rules sheet, heading 1).",
+     "These are last year's figures (the 2026 drawing). ADF&G expects the 2027 drawing results on Friday, February 19 (2027)."
+    ],
+    "agency_hunt_id": "DM336"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "odds_year": null,
+   "hunt_id": "DM336",
+   "species": "moose",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "Not open to residents. ADF&G: 'Nonresidents only'.",
+   "source_lines": [
+    {
+     "file": "AK_web_hunt_details_DM336_latest.html",
+     "page": null,
+     "line": "Hunt Number: DM336 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: Unit 13B | Season Dates: 09/01/2027 - 09/20/2027 | Residency Restrictions: Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM336",
+    "huntplan_key": "DM336",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": null,
+    "odds_pct_published_text": null,
+    "drawn_pct_computed_null_reason": null,
+    "notes": [],
+    "agency_hunt_id": "DM336"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "odds_year": 2026,
+   "hunt_id": "DM337",
+   "species": "moose",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 63,
+   "tags_available": 15,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": 24,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 20,
+     "line": "DM337 63 15 24"
+    },
+    {
+     "file": "AK_web_hunt_details_DM337_RY2026.html",
+     "page": null,
+     "line": "Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM337",
+    "huntplan_key": "DM337",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": true,
+    "odds_pct_published_text": "24",
+    "drawn_pct_computed_null_reason": "ADF&G does not print how many permits were drawn, so drawn ÷ applicants cannot be worked out. The app shows ADF&G's own '% Drawn'.",
+    "notes": [
+     "ADF&G's 'Apps Received' counts applications, not people: one person may send up to six applications for one species, even all six for the same hunt. ADF&G does not say how many people applied.",
+     "Alaska has no first and second choice split: ADF&G says choice order does not change the chance of being drawn. applicants_first_choice holds all applications received for the hunt number.",
+     "Alaska has no preference or bonus points; the drawing is random by hunt number (rules sheet, heading 1).",
+     "These are last year's figures (the 2026 drawing). ADF&G expects the 2027 drawing results on Friday, February 19 (2027)."
+    ],
+    "agency_hunt_id": "DM337"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "odds_year": null,
+   "hunt_id": "DM337",
+   "species": "moose",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "Not open to residents. ADF&G: 'Nonresidents only'.",
+   "source_lines": [
+    {
+     "file": "AK_web_hunt_details_DM337_latest.html",
+     "page": null,
+     "line": "Hunt Number: DM337 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: Unit 13C | Season Dates: 09/01/2027 - 09/20/2027 | Residency Restrictions: Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM337",
+    "huntplan_key": "DM337",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": null,
+    "odds_pct_published_text": null,
+    "drawn_pct_computed_null_reason": null,
+    "notes": [],
+    "agency_hunt_id": "DM337"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "odds_year": 2026,
+   "hunt_id": "DM338",
+   "species": "moose",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 434,
+   "tags_available": 25,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": 6,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 20,
+     "line": "DM338 434 25 6"
+    },
+    {
+     "file": "AK_web_hunt_details_DM338_RY2026.html",
+     "page": null,
+     "line": "Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM338",
+    "huntplan_key": "DM338",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": true,
+    "odds_pct_published_text": "6",
+    "drawn_pct_computed_null_reason": "ADF&G does not print how many permits were drawn, so drawn ÷ applicants cannot be worked out. The app shows ADF&G's own '% Drawn'.",
+    "notes": [
+     "ADF&G's 'Apps Received' counts applications, not people: one person may send up to six applications for one species, even all six for the same hunt. ADF&G does not say how many people applied.",
+     "Alaska has no first and second choice split: ADF&G says choice order does not change the chance of being drawn. applicants_first_choice holds all applications received for the hunt number.",
+     "Alaska has no preference or bonus points; the drawing is random by hunt number (rules sheet, heading 1).",
+     "These are last year's figures (the 2026 drawing). ADF&G expects the 2027 drawing results on Friday, February 19 (2027)."
+    ],
+    "agency_hunt_id": "DM338"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "odds_year": null,
+   "hunt_id": "DM338",
+   "species": "moose",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "Not open to residents. ADF&G: 'Nonresidents only'.",
+   "source_lines": [
+    {
+     "file": "AK_web_hunt_details_DM338_latest.html",
+     "page": null,
+     "line": "Hunt Number: DM338 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: Unit 13D | Season Dates: 09/01/2027 - 09/20/2027 | Residency Restrictions: Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM338",
+    "huntplan_key": "DM338",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": null,
+    "odds_pct_published_text": null,
+    "drawn_pct_computed_null_reason": null,
+    "notes": [],
+    "agency_hunt_id": "DM338"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "odds_year": 2026,
+   "hunt_id": "DM339",
+   "species": "moose",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 746,
+   "tags_available": 25,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": 3,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 20,
+     "line": "DM339 746 25 3"
+    },
+    {
+     "file": "AK_web_hunt_details_DM339_RY2026.html",
+     "page": null,
+     "line": "Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM339",
+    "huntplan_key": "DM339",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": true,
+    "odds_pct_published_text": "3",
+    "drawn_pct_computed_null_reason": "ADF&G does not print how many permits were drawn, so drawn ÷ applicants cannot be worked out. The app shows ADF&G's own '% Drawn'.",
+    "notes": [
+     "ADF&G's 'Apps Received' counts applications, not people: one person may send up to six applications for one species, even all six for the same hunt. ADF&G does not say how many people applied.",
+     "Alaska has no first and second choice split: ADF&G says choice order does not change the chance of being drawn. applicants_first_choice holds all applications received for the hunt number.",
+     "Alaska has no preference or bonus points; the drawing is random by hunt number (rules sheet, heading 1).",
+     "These are last year's figures (the 2026 drawing). ADF&G expects the 2027 drawing results on Friday, February 19 (2027)."
+    ],
+    "agency_hunt_id": "DM339"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "odds_year": null,
+   "hunt_id": "DM339",
+   "species": "moose",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "Not open to residents. ADF&G: 'Nonresidents only'.",
+   "source_lines": [
+    {
+     "file": "AK_web_hunt_details_DM339_latest.html",
+     "page": null,
+     "line": "Hunt Number: DM339 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch or larger antlers or antlers with 4 or more browtines on at least one side. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: Unit 13E | Season Dates: 09/01/2027 - 09/20/2027 | Residency Restrictions: Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM339",
+    "huntplan_key": "DM339",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": null,
+    "odds_pct_published_text": null,
+    "drawn_pct_computed_null_reason": null,
+    "notes": [],
+    "agency_hunt_id": "DM339"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "odds_year": 2026,
+   "hunt_id": "DM421",
+   "species": "moose",
+   "residency": "combined",
+   "pool": null,
+   "applicants_first_choice": 292,
+   "tags_available": 3,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": 1,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 20,
+     "line": "DM421 292 3 1"
+    },
+    {
+     "file": "AK_web_hunt_details_DM421_RY2026.html",
+     "page": null,
+     "line": "Hunt available to Nonresidents Hunt available to Alaska residents"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM421",
+    "huntplan_key": "DM421",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Hunt available to Nonresidents Hunt available to Alaska residents",
+    "odds_is_last_years_draw": true,
+    "odds_pct_published_text": "1",
+    "drawn_pct_computed_null_reason": "ADF&G does not print how many permits were drawn, so drawn ÷ applicants cannot be worked out. The app shows ADF&G's own '% Drawn'.",
+    "notes": [
+     "ADF&G's 'Apps Received' counts applications, not people: one person may send up to six applications for one species, even all six for the same hunt. ADF&G does not say how many people applied.",
+     "Alaska has no first and second choice split: ADF&G says choice order does not change the chance of being drawn. applicants_first_choice holds all applications received for the hunt number.",
+     "Alaska has no preference or bonus points; the drawing is random by hunt number (rules sheet, heading 1).",
+     "ADF&G prints one line for this hunt number. It is one shared pool for residents and nonresidents, so the figures count both together; HuntPlan does not split them.",
+     "These are last year's figures (the 2026 drawing). ADF&G expects the 2027 drawing results on Friday, February 19 (2027)."
+    ],
+    "agency_hunt_id": "DM421"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "odds_year": 2026,
+   "hunt_id": "DM837",
+   "species": "moose",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 1066,
+   "tags_available": 42,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": 4,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 20,
+     "line": "DM837 1066 42 4"
+    },
+    {
+     "file": "AK_web_hunt_details_DM837_RY2026.html",
+     "page": null,
+     "line": "Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM837",
+    "huntplan_key": "DM837",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": true,
+    "odds_pct_published_text": "4",
+    "drawn_pct_computed_null_reason": "ADF&G does not print how many permits were drawn, so drawn ÷ applicants cannot be worked out. The app shows ADF&G's own '% Drawn'.",
+    "notes": [
+     "ADF&G's 'Apps Received' counts applications, not people: one person may send up to six applications for one species, even all six for the same hunt. ADF&G does not say how many people applied.",
+     "Alaska has no first and second choice split: ADF&G says choice order does not change the chance of being drawn. applicants_first_choice holds all applications received for the hunt number.",
+     "Alaska has no preference or bonus points; the drawing is random by hunt number (rules sheet, heading 1).",
+     "These are last year's figures (the 2026 drawing). ADF&G expects the 2027 drawing results on Friday, February 19 (2027)."
+    ],
+    "agency_hunt_id": "DM837"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "odds_year": null,
+   "hunt_id": "DM837",
+   "species": "moose",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "Not open to residents. ADF&G: 'Nonresidents only'.",
+   "source_lines": [
+    {
+     "file": "AK_web_hunt_details_DM837_latest.html",
+     "page": null,
+     "line": "Hunt Number: DM837 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch antlers or antlers with 4 or more brow tines on at least one side. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: 21E - Middle Yukon | Season Dates: 09/05/2027 - 09/25/2027 | Residency Restrictions: Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM837",
+    "huntplan_key": "DM837",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": null,
+    "odds_pct_published_text": null,
+    "drawn_pct_computed_null_reason": null,
+    "notes": [],
+    "agency_hunt_id": "DM837"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "odds_year": 2026,
+   "hunt_id": "DM839",
+   "species": "moose",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 84,
+   "tags_available": 18,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": 21,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "2027-2028-draw-supplement.pdf",
+     "page": 20,
+     "line": "DM839 84 18 21"
+    },
+    {
+     "file": "AK_web_hunt_details_DM839_RY2026.html",
+     "page": null,
+     "line": "Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM839",
+    "huntplan_key": "DM839",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": true,
+    "odds_pct_published_text": "21",
+    "drawn_pct_computed_null_reason": "ADF&G does not print how many permits were drawn, so drawn ÷ applicants cannot be worked out. The app shows ADF&G's own '% Drawn'.",
+    "notes": [
+     "ADF&G's 'Apps Received' counts applications, not people: one person may send up to six applications for one species, even all six for the same hunt. ADF&G does not say how many people applied.",
+     "Alaska has no first and second choice split: ADF&G says choice order does not change the chance of being drawn. applicants_first_choice holds all applications received for the hunt number.",
+     "Alaska has no preference or bonus points; the drawing is random by hunt number (rules sheet, heading 1).",
+     "These are last year's figures (the 2026 drawing). ADF&G expects the 2027 drawing results on Friday, February 19 (2027)."
+    ],
+    "agency_hunt_id": "DM839"
+   }
+  },
+  {
+   "state": "AK",
+   "year": 2027,
+   "odds_year": null,
+   "hunt_id": "DM839",
+   "species": "moose",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": null,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "Not open to residents. ADF&G: 'Nonresidents only'.",
+   "source_lines": [
+    {
+     "file": "AK_web_hunt_details_DM839_latest.html",
+     "page": null,
+     "line": "Hunt Number: DM839 | Regulatory Year: 2027 | Hunt Type: Draw | Species: Moose | Legal Animal: Bull with 50-inch antlers or antlers with 4 or more brow tines on at least one side. | Number of Permits: Refer to the 2027–2028 drawing hunt supplement | GMU, Area: 21E - Middle Yukon | Season Dates: 09/05/2027 - 09/25/2027 | Residency Restrictions: Nonresidents only"
+    }
+   ],
+   "extra": {
+    "hunt_key": "DM839",
+    "huntplan_key": "DM839",
+    "season_type": "controlled",
+    "hunt_kind_agency_label": "Draw",
+    "hunt_open_to": "Nonresidents only",
+    "odds_is_last_years_draw": null,
+    "odds_pct_published_text": null,
+    "drawn_pct_computed_null_reason": null,
+    "notes": [],
+    "agency_hunt_id": "DM839"
+   }
+  }
+ ]
+}

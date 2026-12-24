@@ -1,10 +1,10 @@
 {
   "repo": "jemmons25/ORHUNTPLAN",
   "repoUrl": "https://github.com/jemmons25/ORHUNTPLAN",
-  "ref": null,
-  "commit": "b34c35765d004ba2e57a9126dbef8e1135048ccb",
-  "syncedAt": "2026-12-23T23:45:39.690Z",
-  "contentHash": "5abdecbc6b767cd827a3f34b8be057f244b593f3ee2e0bc669d0c49faebaf463",
+  "ref": "multi-state",
+  "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b",
+  "syncedAt": "2026-12-24T07:03:39.966Z",
+  "contentHash": "082f15019e73e4d020a253020446b6581d2ac966d7b3b521d3660a5e324d332f",
   "states": [
     {
       "slug": "idaho",
@@ -17,7 +17,7 @@
       "appVersion": "1.0.0",
       "build": "1",
       "dataVersion": "id-2026.1-step5",
-      "verifiedAt": "2026-12-23",
+      "verifiedAt": "2026-12-24",
       "huntCount": 850,
       "huntsShownInApp": 813,
       "years": [
@@ -29,6 +29,10 @@
       "sourceCount": 63,
       "files": [
         "app/idaho/draw-odds.json",
+        "app/idaho/extra/id_2026_draws.json",
+        "app/idaho/extra/id_2026_glossary.json",
+        "app/idaho/extra/id_2026_hunt_cards.json",
+        "app/idaho/extra/id_2026_records_not_in_v1.json",
         "app/idaho/guide.json",
         "app/idaho/harvest.json",
         "app/idaho/hunts-meta.json",
@@ -53,13 +57,13 @@
         "sources/idaho.json",
         "states/idaho/2026.json"
       ],
-      "contentHash": "c5cc189ddc4dd79fc6a037c0d9ec6d13853c6404deee660f70f9db868c17fe45",
+      "contentHash": "917ff277189b6b21efbd7a7e21b81e41f882b793c22b262acbd4ea20c37084bc",
       "origin": {
         "repo": "jemmons25/ORHUNTPLAN",
         "repoUrl": "https://github.com/jemmons25/ORHUNTPLAN",
-        "ref": null,
-        "commit": "b34c35765d004ba2e57a9126dbef8e1135048ccb",
-        "syncedAt": "2026-12-23T23:45:39.690Z"
+        "ref": "multi-state",
+        "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b",
+        "syncedAt": "2026-12-24T07:03:39.966Z"
       }
     },
     {

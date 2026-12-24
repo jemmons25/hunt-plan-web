@@ -4,7 +4,7 @@
 // app's text, the agency's text the app quotes, or a count of the app's records.
 //
 //   /<state>/guide/                 draw steps, guide topics, weapon guide, official links, data notes
-//   /<state>/guide/<topic>/         one page per GUIDE_TOPICS entry (draw, odds, who, words)
+//   /<state>/guide/<topic>/         one page per GUIDE_TOPICS entry (draw, odds, who, words; Idaho also steps, quotas, youth, definitions)
 //   /<state>/guide/weapons/         WEAPON_GUIDE cards + the agency's weapon rules (REGULATION_NOTES.weapons)
 //   /<state>/guide/draw-rules/      the app's draw-rule, party, choice, nonresident and fee text;
 //                                   Idaho adds RULES.md sections 1-14 (the agency quotes)

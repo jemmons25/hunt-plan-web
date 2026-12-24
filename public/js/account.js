@@ -6,6 +6,7 @@ import {
   api, esc, getMe, clearMe, initHeader, statesFrom, listFrom, titleCase, setStatus, toast, focusEl,
   safeNext, residencyFor, stateFromId, emptyHTML, fmtDate,
 } from './lib.js';
+import { parseWesternSavedId, fromWesternRow, nextDeadline, deadlinesFor } from './finder-core.js';
 
 const accountRoot = document.getElementById('account-app');
 const resetRoot = document.getElementById('reset-app');
@@ -390,6 +391,54 @@ async function initSaved(box, states) {
   const slugs = states.map((s) => s.slug);
   const name = (slug) => (states.find((s) => s.slug === slug) || {}).name || titleCase(slug || 'Other');
 
+  // Western hunts (w:<slug>:<code>): name, season and next deadline from that state's public Hunt Finder list,
+  // loaded once per state that has a saved hunt.
+  const western = new Map(); // id → finder-core record, or null when the hunt is not in the list
+  const westernOf = (it) => {
+    const id = it.huntId || it.id;
+    return it.state && it.code ? { state: it.state, code: it.code } : parseWesternSavedId(id);
+  };
+  async function loadWestern() {
+    const bySlug = new Map();
+    for (const it of items) {
+      const w = westernOf(it);
+      if (w) (bySlug.get(w.state) || bySlug.set(w.state, []).get(w.state)).push([it.huntId || it.id, w.code]);
+    }
+    await Promise.all([...bySlug].map(async ([slug, ids]) => {
+      const r = { index: await westernList(slug) };
+      if (!r.index) return; // list unavailable: the saved hunt shows its code and link only
+      const rows = r.index ? new Map(r.index.hunts.map((h) => [h.code, h])) : new Map();
+      for (const [id, code] of ids) {
+        const row = rows.get(code);
+        western.set(id, row ? fromWesternRow(row, r.index, { slug, name: name(slug), agency: r.index.agency }) : null);
+      }
+    }));
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  async function westernList(slug) {
+    try {
+      const res = await fetch(`/data/w/${encodeURIComponent(slug)}/index.json`, { headers: { Accept: 'application/json' } });
+      const doc = res.ok ? await res.json() : null;
+      return doc && Array.isArray(doc.hunts) ? doc : null;
+    } catch { return null; }
+  }
+  function westernItem(it, st, w) {
+    const id = it.huntId || it.id;
+    const F = western.get(id);
+    const href = `/${st}/hunts/${encodeURIComponent(w.code)}/`;
+    const label = F ? `${F.code} — ${F.name}` : `Hunt ${w.code}`;
+    let deadline = '';
+    if (F) {
+      const next = nextDeadline(F, '', today);
+      const past = deadlinesFor(F, '').map((d) => d.close).pop();
+      deadline = next ? ` · Apply by ${esc(fmtDate(next.close))}${next.closeTime ? ` ${esc(next.closeTime)}` : ''}${next.name ? ` (${esc(next.name)})` : ''}`
+        : past ? ` · Last deadline ${esc(fmtDate(past))}` : ' · No application deadline printed';
+    } else if (western.has(id)) deadline = ' · No longer in this year’s list';
+    return `<li><div><a href="${esc(href)}">${esc(label)}</a>
+      <span class="small">${F && F.year ? ` · Data year ${esc(F.year)}` : ''}${deadline}</span>${it.note ? `<p class="small">${esc(it.note)}</p>` : ''}</div>
+      <button type="button" class="btn btn-sm hp-btn-quiet" data-unsave="${esc(id)}" aria-label="Remove ${esc(label)} from saved hunts">Remove</button></li>`;
+  }
+
   function render() {
     if (!items.length) {
       box.innerHTML = `<p class="small">No saved hunts yet. Use “Save hunt” in the <a href="/hunts/">Hunt Finder</a> and they’ll appear here and in your Five-Year Plan.</p>`;
@@ -398,12 +447,15 @@ async function initSaved(box, states) {
     const groups = {};
     for (const it of items) {
       const id = it.huntId || it.id;
-      const st = it.state || (it.hunt && it.hunt.state) || stateFromId(id, slugs) || '';
+      const w = westernOf(it);
+      const st = (w && w.state) || it.state || (it.hunt && it.hunt.state) || stateFromId(id, slugs) || '';
       (groups[st] ||= []).push(it);
     }
     box.innerHTML = Object.entries(groups).map(([st, list]) => `<h3 class="acct-h3">${esc(name(st))}</h3>
       <ul class="acct-saved-list">${list.map((it) => {
         const id = it.huntId || it.id;
+        const w = westernOf(it);
+        if (w) return westernItem(it, st, w);
         const h = it.hunt || {};
         const m = !h.name && st && String(id).startsWith(`${st}-`) ? String(id).slice(st.length + 1).match(/^(\d{4})-(.+)$/) : null;
         const label = h.name ? `${h.huntCode ? `${h.huntCode} — ` : ''}${h.name}` : m ? `Hunt ${m[2]} (${m[1]} data)` : id;
@@ -425,6 +477,7 @@ async function initSaved(box, states) {
     focusEl(box.querySelector('[data-unsave]') || box.closest('section').querySelector('h2'));
   });
   render();
+  if (items.some(westernOf)) { await loadWestern(); render(); }
 }
 
 /* -------------------------------------------------------------- delete -- */

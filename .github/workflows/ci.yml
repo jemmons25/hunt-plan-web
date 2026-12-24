@@ -27,6 +27,9 @@ jobs:
       # (it is never available to pull requests from forks).
       HAS_APP_REPO_TOKEN: ${{ secrets.APP_REPO_TOKEN != '' }}
       APP_REPO_REF: ${{ vars.APP_REPO_REF || 'multi-state' }}
+      # The paid data under dist/_data is encrypted with this key (scripts/seal-data.mjs). Forks get no secrets:
+      # their build uses a throw-away key, which is fine because the preview job below never deploys a fork.
+      PAID_DATA_KEY: ${{ secrets.PAID_DATA_KEY }}
     steps:
       - uses: actions/checkout@v4
 
@@ -48,6 +51,37 @@ jobs:
 
       - name: Install Chromium for Playwright
         run: npx playwright install --with-deps chromium
+
+      # Western states (docs/WESTERN-DATA.md): check out ORHUNTPLAN at the commit named in
+      # data/western/manifest.json, import it into .cache/western/ and fail if any source checksum differs.
+      - name: Import western states' data (ORHUNTPLAN at the manifest commit)
+        env:
+          GITHUB_TOKEN: ${{ secrets.APP_REPO_TOKEN }}
+        run: |
+          if [ -z "$GITHUB_TOKEN" ]; then
+            echo "::warning title=Western data not imported::Secret APP_REPO_TOKEN is not set, so the western states' data (data/western/manifest.json) cannot be read. The build shows those states as Data Coming Soon."
+            {
+              echo "### ⚠️ Western data import skipped"
+              echo "Add the repository secret \`APP_REPO_TOKEN\` (docs/AUTO-SYNC.md step 1). The western states build as Data Coming Soon."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          WESTERN_REF=$(node -p "require('./data/western/manifest.json').app.commit")
+          # Sparse, blob-less checkout of only what the import reads. The token goes in a per-command header,
+          # never into the URL or .git/config, and is never printed.
+          APP="$RUNNER_TEMP/orhuntplan"
+          rm -rf "$APP" && git init -q "$APP"
+          git -C "$APP" remote add origin https://github.com/jemmons25/ORHUNTPLAN.git
+          git -C "$APP" sparse-checkout set --no-cone '/state-data/*/app/' '/state-data/_shared/*.md' '/planner-data/*/planner.json' '/planner/*.js' '/planner/models/' '/planner/test/'
+          AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          git -C "$APP" -c http.extraheader="$AUTH" fetch -q --depth 1 --filter=blob:none origin "$WESTERN_REF"
+          git -C "$APP" -c http.extraheader="$AUTH" checkout -q FETCH_HEAD
+          echo "ORHUNTPLAN at $(git -C "$APP" rev-parse HEAD) for the western states"
+          node scripts/sync-western-data.mjs --app-dir "$APP" --check
+          # The Western planner: engine/western must match the app planner; builds .cache/western-planner.
+          node scripts/sync-western-planner.mjs --app-dir "$APP" --check
+          echo "HUNTPLAN_REQUIRE_WESTERN=1" >> "$GITHUB_ENV"
+          echo "HUNTPLAN_APP_DIR=$APP" >> "$GITHUB_ENV"
 
       - name: Unit tests
         run: npm test
@@ -71,6 +105,11 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Cloudflare Pages takes at most 20,000 files and 25 MiB a file per deploy (and 100 _headers / _routes.json
+      # rules). Fails over 19,000 files or any file over 24 MiB, so a bigger data sync can't break the deploy.
+      - name: Check Cloudflare Pages limits (file count, file size)
+        run: node scripts/check-dist-limits.mjs dist
+
       - name: Release QA
         run: node scripts/qa.mjs --no-build
 
@@ -93,8 +132,17 @@ jobs:
       pull-requests: write # to comment the preview address
     env:
       HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+      HAS_PAID_KEY: ${{ secrets.PAID_DATA_KEY != '' }}
       PREVIEW_BRANCH: pr-${{ github.event.pull_request.number }}
     steps:
+      # Without the secret the build above encrypted the paid data with a throw-away key, so the preview's
+      # Functions could not read it. Stop instead of deploying a preview with broken Pro data.
+      - name: PAID_DATA_KEY missing — preview stopped
+        if: env.HAS_CF == 'true' && env.HAS_PAID_KEY != 'true'
+        run: |
+          echo "::error title=PAID_DATA_KEY missing::Add the repository secret PAID_DATA_KEY (docs/INSTALL.md, Paid data key), run 'Set Cloudflare Pages secrets' with 'both', then re-run this workflow."
+          exit 1
+
       - name: Cloudflare secrets missing — preview skipped
         if: env.HAS_CF != 'true'
         run: |
@@ -121,6 +169,10 @@ jobs:
         with:
           name: dist
           path: dist
+
+      - name: Check Cloudflare Pages limits on the downloaded build
+        if: env.HAS_CF == 'true'
+        run: node scripts/check-dist-limits.mjs dist
 
       - name: Deploy preview to Cloudflare Pages
         id: deploy

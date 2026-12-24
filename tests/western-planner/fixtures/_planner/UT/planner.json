@@ -1,0 +1,61 @@
+{
+ "state": "UT",
+ "agency": "Utah Division of Wildlife Resources",
+ "built_utc": "2026-12-24T00:00:00Z",
+ "format": "_shared/PLANNER_FORMAT.md",
+ "fixture_note": "Test fixture built by planner/tools/build_fixtures.mjs from the agency files named in fixture_of; not the state's planner.json (that is _planner/<ST>/planner.json, written by the planner-data job).",
+ "fixture_of": [
+  "/home/user/orhuntplan/planner/test/fixtures/state-data/ut/app/draws.json"
+ ],
+ "point_systems": [
+  {
+   "system_id": "UT-LE-BONUS",
+   "agency_name": "bonus point",
+   "kind": "hybrid",
+   "applies_to": {
+    "species": [],
+    "residency": "both",
+    "draw_ids": [
+     "UT-BIGGAME-2026"
+    ]
+   },
+   "how_tags_are_split": [
+    {
+     "share_pct": 50,
+     "by": "max_points"
+    },
+    {
+     "share_pct": 50,
+     "by": "random_weighted"
+    }
+   ],
+   "first_choice_only": null,
+   "points_per_year_max": 1,
+   "buy_without_applying": {
+    "allowed": true,
+    "draw_id": "UT-BIGGAME-2026",
+    "fee_resident": null,
+    "fee_nonresident": null,
+    "words": "Bonus point only, code ELK"
+   },
+   "points_lost_when": null,
+   "waiting_period_years": null,
+   "source": [
+    {
+     "file": "rule_r657-62.html",
+     "page": null,
+     "quote": "(4)(a) Fifty percent of the permits for each hunt unit will be reserved for applicants with the greatest number of bonus points."
+    },
+    {
+     "file": "2026_biggameapp.pdf",
+     "page": 23,
+     "quote": "Every time you apply for a limited-entry permit or once-in-a-lifetime permit, but you don’t draw one, you receive a bonus point for that species."
+    }
+   ]
+  }
+ ],
+ "history": [],
+ "costs": [],
+ "hunt_features": [],
+ "gaps": []
+}

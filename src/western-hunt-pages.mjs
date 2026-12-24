@@ -1,0 +1,255 @@
+// Western states' hunt lists (static) and the build files the hunt-page Function reads (docs/WESTERN-HUNTS.md).
+//
+//   /<slug>/hunts/                       every hunt, by species, then drawn hunts / other hunt types / general
+//                                        seasons. A state with more than LIST_INLINE_MAX hunts lists its big
+//                                        species (≥ SPECIES_PAGE_MIN hunts) on their own pages.
+//   /<slug>/hunts/species/<species>/     one species' hunts, same groups
+//   /<slug>/hunts/<code>/                NOT static: functions/[state]/hunts/[code].js renders it on request
+//                                        (Cloudflare Pages takes 20,000 files; these states have ~15,500 hunts).
+//
+// emitWesternHuntAssets(out, pages) (build.mjs, after the static pages are written) writes:
+//   dist/_data/w/site.json               { url, page, notFound, headers, routes, speciesPages } — the page shell
+//                                        (src/layout.mjs output with TOKENS), the static `/*` headers from
+//                                        public/_headers (CSP …), the build's short routes, species page links
+//   dist/_data/w/<slug>/pub/page.json    the state's page facts + source web addresses (data/western/sources)
+// and returns the hunt detail paths for the sitemap.
+
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { SITE } from '../site.config.mjs';
+import { layout, crumbs, hasRoute } from './layout.mjs';
+import { esc, pageHead, disclaimerBlock, HUNTS_CSS, plural } from './hunt-html.mjs';
+import { westernSlugs, westernState } from './western-data.mjs';
+import { codeSlug } from './western-slugs.mjs';
+import { TOKENS, speciesLabel, kindGroup, kindLabel, huntId, huntPath, seasonSummary, tagsSummary } from './western-hunt-render.mjs';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+export const LIST_INLINE_MAX = 600;
+export const SPECIES_PAGE_MIN = 40;
+
+// Optional state profiles (src/western/states/<slug>.mjs, written by the profiles work): agencyShort, agencyUrl,
+// unitTerm. Without one the page uses the agency name from the import and the web site its source files are on.
+const PROFILES = {};
+for (const slug of westernSlugs()) {
+  try {
+    PROFILES[slug] = (await import(`./western/states/${slug}.mjs`)).default || null;
+  } catch (err) {
+    if (!(err && err.code === 'ERR_MODULE_NOT_FOUND')) throw err;
+    PROFILES[slug] = null;
+  }
+}
+
+function loadSources(slug) {
+  const f = join(ROOT, 'data', 'western', 'sources', `${slug}.json`);
+  return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')).files || {} : {};
+}
+
+/** The site its source files are on (most files), as "https://host/", or null. */
+function sourceHome(sources) {
+  const n = new Map();
+  for (const r of Object.values(sources)) {
+    try {
+      const u = new URL(r.url);
+      n.set(u.origin, (n.get(u.origin) || 0) + 1);
+    } catch {
+      /* skip */
+    }
+  }
+  const top = [...n.entries()].sort((a, b) => b[1] - a[1])[0];
+  return top ? `${top[0]}/` : null;
+}
+
+const metaCache = new Map();
+/** Page facts for one state (also written to page.json for the Function). */
+export function westernPageMeta(slug) {
+  if (metaCache.has(slug)) return metaCache.get(slug);
+  const state = westernState(slug);
+  if (!state) return null;
+  const p = PROFILES[slug] || {};
+  const sources = loadSources(slug);
+  const agency = p.agency || state.manifest.agency || `${state.name} wildlife agency`;
+  const meta = {
+    slug,
+    st: state.st,
+    name: state.name,
+    agency,
+    agencyShort: p.agencyShort || agency,
+    agencyUrl: p.agencyUrl || sourceHome(sources),
+    // A profile's unitTerm is { singular, plural } ("hunt area", "GMU"); an older string form keeps " / area".
+    unitTerm:
+      p.unitTerm && typeof p.unitTerm === 'object' && typeof p.unitTerm.singular === 'string' && p.unitTerm.singular.trim()
+        ? speciesLabel(p.unitTerm.singular.trim())
+        : typeof p.unitTerm === 'string' && p.unitTerm.trim()
+          ? `${speciesLabel(p.unitTerm.trim())} / area`
+          : null,
+    commit: state.manifest.app && state.manifest.app.commit,
+    generated: state.manifest.generated || null,
+    sources,
+  };
+  metaCache.set(slug, meta);
+  return meta;
+}
+
+const natural = (a, b) => huntId(a).localeCompare(huntId(b), 'en', { numeric: true }) || a.code.localeCompare(b.code);
+
+function groupsOf(hunts) {
+  const m = new Map();
+  for (const h of hunts) {
+    const g = kindGroup(h);
+    if (!m.has(g.key)) m.set(g.key, { ...g, hunts: [] });
+    m.get(g.key).hunts.push(h);
+  }
+  return [...m.values()].sort((a, b) => a.order - b.order || a.heading.localeCompare(b.heading)).map((g) => ({ ...g, hunts: g.hunts.sort(natural) }));
+}
+
+function huntTable(slug, hunts, { year }) {
+  return `<div class="table-scroll"><table class="table table-compact hunt-list"><thead><tr><th>Hunt</th><th>Name</th><th>Weapon</th><th>Season</th><th>Tags</th>${year ? '<th>Year</th>' : ''}</tr></thead><tbody>${hunts
+    .map(
+      (h) =>
+        `<tr><td><a href="/${huntPath(slug, h.code)}"><strong>${esc(huntId(h))}</strong></a></td><td>${esc(h.name)}${h.closed_to_nonresidents === true ? ' <span class="chip chip-sm">Residents only</span>' : ''}${h.youth && h.youth.youth_only === true ? ' <span class="chip chip-sm">Youth</span>' : ''}</td><td>${esc(h.weapon || '')}</td><td>${esc(seasonSummary(h))}</td><td>${esc(tagsSummary(h))}</td>${year ? `<td>${esc(h.year)}</td>` : ''}</tr>`
+    )
+    .join('')}</tbody></table></div>`;
+}
+
+function groupSections(slug, hunts, opts, idPrefix, level = 'h3') {
+  return groupsOf(hunts)
+    .map((g) => `<${level} class="h-sub" id="${esc(`${idPrefix}${codeSlug(g.key)}`)}">${esc(g.heading)} <span class="count">${esc(plural(g.hunts.length, 'hunt'))}</span></${level}>${huntTable(slug, g.hunts, opts)}`)
+    .join('\n');
+}
+
+function bySpecies(hunts) {
+  const m = new Map();
+  for (const h of hunts) {
+    const k = codeSlug(h.species) || 'other';
+    if (!m.has(k)) m.set(k, { key: k, label: speciesLabel(h.species), hunts: [] });
+    m.get(k).hunts.push(h);
+  }
+  return [...m.values()].sort((a, b) => b.hunts.length - a.hunts.length || a.label.localeCompare(b.label));
+}
+
+const countsLine = (hunts) => {
+  const g = groupsOf(hunts);
+  return g.map((x) => `${plural(x.hunts.length, 'hunt')} ${x.key === 'draw' ? 'drawn' : x.key === 'general' ? 'general / OTC' : x.key === 'earlier' ? 'earlier numbers' : x.heading.replace(/ hunts$| seasons$/i, '').toLowerCase()}`).join(' · ');
+};
+
+const freeNote = (meta) =>
+  `<p class="small">Seasons, weapons, tag counts, quotas and application codes are free. Draw odds by residency and point level, applicants, history and harvest are part of the HuntPlan all-states plan (<a href="/pricing/">see plans</a>). Every line is from ${esc(meta.agency)}'s own files; always confirm with the agency before applying.</p>`;
+
+/** Static hunt list pages for every western state with data. */
+export function pages() {
+  const out = [];
+  for (const slug of westernSlugs()) {
+    const state = westernState(slug);
+    if (!state || !state.hunts.length) continue;
+    const meta = westernPageMeta(slug);
+    const hunts = state.hunts;
+    const years = [...new Set(hunts.filter((h) => h.current !== false).map((h) => h.year))];
+    const opts = { year: years.length > 1 };
+    const species = bySpecies(hunts);
+    const split = hunts.length > LIST_INLINE_MAX;
+    const own = split ? species.filter((s) => s.hunts.length >= SPECIES_PAGE_MIN) : [];
+    const ownKeys = new Set(own.map((s) => s.key));
+    const inline = species.filter((s) => !ownKeys.has(s.key));
+    const spHref = (s) => (ownKeys.has(s.key) ? `/${slug}/hunts/species/${s.key}/` : `/${slug}/hunts/#${s.key}`);
+    const yearsText = [...new Set(hunts.map((h) => h.year))].sort().join(' and ');
+    const stateCrumb = () => (hasRoute(`/${slug}/`) ? [[`/${slug}/`, meta.name]] : []);
+
+    out.push({
+      path: `${slug}/hunts/`,
+      title: `${meta.name} hunts ${yearsText} — every hunt by species`,
+      description: `All ${hunts.length.toLocaleString('en-US')} ${meta.name} hunts in HuntPlan's ${yearsText} data from ${meta.agency}: drawn hunts and general seasons by species, with weapon, season dates and tag numbers.`.slice(0, 300),
+      bodyClass: 'hunt-index',
+      styles: ['/hunts.css'],
+      get body() {
+        return `${crumbs([['/', 'Home'], ['/states/', 'States'], ...stateCrumb(), [`/${slug}/hunts/`, 'Hunts']])}
+${pageHead(`${esc(meta.name)} · ${esc(yearsText)} data`, `${esc(meta.name)} hunts`, `${esc(hunts.length.toLocaleString('en-US'))} hunts from ${esc(meta.agency)}'s own files, grouped by species, then drawn hunts and general seasons. Use your browser's find (Ctrl+F / ⌘F) to search a page, or the <a href="/hunts/">Hunt Finder</a> to filter.`)}
+${HUNTS_CSS}
+<section class="section section-tight"><div class="wrap">
+  <nav class="jump" aria-label="Species">${species.map((s) => `<a href="${spHref(s)}">${esc(s.label)} <span>${s.hunts.length}</span></a>`).join('')}</nav>
+  ${own.length ? `<h2 class="h-sub">Species with their own page</h2>
+  <div class="table-scroll"><table class="table table-compact"><thead><tr><th>Species</th><th>Hunts</th><th>By type</th></tr></thead><tbody>${own
+    .map((s) => `<tr><td><a href="${spHref(s)}"><strong>${esc(s.label)}</strong></a></td><td>${esc(s.hunts.length.toLocaleString('en-US'))}</td><td>${esc(countsLine(s.hunts))}</td></tr>`)
+    .join('')}</tbody></table></div>` : ''}
+  ${inline.map((s) => `<h2 class="h-sub" id="${esc(s.key)}">${esc(s.label)} <span class="count">${esc(plural(s.hunts.length, 'hunt'))}</span></h2>\n${groupSections(slug, s.hunts, opts, `${s.key}-`)}`).join('\n')}
+  ${freeNote(meta)}
+  ${disclaimerBlock()}
+</div></section>`;
+      },
+    });
+
+    for (const s of own) {
+      out.push({
+        path: `${slug}/hunts/species/${s.key}/`,
+        title: `${meta.name} ${s.label.toLowerCase()} hunts — ${s.hunts.length.toLocaleString('en-US')} hunts`,
+        description: `Every ${meta.name} ${s.label.toLowerCase()} hunt in HuntPlan's ${yearsText} data from ${meta.agency}: ${countsLine(s.hunts)}. Weapon, season dates and tags for each.`.slice(0, 300),
+        bodyClass: 'hunt-index',
+        styles: ['/hunts.css'],
+        get body() {
+          const groups = groupsOf(s.hunts);
+          return `${crumbs([['/', 'Home'], ['/states/', 'States'], ...stateCrumb(), [`/${slug}/hunts/`, 'Hunts'], [`/${slug}/hunts/species/${s.key}/`, s.label]])}
+${pageHead(`${esc(meta.name)} · ${esc(yearsText)} data`, `${esc(meta.name)} ${esc(s.label.toLowerCase())} hunts`, `${esc(s.hunts.length.toLocaleString('en-US'))} hunts from ${esc(meta.agency)}'s own files: ${esc(countsLine(s.hunts))}.`)}
+${HUNTS_CSS}
+<section class="section section-tight"><div class="wrap">
+  <nav class="jump" aria-label="Hunt types">${groups.map((g) => `<a href="#${esc(codeSlug(g.key))}">${esc(g.heading)} <span>${g.hunts.length}</span></a>`).join('')}</nav>
+  ${groupSections(slug, s.hunts, opts, '', 'h2')}
+  <p><a href="/${slug}/hunts/">All ${esc(meta.name)} hunts</a></p>
+  ${freeNote(meta)}
+  ${disclaimerBlock()}
+</div></section>`;
+        },
+      });
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Build files for the Function
+
+/** The `/*` block of public/_headers as { name: value }. */
+export function staticHeaders(file = join(ROOT, 'public', '_headers')) {
+  if (!existsSync(file)) return {};
+  const out = {};
+  let inAll = false;
+  for (const line of readFileSync(file, 'utf8').split('\n')) {
+    if (/^\S/.test(line)) {
+      inAll = line.trim() === '/*';
+      continue;
+    }
+    const m = inAll && /^\s+([A-Za-z-]+):\s*(.+)$/.exec(line);
+    if (m) out[m[1]] = m[2].trim();
+  }
+  return out;
+}
+
+/**
+ * Write dist/_data/w/site.json and each state's pub/page.json. `pages` = the build's page list (for routes).
+ * Returns the hunt detail paths (for the sitemap).
+ */
+export function emitWesternHuntAssets(out, pages) {
+  const shell = (noindex) =>
+    layout({ path: TOKENS.path, title: TOKENS.title, description: TOKENS.description, body: TOKENS.body, bodyClass: noindex ? '' : 'hunt', noindex });
+  const routes = pages.map((p) => '/' + String(p.path).replace(/^\/+/, '')).filter((p) => p.split('/').filter(Boolean).length <= 2);
+  const speciesPages = {};
+  for (const p of pages) {
+    const m = /^([a-z-]+)\/hunts\/species\/([a-z0-9-]+)\/$/.exec(p.path);
+    if (m) (speciesPages[m[1]] ||= {})[m[2]] = `/${p.path}`;
+  }
+  const site = { url: SITE.url, page: shell(false), notFound: shell(true), headers: staticHeaders(), routes, speciesPages };
+  const write = (file, value) => {
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, JSON.stringify(value));
+  };
+  write(join(out, '_data', 'w', 'site.json'), site);
+  const paths = [];
+  for (const slug of westernSlugs()) {
+    const state = westernState(slug);
+    if (!state) continue;
+    write(join(out, '_data', 'w', slug, 'pub', 'page.json'), westernPageMeta(slug));
+    for (const h of state.hunts) paths.push(huntPath(slug, h.code));
+  }
+  return paths;
+}
+
+export { kindLabel };

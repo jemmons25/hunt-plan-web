@@ -7,6 +7,15 @@
 //   QA_HUNT_SAMPLE=30 QA_UNIT_SAMPLE=10 QA_SEED=159   browser sample sizes per state and the sample seed
 //   QA_DIST=/tmp/copy node scripts/qa.mjs --no-build   check a copy of dist/ (e.g. while others rebuild)
 //   QA_AXE=0                                         skip the axe-core accessibility scan (on by default)
+//   node scripts/qa.mjs --no-build --functions       also start `wrangler pages dev dist` and check Function-rendered
+//                                                    pages (QA_FN_SAMPLE=3 western hunt pages per state, /_data/*
+//                                                    blocked by the middleware); stops the wrangler it started
+//   QA_FAMILY_SAMPLE=2                               pages per state for each page family (hunt lists, rules, draws,
+//                                                    glossary, deadlines, plan), on top of the route-pattern sample
+//
+// Deploy limits (hard failures, scripts/check-dist-limits.mjs): under 19,000 files, no file over 24 MiB, rule
+// counts in _headers / _redirects / _routes.json. Sitemap: sitemap.xml is an index of sitemap-*.xml parts
+// (≤ 45,000 URLs each); western hunt pages in it are Function-rendered and must be in the state's shard index.
 //
 // Static checks (every page): CSP-safe markup, banned text, head metadata, links, sitemap, hunt pages carry
 // hunt code + official source + disclaimer, no paid fields in public HTML or /data JSON, video URLs only on
@@ -28,12 +37,21 @@
 // (NODE_PATH=$(npm root -g)); in CI it comes from devDependencies.
 // Exits 1 with a report when anything fails.
 
-import { createServer } from 'node:http';
+import { createServer, request as httpRequest } from 'node:http';
 import { createRequire } from 'node:module';
-import { execSync, spawnSync } from 'node:child_process';
+import { execSync, spawn, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { HUNT_FINDER_FIELDS, PAID_ODDS_FIELDS, PAID_PLANNER_KEYS, isPaidFeatureKey } from '../src/western-fields.mjs';
+import { checkDistLimits, LIMITS } from './check-dist-limits.mjs';
+import { checkSealed } from './check-sealed.mjs';
+import { checkPaidText } from './check-paid-text.mjs';
+import { DEV_KEY_FILE } from './seal-data.mjs';
+import { isSealedDataPath } from '../functions/_lib/sealed.js';
+import { isDataPath } from '../functions/_middleware.js';
+import { SITEMAP_MAX_URLS, hasHuntFunction } from '../src/sitemap.mjs';
+import { PUBLIC_ODDS_KEYS } from '../engine/western/adapter.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = process.env.QA_DIST ? resolve(process.env.QA_DIST) : join(ROOT, 'dist'); // QA_DIST: check a copy (--no-build)
@@ -42,6 +60,10 @@ const HUNT_SAMPLE = Number(process.env.QA_HUNT_SAMPLE || 30);
 const UNIT_SAMPLE = Number(process.env.QA_UNIT_SAMPLE || 10);
 const OTHER_SAMPLE = Number(process.env.QA_OTHER_SAMPLE || 10); // other large generated page sets
 const SEED = Number(process.env.QA_SEED || 159);
+const FAMILY_SAMPLE = Number(process.env.QA_FAMILY_SAMPLE || 2); // pages per state for each page family
+// --functions: also run `wrangler pages dev` on dist/ and check Function-rendered pages (QA_FN_SAMPLE per state).
+const QA_FUNCTIONS = process.argv.includes('--functions');
+const FN_SAMPLE = Number(process.env.QA_FN_SAMPLE || 3);
 
 // ---------------------------------------------------------------------------
 // Required URLs
@@ -79,6 +101,23 @@ const BAD_TEXT = [
   [/\[object Object\]/, '[object Object]'],
   [/\bnull\b(?!\s*(?:and|or|if|when))/, 'null'],
 ];
+
+// Deterministic sample of n items (same seed + seedText → same items). mulberry32 PRNG.
+function sampleList(list, n, seedText) {
+  if (list.length <= n) return list;
+  let h = SEED;
+  for (const c of seedText) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  let seed = h;
+  const rand = () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const a = [...list].sort();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a.slice(0, n);
+}
 
 // ---------------------------------------------------------------------------
 const failures = [];
@@ -144,6 +183,11 @@ const headersFor = (path) => {
 const HEADERS = HEADER_BLOCKS.find((b) => b.pattern === '/*')?.headers || {};
 if (!HEADERS['Content-Security-Policy']) fail('_headers', 'no Content-Security-Policy on /*');
 if (!/max-age=\d+/.test(headersFor('/data/oregon/2026.json')['Cache-Control'] || '')) fail('_headers', 'no Cache-Control for /data/*');
+if (!/max-age=\d+/.test(headersFor('/data/w/colorado/index.json')['Cache-Control'] || '')) fail('_headers', 'no Cache-Control for /data/w/* (western Hunt Finder lists)');
+if (!/no-store/.test(headersFor('/_data/w/colorado/pub/000.json')['Cache-Control'] || '')) fail('_headers', '/_data/w/* is not no-store');
+if (!/max-age=\d+/.test(headersFor('/js/app.js')['Cache-Control'] || '')) fail('_headers', 'no Cache-Control for /js/*');
+// Cloudflare joins the values of every matching rule, so two rules setting the same header give a broken value.
+const headerRuleCount = (path, name) => HEADER_BLOCKS.filter((b) => b.re.test(path) && Object.keys(b.headers).some((k) => k.toLowerCase() === name)).length;
 
 // _redirects (Cloudflare Pages semantics): first matching rule wins and runs before static files;
 // `*` → :splat, `:name` placeholders; status 301/302/303/307/308 redirect (default 302), 200 rewrites.
@@ -184,7 +228,35 @@ const TYPES = {
   '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2',
 };
 
-const server = createServer((req, res) => {
+// Western hunt pages (/<western slug>/hunts/<code>/) are rendered by a Pages Function, not files. The server runs
+// that Function (functions/[state]/hunts/[code].js) with env.ASSETS reading dist/, as Cloudflare Pages would.
+const { onRequest: westernHuntFn } = await import(new URL('../functions/[state]/hunts/[code].js', import.meta.url).href);
+const { WESTERN_SLUGS } = await import(new URL('../src/western-slugs.mjs', import.meta.url).href);
+async function runWesternHunt(req, url, m, res) {
+  const origin = `http://${req.headers.host || '127.0.0.1'}`;
+  const ctx = {
+    request: new Request(origin + url.pathname + url.search, { method: req.method }),
+    params: { state: m[1], code: m[2] },
+    env: {
+      ASSETS: {
+        async fetch(r) {
+          const f = join(DIST, decodeURIComponent(new URL(r.url).pathname));
+          if (!f.startsWith(DIST) || !existsSync(f) || !statSync(f).isFile()) return new Response('Not found', { status: 404, headers: { 'content-type': 'text/html' } });
+          return new Response(readFileSync(f), { headers: { 'content-type': TYPES[extname(f)] || 'application/octet-stream' } });
+        },
+      },
+    },
+    next: async () => null,
+  };
+  const r = await westernHuntFn(ctx);
+  if (!r) return false;
+  const headers = Object.fromEntries(r.headers.entries());
+  res.writeHead(r.status, headers);
+  res.end(req.method === 'HEAD' ? undefined : Buffer.from(await r.arrayBuffer()));
+  return true;
+}
+
+const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   let p = decodeURIComponent(url.pathname);
   const send = (status, body, type, extra = {}) => {
@@ -203,7 +275,11 @@ const server = createServer((req, res) => {
     if (!p.endsWith('/')) return send(308, '', 'text/plain', { Location: p + '/' + url.search });
     file = join(file, 'index.html');
   }
-  if (!existsSync(file) || !statSync(file).isFile()) return notFound();
+  if (!existsSync(file) || !statSync(file).isFile()) {
+    const wm = /^\/([a-z-]+)\/hunts\/([^/]+)\/?$/.exec(p);
+    if (wm && WESTERN_SLUGS.includes(wm[1]) && (await runWesternHunt(req, url, wm, res))) return;
+    return notFound();
+  }
   return send(200, readFileSync(file), TYPES[extname(file)] || 'application/octet-stream');
 
   function notFound() {
@@ -226,16 +302,78 @@ function walk(dir, acc = []) {
   return acc;
 }
 const files = walk(DIST);
+// Cloudflare Pages deploy limits (hard): under 19,000 files, no file over 24 MiB, _headers / _redirects /
+// _routes.json rule counts. Same check as build.mjs and the workflows (scripts/check-dist-limits.mjs).
+{
+  const r = checkDistLimits(DIST);
+  log(`dist file count: ${r.files} (budget ${LIMITS.files}), largest file ${r.largest[0] ? `${r.largest[0].path} ${(r.largest[0].size / 1048576).toFixed(1)} MiB` : '-'} (limit ${LIMITS.fileBytes / 1048576} MiB)`);
+  for (const p of r.problems) fail('dist', p);
+}
+// Paid data at rest (scripts/check-sealed.mjs): every paid file under dist/_data/ is an AES-GCM envelope, and the
+// few public files left plain there carry no paid key or paid agency text.
+{
+  const r = checkSealed(DIST);
+  log(`paid data at rest: ${r.sealed} sealed file(s), ${r.plain} public file(s) under _data`);
+  for (const p of r.problems.slice(0, 50)) fail('_data', p);
+  if (r.problems.length > 50) fail('_data', `… and ${r.problems.length - 50} more`);
+}
+// Paid figures in public text (scripts/check-paid-text.mjs): the paid lines and each hunt's paid tuples, read
+// back from the sealed paid shards, are in no public shard, public JSON, static page or rendered hunt page, and no
+// working note is either.
+{
+  const r = await checkPaidText(DIST, { log });
+  for (const p of r.problems.slice(0, 50)) fail('paid-text', p);
+  const total = Object.values(r.counts).reduce((n, c) => n + c.problems, 0);
+  if (total > r.problems.length) fail('paid-text', `… and ${total - r.problems.length} more`);
+}
+{
+  let reported = 0;
+  for (const f of files) {
+    const path = f.slice(DIST.length).replace(/\\/g, '/');
+    for (const name of ['cache-control', 'content-type']) {
+      if (headerRuleCount(path, name) > 1 && reported++ < 5) fail('_headers', `${path}: ${headerRuleCount(path, name)} rules set ${name} (Cloudflare joins them into one broken value)`);
+    }
+  }
+}
 const htmlFiles = files.filter((f) => f.endsWith('.html'));
+
+// Western hunt detail pages (/<slug>/hunts/<code>/) are rendered by a Pages Function from dist/_data/w/<slug>/pub/,
+// so they are not static files. The static checks treat such a URL as a Function page (200, no body to crawl)
+// when its code is in the state's shard index and functions/ has the route; otherwise it is a 404. --functions
+// loads a sample of them for real in `wrangler pages dev`.
+const FN_HUNTS = new Map(); // slug → Set of codes
+if (existsSync(join(DIST, '_data', 'w'))) {
+  for (const slug of readdirSync(join(DIST, '_data', 'w')).sort()) {
+    const f = join(DIST, '_data', 'w', slug, 'pub', 'index.json');
+    if (!existsSync(f)) continue;
+    try { FN_HUNTS.set(slug, new Set(Object.keys(JSON.parse(readFileSync(f, 'utf8')).codes || {}))); }
+    catch (e) { fail(`/_data/w/${slug}/pub/index.json`, `invalid JSON: ${e.message}`); }
+  }
+}
+const HUNT_FN = hasHuntFunction(join(ROOT, 'functions'));
+const fnHuntRoute = (path) => {
+  const m = path.match(/^\/([a-z-]+)\/hunts\/([^/]+)\/$/);
+  if (!m || !FN_HUNTS.has(m[1]) || existsSync(join(DIST, path, 'index.html'))) return null;
+  let code;
+  try { code = decodeURIComponent(m[2]); } catch { return null; }
+  return { slug: m[1], code, known: FN_HUNTS.get(m[1]).has(code) };
+};
+log(`western Function hunt pages: ${[...FN_HUNTS.values()].reduce((n, c) => n + c.size, 0)} codes in ${FN_HUNTS.size} state(s); hunt Function ${HUNT_FN ? 'present' : 'not in functions/ yet'}`);
 const routeOf = (f) => {
   const rel = f.slice(DIST.length).replace(/\\/g, '/');
   return rel.endsWith('/index.html') ? rel.slice(0, -'index.html'.length) : rel;
 };
+// Data-file text shown unchanged (marked data-verbatim, e.g. agency text on the rules and glossary pages) is left out
+// of the banned-placeholder check: an agency may print "TBD" and that text is never edited. Marked elements hold text
+// only (no child tags).
+const VERBATIM_RE = /<([a-z0-9]+)\b[^>]*\sdata-verbatim\b[^>]*>[^<]*<\/\1>/gi;
 const visibleText = (html) =>
   html
     .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
     .replace(/<!--[\s\S]*?-->/g, ' ')
+    // Agency text quoted verbatim (src/deadlines-pages.mjs marks it data-verbatim) may print "TBD" or "NA".
+    .replace(/<(q|span) data-verbatim>[^<]*<\/\1>/g, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&[a-z#0-9]+;/gi, ' ')
     .replace(/\s+/g, ' ');
@@ -260,7 +398,7 @@ for (const f of htmlFiles) {
   if (/href="javascript:/i.test(html)) fail(route, 'javascript: URL');
 
   // Banned strings in visible text and attribute values.
-  const text = visibleText(html);
+  const text = visibleText(html.replace(VERBATIM_RE, ' '));
   for (const [re, label] of BAD_TEXT) {
     const m = text.match(re);
     if (m) fail(route, `contains "${label}" in text: …${text.slice(Math.max(0, m.index - 40), m.index + 40).trim()}…`);
@@ -339,6 +477,32 @@ for (const f of dataJson) {
   }
   let doc;
   try { doc = JSON.parse(readFileSync(f, 'utf8')); } catch (e) { fail(where, `invalid JSON: ${e.message}`); continue; }
+  if (/^\/data\/w\/([^/]+\/planner\/|planner\.json$)/.test(relDist(f))) {
+    // Western planner public inputs (src/plan-emit.mjs): hunts without odds figures, features or history; the
+    // public planner part without its paid keys. The paid parts are only under _data/ (GET /api/w/planner).
+    const bad = new Set();
+    if (/\/paid-[^/]*$/.test(relDist(f))) bad.add('paid part');
+    for (const k of PAID_PLANNER_KEYS) if (doc?.planner && k in doc.planner) bad.add(`planner.${k}`);
+    for (const h of Array.isArray(doc?.hunts) ? doc.hunts : []) {
+      if (h && 'history' in h) bad.add('history');
+      for (const side of Object.values(h?.odds || {})) for (const row of Array.isArray(side) ? side : []) for (const k of Object.keys(row || {})) if (!PUBLIC_ODDS_KEYS.includes(k)) bad.add(`odds.${k}`);
+      for (const k of Object.keys(h?.features || {})) if (isPaidFeatureKey(k)) bad.add(`features.${k}`);
+    }
+    const text = JSON.stringify(doc);
+    for (const k of PAID_ODDS_FIELDS) if (text.includes(`"${k}":`)) bad.add(k);
+    if (bad.size) fail(where, `paid fields in the western planner's public inputs: ${[...bad].join(', ')}`);
+    continue;
+  }
+  if (relDist(f).startsWith('/data/w/')) {
+    // Western Hunt Finder lists (src/western-emit.mjs huntFinderRow): only HUNT_FINDER_FIELDS, never an odds field.
+    const allowed = new Set(HUNT_FINDER_FIELDS);
+    const bad = new Set();
+    for (const h of Array.isArray(doc?.hunts) ? doc.hunts : []) for (const k of Object.keys(h || {})) if (!allowed.has(k)) bad.add(k);
+    const text = JSON.stringify(doc);
+    for (const k of PAID_ODDS_FIELDS) if (text.includes(`"${k}":`)) bad.add(k);
+    if (bad.size) fail(where, `paid or unknown fields in the western Hunt Finder list: ${[...bad].join(', ')}`);
+    continue;
+  }
   const hunts = Array.isArray(doc?.hunts) ? doc.hunts : [];
   let reported = 0;
   for (const h of hunts) {
@@ -373,12 +537,15 @@ for (const f of htmlFiles) {
   const route = routeOf(f);
   const m = route.match(HUNT_ROUTE);
   if (!m || m[1] === 'hunts') continue;
+  // Western states: /<slug>/hunts/<x>/ static pages are lists (species …) unless <x> is a hunt code.
+  if (FN_HUNTS.has(m[1]) && !FN_HUNTS.get(m[1]).has(decodeURIComponent(m[2]))) continue;
   huntPages++;
   const html = readFileSync(f, 'utf8');
   const main = html.match(/<main[^>]*>([\s\S]*)<\/main>/)?.[1] ?? html;
   const text = visibleText(main);
   const codes = huntsByRoute.get(route);
-  if (!codes) fail(route, 'hunt page for a hunt code that is not in data/states/');
+  if (FN_HUNTS.has(m[1])) { /* western hunt code: its code check runs on the Function page (--functions) */ }
+  else if (!codes) fail(route, 'hunt page for a hunt code that is not in data/states/');
   else if (![...codes].some((c) => text.includes(c) || text.toUpperCase().includes(c.toUpperCase()))) fail(route, `hunt code ${[...codes].join('/')} not shown on the page`);
   if (!/official sources?/i.test(text)) fail(route, 'hunt page has no "Official source(s)" section');
   if (!/not affiliated with/i.test(visibleText(html))) fail(route, 'hunt page has no government non-affiliation disclaimer');
@@ -442,6 +609,8 @@ try {
 // HTTP checks: required routes, link crawl, sitemap.
 const statusCache = new Map();
 async function status(path) {
+  const fn = fnHuntRoute(path);
+  if (fn && !statusCache.has(path)) statusCache.set(path, Promise.resolve({ status: fn.known && HUNT_FN ? 200 : 404, location: null, body: '', fn: true }));
   if (!statusCache.has(path)) {
     statusCache.set(path, fetch(BASE + path, { redirect: 'manual' }).then(async (r) => ({ status: r.status, location: r.headers.get('location'), body: r.headers.get('content-type')?.includes('html') ? await r.text() : '' })));
   }
@@ -518,20 +687,184 @@ for (const [target, { status: s, from }] of linkErrors) {
 }
 log(`crawled ${pageRoutes.size} pages, ${statusCache.size} URLs`);
 
-// Sitemap.
+// Sitemap: sitemap.xml is an index (src/sitemap.mjs) naming sitemap-*.xml parts of at most SITEMAP_MAX_URLS.
+const fnSitemapRoutes = []; // Function-rendered hunt pages listed in the sitemap (sampled by --functions)
 {
-  const xml = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
-  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const read = (name) => (existsSync(join(DIST, name)) ? readFileSync(join(DIST, name), 'utf8') : '');
+  const top = read('sitemap.xml');
+  const locsOf = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, '&'));
+  let parts = ['sitemap.xml'];
+  if (/<sitemapindex[\s>]/.test(top)) {
+    parts = [];
+    for (const loc of locsOf(top)) {
+      if (!loc.startsWith(SITE.url + '/')) { fail('sitemap.xml', `sitemap outside SITE.url: ${loc}`); continue; }
+      const name = loc.slice(SITE.url.length + 1);
+      if (!/^sitemap-[a-z0-9-]+\.xml$/.test(name) || !existsSync(join(DIST, name))) fail('sitemap.xml', `names a missing part ${name}`);
+      else parts.push(name);
+    }
+    if (!parts.length) fail('sitemap.xml', 'sitemap index names no parts');
+  }
+  const locs = [];
+  for (const name of parts) {
+    const xml = read(name);
+    const l = locsOf(xml);
+    if (l.length > SITEMAP_MAX_URLS) fail(name, `${l.length} URLs (at most ${SITEMAP_MAX_URLS} per part)`);
+    if (Buffer.byteLength(xml) > 50 * 1024 * 1024) fail(name, 'over 50 MB');
+    if (name !== 'sitemap.xml' && /<sitemapindex[\s>]/.test(xml)) fail(name, 'nested sitemap index');
+    locs.push(...l);
+  }
   if (!locs.length) fail('sitemap.xml', 'no URLs');
-  for (const loc of locs) {
+  const locSet = new Set(locs);
+  if (locSet.size !== locs.length) fail('sitemap.xml', `${locs.length - locSet.size} URL(s) listed twice`);
+  const fnBySlug = new Map();
+  for (const loc of locSet) {
     if (!loc.startsWith(SITE.url + '/')) { fail('sitemap.xml', `URL outside SITE.url: ${loc}`); continue; }
     const path = loc.slice(SITE.url.length);
     const r = await status(path);
     if (r.status !== 200) fail('sitemap.xml', `${loc} → ${r.status}`);
-    else if (pageMeta.get(path)?.noindex) fail('sitemap.xml', `${loc} is noindex`);
+    else if (r.fn) {
+      fnSitemapRoutes.push(path);
+      const slug = path.split('/')[1];
+      fnBySlug.set(slug, (fnBySlug.get(slug) || 0) + 1);
+    } else if (pageMeta.get(path)?.noindex) fail('sitemap.xml', `${loc} is noindex`);
   }
   for (const route of pageRoutes) {
-    if (!pageMeta.get(route)?.noindex && !locs.includes(SITE.url + route)) fail(route, 'indexable page missing from sitemap.xml');
+    if (!pageMeta.get(route)?.noindex && !locSet.has(SITE.url + route)) fail(route, 'indexable page missing from sitemap.xml');
+  }
+  if (HUNT_FN) {
+    for (const [slug, codes] of FN_HUNTS) {
+      const n = fnBySlug.get(slug) || 0;
+      if (n !== codes.size) fail('sitemap.xml', `${slug}: ${n} of ${codes.size} Function hunt pages listed`);
+    }
+  }
+  log(`sitemap: ${locSet.size} URLs in ${parts.length} part(s), ${fnSitemapRoutes.length} of them Function hunt pages`);
+}
+
+// ---------------------------------------------------------------------------
+// --functions: Function-rendered pages in `wrangler pages dev` (the real Functions, no database: wrangler gives
+// the DB binding an empty local database). Checks that /_data/* stays blocked through the middleware, that an
+// unknown hunt code is a 404, and QA_FN_SAMPLE western hunt pages per state over HTTP (code, official source,
+// disclaimer, canonical, CSP header, no paid fields); the same pages are browser-checked below. The wrangler
+// process is started here and stopped before QA exits.
+let FN_BASE = null;
+let wranglerProc = null;
+const fnToCheck = [];
+const stopWrangler = () => {
+  if (!wranglerProc || wranglerProc.exitCode !== null) return;
+  try { process.kill(-wranglerProc.pid, 'SIGTERM'); } catch { try { wranglerProc.kill('SIGTERM'); } catch { /* gone */ } }
+};
+process.on('exit', stopWrangler);
+if (QA_FUNCTIONS) {
+  const port = await new Promise((r) => { const s = createServer(); s.listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => r(p)); }); });
+  const wranglerBin = join(ROOT, 'node_modules', '.bin', process.platform === 'win32' ? 'wrangler.cmd' : 'wrangler');
+  const [cmd, args] = existsSync(wranglerBin) ? [wranglerBin, []] : ['npx', ['wrangler']];
+  log(`--functions: starting wrangler pages dev on port ${port}…`);
+  let wlog = '';
+  // The Functions decrypt the paid files with the build's key: PAID_DATA_KEY, else the local build key
+  // (.cache/paid-data-key). `pages dev` takes no env file for bindings (--env-file only feeds process.env, and
+  // CLOUDFLARE_INCLUDE_PROCESS_ENV would bind every variable), so it goes in as one --binding.
+  const key = process.env.PAID_DATA_KEY || (existsSync(DEV_KEY_FILE) ? (readFileSync(DEV_KEY_FILE, 'utf8').match(/^PAID_DATA_KEY=(\S+)/m) || [])[1] : null);
+  const envArgs = key ? ['--binding', `PAID_DATA_KEY=${key}`] : [];
+  if (!key) log('--functions: no PAID_DATA_KEY and no .cache/paid-data-key; paid API reads will fail');
+  wranglerProc = spawn(cmd, [...args, 'pages', 'dev', DIST, '--ip', '127.0.0.1', '--port', String(port), ...envArgs], {
+    cwd: ROOT,
+    detached: process.platform !== 'win32', // own process group, so stopping it stops workerd too
+    stdio: ['ignore', 'pipe', 'pipe'],
+    env: { ...process.env, WRANGLER_SEND_METRICS: 'false', NO_UPDATE_NOTIFIER: '1' },
+  });
+  wranglerProc.stdout.on('data', (d) => { wlog = (wlog + d).slice(-4000); });
+  wranglerProc.stderr.on('data', (d) => { wlog = (wlog + d).slice(-4000); });
+  const base = `http://127.0.0.1:${port}`;
+  let ready = false;
+  for (let t = 0; t < 120 && wranglerProc.exitCode === null; t++) {
+    await new Promise((r) => setTimeout(r, 1000));
+    try { if ((await fetch(base + '/', { redirect: 'manual' })).status === 200) { ready = true; break; } } catch { /* not up yet */ }
+  }
+  if (!ready) {
+    fail('functions', `wrangler pages dev did not start: ${wlog.split('\n').slice(-8).join(' | ')}`);
+    stopWrangler();
+  } else {
+    FN_BASE = base;
+    log(`--functions: wrangler ready at ${FN_BASE}`);
+    // Raw request paths (fetch() would normalise "..", "//" and some escapes before sending).
+    const get = (path) => new Promise((resolve, reject) => {
+      const u = new URL(FN_BASE);
+      httpRequest({ host: u.hostname, port: u.port, path, method: 'GET' }, (res) => {
+        let body = '';
+        res.setEncoding('utf8');
+        res.on('data', (d) => { body += d; });
+        res.on('end', () => resolve({ status: res.statusCode, headers: new Headers(Object.entries(res.headers).map(([k, v]) => [k, Array.isArray(v) ? v.join(', ') : String(v)])), body }));
+      }).on('error', reject).end();
+    });
+    // The middleware must keep /_data/* private (every spelling).
+    const firstSlug = [...FN_HUNTS.keys()][0];
+    const blocked = [
+      '/_data/index.json', '/_data/w/index.json', '/_DATA/w/index.json', '/%5Fdata/w/index.json', '/%5fdata/w/index.json',
+      '//_data/w/index.json', '/%2F_data/w/index.json', '/%5C_data/w/index.json', '/_%64ata/w/index.json',
+      '/_data%2Fw%2Findex.json', '/%2e/_data/w/index.json', '/oregon/%2E%2E/_data/w/index.json', '/oregon/..%2F_data/w/index.json',
+    ];
+    if (firstSlug) {
+      blocked.push(`/_data/w/${firstSlug}/paid/000.json`, `/_data/w/${firstSlug}/pub/index.json`, `/_data/w/${firstSlug}/paid/state.json`);
+      blocked.push(`/oregon/..%2F_data/w/${firstSlug}/paid/000.json`, `/oregon/%2E%2E/_data/w/${firstSlug}/planner/index.json`);
+    }
+    if (existsSync(join(DIST, '_data', 'oregon'))) blocked.push('/oregon/..%2F_data/oregon/sources.json');
+    // Some spellings ("/oregon/..%2F_data/…") are resolved by the static asset server before any Function runs,
+    // so the middleware never sees them. Those may answer 200, but only with ciphertext (a sealed path) or with
+    // one of the public files left plain under _data (checked above); a plain paid file is a failure.
+    let staticServed = 0;
+    for (const path of blocked) {
+      const r = await get(path);
+      if (r.status === 404) continue;
+      // The path the asset server resolved: what isDataPath() normalises to.
+      const resolved = (() => { let p = path; try { p = decodeURIComponent(p); } catch { /* raw */ } const out = []; for (const seg of p.replace(/\\/g, '/').replace(/\/{2,}/g, '/').split('/')) { if (seg === '..') out.pop(); else if (seg !== '.') out.push(seg); } return '/' + out.filter((x, i) => i > 0 || x).join('/'); })();
+      if (r.status !== 200 || !isDataPath(path)) { fail(path, `direct /_data request returned ${r.status} (expected 404, or 200 with ciphertext)`); continue; }
+      staticServed += 1;
+      if (isSealedDataPath(resolved.toLowerCase())) {
+        if (!r.body.startsWith('HPD')) fail(path, `static server returned ${resolved} and it is not encrypted`);
+      } else if (!/^\s*[{[]/.test(r.body)) fail(path, `static server returned ${resolved} and it is not the public JSON file`);
+    }
+    if (staticServed) log(`--functions: ${staticServed} /_data spelling(s) reach the static server directly; each returned ciphertext or a public file`);
+    // The Functions decrypt with the same key the build used (a key mismatch makes every paid read fail).
+    if (existsSync(join(DIST, '_data', 'oregon'))) {
+      const r = await get('/api/hunts?state=oregon');
+      let n = -1;
+      try { n = JSON.parse(r.body).hunts.length; } catch { /* not JSON */ }
+      if (r.status !== 200 || !(n > 0)) fail('/api/hunts?state=oregon', `returned ${r.status} with ${n} hunts under wrangler: the Functions could not read the sealed index (PAID_DATA_KEY differs from the build's?)`);
+    }
+    const home = await get('/');
+    if (home.status !== 200) fail('functions', `/ returned ${home.status} under wrangler`);
+    if (!HUNT_FN) log('--functions: no hunt Function in functions/ yet; only the middleware checks ran');
+    else {
+      for (const [slug, codes] of FN_HUNTS) {
+        const unknown = await get(`/${slug}/hunts/qa-no-such-hunt-code/`);
+        if (unknown.status !== 404) fail(`/${slug}/hunts/qa-no-such-hunt-code/`, `unknown hunt code returned ${unknown.status}, expected 404`);
+        const routesFor = [...codes].map((c) => `/${slug}/hunts/${encodeURIComponent(c)}/`);
+        const picked = sampleList(routesFor, FN_SAMPLE, `fn|${slug}`);
+        const idx = JSON.parse(readFileSync(join(DIST, '_data', 'w', slug, 'pub', 'index.json'), 'utf8'));
+        for (const route of picked) {
+          const code = decodeURIComponent(route.split('/')[3]);
+          const shard = JSON.parse(readFileSync(join(DIST, '_data', 'w', slug, 'pub', `${idx.codes[code]}.json`), 'utf8'));
+          const hunt = shard.hunts[code] || {};
+          const r = await get(route);
+          if (r.status !== 200) { fail(route, `Function hunt page returned ${r.status}`); continue; }
+          if (!/text\/html/.test(r.headers.get('content-type') || '')) fail(route, `content-type ${r.headers.get('content-type')}`);
+          if (!r.headers.get('content-security-policy')) fail(route, 'Function page has no Content-Security-Policy header (_headers does not apply to Functions)');
+          const text = visibleText(r.body.match(/<main[^>]*>([\s\S]*)<\/main>/)?.[1] ?? r.body);
+          const id = String(hunt.hunt_id ?? code);
+          if (!text.toUpperCase().includes(id.toUpperCase())) fail(route, `hunt ${id} not shown on the page`);
+          if (!/official sources?/i.test(text)) fail(route, 'hunt page has no "Official source(s)" section');
+          if (!/not affiliated with/i.test(visibleText(r.body))) fail(route, 'hunt page has no government non-affiliation disclaimer');
+          const canon = r.body.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+          if (canon !== SITE.url + route) fail(route, `canonical ${canon} ≠ ${SITE.url + route}`);
+          for (const k of PAID_ODDS_FIELDS) if (r.body.includes(`"${k}":`)) fail(route, `Function page contains paid field "${k}"`);
+          const m = paidKeyRe && r.body.match(paidKeyRe);
+          if (m) fail(route, `Function page contains paid field "${m[1]}"`);
+          for (const [re, label] of BAD_TEXT) { const b = text.match(re); if (b) fail(route, `contains "${label}": …${text.slice(Math.max(0, b.index - 40), b.index + 40).trim()}…`); }
+          fnToCheck.push(route);
+        }
+      }
+      log(`--functions: ${fnToCheck.length} Function hunt pages checked over HTTP (${FN_HUNTS.size} states)`);
+    }
   }
 }
 
@@ -562,9 +895,13 @@ if (!pw) {
       children.get(parent).add(parts[i]);
     }
   }
+  // A state's page types (/<state>/hunts/, /<state>/units/, /<state>/rules/ …) are never merged into one
+  // /<state>/*/ pattern, however many a state has, so each type keeps its own sample (QA_HUNT_SAMPLE …).
+  const stateSegs = new Set([...routes].map((r) => r.match(/^\/([a-z-]+)\/hunts\//)?.[1]).filter(Boolean));
+  for (const s of FN_HUNTS.keys()) stateSegs.add(s);
   const patternOf = (r) => {
     const parts = r.split('/').filter(Boolean);
-    return '/' + parts.map((seg, i) => (i > 0 && (children.get('/' + parts.slice(0, i).join('/') + '/')?.size || 0) > WILD ? '*' : seg)).join('/') + (r.endsWith('/') && parts.length ? '/' : '');
+    return '/' + parts.map((seg, i) => (i > 0 && !(i === 1 && stateSegs.has(parts[0])) && (children.get('/' + parts.slice(0, i).join('/') + '/')?.size || 0) > WILD ? '*' : seg)).join('/') + (r.endsWith('/') && parts.length ? '/' : '');
   };
   const groups = new Map(); // pattern → routes
   for (const r of routes) {
@@ -572,22 +909,7 @@ if (!pw) {
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(r);
   }
-  // mulberry32: tiny deterministic PRNG.
-  const rng = (seed) => () => {
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-  const sample = (list, n, seedText) => {
-    if (QA_FULL || list.length <= n) return list;
-    let h = SEED;
-    for (const c of seedText) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
-    const rand = rng(h);
-    const a = [...list].sort();
-    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-    return a.slice(0, n);
-  };
+  const sample = (list, n, seedText) => (QA_FULL ? list : sampleList(list, n, seedText));
   const toCheck = [];
   const summary = [];
   for (const [key, list] of [...groups].sort()) {
@@ -598,7 +920,38 @@ if (!pw) {
     toCheck.push(...picked);
     if (picked.length < list.length) summary.push(`${key} ${picked.length}/${list.length}`);
   }
+  // Page families of the multi-state site: each one gets at least QA_FAMILY_SAMPLE pages per state (or per
+  // section) even when the route patterns above merged it with other pages (a state with more than WILD page
+  // types turns /<state>/<type>/ into /<state>/*/). Function-rendered hunt pages are checked by --functions.
+  const FAMILIES = [
+    ['hunt pages', /^\/([a-z-]+)\/hunts\//],
+    ['rules', /^\/([a-z-]+)\/rules\//],
+    ['draws', /^\/([a-z-]+)\/draws\//],
+    ['glossary', /^\/([a-z-]+)\/glossary\//],
+    ['deadlines', /^\/(deadlines)\//],
+    ['plan', /^\/(plan)\//],
+  ];
+  const picked = new Set(toCheck);
+  const famLog = [];
+  for (const [name, re] of FAMILIES) {
+    const byKey = new Map();
+    for (const r of routes) {
+      const m = r.match(re);
+      if (m) (byKey.get(m[1]) || byKey.set(m[1], []).get(m[1])).push(r);
+    }
+    if (!byKey.size) continue;
+    let checked = 0;
+    let total = 0;
+    for (const [key, list] of byKey) {
+      total += list.length;
+      const need = Math.min(FAMILY_SAMPLE, list.length) - list.filter((r) => picked.has(r)).length;
+      if (need > 0) for (const r of sample(list.filter((x) => !picked.has(x)), need, `${name}|${key}`)) { picked.add(r); toCheck.push(r); }
+      checked += list.filter((r) => picked.has(r)).length;
+    }
+    famLog.push(`${name} ${checked}/${total} in ${byKey.size}`);
+  }
   log(`browser-checking ${toCheck.length} of ${routes.length} pages in ${groups.size} route patterns${summary.length ? ` (sampled, seed ${SEED}: ${summary.join(', ')})` : ''}`);
+  if (famLog.length) log(`page families (checked/pages in states or sections): ${famLog.join(', ')}`);
   toCheck.push('/404.html', '/500.html');
 
   // axe-core (devDependency, pinned). Injected with page.evaluate, which the page's CSP does not block (an inline
@@ -619,9 +972,10 @@ if (!pw) {
   const browser = await pw.chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 1366, height: 900 } });
   // Hermetic: no third-party requests (Google Fonts falls back to system fonts).
-  await ctx.route((url) => !url.href.startsWith(BASE), (route) => route.abort());
+  await ctx.route((url) => !url.href.startsWith(BASE) && !(FN_BASE && url.href.startsWith(FN_BASE)), (route) => route.abort());
 
-  const checkPage = async (route) => {
+  const checkPage = async (route, base = BASE) => {
+    const BASE = base; // the static server, or wrangler for Function pages (--functions)
     const page = await ctx.newPage();
     const errors = [];
     const isIgnorable = (url = '') => !url.startsWith(BASE) || url.startsWith(BASE + '/api/');
@@ -651,7 +1005,15 @@ if (!pw) {
           .filter((el) => !['hidden', 'submit', 'button', 'reset', 'image'].includes(el.type))
           .filter((el) => !(el.labels && el.labels.length) && !el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby') && !el.title)
           .map((el) => el.name || el.id || el.tagName.toLowerCase());
-        const t = document.body ? document.body.innerText : '';
+        // Agency text quoted verbatim ([data-verbatim], src/deadlines-pages.mjs) may print "TBD" or "null": not ours.
+        let t = '';
+        if (document.body) {
+          const marks = [...document.querySelectorAll('[data-verbatim]')];
+          const saved = marks.map((el) => el.textContent);
+          marks.forEach((el) => (el.textContent = ''));
+          t = document.body.innerText;
+          marks.forEach((el, i) => (el.textContent = saved[i]));
+        }
         return { overflow: de.scrollWidth - de.clientWidth, imgs, unlabeled, text: t };
       });
       if (info.overflow > 1) fail(route, `horizontal overflow at 1366px (${info.overflow}px)`);
@@ -719,6 +1081,13 @@ if (!pw) {
   await Promise.all(Array.from({ length: CONC }, async () => {
     while (i < toCheck.length) await checkPage(toCheck[i++]);
   }));
+  if (FN_BASE && fnToCheck.length) {
+    let j = 0;
+    await Promise.all(Array.from({ length: 2 }, async () => {
+      while (j < fnToCheck.length) await checkPage(fnToCheck[j++], FN_BASE);
+    }));
+    log(`--functions: browser-checked ${fnToCheck.length} Function hunt pages`);
+  }
   // Keyboard: the first Tab lands on the visible skip link, and focused controls draw a visible outline.
   {
     const page = await ctx.newPage();
@@ -746,6 +1115,7 @@ if (!pw) {
 }
 
 server.close();
+stopWrangler();
 
 // ---------------------------------------------------------------------------
 if (failures.length) {
