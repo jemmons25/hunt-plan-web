@@ -3,6 +3,29 @@
 Written for Windows + PowerShell + VS Code + GitHub + Cloudflare. Commands are copy-and-paste.
 Repository: `https://github.com/jemmons25/hunt-plan-web`, branch `main`.
 
+## Go live checklist (do these in this order)
+
+Until a step is done, the GitHub runs stay green and say in their summary what was skipped.
+
+1. **Cloudflare token → GitHub.** Make a Cloudflare API token with *Cloudflare Pages: Edit* and *D1: Edit*;
+   add it and your account id as GitHub secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
+   (`docs/AUTO-SYNC.md` step 3). The site now deploys, without accounts yet.
+2. **Create the database once.** On your PC: `npx wrangler login`, then `npm run db:create`. Put the printed
+   `database_id` into `wrangler.toml` on a branch, open a pull request, merge it (§6 step 3). The next deploy
+   creates the tables by itself (`wrangler d1 migrations apply huntplan --remote`).
+3. **Let the website read the app data.** GitHub secret `APP_REPO_TOKEN` (`docs/AUTO-SYNC.md` step 1) and
+   *Read and write* workflow permissions (step 4).
+4. **Server secrets.** Add `SESSION_SECRET`, `REVENUECAT_SECRET_KEY`, `REVENUECAT_WEBHOOK_AUTH` (and the
+   others you use, §5) as GitHub secrets, then **Actions → Set Cloudflare Pages secrets → Run workflow**
+   (environment *both*).
+5. **One deployer only.** If the Cloudflare project is connected to Git, turn its automatic production and
+   preview builds off (`docs/AUTO-SYNC.md` step 5).
+6. **Publish and check.** **Actions → Sync app data and deploy → Run workflow** with *require_deploy* ticked.
+   It must be green with no yellow warnings. Then do the checks in §6 step 8.
+7. **App pushes update the site.** `WEBSITE_DISPATCH_TOKEN` in the app repo plus the notify file
+   (`docs/AUTO-SYNC.md` step 2, `app-repo-hooks/README.md`).
+8. **Subscriptions.** Point the RevenueCat webhook at the site (`docs/REVENUECAT.md`).
+
 ---
 
 ## 1. Software you need (one time)
@@ -72,7 +95,13 @@ QA needs Chromium once: `npx playwright install chromium`.
 
 ## 5. Environment variables
 
-Set **locally** in `.dev.vars`; set **on Cloudflare** in *Workers & Pages → hunt-plan → Settings → Variables and Secrets* (add each one to **both** Production and Preview). Use type **Secret** for anything marked secret.
+Set **locally** in `.dev.vars`. On Cloudflare, `wrangler.toml` is the source of truth for plain variables (`SITE_URL` is in its `[vars]`), so the dashboard shows them read-only; everything else goes in as an encrypted **secret**:
+
+- **Easiest — from GitHub:** add each value as a GitHub secret with the same name (`hunt-plan-web` → *Settings → Secrets and variables → Actions → New repository secret*), then *Actions → **Set Cloudflare Pages secrets** → Run workflow* and pick *both* (Production and Preview). It copies every name in the table below that has a GitHub secret, never prints a value, and needs the Cloudflare token from `docs/AUTO-SYNC.md` step 3. GitHub cannot push them to Cloudflare without that token.
+- **Or from your PC:** `npx wrangler pages secret put REVENUECAT_SECRET_KEY --project-name hunt-plan` (paste the value when asked; add `--env preview` for previews).
+- **Or in the dashboard:** *Workers & Pages → hunt-plan → Settings → Variables and Secrets → Add* → type **Secret**.
+
+Secrets apply to the **next** deployment: afterwards run *Actions → Sync app data and deploy → Run workflow*.
 
 | Name | Purpose | Public / secret | Where to get it | If blank |
 |---|---|---|---|---|
@@ -92,9 +121,11 @@ Never put `sk_…` or any secret into `public/`, `src/` or `site.config.mjs` —
 
 > **Deploys are automatic.** After this section, follow `docs/AUTO-SYNC.md`: GitHub Actions
 > (`.github/workflows/sync-and-deploy.yml`) syncs the app data, runs every check and deploys with
-> `wrangler pages deploy`. In that setup Cloudflare's own Git build is used for pull-request previews only
-> (turn off *automatic production branch deployments*, AUTO-SYNC step 5). Steps 1–2 below are still how a Git
-> connection is made if you want previews; steps 3–8 are needed either way.
+> `wrangler pages deploy`; `.github/workflows/ci.yml` makes pull-request previews. Cloudflare's own Git build
+> is **not needed** — skip steps 1–2 (or, if the project is already Git-connected, turn its automatic builds
+> off, AUTO-SYNC step 5). Steps 3–8 are needed either way.
+>
+> If the project `hunt-plan` doesn't exist yet: `npx wrangler pages project create hunt-plan --production-branch main`.
 
 Cloudflare renames dashboard menus from time to time; if a label below doesn't match, look for the closest equivalent (this guide wasn't checked against the live dashboard from this environment).
 
@@ -116,19 +147,13 @@ You already have a Pages project (`hunt-plan`). If it was created by uploading f
 
    ```powershell
    npx wrangler login
-   npx wrangler d1 create huntplan
+   npm run db:create        # same as: npx wrangler d1 create huntplan
    ```
 
-   Copy the printed `database_id` into `wrangler.toml` (`[[d1_databases]]`, `binding = "DB"`) if it isn't already there, and commit that change.
-4. **Bind it.** Dashboard → project → **Settings → Bindings → Add → D1 database**: variable name **`DB`**, database **`huntplan`**. Do it for Production and Preview.
-5. **Create the tables (migrations):**
-
-   ```powershell
-   npx wrangler d1 migrations apply huntplan --remote
-   ```
-
-   For local testing use `--local` instead of `--remote`. Re-run this whenever a new file appears in `migrations\`.
-6. **Secrets/variables:** add everything from section 5. Then **Deployments → Retry deployment** (variables only apply to new builds).
+   Copy the printed `database_id` into `wrangler.toml` in place of `00000000-0000-0000-0000-000000000000` (`[[d1_databases]]`, `binding = "DB"`). The id is not a secret. Commit it on a branch, open a pull request and merge it. Until this is done, deploys go out **without** the database (pages and the public API work; sign-in and saved hunts say "unavailable") and the run summary says so.
+4. **Bind it.** Nothing to click: because the project has a `wrangler.toml`, the `DB` binding comes from that file on every deploy (the dashboard shows it read-only). Previews deliberately have no database (`[env.preview]`).
+5. **Create the tables (migrations):** automatic. Every production deploy from GitHub first runs `wrangler d1 migrations apply huntplan --remote`, which only applies files in `migrations\` that the database hasn't had yet. To run it by hand: `npm run db:migrate:remote`. For local testing: `npm run db:migrate:local`.
+6. **Secrets:** add everything from section 5 (the *Set Cloudflare Pages secrets* workflow is easiest). Then run *Actions → Sync app data and deploy → Run workflow* (secrets only apply to new deployments).
 7. **Remove any old `_redirects` catch-all.** If the old site had a `_redirects` file with `/* /index.html 200`, delete it (from the repo and any upload). It makes missing pages return 200 with the homepage, which reviewers flag as a broken privacy/deletion URL. This project ships no `_redirects`; routes are real files, and `public/_routes.json` sends only `/api/*` to Functions.
 8. **Check:** open `https://hunt-plan.pages.dev/privacy/`, `/delete-account/`, `/support/`, `/api/offerings` in a private window. Each must load directly (no redirect to home or login). A made-up URL like `/nope/` must show the 404 page.
 
@@ -153,7 +178,8 @@ git push -u origin my-change
 ```
 
 Open a pull request on GitHub: the **CI** check builds, tests and QA-checks it (and warns if `data\` is behind the
-app repo). Cloudflare builds a **preview** if the project is Git-connected. When good, **merge into `main`** →
+app repo). When that passes, CI deploys a **preview** to `https://pr-<number>.hunt-plan.pages.dev` and comments
+the address on the pull request (only once the Cloudflare secrets are set; never for pull requests from forks). When good, **merge into `main`** →
 **Sync app data and deploy** runs all checks again and deploys production. Confirm the footer shows the new build
 number (first 7 characters of the commit) and `https://hunt-plan.pages.dev/version.json` shows the commit.
 
@@ -177,3 +203,5 @@ npx wrangler pages deploy dist --project-name hunt-plan --branch main
 
 This bypasses the checks — prefer **Actions → Sync app data and deploy → Run workflow**, which does the same
 after QA passes.
+While `wrangler.toml` still has the placeholder D1 id, a manual upload is expected to be refused by Cloudflare (the binding
+points at a database that doesn't exist); the GitHub workflow handles that case for you.

@@ -1,31 +1,40 @@
-HuntPlan Idaho — Draw Smarter. Scout Harder. Hunt More.
-
-Idaho controlled hunts are a random draw with no preference or bonus points. Every year is a fresh chance, so the strategy is picking hunts where your odds and your goals line up — and pairing them with general-season opportunity.
+ID HuntPlan is an independent Idaho big game draw-odds and hunt-planning app.
 
 IMPORTANT: HuntPlan is an independent hunting-planning service and is not affiliated with, endorsed by, or an official service of any state or federal wildlife agency. Regulations, season dates, hunt codes, draw information and other government-derived information should always be verified with the applicable wildlife agency before applying or hunting.
 
 OFFICIAL SOURCES
-HuntPlan's Idaho information is derived from public information published by the Idaho Department of Fish and Game (IDFG):
+The hunt information in this app comes from public information published by the Idaho Department of Fish and Game (IDFG). Check every detail with IDFG before you apply or hunt:
 • Idaho Department of Fish and Game: https://idfg.idaho.gov/
-Full source list with data years: https://hunt-plan.pages.dev/sources/idaho/
+• Big game hunting regulations: https://idfg.idaho.gov/rules/big-game
+• How the controlled hunt draw works: https://idfg.idaho.gov/licenses/controlled/apply
+• Nonresident tag quotas: https://idfg.idaho.gov/licenses/tag/quotas/nonresident
+• Moose, bighorn sheep and mountain goat rules: https://idfg.idaho.gov/rules/moose-sheep-goat
+• Super Hunt drawing: https://idfg.idaho.gov/superhunt
+• Legal hunting methods and weapon restrictions: https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf#page=100
+• Licenses and hunt applications (agency licensing site): https://www.gooutdoorsidaho.com/
+• IDFG Hunt Planner harvest statistics, 2025 season (controlled hunts by hunt number; general seasons by unit and weapon): https://idfg.idaho.gov/ifwis/huntplanner/stats/
+Every source with its data year: https://hunt-plan.pages.dev/sources/idaho/
 
 WHAT YOU GET
-• Search by official hunt code, species, weapon, unit and residency.
-• Built for a no preference point system draw: odds-to-quality comparisons for every hunt code, with no fake point math.
-• Draw history by residency where verified data is available — never estimated or invented.
-• Strategy recommendations that label hunts realistic, stretch or long shot.
-• Save hunts, compare them side by side, and build a Five-Year Plan.
-• Every hunt links back to its official source and data year.
+• Find Hunts: search Idaho hunts by official hunt code, unit, species, weapon and season.
+• Draw odds from IDFG's own published results, resident and nonresident kept separate. Idaho has no preference points, and the app never invents point math.
+• Hunt pages with seasons, tag numbers, harvest statistics, public land and access notes where IDFG publishes them. Missing numbers say "not available" — never estimated.
+• Hunt map of Idaho game management units drawn from IDFG map data.
+• My Plan and Draw App: a multi-year application plan for every hunter in your family.
+• Save hunts, mark target hunts and compare overlapping hunt pressure.
+• Links to IDFG's own regulations, licensing and application pages from inside the app.
 
-SPECIES: Deer, Elk, Pronghorn, Moose, Bighorn sheep, Mountain goat
-DATA YEAR: Data Coming Soon — verified Idaho hunt data has not been loaded yet. Do not submit until it is (see store/idaho/README.md).
+SPECIES: Elk, Deer, White-tailed Deer, Pronghorn, Moose, Bighorn Sheep, Mountain Goat, Black Bear
+DATA YEAR: 2026 (hunt data version id-2026.1-step5). Seasons and rules change — always confirm with IDFG before applying or hunting.
 
-SUBSCRIPTIONS
-Free: state overviews, official sources and planning education. Paid plans unlock full hunt data, draw history, strategy, saved hunts, comparison and the Five-Year Planner for the state(s) in your plan. Prices are shown in the app before you buy. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel any time in Google Play → Payments & subscriptions.
-One HuntPlan account works on the web, iPhone and Android.
+FREE AND PRO
+Free: browse and filter every hunt, see resident and nonresident odds, and read three full hunt descriptions every 12 hours.
+Pro (monthly or yearly subscription): unlimited hunt descriptions, the full multi-year Draw App and strategy plans, saved and target hunts, overlapping-hunt pressure, and public land, access, wilderness and travel-management notes. No ads.
+Prices are shown in the app before you buy. Subscriptions renew automatically unless canceled; you are charged at purchase confirmation and at renewal. Manage or cancel any time in Google Play → Payments & subscriptions → Subscriptions.
 [ATTORNEY/STORE REVIEW: confirm renewal wording against current store rules before submission.]
+
+Your hunters, saved hunts and plans stay on your phone. ID HuntPlan has no account to create.
 
 Privacy Policy: https://hunt-plan.pages.dev/privacy/
 Terms of Use: https://hunt-plan.pages.dev/terms/
 Support: https://hunt-plan.pages.dev/support/
-Delete your account: https://hunt-plan.pages.dev/delete-account/

@@ -564,6 +564,7 @@ test('hunts: public fields for everyone, paid fields only when entitled; /_data 
   env.ASSETS = makeAssets({
     '/_data/index.json': { states: { oregon: [2024, 2025] } },
     '/_data/oregon/2025/index.json': { state: 'oregon', year: 2025, status: 'verified', verifiedAt: '2025-01-01', count: 1, hunts: [fixtureHunt] },
+    '/_data/oregon/2025/tools.json': { state: 'oregon', year: 2025, status: 'verified', count: 1, hunts: [{ id: fixtureHunt.id, huntCode: 'FIXTURE1', details: { pointDrawRows: [{ points: 0 }] } }] },
   });
 
   // Direct request to /_data is blocked by middleware.
@@ -580,15 +581,20 @@ test('hunts: public fields for everyone, paid fields only when entitled; /_data 
   assert.equal(r.body.paid, false);
   assert.equal(r.body.access, 'locked');
   assert.equal(r.body.hunts[0].huntCode, 'FIXTURE1');
-  assert.equal(r.body.hunts[0].tags, undefined);
+  assert.equal(r.body.hunts[0].tags, 10, 'tag counts are free');
   assert.equal(r.body.hunts[0].applicants, undefined);
+  assert.equal(r.body.hunts[0].drawType, undefined);
+  r = await call(hunts, 'GET', '/api/hunts?state=oregon&view=tools');
+  assert.equal(r.status, 403, 'tool records are for subscribers only');
+  assert.equal(r.body.hunts, undefined);
 
   const { cookie } = await newUser();
   env.REVENUECAT_SECRET_KEY = 'sk';
   fetchHandler = () => rcSubscriber({ state_idaho: { expires_date: FUTURE } });
   r = await call(hunts, 'GET', '/api/hunts?state=oregon&year=2025', { cookie });
   assert.equal(r.body.paid, false, 'idaho entitlement does not unlock oregon');
-  assert.equal(r.body.hunts[0].tags, undefined);
+  assert.equal(r.body.hunts[0].tags, 10);
+  assert.equal(r.body.hunts[0].applicants, undefined);
 
   fetchHandler = () => rcSubscriber({ state_oregon: { expires_date: FUTURE } });
   env.DB.db.prepare('DELETE FROM entitlement_cache').run();
@@ -597,6 +603,10 @@ test('hunts: public fields for everyone, paid fields only when entitled; /_data 
   assert.equal(r.body.access, 'included');
   assert.equal(r.body.hunts[0].tags, 10);
   assert.deepEqual(r.body.hunts[0].applicants, fixtureHunt.applicants);
+  r = await call(hunts, 'GET', '/api/hunts?state=oregon&year=2025&view=tools', { cookie });
+  assert.equal(r.status, 200);
+  assert.equal(r.body.paid, true);
+  assert.deepEqual(r.body.hunts[0].details.pointDrawRows, [{ points: 0 }]);
 
   r = await call(hunts, 'GET', '/api/hunts?state=oregon&year=2023');
   assert.equal(r.body.status, 'no-data');
@@ -612,7 +622,8 @@ test('hunts: public fields for everyone, paid fields only when entitled; /_data 
 test('API public-field lists are an exact copy of src/data.mjs', () => {
   assert.deepEqual(apiPublic.PUBLIC_FIELDS, dataLib.PUBLIC_FIELDS);
   assert.deepEqual([...apiPublic.PUBLIC_DETAIL_FIELDS].sort(), [...dataLib.PUBLIC_DETAIL_FIELDS].sort());
-  for (const k of ['tagsAuthorized2026', 'tagsAuthorized2031', 'pointDrawRows', 'projected2027ByResidency', 'successRate', 'drawOddsFiles']) {
+  assert.ok(apiPublic.PUBLIC_FIELDS.includes('tags'), 'tag counts are free');
+  for (const k of ['tagsAuthorized2026', 'tagsAuthorized2031', 'tagsIssued2026', 'residentTags2026', 'nonResidentTags2026', 'zoneTagLimits2026', 'nonResidentTagLimitsByUnit', 'modeledPreferenceTags', 'secondDrawing2026', 'historicDrawTrend', 'pointDrawRows', 'projected2027ByResidency', 'successRate', 'drawOddsFiles']) {
     assert.equal(apiPublic.isPublicDetail(k), dataLib.isPublicDetail(k), k);
   }
   const sample = { id: 'x', huntCode: 'A 1', tags: 3, details: { huntNumber: 'A 1', seasonDatesText: 'Oct 1', pointDrawRows: [1], tagsAuthorized2026: 3 } };
@@ -668,8 +679,9 @@ test('GET /api/hunt: public fields when locked, whole record when entitled (app 
   assert.equal(r.body.year, 2025);
   assert.equal(r.body.verifiedAt, '2025-02-02');
   assert.equal(r.body.hunt.huntCode, 'FIXTURE 2');
-  assert.equal(r.body.hunt.tags, undefined);
+  assert.equal(r.body.hunt.tags, 7, 'tag counts are free');
   assert.equal(r.body.hunt.applicants, undefined);
+  assert.equal(r.body.hunt.drawType, undefined);
   assert.equal(r.body.hunt.appOdds, undefined);
   assert.equal(r.body.hunt.details.seasonDatesText, 'Fixture season text');
   assert.equal(r.body.hunt.details.tagsAuthorized2025, 7);
@@ -703,7 +715,9 @@ test('GET /api/hunt: public fields when locked, whole record when entitled (app 
   });
   r = await call(huntOne, 'GET', '/api/hunt?state=idaho&code=fixture-2', { cookie });
   assert.equal(r.body.access, 'locked');
-  assert.equal(r.body.hunt.tags, undefined);
+  assert.equal(r.body.hunt.tags, 7);
+  assert.equal(r.body.hunt.applicants, undefined);
+  assert.equal(r.body.hunt.appOdds, undefined);
 
   r = await call(huntOne, 'GET', '/api/hunt?state=oregon&code=nope');
   assert.equal(r.status, 404);
@@ -738,7 +752,8 @@ test('GET /api/hunts reads the per-state index; app odds only when entitled', as
   assert.equal(r.body.paid, false);
   assert.equal(r.body.hunts[0].appOdds, undefined);
   assert.equal(r.body.hunts[0].pointKey, undefined);
-  assert.equal(r.body.hunts[0].tags, undefined);
+  assert.equal(r.body.hunts[0].drawType, undefined);
+  assert.equal(r.body.hunts[0].tags, 3, 'tag counts are free');
   assert.deepEqual(r.body.sources, [{ id: 's1', title: 'S1' }]);
   r = await call(hunts, 'GET', '/api/hunts?state=oregon&huntCode=fixture%203');
   assert.equal(r.body.hunts.length, 1, 'codes match ignoring case, spaces and dashes');

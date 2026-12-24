@@ -906,6 +906,8 @@ function existingPublisher(slug) {
 // Sync
 
 function serialize(path, value) {
+  // Boundary files are copied byte for byte: maps.json carries their checksums.
+  if (path.endsWith('.txt') && typeof value === 'string') return value;
   if (path === 'app/manifest.json' || path.startsWith('sources/') || path === 'CHANGELOG.json') return `${JSON.stringify(value, null, 2)}\n`;
   return `${stableStringify(value)}\n`;
 }
@@ -979,6 +981,13 @@ export function syncAppData(opts = {}) {
   for (const pack of packs) {
     log(`reading ${pack.rel} → ${pack.slug}`);
     const draft = buildPack(pack, appDir, placeholder, warnings);
+    // The app's simplified unit boundaries (data/map/*.txt), verbatim, for the website's unit maps.
+    const mapDir = join(pack.dir, 'data', 'map');
+    if (existsSync(mapDir)) {
+      for (const f of readdirSync(mapDir).filter((n) => n.endsWith('.txt')).sort()) {
+        draft.files.set(`app/${pack.slug}/map/${f}`, readFileSync(join(mapDir, f), 'latin1'));
+      }
+    }
     const registryPath = `sources/${pack.slug}.json`;
     draft.files.set(registryPath, mergeRegistry(curatedRegistryCache[pack.slug], draft.registry, pack.slug));
     const contentHash = hashFiles(draft.files);

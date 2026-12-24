@@ -14,10 +14,15 @@
 #
 # Secrets (Settings → Secrets and variables → Actions → Secrets):
 #   APP_REPO_TOKEN          fine-grained token, read-only "Contents" on jemmons25/ORHUNTPLAN
-#   CLOUDFLARE_API_TOKEN    Cloudflare API token with "Cloudflare Pages: Edit"
+#   CLOUDFLARE_API_TOKEN    Cloudflare API token with "Cloudflare Pages: Edit" and "D1: Edit"
 #   CLOUDFLARE_ACCOUNT_ID   Cloudflare account id (not secret, but kept with the token)
 # Variables (same page → Variables):
 #   APP_REPO_REF            branch of the app repo to read (default: multi-state)
+#
+# Not set up yet? The run still goes green: a missing APP_REPO_TOKEN skips the sync, missing Cloudflare
+# secrets skip the deploy, and a placeholder D1 id in wrangler.toml deploys without the database. Each one
+# is reported as a warning in the run summary. "Run workflow" with "require_deploy" ticked turns a skipped
+# deploy into a failure instead.
 
 name: Sync app data and deploy
 
@@ -32,6 +37,10 @@ on:
         description: 'Deploy to Cloudflare Pages after the checks pass'
         type: boolean
         default: true
+      require_deploy:
+        description: 'Fail the run if it cannot deploy (Cloudflare secrets missing)'
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -78,15 +87,22 @@ jobs:
           echo "App repo branch that will be synced: $APP_REPO_REF"
 
       - name: Sync app data from jemmons25/ORHUNTPLAN
+        id: sync
         if: env.DO_SYNC == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.APP_REPO_TOKEN }}
         run: |
           if [ -z "$GITHUB_TOKEN" ]; then
-            echo "::error::Secret APP_REPO_TOKEN is not set, so the private app repo cannot be read. See docs/AUTO-SYNC.md step 1."
-            exit 1
+            echo "::warning title=App data not synced::Secret APP_REPO_TOKEN is not set, so the private app repo cannot be read. The site was checked with the data already on main. See docs/AUTO-SYNC.md step 1."
+            {
+              echo "### ⚠️ App data sync skipped"
+              echo "Add the repository secret \`APP_REPO_TOKEN\` (docs/AUTO-SYNC.md step 1). This run checked the data already committed on main."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "skipped=true" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
           node scripts/sync-app-data.mjs --ref "$APP_REPO_REF"
+          echo "skipped=false" >> "$GITHUB_OUTPUT"
 
       - name: What changed in data/
         id: changes
@@ -175,21 +191,78 @@ jobs:
 
       # Deploys on a push, on "Run workflow" (unless unticked), and when synced data changed. A daily or app
       # run that found nothing new deploys nothing, so a rollback made in Cloudflare is not undone overnight.
-      - name: Deploy to Cloudflare Pages
-        if: >-
-          github.event_name == 'push' ||
-          (github.event_name == 'workflow_dispatch' && inputs.deploy) ||
-          steps.commit.outputs.sha != ''
+      - name: Check deploy settings
+        id: deploy
+        env:
+          WANT_DEPLOY: >-
+            ${{ github.event_name == 'push' ||
+                (github.event_name == 'workflow_dispatch' && inputs.deploy) ||
+                steps.commit.outputs.sha != '' }}
+          REQUIRE_DEPLOY: ${{ github.event_name == 'workflow_dispatch' && inputs.require_deploy }}
+          HAS_CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          HAS_CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: |
+          if [ "$WANT_DEPLOY" != "true" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "### Not deployed: no new data (the live site is unchanged)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$HAS_CF_TOKEN" != "true" ] || [ "$HAS_CF_ACCOUNT" != "true" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            MSG="Site built and checked; deploy skipped: add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (docs/AUTO-SYNC.md step 3)."
+            echo "### ⚠️ Deploy skipped" >> "$GITHUB_STEP_SUMMARY"
+            echo "$MSG" >> "$GITHUB_STEP_SUMMARY"
+            if [ "$REQUIRE_DEPLOY" = "true" ]; then
+              echo "::error title=Deploy required::$MSG"
+              exit 1
+            fi
+            echo "::warning title=Deploy skipped::$MSG"
+            exit 0
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
+          # The D1 id in wrangler.toml is not a secret; the all-zero placeholder means "not created yet".
+          D1=$(node -e '
+            const t = require("fs").readFileSync("wrangler.toml", "utf8");
+            const b = t.match(/^\[\[d1_databases\]\][\s\S]*?(?=^\[|(?![\s\S]))/m);
+            const id = b && (b[0].match(/^\s*database_id\s*=\s*"([^"]*)"/m) || [])[1];
+            const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+            console.log(!b ? "none" : id && uuid.test(id) && !/^[0-]+$/.test(id) ? "real" : "placeholder");')
+          echo "d1=$D1" >> "$GITHUB_OUTPUT"
+          echo "D1 database in wrangler.toml: $D1"
+
+      - name: Apply D1 database migrations (huntplan, remote)
+        if: steps.deploy.outputs.run == 'true' && steps.deploy.outputs.d1 == 'real'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::error::Secrets CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID are not set. See docs/AUTO-SYNC.md step 3."
-            exit 1
-          fi
+          # Only applies migrations/ files the database has not had yet; safe to run every time.
+          npx wrangler d1 migrations apply huntplan --remote
+          echo "D1 migrations applied (database huntplan)." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Deploy without the database (D1 id is still the placeholder)
+        if: steps.deploy.outputs.run == 'true' && steps.deploy.outputs.d1 == 'placeholder'
+        run: |
+          # A binding to a database that does not exist is expected to make Cloudflare reject the whole deploy
+          # (wrangler sends the D1 id with the Functions upload; not testable without an account).
+          # Remove the [[d1_databases]] block from this run's copy of wrangler.toml only (never committed).
+          node -e '
+            const fs = require("fs");
+            const t = fs.readFileSync("wrangler.toml", "utf8");
+            fs.writeFileSync("wrangler.toml", t.replace(/^\[\[d1_databases\]\][\s\S]*?(?=^\[|(?![\s\S]))/m, ""));'
+          if grep -q '^\[\[d1_databases\]\]' wrangler.toml; then echo "::error::Could not remove the D1 binding"; exit 1; fi
+          MSG="wrangler.toml still has the placeholder D1 database_id, so this deploy has no database: pages and the public API work, sign-in and saved hunts answer 'unavailable'. Run 'npx wrangler d1 create huntplan' once and put the id in wrangler.toml (docs/INSTALL.md §6 step 3)."
+          echo "::warning title=Deployed without the database::$MSG"
+          { echo "### ⚠️ Deployed without the D1 database"; echo "$MSG"; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Deploy to Cloudflare Pages
+        if: steps.deploy.outputs.run == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
           SHA=$(git rev-parse HEAD)
           MSG=$(git log -1 --pretty=%s | head -c 300)
           npx wrangler pages deploy dist --project-name hunt-plan --branch main \
             --commit-hash "$SHA" --commit-message "$MSG" --commit-dirty=true
-          echo "### Deployed $SHA to Cloudflare Pages (hunt-plan, production)" >> "$GITHUB_STEP_SUMMARY"
+          echo "### ✅ Deployed $SHA to Cloudflare Pages (hunt-plan, production)" >> "$GITHUB_STEP_SUMMARY"

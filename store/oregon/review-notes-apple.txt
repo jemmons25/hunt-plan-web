@@ -1,0 +1,10 @@
+OR HuntPlan — notes for App Review (App Store Connect → App Review Information → Notes)
+
+No sign-in: OR HuntPlan has no accounts, so no demo account is needed. All planning data is stored on the device.
+Free features work without buying anything. Pro is an auto-renewing subscription (orhuntplan_pro_monthly, orhuntplan_pro_yearly). To see Pro, buy it with a sandbox account: More tab → Get OR HuntPlan Pro → Continue with Monthly Pro. "Already subscribed? Restore Purchases" is on the same screen.
+There is no reviewer code, promo code or hidden unlock in this build.
+OR HuntPlan is an independent planning app. It is not affiliated with the Oregon Department of Fish and Wildlife or any government agency, and the app says so in the footer of Home, Find Hunts, Guide and More ("Not affiliated with ODFW"). Official agency links: More → Official Oregon regulations, and the Guide topics. Source list with data years: https://hunt-plan.pages.dev/sources/oregon/
+Data year: 2026 (data version 2026.72-odfw-2025-harvest).
+Privacy Policy: https://hunt-plan.pages.dev/privacy/ · Support: https://hunt-plan.pages.dev/support/
+
+[Joe: re-read the menu names above on the build you submit; change them here (scripts/store-package.mjs reviewNotes) if a screen moved. See docs/compliance/REVIEWER-ACCESS.md.]

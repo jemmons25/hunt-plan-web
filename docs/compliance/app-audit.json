@@ -1,0 +1,462 @@
+{
+  "_about": "Machine-readable record of the store-compliance audit of the HuntPlan mobile apps. Read by scripts/store-package.mjs (store/<state>/README.md technical section) and summarised in docs/compliance/*.md. Every fact names the file and line it came from. 'app-ms' = github.com/jemmons25/ORHUNTPLAN, branch multi-state. 'npm:' = the published npm package of that exact version, downloaded and read on the audit date (it is not in the app repo). TO-VERIFY = cannot be confirmed from source; check the real build or official docs. Re-audit whenever an app's version, build or package.json changes: the generator warns when the synced identity no longer matches 'audited'.",
+  "auditedOn": "2026-12-23",
+  "repo": "jemmons25/ORHUNTPLAN",
+  "ref": "multi-state",
+  "commit": "b34c35765d004ba2e57a9126dbef8e1135048ccb",
+  "shared": {
+    "expoSdk": {
+      "value": "55 (expo 55.0.27)",
+      "from": [
+        "app-ms app/package.json:33 (\"expo\": \"~55.0.0\")",
+        "app-ms app/package-lock.json:3846-3847"
+      ]
+    },
+    "reactNative": {
+      "value": "0.83.6",
+      "from": [
+        "app-ms app/package.json:37",
+        "app-ms app/package-lock.json:6274"
+      ]
+    },
+    "react": {
+      "value": "19.2.0",
+      "from": [
+        "app-ms app/package.json:36",
+        "app-ms app/package-lock.json:6228"
+      ]
+    },
+    "android": {
+      "compileSdk": {
+        "value": 36,
+        "from": [
+          "npm:react-native@0.83.6 gradle/libs.versions.toml:5",
+          "npm:expo-modules-autolinking@55.0.24 android/expo-gradle-plugin/expo-autolinking-plugin/src/main/kotlin/expo/modules/plugin/ExpoRootProjectPlugin.kt:29 (reads the React Native catalog; fallback 35)"
+        ],
+        "status": "TO-VERIFY in the built AAB (Play Console → App bundle explorer, or bundletool dump manifest)"
+      },
+      "targetSdk": {
+        "value": 36,
+        "from": [
+          "npm:react-native@0.83.6 gradle/libs.versions.toml:4",
+          "ExpoRootProjectPlugin.kt:30"
+        ],
+        "status": "TO-VERIFY in the built AAB"
+      },
+      "minSdk": {
+        "value": 24,
+        "from": [
+          "npm:react-native@0.83.6 gradle/libs.versions.toml:3"
+        ]
+      },
+      "ndkVersion": {
+        "value": "27.1.12297006",
+        "from": [
+          "npm:react-native@0.83.6 gradle/libs.versions.toml:7"
+        ]
+      },
+      "overrides": {
+        "value": "none: no expo-build-properties in app/package-lock.json, no android SDK keys in states/*/app.json",
+        "from": [
+          "app-ms app/package-lock.json (600 packages, no expo-build-properties)",
+          "app-ms states/or/app.json:25-32",
+          "app-ms states/id/app.json:26-33"
+        ]
+      },
+      "gradleProperties": {
+        "value": "newArchEnabled=true, hermesEnabled=true, expo.useLegacyPackaging=false, reactNativeArchitectures=armeabi-v7a,arm64-v8a,x86,x86_64",
+        "from": [
+          "npm:expo-template-bare-minimum@55.0.44 (sdk-55 tag) android/gradle.properties"
+        ],
+        "note": "The android/ folder is generated at build time (no android/ folder in app-ms); values are the SDK 55 template's."
+      },
+      "permissionsFromTemplate": {
+        "value": [
+          "android.permission.INTERNET",
+          "android.permission.SYSTEM_ALERT_WINDOW",
+          "android.permission.VIBRATE",
+          "android.permission.READ_EXTERNAL_STORAGE (maxSdkVersion 32)",
+          "android.permission.WRITE_EXTERNAL_STORAGE (maxSdkVersion 32)"
+        ],
+        "from": [
+          "npm:expo-template-bare-minimum@55.0.44 android/app/src/main/AndroidManifest.xml:4-10",
+          "npm:@expo/config-plugins@55.0.10 build/android/Permissions.js setAndroidPermissions (adds only; template permissions are removed only by android.blockedPermissions)",
+          "app-ms states/or/app.json and states/id/app.json have no android.permissions and no android.blockedPermissions"
+        ],
+        "status": "TO-VERIFY: read the merged manifest of the real AAB. Library manifests add more (expo-video 55.0.21 android/src/main/AndroidManifest.xml:2 INTERNET; RevenueCat/Google Play Billing is expected to add com.android.vending.BILLING — TO-VERIFY). SYSTEM_ALERT_WINDOW and the two storage permissions are not used by any app code (no file, overlay or media feature in app/App.js) — Joe decides whether to add android.blockedPermissions to each states/<code>/app.json."
+      },
+      "runtimePermissionsRequested": {
+        "value": "none found: no PermissionsAndroid, expo-location, expo-notifications, camera, media-library or contacts module",
+        "from": [
+          "app-ms app/App.js:1-43 imports",
+          "app-ms app/package.json:31-39"
+        ]
+      },
+      "sixteenKbPageSize": {
+        "value": "Native (.so) code comes from React Native 0.83.6 / Hermes, expo-modules-core 55.0.25 and any native parts of the other modules. Built with NDK 27.1.12297006 and expo.useLegacyPackaging=false (uncompressed native libraries).",
+        "from": [
+          "npm:react-native@0.83.6 gradle/libs.versions.toml:7",
+          "npm:expo-template-bare-minimum@55.0.44 android/gradle.properties",
+          "app-ms app/package-lock.json:3973 (expo-modules-core 55.0.25)"
+        ],
+        "status": "TO-VERIFY on the real AAB: Play Console → App bundle explorer (16 KB support), or bundletool build-apks then `zipalign -c -P 16 -v 4` on each APK and an ELF alignment check of every lib/arm64-v8a/*.so; run once on a 16 KB Android emulator image."
+      },
+      "signing": {
+        "value": "EAS-managed Android keystore (\"Uses ... the Android signing key stored with EAS. No passwords.\"); .aab from `eas build --platform android --profile production`",
+        "from": [
+          "app-ms tooling/pc_build/android/build_android_play.ps1:6",
+          "app-ms app/package.json:15,22",
+          "app-ms oregon/ANDROID_GOOGLE_PLAY_NOTES.txt:9-10"
+        ],
+        "status": "Needs Joe: confirm Play App Signing is on and the EAS key is registered as the upload key in Play Console. No keystore is in app-ms (checked: no *.jks / *.keystore)."
+      },
+      "playSubmit": {
+        "value": "eas.json submit.production has an iOS block only; `npm run android:submit:play` (app/package.json:23) needs a Play service-account key that is not in the repo. Current process uploads the .aab by hand in Play Console (build_android_play.ps1:98).",
+        "from": [
+          "app-ms states/or/eas.json:42-48",
+          "app-ms tooling/pc_build/android/build_android_play.ps1:98"
+        ]
+      }
+    },
+    "ios": {
+      "privacyManifestInAppConfig": {
+        "value": "none: no expo.ios.privacyManifests in states/or/app.json or states/id/app.json",
+        "from": [
+          "app-ms states/or/app.json:17-24",
+          "app-ms states/id/app.json:18-25"
+        ]
+      },
+      "reactNativeAggregatedManifest": {
+        "value": "At pod install React Native 0.83.6 writes/extends the app's PrivacyInfo.xcprivacy with the Required Reason APIs used by its pods: NSPrivacyAccessedAPICategoryFileTimestamp C617.1, NSPrivacyAccessedAPICategoryUserDefaults CA92.1, NSPrivacyAccessedAPICategorySystemBootTime 35F9.1, plus reasons read from every pod's own .xcprivacy",
+        "from": [
+          "npm:react-native@0.83.6 scripts/cocoapods/privacy_manifest_utils.rb:7-37,118-170"
+        ]
+      },
+      "sdkManifests": [
+        {
+          "sdk": "@react-native-async-storage/async-storage 2.2.0",
+          "manifest": "ships ios/PrivacyInfo.xcprivacy (no collected data; FileTimestamp C617.1), bundled by RNCAsyncStorage.podspec:18",
+          "from": [
+            "npm:@react-native-async-storage/async-storage@2.2.0"
+          ]
+        },
+        {
+          "sdk": "React Native 0.83.6 (React, cxxreact, boost, glog, RCT-Folly)",
+          "manifest": "each ships PrivacyInfo.xcprivacy",
+          "from": [
+            "npm:react-native@0.83.6 React/Resources/PrivacyInfo.xcprivacy, ReactCommon/cxxreact/PrivacyInfo.xcprivacy, third-party-podspecs/*/PrivacyInfo.xcprivacy"
+          ]
+        },
+        {
+          "sdk": "RevenueCat iOS SDK (via PurchasesHybridCommon 17.55.1)",
+          "manifest": "TO-VERIFY: the native pod is fetched by CocoaPods at build time; read its PrivacyInfo.xcprivacy and exact RevenueCat version from the EAS build's Podfile.lock",
+          "from": [
+            "npm:react-native-purchases@9.15.2 RNPurchases.podspec:28"
+          ]
+        },
+        {
+          "sdk": "expo-video 55.0.21, expo-modules-core 55.0.25, expo-status-bar 55.0.6",
+          "manifest": "no .xcprivacy in the expo-video npm package; TO-VERIFY in the Xcode privacy report",
+          "from": [
+            "npm:expo-video@55.0.21"
+          ]
+        }
+      ],
+      "encryption": {
+        "value": "ITSAppUsesNonExemptEncryption = false",
+        "from": [
+          "app-ms states/or/app.json:22",
+          "app-ms states/id/app.json:23"
+        ]
+      },
+      "tablet": {
+        "value": "supportsTablet = false (iPhone only; no iPad screenshots needed)",
+        "from": [
+          "app-ms states/or/app.json:19",
+          "app-ms states/id/app.json:19"
+        ]
+      },
+      "tracking": {
+        "value": "No App Tracking Transparency prompt, no IDFA, no ads or attribution SDK in the lockfile",
+        "from": [
+          "app-ms app/package-lock.json (scan: no ads/analytics/attribution/crash packages)",
+          "app-ms app/App.js:1-43"
+        ],
+        "status": "TO-VERIFY what RevenueCat collects by default for SDK 9.15.2 / hybrid 17.55.1 against RevenueCat's own App Privacy guidance"
+      }
+    },
+    "sdks": [
+      {
+        "name": "react-native-purchases (RevenueCat)",
+        "version": "9.15.2",
+        "declared": "^9.8.0",
+        "from": [
+          "app-ms app/package.json:38",
+          "app-ms app/package-lock.json:6342"
+        ],
+        "native": "PurchasesHybridCommon / com.revenuecat.purchases:purchases-hybrid-common 17.55.1 (npm:react-native-purchases@9.15.2 RNPurchases.podspec:28, android/build.gradle:124); bundles @revenuecat/purchases-js 1.30.0 for web (app-ms app/package-lock.json:2635,2641)",
+        "use": "Purchases.configure({ apiKey }) with an anonymous App User ID (no logIn anywhere in app/), getCustomerInfo, getOfferings, purchasePackage, restorePurchases, presentCodeRedemptionSheet (iOS)",
+        "useFrom": [
+          "app-ms app/App.js:3146,3148,3153,3289,3311,3330"
+        ]
+      },
+      {
+        "name": "@react-native-async-storage/async-storage",
+        "version": "2.2.0",
+        "from": [
+          "app-ms app/package.json:32",
+          "app-ms app/package-lock.json:2359"
+        ],
+        "use": "all planning data stays on the device (hunters, points, saved/target hunts, plans, finder prefs, free-description counter, video list cache)",
+        "useFrom": [
+          "app-ms states/or/src/pack/identity.js:39-53",
+          "app-ms app/App.js:160,189",
+          "app-ms app/src/video/RecapVideos.js:14"
+        ]
+      },
+      {
+        "name": "expo-video",
+        "version": "55.0.21",
+        "from": [
+          "app-ms app/package.json:35",
+          "app-ms app/package-lock.json:4014"
+        ],
+        "native": "androidx.media3 1.8.0 (npm:expo-video@55.0.21 android/build.gradle:21-27)",
+        "use": "streams unit recap videos and thumbnails from the HuntPlan Cloudflare R2 bucket; fetches manifest.json from the same bucket",
+        "useFrom": [
+          "app-ms app/src/video/RecapVideos.js:3-4,48",
+          "app-ms states/or/data/recapConfig.json:2"
+        ]
+      },
+      {
+        "name": "expo-status-bar",
+        "version": "55.0.6",
+        "from": [
+          "app-ms app/package.json:34",
+          "app-ms app/package-lock.json:4001"
+        ],
+        "use": "status bar style only"
+      },
+      {
+        "name": "expo (core: expo-modules-core 55.0.25, expo-asset, expo-constants, expo-file-system, expo-font, expo-keep-awake)",
+        "version": "55.0.27",
+        "from": [
+          "app-ms app/package-lock.json:3846,3973"
+        ],
+        "use": "runtime"
+      }
+    ],
+    "notFound": {
+      "value": "No analytics, crash reporting, ads, attribution, push notifications, location, maps SDK, WebView, camera, photo library, contacts or social-login package in the lockfile (600 entries scanned). Maps are bundled images drawn by the app (app/src/map/HuntMap.js imports react-native only).",
+      "from": [
+        "app-ms app/package-lock.json",
+        "app-ms app/src/map/HuntMap.js:11-17"
+      ]
+    },
+    "accounts": {
+      "value": "No accounts, no sign-in, no server of HuntPlan's own: Pro comes from the store subscription through RevenueCat's anonymous App User ID.",
+      "from": [
+        "app-ms app/platform/PLATFORM_PLAN.md:58 (\"The Oregon app has no accounts today\")",
+        "app-ms app/App.js (no Purchases.logIn, no fetch except the video manifest: app/src/video/RecapVideos.js:48)"
+      ]
+    },
+    "supportCode": {
+      "value": "Build 159 has NO support/promo unlock code. Older builds shipped OREGON2026 (expiry 2026-12-31) in data/remoteConfig.json; build 159's remoteConfig has no code and App.js clears any unlock an older build left behind.",
+      "from": [
+        "app-ms app/App.js:3094-3096",
+        "app-ms states/or/data/remoteConfig.json:1-13",
+        "app-ms states/or/history/BUILD155_PREMIUM_EXPERIENCE_REPORT.md:176 (the old finding)",
+        "app-ms app/platform/PLATFORM_PLAN.md:68 (still lists removing it as open)"
+      ]
+    },
+    "outboundLinks": {
+      "value": "Legal links in app: privacy, terms, support (+ Apple EULA on iOS) at hunt-plan.pages.dev/*.html; 'Report Issue' opens an email to the developer's Gmail address with subject 'OR Hunt Plan - Report Bad Data' (hard-coded in the core, so the Idaho app sends the Oregon subject too); subscription management opens the store's subscriptions page.",
+      "from": [
+        "app-ms app/App.js:4060-4066",
+        "app-ms app/App.js:5182",
+        "app-ms app/App.js:3322"
+      ]
+    },
+    "inAppSourcesAndDisclaimer": {
+      "value": "Data footer on Home, My Plan, the map unit page, Find Hunts, Guide and More: data-honesty lines, version/build and 'Not affiliated with <AGENCY>'; 'Official <State> regulations' row in More; Guide topics link to official agency pages.",
+      "from": [
+        "app-ms app/App.js:5867-5875",
+        "app-ms app/App.js:5963,6067,6244,6362,6548,6582",
+        "app-ms app/App.js:6547,6579",
+        "app-ms app/App.js:6535"
+      ]
+    },
+    "subscriptionDisclosure": {
+      "value": "Paywall shows plan names, store prices from RevenueCat, 'Subscriptions renew automatically unless canceled in your <store> account. You are charged at purchase confirmation and at renewal. You can manage or cancel ...', Restore Purchases, Privacy/Terms/Support links and the Apple EULA on iOS.",
+      "from": [
+        "app-ms app/App.js:4076-4101",
+        "app-ms app/App.js:4060-4066"
+      ]
+    },
+    "freeVsPro": {
+      "value": "Free: browse and filter hunts, resident and nonresident odds, 3 full hunt descriptions per 12 hours. Pro: the paywall list in app/App.js:4081.",
+      "from": [
+        "app-ms app/App.js:146 (BASIC_DESCRIPTION_FREE_LIMIT = 3)",
+        "app-ms states/or/history/BUILD155_PREMIUM_EXPERIENCE_REPORT.md (free resident/nonresident switch)",
+        "app-ms app/App.js:4081"
+      ]
+    },
+    "notices": {
+      "value": "app/THIRD_PARTY_NOTICES.md (identical to oregon/THIRD_PARTY_NOTICES.md): Tabler Icons (MIT), game-icons.net (CC BY 3.0, Lorc, Delapouite and contributors; attribution in the app footer), hero art made for the project, ODFW map boundaries. In-app attribution line: app/App.js:5872 (icons only).",
+      "from": [
+        "app-ms app/THIRD_PARTY_NOTICES.md:1-11",
+        "app-ms app/App.js:5872",
+        "app-ms app/src/ui/icons.js:1-2"
+      ]
+    },
+    "publishedPolicy": {
+      "value": "tooling/pc_build/site/privacy.html — 'Privacy Policy — OR HuntPlan', effective July 28, 2026, last updated December 3, 2026; covers OR HuntPlan only (package com.mwelectric.orhuntplan); says no accounts, local storage, RevenueCat + stores, Cloudflare Pages + R2 videos, no analytics/crash/ads/location; contact is the developer's Gmail address.",
+      "from": [
+        "app-ms tooling/pc_build/site/privacy.html:19,24,42,57,59,74-76,93"
+      ],
+      "warning": "tooling/pc_build/site/publish_privacy.ps1 deploys a 5-page site to Cloudflare Pages project hunt-plan, branch main. Run after the new website is live, it would REPLACE the whole website with those 5 pages."
+    }
+  },
+  "apps": {
+    "oregon": {
+      "pack": "states/or",
+      "audited": {
+        "appVersion": "2.1.5",
+        "iosBuildNumber": "159",
+        "androidVersionCode": 138
+      },
+      "appName": {
+        "value": "OR HuntPlan",
+        "from": "app-ms states/or/src/pack/identity.js:6"
+      },
+      "homeScreenName": {
+        "value": "Oregon Hunt Plan",
+        "from": "app-ms states/or/app.json:3"
+      },
+      "bundleId": {
+        "value": "com.mwelectric.orhuntplan",
+        "from": "app-ms states/or/app.json:20"
+      },
+      "androidPackage": {
+        "value": "com.mwelectric.orhuntplan",
+        "from": "app-ms states/or/app.json:30"
+      },
+      "versionCodeNote": "app.json:31 has 138; oregon/ANDROID_GOOGLE_PLAY_NOTES.txt:7 still says 121 (stale). Play needs a code higher than any uploaded before — TO-VERIFY in Play Console.",
+      "easProjectId": {
+        "value": "present",
+        "from": "app-ms states/or/app.json:35"
+      },
+      "ascAppId": {
+        "value": "6764496918",
+        "from": "app-ms states/or/eas.json:45"
+      },
+      "revenueCat": {
+        "entitlement": {
+          "value": "pro (aliases: pro, OR Hunt Plan Pro)",
+          "from": "app-ms states/or/src/pack/identity.js:17,19"
+        },
+        "products": {
+          "value": "orhuntplan_pro_monthly, orhuntplan_pro_yearly",
+          "from": "app-ms states/or/src/pack/identity.js:21"
+        },
+        "iosPublicKey": {
+          "value": "set (public appl_ SDK key; public by design, not a secret)",
+          "from": "app-ms states/or/src/pack/identity.js:23"
+        },
+        "androidPublicKey": {
+          "value": "EMPTY — Android purchases are off; the paywall says subscriptions are not available",
+          "from": [
+            "app-ms states/or/data/purchasesAndroid.json:2",
+            "app-ms app/App.js:3134-3138"
+          ]
+        },
+        "offering": {
+          "value": "no offering ID in code: packages from the loaded offerings are matched by product ID first, then by package ID ($rc_monthly / $rc_annual)",
+          "from": "app-ms app/App.js:3153,3174-3210"
+        }
+      },
+      "videos": {
+        "value": "yes — streamed from the HuntPlan Cloudflare R2 bucket",
+        "from": "app-ms states/or/data/recapConfig.json:2"
+      },
+      "mapAttribution": {
+        "value": "ODFW Wildlife Management Units and Eastern Oregon Deer Hunt Areas (2026), read November 18, 2026",
+        "from": "app-ms app/THIRD_PARTY_NOTICES.md:7-11; app-ms states/or/data/map/SOURCES.md"
+      },
+      "paywallAccuracy": {
+        "status": "pass",
+        "note": "Paywall list (app/App.js:4081) matches Oregon features, incl. projected 2027 odds (data/app/oregon/sources.json dataHonesty: 'Anything labeled 2027 is a projection')."
+      }
+    },
+    "idaho": {
+      "pack": "states/id",
+      "audited": {
+        "appVersion": "1.0.0",
+        "iosBuildNumber": "1",
+        "androidVersionCode": 1
+      },
+      "appName": {
+        "value": "ID HuntPlan",
+        "from": "app-ms states/id/src/pack/identity.js:16"
+      },
+      "homeScreenName": {
+        "value": "Idaho Hunt Plan",
+        "from": "app-ms states/id/app.json:4"
+      },
+      "bundleId": {
+        "value": "com.mwelectric.idhuntplan (proposed, not registered)",
+        "from": "app-ms states/id/app.json:2,20"
+      },
+      "androidPackage": {
+        "value": "com.mwelectric.idhuntplan (proposed)",
+        "from": "app-ms states/id/app.json:31"
+      },
+      "versionCodeNote": "1.0.0 build 1 / versionCode 1 are placeholders until the first Idaho build (states/id/app.json:2).",
+      "easProjectId": {
+        "value": "MISSING — Joe creates an Idaho EAS project",
+        "from": "app-ms states/id/app.json:2,34-36"
+      },
+      "ascAppId": {
+        "value": "MISSING (NEEDS_JOE_IDAHO_APP_STORE_CONNECT_APP_ID)",
+        "from": "app-ms states/id/eas.json:45"
+      },
+      "revenueCat": {
+        "entitlement": {
+          "value": "pro (aliases: pro, ID Hunt Plan Pro)",
+          "from": "app-ms states/id/src/pack/identity.js:28,30"
+        },
+        "products": {
+          "value": "idhuntplan_pro_monthly, idhuntplan_pro_yearly (proposed)",
+          "from": "app-ms states/id/src/pack/identity.js:32"
+        },
+        "iosPublicKey": {
+          "value": "EMPTY — purchases off",
+          "from": "app-ms states/id/src/pack/identity.js:35"
+        },
+        "androidPublicKey": {
+          "value": "EMPTY — purchases off",
+          "from": "app-ms states/id/data/purchasesAndroid.json:2"
+        },
+        "websiteConflict": "The Idaho app checks the same entitlement ID 'pro' as Oregon. The website maps 'pro' to Oregon (hunt-plan-web functions/_lib/entitlements.js:39). If Idaho is set up in the same RevenueCat project, Idaho subscribers would unlock Oregon on the website and not Idaho. Needs Joe: give Idaho its own entitlement ID (e.g. idaho_pro / state_idaho) or its own RevenueCat project, then add it to APP_ENTITLEMENTS."
+      },
+      "videos": {
+        "value": "none — recapConfig baseUrl is empty, the app fetches nothing",
+        "from": "app-ms states/id/data/recapConfig.json:2"
+      },
+      "mapAttribution": {
+        "value": "IDFG game management units from IDFG's GIS portal (Hunting MapServer layer 3), read 2026-12-20",
+        "from": "app-ms states/id/data/map/map_sources.json:2,7"
+      },
+      "paywallAccuracy": {
+        "status": "fail",
+        "note": "The shared paywall list (app/App.js:4081) promises 'Target, 50% Level, and projected 2027 draw odds' and 'Youth and mentor point planning'. Idaho has no points and no 2027 projection (data/app/idaho/sources.json dataHonesty: 'No 2027 projection: IDFG publishes none'). Core change needed before an Idaho store build (Needs Joe; core edits are outside the Idaho pack rules)."
+      },
+      "otherBlockers": [
+        "Temporary icon/splash art (Oregon art with the Idaho outline) — app-ms states/id/src/pack/identity.js:22",
+        "Report Issue email subject says 'OR Hunt Plan' — app-ms app/App.js:5182",
+        "Core shows Oregon-only items flagged in app-ms states/id/SAMENESS.md §7 (e.g. 'Public land 0%' bar on every Idaho hunt page)",
+        "No Idaho THIRD_PARTY_NOTICES (app/THIRD_PARTY_NOTICES.md names ODFW map data only)"
+      ]
+    }
+  }
+}

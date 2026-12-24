@@ -1,6 +1,6 @@
 // Account app — mounts on #account-app (/account/) and #reset-app (/account/reset/).
 // Signed out: sign in / create account / forgot password.
-// Signed in: My Access, hunter profiles, saved hunts, sign out, delete account.
+// Signed in: My Access, apps linked, hunter profiles, saved hunts, sign out, delete account.
 
 import {
   api, esc, getMe, clearMe, initHeader, statesFrom, listFrom, titleCase, setStatus, toast, focusEl,
@@ -161,11 +161,15 @@ function renderSignedIn(root, me, states) {
       <button type="button" class="btn btn-sm hp-btn-quiet" data-signout>Sign out</button>
     </div>
     <nav class="acct-nav" aria-label="Account sections">
-      <a href="#my-access">My Access</a><a href="#hunters">Hunters</a><a href="#saved">Saved hunts</a><a href="/five-year-plan/">Five-Year Plan</a><a href="#delete">Delete account</a>
+      <a href="#my-access">My Access</a><a href="#apps">Apps linked</a><a href="#hunters">Hunters</a><a href="#saved">Saved hunts</a><a href="/five-year-plan/">Five-Year Plan</a><a href="#delete">Delete account</a>
     </nav>
     <section id="my-access" class="acct-section" aria-labelledby="my-access-h">
       <h2 id="my-access-h" class="acct-h2">My Access</h2>
-      ${accessHTML(access, states)}
+      <div class="acct-access-box">${accessHTML(access, states)}</div>
+    </section>
+    <section id="apps" class="acct-section" aria-labelledby="apps-h">
+      <h2 id="apps-h" class="acct-h2">Apps linked</h2>
+      <div class="acct-apps" aria-live="polite"><p class="small">Loading linked apps…</p></div>
     </section>
     <section id="hunters" class="acct-section" aria-labelledby="hunters-h">
       <h2 id="hunters-h" class="acct-h2">Hunters</h2>
@@ -190,6 +194,7 @@ function renderSignedIn(root, me, states) {
     location.href = '/account/';
   });
 
+  initApps(root.querySelector('.acct-apps'), root.querySelector('.acct-access-box'), states, me.appLinks);
   initHunters(root.querySelector('.acct-hunters'), states);
   initSaved(root.querySelector('.acct-saved'), states);
   initDelete(root.querySelector('#delete'));
@@ -211,7 +216,53 @@ function accessHTML(access, states) {
       <td><span class="hp-access hp-access-${esc(v)}">${v === 'included' ? '✓ ' : v === 'locked' ? '🔒︎ ' : ''}${esc(ACCESS_LABEL[v] || titleCase(v))}</span></td>
       <td>${v === 'included' ? '<a href="/billing-help/">Manage subscription</a>' : v === 'locked' ? `<a class="btn btn-sm btn-accent" href="/pricing/?state=${encodeURIComponent(slug)}">Unlock ${esc(name(slug))}</a>` : '<span class="small">Not yet available</span>'}</td>
     </tr>`).join('')}</tbody></table>
-    <p class="small">${access.plan ? `Current plan: <strong>${esc(access.plan)}</strong>. ` : 'No active subscription. '}${anyLocked ? 'Locked states can be unlocked from <a href="/pricing/">Pricing &amp; plans</a>. ' : ''}Subscriptions bought in the App Store or Google Play are managed there; see <a href="/billing-help/">Subscription &amp; billing help</a>. Access can take a minute to update after a purchase.</p>`;
+    <p class="small">${access.plan ? `Current plan: <strong>${esc(access.plan)}</strong>. ` : 'No active subscription. '}${anyLocked ? 'Locked states can be unlocked from <a href="/pricing/">Pricing &amp; plans</a>. Already subscribed in the app? <a href="#apps">Link your app subscription</a>. ' : ''}Subscriptions bought in the App Store or Google Play are managed there; see <a href="/billing-help/">Subscription &amp; billing help</a>. Access can take a minute to update after a purchase.</p>`;
+}
+
+/* --------------------------------------------------------- apps linked -- */
+// App purchases linked with "Use my Pro on the website" (docs/APP-LINK.md). The full RevenueCat ID never reaches
+// this page: each link has a short `ref` for unlinking and the last 6 characters of the ID for telling them apart.
+
+async function initApps(box, accessBox, states, initial) {
+  let links = Array.isArray(initial) ? initial : null;
+  if (!links) {
+    const r = await api('/api/link-app');
+    if (!r.ok) { box.innerHTML = emptyHTML('Data unavailable', esc(r.error || 'Linked apps could not be loaded.')); return; }
+    links = listFrom(r.data, 'links');
+  }
+  const howTo = 'In the app, tap <strong>Use my Pro on the website</strong> (needs an app version with that button). The same state unlocks here with no second subscription.';
+
+  function render() {
+    if (!links.length) {
+      box.innerHTML = `<p class="small">No app subscriptions are linked to this account. Subscribed in the app? ${howTo}</p>`;
+      return;
+    }
+    box.innerHTML = `<ul class="acct-saved-list">${links.map((l) => {
+      const name = l.appName || (l.stateName ? `${l.stateName} app` : 'HuntPlan app');
+      const label = `${name}${l.store ? ` · ${l.store}` : ''}`;
+      return `<li><div><strong>${esc(label)}</strong>
+        <span class="hp-access hp-access-${l.active ? 'included' : 'locked'}">${l.active ? '✓ Active' : 'Not active'}</span>
+        <p class="small">Linked ${esc(fmtDate(l.linkedAt))}${l.lastCheckedAt ? ` · checked ${esc(fmtDate(l.lastCheckedAt))}` : ''} · app ID ending ${esc(l.idEnding || '')}${l.active ? '' : ' · unlocks again automatically if the subscription renews'}</p></div>
+        <button type="button" class="btn btn-sm hp-btn-quiet" data-unlink="${esc(l.ref)}" aria-label="Unlink ${esc(label)}, app ID ending ${esc(l.idEnding || '')}">Unlink</button></li>`;
+    }).join('')}</ul>
+    <p class="small">Unlinking only removes access on this website; your subscription in the app is not changed. To link another phone, ${howTo.charAt(0).toLowerCase()}${howTo.slice(1)}</p>`;
+  }
+
+  box.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-unlink]');
+    if (!b) return;
+    if (!confirm('Unlink this app subscription? The states it unlocks on the website lock again. Your subscription in the app is not changed.')) return;
+    b.disabled = true;
+    const r = await api('/api/link-app', { method: 'DELETE', body: { ref: b.dataset.unlink } });
+    if (!r.ok) { b.disabled = false; toast(r.unauthorized ? 'Your session ended. Sign in again.' : r.error || 'Could not unlink that app.', 'error'); return; }
+    links = links.filter((l) => l.ref !== b.dataset.unlink);
+    clearMe();
+    if (r.data && r.data.access && accessBox) accessBox.innerHTML = accessHTML(r.data.access, states);
+    render();
+    toast('App unlinked', 'success');
+    focusEl(box.querySelector('[data-unlink]') || box.closest('section').querySelector('h2'));
+  });
+  render();
 }
 
 /* ------------------------------------------------------------- hunters -- */

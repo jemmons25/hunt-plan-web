@@ -79,6 +79,12 @@ export async function loadStateIndex(context, state, year) {
   return doc;
 }
 
+/** Every hunt's tool record for a state year (paid; see build.mjs emitData), or null. */
+export async function loadToolRecords(context, state, year) {
+  const doc = await cachedAssetJson(context, `/_data/${state}/${year}/tools.json`);
+  return doc && Array.isArray(doc.hunts) ? doc : null;
+}
+
 /** { state, year, status, verifiedAt, origin, count } for a state year, or null. */
 export async function loadStateMeta(context, state, year) {
   const doc = await cachedAssetJson(context, `/_data/${state}/${year}/meta.json`);

@@ -140,7 +140,9 @@ export function pointsFor(profile, state) {
 
 /* -------------------------------------------------------- paid fields -- */
 
-const PAID_KEYS = ['tags', 'applicants', 'successful', 'drawType', 'pointsDrawn', 'harvestSuccess'];
+// `tags` (how many tags a hunt has) is free (Joe, 2026-12) and is in the public /data JSON, so it never marks a
+// hunt as paid.
+const PAID_KEYS = ['applicants', 'successful', 'drawType', 'pointsDrawn', 'harvestSuccess', 'appOdds'];
 /** True when the API sent paid fields for this hunt (never inferred from UI state). */
 export const hasPaid = (h) => !!h && PAID_KEYS.some((k) => Object.prototype.hasOwnProperty.call(h, k));
 
@@ -260,7 +262,7 @@ export async function initHeader() {
 
 /** Lock message for paid data (never shows or hides real data with CSS). */
 export function lockHTML(stateName, { compact = false } = {}) {
-  const what = stateName ? `${esc(stateName)} draw odds, applicants and quotas` : 'Draw odds, applicants and quotas';
+  const what = stateName ? `${esc(stateName)} draw odds, applicants and draw history` : 'Draw odds, applicants and draw history';
   return `<div class="hp-lock${compact ? ' hp-lock-compact' : ''}">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
     <div><strong>Subscription required</strong>${compact ? '' : `<span>${what} are included with a state subscription.</span>`}

@@ -3,6 +3,9 @@
 // save and compare. Public lists come from /data/<state>/<year>.json; paid fields only when the API sent them
 // (/api/hunts summary for the list, /api/hunt for one hunt's full app record). Odds are the app's own
 // (engine/oregon.js, engine/idaho.js ported from the apps).
+// Rendering: results are shown PAGE at a time ("Show more", count announced in the live region); the number shown
+// is kept in ?show= so a refresh or a shared link comes back to the same place. Search input is debounced and the
+// normalized hunt codes/names are worked out once per load, not on every keystroke.
 
 import {
   api, esc, getMe, initHeader, readJSONAttr, hasPaid, fmtNum, fmtPct,
@@ -13,6 +16,7 @@ import { loadStateHunts, loadHuntDetail, seasonText, appOddsFor, hasPaidDetail, 
 import { getAdapter } from '/engine/index.js';
 import { appFormatPercent } from '/engine/common.js';
 
+const PAGE = 50;
 const root = document.getElementById('hunt-finder');
 if (root) init(root);
 
@@ -34,7 +38,12 @@ async function init(root) {
     sort: params.get('sort') || 'code',
   };
   let selectedId = params.get('hunt') || '';
+  const pageCount = (v) => Math.max(PAGE, Math.ceil((Number(v) || 0) / PAGE) * PAGE);
+  let shown = pageCount(params.get('show'));
   let loaded = []; // [{ state, kind, hunts, sources, year, ... }]
+  let flat = []; // [{ h, r, c: normCode(huntCode), n: lower-case name }] for every loaded hunt
+  let byId = new Map(); // hunt id → flat entry
+  let rows = []; // current filtered + sorted results
   let user = null;
   const saved = new Set();
   let lastTrigger = null;
@@ -60,7 +69,8 @@ async function init(root) {
     <div class="hf-notices"></div>
     <p class="hf-count" role="status" aria-live="polite"></p>
     <div class="hf-layout">
-      <div class="hf-results"><ul class="hf-list" aria-label="Hunts"></ul></div>
+      <div class="hf-results"><h2 class="visually-hidden">Hunts</h2><ul class="hf-list" aria-label="Hunts"></ul>
+        <div class="hf-more" hidden><button type="button" class="btn btn-sm hp-btn-forest" data-more></button></div></div>
       <aside class="hf-detail" aria-labelledby="hf-detail-title"></aside>
     </div>
     <div class="hf-comparebar" hidden></div>
@@ -72,6 +82,7 @@ async function init(root) {
   const notices = root.querySelector('.hf-notices');
   const detail = root.querySelector('.hf-detail');
   const bar = root.querySelector('.hf-comparebar');
+  const more = root.querySelector('.hf-more');
   const el = (n) => form.elements.namedItem(n);
 
   for (const k of ['code', 'state', 'res', 'unit', 'pts']) el(k).value = f[k];
@@ -89,12 +100,14 @@ async function init(root) {
     root.setAttribute('aria-busy', 'true');
     setStatus(count, 'Loading hunts…');
     loaded = await Promise.all(slugs.map((s) => loadStateHunts(s)));
+    flat = loaded.flatMap((r) => r.hunts.map((h) => ({ h, r, c: normCode(h.huntCode), n: String(h.name || '').toLowerCase() })));
+    byId = new Map(flat.map((x) => [x.h.id, x]));
     root.removeAttribute('aria-busy');
     refreshOptions();
     render();
   }
 
-  const allHunts = () => loaded.flatMap((r) => r.hunts.map((h) => ({ h, r })));
+  const allHunts = () => flat;
 
   function refreshOptions() {
     const hunts = allHunts().map((x) => x.h);
@@ -104,8 +117,9 @@ async function init(root) {
     fill(el('weapon'), 'All weapons', uniq(hunts.map((h) => h.weapon)), f.weapon);
     root.querySelector('#hf-units').innerHTML = uniq(hunts.flatMap((h) => h.units || [])).map((u) => `<option value="${esc(u)}">`).join('');
     const anyPaid = hunts.some(hasPaid);
+    const anyTags = hunts.some((h) => tagNum(h) !== null); // tag counts are free
     const sort = el('sort');
-    const extra = anyPaid ? '<option value="tags">Tags (most first)</option><option value="rate">Draw odds (best first)</option>' : '';
+    const extra = (anyTags || anyPaid ? '<option value="tags">Tags (most first)</option>' : '') + (anyPaid ? '<option value="rate">Draw odds (best first)</option>' : '');
     sort.innerHTML = '<option value="code">Hunt code</option><option value="name">Hunt name</option><option value="season">Season start</option>' + extra;
     if (![...sort.options].some((o) => o.value === f.sort)) f.sort = 'code';
     sort.value = f.sort;
@@ -137,10 +151,9 @@ async function init(root) {
     if (q || qText) {
       const exact = [], prefix = [], name = [];
       for (const x of out) {
-        const c = normCode(x.h.huntCode);
-        if (q && c === q) exact.push(x);
-        else if (q && c.startsWith(q)) prefix.push(x);
-        else if (qText.length >= 3 && String(x.h.name || '').toLowerCase().includes(qText)) name.push(x);
+        if (q && x.c === q) exact.push(x);
+        else if (q && x.c.startsWith(q)) prefix.push(x);
+        else if (qText.length >= 3 && x.n.includes(qText)) name.push(x);
       }
       return [...exact, ...prefix.sort(sorter), ...name.sort(sorter)];
     }
@@ -151,7 +164,7 @@ async function init(root) {
     const A = a.h, B = b.h;
     if (f.sort === 'name') return String(A.name || '').localeCompare(String(B.name || ''));
     if (f.sort === 'season') return String(A.seasonStart || '9999').localeCompare(String(B.seasonStart || '9999')) || String(A.huntCode).localeCompare(String(B.huntCode), 'en', { numeric: true });
-    if (f.sort === 'tags') return (isNum(B.tags) ? B.tags : -1) - (isNum(A.tags) ? A.tags : -1);
+    if (f.sort === 'tags') return (tagNum(B) ?? -1) - (tagNum(A) ?? -1) || String(A.huntCode).localeCompare(String(B.huntCode), 'en', { numeric: true });
     if (f.sort === 'rate') return (oddsOf(b.r.state, B)?.odds ?? -1) - (oddsOf(a.r.state, A)?.odds ?? -1);
     return String(A.huntCode).localeCompare(String(B.huntCode), 'en', { numeric: true });
   }
@@ -160,8 +173,9 @@ async function init(root) {
 
   function render() {
     renderNotices();
-    const rows = results();
+    rows = results();
     const total = allHunts().length;
+    if (selectedId && !byId.has(selectedId)) selectedId = '';
     if (!total) {
       list.innerHTML = '';
       setStatus(count, loaded.every((r) => r.kind === 'unavailable') ? 'Data unavailable' : 'Data Coming Soon');
@@ -169,10 +183,10 @@ async function init(root) {
       list.innerHTML = `<li class="hf-none">${emptyHTML('No hunts match these filters', 'Try a shorter hunt code, a different unit or clear a filter.')}</li>`;
       setStatus(count, 'No hunts match these filters');
     } else {
-      list.innerHTML = rows.map(({ h, r }) => itemHTML(h, r)).join('');
-      setStatus(count, `${rows.length} ${rows.length === 1 ? 'hunt' : 'hunts'}${f.code ? ` for “${f.code.trim()}”` : ''}`);
+      list.innerHTML = rows.slice(0, shown).map(({ h, r }) => itemHTML(h, r)).join('');
+      setStatus(count, countText());
     }
-    if (selectedId && !allHunts().some((x) => x.h.id === selectedId)) selectedId = '';
+    renderMore();
     if (!selectedId && mq.matches && rows.length && f.code && normCode(rows[0].h.huntCode) === normCode(f.code)) selectedId = rows[0].h.id;
     renderDetail(false);
     renderBar();
@@ -190,6 +204,32 @@ async function init(root) {
       else if (f.state && !s.hasPoints) parts.push(`<div class="hf-notice"><span class="pill pill-random">No Preference Point System</span> <span>${esc(s.name)} controlled hunts are a random draw. HuntPlan never shows points for ${esc(s.name)}.</span></div>`);
     }
     notices.innerHTML = parts.join('');
+  }
+
+  function countText() {
+    const n = rows.length;
+    const base = `${n.toLocaleString('en-US')} ${n === 1 ? 'hunt' : 'hunts'}${f.code ? ` for “${f.code.trim()}”` : ''}`;
+    return n > shown ? `${base} · showing ${Math.min(shown, n).toLocaleString('en-US')}` : base;
+  }
+
+  function renderMore() {
+    const left = rows.length - Math.min(shown, rows.length);
+    more.hidden = left <= 0;
+    if (left > 0) more.firstElementChild.textContent = `Show ${Math.min(PAGE, left)} more (${left.toLocaleString('en-US')} not shown)`;
+  }
+
+  /** Append the next page without re-rendering what is already on screen; focus moves to the first new hunt. */
+  function showMore() {
+    const from = list.querySelectorAll('.hf-item').length;
+    shown = pageCount(from + PAGE);
+    const next = rows.slice(from, shown);
+    if (!next.length) return;
+    list.insertAdjacentHTML('beforeend', next.map(({ h, r }) => itemHTML(h, r)).join(''));
+    setStatus(count, countText());
+    renderMore();
+    syncURL();
+    const first = list.children[from] && list.children[from].querySelector('.hf-open');
+    if (first) first.focus({ preventScroll: false });
   }
 
   const stateName = (slug) => (bySlug[slug] && bySlug[slug].name) || titleCase(slug);
@@ -213,7 +253,7 @@ async function init(root) {
           <div><dt>Tags</dt><dd>${tagsText(h)}</dd></div>
           <div><dt>${esc(oddsHeading(s))}</dt><dd>${o ? esc(o.label) : 'Data unavailable'}</dd></div>
           ${s.hasPoints ? `<div><dt>Target points</dt><dd>${tp === null ? esc((h.appOdds && h.appOdds.targetLabel) || '—') : tp}</dd></div>` : `<div><dt>Applicants${f.res ? ` (${fmtResidency(f.res).toLowerCase()})` : ''}</dt><dd>${fmtNum(h.applicants && h.applicants[f.res || 'total'])}</dd></div>`}
-        </dl>` : lockHTML(s.name, { compact: true })}
+        </dl>` : `${isNum(h.tags) || tagsText(h) !== '—' ? `<dl class="hf-stats"><div><dt>Tags</dt><dd>${tagsText(h)}</dd></div></dl>` : ''}${lockHTML(s.name, { compact: true })}`}
       <p class="hp-prov">Data year ${esc(h.year || r.year || '—')} · Source: ${sourceHTML(h, r.sources)}</p>
       <div class="hf-actions">
         <label class="hp-check"><input type="checkbox" data-compare="${esc(h.id)}" data-state="${esc(r.state)}"${inCompare ? ' checked' : ''}> Compare</label>
@@ -231,10 +271,20 @@ async function init(root) {
     const who = f.res === 'nonresident' ? 'NR ' : '';
     return s.hasPoints ? `${who}Odds at ${Number(f.pts) || 0} pt${Number(f.pts) === 1 ? '' : 's'}` : `${who}Draw odds`;
   }
+  /** The newest tagsAuthorized<year> key in the app record (tag counts are free). */
+  const tagKey = (d) => Object.keys(d).filter((k) => /^tagsAuthorized\d{4}$/.test(k)).sort().pop();
+  /** The hunt's tag count as a number (free data), or null when the agency figure isn't a plain number. */
+  function tagNum(h) {
+    if (isNum(h.tags)) return h.tags;
+    const d = h.details || {};
+    const key = tagKey(d);
+    const v = key && d[key] !== null && d[key] !== '' ? Number(d[key]) : NaN;
+    return Number.isFinite(v) ? v : null;
+  }
   function tagsText(h) {
     if (isNum(h.tags)) return fmtNum(h.tags);
     const d = h.details || {};
-    const key = Object.keys(d).find((k) => /^tagsAuthorized\d{4}$/.test(k));
+    const key = tagKey(d);
     return key && d[key] !== null && d[key] !== undefined && d[key] !== '' ? esc(d[key]) : '—';
   }
 
@@ -250,7 +300,7 @@ async function init(root) {
   }
 
   function findHunt(id) {
-    return allHunts().find((x) => x.h.id === id);
+    return byId.get(id);
   }
 
   function renderDetail(moveFocus) {
@@ -456,6 +506,7 @@ async function init(root) {
     const q = new URLSearchParams();
     for (const [k, v] of Object.entries(f)) if (v && !(k === 'sort' && v === 'code')) q.set(k, v);
     if (selectedId) q.set('hunt', selectedId);
+    if (shown > PAGE && rows.length > PAGE) q.set('show', String(shown));
     const next = `${location.pathname}${q.toString() ? `?${q}` : ''}`;
     if (next !== location.pathname + location.search) history.replaceState(null, '', next);
   }
@@ -467,6 +518,7 @@ async function init(root) {
     if (!t.name || !(t.name in f)) return;
     const prevState = f.state;
     f[t.name] = t.value;
+    shown = PAGE;
     if (t.name === 'state' && t.value !== prevState) { f.species = ''; f.weapon = ''; f.unit = ''; el('unit').value = ''; f.pts = ''; el('pts').value = ''; load(); return; }
     render();
   };
@@ -476,6 +528,7 @@ async function init(root) {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     f.code = el('code').value;
+    shown = PAGE;
     render();
     const first = list.querySelector('.hf-open');
     if (first && normCode(f.code) && list.querySelectorAll('.hf-item').length === 1) first.click();
@@ -485,6 +538,7 @@ async function init(root) {
       const reload = !!f.state;
       Object.assign(f, { code: '', state: '', species: '', weapon: '', res: '', unit: '', pts: '', sort: 'code' });
       selectedId = '';
+      shown = PAGE;
       if (reload) load(); else { refreshOptions(); render(); }
     });
   });
@@ -499,6 +553,7 @@ async function init(root) {
       syncURL();
       return;
     }
+    if (e.target.closest('[data-more]')) { showMore(); return; }
     if (e.target.closest('[data-close]')) { closeDetail(); return; }
     if (e.target.closest('[data-retry]')) { load(); return; }
     if (e.target.closest('[data-clear-compare]')) {

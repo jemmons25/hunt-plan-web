@@ -131,3 +131,39 @@ export const APPS_COVERED = [
   { name: 'HuntPlan website', platforms: ['Web'] },
   ...STATES.filter((s) => s.app).map((s) => ({ name: s.app.name, platforms: s.app.platforms, released: !!s.app.released, state: s.slug })),
 ];
+
+// Real app screens for the marketing pages (public/img/app/<state>/). Every image is a screenshot of the app's own
+// code, rendered by the app repo's browser test harness (tooling/test_harness: react-native-web in a 393x852 phone
+// viewport at 2x, purchases replaced by the harness stub; `?pro=1` = a Pro subscriber). Nothing is drawn or edited
+// by hand. The hunter is the harness's test hunter (elk 6, buck deer 4, pronghorn 9, antlerless deer 1, spring bear
+// 2 points) under the app's default name "Hunter 1". Saved as WebP, 750 px wide. Headings use the harness's stand-in
+// for the iOS condensed font, so they differ slightly from a phone.
+// To refresh: rebuild with the harness and replace the files (same names), then update `shot` and the alt text.
+// Idaho: the ID HuntPlan build in testing (app/ core + states/id/, not in a store). Its top bar still reads
+// "OR HuntPlan" (app/src/ui/kit.js TopBar ignores its title), so the two Idaho screens that show the top bar are
+// cropped below it until that is fixed in the app.
+export const APP_SCREENS = {
+  oregon: {
+    shot: 'OR HuntPlan 2.1.5 (159), the build shipped to the App Store, captured December 23, 2026',
+    screens: [
+      { file: 'home.webp', title: 'Home', w: 750, h: 1626, caption: 'Your points, your residency, one tap to hunts you can draw.', alt: 'OR HuntPlan Home screen: "Oregon · 2026 hunt data. Find a hunt you can actually draw." with 654 hunts, 7 animals and the 2026 data year, a Find my hunts button, the Oregon resident / Nonresident switch and preference points for elk, buck deer, antlerless deer, pronghorn and spring bear.' },
+      { file: 'find-hunts.webp', title: 'Find Hunts', w: 750, h: 1626, caption: 'Pick the animal, weapon, points and residency. Hunts come back sorted by your chance.', alt: 'Find Hunts screen: Your hunt card set to Elk, any weapon, 6 points, Resident; quick filters such as Draw this year and Good 2nd choice; sorted by best chance; 253 hunts, the first card Hunt 260M Minam, Eagle Cap, 100% Very likely.' },
+      { file: 'hunt-detail.webp', title: 'Hunt page', w: 750, h: 1626, caption: 'Every hunt page starts with your odds at your points, then the facts that matter.', alt: 'Hunt page for elk hunt 254Y1 Mt Emily as an Oregon resident with 6 points: a 0.2% Unlikely odds badge explaining that 6 points puts you in the random 25% of tags, one bull elk, October 28 to November 15, any legal weapon, 74% success rate in 2025, 44% public land, and the rifle rules with a link to the official weapon rules.' },
+      { file: 'draw-odds.webp', title: 'Draw odds', w: 750, h: 1626, caption: 'The full point table from ODFW’s draw results, with your level highlighted. Pro.', alt: '2026 Draw Odds table for hunt 254Y1: random chance 0.2% (15 random tags for 8,084 pool applicants), 100% from 23 to 27 points with the 24-point row highlighted, and a 5-year resident trend of tags and target points from 2021 to 2024.' },
+      { file: 'unit-video.webp', title: 'Unit video', w: 750, h: 1626, caption: 'A narrated map tour of the unit, right on the hunt page.', alt: 'Video tour card for Mount Emily, Unit 54: a narrated map tour to watch before you apply, with Play all 3 parts (4:07) and the parts Elk Hunts and Draw Odds, The Land, and Getting In and Camping.' },
+      { file: 'my-hunt-plan.webp', title: 'My Hunt Plan', w: 750, h: 1626, caption: 'A 5- or 10-year plan with first choices, second choices and point resets. Pro.', alt: 'My Hunt Plan screen for a Pro subscriber: the advisor that builds a 5- or 10-year plan with first-choice targets, second-choice options and point reset years, the party picker with Hunter 1, and the selected hunter’s elk points with the projected 2027 average.' },
+      { file: 'hunt-map.webp', title: 'Hunt map', w: 750, h: 1626, caption: 'Units colored by your best chance. Tap one to see its hunts.', alt: 'Elk hunt map: 62 of 69 units have a hunt for you, a map of Oregon’s units colored by your best chance (very likely, very unlikely, odds not available, no match), zoom buttons and weapon chips.' },
+      { file: 'guide.webp', title: 'Guide', w: 750, h: 1626, caption: 'How the draw works, in plain words. Free.', alt: 'Hunting guide: "Oregon hunting, made simple. No jargon. Each card links to the official rule." with How the draw works open, explaining general-season and controlled hunts and how preference points work.' },
+      { file: 'pro-paywall.webp', title: 'Pro', w: 750, h: 1626, caption: 'Pro: $1.99 a month or $12.99 a year, through Apple or Google.', alt: 'Unlock OR Hunt Plan Pro screen: unlimited full hunt descriptions, the multi-year Draw App, 5- and 10-year strategy, target and saved hunts, overlapping hunt pressure, projected 2027 odds, youth and mentor planning, public land and access notes, no locked hunt data, no ads; Monthly $1.99 per month and Yearly $12.99 per year.' },
+    ],
+  },
+  idaho: {
+    shot: 'the ID HuntPlan build in testing (version 1.0.0, build 1, not yet in a store), captured December 23, 2026',
+    screens: [
+      { file: 'find-hunts.webp', title: 'Find Hunts', w: 750, h: 1519, caption: 'Idaho is a random draw: the app says so and drops the points.', alt: 'Idaho Find Hunts screen: Your hunt card set to Elk, any weapon, My points Not used, Resident; a Random drawing note that elk tags are drawn at random so the chance is the same for everyone; 249 hunts sorted by best chance.' },
+      { file: 'draw-odds.webp', title: 'Draw odds', w: 750, h: 1626, caption: 'IDFG’s own resident and nonresident results, and what IDFG doesn’t publish.', alt: 'Draw Odds for Idaho elk hunt 2001: overall 2026 resident 5%, resident 5%, nonresident 2%, a note that for a random hunt the app shows the overall first-choice result, and an access profile with land by managing agency for hunt area 11.' },
+      { file: 'hunt-map.webp', title: 'Hunt map', w: 750, h: 1519, caption: 'Idaho’s elk units, colored by your chance.', alt: 'Idaho elk hunt map: 49 of 100 units have a hunt for you, with Idaho’s units colored by your best chance.' },
+      { file: 'guide.webp', title: 'Guide', w: 750, h: 1626, caption: 'Idaho’s draw rules, in plain words.', alt: 'Idaho hunting guide: "Idaho hunting, made simple." with How the draw works open: general-season and controlled hunts, no preference or bonus points, and first and second choices.' },
+    ],
+  },
+};

@@ -2,7 +2,8 @@
 // Everything here reads PUBLIC data only (docs/APP-DATA.md): HuntYear public fields + public `details`
 // (src/data.mjs publicFields), and the public data/app/<state>/ files. Paid files (draw-odds, projected-odds,
 // harvest, premium-hunts history) are never written into static HTML; the one exception is the premium-hunt list,
-// from which only code, species, unit and tag count are read (the app shows tags free).
+// from which only code, species, unit and tag count are read. Tag counts (how many tags a hunt has) are free, as
+// in the apps; applicants, tags drawn, odds, projections, history and harvest are paid.
 
 import { LIVE_STATES } from './states.mjs';
 import { esc } from './layout.mjs';
@@ -91,7 +92,7 @@ export const proLock = (title, items, s, id = '', extraAttrs = '') =>
   `<section class="pro-lock" ${id ? `id="${esc(id)}"` : ''} ${extraAttrs} aria-labelledby="${esc(id || 'pro')}-h">
   <div class="pro-lock-head"><span class="pill pill-pro">Pro</span><h2 id="${esc(id || 'pro')}-h">${esc(title)}</h2></div>
   <ul class="checks">${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-  <p class="pro-lock-cta"><span>Included with a ${esc(s.name)} subscription, the same as Pro in the ${esc(s.name)} app.</span> <a class="btn btn-accent btn-sm" href="/pricing/">See plans</a> <a class="btn btn-ghost btn-ghost-dark btn-sm" href="/account/">Sign in</a></p>
+  <p class="pro-lock-cta"><span>Included with ${/^[AEIOU]/i.test(s.name) ? 'an' : 'a'} ${esc(s.name)} subscription, the same as Pro in the ${esc(s.name)} app.</span> <a class="btn btn-accent btn-sm" href="/pricing/">See plans</a> <a class="btn btn-ghost btn-ghost-dark btn-sm" href="/account/">Sign in</a></p>
 </section>`;
 
 // ---------------------------------------------------------------------------
@@ -399,15 +400,32 @@ export const seasonText = (h) => {
   return a && b ? `${a} – ${b}` : a || b || NOT_PUBLISHED;
 };
 
+/**
+ * A hunt's tag count for display, or null when the agency published none. Reads the public fields the apps show
+ * free: details.tagsAuthorized<year> (a number, or the agency's word such as "Unlimited"), else top-level `tags`,
+ * else details.tagsPrintedText. An unlimited Idaho hunt adds IDFG's issued count the way the Idaho app does
+ * (states/id/src/pack/rules.js unlimitedNote): "Unlimited (152 tags issued in 2026)".
+ */
+export function tagCountText(h) {
+  const d = (h && h.details) || {};
+  let v = d[`tagsAuthorized${h && h.year}`];
+  if (isBlank(v)) v = h ? h.tags : null;
+  if (isBlank(v)) v = d.tagsPrintedText;
+  if (isBlank(v)) return null;
+  const text = fmtInt(v) ?? String(v);
+  if (/^unlimited$/i.test(String(v).trim()) && num(d.tagsIssued2026) !== null) {
+    return `${text} (${fmtInt(d.tagsIssued2026)} ${isBlank(d.tagsIssued2026Label) ? 'tags issued' : d.tagsIssued2026Label})`;
+  }
+  return text;
+}
+
 /** Hunt list table rows linking to hunt pages. */
 export function huntRowsTable(ctx, codes, { showSpecies = true } = {}) {
   const rows = codes.map((c) => ctx.huntByCode.get(String(c))).filter(Boolean);
   if (!rows.length) return '';
   return `<div class="table-scroll"><table class="table table-compact hunt-list"><thead><tr><th>Hunt</th><th>Name</th>${showSpecies ? '<th>Species</th>' : ''}<th>Weapon</th><th>Season</th><th>${esc(ctx.year || '')} tags</th></tr></thead><tbody>${rows
     .map(({ hunt: h, path }) => {
-      const d = h.details || {};
-      const tags = d[`tagsAuthorized${h.year}`];
-      return `<tr><td><a href="/${path}"><strong>${esc(h.huntCode)}</strong></a></td><td>${esc(h.name)}</td>${showSpecies ? `<td>${esc(h.species)}</td>` : ''}<td>${esc(weaponLabel(ctx, h))}</td><td>${esc(seasonText(h))}</td><td>${esc(shown(typeof tags === 'number' ? tags.toLocaleString('en-US') : tags))}</td></tr>`;
+      return `<tr><td><a href="/${path}"><strong>${esc(h.huntCode)}</strong></a></td><td>${esc(h.name)}</td>${showSpecies ? `<td>${esc(h.species)}</td>` : ''}<td>${esc(weaponLabel(ctx, h))}</td><td>${esc(seasonText(h))}</td><td>${esc(shown(tagCountText(h)))}</td></tr>`;
     })
     .join('')}</tbody></table></div>`;
 }

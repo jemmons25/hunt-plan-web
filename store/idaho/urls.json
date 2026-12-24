@@ -1,60 +1,74 @@
 {
   "state": "idaho",
   "name": "Idaho",
-  "dataYear": null,
+  "appName": "ID HuntPlan",
+  "homeScreenName": "Idaho Hunt Plan",
+  "iosBundleId": "com.mwelectric.idhuntplan",
+  "androidPackage": "com.mwelectric.idhuntplan",
+  "appVersion": "1.0.0",
+  "iosBuildNumber": "1",
+  "androidVersionCode": 1,
+  "appStoreId": null,
+  "dataYear": 2026,
+  "dataVersion": "id-2026.1-step5",
   "agency": {
     "name": "Idaho Department of Fish and Game",
     "short": "IDFG",
     "url": "https://idfg.idaho.gov/"
   },
-  "sources": [
+  "officialSources": [
     {
-      "id": "idaho-regulations",
-      "title": "IDFG big game regulations (agency homepage; exact document not yet recorded)",
-      "url": "https://idfg.idaho.gov/",
+      "title": "Big game hunting regulations",
+      "url": "https://idfg.idaho.gov/rules/big-game",
       "year": null
     },
     {
-      "id": "idaho-hunt-codes",
-      "title": "IDFG hunt codes (agency homepage; exact document not yet recorded)",
-      "url": "https://idfg.idaho.gov/",
+      "title": "How the controlled hunt draw works",
+      "url": "https://idfg.idaho.gov/licenses/controlled/apply",
       "year": null
     },
     {
-      "id": "idaho-draw-results",
-      "title": "IDFG draw results and odds (agency homepage; exact document not yet recorded)",
-      "url": "https://idfg.idaho.gov/",
+      "title": "Nonresident tag quotas",
+      "url": "https://idfg.idaho.gov/licenses/tag/quotas/nonresident",
       "year": null
     },
     {
-      "id": "idaho-quotas",
-      "title": "IDFG quotas / tag numbers (agency homepage; exact document not yet recorded)",
-      "url": "https://idfg.idaho.gov/",
+      "title": "Moose, bighorn sheep and mountain goat rules",
+      "url": "https://idfg.idaho.gov/rules/moose-sheep-goat",
       "year": null
     },
     {
-      "id": "idaho-harvest",
-      "title": "IDFG harvest statistics (agency homepage; exact document not yet recorded)",
-      "url": "https://idfg.idaho.gov/",
+      "title": "Super Hunt drawing",
+      "url": "https://idfg.idaho.gov/superhunt",
       "year": null
     },
     {
-      "id": "idaho-units",
-      "title": "IDFG unit information (agency homepage; exact document not yet recorded)",
-      "url": "https://idfg.idaho.gov/",
+      "title": "Legal hunting methods and weapon restrictions",
+      "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf#page=100",
       "year": null
     },
     {
-      "id": "idaho-deadlines",
-      "title": "IDFG application deadlines (agency homepage; exact document not yet recorded)",
-      "url": "https://idfg.idaho.gov/",
+      "title": "Licenses and hunt applications (agency licensing site)",
+      "url": "https://www.gooutdoorsidaho.com/",
       "year": null
+    },
+    {
+      "title": "IDFG Hunt Planner harvest statistics, 2025 season (controlled hunts by hunt number; general seasons by unit and weapon)",
+      "url": "https://idfg.idaho.gov/ifwis/huntplanner/stats/",
+      "year": 2026
     }
   ],
-  "entitlements": [
-    "state_idaho",
-    "all_states"
-  ],
+  "revenueCat": {
+    "entitlement": "pro",
+    "entitlementAliases": [
+      "pro",
+      "ID Hunt Plan Pro"
+    ],
+    "products": {
+      "monthly": "idhuntplan_pro_monthly",
+      "yearly": "idhuntplan_pro_yearly"
+    }
+  },
   "urls": {
     "site": "https://hunt-plan.pages.dev/",
     "appLanding": "https://hunt-plan.pages.dev/apps/idaho/",
@@ -69,7 +83,15 @@
     "pricing": "https://hunt-plan.pages.dev/pricing/",
     "billingHelp": "https://hunt-plan.pages.dev/billing-help/",
     "reportData": "https://hunt-plan.pages.dev/report-data/",
-    "marketing": "https://hunt-plan.pages.dev/apps/idaho/"
+    "marketing": "https://hunt-plan.pages.dev/apps/idaho/",
+    "inApp": {
+      "privacy": "https://hunt-plan.pages.dev/privacy.html",
+      "terms": "https://hunt-plan.pages.dev/terms.html",
+      "support": "https://hunt-plan.pages.dev/support.html",
+      "marketing": "https://hunt-plan.pages.dev/",
+      "appleEula": "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    }
   },
+  "appRepoCommit": "b34c35765d004ba2e57a9126dbef8e1135048ccb",
   "generatedAt": "2026-12-23"
 }

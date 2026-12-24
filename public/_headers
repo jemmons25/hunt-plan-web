@@ -13,10 +13,9 @@
   Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
 
-/styles.css
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-
-/app.css
+# Stylesheets (styles.css, app.css, hunts.css and any section sheet such as map.css / tools.css / learn.css).
+# Not content-hashed: one hour fresh, then served while the new copy is fetched in the background.
+/*.css
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
 # JS and engine modules are not content-hashed, so keep the cache short so a new
@@ -27,15 +26,17 @@
 /engine/*
   Cache-Control: public, max-age=300, stale-while-revalidate=3600
 
-# Public hunt data JSON. Changes whenever the app data is synced (several times a day at most),
-# so browsers/CDN re-check after 5 minutes and may serve the old copy for up to an hour meanwhile.
+# Public hunt data JSON. Changes whenever the app data is synced (auto-sync, several times a day at most).
+# File names are not hashed, so keep the cache short: fresh for 5 minutes, then the cached copy may be shown
+# once more while the browser fetches the new one in the background (stale-while-revalidate), so a sync is
+# visible on the next page view after at most ~5 minutes. Never "immutable" here.
 /data/*
   Cache-Control: public, max-age=300, stale-while-revalidate=3600
 
 /*.png
   Cache-Control: public, max-age=86400
 
-/favicon.svg
+/*.svg
   Cache-Control: public, max-age=86400
 
 /site.webmanifest

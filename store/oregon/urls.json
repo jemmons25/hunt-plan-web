@@ -1,60 +1,59 @@
 {
   "state": "oregon",
   "name": "Oregon",
-  "dataYear": null,
+  "appName": "OR HuntPlan",
+  "homeScreenName": "Oregon Hunt Plan",
+  "iosBundleId": "com.mwelectric.orhuntplan",
+  "androidPackage": "com.mwelectric.orhuntplan",
+  "appVersion": "2.1.5",
+  "iosBuildNumber": "159",
+  "androidVersionCode": 138,
+  "appStoreId": "6764496918",
+  "dataYear": 2026,
+  "dataVersion": "2026.72-odfw-2025-harvest",
   "agency": {
     "name": "Oregon Department of Fish and Wildlife",
     "short": "ODFW",
     "url": "https://myodfw.com/"
   },
-  "sources": [
+  "officialSources": [
     {
-      "id": "oregon-regulations",
-      "title": "ODFW big game regulations (agency homepage; exact document not yet recorded)",
-      "url": "https://myodfw.com/",
+      "title": "How the controlled hunt draw works",
+      "url": "https://myodfw.com/node/1721",
       "year": null
     },
     {
-      "id": "oregon-hunt-codes",
-      "title": "ODFW hunt codes (agency homepage; exact document not yet recorded)",
-      "url": "https://myodfw.com/",
+      "title": "Preference points: how to check and earn them",
+      "url": "https://myodfw.com/articles/how-check-and-earn-preference-points",
       "year": null
     },
     {
-      "id": "oregon-draw-results",
-      "title": "ODFW draw results and odds (agency homepage; exact document not yet recorded)",
-      "url": "https://myodfw.com/",
+      "title": "Legal hunting methods and weapon restrictions",
+      "url": "https://myodfw.com/articles/legal-hunting-methods-and-weapon-restrictions",
       "year": null
     },
     {
-      "id": "oregon-quotas",
-      "title": "ODFW quotas / tag numbers (agency homepage; exact document not yet recorded)",
-      "url": "https://myodfw.com/",
+      "title": "Licenses and hunt applications (agency licensing site)",
+      "url": "https://odfw.huntfishoregon.com/",
       "year": null
     },
     {
-      "id": "oregon-harvest",
-      "title": "ODFW harvest statistics (agency homepage; exact document not yet recorded)",
-      "url": "https://myodfw.com/",
-      "year": null
-    },
-    {
-      "id": "oregon-units",
-      "title": "ODFW unit information (agency homepage; exact document not yet recorded)",
-      "url": "https://myodfw.com/",
-      "year": null
-    },
-    {
-      "id": "oregon-deadlines",
-      "title": "ODFW application deadlines (agency homepage; exact document not yet recorded)",
-      "url": "https://myodfw.com/",
-      "year": null
+      "title": "ODFW 2025 Estimated Harvest by Zone, WMU and Hunt (Mandatory Harvest Survey)",
+      "url": "https://myodfw.com/articles/big-game-hunting-harvest-statistics",
+      "year": 2026
     }
   ],
-  "entitlements": [
-    "state_oregon",
-    "all_states"
-  ],
+  "revenueCat": {
+    "entitlement": "pro",
+    "entitlementAliases": [
+      "pro",
+      "OR Hunt Plan Pro"
+    ],
+    "products": {
+      "monthly": "orhuntplan_pro_monthly",
+      "yearly": "orhuntplan_pro_yearly"
+    }
+  },
   "urls": {
     "site": "https://hunt-plan.pages.dev/",
     "appLanding": "https://hunt-plan.pages.dev/apps/oregon/",
@@ -69,7 +68,15 @@
     "pricing": "https://hunt-plan.pages.dev/pricing/",
     "billingHelp": "https://hunt-plan.pages.dev/billing-help/",
     "reportData": "https://hunt-plan.pages.dev/report-data/",
-    "marketing": "https://hunt-plan.pages.dev/apps/oregon/"
+    "marketing": "https://hunt-plan.pages.dev/apps/oregon/",
+    "inApp": {
+      "privacy": "https://hunt-plan.pages.dev/privacy.html",
+      "terms": "https://hunt-plan.pages.dev/terms.html",
+      "support": "https://hunt-plan.pages.dev/support.html",
+      "marketing": "https://hunt-plan.pages.dev/",
+      "appleEula": "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    }
   },
+  "appRepoCommit": "b34c35765d004ba2e57a9126dbef8e1135048ccb",
   "generatedAt": "2026-12-23"
 }

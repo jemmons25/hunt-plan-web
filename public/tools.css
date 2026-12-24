@@ -1,0 +1,98 @@
+/* Planning tools (/tools/, src/tools-pages.mjs + public/js/tools.js).
+   Builds on styles.css tokens and hunts.css (facts, pro-lock, paid-panel); nothing here redefines the design system. */
+
+.tool-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin-bottom: 28px; }
+.tool-card { display: block; text-decoration: none; color: inherit; }
+.tool-card h2 { font-size: 1.2rem; margin: 0 0 8px; }
+.tool-card p { margin: 0 0 10px; }
+.tool-card-states { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip-off { background: transparent; border: 1px dashed var(--line); color: var(--muted); }
+
+.tool-app { margin: 0 0 28px; min-width: 0; }
+.tool-explain ul { margin-bottom: .8em; }
+
+/* State tabs */
+.tool-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
+.tool-tab { font: 600 .92rem var(--font-body); padding: 7px 16px; border-radius: 999px; border: 1.5px solid var(--forest-2); background: var(--paper); color: var(--forest); cursor: pointer; }
+.tool-tab.is-on { background: var(--forest); color: var(--cream); }
+.tool-tab:focus-visible, .tool-opt:focus-visible, .tool-chip:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Controls */
+.tool-controls { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-end; margin: 0 0 14px; }
+.tool-controls > * { min-width: 0; }
+.tool-code, .tool-field, .tool-year { display: flex; flex-direction: column; gap: 4px; font-size: .88rem; font-weight: 600; color: var(--forest); max-width: 100%; }
+.tool-code input, .tool-field input, .tool-field select, .tool-year select {
+  font: 500 1rem var(--font-body); padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); min-width: 0; width: 100%;
+}
+.tool-code input { text-transform: uppercase; width: 14em; max-width: 100%; }
+.tool-field input { width: 12em; max-width: 100%; }
+.tool-code input:focus, .tool-field input:focus, .tool-field select:focus, .tool-year select:focus,
+.tool-hunter input:focus { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--forest-2); }
+.tool-seg { border: 0; padding: 0; margin: 0; display: flex; gap: 12px; flex-wrap: wrap; font-size: .92rem; }
+.tool-seg legend { font-size: .88rem; font-weight: 600; color: var(--forest); padding: 0; margin-bottom: 4px; }
+.tool-seedpos { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px 14px; display: flex; flex-wrap: wrap; gap: 10px 16px; width: 100%; }
+.tool-seedpos legend { font-weight: 600; color: var(--forest); padding: 0 6px; }
+.above { color: #a12a1a; text-transform: uppercase; text-decoration: underline; font-weight: 700; }
+.tool-label { font-size: .88rem; font-weight: 600; color: var(--forest); margin: 14px 0 6px; }
+.tool-inline { display: inline-flex; align-items: center; gap: 6px; font-size: .92rem; }
+
+/* Option chips */
+.tool-chiprow { display: flex; flex-wrap: wrap; gap: 6px; }
+.tool-opt { font: 600 .84rem var(--font-body); padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); color: var(--forest); cursor: pointer; }
+.tool-opt.is-on { background: var(--sand); border-color: var(--forest-2); }
+.tool-opt[disabled] { opacity: .55; cursor: not-allowed; }
+
+/* Hunter party */
+.tool-party { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); padding: 10px 16px; margin: 0 0 16px; }
+.tool-party > summary { cursor: pointer; font-weight: 600; color: var(--forest); padding: 4px 0; }
+.tool-hunter { border: 0; border-top: 1px solid var(--line); padding: 10px 0; margin: 0; }
+.tool-hunter-top { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.tool-name input { font: 600 .95rem var(--font-body); padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 8px; width: 12em; max-width: 100%; }
+.tool-points { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; margin-top: 8px; }
+.tool-points label, .tool-youth label { display: flex; flex-direction: column; font-size: .76rem; color: var(--muted); gap: 2px; }
+.tool-points input, .tool-youth input { font: 500 .95rem var(--font-body); padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 6px; width: 100%; min-width: 0; }
+.tool-youth { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; margin-top: 8px; }
+.tool-youth label.tool-inline { flex-direction: row; font-size: .88rem; color: var(--ink); }
+.tool-youth input[type="number"] { width: 6em; }
+.tool-weapons { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+
+/* Results */
+.tool-results { min-width: 0; }
+.tool-results > * + * { margin-top: 14px; }
+.tool-hunt { margin: 0 0 10px; }
+.tool-hunt a { text-decoration: none; }
+.tool-facts { margin: 0 0 10px; }
+.tool-facts dd { word-break: break-word; }
+.tool-facts .tool-big dd { font-weight: 700; font-size: 1.05rem; color: var(--forest); }
+.tool-pool { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+.tool-pool h3, .tool-pool h4 { font-size: 1.05rem; margin: 0 0 8px; }
+.tool-good { color: var(--forest); font-weight: 600; }
+.tool-pill { display: inline-flex; gap: 10px; align-items: baseline; background: var(--forest); color: var(--cream); border-radius: 999px; padding: 6px 16px; }
+.tool-pill strong { font-size: 1.15rem; }
+.tool-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.tool-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; font: 500 .8rem var(--font-body); padding: 8px 10px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; min-width: 0; }
+.tool-chip strong { font-size: .95rem; color: var(--forest); }
+.tool-chip span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tool-chip.is-on { border-color: var(--forest-2); background: var(--sand); }
+.tool-list { list-style: none; padding: 0; margin: 0; }
+.tool-list li { padding: 10px 0; border-bottom: 1px solid var(--line); word-break: break-word; }
+.tool-list a { text-decoration: none; }
+.tool-row-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.tool-row-head h3 { margin: 0; font-size: 1.15rem; }
+.tool-options { padding-left: 1.4em; margin: 0; }
+.tool-options li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.tool-options li > span { display: block; margin-top: 2px; }
+.tool-options li.is-picked { background: #f3ead6; }
+.tool-why > summary { cursor: pointer; font-weight: 600; color: var(--forest); margin-top: 10px; }
+.tool-plan-row + .tool-plan-row { margin-top: 16px; }
+.tool-free-note { margin: 0 0 10px; }
+.tool-second-pick { margin-top: 8px; max-height: 320px; overflow: auto; }
+.tool-na { margin-top: 6px; }
+
+@media (max-width: 560px) {
+  .tool-controls { flex-direction: column; align-items: stretch; }
+  .tool-code input, .tool-field input { width: 100%; }
+  .tool-chips { grid-template-columns: 1fr 1fr; }
+  .tool-pill { border-radius: 10px; }
+}
+.link-card .pill-pro, .tool-card .pill-pro { color: var(--cream); font-size: .75rem; } /* .link-card span would mute it to 1.95:1 */

@@ -1,0 +1,10 @@
+ID HuntPlan — notes for Play Console → App content → App access
+
+No sign-in: ID HuntPlan has no accounts, so no demo account is needed. All planning data is stored on the device.
+Free features work without buying anything. [NOT READY: in-app purchases are switched off in this build because the RevenueCat Android SDK key is empty. Do not submit until it is set and a test purchase has worked.]
+There is no reviewer code, promo code or hidden unlock in this build.
+ID HuntPlan is an independent planning app. It is not affiliated with the Idaho Department of Fish and Game or any government agency, and the app says so in the footer of Home, Find Hunts, Guide and More ("Not affiliated with IDFG"). Official agency links: More → Official Idaho regulations, and the Guide topics. Source list with data years: https://hunt-plan.pages.dev/sources/idaho/
+Data year: 2026 (data version id-2026.1-step5).
+Privacy Policy: https://hunt-plan.pages.dev/privacy/ · Support: https://hunt-plan.pages.dev/support/
+
+[Joe: re-read the menu names above on the build you submit; change them here (scripts/store-package.mjs reviewNotes) if a screen moved. See docs/compliance/REVIEWER-ACCESS.md.]

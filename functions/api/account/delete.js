@@ -3,6 +3,9 @@
 // in one D1 transaction (explicit deletes + ON DELETE CASCADE), the RevenueCat
 // customer record is deleted when a key is configured (a failure is logged and
 // reported but local deletion still happens), and the session cookie is cleared.
+// Linked app purchases (app_links) are unlinked; the apps' own RevenueCat customers are never deleted — they hold
+// the subscription on the phone (deleteSubscriber also refuses $RCAnonymousID:… IDs). Only the website's own
+// customer (App User ID = user id) is deleted.
 // Deleting the account does NOT cancel an App Store / Google Play / web subscription —
 // the user must cancel billing with the store; the response and UI should say so.
 import { getDb } from '../../_lib/db.js';
@@ -16,6 +19,7 @@ export function deleteUserStatements(db, userId, email) {
     db.prepare('DELETE FROM saved_hunts WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM hunter_profiles WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM entitlement_cache WHERE user_id = ?').bind(userId),
+    db.prepare('DELETE FROM app_links WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM password_resets WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM data_reports WHERE user_id = ? OR email = ?').bind(userId, email),
     db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(userId),

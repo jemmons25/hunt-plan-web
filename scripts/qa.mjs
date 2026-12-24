@@ -6,12 +6,18 @@
 //   node scripts/qa.mjs --full       browser-check every page (slow: ~1,600 pages; or QA_FULL=1)
 //   QA_HUNT_SAMPLE=30 QA_UNIT_SAMPLE=10 QA_SEED=159   browser sample sizes per state and the sample seed
 //   QA_DIST=/tmp/copy node scripts/qa.mjs --no-build   check a copy of dist/ (e.g. while others rebuild)
+//   QA_AXE=0                                         skip the axe-core accessibility scan (on by default)
 //
 // Static checks (every page): CSP-safe markup, banned text, head metadata, links, sitemap, hunt pages carry
 // hunt code + official source + disclaimer, no paid fields in public HTML or /data JSON, video URLs only on
 // the allowed video host, legacy URLs (/privacy.html …) resolve to real pages.
-// Browser checks (Chromium, 1366px and 360px): every top-level page, plus a deterministic sample of
-// QA_HUNT_SAMPLE hunt pages and QA_UNIT_SAMPLE unit pages per state (same seed → same pages).
+// Browser checks (Chromium, 1366px and 360px): pages are grouped by route pattern (a path segment whose parent has
+// many children becomes `*`, e.g. /oregon/hunts/*/, /learn/species/*/, /tools/*/), so every page type that exists
+// is checked at least once without listing page types here. Small groups are checked in full; large ones are a
+// deterministic sample (QA_HUNT_SAMPLE hunt pages and QA_UNIT_SAMPLE unit pages per state, QA_OTHER_SAMPLE for any
+// other large set; same seed → same pages). Each checked page also gets an axe-core scan (WCAG 2.1 A/AA plus
+// landmark/heading best practices) and checks for the skip link, one <main>, tables with header cells and
+// visible keyboard focus.
 //
 // Serves dist/ with a tiny static server that behaves like Cloudflare Pages for
 // static files (_redirects rules first, then directory index.html, /dir → /dir/ redirect,
@@ -314,7 +320,8 @@ for (const k of PUBLIC_FIELD_LIST) paidDetailKeys.delete(k);
 // Distinctive paid key names (camelCase or with digits, 8+ characters: "pointDrawRows", not "description")
 // are searched for in every public HTML/JSON/JS file; generic names are only checked inside hunt records.
 const DISTINCT_PAID = [...paidDetailKeys].filter((k) => k.length >= 8 && /[A-Z0-9_]/.test(k));
-const PAID_TOP = ['tags', 'drawType', 'applicants', 'successful', 'pointsDrawn', 'harvestSuccess', 'conflicts', 'notes'];
+// `tags` (the tag count) is free (Joe, 2026-12) and is in PUBLIC_FIELDS, so it is not listed here.
+const PAID_TOP = ['drawType', 'applicants', 'successful', 'pointsDrawn', 'harvestSuccess', 'conflicts', 'notes'];
 const paidKeyRe = DISTINCT_PAID.length
   ? new RegExp(`["'](${DISTINCT_PAID.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})["']\\s*:`)
   : null;
@@ -542,18 +549,28 @@ const pw = loadPlaywright();
 if (!pw) {
   fail('playwright', 'not installed (npm i -D playwright && npx playwright install chromium)');
 } else {
-  // Every top-level page; generated hunt/unit pages are sampled per state with a fixed seed, so a failure
-  // can be reproduced (same QA_SEED → same pages). QA_FULL=1 checks them all.
+  // Group pages by route pattern. The first segment is never a wildcard (it is the state or the section); a later
+  // segment becomes `*` when its parent has more than WILD children (hunt codes, unit ids, species, tools …).
+  const WILD = 12;
   const routes = [...pageRoutes].sort((a, b) => a.split('/').length - b.split('/').length || a.localeCompare(b));
-  const groups = new Map(); // "oregon hunts" → routes
-  const top = [];
+  const children = new Map(); // "/oregon/hunts/" → Set of child segments
   for (const r of routes) {
     const parts = r.split('/').filter(Boolean);
-    if (parts.length === 3 && r.endsWith('/') && parts[0] !== 'hunts') {
-      const key = `${parts[0]} ${parts[1]}`;
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key).push(r);
-    } else top.push(r);
+    for (let i = 1; i < parts.length; i++) {
+      const parent = '/' + parts.slice(0, i).join('/') + '/';
+      if (!children.has(parent)) children.set(parent, new Set());
+      children.get(parent).add(parts[i]);
+    }
+  }
+  const patternOf = (r) => {
+    const parts = r.split('/').filter(Boolean);
+    return '/' + parts.map((seg, i) => (i > 0 && (children.get('/' + parts.slice(0, i).join('/') + '/')?.size || 0) > WILD ? '*' : seg)).join('/') + (r.endsWith('/') && parts.length ? '/' : '');
+  };
+  const groups = new Map(); // pattern → routes
+  for (const r of routes) {
+    const key = patternOf(r);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(r);
   }
   // mulberry32: tiny deterministic PRNG.
   const rng = (seed) => () => {
@@ -571,18 +588,33 @@ if (!pw) {
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     return a.slice(0, n);
   };
-  const toCheck = [...top];
+  const toCheck = [];
   const summary = [];
   for (const [key, list] of [...groups].sort()) {
-    const kind = key.split(' ')[1];
-    // Small sets (state sub-pages like /oregon/units/, /apps/oregon/) are checked in full.
-    const n = kind === 'hunts' ? HUNT_SAMPLE : kind === 'units' ? UNIT_SAMPLE : list.length > 40 ? OTHER_SAMPLE : list.length;
-    const picked = sample(list, n, key);
+    const literal = key.split('/').filter((x) => x && x !== '*');
+    const kind = key.includes('*') ? literal[literal.length - 1] : '';
+    const n = !key.includes('*') ? list.length : kind === 'hunts' ? HUNT_SAMPLE : kind === 'units' ? UNIT_SAMPLE : list.length > 40 ? OTHER_SAMPLE : list.length;
+    const picked = sample(list, Math.max(1, n), key);
     toCheck.push(...picked);
     if (picked.length < list.length) summary.push(`${key} ${picked.length}/${list.length}`);
   }
-  log(`browser-checking ${toCheck.length} of ${routes.length} pages${summary.length ? ` (sampled, seed ${SEED}: ${summary.join(', ')})` : ''}`);
+  log(`browser-checking ${toCheck.length} of ${routes.length} pages in ${groups.size} route patterns${summary.length ? ` (sampled, seed ${SEED}: ${summary.join(', ')})` : ''}`);
   toCheck.push('/404.html', '/500.html');
+
+  // axe-core (devDependency, pinned). Injected with page.evaluate, which the page's CSP does not block (an inline
+  // <script> tag would be), so the CSP under test stays exactly as deployed.
+  const QA_AXE = process.env.QA_AXE !== '0';
+  let axeSource = null;
+  if (QA_AXE) {
+    try { axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8'); }
+    catch { fail('axe-core', 'not installed (npm i -D axe-core) — set QA_AXE=0 to skip the accessibility scan'); }
+  }
+  const AXE_OPTIONS = {
+    runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] },
+    resultTypes: ['violations'],
+    preload: false, // axe would otherwise fetch() cross-origin stylesheets, which the CSP's connect-src blocks
+  };
+  const axeSeen = new Map(); // "rule|selector" → count (one line per rule per page, totals at the end)
 
   const browser = await pw.chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 1366, height: 900 } });
@@ -644,6 +676,37 @@ if (!pw) {
         return { over, culprit };
       });
       if (o360.over > 1) fail(route, `horizontal overflow at 360px (${o360.over}px, e.g. ${o360.culprit})`);
+      await page.setViewportSize({ width: 1366, height: 900 });
+      await page.waitForTimeout(50);
+
+      // Structure: skip link → #main, exactly one <main>, data tables have header cells.
+      const a11y = await page.evaluate(() => {
+        const skip = document.querySelector('a.skip[href="#main"]');
+        const mains = document.querySelectorAll('main').length;
+        const target = document.getElementById('main');
+        const badTables = [...document.querySelectorAll('main table')]
+          .filter((t) => t.getAttribute('role') !== 'presentation' && !t.querySelector('th'))
+          .map((t) => (t.id ? '#' + t.id : t.className ? 'table.' + String(t.className).trim().split(/\s+/).join('.') : 'table'));
+        return { skip: !!skip, mains, target: !!target && target.tagName === 'MAIN', badTables };
+      });
+      if (!a11y.skip) fail(route, 'no "Skip to content" link to #main');
+      if (a11y.mains !== 1) fail(route, `${a11y.mains} <main> landmarks (expected 1)`);
+      if (!a11y.target) fail(route, '#main is not the <main> element');
+      for (const t of a11y.badTables) fail(route, `data table without header cells (<th>): ${t}`);
+
+      if (axeSource) {
+        await page.evaluate(axeSource);
+        const violations = await page.evaluate(async (opts) => {
+          const r = await window.axe.run(document, opts);
+          return r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, targets: v.nodes.map((n) => n.target.join(' ')) }));
+        }, AXE_OPTIONS);
+        for (const v of violations) {
+          const key = v.id;
+          axeSeen.set(key, (axeSeen.get(key) || 0) + 1);
+          fail(route, `axe ${v.id} (${v.impact}): ${v.help} — ${v.targets.slice(0, 3).join(' | ')}${v.targets.length > 3 ? ` +${v.targets.length - 3} more` : ''}`);
+        }
+      }
+
     } catch (e) {
       fail(route, `browser load failed: ${e.message.split('\n')[0]}`);
     }
@@ -656,8 +719,30 @@ if (!pw) {
   await Promise.all(Array.from({ length: CONC }, async () => {
     while (i < toCheck.length) await checkPage(toCheck[i++]);
   }));
+  // Keyboard: the first Tab lands on the visible skip link, and focused controls draw a visible outline.
+  {
+    const page = await ctx.newPage();
+    try {
+      await page.goto(BASE + '/', { waitUntil: 'load' });
+      await page.keyboard.press('Tab');
+      const f = await page.evaluate(() => {
+        const el = document.activeElement;
+        const r = el.getBoundingClientRect();
+        const cs = getComputedStyle(el);
+        return { skip: el.matches('a.skip'), visible: r.left >= 0 && r.top >= 0 && r.width > 0, outline: cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2 };
+      });
+      if (!f.skip) fail('/', 'first Tab does not focus the "Skip to content" link');
+      else if (!f.visible) fail('/', 'skip link is focused but not visible on screen');
+      await page.keyboard.press('Tab');
+      const o = await page.evaluate(() => { const cs = getComputedStyle(document.activeElement); return cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2; });
+      if (!o) fail('/', 'second focusable element has no visible focus outline');
+    } catch (e) { fail('/', `keyboard check failed: ${e.message.split('\n')[0]}`); }
+    await page.close();
+  }
+
   await browser.close();
-  log(`browser-checked ${toCheck.length} pages at 1366px and 360px`);
+  log(`browser-checked ${toCheck.length} pages at 1366px and 360px${axeSource ? ' (axe-core ' + (JSON.parse(readFileSync(createRequire(import.meta.url).resolve('axe-core/package.json'), 'utf8')).version) + ')' : ''}`);
+  if (axeSeen.size) log(`axe violations by rule (pages): ${[...axeSeen].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(', ')}`);
 }
 
 server.close();

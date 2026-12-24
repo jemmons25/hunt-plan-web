@@ -46,16 +46,21 @@ export const OREGON_DRAW_TYPES = ['preference-point', 'premium-random'];
 // "random" for Oregon's random-only species (bighorn sheep, mountain goat) and "other" for general-season lines.
 export const OREGON_APP_DRAW_TYPES = [...OREGON_DRAW_TYPES, 'random', 'other'];
 
+// Free (public) top-level HuntYear fields. `tags` (how many tags the hunt has) is free, as in the apps (Joe,
+// 2026-12): only the count, never applicants, tags drawn, odds or harvest.
 export const PUBLIC_FIELDS = [
   'id', 'huntKey', 'state', 'year', 'huntCode', 'name', 'species', 'weapon',
-  'residency', 'units', 'seasonStart', 'seasonEnd', 'bagLimit', 'sourceIds',
+  'residency', 'units', 'seasonStart', 'seasonEnd', 'bagLimit', 'tags', 'sourceIds',
 ];
 
 // ---------------------------------------------------------------------------
 // Public vs paid fields inside `hunt.details` (app-synced hunts, docs/APP-DATA.md).
 // Allowlist: any detail field not listed here is paid. Matches what the apps show free (hunt list, seasons,
-// weapons, bag limits, tags, official descriptions, unit, land and access text); draw odds tables, projections,
-// harvest/success statistics, point and strategy fields are paid.
+// weapons, bag limits, tag counts, official descriptions, unit, land and access text); draw odds tables, projections,
+// harvest/success statistics, point and strategy fields are paid. Tag counts are free (tagsAuthorized<year>,
+// tagsIssued2026, residentTags2026, nonResidentTags2026, nonResidentTagLimitsByUnit, zoneTagLimits2026,
+// tagsPrintedText); the app's modeled preference/random split (modeledPreferenceTags/modeledRandomTags, part of
+// its odds model), sameSeasonTagPressure and the tag columns inside odds/history/second-drawing objects stay paid.
 
 export const PUBLIC_DETAIL_FIELDS = new Set([
   'huntNumber', 'huntName', 'huntNameNote', 'species', 'speciesAgency', 'series', 'pointKey', 'state',

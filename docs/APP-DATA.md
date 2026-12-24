@@ -148,6 +148,17 @@ not a published number, and every "worked out" percent as HuntPlan's).
 
 ### Public vs paid inside `details`
 
+**Tag counts are free** (Joe, 2026-12: "I want the tag counts to be free if you're just talking about how many
+there are"), as in both apps, which show the tag number on free Hunt Finder cards and hunt pages
+(`app/App.js` "2026 Tags", `states/id/src/pack/rules.js` `tagsText`/`unlimitedNote`). Free: top-level `tags`
+(in `PUBLIC_FIELDS` since 2026-12) and the tag-count `details` fields listed below. Still paid even though they
+contain the word "tag": tags drawn / successful applicants (`*Drawn*`), `modeledPreferenceTags` /
+`modeledRandomTags` (the Oregon app's 75/25 odds model), `sameSeasonTagPressure`, and the tag columns inside
+draw-result, history and second-drawing objects (`historicDrawTrend`, `secondDrawing2026`,
+`nonResidentGeneralDraw2026`). Website pages show a hunt's tag count with `src/hunt-common.mjs` `tagCountText()`
+(hunt pages, `/<state>/hunts/`, unit pages' hunt lists); hunt pages also show Idaho's zone tag limits and
+nonresident tag limits by unit; `/oregon/premium-hunts/` shows each premium hunt's tag count.
+
 `src/data.mjs` `PUBLIC_DETAIL_FIELDS` (allowlist; every other key is paid) and `publicFields(hunt)` (which now adds
 `details: publicDetails(hunt.details)`). Public today:
 
@@ -182,9 +193,8 @@ target points), `drawOddsFiles`, `countsFrom`.
   applications (five choices with second-choice odds), Premium Hunts, Saved and target hunts, **All Hunts "with
   full odds tables and history"**, Tools and research (maps, TMA library, access permits, seed calculator).
 - So the website split above (point-level tables, projections, history, harvest = paid) matches the app's Pro
-  line. Two differences to decide with Joe: the app shows one odds label per hunt free, and `tags` is free in the
-  app but is a paid top-level field in the website contract (`PUBLIC_FIELDS`, `functions/_lib/hunts.js`). The tag
-  number is public inside `details` (`tagsAuthorized<year>`), so the API should make top-level `tags` public too.
+  line. Top-level `tags` is free on the website too (decided by Joe, 2026-12). One difference still to decide with
+  Joe: the app shows one odds label per hunt free; the website keeps every odds figure paid.
 
 ## `data/app/<slug>/` file shapes
 

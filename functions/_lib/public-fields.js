@@ -4,7 +4,7 @@
 
 export const PUBLIC_FIELDS = [
   'id', 'huntKey', 'state', 'year', 'huntCode', 'name', 'species', 'weapon',
-  'residency', 'units', 'seasonStart', 'seasonEnd', 'bagLimit', 'sourceIds',
+  'residency', 'units', 'seasonStart', 'seasonEnd', 'bagLimit', 'tags', 'sourceIds',
 ];
 
 export const PUBLIC_DETAIL_FIELDS = new Set([

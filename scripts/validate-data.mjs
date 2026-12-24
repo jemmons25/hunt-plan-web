@@ -363,8 +363,10 @@ export function validateAll(opts = {}) {
       const state = entry.name;
       if (!knownStates.has(state)) errors.push(`${join(appDir, state)}: unknown state "${state}" (add it to src/states.mjs)`);
       for (const path of walk(join(appDir, state))) {
+        // The app's simplified unit boundaries are copied verbatim into data/app/<state>/map/*.txt.
+        if (/[\\/]map[\\/][^\\/]+\.txt$/.test(path)) continue;
         if (!path.endsWith('.json')) {
-          errors.push(`${path}: data/app holds JSON only`);
+          errors.push(`${path}: data/app holds JSON (and map/*.txt boundary files) only`);
           continue;
         }
         const doc = read(path);

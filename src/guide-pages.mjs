@@ -260,7 +260,8 @@ const guideNav = (s, current) => {
 const sideCards = (s, current) => {
   const d = appData(s.slug);
   const links = officialLinks(s.slug);
-  return `<aside class="side">
+  return `<aside class="side" aria-labelledby="guide-side-${esc(s.slug)}">
+    <h2 class="visually-hidden" id="guide-side-${esc(s.slug)}">More from the ${esc(s.name)} guide</h2>
     ${guideNav(s, current)}
     ${links.length ? `<div class="side-card"><h3>Official links</h3>${links.map(([l, u]) => extLink(u, l)).join('')}</div>` : ''}
     <div class="side-card"><h3>From the app</h3><p>${esc((d.identity && d.identity.appName) || '')} ${esc((d.identity && d.identity.appVersion) || '')} · data ${esc(d.entry.dataVersion || '')}</p><a href="/apps/${s.slug}/">About the app →</a></div>
@@ -329,7 +330,7 @@ ${w.good ? `<p><strong>Good to know:</strong> ${esc(w.good)}</p>` : ''}</div>`
         .join('')}`
     : '';
   const wLink = g.OFFICIAL_LINKS && (g.OFFICIAL_LINKS.weapons || g.OFFICIAL_LINKS.weaponsOdfw);
-  return `<div class="steps three">${cards}</div>${perSpecies}<div class="prose">${regsHtml}</div>${wLink ? `<p>${extLink(wLink, 'Official weapon rules')}</p>` : ''}`;
+  return `<h2 class="visually-hidden">Weapons and what they require</h2><div class="steps three">${cards}</div>${perSpecies}<div class="prose">${regsHtml}</div>${wLink ? `<p>${extLink(wLink, 'Official weapon rules')}</p>` : ''}`;
 }
 
 function feeTable(rows) {

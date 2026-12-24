@@ -9,7 +9,8 @@
 //                                     prices, so `price` is null there; the web purchase flow shows
 //                                     the real price at checkout.
 //     3. nothing configured         — { configured: false, plans: [] }. Never invent plans or prices.
-// App User ID = HuntPlan user id (one customer across web, iOS and Android).
+// App User ID = HuntPlan user id for the website's own customer. App purchases (anonymous app customers) are
+// linked to an account through app_links (docs/APP-LINK.md) and are only ever read, never deleted, from here.
 
 import { STATE_SLUGS } from './states.js';
 
@@ -33,9 +34,39 @@ export async function fetchSubscriber(env, appUserId) {
   return (body && body.subscriber) || {};
 }
 
+// ---------------------------------------------------------- app customers
+// The mobile apps have no accounts: Purchases.configure({ apiKey }) without an appUserID (app/App.js), so every
+// install is a RevenueCat anonymous customer "$RCAnonymousID:<32 lowercase hex>". Only IDs of exactly that shape
+// can be linked to a website account. That matters: a website user's own App User ID is their HuntPlan user id
+// (a UUID), so accepting any ID would let one account claim another account's web subscription.
+export const RC_ANONYMOUS_ID_RE = /^\$RCAnonymousID:[0-9a-f]{32}$/;
+
+export function isAppCustomerId(value) {
+  return typeof value === 'string' && RC_ANONYMOUS_ID_RE.test(value);
+}
+
+const STORE_PLATFORM = { app_store: 'ios', mac_app_store: 'ios', play_store: 'android', stripe: 'web', rc_billing: 'web', paddle: 'web' };
+
+/**
+ * Store of a subscriber's purchase ('ios' | 'android' | 'web' | 'other' | null), from RevenueCat's
+ * `subscriptions[product].store` (or `non_subscriptions`), preferring the given product.
+ */
+export function storePlatform(subscriber, productId) {
+  const subs = (subscriber && subscriber.subscriptions) || {};
+  const store = (s) => (s && typeof s.store === 'string' ? STORE_PLATFORM[s.store] || 'other' : null);
+  if (productId && subs[productId]) return store(subs[productId]);
+  for (const s of Object.values(subs)) if (store(s)) return store(s);
+  for (const list of Object.values((subscriber && subscriber.non_subscriptions) || {})) {
+    if (Array.isArray(list)) for (const s of list) if (store(s)) return store(s);
+  }
+  return null;
+}
+
 /** Delete the RevenueCat customer. Returns 'deleted' | 'not-configured' | 'failed'. Never throws. */
 export async function deleteSubscriber(env, appUserId) {
   if (!isRevenueCatConfigured(env)) return 'not-configured';
+  // Never delete an app's customer: it holds the app subscription on the phone (docs/APP-LINK.md).
+  if (isAppCustomerId(appUserId)) return 'skipped';
   try {
     const res = await fetch(`${API}/v1/subscribers/${encodeURIComponent(appUserId)}`, {
       method: 'DELETE',

@@ -11,11 +11,13 @@
     "sync:check": "node scripts/sync-app-data.mjs --check",
     "qa": "node scripts/qa.mjs",
     "dev": "node build.mjs && wrangler pages dev dist",
-    "db:migrate:local": "wrangler d1 migrations apply DB --local",
-    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
-    "qa:full": "node scripts/qa.mjs --full"
+    "db:migrate:local": "wrangler d1 migrations apply huntplan --local",
+    "db:migrate:remote": "wrangler d1 migrations apply huntplan --remote",
+    "qa:full": "node scripts/qa.mjs --full",
+    "db:create": "wrangler d1 create huntplan"
   },
   "devDependencies": {
+    "axe-core": "4.14.1",
     "playwright": "1.63.0",
     "wrangler": "4.177.0"
   },

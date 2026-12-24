@@ -11,8 +11,14 @@
 // A map key may be an entitlement ID or a store product ID; an active entitlement unlocks the states of its
 // own ID and of the product it was bought with.
 
-import { getDb, now, parseJsonColumn } from './db.js';
-import { fetchSubscriber, isRevenueCatConfigured } from './revenuecat.js';
+//
+// Linked app purchases (docs/APP-LINK.md): an account's access is the union of its own RevenueCat customer
+// (App User ID = user id) and every app customer linked to it in app_links ("Use my Pro on the website").
+
+import { STATES as REGISTRY } from '../../src/states.mjs';
+import { sha256Hex } from './crypto.js';
+import { getDb, iso, now, parseJsonColumn } from './db.js';
+import { fetchSubscriber, isRevenueCatConfigured, storePlatform } from './revenuecat.js';
 import { STATES, STATE_SLUGS } from './states.js';
 
 export const ALL = 'all';
@@ -141,20 +147,120 @@ function accessFromCache(env, entitlements, plan) {
   return buildAccess(ids, { plan: plan || pickPlan(entitlements, ids, map), source: 'revenuecat', map, entitlements });
 }
 
-/** Store fresh RevenueCat entitlements for a user and return them. */
-export async function refreshEntitlements(env, userId) {
-  const subscriber = await fetchSubscriber(env, userId);
+/** The moment an entitlement stops counting (ms): Infinity when it never expires. */
+function entitlementEnd(e) {
+  if (!e || e.expiresDate == null) return Infinity;
+  const exp = Date.parse(e.expiresDate);
+  const grace = e.graceExpiresDate ? Date.parse(e.graceExpiresDate) : NaN;
+  return Math.max(Number.isNaN(exp) ? -Infinity : exp, Number.isNaN(grace) ? -Infinity : grace);
+}
+
+/**
+ * Union of several normalized entitlement sets (the account's own customer + linked app customers).
+ * When the same entitlement ID appears more than once, the one that lasts longest wins.
+ */
+export function mergeEntitlements(list) {
+  const out = {};
+  for (const ents of list) {
+    for (const [id, e] of Object.entries(ents || {})) {
+      if (!e) continue;
+      if (!out[id] || entitlementEnd(e) > entitlementEnd(out[id])) out[id] = { ...e };
+    }
+  }
+  return out;
+}
+
+/** True when the entitlements hold an active entitlement that unlocks at least one state. */
+export function unlocksAnyState(entitlements, map, at = Date.now()) {
+  const states = statesForEntitlements(activeEntitlementIds(entitlements, at), map, entitlements);
+  return states === ALL || states.size > 0;
+}
+
+/** RevenueCat IDs of the app purchases linked to an account. */
+export async function linkedAppIds(env, userId) {
+  const { results } = await getDb(env)
+    .prepare('SELECT rc_app_user_id FROM app_links WHERE user_id = ? ORDER BY linked_at')
+    .bind(userId)
+    .all();
+  return (results || []).map((r) => r.rc_app_user_id);
+}
+
+/** What one linked app customer holds: { entitlements, active, plan, platform }. */
+export function appCustomerSummary(subscriber, map) {
   const entitlements = normalizeEntitlements(subscriber && subscriber.entitlements);
+  const ids = activeEntitlementIds(entitlements);
+  const active = unlocksAnyState(entitlements, map);
+  const plan = active ? pickPlan(entitlements, ids, map) : null;
+  const latest = Object.values(entitlements).sort((a, b) => entitlementEnd(b) - entitlementEnd(a))[0];
+  return { entitlements, active, plan, platform: storePlatform(subscriber, plan || (latest && latest.productId)) };
+}
+
+/**
+ * Store fresh RevenueCat entitlements for a user (own customer ∪ linked app customers) and return them.
+ * Also records, per linked app, when it was checked and whether it is active now. Throws if any lookup fails
+ * (the caller then falls back to the cache), so a RevenueCat outage never removes access that was cached.
+ */
+export async function refreshEntitlements(env, userId) {
+  const db = getDb(env);
+  const linked = await linkedAppIds(env, userId);
+  const subscribers = await Promise.all([userId, ...linked].map((id) => fetchSubscriber(env, id)));
   const map = entitlementMap(env);
+  const own = normalizeEntitlements(subscribers[0] && subscribers[0].entitlements);
+  const apps = subscribers.slice(1).map((sub) => appCustomerSummary(sub, map));
+  const entitlements = mergeEntitlements([own, ...apps.map((a) => a.entitlements)]);
   const plan = pickPlan(entitlements, activeEntitlementIds(entitlements), map);
-  await getDb(env)
-    .prepare(
-      `INSERT INTO entitlement_cache (user_id, entitlements, plan, updated_at) VALUES (?, ?, ?, ?)
-       ON CONFLICT (user_id) DO UPDATE SET entitlements = excluded.entitlements, plan = excluded.plan, updated_at = excluded.updated_at`,
-    )
-    .bind(userId, JSON.stringify(entitlements), plan, now())
-    .run();
+  const t = now();
+  await db.batch([
+    db
+      .prepare(
+        `INSERT INTO entitlement_cache (user_id, entitlements, plan, updated_at) VALUES (?, ?, ?, ?)
+         ON CONFLICT (user_id) DO UPDATE SET entitlements = excluded.entitlements, plan = excluded.plan, updated_at = excluded.updated_at`,
+      )
+      .bind(userId, JSON.stringify(entitlements), plan, t),
+    ...linked.map((rcId, i) =>
+      db
+        .prepare(
+          `UPDATE app_links SET last_checked_at = ?, active = ?, plan = ?, platform = COALESCE(?, platform)
+            WHERE rc_app_user_id = ? AND user_id = ?`,
+        )
+        .bind(t, apps[i].active ? 1 : 0, apps[i].plan, apps[i].platform, rcId, userId),
+    ),
+  ]);
   return { entitlements, plan };
+}
+
+/** Short, stable reference to a linked app (the account page never sees the full RevenueCat ID). */
+export async function appLinkRef(rcAppUserId) {
+  return (await sha256Hex(`app-link:${rcAppUserId}`)).slice(0, 16);
+}
+
+const PLATFORM_LABEL = { ios: 'App Store', android: 'Google Play', web: 'Web', other: 'Other store' };
+
+/** Public shape of one app_links row. */
+export async function publicAppLink(row) {
+  const reg = REGISTRY.find((s) => s.slug === row.state);
+  return {
+    ref: await appLinkRef(row.rc_app_user_id),
+    idEnding: row.rc_app_user_id.slice(-6),
+    state: row.state || null,
+    stateName: reg ? reg.name : null,
+    appName: reg && reg.app ? reg.app.name : null,
+    platform: row.platform || null,
+    store: row.platform ? PLATFORM_LABEL[row.platform] || null : null,
+    active: Boolean(row.active),
+    plan: row.plan || null,
+    linkedAt: iso(row.linked_at),
+    lastCheckedAt: iso(row.last_checked_at),
+  };
+}
+
+/** Linked app purchases of an account, oldest first, in their public shape. */
+export async function listAppLinks(env, userId) {
+  const { results } = await getDb(env)
+    .prepare('SELECT * FROM app_links WHERE user_id = ? ORDER BY linked_at, rc_app_user_id')
+    .bind(userId)
+    .all();
+  return Promise.all((results || []).map(publicAppLink));
 }
 
 /**

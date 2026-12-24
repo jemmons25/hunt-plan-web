@@ -386,7 +386,8 @@ describe('manifest, registry, changelog and --check', () => {
 
   test('public fields keep only the free part of details', () => {
     const pub = publicFields(hunt('oregon', 'FX100'));
-    assert.equal(pub.tags, undefined);
+    // Tag counts are free (Joe, 2026-12-23).
+    assert.equal(pub.tags, hunt('oregon', 'FX100').tags);
     assert.equal(pub.details.officialDescriptionFull, 'HUNT FX100: all of Unit 7.');
     assert.equal(pub.details.tagsAuthorized2026, 25);
     assert.equal(pub.details.recapVideoKey, 'elk:7');
