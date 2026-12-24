@@ -61,6 +61,7 @@ Paid fields: everything else. `src/data.mjs` exports `publicFields(hunt)`. `func
 | `dist/_data/<state>/<year>/hunts/<slugify(huntCode)>.json` | blocked | one full HuntYear (all `details`) + `appOdds` (654 + 850 files, mostly 5–40 KB) |
 | `dist/_data/<state>/app/{draw-odds,projected-odds,harvest,premium-hunts}.json`, `app/extra/*` | blocked | the paid app datasets from `data/app/<state>/` |
 | `dist/_data/<state>/sources.json` | blocked | `Source[]` (for `/api/hunt`) |
+| `dist/_data/w/<slug>/{pub,paid}/…`, `dist/data/w/<slug>/index.json` | blocked / public | the 10 western states, sharded; see docs/WESTERN-DATA.md |
 
 `appOdds` = `{ maxPoints, Resident: [label at 0 … maxPoints points], Nonresident: [...], target: { Resident, Nonresident }, poolStart: {...}, targetLabel }` for Oregon (`maxPoints` = max(20, highest point row + 1); above it the app's label does not change) and `{ maxPoints: 0, Resident: [label], Nonresident: [label], secondChoicePct }` for Idaho. Labels are the apps' own (`"12%"`, `"0.6%"`, `"NO APPS"`, `"N/A"`, `"GEN"`, `"Unavailable"`, `"Varies by unit"`). Made by `engine/<state>.js` `oddsTable(hunt)`.
 
@@ -113,13 +114,14 @@ Idaho and New Mexico adapters must never produce points.
 | POST /api/revenuecat/webhook | Authorization header = `REVENUECAT_WEBHOOK_AUTH` | updates cached entitlements |
 | GET /api/hunts?state=&year=&huntCode= | optional | reads `/_data/<state>/<year>/index.json` (never the full data) → `{state, year, status, verifiedAt, access, paid, hunts, sources}`; public fields for all; when entitled every top-level field + `pointKey` + `appOdds` |
 | GET /api/hunt?state=&code=[&year=] (or `&id=`) | optional | `{state, year, status, verifiedAt, access: "included"\|"locked", paid, hunt, sources}`; `hunt` = `publicFields` (incl. public `details`) when locked, the whole record (all `details`, `appOdds`) when entitled; 404 `{code: "not-found"\|"no-data"\|"coming-soon"}` |
+| GET /api/w/hunt?state=&code= | session + `all_states` or `western` | western state's paid fields (docs/WESTERN-DATA.md); 403 `subscription_required` otherwise |
 | GET/POST/DELETE /api/saved-hunts | session | `{huntId,note}` |
 | GET/PUT /api/plans | session | Five-Year plan JSON per hunter profile |
 | GET/PUT /api/profile | session | hunter profiles `[{id,name,residency,points}]` |
 | POST /api/report-data | – | `{state,huntCode,year,issue,explanation,source,email?}` → `{ok:true,id}` |
 | POST /api/account/delete | session + `{confirm:"DELETE"}` | hard-deletes user + all rows, clears cookie → `{ok:true}` |
 
-`Access` = `{ states: { [slug]: "included" | "locked" | "coming-soon" }, plan: string|null, source: "revenuecat"|"none" }`.
+`Access` = `{ states: { [slug]: "included" | "locked" | "coming-soon" }, western: { [slug]: "included" | "locked" }, plan: string|null, source: "revenuecat"|"none" }` (`western`: the 10 western states, included only via `all_states` or `western`; docs/WESTERN-DATA.md).
 Entitlement IDs are config, not hardcoded in logic: `state_<slug_with_underscores>`, `all_states`, and the apps' existing entitlements in `APP_ENTITLEMENTS` (see `functions/_lib/entitlements.js`): OR HuntPlan's RevenueCat entitlement `pro` (alias `OR Hunt Plan Pro`, products `orhuntplan_pro_monthly` / `orhuntplan_pro_yearly`, from `states/or/src/pack/identity.js`) → `["oregon"]`. A map key may be an entitlement ID or a product ID (an entitlement unlocks the states of its ID and of the product it was bought with). `REVENUECAT_ENTITLEMENT_MAP` (JSON) is merged over the defaults, e.g. `{"pro": []}` turns the app mapping off. Functions keep parsed `/_data` files per isolate (LRU, 300 files).
 RevenueCat app user ID = HuntPlan user id (one customer ID across web, iOS, Android).
 

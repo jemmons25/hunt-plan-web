@@ -1,0 +1,91 @@
+# Western states' data (foundation)
+
+How the 10 new western states (AK AZ CA CO MT NM NV UT WA WY) get from the app repo into the website. The plan
+and rules are in `docs/WESTERN-PLAN.md`. Idaho's draws, glossary, regulations and planner are imported too, for
+cross-state pages; Idaho's hunt pages stay on its app pack (`data/states/idaho`).
+
+## 1. Import: `scripts/sync-western-data.mjs`
+
+```
+node scripts/sync-western-data.mjs --app-dir <ORHUNTPLAN checkout> [--out .cache/western] [--check]
+```
+
+Reads `state-data/<st>/app/{hunts,odds,draws,regulations,glossary}.json` and `check.txt` (it fails unless the last
+line ends `problems: 0`), `planner-data/<st>/planner.json` and `state-data/_shared/DRAW_SYSTEMS.md`. It moves
+fields and never computes a value. Hunts are grouped by the app repo's own planner engine (`planner/load.js`
+`loadState` / `joinHunts`, run from the same checkout), so the website and the Western planner name the same
+hunts and attach the same `hunt_features` and `history` lines.
+
+Writes `.cache/western/<slug>/` (gitignored, ~650 MB) and the committed `data/western/manifest.json`: app commit,
+sha256 and size of every source file, record counts, each state's `check.txt` line, and `generated` = the newest
+`generated_utc` / `built_utc` in the source files (so the same checkout always gives the same manifest).
+`--check` writes the cache but not the manifest, and fails when the manifest it would write differs from the
+committed one. CI (`ci.yml`, `sync-and-deploy.yml`) checks out ORHUNTPLAN sparsely at the manifest's commit and runs
+it with `--check`; a sync run reads the tip of `APP_REPO_REF` and commits the new manifest after every check passes.
+
+Every source line is accounted for: each `hunts.json` line is on exactly one hunt (current year or `otherYears`) or
+in `unattachedLines` (Nevada's 47 whole-hunt total lines, whose unit groups NDOW draws separately); each
+`odds.json` record is on exactly one hunt or in the state's paid `odds_unattached`; every planner `history` and
+`hunt_features` line is attached to its hunt or kept in the state's paid `history_unattached` /
+`features_unattached` (all unattached history lines are the agency's "not matched" lines). Every record carries
+`_ref` (`hunts.json#123`, `odds.json#45`, `planner.json#history[6]`), its place in the source file.
+
+## 2. Hunt codes (`/<slug>/hunts/<code>/`)
+
+One stable, URL-safe code per hunt, unique per state (`scripts/sync-western-data.mjs` `assignCodes`):
+
+1. `codeSlug(join key)`: the agency `hunt_id`, or the export's `hunt_key` where the state is joined by hunt_key
+   (AK, AZ, NM, WA). `codeSlug` = lower case, every run of other characters → `-`.
+2. `-<species>` when two species' hunts share that key (Montana `100-00` deer B and elk B → `100-00-deer`,
+   `100-00-elk`; Wyoming).
+3. `-<units>` for a line the agency draws separately under one hunt number (Nevada unit groups → `2151-011`,
+   `2151-012-013-014`), from the planner's record id.
+4. Longer than 60 characters → cut to 48 at a `-` + `-` + 8 hex digits of sha256(planner record id).
+5. `-2`, `-3` … only if two hunts would still share a code (file order).
+
+Multi-year: Alaska keeps a hunt number's 2026 and 2027 records under one hunt_key; that is one hunt, the newest
+year is the current record (as the planner treats it) and the older year's lines are on `otherYears`. New
+Mexico's 2026-27 hunts have their own codes (NMDOW renumbered them for 2027-28); they stay separate hunts with
+`current: false` (`hunt_features.plan_for`), kept for their draw history.
+
+## 3. Public and paid (`src/western-fields.mjs`)
+
+Paid (Pro) never goes into static HTML or public JSON: every `odds.json` record (counts, odds, by-point-level),
+planner `history`, the paid `hunt_features` fields (`PAID_FEATURE_RE`: harvest, trophy, public land, wilderness,
+ownership, road access, points needed, draw results), hunts.json `extra` keys with applicants or success
+(`PAID_EXTRA_RE`) and `quota.<pool>_draw` draw results (`PAID_QUOTA_RE`). The public side keeps, per odds record,
+only `residency`, `pool`, `year`, `odds_year` and the agency's `no_odds_reason`, plus `residency` flags
+`{R, NR, combined}`. `residency: "combined"` is never split. `computed_label`, `no_odds_reason`, `source`,
+`null_reasons` (split by the field they explain) are always kept.
+
+## 4. Loader: `src/western-data.mjs`
+
+`westernSlugs()`, `crossStateSlugs()`, `westernState(slug)` → `{ slug, st, name, manifest, hunts, unattachedLines,
+draws, regulations, glossary, drawSystemsText, plannerPublic }` (public), `westernPaid(slug)` →
+`{ hunts: { <code>: PaidHunt }, state }` (build only), `westernHunt(slug, code)`. A missing cache returns `null`
+and warns once; pages then show Data Coming Soon. Record shapes are documented at the top of the file.
+
+## 5. Build: `src/western-emit.mjs` (called by `build.mjs`)
+
+| Path | Public? | What |
+|---|---|---|
+| `dist/_data/w/<slug>/pub/index.json` | blocked | `{ count, shardSize: 100, shards, codes: { <code>: "000" } }` |
+| `dist/_data/w/<slug>/pub/<shard>.json` | blocked | `{ hunts: { <code>: PublicHunt } }`, ≤100 hunts |
+| `dist/_data/w/<slug>/pub/draws.json` | blocked | the state's draws |
+| `dist/_data/w/<slug>/paid/<shard>.json` | blocked | `{ hunts: { <code>: PaidHunt } }`, same shard numbers |
+| `dist/_data/w/<slug>/paid/state.json` + `state-<key>-<n>.json` | blocked | state-level paid lines, in parts of ≤4 MB |
+| `dist/data/w/<slug>/index.json` | public | Hunt Finder list: `HUNT_FINDER_FIELDS` only |
+
+The build prints the dist file count and fails over 19,000 (Cloudflare Pages: 20,000 files, 25 MiB per file;
+the emitter refuses any file over 20 MiB). With `HUNTPLAN_REQUIRE_WESTERN=1` (set by CI after the import) a
+missing cache fails the build.
+
+## 6. Functions
+
+`functions/_lib/western.js` reads the shards through `env.ASSETS` (small LRU of 8 parsed files per isolate).
+`GET /api/w/hunt?state=<slug>&code=<code>` → 200 `{ state, code, access: "included", paid: true, commit, hunt:
+PaidHunt }` for entitled users; 403 `{ code: "subscription_required" }` otherwise; 404 `not-found` / `no-data`;
+400 for a state that is not western. Access: `Access.western = { <slug>: "included" | "locked" }`, included only
+through an entitlement mapped to `"all"` (`all_states`) or `"western"` (entitlement id `western`, or any id or
+product mapped to `"western"` in `REVENUECAT_ENTITLEMENT_MAP`). `state_<slug>` and the apps' `pro` never unlock
+them, and `Access.states` (Oregon, Idaho and the registry) is unchanged.

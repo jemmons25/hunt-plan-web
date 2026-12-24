@@ -34,6 +34,7 @@ import { execSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { HUNT_FINDER_FIELDS, PAID_ODDS_FIELDS } from '../src/western-fields.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = process.env.QA_DIST ? resolve(process.env.QA_DIST) : join(ROOT, 'dist'); // QA_DIST: check a copy (--no-build)
@@ -226,6 +227,10 @@ function walk(dir, acc = []) {
   return acc;
 }
 const files = walk(DIST);
+// Cloudflare Pages takes at most 20,000 files per deploy; keep a margin.
+const FILE_BUDGET = 19000;
+log(`dist file count: ${files.length} (budget ${FILE_BUDGET})`);
+if (files.length > FILE_BUDGET) fail('dist', `${files.length} files, over the ${FILE_BUDGET} budget (Cloudflare Pages allows 20,000)`);
 const htmlFiles = files.filter((f) => f.endsWith('.html'));
 const routeOf = (f) => {
   const rel = f.slice(DIST.length).replace(/\\/g, '/');
@@ -339,6 +344,16 @@ for (const f of dataJson) {
   }
   let doc;
   try { doc = JSON.parse(readFileSync(f, 'utf8')); } catch (e) { fail(where, `invalid JSON: ${e.message}`); continue; }
+  if (relDist(f).startsWith('/data/w/')) {
+    // Western Hunt Finder lists (src/western-emit.mjs huntFinderRow): only HUNT_FINDER_FIELDS, never an odds field.
+    const allowed = new Set(HUNT_FINDER_FIELDS);
+    const bad = new Set();
+    for (const h of Array.isArray(doc?.hunts) ? doc.hunts : []) for (const k of Object.keys(h || {})) if (!allowed.has(k)) bad.add(k);
+    const text = JSON.stringify(doc);
+    for (const k of PAID_ODDS_FIELDS) if (text.includes(`"${k}":`)) bad.add(k);
+    if (bad.size) fail(where, `paid or unknown fields in the western Hunt Finder list: ${[...bad].join(', ')}`);
+    continue;
+  }
   const hunts = Array.isArray(doc?.hunts) ? doc.hunts : [];
   let reported = 0;
   for (const h of hunts) {

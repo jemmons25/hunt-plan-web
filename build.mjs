@@ -117,6 +117,8 @@ write(
 // ---------------------------------------------------------------------------
 // Hunt data — see emitData() at the end of this file.
 const { dataIndex, dataVersion } = await emitData(OUT);
+const { emitWestern } = await import(pathToFileURL('src/western-emit.mjs').href);
+const westernIndex = emitWestern(OUT);
 
 // ---------------------------------------------------------------------------
 // Build version (spec §84)
@@ -163,6 +165,16 @@ console.log(
     `data: ${Object.keys(dataIndex.states).length} state(s)`
 );
 if (!existsSync(join(OUT, '_headers'))) console.warn('warning: _headers missing');
+{
+  // Cloudflare Pages allows 20,000 files per deploy; scripts/qa.mjs fails a build over 19,000.
+  const count = (dir) => readdirSync(dir, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? count(join(dir, e.name)) : 1), 0);
+  const files = count(OUT);
+  console.log(`dist file count: ${files} (limit 19,000; western states: ${Object.keys(westernIndex.states).length})`);
+  if (files > 19000) {
+    console.error(`error: ${files} files in ${OUT}/, over the 19,000 budget`);
+    process.exitCode = 1;
+  }
+}
 
 // ---------------------------------------------------------------------------
 // emitData(): hunt data for the site and the API (owned by the engine/API work; keep other build steps out).
@@ -244,3 +256,4 @@ async function emitData(out) {
   writeFileSync(join(out, 'data', 'index.json'), JSON.stringify(dataIndex, null, 2));
   return { dataIndex, dataVersion };
 }
+

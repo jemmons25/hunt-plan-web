@@ -19,9 +19,18 @@ import { STATES as REGISTRY } from '../../src/states.mjs';
 import { sha256Hex } from './crypto.js';
 import { getDb, iso, now, parseJsonColumn } from './db.js';
 import { fetchSubscriber, isRevenueCatConfigured, storePlatform } from './revenuecat.js';
-import { STATES, STATE_SLUGS } from './states.js';
+import { STATES, STATE_SLUGS, WESTERN_SLUGS } from './states.js';
 
 export const ALL = 'all';
+
+/**
+ * Western HuntPlan (docs/WESTERN-PLAN.md): the 10 western states imported from the app repo are included only
+ * through an entitlement mapped to "all" (all_states) or to WESTERN ("western" by default). A state_<slug>
+ * entitlement never unlocks them, and they never change Access.states (Oregon, Idaho and the registry keep their
+ * meaning); their access is Access.western = { <slug>: "included" | "locked" }. No app sells them yet.
+ */
+export const WESTERN = 'western';
+export const WESTERN_ENTITLEMENT = 'western';
 
 export function entitlementIdForState(slug) {
   return `state_${slug.replace(/-/g, '_')}`;
@@ -43,7 +52,7 @@ export const APP_ENTITLEMENTS = Object.freeze({
 });
 
 export function defaultEntitlementMap(states = STATES) {
-  const map = { all_states: ALL };
+  const map = { all_states: ALL, [WESTERN_ENTITLEMENT]: WESTERN };
   for (const s of states) map[entitlementIdForState(s.slug)] = [s.slug];
   const live = new Set(states.map((s) => s.slug));
   for (const [id, slugs] of Object.entries(APP_ENTITLEMENTS)) map[id] = slugs.filter((x) => live.has(x));
@@ -57,6 +66,7 @@ export function entitlementMap(env = {}) {
       const extra = JSON.parse(env.REVENUECAT_ENTITLEMENT_MAP);
       for (const [id, value] of Object.entries(extra || {})) {
         if (value === ALL) map[id] = ALL;
+        else if (value === WESTERN) map[id] = WESTERN;
         else if (Array.isArray(value)) map[id] = value.filter((v) => STATE_SLUGS.includes(v));
       }
     } catch {
@@ -83,6 +93,18 @@ export function statesForEntitlements(ids, map, entitlements = {}) {
     }
   }
   return out;
+}
+
+/** True when the active entitlements include the western states (an "all" or a "western" mapping). */
+export function westernIncluded(ids, map, entitlements = {}) {
+  const own = (k) => Object.prototype.hasOwnProperty.call(map, k);
+  for (const id of ids) {
+    const product = entitlements && entitlements[id] && entitlements[id].productId;
+    for (const key of [id, product]) {
+      if (key && own(key) && (map[key] === ALL || map[key] === WESTERN)) return true;
+    }
+  }
+  return false;
 }
 
 /** Normalise RevenueCat v1 `subscriber.entitlements` into our cached shape. */
@@ -117,7 +139,7 @@ export function activeEntitlementIds(entitlements, at = Date.now()) {
 /** Human-meaningful plan label: product of the broadest active entitlement. */
 export function pickPlan(entitlements, activeIds, map) {
   if (!activeIds.length) return null;
-  const all = activeIds.find((id) => map[id] === ALL);
+  const all = activeIds.find((id) => map[id] === ALL) || activeIds.find((id) => map[id] === WESTERN);
   const chosen =
     all ||
     [...activeIds].sort((a, b) => {
@@ -136,7 +158,10 @@ export function buildAccess(activeIds = [], { plan = null, source = 'none', map 
     if (s.status !== 'available') states[s.slug] = 'coming-soon';
     else states[s.slug] = unlocked === ALL || unlocked.has(s.slug) ? 'included' : 'locked';
   }
-  return { states, plan: activeIds.length ? plan : null, source };
+  const westernOn = westernIncluded(activeIds, map, entitlements);
+  const western = {};
+  for (const slug of WESTERN_SLUGS) western[slug] = westernOn ? 'included' : 'locked';
+  return { states, western, plan: activeIds.length ? plan : null, source };
 }
 
 export const CACHE_TTL_MS = 5 * 60 * 1000;
@@ -172,8 +197,9 @@ export function mergeEntitlements(list) {
 
 /** True when the entitlements hold an active entitlement that unlocks at least one state. */
 export function unlocksAnyState(entitlements, map, at = Date.now()) {
-  const states = statesForEntitlements(activeEntitlementIds(entitlements, at), map, entitlements);
-  return states === ALL || states.size > 0;
+  const ids = activeEntitlementIds(entitlements, at);
+  const states = statesForEntitlements(ids, map, entitlements);
+  return states === ALL || states.size > 0 || westernIncluded(ids, map, entitlements);
 }
 
 /** RevenueCat IDs of the app purchases linked to an account. */
