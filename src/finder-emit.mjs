@@ -9,7 +9,9 @@
 //
 // Paid rows (dist/_data/w/<slug>/paid/finder.json, blocked; GET /api/w/finder for entitled users):
 //   { o: [ { r: "R"|"NR"|"combined", p: pool|null, y: odds_year, a: applicants_first_choice, d: tags_drawn_first_choice,
-//            pub: odds_pct_published, low: lowest_point_level_drawn, why: no_odds_reason,
+//            pub: odds_pct_published, low: lowest_point_level_drawn (a number; a whole number printed as text is read
+//            as that number), lowp: the agency's printed text when it is not one number ("< 10"), why: no_odds_reason,
+//            (y is null when the agency publishes no odds year: no drawing, no figures)
 //            lv: [[point_level, point_level_min, point_level_max, printed, applicants, drawn, odds_pct_published]] } ],
 //     hs: harvest_success_published | null, hsy: harvest_year, hsw: reason when null,
 //     pl: public_land_pct_published | null, plm: public_land_pct_measured | null, plml: its label, plw: reason,
@@ -83,6 +85,17 @@ export function finderDeadlines(draws) {
 }
 
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+
+/**
+ * A lowest point level as a number: a number, or the agency's printed text when it is a whole number ("7" → 7;
+ * Wyoming stores the printed column). Printed text that is not one number ("< 10") stays text (`lowp`), never a
+ * number: its meaning is the agency's, not HuntPlan's.
+ */
+export function pointLevel(v) {
+  if (num(v) !== null) return v;
+  if (typeof v === 'string' && /^\s*\d+\s*$/.test(v)) return Number(v.trim());
+  return null;
+}
 const reasonOf = (field, ...features) => {
   for (const f of features) {
     if (!f) continue;
@@ -99,11 +112,14 @@ export function finderPaidRow(paid, pub = {}) {
   const o = ((paid && paid.odds) || []).map((r) => ({
     r: r.residency ?? null,
     p: r.pool ?? null,
-    y: r.odds_year ?? r.year ?? null,
+    y: r.odds_year ?? null,
     a: num(r.applicants_first_choice),
     d: num(r.tags_drawn_first_choice),
     pub: num(r.odds_pct_published),
-    low: num(r.lowest_point_level_drawn),
+    low: pointLevel(r.lowest_point_level_drawn),
+    ...(typeof r.lowest_point_level_drawn === 'string' && pointLevel(r.lowest_point_level_drawn) === null && r.lowest_point_level_drawn.trim()
+      ? { lowp: r.lowest_point_level_drawn.trim() }
+      : {}),
     why: r.no_odds_reason ?? null,
     lv: (r.by_point_level || []).map((x) => [
       num(x.point_level), num(x.point_level_min), num(x.point_level_max),

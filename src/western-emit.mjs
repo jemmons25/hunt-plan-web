@@ -115,6 +115,19 @@ export function emitWestern(out, { slugs = lib.westernSlugs(), require = process
   return index;
 }
 
+/**
+ * The Finder's tag figures: the hunt's own (whole-hunt) figure; `printed` = the agency's word for an unlimited
+ * hunt ("Unlimited"); `lines` = each line's own figure when the lines print different ones (tags_basis "by_line"),
+ * as [total, resident, nonresident] per line. Never a sum.
+ */
+export function finderTags(h) {
+  const t = { total: h.tags_total ?? null, resident: h.tags_resident ?? null, nonresident: h.tags_nonresident ?? null };
+  if (h.tags_as_printed) t.printed = h.tags_as_printed;
+  if (h.tags_basis === 'by_line')
+    t.lines = (h.lines || []).filter((l) => !(l.extra && l.extra.is_whole_hunt_total === true)).map((l) => [l.tags_total ?? null, l.tags_resident ?? null, l.tags_nonresident ?? null]);
+  return t;
+}
+
 /** One compact public Hunt Finder row (fields moved from the public hunt record; nothing paid). Keys: HUNT_FINDER_FIELDS. */
 export function huntFinderRow(h, drawsById = new Map()) {
   return {
@@ -125,10 +138,11 @@ export function huntFinderRow(h, drawsById = new Map()) {
     weapon: h.weapon,
     units: h.units,
     season: (h.season_dates || []).map((d) => ({ open: d.open ?? null, close: d.close ?? null })),
-    tags: { total: h.tags_total ?? null, resident: h.tags_resident ?? null, nonresident: h.tags_nonresident ?? null },
+    tags: finderTags(h),
     residency: h.residency,
     closedNR: h.closed_to_nonresidents ?? null,
     kind: h.kind,
+    kinds: Array.isArray(h.kinds) && h.kinds.length ? h.kinds : [h.kind ?? null],
     season_type: h.season_type,
     year: h.year,
     current: h.current,

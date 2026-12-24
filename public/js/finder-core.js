@@ -201,6 +201,9 @@ export function fromAppHunt(h, state) {
   };
 }
 
+/** Each line's own tag figure (0 total, 1 resident, 2 nonresident) of a hunt whose lines print different ones. */
+export const lineTags = (F, i) => ((F.tags && F.tags.lines) || []).map((l) => l[i]).filter(isNum);
+
 /** The saved-hunt id of a western hunt (functions/api/saved-hunts.js): w:<state slug>:<hunt code>. */
 export const westernSavedId = (slug, code) => `w:${slug}:${code}`;
 /** { state, code } from a western saved-hunt id, or null. */
@@ -239,7 +242,16 @@ export function fromWesternRow(row, index, state) {
     months: monthsOf(ranges),
     seasonStart: ranges.length ? Math.min(...ranges.map((r) => r.start)) : null,
     kind: row.kind ?? null,
-    tags: { total: isNum(t.total) ? t.total : null, R: isNum(t.resident) ? t.resident : null, NR: isNum(t.nonresident) ? t.nonresident : null },
+    // Every line's kind: a general line and a drawn line under one hunt number match either filter.
+    kinds: Array.isArray(row.kinds) && row.kinds.length ? row.kinds : [row.kind ?? null],
+    tags: {
+      total: isNum(t.total) ? t.total : null,
+      R: isNum(t.resident) ? t.resident : null,
+      NR: isNum(t.nonresident) ? t.nonresident : null,
+      // The agency's word for an unlimited hunt, and each line's own figures when the lines differ (never summed).
+      printed: typeof t.printed === 'string' && t.printed ? t.printed : null,
+      lines: Array.isArray(t.lines) ? t.lines.map((l) => (Array.isArray(l) ? l.map((v) => (isNum(v) ? v : null)) : [null, null, null])) : [],
+    },
     closedNR,
     open: { R: open.R === undefined ? true : open.R, NR: open.NR === undefined ? null : open.NR },
     youth: typeof row.youthOnly === 'boolean' ? row.youthOnly : null,
@@ -392,8 +404,14 @@ export function westernPaidView(paid, state) {
     chance: (res, pts) => chanceFor(paid, res, pts, agency, { usesPoints: state.hasPoints !== false }),
     low: (res) => {
       if (state.hasPoints === false) return { skip: 'No points in this state' };
-      const pools = poolsFor(paid, res).filter((p) => isNum(p.low));
-      return pools.length ? { value: pools[0].low, year: pools[0].y } : { skip: `${agency} prints no lowest point level drawn for this hunt` };
+      const all = poolsFor(paid, res);
+      const pools = all.filter((p) => isNum(p.low));
+      if (pools.length) return { value: pools[0].low, year: pools[0].y };
+      // The agency printed a level that is not one number ("< 10"): shown as printed, never compared.
+      const text = all.find((p) => typeof p.lowp === 'string' && p.lowp);
+      return text
+        ? { skip: `${agency} prints “${text.lowp}”, not one number`, printed: text.lowp, year: text.y }
+        : { skip: `${agency} prints no lowest point level drawn for this hunt` };
     },
     harvest: isNum(paid.hs) ? { value: paid.hs, year: paid.hsy ?? null } : { skip: why(paid.hsw) },
     publicLand: isNum(paid.pl) ? { value: paid.pl } : isNum(paid.plm) ? { value: paid.plm, measured: true, label: paid.plml || null } : { skip: why(paid.plw) },
@@ -492,11 +510,20 @@ export const FILTER_TESTS = [
     return !u || F.units.some((x) => x.toLowerCase() === u || x.toLowerCase().startsWith(u));
   }],
   ['months', 'Season months', (F, v) => (F.months.length ? F.months.some((m) => v.includes(m)) : SKIP('No season dates printed'))],
-  ['kind', 'Kind of hunt', (F, v) => (kindGroup(F.kind) === null ? SKIP('Kind of hunt not stated') : kindGroup(F.kind) === v)],
-  ['minTags', 'Tags available', (F, v) => (F.tags.total === null ? SKIP('No tag number published') : F.tags.total >= Number(v))],
+  ['kind', 'Kind of hunt', (F, v) => {
+    const groups = (F.kinds && F.kinds.length ? F.kinds : [F.kind]).map(kindGroup).filter((g) => g !== null);
+    return groups.length ? groups.includes(v) : SKIP('Kind of hunt not stated');
+  }],
+  ['minTags', 'Tags available', (F, v) => {
+    if (F.tags.total !== null) return F.tags.total >= Number(v);
+    const by = lineTags(F, 0);
+    return by.length ? by.some((n) => n >= Number(v)) : SKIP('No tag number published');
+  }],
   ['minNRTags', 'Nonresident tags', (F, v) => {
     if (F.open.NR === false) return false;
-    return F.tags.NR === null ? SKIP('No nonresident tag number published') : F.tags.NR >= Number(v);
+    if (F.tags.NR !== null) return F.tags.NR >= Number(v);
+    const by = lineTags(F, 2);
+    return by.length ? by.some((n) => n >= Number(v)) : SKIP('No nonresident tag number published');
   }],
   ['youth', 'Youth', (F, v) => (F.youth === null ? SKIP('The agency files do not say whether it is youth-only') : v === 'only' ? F.youth : !F.youth)],
   ['deadline', 'Deadline', (F, v, f, ctx) => {

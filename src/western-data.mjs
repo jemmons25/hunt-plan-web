@@ -17,9 +17,12 @@
 //   westernPaid(slug)     → { hunts: { <code>: PaidHunt }, state: StatePaid } or null. Build only (paid shards).
 //   westernHunt(slug, code) → one PublicHunt or null
 //
-// PublicHunt: { code, recordId, joinKey, st, year, hunt_id, name, species, units, weapon, season_dates, bag_limit,
-//   season_type, kind ("general" | "draw" | the agency's other season_type), tags_total, tags_resident,
-//   tags_nonresident, closed_to_nonresidents, youth, draws, current, planFor, joinNote,
+// PublicHunt: { code, recordId, joinKey, st, year, hunt_id, name, species, units, weapon, weapons, season_dates,
+//   bag_limit, season_type, kind ("general" | "draw" | the agency's other season_type), kinds (every line's kind),
+//   tags_total, tags_resident, tags_nonresident, tags_basis ("line" | "same" | "whole" | "by_line"),
+//   tags_as_printed ("Unlimited" / "UNL" when no number is printed), wholeHunt (the agency's whole-hunt total line:
+//   { _ref, scope "this hunt" | "hunt number", hunt_id, printed, tags_*, note, plain_words, source, odds }) | null,
+//   closed_to_nonresidents, youth, draws, current, planFor, joinNote,
 //   residency { R, NR, combined } (which odds groups the agency publishes), odds [{ _ref, residency, pool, year,
 //   odds_year, no_odds_reason }] (no figures), lines [hunts.json lines, paid extra keys removed],
 //   otherYears [{ year, lines }], features (public hunt_features fields) | null }

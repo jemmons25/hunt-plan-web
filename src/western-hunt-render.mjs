@@ -56,6 +56,8 @@ const SEASON_TYPE_WORDS = { controlled: 'Controlled (drawn)', general: 'General 
 
 /** The hunt type in the agency's own words when the data carries them, else the export's kind in plain words. */
 export function kindLabel(h) {
+  // A general line and a drawn line under one hunt number (New Mexico private-land pronghorn): both kinds.
+  if (Array.isArray(h.kinds) && h.kinds.length > 1) return h.kinds.map((k) => kindLabel({ kind: k, season_type: null })).join(' and ');
   const f = h.features || {};
   const l = (h.lines && h.lines[0]) || {};
   const agency = f.hunt_kind_agency_label || (l.extra && l.extra.hunt_kind_agency_label) || f.hunt_type_printed || (l.extra && l.extra.hunt_type);
@@ -87,28 +89,59 @@ export const huntId = (h) => String(h.hunt_id ?? h.code);
 /** Page path (no leading slash): <slug>/hunts/<code>/ */
 export const huntPath = (slug, code) => `${slug}/hunts/${code}/`;
 
-const dateRange = (r) => {
+// A season whose opening the agency gives as a rule, not a date (California bear: "opens with the general deer
+// hunting seasons … and extends through December 27"), shows the agency's own words, never the close date alone.
+// In the seasons table the words are in the As printed cell, so the Dates cell points there.
+const dateRange = (r, { table = false } = {}) => {
   if (!r) return null;
   const a = fmtDate(r.open);
   const b = fmtDate(r.close);
   if (a && b) return a === b ? a : `${a} – ${b}`;
+  if ((a || b) && !isBlank(r.text) && typeof r.text === 'string') {
+    if (!table) return String(r.text).trim().replace(/\.$/, '');
+    return a ? `${a} – closing as printed` : `Opening as printed – ${b}`;
+  }
   if (a || b) return a || b;
   return isBlank(r.text) ? null : String(r.text);
 };
 
-/** Short season text for lists: each season's dates, "; "-joined (first 3, then "+ n more"). */
+const unitWord = (meta) => (meta && meta.unitTerm) || 'Unit';
+
+/** Zone / unit of a season row, when the agency gives each zone its own dates (California C1–C4). */
+const rowUnit = (r) => (r && !isBlank(r.unit) && typeof r.unit !== 'object' ? String(r.unit) : null);
+
+/** Short season text for lists: each season's dates, "; "-joined (first 3, then "+ n more"). Zone first when
+ *  the zones have their own dates, so zones with the same dates are not merged. */
 export function seasonSummary(h) {
   const rows = Array.isArray(h.season_dates) ? h.season_dates : [];
-  const parts = [...new Set(rows.map(dateRange).filter(Boolean))];
+  const zoned = new Set(rows.map(rowUnit).filter(Boolean)).size > 1;
+  const one = (r) => {
+    const d = dateRange(r);
+    return d && zoned && rowUnit(r) ? `${rowUnit(r)}: ${d}` : d;
+  };
+  const parts = [...new Set(rows.map(one).filter(Boolean))];
   if (!parts.length) return NOT_PUBLISHED;
   return parts.length > 3 ? `${parts.slice(0, 3).join('; ')}; + ${parts.length - 3} more` : parts.join('; ');
 }
 
-/** Tag count for lists: total, else "R / NR", else "Not published". */
+/** The agency's word for an unlimited hunt ("Unlimited"; Montana prints "UNL"). */
+export const asPrintedTags = (p) => (/^unl\.?$/i.test(String(p).trim()) ? `${String(p).trim()} (unlimited)` : String(p));
+
+/** The tag lines of a hunt whose lines print different tag figures (tags_basis "by_line"): area lines only. */
+export const tagLines = (h) => (h.tags_basis === 'by_line' ? (h.lines || []).filter((l) => !(l.extra && l.extra.is_whole_hunt_total === true)) : []);
+
+/** Tag count for lists: total, else "R / NR", else the agency's word ("Unlimited"), else each line's own
+ *  figure when the lines differ ("3 / 28 by line"), else "Not published". Never a sum. */
 export function tagsSummary(h) {
   if (!isBlank(h.tags_total)) return fmtInt(h.tags_total) ?? String(h.tags_total);
   if (!isBlank(h.tags_resident) || !isBlank(h.tags_nonresident))
     return `${shown(fmtInt(h.tags_resident) ?? h.tags_resident)} res. / ${shown(fmtInt(h.tags_nonresident) ?? h.tags_nonresident)} nonres.`;
+  if (!isBlank(h.tags_as_printed)) return asPrintedTags(h.tags_as_printed);
+  const by = tagLines(h);
+  if (by.length) {
+    const vals = [...new Set(by.map((l) => tagsSummary({ ...l, tags_basis: null })))];
+    return `${vals.join(' / ')} (differs by line)`;
+  }
   return NOT_PUBLISHED;
 }
 
@@ -145,26 +178,34 @@ function sourceItem(meta, src, { quote = true } = {}) {
   return `<li>${rec ? extLink(rec.url, label) : esc(label)}${where ? ` · ${where}` : ''}${quote && !isBlank(text) && !paid ? `<br><code class="agency-line">${esc(text)}</code>` : ''}${quote && paid ? `<br><span class="small">This line also prints the agency's hunter success figures, which are part of the paid data, so it is not quoted here.</span>` : ''}</li>`;
 }
 
-function seasonsTable(h) {
+function seasonsTable(meta, h) {
   const all = Array.isArray(h.season_dates) ? h.season_dates.filter((r) => r && typeof r === 'object') : [];
-  const key = (r) => JSON.stringify([r.season, r.label, r.kind, r.season_part, r.open, r.close, r.text, r.weapon, r.limitations, r.who, r.applies_to]);
+  // The zone is part of a row: two zones with the same dates are two rows (California C2 and C3).
+  const key = (r) => JSON.stringify([r.season, r.label, r.kind, r.season_part, r.open, r.close, r.text, r.weapon, r.limitations, r.who, r.applies_to, rowUnit(r)]);
   const rows = all.filter((r, i) => all.findIndex((x) => key(x) === key(r)) === i);
-  const labelled = rows.some((r) => r && (r.season || r.kind || r.season_part || r.weapon || r.limitations || r.label));
+  const zoned = rows.some(rowUnit);
+  const labelled = zoned || rows.some((r) => r && (r.season || r.kind || r.season_part || r.weapon || r.limitations || r.label));
   if (rows.length < 2 && !labelled) return '';
-  return `<div class="table-scroll"><table class="table table-compact"><thead><tr><th>Season</th><th>Dates</th><th>Weapon</th><th>As printed</th></tr></thead><tbody>${rows
+  const unitHead = unitWord(meta);
+  return `<div class="table-scroll"><table class="table table-compact"><thead><tr>${zoned ? `<th>${esc(unitHead)}</th>` : ''}<th>Season</th><th>Dates</th><th>Weapon</th><th>As printed</th></tr></thead><tbody>${rows
     .map((r) => {
       const name = [r.season || r.label || r.kind, r.season_part].filter((x) => !isBlank(x) && typeof x !== 'object').join(' · ');
       const notes = [r.limitations, r.who, r.applies_to].filter((x) => !isBlank(x) && typeof x !== 'object');
-      return `<tr><td>${esc(shown(name, '—'))}</td><td>${esc(shown(dateRange(r)))}</td><td>${esc(shown(scalar(r.weapon), '—'))}</td><td>${esc(shown(scalar(r.text), '—'))}${notes.length ? `<br><span class="small">${esc(notes.join(' · '))}</span>` : ''}</td></tr>`;
+      return `<tr>${zoned ? `<td>${esc(shown(rowUnit(r), '—'))}</td>` : ''}<td>${esc(shown(name, '—'))}</td><td>${esc(shown(dateRange(r, { table: true })))}</td><td>${esc(shown(scalar(r.weapon), '—'))}</td><td>${esc(shown(scalar(r.text), '—'))}${notes.length ? `<br><span class="small">${esc(notes.join(' · '))}</span>` : ''}</td></tr>`;
     })
     .join('')}</tbody></table></div>`;
 }
 
-function whoCanApply(meta, h) {
+function whoCanApply(meta, h, draws) {
   const f = h.features || {};
   if (!isBlank(f.who_may_apply_words) && typeof f.who_may_apply_words === 'string') return f.who_may_apply_words;
   if (h.closed_to_nonresidents === true) return `${meta.name} residents only`;
   if (h.closed_to_nonresidents === false) return 'Residents and nonresidents';
+  // The hunt's own field is blank (not stated, which is not "closed"). When every draw it is applied for in is a
+  // residents-only draw in the agency's draws file (Alaska's Community Subsistence Harvest), say so, and why.
+  const byId = new Map((draws || []).map((d) => [d.draw_id, d]));
+  const res = (Array.isArray(h.draws) ? h.draws : []).map((a) => String(a.residency || (byId.get(a.draw_id) || {}).residency || '').toLowerCase());
+  if (res.length && res.every((r) => r === 'r' || r === 'resident')) return `${meta.name} residents only (the agency lists this hunt's draw for residents)`;
   return null;
 }
 
@@ -179,7 +220,7 @@ function nullReasons(meta, h) {
     const r = cands.find((x) => typeof x === 'string' && !isBlank(x));
     if (r && !out.some((o) => o[1] === r)) out.push([label, r]);
   };
-  add('Tags', 'tags_total', nr.tags_total, fr.tags, fr.tags_total, f.tags_null_reason);
+  if (h.tags_basis !== 'by_line' && isBlank(h.tags_as_printed)) add('Tags', 'tags_total', nr.tags_total, fr.tags, fr.tags_total, f.tags_null_reason);
   add('Resident tags', 'tags_resident', nr.tags_resident, fr.tags_resident);
   add('Nonresident tags', 'tags_nonresident', nr.tags_nonresident, fr.tags_nonresident, f.tags_nonresident_note);
   add('Weapon', 'weapon', nr.weapon, f.weapon_null_reason, f.weapon_reason);
@@ -188,9 +229,47 @@ function nullReasons(meta, h) {
   return `<p class="small"><strong>Why some numbers are missing:</strong> ${out.map(([k, v]) => `${esc(k)}: ${esc(v)}`).join(' ')}</p>`;
 }
 
+/** A short name for one line of a hunt made of several lines: its hunt type (when the lines differ), area, season. */
+function lineLabel(h, l) {
+  const kinds = Array.isArray(h.kinds) && h.kinds.length > 1;
+  const licence = l.extra && typeof l.extra.licence_type === 'string' && !isBlank(l.extra.licence_type) ? l.extra.licence_type : null;
+  const kind = kinds
+    ? `${l.season_type === 'controlled' ? 'Drawn' : l.season_type === 'general' || l.season_type === 'otc' ? (SEASON_TYPE_WORDS[l.season_type] || 'General season') : kindLabel({ kind: l.season_type })}${licence ? `: ${licence}` : ''}`
+    : null;
+  const area = !isBlank(l.area_text) ? String(l.area_text) : Array.isArray(l.units) && l.units.length ? l.units.join(', ') : null;
+  const season = seasonSummary(l);
+  return [kind, area, season !== NOT_PUBLISHED ? season : null].filter(Boolean).join(' · ');
+}
+
 function quotaBlock(meta, h) {
-  const q = h.lines && h.lines[0] && h.lines[0].quota;
+  const lines = (h.lines || []).filter((l) => l.quota && typeof l.quota === 'object' && !(l.extra && l.extra.is_whole_hunt_total === true && h.wholeHunt && !h.wholeHunt.printed));
+  const qkey = (q) => JSON.stringify({ ...q, source: undefined });
+  if (lines.length > 1 && new Set(lines.map((l) => qkey(l.quota))).size > 1) {
+    // The lines print different quotas (a general line and a drawn line; one hunt code's areas): each quota with
+    // the lines it belongs to. Lines with the same quota are listed together.
+    const groups = new Map();
+    for (const l of lines) {
+      const k = qkey(l.quota);
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(l);
+    }
+    const label = (ls) => {
+      if (ls.length === 1) return lineLabel(h, ls[0]);
+      const names = [...new Set(ls.map((l) => lineLabel(h, { ...l, season_dates: [] })))];
+      return names.join('; ');
+    };
+    const list = [...groups.values()];
+    return `<h2 class="h-sub">Quota</h2>
+<p>${esc(meta.agencyShort)} prints a different quota for different lines of this hunt.</p>
+${list.map((ls) => `<details class="small"${list.length <= 3 ? ' open' : ''}><summary>${esc(label(ls))}</summary>${quotaBody(meta, ls[0].quota)}</details>`).join('\n')}`;
+  }
+  const q = lines[0] ? lines[0].quota : h.lines && h.lines[0] && h.lines[0].quota;
   if (!q || typeof q !== 'object') return '';
+  const body = quotaBody(meta, q);
+  return body ? `<h2 class="h-sub">Quota</h2>\n${body}` : '';
+}
+
+function quotaBody(meta, q) {
   const rows = [
     ['Quota', scalar(q.number) != null ? fmtInt(q.number) ?? q.number : scalar(q.total_printed) ?? scalar(q.number_as_printed) ?? scalar(q.printed)],
     ['Residents', scalar(q.resident_printed) ?? scalar(q.resident)],
@@ -201,11 +280,43 @@ function quotaBlock(meta, h) {
   ].filter((r) => !isBlank(r[1]));
   const plain = !isBlank(q.plain_words) && typeof q.plain_words === 'string' && !isBlank(plainWords(meta, q.plain_words)) ? plainWords(meta, q.plain_words) : null;
   if (!rows.length && !plain) return '';
-  return `<h2 class="h-sub">Quota</h2>
-${rows.length ? factsList(rows.map(([k, v]) => [k, typeof v === 'number' ? fmtInt(v) : v])) : ''}
+  return `${rows.length ? factsList(rows.map(([k, v]) => [k, typeof v === 'number' ? fmtInt(v) : v])) : ''}
 ${plain ? `<p class="callout">${esc(plain)}${!isBlank(q.plain_words_label) ? `<br><span class="small">${esc(q.plain_words_label)}</span>` : ''}</p>` : ''}
 ${!isBlank(q.number_null_reason) && typeof q.number_null_reason === 'string' ? `<p class="small">${esc(q.number_null_reason)}</p>` : ''}
 ${q.source ? `<ul class="source-list">${sourceItem(meta, q.source)}</ul>` : ''}`;
+}
+
+/** Each line's own tags, when the lines of one hunt print different figures (tags_basis "by_line"). */
+function tagLinesBlock(meta, h) {
+  const by = tagLines(h);
+  if (!by.length) return '';
+  const cell = (v) => esc(shown(fmtInt(v) ?? v));
+  const rn = by.some((l) => !isBlank(l.tags_resident) || !isBlank(l.tags_nonresident));
+  return `<h2 class="h-sub">Tags by line</h2>
+<p>${esc(meta.agencyShort)} prints a different tag number on each line of this hunt${h.wholeHunt && !h.wholeHunt.printed ? ' and prints no total for the whole hunt' : ''}, so each line's own figure is below. HuntPlan does not add them up.</p>
+<div class="table-scroll"><table class="table table-compact"><thead><tr><th>Line</th><th>${esc(h.year)} tags</th>${rn ? '<th>Resident / nonresident</th>' : ''}</tr></thead><tbody>${by
+    .map((l) => `<tr><td>${esc(lineLabel(h, l))}</td><td>${isBlank(l.tags_total) && l.quota && l.quota.kind === 'unlimited' && !isBlank(l.quota.number_as_printed) ? esc(asPrintedTags(l.quota.number_as_printed)) : cell(l.tags_total)}</td>${rn ? `<td>${cell(l.tags_resident)} / ${cell(l.tags_nonresident)}</td>` : ''}</tr>`)
+    .join('')}</tbody></table></div>`;
+}
+
+/** The agency's whole-hunt total line kept with this hunt (Nevada's TOTAL line of a hunt number). */
+function wholeHuntBlock(meta, h) {
+  const w = h.wholeHunt;
+  if (!w || w.scope !== 'hunt number') return '';
+  const t = (v) => esc(shown(fmtInt(v) ?? v));
+  const rows = w.printed
+    ? [
+        [`Whole hunt ${w.hunt_id}, ${h.year} tags`, t(w.tags_total), true],
+        ...(!isBlank(w.tags_resident) || !isBlank(w.tags_nonresident) ? [['Resident / nonresident', `${t(w.tags_resident)} / ${t(w.tags_nonresident)}`, true]] : []),
+      ]
+    : [];
+  const why = (w.odds || []).filter((o) => !isBlank(o.no_odds_reason));
+  return `<h2 class="h-sub">Whole hunt ${esc(w.hunt_id)}</h2>
+<p>${esc(meta.agencyShort)} draws each unit group of hunt ${esc(w.hunt_id)} separately. The tags above are this unit group's. ${w.printed ? `The agency's TOTAL line for the whole hunt (${esc(shown(w.area_text, 'all unit groups'))}):` : `${esc(meta.agencyShort)} prints no total for the whole hunt.`}</p>
+${rows.length ? factsList(rows) : ''}
+${!w.printed && !isBlank(w.plain_words) ? `<p class="small">${esc(w.plain_words)}${!isBlank(w.plain_words_label) ? ` (${esc(w.plain_words_label)})` : ''}</p>` : ''}
+${why.length ? `<p class="small"><strong>No odds for the whole-hunt total:</strong> ${why.map((o) => esc(o.no_odds_reason)).filter((x, i, a) => a.indexOf(x) === i).join(' ')}</p>` : ''}
+${w.source ? `<ul class="source-list">${sourceItem(meta, w.source)}</ul>` : ''}`;
 }
 
 function youthBlock(meta, h) {
@@ -337,6 +448,14 @@ function sourcesBlock(meta, h) {
     : `<p>Source unavailable for this record. See the ${extLink(meta.agencyUrl, meta.agency)}.</p>`;
 }
 
+/** What the hunt-level figures above mean when the hunt has several areas (never claims one figure it lacks). */
+function areaNote(h) {
+  if (h.tags_basis === 'by_line') return 'Each line prints its own tags (see Tags by line); the seasons table lists every season.';
+  if (h.tags_basis === 'whole') return "The tags above are the agency's figure for the whole hunt; the seasons table lists every season.";
+  if (h.tags_basis === 'same') return 'Every area prints the same tag number; the seasons table lists every season.';
+  return 'The seasons table lists every season.';
+}
+
 function hasRoute(site, href) {
   const r = site && site.routes;
   if (!r) return false;
@@ -355,10 +474,18 @@ export function huntPageParts({ site, meta, hunt: h, draws }) {
   const unitSuffix = h.code !== codeSlug(id) && h.code !== `${codeSlug(id)}-${codeSlug(h.species)}` && Array.isArray(h.units) && h.units.length ? ` (units ${h.units.join(', ')})` : '';
   const nameHasId = String(h.name || '').toUpperCase().startsWith(id.toUpperCase());
   const h1 = nameHasId ? String(h.name) : `${id} — ${shown(h.name, sp)}`;
-  const who = whoCanApply(meta, h);
+  const who = whoCanApply(meta, h, draws);
   const youthOnly = h.youth && h.youth.youth_only === true;
-  const chips = [sp, h.weapon, kind, youthOnly ? 'Youth only' : null, h.closed_to_nonresidents === true ? 'Residents only' : null, h.current === false ? `${h.year} hunt number` : null].filter((x) => !isBlank(x));
+  const weapons = Array.isArray(h.weapons) ? h.weapons : [];
+  const chips = [sp, weapons.length > 1 ? null : h.weapon, kind, youthOnly ? 'Youth only' : null, h.closed_to_nonresidents === true ? 'Residents only' : null, h.current === false ? `${h.year} hunt number` : null].filter((x) => !isBlank(x));
   const tagsCell = (v) => shown(fmtInt(v) ?? v);
+  const tagsFact = () => {
+    if (!isBlank(h.tags_total)) return h.tags_basis === 'whole' ? `${tagsCell(h.tags_total)} (whole hunt)` : tagsCell(h.tags_total);
+    if (!isBlank(h.tags_as_printed)) return asPrintedTags(h.tags_as_printed);
+    if (tagLines(h).length) return `Differs by line: ${tagsSummary(h).replace(/ \(differs by line\)$/, '')} (see Tags by line)`;
+    return tagsCell(h.tags_total);
+  };
+
   const descriptions = [...new Set((h.lines || []).map((l) => l.description).filter((x) => !isBlank(x)).map(String))];
   const areas = (h.lines || []).map((l) => ({ units: Array.isArray(l.units) ? l.units.join(', ') : '', area: l.area_text })).filter((a) => !isBlank(a.area) || a.units);
   const uniqAreas = areas.filter((a, i) => areas.findIndex((b) => b.units === a.units && b.area === a.area) === i);
@@ -376,8 +503,8 @@ export function huntPageParts({ site, meta, hunt: h, draws }) {
     ['Hunt type', kind],
     ['Season', seasonSummary(h)],
     ['What you can take', h.bag_limit],
-    ['Weapon', h.weapon],
-    [`${h.year} tags`, tagsCell(h.tags_total)],
+    [weapons.length > 1 ? 'Weapons' : 'Weapon', weapons.length > 1 ? weapons.join('; ') : h.weapon],
+    [`${h.year} tags`, tagsFact()],
     ...(!isBlank(h.tags_resident) || !isBlank(h.tags_nonresident) ? [['Resident / nonresident tags', `${tagsCell(h.tags_resident)} / ${tagsCell(h.tags_nonresident)}`]] : []),
     ['Who can apply', who],
     ['Closed to nonresidents', yesNo(h.closed_to_nonresidents)],
@@ -397,8 +524,10 @@ ${HUNTS_CSS}
     ${factsList(facts)}
     ${nullReasons(meta, h)}
     ${closedNote && typeof closedNote.text === 'string' ? `<p class="small">${esc(closedNote.text)}</p>` : ''}
-    ${seasonsTable(h)}
+    ${seasonsTable(meta, h)}
     ${youthBlock(meta, h)}
+    ${tagLinesBlock(meta, h)}
+    ${wholeHuntBlock(meta, h)}
     ${quotaBlock(meta, h)}
 
     <section id="hunt-paid" class="hunt-paid" data-state="${esc(meta.slug)}" data-hunt-code="${esc(h.code)}" data-year="${esc(h.year)}" data-agency="${esc(meta.agencyShort)}">
@@ -411,7 +540,7 @@ ${HUNTS_CSS}
 
     <h2 class="h-sub">Official hunt description</h2>
     ${descriptions.length ? `<blockquote class="official-desc">${descriptions.map((d) => `<p>${esc(d).replace(/\n+/g, '</p><p>')}</p>`).join('')}<footer>Official source: ${esc(meta.agency)}</footer></blockquote>` : `<p>Not published by ${esc(meta.agencyShort)} for this hunt. See the official source below.</p>`}
-    ${uniqAreas.length > 1 || (areaLong && areaRows.length) ? `<h2 class="h-sub">Hunt area</h2>${uniqAreas.length > 1 ? `<p>${esc(meta.agencyShort)} lists this hunt under ${esc(plural(uniqAreas.length, 'area'))}. The tags, season and quota above are for the whole hunt.</p>` : ''}<ul class="link-list">${areaRows.map((a) => `<li>${esc(shown(a.area, '')).replace(/\n+/g, '<br>')}${a.units ? ` <span class="small">(${esc(a.units)})</span>` : ''}</li>`).join('')}</ul>` : ''}
+    ${uniqAreas.length > 1 || (areaLong && areaRows.length) ? `<h2 class="h-sub">Hunt area</h2>${uniqAreas.length > 1 ? `<p>${esc(meta.agencyShort)} lists this hunt under ${esc(plural(uniqAreas.length, 'area'))}. ${areaNote(h)}</p>` : ''}<ul class="link-list">${areaRows.map((a) => `<li>${esc(shown(a.area, '')).replace(/\n+/g, '<br>')}${a.units ? ` <span class="small">(${esc(a.units)})</span>` : ''}</li>`).join('')}</ul>` : ''}
 
     ${otherYearsBlock(meta, h)}
 
