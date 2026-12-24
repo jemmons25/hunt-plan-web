@@ -12,7 +12,8 @@ import { WESTERN_CACHE_DIR } from '../src/western-data.mjs';
 import { CROSS_STATE } from '../src/western-slugs.mjs';
 import { PAID_ODDS_FIELDS } from '../src/western-fields.mjs';
 import { citedFiles } from '../scripts/sync-draw-sources.mjs';
-import { drawAnchors, drawDates, drawStates, files, icsCalendar, icsFold, icsText, oregonRows, pages, stateEvents } from '../src/deadlines-pages.mjs';
+import { drawAnchors, drawDates, drawStates, files, icsCalendar, icsFold, icsText, oregonRows, pages, stateEvents, windows } from '../src/deadlines-pages.mjs';
+import * as D from '../public/js/deadlines-core.js';
 
 const haveCache = CROSS_STATE.every((s) => existsSync(join(WESTERN_CACHE_DIR(), s.slug, 'draws.json')));
 const skipData = haveCache ? false : 'western cache missing (run scripts/sync-western-data.mjs --app-dir <ORHUNTPLAN checkout>)';
@@ -230,4 +231,68 @@ test('New Mexico: the site writes the agency by the profile’s current name', {
   // Outside quoted agency text (data-verbatim / <q>), the old name is not written.
   const own = p.body.replace(/<q[^>]*>[\s\S]*?<\/q>/g, '').replace(/<[^>]+data-verbatim[^>]*>[^<]*<\/[^>]+>/g, '');
   assert.ok(!own.includes('Department of Game and Fish'), 'page text');
+});
+
+test('windows for the cards and timeline: published dates of the record, none worked out by us or from a past season', { skip: skipData }, () => {
+  let n = 0;
+  for (const st of drawStates()) {
+    const byAnchor = new Map(drawAnchors(st.draws).map((a, i) => [a, st.draws[i]]));
+    for (const w of windows(st, '2026-06-01')) {
+      n++;
+      const own = drawDates(byAnchor.get(w.a)).filter((d) => !d.lastPublished && !d.notes.some((x) => /worked out by HuntPlan/i.test(x)));
+      for (const [k, path] of [['o', 'apply_open'], ['c', 'apply_close'], ['x', 'results'], ['b', 'buy_by']])
+        if (w[k]) assert.ok(own.some((d) => d.path === path && d.date === w[k]), `${st.slug} ${w.a} ${path}`);
+    }
+  }
+  assert.ok(n > 0);
+});
+
+const W = (x) => ({ s: 'utah', n: 'Utah', t: 'Draw', k: 'draw', r: 'Residents', rc: 'R', sp: ['elk'], a: 'd-1', ...x });
+
+test('today is the agency’s own day, not the visitor’s', () => {
+  const now = new Date('2026-12-30T06:30:00Z');
+  assert.equal(D.todayIn('utah', now), '2026-12-29');
+  assert.equal(D.todayIn('alaska', now), '2026-12-29');
+  assert.equal(D.todayIn('utah', new Date('2026-12-30T07:00:00Z')), '2026-12-30');
+  assert.equal(D.todayIn('california', new Date('2026-12-30T07:30:00Z')), '2026-12-29');
+});
+
+test('views: the deadline day still counts, a closed window drops out, open needs both dates', () => {
+  const on = () => '2026-12-29';
+  const wins = [W({ a: 'today', o: '2026-12-15', c: '2026-12-29' }), W({ a: 'gone', o: '2026-12-01', c: '2026-12-28', x: '2027-01-07' }), W({ a: 'noopen', c: '2027-01-10' }), W({ a: 'soon', o: '2027-01-02', c: '2027-02-02' })];
+  const ids = (v) => D.pick(v, wins, on).map((w) => w.a);
+  assert.deepEqual(ids('closing'), ['today', 'noopen', 'soon']);
+  assert.deepEqual(ids('open'), ['today']);
+  assert.deepEqual(ids('opening'), ['soon']);
+  assert.deepEqual(ids('results'), ['gone']);
+  const html = D.cards('closing', D.pick('closing', wins, on), { todayOf: on });
+  assert.match(html, /Last day/);
+  assert.match(html, /12 days left/);
+  assert.match(html, /No opening date printed/);
+  assert.ok(!/left|Last day/.test(D.cards('closing', wins.slice(0, 1))), 'the build prints no days left');
+});
+
+test('timeline: same dates share a bar, no opening date gives a mark and no bar, sales are left out', () => {
+  const wins = [W({ o: '2027-01-02', c: '2027-02-02' }), W({ o: '2027-01-02', c: '2027-02-02' }), W({ s: 'nevada', n: 'Nevada', c: '2027-01-25' }), W({ k: 'over the counter', o: '2026-12-01', c: '2027-03-01' })];
+  const t = D.timeline(wins, { from: '2026-12-24' });
+  assert.equal(t.rows, 2);
+  assert.match(t.html, /and 1 more with the same dates/);
+  assert.equal((t.html.match(/class="ss-bar/g) || []).length, 1);
+  assert.equal((t.html.match(/class="dl-end/g) || []).length, 1);
+  for (const [, l, w] of t.html.matchAll(/left:([\d.]+)%;width:([\d.]+)%/g)) assert.ok(+l >= 0 && +l + +w <= 100.02);
+  assert.ok(!/Open now|days/.test(t.html), 'the build says nothing about today');
+  assert.match(D.timeline([], { from: '2026-12-24' }).html, /No application window/);
+});
+
+test('clock text: as printed, and a missing zone is said', () => {
+  assert.equal(D.clockText('8 p.m.', 'MT'), '8 p.m. MT');
+  assert.equal(D.clockText('midnight', 'not printed (CDFW gives none)'), 'midnight (no time zone printed)');
+  assert.equal(D.clockText(null, 'MT'), '');
+});
+
+test('month chart links only to months the list has', { skip: skipData }, () => {
+  const html = pages().find((p) => p.path === 'deadlines/').body;
+  const links = [...html.matchAll(/href="#(m-\d{4}-\d{2})"/g)].map((m) => m[1]);
+  assert.ok(links.length);
+  for (const id of links) assert.ok(html.includes(`id="${id}"`), id);
 });

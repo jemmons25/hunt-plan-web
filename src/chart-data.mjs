@@ -10,8 +10,9 @@ import { stateCtx } from './hunt-common.mjs';
 import { esc, isBlank, num, plural } from './hunt-html.mjs';
 import { BIG_GAME_GROUPS, fromAppHunt, fromWesternRow } from '../public/js/finder-core.js';
 import {
-  CHART_ASSETS, HUNT_YEAR, MONTHS, MONTH_NAMES, barList, chartCard, columns, heatKey, heatTable, splitBar, tagBins, tagColumns,
+  CHART_ASSETS, HUNT_YEAR, MONTHS, MONTH_NAMES, barList, chartCard, heatKey, heatTable, splitBar, tagBins, tagColumns,
 } from '../public/js/charts.js';
+import { monthColumns } from '../public/js/deadlines-core.js';
 
 import { finderHref, halfAtOrUnder, huntsByWeapon } from './charts-statepage.mjs';
 
@@ -144,19 +145,14 @@ export function speciesByStateChart() {
  * Application deadlines in the 12 months from `now`. dates: ISO application deadlines, one per draw, never a past
  * season's (src/deadlines-pages.mjs applyDeadlines).
  */
-export function deadlineChart(dates, { now = new Date(), title = 'Application deadlines by month' } = {}) {
-  const months = Array.from({ length: 12 }, (_, i) => new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + i, 1)));
-  const items = months.map((d, i) => {
-    const key = d.toISOString().slice(0, 7);
-    const n = dates.filter((x) => x.slice(0, 7) === key).length;
-    const y = d.getUTCFullYear();
-    return { label: `${MONTHS[d.getUTCMonth()]}${i === 0 || d.getUTCMonth() === 0 ? ` ${y}` : ''}`, value: n, attrs: ` data-month="${key}"`, tip: `${MONTH_NAMES[d.getUTCMonth()]} ${y}: ${plural(n, 'deadline')}` };
-  });
-  if (!items.some((x) => x.value)) return '';
+export function deadlineChart(dates, { now = new Date(), title = 'Application deadlines by month', base = '/deadlines/', id = '' } = {}) {
+  const body = monthColumns(dates, now.toISOString().slice(0, 10), { base });
+  if (!body) return '';
   return chartCard({
     title,
-    sub: 'Draws whose agency has published the date',
-    body: columns(items, { cls: 'ch-months' }),
+    id,
+    sub: 'Published deadlines still ahead. Pick a month to see them.',
+    body,
     note: 'Agencies are still publishing next season’s dates, so the later months will fill in.',
   });
 }
