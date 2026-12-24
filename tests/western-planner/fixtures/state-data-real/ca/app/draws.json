@@ -1,0 +1,893 @@
+{
+ "state": "CA",
+ "file": "draws",
+ "format": "_shared/APP_FORMAT.md",
+ "join_key_used": "hunt_id",
+ "fixture_of": {
+  "path": "/home/user/orhuntplan/state-data/ca/app/draws.json",
+  "records_selected": 2,
+  "original_indexes": [
+   0,
+   10
+  ],
+  "selection": "C deer"
+ },
+ "agency": null,
+ "record_count": 2,
+ "records": [
+  {
+   "draw_id": "CA-BGD-DEER-2026",
+   "name": "Big Game Drawing: First-Deer Tag Drawing Application (premium deer)",
+   "kind": "draw",
+   "species": [
+    "deer"
+   ],
+   "residency": "both",
+   "season_year": 2026,
+   "status": "published",
+   "status_basis": null,
+   "rules_as_of": null,
+   "landowners_only": false,
+   "apply_open": {
+    "date": "2026-04-15",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "April 15, 2026",
+    "note": null
+   },
+   "apply_close": {
+    "date": "2026-06-02",
+    "time": "before midnight",
+    "time_zone": "not printed (CDFW gives clock times with no time zone)",
+    "as_printed": "midnight on June 2, 2026",
+    "note": null
+   },
+   "results": {
+    "date": "2026-06-15",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "on or around June 15, 2026",
+    "note": "The drawing is run within 10 business days of the deadline; results online and by phone."
+   },
+   "buy_by": null,
+   "what_you_apply_for": "A premium deer hunt, by its Digest hunt code, as first choice (or PD to take a point only), and up to two more hunts as second and third choice (premium, restricted or unrestricted hunts). You buy the 2026-27 hunting license and the First-Deer Tag Drawing Application.",
+   "code_format": {
+    "pattern": "^(?:PD|AO|[ABC]|D\\d{1,2}(?:-\\d)?|X\\d{1,2}[ABC]?|G\\d{1,2}|MA?\\d{1,2}|A\\d{1,2}|J\\d{1,2})$",
+    "description": "The deer Hunt Code: the first column of the Digest's deer hunt tables (pages 32 to 41); PD for a point only.",
+    "examples": [
+     "X9A",
+     "G1",
+     "C"
+    ]
+   },
+   "codes": null,
+   "takes_codes": true,
+   "hunts_not_listed_reason": null,
+   "choices": "Up to 3 hunt choices in order. Second and third choices are drawn only after all first choices, only for hunts with tags left, by random number with points ignored. The same hunt cannot be listed twice.",
+   "points": "Preference points (deer points are kept apart from elk, pronghorn and sheep points). Each premium hunt: 90% of tags to the highest point holders who put it first choice, 10% by random number (one random tag if under 10 tags). You earn a deer point if you are not drawn for your first choice, even if a later choice draws; you lose all deer points when drawn for your first choice. Five years without applying sets points to zero. Most points anyone can hold in 2026: 24.",
+   "who_can_apply": "Residents and nonresidents, 12 or older by July 1 (or at application after July 1), with a 2026-27 annual hunting license (the 2-day nonresident license does not count) and hunter education on file.",
+   "blocks": "One premium deer tag per license year and two deer tags in all. Holding a premium or restricted first deer tag means waiting until 8 a.m. August 2, 2026 to buy a restricted tag as the second tag. A 2025-26 deer conviction bars applying.",
+   "if_not_drawn": "Not drawn for any choice: CDFW mails a notice by July 2, 2026 listing tags still available. Leftover premium tags (CA-DEER-LEFTOVER-2026) from 8:00 a.m. July 2, 2026; restricted (CA-DEER-RESTRICTED-2026) and unrestricted tags (CA-DEER-UNRESTRICTED-2026) while they last.",
+   "group_rules": "Up to 6 in a party; residents, nonresidents and juniors may mix. Everyone gets the leader's choices in the same order and one random number. Party points are the plain average, not rounded. A party is never split: if fewer tags are left than members, the party is skipped.",
+   "refund_rules": "Deer drawing application fees are not refunded once entered, whatever closures happen. A nonresident who gets no deer tag may ask by March 1 for the difference between the nonresident and resident price. Premium deer tags cannot be exchanged; a first-choice premium tag mailed back before the season can get the points back (no money back). Wildfire closures of 66% or more: tag back postmarked by February 28.",
+   "fees": {
+    "resident_license": {
+     "item": "Resident Hunting License",
+     "price": "$64.54",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 7,
+      "quote": "Resident Hunting License $64.54"
+     }
+    },
+    "nonresident_license": {
+     "item": "Nonresident Hunting License",
+     "price": "$225.46",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 7,
+      "quote": "Nonresident Hunting License $225.46"
+     }
+    },
+    "junior_license": {
+     "item": "Junior Hunting License",
+     "price": "$17.02",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 7,
+      "quote": "Junior Hunting License $17.02"
+     }
+    },
+    "resident": [
+     {
+      "item": "Resident 1st Deer Tag/Application",
+      "price": "$42.38",
+      "source": {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 7,
+       "quote": "Resident 1st Deer Tag/Application $42.38"
+      }
+     }
+    ],
+    "nonresident": [
+     {
+      "item": "Nonresident 1st Deer Tag/Application",
+      "price": "$377.35",
+      "source": {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 7,
+       "quote": "Nonresident 1st Deer Tag/Application $377.35"
+      }
+     }
+    ]
+   },
+   "periods": null,
+   "last_published": null,
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "what": "Have hunter education on file in your CDFW (ALDS) profile before buying the license.",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "Therefore the customer is not able to purchase a hunting license and cannot apply in the drawing.",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 18,
+      "quote": "Hunter education information must already be on file in your ALDS profile."
+     },
+     "if_not_met_source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 18,
+      "quote": "Therefore the customer is not able to purchase a hunting license and cannot apply in the drawing."
+     }
+    },
+    {
+     "step": 2,
+     "residency": "resident",
+     "what": "Buy a 2026-27 California hunting license: the Resident Hunting License (16 or older) or the Junior Hunting License (under 16).",
+     "draw_id": null,
+     "license": "Resident Hunting License",
+     "when": "must buy before applying",
+     "if_not_met": "CDFW does not say",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 18,
+      "quote": "You will need to purchase a California hunting license and the appropriate Big Game Drawing Tag Applications:"
+     }
+    },
+    {
+     "step": 3,
+     "residency": "nonresident",
+     "what": "Buy a 2026-27 California hunting license: the Nonresident Hunting License (16 or older) or the Junior Hunting License (under 16).",
+     "draw_id": null,
+     "license": "Nonresident Hunting License",
+     "when": "must buy before applying",
+     "if_not_met": "CDFW does not say",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 18,
+      "quote": "You will need to purchase a California hunting license and the appropriate Big Game Drawing Tag Applications:"
+     }
+    },
+    {
+     "step": 4,
+     "residency": "nonresident",
+     "what": "The Two-Day Nonresident Hunting License does not count: it is not valid for bighorn sheep, bear, deer, elk or pronghorn.",
+     "draw_id": null,
+     "license": "Two-Day Nonresident Hunting License",
+     "when": "must buy before applying",
+     "if_not_met": "A 2-Day Nonresident California Hunting License is not valid to hunt bighorn sheep, bear, deer, elk, or pronghorn.",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 10,
+      "quote": "A 2-Day Nonresident California Hunting License is not valid to hunt bighorn sheep, bear, deer, elk, or pronghorn."
+     },
+     "if_not_met_source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 10,
+      "quote": "A 2-Day Nonresident California Hunting License is not valid to hunt bighorn sheep, bear, deer, elk, or pronghorn."
+     }
+    },
+    {
+     "step": 5,
+     "residency": "both",
+     "what": "Be 12 or older on or before July 1, 2026 (or at the time of application if applying after July 1).",
+     "draw_id": null,
+     "license": null,
+     "when": "at application",
+     "if_not_met": "CDFW does not say",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 15,
+      "quote": "Applicants for deer tags must be at least 12 years of age on or before July 1 of the license year for which they are applying or at the time of application if they are applying after July 1."
+     }
+    },
+    {
+     "step": 6,
+     "residency": "both",
+     "what": "No deer violation conviction during the 2025-26 license year.",
+     "draw_id": null,
+     "license": null,
+     "when": "at application",
+     "if_not_met": "Persons convicted of a deer violation during the 2025-26 license year may not apply for deer tags in 2026-27.",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 15,
+      "quote": "Persons convicted of a deer violation during the 2025-26 license year may not apply for deer tags in 2026-27."
+     },
+     "if_not_met_source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 15,
+      "quote": "Persons convicted of a deer violation during the 2025-26 license year may not apply for deer tags in 2026-27."
+     }
+    }
+   ],
+   "points_step": {
+    "system": "preference points (Modified Preference Point System)",
+    "which_step": "Deer points are for the deer species, earned and used on the first choice of the First-Deer Tag Drawing Application (a premium hunt, or PD for a point only). 90% of a premium hunt's tags go by points. Drawn on the first choice: all deer points lost.",
+    "sources": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 66,
+      "quote": "Preference points are earned for the species and not a particular zone or hunt."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 17,
+      "quote": "First Choice – Premium Deer Hunts or PD (Point Deer) – The preference point code may be used as the first choice to obtain a preference point without competing in the first choice round of the drawing."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 21,
+      "quote": "Ninety percent (90%) of the individual zone or hunt tag quota shall be awarded using a Preference Point drawing."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 67,
+      "quote": "Deer - You lose all accumulated preference points"
+     }
+    ]
+   },
+   "notes": [
+    "No separate payment after the draw: CDFW prints one price for the '1st Deer Tag/Application' and no payment deadline for drawn deer tags; the tag is mailed (call CDFW if it has not come by July 2, 2026)."
+   ],
+   "state": "CA",
+   "year": 2026,
+   "sources": {
+    "apply_open": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 18,
+      "quote": "The Big Game Drawing application period begins April 15, 2026."
+     }
+    ],
+    "apply_close": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 18,
+      "quote": "All transactions for Big Game Drawing entries must be completed before midnight on June 2, 2026."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 14,
+      "quote": "All sales transactions for the Big Game Drawing must be completed before midnight on June 2, 2026."
+     }
+    ],
+    "results": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 20,
+      "quote": "CDFW will conduct the drawing within 10 business days of the application deadline."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 20,
+      "quote": "Applicants may look up their drawing results on or around June 15, 2026"
+     }
+    ],
+    "where": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 18,
+      "quote": "Applicants can apply for the Big Game Drawing at any CDFW license sales office, license agent, online at licenses.wildlife.ca.gov/InternetSales or by telephone sales at (800) 565-1458."
+     }
+    ],
+    "what_you_apply_for": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 18,
+      "quote": "You will need to purchase a California hunting license and the appropriate Big Game Drawing Tag Applications"
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 18,
+      "quote": "Provide the sales clerk the 2026 hunting items you would like to apply for (see the list of items from the previous column) and the hunt code for each tag application for which you want to apply."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 18,
+      "quote": "See page 32 for deer hunt codes."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 16,
+      "quote": "To apply for a premium deer hunt tag, hunters must apply in the Big Game Drawing using a First-Deer Tag Drawing Application."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 17,
+      "quote": "First Choice – Premium Deer Hunts or PD (Point Deer) – The preference point code may be used as the first choice to obtain a preference point without competing in the first choice round of the drawing."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 17,
+      "quote": "Second and Third Choice – Second and third hunt choices are optional and may be a premium deer, restricted deer or unrestricted deer hunt tag."
+     }
+    ],
+    "choices": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 14,
+      "quote": "First-Deer Tag Drawing Application:"
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 14,
+      "quote": "1st Choice"
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 14,
+      "quote": "3rd Choice"
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 21,
+      "quote": "All remaining unsuccessful applicants are sorted once again by third choice tag, in random number order (starting with the lowest random number to the highest random number), and any remaining tags are awarded without consideration of accumulated points."
+     },
+     {
+      "file": "wildlife.ca.gov_Licensing_Hunting_Big-Game.html",
+      "page": null,
+      "quote": "Why can't I submit the same hunt choice more than once on my deer tag drawing application?"
+     }
+    ],
+    "points": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 20,
+      "quote": "Under a Modified Preference Point System drawing, tag quotas for each hunt are split into two portions: one portion awarded by preference point drawings; the other portion awarded in Draw-By-Choice drawings."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 21,
+      "quote": "Ninety percent (90%) of the individual zone or hunt tag quota shall be awarded using a Preference Point drawing."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 21,
+      "quote": "Ten percent (10%) of the individual zone or hunt tag quota shall be awarded using a Draw-by-Choice drawing."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 21,
+      "quote": "For zones or hunts with quotas less than ten (10) tags, one (1) tag shall be awarded using a Draw-by-Choice drawing."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 20,
+      "quote": "Sort all applications according to the first choice tag, then preference point totals, and then random number."
+     },
+     {
+      "file": "wildlife.ca.gov_Licensing_Hunting_Big-Game.html",
+      "page": null,
+      "quote": "You may earn one preference point per year, per species, as follows: Deer – earn one preference point if you apply for the premium deer tag drawing but are not drawn for your first choice premium tag. Elk, pronghorn and bighorn sheep – earn one preference point for each species you apply for and was not drawn for the tag."
+     },
+     {
+      "file": "wildlife.ca.gov_Licensing_Hunting_Big-Game.html",
+      "page": null,
+      "quote": "Deer – You lose all accumulated preference points when you are drawn for a premium tag as your first choice."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 68,
+      "quote": "You also lose all accumulated preference points for any species if you do not participate in the drawing for that species for five (5) consecutive years."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 18,
+      "quote": "For the 2026 Big Game Drawing, 24 is the maximum number of preference points for any species a hunter can have."
+     },
+     {
+      "file": "wildlife.ca.gov_Licensing_Hunting_Big-Game.html",
+      "page": null,
+      "quote": "If you are not drawn for your first choice premium tag, you earn one preference point, even if you are drawn for a premium tag as your second or third choice."
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 15,
+      "quote": "Applicants for deer tags must be at least 12 years of age on or before July 1 of the license year for which they are applying or at the time of application if they are applying after July 1."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 7,
+      "quote": "Resident 1st Deer Tag/Application $42.38"
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 7,
+      "quote": "Nonresident 1st Deer Tag/Application $377.35"
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 18,
+      "quote": "Hunter education information must already be on file in your ALDS profile."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 10,
+      "quote": "A 2-Day Nonresident California Hunting License is not valid to hunt bighorn sheep, bear, deer, elk, or pronghorn."
+     }
+    ],
+    "blocks": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 16,
+      "quote": "Hunters may only obtain one premium hunt tag per license year."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 15,
+      "quote": "Hunters may obtain two deer tags per license year."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 15,
+      "quote": "Persons convicted of a deer violation during the 2025-26 license year may not apply for deer tags in 2026-27."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 39,
+      "quote": "Hunters who have a premium or restricted First Deer Tag will have to wait until August 2, 2026 at 8 a.m. to apply for a restricted deer hunt tag as their Second Deer Tag."
+     }
+    ],
+    "if_not_drawn": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 21,
+      "quote": "Applicants unsuccessful for any of their hunt choices will be notified of available tags so they may reapply."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 20,
+      "quote": "Unsuccessful deer tag applicants will also be mailed unsuccessful deer tag notices by July 2, 2026."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 17,
+      "quote": "If any premium deer hunt tags remain after the Big Game Drawing, First-Deer Tag applicants may apply for any leftover premium deer hunt tags starting at 8:00 a.m. on July 2, 2026."
+     }
+    ],
+    "group_rules": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 18,
+      "quote": "The maximum number of party members for deer is six (6). For elk and pronghorn, only residents may apply as a party of two. Hunters cannot apply as a party for bighorn sheep."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 19,
+      "quote": "Hunters joining an existing party will be assigned the same tag choices in the same order as the party leader and all party members will be linked in the drawing together."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 20,
+      "quote": "Determine the preference point value for party applications by averaging all party members' preference points (total preference points of the party divided by the number of party members). Preference point averages are not rounded up or down."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 21,
+      "quote": "Deer tag party applications are not split to meet the tag quota if the number of party members exceeds the number of available tags."
+     },
+     {
+      "file": "wildlife.ca.gov_Licensing_Hunting_Big-Game.html",
+      "page": null,
+      "quote": "Can a member of my party be a nonresident or junior hunter?"
+     }
+    ],
+    "buy_by": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 20,
+      "quote": "Deer tags awarded through the Big Game Drawing will be mailed to successful applicants as soon as possible after the drawing. If you do not receive your tag by July 2, 2026, please contact your nearest CDFW license sales office."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 7,
+      "quote": "Resident 1st Deer Tag/Application $42.38"
+     }
+    ],
+    "refund_rules": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 16,
+      "quote": "Deer Tag Drawing Application fees are nonrefundable once the deer tag application has been entered into the Big Game Drawing or a deer tag has been issued regardless of closures of any zone or hunt due to fire, weather or other natural disasters."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 20,
+      "quote": "Unsuccessful nonresidents may request a refund of the difference between the fees paid for a nonresident and a resident Deer Tag Drawing Application, if the application was submitted and a deer tag was not issued"
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 20,
+      "quote": "Refund requests shall be submitted on or before March 1, each year, to CDFW’s License and Revenue Branch"
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 16,
+      "quote": "Premium deer tags cannot be exchanged."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 16,
+      "quote": "Tag holders unable to hunt may return their premium first-choice deer tag via mail to the CDFW License and Revenue Branch before the season starts, along with a written request to have their preference points reinstated."
+     },
+     {
+      "file": "wildlife.ca.gov_Licensing_Hunting_Big-Game.html",
+      "page": null,
+      "quote": "The tag holder must return their unfilled tag with their written request postmarked on or prior to February 28 of the current license year for which the tag is valid."
+     }
+    ],
+    "code_format": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 18,
+      "quote": "Provide the sales clerk the 2026 hunting items you would like to apply for (see the list of items from the previous column) and the hunt code for each tag application for which you want to apply."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 18,
+      "quote": "See page 32 for deer hunt codes."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 32,
+      "quote": "PD Preference Point Only - Deer"
+     }
+    ],
+    "fees": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 7,
+      "quote": "Resident 1st Deer Tag/Application $42.38"
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 7,
+      "quote": "Nonresident 1st Deer Tag/Application $377.35"
+     }
+    ]
+   }
+  },
+  {
+   "draw_id": "CA-DEER-LEFTOVER-2026",
+   "name": "Leftover premium deer tags (first come, first served)",
+   "kind": "leftover sale",
+   "species": [
+    "deer"
+   ],
+   "residency": "both",
+   "season_year": 2026,
+   "status": "published",
+   "status_basis": null,
+   "rules_as_of": null,
+   "landowners_only": false,
+   "apply_open": {
+    "date": "2026-07-02",
+    "time": "8:00 a.m.",
+    "time_zone": "not printed (CDFW gives clock times with no time zone)",
+    "as_printed": "8:00 a.m. on July 2, 2026",
+    "note": "With a First-Deer Tag. For a Second-Deer Tag the Digest prints two dates (see notes)."
+   },
+   "apply_close": null,
+   "results": null,
+   "buy_by": null,
+   "what_you_apply_for": "A premium deer hunt that did not fill in the drawing, by its hunt code, bought as your deer tag at a license office, agent, online or by phone. No points are used.",
+   "code_format": {
+    "pattern": "^(?:PD|AO|[ABC]|D\\d{1,2}(?:-\\d)?|X\\d{1,2}[ABC]?|G\\d{1,2}|MA?\\d{1,2}|A\\d{1,2}|J\\d{1,2})$",
+    "description": "The deer Hunt Code (premium hunts, Digest pages 32 to 38).",
+    "examples": [
+     "X9A",
+     "G1",
+     "J10"
+    ]
+   },
+   "codes": null,
+   "takes_codes": true,
+   "hunts_not_listed_reason": null,
+   "choices": null,
+   "points": "No points are used. Whether buying a leftover premium tag costs deer points: not printed.",
+   "who_can_apply": "Anyone who may hold a deer tag (residents and nonresidents) and has not already used both deer tags.",
+   "blocks": "One premium deer tag per license year.",
+   "if_not_drawn": null,
+   "group_rules": null,
+   "refund_rules": null,
+   "fees": {
+    "resident_license": {
+     "item": "Resident Hunting License",
+     "price": "$64.54",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 7,
+      "quote": "Resident Hunting License $64.54"
+     }
+    },
+    "nonresident_license": {
+     "item": "Nonresident Hunting License",
+     "price": "$225.46",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 7,
+      "quote": "Nonresident Hunting License $225.46"
+     }
+    },
+    "junior_license": {
+     "item": "Junior Hunting License",
+     "price": "$17.02",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 7,
+      "quote": "Junior Hunting License $17.02"
+     }
+    },
+    "resident": [
+     {
+      "item": "Resident 1st Deer Tag/Application",
+      "price": "$42.38",
+      "source": {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 7,
+       "quote": "Resident 1st Deer Tag/Application $42.38"
+      }
+     }
+    ],
+    "nonresident": [
+     {
+      "item": "Nonresident 1st Deer Tag/Application",
+      "price": "$377.35",
+      "source": {
+       "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+       "page": 7,
+       "quote": "Nonresident 1st Deer Tag/Application $377.35"
+      }
+     }
+    ]
+   },
+   "periods": null,
+   "last_published": null,
+   "requires": [
+    {
+     "step": 1,
+     "residency": "both",
+     "what": "Hunter education: first-time license buyers must show proof of hunter education.",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "CDFW does not say",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 10,
+      "quote": "First-time applicants applying for a hunting license through the CDFW’s ALDS must present one of the following as evidence of hunter education when applying for a California hunting license:"
+     }
+    },
+    {
+     "step": 2,
+     "residency": "resident",
+     "what": "Hold a California hunting license (Resident, or Junior if under 16) along with the deer tag.",
+     "draw_id": null,
+     "license": "Resident Hunting License",
+     "when": "must hold when hunting",
+     "if_not_met": "CDFW does not say",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 15,
+      "quote": "In addition to a valid California hunting license, deer tags are also required and must be in possession when taking deer."
+     }
+    },
+    {
+     "step": 3,
+     "residency": "nonresident",
+     "what": "Hold a California hunting license (Nonresident, or Junior if under 16) along with the deer tag.",
+     "draw_id": null,
+     "license": "Nonresident Hunting License",
+     "when": "must hold when hunting",
+     "if_not_met": "CDFW does not say",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 15,
+      "quote": "In addition to a valid California hunting license, deer tags are also required and must be in possession when taking deer."
+     }
+    },
+    {
+     "step": 4,
+     "residency": "nonresident",
+     "what": "The Two-Day Nonresident Hunting License does not count for deer or bear.",
+     "draw_id": null,
+     "license": "Two-Day Nonresident Hunting License",
+     "when": "must hold when hunting",
+     "if_not_met": "A 2-Day Nonresident California Hunting License is not valid to hunt bighorn sheep, bear, deer, elk, or pronghorn.",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 10,
+      "quote": "A 2-Day Nonresident California Hunting License is not valid to hunt bighorn sheep, bear, deer, elk, or pronghorn."
+     },
+     "if_not_met_source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 10,
+      "quote": "A 2-Day Nonresident California Hunting License is not valid to hunt bighorn sheep, bear, deer, elk, or pronghorn."
+     }
+    },
+    {
+     "step": 5,
+     "residency": "both",
+     "what": "Be 12 or older on or before July 1, 2026 (or at the time of application if applying after July 1).",
+     "draw_id": null,
+     "license": null,
+     "when": "at application",
+     "if_not_met": "CDFW does not say",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 15,
+      "quote": "Applicants for deer tags must be at least 12 years of age on or before July 1 of the license year for which they are applying or at the time of application if they are applying after July 1."
+     }
+    },
+    {
+     "step": 6,
+     "residency": "both",
+     "what": "No deer violation conviction during the 2025-26 license year.",
+     "draw_id": null,
+     "license": null,
+     "when": "at application",
+     "if_not_met": "Persons convicted of a deer violation during the 2025-26 license year may not apply for deer tags in 2026-27.",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 15,
+      "quote": "Persons convicted of a deer violation during the 2025-26 license year may not apply for deer tags in 2026-27."
+     },
+     "if_not_met_source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 15,
+      "quote": "Persons convicted of a deer violation during the 2025-26 license year may not apply for deer tags in 2026-27."
+     }
+    },
+    {
+     "step": 7,
+     "residency": "both",
+     "what": "For a Second-Deer Tag: the First-Deer Tag Drawing Application (CA-BGD-DEER-2026) or a First-Deer Tag must be bought first or at the same time.",
+     "draw_id": null,
+     "license": null,
+     "when": "must buy before applying",
+     "if_not_met": "CDFW does not say",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 15,
+      "quote": "A First-Deer Tag Drawing Application or First-Deer Tag must be purchased before or at the same time as a Second-Deer Tag Drawing Application (junior hunters only) or Second-Deer Tag."
+     }
+    },
+    {
+     "step": 8,
+     "residency": "both",
+     "what": "First-Deer Tag: leftover premium tags from 8:00 a.m. July 2, 2026, after the Big Game Drawing.",
+     "draw_id": "CA-BGD-DEER-2026",
+     "license": null,
+     "when": "wait until a date",
+     "if_not_met": "CDFW does not say",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 17,
+      "quote": "If any premium deer hunt tags remain after the Big Game Drawing, First-Deer Tag applicants may apply for any leftover premium deer hunt tags starting at 8:00 a.m. on July 2, 2026."
+     }
+    },
+    {
+     "step": 9,
+     "residency": "both",
+     "what": "Second-Deer Tag: remaining deer tags from 8:00 a.m. July 2, 2026 (the Digest also prints August 2 for leftover premium tags on a Second-Deer Tag).",
+     "draw_id": null,
+     "license": null,
+     "when": "wait until a date",
+     "if_not_met": "CDFW does not say",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 17,
+      "quote": "Starting at 8:00 a.m. on July 2, 2026 all Second-Deer Tag applicants may apply for any remaining deer tag"
+     }
+    },
+    {
+     "step": 10,
+     "residency": "both",
+     "what": "Only one premium hunt tag a year: a hunter who already holds one cannot get a leftover premium tag.",
+     "draw_id": null,
+     "license": null,
+     "when": "at application",
+     "if_not_met": "Hunters may only obtain one premium hunt tag per license year.",
+     "source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 16,
+      "quote": "Hunters may only obtain one premium hunt tag per license year."
+     },
+     "if_not_met_source": {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 16,
+      "quote": "Hunters may only obtain one premium hunt tag per license year."
+     }
+    }
+   ],
+   "points_step": {
+    "system": "no points",
+    "which_step": null,
+    "basis": "No points are used. Whether buying a leftover premium tag costs deer points: not printed.",
+    "sources": []
+   },
+   "notes": [
+    "AGENCY TEXT DISAGREES (Digest page 17): one line says leftover premium tags are issued to Second-Deer Tag holders on August 2, 2026; the next paragraph says all Second-Deer Tag applicants may apply for any remaining deer tag from 8:00 a.m. July 2, 2026. First-Deer Tag: July 2, 2026 in both places.",
+    "As of December 2, 2026 CDFW's Available Deer Tags list shows only the 'PLM Exchange' item: no leftover premium tags were left for 2026."
+   ],
+   "state": "CA",
+   "year": 2026,
+   "sources": {
+    "apply_open": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 17,
+      "quote": "If any premium deer hunt tags remain after the Big Game Drawing, First-Deer Tag applicants may apply for any leftover premium deer hunt tags starting at 8:00 a.m. on July 2, 2026."
+     },
+     {
+      "file": "wildlife.ca.gov_Licensing_Hunting_Big-Game.html",
+      "page": null,
+      "quote": "If available, leftover premium deer tags will be issued on July 2 at 8:00 a.m."
+     },
+     {
+      "file": "wildlife.ca.gov_Licensing_Hunting_Big-Game.html",
+      "page": null,
+      "quote": "Leftover premium deer tags are issued online at any CDFW license sales offices and license agents on a first-come, first-served basis."
+     }
+    ],
+    "second_tag": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 17,
+      "quote": "Leftover Premium Deer Hunt Tags issued on August 2, 2026."
+     },
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 17,
+      "quote": "Starting at 8:00 a.m. on July 2, 2026 all Second-Deer Tag applicants may apply for any remaining deer tag regardless if you have been issued a premium or restricted deer tag already."
+     }
+    ],
+    "status_now": [
+     {
+      "file": "CA_Available_Deer_Tags_doc30896.pdf",
+      "page": 1,
+      "quote": "As of December 2, 2026, at 9 AM, the following deer tag item is available for purchase:"
+     },
+     {
+      "file": "CA_Available_Deer_Tags_doc30896.pdf",
+      "page": 1,
+      "quote": "PLM EXCHANGE"
+     }
+    ],
+    "blocks": [
+     {
+      "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+      "page": 16,
+      "quote": "Hunters may only obtain one premium hunt tag per license year."
+     }
+    ]
+   }
+  }
+ ]
+}

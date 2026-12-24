@@ -288,6 +288,8 @@ test('shards: every hunt once, public shards and Hunt Finder lists carry no paid
     // When dist/ was built, check its public western files too.
     if (existsSync(join('dist', 'data', 'w'))) {
       for (const slug of readdirSync(join('dist', 'data', 'w')).filter((n) => !n.endsWith('.json'))) {
+        // Idaho (its own app pack) has only the Western planner's public inputs here (tests/western-plan.test.mjs).
+        if (slug === 'idaho') { assert.deepEqual(readdirSync(join('dist', 'data', 'w', slug)), ['planner']); continue; }
         const finder = JSON.parse(readFileSync(join('dist', 'data', 'w', slug, 'index.json'), 'utf8'));
         for (const k of keysDeep(finder)) assert.ok(!banned.has(k), `dist ${slug}: ${k}`);
       }

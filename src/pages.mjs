@@ -16,7 +16,7 @@ try {
 // Section modules written by other areas, each exporting pages() → [{path, ...}]. Each is optional: a module
 // that does not exist yet is skipped, so the build works while they are written. Any other error is real and
 // stops the build. Their pages are added after this file's own; a duplicate path is skipped (first one wins).
-const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs'];
+const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './plan-pages.mjs'];
 const SECTIONS = [];
 for (const spec of SECTION_MODULES) {
   try {
@@ -535,6 +535,7 @@ ${app('compare')}`
       <li>Season overlaps flagged across states</li>
       <li>Updates as each year’s draw results come in</li>
     </ul>
+    <div class="callout"><strong>Hunting other western states?</strong> The <a href="/plan/">Western planner</a> plans 11 more states for the next 20 years: points in every state, deadlines, costs and same-year rules.</div>
   </div>
   <div id="planner" data-states='${esc(JSON.stringify(finderStates))}'>
     <div class="empty-state">

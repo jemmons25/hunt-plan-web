@@ -1,0 +1,2466 @@
+{
+ "state": "UT",
+ "file": "odds",
+ "format": "_shared/APP_FORMAT.md",
+ "join_key_used": "hunt_id",
+ "fixture_of": {
+  "path": "/home/user/huntplan-states/UTHUNTPLAN/app/odds.json",
+  "records_selected": 6,
+  "original_indexes": [
+   316,
+   317,
+   712,
+   713,
+   1460,
+   1461
+  ],
+  "selection": "EB3000 elk, DB1502 deer, DB1000 deer"
+ },
+ "record_count": 6,
+ "records": [
+  {
+   "state": "UT",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "DB1000",
+   "species": "deer",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": 452,
+   "tags_available": 8,
+   "tags_drawn_first_choice": 8,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 1.8,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Utah Division of Wildlife Resources.",
+   "lowest_point_level_drawn": 11,
+   "by_point_level": [
+    {
+     "point_level": 0,
+     "applicants": 34,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 1,
+     "applicants": 23,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 2,
+     "applicants": 20,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 3,
+     "applicants": 23,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 4,
+     "applicants": 40,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 5,
+     "applicants": 29,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 6,
+     "applicants": 31,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 7,
+     "applicants": 17,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 8,
+     "applicants": 29,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 9,
+     "applicants": 25,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 10,
+     "applicants": 27,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 11,
+     "applicants": 16,
+     "drawn": 1,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 6.2,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 1
+     }
+    },
+    {
+     "point_level": 12,
+     "applicants": 16,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 13,
+     "applicants": 11,
+     "drawn": 1,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 9.1,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 1
+     }
+    },
+    {
+     "point_level": 14,
+     "applicants": 23,
+     "drawn": 1,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 4.3,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 1
+     }
+    },
+    {
+     "point_level": 15,
+     "applicants": 20,
+     "drawn": 1,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 5,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 1
+     }
+    },
+    {
+     "point_level": 16,
+     "applicants": 10,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 17,
+     "applicants": 8,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 18,
+     "applicants": 8,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 19,
+     "applicants": 12,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 20,
+     "applicants": 8,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 21,
+     "applicants": 6,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 22,
+     "applicants": 9,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 23,
+     "applicants": 6,
+     "drawn": 3,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 50,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 3,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 24,
+     "applicants": 1,
+     "drawn": 1,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 1,
+      "regular_round_permits": 0
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":0.0,\"Point\":0.0,\"ParticipantCount\":34,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":1.0,\"Point\":1.0,\"ParticipantCount\":23,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":2.0,\"Point\":2.0,\"ParticipantCount\":20,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":3.0,\"Point\":3.0,\"ParticipantCount\":23,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":4.0,\"Point\":4.0,\"ParticipantCount\":40,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":5.0,\"Point\":5.0,\"ParticipantCount\":29,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":6.0,\"Point\":6.0,\"ParticipantCount\":31,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":7.0,\"Point\":7.0,\"ParticipantCount\":17,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":8.0,\"Point\":8.0,\"ParticipantCount\":29,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":9.0,\"Point\":9.0,\"ParticipantCount\":25,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":10.0,\"Point\":10.0,\"ParticipantCount\":27,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":11.0,\"Point\":11.0,\"ParticipantCount\":16,\"AllChoicesSuccessfulCount\":1,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":1,\"SuccessfulCount\":1,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":1,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":12.0,\"Point\":12.0,\"ParticipantCount\":16,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":13.0,\"Point\":13.0,\"ParticipantCount\":11,\"AllChoicesSuccessfulCount\":1,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":1,\"SuccessfulCount\":1,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":1,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":14.0,\"Point\":14.0,\"ParticipantCount\":23,\"AllChoicesSuccessfulCount\":1,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":1,\"SuccessfulCount\":1,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":1,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":15.0,\"Point\":15.0,\"ParticipantCount\":20,\"AllChoicesSuccessfulCount\":1,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":1,\"SuccessfulCount\":1,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":1,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":16.0,\"Point\":16.0,\"ParticipantCount\":10,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":17.0,\"Point\":17.0,\"ParticipantCount\":8,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":18.0,\"Point\":18.0,\"ParticipantCount\":8,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":19.0,\"Point\":19.0,\"ParticipantCount\":12,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":20.0,\"Point\":20.0,\"ParticipantCount\":8,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":21.0,\"Point\":21.0,\"ParticipantCount\":6,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":22.0,\"Point\":22.0,\"ParticipantCount\":9,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":23.0,\"Point\":23.0,\"ParticipantCount\":6,\"AllChoicesSuccessfulCount\":3,\"AllChoicesSuccessfulByMaxPointRoundCount\":3,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":3,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":3,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":24.0,\"Point\":24.0,\"ParticipantCount\":1,\"AllChoicesSuccessfulCount\":1,\"AllChoicesSuccessfulByMaxPointRoundCount\":1,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":1,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":1,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    }
+   ],
+   "extra": {
+    "drawing": "Big Game",
+    "page_hunt_type": "Limited-Entry Buck Deer",
+    "pools_in_rows": [
+     "all"
+    ],
+    "lowest_point_level_drawn_by_pool": {
+     "all": 11
+    },
+    "quota_fields_on_page": {
+     "QuotaQuantity": 9,
+     "ResidentQuotaQuantity": 8,
+     "NonResidentQuotaQuantity": 1,
+     "MaxPointRoundQuota": 4,
+     "RegularRoundQuota": 5,
+     "YouthQuotaQuantity": null
+    },
+    "page_shows_residents_and_nonresidents_together": false,
+    "page_views": [
+     {
+      "residency": "R",
+      "pool": "all",
+      "total_quota": 8,
+      "first_choice_permits": 8,
+      "first_choice_apps": 452,
+      "first_choice_success_shown": "1.77%"
+     }
+    ],
+    "page_views_note": "What the draw odds page shows on screen for this hunt, added up in the browser by the page's own script from the same rows (see scripts/draw_odds_2026_read_a.py). Not printed in the page's data.",
+    "name": "Henry Mtns",
+    "season_type": "controlled",
+    "hunt_type": "Premium Limited Entry",
+    "odds_source": "2026 draw odds page (utahdraws.com)",
+    "point_type": "bonus",
+    "odds_published_text": null,
+    "computed": true,
+    "source": {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "25 OddsList rows for hunt DB1000, residents"
+    }
+   }
+  },
+  {
+   "state": "UT",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "DB1000",
+   "species": "deer",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 620,
+   "tags_available": 1,
+   "tags_drawn_first_choice": 1,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 0.2,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Utah Division of Wildlife Resources.",
+   "lowest_point_level_drawn": 17,
+   "by_point_level": [
+    {
+     "point_level": 0,
+     "applicants": 48,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 1,
+     "applicants": 29,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 2,
+     "applicants": 44,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 3,
+     "applicants": 38,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 4,
+     "applicants": 27,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 5,
+     "applicants": 34,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 6,
+     "applicants": 34,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 7,
+     "applicants": 38,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 8,
+     "applicants": 30,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 9,
+     "applicants": 32,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 10,
+     "applicants": 31,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 11,
+     "applicants": 21,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 12,
+     "applicants": 26,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 13,
+     "applicants": 19,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 14,
+     "applicants": 22,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 15,
+     "applicants": 21,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 16,
+     "applicants": 26,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 17,
+     "applicants": 54,
+     "drawn": 1,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 1.9,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 1
+     }
+    },
+    {
+     "point_level": 18,
+     "applicants": 12,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 19,
+     "applicants": 8,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 20,
+     "applicants": 7,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 21,
+     "applicants": 6,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 22,
+     "applicants": 4,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 23,
+     "applicants": 1,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 24,
+     "applicants": 4,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 25,
+     "applicants": 4,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 27,
+     "applicants": 0,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": null,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":0.0,\"Point\":0.0,\"ParticipantCount\":48,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":1.0,\"Point\":1.0,\"ParticipantCount\":29,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":2.0,\"Point\":2.0,\"ParticipantCount\":44,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":3.0,\"Point\":3.0,\"ParticipantCount\":38,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":4.0,\"Point\":4.0,\"ParticipantCount\":27,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":5.0,\"Point\":5.0,\"ParticipantCount\":34,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":6.0,\"Point\":6.0,\"ParticipantCount\":34,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":7.0,\"Point\":7.0,\"ParticipantCount\":38,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":8.0,\"Point\":8.0,\"ParticipantCount\":30,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":9.0,\"Point\":9.0,\"ParticipantCount\":32,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":10.0,\"Point\":10.0,\"ParticipantCount\":31,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":11.0,\"Point\":11.0,\"ParticipantCount\":21,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":12.0,\"Point\":12.0,\"ParticipantCount\":26,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":13.0,\"Point\":13.0,\"ParticipantCount\":19,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":14.0,\"Point\":14.0,\"ParticipantCount\":22,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":15.0,\"Point\":15.0,\"ParticipantCount\":21,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":16.0,\"Point\":16.0,\"ParticipantCount\":26,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":17.0,\"Point\":17.0,\"ParticipantCount\":54,\"AllChoicesSuccessfulCount\":1,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":1,\"SuccessfulCount\":1,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":1,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":18.0,\"Point\":18.0,\"ParticipantCount\":12,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":19.0,\"Point\":19.0,\"ParticipantCount\":8,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":20.0,\"Point\":20.0,\"ParticipantCount\":7,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":21.0,\"Point\":21.0,\"ParticipantCount\":6,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":22.0,\"Point\":22.0,\"ParticipantCount\":4,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":23.0,\"Point\":23.0,\"ParticipantCount\":1,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":24.0,\"Point\":24.0,\"ParticipantCount\":4,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":25.0,\"Point\":25.0,\"ParticipantCount\":4,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "{\"HuntID\":1288,\"PreferencePoint\":27.0,\"Point\":27.0,\"ParticipantCount\":0,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    }
+   ],
+   "extra": {
+    "drawing": "Big Game",
+    "page_hunt_type": "Limited-Entry Buck Deer",
+    "pools_in_rows": [
+     "all"
+    ],
+    "lowest_point_level_drawn_by_pool": {
+     "all": 17
+    },
+    "quota_fields_on_page": {
+     "QuotaQuantity": 9,
+     "ResidentQuotaQuantity": 8,
+     "NonResidentQuotaQuantity": 1,
+     "MaxPointRoundQuota": 4,
+     "RegularRoundQuota": 5,
+     "YouthQuotaQuantity": null
+    },
+    "page_shows_residents_and_nonresidents_together": false,
+    "page_views": [
+     {
+      "residency": "NR",
+      "pool": "all",
+      "total_quota": 1,
+      "first_choice_permits": 1,
+      "first_choice_apps": 620,
+      "first_choice_success_shown": "0.16%"
+     }
+    ],
+    "page_views_note": "What the draw odds page shows on screen for this hunt, added up in the browser by the page's own script from the same rows (see scripts/draw_odds_2026_read_a.py). Not printed in the page's data.",
+    "name": "Henry Mtns",
+    "season_type": "controlled",
+    "hunt_type": "Premium Limited Entry",
+    "odds_source": "2026 draw odds page (utahdraws.com)",
+    "point_type": "bonus",
+    "odds_published_text": null,
+    "computed": true,
+    "source": {
+     "file": "ud2026_drawodds_biggame_mht8.json",
+     "page": null,
+     "line": "27 OddsList rows for hunt DB1000, nonresidents"
+    }
+   }
+  },
+  {
+   "state": "UT",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "DB1502",
+   "species": "deer",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": 1032,
+   "tags_available": 836,
+   "tags_drawn_first_choice": 954,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 92.4,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Utah Division of Wildlife Resources.",
+   "lowest_point_level_drawn": 0,
+   "by_point_level": [
+    {
+     "point_level": 0,
+     "applicants": 818,
+     "drawn": 740,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 90.5,
+     "extra": {
+      "pool": "adult",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 740
+     }
+    },
+    {
+     "point_level": 1,
+     "applicants": 143,
+     "drawn": 143,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "pool": "adult",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 143
+     }
+    },
+    {
+     "point_level": 2,
+     "applicants": 24,
+     "drawn": 24,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "pool": "adult",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 24
+     }
+    },
+    {
+     "point_level": 3,
+     "applicants": 8,
+     "drawn": 8,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "pool": "adult",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 8
+     }
+    },
+    {
+     "point_level": 4,
+     "applicants": 4,
+     "drawn": 4,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "pool": "adult",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 4
+     }
+    },
+    {
+     "point_level": 0,
+     "applicants": 32,
+     "drawn": 32,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "pool": "youth",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 32
+     }
+    },
+    {
+     "point_level": 1,
+     "applicants": 1,
+     "drawn": 1,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "pool": "youth",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 1
+     }
+    },
+    {
+     "point_level": 2,
+     "applicants": 2,
+     "drawn": 2,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "pool": "youth",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 2
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "ud2026_drawodds_biggame_mht5.json",
+     "page": null,
+     "line": "{\"HuntID\":1184,\"PreferencePoint\":0.0,\"Point\":0.0,\"ParticipantCount\":818,\"AllChoicesSuccessfulCount\":740,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":740,\"SuccessfulCount\":740,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":740,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":25,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht5.json",
+     "page": null,
+     "line": "{\"HuntID\":1184,\"PreferencePoint\":1.0,\"Point\":1.0,\"ParticipantCount\":143,\"AllChoicesSuccessfulCount\":143,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":143,\"SuccessfulCount\":143,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":143,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht5.json",
+     "page": null,
+     "line": "{\"HuntID\":1184,\"PreferencePoint\":2.0,\"Point\":2.0,\"ParticipantCount\":24,\"AllChoicesSuccessfulCount\":24,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":24,\"SuccessfulCount\":24,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":24,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht5.json",
+     "page": null,
+     "line": "{\"HuntID\":1184,\"PreferencePoint\":3.0,\"Point\":3.0,\"ParticipantCount\":8,\"AllChoicesSuccessfulCount\":8,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":8,\"SuccessfulCount\":8,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":8,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht5.json",
+     "page": null,
+     "line": "{\"HuntID\":1184,\"PreferencePoint\":4.0,\"Point\":4.0,\"ParticipantCount\":4,\"AllChoicesSuccessfulCount\":4,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":4,\"SuccessfulCount\":4,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":4,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht5.json",
+     "page": null,
+     "line": "{\"HuntID\":1184,\"PreferencePoint\":0.0,\"Point\":0.0,\"ParticipantCount\":32,\"AllChoicesSuccessfulCount\":32,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":32,\"SuccessfulCount\":32,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":32,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":true,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht5.json",
+     "page": null,
+     "line": "{\"HuntID\":1184,\"PreferencePoint\":1.0,\"Point\":1.0,\"ParticipantCount\":1,\"AllChoicesSuccessfulCount\":1,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":1,\"SuccessfulCount\":1,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":1,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":true,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht5.json",
+     "page": null,
+     "line": "{\"HuntID\":1184,\"PreferencePoint\":2.0,\"Point\":2.0,\"ParticipantCount\":2,\"AllChoicesSuccessfulCount\":2,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":2,\"SuccessfulCount\":2,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":2,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":true,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    }
+   ],
+   "extra": {
+    "drawing": "Big Game",
+    "page_hunt_type": "General-Season Buck Deer",
+    "pools_in_rows": [
+     "adult",
+     "youth"
+    ],
+    "lowest_point_level_drawn_by_pool": {
+     "adult": 0,
+     "youth": 0
+    },
+    "quota_fields_on_page": {
+     "QuotaQuantity": 991,
+     "ResidentQuotaQuantity": 836,
+     "NonResidentQuotaQuantity": 93,
+     "MaxPointRoundQuota": 0,
+     "RegularRoundQuota": 719,
+     "YouthQuotaQuantity": 198
+    },
+    "page_shows_residents_and_nonresidents_together": false,
+    "page_views": [
+     {
+      "residency": "R",
+      "pool": "adult",
+      "total_quota": 836,
+      "first_choice_permits": 919,
+      "first_choice_apps": 997,
+      "first_choice_success_shown": "92.18%"
+     },
+     {
+      "residency": "R",
+      "pool": "youth",
+      "total_quota": 189,
+      "first_choice_permits": 35,
+      "first_choice_apps": 35,
+      "first_choice_success_shown": "100.00%"
+     }
+    ],
+    "page_views_note": "What the draw odds page shows on screen for this hunt, added up in the browser by the page's own script from the same rows (see scripts/draw_odds_2026_read_a.py). Not printed in the page's data.",
+    "name": "Cache",
+    "season_type": "general",
+    "hunt_type": "General Season",
+    "odds_source": "2026 draw odds page (utahdraws.com)",
+    "point_type": "preference",
+    "odds_published_text": null,
+    "computed": true,
+    "source": {
+     "file": "ud2026_drawodds_biggame_mht5.json",
+     "page": null,
+     "line": "8 OddsList rows for hunt DB1502, residents"
+    }
+   }
+  },
+  {
+   "state": "UT",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "DB1502",
+   "species": "deer",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 29,
+   "tags_available": 93,
+   "tags_drawn_first_choice": 29,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 100,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Utah Division of Wildlife Resources.",
+   "lowest_point_level_drawn": 0,
+   "by_point_level": [
+    {
+     "point_level": 0,
+     "applicants": 24,
+     "drawn": 24,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "pool": "adult",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 24
+     }
+    },
+    {
+     "point_level": 1,
+     "applicants": 3,
+     "drawn": 3,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "pool": "adult",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 3
+     }
+    },
+    {
+     "point_level": 2,
+     "applicants": 1,
+     "drawn": 1,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "pool": "adult",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 1
+     }
+    },
+    {
+     "point_level": 0,
+     "applicants": 1,
+     "drawn": 1,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "pool": "youth",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 1
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "ud2026_drawodds_biggame_mht5.json",
+     "page": null,
+     "line": "{\"HuntID\":1184,\"PreferencePoint\":0.0,\"Point\":0.0,\"ParticipantCount\":24,\"AllChoicesSuccessfulCount\":32,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":32,\"SuccessfulCount\":24,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":24,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":1,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht5.json",
+     "page": null,
+     "line": "{\"HuntID\":1184,\"PreferencePoint\":1.0,\"Point\":1.0,\"ParticipantCount\":3,\"AllChoicesSuccessfulCount\":3,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":3,\"SuccessfulCount\":3,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":3,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht5.json",
+     "page": null,
+     "line": "{\"HuntID\":1184,\"PreferencePoint\":2.0,\"Point\":2.0,\"ParticipantCount\":1,\"AllChoicesSuccessfulCount\":1,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":1,\"SuccessfulCount\":1,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":1,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht5.json",
+     "page": null,
+     "line": "{\"HuntID\":1184,\"PreferencePoint\":0.0,\"Point\":0.0,\"ParticipantCount\":1,\"AllChoicesSuccessfulCount\":1,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":1,\"SuccessfulCount\":1,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":1,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":true,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    }
+   ],
+   "extra": {
+    "drawing": "Big Game",
+    "page_hunt_type": "General-Season Buck Deer",
+    "pools_in_rows": [
+     "adult",
+     "youth"
+    ],
+    "lowest_point_level_drawn_by_pool": {
+     "adult": 0,
+     "youth": 0
+    },
+    "quota_fields_on_page": {
+     "QuotaQuantity": 991,
+     "ResidentQuotaQuantity": 836,
+     "NonResidentQuotaQuantity": 93,
+     "MaxPointRoundQuota": 0,
+     "RegularRoundQuota": 719,
+     "YouthQuotaQuantity": 198
+    },
+    "page_shows_residents_and_nonresidents_together": false,
+    "page_views": [
+     {
+      "residency": "NR",
+      "pool": "adult",
+      "total_quota": 93,
+      "first_choice_permits": 28,
+      "first_choice_apps": 28,
+      "first_choice_success_shown": "100.00%"
+     },
+     {
+      "residency": "NR",
+      "pool": "youth",
+      "total_quota": 21,
+      "first_choice_permits": 1,
+      "first_choice_apps": 1,
+      "first_choice_success_shown": "100.00%"
+     }
+    ],
+    "page_views_note": "What the draw odds page shows on screen for this hunt, added up in the browser by the page's own script from the same rows (see scripts/draw_odds_2026_read_a.py). Not printed in the page's data.",
+    "name": "Cache",
+    "season_type": "general",
+    "hunt_type": "General Season",
+    "odds_source": "2026 draw odds page (utahdraws.com)",
+    "point_type": "preference",
+    "odds_published_text": null,
+    "computed": true,
+    "source": {
+     "file": "ud2026_drawodds_biggame_mht5.json",
+     "page": null,
+     "line": "4 OddsList rows for hunt DB1502, nonresidents"
+    }
+   }
+  },
+  {
+   "state": "UT",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "EB3000",
+   "species": "elk",
+   "residency": "R",
+   "pool": null,
+   "applicants_first_choice": 500,
+   "tags_available": 21,
+   "tags_drawn_first_choice": 21,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 4.2,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Utah Division of Wildlife Resources.",
+   "lowest_point_level_drawn": 1,
+   "by_point_level": [
+    {
+     "point_level": 0,
+     "applicants": 63,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 1,
+     "applicants": 58,
+     "drawn": 1,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 1.7,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 1
+     }
+    },
+    {
+     "point_level": 2,
+     "applicants": 41,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 3,
+     "applicants": 35,
+     "drawn": 1,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 2.9,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 1
+     }
+    },
+    {
+     "point_level": 4,
+     "applicants": 46,
+     "drawn": 2,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 4.3,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 2
+     }
+    },
+    {
+     "point_level": 5,
+     "applicants": 39,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 6,
+     "applicants": 24,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 7,
+     "applicants": 36,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 8,
+     "applicants": 30,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 9,
+     "applicants": 20,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 10,
+     "applicants": 17,
+     "drawn": 2,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 11.8,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 2
+     }
+    },
+    {
+     "point_level": 11,
+     "applicants": 12,
+     "drawn": 1,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 8.3,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 1
+     }
+    },
+    {
+     "point_level": 12,
+     "applicants": 14,
+     "drawn": 1,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 7.1,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 1
+     }
+    },
+    {
+     "point_level": 13,
+     "applicants": 12,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 14,
+     "applicants": 7,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 15,
+     "applicants": 4,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 16,
+     "applicants": 9,
+     "drawn": 2,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 22.2,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 2
+     }
+    },
+    {
+     "point_level": 17,
+     "applicants": 6,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 18,
+     "applicants": 3,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 19,
+     "applicants": 4,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 20,
+     "applicants": 4,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 21,
+     "applicants": 8,
+     "drawn": 3,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 37.5,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 3,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 22,
+     "applicants": 2,
+     "drawn": 2,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 2,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 23,
+     "applicants": 3,
+     "drawn": 3,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 3,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 24,
+     "applicants": 1,
+     "drawn": 1,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 1,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 25,
+     "applicants": 1,
+     "drawn": 1,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 1,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 28,
+     "applicants": 1,
+     "drawn": 1,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 1,
+      "regular_round_permits": 0
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":0.0,\"Point\":0.0,\"ParticipantCount\":63,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":1.0,\"Point\":1.0,\"ParticipantCount\":58,\"AllChoicesSuccessfulCount\":1,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":1,\"SuccessfulCount\":1,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":1,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":2.0,\"Point\":2.0,\"ParticipantCount\":41,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":3.0,\"Point\":3.0,\"ParticipantCount\":35,\"AllChoicesSuccessfulCount\":1,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":1,\"SuccessfulCount\":1,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":1,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":4.0,\"Point\":4.0,\"ParticipantCount\":46,\"AllChoicesSuccessfulCount\":2,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":2,\"SuccessfulCount\":2,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":2,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":5.0,\"Point\":5.0,\"ParticipantCount\":39,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":6.0,\"Point\":6.0,\"ParticipantCount\":24,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":7.0,\"Point\":7.0,\"ParticipantCount\":36,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":8.0,\"Point\":8.0,\"ParticipantCount\":30,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":9.0,\"Point\":9.0,\"ParticipantCount\":20,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":10.0,\"Point\":10.0,\"ParticipantCount\":17,\"AllChoicesSuccessfulCount\":2,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":2,\"SuccessfulCount\":2,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":2,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":11.0,\"Point\":11.0,\"ParticipantCount\":12,\"AllChoicesSuccessfulCount\":1,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":1,\"SuccessfulCount\":1,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":1,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":12.0,\"Point\":12.0,\"ParticipantCount\":14,\"AllChoicesSuccessfulCount\":1,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":1,\"SuccessfulCount\":1,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":1,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":13.0,\"Point\":13.0,\"ParticipantCount\":12,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":14.0,\"Point\":14.0,\"ParticipantCount\":7,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":15.0,\"Point\":15.0,\"ParticipantCount\":4,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":16.0,\"Point\":16.0,\"ParticipantCount\":9,\"AllChoicesSuccessfulCount\":2,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":2,\"SuccessfulCount\":2,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":2,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":17.0,\"Point\":17.0,\"ParticipantCount\":6,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":18.0,\"Point\":18.0,\"ParticipantCount\":3,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":19.0,\"Point\":19.0,\"ParticipantCount\":4,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":20.0,\"Point\":20.0,\"ParticipantCount\":4,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":21.0,\"Point\":21.0,\"ParticipantCount\":8,\"AllChoicesSuccessfulCount\":3,\"AllChoicesSuccessfulByMaxPointRoundCount\":3,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":3,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":3,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":22.0,\"Point\":22.0,\"ParticipantCount\":2,\"AllChoicesSuccessfulCount\":2,\"AllChoicesSuccessfulByMaxPointRoundCount\":2,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":2,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":2,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":23.0,\"Point\":23.0,\"ParticipantCount\":3,\"AllChoicesSuccessfulCount\":3,\"AllChoicesSuccessfulByMaxPointRoundCount\":3,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":3,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":3,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":24.0,\"Point\":24.0,\"ParticipantCount\":1,\"AllChoicesSuccessfulCount\":1,\"AllChoicesSuccessfulByMaxPointRoundCount\":1,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":1,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":1,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":25.0,\"Point\":25.0,\"ParticipantCount\":1,\"AllChoicesSuccessfulCount\":1,\"AllChoicesSuccessfulByMaxPointRoundCount\":1,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":1,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":1,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":28.0,\"Point\":28.0,\"ParticipantCount\":1,\"AllChoicesSuccessfulCount\":1,\"AllChoicesSuccessfulByMaxPointRoundCount\":1,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":1,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":1,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":1,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    }
+   ],
+   "extra": {
+    "drawing": "Big Game",
+    "page_hunt_type": "Limited-Entry Bull Elk",
+    "pools_in_rows": [
+     "all"
+    ],
+    "lowest_point_level_drawn_by_pool": {
+     "all": 1
+    },
+    "quota_fields_on_page": {
+     "QuotaQuantity": 24,
+     "ResidentQuotaQuantity": 21,
+     "NonResidentQuotaQuantity": 3,
+     "MaxPointRoundQuota": 13,
+     "RegularRoundQuota": 11,
+     "YouthQuotaQuantity": null
+    },
+    "page_shows_residents_and_nonresidents_together": false,
+    "page_views": [
+     {
+      "residency": "R",
+      "pool": "all",
+      "total_quota": 21,
+      "first_choice_permits": 21,
+      "first_choice_apps": 500,
+      "first_choice_success_shown": "4.20%"
+     }
+    ],
+    "page_views_note": "What the draw odds page shows on screen for this hunt, added up in the browser by the page's own script from the same rows (see scripts/draw_odds_2026_read_a.py). Not printed in the page's data.",
+    "name": "Beaver, East",
+    "season_type": "controlled",
+    "hunt_type": "Limited Entry",
+    "odds_source": "2026 draw odds page (utahdraws.com)",
+    "point_type": "bonus",
+    "odds_published_text": null,
+    "computed": true,
+    "source": {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "27 OddsList rows for hunt EB3000, residents"
+    }
+   }
+  },
+  {
+   "state": "UT",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "EB3000",
+   "species": "elk",
+   "residency": "NR",
+   "pool": null,
+   "applicants_first_choice": 772,
+   "tags_available": 3,
+   "tags_drawn_first_choice": 3,
+   "odds_pct_published": null,
+   "drawn_pct_computed": 0.4,
+   "computed_label": "Worked out by HuntPlan from the agency's counts. Not published by Utah Division of Wildlife Resources.",
+   "lowest_point_level_drawn": 9,
+   "by_point_level": [
+    {
+     "point_level": 0,
+     "applicants": 128,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 1,
+     "applicants": 86,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 2,
+     "applicants": 79,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 3,
+     "applicants": 50,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 4,
+     "applicants": 42,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 5,
+     "applicants": 49,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 6,
+     "applicants": 25,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 7,
+     "applicants": 38,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 8,
+     "applicants": 42,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 9,
+     "applicants": 29,
+     "drawn": 1,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 3.4,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 1
+     }
+    },
+    {
+     "point_level": 10,
+     "applicants": 26,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 11,
+     "applicants": 18,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 12,
+     "applicants": 30,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 13,
+     "applicants": 19,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 14,
+     "applicants": 16,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 15,
+     "applicants": 11,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 16,
+     "applicants": 11,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 17,
+     "applicants": 25,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 18,
+     "applicants": 8,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 19,
+     "applicants": 10,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 20,
+     "applicants": 9,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 21,
+     "applicants": 6,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 22,
+     "applicants": 5,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 23,
+     "applicants": 0,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": null,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 24,
+     "applicants": 4,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 25,
+     "applicants": 2,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 0,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 26,
+     "applicants": 0,
+     "drawn": 0,
+     "odds_pct_published": null,
+     "drawn_pct_computed": null,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 0,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 28,
+     "applicants": 3,
+     "drawn": 1,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 33.3,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 1,
+      "regular_round_permits": 0
+     }
+    },
+    {
+     "point_level": 29,
+     "applicants": 1,
+     "drawn": 1,
+     "odds_pct_published": null,
+     "drawn_pct_computed": 100,
+     "extra": {
+      "pool": "all",
+      "bonus_round_permits": 1,
+      "regular_round_permits": 0
+     }
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": null,
+   "source_lines": [
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":0.0,\"Point\":0.0,\"ParticipantCount\":128,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":1.0,\"Point\":1.0,\"ParticipantCount\":86,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":2.0,\"Point\":2.0,\"ParticipantCount\":79,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":3.0,\"Point\":3.0,\"ParticipantCount\":50,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":4.0,\"Point\":4.0,\"ParticipantCount\":42,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":5.0,\"Point\":5.0,\"ParticipantCount\":49,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":6.0,\"Point\":6.0,\"ParticipantCount\":25,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":7.0,\"Point\":7.0,\"ParticipantCount\":38,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":8.0,\"Point\":8.0,\"ParticipantCount\":42,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":9.0,\"Point\":9.0,\"ParticipantCount\":29,\"AllChoicesSuccessfulCount\":1,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":1,\"SuccessfulCount\":1,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":1,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":10.0,\"Point\":10.0,\"ParticipantCount\":26,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":11.0,\"Point\":11.0,\"ParticipantCount\":18,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":12.0,\"Point\":12.0,\"ParticipantCount\":30,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":13.0,\"Point\":13.0,\"ParticipantCount\":19,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":14.0,\"Point\":14.0,\"ParticipantCount\":16,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":15.0,\"Point\":15.0,\"ParticipantCount\":11,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":16.0,\"Point\":16.0,\"ParticipantCount\":11,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":17.0,\"Point\":17.0,\"ParticipantCount\":25,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":18.0,\"Point\":18.0,\"ParticipantCount\":8,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":19.0,\"Point\":19.0,\"ParticipantCount\":10,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":20.0,\"Point\":20.0,\"ParticipantCount\":9,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":21.0,\"Point\":21.0,\"ParticipantCount\":6,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":22.0,\"Point\":22.0,\"ParticipantCount\":5,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":23.0,\"Point\":23.0,\"ParticipantCount\":0,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":24.0,\"Point\":24.0,\"ParticipantCount\":4,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":25.0,\"Point\":25.0,\"ParticipantCount\":2,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":26.0,\"Point\":26.0,\"ParticipantCount\":0,\"AllChoicesSuccessfulCount\":0,\"AllChoicesSuccessfulByMaxPointRoundCount\":0,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":0,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":0,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":28.0,\"Point\":28.0,\"ParticipantCount\":3,\"AllChoicesSuccessfulCount\":1,\"AllChoicesSuccessfulByMaxPointRoundCount\":1,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":1,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":1,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    },
+    {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "{\"HuntID\":1550,\"PreferencePoint\":29.0,\"Point\":29.0,\"ParticipantCount\":1,\"AllChoicesSuccessfulCount\":1,\"AllChoicesSuccessfulByMaxPointRoundCount\":1,\"AllChoicesSuccessfulByRegularRoundCount\":0,\"SuccessfulCount\":1,\"YouthRoundFirstChoiceUnsuccessful\":0,\"SuccessfulByRegularRoundCount\":0,\"SuccessfulByMaxPointRoundCount\":1,\"SuccessfulByLifetimeCount\":0,\"ResidencyTypeID\":2,\"IsYouth\":false,\"HideSuccessfulByRegularRoundCount\":false,\"HideSuccessfulByMaxPointRoundCount\":false,\"IsHistoricalData\":false}"
+    }
+   ],
+   "extra": {
+    "drawing": "Big Game",
+    "page_hunt_type": "Limited-Entry Bull Elk",
+    "pools_in_rows": [
+     "all"
+    ],
+    "lowest_point_level_drawn_by_pool": {
+     "all": 9
+    },
+    "quota_fields_on_page": {
+     "QuotaQuantity": 24,
+     "ResidentQuotaQuantity": 21,
+     "NonResidentQuotaQuantity": 3,
+     "MaxPointRoundQuota": 13,
+     "RegularRoundQuota": 11,
+     "YouthQuotaQuantity": null
+    },
+    "page_shows_residents_and_nonresidents_together": false,
+    "page_views": [
+     {
+      "residency": "NR",
+      "pool": "all",
+      "total_quota": 3,
+      "first_choice_permits": 3,
+      "first_choice_apps": 772,
+      "first_choice_success_shown": "0.39%"
+     }
+    ],
+    "page_views_note": "What the draw odds page shows on screen for this hunt, added up in the browser by the page's own script from the same rows (see scripts/draw_odds_2026_read_a.py). Not printed in the page's data.",
+    "name": "Beaver, East",
+    "season_type": "controlled",
+    "hunt_type": "Limited Entry",
+    "odds_source": "2026 draw odds page (utahdraws.com)",
+    "point_type": "bonus",
+    "odds_published_text": null,
+    "computed": true,
+    "source": {
+     "file": "ud2026_drawodds_biggame_mht9.json",
+     "page": null,
+     "line": "29 OddsList rows for hunt EB3000, nonresidents"
+    }
+   }
+  }
+ ]
+}

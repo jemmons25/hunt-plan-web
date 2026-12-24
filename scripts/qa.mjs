@@ -34,7 +34,8 @@ import { execSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { HUNT_FINDER_FIELDS, PAID_ODDS_FIELDS } from '../src/western-fields.mjs';
+import { HUNT_FINDER_FIELDS, PAID_ODDS_FIELDS, PAID_PLANNER_KEYS, isPaidFeatureKey } from '../src/western-fields.mjs';
+import { PUBLIC_ODDS_KEYS } from '../engine/western/adapter.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = process.env.QA_DIST ? resolve(process.env.QA_DIST) : join(ROOT, 'dist'); // QA_DIST: check a copy (--no-build)
@@ -344,6 +345,22 @@ for (const f of dataJson) {
   }
   let doc;
   try { doc = JSON.parse(readFileSync(f, 'utf8')); } catch (e) { fail(where, `invalid JSON: ${e.message}`); continue; }
+  if (/^\/data\/w\/([^/]+\/planner\/|planner\.json$)/.test(relDist(f))) {
+    // Western planner public inputs (src/plan-emit.mjs): hunts without odds figures, features or history; the
+    // public planner part without its paid keys. The paid parts are only under _data/ (GET /api/w/planner).
+    const bad = new Set();
+    if (/\/paid-[^/]*$/.test(relDist(f))) bad.add('paid part');
+    for (const k of PAID_PLANNER_KEYS) if (doc?.planner && k in doc.planner) bad.add(`planner.${k}`);
+    for (const h of Array.isArray(doc?.hunts) ? doc.hunts : []) {
+      if (h && 'history' in h) bad.add('history');
+      for (const side of Object.values(h?.odds || {})) for (const row of Array.isArray(side) ? side : []) for (const k of Object.keys(row || {})) if (!PUBLIC_ODDS_KEYS.includes(k)) bad.add(`odds.${k}`);
+      for (const k of Object.keys(h?.features || {})) if (isPaidFeatureKey(k)) bad.add(`features.${k}`);
+    }
+    const text = JSON.stringify(doc);
+    for (const k of PAID_ODDS_FIELDS) if (text.includes(`"${k}":`)) bad.add(k);
+    if (bad.size) fail(where, `paid fields in the western planner's public inputs: ${[...bad].join(', ')}`);
+    continue;
+  }
   if (relDist(f).startsWith('/data/w/')) {
     // Western Hunt Finder lists (src/western-emit.mjs huntFinderRow): only HUNT_FINDER_FIELDS, never an odds field.
     const allowed = new Set(HUNT_FINDER_FIELDS);

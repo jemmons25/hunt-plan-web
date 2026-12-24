@@ -115,9 +115,10 @@ Idaho and New Mexico adapters must never produce points.
 | GET /api/hunts?state=&year=&huntCode= | optional | reads `/_data/<state>/<year>/index.json` (never the full data) → `{state, year, status, verifiedAt, access, paid, hunts, sources}`; public fields for all; when entitled every top-level field + `pointKey` + `appOdds` |
 | GET /api/hunt?state=&code=[&year=] (or `&id=`) | optional | `{state, year, status, verifiedAt, access: "included"\|"locked", paid, hunt, sources}`; `hunt` = `publicFields` (incl. public `details`) when locked, the whole record (all `details`, `appOdds`) when entitled; 404 `{code: "not-found"\|"no-data"\|"coming-soon"}` |
 | GET /api/w/hunt?state=&code= | session + `all_states` or `western` | western state's paid fields (docs/WESTERN-DATA.md); 403 `subscription_required` otherwise |
+| GET /api/w/planner?state=&group=&part= | session + the state included (western: `all_states` or `western`; Idaho: `state_idaho` or `all_states`) | one paid part of a state's Western planner inputs (odds records, paid hunt features, planner history lines) from `/_data/w/<slug>/planner/` (docs/WESTERN-PLANNER.md); 403 `subscription_required`, 404 `not-found`/`no-data`, 400 bad input; `cache-control: private, no-store` |
 | GET/POST/DELETE /api/saved-hunts | session | `{huntId,note}` |
 | GET/PUT /api/plans | session | Five-Year plan JSON per hunter profile |
-| GET/PUT /api/profile | session | hunter profiles `[{id,name,residency,points}]` |
+| GET/PUT /api/profile | session | hunter profiles `[{id,name,residency,points}]`; also `western` (the Western planner's WHP-PROFILE, D1 `western_profiles`, strict validation in `functions/_lib/western-profile.js`, `null` deletes it; a PUT without `profiles` leaves the hunter profiles alone) and `westernUpdatedAt` |
 | POST /api/report-data | – | `{state,huntCode,year,issue,explanation,source,email?}` → `{ok:true,id}` |
 | POST /api/account/delete | session + `{confirm:"DELETE"}` | hard-deletes user + all rows, clears cookie → `{ok:true}` |
 
@@ -144,6 +145,7 @@ Static pages render a mount element; `public/js/<name>.js` enhances it. Without 
 | /account/ | `<div id="account-app">` | `/js/account.js` (sign in/up, My Access, profiles, saved hunts, delete account) |
 | /account/reset/ | `<div id="reset-app">` | `/js/account.js` |
 | /five-year-plan/ | `<div id="planner">` | `/js/planner.js` |
+| /plan/ | `<div id="western-plan">` | `/js/western-plan.js` (engine: `/engine/western/`, docs/WESTERN-PLANNER.md) |
 | /pricing/ | `<div id="plans" data-src="/api/offerings">` | `/js/pricing.js` |
 | /report-data/ | `<form id="report-form">` | `/js/report.js` (POST /api/report-data, mailto fallback) |
 

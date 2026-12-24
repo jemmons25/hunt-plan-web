@@ -1,0 +1,1772 @@
+{
+ "state": "WA",
+ "agency": "Washington Department of Fish and Wildlife",
+ "built_utc": "2026-12-24T01:55:14Z",
+ "format": "_shared/PLANNER_FORMAT.md",
+ "built_by": "_planner/WA/scripts/build_planner.py",
+ "computed_label": "Worked out by HuntPlan from Washington Department of Fish and Wildlife's published numbers. Not published by Washington Department of Fish and Wildlife.",
+ "from_files": [
+  "state-data/wa/app/hunts.json",
+  "state-data/wa/app/draws.json",
+  "WAHUNTPLAN/data/WA_unit_profiles.json",
+  "_planner/WA/build/WA_read_a.json (special permit tables of the 2022-2026 pamphlets)"
+ ],
+ "residency_note": "WDFW prints one figure for residents and nonresidents together. Every history record is 'combined'.",
+ "point_systems": [
+  {
+   "system_id": "WA-SPECIAL-PERMIT-DEER",
+   "agency_name": "weighted-point special permit drawing",
+   "kind": "weighted",
+   "applies_to": {
+    "species": [
+     "deer"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "WA-SPECIAL-PERMIT-2026",
+     "WA-SPECIAL-POINTS-2026"
+    ],
+    "categories": [
+     "Quality Deer",
+     "Buck Deer",
+     "Antlerless Deer",
+     "Second Deer",
+     "Deer - Youth Hunters",
+     "Deer Hunters - 65 and Over",
+     "Deer - Disabled Hunters",
+     "Deer - Master Hunters"
+    ]
+   },
+   "points_are_kept": "separately for each application category (one point per category bought); not shared between categories, species or people",
+   "quality_categories": [
+    "Quality Deer"
+   ],
+   "quality_categories_source": {
+    "file": "WAHUNTPLAN/sources/raw/ereg_wa_hunting_license-tags-permit-fees.html",
+    "page": null,
+    "quote": "Special Hunt Applications that are in the categories \"Quality Elk,\" \"Quality Deer,\" \"Any Antlered Bull Moose\", \"Any Ram\" and \"Goat.\""
+   },
+   "how_tags_are_split": null,
+   "how_tags_are_split_null_reason": "WDFW prints one weighted drawing for all permits. No share is set aside for the highest point holders and no second random pool is described (booklet page 18; WAC 220-412-080(4)(d)).",
+   "first_choice_only": false,
+   "first_choice_note": "Points count on every choice: up to 4 choices (2 in Quality Deer and Quality Elk), considered in the order chosen. Points go to zero when selected in the category on any choice; WDFW makes no exception for a later choice. Whether all first choices are drawn before any second choice is not printed.",
+   "points_per_year_max": 1,
+   "points_per_year_note": "One point a year in each category applied for.",
+   "buy_without_applying": {
+    "allowed": true,
+    "draw_id": "WA-SPECIAL-POINTS-2026",
+    "fee_resident": 9.61,
+    "fee_nonresident": 152.3,
+    "words": "Point Saver option (or buying the application and not submitting it) at the price of the application: $9.61 resident, $152.30 nonresident; $18.72 resident in the quality categories (Quality Deer, Quality Elk, Any Antlered Bull Moose, Any Ram, Goat)."
+   },
+   "points_lost_when": "Your points in a category go to zero when you are selected for a permit in that category. You get them back if you return the permit at least two weeks before the season. WDFW prints no rule that points expire or are lost for skipping a year.",
+   "waiting_period_years": null,
+   "waiting_period_note": "No waiting period is printed.",
+   "party_rule": {
+    "method": "average",
+    "decimals": null,
+    "group_size_max": 8,
+    "rounding": "not printed (WDFW does not say whether the average is rounded)",
+    "source": [
+     {
+      "file": "WAHUNTPLAN/sources/raw/ereg_wa_hunting_special-permit-application-instructions.html",
+      "page": null,
+      "quote": "The points accumulated by each hunter in the group are averaged and applied to the group application."
+     },
+     {
+      "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+      "page": 21,
+      "quote": "If the number of permits available in a hunt category is less than the maximum group size, then the maximum group size is equal to the number of permits."
+     },
+     {
+      "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+      "page": null,
+      "quote": "Maximum group size for deer categories is 8."
+     }
+    ]
+   },
+   "entries_formula": null,
+   "entries_formula_null_reason": "WDFW and WAC 220-412-080 say only 'weighted point selection system'. Neither prints the weighting: WAC does not say the points are squared, and the WDFW papers said (in search summaries) to describe squaring could not be opened. Not recorded until Joe saves one of them.",
+   "source": [
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "A weighted-point permit drawing system is used. Applicants who have not been selected in the past have a better chance of being awarded a permit, based on their application history."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "Permits will be drawn by computer selection using a weighted point selection system."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "Points accumulate within each species category. Each application earns one point. When selected, a hunter's points for that category resets to zero. Points cannot be transferred between individuals or categories."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "Applicants will receive one point for each application category purchased."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "Once drawn for a permit, the applicant's points will be reduced to zero in that category."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "The purchase of an application will result in one accrued point for the category purchased."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 21,
+     "quote": "If you want to continue to build points, but want to ensure you do not get selected for a permit, use the \"Point Saver\" option when submitting your application(s)."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 21,
+     "quote": "If you purchase a special permit application but do not submit it, you will be assigned a Points Option hunt and awarded one point."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "You can apply for a maximum of four hunt choices per application, except in the quality deer and elk categories. For quality deer and elk hunts only two hunt choices are allowed."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "If more than one hunt choice is requested, each hunt will be considered in the drawing in order of the priority you chose."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "You may return your permit up to two weeks before the season opens to have your points restored."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "An applicant may purchase only one application for a special hunting season permit for each category."
+    }
+   ],
+   "one_weapon_rule": {
+    "words": "A deer tag is for one hunting method (modern firearm, muzzleloader or archery); general seasons and special permit hunt choices must match that method.",
+    "source": [
+     {
+      "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+      "page": 24,
+      "quote": "Choose the appropriate deer transport tag for one of the following hunting methods: modern firearm, muzzleloader, or archery."
+     },
+     {
+      "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+      "page": 24,
+      "quote": "You may choose special permit hunt choices listed for the hunting method for your tag."
+     },
+     {
+      "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+      "page": 20,
+      "quote": "For deer and elk, the transport tag must match the tag specified for the hunt listed in the special permit tables."
+     }
+    ]
+   }
+  },
+  {
+   "system_id": "WA-SPECIAL-PERMIT-ELK",
+   "agency_name": "weighted-point special permit drawing",
+   "kind": "weighted",
+   "applies_to": {
+    "species": [
+     "elk"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "WA-SPECIAL-PERMIT-2026",
+     "WA-SPECIAL-POINTS-2026"
+    ],
+    "categories": [
+     "Quality Elk",
+     "Bull Elk",
+     "Antlerless Elk",
+     "Elk - Youth Hunters",
+     "Elk - Hunters 65 and Over",
+     "Elk - Disabled Hunters",
+     "Elk - Master Hunters"
+    ]
+   },
+   "points_are_kept": "separately for each application category (one point per category bought); not shared between categories, species or people",
+   "quality_categories": [
+    "Quality Elk"
+   ],
+   "quality_categories_source": {
+    "file": "WAHUNTPLAN/sources/raw/ereg_wa_hunting_license-tags-permit-fees.html",
+    "page": null,
+    "quote": "Special Hunt Applications that are in the categories \"Quality Elk,\" \"Quality Deer,\" \"Any Antlered Bull Moose\", \"Any Ram\" and \"Goat.\""
+   },
+   "how_tags_are_split": null,
+   "how_tags_are_split_null_reason": "WDFW prints one weighted drawing for all permits. No share is set aside for the highest point holders and no second random pool is described (booklet page 18; WAC 220-412-080(4)(d)).",
+   "first_choice_only": false,
+   "first_choice_note": "Points count on every choice: up to 4 choices (2 in Quality Deer and Quality Elk), considered in the order chosen. Points go to zero when selected in the category on any choice; WDFW makes no exception for a later choice. Whether all first choices are drawn before any second choice is not printed.",
+   "points_per_year_max": 1,
+   "points_per_year_note": "One point a year in each category applied for.",
+   "buy_without_applying": {
+    "allowed": true,
+    "draw_id": "WA-SPECIAL-POINTS-2026",
+    "fee_resident": 9.61,
+    "fee_nonresident": 152.3,
+    "words": "Point Saver option (or buying the application and not submitting it) at the price of the application: $9.61 resident, $152.30 nonresident; $18.72 resident in the quality categories (Quality Deer, Quality Elk, Any Antlered Bull Moose, Any Ram, Goat)."
+   },
+   "points_lost_when": "Your points in a category go to zero when you are selected for a permit in that category. You get them back if you return the permit at least two weeks before the season. WDFW prints no rule that points expire or are lost for skipping a year.",
+   "waiting_period_years": null,
+   "waiting_period_note": "No waiting period is printed.",
+   "party_rule": {
+    "method": "average",
+    "decimals": null,
+    "group_size_max": 8,
+    "rounding": "not printed (WDFW does not say whether the average is rounded)",
+    "source": [
+     {
+      "file": "WAHUNTPLAN/sources/raw/ereg_wa_hunting_special-permit-application-instructions.html",
+      "page": null,
+      "quote": "The points accumulated by each hunter in the group are averaged and applied to the group application."
+     },
+     {
+      "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+      "page": 21,
+      "quote": "If the number of permits available in a hunt category is less than the maximum group size, then the maximum group size is equal to the number of permits."
+     },
+     {
+      "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+      "page": null,
+      "quote": "Maximum group size for elk categories is 8."
+     }
+    ]
+   },
+   "entries_formula": null,
+   "entries_formula_null_reason": "WDFW and WAC 220-412-080 say only 'weighted point selection system'. Neither prints the weighting: WAC does not say the points are squared, and the WDFW papers said (in search summaries) to describe squaring could not be opened. Not recorded until Joe saves one of them.",
+   "source": [
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "A weighted-point permit drawing system is used. Applicants who have not been selected in the past have a better chance of being awarded a permit, based on their application history."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "Permits will be drawn by computer selection using a weighted point selection system."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "Points accumulate within each species category. Each application earns one point. When selected, a hunter's points for that category resets to zero. Points cannot be transferred between individuals or categories."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "Applicants will receive one point for each application category purchased."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "Once drawn for a permit, the applicant's points will be reduced to zero in that category."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "The purchase of an application will result in one accrued point for the category purchased."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 21,
+     "quote": "If you want to continue to build points, but want to ensure you do not get selected for a permit, use the \"Point Saver\" option when submitting your application(s)."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 21,
+     "quote": "If you purchase a special permit application but do not submit it, you will be assigned a Points Option hunt and awarded one point."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "You can apply for a maximum of four hunt choices per application, except in the quality deer and elk categories. For quality deer and elk hunts only two hunt choices are allowed."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "If more than one hunt choice is requested, each hunt will be considered in the drawing in order of the priority you chose."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "You may return your permit up to two weeks before the season opens to have your points restored."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "An applicant may purchase only one application for a special hunting season permit for each category."
+    }
+   ],
+   "one_weapon_rule": {
+    "words": "An elk tag is for one area (Eastern or Western Washington) and one hunting method; special permit hunt choices must match the tag.",
+    "source": [
+     {
+      "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+      "page": 44,
+      "quote": "You must select one hunting method: modern firearm, archery, or muzzleloader."
+     },
+     {
+      "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+      "page": 20,
+      "quote": "For deer and elk, the transport tag must match the tag specified for the hunt listed in the special permit tables."
+     }
+    ]
+   }
+  },
+  {
+   "system_id": "WA-SPECIAL-PERMIT-MOUNTAIN-GOAT",
+   "agency_name": "weighted-point special permit drawing",
+   "kind": "weighted",
+   "applies_to": {
+    "species": [
+     "mountain goat"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "WA-SPECIAL-PERMIT-2026",
+     "WA-SPECIAL-POINTS-2026"
+    ],
+    "categories": [
+     "Goat"
+    ]
+   },
+   "points_are_kept": "separately for each application category (one point per category bought); not shared between categories, species or people",
+   "quality_categories": [
+    "Goat"
+   ],
+   "quality_categories_source": {
+    "file": "WAHUNTPLAN/sources/raw/ereg_wa_hunting_license-tags-permit-fees.html",
+    "page": null,
+    "quote": "Special Hunt Applications that are in the categories \"Quality Elk,\" \"Quality Deer,\" \"Any Antlered Bull Moose\", \"Any Ram\" and \"Goat.\""
+   },
+   "how_tags_are_split": null,
+   "how_tags_are_split_null_reason": "WDFW prints one weighted drawing for all permits. No share is set aside for the highest point holders and no second random pool is described (booklet page 18; WAC 220-412-080(4)(d)).",
+   "first_choice_only": false,
+   "first_choice_note": "Points count on every choice: up to 4 choices (2 in Quality Deer and Quality Elk), considered in the order chosen. Points go to zero when selected in the category on any choice; WDFW makes no exception for a later choice. Whether all first choices are drawn before any second choice is not printed.",
+   "points_per_year_max": 1,
+   "points_per_year_note": "One point a year in each category applied for.",
+   "buy_without_applying": {
+    "allowed": true,
+    "draw_id": "WA-SPECIAL-POINTS-2026",
+    "fee_resident": 9.61,
+    "fee_nonresident": 152.3,
+    "words": "Point Saver option (or buying the application and not submitting it) at the price of the application: $9.61 resident, $152.30 nonresident; $18.72 resident in the quality categories (Quality Deer, Quality Elk, Any Antlered Bull Moose, Any Ram, Goat)."
+   },
+   "points_lost_when": "Your points in a category go to zero when you are selected for a permit in that category. You get them back if you return the permit at least two weeks before the season. WDFW prints no rule that points expire or are lost for skipping a year.",
+   "waiting_period_years": null,
+   "waiting_period_note": "No waiting period is printed. Lifetime limit: see lifetime_limit.",
+   "party_rule": {
+    "method": "average",
+    "decimals": null,
+    "group_size_max": 2,
+    "rounding": "not printed (WDFW does not say whether the average is rounded)",
+    "source": [
+     {
+      "file": "WAHUNTPLAN/sources/raw/ereg_wa_hunting_special-permit-application-instructions.html",
+      "page": null,
+      "quote": "The points accumulated by each hunter in the group are averaged and applied to the group application."
+     },
+     {
+      "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+      "page": 21,
+      "quote": "If the number of permits available in a hunt category is less than the maximum group size, then the maximum group size is equal to the number of permits."
+     },
+     {
+      "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+      "page": null,
+      "quote": "Maximum group size for mountain goat categories is 2."
+     }
+    ]
+   },
+   "entries_formula": null,
+   "entries_formula_null_reason": "WDFW and WAC 220-412-080 say only 'weighted point selection system'. Neither prints the weighting: WAC does not say the points are squared, and the WDFW papers said (in search summaries) to describe squaring could not be opened. Not recorded until Joe saves one of them.",
+   "source": [
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "A weighted-point permit drawing system is used. Applicants who have not been selected in the past have a better chance of being awarded a permit, based on their application history."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "Permits will be drawn by computer selection using a weighted point selection system."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "Points accumulate within each species category. Each application earns one point. When selected, a hunter's points for that category resets to zero. Points cannot be transferred between individuals or categories."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "Applicants will receive one point for each application category purchased."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "Once drawn for a permit, the applicant's points will be reduced to zero in that category."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "The purchase of an application will result in one accrued point for the category purchased."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 21,
+     "quote": "If you want to continue to build points, but want to ensure you do not get selected for a permit, use the \"Point Saver\" option when submitting your application(s)."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 21,
+     "quote": "If you purchase a special permit application but do not submit it, you will be assigned a Points Option hunt and awarded one point."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "You can apply for a maximum of four hunt choices per application, except in the quality deer and elk categories. For quality deer and elk hunts only two hunt choices are allowed."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "If more than one hunt choice is requested, each hunt will be considered in the drawing in order of the priority you chose."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "You may return your permit up to two weeks before the season opens to have your points restored."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "An applicant may purchase only one application for a special hunting season permit for each category."
+    }
+   ],
+   "lifetime_limit": {
+    "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+    "page": 66,
+    "quote": "An individual may only harvest one mountain goat during their lifetime."
+   },
+   "lifetime_limit_note": "Not applied to raffle and auction hunts (booklet page 16)."
+  },
+  {
+   "system_id": "WA-SPECIAL-PERMIT-MOOSE",
+   "agency_name": "weighted-point special permit drawing",
+   "kind": "weighted",
+   "applies_to": {
+    "species": [
+     "moose"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "WA-SPECIAL-PERMIT-2026",
+     "WA-SPECIAL-POINTS-2026"
+    ],
+    "categories": [
+     "Antlered Bull Moose Only",
+     "Antlerless Moose",
+     "Moose - Youth Hunters",
+     "Moose - Hunters 65 and Over",
+     "Moose - Disabled Hunters"
+    ]
+   },
+   "points_are_kept": "separately for each application category (one point per category bought); not shared between categories, species or people",
+   "quality_categories": [
+    "Antlered Bull Moose Only"
+   ],
+   "quality_categories_source": {
+    "file": "WAHUNTPLAN/sources/raw/ereg_wa_hunting_license-tags-permit-fees.html",
+    "page": null,
+    "quote": "Special Hunt Applications that are in the categories \"Quality Elk,\" \"Quality Deer,\" \"Any Antlered Bull Moose\", \"Any Ram\" and \"Goat.\""
+   },
+   "how_tags_are_split": null,
+   "how_tags_are_split_null_reason": "WDFW prints one weighted drawing for all permits. No share is set aside for the highest point holders and no second random pool is described (booklet page 18; WAC 220-412-080(4)(d)).",
+   "first_choice_only": false,
+   "first_choice_note": "Points count on every choice: up to 4 choices (2 in Quality Deer and Quality Elk), considered in the order chosen. Points go to zero when selected in the category on any choice; WDFW makes no exception for a later choice. Whether all first choices are drawn before any second choice is not printed.",
+   "points_per_year_max": 1,
+   "points_per_year_note": "One point a year in each category applied for.",
+   "buy_without_applying": {
+    "allowed": true,
+    "draw_id": "WA-SPECIAL-POINTS-2026",
+    "fee_resident": 9.61,
+    "fee_nonresident": 152.3,
+    "words": "Point Saver option (or buying the application and not submitting it) at the price of the application: $9.61 resident, $152.30 nonresident; $18.72 resident in the quality categories (Quality Deer, Quality Elk, Any Antlered Bull Moose, Any Ram, Goat)."
+   },
+   "points_lost_when": "Your points in a category go to zero when you are selected for a permit in that category. You get them back if you return the permit at least two weeks before the season. WDFW prints no rule that points expire or are lost for skipping a year.",
+   "waiting_period_years": null,
+   "waiting_period_note": "No waiting period is printed. Lifetime limit: see lifetime_limit.",
+   "party_rule": {
+    "method": "average",
+    "decimals": null,
+    "group_size_max": 2,
+    "rounding": "not printed (WDFW does not say whether the average is rounded)",
+    "source": [
+     {
+      "file": "WAHUNTPLAN/sources/raw/ereg_wa_hunting_special-permit-application-instructions.html",
+      "page": null,
+      "quote": "The points accumulated by each hunter in the group are averaged and applied to the group application."
+     },
+     {
+      "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+      "page": 21,
+      "quote": "If the number of permits available in a hunt category is less than the maximum group size, then the maximum group size is equal to the number of permits."
+     },
+     {
+      "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+      "page": null,
+      "quote": "Maximum group size for moose categories is 2."
+     }
+    ]
+   },
+   "entries_formula": null,
+   "entries_formula_null_reason": "WDFW and WAC 220-412-080 say only 'weighted point selection system'. Neither prints the weighting: WAC does not say the points are squared, and the WDFW papers said (in search summaries) to describe squaring could not be opened. Not recorded until Joe saves one of them.",
+   "source": [
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "A weighted-point permit drawing system is used. Applicants who have not been selected in the past have a better chance of being awarded a permit, based on their application history."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "Permits will be drawn by computer selection using a weighted point selection system."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "Points accumulate within each species category. Each application earns one point. When selected, a hunter's points for that category resets to zero. Points cannot be transferred between individuals or categories."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "Applicants will receive one point for each application category purchased."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "Once drawn for a permit, the applicant's points will be reduced to zero in that category."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "The purchase of an application will result in one accrued point for the category purchased."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 21,
+     "quote": "If you want to continue to build points, but want to ensure you do not get selected for a permit, use the \"Point Saver\" option when submitting your application(s)."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 21,
+     "quote": "If you purchase a special permit application but do not submit it, you will be assigned a Points Option hunt and awarded one point."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "You can apply for a maximum of four hunt choices per application, except in the quality deer and elk categories. For quality deer and elk hunts only two hunt choices are allowed."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "If more than one hunt choice is requested, each hunt will be considered in the drawing in order of the priority you chose."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "You may return your permit up to two weeks before the season opens to have your points restored."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "An applicant may purchase only one application for a special hunting season permit for each category."
+    }
+   ],
+   "lifetime_limit": {
+    "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+    "page": 64,
+    "quote": "An individual may only harvest one moose under the “Antlered Bull Moose” category during their lifetime."
+   },
+   "lifetime_limit_note": "Not applied to raffle and auction hunts (booklet page 16)."
+  },
+  {
+   "system_id": "WA-SPECIAL-PERMIT-BIGHORN-SHEEP",
+   "agency_name": "weighted-point special permit drawing",
+   "kind": "weighted",
+   "applies_to": {
+    "species": [
+     "bighorn sheep"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "WA-SPECIAL-PERMIT-2026",
+     "WA-SPECIAL-POINTS-2026"
+    ],
+    "categories": [
+     "Sheep Any Ram",
+     "Sheep Ewe",
+     "Sheep - Juvenile Ram",
+     "Sheep - Youth Hunters",
+     "Sheep - Disabled Hunters (Ewe Only)",
+     "Sheep - Disabled Hunters (Juvenile Ram Only)"
+    ]
+   },
+   "points_are_kept": "separately for each application category (one point per category bought); not shared between categories, species or people",
+   "quality_categories": [
+    "Sheep Any Ram"
+   ],
+   "quality_categories_source": {
+    "file": "WAHUNTPLAN/sources/raw/ereg_wa_hunting_license-tags-permit-fees.html",
+    "page": null,
+    "quote": "Special Hunt Applications that are in the categories \"Quality Elk,\" \"Quality Deer,\" \"Any Antlered Bull Moose\", \"Any Ram\" and \"Goat.\""
+   },
+   "how_tags_are_split": null,
+   "how_tags_are_split_null_reason": "WDFW prints one weighted drawing for all permits. No share is set aside for the highest point holders and no second random pool is described (booklet page 18; WAC 220-412-080(4)(d)).",
+   "first_choice_only": false,
+   "first_choice_note": "Points count on every choice: up to 4 choices (2 in Quality Deer and Quality Elk), considered in the order chosen. Points go to zero when selected in the category on any choice; WDFW makes no exception for a later choice. Whether all first choices are drawn before any second choice is not printed.",
+   "points_per_year_max": 1,
+   "points_per_year_note": "One point a year in each category applied for.",
+   "buy_without_applying": {
+    "allowed": true,
+    "draw_id": "WA-SPECIAL-POINTS-2026",
+    "fee_resident": 9.61,
+    "fee_nonresident": 152.3,
+    "words": "Point Saver option (or buying the application and not submitting it) at the price of the application: $9.61 resident, $152.30 nonresident; $18.72 resident in the quality categories (Quality Deer, Quality Elk, Any Antlered Bull Moose, Any Ram, Goat)."
+   },
+   "points_lost_when": "Your points in a category go to zero when you are selected for a permit in that category. You get them back if you return the permit at least two weeks before the season. WDFW prints no rule that points expire or are lost for skipping a year.",
+   "waiting_period_years": null,
+   "waiting_period_note": "No waiting period is printed. Lifetime limit: see lifetime_limit.",
+   "party_rule": {
+    "method": "average",
+    "decimals": null,
+    "group_size_max": 2,
+    "rounding": "not printed (WDFW does not say whether the average is rounded)",
+    "source": [
+     {
+      "file": "WAHUNTPLAN/sources/raw/ereg_wa_hunting_special-permit-application-instructions.html",
+      "page": null,
+      "quote": "The points accumulated by each hunter in the group are averaged and applied to the group application."
+     },
+     {
+      "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+      "page": 21,
+      "quote": "If the number of permits available in a hunt category is less than the maximum group size, then the maximum group size is equal to the number of permits."
+     },
+     {
+      "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+      "page": null,
+      "quote": "Maximum group size for bighorn sheep categories is 2."
+     }
+    ]
+   },
+   "entries_formula": null,
+   "entries_formula_null_reason": "WDFW and WAC 220-412-080 say only 'weighted point selection system'. Neither prints the weighting: WAC does not say the points are squared, and the WDFW papers said (in search summaries) to describe squaring could not be opened. Not recorded until Joe saves one of them.",
+   "source": [
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "A weighted-point permit drawing system is used. Applicants who have not been selected in the past have a better chance of being awarded a permit, based on their application history."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "Permits will be drawn by computer selection using a weighted point selection system."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "Points accumulate within each species category. Each application earns one point. When selected, a hunter's points for that category resets to zero. Points cannot be transferred between individuals or categories."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "Applicants will receive one point for each application category purchased."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "Once drawn for a permit, the applicant's points will be reduced to zero in that category."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "The purchase of an application will result in one accrued point for the category purchased."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 21,
+     "quote": "If you want to continue to build points, but want to ensure you do not get selected for a permit, use the \"Point Saver\" option when submitting your application(s)."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 21,
+     "quote": "If you purchase a special permit application but do not submit it, you will be assigned a Points Option hunt and awarded one point."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "You can apply for a maximum of four hunt choices per application, except in the quality deer and elk categories. For quality deer and elk hunts only two hunt choices are allowed."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "If more than one hunt choice is requested, each hunt will be considered in the drawing in order of the priority you chose."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "You may return your permit up to two weeks before the season opens to have your points restored."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "An applicant may purchase only one application for a special hunting season permit for each category."
+    }
+   ],
+   "lifetime_limit": {
+    "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+    "page": 67,
+    "quote": "An individual may only harvest one bighorn sheep ram under the \"Any Ram\" category during their lifetime."
+   },
+   "lifetime_limit_note": "Not applied to raffle and auction hunts (booklet page 16)."
+  },
+  {
+   "system_id": "WA-SPECIAL-PERMIT-TURKEY",
+   "agency_name": "weighted-point special permit drawing",
+   "kind": "weighted",
+   "applies_to": {
+    "species": [
+     "turkey"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "WA-SPECIAL-PERMIT-2026",
+     "WA-SPECIAL-POINTS-2026"
+    ],
+    "categories": [
+     "Fall Turkey"
+    ]
+   },
+   "points_are_kept": "separately for each application category (one point per category bought); not shared between categories, species or people",
+   "quality_categories": [],
+   "quality_categories_source": {
+    "file": "WAHUNTPLAN/sources/raw/ereg_wa_hunting_license-tags-permit-fees.html",
+    "page": null,
+    "quote": "Special Hunt Applications that are in the categories \"Quality Elk,\" \"Quality Deer,\" \"Any Antlered Bull Moose\", \"Any Ram\" and \"Goat.\""
+   },
+   "how_tags_are_split": null,
+   "how_tags_are_split_null_reason": "WDFW prints one weighted drawing for all permits. No share is set aside for the highest point holders and no second random pool is described (booklet page 18; WAC 220-412-080(4)(d)).",
+   "first_choice_only": false,
+   "first_choice_note": "Points count on every choice: up to 4 choices (2 in Quality Deer and Quality Elk), considered in the order chosen. Points go to zero when selected in the category on any choice; WDFW makes no exception for a later choice. Whether all first choices are drawn before any second choice is not printed.",
+   "points_per_year_max": 1,
+   "points_per_year_note": "One point a year in each category applied for.",
+   "buy_without_applying": {
+    "allowed": true,
+    "draw_id": "WA-SPECIAL-POINTS-2026",
+    "fee_resident": 9.61,
+    "fee_nonresident": 152.3,
+    "words": "Point Saver option (or buying the application and not submitting it) at the price of the application: $9.61 resident, $152.30 nonresident; $18.72 resident in the quality categories (Quality Deer, Quality Elk, Any Antlered Bull Moose, Any Ram, Goat)."
+   },
+   "points_lost_when": "Your points in a category go to zero when you are selected for a permit in that category. You get them back if you return the permit at least two weeks before the season. WDFW prints no rule that points expire or are lost for skipping a year.",
+   "waiting_period_years": null,
+   "waiting_period_note": "No waiting period is printed.",
+   "party_rule": {
+    "method": "average",
+    "decimals": null,
+    "group_size_max": 4,
+    "rounding": "not printed (WDFW does not say whether the average is rounded)",
+    "source": [
+     {
+      "file": "WAHUNTPLAN/sources/raw/ereg_wa_hunting_special-permit-application-instructions.html",
+      "page": null,
+      "quote": "The points accumulated by each hunter in the group are averaged and applied to the group application."
+     },
+     {
+      "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+      "page": 21,
+      "quote": "If the number of permits available in a hunt category is less than the maximum group size, then the maximum group size is equal to the number of permits."
+     },
+     {
+      "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+      "page": null,
+      "quote": "Maximum group size for fall turkey categories is 4."
+     }
+    ]
+   },
+   "entries_formula": null,
+   "entries_formula_null_reason": "WDFW and WAC 220-412-080 say only 'weighted point selection system'. Neither prints the weighting: WAC does not say the points are squared, and the WDFW papers said (in search summaries) to describe squaring could not be opened. Not recorded until Joe saves one of them.",
+   "source": [
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "A weighted-point permit drawing system is used. Applicants who have not been selected in the past have a better chance of being awarded a permit, based on their application history."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "Permits will be drawn by computer selection using a weighted point selection system."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "Points accumulate within each species category. Each application earns one point. When selected, a hunter's points for that category resets to zero. Points cannot be transferred between individuals or categories."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "Applicants will receive one point for each application category purchased."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "Once drawn for a permit, the applicant's points will be reduced to zero in that category."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "The purchase of an application will result in one accrued point for the category purchased."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 21,
+     "quote": "If you want to continue to build points, but want to ensure you do not get selected for a permit, use the \"Point Saver\" option when submitting your application(s)."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 21,
+     "quote": "If you purchase a special permit application but do not submit it, you will be assigned a Points Option hunt and awarded one point."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "You can apply for a maximum of four hunt choices per application, except in the quality deer and elk categories. For quality deer and elk hunts only two hunt choices are allowed."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "If more than one hunt choice is requested, each hunt will be considered in the drawing in order of the priority you chose."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "You may return your permit up to two weeks before the season opens to have your points restored."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+     "page": null,
+     "quote": "An applicant may purchase only one application for a special hunting season permit for each category."
+    }
+   ]
+  },
+  {
+   "system_id": "WA-MULTI-SEASON",
+   "agency_name": "multi-season deer and elk tag drawing",
+   "kind": "other",
+   "applies_to": {
+    "species": [
+     "deer",
+     "elk"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "WA-MULTI-SEASON-2026"
+    ]
+   },
+   "how_tags_are_split": [
+    {
+     "share_pct": 100,
+     "by": "random_no_points",
+     "share_qualifier": "WAC 220-412-090 says random; the booklet also speaks of a point for this application"
+    }
+   ],
+   "first_choice_only": null,
+   "points_per_year_max": 1,
+   "buy_without_applying": {
+    "allowed": true,
+    "draw_id": "WA-MULTI-SEASON-2026",
+    "fee_resident": 9.61,
+    "fee_nonresident": 152.3,
+    "words": "Point only, applied for online, at the application price."
+   },
+   "points_lost_when": "Not printed for the multi-season drawing.",
+   "waiting_period_years": null,
+   "party_rule": {
+    "method": "average",
+    "decimals": null,
+    "group_size_max": 2,
+    "rounding": "not printed",
+    "source": [
+     {
+      "file": "WAHUNTPLAN/sources/raw/ereg_wa_hunting_special-permit-application-instructions.html",
+      "page": null,
+      "quote": "The points accumulated by each hunter in the group are averaged and applied to the group application."
+     },
+     {
+      "file": "WAHUNTPLAN/sources/raw/wac_220-412-080.html",
+      "page": null,
+      "quote": "Maximum group size for multiple season deer is 2."
+     }
+    ]
+   },
+   "entries_formula": null,
+   "entries_formula_null_reason": "WAC 220-412-090 says the drawing is random; no entry formula is printed.",
+   "note": "WDFW's texts do not agree in so many words: the multi-season rule says random; the booklet lists Multi-Season Deer and Elk among point categories and offers a point-only application. Whether points weight this drawing is not printed.",
+   "source": [
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-090.html",
+     "page": null,
+     "quote": "Applicants will be randomly drawn by computer selection."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 16,
+     "quote": "If you wish to have a point for your application and not be automatically entered into the drawing, you must submit your application for a point online at fishhunt.dfw.wa.gov."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 16,
+     "quote": "There are 8,500 deer and 1,000 elk tags available for the drawing."
+    }
+   ]
+  },
+  {
+   "system_id": "WA-RAFFLE",
+   "agency_name": "raffle hunts",
+   "kind": "none",
+   "applies_to": {
+    "species": [
+     "deer",
+     "elk",
+     "moose",
+     "mountain goat",
+     "bighorn sheep",
+     "turkey"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "WA-RAFFLE-WDFW-2026",
+     "WA-RAFFLE-BUCKRUN-2026",
+     "WA-RAFFLE-WWSF-2026"
+    ]
+   },
+   "how_tags_are_split": [
+    {
+     "share_pct": 100,
+     "by": "random_no_points"
+    }
+   ],
+   "first_choice_only": null,
+   "points_per_year_max": 0,
+   "buy_without_applying": {
+    "allowed": false,
+    "draw_id": null,
+    "fee_resident": null,
+    "fee_nonresident": null
+   },
+   "points_lost_when": "No points.",
+   "waiting_period_years": null,
+   "party_rule": {
+    "method": "not allowed",
+    "source": [
+     {
+      "file": "WAHUNTPLAN/sources/raw/wac_220-412-070.html",
+      "page": null,
+      "quote": "Number of permit hunters selected: 1"
+     }
+    ]
+   },
+   "entries_formula": {
+    "words": "One entry per ticket; there is no limit on tickets.",
+    "per_ticket": 1
+   },
+   "source": [
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 18,
+     "quote": "One winner and two alternates will be drawn for each hunt."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-040.html",
+     "page": null,
+     "quote": "There is no limit on the number of raffle tickets a person may purchase."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 18,
+     "quote": "The “Once in a Lifetime Harvest\" restriction is waived for auction and raffle hunts."
+    }
+   ]
+  },
+  {
+   "system_id": "WA-AUCTION",
+   "agency_name": "auction permits",
+   "kind": "none",
+   "applies_to": {
+    "species": [
+     "deer",
+     "elk",
+     "moose",
+     "mountain goat",
+     "bighorn sheep",
+     "turkey"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "WA-AUCTION-2026"
+    ]
+   },
+   "how_tags_are_split": null,
+   "how_tags_are_split_null_reason": "Sold at public auctions by conservation groups; not a drawing.",
+   "first_choice_only": null,
+   "points_per_year_max": 0,
+   "buy_without_applying": {
+    "allowed": false,
+    "draw_id": null,
+    "fee_resident": null,
+    "fee_nonresident": null
+   },
+   "points_lost_when": "No points.",
+   "waiting_period_years": null,
+   "party_rule": null,
+   "party_rule_null_reason": "Not a drawing.",
+   "entries_formula": null,
+   "entries_formula_null_reason": "Not a drawing.",
+   "source": [
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-060.html",
+     "page": null,
+     "quote": "the department shall solicit nonprofit wildlife conservation organizations (hereafter referred to as \"organizations\") to bid to market and conduct a public auction for the special auction hunt."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/wac_220-412-070.html",
+     "page": null,
+     "quote": "The director will select a conservation organization(s) to conduct annual auction(s)."
+    }
+   ]
+  }
+ ],
+ "same_year_limits": [
+  {
+   "limit_id": "WA-ONE-WEAPON-DEER",
+   "kind": "one_weapon_per_species",
+   "species": [
+    "deer"
+   ],
+   "draw_ids": [
+    "WA-LICENSE-BIG-GAME-2026",
+    "WA-SPECIAL-PERMIT-2026"
+   ],
+   "agency_words": "Choose the appropriate deer transport tag for one of the following hunting methods: modern firearm, muzzleloader, or archery.",
+   "words": "A deer tag is for one hunting method (modern firearm, muzzleloader or archery); general seasons and special permit hunt choices must match that method.",
+   "except": {
+    "words": "A multi-season tag lets its holder hunt all three methods' general seasons; a second deer permit uses a second deer tag."
+   },
+   "applies_to": "both",
+   "source": [
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 24,
+     "quote": "Choose the appropriate deer transport tag for one of the following hunting methods: modern firearm, muzzleloader, or archery."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 24,
+     "quote": "You may choose special permit hunt choices listed for the hunting method for your tag."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "For deer and elk, the transport tag must match the tag specified for the hunt listed in the special permit tables."
+    }
+   ],
+   "engine_note": "Not a 'bars' or 'one_of' limit between draws: it limits the weapon of every deer (or elk) hunt a hunter picks in a year to the method on the one tag."
+  },
+  {
+   "limit_id": "WA-ONE-WEAPON-ELK",
+   "kind": "one_weapon_per_species",
+   "species": [
+    "elk"
+   ],
+   "draw_ids": [
+    "WA-LICENSE-BIG-GAME-2026",
+    "WA-SPECIAL-PERMIT-2026"
+   ],
+   "agency_words": "You must select one hunting method: modern firearm, archery, or muzzleloader.",
+   "words": "An elk tag is for one area (Eastern or Western Washington) and one hunting method; special permit hunt choices must match the tag.",
+   "except": {
+    "words": "A multi-season tag lets its holder hunt all three methods' general seasons; a second deer permit uses a second deer tag."
+   },
+   "applies_to": "both",
+   "source": [
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 44,
+     "quote": "You must select one hunting method: modern firearm, archery, or muzzleloader."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+     "page": 20,
+     "quote": "For deer and elk, the transport tag must match the tag specified for the hunt listed in the special permit tables."
+    }
+   ],
+   "engine_note": "Not a 'bars' or 'one_of' limit between draws: it limits the weapon of every deer (or elk) hunt a hunter picks in a year to the method on the one tag."
+  }
+ ],
+ "same_year_limits_note": "WDFW prints one application per category per year (WAC 220-412-080(4)(b)) and no rule that applying in one species or category bars another.",
+ "cost_notes": [
+  {
+   "note": "Senior (70 and over), disabled and disabled-veteran price columns are in WDFW's table and are not loaded as separate costs. WDFW's booklet also says there are no senior discounts; it prints both statements.",
+   "source": {
+    "file": "WAHUNTPLAN/sources/raw/ereg_wa_hunting_license-tags-permit-fees.html",
+    "page": null,
+    "quote": "Special Hunt Permit Application (price per application) $9.61 $152.30 $3.60 $5.05 $9.61 $152.30"
+   }
+  },
+  {
+   "note": "Deer and elk: a licence with the transport tag for the hunt's method must be bought before the special permit application. Packages with several species (for example Deer + Elk) can replace the single-species licence.",
+   "source": {
+    "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+    "page": 20,
+    "quote": "You must select your transport tag, including hunt method and location, before you can purchase a special permit application."
+   }
+  },
+  {
+   "note": "Moose, goat and sheep: the licence and tag are bought only if drawn.",
+   "source": {
+    "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+    "page": 64,
+    "quote": "Hunting licenses for mountain goat, moose, or bighorn sheep do not have to be purchased unless you are selected for a special hunt permit."
+   }
+  },
+  {
+   "note": "WDFW charges 2.9 percent on card payments made online or by phone.",
+   "source": {
+    "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+    "page": 10,
+    "quote": "WDFW charges 2.9% processing fee for credit card transactions made online or by phone."
+   }
+  }
+ ],
+ "deadlines": "see state-data/wa/app/draws.json (draw_ids)",
+ "gaps": [
+  "WDFW publishes no separate resident and nonresident figures in the pamphlet: applications and average points are for everyone together (residency 'combined').",
+  "Drawing results by point level are not in the pamphlet. WDFW posts drawing results by hunt on wdfw.wa.gov (special hunts results), which refuses automated requests. Without them the planner cannot say 'drawn out of applicants at your points' or 'points needed last year' for Washington.",
+  "The weighting of points is not printed. WAC 220-412-080 says 'weighted point selection system' and does not say the points are squared. Two WDFW papers said (in search summaries) to describe squaring could not be opened.",
+  "History: applications and average points for 2021 to 2025 (from the 2022 to 2026 pamphlets); permits printed for 2022 to 2025 (and 2026 in hunts.json). The 2021 pamphlet was not found on eRegulations.",
+  "The 2026 pamphlet heads the Buck Deer table and the fall turkey table '2024 APPS'. The Buck Deer figures differ from the 2024 figures in the 2025 pamphlet (so their year is unclear and they are not used); the turkey figures repeat the 2025 pamphlet's 2024 figures (no 2025 figure printed).",
+  "The 2025 pamphlet crosses out the Yakima Training Center hunts (GMU 371) and one other row (2209 Mayview-Peola) with no reason printed beside it; their 2025 permits are not used as tags.",
+  "Harvest success by hunt or unit is not loaded (WDFW's harvest reports are on wdfw.wa.gov).",
+  "Trophy indicators: only WDFW's quality categories (Quality Deer, Quality Elk, Any Antlered Bull Moose, Any Ram, Goat) and raffle or auction hunts. No antler, age or ratio figures by hunt are loaded.",
+  "Public land: WDFW publishes no share; the measured share from public map layers is labelled as HuntPlan's measurement, and only for hunts made of whole game management units.",
+  "Multi-season tags: the rule says random, the booklet speaks of a point; whether points weight that drawing is not printed.",
+  "WDFW pages Joe would have to save by hand (wdfw.wa.gov refuses automated requests): the special hunts drawing results page and its yearly results files (2021 to 2025; WDFW also posted 2018 to 2020 results as PDFs); the 'Special Hunt Points' issue paper (wdfw.wa.gov/sites/default/files/2021-06/1_ada_points_issue_paper.pdf); the December 5, 2015 GMAC handout (wdfw.wa.gov/sites/default/files/about/advisory/gmac/handouts_120515_GMAC.pdf); the game harvest reports for 2021 to 2025 (deer, elk, bear, cougar, moose, goat, sheep, by GMU); the multi-season tags page; the special permit application page."
+ ],
+ "fixture_note": "Test fixture built by planner/tools/build_fixtures.mjs from the agency files named in fixture_of; not the state's planner.json (that is _planner/<ST>/planner.json, written by the planner-data job).",
+ "fixture_of": {
+  "path": "/home/user/huntplan-states/_planner/WA/planner.json",
+  "history_indexes": [
+   1495,
+   1518
+  ],
+  "hunt_features_indexes": [
+   496,
+   519,
+   936,
+   955
+  ],
+  "costs_indexes": [
+   3,
+   4,
+   21,
+   22
+  ],
+  "history_files": 0
+ },
+ "history": [
+  {
+   "hunt_id": "2046",
+   "agency_code": "2046",
+   "agency_name_printed": "Prescott",
+   "residency": "combined",
+   "match": "same code and description",
+   "match_note": "Same 4-digit hunt choice number and the same hunt name (case, spacing and dashes ignored) as the 2026 hunt.",
+   "residency_note": "WDFW prints one figure for residents and nonresidents together.",
+   "years": [
+    {
+     "year": 2025,
+     "applicants": 26,
+     "applicants_basis": "WDFW's 'APPS' (applications that listed this hunt, any choice)",
+     "average_points_of_applicants": 3,
+     "average_points_note": "WDFW prints one average point figure for the hunt's applicants; it prints no count at any point level.",
+     "tags": 1,
+     "drawn": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "null_reasons": {
+      "drawn": "WDFW's pamphlet prints applications and their average points only; the drawing results by hunt (WDFW special hunts results page) could not be saved: wdfw.wa.gov refuses automated requests.",
+      "lowest_point_level_drawn": "Not printed in the pamphlet.",
+      "by_point_level": "Not printed in the pamphlet."
+     },
+     "source": {
+      "agency": "Washington Department of Fish and Wildlife",
+      "files": [
+       {
+        "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+        "page": 50,
+        "line": "2046 Prescott C, D EA Sept. 7-24 Any Bull GMU 149 1 26/3",
+        "column": "2025 APPS/AVG POINTS",
+        "as_printed": "26/3"
+       },
+       {
+        "file": "_planner/WA/sources/raw/25WAHD_LR5.pdf",
+        "page": 50,
+        "line": "2046 Prescott C, D EA Sept. 1-18 Any bull GMU 149 1 23/3",
+        "column": "PERMITS",
+        "as_printed": "1"
+       }
+      ]
+     },
+     "tags_basis": "permits printed in the 2025 pamphlet for this hunt"
+    },
+    {
+     "year": 2024,
+     "applicants": 23,
+     "applicants_basis": "WDFW's 'APPS' (applications that listed this hunt, any choice)",
+     "average_points_of_applicants": 3,
+     "average_points_note": "WDFW prints one average point figure for the hunt's applicants; it prints no count at any point level.",
+     "tags": null,
+     "drawn": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "null_reasons": {
+      "drawn": "WDFW's pamphlet prints applications and their average points only; the drawing results by hunt (WDFW special hunts results page) could not be saved: wdfw.wa.gov refuses automated requests.",
+      "lowest_point_level_drawn": "Not printed in the pamphlet.",
+      "by_point_level": "Not printed in the pamphlet.",
+      "tags": "The 2024 pamphlet has no row with this hunt choice and the same name."
+     },
+     "source": {
+      "agency": "Washington Department of Fish and Wildlife",
+      "files": [
+       {
+        "file": "_planner/WA/sources/raw/25WAHD_LR5.pdf",
+        "page": 50,
+        "line": "2046 Prescott C, D EA Sept. 1-18 Any bull GMU 149 1 23/3",
+        "column": "2024 APPS/AVG POINTS",
+        "as_printed": "23/3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "hunt_id": "2069",
+   "agency_code": "2069",
+   "agency_name_printed": "Prescott",
+   "residency": "combined",
+   "match": "same code and description",
+   "match_note": "Same 4-digit hunt choice number and the same hunt name (case, spacing and dashes ignored) as the 2026 hunt.",
+   "residency_note": "WDFW prints one figure for residents and nonresidents together.",
+   "years": [
+    {
+     "year": 2025,
+     "applicants": 34,
+     "applicants_basis": "WDFW's 'APPS' (applications that listed this hunt, any choice)",
+     "average_points_of_applicants": 17,
+     "average_points_note": "WDFW prints one average point figure for the hunt's applicants; it prints no count at any point level.",
+     "tags": 1,
+     "drawn": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "null_reasons": {
+      "drawn": "WDFW's pamphlet prints applications and their average points only; the drawing results by hunt (WDFW special hunts results page) could not be saved: wdfw.wa.gov refuses automated requests.",
+      "lowest_point_level_drawn": "Not printed in the pamphlet.",
+      "by_point_level": "Not printed in the pamphlet."
+     },
+     "source": {
+      "agency": "Washington Department of Fish and Wildlife",
+      "files": [
+       {
+        "file": "WAHUNTPLAN/sources/raw/26WAHD_LR2.pdf",
+        "page": 50,
+        "line": "2069 Prescott C, D EM Sept. 28-Oct. 9 Any Bull GMU 149 1 34/17",
+        "column": "2025 APPS/AVG POINTS",
+        "as_printed": "34/17"
+       },
+       {
+        "file": "_planner/WA/sources/raw/25WAHD_LR5.pdf",
+        "page": 50,
+        "line": "2069 Prescott C, D EM Sept. 29-Oct. 10 Any bull GMU 149 1 28/12",
+        "column": "PERMITS",
+        "as_printed": "1"
+       }
+      ]
+     },
+     "tags_basis": "permits printed in the 2025 pamphlet for this hunt"
+    },
+    {
+     "year": 2024,
+     "applicants": 28,
+     "applicants_basis": "WDFW's 'APPS' (applications that listed this hunt, any choice)",
+     "average_points_of_applicants": 12,
+     "average_points_note": "WDFW prints one average point figure for the hunt's applicants; it prints no count at any point level.",
+     "tags": null,
+     "drawn": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "null_reasons": {
+      "drawn": "WDFW's pamphlet prints applications and their average points only; the drawing results by hunt (WDFW special hunts results page) could not be saved: wdfw.wa.gov refuses automated requests.",
+      "lowest_point_level_drawn": "Not printed in the pamphlet.",
+      "by_point_level": "Not printed in the pamphlet.",
+      "tags": "The 2024 pamphlet has no row with this hunt choice and the same name."
+     },
+     "source": {
+      "agency": "Washington Department of Fish and Wildlife",
+      "files": [
+       {
+        "file": "_planner/WA/sources/raw/25WAHD_LR5.pdf",
+        "page": 50,
+        "line": "2069 Prescott C, D EM Sept. 29-Oct. 10 Any bull GMU 149 1 28/12",
+        "column": "2024 APPS/AVG POINTS",
+        "as_printed": "28/12"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "costs": [
+  {
+   "cost_id": "WA-2026-ELK-LICENSE-RES",
+   "residency": "resident",
+   "item": "license",
+   "species": "elk",
+   "name": "Elk License",
+   "amount": 69.29,
+   "currency": "USD",
+   "license_year": "2026-27 (April 1, 2026 to March 31, 2027)",
+   "draw_ids": [
+    "WA-LICENSE-BIG-GAME-2026",
+    "WA-SPECIAL-PERMIT-2026"
+   ],
+   "required_for": [
+    "WA-LICENSE-BIG-GAME-2026",
+    "WA-SPECIAL-PERMIT-2026"
+   ],
+   "price_column": "Resident",
+   "source": {
+    "file": "WAHUNTPLAN/sources/raw/ereg_wa_hunting_license-tags-permit-fees.html",
+    "page": null,
+    "quote": "Elk License $69.29 $685.60 $25.21 $29.82 $29.82 $69.29"
+   }
+  },
+  {
+   "cost_id": "WA-2026-ELK-LICENSE-NR",
+   "residency": "nonresident",
+   "item": "license",
+   "species": "elk",
+   "name": "Elk License",
+   "amount": 685.6,
+   "currency": "USD",
+   "license_year": "2026-27 (April 1, 2026 to March 31, 2027)",
+   "draw_ids": [
+    "WA-LICENSE-BIG-GAME-2026",
+    "WA-SPECIAL-PERMIT-2026"
+   ],
+   "required_for": [
+    "WA-LICENSE-BIG-GAME-2026",
+    "WA-SPECIAL-PERMIT-2026"
+   ],
+   "price_column": "Nonresident",
+   "source": {
+    "file": "WAHUNTPLAN/sources/raw/ereg_wa_hunting_license-tags-permit-fees.html",
+    "page": null,
+    "quote": "Elk License $69.29 $685.60 $25.21 $29.82 $29.82 $69.29"
+   }
+  },
+  {
+   "cost_id": "WA-2026-APP-QUALITY-RES",
+   "residency": "resident",
+   "item": "application fee",
+   "species": null,
+   "name": "Special Hunt Permit Application - Quality (price per application)",
+   "amount": 18.72,
+   "currency": "USD",
+   "license_year": "2026-27 (April 1, 2026 to March 31, 2027)",
+   "draw_ids": [
+    "WA-SPECIAL-PERMIT-2026",
+    "WA-SPECIAL-POINTS-2026"
+   ],
+   "required_for": [
+    "WA-SPECIAL-PERMIT-2026",
+    "WA-SPECIAL-POINTS-2026"
+   ],
+   "price_column": "Resident",
+   "source": {
+    "file": "WAHUNTPLAN/sources/raw/ereg_wa_hunting_license-tags-permit-fees.html",
+    "page": null,
+    "quote": "(price per application) $18.72 $152.30 $6.69 $5.05 $18.72 $152.30"
+   }
+  },
+  {
+   "cost_id": "WA-2026-APP-QUALITY-NR",
+   "residency": "nonresident",
+   "item": "application fee",
+   "species": null,
+   "name": "Special Hunt Permit Application - Quality (price per application)",
+   "amount": 152.3,
+   "currency": "USD",
+   "license_year": "2026-27 (April 1, 2026 to March 31, 2027)",
+   "draw_ids": [
+    "WA-SPECIAL-PERMIT-2026",
+    "WA-SPECIAL-POINTS-2026"
+   ],
+   "required_for": [
+    "WA-SPECIAL-PERMIT-2026",
+    "WA-SPECIAL-POINTS-2026"
+   ],
+   "price_column": "Nonresident",
+   "source": {
+    "file": "WAHUNTPLAN/sources/raw/ereg_wa_hunting_license-tags-permit-fees.html",
+    "page": null,
+    "quote": "(price per application) $18.72 $152.30 $6.69 $5.05 $18.72 $152.30"
+   }
+  }
+ ],
+ "hunt_features": [
+  {
+   "hunt_id": "2046",
+   "species": "elk",
+   "name": "Prescott",
+   "weapon": "archery",
+   "weapon_groups": [
+    "archery"
+   ],
+   "weapon_groups_label": "HuntPlan's grouping of WDFW's weapon words, for the weapon filter and the 'Not one of your weapons' flag.",
+   "season_months": [
+    9
+   ],
+   "bag": "Only one elk may be taken per hunter during the hunting season, except for successful Master Hunter special permit applicants.",
+   "season_type": "controlled",
+   "draw_ids": [
+    "WA-SPECIAL-PERMIT-2026",
+    "WA-SPECIAL-POINTS-2026"
+   ],
+   "application_category": "Quality Elk",
+   "deadline": "see the draw_ids in state-data/wa/app/draws.json",
+   "tags_total": 1,
+   "tags_nonresident": null,
+   "tags_nonresident_note": "WDFW prints no nonresident share of permits; residents and nonresidents apply in the same drawing.",
+   "otc": false,
+   "otc_basis": "season_type 'controlled' in hunts.json (WDFW general season: no drawing)",
+   "youth_only": false,
+   "youth_source": null,
+   "source": {
+    "file": "state-data/wa/app/hunts.json",
+    "hunt_id": "2046",
+    "agency_source": {
+     "file": "26WAHD_LR2.pdf",
+     "page": 50,
+     "line": "2046 | Prescott | C, D | EA | Sept. 7-24 | Any Bull | GMU 149 | 1 | 26/3"
+    }
+   },
+   "trophy_or_quality": "WDFW quality category: Quality Elk",
+   "trophy_or_quality_source": [
+    {
+     "file": "WAHUNTPLAN/sources/raw/rcw_77.32.370.html",
+     "page": null,
+     "quote": "The commission designates as \"quality\" hunts those that allow the harvest of buck deer, bull elk, or allow the harvest of male big game species that are only available for hunting by a special hunting permit."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/ereg_wa_hunting_license-tags-permit-fees.html",
+     "page": null,
+     "quote": "Special Hunt Applications that are in the categories \"Quality Elk,\" \"Quality Deer,\" \"Any Antlered Bull Moose\", \"Any Ram\" and \"Goat.\""
+    }
+   ],
+   "legal_animal_as_printed": "Any Bull",
+   "harvest_success_published": null,
+   "public_land_pct_published": null,
+   "public_land_pct_measured": 3.3,
+   "ownership_pct_measured": {
+    "private": 96.6,
+    "state land": 2.6,
+    "U.S. Fish and Wildlife Service": 0.7
+   },
+   "public_land_pct_measured_basis": "Area-weighted (by land square miles) sum over the hunt's units of the named public owners; private, tribal, water and undetermined land are not counted. Public land is not always open to hunting. One unit.",
+   "public_land_pct_measured_label": "Measured by HuntPlan from public map layers (land ownership and wilderness outlines) inside WDFW's game management unit lines. Not published by Washington Department of Fish and Wildlife.",
+   "wilderness_measured_pct": 0,
+   "computed_label": "Worked out by HuntPlan from Washington Department of Fish and Wildlife's published numbers. Not published by Washington Department of Fish and Wildlife.",
+   "public_land_source": {
+    "file": "WAHUNTPLAN/data/WA_unit_profiles.json",
+    "units": [
+     "149"
+    ]
+   },
+   "wilderness": null,
+   "landowner_or_private_land_only": null,
+   "cost_ids": {
+    "resident": [
+     "WA-2026-ELK-LICENSE-RES",
+     "WA-2026-APP-QUALITY-RES"
+    ],
+    "nonresident": [
+     "WA-2026-ELK-LICENSE-NR",
+     "WA-2026-APP-QUALITY-NR"
+    ]
+   },
+   "null_reasons": {
+    "harvest_success_published": "WDFW's harvest reports by hunt and unit are on wdfw.wa.gov, which refuses automated requests; not saved (Joe can save them by hand).",
+    "public_land_pct_published": "WDFW publishes no public land share for its hunts.",
+    "wilderness": "WDFW prints no wilderness or roadless designation for its hunts; the share measured from federal wilderness outlines is in wilderness_measured_pct.",
+    "landowner_or_private_land_only": "Not marked on the hunt line. Landowner hunting permit hunts (WA-LHP-2026) are not hunt records here; hunt notes in the pamphlet may mention private land."
+   }
+  },
+  {
+   "hunt_id": "2069",
+   "species": "elk",
+   "name": "Prescott",
+   "weapon": "muzzleloader",
+   "weapon_groups": [
+    "muzzleloader"
+   ],
+   "weapon_groups_label": "HuntPlan's grouping of WDFW's weapon words, for the weapon filter and the 'Not one of your weapons' flag.",
+   "season_months": [
+    9,
+    10
+   ],
+   "bag": "Only one elk may be taken per hunter during the hunting season, except for successful Master Hunter special permit applicants.",
+   "season_type": "controlled",
+   "draw_ids": [
+    "WA-SPECIAL-PERMIT-2026",
+    "WA-SPECIAL-POINTS-2026"
+   ],
+   "application_category": "Quality Elk",
+   "deadline": "see the draw_ids in state-data/wa/app/draws.json",
+   "tags_total": 1,
+   "tags_nonresident": null,
+   "tags_nonresident_note": "WDFW prints no nonresident share of permits; residents and nonresidents apply in the same drawing.",
+   "otc": false,
+   "otc_basis": "season_type 'controlled' in hunts.json (WDFW general season: no drawing)",
+   "youth_only": false,
+   "youth_source": null,
+   "source": {
+    "file": "state-data/wa/app/hunts.json",
+    "hunt_id": "2069",
+    "agency_source": {
+     "file": "26WAHD_LR2.pdf",
+     "page": 50,
+     "line": "2069 | Prescott | C, D | EM | Sept. 28-Oct. 9 | Any Bull | GMU 149 | 1 | 34/17"
+    }
+   },
+   "trophy_or_quality": "WDFW quality category: Quality Elk",
+   "trophy_or_quality_source": [
+    {
+     "file": "WAHUNTPLAN/sources/raw/rcw_77.32.370.html",
+     "page": null,
+     "quote": "The commission designates as \"quality\" hunts those that allow the harvest of buck deer, bull elk, or allow the harvest of male big game species that are only available for hunting by a special hunting permit."
+    },
+    {
+     "file": "WAHUNTPLAN/sources/raw/ereg_wa_hunting_license-tags-permit-fees.html",
+     "page": null,
+     "quote": "Special Hunt Applications that are in the categories \"Quality Elk,\" \"Quality Deer,\" \"Any Antlered Bull Moose\", \"Any Ram\" and \"Goat.\""
+    }
+   ],
+   "legal_animal_as_printed": "Any Bull",
+   "harvest_success_published": null,
+   "public_land_pct_published": null,
+   "public_land_pct_measured": 3.3,
+   "ownership_pct_measured": {
+    "private": 96.6,
+    "state land": 2.6,
+    "U.S. Fish and Wildlife Service": 0.7
+   },
+   "public_land_pct_measured_basis": "Area-weighted (by land square miles) sum over the hunt's units of the named public owners; private, tribal, water and undetermined land are not counted. Public land is not always open to hunting. One unit.",
+   "public_land_pct_measured_label": "Measured by HuntPlan from public map layers (land ownership and wilderness outlines) inside WDFW's game management unit lines. Not published by Washington Department of Fish and Wildlife.",
+   "wilderness_measured_pct": 0,
+   "computed_label": "Worked out by HuntPlan from Washington Department of Fish and Wildlife's published numbers. Not published by Washington Department of Fish and Wildlife.",
+   "public_land_source": {
+    "file": "WAHUNTPLAN/data/WA_unit_profiles.json",
+    "units": [
+     "149"
+    ]
+   },
+   "wilderness": null,
+   "landowner_or_private_land_only": null,
+   "cost_ids": {
+    "resident": [
+     "WA-2026-ELK-LICENSE-RES",
+     "WA-2026-APP-QUALITY-RES"
+    ],
+    "nonresident": [
+     "WA-2026-ELK-LICENSE-NR",
+     "WA-2026-APP-QUALITY-NR"
+    ]
+   },
+   "null_reasons": {
+    "harvest_success_published": "WDFW's harvest reports by hunt and unit are on wdfw.wa.gov, which refuses automated requests; not saved (Joe can save them by hand).",
+    "public_land_pct_published": "WDFW publishes no public land share for its hunts.",
+    "wilderness": "WDFW prints no wilderness or roadless designation for its hunts; the share measured from federal wilderness outlines is in wilderness_measured_pct.",
+    "landowner_or_private_land_only": "Not marked on the hunt line. Landowner hunting permit hunts (WA-LHP-2026) are not hunt records here; hunt notes in the pamphlet may mention private land."
+   }
+  },
+  {
+   "hunt_id": "GEN-ELK-ARCHERY-GENERAL-ELK-SEASONS-01",
+   "species": "elk",
+   "name": "Archery General Elk Seasons - EARLY ARCHERY GENERAL ELK SEASONS - Eastern Archery",
+   "weapon": "archery",
+   "weapon_groups": [
+    "archery"
+   ],
+   "weapon_groups_label": "HuntPlan's grouping of WDFW's weapon words, for the weapon filter and the 'Not one of your weapons' flag.",
+   "season_months": [
+    8
+   ],
+   "bag": "One elk per hunter during the hunting season, except for successful Master Hunter special permit applicants and where otherwise permitted by department rule. No more than two elk may be harvested per license year.",
+   "season_type": "general",
+   "draw_ids": [
+    "WA-LICENSE-BIG-GAME-2026",
+    "WA-MULTI-SEASON-2026"
+   ],
+   "application_category": null,
+   "deadline": "see the draw_ids in state-data/wa/app/draws.json",
+   "tags_total": null,
+   "tags_nonresident": null,
+   "tags_nonresident_note": "WDFW prints no nonresident share of permits; residents and nonresidents apply in the same drawing.",
+   "otc": true,
+   "otc_basis": "season_type 'general' in hunts.json (WDFW general season: no drawing)",
+   "youth_only": false,
+   "youth_source": null,
+   "source": {
+    "file": "state-data/wa/app/hunts.json",
+    "hunt_id": "GEN-ELK-ARCHERY-GENERAL-ELK-SEASONS-01",
+    "agency_source": {
+     "file": "26WAHD_LR2.pdf",
+     "page": 47,
+     "line": "Eastern Archery | Aug. 1-31 | Master Hunters Only: 371. Must wear hunter orange and/or fluorescent hunter pink. | Antlerless only"
+    }
+   },
+   "trophy_or_quality": null,
+   "legal_animal_as_printed": "Antlerless only",
+   "harvest_success_published": null,
+   "public_land_pct_published": null,
+   "public_land_pct_measured": 98.7,
+   "ownership_pct_measured": {
+    "other federal": 97.6,
+    "private": 1.2,
+    "state land": 1,
+    "Bureau of Land Management": 0.1
+   },
+   "public_land_pct_measured_basis": "Area-weighted (by land square miles) sum over the hunt's units of the named public owners; private, tribal, water and undetermined land are not counted. Public land is not always open to hunting. One unit.",
+   "public_land_pct_measured_label": "Measured by HuntPlan from public map layers (land ownership and wilderness outlines) inside WDFW's game management unit lines. Not published by Washington Department of Fish and Wildlife.",
+   "wilderness_measured_pct": 0,
+   "computed_label": "Worked out by HuntPlan from Washington Department of Fish and Wildlife's published numbers. Not published by Washington Department of Fish and Wildlife.",
+   "public_land_source": {
+    "file": "WAHUNTPLAN/data/WA_unit_profiles.json",
+    "units": [
+     "371"
+    ]
+   },
+   "wilderness": null,
+   "landowner_or_private_land_only": null,
+   "cost_ids": {
+    "resident": [
+     "WA-2026-ELK-LICENSE-RES"
+    ],
+    "nonresident": [
+     "WA-2026-ELK-LICENSE-NR"
+    ]
+   },
+   "null_reasons": {
+    "trophy_or_quality": "WDFW gives this hunt no quality designation and publishes no antler, age or ratio figures by hunt in the files saved.",
+    "harvest_success_published": "WDFW's harvest reports by hunt and unit are on wdfw.wa.gov, which refuses automated requests; not saved (Joe can save them by hand).",
+    "public_land_pct_published": "WDFW publishes no public land share for its hunts.",
+    "wilderness": "WDFW prints no wilderness or roadless designation for its hunts; the share measured from federal wilderness outlines is in wilderness_measured_pct.",
+    "landowner_or_private_land_only": "Not marked on the hunt line. Landowner hunting permit hunts (WA-LHP-2026) are not hunt records here; hunt notes in the pamphlet may mention private land."
+   }
+  },
+  {
+   "hunt_id": "GEN-ELK-MUZZLELOADER-GENERAL-ELK-SEASONS-01",
+   "species": "elk",
+   "name": "Muzzleloader General Elk Seasons - EARLY MUZZLELOADER GENERAL ELK SEASONS - Eastern Muzzleloader",
+   "weapon": "muzzleloader",
+   "weapon_groups": [
+    "muzzleloader"
+   ],
+   "weapon_groups_label": "HuntPlan's grouping of WDFW's weapon words, for the weapon filter and the 'Not one of your weapons' flag.",
+   "season_months": [
+    8
+   ],
+   "bag": "One elk per hunter during the hunting season, except for successful Master Hunter special permit applicants and where otherwise permitted by department rule. No more than 2 elk may be harvested per license year.",
+   "season_type": "general",
+   "draw_ids": [
+    "WA-LICENSE-BIG-GAME-2026",
+    "WA-MULTI-SEASON-2026"
+   ],
+   "application_category": null,
+   "deadline": "see the draw_ids in state-data/wa/app/draws.json",
+   "tags_total": null,
+   "tags_nonresident": null,
+   "tags_nonresident_note": "WDFW prints no nonresident share of permits; residents and nonresidents apply in the same drawing.",
+   "otc": true,
+   "otc_basis": "season_type 'general' in hunts.json (WDFW general season: no drawing)",
+   "youth_only": false,
+   "youth_source": null,
+   "source": {
+    "file": "state-data/wa/app/hunts.json",
+    "hunt_id": "GEN-ELK-MUZZLELOADER-GENERAL-ELK-SEASONS-01",
+    "agency_source": {
+     "file": "26WAHD_LR2.pdf",
+     "page": 48,
+     "line": "Eastern Muzzleloader | Aug. 1-31 | Master Hunters Only: 371. Must wear hunter orange and/or fluorescent hunter pink. | Antlerless only"
+    }
+   },
+   "trophy_or_quality": null,
+   "legal_animal_as_printed": "Antlerless only",
+   "harvest_success_published": null,
+   "public_land_pct_published": null,
+   "public_land_pct_measured": 98.7,
+   "ownership_pct_measured": {
+    "other federal": 97.6,
+    "private": 1.2,
+    "state land": 1,
+    "Bureau of Land Management": 0.1
+   },
+   "public_land_pct_measured_basis": "Area-weighted (by land square miles) sum over the hunt's units of the named public owners; private, tribal, water and undetermined land are not counted. Public land is not always open to hunting. One unit.",
+   "public_land_pct_measured_label": "Measured by HuntPlan from public map layers (land ownership and wilderness outlines) inside WDFW's game management unit lines. Not published by Washington Department of Fish and Wildlife.",
+   "wilderness_measured_pct": 0,
+   "computed_label": "Worked out by HuntPlan from Washington Department of Fish and Wildlife's published numbers. Not published by Washington Department of Fish and Wildlife.",
+   "public_land_source": {
+    "file": "WAHUNTPLAN/data/WA_unit_profiles.json",
+    "units": [
+     "371"
+    ]
+   },
+   "wilderness": null,
+   "landowner_or_private_land_only": null,
+   "cost_ids": {
+    "resident": [
+     "WA-2026-ELK-LICENSE-RES"
+    ],
+    "nonresident": [
+     "WA-2026-ELK-LICENSE-NR"
+    ]
+   },
+   "null_reasons": {
+    "trophy_or_quality": "WDFW gives this hunt no quality designation and publishes no antler, age or ratio figures by hunt in the files saved.",
+    "harvest_success_published": "WDFW's harvest reports by hunt and unit are on wdfw.wa.gov, which refuses automated requests; not saved (Joe can save them by hand).",
+    "public_land_pct_published": "WDFW publishes no public land share for its hunts.",
+    "wilderness": "WDFW prints no wilderness or roadless designation for its hunts; the share measured from federal wilderness outlines is in wilderness_measured_pct.",
+    "landowner_or_private_land_only": "Not marked on the hunt line. Landowner hunting permit hunts (WA-LHP-2026) are not hunt records here; hunt notes in the pamphlet may mention private land."
+   }
+  }
+ ]
+}

@@ -8,13 +8,16 @@
 // returns a real 200 page — no SPA catch-all, and unknown URLs get a real 404.
 //
 // Outputs besides pages:
-//   dist/engine/**                 copy of engine/ (browser imports /engine/index.js, /engine/plan.js)
+//   dist/engine/**                 copy of engine/ (browser imports /engine/index.js, /engine/plan.js,
+//                                  /engine/western/index.js for /plan/)
 //   dist/_data/**                  paid data (full hunt records, odds tables, paid app datasets). NOT public:
 //                                  functions/_middleware.js blocks direct /_data/* requests; Functions read
 //                                  it via env.ASSETS. Layout: see emitData() below and docs/ARCHITECTURE.md.
 //   dist/data/<state>/<year>.json  public fields only (src/data.mjs publicFields)
 //   dist/data/sources/<state>.json public source registry for a state
 //   dist/data/index.json           { states: { <state>: [years] } }
+//   dist/data/w/<slug>/planner/    Western planner public inputs; paid parts in dist/_data/w/<slug>/planner/
+//                                  (src/plan-emit.mjs, from .cache/western-planner; docs/WESTERN-PLANNER.md)
 //   dist/version.json              { version, builtAt, commit, dataVersion } (spec §84)
 //   dist/404.html, dist/500.html   error pages (noindex)
 //   dist/sitemap.xml, robots.txt
@@ -119,6 +122,8 @@ write(
 const { dataIndex, dataVersion } = await emitData(OUT);
 const { emitWestern } = await import(pathToFileURL('src/western-emit.mjs').href);
 const westernIndex = emitWestern(OUT);
+const { emitPlanner } = await import(pathToFileURL('src/plan-emit.mjs').href);
+const plannerIndex = emitPlanner(OUT);
 
 // ---------------------------------------------------------------------------
 // Build version (spec §84)
@@ -169,7 +174,7 @@ if (!existsSync(join(OUT, '_headers'))) console.warn('warning: _headers missing'
   // Cloudflare Pages allows 20,000 files per deploy; scripts/qa.mjs fails a build over 19,000.
   const count = (dir) => readdirSync(dir, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? count(join(dir, e.name)) : 1), 0);
   const files = count(OUT);
-  console.log(`dist file count: ${files} (limit 19,000; western states: ${Object.keys(westernIndex.states).length})`);
+  console.log(`dist file count: ${files} (limit 19,000; western states: ${Object.keys(westernIndex.states).length}; planner states: ${Object.keys(plannerIndex.states).length}, ${plannerIndex.files} files)`);
   if (files > 19000) {
     console.error(`error: ${files} files in ${OUT}/, over the 19,000 budget`);
     process.exitCode = 1;

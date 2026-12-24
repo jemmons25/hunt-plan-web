@@ -1,0 +1,169 @@
+{
+ "state": "WY",
+ "agency": "Wyoming Game and Fish Department",
+ "built_utc": "2026-12-24T00:00:00Z",
+ "format": "_shared/PLANNER_FORMAT.md",
+ "fixture_note": "Test fixture built by planner/tools/build_fixtures.mjs from the agency files named in fixture_of; not the state's planner.json (that is _planner/<ST>/planner.json, written by the planner-data job).",
+ "fixture_of": [
+  "/home/user/orhuntplan/planner/test/fixtures/state-data/wy/app/draws.json"
+ ],
+ "point_systems": [
+  {
+   "system_id": "WY-NR-ELK-PREF",
+   "agency_name": "preference point",
+   "kind": "preference",
+   "applies_to": {
+    "species": [
+     "elk"
+    ],
+    "residency": "nonresident",
+    "draw_ids": [
+     "WY-NR-ELK-REGULAR-2026",
+     "WY-NR-ELK-SPECIAL-2026"
+    ]
+   },
+   "how_tags_are_split": [
+    {
+     "share_pct": 75,
+     "by": "points_rank"
+    },
+    {
+     "share_pct": 25,
+     "by": "random_all"
+    }
+   ],
+   "first_choice_only": true,
+   "points_per_year_max": 1,
+   "buy_without_applying": {
+    "allowed": true,
+    "draw_id": "WY-POINTS-NR-EDA-2026",
+    "fee_resident": null,
+    "fee_nonresident": 52,
+    "words": "Preference point only, July 1 - Nov. 2: $52 elk"
+   },
+   "points_lost_when": "For nonresident full price elk, full price deer and full price antelope, an applicant will lose all accumulated preference points if they draw their first choice license in the initial limited quota drawing or if they fail to purchase a preference point during the appropriate application period for two (2) consecutive years.",
+   "waiting_period_years": null,
+   "party_rule": {
+    "method": "average_rounded",
+    "decimals": 4,
+    "source": "For party applications, all of the applicants’ preference point totals will be averaged to the 4th decimal point to determine the preference point ranking used in the initial preference point drawing."
+   },
+   "source": [
+    {
+     "file": "wgfd_media_31721.pdf",
+     "page": 12,
+     "quote": "Seventy-five percent (75%) of available licenses in each hunt area and license type will be allocated to the preference point drawing. Applicants with the highest preference point ranking will receive priority in the preference point drawing. The remaining twenty-five percent (25%) of available licenses will be allocated in a random drawing regardless of preference points."
+    },
+    {
+     "file": "wgfd_media_31721.pdf",
+     "page": 12,
+     "quote": "Seventy-five percent (75%) of available licenses in each hunt area and license type will be allocated to the preference point drawing. Applicants with the highest preference point ranking will receive priority in the preference point drawing. The remaining twenty-five percent (25%) of available licenses will be allocated in a random drawing regardless of preference points."
+    },
+    {
+     "file": "wgfd_media_31721.pdf",
+     "page": 13,
+     "quote": "For nonresident full price elk, full price deer and full price antelope, an individual’s accumulated preference points are only considered in the initial drawing for the applicant’s first choice in the preference point drawing."
+    }
+   ]
+  },
+  {
+   "system_id": "WY-NR-MOOSE-PREF",
+   "agency_name": "preference point",
+   "kind": "preference",
+   "applies_to": {
+    "species": [
+     "moose"
+    ],
+    "residency": "nonresident",
+    "draw_ids": [
+     "WY-NR-MOOSE-2026"
+    ]
+   },
+   "how_tags_are_split": null,
+   "first_choice_only": null,
+   "points_per_year_max": 1,
+   "buy_without_applying": {
+    "allowed": true,
+    "draw_id": "WY-POINTS-MOOSE-SHEEP-2026",
+    "fee_resident": 7,
+    "fee_nonresident": 150,
+    "words": "Preference point only, July 1 - Nov. 2: $150 nonresident moose"
+   },
+   "points_lost_when": "Drawing a moose or full price sheep license deletes all points for the species (draws.json WY-NR-MOOSE-2026 points).",
+   "waiting_period_years": null,
+   "source": [
+    {
+     "file": "wgfd_media_31721.pdf",
+     "page": 4,
+     "quote": "Preference Point Only** July 1 – Nov. 2 N/A $150"
+    }
+   ]
+  },
+  {
+   "system_id": "WY-R-RANDOM",
+   "agency_name": "no preference points",
+   "kind": "none",
+   "applies_to": {
+    "species": [
+     "elk",
+     "deer",
+     "pronghorn"
+    ],
+    "residency": "resident",
+    "draw_ids": [
+     "WY-R-ELK-2026"
+    ]
+   },
+   "how_tags_are_split": null,
+   "first_choice_only": null,
+   "points_per_year_max": null,
+   "buy_without_applying": {
+    "allowed": false
+   },
+   "points_lost_when": null,
+   "waiting_period_years": null,
+   "source": [
+    {
+     "file": "/home/user/orhuntplan/planner/test/fixtures/state-data/wy/app/draws.json",
+     "quote": "No preference points: residents are drawn at random for elk, deer and antelope.",
+     "note": "draws.json WY-R-ELK-2026 points (HuntPlan restatement of WGFD)"
+    }
+   ]
+  }
+ ],
+ "history": [],
+ "costs": [
+  {
+   "residency": "nonresident",
+   "item": "license",
+   "name": "Elk and Fishing",
+   "species": "elk",
+   "amount": 707,
+   "required_for": [
+    "WY-NR-ELK-REGULAR-2026"
+   ],
+   "source": {
+    "file": "wgfd_media_31721.pdf",
+    "page": 4,
+    "quote": "Elk and Fishing Jan. 2 – Feb. 2 May 8 May 21 $707*"
+   }
+  },
+  {
+   "residency": "nonresident",
+   "item": "license",
+   "name": "Moose license",
+   "species": "moose",
+   "amount": 2767,
+   "required_for": [
+    "WY-NR-MOOSE-2026"
+   ],
+   "source": {
+    "file": "wgfd_media_31721.pdf",
+    "page": 4,
+    "quote": "License Jan. 2 – Apr. 30 April 30 May 21 $2767*"
+   }
+  }
+ ],
+ "hunt_features": [],
+ "gaps": []
+}

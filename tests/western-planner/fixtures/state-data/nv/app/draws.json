@@ -1,0 +1,3195 @@
+{
+ "state": "NV",
+ "file": null,
+ "format": null,
+ "join_key_used": "hunt_id",
+ "fixture_of": {
+  "path": "/home/user/huntplan-states/NVHUNTPLAN/data/NV_2026_draws.json",
+  "records_selected": 7,
+  "original_indexes": [
+   0,
+   1,
+   3,
+   4,
+   26,
+   27,
+   29
+  ],
+  "selection": "2251 pronghorn, 4256 elk"
+ },
+ "agency": "Nevada Department of Wildlife",
+ "record_count": 7,
+ "records": [
+  {
+   "state": "NV",
+   "year": 2026,
+   "draw_id": "NV-BG-NR-GUIDED-2026",
+   "name": "Restricted Non-Resident Guided Mule Deer Hunt draw",
+   "kind": "draw",
+   "status": "published",
+   "species": [
+    "mule deer"
+   ],
+   "residency": "NR",
+   "season_year": 2026,
+   "apply_open": {
+    "date": "2026-02-09",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "2/9/26",
+    "note": null
+   },
+   "apply_close": {
+    "date": "2026-03-09",
+    "time": "23:00",
+    "time_zone": "Pacific Time",
+    "as_printed": "before 11:00pm Pacific Time on Monday, March 9, 2026",
+    "note": null
+   },
+   "results": {
+    "date": "2026-03-20",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "on or before Friday, March 20, 2026",
+    "note": null
+   },
+   "buy_by": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "seven (7) days after the draw finalizations",
+    "note": "Seven days to pay after the results; after that the tag goes to the next alternate."
+   },
+   "refund_rules": "Application fees are not refunded. An application with an error or omission is rejected and the tag fee returned. If the master guide dies or can no longer guide, the tag holder may ask for a refund of all fees or hire another licensed master guide.",
+   "what_you_apply_for": "A restricted nonresident guided deer tag in Hunt 1235 (Commission Regulation 26-09): up to five unit group and season choices. A licensed master guide signs the application; participating guide businesses hand out the application PINs.",
+   "code_format": {
+    "pattern": "^1235$",
+    "description": "NDOW hunt number 1235 with the unit group and season as printed in Commission Regulation 26-09",
+    "examples": [
+     "1235 - unit group 011 - 013, Oct 5 - Nov 5",
+     "1235 - unit group 031, Oct 5 - Nov 5"
+    ]
+   },
+   "takes_codes": true,
+   "choices": "Up to five hunter choice numbers (unit group and season), as for every deer application.",
+   "points": "NDOW's bonus point program applies to every drawing it runs: bonus points squared, plus one, draw numbers; the lowest is used.",
+   "who_can_apply": "Nonresidents only, through a licensed master guide; a hunting licence is needed (it can be bought with the application). No more than 30 successful applications may name the same master guide.",
+   "blocks": "Applying here means you may not apply for a nonresident deer tag in the main drawing the same year (you may still enter the Partnership in Wildlife and Silver State drawings). Holding a guided tag makes you ineligible for any other Nevada deer tag that season.",
+   "if_not_drawn": "Tags not issued or returned before the main draw go into the main draw's nonresident mule deer quota. An applicant here can still try the Silver State and Partnership in Wildlife drawings that spring.",
+   "next_draw_ids": [
+    "NV-BG-SILVER-STATE-2026",
+    "NV-BG-PIW-2026"
+   ],
+   "group_rules": "No party applications: NAC 502.4185 excludes the restricted nonresident deer hunt.",
+   "fees": {
+    "nonresident": "Tag $300; application fee $10 (any big game tag other than elk), game tag application fee $3, processing fee $1."
+   },
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": null,
+   "hunts_referencing": 58,
+   "notes": [],
+   "plain_words_note": "Plain-words fields are HuntPlan's summary of the quotes in `sources`; the quotes are NDOW's, the Commission's or the Nevada Legislature's own words, each found in the cited file and page.",
+   "sources": {
+    "apply_open": [
+     {
+      "file": "26NVBG_LR3.pdf",
+      "page": 14,
+      "quote": "Application Period Opens 3/23/26 6/8/26 2/9/26"
+     },
+     {
+      "file": "ndow_apply-buy-hunting.html",
+      "page": null,
+      "quote": "Application Period Opens Feb 9 March 23 June 8 Early-Mid July"
+     }
+    ],
+    "apply_close": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 1,
+      "quote": "The Department will accept applications received for the Restricted Non-Resident Guided Mule Deer Hunt draw through the internet at www.ndowlicensing.com submitted before 11:00pm Pacific Time on Monday, March 9, 2026."
+     }
+    ],
+    "results": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 1,
+      "quote": "The Restricted Non-Resident Guided Mule Deer Hunt results will be released on or before Friday, March 20, 2026."
+     }
+    ],
+    "buy_by": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 4,
+      "quote": "Successfully awarded tag and permit applicants will have seven (7) days after the draw finalizations to complete the payment of the tag or permit."
+     }
+    ],
+    "refund_rules": [
+     {
+      "file": "leg_NRS-502.html",
+      "page": null,
+      "quote": "Any application for a restricted nonresident deer tag which contains an error or omission must be rejected and the fee for the tag returned to the applicant."
+     },
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "If the Department provides a refund pursuant to this section, the Department shall return all the fees submitted with the application for the tag."
+     }
+    ],
+    "what_you_apply_for": [
+     {
+      "file": "CR-26-09-2026-2027-NR-Guided-Seasons-and-Quotas-NBWC-Approved-January-2026.pdf",
+      "page": 1,
+      "quote": "Any Legal Weapon Hunt 1235"
+     },
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 1,
+      "quote": "Personal Identifiable Numbers (PINs) generated to apply for the Non-Resident Guided Mule Deer hunt will be provided to participating guide businesses up until the opening of the application period."
+     },
+     {
+      "file": "leg_NRS-502.html",
+      "page": null,
+      "quote": "The application must be signed by the applicant and the master guide who will be responsible for conducting the restricted nonresident deer hunt."
+     }
+    ],
+    "choices": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "If the applicant is applying for a tag to hunt deer, bear, elk, antelope, bighorn sheep, mountain goat, moose or wild turkey, include a selection of not more than five hunter choice numbers"
+     }
+    ],
+    "points": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "Each drawing to award tags or permits for a season is subject to the bonus point program for eligible applicants."
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "Not more than 30 successfully drawn applications for restricted nonresident deer tags upon which the same master guide is named may be granted by the Department."
+     },
+     {
+      "file": "leg_NRS-502.html",
+      "page": null,
+      "quote": "A licensed master guide may complete the application for an applicant."
+     }
+    ],
+    "blocks": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "May not apply for a nonresident deer tag in the main drawing in the same year."
+     },
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "May apply for a nonresident deer tag in the Partnership in Wildlife Drawing and the Silver State Tag Drawing in the same year."
+     },
+     {
+      "file": "leg_NRS-502.html",
+      "page": null,
+      "quote": "A person who is issued a restricted nonresident deer tag is not eligible to apply for any other deer tag issued in this State for the same hunting season as that restricted nonresident deer hunt."
+     }
+    ],
+    "if_not_drawn": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 1,
+      "quote": "Any tag unissued or returned to the Department before the main draw will be allocated into the quota of the main draw in the non-resident mule deer categories relative to matching hunt criteria."
+     }
+    ],
+    "group_rules": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "Except for a restricted nonresident deer hunt, residents and nonresidents may apply for tags as one party"
+     }
+    ],
+    "fees": [
+     {
+      "file": "leg_NRS-502.html",
+      "page": null,
+      "quote": "The application must be accompanied by a fee for the tag of $300, plus any other fees which the Department may require."
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "All Other Big Game Tags (except mountain lion) | $10"
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Game Tag Application (per application) | $3"
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Processing Fee (per application) | $1"
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "residency": "nonresident",
+     "what": "A Nevada nonresident licence, bought before the application or with it: NDOW's nonresident table lists the Adult Hunt/Fish Combination ($155), Youth Hunt/Fish Combination ($15) and Apprentice Hunting License ($15), and no adult hunting-only licence",
+     "short": "nonresident Hunt/Fish Combination licence (can be bought with the application)",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "Combination hunting and fishing license (nonresident)",
+     "when": "must buy before applying",
+     "if_not_met": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+     "if_not_met_source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+      "quote": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point."
+     },
+     "source": {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point.",
+      "quote": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point."
+     },
+     "more_sources": [
+      {
+       "file": "26NVSG_LR.pdf",
+       "page": 6,
+       "line": "Adult Hunt/Fish Combination – 18 years of age and older | $155",
+       "quote": "Adult Hunt/Fish Combination – 18 years of age and older | $155"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "residency": "both",
+     "what": "Proof of hunter education to buy the licence, if born after January 1, 1960",
+     "short": "hunter education card if born after 1 Jan 1960",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "Hunter education card or certificate",
+     "when": "must already hold",
+     "if_not_met": "NDOW does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "line": "Anyone born after January 1, 1960 is required to provide proof of Hunter Education, in order to purchase a Nevada hunting license.",
+      "quote": "Anyone born after January 1, 1960 is required to provide proof of Hunter Education, in order to purchase a Nevada hunting license."
+     },
+     "more_sources": []
+    },
+    {
+     "step": 3,
+     "residency": "nonresident",
+     "what": "The application signed by you and the licensed master guide who will run the hunt",
+     "short": "application cosigned by a licensed master guide",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "Master guide's signature",
+     "when": "on the application",
+     "if_not_met": "the Department shall reject an application for a restricted nonresident deer tag or prohibit a person from submitting the application if:",
+     "if_not_met_source": {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "the Department shall reject an application for a restricted nonresident deer tag or prohibit a person from submitting the application if:",
+      "quote": "the Department shall reject an application for a restricted nonresident deer tag or prohibit a person from submitting the application if:"
+     },
+     "source": {
+      "file": "leg_NRS-502.html",
+      "page": null,
+      "line": "The application must be signed by the applicant and the master guide who will be responsible for conducting the restricted nonresident deer hunt.",
+      "quote": "The application must be signed by the applicant and the master guide who will be responsible for conducting the restricted nonresident deer hunt."
+     },
+     "more_sources": []
+    },
+    {
+     "step": 4,
+     "residency": "both",
+     "what": "Last year's hunt survey questionnaire sent in for every tag you held",
+     "short": "last year's hunt questionnaire sent in",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "Customers can complete the hunt survey questionnaire found in their account and pay a $50 fee to lift the penalty and proceed with the current year’s application.",
+     "if_not_met_source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Customers can complete the hunt survey questionnaire found in their account and pay a $50 fee to lift the penalty and proceed with the current year’s application.",
+      "quote": "Customers can complete the hunt survey questionnaire found in their account and pay a $50 fee to lift the penalty and proceed with the current year’s application."
+     },
+     "source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Applicants will be prevented from applying in the following year’s application period if they did not submit a hunt survey questionnaire for a tag held the prior year.",
+      "quote": "Applicants will be prevented from applying in the following year’s application period if they did not submit a hunt survey questionnaire for a tag held the prior year."
+     },
+     "more_sources": []
+    },
+    {
+     "step": 5,
+     "residency": "nonresident",
+     "what": "The hunt itself only with the master guide who cosigned or one of the guide's licensed subguides",
+     "short": "hunt with that guide or subguide",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": null,
+     "when": "before hunting",
+     "if_not_met": "NDOW does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "leg_NRS-502.html",
+      "page": null,
+      "line": "A restricted nonresident deer hunter must be accompanied at all times during the restricted nonresident deer hunt by the licensed master guide who cosigned the application or one of the master guide’s licensed subguides",
+      "quote": "A restricted nonresident deer hunter must be accompanied at all times during the restricted nonresident deer hunt by the licensed master guide who cosigned the application or one of the master guide’s licensed subguides"
+     },
+     "more_sources": []
+    }
+   ],
+   "requires_none_reason": null,
+   "requires_note": null,
+   "points_step": {
+    "text": "Each NDOW drawing uses the bonus point program (points squared plus one); a bonus point cannot be bought for this tag alone.",
+    "uses_points": true,
+    "earns_point_if_not_drawn": null,
+    "resets_points_if_drawn": null,
+    "sources": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "Each drawing to award tags or permits for a season is subject to the bonus point program for eligible applicants.",
+      "quote": "Each drawing to award tags or permits for a season is subject to the bonus point program for eligible applicants."
+     },
+     {
+      "file": "2026-Big-Game-Application-FAQ.pdf",
+      "page": 3,
+      "line": "(BP²) + 1 = # of chances to receive a low draw number.",
+      "quote": "(BP²) + 1 = # of chances to receive a low draw number."
+     },
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "for the sole purpose of obtaining a bonus point for a tag other than a restricted nonresident deer tag",
+      "quote": "for the sole purpose of obtaining a bonus point for a tag other than a restricted nonresident deer tag"
+     }
+    ]
+   },
+   "points_step_none_reason": null
+  },
+  {
+   "state": "NV",
+   "year": 2026,
+   "draw_id": "NV-BG-SILVER-STATE-2026",
+   "name": "Silver State Tag Drawing",
+   "kind": "draw",
+   "status": "published",
+   "species": [
+    "mule deer",
+    "pronghorn",
+    "desert bighorn sheep",
+    "california bighorn sheep",
+    "mountain goat",
+    "elk",
+    "wild turkey"
+   ],
+   "residency": "both",
+   "season_year": 2026,
+   "apply_open": {
+    "date": "2026-03-23",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "3/23/26",
+    "note": null
+   },
+   "apply_close": {
+    "date": "2026-05-13",
+    "time": "23:00",
+    "time_zone": "Pacific Time",
+    "as_printed": "before 11:00pm Pacific Time on Wednesday, May 13, 2026",
+    "note": null
+   },
+   "results": {
+    "date": "2026-05-29",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "on or before Friday, May 29, 2026",
+    "note": null
+   },
+   "buy_by": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "seven (7) days after the draw finalizations",
+    "note": "Seven days to pay after the results (the default card on the account is charged). Unpaid tags count as drawn for waiting periods and bonus points."
+   },
+   "refund_rules": "The $20 application fee is not refunded. Returned Silver State tags go to the Silver State alternate list unless fewer than 14 business days are left before the hunt opens.",
+   "what_you_apply_for": "A Silver State tag for a species (hunt any unit open for that species, a longer season, any legal weapon): ticked on the main draw application during the main application period.",
+   "code_format": null,
+   "takes_codes": true,
+   "choices": "One application per species; no unit or season choice (the tag is good in any open unit).",
+   "points": "Bonus points are not used and are not lost: a successful applicant keeps his or her points, and an unsuccessful one earns none from this drawing.",
+   "who_can_apply": "Residents and nonresidents, as single applicants; a person in a waiting period for sheep, elk or antelope may still apply.",
+   "blocks": "Drawn first (group 1 of the main draw order), before the Partnership in Wildlife drawing and the main draw. A person can draw only one tag per species, so a Silver State tag ends that species' other applications that year. Waiting period after drawing: you may apply the next open season.",
+   "if_not_drawn": "You stay in the Partnership in Wildlife drawing and the main draw for the same species.",
+   "next_draw_ids": [
+    "NV-BG-PIW-2026",
+    "NV-BG-MAIN-2026"
+   ],
+   "group_rules": "Single applicants only; no party applications.",
+   "fees": {
+    "both": "Application fee $20 (nonrefundable), then the species' resident or nonresident tag fee."
+   },
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": null,
+   "hunts_referencing": 7,
+   "notes": [],
+   "plain_words_note": "Plain-words fields are HuntPlan's summary of the quotes in `sources`; the quotes are NDOW's, the Commission's or the Nevada Legislature's own words, each found in the cited file and page.",
+   "sources": {
+    "apply_open": [
+     {
+      "file": "26NVBG_LR3.pdf",
+      "page": 14,
+      "quote": "Application Period Opens 3/23/26 6/8/26 2/9/26"
+     },
+     {
+      "file": "ndow_apply-buy-hunting.html",
+      "page": null,
+      "quote": "Application Period Opens Feb 9 March 23 June 8 Early-Mid July"
+     }
+    ],
+    "apply_close": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 1,
+      "quote": "The Department will accept applications received for the Big Game Main Draw through the internet at www.ndowlicensing.com submitted before 11:00pm Pacific Time on Wednesday, May 13, 2026."
+     }
+    ],
+    "results": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 2,
+      "quote": "The main draw results will be posted on or before Friday, May 29, 2026."
+     }
+    ],
+    "buy_by": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 4,
+      "quote": "Successfully awarded tag and permit applicants will have seven (7) days after the draw finalizations to complete the payment of the tag or permit."
+     },
+     {
+      "file": "CR-26-02-2026-Tag-Application-Eligibility-and-Tag-Limits-NBWC-Approved-January-2026.pdf",
+      "page": 1,
+      "quote": "the customer will be treated as a successful applicant in regard to applied waiting periods and loss of bonus points."
+     }
+    ],
+    "refund_rules": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "The application must be accompanied by a nonrefundable fee of $20 for the application"
+     },
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "the Department shall refill the quota by awarding tags to applicants on the alternate list, unless there are fewer than 14 business days remaining until the opening day for that hunt."
+     }
+    ],
+    "what_you_apply_for": [
+     {
+      "file": "ndow_apply-buy-hunting.html",
+      "page": null,
+      "quote": "Silver State Tags are offered during the main big game application period and awarded through the draw."
+     },
+     {
+      "file": "ndow_apply-buy-hunting.html",
+      "page": null,
+      "quote": "Weapon types are not restricted, and hunters may use any legal weapon throughout the Silver State Tag season."
+     }
+    ],
+    "choices": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "must participate solely as a single applicant in the Silver State Tag Drawing for a category of species or subspecies."
+     }
+    ],
+    "points": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "If an applicant is successful in a Silver State Tag Drawing, his or her bonus point total will not revert to zero for the category of species or subspecies for which he or she applied. The Department shall not award bonus points to unsuccessful applicants in a Silver State Tag Drawing."
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "26NVBG_LR3.pdf",
+      "page": 16,
+      "quote": "Sportsmen may apply even if they are in a waiting period for sheep, elk or antelope."
+     },
+     {
+      "file": "26NVBG_LR3.pdf",
+      "page": 16,
+      "quote": "Open to both resident and nonresident hunters."
+     }
+    ],
+    "blocks": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 2,
+      "quote": "1. Silver State"
+     },
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "The Silver State Tag Drawing will occur before the Partnership in Wildlife Drawing and the main drawing."
+     },
+     {
+      "file": "ndow_apply-buy-hunting.html",
+      "page": null,
+      "quote": "For example, if an applicant draws a Silver State Mule Deer Antlered tag, any remaining Mule Deer Antlered or Antlerless applications become ineligible."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Silver State Tags | Applicant may apply the next open season"
+     }
+    ],
+    "if_not_drawn": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "if the applicant was unsuccessful in obtaining a tag in the Silver State Tag Drawing for a category of species or subspecies, apply for the same category of species or subspecies in the Partnership in Wil"
+     }
+    ],
+    "group_rules": [
+     {
+      "file": "2026-Big-Game-Application-FAQ.pdf",
+      "page": 10,
+      "quote": "Party hunts are not offered on specialty tags."
+     }
+    ],
+    "fees": [
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Silver State Tags | $20"
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "residency": "resident",
+     "what": "A Nevada hunting licence or combination hunting and fishing licence, bought before the application or with it (adult hunting $38, adult combination $75, youth combination $15)",
+     "short": "hunting or combination licence (can be bought with the application)",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "Hunting license or combination hunting and fishing license",
+     "when": "must buy before applying",
+     "if_not_met": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+     "if_not_met_source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+      "quote": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point."
+     },
+     "source": {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point.",
+      "quote": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point."
+     },
+     "more_sources": [
+      {
+       "file": "ereg_nv_big-game_licenses-tag-fees.html",
+       "page": null,
+       "line": "Adult Hunting – 18 years of age and older | $38",
+       "quote": "Adult Hunting – 18 years of age and older | $38"
+      },
+      {
+       "file": "ereg_nv_big-game_licenses-tag-fees.html",
+       "page": null,
+       "line": "Adult Combination – 18 years of age and older | $75",
+       "quote": "Adult Combination – 18 years of age and older | $75"
+      },
+      {
+       "file": "ereg_nv_big-game_licenses-tag-fees.html",
+       "page": null,
+       "line": "Youth Combination – 12–17 years of age | $15",
+       "quote": "Youth Combination – 12–17 years of age | $15"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "residency": "nonresident",
+     "what": "A Nevada nonresident licence, bought before the application or with it: NDOW's nonresident table lists the Adult Hunt/Fish Combination ($155), Youth Hunt/Fish Combination ($15) and Apprentice Hunting License ($15), and no adult hunting-only licence",
+     "short": "nonresident Hunt/Fish Combination licence (can be bought with the application)",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "Combination hunting and fishing license (nonresident)",
+     "when": "must buy before applying",
+     "if_not_met": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+     "if_not_met_source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+      "quote": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point."
+     },
+     "source": {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point.",
+      "quote": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point."
+     },
+     "more_sources": [
+      {
+       "file": "26NVSG_LR.pdf",
+       "page": 6,
+       "line": "Adult Hunt/Fish Combination – 18 years of age and older | $155",
+       "quote": "Adult Hunt/Fish Combination – 18 years of age and older | $155"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "residency": "both",
+     "what": "Proof of hunter education to buy the licence, if born after January 1, 1960",
+     "short": "hunter education card if born after 1 Jan 1960",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "Hunter education card or certificate",
+     "when": "must already hold",
+     "if_not_met": "NDOW does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "line": "Anyone born after January 1, 1960 is required to provide proof of Hunter Education, in order to purchase a Nevada hunting license.",
+      "quote": "Anyone born after January 1, 1960 is required to provide proof of Hunter Education, in order to purchase a Nevada hunting license."
+     },
+     "more_sources": []
+    },
+    {
+     "step": 4,
+     "residency": "both",
+     "what": "Last year's hunt survey questionnaire sent in for every tag you held",
+     "short": "last year's hunt questionnaire sent in",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "Customers can complete the hunt survey questionnaire found in their account and pay a $50 fee to lift the penalty and proceed with the current year’s application.",
+     "if_not_met_source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Customers can complete the hunt survey questionnaire found in their account and pay a $50 fee to lift the penalty and proceed with the current year’s application.",
+      "quote": "Customers can complete the hunt survey questionnaire found in their account and pay a $50 fee to lift the penalty and proceed with the current year’s application."
+     },
+     "source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Applicants will be prevented from applying in the following year’s application period if they did not submit a hunt survey questionnaire for a tag held the prior year.",
+      "quote": "Applicants will be prevented from applying in the following year’s application period if they did not submit a hunt survey questionnaire for a tag held the prior year."
+     },
+     "more_sources": []
+    }
+   ],
+   "requires_none_reason": null,
+   "requires_note": null,
+   "points_step": {
+    "text": "Bonus points are not used: a winner keeps his or her points, and an unsuccessful applicant earns none here.",
+    "uses_points": false,
+    "earns_point_if_not_drawn": false,
+    "resets_points_if_drawn": false,
+    "sources": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "If an applicant is successful in a Silver State Tag Drawing, his or her bonus point total will not revert to zero for the category of species or subspecies for which he or she applied. The Department shall not award bonus points to unsuccessful applicants in a Silver State Tag Drawing.",
+      "quote": "If an applicant is successful in a Silver State Tag Drawing, his or her bonus point total will not revert to zero for the category of species or subspecies for which he or she applied. The Department shall not award bonus points to unsuccessful applicants in a Silver State Tag Drawing."
+     }
+    ]
+   },
+   "points_step_none_reason": null
+  },
+  {
+   "state": "NV",
+   "year": 2026,
+   "draw_id": "NV-BG-MAIN-2026",
+   "name": "Big Game Main Draw",
+   "kind": "draw",
+   "status": "published",
+   "species": [
+    "mule deer",
+    "pronghorn",
+    "elk",
+    "black bear",
+    "desert bighorn sheep",
+    "california bighorn sheep",
+    "rocky mountain bighorn sheep",
+    "mountain goat",
+    "moose"
+   ],
+   "residency": "both",
+   "season_year": 2026,
+   "apply_open": {
+    "date": "2026-03-23",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "3/23/26",
+    "note": null
+   },
+   "apply_close": {
+    "date": "2026-05-13",
+    "time": "23:00",
+    "time_zone": "Pacific Time",
+    "as_printed": "before 11:00pm Pacific Time on Wednesday, May 13, 2026",
+    "note": null
+   },
+   "results": {
+    "date": "2026-05-29",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "on or before Friday, May 29, 2026",
+    "note": null
+   },
+   "buy_by": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "seven (7) days after the draw finalizations",
+    "note": "Seven days to pay after the results (the default card on the account is charged). Unpaid tags count as drawn for waiting periods and bonus points."
+   },
+   "refund_rules": "Application fees are not refunded. A tag drawn here can be returned electronically within seven days of the results; a returned paper tag (all parts) restores bonus points up to the last business day before the hunt opens. Tag-fee refunds are for death, illness or injury, military transfer or a Dream Tag. A hunting licence bought only to apply can be refunded if you drew nothing and did not hunt, by the last weekday of August (then no bonus point).",
+   "what_you_apply_for": "Tags by species and class (for example Mule Deer Antlered, Elk Antlerless, Antelope Horns Longer Than Ears): up to five unit group and season choices for each. NDOW's hunt number for each line is in Commission Regulation 26-11 (bear: 26-12).",
+   "code_format": {
+    "pattern": "^\\d{4,5}$",
+    "description": "NDOW hunt number (4 digits, moose 5) as printed in Commission Regulation 26-11 or 26-12, with the unit group and season of the line",
+    "examples": [
+     "2151 - unit group 011, Aug 22 - Sept 7",
+     "1331 - unit group 061, 062, 064, 066 - 068",
+     "10151 - moose"
+    ]
+   },
+   "takes_codes": true,
+   "choices": "Up to five different units and seasons per species and sex class, so long as five choices exist; NDOW recommends using all five. An applicant may also ask to be an alternate for the first choice.",
+   "points": "Bonus points squared, plus one for the application, = number of draw numbers (1 to 100 million); the lowest is used. One point per category per year under an active licence; an unsuccessful applicant gets a point (not if the licence was 'buy only if successful'); points go to zero when you draw or buy a tag in that category, and are lost after two years in a row without applying. Management and depredation hunts earn no points.",
+   "who_can_apply": "Residents and nonresidents with a hunting licence (bought before or with the application; hunter education needed for the licence). Juniors: 12 before the season opens and not 18 until after it ends; an 11-year-old who turns 12 before the last season may buy a point. Quotas are about 90% resident, 10% nonresident. A missing harvest questionnaire for last year's tag blocks you until it is filed and a $50 penalty is paid by the close of the application period.",
+   "blocks": "One tag per species in a year; tags are awarded in a set group order (Silver State, PIW, junior deer, then the ram, antlered and male hunts, then depredation antlered and management rams, then ewes, antlerless and horns-shorter, then spike elk, then antlerless depredation), so an early tag makes later applications for that species ineligible. Waiting periods after drawing: sheep ram and mountain goat 10 open seasons, sheep ewe 2, antlered elk 7, antelope horns longer than ears 3, black bear 5 (if harvested), moose for life, mule deer none. Juniors: one junior tag from the main draw.",
+   "if_not_drawn": "You get a bonus point (with an active licence). If you asked to be an alternate you may be offered a returned tag matching your first choice up to 14 days before the season. Tags left over go to the second draw (June), then first come, first served (July).",
+   "next_draw_ids": [
+    "NV-BG-ALTERNATE-2026",
+    "NV-BG-SECOND-2026",
+    "NV-BG-FCFS-2026"
+   ],
+   "group_rules": "Party applications (two or more people) only for mule deer, antlerless elk and antelope horns shorter than ears. The leader gets a party group code; members enter it and get the leader's choices. Points are averaged and rounded, then squared plus one. The whole party draws or none does; quotas are checked separately for residents and nonresidents, and residents and nonresidents can party together only for mule deer. Adults cannot join a junior party.",
+   "fees": {
+    "resident": "Application $10 per species ($15 elk, includes $5 elk damage fee) + $3 game tag application fee + $1 processing fee. Tags: deer $30, antelope $60, black bear $100, bighorn sheep $120, elk $120, mountain goat $120, moose $120. Adult hunting licence $38.",
+    "nonresident": "Same application fees. Tags: deer $240, antelope $300, black bear $300, bighorn sheep $1,200, mountain goat $1,200, antlered elk $1,200, antlerless elk $500. Adult combination licence $155."
+   },
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": null,
+   "hunts_referencing": 960,
+   "notes": [],
+   "plain_words_note": "Plain-words fields are HuntPlan's summary of the quotes in `sources`; the quotes are NDOW's, the Commission's or the Nevada Legislature's own words, each found in the cited file and page.",
+   "sources": {
+    "apply_open": [
+     {
+      "file": "26NVBG_LR3.pdf",
+      "page": 14,
+      "quote": "Application Period Opens 3/23/26 6/8/26 2/9/26"
+     },
+     {
+      "file": "ndow_apply-buy-hunting.html",
+      "page": null,
+      "quote": "Application Period Opens Feb 9 March 23 June 8 Early-Mid July"
+     }
+    ],
+    "apply_close": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 1,
+      "quote": "The Department will accept applications received for the Big Game Main Draw through the internet at www.ndowlicensing.com submitted before 11:00pm Pacific Time on Wednesday, May 13, 2026."
+     }
+    ],
+    "results": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 2,
+      "quote": "The main draw results will be posted on or before Friday, May 29, 2026."
+     }
+    ],
+    "buy_by": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 4,
+      "quote": "Successfully awarded tag and permit applicants will have seven (7) days after the draw finalizations to complete the payment of the tag or permit."
+     },
+     {
+      "file": "CR-26-02-2026-Tag-Application-Eligibility-and-Tag-Limits-NBWC-Approved-January-2026.pdf",
+      "page": 1,
+      "quote": "the customer will be treated as a successful applicant in regard to applied waiting periods and loss of bonus points."
+     }
+    ],
+    "refund_rules": [
+     {
+      "file": "ereg_nv_big-game_big-game-tag-information.html",
+      "page": null,
+      "quote": "Within seven (7) days of public release of draw results, the successful tag recipient can choose to electronically return his or her tag."
+     },
+     {
+      "file": "ereg_nv_big-game_big-game-tag-information.html",
+      "page": null,
+      "quote": "Tags can be returned to the Department up to the last business day before the start of the hunt for bonus point restoration."
+     },
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "Is serving in the Armed Forces of the United States and is transferred"
+     },
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "Submits the license to the Department on or before the last weekday of August of that year."
+     },
+     {
+      "file": "2026-Big-Game-Application-FAQ.pdf",
+      "page": 8,
+      "quote": "Application fees are non-refundable and must be paid for every application submitted."
+     }
+    ],
+    "what_you_apply_for": [
+     {
+      "file": "CR-26-11-2026-2027-Big-Game-Quota-NBWC-Approved-May-2026.pdf",
+      "page": 1,
+      "quote": "Resident Antelope - Horns longer than ears"
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Applicants can choose up to five (5) different units and seasons per species and sex class so long as there are five (5) different hunt choices available."
+     }
+    ],
+    "choices": [
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Utilizing all five (5) choices is highly recommended to maximize an applicant's chances of receiving a tag."
+     },
+     {
+      "file": "ereg_nv_big-game_big-game-tag-information.html",
+      "page": null,
+      "quote": "Selecting to be an alternate adds the applicant to a list of hunters willing to accept a tag matching their first-choice application if one should be returned to the Department."
+     }
+    ],
+    "points": [
+     {
+      "file": "2026-Big-Game-Application-FAQ.pdf",
+      "page": 3,
+      "quote": "(BP²) + 1 = # of chances to receive a low draw number."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Numbers are assigned randomly from 1–100 million."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "However, choosing the option to purchase a license only if successful in the draw will not generate a bonus point for unsuccessful applications."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Bonus points are used and reset to zero when an applicant is successfully awarded or purchases a tag."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "bonus points are forfeited if an applicant fails to apply for a hunt category for two consecutive years when a season for that category is available."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "with the exception of management and depredation hunts."
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point."
+     },
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "Will attain his or her 12th birthday before the first day of each hunting season to which his or her application relates"
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "An 11-year-old junior hunter who will turn 12 before the beginning of the last hunt season is eligible to purchase a bonus point."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Quotas for resident and non-resident allocations are set in Commission Policy 24 at approximately 90% resident – 10% non-resident."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Customers can complete the hunt survey questionnaire found in their account and pay a $50 fee to lift the penalty and proceed with the current year's application."
+     }
+    ],
+    "blocks": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 2,
+      "quote": "The Big Game Main Draw will be performed by draw groups."
+     },
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 2,
+      "quote": "8. Elk Depredation Antlerless"
+     },
+     {
+      "file": "2026-Big-Game-Application-FAQ.pdf",
+      "page": 7,
+      "quote": "Once an applicant is awarded a tag for a species, all other chances to be awarded a tag for the same species are made ineligible."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Bighorn Sheep Ram & PIW* | Applicant may not apply the next 10 open seasons"
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Moose | Applicant is ineligible to apply in their lifetime."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Black Bear | Applicant may not apply the next 5 open seasons | Applicant may apply the next open season"
+     },
+     {
+      "file": "2026-Big-Game-Application-FAQ.pdf",
+      "page": 13,
+      "quote": "Mule Deer – none"
+     },
+     {
+      "file": "CR-26-02-2026-Tag-Application-Eligibility-and-Tag-Limits-NBWC-Approved-January-2026.pdf",
+      "page": 1,
+      "quote": "a person may only obtain one (1) big game tag from the junior hunt programs in the main draw"
+     }
+    ],
+    "if_not_drawn": [
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "For each unsuccessful application in the draw, a customer is awarded a bonus point for that category."
+     },
+     {
+      "file": "ereg_nv_big-game_big-game-tag-information.html",
+      "page": null,
+      "quote": "An alternate can be awarded a tag anytime from when the results are released from the draw up until 14 calendar days prior to the opening of the tag's hunt season."
+     },
+     {
+      "file": "ndow_apply-buy-hunting.html",
+      "page": null,
+      "quote": "A second draw follows the main draw and generally takes place in mid-June."
+     },
+     {
+      "file": "ndow_apply-buy-hunting.html",
+      "page": null,
+      "quote": "may be available through the First-Come, First-Served program, which generally opens in early to mid-July."
+     }
+    ],
+    "group_rules": [
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Party hunts are only available for specific species, which include Mule Deer, Antlerless Elk, and Antelope with Horns Shorter Than Ears."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "The system then generates a unique party hunt group code that is printed on the leader's receipt."
+     },
+     {
+      "file": "2026-Big-Game-Application-FAQ.pdf",
+      "page": 3,
+      "quote": "(total party member's BPs/party members) ² + 1 = # of draw numbers assigned to the party hunt."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Quotas for party hunts are allocated separately for resident and nonresident pools."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Both resident and nonresident hunters can apply together in the same party for mule deer"
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Adult hunters cannot join a junior hunt party"
+     }
+    ],
+    "fees": [
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "All Other Big Game Tags (except mountain lion) | $10"
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Elk Damage Fee (per elk hunt application) | $5"
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Game Tag Application (per application) | $3"
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Processing Fee (per application) | $1"
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Deer Tags | $30 Antelope Tags | $60 Black Bear Tags | $100 Bighorn Sheep Tags | $120 Elk Tags | $120 Rocky Mountain Goat Tags | $120"
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Moose Tags | $120"
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Deer Tags | $240 Antelope Tags | $300 Black Bear Tags | $300 Bighorn Sheep Tags | $1,200 Rocky Mountain Goat Tags | $1,200 Antlered Elk Tags | $1,200 Antlerless Elk Tags | $500"
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Adult Hunting – 18 years of age and older | $38"
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Adult Combination – 18 years of age and older | $155"
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "residency": "resident",
+     "what": "A Nevada hunting licence or combination hunting and fishing licence, bought before the application or with it (adult hunting $38, adult combination $75, youth combination $15)",
+     "short": "hunting or combination licence (can be bought with the application)",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "Hunting license or combination hunting and fishing license",
+     "when": "must buy before applying",
+     "if_not_met": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+     "if_not_met_source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+      "quote": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point."
+     },
+     "source": {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point.",
+      "quote": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point."
+     },
+     "more_sources": [
+      {
+       "file": "ereg_nv_big-game_licenses-tag-fees.html",
+       "page": null,
+       "line": "Adult Hunting – 18 years of age and older | $38",
+       "quote": "Adult Hunting – 18 years of age and older | $38"
+      },
+      {
+       "file": "ereg_nv_big-game_licenses-tag-fees.html",
+       "page": null,
+       "line": "Adult Combination – 18 years of age and older | $75",
+       "quote": "Adult Combination – 18 years of age and older | $75"
+      },
+      {
+       "file": "ereg_nv_big-game_licenses-tag-fees.html",
+       "page": null,
+       "line": "Youth Combination – 12–17 years of age | $15",
+       "quote": "Youth Combination – 12–17 years of age | $15"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "residency": "nonresident",
+     "what": "A Nevada nonresident licence, bought before the application or with it: NDOW's nonresident table lists the Adult Hunt/Fish Combination ($155), Youth Hunt/Fish Combination ($15) and Apprentice Hunting License ($15), and no adult hunting-only licence",
+     "short": "nonresident Hunt/Fish Combination licence (can be bought with the application)",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "Combination hunting and fishing license (nonresident)",
+     "when": "must buy before applying",
+     "if_not_met": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+     "if_not_met_source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+      "quote": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point."
+     },
+     "source": {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point.",
+      "quote": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point."
+     },
+     "more_sources": [
+      {
+       "file": "26NVSG_LR.pdf",
+       "page": 6,
+       "line": "Adult Hunt/Fish Combination – 18 years of age and older | $155",
+       "quote": "Adult Hunt/Fish Combination – 18 years of age and older | $155"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "residency": "both",
+     "what": "Proof of hunter education to buy the licence, if born after January 1, 1960",
+     "short": "hunter education card if born after 1 Jan 1960",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "Hunter education card or certificate",
+     "when": "must already hold",
+     "if_not_met": "NDOW does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "line": "Anyone born after January 1, 1960 is required to provide proof of Hunter Education, in order to purchase a Nevada hunting license.",
+      "quote": "Anyone born after January 1, 1960 is required to provide proof of Hunter Education, in order to purchase a Nevada hunting license."
+     },
+     "more_sources": []
+    },
+    {
+     "step": 4,
+     "residency": "both",
+     "what": "Last year's hunt survey questionnaire sent in for every tag you held",
+     "short": "last year's hunt questionnaire sent in",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "Customers can complete the hunt survey questionnaire found in their account and pay a $50 fee to lift the penalty and proceed with the current year’s application.",
+     "if_not_met_source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Customers can complete the hunt survey questionnaire found in their account and pay a $50 fee to lift the penalty and proceed with the current year’s application.",
+      "quote": "Customers can complete the hunt survey questionnaire found in their account and pay a $50 fee to lift the penalty and proceed with the current year’s application."
+     },
+     "source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Applicants will be prevented from applying in the following year’s application period if they did not submit a hunt survey questionnaire for a tag held the prior year.",
+      "quote": "Applicants will be prevented from applying in the following year’s application period if they did not submit a hunt survey questionnaire for a tag held the prior year."
+     },
+     "more_sources": []
+    },
+    {
+     "step": 5,
+     "residency": "both",
+     "what": "Not in a waiting period for the category (for example sheep ram and PIW 10 open seasons, antlered elk and PIW 7; moose never again once drawn; a management ram hunt is once in a lifetime)",
+     "short": "not in a waiting period for the category",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": null,
+     "when": "rules out",
+     "if_not_met": "NDOW does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Bighorn Sheep Ram & PIW* | Applicant may not apply the next 10 open seasons",
+      "quote": "Bighorn Sheep Ram & PIW* | Applicant may not apply the next 10 open seasons"
+     },
+     "more_sources": [
+      {
+       "file": "ereg_nv_big-game_application-process.html",
+       "page": null,
+       "line": "Antlered Elk & PIW* | Applicant may not apply the next 7 open seasons",
+       "quote": "Antlered Elk & PIW* | Applicant may not apply the next 7 open seasons"
+      },
+      {
+       "file": "ereg_nv_big-game_application-process.html",
+       "page": null,
+       "line": "Moose | Applicant is ineligible to apply in their lifetime.",
+       "quote": "Moose | Applicant is ineligible to apply in their lifetime."
+      },
+      {
+       "file": "CR-26-11-2026-2027-Big-Game-Quota-NBWC-Approved-May-2026.pdf",
+       "page": 20,
+       "line": "*Management Ram Hunt - 1) a separate hunt category, 2) no bonus points awarded to unsuccessful applicants per NAC 502.4187, and 3) a once-in-a-lifetime hunt based on successfully drawing a tag and therefore has no waiting period eligibility.",
+       "quote": "*Management Ram Hunt - 1) a separate hunt category, 2) no bonus points awarded to unsuccessful applicants per NAC 502.4187, and 3) a once-in-a-lifetime hunt based on successfully drawing a tag and therefore has no waiting period eligibility."
+      }
+     ]
+    },
+    {
+     "step": 6,
+     "residency": "both",
+     "what": "Silver State, then Partnership in Wildlife, are decided first on the same application; a tag there ends your other applications for that species",
+     "short": "Silver State and PIW drawn first",
+     "applies_only_to": null,
+     "draw_id": "NV-BG-SILVER-STATE-2026",
+     "license": null,
+     "when": "same application, decided first",
+     "if_not_met": "NDOW does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "The Silver State Tag Drawing will occur before the Partnership in Wildlife Drawing and the main drawing.",
+      "quote": "The Silver State Tag Drawing will occur before the Partnership in Wildlife Drawing and the main drawing."
+     },
+     "more_sources": [
+      {
+       "file": "leg_NAC-502.html",
+       "page": null,
+       "line": "The Partnership in Wildlife Drawing will occur after the Silver State Tag Drawing but before the main drawing.",
+       "quote": "The Partnership in Wildlife Drawing will occur after the Silver State Tag Drawing but before the main drawing."
+      },
+      {
+       "file": "ndow_apply-buy-hunting.html",
+       "page": null,
+       "line": "For example, if an applicant draws a Silver State Mule Deer Antlered tag, any remaining Mule Deer Antlered or Antlerless applications become ineligible.",
+       "quote": "For example, if an applicant draws a Silver State Mule Deer Antlered tag, any remaining Mule Deer Antlered or Antlerless applications become ineligible."
+      }
+     ]
+    },
+    {
+     "step": 7,
+     "residency": "nonresident",
+     "what": "Nonresident deer: not an applicant in that year's restricted nonresident guided deer draw",
+     "short": "deer: not in the guided deer draw the same year",
+     "applies_only_to": "mule deer",
+     "draw_id": "NV-BG-NR-GUIDED-2026",
+     "license": null,
+     "when": "rules out",
+     "if_not_met": "NDOW does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "May not apply for a nonresident deer tag in the main drawing in the same year.",
+      "quote": "May not apply for a nonresident deer tag in the main drawing in the same year."
+     },
+     "more_sources": []
+    },
+    {
+     "step": 8,
+     "residency": "resident",
+     "what": "Junior hunts (residents): you turn 12 before the first day of the season and are not 18 until after its last day; one junior tag from the main draw",
+     "short": "junior hunts: 12 to 17 for the whole season, one junior tag",
+     "applies_only_to": "junior hunts",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "NDOW does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "Will attain his or her 12th birthday before the first day of each hunting season to which his or her application relates; and",
+      "quote": "Will attain his or her 12th birthday before the first day of each hunting season to which his or her application relates; and"
+     },
+     "more_sources": [
+      {
+       "file": "leg_NAC-502.html",
+       "page": null,
+       "line": "Will not attain his or her 18th birthday until after the last day of each hunting season to which his or her application relates.",
+       "quote": "Will not attain his or her 18th birthday until after the last day of each hunting season to which his or her application relates."
+      },
+      {
+       "file": "CR-26-11-2026-2027-Big-Game-Quota-NBWC-Approved-May-2026.pdf",
+       "page": 23,
+       "line": "Resident Junior Mule Deer - Antlered Only",
+       "quote": "Resident Junior Mule Deer - Antlered Only"
+      },
+      {
+       "file": "CR-26-02-2026-Tag-Application-Eligibility-and-Tag-Limits-NBWC-Approved-January-2026.pdf",
+       "page": 1,
+       "line": "a person may only obtain one (1) big game tag from the junior hunt programs in the main draw",
+       "quote": "a person may only obtain one (1) big game tag from the junior hunt programs in the main draw"
+      }
+     ]
+    }
+   ],
+   "requires_none_reason": null,
+   "requires_note": null,
+   "points_step": {
+    "text": "Uses the points of the category applied for: draw numbers = points squared plus one, the lowest is used. An unsuccessful applicant earns one point (not with the 'licence only if successful' choice); a junior mule deer application earns points in antlered mule deer; a tag resets the category to zero. Management and depredation hunts earn no points.",
+    "uses_points": true,
+    "earns_point_if_not_drawn": true,
+    "resets_points_if_drawn": true,
+    "sources": [
+     {
+      "file": "2026-Big-Game-Application-FAQ.pdf",
+      "page": 3,
+      "line": "(BP²) + 1 = # of chances to receive a low draw number.",
+      "quote": "(BP²) + 1 = # of chances to receive a low draw number."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "For each unsuccessful application in the draw, a customer is awarded a bonus point for that category.",
+      "quote": "For each unsuccessful application in the draw, a customer is awarded a bonus point for that category."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+      "quote": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point."
+     },
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "If a person applied for a junior hunt which authorizes the person to hunt an antlered or antlerless mule deer, any bonus points must be awarded to the applicant in the category of antlered mule deer.",
+      "quote": "If a person applied for a junior hunt which authorizes the person to hunt an antlered or antlerless mule deer, any bonus points must be awarded to the applicant in the category of antlered mule deer."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Bonus points are used and reset to zero when an applicant is successfully awarded or purchases a tag.",
+      "quote": "Bonus points are used and reset to zero when an applicant is successfully awarded or purchases a tag."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "with the exception of management and depredation hunts.",
+      "quote": "with the exception of management and depredation hunts."
+     }
+    ]
+   },
+   "points_step_none_reason": null
+  },
+  {
+   "state": "NV",
+   "year": 2026,
+   "draw_id": "NV-BG-POINTS-2026",
+   "name": "Bonus point only application (big game)",
+   "kind": "points only",
+   "status": "published",
+   "species": [
+    "mule deer",
+    "pronghorn",
+    "elk",
+    "black bear",
+    "desert bighorn sheep",
+    "california bighorn sheep",
+    "rocky mountain bighorn sheep",
+    "mountain goat",
+    "moose"
+   ],
+   "residency": "both",
+   "season_year": 2026,
+   "apply_open": {
+    "date": "2026-03-23",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "3/23/26",
+    "note": "Any standard big game application period: the main draw period (opens 3/23/26) and the second draw period (opens 6/8/26)."
+   },
+   "apply_close": {
+    "date": "2026-06-15",
+    "time": null,
+    "time_zone": null,
+    "as_printed": "6/15/26",
+    "note": "Main draw period closed before 11:00pm Pacific Time on May 13, 2026; the second draw period closed 6/15/26 (booklet; Commission Regulation 26-01 prints 'Monday, June 16, 2026')."
+   },
+   "results": null,
+   "buy_by": null,
+   "refund_rules": "The $10 bonus point application fee is not refunded.",
+   "what_you_apply_for": "A bonus point for one species and class category, instead of a tag.",
+   "code_format": null,
+   "takes_codes": false,
+   "choices": null,
+   "points": "Earns one bonus point for that category under an active licence; only one point per category per licence year. In the second draw period only people who did not apply and earn a point, or draw a tag, in the main draw can buy one.",
+   "who_can_apply": "Anyone 12 or older (or 11 and turning 12 before the category's last season) who is eligible to apply for that category; not people in a waiting period.",
+   "blocks": "You may not apply for a tag and a bonus point for the same category in the same drawing.",
+   "if_not_drawn": null,
+   "next_draw_ids": [],
+   "group_rules": null,
+   "fees": {
+    "both": "Bonus point only application $10 (no elk fee or game tag application fee) + $1 processing."
+   },
+   "landowners_only": false,
+   "last_published": null,
+   "hunts_not_listed_reason": "A bonus point application names no hunt.",
+   "hunts_referencing": 0,
+   "notes": [],
+   "plain_words_note": "Plain-words fields are HuntPlan's summary of the quotes in `sources`; the quotes are NDOW's, the Commission's or the Nevada Legislature's own words, each found in the cited file and page.",
+   "sources": {
+    "apply_open": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 4,
+      "quote": "Bonus points for big game can be purchased during any standard big game application period."
+     },
+     {
+      "file": "26NVBG_LR3.pdf",
+      "page": 14,
+      "quote": "Application Period Opens 3/23/26 6/8/26 2/9/26"
+     }
+    ],
+    "apply_close": [
+     {
+      "file": "26NVBG_LR3.pdf",
+      "page": 14,
+      "quote": "Application Period Deadline 5/13/26 6/15/26 3/9/26"
+     },
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 2,
+      "quote": "The Department will accept applications for the Big Game Second Draw received through the internet at www.ndowlicensing.com submitted before 11:00pm Pacific Time on Monday, June 16, 2026."
+     }
+    ],
+    "refund_rules": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "the following nonrefundable fees must be charged for acting upon each application for a tag or bonus point"
+     }
+    ],
+    "what_you_apply_for": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "a person who is at least 12 years of age and does not wish to obtain a tag may apply to the Department for the sole purpose of obtaining a bonus point for a tag."
+     }
+    ],
+    "points": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 4,
+      "quote": "Only one bonus point can be obtained per season and active license for each species or category of a species as defined in NAC 502.4187."
+     },
+     {
+      "file": "2026-Big-Game-Application-FAQ.pdf",
+      "page": 4,
+      "quote": "Only applicants who did not apply and earn a point or draw a tag in the main draw will be able to purchase a bonus point in the second draw."
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "Such an application may be submitted by a person who is under 12 years of age if he or she will attain the age of 12 years before the commencement of the last season for the category of the species to which the application relates."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Bonus points cannot be purchased by applicants who are in a waiting period."
+     }
+    ],
+    "blocks": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "Tag and an application for a bonus point for the same category of species, subspecies and gender, as applicable, in the same drawing unless authorized by the Commission."
+     }
+    ],
+    "fees": [
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Bonus Point Only Application (exempt from elk management and game tag application fee) | $10"
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Processing Fee (per application) | $1"
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "residency": "resident",
+     "what": "A Nevada hunting licence or combination hunting and fishing licence, bought before the application or with it (adult hunting $38, adult combination $75, youth combination $15)",
+     "short": "hunting or combination licence (can be bought with the application)",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "Hunting license or combination hunting and fishing license",
+     "when": "must buy before applying",
+     "if_not_met": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+     "if_not_met_source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+      "quote": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point."
+     },
+     "source": {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point.",
+      "quote": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point."
+     },
+     "more_sources": [
+      {
+       "file": "ereg_nv_big-game_licenses-tag-fees.html",
+       "page": null,
+       "line": "Adult Hunting – 18 years of age and older | $38",
+       "quote": "Adult Hunting – 18 years of age and older | $38"
+      },
+      {
+       "file": "ereg_nv_big-game_licenses-tag-fees.html",
+       "page": null,
+       "line": "Adult Combination – 18 years of age and older | $75",
+       "quote": "Adult Combination – 18 years of age and older | $75"
+      },
+      {
+       "file": "ereg_nv_big-game_licenses-tag-fees.html",
+       "page": null,
+       "line": "Youth Combination – 12–17 years of age | $15",
+       "quote": "Youth Combination – 12–17 years of age | $15"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "residency": "nonresident",
+     "what": "A Nevada nonresident licence, bought before the application or with it: NDOW's nonresident table lists the Adult Hunt/Fish Combination ($155), Youth Hunt/Fish Combination ($15) and Apprentice Hunting License ($15), and no adult hunting-only licence",
+     "short": "nonresident Hunt/Fish Combination licence (can be bought with the application)",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "Combination hunting and fishing license (nonresident)",
+     "when": "must buy before applying",
+     "if_not_met": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+     "if_not_met_source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+      "quote": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point."
+     },
+     "source": {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point.",
+      "quote": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point."
+     },
+     "more_sources": [
+      {
+       "file": "26NVSG_LR.pdf",
+       "page": 6,
+       "line": "Adult Hunt/Fish Combination – 18 years of age and older | $155",
+       "quote": "Adult Hunt/Fish Combination – 18 years of age and older | $155"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "residency": "both",
+     "what": "Proof of hunter education to buy the licence, if born after January 1, 1960",
+     "short": "hunter education card if born after 1 Jan 1960",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "Hunter education card or certificate",
+     "when": "must already hold",
+     "if_not_met": "NDOW does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "line": "Anyone born after January 1, 1960 is required to provide proof of Hunter Education, in order to purchase a Nevada hunting license.",
+      "quote": "Anyone born after January 1, 1960 is required to provide proof of Hunter Education, in order to purchase a Nevada hunting license."
+     },
+     "more_sources": []
+    },
+    {
+     "step": 4,
+     "residency": "both",
+     "what": "An active hunting licence to earn the point (one point per category per licence year)",
+     "short": "an active licence",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "NDOW does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "To earn a bonus point, an applicant must hold an active hunting license, and only one bonus point per category can be obtained during a valid license year.",
+      "quote": "To earn a bonus point, an applicant must hold an active hunting license, and only one bonus point per category can be obtained during a valid license year."
+     },
+     "more_sources": []
+    },
+    {
+     "step": 5,
+     "residency": "both",
+     "what": "Not in a waiting period for the category",
+     "short": "not in a waiting period",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": null,
+     "when": "rules out",
+     "if_not_met": "NDOW does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Bonus points cannot be purchased by applicants who are in a waiting period.",
+      "quote": "Bonus points cannot be purchased by applicants who are in a waiting period."
+     },
+     "more_sources": []
+    },
+    {
+     "step": 6,
+     "residency": "both",
+     "what": "Age 12, or 11 and turning 12 before the category's last season",
+     "short": "12, or 11 turning 12 before the last season",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "NDOW does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "Such an application may be submitted by a person who is under 12 years of age if he or she will attain the age of 12 years before the commencement of the last season for the category of the species to which the application relates.",
+      "quote": "Such an application may be submitted by a person who is under 12 years of age if he or she will attain the age of 12 years before the commencement of the last season for the category of the species to which the application relates."
+     },
+     "more_sources": []
+    },
+    {
+     "step": 7,
+     "residency": "both",
+     "what": "Not also applying for a tag in the same category in the same drawing",
+     "short": "no tag application in the same category",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": null,
+     "when": "rules out",
+     "if_not_met": "NDOW does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "Tag and an application for a bonus point for the same category of species, subspecies and gender, as applicable, in the same drawing unless authorized by the Commission.",
+      "quote": "Tag and an application for a bonus point for the same category of species, subspecies and gender, as applicable, in the same drawing unless authorized by the Commission."
+     },
+     "more_sources": []
+    }
+   ],
+   "requires_none_reason": null,
+   "requires_note": null,
+   "points_step": {
+    "text": "Earns one bonus point for the category; in the second draw period only people who did not apply and earn a point, or draw a tag, in the main draw can buy one.",
+    "uses_points": null,
+    "earns_point_if_not_drawn": true,
+    "resets_points_if_drawn": null,
+    "sources": [
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "To earn a bonus point, an applicant must hold an active hunting license, and only one bonus point per category can be obtained during a valid license year.",
+      "quote": "To earn a bonus point, an applicant must hold an active hunting license, and only one bonus point per category can be obtained during a valid license year."
+     },
+     {
+      "file": "2026-Big-Game-Application-FAQ.pdf",
+      "page": 4,
+      "line": "Only applicants who did not apply and earn a point or draw a tag in the main draw will be able to purchase a bonus point in the second draw.",
+      "quote": "Only applicants who did not apply and earn a point or draw a tag in the main draw will be able to purchase a bonus point in the second draw."
+     }
+    ]
+   },
+   "points_step_none_reason": null
+  },
+  {
+   "state": "NV",
+   "year": 2026,
+   "draw_id": "NV-BG-NR-GUIDED-2027",
+   "name": "Restricted Non-Resident Guided Mule Deer Hunt draw",
+   "kind": "draw",
+   "status": "not out yet",
+   "species": [
+    "mule deer"
+   ],
+   "residency": "NR",
+   "season_year": 2027,
+   "apply_open": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "not out yet",
+    "note": "Not out yet for 2027. 2026: 2/9/26 (2026-02-09)."
+   },
+   "apply_close": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "not out yet",
+    "note": "Not out yet for 2027. 2026: before 11:00pm Pacific Time on Monday, March 9, 2026 (2026-03-09)."
+   },
+   "results": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "not out yet",
+    "note": "Not out yet for 2027. 2026: on or before Friday, March 20, 2026 (2026-03-20)."
+   },
+   "buy_by": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "not out yet",
+    "note": "Not out yet for 2027. 2026: seven (7) days after the draw finalizations."
+   },
+   "refund_rules": "Application fees are not refunded. An application with an error or omission is rejected and the tag fee returned. If the master guide dies or can no longer guide, the tag holder may ask for a refund of all fees or hire another licensed master guide.",
+   "what_you_apply_for": "A restricted nonresident guided deer tag in Hunt 1235 (Commission Regulation 26-09): up to five unit group and season choices. A licensed master guide signs the application; participating guide businesses hand out the application PINs.",
+   "code_format": {
+    "pattern": "^1235$",
+    "description": "NDOW hunt number 1235 with the unit group and season as printed in Commission Regulation 26-09",
+    "examples": [
+     "1235 - unit group 011 - 013, Oct 5 - Nov 5",
+     "1235 - unit group 031, Oct 5 - Nov 5"
+    ]
+   },
+   "takes_codes": true,
+   "choices": "Up to five hunter choice numbers (unit group and season), as for every deer application.",
+   "points": "NDOW's bonus point program applies to every drawing it runs: bonus points squared, plus one, draw numbers; the lowest is used.",
+   "who_can_apply": "Nonresidents only, through a licensed master guide; a hunting licence is needed (it can be bought with the application). No more than 30 successful applications may name the same master guide.",
+   "blocks": "Applying here means you may not apply for a nonresident deer tag in the main drawing the same year (you may still enter the Partnership in Wildlife and Silver State drawings). Holding a guided tag makes you ineligible for any other Nevada deer tag that season.",
+   "if_not_drawn": "Tags not issued or returned before the main draw go into the main draw's nonresident mule deer quota. An applicant here can still try the Silver State and Partnership in Wildlife drawings that spring.",
+   "next_draw_ids": [
+    "NV-BG-SILVER-STATE-2027",
+    "NV-BG-PIW-2027"
+   ],
+   "group_rules": "No party applications: NAC 502.4185 excludes the restricted nonresident deer hunt.",
+   "fees": {
+    "nonresident": "Tag $300; application fee $10 (any big game tag other than elk), game tag application fee $3, processing fee $1."
+   },
+   "landowners_only": false,
+   "last_published": {
+    "year": 2026,
+    "label": "2026 dates, shown because the 2027 dates are not out yet",
+    "apply_open": {
+     "date": "2026-02-09",
+     "time": null,
+     "time_zone": null,
+     "as_printed": "2/9/26",
+     "note": null
+    },
+    "apply_close": {
+     "date": "2026-03-09",
+     "time": "23:00",
+     "time_zone": "Pacific Time",
+     "as_printed": "before 11:00pm Pacific Time on Monday, March 9, 2026",
+     "note": null
+    },
+    "results": {
+     "date": "2026-03-20",
+     "time": null,
+     "time_zone": null,
+     "as_printed": "on or before Friday, March 20, 2026",
+     "note": null
+    },
+    "buy_by": {
+     "date": null,
+     "time": null,
+     "time_zone": null,
+     "as_printed": "seven (7) days after the draw finalizations",
+     "note": "Seven days to pay after the results; after that the tag goes to the next alternate."
+    }
+   },
+   "hunts_not_listed_reason": "The 2027 hunts, quotas and dates are not out yet; the 2026 rules are shown.",
+   "hunts_referencing": 0,
+   "notes": [
+    "Every field except the dates is the 2026 rule, kept until NDOW publishes 2027's."
+   ],
+   "plain_words_note": "Plain-words fields are HuntPlan's summary of the quotes in `sources`; the quotes are NDOW's, the Commission's or the Nevada Legislature's own words, each found in the cited file and page.",
+   "sources": {
+    "apply_open": [
+     {
+      "file": "26NVBG_LR3.pdf",
+      "page": 14,
+      "quote": "Application Period Opens 3/23/26 6/8/26 2/9/26"
+     },
+     {
+      "file": "ndow_apply-buy-hunting.html",
+      "page": null,
+      "quote": "Application Period Opens Feb 9 March 23 June 8 Early-Mid July"
+     }
+    ],
+    "apply_close": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 1,
+      "quote": "The Department will accept applications received for the Restricted Non-Resident Guided Mule Deer Hunt draw through the internet at www.ndowlicensing.com submitted before 11:00pm Pacific Time on Monday, March 9, 2026."
+     }
+    ],
+    "results": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 1,
+      "quote": "The Restricted Non-Resident Guided Mule Deer Hunt results will be released on or before Friday, March 20, 2026."
+     }
+    ],
+    "buy_by": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 4,
+      "quote": "Successfully awarded tag and permit applicants will have seven (7) days after the draw finalizations to complete the payment of the tag or permit."
+     }
+    ],
+    "refund_rules": [
+     {
+      "file": "leg_NRS-502.html",
+      "page": null,
+      "quote": "Any application for a restricted nonresident deer tag which contains an error or omission must be rejected and the fee for the tag returned to the applicant."
+     },
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "If the Department provides a refund pursuant to this section, the Department shall return all the fees submitted with the application for the tag."
+     }
+    ],
+    "what_you_apply_for": [
+     {
+      "file": "CR-26-09-2026-2027-NR-Guided-Seasons-and-Quotas-NBWC-Approved-January-2026.pdf",
+      "page": 1,
+      "quote": "Any Legal Weapon Hunt 1235"
+     },
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 1,
+      "quote": "Personal Identifiable Numbers (PINs) generated to apply for the Non-Resident Guided Mule Deer hunt will be provided to participating guide businesses up until the opening of the application period."
+     },
+     {
+      "file": "leg_NRS-502.html",
+      "page": null,
+      "quote": "The application must be signed by the applicant and the master guide who will be responsible for conducting the restricted nonresident deer hunt."
+     }
+    ],
+    "choices": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "If the applicant is applying for a tag to hunt deer, bear, elk, antelope, bighorn sheep, mountain goat, moose or wild turkey, include a selection of not more than five hunter choice numbers"
+     }
+    ],
+    "points": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "Each drawing to award tags or permits for a season is subject to the bonus point program for eligible applicants."
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "Not more than 30 successfully drawn applications for restricted nonresident deer tags upon which the same master guide is named may be granted by the Department."
+     },
+     {
+      "file": "leg_NRS-502.html",
+      "page": null,
+      "quote": "A licensed master guide may complete the application for an applicant."
+     }
+    ],
+    "blocks": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "May not apply for a nonresident deer tag in the main drawing in the same year."
+     },
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "May apply for a nonresident deer tag in the Partnership in Wildlife Drawing and the Silver State Tag Drawing in the same year."
+     },
+     {
+      "file": "leg_NRS-502.html",
+      "page": null,
+      "quote": "A person who is issued a restricted nonresident deer tag is not eligible to apply for any other deer tag issued in this State for the same hunting season as that restricted nonresident deer hunt."
+     }
+    ],
+    "if_not_drawn": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 1,
+      "quote": "Any tag unissued or returned to the Department before the main draw will be allocated into the quota of the main draw in the non-resident mule deer categories relative to matching hunt criteria."
+     }
+    ],
+    "group_rules": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "Except for a restricted nonresident deer hunt, residents and nonresidents may apply for tags as one party"
+     }
+    ],
+    "fees": [
+     {
+      "file": "leg_NRS-502.html",
+      "page": null,
+      "quote": "The application must be accompanied by a fee for the tag of $300, plus any other fees which the Department may require."
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "All Other Big Game Tags (except mountain lion) | $10"
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Game Tag Application (per application) | $3"
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Processing Fee (per application) | $1"
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "residency": "nonresident",
+     "what": "A Nevada nonresident licence, bought before the application or with it: NDOW's nonresident table lists the Adult Hunt/Fish Combination ($155), Youth Hunt/Fish Combination ($15) and Apprentice Hunting License ($15), and no adult hunting-only licence",
+     "short": "nonresident Hunt/Fish Combination licence (can be bought with the application)",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "Combination hunting and fishing license (nonresident)",
+     "when": "must buy before applying",
+     "if_not_met": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+     "if_not_met_source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+      "quote": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point."
+     },
+     "source": {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point.",
+      "quote": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point."
+     },
+     "more_sources": [
+      {
+       "file": "26NVSG_LR.pdf",
+       "page": 6,
+       "line": "Adult Hunt/Fish Combination – 18 years of age and older | $155",
+       "quote": "Adult Hunt/Fish Combination – 18 years of age and older | $155"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "residency": "both",
+     "what": "Proof of hunter education to buy the licence, if born after January 1, 1960",
+     "short": "hunter education card if born after 1 Jan 1960",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "Hunter education card or certificate",
+     "when": "must already hold",
+     "if_not_met": "NDOW does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "line": "Anyone born after January 1, 1960 is required to provide proof of Hunter Education, in order to purchase a Nevada hunting license.",
+      "quote": "Anyone born after January 1, 1960 is required to provide proof of Hunter Education, in order to purchase a Nevada hunting license."
+     },
+     "more_sources": []
+    },
+    {
+     "step": 3,
+     "residency": "nonresident",
+     "what": "The application signed by you and the licensed master guide who will run the hunt",
+     "short": "application cosigned by a licensed master guide",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "Master guide's signature",
+     "when": "on the application",
+     "if_not_met": "the Department shall reject an application for a restricted nonresident deer tag or prohibit a person from submitting the application if:",
+     "if_not_met_source": {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "the Department shall reject an application for a restricted nonresident deer tag or prohibit a person from submitting the application if:",
+      "quote": "the Department shall reject an application for a restricted nonresident deer tag or prohibit a person from submitting the application if:"
+     },
+     "source": {
+      "file": "leg_NRS-502.html",
+      "page": null,
+      "line": "The application must be signed by the applicant and the master guide who will be responsible for conducting the restricted nonresident deer hunt.",
+      "quote": "The application must be signed by the applicant and the master guide who will be responsible for conducting the restricted nonresident deer hunt."
+     },
+     "more_sources": []
+    },
+    {
+     "step": 4,
+     "residency": "both",
+     "what": "Last year's hunt survey questionnaire sent in for every tag you held",
+     "short": "last year's hunt questionnaire sent in",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "Customers can complete the hunt survey questionnaire found in their account and pay a $50 fee to lift the penalty and proceed with the current year’s application.",
+     "if_not_met_source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Customers can complete the hunt survey questionnaire found in their account and pay a $50 fee to lift the penalty and proceed with the current year’s application.",
+      "quote": "Customers can complete the hunt survey questionnaire found in their account and pay a $50 fee to lift the penalty and proceed with the current year’s application."
+     },
+     "source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Applicants will be prevented from applying in the following year’s application period if they did not submit a hunt survey questionnaire for a tag held the prior year.",
+      "quote": "Applicants will be prevented from applying in the following year’s application period if they did not submit a hunt survey questionnaire for a tag held the prior year."
+     },
+     "more_sources": []
+    },
+    {
+     "step": 5,
+     "residency": "nonresident",
+     "what": "The hunt itself only with the master guide who cosigned or one of the guide's licensed subguides",
+     "short": "hunt with that guide or subguide",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": null,
+     "when": "before hunting",
+     "if_not_met": "NDOW does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "leg_NRS-502.html",
+      "page": null,
+      "line": "A restricted nonresident deer hunter must be accompanied at all times during the restricted nonresident deer hunt by the licensed master guide who cosigned the application or one of the master guide’s licensed subguides",
+      "quote": "A restricted nonresident deer hunter must be accompanied at all times during the restricted nonresident deer hunt by the licensed master guide who cosigned the application or one of the master guide’s licensed subguides"
+     },
+     "more_sources": []
+    }
+   ],
+   "requires_none_reason": null,
+   "requires_note": "The steps are NDOW's standing rules (NAC 502, the 2026 booklets and Commission regulations); NDOW has not published this draw for 2027 yet.",
+   "points_step": {
+    "text": "Each NDOW drawing uses the bonus point program (points squared plus one); a bonus point cannot be bought for this tag alone.",
+    "uses_points": true,
+    "earns_point_if_not_drawn": null,
+    "resets_points_if_drawn": null,
+    "sources": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "Each drawing to award tags or permits for a season is subject to the bonus point program for eligible applicants.",
+      "quote": "Each drawing to award tags or permits for a season is subject to the bonus point program for eligible applicants."
+     },
+     {
+      "file": "2026-Big-Game-Application-FAQ.pdf",
+      "page": 3,
+      "line": "(BP²) + 1 = # of chances to receive a low draw number.",
+      "quote": "(BP²) + 1 = # of chances to receive a low draw number."
+     },
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "for the sole purpose of obtaining a bonus point for a tag other than a restricted nonresident deer tag",
+      "quote": "for the sole purpose of obtaining a bonus point for a tag other than a restricted nonresident deer tag"
+     }
+    ]
+   },
+   "points_step_none_reason": null
+  },
+  {
+   "state": "NV",
+   "year": 2026,
+   "draw_id": "NV-BG-SILVER-STATE-2027",
+   "name": "Silver State Tag Drawing",
+   "kind": "draw",
+   "status": "not out yet",
+   "species": [
+    "mule deer",
+    "pronghorn",
+    "desert bighorn sheep",
+    "california bighorn sheep",
+    "mountain goat",
+    "elk",
+    "wild turkey"
+   ],
+   "residency": "both",
+   "season_year": 2027,
+   "apply_open": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "not out yet",
+    "note": "Not out yet for 2027. 2026: 3/23/26 (2026-03-23)."
+   },
+   "apply_close": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "not out yet",
+    "note": "Not out yet for 2027. 2026: before 11:00pm Pacific Time on Wednesday, May 13, 2026 (2026-05-13)."
+   },
+   "results": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "not out yet",
+    "note": "Not out yet for 2027. 2026: on or before Friday, May 29, 2026 (2026-05-29)."
+   },
+   "buy_by": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "not out yet",
+    "note": "Not out yet for 2027. 2026: seven (7) days after the draw finalizations."
+   },
+   "refund_rules": "The $20 application fee is not refunded. Returned Silver State tags go to the Silver State alternate list unless fewer than 14 business days are left before the hunt opens.",
+   "what_you_apply_for": "A Silver State tag for a species (hunt any unit open for that species, a longer season, any legal weapon): ticked on the main draw application during the main application period.",
+   "code_format": null,
+   "takes_codes": true,
+   "choices": "One application per species; no unit or season choice (the tag is good in any open unit).",
+   "points": "Bonus points are not used and are not lost: a successful applicant keeps his or her points, and an unsuccessful one earns none from this drawing.",
+   "who_can_apply": "Residents and nonresidents, as single applicants; a person in a waiting period for sheep, elk or antelope may still apply.",
+   "blocks": "Drawn first (group 1 of the main draw order), before the Partnership in Wildlife drawing and the main draw. A person can draw only one tag per species, so a Silver State tag ends that species' other applications that year. Waiting period after drawing: you may apply the next open season.",
+   "if_not_drawn": "You stay in the Partnership in Wildlife drawing and the main draw for the same species.",
+   "next_draw_ids": [
+    "NV-BG-PIW-2027",
+    "NV-BG-MAIN-2027"
+   ],
+   "group_rules": "Single applicants only; no party applications.",
+   "fees": {
+    "both": "Application fee $20 (nonrefundable), then the species' resident or nonresident tag fee."
+   },
+   "landowners_only": false,
+   "last_published": {
+    "year": 2026,
+    "label": "2026 dates, shown because the 2027 dates are not out yet",
+    "apply_open": {
+     "date": "2026-03-23",
+     "time": null,
+     "time_zone": null,
+     "as_printed": "3/23/26",
+     "note": null
+    },
+    "apply_close": {
+     "date": "2026-05-13",
+     "time": "23:00",
+     "time_zone": "Pacific Time",
+     "as_printed": "before 11:00pm Pacific Time on Wednesday, May 13, 2026",
+     "note": null
+    },
+    "results": {
+     "date": "2026-05-29",
+     "time": null,
+     "time_zone": null,
+     "as_printed": "on or before Friday, May 29, 2026",
+     "note": null
+    },
+    "buy_by": {
+     "date": null,
+     "time": null,
+     "time_zone": null,
+     "as_printed": "seven (7) days after the draw finalizations",
+     "note": "Seven days to pay after the results (the default card on the account is charged). Unpaid tags count as drawn for waiting periods and bonus points."
+    }
+   },
+   "hunts_not_listed_reason": "The 2027 hunts, quotas and dates are not out yet; the 2026 rules are shown.",
+   "hunts_referencing": 0,
+   "notes": [
+    "Every field except the dates is the 2026 rule, kept until NDOW publishes 2027's."
+   ],
+   "plain_words_note": "Plain-words fields are HuntPlan's summary of the quotes in `sources`; the quotes are NDOW's, the Commission's or the Nevada Legislature's own words, each found in the cited file and page.",
+   "sources": {
+    "apply_open": [
+     {
+      "file": "26NVBG_LR3.pdf",
+      "page": 14,
+      "quote": "Application Period Opens 3/23/26 6/8/26 2/9/26"
+     },
+     {
+      "file": "ndow_apply-buy-hunting.html",
+      "page": null,
+      "quote": "Application Period Opens Feb 9 March 23 June 8 Early-Mid July"
+     }
+    ],
+    "apply_close": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 1,
+      "quote": "The Department will accept applications received for the Big Game Main Draw through the internet at www.ndowlicensing.com submitted before 11:00pm Pacific Time on Wednesday, May 13, 2026."
+     }
+    ],
+    "results": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 2,
+      "quote": "The main draw results will be posted on or before Friday, May 29, 2026."
+     }
+    ],
+    "buy_by": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 4,
+      "quote": "Successfully awarded tag and permit applicants will have seven (7) days after the draw finalizations to complete the payment of the tag or permit."
+     },
+     {
+      "file": "CR-26-02-2026-Tag-Application-Eligibility-and-Tag-Limits-NBWC-Approved-January-2026.pdf",
+      "page": 1,
+      "quote": "the customer will be treated as a successful applicant in regard to applied waiting periods and loss of bonus points."
+     }
+    ],
+    "refund_rules": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "The application must be accompanied by a nonrefundable fee of $20 for the application"
+     },
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "the Department shall refill the quota by awarding tags to applicants on the alternate list, unless there are fewer than 14 business days remaining until the opening day for that hunt."
+     }
+    ],
+    "what_you_apply_for": [
+     {
+      "file": "ndow_apply-buy-hunting.html",
+      "page": null,
+      "quote": "Silver State Tags are offered during the main big game application period and awarded through the draw."
+     },
+     {
+      "file": "ndow_apply-buy-hunting.html",
+      "page": null,
+      "quote": "Weapon types are not restricted, and hunters may use any legal weapon throughout the Silver State Tag season."
+     }
+    ],
+    "choices": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "must participate solely as a single applicant in the Silver State Tag Drawing for a category of species or subspecies."
+     }
+    ],
+    "points": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "If an applicant is successful in a Silver State Tag Drawing, his or her bonus point total will not revert to zero for the category of species or subspecies for which he or she applied. The Department shall not award bonus points to unsuccessful applicants in a Silver State Tag Drawing."
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "26NVBG_LR3.pdf",
+      "page": 16,
+      "quote": "Sportsmen may apply even if they are in a waiting period for sheep, elk or antelope."
+     },
+     {
+      "file": "26NVBG_LR3.pdf",
+      "page": 16,
+      "quote": "Open to both resident and nonresident hunters."
+     }
+    ],
+    "blocks": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 2,
+      "quote": "1. Silver State"
+     },
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "The Silver State Tag Drawing will occur before the Partnership in Wildlife Drawing and the main drawing."
+     },
+     {
+      "file": "ndow_apply-buy-hunting.html",
+      "page": null,
+      "quote": "For example, if an applicant draws a Silver State Mule Deer Antlered tag, any remaining Mule Deer Antlered or Antlerless applications become ineligible."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Silver State Tags | Applicant may apply the next open season"
+     }
+    ],
+    "if_not_drawn": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "if the applicant was unsuccessful in obtaining a tag in the Silver State Tag Drawing for a category of species or subspecies, apply for the same category of species or subspecies in the Partnership in Wil"
+     }
+    ],
+    "group_rules": [
+     {
+      "file": "2026-Big-Game-Application-FAQ.pdf",
+      "page": 10,
+      "quote": "Party hunts are not offered on specialty tags."
+     }
+    ],
+    "fees": [
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Silver State Tags | $20"
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "residency": "resident",
+     "what": "A Nevada hunting licence or combination hunting and fishing licence, bought before the application or with it (adult hunting $38, adult combination $75, youth combination $15)",
+     "short": "hunting or combination licence (can be bought with the application)",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "Hunting license or combination hunting and fishing license",
+     "when": "must buy before applying",
+     "if_not_met": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+     "if_not_met_source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+      "quote": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point."
+     },
+     "source": {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point.",
+      "quote": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point."
+     },
+     "more_sources": [
+      {
+       "file": "ereg_nv_big-game_licenses-tag-fees.html",
+       "page": null,
+       "line": "Adult Hunting – 18 years of age and older | $38",
+       "quote": "Adult Hunting – 18 years of age and older | $38"
+      },
+      {
+       "file": "ereg_nv_big-game_licenses-tag-fees.html",
+       "page": null,
+       "line": "Adult Combination – 18 years of age and older | $75",
+       "quote": "Adult Combination – 18 years of age and older | $75"
+      },
+      {
+       "file": "ereg_nv_big-game_licenses-tag-fees.html",
+       "page": null,
+       "line": "Youth Combination – 12–17 years of age | $15",
+       "quote": "Youth Combination – 12–17 years of age | $15"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "residency": "nonresident",
+     "what": "A Nevada nonresident licence, bought before the application or with it: NDOW's nonresident table lists the Adult Hunt/Fish Combination ($155), Youth Hunt/Fish Combination ($15) and Apprentice Hunting License ($15), and no adult hunting-only licence",
+     "short": "nonresident Hunt/Fish Combination licence (can be bought with the application)",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "Combination hunting and fishing license (nonresident)",
+     "when": "must buy before applying",
+     "if_not_met": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+     "if_not_met_source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+      "quote": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point."
+     },
+     "source": {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point.",
+      "quote": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point."
+     },
+     "more_sources": [
+      {
+       "file": "26NVSG_LR.pdf",
+       "page": 6,
+       "line": "Adult Hunt/Fish Combination – 18 years of age and older | $155",
+       "quote": "Adult Hunt/Fish Combination – 18 years of age and older | $155"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "residency": "both",
+     "what": "Proof of hunter education to buy the licence, if born after January 1, 1960",
+     "short": "hunter education card if born after 1 Jan 1960",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "Hunter education card or certificate",
+     "when": "must already hold",
+     "if_not_met": "NDOW does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "line": "Anyone born after January 1, 1960 is required to provide proof of Hunter Education, in order to purchase a Nevada hunting license.",
+      "quote": "Anyone born after January 1, 1960 is required to provide proof of Hunter Education, in order to purchase a Nevada hunting license."
+     },
+     "more_sources": []
+    },
+    {
+     "step": 4,
+     "residency": "both",
+     "what": "Last year's hunt survey questionnaire sent in for every tag you held",
+     "short": "last year's hunt questionnaire sent in",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "Customers can complete the hunt survey questionnaire found in their account and pay a $50 fee to lift the penalty and proceed with the current year’s application.",
+     "if_not_met_source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Customers can complete the hunt survey questionnaire found in their account and pay a $50 fee to lift the penalty and proceed with the current year’s application.",
+      "quote": "Customers can complete the hunt survey questionnaire found in their account and pay a $50 fee to lift the penalty and proceed with the current year’s application."
+     },
+     "source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Applicants will be prevented from applying in the following year’s application period if they did not submit a hunt survey questionnaire for a tag held the prior year.",
+      "quote": "Applicants will be prevented from applying in the following year’s application period if they did not submit a hunt survey questionnaire for a tag held the prior year."
+     },
+     "more_sources": []
+    }
+   ],
+   "requires_none_reason": null,
+   "requires_note": "The steps are NDOW's standing rules (NAC 502, the 2026 booklets and Commission regulations); NDOW has not published this draw for 2027 yet.",
+   "points_step": {
+    "text": "Bonus points are not used: a winner keeps his or her points, and an unsuccessful applicant earns none here.",
+    "uses_points": false,
+    "earns_point_if_not_drawn": false,
+    "resets_points_if_drawn": false,
+    "sources": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "If an applicant is successful in a Silver State Tag Drawing, his or her bonus point total will not revert to zero for the category of species or subspecies for which he or she applied. The Department shall not award bonus points to unsuccessful applicants in a Silver State Tag Drawing.",
+      "quote": "If an applicant is successful in a Silver State Tag Drawing, his or her bonus point total will not revert to zero for the category of species or subspecies for which he or she applied. The Department shall not award bonus points to unsuccessful applicants in a Silver State Tag Drawing."
+     }
+    ]
+   },
+   "points_step_none_reason": null
+  },
+  {
+   "state": "NV",
+   "year": 2026,
+   "draw_id": "NV-BG-MAIN-2027",
+   "name": "Big Game Main Draw",
+   "kind": "draw",
+   "status": "not out yet",
+   "species": [
+    "mule deer",
+    "pronghorn",
+    "elk",
+    "black bear",
+    "desert bighorn sheep",
+    "california bighorn sheep",
+    "rocky mountain bighorn sheep",
+    "mountain goat",
+    "moose"
+   ],
+   "residency": "both",
+   "season_year": 2027,
+   "apply_open": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "not out yet",
+    "note": "Not out yet for 2027. 2026: 3/23/26 (2026-03-23)."
+   },
+   "apply_close": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "not out yet",
+    "note": "Not out yet for 2027. 2026: before 11:00pm Pacific Time on Wednesday, May 13, 2026 (2026-05-13)."
+   },
+   "results": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "not out yet",
+    "note": "Not out yet for 2027. 2026: on or before Friday, May 29, 2026 (2026-05-29)."
+   },
+   "buy_by": {
+    "date": null,
+    "time": null,
+    "time_zone": null,
+    "as_printed": "not out yet",
+    "note": "Not out yet for 2027. 2026: seven (7) days after the draw finalizations."
+   },
+   "refund_rules": "Application fees are not refunded. A tag drawn here can be returned electronically within seven days of the results; a returned paper tag (all parts) restores bonus points up to the last business day before the hunt opens. Tag-fee refunds are for death, illness or injury, military transfer or a Dream Tag. A hunting licence bought only to apply can be refunded if you drew nothing and did not hunt, by the last weekday of August (then no bonus point).",
+   "what_you_apply_for": "Tags by species and class (for example Mule Deer Antlered, Elk Antlerless, Antelope Horns Longer Than Ears): up to five unit group and season choices for each. NDOW's hunt number for each line is in Commission Regulation 26-11 (bear: 26-12).",
+   "code_format": {
+    "pattern": "^\\d{4,5}$",
+    "description": "NDOW hunt number (4 digits, moose 5) as printed in Commission Regulation 26-11 or 26-12, with the unit group and season of the line",
+    "examples": [
+     "2151 - unit group 011, Aug 22 - Sept 7",
+     "1331 - unit group 061, 062, 064, 066 - 068",
+     "10151 - moose"
+    ]
+   },
+   "takes_codes": true,
+   "choices": "Up to five different units and seasons per species and sex class, so long as five choices exist; NDOW recommends using all five. An applicant may also ask to be an alternate for the first choice.",
+   "points": "Bonus points squared, plus one for the application, = number of draw numbers (1 to 100 million); the lowest is used. One point per category per year under an active licence; an unsuccessful applicant gets a point (not if the licence was 'buy only if successful'); points go to zero when you draw or buy a tag in that category, and are lost after two years in a row without applying. Management and depredation hunts earn no points.",
+   "who_can_apply": "Residents and nonresidents with a hunting licence (bought before or with the application; hunter education needed for the licence). Juniors: 12 before the season opens and not 18 until after it ends; an 11-year-old who turns 12 before the last season may buy a point. Quotas are about 90% resident, 10% nonresident. A missing harvest questionnaire for last year's tag blocks you until it is filed and a $50 penalty is paid by the close of the application period.",
+   "blocks": "One tag per species in a year; tags are awarded in a set group order (Silver State, PIW, junior deer, then the ram, antlered and male hunts, then depredation antlered and management rams, then ewes, antlerless and horns-shorter, then spike elk, then antlerless depredation), so an early tag makes later applications for that species ineligible. Waiting periods after drawing: sheep ram and mountain goat 10 open seasons, sheep ewe 2, antlered elk 7, antelope horns longer than ears 3, black bear 5 (if harvested), moose for life, mule deer none. Juniors: one junior tag from the main draw.",
+   "if_not_drawn": "You get a bonus point (with an active licence). If you asked to be an alternate you may be offered a returned tag matching your first choice up to 14 days before the season. Tags left over go to the second draw (June), then first come, first served (July).",
+   "next_draw_ids": [
+    "NV-BG-ALTERNATE-2027",
+    "NV-BG-SECOND-2027",
+    "NV-BG-FCFS-2027"
+   ],
+   "group_rules": "Party applications (two or more people) only for mule deer, antlerless elk and antelope horns shorter than ears. The leader gets a party group code; members enter it and get the leader's choices. Points are averaged and rounded, then squared plus one. The whole party draws or none does; quotas are checked separately for residents and nonresidents, and residents and nonresidents can party together only for mule deer. Adults cannot join a junior party.",
+   "fees": {
+    "resident": "Application $10 per species ($15 elk, includes $5 elk damage fee) + $3 game tag application fee + $1 processing fee. Tags: deer $30, antelope $60, black bear $100, bighorn sheep $120, elk $120, mountain goat $120, moose $120. Adult hunting licence $38.",
+    "nonresident": "Same application fees. Tags: deer $240, antelope $300, black bear $300, bighorn sheep $1,200, mountain goat $1,200, antlered elk $1,200, antlerless elk $500. Adult combination licence $155."
+   },
+   "landowners_only": false,
+   "last_published": {
+    "year": 2026,
+    "label": "2026 dates, shown because the 2027 dates are not out yet",
+    "apply_open": {
+     "date": "2026-03-23",
+     "time": null,
+     "time_zone": null,
+     "as_printed": "3/23/26",
+     "note": null
+    },
+    "apply_close": {
+     "date": "2026-05-13",
+     "time": "23:00",
+     "time_zone": "Pacific Time",
+     "as_printed": "before 11:00pm Pacific Time on Wednesday, May 13, 2026",
+     "note": null
+    },
+    "results": {
+     "date": "2026-05-29",
+     "time": null,
+     "time_zone": null,
+     "as_printed": "on or before Friday, May 29, 2026",
+     "note": null
+    },
+    "buy_by": {
+     "date": null,
+     "time": null,
+     "time_zone": null,
+     "as_printed": "seven (7) days after the draw finalizations",
+     "note": "Seven days to pay after the results (the default card on the account is charged). Unpaid tags count as drawn for waiting periods and bonus points."
+    }
+   },
+   "hunts_not_listed_reason": "The 2027 hunts, quotas and dates are not out yet; the 2026 rules are shown.",
+   "hunts_referencing": 0,
+   "notes": [
+    "Every field except the dates is the 2026 rule, kept until NDOW publishes 2027's."
+   ],
+   "plain_words_note": "Plain-words fields are HuntPlan's summary of the quotes in `sources`; the quotes are NDOW's, the Commission's or the Nevada Legislature's own words, each found in the cited file and page.",
+   "sources": {
+    "apply_open": [
+     {
+      "file": "26NVBG_LR3.pdf",
+      "page": 14,
+      "quote": "Application Period Opens 3/23/26 6/8/26 2/9/26"
+     },
+     {
+      "file": "ndow_apply-buy-hunting.html",
+      "page": null,
+      "quote": "Application Period Opens Feb 9 March 23 June 8 Early-Mid July"
+     }
+    ],
+    "apply_close": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 1,
+      "quote": "The Department will accept applications received for the Big Game Main Draw through the internet at www.ndowlicensing.com submitted before 11:00pm Pacific Time on Wednesday, May 13, 2026."
+     }
+    ],
+    "results": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 2,
+      "quote": "The main draw results will be posted on or before Friday, May 29, 2026."
+     }
+    ],
+    "buy_by": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 4,
+      "quote": "Successfully awarded tag and permit applicants will have seven (7) days after the draw finalizations to complete the payment of the tag or permit."
+     },
+     {
+      "file": "CR-26-02-2026-Tag-Application-Eligibility-and-Tag-Limits-NBWC-Approved-January-2026.pdf",
+      "page": 1,
+      "quote": "the customer will be treated as a successful applicant in regard to applied waiting periods and loss of bonus points."
+     }
+    ],
+    "refund_rules": [
+     {
+      "file": "ereg_nv_big-game_big-game-tag-information.html",
+      "page": null,
+      "quote": "Within seven (7) days of public release of draw results, the successful tag recipient can choose to electronically return his or her tag."
+     },
+     {
+      "file": "ereg_nv_big-game_big-game-tag-information.html",
+      "page": null,
+      "quote": "Tags can be returned to the Department up to the last business day before the start of the hunt for bonus point restoration."
+     },
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "Is serving in the Armed Forces of the United States and is transferred"
+     },
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "Submits the license to the Department on or before the last weekday of August of that year."
+     },
+     {
+      "file": "2026-Big-Game-Application-FAQ.pdf",
+      "page": 8,
+      "quote": "Application fees are non-refundable and must be paid for every application submitted."
+     }
+    ],
+    "what_you_apply_for": [
+     {
+      "file": "CR-26-11-2026-2027-Big-Game-Quota-NBWC-Approved-May-2026.pdf",
+      "page": 1,
+      "quote": "Resident Antelope - Horns longer than ears"
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Applicants can choose up to five (5) different units and seasons per species and sex class so long as there are five (5) different hunt choices available."
+     }
+    ],
+    "choices": [
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Utilizing all five (5) choices is highly recommended to maximize an applicant's chances of receiving a tag."
+     },
+     {
+      "file": "ereg_nv_big-game_big-game-tag-information.html",
+      "page": null,
+      "quote": "Selecting to be an alternate adds the applicant to a list of hunters willing to accept a tag matching their first-choice application if one should be returned to the Department."
+     }
+    ],
+    "points": [
+     {
+      "file": "2026-Big-Game-Application-FAQ.pdf",
+      "page": 3,
+      "quote": "(BP²) + 1 = # of chances to receive a low draw number."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Numbers are assigned randomly from 1–100 million."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "However, choosing the option to purchase a license only if successful in the draw will not generate a bonus point for unsuccessful applications."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Bonus points are used and reset to zero when an applicant is successfully awarded or purchases a tag."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "bonus points are forfeited if an applicant fails to apply for a hunt category for two consecutive years when a season for that category is available."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "with the exception of management and depredation hunts."
+     }
+    ],
+    "who_can_apply": [
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point."
+     },
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "quote": "Will attain his or her 12th birthday before the first day of each hunting season to which his or her application relates"
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "An 11-year-old junior hunter who will turn 12 before the beginning of the last hunt season is eligible to purchase a bonus point."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Quotas for resident and non-resident allocations are set in Commission Policy 24 at approximately 90% resident – 10% non-resident."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Customers can complete the hunt survey questionnaire found in their account and pay a $50 fee to lift the penalty and proceed with the current year's application."
+     }
+    ],
+    "blocks": [
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 2,
+      "quote": "The Big Game Main Draw will be performed by draw groups."
+     },
+     {
+      "file": "CR-26-01-A-1-2026-2027-Application-Deadlines-Draw-Result-Dates-1.pdf",
+      "page": 2,
+      "quote": "8. Elk Depredation Antlerless"
+     },
+     {
+      "file": "2026-Big-Game-Application-FAQ.pdf",
+      "page": 7,
+      "quote": "Once an applicant is awarded a tag for a species, all other chances to be awarded a tag for the same species are made ineligible."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Bighorn Sheep Ram & PIW* | Applicant may not apply the next 10 open seasons"
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Moose | Applicant is ineligible to apply in their lifetime."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Black Bear | Applicant may not apply the next 5 open seasons | Applicant may apply the next open season"
+     },
+     {
+      "file": "2026-Big-Game-Application-FAQ.pdf",
+      "page": 13,
+      "quote": "Mule Deer – none"
+     },
+     {
+      "file": "CR-26-02-2026-Tag-Application-Eligibility-and-Tag-Limits-NBWC-Approved-January-2026.pdf",
+      "page": 1,
+      "quote": "a person may only obtain one (1) big game tag from the junior hunt programs in the main draw"
+     }
+    ],
+    "if_not_drawn": [
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "For each unsuccessful application in the draw, a customer is awarded a bonus point for that category."
+     },
+     {
+      "file": "ereg_nv_big-game_big-game-tag-information.html",
+      "page": null,
+      "quote": "An alternate can be awarded a tag anytime from when the results are released from the draw up until 14 calendar days prior to the opening of the tag's hunt season."
+     },
+     {
+      "file": "ndow_apply-buy-hunting.html",
+      "page": null,
+      "quote": "A second draw follows the main draw and generally takes place in mid-June."
+     },
+     {
+      "file": "ndow_apply-buy-hunting.html",
+      "page": null,
+      "quote": "may be available through the First-Come, First-Served program, which generally opens in early to mid-July."
+     }
+    ],
+    "group_rules": [
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Party hunts are only available for specific species, which include Mule Deer, Antlerless Elk, and Antelope with Horns Shorter Than Ears."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "The system then generates a unique party hunt group code that is printed on the leader's receipt."
+     },
+     {
+      "file": "2026-Big-Game-Application-FAQ.pdf",
+      "page": 3,
+      "quote": "(total party member's BPs/party members) ² + 1 = # of draw numbers assigned to the party hunt."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Quotas for party hunts are allocated separately for resident and nonresident pools."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Both resident and nonresident hunters can apply together in the same party for mule deer"
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "quote": "Adult hunters cannot join a junior hunt party"
+     }
+    ],
+    "fees": [
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "All Other Big Game Tags (except mountain lion) | $10"
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Elk Damage Fee (per elk hunt application) | $5"
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Game Tag Application (per application) | $3"
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Processing Fee (per application) | $1"
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Deer Tags | $30 Antelope Tags | $60 Black Bear Tags | $100 Bighorn Sheep Tags | $120 Elk Tags | $120 Rocky Mountain Goat Tags | $120"
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Moose Tags | $120"
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Deer Tags | $240 Antelope Tags | $300 Black Bear Tags | $300 Bighorn Sheep Tags | $1,200 Rocky Mountain Goat Tags | $1,200 Antlered Elk Tags | $1,200 Antlerless Elk Tags | $500"
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Adult Hunting – 18 years of age and older | $38"
+     },
+     {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "quote": "Adult Combination – 18 years of age and older | $155"
+     }
+    ]
+   },
+   "requires": [
+    {
+     "step": 1,
+     "residency": "resident",
+     "what": "A Nevada hunting licence or combination hunting and fishing licence, bought before the application or with it (adult hunting $38, adult combination $75, youth combination $15)",
+     "short": "hunting or combination licence (can be bought with the application)",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "Hunting license or combination hunting and fishing license",
+     "when": "must buy before applying",
+     "if_not_met": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+     "if_not_met_source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+      "quote": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point."
+     },
+     "source": {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point.",
+      "quote": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point."
+     },
+     "more_sources": [
+      {
+       "file": "ereg_nv_big-game_licenses-tag-fees.html",
+       "page": null,
+       "line": "Adult Hunting – 18 years of age and older | $38",
+       "quote": "Adult Hunting – 18 years of age and older | $38"
+      },
+      {
+       "file": "ereg_nv_big-game_licenses-tag-fees.html",
+       "page": null,
+       "line": "Adult Combination – 18 years of age and older | $75",
+       "quote": "Adult Combination – 18 years of age and older | $75"
+      },
+      {
+       "file": "ereg_nv_big-game_licenses-tag-fees.html",
+       "page": null,
+       "line": "Youth Combination – 12–17 years of age | $15",
+       "quote": "Youth Combination – 12–17 years of age | $15"
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "residency": "nonresident",
+     "what": "A Nevada nonresident licence, bought before the application or with it: NDOW's nonresident table lists the Adult Hunt/Fish Combination ($155), Youth Hunt/Fish Combination ($15) and Apprentice Hunting License ($15), and no adult hunting-only licence",
+     "short": "nonresident Hunt/Fish Combination licence (can be bought with the application)",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "Combination hunting and fishing license (nonresident)",
+     "when": "must buy before applying",
+     "if_not_met": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+     "if_not_met_source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+      "quote": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point."
+     },
+     "source": {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point.",
+      "quote": "An applicant must obtain a valid hunting license or combination hunting and fishing license before submitting his or her application for a tag, permit or bonus point, except that an applicant may apply for a hunting license when submitting the application for a tag, permit or bonus point."
+     },
+     "more_sources": [
+      {
+       "file": "26NVSG_LR.pdf",
+       "page": 6,
+       "line": "Adult Hunt/Fish Combination – 18 years of age and older | $155",
+       "quote": "Adult Hunt/Fish Combination – 18 years of age and older | $155"
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "residency": "both",
+     "what": "Proof of hunter education to buy the licence, if born after January 1, 1960",
+     "short": "hunter education card if born after 1 Jan 1960",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": "Hunter education card or certificate",
+     "when": "must already hold",
+     "if_not_met": "NDOW does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "ereg_nv_big-game_licenses-tag-fees.html",
+      "page": null,
+      "line": "Anyone born after January 1, 1960 is required to provide proof of Hunter Education, in order to purchase a Nevada hunting license.",
+      "quote": "Anyone born after January 1, 1960 is required to provide proof of Hunter Education, in order to purchase a Nevada hunting license."
+     },
+     "more_sources": []
+    },
+    {
+     "step": 4,
+     "residency": "both",
+     "what": "Last year's hunt survey questionnaire sent in for every tag you held",
+     "short": "last year's hunt questionnaire sent in",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "Customers can complete the hunt survey questionnaire found in their account and pay a $50 fee to lift the penalty and proceed with the current year’s application.",
+     "if_not_met_source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Customers can complete the hunt survey questionnaire found in their account and pay a $50 fee to lift the penalty and proceed with the current year’s application.",
+      "quote": "Customers can complete the hunt survey questionnaire found in their account and pay a $50 fee to lift the penalty and proceed with the current year’s application."
+     },
+     "source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Applicants will be prevented from applying in the following year’s application period if they did not submit a hunt survey questionnaire for a tag held the prior year.",
+      "quote": "Applicants will be prevented from applying in the following year’s application period if they did not submit a hunt survey questionnaire for a tag held the prior year."
+     },
+     "more_sources": []
+    },
+    {
+     "step": 5,
+     "residency": "both",
+     "what": "Not in a waiting period for the category (for example sheep ram and PIW 10 open seasons, antlered elk and PIW 7; moose never again once drawn; a management ram hunt is once in a lifetime)",
+     "short": "not in a waiting period for the category",
+     "applies_only_to": null,
+     "draw_id": null,
+     "license": null,
+     "when": "rules out",
+     "if_not_met": "NDOW does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Bighorn Sheep Ram & PIW* | Applicant may not apply the next 10 open seasons",
+      "quote": "Bighorn Sheep Ram & PIW* | Applicant may not apply the next 10 open seasons"
+     },
+     "more_sources": [
+      {
+       "file": "ereg_nv_big-game_application-process.html",
+       "page": null,
+       "line": "Antlered Elk & PIW* | Applicant may not apply the next 7 open seasons",
+       "quote": "Antlered Elk & PIW* | Applicant may not apply the next 7 open seasons"
+      },
+      {
+       "file": "ereg_nv_big-game_application-process.html",
+       "page": null,
+       "line": "Moose | Applicant is ineligible to apply in their lifetime.",
+       "quote": "Moose | Applicant is ineligible to apply in their lifetime."
+      },
+      {
+       "file": "CR-26-11-2026-2027-Big-Game-Quota-NBWC-Approved-May-2026.pdf",
+       "page": 20,
+       "line": "*Management Ram Hunt - 1) a separate hunt category, 2) no bonus points awarded to unsuccessful applicants per NAC 502.4187, and 3) a once-in-a-lifetime hunt based on successfully drawing a tag and therefore has no waiting period eligibility.",
+       "quote": "*Management Ram Hunt - 1) a separate hunt category, 2) no bonus points awarded to unsuccessful applicants per NAC 502.4187, and 3) a once-in-a-lifetime hunt based on successfully drawing a tag and therefore has no waiting period eligibility."
+      }
+     ]
+    },
+    {
+     "step": 6,
+     "residency": "both",
+     "what": "Silver State, then Partnership in Wildlife, are decided first on the same application; a tag there ends your other applications for that species",
+     "short": "Silver State and PIW drawn first",
+     "applies_only_to": null,
+     "draw_id": "NV-BG-SILVER-STATE-2027",
+     "license": null,
+     "when": "same application, decided first",
+     "if_not_met": "NDOW does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "The Silver State Tag Drawing will occur before the Partnership in Wildlife Drawing and the main drawing.",
+      "quote": "The Silver State Tag Drawing will occur before the Partnership in Wildlife Drawing and the main drawing."
+     },
+     "more_sources": [
+      {
+       "file": "leg_NAC-502.html",
+       "page": null,
+       "line": "The Partnership in Wildlife Drawing will occur after the Silver State Tag Drawing but before the main drawing.",
+       "quote": "The Partnership in Wildlife Drawing will occur after the Silver State Tag Drawing but before the main drawing."
+      },
+      {
+       "file": "ndow_apply-buy-hunting.html",
+       "page": null,
+       "line": "For example, if an applicant draws a Silver State Mule Deer Antlered tag, any remaining Mule Deer Antlered or Antlerless applications become ineligible.",
+       "quote": "For example, if an applicant draws a Silver State Mule Deer Antlered tag, any remaining Mule Deer Antlered or Antlerless applications become ineligible."
+      }
+     ]
+    },
+    {
+     "step": 7,
+     "residency": "nonresident",
+     "what": "Nonresident deer: not an applicant in that year's restricted nonresident guided deer draw",
+     "short": "deer: not in the guided deer draw the same year",
+     "applies_only_to": "mule deer",
+     "draw_id": "NV-BG-NR-GUIDED-2027",
+     "license": null,
+     "when": "rules out",
+     "if_not_met": "NDOW does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "May not apply for a nonresident deer tag in the main drawing in the same year.",
+      "quote": "May not apply for a nonresident deer tag in the main drawing in the same year."
+     },
+     "more_sources": []
+    },
+    {
+     "step": 8,
+     "residency": "resident",
+     "what": "Junior hunts (residents): you turn 12 before the first day of the season and are not 18 until after its last day; one junior tag from the main draw",
+     "short": "junior hunts: 12 to 17 for the whole season, one junior tag",
+     "applies_only_to": "junior hunts",
+     "draw_id": null,
+     "license": null,
+     "when": "must already hold",
+     "if_not_met": "NDOW does not say",
+     "if_not_met_source": null,
+     "source": {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "Will attain his or her 12th birthday before the first day of each hunting season to which his or her application relates; and",
+      "quote": "Will attain his or her 12th birthday before the first day of each hunting season to which his or her application relates; and"
+     },
+     "more_sources": [
+      {
+       "file": "leg_NAC-502.html",
+       "page": null,
+       "line": "Will not attain his or her 18th birthday until after the last day of each hunting season to which his or her application relates.",
+       "quote": "Will not attain his or her 18th birthday until after the last day of each hunting season to which his or her application relates."
+      },
+      {
+       "file": "CR-26-11-2026-2027-Big-Game-Quota-NBWC-Approved-May-2026.pdf",
+       "page": 23,
+       "line": "Resident Junior Mule Deer - Antlered Only",
+       "quote": "Resident Junior Mule Deer - Antlered Only"
+      },
+      {
+       "file": "CR-26-02-2026-Tag-Application-Eligibility-and-Tag-Limits-NBWC-Approved-January-2026.pdf",
+       "page": 1,
+       "line": "a person may only obtain one (1) big game tag from the junior hunt programs in the main draw",
+       "quote": "a person may only obtain one (1) big game tag from the junior hunt programs in the main draw"
+      }
+     ]
+    }
+   ],
+   "requires_none_reason": null,
+   "requires_note": "The steps are NDOW's standing rules (NAC 502, the 2026 booklets and Commission regulations); NDOW has not published this draw for 2027 yet.",
+   "points_step": {
+    "text": "Uses the points of the category applied for: draw numbers = points squared plus one, the lowest is used. An unsuccessful applicant earns one point (not with the 'licence only if successful' choice); a junior mule deer application earns points in antlered mule deer; a tag resets the category to zero. Management and depredation hunts earn no points.",
+    "uses_points": true,
+    "earns_point_if_not_drawn": true,
+    "resets_points_if_drawn": true,
+    "sources": [
+     {
+      "file": "2026-Big-Game-Application-FAQ.pdf",
+      "page": 3,
+      "line": "(BP²) + 1 = # of chances to receive a low draw number.",
+      "quote": "(BP²) + 1 = # of chances to receive a low draw number."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "For each unsuccessful application in the draw, a customer is awarded a bonus point for that category.",
+      "quote": "For each unsuccessful application in the draw, a customer is awarded a bonus point for that category."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point.",
+      "quote": "Applicants can choose to purchase a hunting license only if they are successful in the draw. This option will not earn the customer a bonus point."
+     },
+     {
+      "file": "leg_NAC-502.html",
+      "page": null,
+      "line": "If a person applied for a junior hunt which authorizes the person to hunt an antlered or antlerless mule deer, any bonus points must be awarded to the applicant in the category of antlered mule deer.",
+      "quote": "If a person applied for a junior hunt which authorizes the person to hunt an antlered or antlerless mule deer, any bonus points must be awarded to the applicant in the category of antlered mule deer."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "Bonus points are used and reset to zero when an applicant is successfully awarded or purchases a tag.",
+      "quote": "Bonus points are used and reset to zero when an applicant is successfully awarded or purchases a tag."
+     },
+     {
+      "file": "ereg_nv_big-game_application-process.html",
+      "page": null,
+      "line": "with the exception of management and depredation hunts.",
+      "quote": "with the exception of management and depredation hunts."
+     }
+    ]
+   },
+   "points_step_none_reason": null
+  }
+ ]
+}

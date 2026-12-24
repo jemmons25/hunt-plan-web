@@ -1,0 +1,317 @@
+{
+  "format": "huntplan-western-planner-source/1",
+  "repo": "jemmons25/ORHUNTPLAN",
+  "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b",
+  "copiedBy": "scripts/sync-western-planner.mjs",
+  "note": "planner/*.js and planner/models/*.js copied unchanged with a header line; load.js node imports replaced by ./node-shim.js; tests in tests/western-planner/ with their \"../\" imports pointed at engine/western/.",
+  "engine": {
+    "planner/evaluate.js": {
+      "sha256": "8b8339af40f41a9c3378ec70e23ad2324f5833f1db3940ee0b8c78482566a7f5"
+    },
+    "planner/filters.js": {
+      "sha256": "7ffb948c0ccf573b050931b882ea489bb216342ae3a6b1d05cf8d46eba19eabb"
+    },
+    "planner/index.js": {
+      "sha256": "2ff67e0e5b6a55192818c23df53d3b1483f399f5372963b7a506099d860fecbf"
+    },
+    "planner/labels.js": {
+      "sha256": "8eff508a15cb30ed8792a27b7e43fde548e22e587e270cf0eb9c8d538ef1559c"
+    },
+    "planner/load.js": {
+      "sha256": "5c1f86a124ac111ed16ddfc4cd8c81313c01ae28c6f118c08750eec237fa5f29",
+      "patched": "node imports → ./node-shim.js"
+    },
+    "planner/models/bonus.js": {
+      "sha256": "f3553e92540a49e9bf40f96b0d7a329a3ff6a5e5a66cc00cacc018c00be8b68c"
+    },
+    "planner/models/bonus_squared.js": {
+      "sha256": "7511b5d441dee09acbc396a92b948c571e7849fdf5471d3cd5a048c4d4184988"
+    },
+    "planner/models/common.js": {
+      "sha256": "f24d7defab22ed73ddbe9f5fe7e3e4e68ec424bc609e83f4362ccd9d222d291f"
+    },
+    "planner/models/hybrid.js": {
+      "sha256": "d4b6480070ef4351dc12a7bbffbbd4388d8065b8c1bd27d35f9d38f50d7d6b1c"
+    },
+    "planner/models/index.js": {
+      "sha256": "aa4c0fb1c0accda7882851a1e5dfd289020ce3be4dcb5e1066e6196aa1bf1934"
+    },
+    "planner/models/loyalty.js": {
+      "sha256": "1e3aec7553781739baf8f3c7272ba52cb99f81ca0798d52544f7a42eb64f26c5"
+    },
+    "planner/models/none.js": {
+      "sha256": "d86969f9f00b161db0a3c4df4b72473de46d0bab1bd6903467f35801a74cc3a2"
+    },
+    "planner/models/other.js": {
+      "sha256": "d41d3ad1a90deb43b23a10af9dce1938fdbe39b94bb7db0ef30e7ed1b21208a9"
+    },
+    "planner/models/preference.js": {
+      "sha256": "312b2a734a2de2fc568adfa761b626f06d0af131fabec3358f8761742f89b0f8"
+    },
+    "planner/models/weighted.js": {
+      "sha256": "4acf6b7a36e76a8b71f1682ba8e6f008ec216e3e7cf97d9202cc19f98934a9ab"
+    },
+    "planner/normalize.js": {
+      "sha256": "b015ae621df8d263c4a425f037b82416bdc9647f67ce064fafddb4b530c840b4"
+    },
+    "planner/plan.js": {
+      "sha256": "b949f238046a7f2c1ab7f89f5ce1db3a502cff0c66cbed456cb7cc029678cb50"
+    },
+    "planner/planner_shapes.js": {
+      "sha256": "edf41881101709cc324cc1625437e42b81faa8ad1f4e33047d742809482346a9"
+    },
+    "planner/profile.js": {
+      "sha256": "a8b182c45a87efb723daafc76b473ac18dcbcf4ebb963d3ac561b0a28b4f7c58"
+    },
+    "planner/score.js": {
+      "sha256": "91994476b51c26f9f503fab9eb9e9bd3a50b508de11edcc2b7951f0ad7b0922a"
+    },
+    "planner/strategies.js": {
+      "sha256": "5ac833a403c12ccb1191dd0ffa1370b180cd86a971442645ec43449f7ead879a"
+    },
+    "planner/suggest.js": {
+      "sha256": "a6fe70ee522e20ec6841a9adf4c6d146b5527539e0f7e48dd9dc6fcac4089cd6"
+    }
+  },
+  "tests": {
+    "planner/test/ak.test.js": {
+      "sha256": "bcae35ad8d8944cc54b092ec33e0c20e75cfd89f995dac20d60dbcf8a861e572",
+      "patched": "imports \"../\" → \"../../engine/western/\""
+    },
+    "planner/test/filters.test.js": {
+      "sha256": "beb55f6840bba17b5196b7296bc63109a14c4fe022fecbd0e4795afd6b6856b6",
+      "patched": "imports \"../\" → \"../../engine/western/\""
+    },
+    "planner/test/fixtures/SOURCES.json": {
+      "sha256": "17bee31030b26b3ad4345d4007c5a5b471a6be5d7bd7bc39c11c33e1ebdc1d0f"
+    },
+    "planner/test/fixtures/_planner/ID/planner.json": {
+      "sha256": "03cab043d040add2698a964ab03d057d49282288e1b3ae9014a8de5c965ef325"
+    },
+    "planner/test/fixtures/_planner/MT/planner.json": {
+      "sha256": "5a29f3ec66e38b3d79471ff97909c199dfc02b621ab984de3f5236068c0f6e2e"
+    },
+    "planner/test/fixtures/_planner/NM/planner.json": {
+      "sha256": "31635de2dd8f88c719803c458bd2f5d887183a7b26c77f1e4c77c6009d8d60a9"
+    },
+    "planner/test/fixtures/_planner/NV/planner.json": {
+      "sha256": "a2679b07d5c3afc88aed24d332b2d0564248ca61bbe18f62e2599e991fc5f548"
+    },
+    "planner/test/fixtures/_planner/UT/planner.json": {
+      "sha256": "9723dc0ea4d40d9ec6f0b94a8e345f76a97639fb0c5350d3aac3e9a1ba5bde9e"
+    },
+    "planner/test/fixtures/_planner/WA/planner.json": {
+      "sha256": "440cbad9dc02297ce73df33554c6c44b35733dd31a93943009539bc8e2bd7f99"
+    },
+    "planner/test/fixtures/_planner/WY/planner.json": {
+      "sha256": "0921784cf2e5499c2d6f970d8f8a28a4b9260d64e43b5af256a53348316a8af4"
+    },
+    "planner/test/fixtures/_planner_real/AK/planner.json": {
+      "sha256": "3e9dc7461b1bea3eacf7396aaa48a1856ea182ada5d3da5e44cfa758a0fece67"
+    },
+    "planner/test/fixtures/_planner_real/AZ/planner.json": {
+      "sha256": "dd5d2336f408a9195c029ca9b794d8d250241ab3a32807e22e571f3961ea2694"
+    },
+    "planner/test/fixtures/_planner_real/CA/planner.json": {
+      "sha256": "b849c2bca27273421b233f5c1a582406ed02b0be7e437f87a5090674f8330bbe"
+    },
+    "planner/test/fixtures/_planner_real/MT/planner.json": {
+      "sha256": "3b95dc49c426294781f6110c46d44810a3eb8dc2052c0588b17bd23aca3d4af7"
+    },
+    "planner/test/fixtures/_planner_real/NV/planner.json": {
+      "sha256": "85b94d31938ca512f7defb6ef3137fea37f5b0aa93eb55da86b7bb52b6b80d06"
+    },
+    "planner/test/fixtures/_planner_real/UT/planner.json": {
+      "sha256": "603ffbeb534bd7cdd1595afd835895de07e29359760f596170e40db5071b7675"
+    },
+    "planner/test/fixtures/_planner_real/WY/planner.json": {
+      "sha256": "42bdf7ef88b52a7bb773af7cf66d0324ba6e85e817105f6ac0984380adf699ac"
+    },
+    "planner/test/fixtures/broken/state-data/co/app/README.txt": {
+      "sha256": "ab7e78f7c34e9208453e2e39c2caa7e52f0e1a3e5e0aa82863aebda3446e7be2"
+    },
+    "planner/test/fixtures/broken/state-data/co/app/hunts.json": {
+      "sha256": "6db03fe0c1d352f98a2a11e8587e175af01199664bef2eb32114ef9660d0a694"
+    },
+    "planner/test/fixtures/broken/state-data/co/app/odds.json": {
+      "sha256": "2b2c2180ca4403a95678e254b8bbf5778e70f10ebb7ce7037432dc8bd43501dc"
+    },
+    "planner/test/fixtures/state-data/ca/app/draws.json": {
+      "sha256": "d166e8cf5419d60985aea0ef39ee80db0f3aae1ef31e0e7443318706cc974e69"
+    },
+    "planner/test/fixtures/state-data/ca/app/hunts.json": {
+      "sha256": "8604314b4be9390fcd4de42e67f6adfbc00df56007fb276fb6b11ac62def5f07"
+    },
+    "planner/test/fixtures/state-data/ca/app/odds.json": {
+      "sha256": "9cb82fe03c24d8a0cb7a97589e0f21fd13a71dcf9e4f8adcf85189db64ca96be"
+    },
+    "planner/test/fixtures/state-data/id/app/draws.json": {
+      "sha256": "3687c9c1eae1eeb3ad5c839dc8596bc0a7dbc2e1f200b2e821b5a47ec86b1314"
+    },
+    "planner/test/fixtures/state-data/id/app/hunts.json": {
+      "sha256": "3116d99a2da8a7a0de99e9bdfd2bf104dbdef9bae8025ff0f1ce756e6c50956a"
+    },
+    "planner/test/fixtures/state-data/id/app/odds.json": {
+      "sha256": "a7736c1b636263fce1b0fdfac23bde2b8f036c6b5173757ea4cb46b056af947f"
+    },
+    "planner/test/fixtures/state-data/mt/app/draws.json": {
+      "sha256": "6b502d1b3925fc7ba056fa80a53abc82ca6f31ff7b4a8421e9e9cae570257182"
+    },
+    "planner/test/fixtures/state-data/mt/app/hunts.json": {
+      "sha256": "9796aa44f116ac3e19f4f15f832763f55e0aef0ad4752ddc08a55d47385d727a"
+    },
+    "planner/test/fixtures/state-data/mt/app/odds.json": {
+      "sha256": "6045b435a310b43373eeb624569c01d33a6649507fa41b59a610ae52ff0b1473"
+    },
+    "planner/test/fixtures/state-data/nm/app/draws.json": {
+      "sha256": "042900c530aa789d6a685f7dcd354d2bcd80c313cf4003cda1cbd85204a981cd"
+    },
+    "planner/test/fixtures/state-data/nm/app/hunts.json": {
+      "sha256": "8a6b4e52c36e48ccdd66e50bda3db2c41120a3188ee454b7a4e93a215ec84f43"
+    },
+    "planner/test/fixtures/state-data/nm/app/odds.json": {
+      "sha256": "467085ecf8b1fcf0dc788cc52f9f127274aec97046d3d11f15296170ccca2abf"
+    },
+    "planner/test/fixtures/state-data/nv/app/draws.json": {
+      "sha256": "494fbf3318d4431c1b58e580db6eca0e5ddd5c95bee3138631b09ace81f3eb6b"
+    },
+    "planner/test/fixtures/state-data/nv/app/hunts.json": {
+      "sha256": "3d98791efcb9467f1574969379ad98b84ba29146b453eca2d4bc404c8a38b4c7"
+    },
+    "planner/test/fixtures/state-data/nv/app/odds.json": {
+      "sha256": "3cb0d5527ec43b4bfd690141d05cec77cb0682f3f432f9b54569366f549a9324"
+    },
+    "planner/test/fixtures/state-data/ut/app/draws.json": {
+      "sha256": "61888369e1fc0be56fe4fb645c85470af1a8124582d1a6ab1f5cffd31c306ac8"
+    },
+    "planner/test/fixtures/state-data/ut/app/hunts.json": {
+      "sha256": "559d876f2a63759c60223f9ca9cd4420f2b6d75618a2687495196f44eccac43c"
+    },
+    "planner/test/fixtures/state-data/ut/app/odds.json": {
+      "sha256": "4b7af7c238309047f5449ebcc7f0bcbdf2d251c0048aa1549eb68b2193b3371b"
+    },
+    "planner/test/fixtures/state-data/wa/app/draws.json": {
+      "sha256": "f16c67eec87cd129c15f0f46da806cc20b4aa3194560c4080665194f82341162"
+    },
+    "planner/test/fixtures/state-data/wa/app/hunts.json": {
+      "sha256": "3ed13e5bf4243b97d40e40a09df9e5f734213a6bb751bd886d063784b17354c1"
+    },
+    "planner/test/fixtures/state-data/wa/app/odds.json": {
+      "sha256": "baf5cc0dbd669285f40323bda342353e76e45c9fef522f31c302227f1bb2b3d5"
+    },
+    "planner/test/fixtures/state-data/wy/app/draws.json": {
+      "sha256": "dc642aef1d96fb2bee97ec8e545c13344d8ffbb188e57e64883f4a7b8dc38fac"
+    },
+    "planner/test/fixtures/state-data/wy/app/hunts.json": {
+      "sha256": "3a6d4ca6163dbc97a15e9fbacacd9eea566c34d2ef58628a16b2dcbdacbfa08e"
+    },
+    "planner/test/fixtures/state-data/wy/app/odds.json": {
+      "sha256": "ef1a28454109e6dc4919826f2a29f28686474d34037ebbdffc367eb061513828"
+    },
+    "planner/test/fixtures/state-data-real/ak/app/draws.json": {
+      "sha256": "bec0a74a766e06033dab166522296f00e0c6ffbcf2ffb8c7abb1c71cf1366c05"
+    },
+    "planner/test/fixtures/state-data-real/ak/app/hunts.json": {
+      "sha256": "84bebcc08d9cc7be990433545c509fc7eb05f0a6b597414512172a19405ccb13"
+    },
+    "planner/test/fixtures/state-data-real/ak/app/odds.json": {
+      "sha256": "b1aaf02b0bc5da633bf60ca49d2d0e955b34adc57d97aa70e95ee65ee76ee7f1"
+    },
+    "planner/test/fixtures/state-data-real/az/app/draws.json": {
+      "sha256": "218a7a0c93403086e3bc7d1d859bd2edfb1688e808a72575f987b962cddb70af"
+    },
+    "planner/test/fixtures/state-data-real/az/app/hunts.json": {
+      "sha256": "f65b3fce4fdbdfc9896a2e2022198f9f2c37a2e8db03d2d0bb862cfe80e18f70"
+    },
+    "planner/test/fixtures/state-data-real/az/app/odds.json": {
+      "sha256": "c4b175079e5348f611268f41bc5f94f32f2ac4e0716f792d20ab5199203091af"
+    },
+    "planner/test/fixtures/state-data-real/ca/app/draws.json": {
+      "sha256": "b4bb7a3d057f8535c84fab971079da76ec08ab92a8c748e991c45ad79a8ccfa2"
+    },
+    "planner/test/fixtures/state-data-real/ca/app/hunts.json": {
+      "sha256": "cc0ff0a02663b2f71a0a4835b26da0afeeb46c49ccc8c971746a2ab079675a6f"
+    },
+    "planner/test/fixtures/state-data-real/ca/app/odds.json": {
+      "sha256": "a37d9f71aeab3627aaeed63de54d569e734a7455511e6454d4b03d119c4d7310"
+    },
+    "planner/test/fixtures/state-data-real/mt/app/draws.json": {
+      "sha256": "131ff6125762c6ea9377401a6356a1d872bc7899a419d4ced9018dfa44060005"
+    },
+    "planner/test/fixtures/state-data-real/mt/app/hunts.json": {
+      "sha256": "7ceabee7e7df7de14293acfa76a12db22643fa704f784237f72fb5a1568987c0"
+    },
+    "planner/test/fixtures/state-data-real/mt/app/odds.json": {
+      "sha256": "40ad2974a49b38d16a4d0b256f8b4444bfeec1de7a11862e87ff8292d86b44ff"
+    },
+    "planner/test/fixtures/state-data-real/nv/app/draws.json": {
+      "sha256": "a22aaa8b112e13bae56f5b1099cce900042c33675976a283c581ce08e66b8b11"
+    },
+    "planner/test/fixtures/state-data-real/nv/app/hunts.json": {
+      "sha256": "3cee5b0c7c902ace895f34f7618bda11773af85a44a8cd6e056b997eab0f3f97"
+    },
+    "planner/test/fixtures/state-data-real/nv/app/odds.json": {
+      "sha256": "cfa6d406b942dd04f0859b59076a720e4118dd7d463cee21dbbdd50e37bb83f9"
+    },
+    "planner/test/fixtures/state-data-real/wy/app/draws.json": {
+      "sha256": "2bf4b8970bb2e9f919b50a6e590f45e9f9b4b92291df486eb244c90e229ba16a"
+    },
+    "planner/test/fixtures/state-data-real/wy/app/hunts.json": {
+      "sha256": "d26bc9fbefca0b5a5fd30fd07965a09e17379cd6636c25cdd82d276e19d1c61e"
+    },
+    "planner/test/fixtures/state-data-real/wy/app/odds.json": {
+      "sha256": "c432016753fb2bce3c71cfb271d5d74ad8ed0a50b55be1a6724097ae5c0a1d37"
+    },
+    "planner/test/helpers.js": {
+      "sha256": "d45990849c0e3094d06b75ea26d04d64cf733cb8146746599dc4ae3d58e4216b",
+      "patched": "imports \"../\" → \"../../engine/western/\""
+    },
+    "planner/test/history_reasons.test.js": {
+      "sha256": "64ff3ce0f3586fa6c0edfaa0f8900e4e01fa9323afea04235e8b5d75106b1710",
+      "patched": "imports \"../\" → \"../../engine/western/\""
+    },
+    "planner/test/id_nm.test.js": {
+      "sha256": "6d29fc390a706e7891862543b546d62a4d889a7142e4e16b5afcba8872fb763d",
+      "patched": "imports \"../\" → \"../../engine/western/\""
+    },
+    "planner/test/index.js": {
+      "sha256": "0a4f3644d992235184a820b3d907fed88cd657bfc2246d070c1709e2b4514e6b"
+    },
+    "planner/test/load.test.js": {
+      "sha256": "2803cb683e213be37b6c2be1eb661176a53b264b2cbcc1f8f010fbe7ee5bca4f",
+      "patched": "imports \"../\" → \"../../engine/western/\""
+    },
+    "planner/test/models.test.js": {
+      "sha256": "5daf2fc56b78c0496462fc13456bfc51146ccd4d34da059596303605e639a78d",
+      "patched": "imports \"../\" → \"../../engine/western/\""
+    },
+    "planner/test/nv_az.test.js": {
+      "sha256": "1a45735682810730b872e4d669a0cd8c22ba82c299a1bed1845d6d0469b0f780",
+      "patched": "imports \"../\" → \"../../engine/western/\""
+    },
+    "planner/test/plan.test.js": {
+      "sha256": "d0f37704aaaeb6f33af92611f820f7eca75ef9a1caf6da65bc95151f573eeab1",
+      "patched": "imports \"../\" → \"../../engine/western/\""
+    },
+    "planner/test/profile.test.js": {
+      "sha256": "0ce9adf0ca4171196ffcbc96e9e9d2ab4ba0e096b8195a0ae4c60492b7230007",
+      "patched": "imports \"../\" → \"../../engine/western/\""
+    },
+    "planner/test/prototype_fixes.test.js": {
+      "sha256": "25d64f44681b552dfb1ea643a5c2bfff5ce948c712b3569732a0cf22bf49a1f7",
+      "patched": "imports \"../\" → \"../../engine/western/\""
+    },
+    "planner/test/reshoot.test.js": {
+      "sha256": "6937556d112924074521c5ca79b460346079742cebca4d7849d5560b160ae2fa",
+      "patched": "imports \"../\" → \"../../engine/western/\""
+    },
+    "planner/test/states.test.js": {
+      "sha256": "559803157e399721176341d7fb34d0c0465e7fc2e8edb7e35ccef4d4cbe3cddb",
+      "patched": "imports \"../\" → \"../../engine/western/\""
+    },
+    "planner/test/ut_wa.test.js": {
+      "sha256": "c6ee6a07a326c3e11ea73ffe312a1a5a2bdc8747830ee4adb9224358b4e6a0eb",
+      "patched": "imports \"../\" → \"../../engine/western/\""
+    }
+  }
+}

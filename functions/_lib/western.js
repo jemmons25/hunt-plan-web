@@ -10,7 +10,7 @@
 // Access: a western state is included only through the all_states entitlement (or anything mapped to "all")
 // or the `western` entitlement (functions/_lib/entitlements.js westernIncluded / Access.western).
 
-import { WESTERN_SLUGS, codeSlug } from '../../src/western-slugs.mjs';
+import { CROSS_STATE_SLUGS as PLANNER_SLUGS, WESTERN_SLUGS, codeSlug } from '../../src/western-slugs.mjs';
 
 export { WESTERN_SLUGS };
 
@@ -95,4 +95,37 @@ export async function loadWesternDraws(context, slug) {
 /** "included" | "locked" for a western state from an Access object (null access → locked). */
 export function westernAccess(access, slug) {
   return access && access.western && access.western[slug] === 'included' ? 'included' : 'locked';
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// The Western planner's paid inputs (src/plan-emit.mjs; GET /api/w/planner). The planner covers the 10 western
+// states and Idaho (CROSS_STATE). A western state's planner history and odds are paid exactly like its hunt pages
+// (Access.western); Idaho's are paid like Idaho's own hunt data (Access.states.idaho, the Idaho subscription).
+
+export const isPlannerSlug = (slug) => PLANNER_SLUGS.includes(slug);
+export const PLANNER_GROUP_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** "included" | "locked" for the planner's paid parts of one state. */
+export function plannerAccess(access, slug) {
+  if (isWesternSlug(slug)) return westernAccess(access, slug);
+  if (slug === 'idaho') return access && access.states && access.states.idaho === 'included' ? 'included' : 'locked';
+  return 'locked';
+}
+
+/** The state's paid planner index ({ groups: { <file>: { group, paid } } }) or null. */
+export async function loadPlannerIndex(context, slug) {
+  if (!isPlannerSlug(slug)) return null;
+  const doc = await westernAssetJson(context, `/_data/w/${slug}/planner/index.json`);
+  return doc && doc.groups && typeof doc.groups === 'object' ? doc : null;
+}
+
+/** One paid planner part as the asset store has it (a Response streamed through, never parsed here), or null. */
+export async function fetchPlannerPart(context, slug, file, part) {
+  const { env, request } = context;
+  if (!env || !env.ASSETS || typeof env.ASSETS.fetch !== 'function') return null;
+  const res = await env.ASSETS.fetch(new Request(new URL(`/_data/w/${slug}/planner/paid-${file}-${part}.json`, request.url).toString()));
+  if (!res.ok) return null;
+  const type = res.headers.get('content-type') || '';
+  if (type && !type.includes('json')) return null;
+  return res;
 }

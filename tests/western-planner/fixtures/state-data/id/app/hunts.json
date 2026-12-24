@@ -1,0 +1,1583 @@
+{
+ "state": "ID",
+ "file": "hunts",
+ "format": "_shared/APP_FORMAT.md",
+ "join_key_used": "hunt_id",
+ "fixture_of": {
+  "path": "/home/user/huntplan-states/IDHUNTPLAN/app/hunts.json",
+  "records_selected": 6,
+  "original_indexes": [
+   0,
+   308,
+   315,
+   465,
+   469,
+   803
+  ],
+  "selection": "3001 moose, 2121 elk, 2128 elk, Panhandle A elk, 8503 black bear, 1001 deer"
+ },
+ "record_count": 6,
+ "records": [
+  {
+   "state": "ID",
+   "year": 2026,
+   "hunt_id": "1001",
+   "name": "Deer Controlled Hunt 1001",
+   "species": "deer",
+   "units": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "4A",
+    "5",
+    "6",
+    "7",
+    "9"
+   ],
+   "area_text": "Hunt Area 1-1 — All of Units 1, 2, 3, 4, 4A, 5, 6, 7 and 9. In a Portion of Unit 1 (portion of Boundary County east of the Selkirk Mountains crest), Chronic Wasting Disease Transport Rules Apply and Testing is Required, See Page 96.",
+   "weapon": "any weapon",
+   "season_dates": [
+    {
+     "open": "2026-08-30",
+     "close": "2026-12-01",
+     "text": "Aug 30 - Dec 1",
+     "weapon": "any weapon",
+     "weapon_basis": "Hunt Planner hunt list, method",
+     "sex": "Antlered",
+     "notes": "In a Portion of Unit 1, Chronic Wasting Disease Transport Rules Apply and Testing is Required, See Page 96"
+    }
+   ],
+   "bag_limit": "Antlered",
+   "season_type": "controlled",
+   "tags_total": 60,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "In a Portion of Unit 1, Chronic Wasting Disease Transport Rules Apply and Testing is Required, See Page 96",
+   "source": {
+    "file": "seasons-rules-big-game-2026.pdf",
+    "page": 22,
+    "line": "1001 | 1-1a (See pg 31) | 60 | Aug 30 - Dec 1 | In a Portion of Unit 1, Chronic Wasting Disease Transport Rules Apply and Testing is Required, See Page 96"
+   },
+   "draws": [
+    {
+     "draw_id": "ID-CH-1-2026",
+     "application_code": "1001",
+     "choice_note": "First or second choice on a controlled hunt application for this species.",
+     "source": {
+      "file": "seasons-rules-big-game-2026.pdf",
+      "page": 22,
+      "quote": "1001 1-1a (See pg 31) 60 Aug 30 - Dec 1",
+      "reader": "pdftotext -layout"
+     }
+    },
+    {
+     "draw_id": "ID-CH-2-2026",
+     "application_code": "1001",
+     "choice_note": "If tags remain after the first drawing.",
+     "source": {
+      "file": "seasons-rules-big-game-2026.pdf",
+      "page": 22,
+      "quote": "1001 1-1a (See pg 31) 60 Aug 30 - Dec 1",
+      "reader": "pdftotext -layout"
+     }
+    },
+    {
+     "draw_id": "ID-CH-LEFTOVER-2026",
+     "application_code": "1001",
+     "choice_note": "If tags remain after the second drawing (first-come, August 25).",
+     "source": {
+      "file": "seasons-rules-big-game-2026.pdf",
+      "page": 22,
+      "quote": "1001 1-1a (See pg 31) 60 Aug 30 - Dec 1",
+      "reader": "pdftotext -layout"
+     }
+    },
+    {
+     "draw_id": "ID-CH-1-2027",
+     "application_code": null,
+     "choice_note": null,
+     "null_reason": "The 2027 hunt numbers are not out yet (Big Game 2027 booklet, April 2027); IDFG says hunt numbers are subject to change each year."
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Residents - First drawing: hunting license held before applying (IDAPA 13.01.04.320); no Hunting Passport for applying; no moose, sheep, goat or grizzly application this year (IDAPA 13.01.04.320.11.a); drawn last year for antlered-only deer, antlered-only elk or pronghorn: wait one year (IDAPA 13.01.04.320.04); a general deer or elk tag already bought must be exchanged by July 31 (Big Game booklet). Second drawing: moose/sheep/goat/grizzly applicants only if not drawn (IDAPA 13.01.04.320.11.a); first-drawing winners do not enter the second drawing except for Extra hunts (Big Game booklet only). Leftover sale: a tag already held is exchanged for the leftover tag (IDAPA 13.01.04).",
+    "nonresident": "Nonresidents - First drawing: hunting license held before applying (IDAPA 13.01.04.320); no Hunting Passport for applying; no moose, sheep, goat or grizzly application this year (IDAPA 13.01.04.320.11.a); drawn last year for antlered-only deer, antlered-only elk or pronghorn: wait one year (IDAPA 13.01.04.320.04); a general deer or elk tag already bought must be exchanged by July 31 (Big Game booklet). Second drawing: moose/sheep/goat/grizzly applicants only if not drawn (IDAPA 13.01.04.320.11.a); first-drawing winners do not enter the second drawing except for Extra hunts (Big Game booklet only). Leftover sale: a tag already held is exchanged for the leftover tag (IDAPA 13.01.04).",
+    "source": [
+     {
+      "file": "130104.pdf",
+      "page": 12,
+      "line": "A person must possess an Idaho hunting license valid for taking game animals to apply for any controlled hunt."
+     },
+     {
+      "file": "seasons-rules-big-game-2026_rev2026-12-08.pdf",
+      "page": 109,
+      "line": "Holders of a nongame hunting license or hunting passport cannot apply for any controlled hunt."
+     },
+     {
+      "file": "130104.pdf",
+      "page": 13,
+      "line": "Any person applying for a bighorn sheep, mountain goat, grizzly bear, or moose controlled hunt is not eligible to apply for any other controlled hunt in the same year, except Unlimited Controlled Hunts, a controlled black bear hunt, a controlled gray wolf hunt, or a designated depredation or extra tag hunt for deer, elk or pronghorn."
+     },
+     {
+      "file": "130104.pdf",
+      "page": 12,
+      "line": "Any person whose name was drawn on a controlled hunt for antlered-only deer, antlered-only elk, or any pronghorn (including either sex, and doe and fawn) is not eligible in the following one (1) year to apply for any controlled hunt for the respective species drawn (antlered-only deer, antlered-only elk, or any pronghorn)."
+     },
+     {
+      "file": "seasons-rules-big-game-2026_rev2026-12-08.pdf",
+      "page": 111,
+      "line": "Applicants who already have a general season deer or elk tag must return the general season tag to a Fish and Game office to exchange for the appropriate controlled hunt tag no later than July 31st."
+     },
+     {
+      "file": "130104.pdf",
+      "page": 13,
+      "line": "Unsuccessful applicants for bighorn sheep, mountain goat, grizzly bear, or moose controlled hunts are eligible to participate in the second application period for deer, elk, and pronghorn, and of leftover controlled hunt tags."
+     },
+     {
+      "file": "seasons-rules-big-game-2026_rev2026-12-08.pdf",
+      "page": 110,
+      "line": "First drawing winners of the current season are exempt from entering the second drawing, unless applying for an Extra hunt."
+     },
+     {
+      "file": "130104.pdf",
+      "page": 20,
+      "line": "Applicants for leftover tags with a tag already in possession must return their tag to the Department to be exchanged for the appropriate controlled hunt tag, except where the Commission has authorized by proclamation possession of the additional tag."
+     }
+    ],
+    "draws_used": [
+     "ID-CH-1-2026",
+     "ID-CH-2-2026",
+     "ID-CH-LEFTOVER-2026"
+    ],
+    "points": "no points (IDFG uses no point system)"
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 60,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "nonresident_pct": 10,
+    "nonresident_rule": {
+     "rule": "not more than 10 percent of the tags to nonresidents (more than 20 tags)",
+     "source": {
+      "file": "130104.pdf",
+      "page": 11,
+      "line": "In controlled hunts, EXCEPT unlimited controlled hunts, with more than twenty (20) tags, not more than ten percent (10%) of the tags will be issued to nonresidents."
+     }
+    },
+    "outfitter_allocated": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": null,
+    "plain_words": "IDFG issues 60 tags for this hunt by drawing. No more than 10 percent of them can go to nonresidents (official rule for hunts with more than 20 tags). The nonresident limit does not apply in the second drawing or leftover sales.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "seasons-rules-big-game-2026.pdf",
+     "page": 22,
+     "line": "1001 | 1-1a (See pg 31) | 60 | Aug 30 - Dec 1 | In a Portion of Unit 1, Chronic Wasting Disease Transport Rules Apply and Testing is Required, See Page 96"
+    },
+    "rule_sources": [
+     {
+      "file": "seasons-rules-big-game-2026_rev2026-12-08.pdf",
+      "page": 111,
+      "line": "The 10 percent nonresident quota and the waiting period restrictions do not apply in the second drawing or leftover tag sales."
+     }
+    ],
+    "numbers_as_printed": {
+     "tags": "60"
+    }
+   },
+   "extra": {
+    "hunt_area": "1-1",
+    "hunt_area_cell_as_printed": "1-1a (See pg 31)",
+    "hunt_area_footnote": {
+     "a": "This hunt includes other units or parts of other units. See controlled hunt area descriptions."
+    },
+    "hunt_area_see": "See pg 31",
+    "booklet_table_heading": "2026 Controlled Deer Hunts (13,226 Tags Plus Unlimited Tags) / Antlered Deer / Controlled hunt deer tag is valid for mule deer or white-tailed deer unless otherwise noted.",
+    "tags_as_printed": "60",
+    "youth_only": false,
+    "extra_tag_hunt": false,
+    "outfitter_allocation": false,
+    "bag_limit_basis": "booklet table heading",
+    "bag_limit_rule": {
+     "text": "Bag Limit: No person may take more than one deer per legal tag in his or her possession.",
+     "file": "seasons-rules-big-game-2026.pdf",
+     "page": 11
+    },
+    "area_description_source": {
+     "file": "seasons-rules-big-game-2026.pdf",
+     "page": 32,
+     "line": "Hunt Area 1-1 — All of Units 1, 2, 3, 4, 4A, 5, 6, 7 and 9. In / a Portion of Unit 1 (portion of Boundary County east of the Selkirk / Mountains crest), Chronic Wasting Disease Transport Rules Apply / and Testing is Required, See Page 96."
+    },
+    "hunt_planner_lines": [
+     {
+      "file": "huntlist_2026_deer.json",
+      "line": "{\"season\": \"Controlled Hunt Antlered\", \"tagid\": 33462, \"tag\": \"Deer Controlled Hunt 1001\", \"tagarea\": \"1-1\", \"ornament\": \"Antlered\", \"open\": \"8/30/26\", \"close\": \"12/1/26\", \"group_area\": null, \"number\": \"1001\", \"permits\": 60, \"game\": \"Mule and White-tailed Deer\", \"method\": \"Any Weapon\", \"area\": \"1-1\", \"areaid\": 271, \"id\": 82150}"
+     }
+    ],
+    "hunt_planner_basis": "Hunt Planner hunt list lines with the same hunt number, 2026 seasons",
+    "null_reason": {
+     "tags_resident": "The booklet prints one tag number per controlled hunt; no resident number is printed.",
+     "tags_nonresident": "No nonresident number is printed for this hunt. The limit is a rule (one tag in hunts with 19 or fewer tags, otherwise 10 percent; IDAPA 13.01.04 section 315.01.a); it is not worked out here."
+    },
+    "hunt_id_is_agency_number": true,
+    "completion": {
+     "closed_to_nonresidents": {
+      "before": null,
+      "value": false,
+      "basis": "Nonresidents may apply; their share is limited: one tag in hunts with 19 or fewer tags, 10 percent in larger hunts, and a printed limit in some unlimited hunts (IDAPA 13.01.04 section 315.01.a and the Big Game booklet).",
+      "source": [
+       {
+        "file": "130104.pdf",
+        "page": 11,
+        "line": "In controlled hunts with nineteen (19) or fewer tags, not more than one (1) nonresident tag will be issued. In controlled hunts, EXCEPT unlimited controlled hunts, with more than twenty (20) tags, not more than ten percent (10%) of the tags will be issued to nonresidents. This rule will apply to each uniquely numbered controlled hunt and to the controlled hunts for each species."
+       },
+       {
+        "file": "seasons-rules-big-game-2026.pdf",
+        "page": 110,
+        "line": "In controlled hunts with 19 or fewer tags, no more than one nonresident tag may be issued. In controlled hunts with more than 19 tags, except unlimited controlled hunts, no more than 10 percent of the tags may be issued to nonresidents."
+       }
+      ]
+     }
+    },
+    "data_file": "ID_2026_hunts.json"
+   }
+  },
+  {
+   "state": "ID",
+   "year": 2026,
+   "hunt_id": "2121",
+   "name": "Elk Controlled Hunt 2121",
+   "species": "elk",
+   "units": [
+    "18"
+   ],
+   "area_text": "Hunt Area 18 — All of Unit 18. Chronic Wasting Disease Transport Rules apply, See Page 96.",
+   "weapon": "archery",
+   "season_dates": [
+    {
+     "open": "2026-08-30",
+     "close": "2026-09-30",
+     "text": "Aug 30 - Sep 30",
+     "weapon": "archery",
+     "weapon_basis": "booklet table heading",
+     "sex": "Antlered only",
+     "notes": "Antlered only, Chronic Wasting Disease Transport Rules Apply, See Page 96"
+    }
+   ],
+   "bag_limit": "Antlered only",
+   "season_type": "controlled",
+   "tags_total": 40,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Antlered only, Chronic Wasting Disease Transport Rules Apply, See Page 96",
+   "source": {
+    "file": "seasons-rules-big-game-2026.pdf",
+    "page": 55,
+    "line": "2121 | 18 | 40 | Aug 30 - Sep 30 | Antlered only, Chronic Wasting Disease Transport Rules Apply, See Page 96"
+   },
+   "draws": [
+    {
+     "draw_id": "ID-CH-1-2026",
+     "application_code": "2121",
+     "choice_note": "First or second choice on a controlled hunt application for this species.",
+     "source": {
+      "file": "seasons-rules-big-game-2026.pdf",
+      "page": 55,
+      "quote": "2121 18 40 Aug 30 - Sep 30",
+      "reader": "pdftotext -layout"
+     }
+    },
+    {
+     "draw_id": "ID-CH-2-2026",
+     "application_code": "2121",
+     "choice_note": "If tags remain after the first drawing.",
+     "source": {
+      "file": "seasons-rules-big-game-2026.pdf",
+      "page": 55,
+      "quote": "2121 18 40 Aug 30 - Sep 30",
+      "reader": "pdftotext -layout"
+     }
+    },
+    {
+     "draw_id": "ID-CH-LEFTOVER-2026",
+     "application_code": "2121",
+     "choice_note": "If tags remain after the second drawing (first-come, August 25).",
+     "source": {
+      "file": "seasons-rules-big-game-2026.pdf",
+      "page": 55,
+      "quote": "2121 18 40 Aug 30 - Sep 30",
+      "reader": "pdftotext -layout"
+     }
+    },
+    {
+     "draw_id": "ID-CH-1-2027",
+     "application_code": null,
+     "choice_note": null,
+     "null_reason": "The 2027 hunt numbers are not out yet (Big Game 2027 booklet, April 2027); IDFG says hunt numbers are subject to change each year."
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Residents - First drawing: hunting license held before applying (IDAPA 13.01.04.320); no Hunting Passport for applying; no moose, sheep, goat or grizzly application this year (IDAPA 13.01.04.320.11.a); drawn last year for antlered-only deer, antlered-only elk or pronghorn: wait one year (IDAPA 13.01.04.320.04); a general deer or elk tag already bought must be exchanged by July 31 (Big Game booklet). Second drawing: moose/sheep/goat/grizzly applicants only if not drawn (IDAPA 13.01.04.320.11.a); first-drawing winners do not enter the second drawing except for Extra hunts (Big Game booklet only). Leftover sale: a tag already held is exchanged for the leftover tag (IDAPA 13.01.04).",
+    "nonresident": "Nonresidents - First drawing: hunting license held before applying (IDAPA 13.01.04.320); no Hunting Passport for applying; no moose, sheep, goat or grizzly application this year (IDAPA 13.01.04.320.11.a); drawn last year for antlered-only deer, antlered-only elk or pronghorn: wait one year (IDAPA 13.01.04.320.04); a general deer or elk tag already bought must be exchanged by July 31 (Big Game booklet). Second drawing: moose/sheep/goat/grizzly applicants only if not drawn (IDAPA 13.01.04.320.11.a); first-drawing winners do not enter the second drawing except for Extra hunts (Big Game booklet only). Leftover sale: a tag already held is exchanged for the leftover tag (IDAPA 13.01.04).",
+    "source": [
+     {
+      "file": "130104.pdf",
+      "page": 12,
+      "line": "A person must possess an Idaho hunting license valid for taking game animals to apply for any controlled hunt."
+     },
+     {
+      "file": "seasons-rules-big-game-2026_rev2026-12-08.pdf",
+      "page": 109,
+      "line": "Holders of a nongame hunting license or hunting passport cannot apply for any controlled hunt."
+     },
+     {
+      "file": "130104.pdf",
+      "page": 13,
+      "line": "Any person applying for a bighorn sheep, mountain goat, grizzly bear, or moose controlled hunt is not eligible to apply for any other controlled hunt in the same year, except Unlimited Controlled Hunts, a controlled black bear hunt, a controlled gray wolf hunt, or a designated depredation or extra tag hunt for deer, elk or pronghorn."
+     },
+     {
+      "file": "130104.pdf",
+      "page": 12,
+      "line": "Any person whose name was drawn on a controlled hunt for antlered-only deer, antlered-only elk, or any pronghorn (including either sex, and doe and fawn) is not eligible in the following one (1) year to apply for any controlled hunt for the respective species drawn (antlered-only deer, antlered-only elk, or any pronghorn)."
+     },
+     {
+      "file": "seasons-rules-big-game-2026_rev2026-12-08.pdf",
+      "page": 111,
+      "line": "Applicants who already have a general season deer or elk tag must return the general season tag to a Fish and Game office to exchange for the appropriate controlled hunt tag no later than July 31st."
+     },
+     {
+      "file": "130104.pdf",
+      "page": 13,
+      "line": "Unsuccessful applicants for bighorn sheep, mountain goat, grizzly bear, or moose controlled hunts are eligible to participate in the second application period for deer, elk, and pronghorn, and of leftover controlled hunt tags."
+     },
+     {
+      "file": "seasons-rules-big-game-2026_rev2026-12-08.pdf",
+      "page": 110,
+      "line": "First drawing winners of the current season are exempt from entering the second drawing, unless applying for an Extra hunt."
+     },
+     {
+      "file": "130104.pdf",
+      "page": 20,
+      "line": "Applicants for leftover tags with a tag already in possession must return their tag to the Department to be exchanged for the appropriate controlled hunt tag, except where the Commission has authorized by proclamation possession of the additional tag."
+     }
+    ],
+    "draws_used": [
+     "ID-CH-1-2026",
+     "ID-CH-2-2026",
+     "ID-CH-LEFTOVER-2026"
+    ],
+    "points": "no points (IDFG uses no point system)"
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 40,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "nonresident_pct": 10,
+    "nonresident_rule": {
+     "rule": "not more than 10 percent of the tags to nonresidents (more than 20 tags)",
+     "source": {
+      "file": "130104.pdf",
+      "page": 11,
+      "line": "In controlled hunts, EXCEPT unlimited controlled hunts, with more than twenty (20) tags, not more than ten percent (10%) of the tags will be issued to nonresidents."
+     }
+    },
+    "outfitter_allocated": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": null,
+    "plain_words": "IDFG issues 40 tags for this hunt by drawing. No more than 10 percent of them can go to nonresidents (official rule for hunts with more than 20 tags). The nonresident limit does not apply in the second drawing or leftover sales.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "seasons-rules-big-game-2026.pdf",
+     "page": 55,
+     "line": "2121 | 18 | 40 | Aug 30 - Sep 30 | Antlered only, Chronic Wasting Disease Transport Rules Apply, See Page 96"
+    },
+    "rule_sources": [
+     {
+      "file": "seasons-rules-big-game-2026_rev2026-12-08.pdf",
+      "page": 111,
+      "line": "The 10 percent nonresident quota and the waiting period restrictions do not apply in the second drawing or leftover tag sales."
+     }
+    ],
+    "numbers_as_printed": {
+     "tags": "40"
+    }
+   },
+   "extra": {
+    "hunt_area": "18",
+    "hunt_area_cell_as_printed": "18",
+    "booklet_table_heading": "2026 Controlled Hunts / Archery Only Elk - Archery Permit Required / Residents: if applying for these hunts a 5 day waiting period applies to purchase capped general elk tags – see page 111 for details.",
+    "tags_as_printed": "40",
+    "youth_only": false,
+    "extra_tag_hunt": false,
+    "outfitter_allocation": false,
+    "bag_limit_basis": "booklet notes",
+    "bag_limit_rule": {
+     "text": "Bag Limit: No person may take more than one elk per legal tag in his or her possession.",
+     "file": "seasons-rules-big-game-2026.pdf",
+     "page": 37
+    },
+    "area_description_source": {
+     "file": "seasons-rules-big-game-2026.pdf",
+     "page": 60,
+     "line": "Hunt Area 18 — All of Unit 18. Chronic Wasting Disease / Transport Rules apply, See Page 96."
+    },
+    "hunt_planner_lines": [
+     {
+      "file": "huntlist_2026_elk.json",
+      "line": "{\"season\": \"Controlled Hunt Archery\", \"tagid\": 33250, \"tag\": \"Elk Controlled Hunt 2121\", \"tagarea\": \"18\", \"ornament\": \"Antlered\", \"open\": \"8/30/26\", \"close\": \"9/30/26\", \"group_area\": null, \"number\": \"2121\", \"permits\": 40, \"game\": \"Elk\", \"method\": \"Archery\", \"area\": \"18\", \"areaid\": 194, \"id\": 81932}"
+     }
+    ],
+    "hunt_planner_basis": "Hunt Planner hunt list lines with the same hunt number, 2026 seasons",
+    "null_reason": {
+     "tags_resident": "The booklet prints one tag number per controlled hunt; no resident number is printed.",
+     "tags_nonresident": "No nonresident number is printed for this hunt. The limit is a rule (one tag in hunts with 19 or fewer tags, otherwise 10 percent; IDAPA 13.01.04 section 315.01.a); it is not worked out here."
+    },
+    "hunt_id_is_agency_number": true,
+    "completion": {
+     "closed_to_nonresidents": {
+      "before": null,
+      "value": false,
+      "basis": "Nonresidents may apply; their share is limited: one tag in hunts with 19 or fewer tags, 10 percent in larger hunts, and a printed limit in some unlimited hunts (IDAPA 13.01.04 section 315.01.a and the Big Game booklet).",
+      "source": [
+       {
+        "file": "130104.pdf",
+        "page": 11,
+        "line": "In controlled hunts with nineteen (19) or fewer tags, not more than one (1) nonresident tag will be issued. In controlled hunts, EXCEPT unlimited controlled hunts, with more than twenty (20) tags, not more than ten percent (10%) of the tags will be issued to nonresidents. This rule will apply to each uniquely numbered controlled hunt and to the controlled hunts for each species."
+       },
+       {
+        "file": "seasons-rules-big-game-2026.pdf",
+        "page": 110,
+        "line": "In controlled hunts with 19 or fewer tags, no more than one nonresident tag may be issued. In controlled hunts with more than 19 tags, except unlimited controlled hunts, no more than 10 percent of the tags may be issued to nonresidents."
+       }
+      ]
+     }
+    },
+    "data_file": "ID_2026_hunts.json"
+   }
+  },
+  {
+   "state": "ID",
+   "year": 2026,
+   "hunt_id": "2128",
+   "name": "Elk Controlled Hunt 2128",
+   "species": "elk",
+   "units": [
+    "10A"
+   ],
+   "area_text": "Hunt Area 10A — All of Unit 10A",
+   "weapon": "muzzleloader",
+   "season_dates": [
+    {
+     "open": "2026-12-02",
+     "close": "2026-12-05",
+     "text": "Dec 2 - Dec 5",
+     "weapon": "muzzleloader",
+     "weapon_basis": "booklet table heading",
+     "sex": "Antlerless only",
+     "notes": "Antlerless only"
+    }
+   ],
+   "bag_limit": "Antlerless only",
+   "season_type": "controlled",
+   "tags_total": 60,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Antlerless only",
+   "source": {
+    "file": "seasons-rules-big-game-2026.pdf",
+    "page": 55,
+    "line": "2128 | 10A | 60 | Dec 2 - Dec 5 | Antlerless only"
+   },
+   "draws": [
+    {
+     "draw_id": "ID-CH-1-2026",
+     "application_code": "2128",
+     "choice_note": "First or second choice on a controlled hunt application for this species.",
+     "source": {
+      "file": "seasons-rules-big-game-2026.pdf",
+      "page": 55,
+      "quote": "2128 10A 60 Dec 2 - Dec 5 Antlerless only",
+      "reader": "pdftotext -layout"
+     }
+    },
+    {
+     "draw_id": "ID-CH-2-2026",
+     "application_code": "2128",
+     "choice_note": "If tags remain after the first drawing.",
+     "source": {
+      "file": "seasons-rules-big-game-2026.pdf",
+      "page": 55,
+      "quote": "2128 10A 60 Dec 2 - Dec 5 Antlerless only",
+      "reader": "pdftotext -layout"
+     }
+    },
+    {
+     "draw_id": "ID-CH-LEFTOVER-2026",
+     "application_code": "2128",
+     "choice_note": "If tags remain after the second drawing (first-come, August 25).",
+     "source": {
+      "file": "seasons-rules-big-game-2026.pdf",
+      "page": 55,
+      "quote": "2128 10A 60 Dec 2 - Dec 5 Antlerless only",
+      "reader": "pdftotext -layout"
+     }
+    },
+    {
+     "draw_id": "ID-CH-1-2027",
+     "application_code": null,
+     "choice_note": null,
+     "null_reason": "The 2027 hunt numbers are not out yet (Big Game 2027 booklet, April 2027); IDFG says hunt numbers are subject to change each year."
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Residents - First drawing: hunting license held before applying (IDAPA 13.01.04.320); no Hunting Passport for applying; no moose, sheep, goat or grizzly application this year (IDAPA 13.01.04.320.11.a); drawn last year for antlered-only deer, antlered-only elk or pronghorn: wait one year (IDAPA 13.01.04.320.04); a general deer or elk tag already bought must be exchanged by July 31 (Big Game booklet). Second drawing: moose/sheep/goat/grizzly applicants only if not drawn (IDAPA 13.01.04.320.11.a); first-drawing winners do not enter the second drawing except for Extra hunts (Big Game booklet only). Leftover sale: a tag already held is exchanged for the leftover tag (IDAPA 13.01.04).",
+    "nonresident": "Nonresidents - First drawing: hunting license held before applying (IDAPA 13.01.04.320); no Hunting Passport for applying; no moose, sheep, goat or grizzly application this year (IDAPA 13.01.04.320.11.a); drawn last year for antlered-only deer, antlered-only elk or pronghorn: wait one year (IDAPA 13.01.04.320.04); a general deer or elk tag already bought must be exchanged by July 31 (Big Game booklet). Second drawing: moose/sheep/goat/grizzly applicants only if not drawn (IDAPA 13.01.04.320.11.a); first-drawing winners do not enter the second drawing except for Extra hunts (Big Game booklet only). Leftover sale: a tag already held is exchanged for the leftover tag (IDAPA 13.01.04).",
+    "source": [
+     {
+      "file": "130104.pdf",
+      "page": 12,
+      "line": "A person must possess an Idaho hunting license valid for taking game animals to apply for any controlled hunt."
+     },
+     {
+      "file": "seasons-rules-big-game-2026_rev2026-12-08.pdf",
+      "page": 109,
+      "line": "Holders of a nongame hunting license or hunting passport cannot apply for any controlled hunt."
+     },
+     {
+      "file": "130104.pdf",
+      "page": 13,
+      "line": "Any person applying for a bighorn sheep, mountain goat, grizzly bear, or moose controlled hunt is not eligible to apply for any other controlled hunt in the same year, except Unlimited Controlled Hunts, a controlled black bear hunt, a controlled gray wolf hunt, or a designated depredation or extra tag hunt for deer, elk or pronghorn."
+     },
+     {
+      "file": "130104.pdf",
+      "page": 12,
+      "line": "Any person whose name was drawn on a controlled hunt for antlered-only deer, antlered-only elk, or any pronghorn (including either sex, and doe and fawn) is not eligible in the following one (1) year to apply for any controlled hunt for the respective species drawn (antlered-only deer, antlered-only elk, or any pronghorn)."
+     },
+     {
+      "file": "seasons-rules-big-game-2026_rev2026-12-08.pdf",
+      "page": 111,
+      "line": "Applicants who already have a general season deer or elk tag must return the general season tag to a Fish and Game office to exchange for the appropriate controlled hunt tag no later than July 31st."
+     },
+     {
+      "file": "130104.pdf",
+      "page": 13,
+      "line": "Unsuccessful applicants for bighorn sheep, mountain goat, grizzly bear, or moose controlled hunts are eligible to participate in the second application period for deer, elk, and pronghorn, and of leftover controlled hunt tags."
+     },
+     {
+      "file": "seasons-rules-big-game-2026_rev2026-12-08.pdf",
+      "page": 110,
+      "line": "First drawing winners of the current season are exempt from entering the second drawing, unless applying for an Extra hunt."
+     },
+     {
+      "file": "130104.pdf",
+      "page": 20,
+      "line": "Applicants for leftover tags with a tag already in possession must return their tag to the Department to be exchanged for the appropriate controlled hunt tag, except where the Commission has authorized by proclamation possession of the additional tag."
+     }
+    ],
+    "draws_used": [
+     "ID-CH-1-2026",
+     "ID-CH-2-2026",
+     "ID-CH-LEFTOVER-2026"
+    ],
+    "points": "no points (IDFG uses no point system)"
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 60,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "nonresident_pct": 10,
+    "nonresident_rule": {
+     "rule": "not more than 10 percent of the tags to nonresidents (more than 20 tags)",
+     "source": {
+      "file": "130104.pdf",
+      "page": 11,
+      "line": "In controlled hunts, EXCEPT unlimited controlled hunts, with more than twenty (20) tags, not more than ten percent (10%) of the tags will be issued to nonresidents."
+     }
+    },
+    "outfitter_allocated": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": null,
+    "plain_words": "IDFG issues 60 tags for this hunt by drawing. No more than 10 percent of them can go to nonresidents (official rule for hunts with more than 20 tags). The nonresident limit does not apply in the second drawing or leftover sales.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "seasons-rules-big-game-2026.pdf",
+     "page": 55,
+     "line": "2128 | 10A | 60 | Dec 2 - Dec 5 | Antlerless only"
+    },
+    "rule_sources": [
+     {
+      "file": "seasons-rules-big-game-2026_rev2026-12-08.pdf",
+      "page": 111,
+      "line": "The 10 percent nonresident quota and the waiting period restrictions do not apply in the second drawing or leftover tag sales."
+     }
+    ],
+    "numbers_as_printed": {
+     "tags": "60"
+    }
+   },
+   "extra": {
+    "hunt_area": "10A",
+    "hunt_area_cell_as_printed": "10A",
+    "booklet_table_heading": "2026 Controlled Hunts / Muzzleloader Only Elk - Muzzleloader Permit Required / Residents: if applying for these hunts a 5 day waiting period applies to purchase capped general elk tags – see page 111 for details.",
+    "tags_as_printed": "60",
+    "youth_only": false,
+    "extra_tag_hunt": false,
+    "outfitter_allocation": false,
+    "bag_limit_basis": "booklet notes",
+    "bag_limit_rule": {
+     "text": "Bag Limit: No person may take more than one elk per legal tag in his or her possession.",
+     "file": "seasons-rules-big-game-2026.pdf",
+     "page": 37
+    },
+    "area_description_source": {
+     "file": "seasons-rules-big-game-2026.pdf",
+     "page": 60,
+     "line": "Hunt Area 10A — All of Unit 10A"
+    },
+    "hunt_planner_lines": [
+     {
+      "file": "huntlist_2026_elk.json",
+      "line": "{\"season\": \"Controlled Hunt Muzzleloader\", \"tagid\": 33605, \"tag\": \"Elk Controlled Hunt 2128\", \"tagarea\": \"10A\", \"ornament\": \"Antlerless\", \"open\": \"12/2/26\", \"close\": \"12/5/26\", \"group_area\": null, \"number\": \"2128\", \"permits\": 60, \"game\": \"Elk\", \"method\": \"Muzzleloader\", \"area\": \"10A\", \"areaid\": 2827, \"id\": 82309}"
+     }
+    ],
+    "hunt_planner_basis": "Hunt Planner hunt list lines with the same hunt number, 2026 seasons",
+    "null_reason": {
+     "tags_resident": "The booklet prints one tag number per controlled hunt; no resident number is printed.",
+     "tags_nonresident": "No nonresident number is printed for this hunt. The limit is a rule (one tag in hunts with 19 or fewer tags, otherwise 10 percent; IDAPA 13.01.04 section 315.01.a); it is not worked out here."
+    },
+    "hunt_id_is_agency_number": true,
+    "completion": {
+     "closed_to_nonresidents": {
+      "before": null,
+      "value": false,
+      "basis": "Nonresidents may apply; their share is limited: one tag in hunts with 19 or fewer tags, 10 percent in larger hunts, and a printed limit in some unlimited hunts (IDAPA 13.01.04 section 315.01.a and the Big Game booklet).",
+      "source": [
+       {
+        "file": "130104.pdf",
+        "page": 11,
+        "line": "In controlled hunts with nineteen (19) or fewer tags, not more than one (1) nonresident tag will be issued. In controlled hunts, EXCEPT unlimited controlled hunts, with more than twenty (20) tags, not more than ten percent (10%) of the tags will be issued to nonresidents. This rule will apply to each uniquely numbered controlled hunt and to the controlled hunts for each species."
+       },
+       {
+        "file": "seasons-rules-big-game-2026.pdf",
+        "page": 110,
+        "line": "In controlled hunts with 19 or fewer tags, no more than one nonresident tag may be issued. In controlled hunts with more than 19 tags, except unlimited controlled hunts, no more than 10 percent of the tags may be issued to nonresidents."
+       }
+      ]
+     }
+    },
+    "data_file": "ID_2026_hunts.json"
+   }
+  },
+  {
+   "state": "ID",
+   "year": 2026,
+   "hunt_id": "8503",
+   "name": null,
+   "species": "black bear",
+   "units": [
+    "32A"
+   ],
+   "area_text": "Hunt Area 32A — All of Unit 32A.",
+   "weapon": null,
+   "season_dates": [
+    {
+     "open": "2026-09-01",
+     "close": "2026-10-31",
+     "text": "Sep 1 - Oct 31",
+     "weapon": null,
+     "weapon_basis": null,
+     "sex": null,
+     "notes": "Bait prohibited, Dogs prohibited: Sep 15 - Oct 31, See Notes 1 and 2, Page 72, Motorized Hunting Rule Applies, See Pages 104 - 106"
+    }
+   ],
+   "bag_limit": "Bag Limit: No person may take more than one black bear per legal tag in his or her possession.",
+   "season_type": "controlled",
+   "tags_total": 100,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": "Bait prohibited, Dogs prohibited: Sep 15 - Oct 31, See Notes 1 and 2, Page 72, Motorized Hunting Rule Applies, See Pages 104 - 106",
+   "source": {
+    "file": "seasons-rules-big-game-2026.pdf",
+    "page": 73,
+    "line": "8503 | 32A | 100 | Sep 1 - Oct 31 | Bait prohibited, Dogs prohibited: Sep 15 - Oct 31, See Notes 1 and 2, Page 72, Motorized Hunting Rule Applies, See Pages 104 - 106"
+   },
+   "draws": [
+    {
+     "draw_id": "ID-CH-1-2026",
+     "application_code": "8503",
+     "choice_note": "First or second choice on a controlled hunt application for this species.",
+     "source": {
+      "file": "seasons-rules-big-game-2026.pdf",
+      "page": 73,
+      "quote": "8503 32A 100 Sep 1 - Oct 31",
+      "reader": "pdftotext -layout"
+     }
+    },
+    {
+     "draw_id": "ID-CH-2-2026",
+     "application_code": "8503",
+     "choice_note": "If tags remain after the first drawing. Official rule 330.03: unbought pronghorn and black bear tags go to the leftover sale, not the second drawing; tags never applied for were in the 2026 second drawing (IDFG notice).",
+     "source": {
+      "file": "seasons-rules-big-game-2026.pdf",
+      "page": 73,
+      "quote": "8503 32A 100 Sep 1 - Oct 31",
+      "reader": "pdftotext -layout"
+     }
+    },
+    {
+     "draw_id": "ID-CH-LEFTOVER-2026",
+     "application_code": "8503",
+     "choice_note": "If tags remain after the second drawing (first-come, August 25).",
+     "source": {
+      "file": "seasons-rules-big-game-2026.pdf",
+      "page": 73,
+      "quote": "8503 32A 100 Sep 1 - Oct 31",
+      "reader": "pdftotext -layout"
+     }
+    },
+    {
+     "draw_id": "ID-CH-1-2027",
+     "application_code": null,
+     "choice_note": null,
+     "null_reason": "The 2027 hunt numbers are not out yet (Big Game 2027 booklet, April 2027); IDFG says hunt numbers are subject to change each year."
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Residents - First drawing: hunting license held before applying (IDAPA 13.01.04.320); no Hunting Passport for applying; no moose, sheep, goat or grizzly application this year (IDAPA 13.01.04.320.11.a); bear identification test passed before hunting (Big Game booklet). Second drawing: moose/sheep/goat/grizzly applicants only if not drawn (IDAPA 13.01.04.320.11.a); first-drawing winners do not enter the second drawing except for Extra hunts (Big Game booklet only). Leftover sale: a tag already held is exchanged for the leftover tag (IDAPA 13.01.04).",
+    "nonresident": "Nonresidents - First drawing: hunting license held before applying (IDAPA 13.01.04.320); no Hunting Passport for applying; no moose, sheep, goat or grizzly application this year (IDAPA 13.01.04.320.11.a); bear identification test passed before hunting (Big Game booklet). Second drawing: moose/sheep/goat/grizzly applicants only if not drawn (IDAPA 13.01.04.320.11.a); first-drawing winners do not enter the second drawing except for Extra hunts (Big Game booklet only). Leftover sale: a tag already held is exchanged for the leftover tag (IDAPA 13.01.04).",
+    "source": [
+     {
+      "file": "130104.pdf",
+      "page": 12,
+      "line": "A person must possess an Idaho hunting license valid for taking game animals to apply for any controlled hunt."
+     },
+     {
+      "file": "seasons-rules-big-game-2026_rev2026-12-08.pdf",
+      "page": 109,
+      "line": "Holders of a nongame hunting license or hunting passport cannot apply for any controlled hunt."
+     },
+     {
+      "file": "130104.pdf",
+      "page": 13,
+      "line": "Any person applying for a bighorn sheep, mountain goat, grizzly bear, or moose controlled hunt is not eligible to apply for any other controlled hunt in the same year, except Unlimited Controlled Hunts, a controlled black bear hunt, a controlled gray wolf hunt, or a designated depredation or extra tag hunt for deer, elk or pronghorn."
+     },
+     {
+      "file": "seasons-rules-big-game-2026_rev2026-12-08.pdf",
+      "page": 69,
+      "line": "No person may hunt black bear unless they have completed an online bear identification test (as between grizzly bear and black bear) administered by the Department or other state wildlife management agency with a passing score, as proven by printed or digital certificate."
+     },
+     {
+      "file": "130104.pdf",
+      "page": 13,
+      "line": "Unsuccessful applicants for bighorn sheep, mountain goat, grizzly bear, or moose controlled hunts are eligible to participate in the second application period for deer, elk, and pronghorn, and of leftover controlled hunt tags."
+     },
+     {
+      "file": "seasons-rules-big-game-2026_rev2026-12-08.pdf",
+      "page": 110,
+      "line": "First drawing winners of the current season are exempt from entering the second drawing, unless applying for an Extra hunt."
+     },
+     {
+      "file": "130104.pdf",
+      "page": 20,
+      "line": "Applicants for leftover tags with a tag already in possession must return their tag to the Department to be exchanged for the appropriate controlled hunt tag, except where the Commission has authorized by proclamation possession of the additional tag."
+     }
+    ],
+    "draws_used": [
+     "ID-CH-1-2026",
+     "ID-CH-2-2026",
+     "ID-CH-LEFTOVER-2026"
+    ],
+    "points": "no points (IDFG uses no point system)"
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 100,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "nonresident_pct": 10,
+    "nonresident_rule": {
+     "rule": "not more than 10 percent of the tags to nonresidents (more than 20 tags)",
+     "source": {
+      "file": "130104.pdf",
+      "page": 11,
+      "line": "In controlled hunts, EXCEPT unlimited controlled hunts, with more than twenty (20) tags, not more than ten percent (10%) of the tags will be issued to nonresidents."
+     }
+    },
+    "outfitter_allocated": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": null,
+    "plain_words": "IDFG issues 100 tags for this hunt by drawing. No more than 10 percent of them can go to nonresidents (official rule for hunts with more than 20 tags). The nonresident limit does not apply in the second drawing or leftover sales.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "seasons-rules-big-game-2026.pdf",
+     "page": 73,
+     "line": "8503 | 32A | 100 | Sep 1 - Oct 31 | Bait prohibited, Dogs prohibited: Sep 15 - Oct 31, See Notes 1 and 2, Page 72, Motorized Hunting Rule Applies, See Pages 104 - 106"
+    },
+    "rule_sources": [
+     {
+      "file": "seasons-rules-big-game-2026_rev2026-12-08.pdf",
+      "page": 111,
+      "line": "The 10 percent nonresident quota and the waiting period restrictions do not apply in the second drawing or leftover tag sales."
+     }
+    ],
+    "numbers_as_printed": {
+     "tags": "100"
+    }
+   },
+   "extra": {
+    "hunt_area": "32A",
+    "hunt_area_cell_as_printed": "32A",
+    "booklet_table_heading": "Fall Controlled Bear Hunt Application Period / May 1 - June 5, 2026 / 2026 Fall Black Bear Controlled Hunts (240 Tags) / (Females with young are protected!)",
+    "tags_as_printed": "100",
+    "youth_only": false,
+    "extra_tag_hunt": false,
+    "outfitter_allocation": false,
+    "bag_limit_basis": null,
+    "bag_limit_rule": {
+     "text": "Bag Limit: No person may take more than one black bear per legal tag in his or her possession.",
+     "file": "seasons-rules-big-game-2026.pdf",
+     "page": 69
+    },
+    "area_description_source": {
+     "file": "seasons-rules-big-game-2026.pdf",
+     "page": 74,
+     "line": "Hunt Area 32A — All of Unit 32A."
+    },
+    "null_reason": {
+     "weapon": "The booklet's season table prints no weapon for this season (no 'archery only' or 'muzzleloader only' mark). The statewide Weapon Restrictions (Big Game booklet pages 99-100, in data/ID_2026_regulations.json) apply. Not filled with 'any weapon' because the booklet does not print that word for these seasons.",
+     "tags_resident": "The booklet prints one tag number per controlled hunt; no resident number is printed.",
+     "tags_nonresident": "No nonresident number is printed for this hunt. The limit is a rule (one tag in hunts with 19 or fewer tags, otherwise 10 percent; IDAPA 13.01.04 section 315.01.a); it is not worked out here.",
+     "name": "No name is printed for this hunt."
+    },
+    "hunt_id_is_agency_number": true,
+    "completion": {
+     "closed_to_nonresidents": {
+      "before": null,
+      "value": false,
+      "basis": "Nonresidents may apply; their share is limited: one tag in hunts with 19 or fewer tags, 10 percent in larger hunts, and a printed limit in some unlimited hunts (IDAPA 13.01.04 section 315.01.a and the Big Game booklet).",
+      "source": [
+       {
+        "file": "130104.pdf",
+        "page": 11,
+        "line": "In controlled hunts with nineteen (19) or fewer tags, not more than one (1) nonresident tag will be issued. In controlled hunts, EXCEPT unlimited controlled hunts, with more than twenty (20) tags, not more than ten percent (10%) of the tags will be issued to nonresidents. This rule will apply to each uniquely numbered controlled hunt and to the controlled hunts for each species."
+       },
+       {
+        "file": "seasons-rules-big-game-2026.pdf",
+        "page": 110,
+        "line": "In controlled hunts with 19 or fewer tags, no more than one nonresident tag may be issued. In controlled hunts with more than 19 tags, except unlimited controlled hunts, no more than 10 percent of the tags may be issued to nonresidents."
+       }
+      ]
+     },
+     "bag_limit": {
+      "before": null,
+      "value": "Bag Limit: No person may take more than one black bear per legal tag in his or her possession.",
+      "basis": "The table prints no animal class for this season; this is the species' bag limit sentence from the booklet's general rules page.",
+      "source": {
+       "file": "seasons-rules-big-game-2026.pdf",
+       "page": 69,
+       "line": "Bag Limit: No person may take more than one black bear per legal tag in his or her possession."
+      }
+     }
+    },
+    "data_file": "ID_2026_hunts.json"
+   }
+  },
+  {
+   "state": "ID",
+   "year": 2026,
+   "hunt_id": "3001",
+   "name": "Moose Controlled Hunt 3001",
+   "species": "moose",
+   "units": [
+    "1"
+   ],
+   "area_text": "Hunt Area 1-1 — That portion of Unit 1 within the Priest River drainage, and within the Pend Oreille River drainage, downstream from Priest River.",
+   "weapon": "any weapon",
+   "season_dates": [
+    {
+     "open": "2026-09-15",
+     "close": "2026-12-01",
+     "text": "Sep 15 - Dec 1",
+     "weapon": "any weapon",
+     "weapon_basis": "Hunt Planner hunt list, method, 2025 season line of the same two-year booklet",
+     "sex": "Antlered",
+     "notes": null
+    }
+   ],
+   "bag_limit": "Antlered",
+   "season_type": "controlled",
+   "tags_total": 10,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "description": null,
+   "source": {
+    "file": "seasons-rules-moose-sheep-goat-2025-26.pdf",
+    "page": 8,
+    "line": "3001 | 1-1* | 10 | Sep 15 - Dec 1 | "
+   },
+   "draws": [
+    {
+     "draw_id": "ID-CH-MSG-1-2026",
+     "application_code": "3001",
+     "choice_note": "First or second choice on a moose, bighorn sheep or mountain goat application (one species only; tag fee paid when applying).",
+     "source": {
+      "file": "seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "page": 8,
+      "quote": "3001 1-1* 10 Sep 15 - Dec 1",
+      "reader": "pdftotext -layout"
+     }
+    },
+    {
+     "draw_id": "ID-CH-MSG-2-2026",
+     "application_code": "3001",
+     "choice_note": "If tags were left after the first drawing.",
+     "source": {
+      "file": "seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "page": 8,
+      "quote": "3001 1-1* 10 Sep 15 - Dec 1",
+      "reader": "pdftotext -layout"
+     }
+    },
+    {
+     "draw_id": "ID-CH-MSG-LEFTOVER-2026",
+     "application_code": "3001",
+     "choice_note": "If tags were left after the second drawing (first-come).",
+     "source": {
+      "file": "seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "page": 8,
+      "quote": "3001 1-1* 10 Sep 15 - Dec 1",
+      "reader": "pdftotext -layout"
+     }
+    },
+    {
+     "draw_id": "ID-CH-MSG-1-2027",
+     "application_code": null,
+     "choice_note": "This booklet's hunt numbers are for 2025 and 2026.",
+     "null_reason": "The 2027 moose, sheep and goat hunt numbers are not out yet (the booklet in hand covers 2025 and 2026)."
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Residents - First drawing: hunting license held before applying (IDAPA 13.01.04.320); no Hunting Passport for applying; one of moose, goat or bighorn sheep only, tag fee paid with the application; no moose, sheep, goat or grizzly application this year (IDAPA 13.01.04.320.11.a); moose drawn in the last two years: not eligible (IDAPA 13.01.04.320.03.a); an antlered (or antlerless) moose killed in Idaho: not eligible again for that kind (IDAPA 13.01.04.320.03.b). Second drawing: no further step printed. Leftover sale: a tag already held is exchanged for the leftover tag (IDAPA 13.01.04).",
+    "nonresident": "Nonresidents - First drawing: hunting license held before applying (IDAPA 13.01.04.320); no Hunting Passport for applying; one of moose, goat or bighorn sheep only, tag fee paid with the application; no moose, sheep, goat or grizzly application this year (IDAPA 13.01.04.320.11.a); moose drawn in the last two years: not eligible (IDAPA 13.01.04.320.03.a); an antlered (or antlerless) moose killed in Idaho: not eligible again for that kind (IDAPA 13.01.04.320.03.b). Second drawing: no further step printed. Leftover sale: a tag already held is exchanged for the leftover tag (IDAPA 13.01.04).",
+    "source": [
+     {
+      "file": "130104.pdf",
+      "page": 12,
+      "line": "A person must possess an Idaho hunting license valid for taking game animals to apply for any controlled hunt."
+     },
+     {
+      "file": "seasons-rules-big-game-2026_rev2026-12-08.pdf",
+      "page": 109,
+      "line": "Holders of a nongame hunting license or hunting passport cannot apply for any controlled hunt."
+     },
+     {
+      "file": "page_licenses_controlled_apply.html",
+      "page": null,
+      "line": "Applicants for controlled hunts for moose, mountain goat or bighorn sheep may only apply for one species and must submit the entire amount - the tag fee AND the controlled hunt application fee - when applying."
+     },
+     {
+      "file": "130104.pdf",
+      "page": 13,
+      "line": "Any person applying for a bighorn sheep, mountain goat, grizzly bear, or moose controlled hunt is not eligible to apply for any other controlled hunt in the same year, except Unlimited Controlled Hunts, a controlled black bear hunt, a controlled gray wolf hunt, or a designated depredation or extra tag hunt for deer, elk or pronghorn."
+     },
+     {
+      "file": "130104.pdf",
+      "page": 12,
+      "line": "Any person whose name was drawn on a controlled hunt for moose is not eligible to apply for a moose permit for two (2) years."
+     },
+     {
+      "file": "130104.pdf",
+      "page": 12,
+      "line": "Any person who has killed an antlered moose in Idaho is not eligible to apply for a moose tag for antlered moose, and any person who has killed an antlerless moose in Idaho is not eligible to apply for a tag for antlerless moose, except that any person may apply for tags remaining unsold after the controlled hunt draw."
+     },
+     {
+      "file": "130104.pdf",
+      "page": 20,
+      "line": "Applicants for leftover tags with a tag already in possession must return their tag to the Department to be exchanged for the appropriate controlled hunt tag, except where the Commission has authorized by proclamation possession of the additional tag."
+     }
+    ],
+    "draws_used": [
+     "ID-CH-MSG-1-2026",
+     "ID-CH-MSG-2-2026",
+     "ID-CH-MSG-LEFTOVER-2026"
+    ],
+    "points": "no points (IDFG uses no point system)"
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 10,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "nonresident_pct": null,
+    "nonresident_rule": {
+     "rule": "not more than one nonresident tag (19 or fewer tags)",
+     "source": {
+      "file": "130104.pdf",
+      "page": 11,
+      "line": "In controlled hunts with nineteen (19) or fewer tags, not more than one (1) nonresident tag will be issued."
+     },
+     "booklet": {
+      "file": "seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "page": 41,
+      "line": "In controlled hunts with 10 or fewer tags, not more than one nonresident tag may be issued."
+     },
+     "booklet_note": "The Moose, Sheep & Goat booklet says one nonresident tag in hunts with 10 or fewer tags; the official rule says 19 or fewer."
+    },
+    "outfitter_allocated": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": null,
+    "plain_words": "IDFG issues 10 tags for this hunt by drawing. Nonresidents can get at most one of these tags (official rule for hunts with 19 or fewer tags). The nonresident limit does not apply in the second drawing or leftover sales.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "seasons-rules-moose-sheep-goat-2025-26.pdf",
+     "page": 8,
+     "line": "3001 | 1-1* | 10 | Sep 15 - Dec 1 | "
+    },
+    "rule_sources": [
+     {
+      "file": "seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "page": 42,
+      "line": "Nonresident quotas and waiting period restrictions do not apply in the second drawing."
+     }
+    ],
+    "numbers_as_printed": {
+     "tags": "10"
+    }
+   },
+   "extra": {
+    "hunt_area": "1-1",
+    "hunt_area_cell_as_printed": "1-1*",
+    "hunt_area_footnote": {
+     "*": "See controlled hunt area descriptions pages 15–16. This hunt is either a portion of this unit, includes other units or parts of other units."
+    },
+    "booklet_table_heading": "2025 & 2026 Antlered Moose Controlled Hunts - 510 Tags",
+    "tags_as_printed": "10",
+    "youth_only": false,
+    "extra_tag_hunt": false,
+    "outfitter_allocation": false,
+    "bag_limit_basis": "booklet table heading",
+    "area_description_source": {
+     "file": "seasons-rules-moose-sheep-goat-2025-26.pdf",
+     "page": 17,
+     "line": "Hunt Area 1-1 — That portion of Unit 1 within the Priest / River drainage, and within the Pend Oreille River drainage, / downstream from Priest River."
+    },
+    "hunt_planner_lines": [
+     {
+      "file": "huntlist_2025_moose.json",
+      "line": "{\"season\": \"Controlled Hunt Antlered\", \"tagid\": 29271, \"tag\": \"Moose Controlled Hunt 3001\", \"tagarea\": \"1-1\", \"ornament\": \"Antlered\", \"open\": \"9/15/25\", \"close\": \"12/1/25\", \"group_area\": null, \"number\": \"3001\", \"permits\": 10, \"game\": \"Moose\", \"method\": \"Any Weapon\", \"area\": \"1-1\", \"areaid\": 312, \"id\": 75604}"
+     }
+    ],
+    "hunt_planner_basis": "Hunt Planner hunt list lines with the same hunt number, 2025 seasons (the booklet covers 2025 and 2026 under the same hunt numbers; the Hunt Planner has no 2026 lines)",
+    "booklet_covers_years": "2025 & 2026",
+    "null_reason": {
+     "tags_resident": "The booklet prints one tag number per controlled hunt; no resident number is printed.",
+     "tags_nonresident": "No nonresident number is printed for this hunt. The limit is a rule (one tag in hunts with 19 or fewer tags, otherwise 10 percent; IDAPA 13.01.04 section 315.01.a); it is not worked out here.",
+     "description": "The hunt's Notes cell is empty in the booklet table."
+    },
+    "hunt_id_is_agency_number": true,
+    "completion": {
+     "closed_to_nonresidents": {
+      "before": null,
+      "value": false,
+      "basis": "Nonresidents may apply; their share is limited (IDAPA 13.01.04 section 315.01.a, and the moose, sheep and goat booklet's own line, which still says 10 or fewer).",
+      "source": [
+       {
+        "file": "130104.pdf",
+        "page": 11,
+        "line": "In controlled hunts with nineteen (19) or fewer tags, not more than one (1) nonresident tag will be issued. In controlled hunts, EXCEPT unlimited controlled hunts, with more than twenty (20) tags, not more than ten percent (10%) of the tags will be issued to nonresidents. This rule will apply to each uniquely numbered controlled hunt and to the controlled hunts for each species."
+       },
+       {
+        "file": "seasons-rules-moose-sheep-goat-2025-26.pdf",
+        "page": 41,
+        "line": "Nonresident hunters are limited to no more than 10 percent of the total number of controlled hunt tags for each species. (Special bighorn sheep tags available by auction and lottery are not included in the 10 percent limitation.) In controlled hunts with 10 or fewer tags, not more than one nonresident tag may be issued."
+       }
+      ]
+     }
+    },
+    "data_file": "ID_2026_hunts.json"
+   }
+  },
+  {
+   "state": "ID",
+   "year": 2026,
+   "hunt_id": "Panhandle A",
+   "name": "Panhandle Zone A Tag",
+   "species": "elk",
+   "units": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "4A",
+    "5",
+    "6",
+    "7",
+    "9"
+   ],
+   "area_text": "Panhandle Zone (Units 1, 2, 3, 4, 4A, 5, 6, 7, 9)",
+   "weapon": "archery, any weapon, muzzleloader",
+   "season_dates": [
+    {
+     "open": "2026-08-30",
+     "close": "2026-09-30",
+     "text": "Aug 30 - Sep 30",
+     "weapon": "archery",
+     "sex": "antlered only",
+     "area_restriction": null,
+     "chart_columns": [
+      "September"
+     ],
+     "box_text": "Archery only — antlered only / Aug 30 - Sep 30 / See archers caution Page 36"
+    },
+    {
+     "open": "2026-10-25",
+     "close": "2026-10-29",
+     "text": "Oct 25 - Oct 29",
+     "weapon": "any weapon",
+     "sex": "antlered only",
+     "area_restriction": null,
+     "chart_columns": [
+      "October"
+     ],
+     "box_text": "Any weapon — antlered only / Oct 25 - Oct 29"
+    },
+    {
+     "open": "2026-11-15",
+     "close": "2026-12-01",
+     "text": "Nov 15 - Dec 1",
+     "weapon": "muzzleloader",
+     "sex": "antlered only",
+     "area_restriction": "Units 4, 7 and 9 only",
+     "chart_columns": [
+      "November"
+     ],
+     "box_text": "Muzzleloader only — antlered only / Units 4, 7 and 9 only / Nov 15 - Dec 1"
+    },
+    {
+     "open": "2026-12-02",
+     "close": "2026-12-08",
+     "text": "Dec 2 - Dec 8",
+     "weapon": "muzzleloader",
+     "sex": "antlerless only",
+     "area_restriction": null,
+     "chart_columns": [
+      "December"
+     ],
+     "box_text": "Muzzleloader only — antlerless only / On or within 1 mile of private land in the / following Units: 1, 2, 3, 4A and 5 only / Dec 2 - Dec 8 / See Note A below"
+    },
+    {
+     "open": "2026-09-15",
+     "close": "2026-09-21",
+     "text": "Sep 15 - Sep 21",
+     "weapon": "archery",
+     "sex": "any elk",
+     "area_restriction": null,
+     "chart_columns": [
+      "September"
+     ],
+     "box_text": "Archery only — any elk / On or within 1 mile of private land in the / following Units: 1, 2, 3, 4A, 5 and 6 only / Sep 15 - Sep 21 / See Note A below / See archers caution Page 36"
+    },
+    {
+     "open": "2026-12-10",
+     "close": "2026-12-16",
+     "text": "Dec 10 - Dec 16",
+     "weapon": "archery",
+     "sex": "antlered only",
+     "area_restriction": null,
+     "chart_columns": [
+      "December"
+     ],
+     "box_text": "Archery only — antlered only / Dec 10 - Dec 16"
+    }
+   ],
+   "bag_limit": "antlered only; antlerless only; any elk",
+   "season_type": "general",
+   "tags_total": null,
+   "tags_resident": null,
+   "tags_nonresident": 657,
+   "closed_to_nonresidents": false,
+   "description": "Archery only — antlered only / Aug 30 - Sep 30 / See archers caution Page 36 | Any weapon — antlered only / Oct 25 - Oct 29 | Muzzleloader only — antlered only / Units 4, 7 and 9 only / Nov 15 - Dec 1 | Muzzleloader only — antlerless only / On or within 1 mile of private land in the / following Units: 1, 2, 3, 4A and 5 only / Dec 2 - Dec 8 / See Note A below | Archery only — any elk / On or within 1 mile of private land in the / following Units: 1, 2, 3, 4A, 5 and 6 only / Sep 15 - Sep 21 / See Note A below / See archers caution Page 36 | Archery only — antlered only / Dec 10 - Dec 16 | Note A: That portion of Unit 4A within the following boundary: starting at the mouth of the Clark Fork River, follow Johnson Creek Forest Service Road 278, then south on Forest Service Road 1066, then east on Forest Service Road 332 to the Montana border, and follow Montana border north back to the Clark Fork River, then to the point of beginning.",
+   "source": {
+    "file": "seasons-rules-big-game-2026.pdf",
+    "page": 38,
+    "line": "Archery only — antlered only / Aug 30 - Sep 30 / See archers caution Page 36 || Any weapon — antlered only / Oct 25 - Oct 29 || Muzzleloader only — antlered only / Units 4, 7 and 9 only / Nov 15 - Dec 1 || Muzzleloader only — antlerless only / On or within 1 mile of private land in the / following Units: 1, 2, 3, 4A and 5 only / Dec 2 - Dec 8 / See Note A below || Archery only — any elk / On or within 1 mile of private land in the / following Units: 1, 2, 3, 4A, 5 and 6 only / Sep 15 - Sep 21 / See Note A below / See archers caution Page 36 || Archery only — antlered only / Dec 10 - Dec 16"
+   },
+   "draws": [
+    {
+     "draw_id": "ID-NR-GENERAL-2026-1",
+     "application_code": "ELK29",
+     "choice_note": "Panhandle A Tag hunt code, 2026 Nonresident Draw (one of up to five choices on the elk application).",
+     "source": {
+      "file": "seasons-rules-big-game-supplemental-proclamation-2026-2.pdf",
+      "page": 16,
+      "quote": "ELK29 Panhandle A Tag",
+      "reader": "pdftotext -layout"
+     },
+     "code_in_hunt_table": "Panhandle A"
+    },
+    {
+     "draw_id": "ID-NR-GENERAL-2026-2",
+     "application_code": "ELK29",
+     "choice_note": "Panhandle A Tag hunt code, 2026 Nonresident Draw (one of up to five choices on the elk application).",
+     "source": {
+      "file": "seasons-rules-big-game-supplemental-proclamation-2026-2.pdf",
+      "page": 16,
+      "quote": "ELK29 Panhandle A Tag",
+      "reader": "pdftotext -layout"
+     },
+     "code_in_hunt_table": "Panhandle A"
+    },
+    {
+     "draw_id": "ID-NR-GENERAL-2027-1",
+     "application_code": "ELK29",
+     "choice_note": "Panhandle A Tag hunt code, 2027 Nonresident Draw (680 nonresident tags in 2027).",
+     "source": {
+      "file": "seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+      "page": 15,
+      "quote": "Panhandle Zone* A Tag ELK29 680",
+      "reader": "pdftotext -layout"
+     },
+     "code_in_hunt_table": "Panhandle A"
+    },
+    {
+     "draw_id": "ID-NR-GENERAL-2027-2",
+     "application_code": "ELK29",
+     "choice_note": "Panhandle A Tag hunt code, 2027 Nonresident Draw (680 nonresident tags in 2027).",
+     "source": {
+      "file": "seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+      "page": 15,
+      "quote": "Panhandle Zone* A Tag ELK29 680",
+      "reader": "pdftotext -layout"
+     },
+     "code_in_hunt_table": "Panhandle A"
+    },
+    {
+     "draw_id": "ID-NR-DAV-2026",
+     "application_code": "DAVE17",
+     "choice_note": "DAV elk tag for the Panhandle A Tag (2026; DAV tags are only for uncapped zones).",
+     "source": {
+      "file": "seasons-rules-big-game-supplemental-proclamation-2026-2.pdf",
+      "page": 18,
+      "quote": "DAVE17 Panhandle A Tag",
+      "reader": "pdftotext -layout"
+     },
+     "code_in_hunt_table": "Panhandle A"
+    },
+    {
+     "draw_id": "ID-NR-DAV-2027",
+     "application_code": "DAVE17",
+     "choice_note": "DAV elk tag for the Panhandle A Tag (2027).",
+     "source": {
+      "file": "seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+      "page": 17,
+      "quote": "Panhandle Zone* A Tag DAVE17",
+      "reader": "pdftotext -layout"
+     },
+     "code_in_hunt_table": "Panhandle A"
+    },
+    {
+     "draw_id": "ID-R-GENERAL-2026",
+     "application_code": null,
+     "choice_note": null,
+     "null_reason": "No application: residents buy uncapped zone tags over the counter.",
+     "tag_name": "Panhandle A Tag"
+    },
+    {
+     "draw_id": "ID-NR-SECOND-TAGS-2026",
+     "application_code": null,
+     "choice_note": null,
+     "null_reason": "No application: first-come sale of unsold nonresident tags."
+    },
+    {
+     "draw_id": "ID-RETURNED-TAG-SALES-2026",
+     "application_code": null,
+     "choice_note": null,
+     "null_reason": "No application: first-come sale of returned tags."
+    },
+    {
+     "draw_id": "ID-NR-JR-MENTORED-2026",
+     "application_code": null,
+     "choice_note": null,
+     "null_reason": "No application: Junior Mentored nonresidents buy uncapped elk tags after the draw."
+    },
+    {
+     "draw_id": "ID-R-GENERAL-2027",
+     "application_code": null,
+     "choice_note": null,
+     "null_reason": "No application: residents buy uncapped zone tags over the counter. (2027 date not out yet)",
+     "tag_name": "Panhandle A Tag"
+    },
+    {
+     "draw_id": "ID-NR-SECOND-TAGS-2027",
+     "application_code": null,
+     "choice_note": null,
+     "null_reason": "No application: first-come sale of unsold nonresident tags. (2027 date not out yet)"
+    },
+    {
+     "draw_id": "ID-RETURNED-TAG-SALES-2027",
+     "application_code": null,
+     "choice_note": null,
+     "null_reason": "No application: first-come sale of returned tags."
+    },
+    {
+     "draw_id": "ID-NR-JR-MENTORED-2027",
+     "application_code": null,
+     "choice_note": null,
+     "null_reason": "No application: Junior Mentored nonresidents buy uncapped elk tags after the draw."
+    }
+   ],
+   "youth": {
+    "youth_only": false,
+    "min_age": 10,
+    "max_age": 17,
+    "who": "Youth resident elk hunters who purchase a general season elk zone tag while they are between ages 10 and 17, inclusive, may participate in any A or B tag elk season within the specified zone until they are 18 years of age, regardless of whether they purchased an A tag or B tag. All other season, weapon restrictions, and commission rules apply. Nonresident youth elk hunters and controlled hunts are excluded.",
+    "residency": "resident",
+    "source": {
+     "file": "seasons-rules-big-game-2026_rev2026-12-08.pdf",
+     "page": 37,
+     "line": "Youth resident elk hunters who purchase a general season elk zone tag while they are between ages 10 and 17, inclusive, may participate in any A or B tag elk season within the specified zone until they are 18 years of age, regardless of whether they purchased an A tag or B tag. All other season, weapon restrictions, and commission rules apply. Nonresident youth elk hunters and controlled hunts are excluded.",
+     "reader": "pdftotext"
+    },
+    "who_source": {
+     "file": "seasons-rules-big-game-2026_rev2026-12-08.pdf",
+     "page": 37,
+     "line": "Youth resident elk hunters who purchase a general season elk zone tag while they are between ages 10 and 17, inclusive, may participate in any A or B tag elk season within the specified zone until they are 18 years of age, regardless of whether they purchased an A tag or B tag. All other season, weapon restrictions, and commission rules apply. Nonresident youth elk hunters and controlled hunts are excluded.",
+     "reader": "pdftotext"
+    },
+    "youth_only_basis": "Not a youth-only hunt; IDFG's Youth Resident General Elk Tag rule lets resident youth with this zone's tag hunt its A and B tag seasons."
+   },
+   "steps_note": {
+    "resident": "Residents - Resident tag: hunting license (or Hunting Passport) and tag while hunting (Big Game booklet). Second tag sale: hunting license and a current deer or elk tag (IDFG second tag page). Returned Tag Sales: returned resident capped elk tags: residents only (IDFG second tag page).",
+    "nonresident": "Nonresidents - Nonresident Draw, first period: 2026 nonresident hunting license valid for big game, bought before applying (Nonresident Supplement). Nonresident Draw, second period: no further step printed. DAV Draw: DAV hunting license held before applying (Nonresident Supplement). Second tag sale: hunting license and a current deer or elk tag (IDFG second tag page). Returned Tag Sales: hunting license (or Hunting Passport) and tag while hunting (Big Game booklet). Junior Mentored tags: Junior Mentored license; the Nonresident Draw only for capped elk zones (Nonresident Supplement); an adult with a tag for the same species (Big Game booklet).",
+    "source": [
+     {
+      "file": "seasons-rules-big-game-supplemental-proclamation-2026-2.pdf",
+      "page": 4,
+      "line": "All nonresidents are required to purchase a 2026 hunting license, valid for big game, to be eligible to apply in the draw"
+     },
+     {
+      "file": "seasons-rules-big-game-supplemental-proclamation-2026-2.pdf",
+      "page": 6,
+      "line": "DAV hunters are required to have a 2026 DAV specific hunting license to be eligible to apply for the DAV Draw"
+     },
+     {
+      "file": "seasons-rules-big-game-2026_rev2026-12-08.pdf",
+      "page": 96,
+      "line": "All hunters must have a valid Idaho hunting license or hunting passport and the appropriate tags or permits in their possession while hunting."
+     },
+     {
+      "file": "page_licenses_tag_second.html",
+      "page": null,
+      "line": "A. Any hunter, no matter where they live, who has purchased a valid hunting license and a current deer or elk tag."
+     },
+     {
+      "file": "page_licenses_tag_second.html",
+      "page": null,
+      "line": "Only residents can purchase a returned resident capped elk zone tag."
+     },
+     {
+      "file": "seasons-rules-big-game-supplemental-proclamation-2026-2.pdf",
+      "page": 6,
+      "line": "A: Nonresidents with a NONRES HUNTING - JR MENTORED license only need to participate in the Nonresident draw if they are applying for a capped elk zone."
+     },
+     {
+      "file": "seasons-rules-big-game-2026_rev2026-12-08.pdf",
+      "page": 115,
+      "line": "Nonresidents age 10 and older who possess a nonresident junior mentored hunting license, must be accompanied by a licensed adult 18 years or older who holds a current year license and tag that is valid for the same species as the youth hunter."
+     }
+    ],
+    "draws_used": [
+     "ID-NR-GENERAL-2026-1",
+     "ID-NR-GENERAL-2026-2",
+     "ID-NR-DAV-2026",
+     "ID-R-GENERAL-2026",
+     "ID-NR-SECOND-TAGS-2026",
+     "ID-RETURNED-TAG-SALES-2026",
+     "ID-NR-JR-MENTORED-2026"
+    ],
+    "points": "no points (IDFG uses no point system)"
+   },
+   "quota": {
+    "kind": "split_only",
+    "number": null,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": 657,
+    "nonresident_pct": null,
+    "nonresident_rule": null,
+    "outfitter_allocated": 71,
+    "applies_to_group": {
+     "name": "statewide nonresident general season quota (elk 12,815, deer 15,500)",
+     "source": {
+      "file": "seasons-rules-big-game-supplemental-proclamation-2026-2.pdf",
+      "page": 5,
+      "line": "The statewide nonresident general season quota for elk is 12,815 and 15,500 for deer"
+     }
+    },
+    "closes_when": null,
+    "how_to_check": null,
+    "plain_words": "Uncapped zone: IDFG prints no resident tag limit. Nonresidents: up to 657 A tags for this zone, through the Nonresident Draw; 71 more are allocated to outfitters.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "seasons-rules-big-game-supplemental-proclamation-2026-2.pdf",
+     "page": 24,
+     "line": "Panhandle Zone Units 1, 2, 3, 4, 4A, 5, 6, 7, 9 | A Tag | 657 | 71 | - | -"
+    },
+    "rule_sources": [
+     {
+      "file": "130104.pdf",
+      "page": 12,
+      "line": "The Commission may limit the number of tags available for nonresidents in a zone or big game hunting unit to no less than ten percent (10%) of the average hunter participation estimated for that zone or unit during the previous five (5) year period."
+     },
+     {
+      "file": "seasons-rules-big-game-supplemental-proclamation-2026-2.pdf",
+      "page": 24,
+      "line": "Zones that also display Resident Tags are Capped Elk Zones."
+     }
+    ],
+    "numbers_as_printed": {
+     "resident_tags": "-",
+     "nonresident_tags": 657,
+     "outfitter_allocated_tags": 71
+    }
+   },
+   "extra": {
+    "elk_zone": "Panhandle",
+    "tag": "A Tag",
+    "zone_heading": "Panhandle Zone (Units 1, 2, 3, 4, 4A, 5, 6, 7, 9)",
+    "zone_notes": [
+     "Chronic Wasting Disease Transport Rules apply in a portion of Unit 1 (Portion of Boundary County east of the Selkirk Mountains crest), see page 96."
+    ],
+    "lettered_notes": {
+     "Note A": "That portion of Unit 4A within the following boundary: starting at the mouth of the Clark Fork River, follow Johnson Creek Forest Service Road 278, then south on Forest Service Road 1066, then east on Forest Service Road 332 to the Montana border, and follow Montana border north back to the Clark Fork River, then to the point of beginning."
+    },
+    "bag_limit_basis": "wording after the dash in each season box",
+    "bag_limit_rule": {
+     "text": "Bag Limit: No person may take more than one elk per legal tag in his or her possession.",
+     "file": "seasons-rules-big-game-2026.pdf",
+     "page": 37
+    },
+    "hunt_planner_lines": [
+     {
+      "file": "huntlist_2026_elk.json",
+      "line": "{\"season\": \"General A Tag\", \"tagid\": 32301, \"tag\": \"Elk A Tag - Panhandle Zone\", \"tagarea\": \"Panhandle A Tag\", \"ornament\": \"Antlered\", \"open\": \"8/30/26\", \"close\": \"9/30/26\", \"group_area\": null, \"number\": null, \"permits\": 999999, \"game\": \"Elk\", \"method\": \"Archery\", \"area\": \"Units 1, 2, 3, 4, 4A, 5, 6, 7 and 9\", \"areaid\": 271, \"id\": 80921}"
+     },
+     {
+      "file": "huntlist_2026_elk.json",
+      "line": "{\"season\": \"General A Tag\", \"tagid\": 32301, \"tag\": \"Elk A Tag - Panhandle Zone\", \"tagarea\": \"Panhandle A Tag\", \"ornament\": \"Antlerless or Antlered\", \"open\": \"9/15/26\", \"close\": \"9/21/26\", \"group_area\": null, \"number\": null, \"permits\": 999999, \"game\": \"Elk\", \"method\": \"Archery\", \"area\": \"Units 1, 2, 3, portion of 4A, 5, 6\", \"areaid\": 2801, \"id\": 80925}"
+     },
+     {
+      "file": "huntlist_2026_elk.json",
+      "line": "{\"season\": \"General A Tag\", \"tagid\": 32301, \"tag\": \"Elk A Tag - Panhandle Zone\", \"tagarea\": \"Panhandle A Tag\", \"ornament\": \"Antlered\", \"open\": \"10/25/26\", \"close\": \"10/29/26\", \"group_area\": null, \"number\": null, \"permits\": 999999, \"game\": \"Elk\", \"method\": \"Any Weapon\", \"area\": \"Units 1, 2, 3, 4, 4A, 5, 6, 7 and 9\", \"areaid\": 271, \"id\": 80920}"
+     },
+     {
+      "file": "huntlist_2026_elk.json",
+      "line": "{\"season\": \"General A Tag\", \"tagid\": 32301, \"tag\": \"Elk A Tag - Panhandle Zone\", \"tagarea\": \"Panhandle A Tag\", \"ornament\": \"Antlered\", \"open\": \"11/15/26\", \"close\": \"12/1/26\", \"group_area\": null, \"number\": null, \"permits\": 999999, \"game\": \"Elk\", \"method\": \"Muzzleloader\", \"area\": \"Units 4, 7 and 9\", \"areaid\": 934, \"id\": 80379}"
+     },
+     {
+      "file": "huntlist_2026_elk.json",
+      "line": "{\"season\": \"General A Tag\", \"tagid\": 32301, \"tag\": \"Elk A Tag - Panhandle Zone\", \"tagarea\": \"Panhandle A Tag\", \"ornament\": \"Antlerless\", \"open\": \"12/2/26\", \"close\": \"12/8/26\", \"group_area\": null, \"number\": null, \"permits\": 999999, \"game\": \"Elk\", \"method\": \"Muzzleloader\", \"area\": \"Portion of Units 1, 2, 3, 4A and 5\", \"areaid\": 1556, \"id\": 80926}"
+     },
+     {
+      "file": "huntlist_2026_elk.json",
+      "line": "{\"season\": \"General A Tag\", \"tagid\": 32301, \"tag\": \"Elk A Tag - Panhandle Zone\", \"tagarea\": \"Panhandle A Tag\", \"ornament\": \"Antlered\", \"open\": \"12/10/26\", \"close\": \"12/16/26\", \"group_area\": null, \"number\": null, \"permits\": 999999, \"game\": \"Elk\", \"method\": \"Archery\", \"area\": \"Units 1, 2, 3, 4, 4A, 5, 6, 7 and 9\", \"areaid\": 271, \"id\": 80922}"
+     }
+    ],
+    "hunt_planner_basis": "Hunt Planner hunt list lines for the same zone and tag, 2026 seasons",
+    "tag_limits": {
+     "nonresident_tags": 657,
+     "outfitter_allocated_tags": 71,
+     "resident_tags": null,
+     "resident_tags_as_printed": "-",
+     "total_capped_tags": null,
+     "total_capped_tags_as_printed": "-",
+     "column_headings": "Elk Zone | (tag) | Nonresident Tags | Outfitter Allocated Tags | Resident Tags* | Total Capped Tags",
+     "star_note": "* Note: Zones that also display Resident Tags are Capped Elk Zones.",
+     "file": "seasons-rules-big-game-supplemental-proclamation-2026-2.pdf",
+     "page": 24,
+     "line": "Panhandle Zone Units 1, 2, 3, 4, 4A, 5, 6, 7, 9 | A Tag | 657 | 71 | - | -",
+     "agency_caveat": "Nonresident tag limits published here were set using the 2025 seasons and rules. Tag numbers may change for the 2026 season based on the season-setting process.",
+     "nonresident_draw_hunt_code": "ELK29",
+     "hunt_code_table_notes": "In a portion of Unit 1, Chronic Wasting Disease Transport Rules Apply, See Page 8",
+     "hunt_code_table_source": {
+      "file": "seasons-rules-big-game-supplemental-proclamation-2026-2.pdf",
+      "page": 16,
+      "line": "ELK29 | Panhandle A Tag | 657 | In a portion of Unit 1, Chronic Wasting Disease Transport Rules Apply, See Page 8"
+     },
+     "dav_hunt_code": "DAVE17",
+     "dav_table_notes": "In a portion of Unit 1, Chronic Wasting Disease Transport Rules Apply, See Page 8",
+     "dav_table_source": {
+      "file": "seasons-rules-big-game-supplemental-proclamation-2026-2.pdf",
+      "page": 18,
+      "line": "DAVE17 | Panhandle A Tag | In a portion of Unit 1, Chronic Wasting Disease Transport Rules Apply, See Page 8"
+     }
+    },
+    "null_reason": {
+     "tags_total": "Not a capped zone: the booklet prints no tag quota for this zone tag (nonresident tags are limited, see tags_nonresident).",
+     "tags_resident": "Not printed for this record (a resident number is printed only for the capped elk zones)."
+    },
+    "completion": {
+     "hunt_id": {
+      "before": null,
+      "value": "Panhandle A",
+      "basis": "The elk zone tag's label as IDFG prints it in its nonresident general draw table (Table 1); the same string is the hunt_id in data/ID_2026_draw_odds_nonresident_general.json. No hunt number is printed in the booklet.",
+      "source": {
+       "file": "nonresident-draw-data-and-descriptions_2026-draw.pdf",
+       "page": 1,
+       "line": "Panhandle A"
+      }
+     },
+     "closed_to_nonresidents": {
+      "before": null,
+      "value": false,
+      "basis": "Nonresidents may hunt these seasons with a nonresident general tag, issued by the nonresident draw (Big Game booklet; IDAPA 13.01.04 section 315.02).",
+      "source": [
+       {
+        "file": "seasons-rules-big-game-2026.pdf",
+        "page": 8,
+        "line": "Beginning with the 2026 season, nonresident general season deer and elk tags were issued through a random draw process."
+       },
+       {
+        "file": "130104.pdf",
+        "page": 11,
+        "line": "General Hunts. The Commission may make tags available to nonresidents via NR Draw Hunts or"
+       },
+       {
+        "file": "130104.pdf",
+        "page": 12,
+        "line": "over the counter sales. The Commission may limit the number of tags available for nonresidents in a zone or big game hunting unit"
+       }
+      ]
+     }
+    },
+    "hunt_id_is_agency_number": false,
+    "hunt_id_note": "Agency label from the nonresident draw table, used as the key; the booklet prints no hunt number for general seasons.",
+    "data_file": "ID_2026_hunts.json"
+   }
+  }
+ ]
+}

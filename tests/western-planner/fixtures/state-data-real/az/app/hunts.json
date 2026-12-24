@@ -1,0 +1,189 @@
+{
+ "state": "AZ",
+ "file": "hunts",
+ "format": "_shared/APP_FORMAT.md",
+ "join_key_used": "hunt_key",
+ "fixture_of": {
+  "path": "/home/user/orhuntplan/state-data/az/app/hunts.json",
+  "records_selected": 1,
+  "original_indexes": [
+   270
+  ],
+  "selection": "3163 elk"
+ },
+ "record_count": 1,
+ "records": [
+  {
+   "state": "AZ",
+   "year": 2026,
+   "hunt_id": "3163",
+   "name": "Archery-Only Elk - 21",
+   "species": "elk",
+   "units": [
+    "21"
+   ],
+   "area_text": "21",
+   "weapon": "archery",
+   "season_dates": [
+    {
+     "open": "2026-11-13",
+     "close": "2026-11-26",
+     "text": "Nov 13 - Nov 26, 2026"
+    }
+   ],
+   "bag_limit": "Bull elk",
+   "season_type": "controlled",
+   "tags_total": 10,
+   "tags_resident": null,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": null,
+   "description": null,
+   "source": {
+    "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+    "page": 19,
+    "line": "3163 Nov 13 - Nov 26, 2026 (3) 21 Bull elk 10"
+   },
+   "draws": [
+    {
+     "draw_id": "AZ-PE-2026",
+     "application_code": "3163",
+     "code_kind": "AZGFD hunt number (Hunt No. column)",
+     "choice_note": "One of up to five hunt numbers for this genus on one application; the bonus pass uses first and second choices.",
+     "source": {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 19,
+      "line": "3163 Nov 13 - Nov 26, 2026 (3) 21 Bull elk 10"
+     }
+    },
+    {
+     "draw_id": "AZ-PE-FIRSTCOME-2026",
+     "application_code": "3163",
+     "code_kind": "AZGFD hunt number",
+     "choice_note": "Only if permits are left after the draw; AZGFD's leftover list (online or at offices) says which.",
+     "source": {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 19,
+      "line": "3163 Nov 13 - Nov 26, 2026 (3) 21 Bull elk 10"
+     }
+    }
+   ],
+   "youth": null,
+   "steps_note": {
+    "resident": "Apply in the pronghorn and elk draw by Feb. 3, 2026 with hunt number 3163: hunting license valid on deadline day (or buy it with the application); age 10 by the hunt; hunter education if 9 to 13; one application per genus a year.",
+    "nonresident": "Same draw and steps; a nonresident needs the Combination Hunt and Fish license (General Hunting is \"Not available\"); the nonresident share for this March 2026 draw is not stated (R12-4-114 E2 was amended July 1, 2026; the earlier text is not in AZGFD's files).",
+    "label": "In plain words, by HuntPlan",
+    "source": [
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "quote": "K. To participate in: 1. The computer draw system, an applicant shall possess an appropriate hunting license that shall be valid, either: a. On the last day of the application deadline for that computer draw, as established by the hunt permit-tag application schedule published by the Department, or"
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "quote": "H. An applicant shall submit only one valid application per genus of wildlife for any calendar year, except:"
+     },
+     {
+      "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+      "page": 5,
+      "quote": "General Hunting 1 Allows take of small game, fur-bearing animals, predatory animals, nongame animals, and upland game birds. A valid tag or stamp is required for the take of big game animals and migratory game birds. $37 Not available. See Combination."
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "quote": "1. Hunt permit-tag for big game if the person: a. Is at least 10 years of age at the start of the hunt for which the person is applying;"
+     },
+     {
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 87,
+      "quote": "b. Has successfully completed a Department-sanctioned hunter education course by the start date of the hunt for which the person is applying, when the person is between 9 and 14 years of age;",
+      "parts": [
+       {
+        "quote": "b. Has successfully completed a Department-sanctioned hunter education course by the start date of",
+        "page": 87
+       },
+       {
+        "quote": "the hunt for which the person is applying, when the person is between 9 and 14 years of age;",
+        "page": 87
+       }
+      ]
+     }
+    ]
+   },
+   "quota": {
+    "kind": "permit_quota",
+    "number": 10,
+    "female_limit": null,
+    "resident": null,
+    "nonresident": null,
+    "applies_to_group": null,
+    "closes_when": null,
+    "how_to_check": null,
+    "plain_words": "10 permits in this hunt. Up to 20% go first to applicants with the most bonus points who picked this hunt first or second. The nonresident share is not shown: the rule text in force for the March 2026 draw is not in AZGFD's files.",
+    "plain_words_label": "In plain words, by HuntPlan",
+    "source": {
+     "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+     "page": 19,
+     "line": "3163 Nov 13 - Nov 26, 2026 (3) 21 Bull elk 10"
+    },
+    "column_as_printed": "Permits",
+    "bonus_pass_pct_max": 20,
+    "nonresident_pct": null,
+    "nonresident_rule": "R12-4-114 E.2",
+    "nonresident_pct_blank_reason": "The 2026 pronghorn and elk draw ran in March 2026. The booklet prints R12-4-114 with the words “Amendments to E2 are effective July 1, 2026”, and the E2 text in force before then is not in AZGFD's files, so the nonresident share for these hunts is left blank.",
+    "rules": [
+     {
+      "rule": "R12-4-114 C",
+      "quote": "If the number of hunt permits for a species in a particular hunt area must be limited, a Commission Order establishes a hunt number for that hunt area and a hunt permit-tag is required to take the species in that hunt area.",
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 93,
+      "regulations_id": "AZ-2026-27-p093-r12-4-114-amended-amendments-to-e2-are-effective"
+     },
+     {
+      "rule": "R12-4-114 E.2",
+      "quote": "2. For antlerless deer, antlerless elk, antlered deer, any deer, any elk, bull elk, javelina, pronghorn, Sandhill crane, or turkey, no more than 10%, rounded down to the next lowest number, of the total hunt permit-tags in any hunt number. If a hunt number for antlered deer, bull elk, pronghorn, Sandhill crane, or turkey has 10 or fewer hunt permit-tags, no more than one hunt permit-tag will be made available unless the hunt number has only one hunt permit-tag, then that tag shall only be available to a resident.",
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 94,
+      "regulations_id": "AZ-2026-27-p093-r12-4-114-amended-amendments-to-e2-are-effective"
+     },
+     {
+      "rule": "R12-4-114 C.2.a",
+      "quote": "The Department shall reserve a maximum of 20% of the hunt permit-tags for each hunt number, except as established under subsection (C)(2)(b), for bear, deer, elk, javelina, pronghorn, Sandhill crane, and turkey and reserve a maximum of 20% of the hunt permit-tags for all hunt numbers combined statewide for bighorn sheep and bison to issue to persons who have bonus points",
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 93,
+      "regulations_id": "AZ-2026-27-p093-r12-4-114-amended-amendments-to-e2-are-effective"
+     },
+     {
+      "rule": "R12-4-114 G",
+      "quote": "G. The Department shall not issue under subsection (C)(2)(c), more than half of the hunt permit-tags made available to nonresidents under subsection (E).",
+      "file": "2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 94,
+      "regulations_id": "AZ-2026-27-p093-r12-4-114-amended-amendments-to-e2-are-effective"
+     }
+    ]
+   },
+   "extra": {
+    "hunt_key_basis": "AZGFD hunt number.",
+    "booklet": "2026PE",
+    "commission_order": "4",
+    "commission_order_line": "Elk: Commission Order 4 (continued)",
+    "table_heading": "ARCHERY-ONLY ELK",
+    "subheading": null,
+    "season_dates_text": "Nov 13 - Nov 26, 2026",
+    "notes": [
+     "3"
+    ],
+    "notes_text_as_printed": "(3)",
+    "legal_wildlife": "Bull elk",
+    "last_column_label": "Permits",
+    "last_column_value": 10,
+    "harvest_limit": null,
+    "hunt_number_as_printed": "3163",
+    "closed_to_nonresidents_basis": "Not worked out: AZGFD's 2026 Pronghorn and Elk draw was run before the amendments to R12-4-114 E2 took effect on July 1, 2026 (its draw reports are dated March 26, 2026), and the E2 text in force for that draw is not in the files HuntPlan has.",
+    "hunt_key": "3163",
+    "agency_hunt_id": "3163",
+    "data_file": "AZ_2026_hunts.json"
+   }
+  }
+ ]
+}

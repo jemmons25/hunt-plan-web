@@ -1,0 +1,140 @@
+{
+ "state": "CA",
+ "file": "odds",
+ "format": "_shared/APP_FORMAT.md",
+ "join_key_used": "hunt_id",
+ "fixture_of": {
+  "path": "/home/user/orhuntplan/state-data/ca/app/odds.json",
+  "records_selected": 2,
+  "original_indexes": [
+   82,
+   101
+  ],
+  "selection": "396 elk, A31 deer"
+ },
+ "record_count": 2,
+ "records": [
+  {
+   "state": "CA",
+   "year": 2026,
+   "odds_year": null,
+   "hunt_id": "A31",
+   "species": "deer",
+   "residency": "combined",
+   "pool": null,
+   "applicants_first_choice": null,
+   "tags_available": 1000,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [],
+   "odds_by_unit": null,
+   "no_odds_reason": "No drawing: a restricted deer tag, sold on request (over the counter) from April 15 until its quota of 1,000 tags is sold out. It may also be named as a 2nd or 3rd choice on the deer drawing application, but CDFW prints no count of those applicants. Date the 2025 quota filled, as printed in the Digest: 7/30/2025.",
+   "source_lines": [
+    {
+     "file": "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf",
+     "page": 39,
+     "line": "A31 Los Angeles Archery Either-sex 16% 1,000 7/30/2025 Sep 26 - Dec 31 N/A"
+    }
+   ],
+   "extra": {
+    "residency_note": "CDFW publishes one set of drawing figures for all applicants; it never separates residents from nonresidents. These figures are residents and nonresidents together.",
+    "nonresident_rule": "Nonresidents apply in the same deer drawing and buy the same deer tags as residents, at the nonresident price. No nonresident quota, cap or separate pool for deer is printed in the Digest or the booklet (rules sheet 5.5).",
+    "nonresident_limit": null,
+    "nonresident_can_apply": true,
+    "no_odds_kind": "over the counter (restricted deer tag)"
+   }
+  },
+  {
+   "state": "CA",
+   "year": 2026,
+   "odds_year": 2026,
+   "hunt_id": "396",
+   "species": "elk",
+   "residency": "combined",
+   "pool": null,
+   "applicants_first_choice": 116,
+   "tags_available": 1,
+   "tags_drawn_first_choice": null,
+   "odds_pct_published": null,
+   "drawn_pct_computed": null,
+   "computed_label": null,
+   "lowest_point_level_drawn": null,
+   "by_point_level": [
+    {
+     "point_level": 3,
+     "applicants": 11,
+     "drawn": null,
+     "odds_pct_published": null,
+     "drawn_pct_computed": null,
+     "extra": {}
+    },
+    {
+     "point_level": 2,
+     "applicants": 23,
+     "drawn": null,
+     "odds_pct_published": null,
+     "drawn_pct_computed": null,
+     "extra": {}
+    },
+    {
+     "point_level": 1.5,
+     "applicants": 0,
+     "drawn": null,
+     "odds_pct_published": null,
+     "drawn_pct_computed": null,
+     "extra": {}
+    },
+    {
+     "point_level": 1,
+     "applicants": 29,
+     "drawn": null,
+     "odds_pct_published": null,
+     "drawn_pct_computed": null,
+     "extra": {}
+    },
+    {
+     "point_level": 0.5,
+     "applicants": 0,
+     "drawn": null,
+     "odds_pct_published": null,
+     "drawn_pct_computed": null,
+     "extra": {}
+    },
+    {
+     "point_level": 0,
+     "applicants": 53,
+     "drawn": null,
+     "odds_pct_published": null,
+     "drawn_pct_computed": null,
+     "extra": {}
+    }
+   ],
+   "odds_by_unit": null,
+   "no_odds_reason": "CDFW does not publish how many elk tags were drawn, in total or by point value, for any year; it prints applicants and the tag quota only. No drawn percent can be worked out.",
+   "source_lines": [
+    {
+     "file": "CA_2026_draw_elk_apprentice_hunts_pts_doc247747.pdf",
+     "page": 1,
+     "line": "396 Bishop Period 2 Apprentice - General Methods - Bull 1 0 1 116 11 23 0 29 0 53"
+    }
+   ],
+   "extra": {
+    "residency_note": "CDFW publishes one set of drawing figures for all applicants; it never separates residents from nonresidents. These figures are residents and nonresidents together.",
+    "nonresident_rule": "Open to nonresidents, but only one nonresident may be drawn for elk and one for pronghorn each year (statewide, not per hunt), and nonresidents cannot apply as a party. Apprentice hunts need a Junior Hunting License, which residents and nonresidents under 16 both buy.",
+    "nonresident_limit": "one nonresident drawn per species per year, statewide",
+    "nonresident_can_apply": true,
+    "odds_year_note": "This year's drawing (2026): applicants and tag quota only.",
+    "party_average_columns": [],
+    "preference_point_tags": 0,
+    "random_tags": 1,
+    "applicants_column_as_printed": "Total Applicants",
+    "drawn_not_published_reason": "CDFW does not publish how many elk tags were drawn, in total or by point value, for any year; it prints applicants and the tag quota only. No drawn percent can be worked out.",
+    "no_odds_kind": "applicants published, tags drawn not published",
+    "applicants_first_choice_note": "Elk, pronghorn and bighorn sheep applications have one hunt choice (rules sheet 4.2), so all applicants are first-choice applicants."
+   }
+  }
+ ]
+}

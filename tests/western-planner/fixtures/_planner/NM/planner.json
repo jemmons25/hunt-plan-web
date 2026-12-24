@@ -1,0 +1,3834 @@
+{
+ "state": "NM",
+ "agency": "New Mexico Department of Game and Fish",
+ "built_utc": "2026-12-24T01:48:53Z",
+ "built_by": "_planner/NM/scripts/build_a.py",
+ "format": "_shared/PLANNER_FORMAT.md",
+ "computed_label": "Worked out by HuntPlan from New Mexico Department of Game and Fish's published numbers. Not published by New Mexico Department of Game and Fish.",
+ "season_year": "2027-28",
+ "season_year_note": "The 2027-28 hunts (new hunt codes, hunt_features.plan_for true) are the hunts to plan for. The 2026-27 hunts are kept because NMDOW's drawing odds history is printed under their codes.",
+ "from_files": [
+  "state-data/nm/app/hunts.json (2026-27 and 2027-28 hunts)",
+  "state-data/nm/app/draws.json",
+  "NMHUNTPLAN/data/NM_2025_harvest_by_hunt.json",
+  "NMHUNTPLAN/data/NM_unit_profiles.json",
+  "NMHUNTPLAN/sources/raw (agency files)",
+  "_planner/NM/sources/raw (2022-2025 drawing odds reports)"
+ ],
+ "hunts_left_out": {
+  "count": 0,
+  "hunt_ids": [],
+  "reason": null
+ },
+ "crosswalk": {
+  "file": "NM_Summary-of-Hunt-Code-Changes-4-9-2026.pdf",
+  "folder": "NMHUNTPLAN/sources/raw",
+  "page": 1,
+  "used": [
+   "ELK-15-B1-ES-PUB",
+   "JAV-STW-R1-ES-YTH"
+  ],
+  "not_used": [
+   {
+    "new_code": "ORX-19W-R9-BHO-PUB",
+    "old_code": "ORX-1-120",
+    "reason": "NMDOW prints ORX-1-120 beside ORX-19W-R9-BHO-PUB as an example, but the two hunt lines differ in sporting arm, season dates (Broken-Horn Oryx Hunts*: Any Legal – Stallion Range, Mar. 5-7, '27 / Unit 19 WSMR - Broken-Horn Oryx Hunts: Rhodes Canyon, March 17-19, ‘28), so the years are not joined"
+   }
+  ],
+  "same_code_kept": [
+   "BER-1-100-Y2027",
+   "BER-1-101-Y2027",
+   "BER-1-102-Y2027",
+   "BER-1-103-Y2027",
+   "BER-1-104-Y2027",
+   "BER-1-105-Y2027",
+   "BER-2-106-Y2027"
+  ],
+  "same_code_not_joined": {},
+  "note": "NMDOW prints three example pairs of old and new codes; it prints no full crosswalk."
+ },
+ "point_systems": [
+  {
+   "system_id": "NM-BIG-GAME-RANDOM",
+   "agency_name": "big-game draw (random sequence number, no preference)",
+   "kind": "none",
+   "applies_to": {
+    "species": [
+     "barbary sheep",
+     "bighorn sheep",
+     "deer",
+     "elk",
+     "ibex",
+     "javelina",
+     "pronghorn",
+     "oryx"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "NM-DRAW2-BIG-GAME-2026",
+     "NM-DRAW2-BIG-GAME-2027"
+    ]
+   },
+   "how_tags_are_split": [
+    {
+     "share_pct": 84,
+     "by": "random_no_points",
+     "pool": "residents (a minimum of 84%)"
+    },
+    {
+     "share_pct": 10,
+     "by": "random_no_points",
+     "pool": "residents and nonresidents applying with a New Mexico registered outfitter"
+    },
+    {
+     "share_pct": 6,
+     "by": "random_no_points",
+     "pool": "nonresidents applying without a New Mexico registered outfitter"
+    }
+   ],
+   "resident_only_hunts": "100% of draw licenses for antlerless elk and for hunts held only on Wildlife Management Areas go to New Mexico residents; nonresidents may not apply for them.",
+   "first_choice_only": false,
+   "choices": 3,
+   "fourth_choice": "Deer and elk only: a quarter of the state as a fourth choice, drawn after all applications, for any undersubscribed hunt with the first choice's sporting arm.",
+   "points_per_year_max": null,
+   "points_per_year_max_reason": "New Mexico has no points.",
+   "buy_without_applying": {
+    "allowed": false,
+    "draw_id": null,
+    "fee_resident": null,
+    "fee_nonresident": null,
+    "reason": "New Mexico has no points, so there is nothing to buy."
+   },
+   "points_lost_when": "New Mexico has no points to lose.",
+   "waiting_period_years": null,
+   "waiting_period_reason": "No waiting period after drawing is printed. Once-in-a-lifetime and once-in-a-youth licenses are limits of their own (for example one Rocky Mountain and one desert bighorn ram license in a lifetime); each hunt's own restriction words are in hunt_features.designations.",
+   "source": [
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": 18,
+     "quote": "New Mexico does not grant preference to previously unsuccessful applicants."
+    },
+    {
+     "file": "how-new-mexico-draw-works.html",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": null,
+     "quote": "New Mexico does NOT grant preference to applicants who were unsuccessful in previous drawings."
+    },
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": 18,
+     "quote": "All draw applications are entered into an automated system that randomly assigns each application a sequence number."
+    },
+    {
+     "file": "how-new-mexico-draw-works.html",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": null,
+     "quote": "If the first hunt choice is already filled, the computer will try to assign the second choice to that application, then the third choice."
+    },
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": 18,
+     "quote": "A minimum of 84% of draw licenses are awarded to New Mexico residents."
+    },
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": 18,
+     "quote": "10% of draw licenses are awarded to residents and non-residents applying with a New Mexico registered outfitter."
+    },
+    {
+     "file": "NM-State-Statute-17_3_16-NMSA.pdf",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": 1,
+     "quote": "six percent of the licenses to be drawn by nonresidents who are not required to be contracted with an outfitter; and"
+    },
+    {
+     "file": "how-new-mexico-draw-works.html",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": null,
+     "quote": "In accordance with state law, the draw attempts to distribute a minimum of 84 percent of the licenses for each hunt to New Mexico residents, 10 percent to residents or nonresidents who've contracted with an outfitter and 6 percent to nonresidents who have not contracted with an outfitter"
+    },
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": 18,
+     "quote": "100% of draw licenses for antlerless elk and hunts held exclusively on Wildlife Management Areas are awarded to New Mexico residents."
+    },
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": 18,
+     "quote": "Population management hunts are not subject to quota."
+    },
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": 77,
+     "quote": "Non-residents are ineligible for any hunts held exclusively on WMAs or any antlerless (A) elk draw licenses."
+    },
+    {
+     "file": "how-new-mexico-draw-works.html",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": null,
+     "quote": "After all deer and elk applications have been examined, a second drawing distributes any remaining deer and elk licenses to those who designate a fourth choice on their application."
+    },
+    {
+     "file": "how-new-mexico-draw-works.html",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": null,
+     "quote": "The fourth-choice assignment will always be for the same sporting arm type as the first choice on the application."
+    },
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": 116,
+     "quote": "Hunters are eligible to draw one Rocky Mountain bighorn sheep ram license and one desert bighorn sheep ram license in a lifetime."
+    },
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": 168,
+     "quote": "Once-in-a-Lifetime License: A draw license that can be issued only once in an applicant's lifetime."
+    },
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": 167,
+     "quote": "Fourth-Choice Deer or Elk Hunt: A deer or elk draw license that may be issued to an applicant who enters a quadrant of the state as a fourth choice on their draw application."
+    },
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": 43,
+     "quote": "Hunters wishing to be considered for population management hunts for Barbary sheep, bighorn sheep, deer, elk, ibex, javelina, oryx or pronghorn must select the fifth-choice option on their draw application for the appropriate species."
+    },
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": 43,
+     "quote": "Applicants must apply for at least one regular draw hunt choice to be eligible for the population management hunt for the same species."
+    }
+   ],
+   "fifth_choice": "Population management hunts: tick the fifth-choice option for the species on the draw application (with at least one regular hunt choice for that species); if not drawn for the first four choices, NMDOW may call you for one. These hunts are not under the 84/10/6 quota.",
+   "party_rule": {
+    "kind": "all_or_none",
+    "max_hunters": 4,
+    "words": "Up to four hunters may apply on one application. The draw looks at the application as a whole; if there are not enough licenses left in the pool for everyone on it, none is issued.",
+    "applies_to_species": [
+     "deer",
+     "elk",
+     "pronghorn",
+     "barbary sheep"
+    ],
+    "applies_to_note": "The 'Up to four hunters' line is printed on the deer, elk, pronghorn and Barbary sheep draw pages; the booklet pages read here print no party size for the other species.",
+    "source": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "page": 53,
+      "quote": "Up to four hunters may apply per application."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "page": 77,
+      "quote": "Up to four hunters may apply per application."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "page": 101,
+      "quote": "Up to four hunters may apply per application."
+     },
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "page": 121,
+      "quote": "Up to four hunters may apply per application."
+     },
+     {
+      "file": "how-new-mexico-draw-works.html",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "page": null,
+      "quote": "The draw then goes through each application by sequence number and examines the application in its entirety before moving on to the next application."
+     },
+     {
+      "file": "how-new-mexico-draw-works.html",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "page": null,
+      "quote": "If the licenses/permits have been distributed, or there aren’t enough to fulfill the application (for example, if there are four unguided nonresident applicants, but only three licenses/permits remaining to fill the 6% quota), the system will not issue a license(s), and will move on to the next application."
+     }
+    ]
+   },
+   "entries_formula": null,
+   "entries_formula_null_reason": "New Mexico has no points; each application has one random sequence number."
+  },
+  {
+   "system_id": "NM-BEAR-TURKEY-RANDOM",
+   "agency_name": "bear and turkey draw permits (random sequence number, no preference)",
+   "kind": "none",
+   "applies_to": {
+    "species": [
+     "bear",
+     "turkey"
+    ],
+    "residency": "both",
+    "draw_ids": [
+     "NM-DRAW1-BEAR-TURKEY-2026",
+     "NM-DRAW1-BEAR-TURKEY-2027"
+    ]
+   },
+   "how_tags_are_split": [
+    {
+     "share_pct": 84,
+     "by": "random_no_points",
+     "pool": "residents (a minimum of 84%)"
+    },
+    {
+     "share_pct": 10,
+     "by": "random_no_points",
+     "pool": "residents and nonresidents applying with a New Mexico registered outfitter"
+    },
+    {
+     "share_pct": 6,
+     "by": "random_no_points",
+     "pool": "nonresidents applying without a New Mexico registered outfitter"
+    }
+   ],
+   "split_note": "NMDOW's bear and turkey odds report has the same Resident, Non-Resident and Outfitter pools; the booklet says the quotas are for all draw hunts.",
+   "first_choice_only": false,
+   "choices": 3,
+   "points_per_year_max": null,
+   "points_per_year_max_reason": "New Mexico has no points.",
+   "buy_without_applying": {
+    "allowed": false,
+    "draw_id": null,
+    "fee_resident": null,
+    "fee_nonresident": null,
+    "reason": "New Mexico has no points, so there is nothing to buy."
+   },
+   "points_lost_when": "New Mexico has no points to lose.",
+   "waiting_period_years": null,
+   "waiting_period_reason": "No waiting period is printed.",
+   "party_rule": null,
+   "party_rule_null_reason": "The bear and turkey pages read here print no party size.",
+   "entries_formula": null,
+   "entries_formula_null_reason": "New Mexico has no points; each application has one random sequence number.",
+   "source": [
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": 18,
+     "quote": "New Mexico does not grant preference to previously unsuccessful applicants."
+    },
+    {
+     "file": "how-new-mexico-draw-works.html",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": null,
+     "quote": "New Mexico does NOT grant preference to applicants who were unsuccessful in previous drawings."
+    },
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": 18,
+     "quote": "All draw applications are entered into an automated system that randomly assigns each application a sequence number."
+    },
+    {
+     "file": "how-new-mexico-draw-works.html",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": null,
+     "quote": "If the first hunt choice is already filled, the computer will try to assign the second choice to that application, then the third choice."
+    },
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": 18,
+     "quote": "A minimum of 84% of draw licenses are awarded to New Mexico residents."
+    },
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": 18,
+     "quote": "10% of draw licenses are awarded to residents and non-residents applying with a New Mexico registered outfitter."
+    },
+    {
+     "file": "NM-State-Statute-17_3_16-NMSA.pdf",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": 1,
+     "quote": "six percent of the licenses to be drawn by nonresidents who are not required to be contracted with an outfitter; and"
+    },
+    {
+     "file": "how-new-mexico-draw-works.html",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": null,
+     "quote": "In accordance with state law, the draw attempts to distribute a minimum of 84 percent of the licenses for each hunt to New Mexico residents, 10 percent to residents or nonresidents who've contracted with an outfitter and 6 percent to nonresidents who have not contracted with an outfitter"
+    },
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": 18,
+     "quote": "100% of draw licenses for antlerless elk and hunts held exclusively on Wildlife Management Areas are awarded to New Mexico residents."
+    },
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": 18,
+     "quote": "Population management hunts are not subject to quota."
+    },
+    {
+     "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+     "folder": "NMHUNTPLAN/sources/raw",
+     "page": 77,
+     "quote": "Non-residents are ineligible for any hunts held exclusively on WMAs or any antlerless (A) elk draw licenses."
+    }
+   ]
+  }
+ ],
+ "deadlines": "see state-data/nm/app/draws.json (draw_ids)",
+ "weapon_words": {
+  "label": "HuntPlan's grouping of the agency's weapon words, for the weapon filter. The agency's words are in 'weapon'.",
+  "classes": {
+   "any legal sporting arm": "NMDOW 'any legal' sporting arm hunts (where a rifle is used)",
+   "archery": "NMDOW 'bow' hunts",
+   "muzzleloader": "NMDOW 'muzzle' hunts",
+   "crossbow": "hunts that list a crossbow",
+   "shotgun": "hunts that list a shotgun"
+  }
+ },
+ "gaps": [
+  "New Mexico has no points of any kind, so there is no point level, no 'points needed last year' and no point fee. Every draw is random by sequence number.",
+  "NMDOW prints no odds percentage. Its R%, NR% and O% columns are each pool's share of the hunt's licenses, not a chance of drawing.",
+  "NMDOW prints one license number per hunt, not a number for each pool (residents, outfitter pool, nonresidents without an outfitter). The 84/10/6 split is a rule; the exact rounding into whole licenses is not printed.",
+  "The Outfitter pool mixes residents and nonresidents who applied with a New Mexico registered outfitter, so its figures are 'combined', not split by residency.",
+  "Drawn by choice (first, second, third, fourth) is printed in every big-game complete report, but the 2024, 2025 and 2026 bear and turkey reports and the 2023 bear and turkey report (a PDF) print only the total drawn in each pool; for those years 'drawn' on a first choice is empty and the total is kept.",
+  "Applicants are counted for each choice separately: one application can be a first choice for one hunt and a second or third choice for others. The planner's 'applicants' is first-choice applicants in the pool; the counts by choice are kept beside it.",
+  "In 7 lines of the 2023 bear and turkey report (turkey hunts) and 1 line of the 2022 big-game report (ORX-1-225), the drawn counts under Resident, Non-Resident and Outfitter do not match the pool shares printed beside them, so 'drawn' is left empty for those years.",
+  "Earlier years are joined to a 2026-27 hunt only when the hunt code, the unit/description and the bag limit are the same. The 2022 report belongs to the earlier rule period (2022-23 seasons), so many of its lines do not match.",
+  "The 2027-28 hunts (the hunts to plan for) use new hunt codes. NMDOW's drawing odds reports use the old codes, and NMDOW prints no full list of old and new codes: its hunt code change summary gives three example pairs. Two of them (JAV-1-100 to JAV-STW-R1-ES-YTH, ELK-2-264 to ELK-15-B1-ES-PUB) are joined; the third (ORX-1-120 to ORX-19W-R9-BHO-PUB) is not, because the two hunt lines have different season dates and areas (Stallion Range, March 5-7 / Rhodes Canyon, March 17-19). The seven 2027-28 bear draw hunts keep NMDOW's old codes (BER-1-100 to BER-2-106) with the same description, licenses and days, so they carry those codes' years. Every other 2027-28 draw hunt shows its history as 'not matched'. The 2026-27 hunts keep their history under their old codes.",
+  "2025-26 harvest success is printed under the old codes, so it is joined to a 2027-28 hunt only through the same two printed pairs; the other 2027-28 hunts have no harvest success.",
+  "Costs tied to hunts (hunt_features.cost_ids) are regular adult 2027-28 prices; Junior/Senior prices are in costs but not tied. No price is printed on the fee sheets for youth encouragement elk, private-land elk (EPLUS, SMZ), pheasant and crane permits, or the APRE/6 elk bags, so those hunts carry only the license and validation.",
+  "Leftover sales, private-land licenses, over-the-counter licenses and population management hunts have no draw odds.",
+  "No public-land share is published for any hunt or unit. The planner carries the unit profile's measured land ownership, labelled as measured. NMDOW's own words 'Public Land Only', 'WMA Only' and 'private land only' are kept where printed.",
+  "Trophy indicators: NMDOW's own fee types (Quality, High-demand) for deer and elk, its once-in-a-lifetime designations, and the elk herd units' bull:cow:calf ratios in the 2025-26 elk harvest report. NMDOW publishes no antler-point classes or age data by hunt; bighorn ram scores (with ages) are listed per ram in a separate report that is not loaded here.",
+  "Harvest is not split by residency and has no land-ownership column. Bighorn harvest is by pooled hunt code, not by hunt area.",
+  "Costs are NMDOW's 2027-28 prices (the license year of the next draw). The 2026-27 prices are on pages 16-17 of the 2026-27 booklet and are not repeated here."
+ ],
+ "fixture_note": "Test fixture built by planner/tools/build_fixtures.mjs from the agency files named in fixture_of; not the state's planner.json (that is _planner/<ST>/planner.json, written by the planner-data job).",
+ "fixture_of": {
+  "path": "/home/user/huntplan-states/_planner/NM/planner.json",
+  "history_indexes": [
+   483,
+   484,
+   485,
+   1758,
+   1759,
+   1760,
+   2628,
+   2629,
+   2630,
+   2730,
+   2731,
+   2732,
+   2930,
+   3072
+  ],
+  "hunt_features_indexes": [
+   199,
+   624,
+   974,
+   1274,
+   1700,
+   2483
+  ],
+  "costs_indexes": [
+   0,
+   1,
+   8,
+   9,
+   18,
+   19,
+   60,
+   61,
+   68,
+   69,
+   96,
+   97
+  ],
+  "history_files": 0
+ },
+ "history": [
+  {
+   "hunt_id": "DER-3-286",
+   "species": "deer",
+   "residency": "resident",
+   "pool": "Resident",
+   "match": "same code and description",
+   "match_basis": "same hunt code, same unit/description (spacing, dash style, capital letters and a final full stop ignored) and same bag limit where both years print one, in NMDOW's drawing odds reports",
+   "point_system": "NM-BIG-GAME-RANDOM",
+   "no_points_note": "New Mexico has no points, so there is no point level.",
+   "residency_note": null,
+   "years": [
+    {
+     "year": 2026,
+     "pool": "Resident",
+     "applicants": 7,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 7,
+      "2nd": 11,
+      "3rd": 24,
+      "T": 42
+     },
+     "tags": 50,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 7,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 20,
+     "drawn_by_choice": {
+      "1st": 7,
+      "2nd": 5,
+      "3rd": 8,
+      "4th": 0,
+      "T": 20
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 40,
+     "unit_description": "Unit 27",
+     "bag": "FAWTD",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2026_draw_odds_complete_report.xlsx",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "sheet": "Applicants_To_Draw (53)",
+      "row": 505,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2026-big-game-drawing-odds-complete-report/?wpdmdl=56113",
+      "published": "2026-07-29",
+      "line": "DER-3-286 | Unit 27 | 50 | 11 | 19 | 44 | 74 | 7 | 11 | 24 | 42 | 3 | 8 | 18 | 29 | 1 | 0 | 2 | 3 |  | DER-3-286 | FAWTD | 50 | 20 | 26 | 3 | 49 | 7 | 5 | 8 | 0 | 20 | 3 | 7 | 16 | 0 | 26 | 1 | 0 | 2 | 0 | 3 | 40 | 52 | 6 | 98"
+     },
+     "drawn_pct_computed": 100,
+     "computed_label": "Worked out by HuntPlan from New Mexico Department of Game and Fish's published numbers. Not published by New Mexico Department of Game and Fish."
+    },
+    {
+     "year": 2025,
+     "pool": "Resident",
+     "applicants": 8,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 8,
+      "2nd": 7,
+      "3rd": 23,
+      "T": 38
+     },
+     "tags": 50,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 8,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 25,
+     "drawn_by_choice": {
+      "1st": 8,
+      "2nd": 2,
+      "3rd": 15,
+      "4th": 0,
+      "T": 25
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 50,
+     "unit_description": "Unit 27",
+     "bag": "FAWTD",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2025_draw_odds_complete_report.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (43)",
+      "row": 507,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2025-drawing-odds-complete-report/?wpdmdl=52046",
+      "published": "2025-07-25",
+      "line": "DER-3-286 | Unit 27 | FAWTD | 50 | 14 | 25 | 40 | 79 | 8 | 7 | 23 | 38 | 6 | 17 | 15 | 38 | 0 | 1 | 2 | 3 |  | DER-3-286 | FAWTD | 50 | 25 | 23 | 2 | 50 | 8 | 2 | 15 | 0 | 25 | 5 | 11 | 7 | 0 | 23 | 0 | 0 | 2 | 0 | 2 | 50 | 46 | 4 | 100"
+     },
+     "drawn_pct_computed": 100,
+     "computed_label": "Worked out by HuntPlan from New Mexico Department of Game and Fish's published numbers. Not published by New Mexico Department of Game and Fish."
+    },
+    {
+     "year": 2024,
+     "pool": "Resident",
+     "applicants": 8,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 8,
+      "2nd": 14,
+      "3rd": 18,
+      "T": 40
+     },
+     "tags": 50,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 8,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 25,
+     "drawn_by_choice": {
+      "1st": 8,
+      "2nd": 6,
+      "3rd": 11,
+      "4th": 0,
+      "T": 25
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 50,
+     "unit_description": "Unit 27",
+     "bag": "FAWTD",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2024_draw_odds_complete_report.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw_4-9-24",
+      "row": 515,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2024-drawing-odds-complete-report/?wpdmdl=48997",
+      "published": "2024-08-02",
+      "line": "DER-3-286 | Unit 27 | FAWTD | 50 | 18 | 22 | 32 | 72 | 8 | 14 | 18 | 40 | 6 | 8 | 13 | 27 | 4 | 0 | 1 | 5 |  | DER-3-286 | FAWTD | 50 | 25 | 19 | 4 | 48 | 8 | 6 | 11 | 0 | 25 | 4 | 5 | 10 | 0 | 19 | 4 | 0 | 0 | 0 | 4 | 50 | 38 | 8 | 96"
+     },
+     "drawn_pct_computed": 100,
+     "computed_label": "Worked out by HuntPlan from New Mexico Department of Game and Fish's published numbers. Not published by New Mexico Department of Game and Fish."
+    }
+   ],
+   "not_matched_years": [
+    {
+     "year": 2023,
+     "match": "not matched",
+     "reason": "same hunt code and description, but the bag limit is FAD in 2023 and FAWTD in 2026",
+     "source": {
+      "file": "NM_2023_draw_odds_complete_report.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (11)",
+      "row": 514,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2023-big-game-draw-odds-complete-report/?wpdmdl=48734",
+      "published": "2024-07-19",
+      "line": "DER-3-286 | Unit 27 | FAD | 50 | 20 | 27 | 26 | 73 | 7 | 21 | 13 | 41 | 9 | 3 | 13 | 25 | 4 | 3 | 0 | 7 |  | DER-3-286 | 50 | 17 | 16 | 17 | 0 | 50 | 7 | 11 | 8 | 0 | 26 | 6 | 3 | 9 | 0 | 18 | 4 | 2 | 0 | 0 | 6 | 52 | 36 | 12 | 100"
+     }
+    },
+    {
+     "year": 2022,
+     "match": "not matched",
+     "reason": "hunt code DER-3-286 is not in NMDOW's 2022 drawing odds reports"
+    }
+   ]
+  },
+  {
+   "hunt_id": "DER-3-286",
+   "species": "deer",
+   "residency": "nonresident",
+   "pool": "Non-Resident",
+   "match": "same code and description",
+   "match_basis": "same hunt code, same unit/description (spacing, dash style, capital letters and a final full stop ignored) and same bag limit where both years print one, in NMDOW's drawing odds reports",
+   "point_system": "NM-BIG-GAME-RANDOM",
+   "no_points_note": "New Mexico has no points, so there is no point level.",
+   "residency_note": null,
+   "years": [
+    {
+     "year": 2026,
+     "pool": "Non-Resident",
+     "applicants": 3,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 3,
+      "2nd": 8,
+      "3rd": 18,
+      "T": 29
+     },
+     "tags": 50,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 3,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 26,
+     "drawn_by_choice": {
+      "1st": 3,
+      "2nd": 7,
+      "3rd": 16,
+      "4th": 0,
+      "T": 26
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 52,
+     "unit_description": "Unit 27",
+     "bag": "FAWTD",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2026_draw_odds_complete_report.xlsx",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "sheet": "Applicants_To_Draw (53)",
+      "row": 505,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2026-big-game-drawing-odds-complete-report/?wpdmdl=56113",
+      "published": "2026-07-29",
+      "line": "DER-3-286 | Unit 27 | 50 | 11 | 19 | 44 | 74 | 7 | 11 | 24 | 42 | 3 | 8 | 18 | 29 | 1 | 0 | 2 | 3 |  | DER-3-286 | FAWTD | 50 | 20 | 26 | 3 | 49 | 7 | 5 | 8 | 0 | 20 | 3 | 7 | 16 | 0 | 26 | 1 | 0 | 2 | 0 | 3 | 40 | 52 | 6 | 98"
+     },
+     "drawn_pct_computed": 100,
+     "computed_label": "Worked out by HuntPlan from New Mexico Department of Game and Fish's published numbers. Not published by New Mexico Department of Game and Fish."
+    },
+    {
+     "year": 2025,
+     "pool": "Non-Resident",
+     "applicants": 6,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 6,
+      "2nd": 17,
+      "3rd": 15,
+      "T": 38
+     },
+     "tags": 50,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 5,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 23,
+     "drawn_by_choice": {
+      "1st": 5,
+      "2nd": 11,
+      "3rd": 7,
+      "4th": 0,
+      "T": 23
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 46,
+     "unit_description": "Unit 27",
+     "bag": "FAWTD",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2025_draw_odds_complete_report.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (43)",
+      "row": 507,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2025-drawing-odds-complete-report/?wpdmdl=52046",
+      "published": "2025-07-25",
+      "line": "DER-3-286 | Unit 27 | FAWTD | 50 | 14 | 25 | 40 | 79 | 8 | 7 | 23 | 38 | 6 | 17 | 15 | 38 | 0 | 1 | 2 | 3 |  | DER-3-286 | FAWTD | 50 | 25 | 23 | 2 | 50 | 8 | 2 | 15 | 0 | 25 | 5 | 11 | 7 | 0 | 23 | 0 | 0 | 2 | 0 | 2 | 50 | 46 | 4 | 100"
+     },
+     "drawn_pct_computed": 83.3,
+     "computed_label": "Worked out by HuntPlan from New Mexico Department of Game and Fish's published numbers. Not published by New Mexico Department of Game and Fish."
+    },
+    {
+     "year": 2024,
+     "pool": "Non-Resident",
+     "applicants": 6,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 6,
+      "2nd": 8,
+      "3rd": 13,
+      "T": 27
+     },
+     "tags": 50,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 4,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 19,
+     "drawn_by_choice": {
+      "1st": 4,
+      "2nd": 5,
+      "3rd": 10,
+      "4th": 0,
+      "T": 19
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 38,
+     "unit_description": "Unit 27",
+     "bag": "FAWTD",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2024_draw_odds_complete_report.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw_4-9-24",
+      "row": 515,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2024-drawing-odds-complete-report/?wpdmdl=48997",
+      "published": "2024-08-02",
+      "line": "DER-3-286 | Unit 27 | FAWTD | 50 | 18 | 22 | 32 | 72 | 8 | 14 | 18 | 40 | 6 | 8 | 13 | 27 | 4 | 0 | 1 | 5 |  | DER-3-286 | FAWTD | 50 | 25 | 19 | 4 | 48 | 8 | 6 | 11 | 0 | 25 | 4 | 5 | 10 | 0 | 19 | 4 | 0 | 0 | 0 | 4 | 50 | 38 | 8 | 96"
+     },
+     "drawn_pct_computed": 66.7,
+     "computed_label": "Worked out by HuntPlan from New Mexico Department of Game and Fish's published numbers. Not published by New Mexico Department of Game and Fish."
+    }
+   ],
+   "not_matched_years": [
+    {
+     "year": 2023,
+     "match": "not matched",
+     "reason": "same hunt code and description, but the bag limit is FAD in 2023 and FAWTD in 2026",
+     "source": {
+      "file": "NM_2023_draw_odds_complete_report.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (11)",
+      "row": 514,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2023-big-game-draw-odds-complete-report/?wpdmdl=48734",
+      "published": "2024-07-19",
+      "line": "DER-3-286 | Unit 27 | FAD | 50 | 20 | 27 | 26 | 73 | 7 | 21 | 13 | 41 | 9 | 3 | 13 | 25 | 4 | 3 | 0 | 7 |  | DER-3-286 | 50 | 17 | 16 | 17 | 0 | 50 | 7 | 11 | 8 | 0 | 26 | 6 | 3 | 9 | 0 | 18 | 4 | 2 | 0 | 0 | 6 | 52 | 36 | 12 | 100"
+     }
+    },
+    {
+     "year": 2022,
+     "match": "not matched",
+     "reason": "hunt code DER-3-286 is not in NMDOW's 2022 drawing odds reports"
+    }
+   ]
+  },
+  {
+   "hunt_id": "DER-3-286",
+   "species": "deer",
+   "residency": "combined",
+   "pool": "Outfitter",
+   "match": "same code and description",
+   "match_basis": "same hunt code, same unit/description (spacing, dash style, capital letters and a final full stop ignored) and same bag limit where both years print one, in NMDOW's drawing odds reports",
+   "point_system": "NM-BIG-GAME-RANDOM",
+   "no_points_note": "New Mexico has no points, so there is no point level.",
+   "residency_note": "The Outfitter pool mixes residents and nonresidents who applied with a New Mexico registered outfitter; NMDOW prints it as one pool.",
+   "years": [
+    {
+     "year": 2026,
+     "pool": "Outfitter",
+     "applicants": 1,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 1,
+      "2nd": 0,
+      "3rd": 2,
+      "T": 3
+     },
+     "tags": 50,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 1,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 3,
+     "drawn_by_choice": {
+      "1st": 1,
+      "2nd": 0,
+      "3rd": 2,
+      "4th": 0,
+      "T": 3
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 6,
+     "unit_description": "Unit 27",
+     "bag": "FAWTD",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2026_draw_odds_complete_report.xlsx",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "sheet": "Applicants_To_Draw (53)",
+      "row": 505,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2026-big-game-drawing-odds-complete-report/?wpdmdl=56113",
+      "published": "2026-07-29",
+      "line": "DER-3-286 | Unit 27 | 50 | 11 | 19 | 44 | 74 | 7 | 11 | 24 | 42 | 3 | 8 | 18 | 29 | 1 | 0 | 2 | 3 |  | DER-3-286 | FAWTD | 50 | 20 | 26 | 3 | 49 | 7 | 5 | 8 | 0 | 20 | 3 | 7 | 16 | 0 | 26 | 1 | 0 | 2 | 0 | 3 | 40 | 52 | 6 | 98"
+     },
+     "drawn_pct_computed": 100,
+     "computed_label": "Worked out by HuntPlan from New Mexico Department of Game and Fish's published numbers. Not published by New Mexico Department of Game and Fish."
+    },
+    {
+     "year": 2025,
+     "pool": "Outfitter",
+     "applicants": 0,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 0,
+      "2nd": 1,
+      "3rd": 2,
+      "T": 3
+     },
+     "tags": 50,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 0,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 2,
+     "drawn_by_choice": {
+      "1st": 0,
+      "2nd": 0,
+      "3rd": 2,
+      "4th": 0,
+      "T": 2
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 4,
+     "unit_description": "Unit 27",
+     "bag": "FAWTD",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2025_draw_odds_complete_report.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (43)",
+      "row": 507,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2025-drawing-odds-complete-report/?wpdmdl=52046",
+      "published": "2025-07-25",
+      "line": "DER-3-286 | Unit 27 | FAWTD | 50 | 14 | 25 | 40 | 79 | 8 | 7 | 23 | 38 | 6 | 17 | 15 | 38 | 0 | 1 | 2 | 3 |  | DER-3-286 | FAWTD | 50 | 25 | 23 | 2 | 50 | 8 | 2 | 15 | 0 | 25 | 5 | 11 | 7 | 0 | 23 | 0 | 0 | 2 | 0 | 2 | 50 | 46 | 4 | 100"
+     }
+    },
+    {
+     "year": 2024,
+     "pool": "Outfitter",
+     "applicants": 4,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 4,
+      "2nd": 0,
+      "3rd": 1,
+      "T": 5
+     },
+     "tags": 50,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 4,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 4,
+     "drawn_by_choice": {
+      "1st": 4,
+      "2nd": 0,
+      "3rd": 0,
+      "4th": 0,
+      "T": 4
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 8,
+     "unit_description": "Unit 27",
+     "bag": "FAWTD",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2024_draw_odds_complete_report.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw_4-9-24",
+      "row": 515,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2024-drawing-odds-complete-report/?wpdmdl=48997",
+      "published": "2024-08-02",
+      "line": "DER-3-286 | Unit 27 | FAWTD | 50 | 18 | 22 | 32 | 72 | 8 | 14 | 18 | 40 | 6 | 8 | 13 | 27 | 4 | 0 | 1 | 5 |  | DER-3-286 | FAWTD | 50 | 25 | 19 | 4 | 48 | 8 | 6 | 11 | 0 | 25 | 4 | 5 | 10 | 0 | 19 | 4 | 0 | 0 | 0 | 4 | 50 | 38 | 8 | 96"
+     },
+     "drawn_pct_computed": 100,
+     "computed_label": "Worked out by HuntPlan from New Mexico Department of Game and Fish's published numbers. Not published by New Mexico Department of Game and Fish."
+    }
+   ],
+   "not_matched_years": [
+    {
+     "year": 2023,
+     "match": "not matched",
+     "reason": "same hunt code and description, but the bag limit is FAD in 2023 and FAWTD in 2026",
+     "source": {
+      "file": "NM_2023_draw_odds_complete_report.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (11)",
+      "row": 514,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2023-big-game-draw-odds-complete-report/?wpdmdl=48734",
+      "published": "2024-07-19",
+      "line": "DER-3-286 | Unit 27 | FAD | 50 | 20 | 27 | 26 | 73 | 7 | 21 | 13 | 41 | 9 | 3 | 13 | 25 | 4 | 3 | 0 | 7 |  | DER-3-286 | 50 | 17 | 16 | 17 | 0 | 50 | 7 | 11 | 8 | 0 | 26 | 6 | 3 | 9 | 0 | 18 | 4 | 2 | 0 | 0 | 6 | 52 | 36 | 12 | 100"
+     }
+    },
+    {
+     "year": 2022,
+     "match": "not matched",
+     "reason": "hunt code DER-3-286 is not in NMDOW's 2022 drawing odds reports"
+    }
+   ]
+  },
+  {
+   "hunt_id": "ELK-3-204",
+   "species": "elk",
+   "residency": "resident",
+   "pool": "Resident",
+   "match": "same code and description",
+   "match_basis": "same hunt code, same unit/description (spacing, dash style, capital letters and a final full stop ignored) and same bag limit where both years print one, in NMDOW's drawing odds reports",
+   "point_system": "NM-BIG-GAME-RANDOM",
+   "no_points_note": "New Mexico has no points, so there is no point level.",
+   "residency_note": null,
+   "years": [
+    {
+     "year": 2026,
+     "pool": "Resident",
+     "applicants": 32,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 32,
+      "2nd": 16,
+      "3rd": 26,
+      "T": 74
+     },
+     "tags": 50,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 21,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 42,
+     "drawn_by_choice": {
+      "1st": 21,
+      "2nd": 5,
+      "3rd": 16,
+      "4th": 0,
+      "T": 42
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 84,
+     "unit_description": "Unit 52 mobility impaired only",
+     "bag": "MB",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2026_draw_odds_complete_report.xlsx",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "sheet": "Applicants_To_Draw (53)",
+      "row": 817,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2026-big-game-drawing-odds-complete-report/?wpdmdl=56113",
+      "published": "2026-07-29",
+      "line": "ELK-3-204 | Unit 52 mobility impaired only | 50 | 34 | 18 | 41 | 93 | 32 | 16 | 26 | 74 | 1 | 2 | 8 | 11 | 1 | 0 | 7 | 8 |  | ELK-3-204 | MB | 50 | 42 | 3 | 5 | 50 | 21 | 5 | 16 | 0 | 42 | 1 | 0 | 2 | 0 | 3 | 1 | 0 | 4 | 0 | 5 | 84 | 6 | 10 | 100"
+     },
+     "drawn_pct_computed": 65.6,
+     "computed_label": "Worked out by HuntPlan from New Mexico Department of Game and Fish's published numbers. Not published by New Mexico Department of Game and Fish."
+    },
+    {
+     "year": 2025,
+     "pool": "Resident",
+     "applicants": 39,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 39,
+      "2nd": 12,
+      "3rd": 29,
+      "T": 80
+     },
+     "tags": 50,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 25,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 43,
+     "drawn_by_choice": {
+      "1st": 25,
+      "2nd": 5,
+      "3rd": 13,
+      "4th": 0,
+      "T": 43
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 86,
+     "unit_description": "Unit 52 mobility impaired only",
+     "bag": "MB",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2025_draw_odds_complete_report.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (43)",
+      "row": 819,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2025-drawing-odds-complete-report/?wpdmdl=52046",
+      "published": "2025-07-25",
+      "line": "ELK-3-204 | Unit 52 mobility impaired only | MB | 50 | 42 | 13 | 39 | 94 | 39 | 12 | 29 | 80 | 3 | 1 | 5 | 9 | 0 | 0 | 5 | 5 |  | ELK-3-204 | MB | 50 | 43 | 3 | 4 | 50 | 25 | 5 | 13 | 0 | 43 | 0 | 1 | 2 | 0 | 3 | 0 | 0 | 4 | 0 | 4 | 86 | 6 | 8 | 100"
+     },
+     "drawn_pct_computed": 64.1,
+     "computed_label": "Worked out by HuntPlan from New Mexico Department of Game and Fish's published numbers. Not published by New Mexico Department of Game and Fish."
+    },
+    {
+     "year": 2024,
+     "pool": "Resident",
+     "applicants": 25,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 25,
+      "2nd": 11,
+      "3rd": 31,
+      "T": 67
+     },
+     "tags": 50,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 22,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 44,
+     "drawn_by_choice": {
+      "1st": 22,
+      "2nd": 6,
+      "3rd": 16,
+      "4th": 0,
+      "T": 44
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 88,
+     "unit_description": "Unit 52 mobility impaired only",
+     "bag": "MB",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2024_draw_odds_complete_report.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw_4-9-24",
+      "row": 828,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2024-drawing-odds-complete-report/?wpdmdl=48997",
+      "published": "2024-08-02",
+      "line": "ELK-3-204 | Unit 52 mobility impaired only | MB | 50 | 28 | 12 | 38 | 78 | 25 | 11 | 31 | 67 | 2 | 1 | 4 | 7 | 1 | 0 | 3 | 4 |  | ELK-3-204 | MB | 50 | 44 | 3 | 3 | 50 | 22 | 6 | 16 | 0 | 44 | 1 | 0 | 2 | 0 | 3 | 1 | 0 | 2 | 0 | 3 | 88 | 6 | 6 | 100"
+     },
+     "drawn_pct_computed": 88,
+     "computed_label": "Worked out by HuntPlan from New Mexico Department of Game and Fish's published numbers. Not published by New Mexico Department of Game and Fish."
+    },
+    {
+     "year": 2023,
+     "pool": "Resident",
+     "applicants": 29,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 29,
+      "2nd": 9,
+      "3rd": 31,
+      "T": 69
+     },
+     "tags": 50,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 25,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 45,
+     "drawn_by_choice": {
+      "1st": 25,
+      "2nd": 6,
+      "3rd": 14,
+      "4th": 0,
+      "T": 45
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 90,
+     "unit_description": "Unit 52 mobility impaired only",
+     "bag": "MB",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2023_draw_odds_complete_report.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (11)",
+      "row": 827,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2023-big-game-draw-odds-complete-report/?wpdmdl=48734",
+      "published": "2024-07-19",
+      "line": "ELK-3-204 | Unit 52 mobility impaired only | MB | 50 | 29 | 9 | 38 | 76 | 29 | 9 | 31 | 69 | 0 | 0 | 5 | 5 | 0 | 0 | 2 | 2 |  | ELK-3-204 | 50 | 25 | 6 | 19 | 0 | 50 | 25 | 6 | 14 | 0 | 45 | 0 | 0 | 3 | 0 | 3 | 0 | 0 | 2 | 0 | 2 | 90 | 6 | 4 | 100"
+     },
+     "drawn_pct_computed": 86.2,
+     "computed_label": "Worked out by HuntPlan from New Mexico Department of Game and Fish's published numbers. Not published by New Mexico Department of Game and Fish."
+    }
+   ],
+   "not_matched_years": [
+    {
+     "year": 2022,
+     "match": "not matched",
+     "reason": "hunt code ELK-3-204 is not in NMDOW's 2022 drawing odds reports"
+    }
+   ]
+  },
+  {
+   "hunt_id": "ELK-3-204",
+   "species": "elk",
+   "residency": "nonresident",
+   "pool": "Non-Resident",
+   "match": "same code and description",
+   "match_basis": "same hunt code, same unit/description (spacing, dash style, capital letters and a final full stop ignored) and same bag limit where both years print one, in NMDOW's drawing odds reports",
+   "point_system": "NM-BIG-GAME-RANDOM",
+   "no_points_note": "New Mexico has no points, so there is no point level.",
+   "residency_note": null,
+   "years": [
+    {
+     "year": 2026,
+     "pool": "Non-Resident",
+     "applicants": 1,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 1,
+      "2nd": 2,
+      "3rd": 8,
+      "T": 11
+     },
+     "tags": 50,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 1,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 3,
+     "drawn_by_choice": {
+      "1st": 1,
+      "2nd": 0,
+      "3rd": 2,
+      "4th": 0,
+      "T": 3
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 6,
+     "unit_description": "Unit 52 mobility impaired only",
+     "bag": "MB",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2026_draw_odds_complete_report.xlsx",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "sheet": "Applicants_To_Draw (53)",
+      "row": 817,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2026-big-game-drawing-odds-complete-report/?wpdmdl=56113",
+      "published": "2026-07-29",
+      "line": "ELK-3-204 | Unit 52 mobility impaired only | 50 | 34 | 18 | 41 | 93 | 32 | 16 | 26 | 74 | 1 | 2 | 8 | 11 | 1 | 0 | 7 | 8 |  | ELK-3-204 | MB | 50 | 42 | 3 | 5 | 50 | 21 | 5 | 16 | 0 | 42 | 1 | 0 | 2 | 0 | 3 | 1 | 0 | 4 | 0 | 5 | 84 | 6 | 10 | 100"
+     },
+     "drawn_pct_computed": 100,
+     "computed_label": "Worked out by HuntPlan from New Mexico Department of Game and Fish's published numbers. Not published by New Mexico Department of Game and Fish."
+    },
+    {
+     "year": 2025,
+     "pool": "Non-Resident",
+     "applicants": 3,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 3,
+      "2nd": 1,
+      "3rd": 5,
+      "T": 9
+     },
+     "tags": 50,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 0,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 3,
+     "drawn_by_choice": {
+      "1st": 0,
+      "2nd": 1,
+      "3rd": 2,
+      "4th": 0,
+      "T": 3
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 6,
+     "unit_description": "Unit 52 mobility impaired only",
+     "bag": "MB",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2025_draw_odds_complete_report.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (43)",
+      "row": 819,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2025-drawing-odds-complete-report/?wpdmdl=52046",
+      "published": "2025-07-25",
+      "line": "ELK-3-204 | Unit 52 mobility impaired only | MB | 50 | 42 | 13 | 39 | 94 | 39 | 12 | 29 | 80 | 3 | 1 | 5 | 9 | 0 | 0 | 5 | 5 |  | ELK-3-204 | MB | 50 | 43 | 3 | 4 | 50 | 25 | 5 | 13 | 0 | 43 | 0 | 1 | 2 | 0 | 3 | 0 | 0 | 4 | 0 | 4 | 86 | 6 | 8 | 100"
+     },
+     "drawn_pct_computed": 0,
+     "computed_label": "Worked out by HuntPlan from New Mexico Department of Game and Fish's published numbers. Not published by New Mexico Department of Game and Fish."
+    },
+    {
+     "year": 2024,
+     "pool": "Non-Resident",
+     "applicants": 2,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 2,
+      "2nd": 1,
+      "3rd": 4,
+      "T": 7
+     },
+     "tags": 50,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 1,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 3,
+     "drawn_by_choice": {
+      "1st": 1,
+      "2nd": 0,
+      "3rd": 2,
+      "4th": 0,
+      "T": 3
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 6,
+     "unit_description": "Unit 52 mobility impaired only",
+     "bag": "MB",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2024_draw_odds_complete_report.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw_4-9-24",
+      "row": 828,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2024-drawing-odds-complete-report/?wpdmdl=48997",
+      "published": "2024-08-02",
+      "line": "ELK-3-204 | Unit 52 mobility impaired only | MB | 50 | 28 | 12 | 38 | 78 | 25 | 11 | 31 | 67 | 2 | 1 | 4 | 7 | 1 | 0 | 3 | 4 |  | ELK-3-204 | MB | 50 | 44 | 3 | 3 | 50 | 22 | 6 | 16 | 0 | 44 | 1 | 0 | 2 | 0 | 3 | 1 | 0 | 2 | 0 | 3 | 88 | 6 | 6 | 100"
+     },
+     "drawn_pct_computed": 50,
+     "computed_label": "Worked out by HuntPlan from New Mexico Department of Game and Fish's published numbers. Not published by New Mexico Department of Game and Fish."
+    },
+    {
+     "year": 2023,
+     "pool": "Non-Resident",
+     "applicants": 0,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 0,
+      "2nd": 0,
+      "3rd": 5,
+      "T": 5
+     },
+     "tags": 50,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 0,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 3,
+     "drawn_by_choice": {
+      "1st": 0,
+      "2nd": 0,
+      "3rd": 3,
+      "4th": 0,
+      "T": 3
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 6,
+     "unit_description": "Unit 52 mobility impaired only",
+     "bag": "MB",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2023_draw_odds_complete_report.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (11)",
+      "row": 827,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2023-big-game-draw-odds-complete-report/?wpdmdl=48734",
+      "published": "2024-07-19",
+      "line": "ELK-3-204 | Unit 52 mobility impaired only | MB | 50 | 29 | 9 | 38 | 76 | 29 | 9 | 31 | 69 | 0 | 0 | 5 | 5 | 0 | 0 | 2 | 2 |  | ELK-3-204 | 50 | 25 | 6 | 19 | 0 | 50 | 25 | 6 | 14 | 0 | 45 | 0 | 0 | 3 | 0 | 3 | 0 | 0 | 2 | 0 | 2 | 90 | 6 | 4 | 100"
+     }
+    }
+   ],
+   "not_matched_years": [
+    {
+     "year": 2022,
+     "match": "not matched",
+     "reason": "hunt code ELK-3-204 is not in NMDOW's 2022 drawing odds reports"
+    }
+   ]
+  },
+  {
+   "hunt_id": "ELK-3-204",
+   "species": "elk",
+   "residency": "combined",
+   "pool": "Outfitter",
+   "match": "same code and description",
+   "match_basis": "same hunt code, same unit/description (spacing, dash style, capital letters and a final full stop ignored) and same bag limit where both years print one, in NMDOW's drawing odds reports",
+   "point_system": "NM-BIG-GAME-RANDOM",
+   "no_points_note": "New Mexico has no points, so there is no point level.",
+   "residency_note": "The Outfitter pool mixes residents and nonresidents who applied with a New Mexico registered outfitter; NMDOW prints it as one pool.",
+   "years": [
+    {
+     "year": 2026,
+     "pool": "Outfitter",
+     "applicants": 1,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 1,
+      "2nd": 0,
+      "3rd": 7,
+      "T": 8
+     },
+     "tags": 50,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 1,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 5,
+     "drawn_by_choice": {
+      "1st": 1,
+      "2nd": 0,
+      "3rd": 4,
+      "4th": 0,
+      "T": 5
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 10,
+     "unit_description": "Unit 52 mobility impaired only",
+     "bag": "MB",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2026_draw_odds_complete_report.xlsx",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "sheet": "Applicants_To_Draw (53)",
+      "row": 817,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2026-big-game-drawing-odds-complete-report/?wpdmdl=56113",
+      "published": "2026-07-29",
+      "line": "ELK-3-204 | Unit 52 mobility impaired only | 50 | 34 | 18 | 41 | 93 | 32 | 16 | 26 | 74 | 1 | 2 | 8 | 11 | 1 | 0 | 7 | 8 |  | ELK-3-204 | MB | 50 | 42 | 3 | 5 | 50 | 21 | 5 | 16 | 0 | 42 | 1 | 0 | 2 | 0 | 3 | 1 | 0 | 4 | 0 | 5 | 84 | 6 | 10 | 100"
+     },
+     "drawn_pct_computed": 100,
+     "computed_label": "Worked out by HuntPlan from New Mexico Department of Game and Fish's published numbers. Not published by New Mexico Department of Game and Fish."
+    },
+    {
+     "year": 2025,
+     "pool": "Outfitter",
+     "applicants": 0,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 0,
+      "2nd": 0,
+      "3rd": 5,
+      "T": 5
+     },
+     "tags": 50,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 0,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 4,
+     "drawn_by_choice": {
+      "1st": 0,
+      "2nd": 0,
+      "3rd": 4,
+      "4th": 0,
+      "T": 4
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 8,
+     "unit_description": "Unit 52 mobility impaired only",
+     "bag": "MB",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2025_draw_odds_complete_report.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (43)",
+      "row": 819,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2025-drawing-odds-complete-report/?wpdmdl=52046",
+      "published": "2025-07-25",
+      "line": "ELK-3-204 | Unit 52 mobility impaired only | MB | 50 | 42 | 13 | 39 | 94 | 39 | 12 | 29 | 80 | 3 | 1 | 5 | 9 | 0 | 0 | 5 | 5 |  | ELK-3-204 | MB | 50 | 43 | 3 | 4 | 50 | 25 | 5 | 13 | 0 | 43 | 0 | 1 | 2 | 0 | 3 | 0 | 0 | 4 | 0 | 4 | 86 | 6 | 8 | 100"
+     }
+    },
+    {
+     "year": 2024,
+     "pool": "Outfitter",
+     "applicants": 1,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 1,
+      "2nd": 0,
+      "3rd": 3,
+      "T": 4
+     },
+     "tags": 50,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 1,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 3,
+     "drawn_by_choice": {
+      "1st": 1,
+      "2nd": 0,
+      "3rd": 2,
+      "4th": 0,
+      "T": 3
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 6,
+     "unit_description": "Unit 52 mobility impaired only",
+     "bag": "MB",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2024_draw_odds_complete_report.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw_4-9-24",
+      "row": 828,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2024-drawing-odds-complete-report/?wpdmdl=48997",
+      "published": "2024-08-02",
+      "line": "ELK-3-204 | Unit 52 mobility impaired only | MB | 50 | 28 | 12 | 38 | 78 | 25 | 11 | 31 | 67 | 2 | 1 | 4 | 7 | 1 | 0 | 3 | 4 |  | ELK-3-204 | MB | 50 | 44 | 3 | 3 | 50 | 22 | 6 | 16 | 0 | 44 | 1 | 0 | 2 | 0 | 3 | 1 | 0 | 2 | 0 | 3 | 88 | 6 | 6 | 100"
+     },
+     "drawn_pct_computed": 100,
+     "computed_label": "Worked out by HuntPlan from New Mexico Department of Game and Fish's published numbers. Not published by New Mexico Department of Game and Fish."
+    },
+    {
+     "year": 2023,
+     "pool": "Outfitter",
+     "applicants": 0,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 0,
+      "2nd": 0,
+      "3rd": 2,
+      "T": 2
+     },
+     "tags": 50,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 0,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 2,
+     "drawn_by_choice": {
+      "1st": 0,
+      "2nd": 0,
+      "3rd": 2,
+      "4th": 0,
+      "T": 2
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 4,
+     "unit_description": "Unit 52 mobility impaired only",
+     "bag": "MB",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2023_draw_odds_complete_report.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (11)",
+      "row": 827,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2023-big-game-draw-odds-complete-report/?wpdmdl=48734",
+      "published": "2024-07-19",
+      "line": "ELK-3-204 | Unit 52 mobility impaired only | MB | 50 | 29 | 9 | 38 | 76 | 29 | 9 | 31 | 69 | 0 | 0 | 5 | 5 | 0 | 0 | 2 | 2 |  | ELK-3-204 | 50 | 25 | 6 | 19 | 0 | 50 | 25 | 6 | 14 | 0 | 45 | 0 | 0 | 3 | 0 | 3 | 0 | 0 | 2 | 0 | 2 | 90 | 6 | 4 | 100"
+     }
+    }
+   ],
+   "not_matched_years": [
+    {
+     "year": 2022,
+     "match": "not matched",
+     "reason": "hunt code ELK-3-204 is not in NMDOW's 2022 drawing odds reports"
+    }
+   ]
+  },
+  {
+   "hunt_id": "BER-1-100",
+   "species": "bear",
+   "residency": "resident",
+   "pool": "Resident",
+   "match": "same code and description",
+   "match_basis": "same hunt code, same unit/description (spacing, dash style, capital letters and a final full stop ignored) and same bag limit where both years print one, in NMDOW's drawing odds reports",
+   "point_system": "NM-BEAR-TURKEY-RANDOM",
+   "no_points_note": "New Mexico has no points, so there is no point level.",
+   "residency_note": null,
+   "years": [
+    {
+     "year": 2026,
+     "pool": "Resident",
+     "applicants": 51,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 51,
+      "2nd": 12,
+      "3rd": 10,
+      "T": 73
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 5,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 100,
+     "unit_description": "Unit 2, Youth Only",
+     "bag": "1B",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2026_bear_turkey_draw_odds.xlsx",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "sheet": "Applicants_To_Draw (8)",
+      "row": 4,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2026-bear-and-turkey-draw-odds-report/?wpdmdl=55353",
+      "published": "2026-05-26",
+      "line": "BER-1-100 | Unit 2, Youth Only | 5 | 53 | 13 | 10 | 76 | 51 | 12 | 10 | 73 | 0 | 1 | 0 | 1 | 2 | 0 | 0 | 2 |  | BER-1-100 | 1B | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2025,
+     "pool": "Resident",
+     "applicants": 59,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 59,
+      "2nd": 8,
+      "3rd": 2,
+      "T": 69
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 5,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 100,
+     "unit_description": "Unit 2, Youth Only",
+     "bag": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2025_bear_turkey_draw_odds.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (38)",
+      "row": 7,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2025-bear-and-turkey-draw-odds-report/?wpdmdl=50810",
+      "published": "2025-04-08",
+      "line": "BER-1-100 | Unit 2, Youth Only | 5 | 60 | 13 | 2 | 75 | 59 | 8 | 2 | 69 | 1 | 3 | 0 | 4 | 0 | 2 | 0 | 2 |  | BER-1-100 | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2024,
+     "pool": "Resident",
+     "applicants": 69,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 69,
+      "2nd": 11,
+      "3rd": 10,
+      "T": 90
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 5,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 100,
+     "unit_description": "Unit 2, Youth Only",
+     "bag": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2024_bear_turkey_draw_odds.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (27)",
+      "row": 6,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2024-bear-and-turkey-draw-odds-report/?wpdmdl=48995",
+      "published": "2024-08-02",
+      "line": "BER-1-100 | Unit 2, Youth Only | 5 | 71 | 11 | 10 | 92 | 69 | 11 | 10 | 90 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |  | BER-1-100 | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2023,
+     "pool": "Resident",
+     "applicants": 66,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 66,
+      "2nd": 4,
+      "3rd": 4,
+      "T": 74
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 5,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 100,
+     "unit_description": "Unit 2, Youth Only.",
+     "bag": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2023_bear_turkey_draw_odds.pdf",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": null,
+      "row": null,
+      "page": 1,
+      "url": "https://wildlife.dgf.nm.gov/download/2023-bear-and-turkey-draw-odds-report/?wpdmdl=48733",
+      "published": "2024-07-19",
+      "line": "BER-1-100 Unit 2, Youth Only. 5 68 4 4 76 66 4 4 74 2 0 0 2 0 0 0 0 100 5 5 0 0 5 100 0 0 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2022,
+     "pool": "Resident",
+     "applicants": 72,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 72,
+      "2nd": 4,
+      "3rd": 5
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 5,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 5,
+     "drawn_by_choice": {
+      "1st": 5,
+      "2nd": 0,
+      "3rd": 0,
+      "4th": 0,
+      "T": 5
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 100,
+     "unit_description": "Unit 2, Youth Only.",
+     "bag": "1B",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2022_bear_turkey_draw_odds.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (9)",
+      "row": 6,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2022-bear-and-turkey-draw-odds-report/?wpdmdl=48731",
+      "published": "2024-07-19",
+      "line": "BER-1-100 | Unit 2, Youth Only. | 5 | 73 | 4 | 5 | 72 | 4 | 5 | 1 | 0 | 0 | 0 | 0 | 0 |  | BER-1-100 | 1B | 5 | 5 | 0 | 0 | 0 | 5 | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 100 | 0 | 0 | 100"
+     },
+     "drawn_pct_computed": 6.9,
+     "computed_label": "Worked out by HuntPlan from New Mexico Department of Game and Fish's published numbers. Not published by New Mexico Department of Game and Fish."
+    }
+   ],
+   "not_matched_years": []
+  },
+  {
+   "hunt_id": "BER-1-100",
+   "species": "bear",
+   "residency": "nonresident",
+   "pool": "Non-Resident",
+   "match": "same code and description",
+   "match_basis": "same hunt code, same unit/description (spacing, dash style, capital letters and a final full stop ignored) and same bag limit where both years print one, in NMDOW's drawing odds reports",
+   "point_system": "NM-BEAR-TURKEY-RANDOM",
+   "no_points_note": "New Mexico has no points, so there is no point level.",
+   "residency_note": null,
+   "years": [
+    {
+     "year": 2026,
+     "pool": "Non-Resident",
+     "applicants": 0,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 0,
+      "2nd": 1,
+      "3rd": 0,
+      "T": 1
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 0,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 0,
+     "unit_description": "Unit 2, Youth Only",
+     "bag": "1B",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2026_bear_turkey_draw_odds.xlsx",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "sheet": "Applicants_To_Draw (8)",
+      "row": 4,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2026-bear-and-turkey-draw-odds-report/?wpdmdl=55353",
+      "published": "2026-05-26",
+      "line": "BER-1-100 | Unit 2, Youth Only | 5 | 53 | 13 | 10 | 76 | 51 | 12 | 10 | 73 | 0 | 1 | 0 | 1 | 2 | 0 | 0 | 2 |  | BER-1-100 | 1B | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2025,
+     "pool": "Non-Resident",
+     "applicants": 1,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 1,
+      "2nd": 3,
+      "3rd": 0,
+      "T": 4
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 0,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 0,
+     "unit_description": "Unit 2, Youth Only",
+     "bag": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2025_bear_turkey_draw_odds.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (38)",
+      "row": 7,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2025-bear-and-turkey-draw-odds-report/?wpdmdl=50810",
+      "published": "2025-04-08",
+      "line": "BER-1-100 | Unit 2, Youth Only | 5 | 60 | 13 | 2 | 75 | 59 | 8 | 2 | 69 | 1 | 3 | 0 | 4 | 0 | 2 | 0 | 2 |  | BER-1-100 | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2024,
+     "pool": "Non-Resident",
+     "applicants": 2,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 2,
+      "2nd": 0,
+      "3rd": 0,
+      "T": 2
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 0,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 0,
+     "unit_description": "Unit 2, Youth Only",
+     "bag": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2024_bear_turkey_draw_odds.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (27)",
+      "row": 6,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2024-bear-and-turkey-draw-odds-report/?wpdmdl=48995",
+      "published": "2024-08-02",
+      "line": "BER-1-100 | Unit 2, Youth Only | 5 | 71 | 11 | 10 | 92 | 69 | 11 | 10 | 90 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |  | BER-1-100 | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2023,
+     "pool": "Non-Resident",
+     "applicants": 2,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 2,
+      "2nd": 0,
+      "3rd": 0,
+      "T": 2
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 0,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 0,
+     "unit_description": "Unit 2, Youth Only.",
+     "bag": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2023_bear_turkey_draw_odds.pdf",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": null,
+      "row": null,
+      "page": 1,
+      "url": "https://wildlife.dgf.nm.gov/download/2023-bear-and-turkey-draw-odds-report/?wpdmdl=48733",
+      "published": "2024-07-19",
+      "line": "BER-1-100 Unit 2, Youth Only. 5 68 4 4 76 66 4 4 74 2 0 0 2 0 0 0 0 100 5 5 0 0 5 100 0 0 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2022,
+     "pool": "Non-Resident",
+     "applicants": 1,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 1,
+      "2nd": 0,
+      "3rd": 0
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 0,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 0,
+     "drawn_by_choice": {
+      "1st": 0,
+      "2nd": 0,
+      "3rd": 0,
+      "4th": 0,
+      "T": 0
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 0,
+     "unit_description": "Unit 2, Youth Only.",
+     "bag": "1B",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2022_bear_turkey_draw_odds.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (9)",
+      "row": 6,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2022-bear-and-turkey-draw-odds-report/?wpdmdl=48731",
+      "published": "2024-07-19",
+      "line": "BER-1-100 | Unit 2, Youth Only. | 5 | 73 | 4 | 5 | 72 | 4 | 5 | 1 | 0 | 0 | 0 | 0 | 0 |  | BER-1-100 | 1B | 5 | 5 | 0 | 0 | 0 | 5 | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 100 | 0 | 0 | 100"
+     },
+     "drawn_pct_computed": 0,
+     "computed_label": "Worked out by HuntPlan from New Mexico Department of Game and Fish's published numbers. Not published by New Mexico Department of Game and Fish."
+    }
+   ],
+   "not_matched_years": []
+  },
+  {
+   "hunt_id": "BER-1-100",
+   "species": "bear",
+   "residency": "combined",
+   "pool": "Outfitter",
+   "match": "same code and description",
+   "match_basis": "same hunt code, same unit/description (spacing, dash style, capital letters and a final full stop ignored) and same bag limit where both years print one, in NMDOW's drawing odds reports",
+   "point_system": "NM-BEAR-TURKEY-RANDOM",
+   "no_points_note": "New Mexico has no points, so there is no point level.",
+   "residency_note": "The Outfitter pool mixes residents and nonresidents who applied with a New Mexico registered outfitter; NMDOW prints it as one pool.",
+   "years": [
+    {
+     "year": 2026,
+     "pool": "Outfitter",
+     "applicants": 2,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 2,
+      "2nd": 0,
+      "3rd": 0,
+      "T": 2
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 0,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 0,
+     "unit_description": "Unit 2, Youth Only",
+     "bag": "1B",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2026_bear_turkey_draw_odds.xlsx",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "sheet": "Applicants_To_Draw (8)",
+      "row": 4,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2026-bear-and-turkey-draw-odds-report/?wpdmdl=55353",
+      "published": "2026-05-26",
+      "line": "BER-1-100 | Unit 2, Youth Only | 5 | 53 | 13 | 10 | 76 | 51 | 12 | 10 | 73 | 0 | 1 | 0 | 1 | 2 | 0 | 0 | 2 |  | BER-1-100 | 1B | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2025,
+     "pool": "Outfitter",
+     "applicants": 0,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 0,
+      "2nd": 2,
+      "3rd": 0,
+      "T": 2
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 0,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 0,
+     "unit_description": "Unit 2, Youth Only",
+     "bag": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2025_bear_turkey_draw_odds.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (38)",
+      "row": 7,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2025-bear-and-turkey-draw-odds-report/?wpdmdl=50810",
+      "published": "2025-04-08",
+      "line": "BER-1-100 | Unit 2, Youth Only | 5 | 60 | 13 | 2 | 75 | 59 | 8 | 2 | 69 | 1 | 3 | 0 | 4 | 0 | 2 | 0 | 2 |  | BER-1-100 | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2024,
+     "pool": "Outfitter",
+     "applicants": 0,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 0,
+      "2nd": 0,
+      "3rd": 0,
+      "T": 0
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 0,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 0,
+     "unit_description": "Unit 2, Youth Only",
+     "bag": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2024_bear_turkey_draw_odds.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (27)",
+      "row": 6,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2024-bear-and-turkey-draw-odds-report/?wpdmdl=48995",
+      "published": "2024-08-02",
+      "line": "BER-1-100 | Unit 2, Youth Only | 5 | 71 | 11 | 10 | 92 | 69 | 11 | 10 | 90 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |  | BER-1-100 | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2023,
+     "pool": "Outfitter",
+     "applicants": 0,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 0,
+      "2nd": 0,
+      "3rd": 0,
+      "T": 0
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 0,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 0,
+     "unit_description": "Unit 2, Youth Only.",
+     "bag": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2023_bear_turkey_draw_odds.pdf",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": null,
+      "row": null,
+      "page": 1,
+      "url": "https://wildlife.dgf.nm.gov/download/2023-bear-and-turkey-draw-odds-report/?wpdmdl=48733",
+      "published": "2024-07-19",
+      "line": "BER-1-100 Unit 2, Youth Only. 5 68 4 4 76 66 4 4 74 2 0 0 2 0 0 0 0 100 5 5 0 0 5 100 0 0 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2022,
+     "pool": "Outfitter",
+     "applicants": 0,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 0,
+      "2nd": 0,
+      "3rd": 0
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 0,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 0,
+     "drawn_by_choice": {
+      "1st": 0,
+      "2nd": 0,
+      "3rd": 0,
+      "4th": 0,
+      "T": 0
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 0,
+     "unit_description": "Unit 2, Youth Only.",
+     "bag": "1B",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2022_bear_turkey_draw_odds.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (9)",
+      "row": 6,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2022-bear-and-turkey-draw-odds-report/?wpdmdl=48731",
+      "published": "2024-07-19",
+      "line": "BER-1-100 | Unit 2, Youth Only. | 5 | 73 | 4 | 5 | 72 | 4 | 5 | 1 | 0 | 0 | 0 | 0 | 0 |  | BER-1-100 | 1B | 5 | 5 | 0 | 0 | 0 | 5 | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 100 | 0 | 0 | 100"
+     }
+    }
+   ],
+   "not_matched_years": []
+  },
+  {
+   "hunt_id": "BER-1-100-Y2027",
+   "species": "bear",
+   "residency": "resident",
+   "pool": "Resident",
+   "match": "same code and description",
+   "match_basis": "NMDOW prints hunt code BER-1-100 in both the 2026-27 and 2027-28 booklets with the same description, licenses and season days; the years are those of BER-1-100 (same hunt code, same unit/description (spacing, dash style, capital letters and a final full stop ignored) and same bag limit where both years print one, in NMDOW's drawing odds reports)",
+   "point_system": "NM-BEAR-TURKEY-RANDOM",
+   "no_points_note": "New Mexico has no points, so there is no point level.",
+   "residency_note": null,
+   "years": [
+    {
+     "year": 2026,
+     "pool": "Resident",
+     "applicants": 51,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 51,
+      "2nd": 12,
+      "3rd": 10,
+      "T": 73
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 5,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 100,
+     "unit_description": "Unit 2, Youth Only",
+     "bag": "1B",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2026_bear_turkey_draw_odds.xlsx",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "sheet": "Applicants_To_Draw (8)",
+      "row": 4,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2026-bear-and-turkey-draw-odds-report/?wpdmdl=55353",
+      "published": "2026-05-26",
+      "line": "BER-1-100 | Unit 2, Youth Only | 5 | 53 | 13 | 10 | 76 | 51 | 12 | 10 | 73 | 0 | 1 | 0 | 1 | 2 | 0 | 0 | 2 |  | BER-1-100 | 1B | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2025,
+     "pool": "Resident",
+     "applicants": 59,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 59,
+      "2nd": 8,
+      "3rd": 2,
+      "T": 69
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 5,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 100,
+     "unit_description": "Unit 2, Youth Only",
+     "bag": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2025_bear_turkey_draw_odds.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (38)",
+      "row": 7,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2025-bear-and-turkey-draw-odds-report/?wpdmdl=50810",
+      "published": "2025-04-08",
+      "line": "BER-1-100 | Unit 2, Youth Only | 5 | 60 | 13 | 2 | 75 | 59 | 8 | 2 | 69 | 1 | 3 | 0 | 4 | 0 | 2 | 0 | 2 |  | BER-1-100 | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2024,
+     "pool": "Resident",
+     "applicants": 69,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 69,
+      "2nd": 11,
+      "3rd": 10,
+      "T": 90
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 5,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 100,
+     "unit_description": "Unit 2, Youth Only",
+     "bag": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2024_bear_turkey_draw_odds.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (27)",
+      "row": 6,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2024-bear-and-turkey-draw-odds-report/?wpdmdl=48995",
+      "published": "2024-08-02",
+      "line": "BER-1-100 | Unit 2, Youth Only | 5 | 71 | 11 | 10 | 92 | 69 | 11 | 10 | 90 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |  | BER-1-100 | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2023,
+     "pool": "Resident",
+     "applicants": 66,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 66,
+      "2nd": 4,
+      "3rd": 4,
+      "T": 74
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 5,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 100,
+     "unit_description": "Unit 2, Youth Only.",
+     "bag": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2023_bear_turkey_draw_odds.pdf",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": null,
+      "row": null,
+      "page": 1,
+      "url": "https://wildlife.dgf.nm.gov/download/2023-bear-and-turkey-draw-odds-report/?wpdmdl=48733",
+      "published": "2024-07-19",
+      "line": "BER-1-100 Unit 2, Youth Only. 5 68 4 4 76 66 4 4 74 2 0 0 2 0 0 0 0 100 5 5 0 0 5 100 0 0 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2022,
+     "pool": "Resident",
+     "applicants": 72,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 72,
+      "2nd": 4,
+      "3rd": 5
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 5,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 5,
+     "drawn_by_choice": {
+      "1st": 5,
+      "2nd": 0,
+      "3rd": 0,
+      "4th": 0,
+      "T": 5
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 100,
+     "unit_description": "Unit 2, Youth Only.",
+     "bag": "1B",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2022_bear_turkey_draw_odds.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (9)",
+      "row": 6,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2022-bear-and-turkey-draw-odds-report/?wpdmdl=48731",
+      "published": "2024-07-19",
+      "line": "BER-1-100 | Unit 2, Youth Only. | 5 | 73 | 4 | 5 | 72 | 4 | 5 | 1 | 0 | 0 | 0 | 0 | 0 |  | BER-1-100 | 1B | 5 | 5 | 0 | 0 | 0 | 5 | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 100 | 0 | 0 | 100"
+     },
+     "drawn_pct_computed": 6.9,
+     "computed_label": "Worked out by HuntPlan from New Mexico Department of Game and Fish's published numbers. Not published by New Mexico Department of Game and Fish."
+    }
+   ],
+   "not_matched_years": [],
+   "agency_hunt_code": "BER-1-100",
+   "description_2026_27": "Unit 2: Any Legal – Youth Only",
+   "description_2027_28": "Unit 2 (Bag Limit: 1 Bear): Any Legal - Youth Only"
+  },
+  {
+   "hunt_id": "BER-1-100-Y2027",
+   "species": "bear",
+   "residency": "nonresident",
+   "pool": "Non-Resident",
+   "match": "same code and description",
+   "match_basis": "NMDOW prints hunt code BER-1-100 in both the 2026-27 and 2027-28 booklets with the same description, licenses and season days; the years are those of BER-1-100 (same hunt code, same unit/description (spacing, dash style, capital letters and a final full stop ignored) and same bag limit where both years print one, in NMDOW's drawing odds reports)",
+   "point_system": "NM-BEAR-TURKEY-RANDOM",
+   "no_points_note": "New Mexico has no points, so there is no point level.",
+   "residency_note": null,
+   "years": [
+    {
+     "year": 2026,
+     "pool": "Non-Resident",
+     "applicants": 0,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 0,
+      "2nd": 1,
+      "3rd": 0,
+      "T": 1
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 0,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 0,
+     "unit_description": "Unit 2, Youth Only",
+     "bag": "1B",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2026_bear_turkey_draw_odds.xlsx",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "sheet": "Applicants_To_Draw (8)",
+      "row": 4,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2026-bear-and-turkey-draw-odds-report/?wpdmdl=55353",
+      "published": "2026-05-26",
+      "line": "BER-1-100 | Unit 2, Youth Only | 5 | 53 | 13 | 10 | 76 | 51 | 12 | 10 | 73 | 0 | 1 | 0 | 1 | 2 | 0 | 0 | 2 |  | BER-1-100 | 1B | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2025,
+     "pool": "Non-Resident",
+     "applicants": 1,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 1,
+      "2nd": 3,
+      "3rd": 0,
+      "T": 4
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 0,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 0,
+     "unit_description": "Unit 2, Youth Only",
+     "bag": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2025_bear_turkey_draw_odds.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (38)",
+      "row": 7,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2025-bear-and-turkey-draw-odds-report/?wpdmdl=50810",
+      "published": "2025-04-08",
+      "line": "BER-1-100 | Unit 2, Youth Only | 5 | 60 | 13 | 2 | 75 | 59 | 8 | 2 | 69 | 1 | 3 | 0 | 4 | 0 | 2 | 0 | 2 |  | BER-1-100 | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2024,
+     "pool": "Non-Resident",
+     "applicants": 2,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 2,
+      "2nd": 0,
+      "3rd": 0,
+      "T": 2
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 0,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 0,
+     "unit_description": "Unit 2, Youth Only",
+     "bag": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2024_bear_turkey_draw_odds.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (27)",
+      "row": 6,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2024-bear-and-turkey-draw-odds-report/?wpdmdl=48995",
+      "published": "2024-08-02",
+      "line": "BER-1-100 | Unit 2, Youth Only | 5 | 71 | 11 | 10 | 92 | 69 | 11 | 10 | 90 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |  | BER-1-100 | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2023,
+     "pool": "Non-Resident",
+     "applicants": 2,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 2,
+      "2nd": 0,
+      "3rd": 0,
+      "T": 2
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 0,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 0,
+     "unit_description": "Unit 2, Youth Only.",
+     "bag": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2023_bear_turkey_draw_odds.pdf",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": null,
+      "row": null,
+      "page": 1,
+      "url": "https://wildlife.dgf.nm.gov/download/2023-bear-and-turkey-draw-odds-report/?wpdmdl=48733",
+      "published": "2024-07-19",
+      "line": "BER-1-100 Unit 2, Youth Only. 5 68 4 4 76 66 4 4 74 2 0 0 2 0 0 0 0 100 5 5 0 0 5 100 0 0 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2022,
+     "pool": "Non-Resident",
+     "applicants": 1,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 1,
+      "2nd": 0,
+      "3rd": 0
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 0,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 0,
+     "drawn_by_choice": {
+      "1st": 0,
+      "2nd": 0,
+      "3rd": 0,
+      "4th": 0,
+      "T": 0
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 0,
+     "unit_description": "Unit 2, Youth Only.",
+     "bag": "1B",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2022_bear_turkey_draw_odds.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (9)",
+      "row": 6,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2022-bear-and-turkey-draw-odds-report/?wpdmdl=48731",
+      "published": "2024-07-19",
+      "line": "BER-1-100 | Unit 2, Youth Only. | 5 | 73 | 4 | 5 | 72 | 4 | 5 | 1 | 0 | 0 | 0 | 0 | 0 |  | BER-1-100 | 1B | 5 | 5 | 0 | 0 | 0 | 5 | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 100 | 0 | 0 | 100"
+     },
+     "drawn_pct_computed": 0,
+     "computed_label": "Worked out by HuntPlan from New Mexico Department of Game and Fish's published numbers. Not published by New Mexico Department of Game and Fish."
+    }
+   ],
+   "not_matched_years": [],
+   "agency_hunt_code": "BER-1-100",
+   "description_2026_27": "Unit 2: Any Legal – Youth Only",
+   "description_2027_28": "Unit 2 (Bag Limit: 1 Bear): Any Legal - Youth Only"
+  },
+  {
+   "hunt_id": "BER-1-100-Y2027",
+   "species": "bear",
+   "residency": "combined",
+   "pool": "Outfitter",
+   "match": "same code and description",
+   "match_basis": "NMDOW prints hunt code BER-1-100 in both the 2026-27 and 2027-28 booklets with the same description, licenses and season days; the years are those of BER-1-100 (same hunt code, same unit/description (spacing, dash style, capital letters and a final full stop ignored) and same bag limit where both years print one, in NMDOW's drawing odds reports)",
+   "point_system": "NM-BEAR-TURKEY-RANDOM",
+   "no_points_note": "New Mexico has no points, so there is no point level.",
+   "residency_note": "The Outfitter pool mixes residents and nonresidents who applied with a New Mexico registered outfitter; NMDOW prints it as one pool.",
+   "years": [
+    {
+     "year": 2026,
+     "pool": "Outfitter",
+     "applicants": 2,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 2,
+      "2nd": 0,
+      "3rd": 0,
+      "T": 2
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 0,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 0,
+     "unit_description": "Unit 2, Youth Only",
+     "bag": "1B",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2026_bear_turkey_draw_odds.xlsx",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "sheet": "Applicants_To_Draw (8)",
+      "row": 4,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2026-bear-and-turkey-draw-odds-report/?wpdmdl=55353",
+      "published": "2026-05-26",
+      "line": "BER-1-100 | Unit 2, Youth Only | 5 | 53 | 13 | 10 | 76 | 51 | 12 | 10 | 73 | 0 | 1 | 0 | 1 | 2 | 0 | 0 | 2 |  | BER-1-100 | 1B | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2025,
+     "pool": "Outfitter",
+     "applicants": 0,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 0,
+      "2nd": 2,
+      "3rd": 0,
+      "T": 2
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 0,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 0,
+     "unit_description": "Unit 2, Youth Only",
+     "bag": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2025_bear_turkey_draw_odds.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (38)",
+      "row": 7,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2025-bear-and-turkey-draw-odds-report/?wpdmdl=50810",
+      "published": "2025-04-08",
+      "line": "BER-1-100 | Unit 2, Youth Only | 5 | 60 | 13 | 2 | 75 | 59 | 8 | 2 | 69 | 1 | 3 | 0 | 4 | 0 | 2 | 0 | 2 |  | BER-1-100 | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2024,
+     "pool": "Outfitter",
+     "applicants": 0,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 0,
+      "2nd": 0,
+      "3rd": 0,
+      "T": 0
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 0,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 0,
+     "unit_description": "Unit 2, Youth Only",
+     "bag": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2024_bear_turkey_draw_odds.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (27)",
+      "row": 6,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2024-bear-and-turkey-draw-odds-report/?wpdmdl=48995",
+      "published": "2024-08-02",
+      "line": "BER-1-100 | Unit 2, Youth Only | 5 | 71 | 11 | 10 | 92 | 69 | 11 | 10 | 90 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |  | BER-1-100 | 5 | 5 | 0 | 0 | 5 | 100 | 0 | 0 | 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2023,
+     "pool": "Outfitter",
+     "applicants": 0,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 0,
+      "2nd": 0,
+      "3rd": 0,
+      "T": 0
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": null,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 0,
+     "drawn_by_choice": null,
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 0,
+     "unit_description": "Unit 2, Youth Only.",
+     "bag": null,
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2023_bear_turkey_draw_odds.pdf",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": null,
+      "row": null,
+      "page": 1,
+      "url": "https://wildlife.dgf.nm.gov/download/2023-bear-and-turkey-draw-odds-report/?wpdmdl=48733",
+      "published": "2024-07-19",
+      "line": "BER-1-100 Unit 2, Youth Only. 5 68 4 4 76 66 4 4 74 2 0 0 2 0 0 0 0 100 5 5 0 0 5 100 0 0 100"
+     },
+     "drawn_null_reason": "This report prints only the total drawn in each pool, not split by choice."
+    },
+    {
+     "year": 2022,
+     "pool": "Outfitter",
+     "applicants": 0,
+     "applicants_kind": "first-choice applicants in this pool",
+     "applicants_by_choice": {
+      "1st": 0,
+      "2nd": 0,
+      "3rd": 0
+     },
+     "tags": 5,
+     "tags_scope": "licenses for the whole hunt (NMDOW prints no license number per pool)",
+     "drawn": 0,
+     "drawn_kind": "licenses drawn in this pool on a first choice",
+     "drawn_all_choices": 0,
+     "drawn_by_choice": {
+      "1st": 0,
+      "2nd": 0,
+      "3rd": 0,
+      "4th": 0,
+      "T": 0
+     },
+     "odds_pct_published": null,
+     "odds_pct_null_reason": "NMDOW prints no odds percentage; its percent columns are each pool's share of the hunt's licenses.",
+     "pool_share_of_licenses_pct_printed": 0,
+     "unit_description": "Unit 2, Youth Only.",
+     "bag": "1B",
+     "lowest_point_level_drawn": null,
+     "by_point_level": [],
+     "source": {
+      "file": "NM_2022_bear_turkey_draw_odds.xlsx",
+      "folder": "_planner/NM/sources/raw",
+      "sheet": "Applicants_To_Draw (9)",
+      "row": 6,
+      "page": null,
+      "url": "https://wildlife.dgf.nm.gov/download/2022-bear-and-turkey-draw-odds-report/?wpdmdl=48731",
+      "published": "2024-07-19",
+      "line": "BER-1-100 | Unit 2, Youth Only. | 5 | 73 | 4 | 5 | 72 | 4 | 5 | 1 | 0 | 0 | 0 | 0 | 0 |  | BER-1-100 | 1B | 5 | 5 | 0 | 0 | 0 | 5 | 5 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 100 | 0 | 0 | 100"
+     }
+    }
+   ],
+   "not_matched_years": [],
+   "agency_hunt_code": "BER-1-100",
+   "description_2026_27": "Unit 2: Any Legal – Youth Only",
+   "description_2027_28": "Unit 2 (Bag Limit: 1 Bear): Any Legal - Youth Only"
+  },
+  {
+   "hunt_id": "DER-30-B1-FAD-PUB",
+   "species": "deer",
+   "residency": "combined",
+   "pool": null,
+   "match": "not matched",
+   "match_basis": "This 2027-28 hunt has a new NMDOW hunt code. NMDOW's drawing odds reports (2022-2026) use the old codes, and NMDOW prints no full list of old and new codes (its hunt code change summary gives three examples), so no earlier year is joined.",
+   "point_system": "NM-BIG-GAME-RANDOM",
+   "years": [],
+   "not_matched_years": [
+    {
+     "year": 2026,
+     "match": "not matched",
+     "reason": "This 2027-28 hunt has a new NMDOW hunt code. NMDOW's drawing odds reports (2022-2026) use the old codes, and NMDOW prints no full list of old and new codes (its hunt code change summary gives three examples), so no earlier year is joined."
+    },
+    {
+     "year": 2025,
+     "match": "not matched",
+     "reason": "This 2027-28 hunt has a new NMDOW hunt code. NMDOW's drawing odds reports (2022-2026) use the old codes, and NMDOW prints no full list of old and new codes (its hunt code change summary gives three examples), so no earlier year is joined."
+    },
+    {
+     "year": 2024,
+     "match": "not matched",
+     "reason": "This 2027-28 hunt has a new NMDOW hunt code. NMDOW's drawing odds reports (2022-2026) use the old codes, and NMDOW prints no full list of old and new codes (its hunt code change summary gives three examples), so no earlier year is joined."
+    },
+    {
+     "year": 2023,
+     "match": "not matched",
+     "reason": "This 2027-28 hunt has a new NMDOW hunt code. NMDOW's drawing odds reports (2022-2026) use the old codes, and NMDOW prints no full list of old and new codes (its hunt code change summary gives three examples), so no earlier year is joined."
+    },
+    {
+     "year": 2022,
+     "match": "not matched",
+     "reason": "This 2027-28 hunt has a new NMDOW hunt code. NMDOW's drawing odds reports (2022-2026) use the old codes, and NMDOW prints no full list of old and new codes (its hunt code change summary gives three examples), so no earlier year is joined."
+    }
+   ],
+   "crosswalk_source": {
+    "file": "NM_Summary-of-Hunt-Code-Changes-4-9-2026.pdf",
+    "folder": "NMHUNTPLAN/sources/raw",
+    "page": 1
+   }
+  },
+  {
+   "hunt_id": "ELK-2-B1-ES-PUB",
+   "species": "elk",
+   "residency": "combined",
+   "pool": null,
+   "match": "not matched",
+   "match_basis": "This 2027-28 hunt has a new NMDOW hunt code. NMDOW's drawing odds reports (2022-2026) use the old codes, and NMDOW prints no full list of old and new codes (its hunt code change summary gives three examples), so no earlier year is joined.",
+   "point_system": "NM-BIG-GAME-RANDOM",
+   "years": [],
+   "not_matched_years": [
+    {
+     "year": 2026,
+     "match": "not matched",
+     "reason": "This 2027-28 hunt has a new NMDOW hunt code. NMDOW's drawing odds reports (2022-2026) use the old codes, and NMDOW prints no full list of old and new codes (its hunt code change summary gives three examples), so no earlier year is joined."
+    },
+    {
+     "year": 2025,
+     "match": "not matched",
+     "reason": "This 2027-28 hunt has a new NMDOW hunt code. NMDOW's drawing odds reports (2022-2026) use the old codes, and NMDOW prints no full list of old and new codes (its hunt code change summary gives three examples), so no earlier year is joined."
+    },
+    {
+     "year": 2024,
+     "match": "not matched",
+     "reason": "This 2027-28 hunt has a new NMDOW hunt code. NMDOW's drawing odds reports (2022-2026) use the old codes, and NMDOW prints no full list of old and new codes (its hunt code change summary gives three examples), so no earlier year is joined."
+    },
+    {
+     "year": 2023,
+     "match": "not matched",
+     "reason": "This 2027-28 hunt has a new NMDOW hunt code. NMDOW's drawing odds reports (2022-2026) use the old codes, and NMDOW prints no full list of old and new codes (its hunt code change summary gives three examples), so no earlier year is joined."
+    },
+    {
+     "year": 2022,
+     "match": "not matched",
+     "reason": "This 2027-28 hunt has a new NMDOW hunt code. NMDOW's drawing odds reports (2022-2026) use the old codes, and NMDOW prints no full list of old and new codes (its hunt code change summary gives three examples), so no earlier year is joined."
+    }
+   ],
+   "crosswalk_source": {
+    "file": "NM_Summary-of-Hunt-Code-Changes-4-9-2026.pdf",
+    "folder": "NMHUNTPLAN/sources/raw",
+    "page": 1
+   }
+  }
+ ],
+ "costs": [
+  {
+   "residency": "resident",
+   "item": "license",
+   "agency_name": "Game-Hunting License",
+   "species": null,
+   "amount": 25,
+   "required_for": [
+    "hunting (the fee sheet's base hunting license)"
+   ],
+   "season_year": "2027-28",
+   "source": {
+    "file": "2027-2028-OTC-License-Fees.pdf",
+    "folder": "NMHUNTPLAN/sources/raw",
+    "page": 1,
+    "url": "https://wildlife.dgf.nm.gov/download/2027-2028-over-the-counter-otc-license-fees/?wpdmdl=57206",
+    "label": "Game-Hunting License",
+    "heading": null,
+    "line": "Game-Hunting License $25 $90"
+   },
+   "cost_id": "NM-R-otc-game-hunting-license",
+   "draw_ids": null,
+   "draw_ids_null_reason": "An over-the-counter fee; each hunt that needs it names it in hunt_features.cost_ids."
+  },
+  {
+   "residency": "nonresident",
+   "item": "license",
+   "agency_name": "Game-Hunting License",
+   "species": null,
+   "amount": 90,
+   "required_for": [
+    "hunting (the fee sheet's base hunting license)"
+   ],
+   "season_year": "2027-28",
+   "source": {
+    "file": "2027-2028-OTC-License-Fees.pdf",
+    "folder": "NMHUNTPLAN/sources/raw",
+    "page": 1,
+    "url": "https://wildlife.dgf.nm.gov/download/2027-2028-over-the-counter-otc-license-fees/?wpdmdl=57206",
+    "label": "Game-Hunting License",
+    "heading": null,
+    "line": "Game-Hunting License $25 $90"
+   },
+   "cost_id": "NM-NR-otc-game-hunting-license",
+   "draw_ids": null,
+   "draw_ids_null_reason": "An over-the-counter fee; each hunt that needs it names it in hunt_features.cost_ids."
+  },
+  {
+   "residency": "resident",
+   "item": "validation",
+   "agency_name": "Habitat Management and Access Validation*",
+   "species": null,
+   "amount": 4,
+   "required_for": [
+    "* Mandatory for hunting, fishing and trapping. This validation does not replace habitat stamp."
+   ],
+   "season_year": "2027-28",
+   "source": {
+    "file": "2027-2028-OTC-License-Fees.pdf",
+    "folder": "NMHUNTPLAN/sources/raw",
+    "page": 1,
+    "url": "https://wildlife.dgf.nm.gov/download/2027-2028-over-the-counter-otc-license-fees/?wpdmdl=57206",
+    "label": "Habitat Management and Access Validation*",
+    "heading": null,
+    "line": "Habitat Management and Access Validation* $4 $4"
+   },
+   "cost_id": "NM-R-otc-habitat-management-and-access-validation",
+   "draw_ids": null,
+   "draw_ids_null_reason": "An over-the-counter fee; each hunt that needs it names it in hunt_features.cost_ids."
+  },
+  {
+   "residency": "nonresident",
+   "item": "validation",
+   "agency_name": "Habitat Management and Access Validation*",
+   "species": null,
+   "amount": 4,
+   "required_for": [
+    "* Mandatory for hunting, fishing and trapping. This validation does not replace habitat stamp."
+   ],
+   "season_year": "2027-28",
+   "source": {
+    "file": "2027-2028-OTC-License-Fees.pdf",
+    "folder": "NMHUNTPLAN/sources/raw",
+    "page": 1,
+    "url": "https://wildlife.dgf.nm.gov/download/2027-2028-over-the-counter-otc-license-fees/?wpdmdl=57206",
+    "label": "Habitat Management and Access Validation*",
+    "heading": null,
+    "line": "Habitat Management and Access Validation* $4 $4"
+   },
+   "cost_id": "NM-NR-otc-habitat-management-and-access-validation",
+   "draw_ids": null,
+   "draw_ids_null_reason": "An over-the-counter fee; each hunt that needs it names it in hunt_features.cost_ids."
+  },
+  {
+   "residency": "resident",
+   "item": "tag",
+   "agency_name": "Bear License",
+   "species": "bear",
+   "amount": 58,
+   "required_for": [
+    "bear (also needed with a bear draw permit)"
+   ],
+   "season_year": "2027-28",
+   "source": {
+    "file": "2027-2028-OTC-License-Fees.pdf",
+    "folder": "NMHUNTPLAN/sources/raw",
+    "page": 1,
+    "url": "https://wildlife.dgf.nm.gov/download/2027-2028-over-the-counter-otc-license-fees/?wpdmdl=57206",
+    "label": "Bear License",
+    "heading": null,
+    "line": "Bear License $58 $360"
+   },
+   "cost_id": "NM-R-otc-bear-license",
+   "draw_ids": null,
+   "draw_ids_null_reason": "An over-the-counter fee; each hunt that needs it names it in hunt_features.cost_ids."
+  },
+  {
+   "residency": "nonresident",
+   "item": "tag",
+   "agency_name": "Bear License",
+   "species": "bear",
+   "amount": 360,
+   "required_for": [
+    "bear (also needed with a bear draw permit)"
+   ],
+   "season_year": "2027-28",
+   "source": {
+    "file": "2027-2028-OTC-License-Fees.pdf",
+    "folder": "NMHUNTPLAN/sources/raw",
+    "page": 1,
+    "url": "https://wildlife.dgf.nm.gov/download/2027-2028-over-the-counter-otc-license-fees/?wpdmdl=57206",
+    "label": "Bear License",
+    "heading": null,
+    "line": "Bear License $58 $360"
+   },
+   "cost_id": "NM-NR-otc-bear-license",
+   "draw_ids": null,
+   "draw_ids_null_reason": "An over-the-counter fee; each hunt that needs it names it in hunt_features.cost_ids."
+  },
+  {
+   "residency": "resident",
+   "item": "tag",
+   "agency_name": "Quality or High-Demand Elk License: ES",
+   "species": "elk",
+   "amount": 100,
+   "required_for": [
+    "quality or high-demand elk draw, either sex"
+   ],
+   "season_year": "2027-28",
+   "source": {
+    "file": "2027-2028-Draw-Licenses-and-Fees.pdf",
+    "folder": "NMHUNTPLAN/sources/raw",
+    "page": 1,
+    "url": "https://wildlife.dgf.nm.gov/download/2027-2028-draw-licenses-and-fees/?wpdmdl=57207",
+    "label": "ES",
+    "heading": "Quality or High-Demand Elk License",
+    "line": "ES $100 $998"
+   },
+   "includes": "the nonrefundable application fee ($7 resident, $13 nonresident)",
+   "cost_id": "NM-R-draw-quality-or-high-demand-elk-license-es",
+   "draw_ids": [
+    "NM-DRAW2-BIG-GAME-2027"
+   ]
+  },
+  {
+   "residency": "nonresident",
+   "item": "tag",
+   "agency_name": "Quality or High-Demand Elk License: ES",
+   "species": "elk",
+   "amount": 998,
+   "required_for": [
+    "quality or high-demand elk draw, either sex"
+   ],
+   "season_year": "2027-28",
+   "source": {
+    "file": "2027-2028-Draw-Licenses-and-Fees.pdf",
+    "folder": "NMHUNTPLAN/sources/raw",
+    "page": 1,
+    "url": "https://wildlife.dgf.nm.gov/download/2027-2028-draw-licenses-and-fees/?wpdmdl=57207",
+    "label": "ES",
+    "heading": "Quality or High-Demand Elk License",
+    "line": "ES $100 $998"
+   },
+   "includes": "the nonrefundable application fee ($7 resident, $13 nonresident)",
+   "cost_id": "NM-NR-draw-quality-or-high-demand-elk-license-es",
+   "draw_ids": [
+    "NM-DRAW2-BIG-GAME-2027"
+   ]
+  },
+  {
+   "residency": "resident",
+   "item": "tag",
+   "agency_name": "Deer License: Standard (S)",
+   "species": "deer",
+   "amount": 60,
+   "required_for": [
+    "standard deer draw"
+   ],
+   "season_year": "2027-28",
+   "source": {
+    "file": "2027-2028-Draw-Licenses-and-Fees.pdf",
+    "folder": "NMHUNTPLAN/sources/raw",
+    "page": 1,
+    "url": "https://wildlife.dgf.nm.gov/download/2027-2028-draw-licenses-and-fees/?wpdmdl=57207",
+    "label": "Standard (S)",
+    "heading": "Deer License",
+    "line": "Standard (S) $60 $398"
+   },
+   "includes": "the nonrefundable application fee ($7 resident, $13 nonresident)",
+   "cost_id": "NM-R-draw-deer-license-standard-s",
+   "draw_ids": [
+    "NM-DRAW2-BIG-GAME-2027"
+   ]
+  },
+  {
+   "residency": "nonresident",
+   "item": "tag",
+   "agency_name": "Deer License: Standard (S)",
+   "species": "deer",
+   "amount": 398,
+   "required_for": [
+    "standard deer draw"
+   ],
+   "season_year": "2027-28",
+   "source": {
+    "file": "2027-2028-Draw-Licenses-and-Fees.pdf",
+    "folder": "NMHUNTPLAN/sources/raw",
+    "page": 1,
+    "url": "https://wildlife.dgf.nm.gov/download/2027-2028-draw-licenses-and-fees/?wpdmdl=57207",
+    "label": "Standard (S)",
+    "heading": "Deer License",
+    "line": "Standard (S) $60 $398"
+   },
+   "includes": "the nonrefundable application fee ($7 resident, $13 nonresident)",
+   "cost_id": "NM-NR-draw-deer-license-standard-s",
+   "draw_ids": [
+    "NM-DRAW2-BIG-GAME-2027"
+   ]
+  },
+  {
+   "residency": "resident",
+   "item": "application fee",
+   "agency_name": "Bear Permit (application fee only)",
+   "species": "bear",
+   "amount": 7,
+   "required_for": [
+    "bear draw permit application"
+   ],
+   "season_year": "2027-28",
+   "source": {
+    "file": "2027-2028-Draw-Licenses-and-Fees.pdf",
+    "folder": "NMHUNTPLAN/sources/raw",
+    "page": 1,
+    "url": "https://wildlife.dgf.nm.gov/download/2027-2028-draw-licenses-and-fees/?wpdmdl=57207",
+    "label": "Bear Permit (application fee only)",
+    "heading": null,
+    "line": "Bear Permit (application fee only) $7 $13"
+   },
+   "cost_id": "NM-R-draw-bear-permit-application-fee-only",
+   "draw_ids": [
+    "NM-DRAW1-BEAR-TURKEY-2027"
+   ]
+  },
+  {
+   "residency": "nonresident",
+   "item": "application fee",
+   "agency_name": "Bear Permit (application fee only)",
+   "species": "bear",
+   "amount": 13,
+   "required_for": [
+    "bear draw permit application"
+   ],
+   "season_year": "2027-28",
+   "source": {
+    "file": "2027-2028-Draw-Licenses-and-Fees.pdf",
+    "folder": "NMHUNTPLAN/sources/raw",
+    "page": 1,
+    "url": "https://wildlife.dgf.nm.gov/download/2027-2028-draw-licenses-and-fees/?wpdmdl=57207",
+    "label": "Bear Permit (application fee only)",
+    "heading": null,
+    "line": "Bear Permit (application fee only) $7 $13"
+   },
+   "cost_id": "NM-NR-draw-bear-permit-application-fee-only",
+   "draw_ids": [
+    "NM-DRAW1-BEAR-TURKEY-2027"
+   ]
+  }
+ ],
+ "hunt_features": [
+  {
+   "hunt_id": "DER-3-286",
+   "hunt_key": "DER-3-286",
+   "year": 2026,
+   "season_year": "2026-27",
+   "plan_for": false,
+   "plan_for_note": "a 2026-27 hunt (old hunt code), kept for its draw history",
+   "species": "deer",
+   "name": "Unit 27: Muzzle",
+   "season_type": "controlled",
+   "licence_type": "public draw licence",
+   "units": [
+    "27"
+   ],
+   "weapon": "muzzle",
+   "weapon_classes": [
+    "muzzleloader"
+   ],
+   "weapon_classes_label": "HuntPlan's grouping of the agency's weapon words, for the weapon filter. The agency's words are in 'weapon'.",
+   "season_months": [
+    "October",
+    "November"
+   ],
+   "season_months_basis": "the months the agency's printed season dates fall in",
+   "season_dates_text": [
+    "Oct. 31-Nov.4"
+   ],
+   "bag": "FAWTD",
+   "bag_meaning": "Fork-antlered white-tailed deer.",
+   "tags_total": 50,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "restrictions_printed": [],
+   "draw_ids": [
+    "NM-DRAW2-BIG-GAME-2026"
+   ],
+   "otc": false,
+   "otc_by_residency": {
+    "resident": false,
+    "nonresident": false
+   },
+   "otc_basis": "every sale this hunt is in (draws.json) is a drawing",
+   "youth_only": false,
+   "private_land_only": false,
+   "private_land_basis": null,
+   "landowner_only": false,
+   "designations": [],
+   "trophy_or_quality": "Q: Quality hunt",
+   "trophy_or_quality_source": {
+    "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+    "folder": "NMHUNTPLAN/sources/raw",
+    "page": 52,
+    "quote": "Fee Types for Deer Draw Licenses (see glossary, pages 158–163) Resident and non-resident fees are listed on page 17. S Standard hunt Q Quality hunt HD High–demand hunt Q/HD Quality and high–demand hunt combination",
+    "hunt_page": 61,
+    "hunt_line": "Muzzle Oct. 31-Nov.4 DER-3-286 Q 50 FAWTD",
+    "definitions": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "page": 162,
+      "quote": "Quality (Q) Hunt: These hunts are designed to increase opportunities for successful harvest, provide wider selections of mature deer or elk, and/or provide a pleasurable experience based on timing of the hunt and/or hunter density."
+     }
+    ]
+   },
+   "trophy_or_quality_note": "NMDOW's fee type is a quality and demand label set by the agency, not a trophy score.",
+   "trophy_indicators": [],
+   "harvest_year": "2025-26",
+   "harvest_success_published": 21,
+   "harvest_match": "same hunt code in NMDOW's 2025-26 harvest report (codes are the same in the 2025-26 and 2026-27 seasons under the 2023-2027 rule), license type Public",
+   "harvest_licenses_sold": 50,
+   "harvest_extra": {
+    "estimated_harvest_bucks": 8,
+    "estimated_harvest_does": 0,
+    "satisfaction_rating": 3,
+    "days_hunted": 3.7
+   },
+   "harvest_source": {
+    "file": "NM_2025-2026_deer_harvest_report.pdf",
+    "folder": "NMHUNTPLAN/sources/raw",
+    "page": 10,
+    "line": "REG Muzzleloader DER-3-286 11/1-11/5 FAWTD 50 49 98% 40 21% 8 0 3.0 3.7",
+    "loaded_in": "NMHUNTPLAN/data/NM_2025_harvest_by_hunt.json"
+   },
+   "wilderness": null,
+   "wilderness_null_reason": "The hunt's area text in the booklet does not name a wilderness.",
+   "wilderness_measured_by_unit": [
+    {
+     "unit": "27",
+     "wilderness": []
+    }
+   ],
+   "wilderness_measured_label": "Measured by HuntPlan from map files (BLM land ownership, BLM and USFS wilderness layers) in NMHUNTPLAN/data/NM_unit_profiles.json. Not published by New Mexico Department of Game and Fish.",
+   "public_land_pct_published": null,
+   "public_land_null_reason": "NMDOW does not publish a public-land share for a hunt or a unit.",
+   "public_land_words": null,
+   "public_land_measured_by_unit": [
+    {
+     "unit": "27",
+     "ownership_pct": {
+      "Bureau of Land Management": 37.7,
+      "private": 32.3,
+      "New Mexico state land": 19.5,
+      "Forest Service": 10.3,
+      "military": 0.2
+     },
+     "area_sq_mi": 1036
+    }
+   ],
+   "public_land_measured_label": "Measured by HuntPlan from map files (BLM land ownership, BLM and USFS wilderness layers) in NMHUNTPLAN/data/NM_unit_profiles.json. Not published by New Mexico Department of Game and Fish.",
+   "source": {
+    "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+    "page": 61,
+    "line": "Muzzle Oct. 31-Nov.4 DER-3-286 Q 50 FAWTD"
+   },
+   "cost_ids": {
+    "resident": [],
+    "nonresident": []
+   },
+   "cost_ids_note": "NMDOW's 2026-27 prices are not loaded (the planner plans for the 2027-28 hunts)"
+  },
+  {
+   "hunt_id": "ELK-3-204",
+   "hunt_key": "ELK-3-204",
+   "year": 2026,
+   "season_year": "2026-27",
+   "plan_for": false,
+   "plan_for_note": "a 2026-27 hunt (old hunt code), kept for its draw history",
+   "species": "elk",
+   "name": "Unit 52: Muzzle - Mobility Impaired Only",
+   "season_type": "controlled",
+   "licence_type": "public draw licence",
+   "units": [
+    "52"
+   ],
+   "weapon": "muzzle",
+   "weapon_classes": [
+    "muzzleloader"
+   ],
+   "weapon_classes_label": "HuntPlan's grouping of the agency's weapon words, for the weapon filter. The agency's words are in 'weapon'.",
+   "season_months": [
+    "October"
+   ],
+   "season_months_basis": "the months the agency's printed season dates fall in",
+   "season_dates_text": [
+    "Oct. 10-14"
+   ],
+   "bag": "MB",
+   "bag_meaning": "Mature bull. A spike bull is not legal.",
+   "tags_total": 50,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "restrictions_printed": [
+    "Mobility Impaired Only"
+   ],
+   "draw_ids": [
+    "NM-DRAW2-BIG-GAME-2026"
+   ],
+   "otc": false,
+   "otc_by_residency": {
+    "resident": false,
+    "nonresident": false
+   },
+   "otc_basis": "every sale this hunt is in (draws.json) is a drawing",
+   "youth_only": false,
+   "private_land_only": false,
+   "private_land_basis": null,
+   "landowner_only": false,
+   "designations": [],
+   "trophy_or_quality": null,
+   "trophy_or_quality_null_reason": "NMDOW's fee type for this hunt is Standard (S)",
+   "fee_type": "S: Standard hunt",
+   "fee_type_source": {
+    "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+    "folder": "NMHUNTPLAN/sources/raw",
+    "page": 70,
+    "quote": "Fee Types for Elk Draw Licenses (see glossary, pages 158–163) Resident and non-resident fees are listed on page 17. S Standard hunt Q Quality hunt HD High–demand hunt Q/HD Quality and high–demand hunt combination",
+    "definitions": [
+     {
+      "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "page": 163,
+      "quote": "Standard (S) Hunt: Deer or elk hunts which are charged a regular license fee rather than a quality or high-demand fee."
+     }
+    ]
+   },
+   "trophy_indicators": [
+    {
+     "name": "bull:cow:calf ratio",
+     "value": "38:100:35",
+     "year": "2025-26",
+     "herd_unit": "Chama / San Antonio Herd Unit (GMU's 4,5B,50,51,52)",
+     "gmus_text": "4,5B,50,51,52",
+     "population_estimate_text": "25,300-29,000",
+     "unit_match_note": "HuntPlan read the panel's unit list ('6A-C' as 6A, 6B, 6C) to find this hunt's units",
+     "source": {
+      "file": "NM_2025-2026_elk_harvest_report.pdf",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "page": 2,
+      "panel_lines": [
+       "Chama / San Antonio Herd Unit (GMU's 4,5B,50,51,52)",
+       "popn est. bull:cow:calf ratio",
+       "25,300-29,000 38:100:35",
+       "sustainable harvest",
+       "bulls cows",
+       "1690-2200 2070-2370"
+      ],
+      "loaded_in": "NMHUNTPLAN/data/NM_2025_harvest_by_hunt.json"
+     }
+    }
+   ],
+   "harvest_year": "2025-26",
+   "harvest_success_published": 27,
+   "harvest_match": "same hunt code in NMDOW's 2025-26 harvest report (codes are the same in the 2025-26 and 2026-27 seasons under the 2023-2027 rule), license type Public",
+   "harvest_licenses_sold": 50,
+   "harvest_extra": {
+    "estimated_harvest_bulls": 13,
+    "estimated_harvest_cows": 0,
+    "satisfaction_rating": 3.12,
+    "days_hunted": 3.51
+   },
+   "harvest_source": {
+    "file": "NM_2025-2026_elk_harvest_report.pdf",
+    "folder": "NMHUNTPLAN/sources/raw",
+    "page": 2,
+    "line": "MIP ELK-3-204 muzzleloader Oct 11-15 MB 50 43 86% 27% 13 0 3.12 3.51",
+    "loaded_in": "NMHUNTPLAN/data/NM_2025_harvest_by_hunt.json"
+   },
+   "wilderness": null,
+   "wilderness_null_reason": "The hunt's area text in the booklet does not name a wilderness.",
+   "wilderness_measured_by_unit": [
+    {
+     "unit": "52",
+     "wilderness": [
+      {
+       "name": "Cruces Basin Wilderness",
+       "pct_of_unit": 7
+      },
+      {
+       "name": "Rìo San Antonio Wilderness",
+       "pct_of_unit": 3.5
+      }
+     ]
+    }
+   ],
+   "wilderness_measured_label": "Measured by HuntPlan from map files (BLM land ownership, BLM and USFS wilderness layers) in NMHUNTPLAN/data/NM_unit_profiles.json. Not published by New Mexico Department of Game and Fish.",
+   "public_land_pct_published": null,
+   "public_land_null_reason": "NMDOW does not publish a public-land share for a hunt or a unit.",
+   "public_land_words": null,
+   "public_land_measured_by_unit": [
+    {
+     "unit": "52",
+     "ownership_pct": {
+      "Forest Service": 75.6,
+      "Bureau of Land Management": 13.9,
+      "private": 7.9,
+      "New Mexico state land": 2.6
+     },
+     "area_sq_mi": 420
+    }
+   ],
+   "public_land_measured_label": "Measured by HuntPlan from map files (BLM land ownership, BLM and USFS wilderness layers) in NMHUNTPLAN/data/NM_unit_profiles.json. Not published by New Mexico Department of Game and Fish.",
+   "source": {
+    "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+    "page": 89,
+    "line": "Muzzle - Mobility Oct. 10-14 ELK-3-204 S 50 MB\nImpaired Only"
+   },
+   "cost_ids": {
+    "resident": [],
+    "nonresident": []
+   },
+   "cost_ids_note": "NMDOW's 2026-27 prices are not loaded (the planner plans for the 2027-28 hunts)"
+  },
+  {
+   "hunt_id": "BER-1-100",
+   "hunt_key": "BER-1-100",
+   "year": 2026,
+   "season_year": "2026-27",
+   "plan_for": false,
+   "plan_for_note": "a 2026-27 hunt (old hunt code), kept for its draw history",
+   "species": "bear",
+   "name": "Unit 2: Any Legal – Youth Only",
+   "season_type": "controlled",
+   "licence_type": "draw permit (an over-the-counter bear licence is also required)",
+   "units": [
+    "2"
+   ],
+   "weapon": "any legal",
+   "weapon_classes": [
+    "any legal sporting arm"
+   ],
+   "weapon_classes_label": "HuntPlan's grouping of the agency's weapon words, for the weapon filter. The agency's words are in 'weapon'.",
+   "season_months": [
+    "August"
+   ],
+   "season_months_basis": "the months the agency's printed season dates fall in",
+   "season_dates_text": [
+    "Aug. 1–31"
+   ],
+   "bag": "The bag limit is one bear. No cub younger than one year old or any female accompanied by a cub(s) may be taken.",
+   "bag_meaning": null,
+   "tags_total": 5,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "restrictions_printed": [
+    "Youth Only"
+   ],
+   "draw_ids": [
+    "NM-DRAW1-BEAR-TURKEY-2026"
+   ],
+   "otc": false,
+   "otc_by_residency": {
+    "resident": false,
+    "nonresident": false
+   },
+   "otc_basis": "every sale this hunt is in (draws.json) is a drawing",
+   "youth_only": true,
+   "youth_source": {
+    "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+    "page": 126,
+    "line": "Any Legal – Youth Only Aug. 1–31 BER–1–100 5"
+   },
+   "private_land_only": false,
+   "private_land_basis": null,
+   "landowner_only": false,
+   "designations": [],
+   "trophy_or_quality": null,
+   "trophy_or_quality_null_reason": "NMDOW prints quality and high-demand fee types for deer and elk draw hunts only",
+   "trophy_indicators": [],
+   "harvest_year": "2025-26",
+   "harvest_success_published": null,
+   "harvest_lines_published": [],
+   "harvest_null_reason": "NMDOW's 2025-26 harvest report has no line for this hunt code",
+   "wilderness": null,
+   "wilderness_null_reason": "The hunt's area text in the booklet does not name a wilderness.",
+   "wilderness_measured_by_unit": [
+    {
+     "unit": "2",
+     "wilderness": []
+    }
+   ],
+   "wilderness_measured_label": "Measured by HuntPlan from map files (BLM land ownership, BLM and USFS wilderness layers) in NMHUNTPLAN/data/NM_unit_profiles.json. Not published by New Mexico Department of Game and Fish.",
+   "public_land_pct_published": null,
+   "public_land_null_reason": "NMDOW does not publish a public-land share for a hunt or a unit.",
+   "public_land_words": null,
+   "public_land_measured_by_unit": [
+    {
+     "unit": "2",
+     "ownership_pct": {
+      "Bureau of Land Management": 60,
+      "private": 18.1,
+      "Forest Service": 10.3,
+      "New Mexico state land": 7.9,
+      "Bureau of Reclamation": 2,
+      "tribal land": 1.7
+     },
+     "area_sq_mi": 2336
+    }
+   ],
+   "public_land_measured_label": "Measured by HuntPlan from map files (BLM land ownership, BLM and USFS wilderness layers) in NMHUNTPLAN/data/NM_unit_profiles.json. Not published by New Mexico Department of Game and Fish.",
+   "source": {
+    "file": "2026-2027-NM-Hunting-Rules-and-Info.pdf",
+    "page": 126,
+    "line": "Any Legal – Youth Only Aug. 1–31 BER–1–100 5"
+   },
+   "cost_ids": {
+    "resident": [],
+    "nonresident": []
+   },
+   "cost_ids_note": "NMDOW's 2026-27 prices are not loaded (the planner plans for the 2027-28 hunts)"
+  },
+  {
+   "hunt_id": "DER-30-B1-FAD-PUB",
+   "hunt_key": "DER-30-B1-FAD-PUB",
+   "year": 2027,
+   "season_year": "2027-28",
+   "plan_for": true,
+   "plan_for_note": "the 2027-28 hunts (new hunt codes) are the ones to plan for",
+   "species": "deer",
+   "name": "Unit 30: Bow",
+   "season_type": "controlled",
+   "licence_type": "public draw licence",
+   "units": [
+    "30"
+   ],
+   "weapon": "bow",
+   "weapon_classes": [
+    "archery"
+   ],
+   "weapon_classes_label": "HuntPlan's grouping of the agency's weapon words, for the weapon filter. The agency's words are in 'weapon'.",
+   "season_months": [
+    "September"
+   ],
+   "season_months_basis": "the months the agency's printed season dates fall in",
+   "season_dates_text": [
+    "Sept. 1-24"
+   ],
+   "bag": "FAD",
+   "bag_meaning": "Fork-antlered deer (white-tailed or mule deer)",
+   "tags_total": 150,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "restrictions_printed": [],
+   "draw_ids": [
+    "NM-DRAW2-BIG-GAME-2027"
+   ],
+   "otc": false,
+   "otc_by_residency": {
+    "resident": false,
+    "nonresident": false
+   },
+   "otc_basis": "every sale this hunt is in (draws.json) is a drawing",
+   "youth_only": false,
+   "private_land_only": false,
+   "private_land_basis": null,
+   "landowner_only": false,
+   "designations": [],
+   "trophy_or_quality": null,
+   "trophy_or_quality_null_reason": "NMDOW's fee type for this hunt is Standard (S)",
+   "fee_type": "S: Standard hunt",
+   "fee_type_source": {
+    "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+    "folder": "NMHUNTPLAN/sources/raw",
+    "page": 53,
+    "quote": "Fee Types for Deer Draw Licenses (see glossary, pages 165–170) Resident and non-resident fees are listed on page 17. S Standard hunt Q Quality hunt HD High–demand hunt Q/HD Quality and high–demand hunt combination",
+    "definitions": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "page": 170,
+      "quote": "Standard (S) Hunt: Deer or elk hunts which are charged a regular license fee rather than a quality or high-demand fee."
+     }
+    ]
+   },
+   "trophy_indicators": [],
+   "harvest_year": "2025-26",
+   "harvest_success_published": null,
+   "harvest_lines_published": [],
+   "harvest_null_reason": "NMDOW's 2025-26 harvest report uses the old hunt codes, and NMDOW prints no old code for this 2027-28 hunt, so no harvest line is joined",
+   "wilderness": null,
+   "wilderness_null_reason": "The hunt's area text in the booklet does not name a wilderness.",
+   "wilderness_measured_by_unit": [
+    {
+     "unit": "30",
+     "wilderness": []
+    }
+   ],
+   "wilderness_measured_label": "Measured by HuntPlan from map files (BLM land ownership, BLM and USFS wilderness layers) in NMHUNTPLAN/data/NM_unit_profiles.json. Not published by New Mexico Department of Game and Fish.",
+   "public_land_pct_published": null,
+   "public_land_null_reason": "NMDOW does not publish a public-land share for a hunt or a unit.",
+   "public_land_words": null,
+   "public_land_measured_by_unit": [
+    {
+     "unit": "30",
+     "ownership_pct": {
+      "Bureau of Land Management": 46,
+      "private": 22,
+      "Forest Service": 15.1,
+      "New Mexico state land": 14.4,
+      "National Park Service": 2.4,
+      "Bureau of Reclamation": 0.1
+     },
+     "area_sq_mi": 2943
+    }
+   ],
+   "public_land_measured_label": "Measured by HuntPlan from map files (BLM land ownership, BLM and USFS wilderness layers) in NMHUNTPLAN/data/NM_unit_profiles.json. Not published by New Mexico Department of Game and Fish.",
+   "source": {
+    "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+    "page": 61,
+    "line": "Bow Sept. 1-24 DER-30-B1-FAD-PUB S 150"
+   },
+   "cost_ids": {
+    "resident": [
+     "NM-R-otc-game-hunting-license",
+     "NM-R-otc-habitat-management-and-access-validation",
+     "NM-R-draw-deer-license-standard-s"
+    ],
+    "nonresident": [
+     "NM-NR-otc-game-hunting-license",
+     "NM-NR-otc-habitat-management-and-access-validation",
+     "NM-NR-draw-deer-license-standard-s"
+    ]
+   },
+   "cost_ids_note": "the draw license fee includes the nonrefundable application fee; regular adult prices; the Junior/Senior lines on the fee sheet are in costs but not tied to hunts; the Habitat Stamp ($10) is needed only on U.S. Forest Service or BLM land and is not added"
+  },
+  {
+   "hunt_id": "ELK-2-B1-ES-PUB",
+   "hunt_key": "ELK-2-B1-ES-PUB",
+   "year": 2027,
+   "season_year": "2027-28",
+   "plan_for": true,
+   "plan_for_note": "the 2027-28 hunts (new hunt codes) are the ones to plan for",
+   "species": "elk",
+   "name": "Unit 2: Bow",
+   "season_type": "controlled",
+   "licence_type": "public draw licence",
+   "units": [
+    "2"
+   ],
+   "weapon": "bow",
+   "weapon_classes": [
+    "archery"
+   ],
+   "weapon_classes_label": "HuntPlan's grouping of the agency's weapon words, for the weapon filter. The agency's words are in 'weapon'.",
+   "season_months": [
+    "September"
+   ],
+   "season_months_basis": "the months the agency's printed season dates fall in",
+   "season_dates_text": [
+    "Sept. 1-14"
+   ],
+   "bag": "ES",
+   "bag_meaning": "Either sex (any one elk, includes spike bull)",
+   "tags_total": 120,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "restrictions_printed": [],
+   "draw_ids": [
+    "NM-DRAW2-BIG-GAME-2027"
+   ],
+   "otc": false,
+   "otc_by_residency": {
+    "resident": false,
+    "nonresident": false
+   },
+   "otc_basis": "every sale this hunt is in (draws.json) is a drawing",
+   "youth_only": false,
+   "private_land_only": false,
+   "private_land_basis": null,
+   "landowner_only": false,
+   "designations": [],
+   "trophy_or_quality": "HD: High–demand hunt",
+   "trophy_or_quality_source": {
+    "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+    "folder": "NMHUNTPLAN/sources/raw",
+    "page": 77,
+    "quote": "Fee Types for Elk Draw Licenses (see glossary, pages 165–170) Resident and non-resident fees are listed on page 17. S Standard hunt Q Quality hunt HD High–demand hunt Q/HD Quality and high–demand hunt combination",
+    "hunt_page": 82,
+    "hunt_line": "Bow Sept. 1-14 ELK-2-B1-ES-PUB HD 120",
+    "definitions": [
+     {
+      "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "page": 167,
+      "quote": "High-Demand (HD) Hunt: An elk or deer draw hunt with at least 22% nonresident applicants for the previous two license years."
+     }
+    ]
+   },
+   "trophy_or_quality_note": "NMDOW's fee type is a quality and demand label set by the agency, not a trophy score.",
+   "trophy_indicators": [
+    {
+     "name": "bull:cow:calf ratio",
+     "value": "35:100:32",
+     "year": "2025-26",
+     "herd_unit": "Jicarilla/San Juan Herd Unit (GMU 2)",
+     "gmus_text": "2",
+     "population_estimate_text": "2,300-2,900",
+     "unit_match_note": "HuntPlan read the panel's unit list ('6A-C' as 6A, 6B, 6C) to find this hunt's units",
+     "source": {
+      "file": "NM_2025-2026_elk_harvest_report.pdf",
+      "folder": "NMHUNTPLAN/sources/raw",
+      "page": 1,
+      "panel_lines": [
+       "Jicarilla/San Juan Herd Unit (GMU 2)",
+       "popn est. bull:cow:calf ratio",
+       "2,300-2,900 35:100:32",
+       "sustainable harvest",
+       "bulls cows",
+       "140-200 180-220"
+      ],
+      "loaded_in": "NMHUNTPLAN/data/NM_2025_harvest_by_hunt.json"
+     }
+    }
+   ],
+   "harvest_year": "2025-26",
+   "harvest_success_published": null,
+   "harvest_lines_published": [],
+   "harvest_null_reason": "NMDOW's 2025-26 harvest report uses the old hunt codes, and NMDOW prints no old code for this 2027-28 hunt, so no harvest line is joined",
+   "wilderness": null,
+   "wilderness_null_reason": "The hunt's area text in the booklet does not name a wilderness.",
+   "wilderness_measured_by_unit": [
+    {
+     "unit": "2",
+     "wilderness": []
+    }
+   ],
+   "wilderness_measured_label": "Measured by HuntPlan from map files (BLM land ownership, BLM and USFS wilderness layers) in NMHUNTPLAN/data/NM_unit_profiles.json. Not published by New Mexico Department of Game and Fish.",
+   "public_land_pct_published": null,
+   "public_land_null_reason": "NMDOW does not publish a public-land share for a hunt or a unit.",
+   "public_land_words": null,
+   "public_land_measured_by_unit": [
+    {
+     "unit": "2",
+     "ownership_pct": {
+      "Bureau of Land Management": 60,
+      "private": 18.1,
+      "Forest Service": 10.3,
+      "New Mexico state land": 7.9,
+      "Bureau of Reclamation": 2,
+      "tribal land": 1.7
+     },
+     "area_sq_mi": 2336
+    }
+   ],
+   "public_land_measured_label": "Measured by HuntPlan from map files (BLM land ownership, BLM and USFS wilderness layers) in NMHUNTPLAN/data/NM_unit_profiles.json. Not published by New Mexico Department of Game and Fish.",
+   "source": {
+    "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+    "page": 82,
+    "line": "Bow Sept. 1-14 ELK-2-B1-ES-PUB HD 120"
+   },
+   "cost_ids": {
+    "resident": [
+     "NM-R-otc-game-hunting-license",
+     "NM-R-otc-habitat-management-and-access-validation",
+     "NM-R-draw-quality-or-high-demand-elk-license-es"
+    ],
+    "nonresident": [
+     "NM-NR-otc-game-hunting-license",
+     "NM-NR-otc-habitat-management-and-access-validation",
+     "NM-NR-draw-quality-or-high-demand-elk-license-es"
+    ]
+   },
+   "cost_ids_note": "the draw license fee includes the nonrefundable application fee; regular adult prices; the Junior/Senior lines on the fee sheet are in costs but not tied to hunts; the Habitat Stamp ($10) is needed only on U.S. Forest Service or BLM land and is not added"
+  },
+  {
+   "hunt_id": "BER-1-100-Y2027",
+   "hunt_key": "BER-1-100-Y2027",
+   "year": 2027,
+   "season_year": "2027-28",
+   "plan_for": true,
+   "plan_for_note": "the 2027-28 hunts (new hunt codes) are the ones to plan for",
+   "species": "bear",
+   "name": "Unit 2 (Bag Limit: 1 Bear): Any Legal - Youth Only",
+   "season_type": "controlled",
+   "licence_type": "draw permit (an over-the-counter bear licence is also required)",
+   "units": [
+    "2"
+   ],
+   "weapon": "any legal",
+   "weapon_classes": [
+    "any legal sporting arm"
+   ],
+   "weapon_classes_label": "HuntPlan's grouping of the agency's weapon words, for the weapon filter. The agency's words are in 'weapon'.",
+   "season_months": [
+    "August"
+   ],
+   "season_months_basis": "the months the agency's printed season dates fall in",
+   "season_dates_text": [
+    "Aug. 1-31"
+   ],
+   "bag": "1 Bear",
+   "bag_meaning": null,
+   "tags_total": 5,
+   "tags_nonresident": null,
+   "closed_to_nonresidents": false,
+   "restrictions_printed": [
+    "Youth Only"
+   ],
+   "draw_ids": [
+    "NM-DRAW1-BEAR-TURKEY-2027"
+   ],
+   "otc": false,
+   "otc_by_residency": {
+    "resident": false,
+    "nonresident": false
+   },
+   "otc_basis": "every sale this hunt is in (draws.json) is a drawing",
+   "youth_only": true,
+   "youth_source": {
+    "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+    "page": 136,
+    "line": "Any Legal - Youth Only Aug. 1-31 BER-1-100 S 5"
+   },
+   "private_land_only": false,
+   "private_land_basis": null,
+   "landowner_only": false,
+   "designations": [],
+   "trophy_or_quality": null,
+   "trophy_or_quality_null_reason": "NMDOW prints quality and high-demand fee types for deer and elk draw hunts only",
+   "trophy_indicators": [],
+   "harvest_year": "2025-26",
+   "harvest_success_published": null,
+   "harvest_lines_published": [],
+   "harvest_null_reason": "NMDOW's 2025-26 harvest report uses the old hunt codes, and NMDOW prints no old code for this 2027-28 hunt, so no harvest line is joined",
+   "wilderness": null,
+   "wilderness_null_reason": "The hunt's area text in the booklet does not name a wilderness.",
+   "wilderness_measured_by_unit": [
+    {
+     "unit": "2",
+     "wilderness": []
+    }
+   ],
+   "wilderness_measured_label": "Measured by HuntPlan from map files (BLM land ownership, BLM and USFS wilderness layers) in NMHUNTPLAN/data/NM_unit_profiles.json. Not published by New Mexico Department of Game and Fish.",
+   "public_land_pct_published": null,
+   "public_land_null_reason": "NMDOW does not publish a public-land share for a hunt or a unit.",
+   "public_land_words": null,
+   "public_land_measured_by_unit": [
+    {
+     "unit": "2",
+     "ownership_pct": {
+      "Bureau of Land Management": 60,
+      "private": 18.1,
+      "Forest Service": 10.3,
+      "New Mexico state land": 7.9,
+      "Bureau of Reclamation": 2,
+      "tribal land": 1.7
+     },
+     "area_sq_mi": 2336
+    }
+   ],
+   "public_land_measured_label": "Measured by HuntPlan from map files (BLM land ownership, BLM and USFS wilderness layers) in NMHUNTPLAN/data/NM_unit_profiles.json. Not published by New Mexico Department of Game and Fish.",
+   "source": {
+    "file": "2027-2028-NM-Hunting-Rules-and-Info.pdf",
+    "page": 136,
+    "line": "Any Legal - Youth Only Aug. 1-31 BER-1-100 S 5"
+   },
+   "cost_ids": {
+    "resident": [
+     "NM-R-otc-game-hunting-license",
+     "NM-R-otc-habitat-management-and-access-validation",
+     "NM-R-draw-bear-permit-application-fee-only",
+     "NM-R-otc-bear-license"
+    ],
+    "nonresident": [
+     "NM-NR-otc-game-hunting-license",
+     "NM-NR-otc-habitat-management-and-access-validation",
+     "NM-NR-draw-bear-permit-application-fee-only",
+     "NM-NR-otc-bear-license"
+    ]
+   },
+   "cost_ids_note": "regular adult prices; the Junior/Senior lines on the fee sheet are in costs but not tied to hunts; the Habitat Stamp ($10) is needed only on U.S. Forest Service or BLM land and is not added"
+  }
+ ]
+}
