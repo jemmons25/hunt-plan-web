@@ -16,7 +16,7 @@ try {
 // Section modules written by other areas, each exporting pages() → [{path, ...}]. Each is optional: a module
 // that does not exist yet is skipped, so the build works while they are written. Any other error is real and
 // stops the build. Their pages are added after this file's own; a duplicate path is skipped (first one wins).
-const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs'];
+const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './deadlines-pages.mjs'];
 const SECTIONS = [];
 for (const spec of SECTION_MODULES) {
   try {
@@ -25,6 +25,11 @@ for (const spec of SECTION_MODULES) {
     const file = spec.slice(2);
     if (!(err && err.code === 'ERR_MODULE_NOT_FOUND' && String(err.message).includes(file))) throw err;
   }
+}
+
+/** Static non-page files from section modules that export files() → [{ path, content }] (e.g. dist/deadlines/*.ics). */
+export function sectionFiles() {
+  return SECTIONS.flatMap(([, mod]) => (typeof mod.files === 'function' ? mod.files() : []));
 }
 
 const huntIndex = (slug) => (typeof HP.huntIndex === 'function' ? HP.huntIndex(slug) : []);

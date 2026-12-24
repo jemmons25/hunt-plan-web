@@ -1,0 +1,200 @@
+// Draw deadlines: /deadlines/, /<slug>/draws/ and the ICS files (src/deadlines-pages.mjs).
+// Run: node --test tests/deadlines.test.mjs
+//
+// The data tests need the western cache (node scripts/sync-western-data.mjs --app-dir <ORHUNTPLAN checkout>) and are
+// skipped without it. The ICS format tests always run.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { WESTERN_CACHE_DIR } from '../src/western-data.mjs';
+import { CROSS_STATE } from '../src/western-slugs.mjs';
+import { PAID_ODDS_FIELDS } from '../src/western-fields.mjs';
+import { citedFiles } from '../scripts/sync-draw-sources.mjs';
+import { drawAnchors, drawDates, drawStates, files, icsCalendar, icsFold, icsText, oregonRows, pages, stateEvents } from '../src/deadlines-pages.mjs';
+
+const haveCache = CROSS_STATE.every((s) => existsSync(join(WESTERN_CACHE_DIR(), s.slug, 'draws.json')));
+const skipData = haveCache ? false : 'western cache missing (run scripts/sync-western-data.mjs --app-dir <ORHUNTPLAN checkout>)';
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+
+// ---------------------------------------------------------------------------
+// ICS format (RFC 5545)
+
+/** Parse an ICS text strictly: CRLF only, every physical line ≤ 75 octets, unfolded content lines. */
+function parseIcs(text) {
+  assert.ok(text.endsWith('\r\n'), 'ends with CRLF');
+  assert.ok(!/[^\r]\n/.test(text) && !/\r(?!\n)/.test(text), 'every line break is CRLF');
+  const physical = text.slice(0, -2).split('\r\n');
+  for (const l of physical) assert.ok(Buffer.byteLength(l, 'utf8') <= 75, `line over 75 octets: ${l}`);
+  const lines = [];
+  for (const l of physical) {
+    if (l.startsWith(' ') || l.startsWith('\t')) {
+      assert.ok(lines.length, 'continuation line first');
+      lines[lines.length - 1] += l.slice(1);
+    } else lines.push(l);
+  }
+  for (const l of lines) assert.match(l, /^[A-Z][A-Z0-9-]*(;[^:]+)?:/, `content line has a name: ${l}`);
+  return lines;
+}
+
+function events(lines) {
+  const out = [];
+  let cur = null;
+  const stack = [];
+  for (const l of lines) {
+    if (l.startsWith('BEGIN:')) {
+      stack.push(l.slice(6));
+      if (l === 'BEGIN:VEVENT') cur = {};
+      continue;
+    }
+    if (l.startsWith('END:')) {
+      assert.equal(stack.pop(), l.slice(4), 'BEGIN/END balanced');
+      if (l === 'END:VEVENT') out.push(cur), (cur = null);
+      continue;
+    }
+    if (cur) {
+      const i = l.indexOf(':');
+      const name = l.slice(0, i).split(';')[0];
+      cur[name] = l.slice(i + 1);
+      if (name === 'DTSTART') cur.DTSTART_PARAMS = l.slice(0, i);
+    }
+  }
+  assert.equal(stack.length, 0, 'all components closed');
+  return out;
+}
+const unescape = (s) => s.replace(/\\n/gi, '\n').replace(/\\([,;\\])/g, '$1');
+
+test('icsFold folds at 75 octets without splitting a UTF-8 character, and unfolds to the original', () => {
+  const long = `DESCRIPTION:${'é'.repeat(50)}${'—'.repeat(40)}${'x'.repeat(100)}`;
+  const folded = icsFold(long);
+  const parts = folded.split('\r\n');
+  assert.ok(parts.length > 2);
+  for (const p of parts) assert.ok(Buffer.byteLength(p, 'utf8') <= 75);
+  for (const p of parts) assert.ok(!p.includes('\uFFFD'));
+  assert.equal(parts.map((p, i) => (i ? p.slice(1) : p)).join(''), long);
+  assert.equal(icsFold('SHORT:1'), 'SHORT:1');
+  assert.equal(icsText('a,b;c\\d\ne'), 'a\\,b\\;c\\\\d\\ne');
+});
+
+test('icsCalendar writes a valid VCALENDAR with all-day events', () => {
+  const text = icsCalendar('Test, calendar', [{ uid: 'a@huntplan', date: '2026-12-31', summary: 'X: deadline, 2026', description: 'Line one\nSource: https://example.org/a', url: 'https://example.org/a' }], '20261224T000000Z');
+  const ev = events(parseIcs(text));
+  assert.equal(ev.length, 1);
+  assert.equal(ev[0].DTSTART, '20261231');
+  assert.equal(ev[0].DTSTART_PARAMS, 'DTSTART;VALUE=DATE');
+  assert.equal(ev[0].DTEND, '20270101', 'DTEND is the next day (year rollover)');
+  assert.equal(unescape(ev[0].DESCRIPTION), 'Line one\nSource: https://example.org/a');
+});
+
+// ---------------------------------------------------------------------------
+// Data
+
+test('every draws.json record appears on its state page and on the calendar', { skip: skipData }, () => {
+  const states = drawStates();
+  assert.equal(states.length, CROSS_STATE.length, 'all 11 cross-state slugs have draws');
+  const all = pages();
+  const cal = all.find((p) => p.path === 'deadlines/');
+  assert.ok(cal, '/deadlines/ exists');
+  let total = 0;
+  for (const st of states) {
+    const raw = JSON.parse(readFileSync(join(WESTERN_CACHE_DIR(), st.slug, 'draws.json'), 'utf8')).records;
+    assert.equal(st.draws.length, raw.length, `${st.slug}: every record loaded`);
+    const page = all.find((p) => p.path === `${st.slug}/draws/`);
+    assert.ok(page, `/${st.slug}/draws/ exists`);
+    const anchors = drawAnchors(st.draws);
+    assert.equal(new Set(anchors).size, anchors.length, `${st.slug}: anchors unique`);
+    st.draws.forEach((d, i) => {
+      assert.ok(page.body.includes(`id="${anchors[i]}"`), `${st.slug} ${d.draw_id}: card on the state page`);
+      assert.ok(cal.body.includes(`href="/${st.slug}/draws/#${anchors[i]}"`), `${st.slug} ${d.draw_id}: row on the calendar`);
+      if (d.draw_id) assert.ok(page.body.includes(d.draw_id), `${st.slug} ${d.draw_id}: draw id shown`);
+      // Every requires step is listed, in order.
+      assert.equal((page.body.split(`id="${anchors[i]}"`)[1].split('</article>')[0].match(/<ol class="dl-steps">/g) || []).length, d.requires && d.requires.length ? 1 : 0);
+    });
+    total += st.draws.length;
+  }
+  const rows = (cal.body.match(/<tr class="dl-row"/g) || []).length;
+  assert.equal(rows, total + oregonRows().length, 'one calendar row per draw record (plus Oregon’s app lines)');
+});
+
+test('static HTML is date-neutral and holds no paid fields', { skip: skipData }, () => {
+  for (const p of pages()) {
+    assert.ok(!p.body.includes('dl-today'), `${p.path}: no today marker in static HTML`);
+    for (const k of PAID_ODDS_FIELDS) assert.ok(!p.body.includes(`"${k}"`) && !p.body.includes(`>${k}<`), `${p.path}: paid field ${k}`);
+    assert.ok(!/\[object Object\]|>undefined<|>null</.test(p.body), `${p.path}: no rendering leaks`);
+  }
+});
+
+test('every draw cite has an agency web address (data/western/draw-sources.json)', { skip: skipData }, () => {
+  const doc = JSON.parse(readFileSync(new URL('../data/western/draw-sources.json', import.meta.url), 'utf8'));
+  for (const st of drawStates()) {
+    const filesOf = doc.states[st.slug].files;
+    for (const f of citedFiles(st.draws)) assert.match(String(filesOf[f] && filesOf[f].url), /^https?:\/\/\S+$/, `${st.slug}: ${f}`);
+  }
+});
+
+test('ICS files validate, every event has a published date and an agency source', { skip: skipData }, () => {
+  const out = files();
+  const states = drawStates();
+  assert.deepEqual(out.map((f) => f.path).sort(), [...states.map((s) => `deadlines/${s.slug}.ics`), 'deadlines/all.ics'].sort());
+  let sum = 0;
+  for (const st of states) {
+    const f = out.find((x) => x.path === `deadlines/${st.slug}.ics`);
+    const ev = events(parseIcs(f.content));
+    sum += ev.length;
+    assert.equal(new Set(ev.map((e) => e.UID)).size, ev.length, `${st.slug}: UIDs unique`);
+    const anchors = drawAnchors(st.draws);
+    const byAnchor = new Map(anchors.map((a, i) => [a, st.draws[i]]));
+    // Independent read: every ISO date written anywhere in the record (except calendar_position, which is the app's
+    // placement of a month-only date, not a published date).
+    const isoIn = (rec) => {
+      const { calendar_position, ...rest } = rec;
+      return new Set(JSON.stringify(rest).match(/\d{4}-\d{2}-\d{2}(?=")/g) || []);
+    };
+    const covered = new Map();
+    for (const e of ev) {
+      for (const k of ['UID', 'DTSTAMP', 'DTSTART', 'DTEND', 'SUMMARY', 'DESCRIPTION']) assert.ok(e[k], `${st.slug}: event has ${k}`);
+      assert.match(e.DTSTART, /^\d{8}$/);
+      assert.equal(e.DTSTART_PARAMS, 'DTSTART;VALUE=DATE');
+      const iso = `${e.DTSTART.slice(0, 4)}-${e.DTSTART.slice(4, 6)}-${e.DTSTART.slice(6)}`;
+      assert.ok(!Number.isNaN(Date.parse(iso)), `${st.slug}: real date ${iso}`);
+      const desc = unescape(e.DESCRIPTION);
+      assert.match(desc, /Source: https?:\/\/\S+/, `${st.slug}: event cites the agency source: ${e.SUMMARY}`);
+      const anchor = desc.match(/\/draws\/#(d-[\w-]+)/)[1];
+      const rec = byAnchor.get(anchor);
+      assert.ok(rec, `${st.slug}: event points at a draw record`);
+      assert.ok(isoIn(rec).has(iso), `${st.slug} ${rec.draw_id}: ${iso} is a date the record publishes`);
+      if (!covered.has(anchor)) covered.set(anchor, new Set());
+      covered.get(anchor).add(iso);
+    }
+    // And the other way: every published date of every record is in the file (unless it only repeats, as "last
+    // published", a date another record of the state already has as its own).
+    const ownDates = new Set(stateEvents(st).filter((e) => !e.lastPublished).map((e) => e.date));
+    st.draws.forEach((rec, i) => {
+      for (const iso of isoIn(rec)) {
+        const has = covered.get(anchors[i]) && covered.get(anchors[i]).has(iso);
+        const lpOnly = drawDates(rec).filter((d) => d.date === iso).every((d) => d.lastPublished);
+        assert.ok(has || (lpOnly && ownDates.has(iso)), `${st.slug} ${rec.draw_id}: published date ${iso} has an event`);
+      }
+    });
+  }
+  const allEv = events(parseIcs(out.find((x) => x.path === 'deadlines/all.ics').content));
+  assert.equal(allEv.length, sum, 'all.ics holds every state event');
+  assert.equal(new Set(allEv.map((e) => e.UID)).size, allEv.length, 'all.ics UIDs unique');
+});
+
+test('no event comes from calendar_position or from a record without a date', { skip: skipData }, () => {
+  for (const st of drawStates())
+    for (const rec of st.draws)
+      for (const d of drawDates(rec)) {
+        assert.match(d.date, ISO);
+        assert.ok(!d.path.includes('calendar_position'), `${st.slug} ${rec.draw_id}: ${d.path}`);
+      }
+});
+
+test('Oregon lines come from the app and never get a calendar date', () => {
+  for (const r of oregonRows()) {
+    assert.ok(r.text && r.title);
+    assert.ok(!/\b20\d\d\b/.test(r.text), 'the app prints no year (if it ever does, give Oregon real events)');
+  }
+});

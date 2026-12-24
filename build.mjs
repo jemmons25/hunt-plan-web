@@ -32,7 +32,7 @@ import { execSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { SITE } from './site.config.mjs';
 import { layout, pageHead, setRoutes } from './src/layout.mjs';
-import { pages } from './src/pages.mjs';
+import { pages, sectionFiles } from './src/pages.mjs';
 
 const relative = process.argv.includes('--relative');
 const OUT = relative ? 'dist-preview' : 'dist';
@@ -88,6 +88,13 @@ const write = (file, html, path) => {
 };
 
 for (const p of all) write(join(p.path, 'index.html'), layout(p), p.path);
+// Non-page files from section modules (src/pages.mjs sectionFiles), e.g. dist/deadlines/<slug>.ics. Written as is.
+for (const f of sectionFiles()) {
+  if (!/^[\w./-]+$/.test(f.path) || f.path.includes('..')) throw new Error(`bad section file path: ${f.path}`);
+  const out = join(OUT, f.path);
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, f.content);
+}
 
 // Error pages (Cloudflare Pages serves /404.html with a real 404 status).
 const btnRow = `<div class="cta-row"><a class="btn btn-accent" href="/">HuntPlan home</a><a class="btn btn-ghost btn-ghost-dark" href="/states/">Explore states</a><a class="btn btn-ghost btn-ghost-dark" href="/support/">Support</a></div>`;

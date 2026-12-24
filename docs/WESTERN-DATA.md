@@ -89,3 +89,13 @@ PaidHunt }` for entitled users; 403 `{ code: "subscription_required" }` otherwis
 through an entitlement mapped to `"all"` (`all_states`) or `"western"` (entitlement id `western`, or any id or
 product mapped to `"western"` in `REVENUECAT_ENTITLEMENT_MAP`). `state_<slug>` and the apps' `pro` never unlock
 them, and `Access.states` (Oregon, Idaho and the registry) is unchanged.
+
+## 7. Draw deadlines (`src/deadlines-pages.mjs`)
+
+`/deadlines/` (every state's draw dates in one list), `/<slug>/draws/` (every draws.json record in full) and
+`dist/deadlines/<slug>.ics` + `all.ics` (one all-day event per ISO date a record publishes; `calendar_position` is the
+app's placement of a month-only date and never becomes an event). Agency file names in the cites are linked through
+the committed `data/western/draw-sources.json`, written from each state's `sources/source_record.json` by
+`node scripts/sync-draw-sources.mjs --app-dir <checkout>` (`--check` fails when it is out of date). Re-run it after a
+western sync. Oregon has no draws.json: its two dated lines come from the OR HuntPlan app text and print no year, so
+they are listed without a calendar date and get no ICS event.
