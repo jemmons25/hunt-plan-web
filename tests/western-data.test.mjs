@@ -20,7 +20,7 @@ import { buildAccess, defaultEntitlementMap, entitlementMap, westernIncluded } f
 import { normalizeWesternCode } from '../functions/_lib/western.js';
 import { _resetWesternCache, textFilter, westernManifest, westernPaid, westernSlugs, westernState, WESTERN_CACHE_DIR } from '../src/western-data.mjs';
 import { emitWestern, huntFinderRow } from '../src/western-emit.mjs';
-import { HUNT_FINDER_FIELDS, PAID_EXTRA_RE, PAID_ODDS_FIELDS, PAID_QUOTA_RE, PUBLIC_ODDS_FIELDS, isPaidFeatureKey, withholdPaidText } from '../src/western-fields.mjs';
+import { HUNT_FINDER_FIELDS, HUNT_FINDER_OPTIONAL, PAID_EXTRA_RE, PAID_ODDS_FIELDS, PAID_QUOTA_RE, PUBLIC_ODDS_FIELDS, isPaidFeatureKey, withholdPaidText } from '../src/western-fields.mjs';
 import { CROSS_STATE, WESTERN_SLUGS, codeSlug } from '../src/western-slugs.mjs';
 import { assignCodes, drawSystemsSection, kindOf } from '../scripts/sync-western-data.mjs';
 import { TEST_PAID_KEY, sealedAssets } from './helpers/sealed-assets.mjs';
@@ -67,7 +67,7 @@ test('hunt codes: URL-safe, species and unit-group suffixes, long codes hashed, 
 
 test('Hunt Finder rows carry only HUNT_FINDER_FIELDS', () => {
   const row = huntFinderRow({ code: 'a', hunt_id: 'A', name: 'n', species: 's', weapon: 'w', units: ['1'], season_dates: [{ open: '2026-09-01', close: '2026-09-30', text: 't' }], tags_total: 5, tags_resident: null, tags_nonresident: 1, residency: { R: true, NR: true, combined: false }, closed_to_nonresidents: false, kind: 'draw', season_type: 'controlled', year: 2026, current: true, youth: null, draws: [{ draw_id: 'D1' }, { draw_id: 'D1' }], lines: [{ secret: 1 }] });
-  assert.deepEqual(Object.keys(row).sort(), [...HUNT_FINDER_FIELDS].sort());
+  assert.deepEqual(Object.keys(row).filter((k) => !HUNT_FINDER_OPTIONAL.includes(k)).sort(), HUNT_FINDER_FIELDS.filter((k) => !HUNT_FINDER_OPTIONAL.includes(k)).sort());
   assert.deepEqual(row.draws, ['D1']);
   assert.deepEqual(row.season, [{ open: '2026-09-01', close: '2026-09-30' }]);
 });
@@ -110,6 +110,19 @@ test('manifest: app commit, checksums and check lines for every state', { skip: 
   }
 });
 
+/**
+ * The state's odds records, each once. One drawing printed on two lines (Montana 411-20) is on both of its hunts
+ * (shareTwinOdds, scripts/sync-western-data.mjs); a record on hunts of different numbers or species is an error.
+ */
+function oddsOnce(slug, pub, paid) {
+  const on = new Map();
+  for (const h of pub.hunts) for (const o of paid.hunts[h.code].odds) on.set(o._ref, [...(on.get(o._ref) || []), `${h.hunt_id}|${h.species}`]);
+  for (const [ref, keys] of on) assert.equal(new Set(keys).size, 1, `${slug} ${ref} is on hunts of different numbers`);
+  if (slug !== 'montana') assert.ok([...on.values()].every((k) => k.length === 1), `${slug} odds record on two hunts`);
+  const all = [...Object.values(paid.hunts).flatMap((h) => h.odds), ...paid.state_paid.odds_unattached];
+  return [...new Map(all.map((o) => [o._ref, o])).values()];
+}
+
 test('record counts match the manifest', { skip: skipData }, () => {
   for (const [slug, m] of Object.entries(manifest.states)) {
     const c = m.counts;
@@ -122,10 +135,8 @@ test('record counts match the manifest', { skip: skipData }, () => {
     assert.equal(lineRefs.length, c.hunt_records, `${slug} hunt lines`);
     assert.equal(new Set(lineRefs).size, c.hunt_records, `${slug} no line twice`);
     assert.equal(m.files[`state-data/${m.st.toLowerCase()}/app/hunts.json`].records, c.hunt_records);
-    // Every odds.json record is on exactly one hunt or listed as unattached.
-    const oddsRefs = [...Object.values(paid.hunts).flatMap((h) => h.odds), ...paid.state_paid.odds_unattached].map((o) => o._ref);
-    assert.equal(oddsRefs.length, c.odds_records, `${slug} odds`);
-    assert.equal(new Set(oddsRefs).size, c.odds_records);
+    // Every odds.json record is on its hunt (both lines of a hunt printed twice) or listed as unattached.
+    assert.equal(oddsOnce(slug, pub, paid).length, c.odds_records, `${slug} odds`);
     assert.equal(m.files[`state-data/${m.st.toLowerCase()}/app/odds.json`].records, c.odds_records);
     for (const name of ['draws', 'regulations', 'glossary']) {
       assert.equal(cachedJson(slug, `${name}.json`).records.length, c[name], `${slug} ${name}`);
@@ -184,7 +195,7 @@ test('residency: combined stays combined, never split; counts match the agency f
     const pub = cachedJson(slug, 'hunts.pub.json');
     const paid = cachedJson(slug, 'hunts.paid.json');
     const counts = {};
-    for (const o of [...Object.values(paid.hunts).flatMap((h) => h.odds), ...paid.state_paid.odds_unattached]) counts[o.residency] = (counts[o.residency] || 0) + 1;
+    for (const o of oddsOnce(slug, pub, paid)) counts[o.residency] = (counts[o.residency] || 0) + 1;
     assert.deepEqual(counts, m.counts.odds_by_residency, `${slug} odds by residency`);
     for (const h of pub.hunts) {
       const p = paid.hunts[h.code];
@@ -203,7 +214,7 @@ test('residency: combined stays combined, never split; counts match the agency f
 test('computed_label and no_odds_reason are kept on every odds record', { skip: skipData }, () => {
   for (const [slug, m] of Object.entries(manifest.states)) {
     const paid = cachedJson(slug, 'hunts.paid.json');
-    const all = [...Object.values(paid.hunts).flatMap((h) => h.odds), ...paid.state_paid.odds_unattached];
+    const all = oddsOnce(slug, cachedJson(slug, 'hunts.pub.json'), paid);
     assert.equal(all.filter((o) => o.computed_label != null).length, m.counts.odds_with_computed_label, `${slug} computed_label`);
     assert.equal(all.filter((o) => o.no_odds_reason != null).length, m.counts.odds_with_no_odds_reason, `${slug} no_odds_reason`);
     for (const o of all) if (o.drawn_pct_computed != null) assert.match(String(o.computed_label), /Worked out by HuntPlan/, `${slug} ${o._ref}`);

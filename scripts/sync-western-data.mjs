@@ -274,6 +274,30 @@ export function mergeDraws(lines) {
   return out;
 }
 
+/**
+ * One drawing printed on two lines (Montana 411-20 is listed under HD 411 and HD 535): the planner's join gives each
+ * odds record to one line only, so the residents' result landed on one line and the nonresidents' on the other. When
+ * lines of one hunt number and species hold results for different residencies, every one of them gets them all.
+ * `hunts` = [{ key, odds: [index in odds.json] }]; returns each hunt's odds indexes, in file order.
+ */
+export function shareTwinOdds(hunts, records) {
+  const groups = new Map();
+  hunts.forEach((h, i) => { if (!groups.has(h.key)) groups.set(h.key, []); groups.get(h.key).push(i); });
+  const out = hunts.map((h) => h.odds);
+  for (const at of groups.values()) {
+    if (at.length < 2) continue;
+    const sides = at.map((i) => new Set(hunts[i].odds.map((o) => records[o].residency)));
+    if (sides.some((s) => !s.size)) continue;
+    const seen = new Set();
+    let split = true;
+    for (const s of sides) for (const r of s) { if (seen.has(r)) split = false; seen.add(r); }
+    if (!split) continue;
+    const all = [...new Set(at.flatMap((i) => hunts[i].odds))].sort((a, b) => a - b);
+    for (const i of at) out[i] = all;
+  }
+  return out;
+}
+
 async function importState(appDir, entry, loadState, drawSystemsText) {
   const { st, slug } = entry;
   const files = {};
@@ -317,10 +341,11 @@ async function importState(appDir, entry, loadState, drawSystemsText) {
   const pubHunts = [];
   const paidHunts = {};
 
+  const oddsOfHunt = shareTwinOdds(bundle.hunts.map((h) => ({ key: `${H[refIndex(h.refs.hunts[0])].hunt_id}|${H[refIndex(h.refs.hunts[0])].species}`, odds: h.refs.odds.map(refIndex) })), O);
   bundle.hunts.forEach((h, n) => {
     const code = codes[n];
     const lineIdx = h.refs.hunts.map(refIndex);
-    const oddsIdx = h.refs.odds.map(refIndex);
+    const oddsIdx = oddsOfHunt[n];
     lineIdx.forEach((i) => usedLines.add(i));
     oddsIdx.forEach((i) => usedOdds.add(i));
     const currentYear = H[lineIdx[0]].year;

@@ -15,7 +15,7 @@ import * as C from '../public/js/finder-charts.js';
 import { finderDeadlines, finderOpen, finderPaidRow, finderYouth } from '../src/finder-emit.mjs';
 import { finderStates, stateHasNoPoints } from '../src/finder-states.mjs';
 import { huntFinderRow } from '../src/western-emit.mjs';
-import { HUNT_FINDER_FIELDS, PAID_ODDS_FIELDS } from '../src/western-fields.mjs';
+import { HUNT_FINDER_FIELDS, HUNT_FINDER_OPTIONAL, PAID_ODDS_FIELDS } from '../src/western-fields.mjs';
 import * as middleware from '../functions/_middleware.js';
 import * as signup from '../functions/api/auth/signup.js';
 import * as finderApi from '../functions/api/w/finder.js';
@@ -263,7 +263,7 @@ test('build: open to residents / nonresidents follows the planner openTo rule', 
 test('build: Hunt Finder rows stay public (no paid key), with open and youthOnly', () => {
   const h = { code: 'a', hunt_id: 'A', name: 'n', species: 's', weapon: 'w', units: [], season_dates: [], tags_total: null, tags_resident: null, tags_nonresident: null, residency: { R: true, NR: true, combined: false }, closed_to_nonresidents: null, kind: 'draw', season_type: 'controlled', year: 2026, current: true, youth: null, features: { _ref: 'x' }, draws: [{ draw_id: 'D1', residency: 'R' }] };
   const r = huntFinderRow(h, new Map());
-  assert.deepEqual(Object.keys(r).sort(), [...HUNT_FINDER_FIELDS].sort());
+  assert.deepEqual(Object.keys(r).filter((k) => !HUNT_FINDER_OPTIONAL.includes(k)).sort(), HUNT_FINDER_FIELDS.filter((k) => !HUNT_FINDER_OPTIONAL.includes(k)).sort());
   assert.deepEqual(r.open, { R: true, NR: false });
   assert.equal(r.youthOnly, false);
   const text = JSON.stringify(r);

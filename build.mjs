@@ -286,6 +286,16 @@ async function emitData(out) {
           const row = { ...top };
           if (details && details.pointKey) row.pointKey = details.pointKey;
           if (table) row.appOdds = table;
+          // Paid: the app's own target points (its "years away" is counted from them, oregon/src/finder/filters.js).
+          if (details && typeof details.targetPoints === 'number') row.targetPoints = details.targetPoints;
+          if (details) {
+            // Paid: the app's second-choice chance, only where it has the counts (without them the app shows a flat 75%).
+            const second = state === 'oregon' && adapter.appRules && adapter.appRules.secondChoiceChanceNumber ? adapter.appRules.secondChoiceChanceNumber(details) : null;
+            if (second === 0 || (second !== null && Number(details.secondChoiceApplicants2025) > 0)) row.secondChoicePct = second;
+            if (details.noOddsReason) row.oddsNote = details.noOddsReason;
+            const nr = details.nonResidentGeneralDraw2026;
+            if (nr && nr.noOddsReason) row.nrNote = nr.noOddsReason;
+          }
           rows.push(row);
           toolRows.push({ id: h.id, huntCode: h.huntCode, details: toolRecord(details) });
         }
