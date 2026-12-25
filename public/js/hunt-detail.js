@@ -193,7 +193,9 @@ export function harvestTable(d) {
   const rows = (Array.isArray(d.successRateRows) ? d.successRateRows : []).filter((r) => isNum(r.hunters) || isNum(r.harvest) || isNum(r.successPct));
   if (!rows.length) return null;
   const years = [...new Set(rows.map((r) => r.year).filter((y) => !blank(y)))];
-  return { year: years.length === 1 ? years[0] : null, rows: rows.map((r) => ({ label: [years.length > 1 ? r.year : null, r.area, r.weapon].filter((x) => !blank(x)).join(' · ') || r.huntCode || 'This hunt', hunters: isNum(r.hunters) ? r.hunters : null, taken: isNum(r.harvest) ? r.harvest : null, pct: isNum(r.successPct) && r.hunters !== 0 ? r.successPct : null })) };
+  // Oregon's rows carry no year; the app's source line names it ("ODFW 2025 Estimated Harvest …").
+  const named = /\b(20\d\d)\b/.exec(d.successRateSource || '');
+  return { year: years.length === 1 ? years[0] : !years.length && named ? Number(named[1]) : null, rows: rows.map((r) => ({ label: [years.length > 1 ? r.year : null, r.area, r.weapon].filter((x) => !blank(x)).join(' · ') || r.huntCode || 'This hunt', hunters: isNum(r.hunters) ? r.hunters : null, taken: isNum(r.harvest) ? r.harvest : null, pct: isNum(r.successPct) && r.hunters !== 0 ? r.successPct : null, printed: r.hunters !== 0 && !blank(r.successRateLabel) ? String(r.successRateLabel) : null })) };
 }
 
 function agencyLineBlock(d) {

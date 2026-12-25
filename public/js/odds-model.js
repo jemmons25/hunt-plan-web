@@ -317,7 +317,7 @@ export function appModel(d, { st, year = null, source = null, countNote = '' } =
       Object.assign(y, resultOf(y.applicants, y.drawn, y.agencyPct));
       if (source && y.year === (source.year ?? year)) y.lines = [source];
     }
-    if (years.length) groups.push({ id: `${res}~`, res, pool: '', targetNote: (d.projected2027ByResidency && p.Resident && p.Resident.displayRules && p.Resident.displayRules.targetDefinition) || '', years, reason: '', left: [], match: '', bonus: false, countWord: 'applicants', countNote, code: '', st });
+    if (years.length) groups.push({ id: `${res}~`, res, pool: '', years, reason: '', left: [], match: '', bonus: false, countWord: 'applicants', countNote, code: '', st });
   }
   return { st, species: d.pointKey || d.species || null, groups };
 }

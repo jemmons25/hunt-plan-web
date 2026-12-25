@@ -191,7 +191,7 @@ function yearFigs(model, state, big, only) {
     out.push(figure('low', {
       title: key === 'target' ? 'Target points by year' : 'Lowest points that drew, by year', sub: `${who}. ${tap}`,
       body: lineChart(g, state, [key], { id: 'low' }),
-      note: [key === 'target' ? g.targetNote || 'The point level where the preference part of the draw was filled, as HuntPlan’s Oregon app works it out.' : g.bonus ? 'In this draw one lucky hunter with few points can win, so a low number does not mean those points are enough.' : 'When this line climbs, it takes more points than it used to (“point creep”).', cut.length ? `Left out, because the agency prints a range: ${cut.map((y) => `${y.year} (${y.lowPrinted})`).join(', ')}.` : ''].filter(Boolean).join(' '),
+      note: [key === 'target' ? 'The target points HuntPlan’s Oregon app lists for each year. Where every applicant drew, it lists 1. HuntPlan works this out; ODFW does not print it.' : g.bonus ? 'In this draw one lucky hunter with few points can win, so a low number does not mean those points are enough.' : 'When this line climbs, it takes more points than it used to (“point creep”).', cut.length ? `Left out, because the agency prints a range: ${cut.map((y) => `${y.year} (${y.lowPrinted})`).join(', ')}.` : ''].filter(Boolean).join(' '),
       tableHtml: yearTable(g, asc, state),
     }, big));
   }
@@ -230,7 +230,7 @@ export function harvestFig(h, big = false) {
   const max = Math.max(1, ...h.rows.flatMap((r) => [r.hunters || 0, r.taken || 0]));
   const counts = h.rows.some((r) => isNum(r.hunters) || isNum(r.taken));
   const bar = (cls, v, m, t) => `<span class="ox-track"><i class="k-${cls}" style="width:${isNum(v) ? Math.min(100, r2((v / m) * 100)) : 0}%"></i></span><span class="ox-row-v">${esc(t)}</span>`;
-  const rate = (r) => (isNum(r.pct) ? `${r.pct.toLocaleString('en-US', { maximumFractionDigits: 2 })}% success` : r.hunters === 0 ? 'No hunters' : 'Success not published');
+  const rate = (r) => (r.printed ? `${r.printed} success` : isNum(r.pct) ? `${r.pct.toLocaleString('en-US', { maximumFractionDigits: 2 })}% success` : r.hunters === 0 ? 'No hunters' : 'Success not published');
   return figure('harvest', {
     title: `Harvest${h.year ? `, ${h.year}` : ''}`, sub: counts ? 'Hunters who went and animals they took. This is hunting success, not the chance of drawing.' : 'Share of hunters who took an animal. This is hunting success, not the chance of drawing.',
     body: `<div class="ox-harvest">${h.rows.map((r) => `<div class="ox-h"><p><strong>${esc(r.label)}</strong> <span>${esc(rate(r))}</span></p>${counts ? `<div>${bar('hunters', r.hunters, max, `${n(r.hunters)} hunters`)}</div><div>${bar('taken', r.taken, max, `${n(r.taken)} ${word === 'Animals taken' ? 'taken' : 'successful'}`)}</div>` : `<div>${bar('taken', r.pct, 100, isNum(r.pct) ? `${r.pct}%` : 'Not published')}</div>`}</div>`).join('')}</div>`,
@@ -342,7 +342,8 @@ export function mountOdds(root, model, opts = {}) {
   root.addEventListener('change', (e) => {
     if (e.target.id !== 'ox-pts') return;
     const t = e.target.value.trim();
-    setPoints(/^\d{1,2}(\.\d{1,3})?$/.test(t) ? Number(t) : null);
+    // After the focus has moved on, so the redraw can put it back on the control the hunter tabbed to.
+    setTimeout(() => setPoints(/^\d{1,2}(\.\d{1,3})?$/.test(t) ? Number(t) : null));
   });
   const look = (el, i, keep) => {
     const id = el.dataset.cols;
