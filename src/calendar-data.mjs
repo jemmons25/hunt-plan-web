@@ -10,13 +10,13 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from '../site.config.mjs';
 import { NOT_EVENTS, drawAnchors, drawDates, drawStates, oregonRows } from './deadlines-pages.mjs';
-import { finderOpen } from './finder-emit.mjs';
 import { westernSlugs, westernState } from './western-data.mjs';
+import { finderRows } from './western-emit.mjs';
 import { STATES } from './states.mjs';
 import { dataYear } from './data.mjs';
-import { fromAppHunt, isoRanges, kindGroup, speciesGroup } from '../public/js/finder-core.js';
+import { fromAppHunt, isoRanges, kindGroup, speciesGroup, statePool } from '../public/js/finder-core.js';
 import { seriesOf } from '../public/js/species-dates.js';
-import { TYPE_KEYS, oregonRanges, parseClock, zoneFor } from '../public/js/calendar-core.js';
+import { TYPE_KEYS, parseClock, zoneFor } from '../public/js/calendar-core.js';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const readJson = (...p) => (existsSync(join(ROOT, ...p)) ? JSON.parse(readFileSync(join(ROOT, ...p), 'utf8')) : null);
@@ -148,27 +148,25 @@ export function drawEvents(st, book = sourceBook()) {
 
 /* --------------------------------------------------------------- seasons -- */
 
-/** The hunts of every state as { s, g: species group, kinds, R, NR, ranges, st }. Earlier hunt numbers are left out. */
+/**
+ * The hunts of every state as { s, g: species group, kinds, R, NR, ranges, st, old }, read from the Hunt Explorer's own
+ * records, so a number here and the list it opens hold the same hunts. `old` = an earlier year's hunt. NR is null when
+ * the agency files don't say whether nonresidents may hunt it. `full` = the agency prints whole dates: words with no year ("Sept 1 – Nov 30")
+ * count toward a month but make no dated event.
+ */
 export function seasonHunts() {
   const out = [];
+  const add = (F, st) => out.push({ s: F.slug, g: F.group, kinds: [...new Set((F.kinds && F.kinds.length ? F.kinds : [F.kind]).map(kindGroup).filter(Boolean))], R: F.open.R !== false, NR: F.open.NR, ranges: F.ranges, st, old: !!F.drawOver, full: F.source === 'app' || isoRanges(F.raw.season).length > 0 });
   for (const slug of westernSlugs()) {
     const state = westernState(slug);
     if (!state) continue;
-    const byId = new Map(arr(state.draws).map((d) => [d.draw_id, d]));
-    for (const h of state.hunts) {
-      if (h.current === false) continue;
-      const open = finderOpen(h, byId);
-      const kinds = [...new Set((arr(h.kinds).length ? h.kinds : [h.kind]).map(kindGroup).filter(Boolean))];
-      if (h.season_type === 'closed') continue;
-      out.push({ s: slug, g: speciesGroup(h.species), kinds: kinds.length ? kinds : ['other'], R: open.R !== false, NR: open.NR !== false, ranges: isoRanges(h.season_dates), st: 'confirmed' });
-    }
+    for (const F of statePool(finderRows(state), { slug, name: slug }, { past: true }).records) if (F.raw.season_type !== 'closed') add(F, 'confirmed');
   }
   for (const slug of ['idaho', 'oregon']) {
     const file = readJson('data', 'states', slug, `${dataYear(slug)}.json`);
     for (const h of arr(file && file.hunts)) {
-      const F = fromAppHunt(h, { slug, name: slug });
-      const ranges = slug === 'oregon' ? oregonRanges(h.details.seasonDatesText, h.year) : isoRanges([...arr(h.details.seasonDates), ...(arr(h.details.seasonDates).length ? [] : [{ open: h.seasonStart, close: h.seasonEnd }])]);
-      out.push({ s: slug, g: F.group, kinds: F.kind ? [F.kind] : ['other'], R: F.open.R, NR: F.open.NR, ranges, st: slug === 'oregon' ? 'yearly' : 'confirmed' });
+      if (h.details && h.details.shownInApp === false) continue;
+      add(fromAppHunt(h, { slug, name: slug }), slug === 'oregon' ? 'yearly' : 'confirmed');
     }
   }
   return out;
@@ -195,7 +193,7 @@ export function seasonEvents(hunts = seasonHunts()) {
   const undated = {};
   for (const h of hunts) {
     if (!h.g) continue;
-    if (!h.ranges.length) undated[h.s] = (undated[h.s] || 0) + 1;
+    if (!h.ranges.length && !h.old) undated[h.s] = (undated[h.s] || 0) + 1;
     for (const k of h.kinds) {
       const key = `${h.s}|${h.g}|${k}`;
       if (!groups.has(key)) groups.set(key, []);
@@ -208,7 +206,7 @@ export function seasonEvents(hunts = seasonHunts()) {
     const [s, g, k] = key.split('|');
     const lines = new Map();
     for (const r of ['R', 'NR']) {
-      for (const x of stretches(list.filter((h) => h[r]))) {
+      for (const x of stretches(list.filter((h) => h.full !== false && h[r] !== false))) {
         const id = `${x.from}|${x.to}`;
         const was = lines.get(id);
         if (was) { was.r = 'both'; for (const h of x.hunts) was.hunts.add(h); } else lines.set(id, { ...x, r });
@@ -227,7 +225,7 @@ export function seasonEvents(hunts = seasonHunts()) {
     for (const h of list) {
       const seen = new Set();
       for (const r of h.ranges) for (let ym = isoOf(r.start).slice(0, 7); ym <= isoOf(r.end).slice(0, 7); ym = next(ym)) seen.add(ym);
-      for (const ym of seen) { const c = (m[ym] ??= [0, 0, 0]); c[0]++; if (h.R) c[1]++; if (h.NR) c[2]++; }
+      for (const ym of seen) { const c = (m[ym] ??= [0, 0, 0]); c[0]++; if (h.R) c[1]++; if (h.NR === true) c[2]++; }
     }
     if (Object.keys(m).length) months.push({ s, g, k, m });
   }

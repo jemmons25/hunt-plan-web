@@ -4,6 +4,9 @@ import { esc, pageHead } from './layout.mjs';
 import { LIVE_STATES } from './states.mjs';
 import { finderStates } from './finder-states.mjs';
 import { huntIndex } from './hunt-pages.mjs';
+import { glossaryGroups } from './rules-pages.mjs';
+import { codeSlug } from './western-slugs.mjs';
+import { wordKey } from '../public/js/search-answers.js';
 
 const STYLES = ['/app.css', '/hunts.css', '/finder.css', '/search.css'];
 /** The same questions as Hunt Explorer links, for a browser with JavaScript off. */
@@ -26,6 +29,13 @@ function body() {
   </div>
 </div></section>
 <script type="module" src="/js/search.js"></script>`;
+}
+
+/** dist/data/glossary-terms.json: where each glossary word is, for a question typed into the search box (search-answers.js). */
+export function files() {
+  const terms = {};
+  for (const g of glossaryGroups().values()) terms[wordKey(g.key)] ||= [g.letter, `g-${codeSlug(g.key) || 'term'}`];
+  return [{ path: 'data/glossary-terms.json', content: JSON.stringify(terms) }];
 }
 
 export function pages() {

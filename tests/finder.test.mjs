@@ -167,7 +167,7 @@ test('URL keeps every filter (shareable) and old links still work', () => {
   assert.equal(old.species, 'deer');
   assert.deepEqual(old.weapons, ['archery']);
   assert.equal(old.sort, 'chance');
-  const bad = F.parseFilters(new URLSearchParams('minTags=-1&months=13,0,2&res=x&pts=99'), known);
+  const bad = F.parseFilters(new URLSearchParams('minTags=-1&months=13,0,2&res=x&pts=100'), known);
   assert.equal(bad.minTags, '');
   assert.deepEqual(bad.months, [2]);
   assert.equal(bad.res, '');
@@ -231,8 +231,8 @@ test('Pro filters: locked without access; with access they read the paid view an
   out = run([a, b], { minChance: '10', pts: '3' }, c);
   assert.deepEqual(codes(out), ['A']);
   out = run([a, b], { minChance: '10', pts: '' }, c);
-  assert.deepEqual(codes(out), ['A'], 'points not entered: kept with a prompt (planner rule)');
-  assert.equal(out.pending, 1);
+  assert.deepEqual(codes(out), [], 'points not entered: no figure to compare, so the hunt is counted as left out');
+  assert.ok(out.left.some((x) => x.reason === 'Enter your points to see your level'));
   out = run([a, b], { maxPtsNeeded: '3' }, c);
   assert.deepEqual(codes(out), ['A']);
   out = run([a, b], { trophy: 'any' }, c);

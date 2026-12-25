@@ -3,7 +3,7 @@
 import {
   COMPARE_MAX, compareHref, debounce, esc, fmtDate, fmtNum, fmtSeason, getCompare, initHeader, isNum, lockHTML, readJSONAttr, setCompare, titleCase, toast,
 } from './lib.js';
-import { nextDeadline, searchRows, sorterFor } from './finder-core.js';
+import { POINTS_MAX, nextDeadline, pointsProblem, searchRows, sorterFor } from './finder-core.js';
 import { FIT_GROUPS, whoQuery } from './finder-fit.js';
 import { strip } from './finder-charts.js';
 import { createHunterStore } from './finder-hunter.js';
@@ -12,7 +12,8 @@ import { loadSaved, toggleSaved } from './hunt-saves.js';
 import { dollars } from './costs.js';
 import { todayIso } from './my-hunter-ui.js';
 import { US_STATES } from './western-plan-lib.js';
-import { EXAMPLES, MAX_QUERY, buildLex, explorerLink, parseQuery, relaxations, runSearch, setAsidePro, withWho, withoutChip } from './search-core.js';
+import { COVERED, EXAMPLES, MAX_QUERY, buildLex, explorerLink, parseQuery, relaxations, runSearch, setAsidePro, withWho, withoutChip } from './search-core.js';
+import { answerFor, maybeQuestion } from './search-answers.js';
 import { hrefOf, loadCosts, loadState, searchCtx } from './search-data.js';
 import { SEARCHES_MAX, countWords, noteCount, readSearches, removeSearch, renameSearch, saveSearch } from './saved-searches.js';
 
@@ -45,7 +46,7 @@ function init() {
       <details class="sr-you"><summary>Your home state, points and dates <span class="sr-you-now"></span></summary>
         <div class="sr-you-grid">
           <label>Where do you live?<select name="home"><option value="">Not set</option>${US_STATES.map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join('')}</select></label>
-          <label>Your points<input name="pts" type="number" min="0" max="60" step="any" inputmode="decimal" placeholder="None"></label>
+          <label>Your points<input name="pts" type="number" min="0" max="${POINTS_MAX}" step="any" inputmode="decimal" placeholder="None"></label>
           <label>Hunt from<input name="from" type="date"></label>
           <label>Hunt until<input name="to" type="date"></label>
         </div>
@@ -72,7 +73,7 @@ function init() {
   const [out, start, chipsEl, notesEl, count, say, listEl, more, sortEl, keptEl, bar] = ['.sr-out', '.sr-start', '.sr-chips', '.sr-notes', '#sr-count', '.sr-say', '.sr-list', '.sr-more', '[name="sort"]', '.sr-kept', '.hf-comparebar'].map($);
 
   // What this page is showing: the words, and the few choices words can't carry. All of it is in the address.
-  const st = { q: '', from: '', to: '', youth: false, unp: false, strict: false, sort: '', dir: '', nohome: false, shown: PAGE };
+  const st = { q: '', from: '', to: '', youth: false, unp: false, strict: false, sort: '', dir: '', nohome: false, hunts: false, shown: PAGE };
   const loaded = new Map(); // slug → loadState() result
   const pending = new Map(); // slug → its promise
   const fees = new Map(); // slug → costs.json, or null when it failed
@@ -91,7 +92,7 @@ function init() {
     const flag = (k) => p.get(k) === '1';
     Object.assign(st, {
       q: (p.get('q') || '').slice(0, MAX_QUERY * 2), from: ISO.test(p.get('from') || '') ? p.get('from') : '', to: ISO.test(p.get('to') || '') ? p.get('to') : '',
-      youth: flag('youth'), unp: flag('unpublished'), strict: flag('named'), nohome: flag('nohome'), sort: SORTS[p.get('sort')] ? p.get('sort') : '', dir: p.get('dir') === 'rev' ? 'rev' : '', shown: PAGE,
+      youth: flag('youth'), unp: flag('unpublished'), strict: flag('named'), nohome: flag('nohome'), hunts: flag('hunts'), sort: SORTS[p.get('sort')] ? p.get('sort') : '', dir: p.get('dir') === 'rev' ? 'rev' : '', shown: PAGE,
     });
     box.value = st.q;
     form.elements.namedItem('from').value = st.from;
@@ -101,7 +102,7 @@ function init() {
     const p = new URLSearchParams();
     if (st.q.trim()) p.set('q', st.q.trim());
     for (const k of ['from', 'to', 'sort', 'dir']) if (st[k]) p.set(k, st[k]);
-    for (const [k, name] of [['youth', 'youth'], ['unp', 'unpublished'], ['strict', 'named'], ['nohome', 'nohome']]) if (st[k]) p.set(name, '1');
+    for (const [k, name] of [['youth', 'youth'], ['unp', 'unpublished'], ['strict', 'named'], ['nohome', 'nohome'], ['hunts', 'hunts']]) if (st[k]) p.set(name, '1');
     return `/search/${String(p) ? `?${p}` : ''}`;
   }
   const mark = (push) => { const u = address(); if (u !== location.pathname + location.search) history[push ? 'pushState' : 'replaceState'](null, '', u); };
@@ -109,7 +110,7 @@ function init() {
 
   /** A new question starts clean: choices made for the last one don't carry over. */
   function ask(q, { focus = false } = {}) {
-    if (q !== st.q) Object.assign(st, { youth: false, unp: false, strict: false, sort: '', dir: '' });
+    if (q !== st.q) Object.assign(st, { youth: false, unp: false, strict: false, sort: '', dir: '', hunts: false });
     st.q = q.replace(/\s+/g, ' ').trim();
     st.shown = PAGE;
     box.value = st.q;
@@ -150,7 +151,7 @@ function init() {
 
   function fetchState(slug) {
     if (loaded.has(slug) || pending.has(slug)) return;
-    pending.set(slug, loadState(bySlug[slug]).catch(() => ({ slug, kind: 'unavailable', records: [], error: '' })).then((r) => {
+    pending.set(slug, loadState(bySlug[slug], today).catch(() => ({ slug, kind: 'unavailable', records: [], error: '' })).then((r) => {
       pending.delete(slug);
       loaded.set(slug, r);
       drawSoon();
@@ -178,13 +179,59 @@ function init() {
 
   /* ----------------------------------------------------------- results -- */
 
+  /* A question about a word ("what is a preference point"), answered with the pages that explain it. */
+  const covered = new Map(Object.entries(COVERED).map(([slug, [name]]) => [name.toLowerCase(), { slug, name }]));
+  let terms = null; // the glossary's index, read once a question is asked
+  let termsAsked = false;
+  function questionOf() {
+    if (!maybeQuestion(st.q)) return null;
+    if (!termsAsked) {
+      termsAsked = true;
+      fetch('/data/glossary-terms.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((d) => { terms = d; drawSoon(); });
+    }
+    return answerFor(st.q, { states: covered, terms });
+  }
+  const answerHTML = (a) => `<div class="sr-empty sr-answer"><h3>${esc(a.title)}: read about it here</h3><ul>${a.links.map(([href, text]) => `<li><a href="${esc(href)}">${esc(text)}</a></li>`).join('')}</ul></div>`;
+  /** Something to say instead of a list of hunts. */
+  function instead(title, html) {
+    last = null;
+    count.textContent = title;
+    out.removeAttribute('aria-busy');
+    for (const x of [chipsEl, notesEl, say]) x.innerHTML = '';
+    $('.sr-tools').hidden = true;
+    listEl.innerHTML = html;
+    more.hidden = true;
+    bar.hidden = true;
+  }
+  const askLink = (t) => `<a href="/search/?q=${encodeURIComponent(t)}" data-ask="${esc(t)}">${esc(t)}</a>`;
+  const noteHTML = (n) => (typeof n === 'string' ? `<p>${esc(n)}</p>` : `<p>${esc(n.text)} <a href="${esc(n.href)}" rel="noopener">${esc(n.link)}</a></p>`);
+
   function draw() {
+    const answer = questionOf();
+    if (answer && answer.only && !st.hunts) {
+      instead(answer.title, `${answerHTML(answer)}<p><button type="button" class="hp-link-btn" data-hunts>Look for these words in the hunts instead</button></p>`);
+      return;
+    }
     const first = parseQuery(st.q, { today }); // the states named in the words settle what to load
+    if (first.outside.length) {
+      const place = first.outside.join(' and ');
+      instead(`HuntPlan doesn’t cover ${place}`, `<div class="sr-empty"><p>HuntPlan has the hunts of 12 western states: ${Object.values(COVERED).map(([n]) => esc(n)).join(', ')}. For ${esc(place)}, ask the wildlife agency there.</p>${first.inside && !parseQuery(first.inside, { today }).nothing ? `<p>In the 12 states: ${askLink(first.inside)}</p>` : ''}<p><button type="button" class="hp-link-btn" data-clear>Start a new search</button></p></div>`);
+      return;
+    }
     const need = wanted(first);
     need.forEach(fetchState);
     readLex(need);
     const { p, locked } = compile(st.q);
     const ready = need.filter((s) => loaded.has(s));
+    if (p.nothing) {
+      const failed = ready.filter((s) => loaded.get(s).kind !== 'ok');
+      if (ready.length < need.length) instead(`Reading the hunts… ${need.length - ready.length} of ${need.length} states to go`, '');
+      else {
+        instead(p.unknown.length ? 'We didn’t understand that' : 'HuntPlan has no list for that', `<div class="sr-empty">${p.unknown.length ? `<p>None of these words name an animal, a place, a date or a hunt HuntPlan knows: ${p.unknown.map((u) => `<b>${esc(u)}</b>`).join(', ')}.</p>` : ''}${p.notes.map(noteHTML).join('')}${failed.length ? `<p>${esc(failed.map(nameOf).join(', '))} could not load, so a name there would not be found. <button type="button" class="hp-link-btn" data-retry>Try again</button></p>` : ''}<p>Try an animal and a state, or a hunt number:</p><ul>${['Elk in Colorado', 'Deer hunts in October', 'What is a preference point?'].map((t) => `<li>${askLink(t)}</li>`).join('')}</ul></div>`);
+      }
+      return;
+    }
+    $('.sr-tools').hidden = false;
     const ok = ready.filter((s) => loaded.get(s).kind === 'ok');
     const costly = !!p.x.cost || st.sort === 'cost' || (!st.sort && p.sort === 'cost');
     if (costly || ready.length === need.length) fetchFees(ok);
@@ -207,8 +254,9 @@ function init() {
     count.textContent = needDates ? 'Pick your dates'
       : !finished && !rows.length ? `Reading the hunts… ${left} of ${need.length} states to go`
         : rows.length ? `${plural(rows.length, 'hunt')}${nStates > 1 ? ` in ${nStates} states` : ` in ${nameOf(rows[0].F.slug)}`}${finished ? '' : `, ${plural(left, 'state')} still loading`}`
-          : failed.length === need.length ? 'The hunts could not load' : 'No hunts match all of this';
+          : failed.length === need.length ? 'The hunts could not load' : p.notes.some((n) => n.href) && p.f.states.length === 1 ? 'Not in HuntPlan’s list yet' : 'No hunts match all of this';
     out.toggleAttribute('aria-busy', !finished);
+    if (answer) notesEl.insertAdjacentHTML('afterbegin', answerHTML(answer));
     drawSort(sort);
     drawSay(p, locked, need, finished);
     if (needDates) {
@@ -242,7 +290,7 @@ function init() {
     const parts = [
       p.fixed ? `<p>Spelling read as “${esc(p.fixed)}”.</p>` : '',
       p.unknown.length && (!lex || lex.complete) ? `<p class="sr-unknown">Not understood, so not used: ${p.unknown.map((u) => `<b>${esc(u)}</b>`).join(', ')}</p>` : '',
-      ...p.notes.map((n) => `<p>${esc(n)}</p>`),
+      ...p.notes.map(noteHTML),
       link.missing.length ? `<p>The Hunt Explorer has no filter for ${esc(link.missing.join(', '))}. Opened there, this search shows more hunts.</p>` : '',
     ];
     notesEl.innerHTML = parts.join('');
@@ -274,7 +322,7 @@ function init() {
     if (locked.length && loaded.size) parts.push(`<div class="hf-notice sr-pro">${lockHTML('', { compact: true }).replace('<strong>Subscription required</strong>', `<strong>${esc(locked.join(' and '))}: part of Pro</strong><span>${p.x.guaranteed ? 'Shown here for free: hunts with no drawing. Pro adds the hunts where everyone drew last year.' : 'This list uses everything else you asked for.'}</span>`)}</div>`);
     const lockedStates = Object.entries(last.found.locked);
     if (lockedStates.length) parts.push(`<div class="hf-notice"><strong>Not in your plan:</strong> <span>${lockedStates.map(([s, n]) => `${fmtNum(n)} ${esc(nameOf(s))}`).join(', ')} hunts are left out, because this search reads Pro figures.</span></div>`);
-    if (p.f.pts === '' && !Object.keys(p.f.held).length && (p.f.strategy || p.f.minChance !== '') && anyPro()) parts.push('<div class="hf-notice"><strong>How many points do you have?</strong> <span>Hunts drawn by points stay in the list until you say.</span> <button type="button" class="btn btn-sm hp-btn-forest" data-you="pts">Add my points</button></div>');
+    if (p.f.pts === '' && !Object.keys(p.f.held).length && (p.f.strategy || p.f.minChance !== '') && anyPro()) parts.push('<div class="hf-notice"><strong>How many points do you have?</strong> <span>Hunts drawn by points can’t be judged until you say, so they may be left out.</span> <button type="button" class="btn btn-sm hp-btn-forest" data-you="pts">Add my points</button></div>');
     if ((p.x.cost || last.sort === 'cost') && !p.f.home && !p.f.res) parts.push('<div class="hf-notice"><strong>These are resident prices.</strong> <span>Nonresidents often pay much more.</span> <button type="button" class="btn btn-sm hp-btn-quiet" data-add="nonresident">Show nonresident prices</button> <button type="button" class="btn btn-sm hp-btn-quiet" data-you="home">Set my home state</button></div>');
     if (p.x.cost || last.sort === 'cost') parts.push('<div class="hf-notice"><span>Cost is the agency’s license, application and tag for one adult (youth prices on youth hunts). It leaves out travel, and extras you may choose to buy. Each hunt page lists every fee.</span></div>');
     if (!p.f.youth && !p.f.code.trim() && finished) {
@@ -352,9 +400,10 @@ function init() {
     const label = FIT_GROUPS.find((g) => g.key === x.group).label;
     return `<span class="hf-dot is-${x.group}" aria-hidden="true"></span><span>${x.under ? 'Under 1%' : isNum(x.pct) ? `${esc(x.pct)}% <span class="small">${esc(label.toLowerCase())}</span>` : esc(x.group === 'ask' ? 'Add your points' : label)}</span>${x.group !== 'general' && x.group !== 'ask' && x.words ? `<span class="hf-sub">${esc(String(x.words).split(/(?<=\.)\s/)[0])}</span>` : ''}`;
   }
-  const flags = (F, notes) => `${F.youth ? '<span class="pill">Youth only</span>' : ''}${(F.limits || []).map((t) => `<span class="pill hf-limit">${esc(t)}</span>`).join('')}${notes.length ? `<ul class="hf-flags">${notes.map((n) => `<li>${esc(n.reason)}</li>`).join('')}</ul>` : ''}`;
+  const flags = (F, notes) => `${F.seasonYear ? `<span class="pill">${esc(F.seasonYear)}</span>` : ''}${F.youth ? '<span class="pill">Youth only</span>' : ''}${(F.limits || []).map((t) => `<span class="pill hf-limit">${esc(t)}</span>`).join('')}${notes.length ? `<ul class="hf-flags">${notes.map((n) => `<li>${esc(n.reason)}</li>`).join('')}</ul>` : ''}`;
   const kindOf = (F) => (F.kind === 'general' ? 'General season' : F.kind === 'draw' ? 'Drawn' : F.kind ? titleCase(F.kind) : '');
   const actions = (F) => {
+    if (F.twin) return `<span class="small">On the hunt page, look under “Other years”: this number is used again for the next season.</span>`;
     const on = saved.ids.has(F.id);
     const cmp = getCompare().some((x) => x.id === F.id);
     return `<button type="button" class="btn btn-sm hp-btn-quiet" data-save="${esc(F.id)}" aria-pressed="${on}">${on ? 'Saved' : 'Save'}<span class="visually-hidden"> ${esc(nameOf(F.slug))} hunt ${esc(F.code)}</span></button><button type="button" class="btn btn-sm hp-btn-quiet" data-cmp="${esc(F.id)}" data-state="${esc(F.slug)}" aria-pressed="${cmp}">${cmp ? 'Comparing' : 'Compare'}<span class="visually-hidden"> ${esc(nameOf(F.slug))} hunt ${esc(F.code)}</span></button>`;
@@ -432,7 +481,11 @@ function init() {
   });
   const saveWho = debounce(() => {
     const [h, n] = [form.elements.namedItem('home').value, form.elements.namedItem('pts')];
-    if (!n.validity.valid) { n.reportValidity(); return; }
+    const wrong = n.validity.badInput ? pointsProblem('x').replace('“x”', 'That') : pointsProblem(n.value);
+    const bad = $('.sr-bad');
+    bad.hidden = !wrong;
+    bad.textContent = wrong;
+    if (wrong) return;
     const change = {};
     if (h !== who.home) change.home = h;
     if (n.value !== who.pts) change.pts = n.value;
@@ -475,6 +528,7 @@ function init() {
     let b;
     if ((b = hit('[data-ask]'))) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); ask(b.dataset.ask, { focus: true }); return; }
     if ((b = hit('[data-off]'))) { b.dataset.off.split(' ').forEach(takeOut); return; }
+    if (hit('[data-hunts]')) { st.hunts = true; mark(true); go(); return; }
     if ((b = hit('[data-add]'))) { ask(`${last.p.fixed || last.p.q} ${b.dataset.add}`, { focus: true }); return; }
     if ((b = hit('[data-toggle]'))) { st[b.dataset.toggle] = !st[b.dataset.toggle]; st.shown = PAGE; mark(false); draw(); count.focus({ preventScroll: true }); return; }
     if ((b = hit('[data-you]'))) { you.open = true; form.elements.namedItem(b.dataset.you).focus(); return; }

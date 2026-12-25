@@ -144,6 +144,7 @@ export function fitWestern(F, paid, state, residency, pts) {
     const why = paid && (poolsFor(paid, residency).find((p) => p.why) || {}).why;
     return { ...base, group: 'general', random: true, words: why || 'No drawing: this one is not drawn for.' };
   }
+  if (F.drawOver) return noDrawing(F, residency) ? { ...base, group: 'general', random: !sys, words: 'No drawing: this one is not drawn for.' } : { ...base, words: 'The drawing for this season is over.' };
   if (!paid) return noDrawing(F, residency) ? { ...base, group: 'general', random: !sys, words: 'No drawing: this one is not drawn for.' } : base;
   const all = poolsFor(paid, residency);
   // Youth-only tables and the higher-priced "special" licences are their own drawings: never read as the main one.

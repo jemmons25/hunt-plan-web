@@ -33,7 +33,8 @@
 // + "-<species>" when two species share it, + "-<units>" for lines drawn separately (Nevada unit groups),
 // long codes cut to 48 characters + 8 hex of the record id's sha256, "-2"… for any leftover clash. Multi-year
 // records under one key (Alaska 2026 + 2027) are one hunt: the newest year is the current record and the older
-// years are kept on `otherYears`. New Mexico's 2026-27 hunts have their own codes and `current: false`.
+// years are kept on `otherYears`. New Mexico's 2026-27 hunts have their own codes and `current: false`. A hunt of an
+// earlier year than the state's list whose season is over is `current: false, over: true` (src/hunt-season.mjs).
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -41,6 +42,7 @@ import { fileURLToPath } from 'node:url';
 import { CROSS_STATE, CROSS_STATE_SLUGS, WESTERN_SLUGS } from './western-slugs.mjs';
 import { washingtonHarvest, washingtonIndex } from './washington-harvest.mjs';
 import { wyomingHarvest } from './wyoming-harvest.mjs';
+import { markEnded } from './hunt-season.mjs';
 import {
   holdsPaidLine, huntListingRows, huntRefs, normText, numberTokens, paidTextIndex, proShownTexts, withheldCollector, withheldTexts, withholdPaidText,
 } from './western-fields.mjs';
@@ -48,6 +50,9 @@ import {
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 export const WESTERN_CACHE_DIR = () => resolve(process.env.HUNTPLAN_WESTERN_CACHE || join(ROOT, '.cache', 'western'));
 export const WESTERN_MANIFEST = join(ROOT, 'data', 'western', 'manifest.json');
+
+/** The day of this build (YYYY-MM-DD): a hunt of an earlier year that ended before it is not a current hunt. */
+export const buildDay = () => process.env.HUNTPLAN_BUILD_DAY || new Date().toISOString().slice(0, 10);
 
 const cache = new Map();
 let warned = false;
@@ -132,7 +137,7 @@ export function westernState(slug, { includeIdahoHunts = false } = {}) {
         const c = withheldCollector({ file: 'hunts.json' });
         const unattachedLines = withholdPaidText(slug, doc.unattachedLines || [], { ...f, success: true, onWithhold: c.onWithhold });
         f.withheld.state.push(...c.items);
-        return { ...doc, hunts, unattachedLines };
+        return { ...doc, hunts: markEnded(hunts, buildDay()), unattachedLines };
       });
     // Regulations, glossary, draws, planner notes: a withheld text that no hunt's Pro section shows is marked
     // paid_not_in_pro, so its page says it is left out because it prints draw figures, not "part of Pro".

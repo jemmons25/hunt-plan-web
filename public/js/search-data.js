@@ -3,20 +3,20 @@
 // finder-fit.js), so both read a hunt the same way. No DOM.
 
 import { hasPaid } from './lib.js';
-import { appOddsFor, loadStateHunts, loadWesternFinderPaid, loadWesternIndex } from './hunt-data.js';
-import { fromAppHunt, fromWesternRow, notPublishedBy, westernPaidView } from './finder-core.js';
+import { appOddsFor, loadStateList, loadWesternFinderPaid, loadWesternIndex } from './hunt-data.js';
+import { fromAppHunt, notPublishedBy, statePool, westernPaidView } from './finder-core.js';
 import { fitApp, fitWestern, matchesStrategy, pointsFor, residencyIn } from './finder-fit.js';
 import { costForHunt } from './costs.js';
 
 const isNum = (n) => typeof n === 'number' && Number.isFinite(n);
 
 /** One state as the Explorer loads it: { slug, kind: 'ok' | 'unavailable' | 'coming-soon', records, info, entitled, paid, paidMissed, error }. */
-export async function loadState(s) {
+export async function loadState(s, today) {
   if (s.source === 'western') {
     const w = await loadWesternIndex(s.slug);
     if (w.kind !== 'ok') return { slug: s.slug, kind: w.kind, records: [], error: w.error };
     const info = { slug: s.slug, name: s.name, agency: w.index.agency || s.agency, hasPoints: s.hasPoints };
-    const records = w.index.hunts.filter((row) => row.current !== false).map((row) => fromWesternRow(row, w.index, info));
+    const { records } = statePool(w.index, info, { today });
     let paid = null;
     if (w.access === 'included') {
       let pr = await loadWesternFinderPaid(s.slug);
@@ -25,7 +25,7 @@ export async function loadState(s) {
     }
     return { slug: s.slug, kind: 'ok', records, info, entitled: !!paid, paid, paidMissed: w.access === 'included' && !paid };
   }
-  const r = await loadStateHunts(s.slug);
+  const r = await loadStateList(s.slug);
   if (r.kind !== 'ok') return { slug: s.slug, kind: r.kind, records: [], error: r.error };
   const info = { slug: s.slug, name: s.name, agency: s.agency, hasPoints: s.hasPoints };
   return { slug: s.slug, kind: 'ok', records: r.hunts.map((h) => fromAppHunt(h, info)), info, entitled: !!r.entitled, paid: null, paidMissed: false };
@@ -86,7 +86,7 @@ export function searchCtx({ f, age = null, today, loaded, fees, units, abbrOf, m
   const pts = (F) => pointsFor(F, f, res(F));
   const paid = (F) => once(`p|${F.key}`, () => {
     const s = st(F.slug);
-    if (!s.entitled) return null;
+    if (!s.entitled || F.twin) return null; // the figures under a number used again are for its later season
     if (F.source === 'western') { const row = s.paid && s.paid[F.urlCode]; return row ? westernPaidView(row, s.info) : null; }
     return hasPaid(F.raw) ? appPaidView(F, s.info) : null;
   });
@@ -101,6 +101,7 @@ export function searchCtx({ f, age = null, today, loaded, fees, units, abbrOf, m
   const cost = (F) => {
     const doc = fees && fees.get(F.slug);
     if (!doc) return null;
+    if (F.twin) return { total: null, listed: null, why: 'HuntPlan’s price list is for the next season of this hunt number.' };
     const code = pageCode(F);
     const at = doc.hunts[code];
     if (at === undefined) return { total: null, listed: null, why: 'HuntPlan has no fees from the agency tied to this hunt.' };

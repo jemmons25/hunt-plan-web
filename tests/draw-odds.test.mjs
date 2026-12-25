@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { BANDS, bandOf, countBands, explorerHref, pageQuery, readQuery, rowsFor, scatterOf, seasonRows } from '../public/js/draw-odds-core.js';
+import { BANDS, bandOf, countBands, explorerHref, namePlus, pageQuery, readQuery, rowsFor, scatterOf, seasonRows } from '../public/js/draw-odds-core.js';
 import { applyFilters, emptyFilters, fromWesternRow, parseFilters } from '../public/js/finder-core.js';
 import { fitWestern, pointsFor, residencyIn } from '../public/js/finder-fit.js';
 import { finderPaidRow } from '../src/finder-emit.mjs';
@@ -27,7 +27,24 @@ test('the address holds the choices and the Explorer reads the same ones', () =>
   assert.deepEqual([f.species, f.states, f.home, f.pts, f.weapons], ['elk', slugs, 'UT', '4', []]);
   assert.deepEqual(readQuery(new URLSearchParams(pageQuery(f)), slugs), f);
   const e = parseFilters(new URL(explorerHref(f, 'over50'), 'https://x.y').searchParams, slugs);
-  assert.deepEqual([e.species, e.states, e.home, e.pts, e.kind, e.minChance, e.sort], ['elk', slugs, 'UT', '4', 'draw', '50', 'chance']);
+  assert.deepEqual([e.species, e.states, e.home, e.pts, e.drew, e.minChance, e.sort], ['elk', slugs, 'UT', '4', 'over50', '', 'chance']);
+});
+
+test('a bar’s link keeps that bar’s hunts and no others; a lowest chance never lets in a hunt with no figure', () => {
+  const F = (key, group, pct) => ({ key, slug: 'x', open: { R: true, NR: true }, source: 'western', youthOnly: false, _x: { group, pct } });
+  const all = [F('a', 'likely', 100), F('b', 'possible', 30), F('c', 'likely', null), F('d', 'general', null), F('e', 'ask', null)];
+  const ctx = { today: '2026-12-25', entitled: () => true, paid: () => ({}), fit: (f) => f._x, drew: (f) => bandOf(f._x) };
+  const keys = (o) => applyFilters(all, { ...emptyFilters(), youth: 'all', ...o }, ctx).rows.map((r) => r.F.key);
+  const seen = BANDS.flatMap((b) => keys({ drew: b.key }).map((x) => [b.key, x]));
+  assert.deepEqual(seen, [['all', 'a'], ['mid', 'b'], ['none', 'c']]);
+  assert.deepEqual(keys({ minChance: '10' }), ['a', 'b']);
+  assert.deepEqual(keys({ minChance: '10', nodraw: true }), ['a', 'b', 'd']);
+});
+
+test('a hunt named by its number is not named twice', () => {
+  assert.equal(namePlus({ name: 'EE001', code: 'EE001', units: ['1', '2', '201', '3'] }), 'EE001, Units 1, 2, 201 and more');
+  assert.equal(namePlus({ name: 'EE001', code: 'EE001', units: [] }), 'EE001');
+  assert.equal(namePlus({ name: 'Bull elk', code: 'EB1' }), 'Bull elk · EB1');
 });
 
 test('scatter: only hunts with tags and applicants, on log scales', () => {
