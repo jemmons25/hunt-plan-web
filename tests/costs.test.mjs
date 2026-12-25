@@ -12,13 +12,15 @@ import { hasTagPrice, readyBundle } from '../public/js/western-plan-lib.js';
 const cache = new URL('../.cache/western-planner/', import.meta.url);
 const skip = existsSync(new URL('montana/meta.json', cache)) ? false : 'no planner cache (scripts/sync-western-planner.mjs)';
 const cost = (slug, code, residency, more = {}) => costForHunt(costsDoc(slug), code, { residency, ...more });
+// NMDOW prints nine nonresident elk prices and none names this hunt.
+const UNTIED = ['new-mexico', 'elk-12-b1-apre-6-pub'];
 const parts = (c) => c.lines.map((l) => l.amount);
 
 // slug, hunt, residency, total, licenses and fees to apply
 const REAL = [
   ['montana', '100-general-elk-1', 'NR', 1172, 1172],
   ['montana', '100-general-elk-1', 'R', 38, 38],
-  ['montana', '215-30', 'NR', 260, 60], // the $50 "each further" B license is not added to the first
+  ['montana', '215-30', 'NR', 265, 65], // FWP: $5 on every application, $10 + $50 licenses, Antelope B $200; the $50 "each further" B license is not added to the first
   ['arizona', '2001', 'R', 140, 50], // $103 tag with the $13 application fee in it, $37 license
   ['arizona', 'az-2026pe-001', 'R', 140, 50], // either license, never both
   ['alaska', 'db077', 'NR', 1165, 165],
@@ -110,7 +112,10 @@ test('missing prices stay missing: New Mexico, California', { skip }, () => {
   assert.ok(nm.length >= 10 && nm.every((x) => x.why));
   const ca = cost('california', 'youth-waterfowl-ne', 'R');
   assert.equal(ca.total, null);
-  assert.equal(ca.listed, null);
+  // CDFW's Digest page 7: Junior Hunting License $17.02. The Federal Duck Stamp ("age 16 and older") isn't a junior's.
+  assert.equal(ca.listed, 17.02);
+  assert.match(ca.unknown[0].reason, /no tag price/);
+  assert.ok(ca.skipped.some((x) => /Duck Stamp/.test(x.name)));
   const doc = costsDoc('new-mexico');
   const line = nm.find((x) => x.item === 'tag' && x.residency === 'NR');
   const c = huntCost({ costs: doc.costs, pick: { ids: [line.cost_id], tag: true }, residency: 'NR' });
@@ -119,10 +124,13 @@ test('missing prices stay missing: New Mexico, California', { skip }, () => {
 });
 
 test('a tag that can’t be tied to a hunt: no total, and the agency’s possible lines', { skip }, () => {
-  const c = cost('arizona', '3063', 'NR');
+  // AZGFD's fee table (page 7) prices this youth-only elk hunt at $65 with the $15 fee in it, plus the $5 youth license.
+  assert.deepEqual([cost('arizona', '3063', 'NR').total, cost('arizona', '3063', 'NR').applyCost], [70, 20]);
+  const [slug, code] = UNTIED;
+  const c = cost(slug, code, 'NR');
   assert.equal(c.total, null);
-  assert.ok(c.possible.some((x) => x.amount === 665));
-  const html = costCard(costsDoc('arizona'), '3063', { agency: 'AZGFD', slug: 'arizona' });
+  assert.ok(c.possible.length > 1 && c.possible.every((x) => x.amount > 0));
+  const html = costCard(costsDoc(slug), code, { agency: 'the agency', slug });
   assert.match(html, /We can’t tell which one this hunt uses/);
 });
 
@@ -140,7 +148,7 @@ test('every hunt in every state: no 0 for unknown, a reason for every gap, no do
   }
 });
 
-test('the planner’s engine and the hunt pages agree, except where the page corrects it', { skip }, () => {
+test('the planner’s engine and the hunt pages agree on every price', { skip }, () => {
   const read = (f) => JSON.parse(readFileSync(new URL(f, cache), 'utf8'));
   let same = 0;
   const off = {};
@@ -157,8 +165,8 @@ test('the planner’s engine and the hunt pages agree, except where the page cor
     }
   }
   assert.ok(same > 15000, `${same} prices the same`);
-  // Arizona: both licenses counted. Montana: the further Antelope B license.
-  assert.deepEqual(Object.fromEntries(Object.entries(off).map(([k, v]) => [k, [...v]])), { arizona: [57], montana: [50] });
+  // The app's engine used to count both Arizona licenses and Montana's further Antelope B license; it no longer does.
+  assert.deepEqual(Object.fromEntries(Object.entries(off).map(([k, v]) => [k, [...v]])), {});
 });
 
 test('a year of hunts: a license is counted once a hunter and state', { skip }, () => {
@@ -169,7 +177,7 @@ test('a year of hunts: a license is counted once a hunter and state', { skip }, 
   assert.deepEqual(id.shared.map((l) => l.amount).sort((a, b) => a - b), [10, 185]);
   const two = annualBudget([at('idaho', '1001', 'NR', { hunter: 'a' }), at('idaho', '1001', 'NR', { hunter: 'b' })]);
   assert.equal(two.total, deer * 2);
-  const both = annualBudget([at('idaho', '1001', 'NR'), at('nevada', '2251-011', 'NR'), at('arizona', '3063', 'NR')].filter((s) => s.doc.hunts[s.code]));
+  const both = annualBudget([at('idaho', '1001', 'NR'), at('nevada', '2251-011', 'NR'), at(...UNTIED, 'NR')].filter((s) => s.doc.hunts[s.code]));
   assert.equal(both.total, null, 'a hunt with no full price makes the year unknown');
   assert.ok(both.listed > 0 && both.unknown[0].reason);
   assert.equal(annualBudget([]).total, null);
@@ -229,4 +237,16 @@ test('the card escapes agency text and keeps working notes out', { skip }, () =>
   assert.ok(!costCard(doc, '100-general-elk-1', { residency: 'NR' }).includes('<img'));
   assert.ok(!/Joe|J-13|not loaded/.test(COST_STATES.map((s) => JSON.stringify(costsDoc(s))).join('')));
   assert.equal(typeof emitCosts, 'function');
+});
+
+// ODFW's 2027 fee table (page 10): Hunting $39 / $193, big game application $10, then the animal's tag.
+test('Oregon: one license, one application and one tag; no Sports Pac, duplicate or late fees added in', () => {
+  const kinds = ['Buck Deer', 'Elk', 'Pronghorn', 'Bighorn Sheep', 'Rocky Mountain Goat', 'Spring Bear'];
+  const doc = listDoc({ slug: 'oregon', st: 'OR', agency: 'ODFW', fees: loadFees('oregon'), entries: [...kinds.map((s) => ({ code: s, species: s })), { code: 'kid', species: 'Elk', youth: true }] });
+  const of = (code, residency) => costForHunt(doc, code, { residency });
+  assert.deepEqual(kinds.map((k) => of(k, 'R').total), [82, 105, 107, 208, 208, 65.5]);
+  assert.deepEqual(kinds.map((k) => of(k, 'NR').total), [703, 863, 646, 1898, 1898, 219.5]);
+  assert.deepEqual([of('Elk', 'R').lines.length, of('Elk', 'R').applyCost, of('Elk', 'R').ifDrawn], [3, 49, 56]);
+  // The youth license is $10; ODFW prints no youth tag price, and youth pay the regular one.
+  assert.deepEqual([of('kid', 'R').total, of('kid', 'NR').total], [76, 680]);
 });
