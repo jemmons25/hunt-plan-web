@@ -4,13 +4,15 @@
 // what the state's public hunt list says of that same hunt, and the gaps can only be places in the list of facts. A Pro
 // figure (odds, applicants, points, harvest) put anywhere in a row, or anywhere else in the file, fails.
 
+/** Oregon and Idaho lists hold the hunt number; its page address is the number as a slug ("Panhandle A" → panhandle-a). */
+const slug = (v) => String(v).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const oneLine = (v) => String(v || '').replace(/\s+/g, ' ').slice(0, 90);
 
 /** The public hunt list of either kind (/data/w/<state>/index.json or /data/<state>/<year>.json) as code → hunts. */
 export function publicHunts(list) {
   const out = new Map();
   for (const h of Array.isArray(list) ? list : []) {
-    const code = String(h.code ?? h.huntCode ?? '').toLowerCase();
+    const code = String(h.code ?? slug(h.huntCode ?? '')).toLowerCase();
     const name = [oneLine(h.name), oneLine((Array.isArray(h.units) ? h.units : []).join(', '))];
     out.set(code, [...(out.get(code) || []), { id: String(h.hunt_id ?? h.huntCode ?? ''), species: String(h.species || ''), names: new Set(name) }]);
   }

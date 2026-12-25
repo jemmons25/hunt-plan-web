@@ -214,7 +214,10 @@ function renderSignedIn(root, me, states) {
       if (box) box.innerHTML = accessHTML(a, states);
     });
   }
-  initHunters(root.querySelector('.acct-hunters'), states);
+  // Hunters feed the Five-Year Plan, so their point boxes use its states and the animals its points are kept by.
+  let planStates = states;
+  try { planStates = JSON.parse(root.dataset.hunterStates || 'null') || states; } catch { /* the usual list */ }
+  initHunters(root.querySelector('.acct-hunters'), planStates);
   initSaved(root.querySelector('.acct-saved'), states);
   loadSaved().then((s) => importOffer(root.querySelector('.acct-import'), s, () => {
     const old = root.querySelector('.acct-saved');

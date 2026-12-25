@@ -107,6 +107,8 @@ const BAD_TEXT = [
 ];
 // Developer words (raw field names, "undefined", "null", file names of ours): scripts/lib/plain-words.mjs.
 
+const devWords = new Map(); // word → { what, text, pages }: one line a word, however many pages carry it
+
 // Deterministic sample of n items (same seed + seedText → same items). mulberry32 PRNG.
 function sampleList(list, n, seedText) {
   if (list.length <= n) return list;
@@ -408,7 +410,7 @@ for (const f of htmlFiles) {
     const m = text.match(re);
     if (m) fail(route, `contains "${label}" in text: …${text.slice(Math.max(0, m.index - 40), m.index + 40).trim()}…`);
   }
-  for (const w of codeWordsIn(readerText(html))) fail(route, `developer word (${w.what}) in text: …${w.text}…`);
+  for (const w of codeWordsIn(readerText(html))) devWords.set(w.word, { ...w, pages: [...(devWords.get(w.word)?.pages || []), route] });
   for (const m of html.matchAll(/(href|src|alt|content|title|aria-label|value)="(undefined|null|NaN)"/g)) fail(route, `${m[1]}="${m[2]}"`);
 
   // Head metadata (§77).
@@ -424,6 +426,7 @@ for (const f of htmlFiles) {
   }
   if (/<meta http-equiv="refresh"/i.test(html)) fail(route, 'meta refresh redirect');
 }
+for (const w of devWords.values()) fail(w.pages[0], `developer word (${w.what}) in text${w.pages.length > 1 ? `, on ${w.pages.length} pages` : ''}: …${w.text}…`);
 log(`static checks on ${htmlFiles.length} HTML files`);
 
 // Duplicate titles among indexable pages.
@@ -1002,7 +1005,7 @@ if (!pw) {
   await ctx.route((url) => !url.href.startsWith(BASE) && !(FN_BASE && url.href.startsWith(FN_BASE)), (route) => route.abort());
 
   // Contrast in light and dark, wide and narrow, every folded box open: on the page already loaded, one page of each route
-  // pattern and family, and only axe's color-contrast rule, so dark mode costs well under a second a page.
+  // pattern and family, and only axe's color-contrast rule, so it adds about a second and a half for each kind of page and nothing for the rest.
   const contrastFaults = async (page) => {
     const out = [];
     await page.evaluate(() => { for (const d of document.querySelectorAll('details')) d.open = true; });

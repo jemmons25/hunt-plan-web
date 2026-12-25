@@ -207,4 +207,6 @@
 .fy-pro p { margin: 0; } .fy-pro p + p { margin-top: 8px; }
 .fy-sample { margin: 0 0 20px; padding: 6px 16px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
 .fy-sample > summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 600; color: var(--link); }
+.fy-wrap { overflow-x: auto; }
+.wp-hunter .hp-grid { align-items: start; }
 .fy-sample .table { max-width: 720px; }
