@@ -7,6 +7,7 @@ import { esc, isBlank, num, plural } from './hunt-html.mjs';
 import { LIVE_STATES } from './states.mjs';
 import { westernState } from './western-data.mjs';
 import { CROSS_STATE } from './western-slugs.mjs';
+import { sourceLabel } from './source-names.mjs';
 import { CHART_ASSETS, chartHunts } from './chart-data.mjs';
 import { BIG_GAME_GROUPS, fromAppHunt } from '../public/js/finder-core.js';
 import { HUNT_YEAR, MONTHS, MONTH_NAMES, barList, chartCard, columns, heatKey, heatStep, heatTable, tagBins, tagColumns } from '../public/js/charts.js';
@@ -213,7 +214,7 @@ export function entriesChart(at = 3) {
 <details class="rc-quotes"><summary>The agencies’ own words</summary>${list
     .map(({ slug, name, p }) => {
       const q = quoteOf(p.entries_formula.source);
-      return q ? `<blockquote><p>“<span data-verbatim>${esc(q.quote)}</span>”</p><p class="small">${esc(name)}: ${esc(q.file)}${q.page ? `, page ${esc(q.page)}` : ''}${q.where ? `, ${esc(q.where)}` : ''}</p></blockquote>` : '';
+      return q ? `<blockquote><p>“<span data-verbatim>${esc(q.quote)}</span>”</p><p class="small">${esc(name)}: ${esc(sourceLabel(q.file))}${q.page ? `, page ${esc(q.page)}` : ''}${q.where ? `, ${esc(q.where)}` : ''}</p></blockquote>` : '';
     })
     .join('')}</details>`;
   return chartCard({

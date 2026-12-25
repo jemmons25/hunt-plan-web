@@ -1,7 +1,7 @@
 // /dashboard/ and /points/: the saved profile (nothing lost, nothing invented) and what the cards show.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BACKUP, balanceBoxes, boxesFor, choicesOf, createStore, isSetUp, pointsHeld, readStored, statesToFollow, withChoices } from '../public/js/my-hunter.js';
+import { BACKUP, balanceBoxes, boxesFor, choicesOf, createStore, hunterFromMyPoints, isSetUp, pointsHeld, readStored, readWholePoints, statesToFollow, withChoices } from '../public/js/my-hunter.js';
 import { deadlineRows, lookRows, planLines, savedHunt } from '../public/js/dashboard-lib.js';
 import { LOCAL_PROFILE } from '../public/js/western-plan-lib.js';
 import { addHunter, createProfile, validateProfile } from '../engine/western/profile.js';
@@ -180,4 +180,26 @@ test('balances and changes', () => {
   assert.deepEqual(b.map((x) => [x.name, x.res]), [['elk - bull', ''], ['moose a', 'R']]);
   const c = dataChanges([{ date: '2026-12-25', state: 'idaho', year: 2026, summary: 'Synced: 850 hunts, app commit abc' }, { date: '2026-12-23', state: 'idaho', year: 2026, summary: 'x' }], [['utah', { generated: '2026-12-24T00:00:00Z' }]]);
   assert.deepEqual(c.map((x) => [x.slug, x.text]), [['idaho', '2026 hunt data updated: 850 hunts'], ['utah', 'Hunts, draws and rules updated']]);
+});
+
+test('points kept for Colorado’s two draws are shown once', () => {
+  const states = [{ st: 'CO', slug: 'colorado', name: 'Colorado', systems: [{ system_id: 'CO-PREF-DEER-ELK-PRONGHORN-BEAR', agency_name: 'preference point', applies_to: { species: ['elk'] } }, { system_id: 'CO-HYBRID-DRAW', agency_name: 'hybrid draw', applies_to: { species: ['elk'] } }] }];
+  const c = { points: { CO: { 'CO-PREF-DEER-ELK-PRONGHORN-BEAR': { elk: 7 }, 'CO-HYBRID-DRAW': { elk: 7 } } } };
+  assert.deepEqual(pointsHeld(states, c)[0].items.map((x) => x.value), [7]);
+});
+
+test('hunterFromMyPoints: the Five-Year Plan and the account page start from what My Points holds', () => {
+  const states = [{ slug: 'oregon', name: 'Oregon', hasPoints: true, species: ['Buck Deer', 'Elk'] }, { slug: 'idaho', name: 'Idaho', hasPoints: false, species: ['Elk'] }];
+  const p = (h) => ({ format: 'WHP-PROFILE', version: 1, hunters: [h] });
+  assert.deepEqual(hunterFromMyPoints(p({ name: 'Me', home_state: 'OR', points: { OR: { 'OR-PREF': { elk: 19 } } } }), states), { name: 'Me', homeState: 'oregon', residency: 'resident', points: { oregon: { Elk: 19 } } });
+  assert.equal(hunterFromMyPoints(p({ home_state: 'WY', points: {} }), states).homeState, 'other');
+  assert.equal(hunterFromMyPoints(null, states), null);
+  assert.equal(hunterFromMyPoints(p({ home_state: null, points: { CO: { X: { elk: 3 } } } }), states), null);
+});
+
+test('readWholePoints: -4 and 100 give a message; 99 stays 99', () => {
+  assert.deepEqual(readWholePoints('99'), { ok: true, value: 99 });
+  assert.deepEqual(readWholePoints(''), { ok: true, value: null });
+  for (const t of ['-4', '100', '2.5']) assert.equal(readWholePoints(t).ok, false, t);
+  assert.equal(readWholePoints('', true).ok, false);
 });

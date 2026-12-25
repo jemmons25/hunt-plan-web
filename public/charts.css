@@ -31,6 +31,7 @@
 .ch-cols li.is-past .ch-fill { background: var(--dim-2); }
 .ch-cols li:hover .ch-fill, .ch-cols li.is-tip .ch-fill { filter: brightness(.82); }
 .ch-months .ch-fill { background: var(--hot); }
+@media (max-width: 480px) { .ch-months { gap: 0; } .ch-months .ch-col { padding-inline: 1px; } } /* each month is a link: at least 24px wide on a phone */
 .ch-odds .ch-tick { min-height: 1.6em; }
 
 .ch-split { display: flex; gap: 2px; height: 28px; border-radius: 4px; overflow: hidden; background: var(--track); }

@@ -5,7 +5,7 @@
 .dq-scroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .dq-table { table-layout: auto; min-width: 720px; }
 .dq-missing { min-width: 900px; }
-.dq-table th:first-child { position: sticky; left: 0; z-index: 1; width: auto; padding-right: 14px; background: var(--cream); }
+.dq-table th:first-child { position: sticky; left: 0; z-index: 1; width: auto; padding-right: 14px; background: var(--page); }
 .dq-table th:first-child a { display: inline-flex; align-items: center; min-height: 44px; }
 .dq-table .tr-n button { white-space: nowrap; }
 .dq-sub { display: block; font-size: .8rem; font-weight: 400; color: var(--muted); }
@@ -31,7 +31,7 @@
 .dq-list dl div { display: grid; grid-template-columns: 90px 1fr; gap: 12px; }
 .dq-list dt { color: var(--muted); }
 .dq-list dd { margin: 0; overflow-wrap: anywhere; }
-.dq-tag { display: inline-block; margin-right: 4px; padding: 2px 8px; border-radius: 4px; font-size: .82rem; font-weight: 600; background: #ece5d6; color: var(--ink); }
+.dq-tag { display: inline-block; margin-right: 4px; padding: 2px 8px; border-radius: 4px; font-size: .82rem; font-weight: 600; background: #ece5d6; color: var(--on-light); }
 .dq-p1 { background: #8f2f1c; color: #fff; }
 .dq-p2 { background: #f3c98d; }
 .dq-updates summary { min-height: 44px; }

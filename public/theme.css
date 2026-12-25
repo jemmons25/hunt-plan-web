@@ -1,8 +1,10 @@
 /* Light and dark colors, the header with its menus, and the menu page. Loaded right after styles.css on every page.
    Color rule for every stylesheet: use a token (styles.css :root and the list below), not a hex value, for any text,
    border or background that sits on a page or a card. Chart series, maps and phone pictures keep fixed colors.
-   Text on a fixed light color is --on-light. --forest and --charcoal are dark in both modes (backgrounds under
-   --cream text); for text and lines use --forest-ink, --link and --forest-mark. */
+   Text, surface and accent have separate tokens. Text: --ink, --muted, --link, --forest-ink. Surfaces: --page, --paper,
+   --soft, --sand, --field. Lines and marks: --line, --forest-mark. --forest, --forest-2 and --charcoal are dark in both
+   modes: backgrounds only, under --cream text. --cream is light in both modes: text on those only, never a surface.
+   Text on any other fixed light color is --on-light. tests/theme.test.mjs checks all of this. */
 :root {
   color-scheme: light;
   --page: #f6f1e7;
@@ -32,6 +34,8 @@
   --bad-soft: #f8e6e1;
   --bad-ink: #8e2a1e;
   --bad-line: #d9b2a8;
+  --sale-ink: #7a5c12;
+  --field-ink: #3d6176;
 }
 /* Dark, twice: the system's choice (unless Light is picked), and Dark picked on the site (public/js/theme.js).
    tests/theme.test.mjs checks that the two lists match and that text keeps AA contrast. */
@@ -73,6 +77,8 @@
     --bad-soft: #3e221d;
     --bad-ink: #f5aa9b;
     --bad-line: #7c463b;
+    --sale-ink: #dcc06a;
+    --field-ink: #9cc3d9;
     --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 6px 20px rgb(0 0 0 / .25);
   }
 }
@@ -113,8 +119,12 @@
   --bad-soft: #3e221d;
   --bad-ink: #f5aa9b;
   --bad-line: #7c463b;
+  --sale-ink: #dcc06a;
+  --field-ink: #9cc3d9;
   --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 6px 20px rgb(0 0 0 / .25);
 }
+/* Links that stand alone in a list or a heading: at least 24px to tap. */
+.st-card h3 > a, .dw-state h3 > a, .rc-name > a, .wp-state-card summary, dd > a, .video-part > a { min-height: 24px; }
 /* Floating dark boxes need an edge on a dark page. */
 .ch-tip, .map-tip, .hp-toast { outline: 1px solid var(--line-2); }
 

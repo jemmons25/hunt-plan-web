@@ -90,6 +90,12 @@ export function splitLong(lines, planYear) {
   return { within, later, noYear };
 }
 
+/**
+ * Draws that use another draw's points and have none of their own. CPW's hybrid draw reads the same preference points
+ * as its main draw ("have at least five preference points for that species"), so they are asked for once and kept for both.
+ */
+export const SAME_POINTS = { CO: { 'CO-HYBRID-DRAW': 'CO-PREF-DEER-ELK-PRONGHORN-BEAR' } };
+
 /** Does a point system apply to this residency ('R' | 'NR')? */
 export function systemApplies(sys, residency) {
   const r = String((sys && sys.applies_to && sys.applies_to.residency) || 'both').toLowerCase();
@@ -107,15 +113,19 @@ export function pointInputs(meta, hunter, residency, wanted, speciesMatches, tod
   const st = meta.st;
   const held = (hunter.points && hunter.points[st]) || {};
   const out = [];
-  for (const sys of (meta.planner && meta.planner.point_systems) || []) {
+  const systems = (meta.planner && meta.planner.point_systems) || [];
+  const same = SAME_POINTS[st] || {};
+  const valueOf = (id, sp) => { const v = held[id]; return v && typeof v === 'object' ? (typeof v[sp] === 'number' ? v[sp] : null) : (typeof v === 'number' ? v : null); };
+  for (const sys of systems) {
+    if (same[sys.system_id] && systems.some((x) => x.system_id === same[sys.system_id])) continue; // asked under the draw that gives the points
     if (!POINT_KINDS_WITH_POINTS.includes(sys.kind) || !systemApplies(sys, residency)) continue;
     if (today && sys.effective_from && sys.effective_from > today) continue; // rules not in force yet (Colorado's 2028 draws)
     const species = (sys.applies_to && Array.isArray(sys.applies_to.species) ? sys.applies_to.species : []).map((s) => String(s).toLowerCase());
     const narrowed = wanted && wanted.length ? species.filter((s) => wanted.some((w) => speciesMatches(s, w))) : species;
     if (wanted && wanted.length && species.length && !narrowed.length) continue;
-    const v = held[sys.system_id];
-    if (!species.length) out.push({ system: sys, species: null, value: typeof v === 'number' ? v : null });
-    else for (const sp of narrowed) out.push({ system: sys, species: sp, value: v && typeof v === 'object' && typeof v[sp] === 'number' ? v[sp] : (typeof v === 'number' ? v : null) });
+    const twin = Object.keys(same).find((k) => same[k] === sys.system_id);
+    if (!species.length) { const v = held[sys.system_id]; out.push({ system: sys, species: null, value: typeof v === 'number' ? v : null }); }
+    else for (const sp of narrowed) out.push({ system: sys, species: sp, value: valueOf(sys.system_id, sp) ?? (twin ? valueOf(twin, sp) : null) });
   }
   return out;
 }
@@ -134,6 +144,10 @@ export function sameNames(inputs) {
 
 /** A copy of the hunter's points with one value set (a number 0-99) or cleared (null/''): never 0 for blank. */
 export function withPoint(points, st, systemId, species, value) {
+  const twins = Object.entries(SAME_POINTS[st] || {}).filter(([, main]) => main === systemId).map(([id]) => id);
+  return [systemId, ...twins].reduce((p, id) => withOnePoint(p, st, id, species, value), points);
+}
+function withOnePoint(points, st, systemId, species, value) {
   const p = JSON.parse(JSON.stringify(points || {}));
   const blank = value === null || value === undefined || value === '';
   p[st] = p[st] || {};
@@ -153,6 +167,89 @@ export function readPointValue(text) {
   if (t === '') return { ok: true, value: null };
   if (!/^\d{1,2}(\.\d{1,3})?$/.test(t)) return { ok: false, error: 'Points must be a number from 0 to 99.' };
   return { ok: true, value: Number(t) };
+}
+
+/** An age typed by the hunter: '' (blank), or a whole number 0-120. */
+export function readAge(text, bad = false) {
+  const t = String(text ?? '').trim();
+  if (t === '' && !bad) return { ok: true, value: null };
+  if (!/^\d{1,3}$/.test(t) || Number(t) > 120) return { ok: false, error: 'Age must be a whole number from 0 to 120. Leave it blank if you’d rather not say.' };
+  return { ok: true, value: Number(t) };
+}
+
+/** The states ticked when nobody has chosen any: each hunter's home state and every state they hold points in. */
+export function startStates(ready, hunters) {
+  const own = (s) => (hunters || []).some((h) => h && (h.home_state === s.st || Object.keys((h.points && h.points[s.st]) || {}).length > 0));
+  return ready.filter(own).map((s) => s.slug);
+}
+
+/* ------------------------------------------------------------- parties -- */
+
+const DECIMALS = { 0: 'the nearest whole number', 3: 'three decimal places', 4: 'four decimal places' };
+/** How a state counts a party's points, in plain words, from planner.json's party_rule. '' when it records none.
+ * `plain` is plain-text.js plainText (handed in, so the pages that share this file don't load it). */
+export function partyRuleWords(rule, plain = String) {
+  if (!rule) return '';
+  const own = rule.words || rule.agency_words;
+  if (own) return plain(own).replace(/^[a-z]/, (c) => c.toUpperCase()).replace(/([^.!?])$/, '$1.');
+  const points = {
+    average: `The party’s points are averaged${/not rounded/.test(rule.rounding || '') ? ' and not rounded' : ''}.`,
+    average_rounded: `The party’s points are averaged and rounded to ${DECIMALS[rule.decimals] || 'a set number of decimals'}.`,
+    average_truncated: 'The party’s points are averaged, then rounded down.',
+    lowest: 'The whole party is ranked by its member with the fewest points.',
+    'not allowed': 'No party applications: each hunter applies alone.',
+  }[rule.method] || '';
+  return [points, rule.party_size ? `Party size: ${rule.party_size}.` : ''].filter(Boolean).join(' ');
+}
+
+/** The calculation behind "party points", in a few words (never the engine's own code word). */
+export const PARTY_METHOD = { average: 'the party’s average', average_rounded: 'the party’s average, rounded', average_truncated: 'the party’s average, rounded down', lowest: 'the member with the fewest points' };
+
+/**
+ * How many hunters one application may hold in a state, per animal picked: [{ species, max, takes, over, residentsOnly, sameResidency }].
+ * max null = the agency's rules we hold name no largest size. Special drawings (raffles, auctions) never set the limit: the
+ * drawing with the largest party does. partyLimit and speciesMatches are the engine's.
+ */
+export function partySizes(meta, species, size, { partyLimit, speciesMatches }) {
+  const systems = ((meta.planner && meta.planner.point_systems) || []).filter((s) => s.party_rule && Object.keys(s.party_rule).length);
+  return species.map((sp) => {
+    const mine = systems.filter((s) => { const list = (s.applies_to && s.applies_to.species) || []; return !list.length || list.some((x) => speciesMatches(x, sp)); });
+    const taking = mine.filter((s) => s.party_rule.method !== 'not allowed');
+    if (!mine.length) return null;
+    if (!taking.length) return { species: sp, max: 1, takes: false, over: size > 1 };
+    const limits = taking.map((s) => partyLimit(s.party_rule, { species: sp }));
+    const max = limits.some((l) => !l) ? null : Math.max(...limits.map((l) => l.max));
+    return { species: sp, max, takes: max !== 1, over: max !== null && size > max,
+      residentsOnly: taking.every((s) => s.party_rule.residents_only === true), sameResidency: taking.every((s) => s.party_rule.same_residency_only === true) };
+  }).filter(Boolean);
+}
+
+/** One line for a state's party sizes: "up to 4 for deer and elk; no parties for bighorn sheep". */
+export function partySizeWords(rows) {
+  const and = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}`);
+  const groups = new Map();
+  for (const r of rows) {
+    const size = !r.takes ? 'no party applications' : r.max === null ? 'parties allowed (our records give no largest size)' : `up to ${r.max} hunters`;
+    const who = !r.takes ? '' : r.residentsOnly ? ', residents only' : r.sameResidency ? ', residents and nonresidents apart' : '';
+    const k = `${size}|${who}`;
+    groups.set(k, [...(groups.get(k) || []), r.species]);
+  }
+  return [...groups].map(([k, sp]) => { const [size, who] = k.split('|'); return `${size} for ${and(sp)}${who}`; }).join('; ');
+}
+
+/**
+ * Drawing dates in the order a hunter needs them: dates still to come, soonest first; then drawings whose new date isn't
+ * out, by the day the last one fell on; then those with no date; passed dates last.
+ */
+export function upcomingFirst(draws, today) {
+  const lastDay = (d) => { const lp = d.last_published; const v = (lp && typeof lp === 'object' ? lp.apply_close : lp) || ''; return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v.slice(5) : ''; };
+  const place = (d) => {
+    const next = d.apply_close || (d.apply_open >= today ? d.apply_open : '');
+    if (next) return next >= today ? [0, next] : [3, next];
+    const md = lastDay(d);
+    return md ? [1, `${md >= today.slice(5) ? 0 : 1}${md}`] : [2, String(d.name || '')];
+  };
+  return draws.map((d) => [d, place(d)]).sort(([, a], [, b]) => a[0] - b[0] || (a[0] === 3 ? b[1].localeCompare(a[1]) : a[1].localeCompare(b[1]))).map(([d]) => d);
 }
 
 export const US_STATES = [

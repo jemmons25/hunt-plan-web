@@ -553,7 +553,14 @@ ${CHART_ASSETS}`
     <li><strong>Points in view</strong> The points you hold each year, and the year the plan uses them.</li>
     <li><strong>No surprises</strong> Season overlaps flagged across states.</li>
   </ul>
-  <div class="callout"><strong>Hunting other western states?</strong> The <a href="/plan/">Western planner</a> covers 11 states for the next 20 years, with deadlines and costs.</div>
+  <div class="callout fy-pro"><p><span class="pill pill-pro">Pro</span> <strong>The finished plan needs a paid plan that covers ${esc(fiveNames.replace(' and ', ' or '))}.</strong> You can fill in the form for free, but the years stay locked until then. <a href="/pricing/">See plans</a></p>
+    <p>Free instead: the <a href="/plan/">Western planner</a> covers 11 other western states, with deadlines and costs. Your Oregon points stay on <a href="/points/">My Points</a>.</p></div>
+  <details class="fy-sample" open><summary>See what a plan looks like</summary>
+    <p class="small">An example with a made-up hunter who has 3 Oregon elk points. Your own plan names each hunt and shows the agency’s draw results for it.</p>
+    <div class="fy-wrap"><table class="table table-stack"><caption class="visually-hidden">Example five-year plan</caption><thead><tr><th scope="col">Year</th><th scope="col">Oregon elk</th><th scope="col">Idaho elk</th></tr></thead><tbody>
+      ${['Build a point|3 points held', 'Build a point|4 points held', 'Use points: the hunt you are saving for|5 points held', 'Start again|0 points held if drawn', 'Build a point|1 point held'].map((x, i) => { const [a, b] = x.split('|'); return `<tr><th scope="row">Year ${i + 1}</th><td data-label="Oregon elk"><strong>${a}</strong><br><span class="small">${b}</span></td><td data-label="Idaho elk"><strong>Apply</strong><br><span class="small">Random draw, no points</span></td></tr>`; }).join('')}
+    </tbody></table></div>
+  </details>
   <div id="planner" data-states='${esc(JSON.stringify(fiveStates))}'>
     <div class="empty-state">
       <h2>Your Five-Year Plan</h2>
@@ -571,7 +578,7 @@ ${app('planner')}`
     'Sign in to your HuntPlan account, manage state access, hunter profiles, saved hunts and account deletion.',
     `${pageHead('Account', 'Your HuntPlan website account', `Your website account for HuntPlan’s planning tools. The ${esc(appNames0())} apps don’t use an account: they keep your data on your device and your subscription with Apple or Google.`)}
 <section class="section"><div class="wrap narrow">
-  <div id="account-app">
+  <div id="account-app" data-hunter-states='${esc(JSON.stringify(fiveStates))}'>
     <div class="empty-state">
       <h2>Sign in to HuntPlan</h2>
       <p>Signing in, creating an account and managing your access need JavaScript turned on in your browser.</p>

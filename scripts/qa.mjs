@@ -10,6 +10,7 @@
 //   node scripts/qa.mjs --no-build --functions       also start `wrangler pages dev dist` and check Function-rendered
 //                                                    pages (QA_FN_SAMPLE=3 western hunt pages per state, /_data/*
 //                                                    blocked by the middleware); stops the wrangler it started
+//   QA_ONLY='^/calendar/' node scripts/qa.mjs --no-build   browser checks on matching pages only (static checks still run)
 //   QA_FAMILY_SAMPLE=2                               pages per state for each page family (hunt lists, rules, draws,
 //                                                    glossary, deadlines, plan), on top of the route-pattern sample
 //
@@ -27,6 +28,8 @@
 // other large set; same seed → same pages). Each checked page also gets an axe-core scan (WCAG 2.1 A/AA plus
 // landmark/heading best practices) and checks for the skip link, one <main>, tables with header cells and
 // visible keyboard focus.
+//
+// One page of every kind also gets a contrast check in light and dark at both widths with every folded box open.
 //
 // Serves dist/ with a tiny static server that behaves like Cloudflare Pages for
 // static files (_redirects rules first, then directory index.html, /dir → /dir/ redirect,
@@ -53,8 +56,12 @@ import { isSealedDataPath } from '../functions/_lib/sealed.js';
 import { isDataPath } from '../functions/_middleware.js';
 import { SITEMAP_MAX_URLS, hasHuntFunction } from '../src/sitemap.mjs';
 import { PUBLIC_ODDS_KEYS } from '../engine/western/adapter.js';
+import { FIELDS as QUALITY_FIELDS } from '../src/data-quality-pages.mjs';
+import { publicHunts, qualityProblems } from './lib/quality-rows.mjs';
+import { codeWordsIn, readerText } from './lib/plain-words.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const STATE_SLUGS = readdirSync(join(ROOT, 'data', 'western', 'sources')).map((f) => f.replace(/\.json$/, '')).concat('oregon', 'idaho');
 const DIST = process.env.QA_DIST ? resolve(process.env.QA_DIST) : join(ROOT, 'dist'); // QA_DIST: check a copy (--no-build)
 const QA_FULL = process.env.QA_FULL === '1' || process.argv.includes('--full');
 const HUNT_SAMPLE = Number(process.env.QA_HUNT_SAMPLE || 30);
@@ -97,11 +104,10 @@ const BAD_TEXT = [
   [/\bTBD\b/, 'TBD'],
   [/\[(?:placeholder|insert|your [a-z ]+ here)[^\]]*\]/i, '[placeholder]'],
   [/\bplaceholder (?:text|content|copy|image|data)\b/i, 'placeholder text'],
-  [/\bundefined\b/, 'undefined'],
-  [/\bNaN\b/, 'NaN'],
-  [/\[object Object\]/, '[object Object]'],
-  [/\bnull\b(?!\s*(?:and|or|if|when))/, 'null'],
 ];
+// Developer words (raw field names, "undefined", "null", file names of ours): scripts/lib/plain-words.mjs.
+
+const devWords = new Map(); // word → { what, text, pages }: one line a word, however many pages carry it
 
 // Deterministic sample of n items (same seed + seedText → same items). mulberry32 PRNG.
 function sampleList(list, n, seedText) {
@@ -404,6 +410,7 @@ for (const f of htmlFiles) {
     const m = text.match(re);
     if (m) fail(route, `contains "${label}" in text: …${text.slice(Math.max(0, m.index - 40), m.index + 40).trim()}…`);
   }
+  for (const w of codeWordsIn(readerText(html))) devWords.set(w.word, { ...w, pages: [...(devWords.get(w.word)?.pages || []), route] });
   for (const m of html.matchAll(/(href|src|alt|content|title|aria-label|value)="(undefined|null|NaN)"/g)) fail(route, `${m[1]}="${m[2]}"`);
 
   // Head metadata (§77).
@@ -419,6 +426,7 @@ for (const f of htmlFiles) {
   }
   if (/<meta http-equiv="refresh"/i.test(html)) fail(route, 'meta refresh redirect');
 }
+for (const w of devWords.values()) fail(w.pages[0], `developer word (${w.what}) in text${w.pages.length > 1 ? `, on ${w.pages.length} pages` : ''}: …${w.text}…`);
 log(`static checks on ${htmlFiles.length} HTML files`);
 
 // Duplicate titles among indexable pages.
@@ -502,6 +510,14 @@ for (const f of dataJson) {
     const text = JSON.stringify(doc);
     for (const k of PAID_ODDS_FIELDS) if (text.includes(`"${k}":`)) bad.add(k);
     if (bad.size) fail(where, `paid or unknown fields in the western Hunt Finder list: ${[...bad].join(', ')}`);
+    continue;
+  }
+  const quality = /^\/data\/quality\/([a-z-]+)\.json$/.exec(relDist(f));
+  if (quality) {
+    const listFile = [join(DIST, 'data', 'w', quality[1], 'index.json'), ...(existsSync(join(DIST, 'data', quality[1])) ? walk(join(DIST, 'data', quality[1])) : []).filter((x) => /[\\/]\d{4}\.json$/.test(x)).sort().reverse()].find((x) => existsSync(x));
+    const bad = listFile ? qualityProblems(doc, publicHunts(JSON.parse(readFileSync(listFile, 'utf8')).hunts), QUALITY_FIELDS.map(([k, w]) => [k, w])) : ['no public hunt list to check it against'];
+    for (const b of bad.slice(0, 3)) fail(where, `data quality list: ${b}`);
+    if (bad.length > 3) fail(where, `data quality list: ${bad.length - 3} more rows like these`);
     continue;
   }
   const hunts = Array.isArray(doc?.hunts) ? doc.hunts : [];
@@ -954,6 +970,19 @@ if (!pw) {
   log(`browser-checking ${toCheck.length} of ${routes.length} pages in ${groups.size} route patterns${summary.length ? ` (sampled, seed ${SEED}: ${summary.join(', ')})` : ''}`);
   if (famLog.length) log(`page families (checked/pages in states or sections): ${famLog.join(', ')}`);
   toCheck.push('/404.html', '/500.html');
+  // One western hunt page, made by the hunt Function (this server runs it as Cloudflare would).
+  {
+    const list = join(DIST, 'data', 'w', 'wyoming', 'index.json');
+    const h = existsSync(list) && JSON.parse(readFileSync(list, 'utf8')).hunts.find((x) => x.kind === 'draw');
+    if (h) toCheck.push(`/wyoming/hunts/${h.code}/`);
+  }
+  if (process.env.QA_ONLY) { const only = new RegExp(process.env.QA_ONLY); toCheck.splice(0, toCheck.length, ...toCheck.filter((r) => only.test(r))); }
+  // One page of each kind for the light and dark contrast check: the same page in 12 states counts once.
+  const darkPages = new Map();
+  for (const r of [...toCheck, ...(FN_BASE ? fnToCheck.slice(0, 1) : [])]) {
+    const kind = patternOf(r).replace(new RegExp(`^/(${STATE_SLUGS.join('|')})/`), '/~/');
+    if (![...darkPages.values()].includes(kind)) darkPages.set(r, kind);
+  }
 
   // axe-core (devDependency, pinned). Injected with page.evaluate, which the page's CSP does not block (an inline
   // <script> tag would be), so the CSP under test stays exactly as deployed.
@@ -974,6 +1003,26 @@ if (!pw) {
   const ctx = await browser.newContext({ viewport: { width: 1366, height: 900 } });
   // Hermetic: no third-party requests (Google Fonts falls back to system fonts).
   await ctx.route((url) => !url.href.startsWith(BASE) && !(FN_BASE && url.href.startsWith(FN_BASE)), (route) => route.abort());
+
+  // Contrast in light and dark, wide and narrow, every folded box open: on the page already loaded, one page of each route
+  // pattern and family, and only axe's color-contrast rule, so it adds about a second and a half for each kind of page and nothing for the rest.
+  const contrastFaults = async (page) => {
+    const out = [];
+    await page.evaluate(() => { for (const d of document.querySelectorAll('details')) d.open = true; });
+    for (const theme of ['dark', 'light']) {
+      await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, theme);
+      for (const width of [1366, 360]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.waitForTimeout(250); // color transitions
+        const bad = await page.evaluate(async () => {
+          const r = await window.axe.run(document, { runOnly: { type: 'rule', values: ['color-contrast'] }, resultTypes: ['violations'], preload: false });
+          return r.violations.flatMap((v) => v.nodes.map((n) => `${n.target.join(' ')} ${n.any[0] && n.any[0].data ? `${n.any[0].data.fgColor} on ${n.any[0].data.bgColor} ${n.any[0].data.contrastRatio}:1` : ''}`));
+        });
+        if (bad.length) out.push(`${theme} mode at ${width}px, low contrast: ${bad.slice(0, 3).join(' | ')}${bad.length > 3 ? ` +${bad.length - 3} more` : ''}`);
+      }
+    }
+    return out;
+  };
 
   const checkPage = async (route, base = BASE) => {
     const BASE = base; // the static server, or wrangler for Function pages (--functions)
@@ -1009,7 +1058,7 @@ if (!pw) {
         // Agency text quoted verbatim ([data-verbatim], src/deadlines-pages.mjs) may print "TBD" or "null": not ours.
         let t = '';
         if (document.body) {
-          const marks = [...document.querySelectorAll('[data-verbatim]')];
+          const marks = [...document.querySelectorAll('[data-verbatim], code, pre')];
           const saved = marks.map((el) => el.textContent);
           marks.forEach((el) => (el.textContent = ''));
           t = document.body.innerText;
@@ -1024,6 +1073,7 @@ if (!pw) {
         const m = info.text.match(re);
         if (m) fail(route, `rendered page shows "${label}": …${info.text.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, ' ')}…`);
       }
+      for (const w of codeWordsIn(info.text)) fail(route, `rendered page shows a developer word (${w.what}): …${w.text.replace(/\s+/g, ' ')}…`);
       await page.setViewportSize({ width: 360, height: 780 });
       await page.waitForTimeout(100);
       const o360 = await page.evaluate(() => {
@@ -1068,6 +1118,7 @@ if (!pw) {
           axeSeen.set(key, (axeSeen.get(key) || 0) + 1);
           fail(route, `axe ${v.id} (${v.impact}): ${v.help} — ${v.targets.slice(0, 3).join(' | ')}${v.targets.length > 3 ? ` +${v.targets.length - 3} more` : ''}`);
         }
+        if (darkPages.has(route)) for (const line of await contrastFaults(page)) fail(route, line);
       }
 
     } catch (e) {
@@ -1111,6 +1162,7 @@ if (!pw) {
   }
 
   await browser.close();
+  if (axeSource) log(`contrast in light and dark, 1366px and 360px: ${darkPages.size} pages, one of each kind`);
   log(`browser-checked ${toCheck.length} pages at 1366px and 360px${axeSource ? ' (axe-core ' + (JSON.parse(readFileSync(createRequire(import.meta.url).resolve('axe-core/package.json'), 'utf8')).version) + ')' : ''}`);
   if (axeSeen.size) log(`axe violations by rule (pages): ${[...axeSeen].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(', ')}`);
 }

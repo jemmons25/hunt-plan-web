@@ -85,8 +85,10 @@ export function grouped(slug, topic) {
 
 const pageDate = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v) ? fmtDate(v) : v);
 const host = (url) => new URL(url).hostname.replace(/^www\./, '');
+/** Where a link goes, in words: the site's address, or the agency's name when its file sits on a storage host. */
+export const whereWords = (url, s) => (/amazonaws\.com$|cloudfront\.net$|blob\.core\.windows\.net$|storage\.googleapis\.com$/.test(host(url)) ? `${s.agencyShort}’s website` : host(url));
 
-function card(e) {
+function card(e, s) {
   const facts = FIELDS.filter(([k]) => e[k]).map(([k, label]) => `<div><dt>${label}</dt><dd><span data-verbatim>${esc(cap(e[k]))}</span></dd></div>`);
   if (e.species.length) facts.push(`<div><dt>Animals</dt><dd>${esc(cap(e.species.join(', ')))}</dd></div>`);
   return `<article class="pg-card">
@@ -96,7 +98,7 @@ ${e.past_dates ? '<p class="pg-past">The dates on the agency’s page have passe
 <details><summary>Details<span class="visually-hidden">: ${esc(e.name)}</span></summary>
 ${facts.length ? `<dl class="facts facts-tight">${facts.join('')}</dl>` : ''}
 ${e.quote.length >= QUOTE_MIN ? `<blockquote><q data-verbatim>${esc(e.quote)}</q></blockquote>` : ''}</details>
-<p class="small"><a href="${esc(e.url)}" rel="noopener">Read it on ${esc(host(e.url))}<span class="visually-hidden">: ${esc(e.name)}</span></a>${e.map_url ? ` · <a href="${esc(e.map_url)}" rel="noopener">Map<span class="visually-hidden">: ${esc(e.name)}</span></a>` : ''}${e.page_date ? ` · Page dated: <span data-verbatim>${esc(pageDate(e.page_date))}</span>` : ''}</p>
+<p class="small"><a href="${esc(e.url)}" rel="noopener">Read it on ${esc(whereWords(e.url, s))}<span class="visually-hidden">: ${esc(e.name)}</span></a>${e.map_url ? ` · <a href="${esc(e.map_url)}" rel="noopener">Map<span class="visually-hidden">: ${esc(e.name)}</span></a>` : ''}${e.page_date ? ` · Page dated: <span data-verbatim>${esc(pageDate(e.page_date))}</span>` : ''}</p>
 </article>`;
 }
 
@@ -113,7 +115,7 @@ function statePage(s, topic) {
     ? `<nav class="jump" aria-label="On this page">${groups.map(([k, l]) => `<a href="#${k}">${esc(KINDS[topic][k][0])} <span>${l.length}</span></a>`).join('')}</nav>
 ${groups
   .map(([k, l]) => `<section aria-labelledby="${k}"><h2 class="h-sub" id="${k}">${esc(KINDS[topic][k][0])}</h2>${KINDS[topic][k][1] ? `<p>${esc(KINDS[topic][k][1])}</p>` : ''}
-<div class="pg-grid">${l.map(card).join('\n')}</div></section>`)
+<div class="pg-grid">${l.map((e) => card(e, s)).join('\n')}</div></section>`)
   .join('\n')}`
     : `<div class="callout"><strong>Not available here.</strong> Look on the agency’s own site: <a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agency)}</a>.</div>`;
   return {

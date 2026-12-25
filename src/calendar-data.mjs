@@ -5,6 +5,7 @@
 // out from an agency's rule, a yearly date printed without a year and a date the agency calls tentative are marked
 // (public/js/calendar-core.js STATUS). Nothing here is paid: no odds, applicants or harvest figures.
 
+import { sourceLabel } from './source-names.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -97,7 +98,7 @@ function sourceBook() {
       if (!(slug in hunts)) hunts[slug] = (readJson('data', 'western', 'sources', `${slug}.json`) || {}).files || {};
       const f = (draw[slug] && draw[slug].files[c.file]) || hunts[slug][c.file];
       const url = (f && f.url) || c.url;
-      return url && /^https:\/\//.test(url) ? [add(url, (f && f.title) || c.booklet || c.file), c.page ?? null] : null;
+      return url && /^https:\/\//.test(url) ? [add(url, (f && f.title) || c.booklet || sourceLabel(c.file)), c.page ?? null] : null;
     },
     link: (url, title) => [add(url, title), null],
   };

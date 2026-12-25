@@ -11,7 +11,7 @@
 .rc-matrix td a { display: grid; place-items: center; height: 40px; color: inherit; font-weight: 600; text-decoration: none; border-radius: 4px; }
 .rc-matrix td a:hover { text-decoration: underline; }
 .rc-matrix td a:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; }
-.rc-none { color: var(--muted); }
+.rc-none { color: var(--muted); } .q0 .rc-none, .q1 .rc-none { color: inherit; } /* on a light cell in both modes */
 
 /* Draw mechanics cards */
 .rc-mechs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 20px 0 32px; }

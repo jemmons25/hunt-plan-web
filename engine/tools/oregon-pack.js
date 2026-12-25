@@ -5,7 +5,8 @@
 // `HUNTS` is the app's hunt list (data/hunts.json records = the website's HuntYear.details); functions that read it
 // are built by createOregonPack(HUNTS). Everything else is a pure function of its arguments.
 // tests/tools.test.mjs compares every declaration here with the app source and runs the app's own files in a
-// node:vm sandbox against these copies. Do not edit by hand: re-copy from the app when its rules change.
+// node:vm sandbox against these copies. Do not edit by hand: re-copy from the app when its rules change
+// (and leave SEED_APPLICANT_ESTIMATES empty).
 /* eslint-disable */
 import { formatChance, formatPercent, getSelectedHunterObjects, pointValue } from './app-format.js';
 import { STRATEGY_FIRST_CHOICE_DRAW_THRESHOLD, drawOddsForPoint, firstChoiceApplicantsForHunt, isRandomDrawHunt, isSecondChoiceViable, planningOddsForResidency, pointRowsForDrawTable, preferencePoolStartPointsForHunt, randomOddsSummaryForHunt, secondChoiceChanceNumber, tagsAuthorizedForHunt, targetPointDisplayFromProjection, targetPointsDisplay } from '../oregon.js';
@@ -139,15 +140,9 @@ export function secondChoiceOutlookDetail(hunt) {
   return hunt.secondChoiceNotes || 'Second choice only applies if tags remain after all first-choice applicants are processed.';
 }
 
-export const SEED_APPLICANT_ESTIMATES = {
-  TC101: {
-    applicants: 3500,
-    note: 'Estimated from the former 2025 Trout Creek / 168A legacy demand until TC101 has its own draw history.',
-    legacyCode: '168A',
-    legacyName: 'Trout Cr Mtns',
-    estimatedPoints: 18
-  },
-};
+// The one place this file differs from the app on purpose: the app holds a hand-made applicant and point estimate for
+// TC101 here. The website shows no estimates and this file is public, so the list is empty (tests/tools.test.mjs).
+export const SEED_APPLICANT_ESTIMATES = {};
 
 export const SEED_NUMBER_MAX = 10000000;
 

@@ -3,6 +3,7 @@
 // The plain words, steps and examples are in src/draw-systems/<slug>.mjs. The agency's quotes, files, pages and web
 // addresses are in data/draw-systems/quotes.json (scripts/build-draw-quotes.mjs). The arithmetic in the examples and
 // in "Try it" is engine/draw-rules/<slug>.js. No odds, applicant counts or other Pro figures are used here.
+import { sourceLabel } from './source-names.mjs';
 import { readFileSync } from 'node:fs';
 import { esc, pageHead, crumbs, disclaimerBlock, hasRoute } from './layout.mjs';
 import { LIVE_STATES } from './states.mjs';
@@ -35,7 +36,7 @@ function quoteOf(slug, key) {
   if (!hit) throw new Error(`draw-systems/${slug}: no quote for "${key}". Run scripts/build-draw-quotes.mjs.`);
   return hit;
 }
-const sourceName = (h) => (/\.html$/.test(h.file) ? 'web page' : h.file);
+const sourceName = (h) => sourceLabel(h.file);
 const sourceLink = (h) => `<a href="${esc(h.url)}" rel="noopener">${esc(sourceName(h))}${h.page ? `, page ${esc(h.page)}` : ''}</a>`;
 
 /** The agency's words behind one statement, folded. */
@@ -118,7 +119,7 @@ ${c.conflicts?.length ? `<h2 class="h-sub" id="conflicts">Where ${esc(s.agencySh
 <p>Ask ${esc(s.agencyShort)} before you count on one of these.</p>
 <ul class="ds-cards">${c.conflicts.map((item) => statement(slug, s, item)).join('')}</ul>` : ''}
 <h2 class="h-sub" id="sources">Sources</h2>
-<ul class="link-list">${[...files.values()].map((h) => `<li><a href="${esc(h.url)}" rel="noopener">${esc(h.file)}</a></li>`).join('')}</ul>
+<ul class="link-list">${[...files.values()].map((h) => `<li><a href="${esc(h.url)}" rel="noopener">${esc(sourceName(h))}</a></li>`).join('')}</ul>
 <p class="small">${c.read ? `${esc(c.read)}. ` : ''}Rules change every year. Check with <a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agencyShort)}</a> before you apply.</p>
 <p class="cta-row">${linkIf(`/${slug}/`, `<a class="btn btn-sm btn-ghost btn-ghost-dark" href="/${slug}/">${esc(s.name)} state page</a>`)} ${linkIf(`/${slug}/rules/`, `<a class="btn btn-sm btn-ghost btn-ghost-dark" href="/${slug}/rules/">${esc(s.name)} rules</a>`)} ${slug === 'oregon' ? linkIf('/oregon/guide/draw-rules/', '<a class="btn btn-sm btn-ghost btn-ghost-dark" href="/oregon/guide/draw-rules/">Oregon draw rules</a>') : ''} ${linkIf('/draw-systems/', '<a class="btn btn-sm btn-ghost btn-ghost-dark" href="/draw-systems/">Compare every state</a>')}</p>
 <nav class="jump" aria-label="How other states draw">${other.map((x) => `<a href="/draw-systems/${x.slug}/">${esc(x.name)}</a>`).join('')}</nav>
