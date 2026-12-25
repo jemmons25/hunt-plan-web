@@ -4,7 +4,7 @@
 //    must be the app's own text (app/App.js, states/<pack>/src/pack/*.js, app/src/core/format.js).
 // 2. Behaviour: the app's own files run in a node:vm sandbox (its state pack modules with their real data/hunts.json,
 //    plus App.js's tool functions extracted from App.js at test time). The website's engine/tools run on the website's
-//    data (data/states/<state>/2026.json HuntYear.details). Every tool is compared across all hunts and realistic
+//    data (data/states/<state>/<newest year>.json HuntYear.details). Every tool is compared across all hunts and realistic
 //    inputs; the target is 0 mismatches.
 // The app repo is read-only (APP_REPO_DIR, else ../app-latest, ../app-ms, ../ORHUNTPLAN; see tests/app-checkout.mjs);
 // the parity part is skipped when it is not found, and fails first with a clear message when the checkout is not at
@@ -20,6 +20,7 @@ import { transformModule } from '../scripts/lib/pack-sandbox.mjs';
 import { createTools, TOOLS, toolAppliesTo, toolByKey, TOOL_STATE_SLUGS } from '../engine/tools/index.js';
 import { CORE_NAMES, CORE_PACK_NAMES } from '../engine/tools/core.js';
 import { findAppCheckout } from './app-checkout.mjs';
+import { dataYear } from '../src/data.mjs';
 import { TOOL_RECORD_FIELDS, toolRecord } from '../engine/tools/fields.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -201,7 +202,7 @@ const REPLACER_SRC = `function (k, x) { if (typeof x === 'function') return unde
 const webStringify = (v) => JSON.stringify(v, vm.runInNewContext(`(${REPLACER_SRC})`));
 
 function webRecords(slug) {
-  return JSON.parse(readFileSync(join(WEB, `data/states/${slug}/2026.json`), 'utf8')).hunts.map((h) => h.details);
+  return JSON.parse(readFileSync(join(WEB, `data/states/${slug}/${dataYear(slug)}.json`), 'utf8')).hunts.map((h) => h.details);
 }
 
 /** Realistic parties: one adult, a party of mixed points, and a youth with mentor points. */
@@ -362,7 +363,7 @@ describe('parity with the mobile apps: planning tools', { skip: APP_DIR ? false 
       const A = app.pack;
       const codes = Array.from(A.HUNTS, (h) => String(h.huntNumber));
       const r1 = compare(slug, 'overlap pressure', codes,
-        (c) => { const rows = app.core.getOverlapPressureHunts(A.findHuntForSeedCalculator(c)); return [rows, rows.reduce((s, r) => s + app.core.tagsValue(r.hunt.tagsAuthorized2026), 0), app.core.getRelatedHunts(A.findHuntForSeedCalculator(c))]; },
+        (c) => { const rows = app.core.getOverlapPressureHunts(A.findHuntForSeedCalculator(c)); return [rows, rows.reduce((s, r) => s + app.core.tagsValue(app.core.currentTags(r.hunt)), 0), app.core.getRelatedHunts(A.findHuntForSeedCalculator(c))]; },
         (c) => { const o = web.overlapPressure({ code: c }); return [o.rows, o.totalTags, web.core.getRelatedHunts(web.findHunt(c))]; });
       // second-choice search: the app screen's filter + sort, per species × weapon × query
       const items = [];
@@ -371,7 +372,8 @@ describe('parity with the mobile apps: planning tools', { skip: APP_DIR ? false 
         const queryText = String(query || '').trim().toLowerCase();
         const queryCompact = app.core.normalizeSearchCode(queryText);
         return A.HUNTS.filter((hunt) => hunt.species === species)
-          .filter((hunt) => app.core.weaponMatches(hunt.weaponType, weapon))
+          // The app screen passes hunt.weaponType here, which matches no hunt; the web tool passes the hunt (see secondChoiceSearch).
+          .filter((hunt) => app.core.weaponMatches(hunt, weapon))
           .filter((hunt) => A.isSecondChoiceViable(hunt))
           .filter((hunt) => !app.core.isAiExcludedHunt(hunt, []))
           .filter((hunt) => {

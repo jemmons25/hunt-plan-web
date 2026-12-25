@@ -171,6 +171,8 @@ export function seedApplicantInfo(hunt) {
   if (estimate?.applicants) return estimate;
   const modeled = numericSeedValue(hunt?.modeledRandomPoolApplicants);
   if (modeled && modeled > 0) return { applicants: modeled, note: 'Uses modeled random-pool applicant estimate from loaded draw data.' };
+  const last = numericSeedValue(hunt?.firstChoiceApplicants2026);
+  if (last && last > 0) return { applicants: last, note: 'Uses loaded 2026 first-choice applicant count.' };
   return { applicants: null, note: 'No first-choice applicant count is loaded for this hunt yet.' };
 }
 
@@ -391,7 +393,7 @@ export function getCurrentDrawLevel(hunt) {
   const modeled = Number(hunt?.modelTargetPoints);
   if (Number.isFinite(modeled)) return modeled;
   const target = Number(hunt?.targetPoints);
-  if (Number.isFinite(target) && !hunt?.isGeneral && !hunt?.isNew) return target;
+  if (Number.isFinite(target) && !hunt?.isGeneral && !hunt?.isNew && !hunt?.areaChangedFor2027) return target;
   return null;
 }
 
@@ -461,7 +463,7 @@ export function canUseMentorPointsForHunt(hunt, hunter, currentYear, planYear) {
 export function isPreferencePointTagCandidate(hunt) {
   const series = String(hunt?.series || '').trim();
   const bag = String(hunt?.bagLimit || '').toLowerCase();
-  const tags = Number(hunt?.tagsAuthorized2026);
+  const tags = Number(hunt?.tagsAuthorized2027 ?? hunt?.tagsAuthorized2026);
   const hasEnoughTags = Number.isFinite(tags) && tags > 50;
   const eligibleSeries = series.startsWith('100') || series.startsWith('200') || series.startsWith('600');
   const isBullElk = hunt?.species === 'Elk' && bag.includes('bull');
