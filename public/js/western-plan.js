@@ -16,7 +16,7 @@ import * as E from '/engine/western/index.js';
 import { joinBundle, groupOf, groupsForProfile } from '/engine/western/adapter.js';
 import {
   LOCAL_PROFILE, LOCAL_SETTINGS, KIND_WORDS, MAX_HUNTERS, LONG_YEARS, US_STATES,
-  stateAccess, partUrls, mergeParts, huntHref, reasonsShown, splitLong, pointInputs, withPoint, readPointValue,
+  stateAccess, partUrls, mergeParts, huntHref, reasonsShown, splitLong, pointInputs, sameNames, withPoint, readPointValue,
 } from './western-plan-lib.js';
 import { drawCalendar, drawWindows, huntCostChart, planPreview, pointFeeChart, stateCostChart, timelineChart, timelineRows } from './planner-charts.js';
 import { compactDraw, nextDates, seriesOf, whenHTML } from './species-dates.js';
@@ -181,11 +181,11 @@ async function init(root) {
       const m = metas.get(slug);
       if (!m) return '';
       const res = E.residencyFor(h, m.st);
-      const inputs = pointInputs(m, h, res, wanted, E.speciesMatches, todayIso());
+      const inputs = sameNames(pointInputs(m, h, res, wanted, E.speciesMatches, todayIso()));
       const kinds = [...new Set(((m.planner && m.planner.point_systems) || []).map((s) => s.kind))];
       const none = kinds.every((k) => k === 'none');
       return `<fieldset class="acct-points wp-points"><legend>${esc(bySlug[slug].name)} <span class="small">(${esc(RES_WORDS[res] || res)})</span></legend>
-        ${inputs.length ? `<div class="hp-grid hp-grid-points">${inputs.map((x) => `<label>${esc(x.system.agency_name || x.system.system_id)}${x.species ? `: ${esc(x.species)}` : ''}
+        ${inputs.length ? `<div class="hp-grid hp-grid-points">${inputs.map((x) => `<label>${esc(x.system.agency_name || x.system.system_id)}${x.sameName ? ` (${esc(x.sameName)})` : ''}${x.species ? `: ${esc(x.species)}` : ''}
           <span class="hf-hint">${esc(KIND_WORDS[x.system.kind] || x.system.kind)}</span>
           <input type="text" inputmode="decimal" autocomplete="off" value="${x.value ?? ''}" placeholder="Not entered" data-points data-hunter="${id}" data-st="${esc(m.st)}" data-sys="${esc(x.system.system_id)}" data-sp="${esc(x.species || '')}"></label>`).join('')}</div>`
           : `<p class="small">${none ? `${esc(m.agency)} draws without points.` : 'No point system here for the species you picked.'}</p>`}
@@ -224,7 +224,8 @@ async function init(root) {
   function readPrefs() {
     const form = root.querySelector('.pl-setup');
     const fd = new FormData(form);
-    const budget = String(fd.get('budget') || '').trim();
+    const budget = String(fd.get('budget') || '').replace(/[$,\s]/g, '');
+    if (budget !== '' && !/^\d+(\.\d+)?$/.test(budget)) { toast('Enter the budget as a dollar amount, such as 500, or leave it empty.', 'error'); return false; }
     try {
       E.setPreferences(profile, {
         species: fd.getAll('species').map(String),
@@ -401,6 +402,9 @@ async function init(root) {
       <tbody>${rows.map((y) => `<tr><td>${esc(y.year)}</td><td>${esc(y.pool || '')}</td><td>${esc(y.applicants ?? '')}</td><td>${esc(y.drawn ?? '')}</td><td>${esc(y.lowest_point_level_drawn ?? '')}</td><td>${esc(y.description_words || y.match || '')}</td></tr>`).join('')}</tbody></table></div></details>`;
   }
 
+  /** A note is plain words, or the agency's line with its sources. */
+  const noteText = (n) => (n && typeof n === 'object' ? n.line || n.words || '' : n || '');
+
   const placeHTML = (l) => {
     const text = [l.name, l.area_text].filter(Boolean).join(' · ');
     return text.length > 120 ? `<details class="wp-place"><summary>${esc(text.slice(0, 60))}…</summary><span class="small">${esc(text)}</span></details>` : `<span class="pl-hunt-name">${esc(text)}</span>`;
@@ -424,7 +428,7 @@ async function init(root) {
       ${l.season && l.season.length ? `<span class="small"><strong>Season:</strong> ${esc([...new Set(l.season)].join('; '))}</span>` : ''}
       ${costHTML(l)}
       ${(l.deadlines || []).length ? `<span class="small"><strong>Deadline:</strong> ${esc(l.deadlines.map(deadlineText).join(' | '))}</span>` : ''}
-      ${(l.steps || []).length ? `<details><summary>Steps first (${l.steps.length})</summary>${list(l.steps)}${l.steps_note ? `<p class="small">${esc(l.steps_note)}</p>` : ''}</details>` : (l.steps_note ? `<span class="small">${esc(l.steps_note)}</span>` : '')}
+      ${(l.steps || []).length ? `<details><summary>Steps first (${l.steps.length})</summary>${list(l.steps)}${noteText(l.steps_note) ? `<p class="small">${esc(noteText(l.steps_note))}</p>` : ''}</details>` : (noteText(l.steps_note) ? `<span class="small">${esc(noteText(l.steps_note))}</span>` : '')}
       ${(l.step_draws || []).length ? `<div class="small">${l.step_draws.map((d) => `<p><strong>Drawn first: ${esc(d.name || d.draw_id)}.</strong> ${locked ? lockInline('Chance') : esc(typeof d.chance === 'string' ? d.chance : (d.chance && d.chance.words) || '')} ${d.deadline ? esc(deadlineText(d.deadline)) : ''} ${esc(d.not_combined || '')}</p>`).join('')}</div>` : ''}
       ${l.point_system && l.point_system.describe ? `<details><summary>How ${esc(stName(l.state))} draws this hunt</summary><p class="small">${esc(l.point_system.describe)}</p></details>` : (l.point_system && l.point_system.reason ? `<span class="small">${esc(l.point_system.reason)}</span>` : '')}
       ${reasons.length ? `<details><summary>Why it fits</summary>${list(reasons)}</details>` : ''}
@@ -653,7 +657,13 @@ async function init(root) {
     if (t.name === 'species') { readPrefs(); const v = t.value; render(); focusEl(root.querySelector(`[name=species][value="${CSS.escape(v)}"]`)); return; }
     if (t.dataset.points !== undefined) {
       const v = readPointValue(t.value);
-      if (!v.ok) { toast(v.error, 'error'); t.focus(); return; }
+      if (!v.ok) { // the box goes back to the points that are kept
+        toast(v.error, 'error');
+        t.value = t.defaultValue;
+        t.focus();
+        return;
+      }
+      t.defaultValue = t.value;
       const h = hunterOf(hid);
       update(hid, { points: withPoint(h.points, t.dataset.st, t.dataset.sys, t.dataset.sp || null, v.value) });
       return;
@@ -684,6 +694,7 @@ async function init(root) {
       const h = hunterOf(rm.dataset.removeHunter);
       if (!h || !confirm(`Remove ${h.name} and their points?`)) return;
       profile.hunters = profile.hunters.filter((x) => x.id !== h.id);
+      last = null; // the plan on the page was built with them
       syncParty();
       persist();
       render();

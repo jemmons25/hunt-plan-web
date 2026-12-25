@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/normalize.js at 528d8fb413689aabc5cc7043b67678b130a52b9b by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/normalize.js at b246335290f9444cbc4357bdd4eca1b1beee21bd by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Turning each state's own words into the few classes the planner compares on (weapon, species group,
 // season months). The agency's words are always kept beside the class; nothing here adds a value the
 // agency did not print.

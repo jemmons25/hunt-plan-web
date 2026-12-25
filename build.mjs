@@ -261,6 +261,7 @@ async function emitData(out) {
     console.warn(`warning: src/data.mjs failed to load (${e.message}); hunt data skipped`);
   }
   const { getAdapter } = await import(pathToFileURL('engine/index.js').href);
+  const { applyAgencyUpdates } = await import(pathToFileURL('src/agency-updates.mjs').href);
   const reports = await import(pathToFileURL('src/finder-reports.mjs').href);
   if (lib && existsSync('data/states')) {
     for (const state of readdirSync('data/states').sort()) {
@@ -278,7 +279,8 @@ async function emitData(out) {
         const doc = JSON.parse(readFileSync(join(dir, f), 'utf8'));
         (dataIndex.states[state] ||= []).push(year);
         if (doc.verifiedAt && (!dataVersion || doc.verifiedAt > dataVersion)) dataVersion = doc.verifiedAt;
-        const { hunts = [], ...meta } = doc;
+        const { hunts: appHunts = [], ...meta } = doc;
+        const hunts = applyAgencyUpdates(appHunts, lib.loadAgencyUpdates(state), year); // the agency's own figures over the app's
         const seen = new Map();
         const rows = [];
         const toolRows = [];

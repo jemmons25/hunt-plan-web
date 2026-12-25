@@ -134,7 +134,7 @@ jobs:
           APP="$RUNNER_TEMP/orhuntplan"
           rm -rf "$APP" && git init -q "$APP"
           git -C "$APP" remote add origin https://github.com/jemmons25/ORHUNTPLAN.git
-          git -C "$APP" sparse-checkout set --no-cone '/state-data/*/app/' '/state-data/_shared/*.md' '/planner-data/*/planner.json' '/planner/*.js' '/planner/models/' '/planner/test/'
+          git -C "$APP" sparse-checkout set --no-cone '/state-data/*/app/' '/state-data/*/sources/source_record.json' '/state-data/_shared/*.md' '/planner-data/*/planner.json' '/planner-data/*/sources/source_record.json' '/planner/*.js' '/planner/models/' '/planner/test/'
           AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
           git -C "$APP" -c http.extraheader="$AUTH" fetch -q --depth 1 --filter=blob:none origin "$WESTERN_REF"
           git -C "$APP" -c http.extraheader="$AUTH" checkout -q FETCH_HEAD
@@ -142,9 +142,13 @@ jobs:
           if [ "$DO_SYNC" = "true" ]; then
             node scripts/sync-western-data.mjs --app-dir "$APP"
             node scripts/sync-western-planner.mjs --app-dir "$APP"
+            node scripts/sync-draw-sources.mjs --app-dir "$APP"
+            node scripts/sync-western-sources.mjs --app-dir "$APP"
           else
             node scripts/sync-western-data.mjs --app-dir "$APP" --check
             node scripts/sync-western-planner.mjs --app-dir "$APP" --check
+            node scripts/sync-draw-sources.mjs --app-dir "$APP" --check
+            node scripts/sync-western-sources.mjs --app-dir "$APP" --check
           fi
           # From here on the build must have the western data, and the tests compare it with the app files.
           echo "HUNTPLAN_REQUIRE_WESTERN=1" >> "$GITHUB_ENV"

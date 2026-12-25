@@ -194,6 +194,7 @@ fieldset legend { font: 700 1.05rem var(--font-head); padding: 0 6px; }
 .acct-points { border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px 14px; margin: 0; min-width: 0; }
 .acct-points legend { font: 600 .82rem var(--font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--olive); }
 .acct-hunter .hp-link-btn { justify-self: start; }
+.acct-hunter legend, .acct-hunter .hf-hint, .acct-hunter .hp-link-btn, .acct-points legend { min-width: 0; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
 .acct-saved-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .acct-saved-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
 .acct-saved-list li > div { min-width: 0; overflow-wrap: anywhere; }

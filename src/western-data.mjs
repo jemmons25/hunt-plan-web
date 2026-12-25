@@ -39,6 +39,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CROSS_STATE, CROSS_STATE_SLUGS, WESTERN_SLUGS } from './western-slugs.mjs';
+import { washingtonHarvest, washingtonIndex } from './washington-harvest.mjs';
+import { wyomingHarvest } from './wyoming-harvest.mjs';
 import {
   holdsPaidLine, huntListingRows, huntRefs, normText, numberTokens, paidTextIndex, proShownTexts, withheldCollector, withheldTexts, withholdPaidText,
 } from './western-fields.mjs';
@@ -231,12 +233,22 @@ export function withheldStats() {
   return out;
 }
 
+/** Washington's 2025 permit hunt results by hunt (src/washington-harvest.mjs), or null until the app repo has them. */
+export const washingtonResults = () => load('washington', 'harvest', () => {
+  const doc = readCache('washington', 'harvest_2025.json');
+  return doc ? washingtonIndex(doc) : null;
+});
+
 /** Paid data for one state: { hunts: { <code>: PaidHunt }, state: StatePaid }, or null. Build use only. */
 export function westernPaid(slug) {
   if (!CROSS_STATE_SLUGS.includes(slug)) return null;
   const v = load(slug, 'paid', () => {
     const paid = readCache(slug, 'hunts.paid.json');
-    return paid ? { hunts: paid.hunts, state: paid.state_paid } : null;
+    if (!paid) return null;
+    if (slug === 'wyoming') for (const h of Object.values(paid.hunts)) if (h.features) h.features = wyomingHarvest(h.features);
+    const wa = slug === 'washington' ? washingtonResults() : null;
+    if (wa) for (const h of westernState(slug).hunts) { const p = paid.hunts[h.code]; if (p && p.features) p.features = washingtonHarvest(p.features, h, wa); }
+    return { hunts: paid.hunts, state: paid.state_paid };
   });
   return v || missing(slug);
 }

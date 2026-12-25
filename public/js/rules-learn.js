@@ -33,7 +33,7 @@ for (const box of document.querySelectorAll('[data-list-filter]')) {
       el.hidden = words.some((w) => !text.includes(w));
       if (!el.hidden) n++;
     }
-    for (const g of groups) g.hidden = !g.querySelector(':scope li:not([hidden]), :scope details:not([hidden])');
+    for (const g of groups) g.hidden = words.length > 0 && !items.some(([el]) => !el.hidden && g.contains(el));
     note.textContent = words.length ? (n ? `${n.toLocaleString('en-US')} found.` : 'Nothing found. Try a shorter word.') : '';
   });
 }

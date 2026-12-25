@@ -26,9 +26,11 @@ function accessTable(rows) {
     .join('')}</tbody></table></div>`;
 }
 
+// ODFW's travel management list shortens two words the unit names spell out ("Evans Cr", "Snake Rvr").
+const fullName = (x) => String(x ?? '').replace(/\bCr$/, 'Creek').replace(/\bRvr$/, 'River');
 function tmaForUnit(ctx, u) {
   const keys = new Set([u.code, ...(u.names || []), ...(u.landOwnership || []).map((r) => r.unit_name)].map(normKey).filter(Boolean));
-  return ctx.tmaAreas.filter((t) => (Array.isArray(t.units) ? t.units : [t.units]).some((x) => keys.has(normKey(x))));
+  return ctx.tmaAreas.filter((t) => (Array.isArray(t.units) ? t.units : [t.units]).some((x) => keys.has(normKey(fullName(x)))));
 }
 
 function huntsBySpecies(ctx, codes) {

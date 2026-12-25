@@ -1,0 +1,735 @@
+{
+ "state": "california",
+ "checked": "2026-12-25",
+ "access": [
+  {
+   "name": "SHARE Hunting Program (Shared Habitat Alliance for Recreational Enhancement)",
+   "kind": "permission",
+   "what": "Landowners are paid and given liability protection to open private land, or land-locked public land, to the public. Hunting is by SHARE Access Permit awarded by random draw.",
+   "how": "Apply online, by phone, at a license agent or CDFW license office, choosing a property and dates; successful applicants are emailed.",
+   "cost": "$15.12 non-refundable application fee per date selected",
+   "season": "Fall 2026/Spring 2027",
+   "units": "By property; the Other Hunts page lists 18 properties (my count) for Fall 2026/Spring 2027, and elk properties separately",
+   "species": [
+    "elk",
+    "deer",
+    "bear",
+    "wild pig",
+    "turkey",
+    "upland game birds",
+    "waterfowl"
+   ],
+   "url": "https://wildlife.ca.gov/Hunting/SHARE",
+   "quote": "The SHARE Hunting Program aims to improve public hunting opportunities across the state through partnerships with private landowners."
+  },
+  {
+   "name": "SHARE Elk Hunts",
+   "kind": "permission",
+   "what": "SHARE elk hunts on private properties, including three marked NEW for 2026 (Schmidt Ranch, Short Creek Ranch, Camp Roberts). The Big Game Digest says preference points are not used for SHARE elk hunts.",
+   "how": "Apply from the second week in June; draw is the third week in July.",
+   "cost": "$15.12 application fee (SHARE page)",
+   "season": "2026",
+   "units": "Colusa, Del Norte, Humboldt, Mendocino, Shasta and Siskiyou counties per the 2026 Big Game Digest; the web page also lists San Benito and Monterey/San Luis Obispo properties",
+   "species": [
+    "elk"
+   ],
+   "url": "https://wildlife.ca.gov/Hunting/SHARE/Elk",
+   "quote": "NEW Schmidt Ranch (PDF)"
+  },
+  {
+   "name": "Private Lands Management (PLM) Program",
+   "kind": "ranch-permit",
+   "what": "Landowners who carry out a five-year habitat management plan qualify for PLM hunting tags, which can have longer seasons or larger bag limits. Hunters get access through the ranch.",
+   "how": "Contact a ranch on the 2026 PLM Public List.",
+   "cost": "2027 PLM tag fees: Bear $89.35; Deer $101.71; Elk antlerless $624.75; Elk bull $870.75; Pronghorn buck $315.00; Turkey $36.31. Ranch access prices not published.",
+   "size": "2026 PLM Public List: 25 ranches (my count), acres printed per ranch, from 375 (Amann) to 270000 (Tejon)",
+   "season": "2026 season dates printed per ranch",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn",
+    "bear",
+    "turkey",
+    "quail"
+   ],
+   "url": "https://wildlife.ca.gov/Hunting/PLM",
+   "quote": "Qualify for PLM hunting tags, which can potentially have expanded season dates and/or bag limits"
+  },
+  {
+   "name": "CDFW Wildlife Areas and Ecological Reserves (department lands)",
+   "kind": "wildlife-area",
+   "what": "CDFW lands are closed to visitors unless a regulation opens them for a use. Wildlife areas are designated Type A, B or C, each with its own entry rules; ecological reserves allow hunting only where the regulations say so.",
+   "how": "Check the property page and Title 14 sections 550, 551 and 630 before going.",
+   "size": "\"over 1,100,000 acres\" (Places to Visit page)",
+   "species": [
+    "waterfowl",
+    "upland game birds",
+    "deer",
+    "wild pig",
+    "elk"
+   ],
+   "url": "https://wildlife.ca.gov/Lands/Places-to-Visit",
+   "map_url": "https://apps.wildlife.ca.gov/lands/",
+   "quote": "The department manages over 1,100,000 acres of fish and wildlife habitat"
+  },
+  {
+   "name": "Type A and Type B Wildlife Area Hunting Passes and Entry Permits",
+   "kind": "wildlife-area",
+   "what": "On Type A and Type B wildlife areas adult hunters need a hunting pass, shown at the check station for an entry permit during waterfowl season. No hunting pass is needed on Type C areas, and junior license holders are exempt.",
+   "who": "Any hunter; junior hunting license holders exempt",
+   "how": "Buy the pass in advance and present it at the check station; check stations do not sell passes.",
+   "cost": "2026-27: Type A Season $219.24; Type B Season $73.70; Type A One-Day $29.16; Type A Two-Day $46.70",
+   "season": "July 1, 2026 - June 30, 2027",
+   "species": [
+    "waterfowl",
+    "upland game birds"
+   ],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=203137&inline",
+   "quote": "No hunting pass is required for hunting on Type C wildlife"
+  },
+  {
+   "name": "Waterfowl Reservation Drawings (State-operated areas and federal refuges)",
+   "kind": "reservation",
+   "what": "Random drawings give reservations that assure entry to Type A wildlife areas and federal refuges. Applications can be season-long, multiple-choice, military-only or for mobility-impaired sites.",
+   "who": "Any person with an annual hunting license",
+   "how": "Apply through the Online License Service or a license agent at least 17 days before the hunt date.",
+   "cost": "$1.34 per hunt choice",
+   "season": "Applications from September 1, 2026",
+   "species": [
+    "waterfowl"
+   ],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=70409&inline",
+   "quote": "Reservations are issued by random drawings."
+  },
+  {
+   "name": "CDFW Special Hunts",
+   "kind": "reservation",
+   "what": "Limited-permit hunts on public and private lands for upland game birds and game mammals, awarded by random drawing unless issued on request. Includes junior, family, new hunter and mobility-impaired hunts.",
+   "who": "Anyone with a valid annual California hunting license; nonresidents allowed",
+   "how": "Apply in ALDS about 51 to 21 days before the season opener.",
+   "cost": "$2.98 non-refundable application fee",
+   "species": [
+    "pheasant",
+    "quail",
+    "chukar",
+    "dove",
+    "turkey",
+    "wild pig",
+    "deer"
+   ],
+   "url": "https://wildlife.ca.gov/Hunting/Special-Hunts",
+   "quote": "CDFW special hunts are specially managed hunting opportunities on public and private lands for upland game birds and game mammals."
+  },
+  {
+   "name": "Big Game Drawing - Wildlife Area hunts (e.g. G1 Tehama Wildlife Area Access Permit, G12 Gray Lodge, G19 Sutter-Yuba)",
+   "kind": "reservation",
+   "what": "Some deer and elk hunts are limited to a wildlife area. The G1 late season deer tag also needs a Tehama Wildlife Area Access Permit.",
+   "how": "Apply in the Big Game Drawing; for G1 follow the access permit instructions on the Deer page.",
+   "units": "G1 (C4), G12, G19, J3, J8, J9",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=200602&inline",
+   "quote": "Instructions for how to apply for the G1 Tehama Wildlife Area Access Permit"
+  },
+  {
+   "name": "Military Lands Hunts",
+   "kind": "other",
+   "what": "Hunts on military installations with a limited number of public tags (J10 and A33 deer). G7, G10 and G11 are for military personnel only; G8 was cancelled for 2026.",
+   "who": "Public for J10 and A33; military only for G7, G10, G11",
+   "how": "Public tags are issued through the Big Game Drawing.",
+   "season": "2026",
+   "units": "J10, A33, G7, G10, G11",
+   "species": [
+    "deer"
+   ],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=200602&inline",
+   "quote": "J10 and A33 (Additional Hunt Deer Tags), are held on"
+  },
+  {
+   "name": "Camp Roberts Garrison Training Center hunting permit",
+   "kind": "permission",
+   "what": "A military garrison permit is required to hunt elk on Camp Roberts; escorts decide where hunting occurs. The information is printed in the CDFW digest as a courtesy reference.",
+   "how": "Contact the Garrison Outdoor Recreation Council.",
+   "cost": "Annual Hunting Permit $150; elk hunting fees $1000 antlered tule elk, $700 antlerless",
+   "species": [
+    "elk"
+   ],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=200602&inline",
+   "quote": "A CRGTC Annual Hunting Permit ($150) is required for"
+  },
+  {
+   "name": "Cooperative Elk Hunting Area Tag",
+   "kind": "ranch-permit",
+   "what": "Owners of qualifying land in an elk hunt zone can apply for a cooperative elk hunting area tag; extra applications go to a random drawing.",
+   "who": "Landowners with proof of ownership; resident and nonresident",
+   "how": "Mail the application to the CDFW regional office; due the first business day after July 1.",
+   "cost": "Resident $581.50; nonresident $1,783.00, only if drawn",
+   "season": "2026",
+   "species": [
+    "elk"
+   ],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=211440&inline",
+   "quote": "2026 APPLICATION FOR COOPERATIVE ELK HUNTING AREA TAG"
+  },
+  {
+   "name": "CDFW Lands Pass",
+   "kind": "other",
+   "what": "Visitors 16 or older need a daily or annual pass on listed properties. Anyone carrying their own California hunting or fishing license is exempt, and the pass does not replace a Type A or B hunting pass.",
+   "who": "Visitors 16 and older without a hunting or fishing license",
+   "how": "Buy in advance online, by phone or at a sales agent.",
+   "cost": "Daily $5.97; annual $33.48 (2026)",
+   "size": "Web list names the properties; the 2026-27 regulations booklet says \"twenty CDFW properties\", which does not match the longer web list",
+   "species": [],
+   "url": "https://wildlife.ca.gov/Licensing/Lands-Pass",
+   "quote": "Visitors who are carrying their own valid California hunting or fishing license are exempt from the requirement."
+  },
+  {
+   "name": "Mobility Impaired Waterfowl Blind Sites",
+   "kind": "reservation",
+   "what": "Some state wildlife areas and national wildlife refuges have blinds for mobility impaired hunters, reserved by random drawing.",
+   "who": "Holders of the listed DMV disability credentials or Mobility Impaired license",
+   "how": "Choose the mobility impaired application; eligibility is checked at the wildlife area.",
+   "species": [
+    "waterfowl"
+   ],
+   "url": "https://wildlife.ca.gov/Hunting/Waterfowl/Disabled-Access",
+   "quote": "blind sites are issued by random drawing"
+  },
+  {
+   "name": "Veterans and Active Military Personnel Waterfowl Hunting Days",
+   "kind": "reservation",
+   "what": "Special waterfowl days for veterans and active military, with a military-only reservation application for some zones.",
+   "who": "Veterans and active duty members with verification",
+   "how": "Use a military-only reservation application or contact the area.",
+   "cost": "Wildlife area hunting pass required",
+   "season": "Jan 16-17 2027 (Northeastern); Feb 6-7 2027 (other listed zones)",
+   "species": [
+    "waterfowl"
+   ],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=70409&inline",
+   "quote": "A wildlife area hunting pass is required to hunt on these dates."
+  },
+  {
+   "name": "Imperial Valley dove and upland game fields",
+   "kind": "walk-in",
+   "what": "CDFW publishes a 2026 map of upland game and special dove hunt fields in Imperial County. The special dove fields are closed until shoot time on September 1.",
+   "how": "Use the field map to find fields.",
+   "season": "2026",
+   "units": "Imperial County",
+   "species": [
+    "dove",
+    "quail",
+    "pheasant"
+   ],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=247234",
+   "quote": "Upland Game Fields in Imperial County"
+  },
+  {
+   "name": "Entry Permit for Hunting (FG994)",
+   "kind": "permission",
+   "what": "A CDFW form a landowner signs to give a named person permission to hunt the property. It is not a program that opens land by itself.",
+   "how": "Have the landowner fill it in and carry it.",
+   "species": [],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=80797&inline",
+   "quote": "ENTRY PERMIT FOR HUNTING"
+  },
+  {
+   "name": "SHARE Program: Other Hunts",
+   "kind": "permission",
+   "what": "Non-elk SHARE hunts for fall 2026 and spring 2027; the page lists 18 properties with county and species.",
+   "who": "See SHARE.",
+   "how": "Pick the property and dates on the SHARE multi-choice application.",
+   "cost": "$15.12 application fee",
+   "season": "Fall 2026/Spring 2027",
+   "units": "Colusa, El Dorado, Yolo, San Diego, Lassen, Shasta, Nevada, Santa Barbara, Tulare, Santa Clara, Napa counties",
+   "species": [
+    "deer",
+    "black bear",
+    "wild pig",
+    "wild turkey",
+    "upland game birds",
+    "waterfowl"
+   ],
+   "url": "https://wildlife.ca.gov/Hunting/SHARE/Other",
+   "quote": "General Hunts - Fall 2026/Spring 2027"
+  },
+  {
+   "name": "Cooperative Deer Hunting Areas",
+   "kind": "ranch-permit",
+   "what": "Permits and deer tags for private critical deer habitat in deer quota zones; the regulation says one aim is greater public access to private land, but tags go to the landowner or immediate family.",
+   "who": "Landowner or immediate family, at least 12, holding a California hunting license; up to two per application (one in X3a, X5a, X5b).",
+   "how": "Landowner submits the application to the regional office before the first Friday in August.",
+   "cost": "2026: resident $40.43 (first tag), $50.47 (second tag); nonresident $359.75 per applicant",
+   "size": "5,000 acres total; neighboring parcels of 640 acres or more may be combined",
+   "species": [
+    "deer"
+   ],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=99263",
+   "quote": "provide greater access for the public to hunt on privately owned or controlled lands, the department may establish",
+   "page_date": "DFW 1409 (Rev. 10/23)"
+  },
+  {
+   "name": "National Wildlife Refuges also designated as Wildlife Areas (Title 14 section 552)",
+   "kind": "wildlife-area",
+   "what": "Federal refuges where CDFW runs the Type A hunting programs, with hunt days, shell limits and authorized species set in state regulation.",
+   "who": "Hunters with a reservation or lottery spot, pass and entry permit.",
+   "how": "Apply through the waterfowl reservation drawing.",
+   "species": [
+    "waterfowl",
+    "pheasant",
+    "wild turkey"
+   ],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=203137",
+   "quote": "hunting programs for the“Type A”areas listed below",
+   "page_date": "Updated 7/1/2026"
+  },
+  {
+   "name": "Knoxville Wildlife Area Special Deer Hunt",
+   "kind": "reservation",
+   "what": "The 22,000-acre wildlife area is closed to everyone but permitted deer hunters during the first week of A Zone season.",
+   "who": "Valid annual California hunting license and A-Zone tag; one guest allowed.",
+   "how": "Apply for the special hunt in ALDS.",
+   "cost": "$2.98 application fee",
+   "size": "22,000 acres; 60 permit holders",
+   "season": "August 8 - August 14, 2026",
+   "units": "A Zone, Napa County",
+   "species": [
+    "deer"
+   ],
+   "url": "https://wildlife.ca.gov/Hunting/Special-Hunts/Deer",
+   "quote": "A successfully-drawn permit holder may bring one (1) additional hunting or nonhunting guest during any of the day(s) of the special 7-day hunt period."
+  },
+  {
+   "name": "Cañada de los Osos Apprentice Junior Hunts",
+   "kind": "reservation",
+   "what": "Drawn junior deer, pig and upland hunts on an ecological reserve near Gilroy, guided by volunteers.",
+   "who": "Junior license holders with an adult chaperone.",
+   "how": "Online registration by the listed due dates.",
+   "units": "Santa Clara County",
+   "species": [
+    "deer",
+    "wild pig",
+    "wild turkey",
+    "upland game birds"
+   ],
+   "url": "https://wildlife.ca.gov/Regions/3/Hunts/CDLO",
+   "quote": "CDFW is pleased to provide limited-permit junior deer, pig and upland game bird hunting opportunities for junior license holders"
+  },
+  {
+   "name": "San Antonio Valley Apprentice Junior Hunts",
+   "kind": "reservation",
+   "what": "Junior hunts on an ecological reserve otherwise closed to the public. The page still shows 2017 dates and says hunts may not occur every year, so current availability is not shown.",
+   "who": "Junior license holders with an adult chaperone.",
+   "how": "Online application when offered.",
+   "units": "Santa Clara County",
+   "species": [
+    "deer",
+    "wild pig",
+    "upland game birds"
+   ],
+   "url": "https://wildlife.ca.gov/Regions/3/Hunts/San-Antonio",
+   "quote": "CDFW opens San Antonio Valley Ecological Reserve on a limited basis for apprentice deer, pig, and upland game hunts for junior license holders."
+  },
+  {
+   "name": "Lake Sonoma Turkey Hunts",
+   "kind": "reservation",
+   "what": "Drawn shotgun-only spring turkey hunts on U.S. Army Corps of Engineers land, run by CDFW; the area is otherwise closed to turkey hunting.",
+   "who": "One junior period and one general period; thirty hunters each.",
+   "how": "Apply online about 21 days before the season opener.",
+   "cost": "non-fee",
+   "units": "Sonoma County",
+   "species": [
+    "wild turkey"
+   ],
+   "url": "https://wildlife.ca.gov/Regions/3/Hunts/Turkey",
+   "quote": "The Lake Sonoma Turkey Hunt Area is not open to the public for turkey hunting except for this special hunting opportunity."
+  },
+  {
+   "name": "Congressman Pete Stark Ecological Reserve at Eden Landing waterfowl hunt",
+   "kind": "wildlife-area",
+   "what": "First-come, first-served waterfowl hunting on listed dates only; 25-shell limit.",
+   "who": "Waterfowl hunters.",
+   "how": "Show up on a listed hunt date; no registration.",
+   "cost": "no fee",
+   "season": "2026-27",
+   "units": "Hayward",
+   "species": [
+    "waterfowl"
+   ],
+   "url": "https://wildlife.ca.gov/Regions/3/Hunts/ELER",
+   "quote": "There is no fee for these hunts."
+  },
+  {
+   "name": "Delta Island Hunting Program",
+   "kind": "permission",
+   "what": "Limited-permit late-season waterfowl hunts on Department of Water Resources land in the Delta. The page shows no current dates: hunts were unavailable for 2023-24 and later dates were not posted.",
+   "who": "Online registration; parties of up to four.",
+   "how": "Apply online when dates are posted.",
+   "cost": "non-fee",
+   "units": "Sacramento-San Joaquin Delta",
+   "species": [
+    "waterfowl"
+   ],
+   "url": "https://wildlife.ca.gov/Regions/3/Hunts/Waterfowl",
+   "quote": "HUNTS ARE UNAVAILABLE FOR 2023 - 2024."
+  },
+  {
+   "name": "Licensed Commercial Hunting Clubs (Commercial Hunt Club Public Permit List)",
+   "kind": "other",
+   "what": "CDFW publishes a list of licensed commercial hunt clubs on private land with contacts, counties and species. It is a directory, not a CDFW access program.",
+   "who": "Set by each club.",
+   "how": "Contact a club.",
+   "species": [
+    "deer",
+    "wild pig",
+    "black bear",
+    "waterfowl",
+    "upland game birds"
+   ],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=38624",
+   "quote": "Commercial Hunt Club Public Permit List"
+  }
+ ],
+ "youth": [
+  {
+   "name": "Junior Hunting License",
+   "kind": "license",
+   "what": "Licence for hunters under 16, same price for residents and nonresidents.",
+   "ages": "less than 16 as of July 1",
+   "who": "Residents and nonresidents",
+   "how": "Buy with proof of hunter education.",
+   "cost": "$17.02",
+   "species": [],
+   "url": "https://wildlife.ca.gov/licensing/hunting/items",
+   "quote": "Required for any resident or nonresident less than 16 years of age who takes birds or mammals."
+  },
+  {
+   "name": "Junior hunter validation and pass exemptions",
+   "kind": "license",
+   "what": "Juniors need no California duck validation, upland game bird validation or state wildlife area hunting pass; under 16 need no federal duck stamp.",
+   "ages": "Junior Hunting License holders",
+   "cost": "no charge",
+   "species": [
+    "waterfowl",
+    "upland game birds"
+   ],
+   "url": "https://wildlife.ca.gov/licensing/hunting/items",
+   "quote": "Required for any person taking waterfowl, excluding juniors hunting under the authority of a Junior Hunting License."
+  },
+  {
+   "name": "Big game tag minimum ages and fees (no junior discount since July 1, 2025)",
+   "kind": "license",
+   "what": "Deer, bear, elk, pronghorn: age 12 as of July 1; bighorn sheep: 16; wild pig validation: 12. Juniors pay the adult tag fee.",
+   "ages": "12 (deer, bear, elk, pronghorn, wild pig); 16 (bighorn)",
+   "who": "resident / nonresident",
+   "cost": "Deer first tag $42.38 R / $377.35 NR; bear $62.90 / $397.60; elk $610.20 / $1,871.80; pronghorn $205.77 / $628.85; bighorn $558.50 / $2,072.75; wild pig validation $28.34 / $101.26",
+   "species": [
+    "deer",
+    "bear",
+    "elk",
+    "pronghorn",
+    "bighorn sheep",
+    "wild pig"
+   ],
+   "url": "https://wildlife.ca.gov/licensing/hunting/items",
+   "quote": "Junior hunters are now required to pay the same fee as non-junior hunters."
+  },
+  {
+   "name": "Hunter education requirement",
+   "kind": "education",
+   "what": "Required before buying any licence. No minimum age; the online-plus-follow-up course is designed for 12 and older.",
+   "ages": "no minimum; instructors ask at least 10",
+   "how": "Traditional course (10 hours minimum) or online course plus 4-hour follow-up.",
+   "species": [],
+   "url": "https://wildlife.ca.gov/licensing/hunting",
+   "quote": "A: There is no minimum age requirement for purchasing a hunting license if the applicant can show proof of hunter education."
+  },
+  {
+   "name": "Apprentice Deer Hunts (J1, J3, J4, J8-J21)",
+   "kind": "youth-hunt",
+   "what": "Deer draw hunts for junior licence holders; an adult 18+ must accompany.",
+   "ages": "under 16 as of July 1 (12+ for a deer tag)",
+   "how": "Big Game Drawing.",
+   "dates": "2026 seasons Sep 19 to Dec 31",
+   "species": [
+    "deer"
+   ],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=200602&inline",
+   "quote": "Applicants must be less than 16 years of age as of July 1,"
+  },
+  {
+   "name": "Apprentice elk and pronghorn hunts",
+   "kind": "youth-hunt",
+   "what": "Elk and pronghorn draw tags for juniors with a licensed adult chaperone.",
+   "ages": "under 16; tag age 12",
+   "how": "Big Game Drawing; digest says three is the maximum preference points an apprentice hunter could have and be eligible.",
+   "dates": "2026, Aug 11 to Jan 3",
+   "species": [
+    "elk",
+    "pronghorn"
+   ],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=200602&inline",
+   "quote": "Apprentice Hunts - Applicants must be under 16 years of age and possess a Junior Hunting License. Licensed adult chaperone required (T14 CCR"
+  },
+  {
+   "name": "Junior second deer tag drawing application",
+   "kind": "draw-advantage",
+   "what": "Only juniors may use a Second-Deer Tag Drawing Application to apply for Apprentice Deer Hunts, separate from a premium first-tag application.",
+   "how": "Either application can win; only one application may hold apprentice choices.",
+   "species": [
+    "deer"
+   ],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=200602&inline",
+   "quote": "used by junior hunters to apply for Apprentice Hunts, and"
+  },
+  {
+   "name": "Apprentice deer quota split",
+   "kind": "draw-advantage",
+   "what": "Half of each apprentice deer quota goes by preference points, half by draw-by-choice.",
+   "species": [
+    "deer"
+   ],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=200602&inline",
+   "quote": "Fifty percent (50%) of the hunt tag quota shall be"
+  },
+  {
+   "name": "SHARE Stover Ranch apprentice elk hunt",
+   "kind": "youth-hunt",
+   "what": "One junior drawn for a free antlerless Roosevelt elk tag; no preference points gained or lost.",
+   "who": "junior hunter",
+   "how": "SHARE application; deadline July 24 (year not printed).",
+   "cost": "tag free",
+   "dates": "October 3rd and 4th",
+   "species": [
+    "elk"
+   ],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=97837&inline",
+   "quote": "An antlerless elk tag will be provided to the successful applicant FREE of charge."
+  },
+  {
+   "name": "SHARE Wiggins Ranch PLM apprentice elk hunt",
+   "kind": "youth-hunt",
+   "what": "One junior drawn for a free antlerless Roosevelt elk tag; no preference points gained or lost.",
+   "who": "junior hunter",
+   "how": "SHARE application; deadline July 24 (year not printed).",
+   "cost": "tag free",
+   "dates": "2 days between October 3 and November 30",
+   "species": [
+    "elk"
+   ],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=97838&inline",
+   "quote": "An antlerless elk tag will be provided to the successful applicant FREE of charge."
+  },
+  {
+   "name": "Youth Waterfowl Hunting Days",
+   "kind": "season",
+   "what": "Waterfowl days for youth with a non-hunting adult 18+.",
+   "ages": "17 or younger",
+   "dates": "NE Sep 19-20, 2026; other zones Feb 13-14, 2027 (booklet says Colorado River Feb 6-7)",
+   "species": [
+    "ducks",
+    "geese",
+    "coots"
+   ],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=70409&inline",
+   "quote": "must be 17 years of age or younger. A wildlife area hunting pass is required for any youth hunter who"
+  },
+  {
+   "name": "Sacramento and Delevan NWR Special Junior Hunts",
+   "kind": "youth-hunt",
+   "what": "All blinds reserved for junior hunters (federal refuges, listed by CDFW).",
+   "ages": "16 and under with Junior Hunting License",
+   "how": "Mail a postcard to USFWS, postmarked September 1 - November 15.",
+   "dates": "Delevan 12/12/2026; Sacramento 12/19/2026",
+   "species": [
+    "waterfowl"
+   ],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=203137&inline",
+   "quote": "Special Junior Hunts are for those that possess a valid Junior Hunting License."
+  },
+  {
+   "name": "Junior planted pheasant special hunts (Junior Only and Junior Required)",
+   "kind": "youth-hunt",
+   "what": "Junior Only hunts are for juniors; Junior Required parties need at least one junior. Adult chaperone required.",
+   "ages": "junior licence",
+   "how": "Special Hunt draw; the junior starts the party application.",
+   "cost": "$2.98 application fee (Special Hunts page)",
+   "dates": "Sep 12, 2026 to Jan 31, 2027",
+   "species": [
+    "pheasant"
+   ],
+   "url": "https://wildlife.ca.gov/Hunting/Upland-Game-Birds/Hunts/Planted-Pheasant",
+   "quote": "A \"Junior Only\" hunt is available only for Junior Hunters, while a \"Junior Required\" hunt requires that a party must include at least one Junior hunter."
+  },
+  {
+   "name": "Junior quail/chukar special hunts (Canebrake, Chimineas)",
+   "kind": "youth-hunt",
+   "what": "Junior Only and Junior Required quail hunts.",
+   "how": "Special Hunt draw.",
+   "dates": "Oct 17, Oct 24, Dec 5, 2026",
+   "species": [
+    "quail",
+    "chukar"
+   ],
+   "url": "https://wildlife.ca.gov/Hunting/Upland-Game-Birds/Hunts/Chukar-Quail",
+   "quote": "15 hunters will be drawn. Maximum hunt party size of 3 hunters, with at least 1 junior hunter in the party."
+  },
+  {
+   "name": "Pilibos Junior Required dove hunt",
+   "kind": "youth-hunt",
+   "what": "Afternoon dove hunt where a junior creates the application.",
+   "dates": "September 1, 2026 (7702)",
+   "species": [
+    "dove"
+   ],
+   "url": "https://wildlife.ca.gov/Hunting/Upland-Game-Birds/Hunts/Dove",
+   "quote": "(Afternoon hunt) A Junior hunter must create the initial application and then adults or additional juniors may join the party."
+  },
+  {
+   "name": "Mojave National Preserve early quail season for junior licence holders",
+   "kind": "season",
+   "what": "Two-day early quail season.",
+   "dates": "October 3 - 4, 2026",
+   "species": [
+    "quail"
+   ],
+   "url": "https://wildlife.ca.gov/Hunting/Upland-Game-Birds",
+   "quote": "with Junior Hunting Licenses"
+  },
+  {
+   "name": "Additional Junior spring wild turkey season",
+   "kind": "season",
+   "what": "Extra spring turkey days for juniors.",
+   "dates": "Mar 20 - 21, 2027 and May 3 - 16, 2027",
+   "species": [
+    "wild turkey"
+   ],
+   "url": "https://wildlife.ca.gov/Hunting/Upland-Game-Birds",
+   "quote": "Additional Junior"
+  },
+  {
+   "name": "Junior and Junior Required spring turkey special hunts",
+   "kind": "youth-hunt",
+   "what": "Draw turkey hunts for juniors at Cañada de los Osos, Cañada de San Vicente, Gray Lodge, Howard Slough and other areas.",
+   "how": "Special Hunt draw; 2026 deadline was March 2.",
+   "dates": "2026 (Mar 21 onward)",
+   "species": [
+    "wild turkey"
+   ],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=228049&inline",
+   "quote": "2025-2026 Spring Wild Turkey – Junior Hunts"
+  },
+  {
+   "name": "Lake Sonoma Apprentice Turkey Hunt",
+   "kind": "youth-hunt",
+   "what": "30 hunters drawn for an apprentice period; party of up to 2 with at least one junior.",
+   "how": "Online application, about 21 days before the season.",
+   "species": [
+    "wild turkey"
+   ],
+   "url": "https://wildlife.ca.gov/Regions/3/Hunts/Turkey",
+   "quote": "Thirty hunters total in hunt party sizes of no more than two (2) hunters will be drawn each for the Apprentice (Junior) Hunt Period and the General Hunt Period."
+  },
+  {
+   "name": "Cañada de los Osos Apprentice Junior Hunts",
+   "kind": "youth-hunt",
+   "what": "Guided junior turkey, pig, deer and upland hunts; adult 18+ required.",
+   "ages": "junior licence",
+   "how": "Online registration, random drawing.",
+   "dates": "2026: Mar 21-22, Apr 11-12, May 16-17, Jul 18-19, Sep 12-13, Oct 3-4, Nov 14-15",
+   "species": [
+    "deer",
+    "wild pig",
+    "wild turkey",
+    "upland game birds"
+   ],
+   "url": "https://wildlife.ca.gov/Regions/3/Hunts/CDLO",
+   "quote": "Successful applicants will be assigned a volunteer from the Friends of Cañada de los Osos who will act as their guide for the duration of the hunt."
+  },
+  {
+   "name": "San Antonio Valley Apprentice Junior Hunts",
+   "kind": "youth-hunt",
+   "what": "Junior deer, pig and upland hunts that may not occur every year; page schedule still shows 2017.",
+   "ages": "junior licence",
+   "dates": "none current",
+   "species": [
+    "deer",
+    "wild pig",
+    "upland game birds"
+   ],
+   "url": "https://wildlife.ca.gov/Regions/3/Hunts/San-Antonio",
+   "quote": "Hunts may not occur every year."
+  },
+  {
+   "name": "Junior wild pig special hunts",
+   "kind": "youth-hunt",
+   "what": "Junior Only pig hunts at Cañada de los Osos, Carrizo Plains and Joice Island.",
+   "dates": "2026 and March 6-7, 2027",
+   "species": [
+    "wild pig"
+   ],
+   "url": "https://wildlife.ca.gov/Hunting/Special-Hunts/Wild-Pig",
+   "quote": "Joice Island - Grizzly Pig Hunt – Junior Only Wild Pig Hunt, Solano County – March 6 - March 7, 2027 (JIWP1)"
+  },
+  {
+   "name": "Junior hunter access rules on state wildlife areas",
+   "kind": "other",
+   "what": "Under 16 need their own licence and an adult; each adult may bring up to two juniors; juniors need no daily or annual hunting pass.",
+   "ages": "under 16 accompanied; 16-17 may hunt independently",
+   "cost": "no pass fee",
+   "species": [],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=203137&inline",
+   "quote": "16 will only be issued an entry permit and allowed"
+  },
+  {
+   "name": "New Hunter special hunts (not age limited)",
+   "kind": "other",
+   "what": "First-years hunt opportunities for anyone newly licensed, youth included.",
+   "how": "Special Hunt draw.",
+   "species": [
+    "pheasant"
+   ],
+   "url": "https://wildlife.ca.gov/Hunting/Upland-Game-Birds/Hunts/Planted-Pheasant",
+   "quote": "*In California, a hunter is considered a “New Hunter” beginning on the date of issuance of their first one-day, two-day or annual California hunting license"
+  },
+  {
+   "name": "Advanced Hunting Clinics (not youth specific)",
+   "kind": "clinic",
+   "what": "How-to clinics on turkey, upland, waterfowl and big game.",
+   "species": [],
+   "url": "https://wildlife.ca.gov/Hunter-Education/Advanced",
+   "quote": "CDFW's Advanced Hunting Clinics focus on the \"how-tos\" of hunting."
+  },
+  {
+   "name": "Apprentice hunt preference point limit",
+   "kind": "draw-advantage",
+   "what": "A hunter with more than three preference points cannot apply for an apprentice elk or pronghorn hunt.",
+   "ages": "under 16",
+   "who": "junior",
+   "how": "Automatic eligibility rule.",
+   "dates": "2026",
+   "species": [
+    "elk",
+    "pronghorn"
+   ],
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=200602&inline",
+   "quote": "Three is the maximum preference points an apprentice hunter could have and be eligible for an apprentice hunt.",
+   "page_date": "2026-04-17"
+  },
+  {
+   "name": "Lifetime Hunting License",
+   "kind": "license",
+   "what": "Lifetime license; Big Game package may be bought for a child under 12 but not redeemed until 12.",
+   "ages": "any (price band 10-39 shown)",
+   "who": "Residents only",
+   "how": "Apply at a CDFW License Sales Office.",
+   "cost": "$1,160.25 (ages 10-39); Big Game package $863.25",
+   "dates": "2026-27",
+   "species": [],
+   "url": "https://wildlife.ca.gov/Licensing/Hunting/Items",
+   "quote": "This privilege package may be purchased for applicants under 12 years of age."
+  }
+ ]
+}

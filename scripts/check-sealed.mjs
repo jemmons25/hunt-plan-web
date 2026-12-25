@@ -27,6 +27,9 @@ function* walk(dir) {
   }
 }
 
+/** A Washington rule's own filing history ("WSR 26-09-032 (Order 25-21), …, filed 4/7/26"), not a draw history. */
+const isRuleHistory = (k, x) => k === 'history' && typeof x === 'string' && /^WSR \d/.test(x);
+
 /** Paid keys / text in one parsed public document: ["<json path>: <why>", …] (first 5). */
 export function paidInPublic(doc, slug = null) {
   const found = [];
@@ -44,7 +47,7 @@ export function paidInPublic(doc, slug = null) {
     }
     for (const [k, x] of Object.entries(v)) {
       const p = `${path}.${k}`;
-      if (PAID_ANYWHERE.has(k)) found.push(`${p}: paid key`);
+      if (PAID_ANYWHERE.has(k) && !isRuleHistory(k, x)) found.push(`${p}: paid key`);
       else if (parent === 'extra' && PAID_EXTRA_RE.test(k)) found.push(`${p}: paid extra key`);
       else if (parent === 'quota' && PAID_QUOTA_RE.test(k)) found.push(`${p}: paid quota key`);
       else if (parent === 'features' && isPaidFeatureKey(k)) found.push(`${p}: paid feature key`);

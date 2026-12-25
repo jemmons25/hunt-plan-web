@@ -13,14 +13,14 @@ const st = (codes) => codes.split(' ').map((c) => W[c]);
  */
 export const REPORTS = {
   applicants: { group: 'draw', label: 'First-choice applicants', unit: 'first-choice applicants', hint: 'For your residency, in the last drawing.', in: st('ak az ca co id mt nv nm or ut wy'), low: true },
-  hunters: { group: 'harvest', label: 'Hunters in the field', unit: 'hunters', hint: 'Last season, on this hunt.', in: st('ak az co id nv or ut wy'), low: true },
+  hunters: { group: 'harvest', label: 'Hunters in the field', unit: 'hunters', hint: 'Last season, on this hunt.', in: st('ak az co id nv or ut wa wy'), low: true },
   sold: { group: 'harvest', label: 'Licenses sold', unit: 'licenses sold', hint: 'Last season.', in: st('nm'), low: true },
-  taken: { group: 'harvest', label: 'Animals taken', unit: 'animals taken', hint: 'Last season, on this hunt.', in: st('ak az co id nv or ut wy') },
-  males: { group: 'harvest', label: 'Bucks, bulls and other males taken', unit: 'males taken', hint: 'Last season, on this hunt.', in: st('co id nm or wy') },
+  taken: { group: 'harvest', label: 'Animals taken', unit: 'animals taken', hint: 'Last season, on this hunt.', in: st('ak az co id nv or ut wa wy') },
+  males: { group: 'harvest', label: 'Bucks, bulls and other males taken', unit: 'males taken', hint: 'Last season, on this hunt.', in: st('co id nm or wa wy') },
   district: { group: 'harvest', label: 'Animals taken in the whole district', unit: 'animals taken in the district', hint: 'Montana reports by district, every license together.', in: st('mt') },
-  days: { group: 'harvest', label: 'Days hunted per hunter', unit: 'days per hunter', hint: 'Utah and New Mexico print it. Elsewhere HuntPlan divides hunter days by hunters.', in: st('co id nm or ut wy'), low: true },
+  days: { group: 'harvest', label: 'Days hunted per hunter', unit: 'days per hunter', hint: 'Utah and New Mexico print it. Elsewhere HuntPlan divides hunter days by hunters.', in: st('co id nm or ut wa wy'), low: true },
   happy: { group: 'harvest', label: 'Hunter satisfaction', unit: 'satisfaction rating', hint: 'The hunters’ own rating, up to 5.', in: st('nm ut') },
-  deer4: { group: 'size', label: 'Bucks with 4 points or more, %', unit: '% of bucks had 4 points or more', hint: 'Montana by district and California by deer zone. Worked out from counts in Montana, California and Oregon.', in: st('ca id mt nv or') },
+  deer4: { group: 'size', label: 'Bucks with 4 points or more, %', unit: '% of bucks had 4 points or more', hint: 'Montana by district and California by deer zone. Worked out from counts in Montana, California, Oregon and Washington.', in: st('ca id mt nv or wa') },
   deer5: { group: 'size', label: 'Bucks with 5 points or more, %', unit: '% of bucks had 5 points or more', in: st('id') },
   elk6: { group: 'size', label: 'Bulls with 6 points or more, %', unit: '% of bulls had 6 points or more', hint: 'Montana by district. Worked out from counts in Montana and Oregon.', in: st('id mt nv or') },
   spike: { group: 'size', label: 'Spike bulls, %', unit: '% of bulls were spikes', in: st('id or'), low: true },
@@ -53,13 +53,14 @@ export function reportFits(v, [min = '', max = ''] = []) {
   return list.some((n) => (min === '' || n >= Number(min)) && (max === '' || n <= Number(max)));
 }
 
+const ONE = { applicants: 'first-choice applicant', hunters: 'hunter', sold: 'license sold', taken: 'animal taken', males: 'male taken' };
 /** "134 hunters", "21.4 / 30.1% wilderness". */
 export function reportWords(key, v) {
   const list = figures(v);
   if (!list.length || !REPORTS[key]) return '';
   const shown = list.slice(0, 4).map((n) => n.toLocaleString('en-US')).join(' / ');
   const { unit } = REPORTS[key];
-  return `${shown}${list.length > 4 ? ` and ${list.length - 4} more` : ''}${unit.startsWith('%') ? '' : ' '}${unit}`;
+  return `${shown}${list.length > 4 ? ` and ${list.length - 4} more` : ''}${unit.startsWith('%') ? '' : ' '}${list.length === 1 && list[0] === 1 ? ONE[key] || unit : unit}`;
 }
 
 /** Words for a picked range: "Hunters in the field: 10 to 200". */

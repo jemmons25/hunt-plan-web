@@ -122,7 +122,8 @@ export function appOddsFor(slug, h, residency, points) {
   const p = adapter.hasPoints ? Math.max(0, Math.floor(Number(points) || 0)) : 0;
   if (hasAppRecord(h) && typeof adapter.appOdds === 'function') {
     const r = adapter.appOdds(h.details, p, res);
-    return { label: r.label, basis: r.detail, ...pctOf(r.label) };
+    const rec = (h.details.projected2027ByResidency || {})[res === 'nonresident' ? 'Nonresident' : 'Resident'];
+    return { label: r.label, basis: rec && rec.workedOut ? rec.workedOut : r.detail, ...pctOf(r.label) };
   }
   if (h.appOdds) {
     const label = appOddsLabelFromTable(h.appOdds, res, p);

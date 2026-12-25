@@ -2,9 +2,9 @@
  "slug": "alaska",
  "st": "AK",
  "app": {
-  "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b"
+  "commit": "b246335290f9444cbc4357bdd4eca1b1beee21bd"
  },
- "count": 863,
+ "count": 866,
  "missing": [],
  "files": {
   "2026-2027-draw-supplement.pdf": {
@@ -5184,6 +5184,24 @@
    "title": "ADF&G web page: Hunting Maps By Species, all species, all hunt types, all units (list of every hunt number with units, hunt description and map links)",
    "published": "not stated",
    "retrieved": "2026-12-04T13:54:28Z"
+  },
+  "adfg_huntlicense_drawfaqs.html": {
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.drawfaqs",
+   "title": "ADF&G web page: Drawing Hunt FAQs (huntlicense.drawfaqs)",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:30:39Z"
+  },
+  "bog_2007-173_nonresident_drawing_permit_allocation_policy.pdf": {
+   "url": "https://www.adfg.alaska.gov/static/regulations/regprocess/gameboard/pdfs/findings/07173bog.pdf",
+   "title": "Alaska Board of Game finding 2007-173-BOG: Nonresident Drawing Permit Allocation Policy (162 Revised)",
+   "published": "2007-03-12",
+   "retrieved": "2026-12-04T13:35:39Z"
+  },
+  "undersubscribed-2026-unit-22.pdf": {
+   "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/undersubscribed-2026-unit-22.pdf",
+   "title": "Undersubscribed 2026 Unit 22 hunts application (DB685, DB690, DM845)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T07:53:05Z"
   }
  }
 }

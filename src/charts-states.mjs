@@ -77,7 +77,9 @@ export function splitOf(p) {
   }
   const total = sized.reduce((n, t) => n + t.share_pct, 0);
   if (!sized.length || total > 100) {
-    const said = main.flatMap((t) => [t.share_note, typeof t.agency_words === 'string' ? `${cap(SPLIT_KEY[splitKind(t.by, p.kind)]?.[1] || '')}: “${t.agency_words}”` : '']).filter(Boolean);
+    // The agency's words come as text or as a cite ({ file, page, quote }).
+    const words = (t) => (typeof t.agency_words === 'string' ? t.agency_words : t.agency_words?.quote);
+    const said = main.flatMap((t) => [t.share_note, words(t) ? `${cap(SPLIT_KEY[splitKind(t.by, p.kind)]?.[1] || '')}: “${words(t)}”` : '']).filter(Boolean);
     const text = said.length ? said.map(sentence).join(' ') : p.how_tags_are_split_null_reason ? sentence(p.how_tags_are_split_null_reason) : '';
     return { parts: [], quotas, text, notes };
   }

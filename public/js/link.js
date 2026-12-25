@@ -70,7 +70,7 @@ async function start(el) {
   const pending = fromUrl || stored();
   fromUrl = null;
   if (!pending) {
-    show(card('Open this page from the app', `<p>To use an app subscription here, open the app and tap <strong>Use my Pro on the website</strong>. It opens this page with the code for your purchase.</p>
+    show(card('Open this page from the app', `<p>To use an app subscription here, open the app and tap <strong>Use my Pro on the website</strong> (needs an app version with that button). It opens this page with the code for your purchase.</p>
       <p><a class="btn btn-accent" href="/account/">Go to your account</a></p>`));
     return;
   }

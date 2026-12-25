@@ -5,7 +5,7 @@
 //
 // Reads, per state (src/western-slugs.mjs CROSS_STATE: the 10 new states and Idaho):
 //   state-data/<st>/app/{hunts,odds,draws,regulations,glossary}.json   (state-data/_shared/APP_FORMAT.md)
-//   state-data/<st>/app/check.txt                                     (must end "problems: 0", else this fails)
+//   state-data/<st>/app/check.txt                                     (result line must end "problems: 0"; "note:" lines may follow)
 //   planner-data/<st>/planner.json                                     (state-data/_shared/PLANNER_FORMAT.md)
 //   state-data/_shared/DRAW_SYSTEMS.md                                 (the state's section, as text)
 // and writes:
@@ -298,19 +298,36 @@ export function shareTwinOdds(hunts, records) {
   return out;
 }
 
+/** A state's check.txt: its result line, and any "note:" lines the app repo prints after it. A note is not a problem. */
+export function readCheck(text) {
+  const all = String(text).split('\n').map((l) => l.trim()).filter(Boolean);
+  const isNote = (l) => /^note:/i.test(l);
+  return { line: all.filter((l) => !isNote(l)).pop() || '', notes: all.filter(isNote) };
+}
+
 async function importState(appDir, entry, loadState, drawSystemsText) {
   const { st, slug } = entry;
   const files = {};
   const raw = {};
   const checkRel = `state-data/${st}/app/check.txt`;
   const checkText = readSource(appDir, checkRel, files).toString('utf8').trim();
-  const checkLine = checkText.split('\n').filter(Boolean).pop() || '';
+  const { line: checkLine, notes } = readCheck(checkText);
   if (!/problems: 0\s*$/.test(checkLine)) throw new Error(`${checkRel} does not say "problems: 0": ${checkLine}`);
+  for (const n of notes) console.log(`${checkRel}: ${n}`);
   for (const name of APP_FILES) {
     const rel = `state-data/${st}/app/${name}.json`;
     raw[name] = JSON.parse(readSource(appDir, rel, files).toString('utf8'));
     files[rel].records = Array.isArray(raw[name].records) ? raw[name].records.length : null;
     if (files[rel].records !== raw[name].record_count) throw new Error(`${rel}: record_count ${raw[name].record_count} but ${files[rel].records} records`);
+  }
+  // Washington: last year's permit hunt results (src/washington-harvest.mjs), once the app repo has them.
+  const extraOutputs = {};
+  const harvestRel = `state-data/${st}/app/harvest_2025.json`;
+  if (st === 'wa' && existsSync(join(appDir, harvestRel))) {
+    const doc = JSON.parse(readSource(appDir, harvestRel, files).toString('utf8'));
+    files[harvestRel].records = doc.records.length;
+    if (doc.records.length !== doc.record_count) throw new Error(`${harvestRel}: record_count ${doc.record_count} but ${doc.records.length} records`);
+    extraOutputs['harvest_2025.json'] = doc;
   }
   const plannerRel = `planner-data/${st}/planner.json`;
   const planner = JSON.parse(readSource(appDir, plannerRel, files).toString('utf8'));
@@ -497,6 +514,7 @@ async function importState(appDir, entry, loadState, drawSystemsText) {
       'regulations.json': raw.regulations,
       'glossary.json': raw.glossary,
       'planner.pub.json': plannerPub,
+      ...extraOutputs,
     },
     drawSystemsText,
   };

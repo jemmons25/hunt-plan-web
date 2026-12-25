@@ -123,7 +123,7 @@ function pointBlocks(d) {
     const rules = r.displayRules || {};
     const notes = [rules.targetDefinition, rules.fiftyDefinition, rules.projectionDefinition].filter(Boolean).map(esc).join(' ');
     defs = notes;
-    out.push(section(`2026 draw odds by point level: ${NAME[res]}`, `${facts.length ? `<p>${facts.join('<br>')}</p>` : ''}${chart}${fold(rows.length, table(['Points', 'Applied', 'Drew', '2026 odds', '2027 estimate*'], rows, 'odds-table'))}`));
+    out.push(section(`2026 draw odds by point level: ${NAME[res]}`, `${facts.length ? `<p>${facts.join('<br>')}</p>` : ''}${chart}${fold(rows.length, table(['Points', 'Applied', 'Drew', '2026 odds', '2027 estimate*'], rows, 'odds-table'))}${r.workedOut ? `<p class="small">${esc(r.workedOut)}</p>` : ''}`));
   }
   return out.length ? `${out.join('')}<p class="small">${defs} *The 2027 figure is a HuntPlan projection, not a published agency number.</p>` : '';
 }
@@ -196,7 +196,7 @@ function harvestBlock(d) {
     .filter(Boolean);
   return section(
     'Harvest',
-    `<p><strong>Success rate:</strong> ${txt(d.successRateLabel)}${!blank(d.successRateSource) ? ` <span class="small">· ${esc(d.successRateSource)}</span>` : ''}</p>${!blank(d.successRateNotes) ? `<p class="small">${esc(d.successRateNotes)}</p>` : ''}${table(head, body)}${extra.length ? `<p class="small">${extra.join('<br>')}</p>` : ''}`
+    `<p><strong>Success rate:</strong> ${txt(d.successRateLabel)}${!blank(d.successRateSource) ? ` <span class="small">· ${esc(d.successRateSource)}</span>` : ''}</p>${!blank(d.successRateNotes) ? `<p class="small">${esc(String(d.successRateNotes).replace(/; the unit lines are in [\w.]+\.json \([^)]*\)/, ''))}</p>` : ''}${table(head, body)}${extra.length ? `<p class="small">${extra.join('<br>')}</p>` : ''}`
   );
 }
 

@@ -2,9 +2,9 @@
  "slug": "utah",
  "st": "UT",
  "app": {
-  "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b"
+  "commit": "b246335290f9444cbc4357bdd4eca1b1beee21bd"
  },
- "count": 1481,
+ "count": 1483,
  "missing": [],
  "files": {
   "2026_antlerless_guidebook.pdf": {
@@ -8125,6 +8125,12 @@
    "published": "not stated",
    "retrieved": "2026-12-04T14:12:22Z"
   },
+  "hp_hunt_PB5329.json": {
+   "url": "https://dwrapps.utah.gov/huntboundary/HaNumber?hn=PB5329",
+   "title": "Utah Hunt Planner hunt detail: PB5329 Snowville Flat CWMU (Pronghorn, Buck, CWMU)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T08:39:34Z"
+  },
   "hp_hunt_PB5330.json": {
    "url": "https://dwrapps.utah.gov/huntboundary/HaNumber?hn=PB5330",
    "title": "Utah Hunt Planner hunt detail: PB5330 George Creek CWMU (Pronghorn, Buck, CWMU, Any Legal Weapon)",
@@ -8712,6 +8718,12 @@
    "title": "Utah DWR: Remaining and over-the-counter permits (wildlife.utah.gov/remainingpermits)",
    "published": "not stated",
    "retrieved": "2026-12-23T23:09:55Z"
+  },
+  "page_sportsmanpermits_2026-12-23.html": {
+   "url": "https://wildlife.utah.gov/sportsmanpermits",
+   "title": "Utah DWR: Sportsman permits (wildlife.utah.gov/sportsmanpermits)",
+   "published": "not stated",
+   "retrieved": "2026-12-23T23:09:57Z"
   },
   "ud2026_drawodds_antlerless_mht18.json": {
    "url": "https://www.utahdraws.com/internetsales/Home/DrawOddsData?drawName=Antlerless&licenseYear=2026&masterHuntTypeID=18",

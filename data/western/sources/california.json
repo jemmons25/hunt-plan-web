@@ -2,16 +2,58 @@
  "slug": "california",
  "st": "CA",
  "app": {
-  "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b"
+  "commit": "b246335290f9444cbc4357bdd4eca1b1beee21bd"
  },
- "count": 3,
+ "count": 43,
  "missing": [],
  "files": {
+  "CA_2026-2027_Special_Hunts_Stats_Dove_doc177027.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=177027",
+   "title": "2026-2027 Special Hunts drawing statistics: Dove",
+   "published": "2026-11-12",
+   "retrieved": "2026-12-24T08:39:36Z"
+  },
+  "CA_2026-2027_Special_Hunts_Stats_Fall_Wild_Turkey_doc206285.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=206285",
+   "title": "2026-2027 Special Hunts drawing statistics: Upland Game - Fall Wild Turkey",
+   "published": "2026-11-12",
+   "retrieved": "2026-12-24T08:39:34Z"
+  },
+  "CA_2026-2027_Special_Hunts_Stats_Pheasant_P1_doc177620.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=177620",
+   "title": "2026-2027 Special Hunts drawing statistics: Pheasant Period 1",
+   "published": "2026-11-12",
+   "retrieved": "2026-12-24T08:39:40Z"
+  },
+  "CA_2026-2027_Special_Hunts_Stats_Pheasant_P2_doc174160.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=174160",
+   "title": "2026-2027 Special Hunts drawing statistics: Pheasant Period 2",
+   "published": "2026-11-12",
+   "retrieved": "2026-12-24T08:39:42Z"
+  },
+  "CA_2026-2027_Special_Hunts_Stats_Pheasant_P3_doc165499.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=165499",
+   "title": "2026-2027 Special Hunts drawing statistics: Pheasant Period 3",
+   "published": "2026-11-25",
+   "retrieved": "2026-12-24T08:39:43Z"
+  },
+  "CA_2026-2027_Special_Hunts_Stats_Quail_Chukar_doc174585.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=174585",
+   "title": "2026-2027 Special Hunts drawing statistics: Quail/Chukar",
+   "published": "2026-11-12",
+   "retrieved": "2026-12-24T08:39:38Z"
+  },
   "CA_2026_Big_Game_Hunting_Digest_doc200602.pdf": {
    "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=200602&inline",
    "title": "2026 California Big Game Hunting Digest",
    "published": "2026-04-17",
    "retrieved": "2026-12-04T13:28:41Z"
+  },
+  "CA_2026_Deer_Seasons_Additional_Hunts_doc168215.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=168215",
+   "title": "Deer Seasons – Additional Hunts",
+   "published": "2026-07-14",
+   "retrieved": "2026-12-04T13:33:58Z"
   },
   "CA_Mammal_Hunting_Regulations_booklet_doc202568.pdf": {
    "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=202568&inline",
@@ -19,11 +61,209 @@
    "published": "2026-10-27",
    "retrieved": "2026-12-04T13:28:47Z"
   },
+  "CA_SHARE_2026_Elk_3B_Farms_doc202086.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=202086",
+   "title": "CDFW SHARE 2026 elk hunt sheet: 3B Farms (PDF) Humboldt County (Roosevelt)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:49:57Z"
+  },
+  "CA_SHARE_2026_Elk_Angel_Anderson_Ranch_doc202085.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=202085",
+   "title": "CDFW SHARE 2026 elk hunt sheet: Angel/Anderson Ranch (PDF) Humboldt County (Roosevelt)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:49:40Z"
+  },
+  "CA_SHARE_2026_Elk_Barlow_Ranch_doc169279.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=169279",
+   "title": "CDFW SHARE 2026 elk hunt sheet: Barlow Ranch (PDF) Humboldt County (Roosevelt)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:50:01Z"
+  },
+  "CA_SHARE_2026_Elk_Barnes_Ranch_doc179061.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=179061",
+   "title": "CDFW SHARE 2026 elk hunt sheet: Barnes Ranch (PDF) Siskiyou County (Roosevelt)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:50:14Z"
+  },
+  "CA_SHARE_2026_Elk_Boyes_Ranch_doc192670.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=192670",
+   "title": "CDFW SHARE 2026 elk hunt sheet: Boyes Ranch (PDF) Colusa County (Tule)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:49:41Z"
+  },
+  "CA_SHARE_2026_Elk_Camp_Roberts_doc245502.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=245502",
+   "title": "CDFW SHARE 2026 elk hunt sheet: NEW Camp Roberts (PDF) Monetery and San Luis Obispo Counties (Tule)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:49:35Z"
+  },
+  "CA_SHARE_2026_Elk_Cold_Creek_Ranch_doc97836.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=97836",
+   "title": "CDFW SHARE 2026 elk hunt sheet: Cold Creek Ranch (PDF) Mendocino County (Tule)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:49:43Z"
+  },
+  "CA_SHARE_2026_Elk_Copher_Ranch_doc123718.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=123718",
+   "title": "CDFW SHARE 2026 elk hunt sheet: Copher Ranch (PDF) Humboldt County (Roosevelt)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:50:03Z"
+  },
+  "CA_SHARE_2026_Elk_Dash_Ranch_doc168944.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=168944",
+   "title": "CDFW SHARE 2026 elk hunt sheet: Dash Ranch (PDF) Shasta County (Rocky Mountain)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:50:12Z"
+  },
+  "CA_SHARE_2026_Elk_Del_Norte_North_Side_doc123710.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=123710",
+   "title": "CDFW SHARE 2026 elk hunt sheet: Del Norte North Side (PDF) Del Norte County (Roosevelt)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:49:49Z"
+  },
+  "CA_SHARE_2026_Elk_Del_Norte_South_Side_doc123717.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=123717",
+   "title": "CDFW SHARE 2026 elk hunt sheet: Del Norte South Side (PDF) Del Norte County (Roosevelt)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:49:51Z"
+  },
+  "CA_SHARE_2026_Elk_East_Park_Reservoir_Muzzleloader_Only_doc123951.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=123951",
+   "title": "CDFW SHARE 2026 elk hunt sheet: East Park Reservoir - Muzzleloader Only (PDF) Colusa County (Tule)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:49:46Z"
+  },
+  "CA_SHARE_2026_Elk_England_Ranch_doc192671.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=192671",
+   "title": "CDFW SHARE 2026 elk hunt sheet: England Ranch (PDF) Humboldt County (Roosevelt)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:50:04Z"
+  },
+  "CA_SHARE_2026_Elk_Favero_Ranch_doc179060.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=179060",
+   "title": "CDFW SHARE 2026 elk hunt sheet: Favero Ranch (PDF) Colusa County (Tule)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:49:48Z"
+  },
+  "CA_SHARE_2026_Elk_Fort_Dick_Group_doc179059.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=179059",
+   "title": "CDFW SHARE 2026 elk hunt sheet: Fort Dick Group (PDF) Del Norte County (Roosevelt)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:49:53Z"
+  },
+  "CA_SHARE_2026_Elk_Holzhauser_Ranch_doc144634.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=144634",
+   "title": "CDFW SHARE 2026 elk hunt sheet: Holzhauser Ranch (PDF) Siskiyou County (Roosevelt)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:50:15Z"
+  },
+  "CA_SHARE_2026_Elk_Hufford_Ranch_doc192667.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=192667",
+   "title": "CDFW SHARE 2026 elk hunt sheet: Hufford Ranch (PDF) Humboldt County (Roosevelt)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:49:59Z"
+  },
+  "CA_SHARE_2026_Elk_King_Ranch_doc223604.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=223604",
+   "title": "CDFW SHARE 2026 elk hunt sheet: King Ranch (PDF) Colusa County (Tule)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:49:38Z"
+  },
+  "CA_SHARE_2026_Elk_Magruder_Ranch_doc102271.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=102271",
+   "title": "CDFW SHARE 2026 elk hunt sheet: Magruder Ranch (PDF) Mendocino County (Tule)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:50:11Z"
+  },
+  "CA_SHARE_2026_Elk_Rounds_Ranch_doc192669.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=192669",
+   "title": "CDFW SHARE 2026 elk hunt sheet: Rounds Ranch (PDF) Humboldt County (Roosevelt)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:50:06Z"
+  },
+  "CA_SHARE_2026_Elk_Schmidt_Ranch_doc245499.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=245499",
+   "title": "CDFW SHARE 2026 elk hunt sheet: NEW Schmidt Ranch (PDF) San Benito County (Tule)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:49:32Z"
+  },
+  "CA_SHARE_2026_Elk_Short_Creek_Ranch_doc245501.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=245501",
+   "title": "CDFW SHARE 2026 elk hunt sheet: NEW Short Creek Ranch (PDF) Humboldt County (Roosevelt)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:49:33Z"
+  },
+  "CA_SHARE_2026_Elk_Sibley_Ranch_doc102272.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=102272",
+   "title": "CDFW SHARE 2026 elk hunt sheet: Sibley Ranch (PDF) Mendocino County (Tule)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:50:09Z"
+  },
+  "CA_SHARE_2026_Elk_Stover_Ranch_PLM_Antlerless_Apprentice_Only_doc97837.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=97837",
+   "title": "CDFW SHARE 2026 elk hunt sheet: Stover Ranch PLM - Antlerless Apprentice Only (PDF) Humboldt County (Roosevelt)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:49:54Z"
+  },
+  "CA_SHARE_2026_Elk_Sulpher_Creek_Ranch_doc223651.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=223651",
+   "title": "CDFW SHARE 2026 elk hunt sheet: Sulpher Creek Ranch (PDF) Mendocino County (Tule)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:49:45Z"
+  },
+  "CA_SHARE_2026_Elk_Sylva_Ranch_SHARE_doc102273.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=102273",
+   "title": "CDFW SHARE 2026 elk hunt sheet: Sylva Ranch SHARE (PDF) Siskiyou County (Roosevelt)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:50:17Z"
+  },
+  "CA_SHARE_2026_Elk_Tazacha_Ranch_doc168945.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=168945",
+   "title": "CDFW SHARE 2026 elk hunt sheet: Tazacha Ranch (PDF) Humboldt County (Roosevelt)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:49:37Z"
+  },
+  "CA_SHARE_2026_Elk_Wiggins_Ranch_PLM_Antlerless_Apprentice_Only_doc97838.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=97838",
+   "title": "CDFW SHARE 2026 elk hunt sheet: Wiggins Ranch PLM - Antlerless Apprentice Only (PDF) Humboldt County (Roosevelt)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:49:56Z"
+  },
+  "CA_SHARE_2026_Elk_Zamboni_Ranch_doc192668.pdf": {
+   "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=192668",
+   "title": "CDFW SHARE 2026 elk hunt sheet: Zamboni Ranch (PDF) Humboldt County (Roosevelt)",
+   "published": "not stated",
+   "retrieved": "2026-12-24T14:50:08Z"
+  },
   "CA_Waterfowl_Upland_Game_Lands_Regulations_booklet_doc203137.pdf": {
    "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=203137&inline",
    "title": "2026-2027 Waterfowl, Upland Game Hunting and Department Lands Use Regulations booklet",
    "published": "not stated",
    "retrieved": "2026-12-23T21:23:50Z"
+  },
+  "wildlife.ca.gov_Hunting_SHARE_Elk.html": {
+   "url": "https://wildlife.ca.gov/Hunting/SHARE/Elk",
+   "title": "CDFW SHARE Elk Hunts page",
+   "published": "not stated",
+   "retrieved": "2026-12-04T13:37:11Z"
+  },
+  "wildlife.ca.gov_Hunting_Special-Hunts.html": {
+   "url": "https://wildlife.ca.gov/Hunting/Special-Hunts",
+   "title": "CDFW web page: Special Hunts",
+   "published": "not stated",
+   "retrieved": "2026-12-24T08:38:45Z"
+  },
+  "wildlife.ca.gov_Hunting_Special-Hunts_Deer.html": {
+   "url": "https://wildlife.ca.gov/Hunting/Special-Hunts/Deer",
+   "title": "CDFW web page: Special Hunts - Deer",
+   "published": "not stated",
+   "retrieved": "2026-12-24T08:38:47Z"
+  },
+  "wildlife.ca.gov_Hunting_Special-Hunts_Wild-Pig.html": {
+   "url": "https://wildlife.ca.gov/Hunting/Special-Hunts/Wild-Pig",
+   "title": "CDFW web page: Special Hunts - Wild-Pig",
+   "published": "not stated",
+   "retrieved": "2026-12-24T08:38:49Z"
   }
  }
 }

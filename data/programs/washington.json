@@ -1,0 +1,747 @@
+{
+ "state": "washington",
+ "checked": "2026-12-25",
+ "access": [
+  {
+   "name": "Private Lands Access Program",
+   "kind": "permission",
+   "what": "WDFW enrolls private landowners in one of four access types (Feel Free to Hunt, Register to Hunt, Hunt by Written Permission, Hunt by Reservation).",
+   "how": "Look up enrolled properties on the private lands website and follow that property's rules.",
+   "cost": "Big game pamphlet: available to hunters at no cost for access",
+   "size": "2026 Big Game pamphlet: \"more than 500 private landowners and over 1.5 million acres\"; 2026-2027 Game Bird pamphlet prints both \"more than 1.5 million acres\" (front letter) and \"over 1.8 million acres\" (private lands pages)",
+   "species": [],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+   "map_url": "https://privatelands.wdfw.wa.gov/private_lands/",
+   "quote": "Private lands enrolled in the Private Lands Access Program are available"
+  },
+  {
+   "name": "Feel Free to Hunt",
+   "kind": "walk-in",
+   "what": "Private land under a WDFW agreement where hunters need no further permission.",
+   "how": "Hunt land posted with a Feel Free to Hunt sign.",
+   "size": "2018 status report: 172 cooperators, 491564 acres",
+   "species": [],
+   "url": "https://wdfw.wa.gov/hunting/locations/private-lands",
+   "map_url": "https://privatelands.wdfw.wa.gov/private_lands/type/22/",
+   "quote": "Hunters are not required to gain additional permission when hunting lands posted with a Feel Free to Hunt sign."
+  },
+  {
+   "name": "Register to Hunt",
+   "kind": "permission",
+   "what": "Private land under a WDFW agreement where hunting is regulated by registration.",
+   "how": "Sign in and out at the property; full parking lot means the property is at capacity.",
+   "size": "2018 status report: 16 cooperators, 17325 acres",
+   "species": [],
+   "url": "https://wdfw.wa.gov/hunting/locations/private-lands",
+   "map_url": "https://privatelands.wdfw.wa.gov/private_lands/type/25/",
+   "quote": "Hunters are required to sign in and sign out to hunt on properties posted with a Register to Hunt sign."
+  },
+  {
+   "name": "Hunt by Written Permission",
+   "kind": "permission",
+   "what": "Private land where the hunter must get a written permission slip from the landowner.",
+   "how": "Call the landowner named on the sign and carry your half of the slip while hunting.",
+   "size": "2018 status report: 254 cooperators, 624895 acres",
+   "species": [],
+   "url": "https://wdfw.wa.gov/hunting/locations/private-lands",
+   "map_url": "https://privatelands.wdfw.wa.gov/private_lands/type/24/",
+   "quote": "Private lands where hunters must contact the landowner to obtain \"written permission\" before hunting on their property."
+  },
+  {
+   "name": "Hunt by Reservation",
+   "kind": "reservation",
+   "what": "Private properties that need an advance reservation permit from WDFW's online system; some allow only a single blind.",
+   "how": "Make an account with your WILD ID, reserve a date (first come, first served, opening two weeks out at 8 a.m.) and leave the permit on the dash.",
+   "size": "2018 status report: 93 cooperators, 101915 acres",
+   "species": [],
+   "url": "https://wdfw.wa.gov/hunting/locations/private-lands",
+   "map_url": "https://privatelands.wdfw.wa.gov/private_lands/type/56/",
+   "quote": "Properties enrolled in the Hunt by Reservation Program require an advance reservation permit issued through the online reservation system."
+  },
+  {
+   "name": "Waterfowl Habitat and Access Program (WHAP)",
+   "kind": "reservation",
+   "what": "WDFW pays landowners to allow limited waterfowl hunting access on private land, mainly in North Puget Sound.",
+   "how": "Sign up and reserve a date through the Hunt by Reservation system.",
+   "size": "2020-21: 67 sites and more than 3,000 acres (web page); 2026-2027 Game Bird pamphlet: over 65 sites (over 40 blinds)",
+   "units": "Whatcom, Skagit and north Snohomish counties",
+   "species": [
+    "duck",
+    "goose"
+   ],
+   "url": "https://wdfw.wa.gov/hunting/locations/waterfowl-quality-hunts",
+   "map_url": "https://privatelands.wdfw.wa.gov/private_lands/type/56/",
+   "quote": "To sign up for WHAP sites and reserve a hunt date, login to the Hunt by Reservation system"
+  },
+  {
+   "name": "Waterfowl Regulated Access Areas",
+   "kind": "wildlife-area",
+   "what": "WDFW areas where waterfowl, coot and snipe may be hunted only under area rules (designated sites, set days, or registration and limited parking).",
+   "how": "Read the rule for the named area (for example Frenchman Ponds, North Potholes, Winchester Ponds, Windmill Ranch, Mesa Lake) and register or park as required.",
+   "species": [
+    "duck",
+    "goose",
+    "coot",
+    "snipe"
+   ],
+   "url": "https://wdfw.wa.gov/hunting/locations/waterfowl-access-areas",
+   "quote": "it is unlawful to hunt migratory waterfowl, coot, and snipe within the following regulated access areas managed by the department, except under the following restrictions"
+  },
+  {
+   "name": "Bailie Memorial Youth Ranch",
+   "kind": "wildlife-area",
+   "what": "Franklin County regulated access area open to hunting on set days, with registration and limited parking.",
+   "how": "Register and park in the designated lots at Bailie Lake or Hendricks Road (5 vehicles per lot).",
+   "units": "Franklin County",
+   "species": [],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02729/wdfw02729.pdf",
+   "quote": "Bailie Memorial Youth Ranch is located in Franklin"
+  },
+  {
+   "name": "WDFW Wildlife Areas",
+   "kind": "wildlife-area",
+   "what": "WDFW-managed lands; unit pages carry their own closures and road rules.",
+   "how": "Park with a Vehicle Access Pass or Discover Pass and check the alerts page.",
+   "size": "Wildlife areas page: \"more than 1 million acres of land\"; Places to go hunting page: \"about 1 million acres of land spread across 33 wildlife areas\"",
+   "species": [],
+   "url": "https://wdfw.wa.gov/places-to-go/wildlife-areas",
+   "quote": "A Discover Pass or Vehicle Access Pass"
+  },
+  {
+   "name": "Vehicle Access Pass / Discover Pass",
+   "kind": "other",
+   "what": "A pass is required to park on WDFW lands and on DNR and State Parks recreation lands; the free Vehicle Access Pass comes with most annual licenses and works only on WDFW land.",
+   "how": "Display the pass when parked.",
+   "cost": "Vehicle Access Pass no charge with eligible license; Discover Pass annual $51.50, one-day $11.50 (processing fees included, online or dealer)",
+   "species": [],
+   "url": "https://wdfw.wa.gov/licenses/parking",
+   "quote": "A Vehicle Access Pass is issued at no charge by WDFW with the purchase of any annual hunting, trapping, or fishing license, excluding an annual razor clam or shellfish/seaweed license."
+  },
+  {
+   "name": "WDFW Water Access Areas",
+   "kind": "other",
+   "what": "WDFW sites giving access to lakes, rivers and marine waters; a pass is required.",
+   "how": "Use the site finder on the page.",
+   "size": "public conduct page: \"nearly 500 water access areas\"",
+   "species": [],
+   "url": "https://wdfw.wa.gov/places-to-go/water-access-sites",
+   "quote": "manages hundreds of water access areas throughout Washington"
+  },
+  {
+   "name": "South Central Region seasonal wildlife area closures (winter range)",
+   "kind": "travel-management",
+   "what": "Parts of the Wenas, Oak Creek, Cowiche and L.T. Murray units close to all entry Dec. 15 - April 30; other areas close to motor vehicles but stay open to walking.",
+   "how": "Check the unit page before going.",
+   "season": "Dec. 15 - April 30; Cleman Mountain/Sanford Pasture motor closure Dec. 30 - April 30; Whiskey Dick/Quilomene motor closure Feb. 1 - April 30",
+   "units": "Kittitas and Yakima counties",
+   "species": [],
+   "url": "https://wdfw.wa.gov/places-to-go/alerts/seasonal-closures-portions-south-central-region-wildlife-areas-protect-wintering-wildlife",
+   "quote": "significant portions of the L.T. Murray Unit are closed to all public entry from Dec. 15"
+  },
+  {
+   "name": "Green Dot Road Management",
+   "kind": "travel-management",
+   "what": "WDFW, DNR and private landowners manage roads in Yakima and Kittitas counties; only roads marked with a green dot are open to motor vehicles.",
+   "how": "Use the Green Dot maps and drive only marked or public access roads.",
+   "units": "Yakima and Kittitas counties; L.T. Murray, Colockum, Wenas, Oak Creek, Quilomene, Whiskey Dick, Ahtanum and Naneum Ridge areas",
+   "species": [],
+   "url": "https://wdfw.wa.gov/about/wdfw-lands/green-dot",
+   "quote": "Any roads not designated as a Green Dot or public access road are off-limits to motor vehicles."
+  },
+  {
+   "name": "Cooperative Road Management Areas",
+   "kind": "travel-management",
+   "what": "Roads closed to motor vehicles by WDFW with state, federal and private landowners (posted-closed or green dot); walking, bikes and horses are generally still allowed.",
+   "how": "Check the pamphlet table by GMU for the area name and dates.",
+   "size": "2026: over 65 areas, over a million acres",
+   "units": "table by GMU in 2026 Big Game pamphlet p.86 (includes 101, 111, 113, 117, 121, 124, 127, 175, 251, 328, 329, 336, 340, 342, 360, 368, 621, 636, 648, 653, 654, 660, 667)",
+   "species": [],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+   "quote": "Roads have been closed to vehicular"
+  },
+  {
+   "name": "Road Access Entry Program for Hunters with Disabilities",
+   "kind": "other",
+   "what": "Drawn permits let hunters with a permanent lower extremity mobility disability drive into gated areas where others must walk; it is not a deer or elk tag.",
+   "who": "WDFW-registered hunters with disability status",
+   "how": "Apply online in WILD, up to four choices, June 1 - July 31.",
+   "cost": "free hunt application (per program web page)",
+   "season": "applications June 1 - July 31, 2026",
+   "units": "GMUs listed per area in the 2026 pamphlet",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "url": "https://wdfw.wa.gov/publications/02713",
+   "map_url": "https://wdfw.wa.gov/sites/default/files/publications/02713/wdfw02713.pdf",
+   "quote": "If drawn, you will be issued an access permit to drive a motorized vehicle into a closed, gated area where other hunters must walk in.",
+   "page_date": "2026-05-13"
+  },
+  {
+   "name": "Master Hunter Permit Program",
+   "kind": "other",
+   "what": "Certification program; some deer and elk permits and seasons are for Master Hunters only.",
+   "who": "Washington residents only",
+   "how": "Apply July 1 - Aug. 15 and finish requirements by May 15 of the next year.",
+   "cost": "$69.00 non-refundable application fee",
+   "season": "applications July 1 - Aug. 15",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "url": "https://wdfw.wa.gov/sites/default/files/2025-06/master-hunter-application-2025.pdf",
+   "quote": "Be a Washington resident as defined in RCW 77.08.075.",
+   "page_date": "Updated July 2026"
+  },
+  {
+   "name": "Landowner Hunting Permit (LHP) Program",
+   "kind": "ranch-permit",
+   "what": "Private landowners get permits and special seasons on their land in return for public hunting access; WDFW's share is offered as special permit draws.",
+   "how": "Apply for the LHP special permit hunts listed in the Big Game regulations; landowner applications are closed for 2024-2026.",
+   "size": "minimum 1000 acres per contract; 2018 status report: 5 cooperators, 116515 acres",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "url": "https://wdfw.wa.gov/hunting/locations/private-lands",
+   "quote": "provides public hunting access to private property, allows for specialized hunting seasons on LHP cooperator lands"
+  },
+  {
+   "name": "Buckrun private-land hunt (permits and written authorization)",
+   "kind": "ranch-permit",
+   "what": "Deer permit hunt and raffle on the Buckrun property in northern Grant County; hunters need written authorization from the manager.",
+   "how": "Draw or win a permit, then schedule with the Buckrun manager and check in and out.",
+   "units": "northern Grant County",
+   "species": [
+    "deer"
+   ],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+   "quote": "All hunters must have written authorization from the Buckrun manager and must check"
+  },
+  {
+   "name": "DNR state trust lands",
+   "kind": "state-land",
+   "what": "Department of Natural Resources trust land offering hunting; parking needs a Discover Pass.",
+   "how": "Use DNR maps and a Discover Pass.",
+   "size": "three million acres of state trust land (2026 pamphlet); DNR nearly 5.6 million acres managed (2019 WDFW booklet)",
+   "species": [],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+   "quote": "(DNR) manages three million acres of state trust land.",
+   "page_date": "2026"
+  },
+  {
+   "name": "Pheasant release sites",
+   "kind": "other",
+   "what": "Pheasants are released on lands open to the public in western Washington, and on public lands in eastern Washington under the pheasant enhancement program.",
+   "how": "Pick a site from the WDFW list or map.",
+   "species": [
+    "pheasant"
+   ],
+   "url": "https://wdfw.wa.gov/hunting/locations/pheasant-release-sites",
+   "quote": "Each year, thousands of pheasants are released on lands accessible to the public."
+  },
+  {
+   "name": "Game Reserves (closed to all hunting)",
+   "kind": "other",
+   "what": "Named game reserves set in state rule are closed areas; hunting access is controlled by closure.",
+   "how": "Check the reserve boundaries in the Game Bird pamphlet before hunting nearby.",
+   "species": [],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02729/wdfw02729.pdf",
+   "quote": "Game Reserves are CLOSED AREAS where hunting and trapping for all wild animals and wild birds is prohibited."
+  },
+  {
+   "name": "ADA hunting and wildlife-viewing blinds and platforms",
+   "kind": "other",
+   "what": "Accessible blinds and platforms; some need a reservation, lock combination or federal application.",
+   "who": "People with disabilities have preference",
+   "how": "Contact the land manager listed for the site.",
+   "species": [
+    "duck",
+    "goose",
+    "big game"
+   ],
+   "url": "https://wdfw.wa.gov/accessibility/hunting-and-wildlife-viewing-blinds",
+   "quote": "Anyone with WDFW Disability Status and issued a DOL disabled license plate or blue parking placard for an ambulation disability has preference over hunters without disabilities at ADA blinds."
+  },
+  {
+   "name": "Limited-access Scotch Creek deer hunt",
+   "kind": "reservation",
+   "what": "Drawing for access permits to the Charles and Mary Eder unit and adjacent private land; six each archery, muzzleloader and modern firearm.",
+   "who": "Deer hunters; weapon must match deer tag; one application",
+   "how": "Enter the free drawing (held in August).",
+   "cost": "no fee to enter",
+   "size": "6,000-acre unit; 700 acres of private agricultural land in the center closed",
+   "season": "early general season",
+   "units": "northeast Okanogan County",
+   "species": [
+    "deer"
+   ],
+   "url": "https://wdfw.wa.gov/hunting/special-hunts/scotch-creek",
+   "quote": "Enter a drawing for a chance to be one of six archery, six muzzleloader, or six modern firearm hunters to hunt on the 6,000-acre"
+  },
+  {
+   "name": "Damage hunts and damage tags",
+   "kind": "permission",
+   "what": "Permit issued to a landowner with crop damage and a written prevention agreement; the landowner assigns it to a tag holder.",
+   "who": "Tag holder chosen by the landowner",
+   "how": "Arrange with the landowner who holds the damage hunt permit.",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+   "quote": "permit to a tag holder subject to the conditions",
+   "page_date": "2026"
+  },
+  {
+   "name": "Blackrock Ranches and Silver Dollar permit hunts",
+   "kind": "ranch-permit",
+   "what": "Elk special permit hunts on two ranches with hunt dates and hunter numbers controlled by a hunt manager.",
+   "who": "Drawn special permit holders",
+   "how": "Apply for the hunt; hunt with written authorization from the hunt manager.",
+   "season": "Aug. 1 - Mar. 31",
+   "units": "Yakima and Benton counties",
+   "species": [
+    "elk"
+   ],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+   "quote": "Hunting is managed for a quality experience by scheduling hunt dates",
+   "page_date": "2026"
+  },
+  {
+   "name": "Centralia Mine permit hunts (TransAlta)",
+   "kind": "permission",
+   "what": "Special permit hunts on the Centralia Mine with staff escort and a single assigned weekend.",
+   "who": "Drawn special permit holders",
+   "how": "Draw the permit, then pick a weekend with the hunt manager.",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+   "quote": "All hunters must be escorted to hunt locations by Centralia Mine",
+   "page_date": "2026"
+  },
+  {
+   "name": "Pumice Plain, Mount Whittier and Upper Smith Creek elk permit hunts",
+   "kind": "other",
+   "what": "WDFW/US Forest Service permit hunts with non-motorized retrieval; Pumice Plain also needs a Forest Service off-trail permit.",
+   "who": "Drawn special permit holders",
+   "how": "Draw the permit, sign and return the USFS letter.",
+   "species": [
+    "elk"
+   ],
+   "url": "https://wdfw.wa.gov/hunting/special-hunts/pumice-plain",
+   "quote": "Hunters and helpers participating in the Pumice Plain hunt will be required to carry an off-trail permit issued by the Forest Service while hunting"
+  },
+  {
+   "name": "Mudflow elk area (5099) access restrictions",
+   "kind": "travel-management",
+   "what": "Vehicle use on normally closed private forest roads is prohibited; only disabled-permit hunters may drive on the Wildlife Area.",
+   "who": "Drawn special permit holders",
+   "how": "Walk in unless you hold a Hunters with Disabilities permit.",
+   "units": "Elk Area 5099",
+   "species": [
+    "elk"
+   ],
+   "url": "https://wdfw.wa.gov/hunting/special-hunts/mudflow-elk",
+   "quote": "Vehicle travel on private forest roads that are ordinarily closed to vehicle use at all times will be prohibited."
+  },
+  {
+   "name": "Weyerhaeuser recreation permits and leases (company program)",
+   "kind": "other",
+   "what": "Company-run paid permits or leases needed on most or all Weyerhaeuser land; some acres are free through WDFW access.",
+   "who": "Permit or lease holders",
+   "how": "Buy from Weyerhaeuser; motorized and non-motorized permits usually sell out.",
+   "size": "Vail Tree Farm 152,073 acres (District 11)",
+   "units": "Districts 9, 10, 11 (e.g., GMUs 568, 654, 667)",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%206_District%2011.pdf",
+   "quote": "A recreational access permit is required for all Weyerhaeuser property.",
+   "page_date": "September 2026"
+  },
+  {
+   "name": "Rayonier access permits (company program)",
+   "kind": "other",
+   "what": "Company permits required; District 11 says some are free and some fee-based.",
+   "who": "Permit holders",
+   "how": "Get a permit from Rayonier and carry it.",
+   "units": "Lewis, Pierce, Thurston counties; GMUs 572 and 560 (District 9)",
+   "species": [],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%206_District%2011.pdf",
+   "quote": "require access permits, and some are free and some are fee-based. Visitors must have the permit on",
+   "page_date": "September 2026"
+  },
+  {
+   "name": "Manulife Recreation Access License, Kapowsin Tree Farm (company program)",
+   "kind": "other",
+   "what": "Paid license required for motorized and non-motorized access.",
+   "who": "License holders",
+   "how": "Buy through hancockrecreation.com.",
+   "size": "99,896-acre Kapowsin Tree Farm",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%206_District%2011.pdf",
+   "quote": "A Manulife Recreation Access License is required for motorized and non-motorized access.",
+   "page_date": "September 2026"
+  },
+  {
+   "name": "Hampton Eatonville Forest recreation permit (company program)",
+   "kind": "other",
+   "what": "Paid access permit required; closed Jan. 1 to April 30.",
+   "who": "Permit holders",
+   "how": "Buy through My Outdoor Agent.",
+   "size": "53,000 acres",
+   "season": "May 1 - Dec. 31",
+   "species": [],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%206_District%2011.pdf",
+   "quote": "Hampton Tree Farms owns and manages the 53,000-acre Eatonville Forest. A recreational access permit",
+   "page_date": "September 2026"
+  },
+  {
+   "name": "Muckleshoot Tomanamus (White River) Tree Farm fee access (tribal program)",
+   "kind": "other",
+   "what": "Tribal fee access permit, bought in person in Enumclaw.",
+   "who": "Permit holders; GMU 653 modern firearm bull permit holders contacted separately",
+   "how": "Buy from the tribe.",
+   "size": "78,121 acres",
+   "units": "GMU 653",
+   "species": [
+    "elk"
+   ],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%206_District%2011.pdf",
+   "quote": "Indian Tribe allows hunting and both non-motorized and motorized access under a fee access program.",
+   "page_date": "September 2026"
+  },
+  {
+   "name": "Private industrial timberland walk-in access (company policies)",
+   "kind": "walk-in",
+   "what": "Several timber companies and PacifiCorp generally allow non-motorized access; fire closures apply.",
+   "how": "Check each company's rules and hotline before going.",
+   "size": "PacifiCorp over 15,000 acres; Green Diamond over 59,000+ acres",
+   "units": "District 9 (GMUs 554, 560, 574, 578, 388)",
+   "species": [],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%205_District%209.pdf",
+   "quote": "PacifiCorp owns over 15,000 acres of land within the Lewis River basin that are managed for fish",
+   "page_date": "September 2026"
+  }
+ ],
+ "youth": [
+  {
+   "name": "Deer - Youth special permits",
+   "kind": "draw-advantage",
+   "what": "Special permit category only hunters under 16 may apply for; hunt choices 1500-1577. The youth must be accompanied by an adult.",
+   "ages": "under 16 at purchase of the application",
+   "who": "Residents and nonresidents",
+   "how": "Buy the license/transport tag and a youth deer application; rank up to 4 hunts.",
+   "cost": "Application $5.05 (youth column)",
+   "dates": "Apply April 20-May 20, 2026; hunt dates vary by hunt",
+   "species": [
+    "deer"
+   ],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+   "quote": "tag under 16 years of age when they purchase their special permit applica-",
+   "page_date": "2026"
+  },
+  {
+   "name": "Elk - Youth special permits",
+   "kind": "draw-advantage",
+   "what": "Special permit category only hunters under 16 may apply for; hunt choices 2400-2443.",
+   "ages": "under 16 at purchase of the application",
+   "who": "Residents and nonresidents",
+   "how": "Buy the license/transport tag and a youth elk application; rank up to 4 hunts.",
+   "cost": "Application $5.05 (youth column)",
+   "dates": "Apply April 20-May 20, 2026",
+   "species": [
+    "elk"
+   ],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+   "quote": "Must be under 16 years of age to purchase the special hunt application and corresponding license.",
+   "page_date": "2026"
+  },
+  {
+   "name": "Moose - Youth special permit (antlerless)",
+   "kind": "draw-advantage",
+   "what": "Youth-only antlerless moose hunt 8023, 1 permit.",
+   "ages": "under 16",
+   "who": "Residents and nonresidents",
+   "how": "Apply in the youth moose category; license bought only if drawn.",
+   "cost": "Application $5.05; license and tag $77.90 (youth column)",
+   "dates": "Oct. 1-Nov. 30, 2026",
+   "species": [
+    "moose"
+   ],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+   "quote": "8023               Mt Spokane North Y",
+   "page_date": "2026"
+  },
+  {
+   "name": "Bighorn Sheep - Youth special permits (adult ewe)",
+   "kind": "draw-advantage",
+   "what": "Youth-only adult ewe hunts 5010 (1 permit) and 5011 (2 permits).",
+   "ages": "under 16",
+   "who": "Residents and nonresidents",
+   "how": "Apply in the youth sheep category; license bought only if drawn.",
+   "cost": "Application $5.05; license and tag $77.90 (youth column)",
+   "dates": "5010 Sept. 15-Oct. 10; 5011 Oct. 11-31, 2026",
+   "species": [
+    "bighorn sheep"
+   ],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+   "quote": "Must be under 16 years of age to purchase the special hunt application and corresponding license.",
+   "page_date": "2026"
+  },
+  {
+   "name": "Youth permit price rule",
+   "kind": "other",
+   "what": "Permit price follows age at the date of special permit purchase; a youth drawn who turns 16 before buying the license and tag pays the full resident or nonresident price.",
+   "ages": "turns 16 after drawing",
+   "who": "Residents and nonresidents",
+   "how": "Buy the license before turning 16 to get the youth price.",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+   "quote": "If a youth is awarded a youth permit and turns",
+   "page_date": "2026"
+  },
+  {
+   "name": "Youth General Seasons (white-tailed deer)",
+   "kind": "season",
+   "what": "Early general season for youth: GMU 124 any deer; GMUs 127-142 3 point minimum or antlerless.",
+   "ages": "youth (under 16 at license purchase)",
+   "who": "Residents and nonresidents",
+   "how": "Hunt with a general deer license and tag; no draw.",
+   "dates": "Oct. 24-30, 2026 (GMU 124); Oct. 24-27, 2026 (GMUs 127-142)",
+   "species": [
+    "deer"
+   ],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+   "quote": "YOUTH GENERAL SEASONS",
+   "page_date": "2026"
+  },
+  {
+   "name": "Youth waterfowl/coot hunt days",
+   "kind": "season",
+   "what": "One youth-only day each side of the state for ducks, coots, Canada and white-fronted geese. Not open to 16-year-olds holding a youth license.",
+   "ages": "15 years of age or under, accompanied by an adult at least 18 who is not hunting",
+   "who": "Residents and nonresidents",
+   "how": "Hunt on the youth day with a small game license; accompanying adult does not hunt.",
+   "cost": "Youth small game license $24.77; migratory bird authorization $4.55",
+   "dates": "Sept. 26, 2026 (Western); Oct. 3, 2026 (Eastern)",
+   "species": [
+    "duck",
+    "coot",
+    "goose"
+   ],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02729/wdfw02729.pdf",
+   "quote": "Special Youth Hunting days open only to hunters 15 years of age or under (must be accompanied by an adult at least 18 years old who is not hunting).",
+   "page_date": "2026"
+  },
+  {
+   "name": "Youth pheasant season",
+   "kind": "season",
+   "what": "Youth-only pheasant days in western and eastern Washington.",
+   "ages": "15 years old and younger",
+   "who": "Residents and nonresidents",
+   "how": "Hunt those two days with the required license.",
+   "cost": "Western WA pheasant license, youth $55.13",
+   "dates": "Sept. 12-13, 2026 (western 8am to 4pm)",
+   "species": [
+    "pheasant"
+   ],
+   "url": "https://wdfw.wa.gov/newsroom/news-release/2026-washington-hunting-prospects-now-available",
+   "quote": "Youth pheasant hunting is open to hunters age 15 years old and younger.",
+   "page_date": "2026"
+  },
+  {
+   "name": "Youth upland season (quail, bobwhite, gray partridge, chukar)",
+   "kind": "season",
+   "what": "Youth-only days in eastern Washington.",
+   "ages": "youth",
+   "who": "Residents and nonresidents",
+   "how": "Hunt those days with a small game license.",
+   "cost": "Youth small game license $24.77",
+   "dates": "Sept. 12-13, 2026",
+   "species": [
+    "quail",
+    "gray partridge",
+    "chukar"
+   ],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02729/wdfw02729.pdf",
+   "quote": "California Quail, bobwhite, chukar, & gray",
+   "page_date": "2026"
+  },
+  {
+   "name": "Spring Youth turkey hunt",
+   "kind": "season",
+   "what": "Youth-only spring turkey season, statewide.",
+   "ages": "youth (under 16)",
+   "who": "Residents and nonresidents",
+   "how": "Small game license plus turkey tag; counts toward the 3-turkey spring limit.",
+   "cost": "Youth turkey tag $0.50; additional tags $15.68; small game $24.77",
+   "dates": "April 1-7, 2027",
+   "species": [
+    "turkey"
+   ],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02729/wdfw02729.pdf",
+   "quote": "The combined spring/youth season limit is three (3) turkeys statewide.",
+   "page_date": "2026"
+  },
+  {
+   "name": "16-year-olds holding a youth license",
+   "kind": "other",
+   "what": "A 16-year-old with a current youth hunting license may still hunt youth seasons, except the youth waterfowl/coot season. This does not apply to youth special permit applications, which need under 16 at purchase.",
+   "ages": "16 with a youth license bought at 15",
+   "who": "Residents and nonresidents",
+   "how": "Use the youth license bought before the 16th birthday for the rest of the license year.",
+   "dates": "April 1-March 31 license year",
+   "species": [],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02729/wdfw02729.pdf",
+   "quote": "Hunters who are 16 years of age and possess a current youth hunting license may participate in",
+   "page_date": "2026"
+  },
+  {
+   "name": "Youth hunting license and tag prices",
+   "kind": "license",
+   "what": "Reduced fees for youth; one youth price column for residents and nonresidents (license year April 1-March 31).",
+   "ages": "under 16 at license purchase",
+   "who": "Residents and nonresidents",
+   "how": "Buy online, by phone, app or at a dealer.",
+   "cost": "Deer $29.82; Elk $29.82; Deer+Elk $56.13; Deer+Elk+Bear+Cougar $64.72 ($76.86 with small game); Bear $17.68; Cougar $17.68; Small game $24.77 (discount $12.14); Moose/Goat/Sheep license+tag $77.90; Turkey tag $0.50; Second deer or elk tag $30.86; special permit application $5.05",
+   "dates": "2026 license year",
+   "species": [
+    "deer",
+    "elk",
+    "bear",
+    "cougar",
+    "moose",
+    "mountain goat",
+    "bighorn sheep",
+    "turkey",
+    "small game"
+   ],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+   "quote": "A \"youth\" is defned as a resident or non-resident",
+   "page_date": "2026"
+  },
+  {
+   "name": "No minimum hunting age / hunter education",
+   "kind": "education",
+   "what": "No minimum or maximum age to hunt. Anyone born after Jan. 1, 1972 needs hunter education before the first license; there is no minimum age to enroll. The traditional classroom course is recommended under age 12.",
+   "ages": "no minimum",
+   "who": "Residents and nonresidents",
+   "how": "Take a traditional or hybrid course, then show the certificate to a license vendor.",
+   "species": [],
+   "url": "https://wdfw.wa.gov/licenses/hunting",
+   "quote": "There is no minimum or maximum age to be eligible to hunt in Washington, but anyone purchasing a license who was born after Jan. 1, 1972 must show proof that they have completed a hunter education class"
+  },
+  {
+   "name": "Hunter education deferral program",
+   "kind": "mentored",
+   "what": "One-time, one-license-year deferral of hunter education; hunt accompanied by a licensed adult who supervises only one deferred hunter. Deferred hunters may not apply for special permits (so no youth permit draws).",
+   "ages": "at least 10; companion at least 18",
+   "who": "Residents and nonresidents",
+   "how": "Send the application, pay the fee, buy the deferral license.",
+   "cost": "$24 application/processing fee",
+   "species": [],
+   "url": "https://wdfw.wa.gov/hunting/requirements/education/deferral-program",
+   "quote": "Be at least 10 years old."
+  },
+  {
+   "name": "Youth Mentor Hunts",
+   "kind": "mentored",
+   "what": "WDFW and hunting groups pair interested youth with adult mentors.",
+   "ages": "under 16",
+   "how": "Youth or parent contacts a WDFW Regional Office.",
+   "species": [
+    "duck",
+    "pheasant",
+    "turkey"
+   ],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02729/wdfw02729.pdf",
+   "quote": "To participate, hunters must be under 16 years old. Interested young hunters or their parents",
+   "page_date": "2026"
+  },
+  {
+   "name": "WDFW hunting clinics and mentored hunts",
+   "kind": "clinic",
+   "what": "Free clinics with 2-4 hours of classroom time, sometimes range work; some offer a mentored hunt with First Hunt Foundation mentors. A parent who takes part must register as a participant.",
+   "how": "Register on the clinic registration page linked from WDFW (register-ed.com).",
+   "cost": "Free",
+   "species": [],
+   "url": "https://wdfw.wa.gov/hunting/requirements/hunting-clinics",
+   "quote": "Some clinics have an opportunity for a mentored hunt provided by First Hunt Foundation"
+  },
+  {
+   "name": "Youth morning access on Western Washington pheasant release sites",
+   "kind": "other",
+   "what": "On the odd/even weekend-morning sites (Lake Terrell, Snoqualmie, Skookumchuck, Scatter Creek, Whidbey Island) youth may hunt either weekend day morning, with an adult.",
+   "ages": "under 16; adult at least 18",
+   "who": "Residents and nonresidents",
+   "how": "Hunt either weekend morning with an accompanying adult.",
+   "dates": "2026 pheasant season",
+   "species": [
+    "pheasant"
+   ],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02729/wdfw02729.pdf",
+   "quote": "hunters 65 years of age or older, and youth hunters (under 16)",
+   "page_date": "2026"
+  },
+  {
+   "name": "Youth license category (under 16)",
+   "kind": "license",
+   "what": "A youth is a resident or nonresident under 16 when the license is bought. Youth pay reduced license fees. Hunters who are 16 and hold a current youth license may still take part in youth seasons, except youth waterfowl/coot.",
+   "ages": "Under 16",
+   "who": "Residents and nonresidents",
+   "how": "Buy a youth license while still under 16.",
+   "species": [],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02729/wdfw02729.pdf",
+   "quote": "Hunters who are 16 years of age and possess a current youth hunting license may participate in",
+   "page_date": "Effective July 1, 2026 - June 30, 2027"
+  },
+  {
+   "name": "Youth small game, turkey and bird licenses",
+   "kind": "license",
+   "what": "Youth prices for small game, pheasant, turkey tags and migratory bird authorization. The fee table lists no youth migratory bird permit charge.",
+   "ages": "Under 16",
+   "who": "Residents and nonresidents",
+   "how": "Buy online, by phone or from a license dealer.",
+   "cost": "Small game $24.77 ($12.14 discounted with a big game package); Western WA pheasant $55.13; Migratory bird authorization $4.55; Turkey tag #1 $0.50; Additional turkey tags $15.68",
+   "species": [
+    "small game",
+    "pheasant",
+    "turkey",
+    "migratory birds"
+   ],
+   "url": "https://wdfw.wa.gov/licenses/hunting/small-game",
+   "quote": "Turkey Tag #1 $21.75 $61.22 $7.73 $0.50 $21.75 $61.22",
+   "page_date": "Effective January 1, 2026"
+  },
+  {
+   "name": "Youth special hunt permit application fee",
+   "kind": "draw-advantage",
+   "what": "The youth application fee is $5.05 for resident and nonresident youth (nonresident adults pay $152.30).",
+   "ages": "Under 16",
+   "who": "Residents and nonresidents",
+   "how": "Buy the application for each category and submit hunt choices.",
+   "cost": "$5.05 per application",
+   "species": [
+    "deer",
+    "elk",
+    "moose",
+    "bighorn sheep",
+    "turkey"
+   ],
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+   "quote": "Special Hunt Turkey Permit Applications $9.61 $152.30 $3.60 $5.05 $9.61 $152.30",
+   "page_date": "2026-27 pamphlet; corrections dated April 22, 2026"
+  }
+ ]
+}

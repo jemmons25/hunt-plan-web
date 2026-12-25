@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/models/common.js at 528d8fb413689aabc5cc7043b67678b130a52b9b by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/models/common.js at b246335290f9444cbc4357bdd4eca1b1beee21bd by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // What every draw model shares: reading the agency's published drawing table at a hunter's point level.
 // No model simulates a drawing. A chance is the agency's printed percent, or drawn / applicants at that
 // level worked out by HuntPlan (labelled); otherwise the model says what is missing.
@@ -131,6 +131,12 @@ function allDrewFields(applicants, drawn, agency) {
  * hunter's points. Returns a plain object; `chance_pct` is the figure used to sort (the published percent
  * where printed, otherwise the worked-out one), and `chance_source` says which.
  */
+/** Joe's decision J-15: WGFD's leftover drawing and CPW's secondary drawing are second-chance pools. */
+export function isSecondChance(pool) {
+  const draw = pool && pool.extra && pool.extra.draw;
+  return draw === 'leftover' || draw === 'secondary' || /\b(leftover|secondary)\b/i.test(String((pool && pool.pool) || ''));
+}
+
 export function readPool(pool, points, agency, opts = {}) {
   const label = computedLabel(agency);
   const res = pool.residency;
@@ -145,6 +151,16 @@ export function readPool(pool, points, agency, opts = {}) {
     pool: pool.pool ?? (pool.extra && (pool.extra.drawing || pool.extra.pool_printed)) ?? null,
     source_lines: pool.source_lines || (pool.source ? [pool.source] : []),
     combined_note: res === 'combined' ? `${agency} publishes residents and nonresidents together; HuntPlan does not split them.` : null,
+    // Joe's decision J-14: the season the figures are from, when the agency moved only the dates (planner history
+    // years carry season_change_note; state odds records carry it in extra, as season_change_note or last_years_season).
+    season_change_note: pool.season_change_note || (pool.extra && (pool.extra.season_change_note || pool.extra.last_years_season)) || null,
+    // Joe's decision J-15: a leftover (WY) or secondary (CO) drawing is its own pool, shown on its own, never the
+    // main chance and never added to the main drawing or to the other residency's leftover pool.
+    // Joe's decision J-05 (AZ): a '----' hunt's odds come from AZGFD's unprinted report number, matched by HuntPlan;
+    // the label saying so travels with the figures.
+    report_number_label: (pool.extra && pool.extra.report_number_match && pool.extra.report_number_match.label) || null,
+    second_chance: isSecondChance(pool),
+    ...(isSecondChance(pool) ? { second_chance_note: `${agency} holds this drawing after the main drawing, for licenses left over; HuntPlan shows its figures on their own and does not add them to the main drawing's or to the other residency's.` } : {}),
     ...(pool.match_shown_as ? { match_shown_as: pool.match_shown_as, description_then: pool.description_then, description_now: pool.description_now, description_words: pool.description_words } : {}),
   };
   const lowest = toNumber(pool.lowest_point_level_drawn);
@@ -267,8 +283,10 @@ export function makeModel(kind, { describe, entries, yearsNote, usesPoints = tru
     entries: entries || (() => ({ entries: null, basis: 'not a per-entry drawing' })),
     chance(pools, points, agency) {
       const read = (pools || []).map((p) => readPool(p, points, agency, { usesPoints }));
-      const primary = read.find((r) => r.status === 'by_point_level') || read.find((r) => r.status === 'overall_only')
-        || read.find((r) => r.status === 'drawn_not_published') || read[0] || null;
+      const pick = (arr) => arr.find((r) => r.status === 'by_point_level') || arr.find((r) => r.status === 'overall_only')
+        || arr.find((r) => r.status === 'drawn_not_published') || arr[0] || null;
+      // J-15: the main chance comes from the main drawing; a leftover or secondary pool is used only when it is all there is.
+      const primary = pick(read.filter((r) => !r.second_chance)) || pick(read);
       return { primary, pools: read };
     },
     yearsUntil(system, points, lowest, agency, year, extra = {}) {

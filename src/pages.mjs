@@ -1,6 +1,6 @@
 import { SITE, ACCESS } from '../site.config.mjs';
 import { STATES, LIVE_STATES, SOON_STATES, SOURCE_CATEGORIES, APPS_COVERED, APP_SCREENS } from './states.mjs';
-import { esc, pageHead, crumbs, disclaimerBlock, DISCLAIMER } from './layout.mjs';
+import { hasRoute, esc, pageHead, crumbs, disclaimerBlock, DISCLAIMER } from './layout.mjs';
 import { stateData, dataYearOf, changelogEntries } from './site-data.mjs';
 import { finderStates as finderStateList } from './finder-states.mjs';
 import { homeFacts } from './home-facts.mjs';
@@ -28,7 +28,7 @@ try {
 // Section modules written by other areas, each exporting pages() → [{path, ...}]. Each is optional: a module
 // that does not exist yet is skipped, so the build works while they are written. Any other error is real and
 // stops the build. Their pages are added after this file's own; a duplicate path is skipped (first one wins).
-const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs'];
+const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs', './program-pages.mjs'];
 const SECTIONS = [];
 const PROFILE = typeof process !== 'undefined' && process.env.HUNTPLAN_BUILD_PROFILE === '1'; // build.mjs profile output
 for (const spec of SECTION_MODULES) {
@@ -451,6 +451,7 @@ ${tourFeature(s)}
   </div>
   <aside class="side">
     <div class="side-card"><h3>Species</h3>${speciesTags(s)}</div>
+    ${hasRoute(`/${s.slug}/access/`) ? `<div class="side-card"><h3>Access and youth</h3><a href="/${s.slug}/access/">Places to hunt →</a><a href="/${s.slug}/youth/">Youth hunting →</a></div>` : ''}
     <div class="side-card"><h3>Data year</h3><p>${dataYearLabel(s)}</p><a href="/data-status/">Data status</a></div>
     ${links.length ? `<div class="side-card"><h3>Official ${esc(s.agencyShort)} links</h3>${links.map(([l, u]) => extLink(u, l)).join('')}</div>` : ''}
     <div class="side-card"><h3>Official sources</h3><p>${esc(s.agency)}</p><a href="/sources/${s.slug}/">${esc(s.name)} sources →</a></div>
@@ -479,7 +480,7 @@ ${tourFeature(s)}
     'hunts/',
     `Hunt Finder: search hunts in ${finderStates.length} western states`,
     `Search ${fmtNum(T.hunts)} western hunts in ${finderStates.length} states at once by species, weapon, residency, season month, tags, deadline or official hunt code, from each wildlife agency’s own records.`,
-    `${pageHead('Hunt Finder', 'Find hunts in every western state', 'Search by the hunt code printed in the regulations, or filter and watch the charts redraw. Tap a month, a tag size or a species to narrow it down.')}
+    `${pageHead('Hunt Finder', 'Find hunts in every western state', 'Pick an animal, then slide draw chance, harvest success, trophy figures and public land until only the hunts you want are left. You can also search by hunt code.')}
 <section class="section hf-page"><div class="wrap">
   <div id="hunt-finder" data-states='${esc(JSON.stringify(finderStates))}'>
     ${
@@ -510,7 +511,7 @@ ${CHART_ASSETS}`
     `${crumbs([['/', 'Home'], ['/hunts/', 'Hunt Finder'], ['/hunts/compare/', 'Compare']])}
 ${pageHead('Hunt Finder', 'Compare hunts', 'Put up to four hunts side by side: seasons on one calendar, tags on one scale, and only the differences if you like.')}
 <section class="section hf-page"><div class="wrap">
-  <div id="compare" data-states='${esc(JSON.stringify(finderStates.map(({ slug, name, hasPoints, source, agency }) => ({ slug, name, hasPoints, source, agency }))))}'>
+  <div id="compare" data-states='${esc(JSON.stringify(finderStates.map(({ slug, name, abbr, hasPoints, source, agency }) => ({ slug, name, abbr, hasPoints, source, agency }))))}'>
     <div class="empty-state">
       <h2>Pick hunts to compare</h2>
       <p>Add hunts from the <a href="/hunts/">Hunt Finder</a> in any of the ${finderStates.length} states, then compare them here. Comparison needs JavaScript. Draw odds need a subscription to that state.</p>
@@ -643,7 +644,7 @@ ${app('account')}`,
     const l = restCover.filter((r) => k(r) > 0);
     return [fmtNum(l.reduce((n, r) => n + k(r), 0)), l.length];
   };
-  const [restDraw, restDrawStates] = restWith((r) => r.full + r.part);
+  const [restDraw, restDrawStates] = restWith((r) => r.full);
   const [restYears, restYearStates] = restWith((r) => r.years);
   const [restHarvest, restHarvestStates] = restWith((r) => r.harvest);
   add(
@@ -1359,7 +1360,7 @@ ${appsCovered}
 <li><strong>Subscription and transaction records:</strong> retained by Apple, Google, RevenueCat and/or HuntPlan as needed for subscription validation, accounting, fraud prevention, support and legal compliance.</li>
 <li><strong>Website account, profiles, saved hunts and plans:</strong> kept while your account is open and deleted when you delete it. Sessions and password-reset links expire automatically.</li>
 <li><strong>Linked app subscriptions:</strong> kept while your account is open, including after the app subscription lapses (so a renewal unlocks the website again without linking again). Deleted when you unlink the app or delete your account. Unlinking or deleting does not delete the app’s RevenueCat record or your purchase, which Apple, Google and RevenueCat keep as described above.</li>
-<li><strong>Data reports:</strong> kept while they help us maintain accurate data; they are not linked to an account.</li>
+<li><strong>Data reports:</strong> kept while they help us maintain accurate data. A report sent while you are signed in is linked to your account and is deleted with it.</li>
 <li><strong>Support emails:</strong> retained as needed to respond to requests and keep support records.</li>
 <li><strong>Website/server logs and backups:</strong> retained by our hosting provider under its operational and security practices; database recovery copies expire within 30 days.</li>
 </ul>
@@ -1427,7 +1428,7 @@ ${legalWrap(`
 <ul>
 <li><strong>Purchase records:</strong> Apple, Google and RevenueCat keep transaction records under their policies. Records needed for tax and accounting may be kept as long as the law requires, then deleted.</li>
 <li><strong>Recovery copies:</strong> our hosting provider’s database recovery copies expire within 30 days.</li>
-<li><strong>Data reports:</strong> reports of incorrect hunt data aren’t linked to an account and are kept to maintain accurate data. Email us to remove an email address you included in one.</li>
+<li><strong>Data reports:</strong> reports of incorrect hunt data are kept to maintain accurate data. Reports you sent while signed in, or with your account’s email address, are deleted with the account. Email us to remove an email address you included in one.</li>
 <li><strong>Support emails</strong> you sent us; ask and we’ll delete them too.</li>
 </ul>
 <h2>Subscriptions are separate</h2>

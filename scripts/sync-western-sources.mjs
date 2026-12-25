@@ -14,6 +14,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
+import { cleanTitle } from '../src/western-fields.mjs';
 import { WESTERN } from '../src/western-slugs.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -77,7 +78,7 @@ for (const { st, slug } of WESTERN) {
       missing.push(file);
       continue;
     }
-    out[file] = { url, title: r.title || null, published: r.published || null, retrieved: r.retrieved_utc || null };
+    out[file] = { url, title: cleanTitle(r.title) || null, published: r.published || null, retrieved: r.retrieved_utc || null };
   }
   const doc = { slug, st: st.toUpperCase(), app: { commit }, count: Object.keys(out).length, missing, files: out };
   const target = join(OUT, `${slug}.json`);
