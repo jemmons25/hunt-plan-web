@@ -36,7 +36,7 @@ const FOOTER_STATES = [...LIVE_STATES.map((s) => ({ slug: s.slug, name: s.name }
   .filter((s, i, a) => a.findIndex((x) => x.slug === s.slug) === i)
   .sort((a, b) => (a.slug === 'oregon' ? -1 : b.slug === 'oregon' ? 1 : a.name.localeCompare(b.name)));
 
-export const LOGO = `<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26 12 9l5 9 3-5 9 13z" fill="currentColor"/><circle cx="23" cy="8" r="2.6" fill="var(--accent)"/></svg>`;
+export const LOGO = `<img class="logo-mark" src="/logo-120.webp" width="40" height="40" alt="">`;
 
 // BreadcrumbList for [[href, label], ...] (same shape as crumbs()).
 export const breadcrumbJsonLd = (items) => breadcrumbJsonLdFor(items, SITE.url);
@@ -50,7 +50,7 @@ const homeJsonLd = (desc) =>
         '@id': `${SITE.url}/#organization`,
         name: SITE.name,
         url: `${SITE.url}/`,
-        logo: `${SITE.url}/apple-touch-icon.png`,
+        logo: `${SITE.url}/icon-512.png`,
         email: SITE.supportEmail,
         contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: SITE.supportEmail, url: `${SITE.url}/support/` },
       },
@@ -104,7 +104,8 @@ ${indexMeta}
 <meta name="twitter:title" content="${esc(fullTitle)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="theme-color" content="#1f2a22">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
