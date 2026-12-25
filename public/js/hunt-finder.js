@@ -21,7 +21,7 @@ import {
 import { loadStateHunts, loadHuntDetail, seasonText, appOddsFor, hasPaidDetail, targetPointsFor, loadWesternIndex, loadWesternFinderPaid } from './hunt-data.js';
 import {
   MONTH_LABELS, POINTS_MAX, WEAPONS, WEAPON_WORDS, RES_OPTIONS, KIND_OPTIONS, KIND_WORDS, YOUTH_OPTIONS, DEADLINE_OPTIONS, TROPHY_OPTIONS, SORTS, PAID_FILTERS,
-  bareUnit, emptyFilters, parseWesternSavedId, parseFilters, filtersToParams, applyFilters, searchRows, sorterFor, speciesOptions, fromAppHunt, fromWesternRow,
+  BIG_GAME_GROUPS, bareUnit, emptyFilters, parseWesternSavedId, parseFilters, filtersToParams, applyFilters, searchRows, sorterFor, speciesOptions, fromAppHunt, fromWesternRow,
   westernPaidView, activeReportWords, reportSort, nextDeadline, notPublishedBy, normCode, facetRows, monthTally, tally, tagFigures,
 } from './finder-core.js';
 import {
@@ -30,6 +30,8 @@ import {
 import { LAND_OPTIONS, REPORTS, REPORT_GROUPS, WAIT_OPTIONS, figures, rangeWords, reportWords } from './finder-reports.js';
 import { createHunterStore } from './finder-hunter.js';
 import { US_STATES } from './western-plan-lib.js';
+import { nextDates, sortDay, whenHTML } from './species-dates.js';
+import { todayIn } from './deadlines-core.js';
 import { drawCharts, monthsCard, splitCard, strip, stripAxis, tagRange, tagsCard } from './finder-charts.js';
 import { getAdapter } from '/engine/index.js';
 import { appFormatPercent } from '/engine/common.js';
@@ -172,6 +174,7 @@ async function init(root) {
     </form>
     <div class="hf-head"><p class="hf-count" id="hf-results" tabindex="-1" role="status" aria-live="polite"></p><div class="hf-chips"></div></div>
     <div class="hf-fits" role="group" aria-label="Show hunts by draw chance" hidden></div>
+    <section class="hf-dates" aria-labelledby="hf-dates-h" hidden></section>
     <div class="hf-notices"></div>
     <section class="hf-glance" aria-labelledby="hf-glance-h" hidden><h2 class="visually-hidden" id="hf-glance-h">These hunts at a glance</h2><div class="hf-charts"></div></section>
     <div class="hf-tools" hidden>
@@ -200,6 +203,7 @@ async function init(root) {
   const proStrip = root.querySelector('.hf-prostrip');
   const count = root.querySelector('.hf-count');
   const notices = root.querySelector('.hf-notices');
+  const datesBox = root.querySelector('.hf-dates');
   const detail = root.querySelector('.hf-detail');
   const bar = root.querySelector('.hf-comparebar');
   const more = root.querySelector('.hf-more');
@@ -537,6 +541,7 @@ async function init(root) {
     drawReports();
     inCompare = new Set(getCompare().map((x) => x.id));
     rows = results();
+    renderDates();
     renderNotices();
     const total = flat.length;
     if (selectedId && !byId.has(selectedId)) selectedId = '';
@@ -726,6 +731,41 @@ async function init(root) {
 
   /** True when any hunt of a western state has a draw figure loaded. */
   const hasFigures = (paid) => Object.values(paid).some((p) => (p.o || []).some((x) => isNum(x.a) || isNum(x.pub) || (x.lv || []).length));
+  /** Deadlines for the animal being searched, one line per picked state, soonest first (/data/w/draw-dates.json). */
+  let drawDates = null; // null until asked for; {} when it could not be read
+  function renderDates() {
+    datesBox.hidden = true;
+    if (!f.species || !f.states.length) return;
+    if (!drawDates) {
+      drawDates = {};
+      fetch('/data/w/draw-dates.json').then((r) => (r.ok ? r.json() : {})).then((d) => { drawDates = d.states || {}; renderDates(); }).catch(() => {});
+      return;
+    }
+    const now = new Date();
+    const open = [...datesBox.querySelectorAll('details[open]')].map((d) => d.dataset.state);
+    const lines = f.states.filter((slug) => drawDates[slug]).map((slug) => {
+      const x = drawDates[slug];
+      if (x.lines) { // Oregon's app prints sentences, for controlled big game hunts
+        if (!BIG_GAME_GROUPS.includes(f.species)) return null;
+        const [first, ...more] = x.lines;
+        return { sort: sortDay(first.title, todayIn(slug, now)), html: `<li><strong class="hf-dates-st">${esc(stateName(slug))}</strong><div class="hf-dates-when"><strong>${esc(first.title)}</strong><span>${esc(first.text)}</span></div>${more.length ? `<details data-state="${esc(slug)}"${open.includes(slug) ? ' open' : ''}><summary>${more.length} more</summary><ul>${more.map((m) => `<li>${esc(m.text)}</li>`).join('')}</ul></details>` : ''}</li>` };
+      }
+      const today = todayIn(slug, now);
+      const res = f.home ? (abbrOf(slug) === f.home ? 'R' : 'NR') : f.res === 'resident' ? 'R' : f.res ? 'NR' : '';
+      const rows = nextDates(x.draws, { species: f.species, res, today });
+      const main = rows.filter((r) => !r.special && r.status !== 'none');
+      const list = main.length ? main : rows.filter((r) => r.status !== 'none');
+      const first = list.find((r) => r.kind !== 'points only') || list[0]; // a tag's own deadline before a point's
+      if (!first) return null;
+      const more = list.filter((r) => r !== first);
+      const line = (r) => `<div class="hf-dates-when">${whenHTML(r, today)}<span class="hf-dates-n">${esc(r.name)}</span></div>`;
+      return { sort: first.sort, html: `<li><a class="hf-dates-st" href="/${esc(slug)}/draws/">${esc(stateName(slug))}</a>${line(first)}${more.length ? `<details data-state="${esc(slug)}"${open.includes(slug) ? ' open' : ''}><summary>${more.length} more</summary>${more.map(line).join('')}</details>` : ''}</li>` };
+    }).filter(Boolean).sort((a, b) => a.sort.localeCompare(b.sort));
+    if (!lines.length) return;
+    datesBox.innerHTML = `<h2 id="hf-dates-h">${esc(cap(f.species))} deadlines</h2><ul>${lines.map((l) => l.html).join('')}</ul><p><a href="/deadlines/?species=${encodeURIComponent(f.species)}">Every ${esc(f.species)} date</a> · <a href="/plan/">Prices and a plan for the years ahead</a></p>`;
+    datesBox.hidden = false;
+  }
+
   function renderNotices() {
     const parts = [];
     for (const r of picked) {
