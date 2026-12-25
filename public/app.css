@@ -184,6 +184,11 @@ label.hp-check { display: inline-flex; align-items: center; gap: 8px; font-weigh
 .acct-section { padding: 28px 0 8px; scroll-margin-top: 84px; }
 .acct-section:focus { outline: none; }
 .acct-access { max-width: 760px; }
+.acct-picks fieldset { border: 0; margin: 0; padding: 0; }
+.acct-picks-list { list-style: none; margin: 8px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px 16px; max-width: 760px; }
+.acct-pick { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.acct-pick input { width: 20px; height: 20px; }
+.acct-picks fieldset:disabled .acct-pick { cursor: default; opacity: .75; }
 .hp-access { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .82rem; font-weight: 600; }
 .hp-access-included { background: #dfe6d2; color: #2a3d18; }
 .hp-access-locked { background: #ece5d6; color: #4d4537; border: 1px solid #c9bea6; }

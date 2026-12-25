@@ -366,12 +366,17 @@ test('GET /api/w/finder: Pro figures only for all_states / western; saved hunts 
     const s = await call(env, signup, 'POST', '/api/auth/signup', { body: { email: 'f@example.com', password: 'correct horse battery' } });
     const cookie = s.cookie;
     env.REVENUECAT_SECRET_KEY = 'sk_test';
-    for (const ids of [['pro'], ['state_nevada']]) {
+    // Another western state's own plan (state_utah) never unlocks Nevada; Nevada's own plan does (below).
+    for (const ids of [['pro'], ['state_utah']]) {
       entitlements = Object.fromEntries(ids.map((id) => [id, { expires_date: FUTURE, product_identifier: `p_${id}` }]));
       env.DB.db.exec('DELETE FROM entitlement_cache');
       r = await call(env, finderApi, 'GET', '/api/w/finder?state=nevada', { cookie });
       assert.equal(r.status, 403, `${ids} must not unlock nevada`);
     }
+    entitlements = { state_nevada: { expires_date: FUTURE, product_identifier: 'p_state_nevada' } };
+    env.DB.db.exec('DELETE FROM entitlement_cache');
+    r = await call(env, finderApi, 'GET', '/api/w/finder?state=nevada', { cookie });
+    assert.equal(r.status, 200, 'state_nevada unlocks nevada');
     entitlements = { western: { expires_date: FUTURE, product_identifier: 'p_w' } };
     env.DB.db.exec('DELETE FROM entitlement_cache');
     r = await call(env, finderApi, 'GET', '/api/w/finder?state=nevada', { cookie });
