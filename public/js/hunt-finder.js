@@ -575,7 +575,7 @@ async function init(root) {
       return `<span class="hf-dot is-${x.group}" aria-hidden="true"></span><span title="${esc(`${x.words}${x.label ? ` ${x.label}` : ''}`)}">${isNum(x.pct) ? fitFigure(x) : `<span class="hf-word">${fitFigure(x)}</span>`}</span>${isNum(x.drawn) && isNum(x.applicants) ? `<span class="hf-sub">${fmtNum(x.drawn)} of ${fmtNum(x.applicants)} drew</span>` : x.group === 'unknown' && x.words ? `<span class="hf-sub hf-why">${esc(shortWords(x.words))}</span>` : ''}${need ? `<span class="hf-sub">${esc(need)}</span>` : ''}`;
     };
     return `<tr class="hf-row${F.id === selectedId ? ' is-selected' : ''}" data-id="${esc(F.id)}">
-      <td><span class="hp-code">${esc(F.code)}</span></td>
+      <td><span class="hp-code${F.code.length > 12 ? ' is-long' : ''}">${esc(F.code)}</span></td>
       <th scope="row">${name}${units ? `<span class="hf-sub">${esc(units)}</span>` : ''}${F.youth ? '<span class="pill">Youth only</span>' : ''}${limitsHTML(F)}${notesHTML(notes)}</th>
       ${sortKeys.includes('chance') ? `<td class="hf-c-chance">${chance()}</td>` : ''}
       ${f.states.length > 1 ? `<td>${esc(stateName(F.slug))}</td>` : ''}

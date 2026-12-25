@@ -226,7 +226,8 @@
 .hf-limit { background: #fff6e2; border: 1px solid #d9b65f; color: #5b4310; white-space: normal; }
 .hf-table .pill + .pill { margin-left: 4px; }
 .hf-why { white-space: normal; }
-.hf-table .hp-code { white-space: normal; overflow-wrap: anywhere; }
+.hf-table .hp-code.is-long { white-space: normal; overflow-wrap: anywhere; }
+.hf-fitline .hf-dot { margin-right: 8px; }
 .hf-table td:first-child { max-width: 130px; }
 .hf-tools .hf-switch { flex: none; }
 .hf-tools .hf-sorts { flex: 1 1 auto; min-width: 0; }
