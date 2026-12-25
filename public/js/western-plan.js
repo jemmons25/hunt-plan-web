@@ -17,10 +17,10 @@ import { joinBundle, groupOf, groupsForProfile } from '/engine/western/adapter.j
 import {
   LOCAL_PROFILE, LOCAL_SETTINGS, KIND_WORDS, MAX_HUNTERS, LONG_YEARS, US_STATES,
   stateAccess, partUrls, mergeParts, huntHref, reasonsShown, splitLong, pointInputs, withPoint, readPointValue,
-  antlerlessOnly, hasTagPrice, insteadOf, mixSuggestions, pricesByDraw, readyBundle,
 } from './western-plan-lib.js';
-import { compactDraw, nextDates, seriesOf, whenHTML } from './species-dates.js';
 import { drawCalendar, drawWindows, huntCostChart, planPreview, pointFeeChart, stateCostChart, timelineChart, timelineRows } from './planner-charts.js';
+import { compactDraw, nextDates, seriesOf, whenHTML } from './species-dates.js';
+import { antlerlessOnly, hasTagPrice, insteadOf, mixSuggestions, pricesByDraw, readyBundle } from './western-plan-lib.js';
 
 const readLocal = (k, fb) => { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } };
 const writeLocal = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ } };
