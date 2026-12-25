@@ -128,7 +128,10 @@ export const seasonWeaponAttr = (f) => {
   return ` data-sw="${[...new Set(f.seasons.flatMap((s) => s.weapons.map((w) => `${WEAPONS.indexOf(w)}:${s.span.join('-')}`)))].join()}"`;
 };
 /** Attribute for a name cell: the hunt's units, so "unit 61" finds it whatever its name says. */
-export const unitAttr = (units) => (Array.isArray(units) && units.length ? ` data-u="${esc(units.join('|'))}"` : '');
+export const unitAttr = (units) => {
+  const list = (Array.isArray(units) ? units : []).filter((u) => !isBlank(u));
+  return list.length ? ` data-u="${esc(list.join('|'))}"` : '';
+};
 /** Attribute for a tags cell, only where the printed text isn't itself the number to sort by. */
 export const tagAttr = (f, text) => (f.tagKey === null || String(f.tagKey) === String(text).replace(/,/g, '') ? '' : ` data-t="${f.tagKey}"`);
 

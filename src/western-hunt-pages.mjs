@@ -129,7 +129,7 @@ function sharedNameUnits(slug, hunts) {
   for (const h of hunts) if (!isBlank(h.name)) names.set(h.name, (names.get(h.name) || 0) + 1);
   const term = (westernPageMeta(slug).unitTerm || 'Unit').replace(/ \/ .*/, '');
   return (h) => {
-    const list = (Array.isArray(h.units) ? h.units : []).map(String);
+    const list = (Array.isArray(h.units) ? h.units : []).filter((u) => !isBlank(u)).map(String);
     if (!((names.get(h.name) || 0) > 1) || !list.length || list.join(', ').length > 80) return '';
     return ` <span class="small">${esc(list.every((u) => /^\d/.test(u)) ? `${term}${list.length > 1 ? 's' : ''} ${list.join(', ')}` : list.join(', '))}</span>`;
   };
