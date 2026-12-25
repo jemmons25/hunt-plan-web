@@ -24,7 +24,7 @@ export function glanceStrip(tiles) {
       const none = isBlank(t.value);
       const x = none ? { text: NOT_PUBLISHED } : tileText(t.value);
       const sub = [x.more, t.sub].filter(Boolean).map(esc).join('. ') || t.subHtml || '';
-      return `<div${t.date ? ` data-deadline="${esc(t.date)}"` : ''}><dt>${esc(t.label)}</dt><dd><span class="glance-v${none ? ' is-none' : ''}">${esc(x.text)}</span>${sub ? ` <span class="glance-s">${sub}</span>` : ''}</dd></div>`;
+      return `<div${t.res ? ` data-res-tile="${t.res}"${t.res === 'NR' ? ' hidden' : ''}` : ''}${t.date ? ` data-deadline="${esc(t.date)}"` : ''}><dt>${esc(t.label)}</dt><dd><span class="glance-v${none ? ' is-none' : ''}">${esc(x.text)}</span>${sub ? ` <span class="glance-s">${sub}</span>` : ''}</dd></div>`;
     })
     .join('')}</dl></section>`;
 }
@@ -48,13 +48,25 @@ export function deadlineTile(draws, today) {
   const at = d.apply_close;
   // The agency has a record for a later season but no date in it yet: say that, rather than leave a past date alone.
   const coming = next ? null : (draws || []).find((x) => x && Number(x.season_year) > Number(d.season_year) && !(x.apply_close && x.apply_close.date));
-  const time = [at.time, at.time_zone].filter((x) => !isBlank(x)).join(' ');
+  // A time with no zone printed says so (the agency's record keeps a note in the zone's place).
+  const zone = isBlank(at.time_zone) ? '' : /^not (?:printed|stated)/i.test(at.time_zone) ? '(no time zone printed)' : at.time_zone;
+  const time = isBlank(at.time) ? '' : [at.time, zone].filter(Boolean).join(' ');
   return {
-    label: next ? 'Next deadline' : 'Last deadline',
+    label: next ? 'Next deadline' : 'Last printed deadline',
     value: `${fmtDate(at.date)}${time ? `, ${time}` : ''}`,
     sub: next ? d.name || '' : `Passed. ${coming ? `The ${coming.season_year} date isn’t published yet.` : d.name || ''}`.trim(),
     date: next ? at.date : null,
   };
+}
+
+/**
+ * The deadline tiles for each residency, from drawsOf('R') and drawsOf('NR'): one tile when they are the same, else two,
+ * the nonresident one hidden until /js/hunt-top.js shows it with the residency switch.
+ */
+export function deadlineTiles(drawsOf, today, blank = null) {
+  const [r, nr] = ['R', 'NR'].map((x) => deadlineTile(drawsOf(x), today) || blank);
+  if (!r || !nr || JSON.stringify(r) === JSON.stringify(nr)) return [r || nr];
+  return [{ ...r, label: `${r.label}, residents`, res: 'R' }, { ...nr, label: `${nr.label}, nonresidents`, res: 'NR' }];
 }
 
 /**

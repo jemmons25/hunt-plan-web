@@ -24,7 +24,8 @@ import { PAID_TEXT_RE, lineHasPaidText } from './western-fields.mjs';
 import { isoRanges } from '../public/js/finder-core.js';
 import { CHART_ASSETS, chartCard, seasonStrip, tagCompare } from '../public/js/charts.js';
 import { focusTables } from '../public/js/huntpage-charts.js';
-import { agencyCard, deadlineTile, glanceStrip, jumpLinks, tileText } from './charts-huntpage.mjs';
+import { agencyCard, deadlineTiles, glanceStrip, jumpLinks, tileText } from './charts-huntpage.mjs';
+import { HUNT_TOP_ASSETS, actionRow, checkedLine, costSection, drawFor, huntNumber, numberLine } from './hunt-top.mjs';
 
 export const TOKENS = Object.freeze({ title: '@@HP_TITLE@@', description: '@@HP_DESC@@', path: '@@HP_PATH@@', body: '@@HP_BODY@@' });
 
@@ -578,7 +579,19 @@ function hasRoute(site, href) {
 // Pages
 
 /** Title, description, body for one hunt (no layout). */
-export function huntPageParts({ site, meta, hunt: h, draws, today = new Date().toISOString().slice(0, 10) }) {
+function topBlock(meta, h, { costs, draw }) {
+  const src = shownSource(h);
+  const rec = (src && meta.sources && meta.sources[src.file]) || null;
+  const at = costs && costs.hunts && costs.hunts[h.code];
+  return `${costSection(costs, h.code, { slug: meta.slug, agency: meta.agencyShort })}
+${actionRow({
+    slug: meta.slug, st: meta.st, huntId: `w:${meta.slug}:${h.code}`, record: at ? at[1] : null, draw, agency: meta.agencyShort,
+    regs: rec && rec.url ? { url: rec.url, page: src.page } : null,
+  })}
+${checkedLine(rec && rec.retrieved ? fmtDate(rec.retrieved) : null, rec && rec.url ? [{ url: rec.url, title: rec.title || src.file, page: src.page ?? null, year: h.year }] : [], { url: meta.agencyUrl, name: meta.agency })}`;
+}
+
+export function huntPageParts({ site, meta, hunt: h, draws, costs = null, today = new Date().toISOString().slice(0, 10) }) {
   const id = huntId(h);
   const sp = speciesLabel(h.species);
   const path = huntPath(meta.slug, h.code);
@@ -615,13 +628,18 @@ export function huntPageParts({ site, meta, hunt: h, draws, today = new Date().t
   const cut = (v) => !isBlank(v) && tileText(v).cut;
   const code = (Array.isArray(h.draws) ? h.draws : []).length;
   const byId = new Map((draws || []).map((d) => [d.draw_id, d]));
-  const due = deadlineTile((h.draws || []).map((x) => byId.get(x.draw_id)), today) || (h.kind === 'draw' || code ? { label: 'Next deadline', value: null, sub: h.current === false ? '' : 'See how to apply below' } : null);
+  const noDate = h.kind === 'draw' || code ? { label: 'Next deadline', value: null, sub: h.current === false ? '' : 'See how to apply below' } : null;
+  const set = costs && costs.hunts && costs.hunts[h.code] ? costs.sets[costs.hunts[h.code][0]] : null;
+  // Each residency's own drawings, with a drawing that comes first (Montana's nonresident combination license).
+  const drawsOf = (r) => [...new Set([...(h.draws || []).map((x) => x.draw_id), ...(set ? set[r].draws : [])])].map((x) => byId.get(x)).filter((d) => d && drawFor(d, r));
+  const due = deadlineTiles((r) => drawsOf(set && set[r].closed ? (r === 'R' ? 'NR' : 'R') : r), today, noDate);
+  const num = huntNumber(h);
   const glance = glanceStrip([
     { label: 'Season', value: season },
     { label: `${h.year} tags`, value: tagsFact(), sub: split ? `Resident ${tagsCell(h.tags_resident)}, nonresident ${tagsCell(h.tags_nonresident)}` : '' },
     { label: weapons.length > 1 ? 'Weapons' : 'Weapon', value: weapon },
     { label: 'Who can apply', value: who },
-    h.current === false ? null : due,
+    ...(h.current === false ? [] : due),
   ]);
   const unitsText = Array.isArray(h.units) && h.units.length ? h.units.join(', ') : null;
   const area = areaLong ? (unitsText ? `${unitsText} (boundary below)` : 'See the hunt area below') : areaText(h);
@@ -641,13 +659,18 @@ export function huntPageParts({ site, meta, hunt: h, draws, today = new Date().t
   const apply = drawsBlock(site, meta, h, draws);
   const flags = [youthOnly ? 'Youth only' : null, h.closed_to_nonresidents === true && !/residents? only/i.test(String(who || '')) ? 'Residents only' : null, h.current === false ? `${h.year} hunt number` : null].filter(Boolean);
 
+  // Under the strip: what to do with this hunt, and what it costs. An earlier year's hunt number has neither.
+  const top = h.current === false ? '' : topBlock(meta, h, { costs, draw: set ? ['R', 'NR'].some((r) => !set[r].closed && set[r].kind === 'draw') : h.kind === 'draw' });
+  const unitWords = unitsText && unitsText.length <= 32 ? `${/^\d/.test(unitsText) ? `${unitWord(meta).replace(/ \/ .*/, '')}${h.units.length > 1 ? 's' : ''} ` : ''}${unitsText}` : null;
   const body = `${crumbsFor(crumbItems, site.url)}
-${pageHead(`${esc(meta.name)} · ${esc(sp)} · ${esc(h.year)} data`, esc(h1), `Official hunt number <strong>${esc(id)}</strong>. Always confirm with the ${extLink(meta.agencyUrl, meta.agency)} before applying.`)}
+${pageHead([meta.name, sp, unitWords, `${h.year} data`].filter(Boolean).map(esc).join(' · '), esc(num.none && !isBlank(h.name) ? String(h.name) : h1), `${numberLine(num)}${h.current === false ? `<br>Always confirm with the ${extLink(meta.agencyUrl, meta.agency)} before applying.` : ''}`)}
 ${HUNTS_CSS}
 ${CHART_ASSETS}
+${HUNT_TOP_ASSETS}
 ${glance}
 <section class="section section-tight hunt-body"><div class="wrap state-layout">
   <div class="hunt-main">
+    ${top}
     ${jumpLinks([['details', 'Details'], ['hunt-paid', 'Draw odds'], apply && ['apply', 'How to apply'], steps && ['before', 'What you need first'], ['sources', 'Sources']])}
     ${flags.length ? `<div class="hunt-chips">${flags.map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</div>` : ''}
     ${h.current === false ? `<p class="callout">This is ${esc(meta.name)}'s ${esc(h.year)} hunt number. ${esc(meta.agencyShort)} uses new hunt numbers for the current season, so this page is kept for its draw history. Find the current hunt in the <a href="/${meta.slug}/hunts/">${esc(meta.name)} hunt list</a>.</p>` : ''}
@@ -686,7 +709,6 @@ ${glance}
   <aside class="side">
     <div class="side-card"><h3>Actions</h3>
       ${h.current === false ? '' : `<a href="/hunts/?state=${esc(meta.slug)}&amp;code=${encodeURIComponent(h.code)}">Open in Hunt Finder</a>
-      <a href="/hunts/compare/?ids=${encodeURIComponent(`w:${meta.slug}:${h.code}`)}">Compare hunts</a>
       `}<a href="/plan/">Open the Western planner</a>
       ${agencySrc ? `<a href="${esc(agencySrc.url)}" rel="noopener">Open agency source</a>` : ''}
     </div>
@@ -715,8 +737,8 @@ export function fillShell(shell, { title, description, path, body }) {
 }
 
 /** The whole hunt page. */
-export function renderHuntPage({ site, meta, hunt, draws, today }) {
-  const parts = huntPageParts({ site, meta, hunt, draws, today });
+export function renderHuntPage({ site, meta, hunt, draws, costs, today }) {
+  const parts = huntPageParts({ site, meta, hunt, draws, costs, today });
   return { status: 200, ...parts, html: fillShell(site.page, parts) };
 }
 
