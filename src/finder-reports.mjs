@@ -80,6 +80,12 @@ export function westernReports(paid, slug, species = '') {
   put(out, 'sold', f.harvest_licenses_sold);
   put(out, 'males', males(h.by_sex_or_age) ?? (wy ? males(wy.antler_classes_published) : null)
     ?? x.estimated_harvest_bucks ?? x.estimated_harvest_bulls ?? x.estimated_harvest_males ?? x.harvest_rams);
+  if (slug === 'washington' && f.harvest) {
+    const by = h.by_sex_or_age || {};
+    put(out, 'males', by.Antlered ?? by.Male);
+    const p = f.harvest_antler_points || {}; // bucks "1 Point" to "5+ Point", bulls to "6+ Point"
+    if (/deer/i.test(species)) put(out, 'deer4', share([p['4 Point'], p['5+ Point']], Object.values(p)));
+  }
   // Antlers, horns, age and herd ratios.
   const named = {};
   for (const t of ti) {

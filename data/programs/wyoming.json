@@ -1,0 +1,743 @@
+{
+ "state": "wyoming",
+ "checked": "2026-12-25",
+ "access": [
+  {
+   "name": "Access Yes Program",
+   "kind": "other",
+   "what": "The department pays or assists landowners to open private, state and landlocked public land to hunting and fishing. Its parts are Walk-in Hunting Areas, Hunter Management Areas, Walk-in Fishing Areas and the Hunter/Landowner Assistance Program.",
+   "who": "Public hunters holding the proper licenses",
+   "how": "Pick an enrolled area or listed landowner and follow that area's rules.",
+   "cost": "Free to hunters per the department's 2026 HMA news page; donations accepted",
+   "size": "2025: 2,547,138 acres inside WIHA and HMA boundaries (1,696,261 enrolled private and state, 855,376 public); plus 190,015 acres of otherwise inaccessible public land adjoining them; 20,888 permission slips to 9,878 people",
+   "units": "Land in all 23 counties",
+   "species": [
+    "big game",
+    "small game",
+    "upland game birds"
+   ],
+   "url": "https://wgfd.wyo.gov/sites/default/files/2026-02/2025-Access-Yes-Annual-Report.pdf",
+   "quote": "Provided hunting access to 2,547,138 acres (1,696,261 acres of enrolled private and state lands, and",
+   "page_date": "2025 Annual Report (posted 2026)"
+  },
+  {
+   "name": "Walk-in Hunting Areas",
+   "kind": "walk-in",
+   "what": "Private or state land the department has leased for public hunting. No permission slip is needed.",
+   "who": "Anyone with a valid hunting license for the species allowed on that area; residents and nonresidents",
+   "how": "Walk in during the dates and for the species listed for that area in the online atlas.",
+   "size": "2025 Annual Report: 686,405 private and state acres, 427 landowners (the web page says over 700,000 acres, roughly 450 landowners, no year)",
+   "season": "Set per area; information for the new season posts in July",
+   "units": "By county; 23 county pages",
+   "species": [
+    "species listed for each area (big game, small game, upland birds vary)"
+   ],
+   "url": "https://wgfd.wyo.gov/Public-Access/Walk-In-Hunting",
+   "map_url": "https://experience.arcgis.com/experience/81e51b412b3041739843341e8ca86489",
+   "quote": "Walk-in Hunting Areas are parcels of land open to anyone with a valid hunting license for the species allowed to be hunted on the Walk-In Hunting Area; no permission slip is required."
+  },
+  {
+   "name": "Walk-In Area Rules",
+   "kind": "other",
+   "what": "Rules for every Walk-In Area: no scouting outside access dates, no camping, no blinds, no fires outside a vehicle, vehicles and horses prohibited unless the area's table says otherwise.",
+   "who": "All Walk-In Area users",
+   "how": "Read before entering; drop landowner coupons for big game taken on deeded land.",
+   "species": [],
+   "url": "https://wgfd.wyo.gov/media/3989/download?inline",
+   "quote": "No pre-season scouting or access outside the dates in the access table.",
+   "page_date": "1/28/2026"
+  },
+  {
+   "name": "Hunter Management Areas",
+   "kind": "permission",
+   "what": "Ranches and other land where the department manages hunter access. Every hunter needs a printed permission slip; slips are unlimited, first-come first-served, or drawn.",
+   "who": "Hunters with a current license; residents and nonresidents",
+   "how": "Apply online for a permission slip (fall applications open July 21) and follow that area's ranch rules.",
+   "cost": "Free (2026 HMA news page: 'free public hunting and fishing access')",
+   "size": "2025 Annual Report: 63 HMAs, 134 participating landowners, 1,009,856 enrolled acres (the 2026 HMA news page says 72 HMAs; the web list has 70+ names)",
+   "season": "Set per area",
+   "units": "Hunt areas listed on each HMA page",
+   "species": [
+    "mostly big game; some small game and upland birds"
+   ],
+   "url": "https://wgfd.wyo.gov/Public-Access/Hunter-Management-Areas",
+   "map_url": "https://experience.arcgis.com/experience/51171953be52465288150e12d94fb249",
+   "quote": "All hunters who wish to hunt these access areas must obtain a printed permission slip."
+  },
+  {
+   "name": "National Elk Refuge - Elk Hunter Management Area",
+   "kind": "permission",
+   "what": "Elk hunting on the federal refuge needs a permission slip handled through the department's HMA system. Draw periods, weekly alternate draws and two youth-only periods (Nov 26-27 and 28-29, 2026).",
+   "who": "Holders of a valid Wyoming elk license; type 8 licenses not valid; youth periods need a full price youth license",
+   "how": "Apply online for one draw hunt period (Aug 1 to Sep 17, 2026), then leftovers first-come.",
+   "season": "2026: Nov 1 - Dec 18, and Jan 5-14 (Type 6 only)",
+   "units": "Elk Hunt Area 77",
+   "species": [
+    "elk"
+   ],
+   "url": "https://wgfd.wyo.gov/Public-Access/Hunter-Management-Areas/National-Elk-Refuge---Elk",
+   "quote": "All elk licenses excluding type 8 licenses are valid for Antlerless Elk Only hunt periods (A-G, J-K)."
+  },
+  {
+   "name": "National Elk Refuge bison and deer permission slips",
+   "kind": "permission",
+   "what": "The same system issues refuge permission slips for wild bison and white-tailed deer hunters.",
+   "who": "Holders of the matching Wyoming license",
+   "how": "Apply for a slip on the Access Yes HMA web page; application period starts in July.",
+   "size": "2025: 42 bison, 417 elk, 41 deer slips",
+   "units": "National Elk Refuge",
+   "species": [
+    "bison",
+    "white-tailed deer"
+   ],
+   "url": "https://wgfd.wyo.gov/sites/default/files/2026-02/2025-Access-Yes-Annual-Report.pdf",
+   "quote": "Wild bison hunting access opportunity was added in 2014 and white-tailed deer opportunities were added in"
+  },
+  {
+   "name": "Mule Creek Hunter Management Area",
+   "kind": "permission",
+   "what": "Elk hunting on part of the Mule Creek WHMA by permission slip; drawn and first-come slips, plus unlimited antlerless slips Nov 21 - Dec 31. Foot or horseback only.",
+   "who": "Elk Area 7 license holders",
+   "how": "Apply for a slip for your date block.",
+   "size": "4007 acres",
+   "season": "Nov 1 - Jan 31",
+   "units": "Elk Area 7",
+   "species": [
+    "elk"
+   ],
+   "url": "https://wgfd.wyo.gov/Public-Access/Hunter-Management-Areas/Mule-Creek",
+   "quote": "Access to this HMA is by foot or horseback only."
+  },
+  {
+   "name": "Yellowtail WHMA spring turkey permission slips",
+   "kind": "permission",
+   "what": "Spring turkey hunting on Yellowtail WHMA is limited to 12 drawn permission slips a week, one per hunter.",
+   "who": "Holders of a Wild Turkey Area 1 General license",
+   "how": "Apply in the weekly window before the hunt week.",
+   "size": "19461 acres",
+   "season": "2026: April 20 - May 31",
+   "units": "Wild Turkey Area 1",
+   "species": [
+    "wild turkey"
+   ],
+   "url": "https://wgfd.wyo.gov/Public-Access/Hunter-Management-Areas/Yellowtail-WHMA",
+   "quote": "12 permission slips issued each week during the season"
+  },
+  {
+   "name": "Hunter Landowner Assistance Program",
+   "kind": "permission",
+   "what": "A list of landowners who want a few hunters to reduce damage or herd numbers. The department does not pay them; terms and any fees are between hunter and landowner.",
+   "who": "Any hunter; residents and nonresidents",
+   "how": "Pass the CAPTCHA to see the list and contact a landowner directly.",
+   "cost": "No department fee printed; access summary says landowners may require fees",
+   "species": [
+    "big game"
+   ],
+   "url": "https://wgfd.wyo.gov/public-access/landowner-assistance",
+   "quote": "This program is an opportunity for Game and Fish to list information so hunters seeking access can contact these willing landowners directly."
+  },
+  {
+   "name": "Wildlife Habitat Management Areas",
+   "kind": "wildlife-area",
+   "what": "Department-managed wildlife lands, nearly all open to hunting, with seasonal closures and vehicle limits.",
+   "who": "Public; residents and nonresidents",
+   "how": "Check the area's page for closures and rules before going.",
+   "size": "More than 500,000 acres (page, no year); access summary: 48 WHMAs",
+   "species": [
+    "big game",
+    "small game",
+    "birds"
+   ],
+   "url": "https://wgfd.wyo.gov/Public-Access/WHMA",
+   "map_url": "https://experience.arcgis.com/experience/0d8c61f58b4a46a8ad617377b426bfa8",
+   "quote": "The Wyoming Game and Fish Department maintains more than 500,000 acres of land under deed, lease or by agreement"
+  },
+  {
+   "name": "Seasonal WHMA and Public Access Area closures",
+   "kind": "travel-management",
+   "what": "Many areas close to people or vehicles in winter and spring, with dates listed per area; some prohibit ORVs.",
+   "who": "Everyone",
+   "how": "Look up the area in the closure list before entering.",
+   "season": "2026 list; closures run from as early as Sept (vehicles) to as late as Aug 31",
+   "species": [],
+   "url": "https://wgfd.wyo.gov/news-events/seasonal-whma-closures-remain-place",
+   "quote": "The areas listed below remain closed until their listed opening date to minimize disturbance to wintering big game animals",
+   "page_date": "April 6, 2026"
+  },
+  {
+   "name": "Chapter 23 - Lands and Waters Acquired or Administered by the Commission",
+   "kind": "travel-management",
+   "what": "Rules for Commission and Access Yes lands: vehicles only on designated or established roads on Commission land, camping only where designated (14 days at most), and extra limits on Access Yes land.",
+   "who": "Everyone using these lands",
+   "how": "Follow these plus posted signs.",
+   "species": [],
+   "url": "https://wgfd.wyo.gov/media/30032/download?inline",
+   "quote": "No person shall drive a motor vehicle on lands acquired or administered",
+   "page_date": "March 12, 2024"
+  },
+  {
+   "name": "Early access permission slips - Spence and Moriarity WMA and Kirk Inberg/Kevin Roy WHMA",
+   "kind": "reservation",
+   "what": "Forty drawn slips allow entry one day before the general spring opening. Used mostly for shed antler hunting, not game hunting.",
+   "who": "Anyone may apply",
+   "how": "Apply free Feb 15 - April 15 (2024 dates).",
+   "cost": "free",
+   "units": "Dubois area",
+   "species": [],
+   "url": "https://wgfd.wyo.gov/news-events/early-access-permits-available-some-game-and-fish-commission-lands-dubois-area",
+   "quote": "Forty permission slips will be randomly issued",
+   "page_date": "March 6, 2024"
+  },
+  {
+   "name": "Public Access Areas",
+   "kind": "wildlife-area",
+   "what": "Easements or Commission-owned land for public access. Most are for fishing; some allow hunting.",
+   "how": "Read the signs and the area's page to see whether hunting is allowed.",
+   "size": "Access summary: 119 public access areas",
+   "species": [],
+   "url": "https://wgfd.wyo.gov/public-access/public-access-areas",
+   "quote": "Most PAAs allow access for fishing, and some PAAs allow access for hunting."
+  },
+  {
+   "name": "State lands (Board of Land Commissioners hunting privilege)",
+   "kind": "state-land",
+   "what": "Legally accessible state land is open to hunting unless closed by the Board; not cultivated cropland. No off-road vehicles, overnight camping or open fires.",
+   "who": "Licensed hunters",
+   "how": "Reach it by public road, navigable water, adjoining public land, or private land with permission.",
+   "size": "About 5,500 square miles of state lands",
+   "species": [
+    "game animals",
+    "game birds"
+   ],
+   "url": "https://wgfd.wyo.gov/public-access/access-summary",
+   "quote": "The Board of Land Commissioners extends to the public the privilege of hunting and fishing on legally accessible state lands, unless otherwise closed by direction of the Board."
+  },
+  {
+   "name": "Federal public lands (BLM and Forest Service) access summary",
+   "kind": "other",
+   "what": "BLM and Forest Service land is open for hunting where legally reachable; private crossing needs permission.",
+   "who": "Public; nonresident big and trophy game hunters need a guide or resident companion in wilderness areas (WGFD FAQ)",
+   "how": "Use land status maps to find a legal way in.",
+   "size": "BLM 27,860 square miles; Forest Service 14,460 square miles",
+   "species": [],
+   "url": "https://wgfd.wyo.gov/public-access/access-summary",
+   "quote": "BLM and Forest Service lands provide access for public recreation, including hunting."
+  },
+  {
+   "name": "Grand Teton National Park elk permit",
+   "kind": "reservation",
+   "what": "National parks are closed to hunting except parts of Grand Teton, where Elk Hunt Areas 75 and 79 need an elk license and a Park permit.",
+   "who": "Elk license holders",
+   "how": "Get the Park permit in addition to the license.",
+   "units": "Elk Hunt Areas 75 and 79",
+   "species": [
+    "elk"
+   ],
+   "url": "https://wgfd.wyo.gov/public-access/access-summary",
+   "quote": "In GTNP, only Elk Hunt Areas 75 & 79 are open to elk hunting with a valid elk license and Park permit"
+  },
+  {
+   "name": "Springer Permit Pheasant Season",
+   "kind": "reservation",
+   "what": "Drawn day permits for pheasant on the Springer/Bump-Sullivan WHMA, at most 120 hunters at a time; unused permits go first-come at the check station. Youth-only days Oct 17, 25 and 31.",
+   "who": "Holders of a bird license, conservation stamp (unless exempt) and Pheasant Special Management Permit",
+   "how": "Apply through the Electronic Licensing Service and check in at the station by 8 a.m.",
+   "season": "Oct 15-31, 2026",
+   "units": "Pheasant Hunt Area 8",
+   "species": [
+    "pheasant"
+   ],
+   "url": "https://wgfd.wyo.gov/media/33960/download?inline=",
+   "quote": "A maximum of one hundred twenty (120) permits shall be issued to successful applicants in the drawing"
+  },
+  {
+   "name": "Pheasant Special Management Permit areas",
+   "kind": "other",
+   "what": "A special permit is required to hunt pheasants on listed WHMAs, Glendo, Welch Ranch Management Area, Sheridan County State Trust land, and Access Yes land (except unstocked Walk-In Areas in five counties).",
+   "who": "All pheasant hunters, with landowner-family exemption",
+   "how": "Buy the permit at department offices or license agents.",
+   "species": [
+    "pheasant"
+   ],
+   "url": "https://wgfd.wyo.gov/media/33960/download?inline=",
+   "quote": "A Pheasant Special Management Permit shall be required of any per",
+   "page_date": "2026 regulation"
+  },
+  {
+   "name": "Bump-Sullivan Managed Goose Hunt",
+   "kind": "wildlife-area",
+   "what": "Nineteen numbered pits/blinds, first-come first-served each day; dark goose hunting limited to them or within 50 yards from Nov 14, 2026 to Feb 14, 2027.",
+   "who": "Licensed migratory bird hunters",
+   "how": "Park one vehicle at the numbered post to claim a pit.",
+   "season": "Nov 14, 2026 - Feb 14, 2027",
+   "units": "Goshen County",
+   "species": [
+    "goose"
+   ],
+   "url": "https://wgfd.wyo.gov/media/33960/download?inline=",
+   "quote": "Nineteen (19) numbered pits/blinds shall be available each day during"
+  },
+  {
+   "name": "Shed antler and horn collection seasons (Chapter 61, and state trust land restriction)",
+   "kind": "other",
+   "what": "Collection on public land in Collection Area 1 (west of the line in the rule) is closed from January 1 until May 1 for residents and May 8 for nonresidents. The state land board has a matching restriction on trust land.",
+   "who": "Residents and nonresidents have different opening dates; nonresidents 15 and older need a conservation stamp",
+   "how": "Wait for your opening date; collection is also prohibited year-round in Grand Teton and Yellowstone.",
+   "season": "Residents May 1 6:00 a.m. to Dec 31; nonresidents May 8 6:00 a.m. to Dec 31",
+   "units": "Collection Area 1",
+   "species": [],
+   "url": "https://wgfd.wyo.gov/media/29457/download?inline",
+   "quote": "A conservation stamp is required for all nonresidents fifteen (15) years of age and older to",
+   "page_date": "2024-01-16"
+  },
+  {
+   "name": "Elk special management permit",
+   "kind": "other",
+   "what": "Extra permit needed to hunt elk in some northwest Wyoming hunt areas with feedgrounds.",
+   "who": "Elk hunters in the listed areas",
+   "how": "Buy the permit; the areas are listed in the elk regulations.",
+   "cost": "$15.50",
+   "units": "Some northwest hunt areas",
+   "species": [
+    "elk"
+   ],
+   "url": "https://wgfd.wyo.gov/hunting-trapping/what-do-i-need-hunt",
+   "quote": "This is required to hunt elk in some hunt areas in northwest Wyoming."
+  },
+  {
+   "name": "Nonresident wilderness outfitter or resident guide requirement",
+   "kind": "other",
+   "what": "Nonresidents hunting big or trophy game in federally designated wilderness must have a licensed outfitter or a resident guide. A resident guide may take up to two nonresidents a year without pay.",
+   "who": "Nonresidents",
+   "how": "Hire an outfitter or go with a licensed resident guide.",
+   "units": "Federally designated wilderness areas",
+   "species": [
+    "big game",
+    "trophy game"
+   ],
+   "url": "https://wgfd.wyo.gov/hunting-trapping/what-do-i-need-hunt",
+   "quote": "Nonresident big and trophy game hunters must obtain a professional outfitter or resident guide while hunting in any federally designated wilderness area."
+  }
+ ],
+ "youth": [
+  {
+   "name": "Youth license (big and trophy game)",
+   "kind": "license",
+   "what": "Youth licence class for big game. Big or trophy game may be taken at 11 if the hunter turns 12 by the end of that calendar year; wild bison needs age 14 before September 15.",
+   "ages": "11 (turning 12 that year) to under 18 at application; wild bison 14",
+   "who": "Residents and nonresidents",
+   "how": "Apply or buy and pay youth fees.",
+   "cost": "see the youth fee entries",
+   "species": [
+    "deer",
+    "elk",
+    "antelope",
+    "bighorn sheep",
+    "moose",
+    "mountain goat",
+    "black bear",
+    "mountain lion",
+    "gray wolf",
+    "wild bison"
+   ],
+   "url": "https://wgfd.wyo.gov/media/31721/download",
+   "quote": "An applicant may apply for any big game license if he/she is eleven (11) years of age and has not attained eighteen (18) years",
+   "page_date": "2026"
+  },
+  {
+   "name": "Age and adult-accompaniment rule, big or trophy game",
+   "kind": "other",
+   "what": "Under 14, a youth must be with an adult who has a hunter safety certificate or has held a Wyoming big game licence in the last five years; a signed permission slip is needed if the adult is not parent or guardian; one under-14 hunter per adult.",
+   "ages": "under 14 accompanied; minimum 11 turning 12",
+   "how": "Hunt with a qualifying adult.",
+   "species": [
+    "deer",
+    "elk",
+    "antelope",
+    "bighorn sheep",
+    "moose",
+    "mountain goat",
+    "black bear",
+    "mountain lion",
+    "gray wolf"
+   ],
+   "url": "https://wgfd.wyo.gov/media/33850/download",
+   "quote": "Youths under fourteen (14) years of age shall at all times",
+   "page_date": "2026"
+  },
+  {
+   "name": "Youth deer, antelope, elk licence fees (residents)",
+   "kind": "license",
+   "what": "Resident youth prices on the fee list.",
+   "ages": "under 18",
+   "who": "Residents only",
+   "how": "Apply in the draw; an application fee is added.",
+   "cost": "Deer $15; doe/fawn deer $14; antelope $15; doe/fawn antelope $14; elk $25; cow/calf elk $20; ewe/lamb bighorn $20; application fee $5",
+   "species": [
+    "deer",
+    "antelope",
+    "elk",
+    "bighorn sheep"
+   ],
+   "url": "https://wgfd.wyo.gov/licenses-applications/license-fee-list",
+   "quote": "RESIDENT DEER YOUTH"
+  },
+  {
+   "name": "Youth deer, antelope, elk licence fees (nonresidents)",
+   "kind": "license",
+   "what": "Nonresident youth prices on the fee list.",
+   "ages": "under 18",
+   "who": "Nonresidents only",
+   "how": "Apply in the draw; an application fee is added.",
+   "cost": "Deer $110; doe/fawn deer $19; antelope $110; doe/fawn antelope $19; elk (with fishing) $275; cow/calf elk $100; ewe/lamb bighorn $100; application fee $15",
+   "species": [
+    "deer",
+    "antelope",
+    "elk",
+    "bighorn sheep"
+   ],
+   "url": "https://wgfd.wyo.gov/licenses-applications/license-fee-list",
+   "quote": "NONRESIDENT ELK YOUTH & FISHING PRIV"
+  },
+  {
+   "name": "Youth archery license",
+   "kind": "license",
+   "what": "Reduced-price archery licence for special archery seasons.",
+   "ages": "under 18",
+   "who": "Residents and nonresidents",
+   "how": "Buy in addition to the big game licence before a special archery season.",
+   "cost": "Resident $6; nonresident $12",
+   "species": [
+    "deer",
+    "elk",
+    "antelope",
+    "bighorn sheep",
+    "moose",
+    "mountain goat",
+    "black bear",
+    "mountain lion",
+    "gray wolf"
+   ],
+   "url": "https://wgfd.wyo.gov/licenses-applications/license-fee-list",
+   "quote": "NONRESIDENT ARCHERY YOUTH"
+  },
+  {
+   "name": "Nonresident 12 Month Youth Game Bird/Small Game license",
+   "kind": "license",
+   "what": "Annual game bird and small game licence for nonresidents under 18. No resident youth bird licence price is listed.",
+   "ages": "under 18",
+   "who": "Nonresidents only",
+   "how": "Buy the licence.",
+   "cost": "$40.00",
+   "dates": "2026 brochure",
+   "species": [
+    "game birds",
+    "small game"
+   ],
+   "url": "https://wgfd.wyo.gov/media/33960/download",
+   "quote": "Nonresident 12 Month Youth Game Bird/Small Game (May only be issued to nonresidents under the age of 18 years)",
+   "page_date": "2026"
+  },
+  {
+   "name": "Under-14 game bird and small game exemptions",
+   "kind": "license",
+   "what": "Residents under 14 may take game birds (not wild turkey) with an adult and no bird licence, and may hunt small game without a licence. Nonresidents under 14 may hunt birds under a licensed adult's bag limit or buy their own licence. All turkey hunters need a turkey licence, and those under 14 must be with an adult.",
+   "ages": "under 14",
+   "who": "residents and nonresidents (different terms)",
+   "how": "Go with an adult.",
+   "dates": "2026",
+   "species": [
+    "game birds",
+    "small game",
+    "sandhill crane",
+    "wild turkey"
+   ],
+   "url": "https://wgfd.wyo.gov/media/33960/download",
+   "quote": "All persons fourteen (14) years of age and older shall possess the proper license while hunting game birds in Wyoming.",
+   "page_date": "2026"
+  },
+  {
+   "name": "Youth preference point-only application",
+   "kind": "draw-advantage",
+   "what": "Youth may buy antelope, deer and elk preference points from age 11 (must be 12 by December 31). Nonresident youth pay a lower fee. No youth set-aside, extra points or first pick was found in Chapter 44 or the points page.",
+   "ages": "11+ (12 by Dec. 31)",
+   "who": "nonresident fee printed: $10 per species",
+   "how": "Apply in the preference point-only period.",
+   "cost": "$10 per species for nonresident youth",
+   "dates": "July 1 - Nov. 2, 2026",
+   "species": [
+    "antelope",
+    "deer",
+    "elk"
+   ],
+   "url": "https://wgfd.wyo.gov/hunting-trapping/preference-points",
+   "quote": "Youths can apply for preference points when they are 11 years old when submitting a preference point-only application and must be at least 12 by Dec. 31 of that year."
+  },
+  {
+   "name": "Youth Deer Hunters rule (Chapter 6, Section 5)",
+   "kind": "youth-hunt",
+   "what": "A youth with a full price deer licence may take antlered mule deer or any white-tailed deer in antlered seasons, including ones with an antler point restriction, without being held to the point restriction. Youth may not take a mule deer on a white-tail-only licence type.",
+   "ages": "youth licence holders",
+   "who": "Residents and nonresidents",
+   "how": "Use a full price youth deer licence in the areas and season it is valid for.",
+   "dates": "2026 seasons",
+   "species": [
+    "deer"
+   ],
+   "url": "https://wgfd.wyo.gov/media/33694/download",
+   "quote": "Youth hunters who possess a full price deer license may take antlered mule deer",
+   "page_date": "2026-04"
+  },
+  {
+   "name": "Youth Elk Hunters rule (Chapter 7, Section 5)",
+   "kind": "youth-hunt",
+   "what": "A youth with a full price licence valid for antlered elk may take an antlered or an antlerless elk in the licence's hunt areas. Hunt Areas 75 and 77 are excluded.",
+   "ages": "youth licence holders",
+   "who": "Residents and nonresidents",
+   "how": "Hunt under the full price elk licence.",
+   "dates": "2026 seasons",
+   "species": [
+    "elk"
+   ],
+   "url": "https://wgfd.wyo.gov/media/33695/download",
+   "quote": "Youth hunters who possess a full price elk license",
+   "page_date": "2026-04"
+  },
+  {
+   "name": "Youth-only deer seasons on general licenses (hunt areas 82, 100, 132, 133, 134, 135, 168)",
+   "kind": "youth-hunt",
+   "what": "Youth-only rows in the deer season table that run longer than the general season (antlered mule deer or any white-tailed deer).",
+   "ages": "youth",
+   "who": "Residents and nonresidents",
+   "how": "Hunt with a general deer license valid for the area.",
+   "dates": "2026: area 82 and 100 Oct. 1-12; areas 132-135 and 168 Oct. 1-14; special archery Sep. 1-30",
+   "species": [
+    "deer"
+   ],
+   "url": "https://wgfd.wyo.gov/media/33694/download",
+   "quote": "any white-tailed deer;\n       only                                                       youth only"
+  },
+  {
+   "name": "National Elk Refuge youth-only hunt periods (H and I), Hunt Area 77",
+   "kind": "youth-hunt",
+   "what": "Only full price youth licences are valid for the youth periods; a refuge permission slip is drawn.",
+   "ages": "full price youth licence holders",
+   "who": "residents and nonresidents with a valid full price youth elk licence (types 1,2,3,4,5,9, General)",
+   "how": "Apply for the permission slip Aug. 1 - Sept. 17; draw Sept. 18.",
+   "dates": "Nov. 26-27 and Nov. 28-29, 2026",
+   "species": [
+    "elk"
+   ],
+   "url": "https://wgfd.wyo.gov/Public-Access/Hunter-Management-Areas/National-Elk-Refuge---Elk",
+   "quote": "Only full price youth licenses (Type 1,2,3,4,5,9, General) are valid for the Youth Only Hunt periods (H,I)."
+  },
+  {
+   "name": "Springer permit pheasant youth only hunt days",
+   "kind": "youth-hunt",
+   "what": "Three days on the Springer Wildlife Habitat Management Area where only youths take pheasants; 120 permits a day by drawing; under 14 with an adult.",
+   "ages": "under 18",
+   "who": "youth (residency not limited in the flyer)",
+   "how": "Apply for a Springer permit in the Electronic Licensing Service.",
+   "cost": "Pheasant Special Management Permit $15.50 plus licence and stamp where required",
+   "dates": "Oct. 17, 25 and 31, 2026",
+   "species": [
+    "pheasant"
+   ],
+   "url": "https://wgfd.wyo.gov/media/34154/download",
+   "quote": "Youth Only Hunt Days: Only youths (under the age of 18) shall be",
+   "page_date": "2026"
+  },
+  {
+   "name": "Glendo Pheasant Hunt Area 9 youth only hunt days",
+   "kind": "youth-hunt",
+   "what": "Sundays when only youths take pheasants; under 14 with an adult.",
+   "ages": "youth; under 14 with an adult",
+   "who": "youth",
+   "how": "Hunt with the licence, stamp and permit required; a state park day-use or annual permit is needed.",
+   "dates": "Nov. 8, 15, 22 and 29, 2026",
+   "species": [
+    "pheasant"
+   ],
+   "url": "https://wgfd.wyo.gov/media/33698/download",
+   "quote": "Youth only hunt days shall be the following Sundays; November 8, 15, 22",
+   "page_date": "2026-04"
+  },
+  {
+   "name": "Bud Love WHMA and Pheasant Hunt Area 2 youth pheasant day",
+   "kind": "youth-hunt",
+   "what": "One youth-only pheasant day; under 14 with an adult.",
+   "ages": "youth; under 14 with an adult",
+   "who": "youth",
+   "how": "Hunt on the listed day.",
+   "dates": "Nov. 14, 2026",
+   "species": [
+    "pheasant"
+   ],
+   "url": "https://wgfd.wyo.gov/media/33698/download",
+   "quote": "youth only hunt day is Saturday, November 14.",
+   "page_date": "2026-04"
+  },
+  {
+   "name": "Yellowtail WHMA youth pheasant days (north of the Shoshone River)",
+   "kind": "youth-hunt",
+   "what": "Youth-only pheasant days; under 14 with an adult.",
+   "ages": "youth; under 14 with an adult",
+   "who": "youth",
+   "how": "Hunt on the listed days.",
+   "dates": "Nov. 13-15, 2026",
+   "species": [
+    "pheasant"
+   ],
+   "url": "https://wgfd.wyo.gov/media/33698/download",
+   "quote": "The Yellowtail Wildlife Habitat Management Area youth only hunt days",
+   "page_date": "2026-04"
+  },
+  {
+   "name": "Special Hunting Days for Youths, Veterans and Active Military Personnel (waterfowl)",
+   "kind": "season",
+   "what": "Ducks, mergansers, coots and geese days shared with veterans and active military. Youths need an adult 18+, no more than four youths per adult; the adult may not take waterfowl unless also qualifying.",
+   "ages": "17 or younger",
+   "who": "youth, veterans, active military",
+   "how": "Meet the normal licence and stamp rules and hunt with an adult.",
+   "dates": "Pacific Flyway and Zone C2: Sept. 19-20, 2026; Zones C1 and C1A: Sept. 26-27, 2026",
+   "species": [
+    "ducks",
+    "geese",
+    "coots",
+    "mergansers"
+   ],
+   "url": "https://wgfd.wyo.gov/media/33699/download",
+   "quote": "Special Hunting Days for Youths, Veterans and Active Military Personnel",
+   "page_date": "2026-04"
+  },
+  {
+   "name": "Hunter safety requirement",
+   "kind": "education",
+   "what": "Anyone born on or after January 1, 1966 must have completed hunter education to hunt with a firearm and carry proof; proof is not needed to apply or buy a licence or point. No separate youth rule.",
+   "ages": "born on or after Jan. 1, 1966",
+   "how": "Take a course; certificates from other states are accepted.",
+   "species": [
+    "all firearm hunting"
+   ],
+   "url": "https://wgfd.wyo.gov/education-camps/hunter-education/hunter-education-exemption",
+   "quote": "Anyone born on or after January 1, 1966, must complete a hunter education course to hunt with a firearm in Wyoming."
+  },
+  {
+   "name": "Hunter Education Temporary Exception (HETE) / Hunter Mentor Program",
+   "kind": "mentored",
+   "what": "One-year authorization to hunt with a mentor before taking hunter education. Mentor is 18+, has hunter education and a current Wyoming licence, one mentee at a time (family excepted), within sight and voice. Not valid in Elk Hunt Areas 75 and 79.",
+   "ages": "big game: at least 12; under 18 needs parent permission",
+   "who": "anyone",
+   "how": "Mentee applies online, prints and both sign the certificate.",
+   "cost": "free",
+   "species": [
+    "all"
+   ],
+   "url": "https://wgfd.wyo.gov/education-camps/hunter-education/hunter-education-exemption",
+   "quote": "but must be at least 12 years of age to hunt big game in Wyoming."
+  },
+  {
+   "name": "Table Mountain Mentored Hunt",
+   "kind": "mentored",
+   "what": "Three-day mentored elk hunt for youth and women, with food and lodging in Newcastle or Chugwater.",
+   "who": "youth and women",
+   "how": "Fill out the program interest form.",
+   "species": [
+    "elk"
+   ],
+   "url": "https://wgfd.wyo.gov/education-camps/wy-hunt-fish/wy-hunt-fish-programs",
+   "quote": "The Table Mountain Elk Hunt is a mentored hunt program designed to teach youth and women the basic hunting skills used in elk hunting."
+  },
+  {
+   "name": "Heart Mountain Bird Hunt",
+   "kind": "mentored",
+   "what": "Mentored upland bird hunt at a private preserve near Cowley for new hunters. Page still shows 2025 age wording.",
+   "ages": "youth who turn 12 by Dec. 31, 2025, and adults",
+   "who": "youth and adults",
+   "how": "Fill out the program interest form.",
+   "dates": "no 2026 or 2027 date printed",
+   "species": [
+    "upland birds"
+   ],
+   "url": "https://wgfd.wyo.gov/education-camps/wy-hunt-fish/wy-hunt-fish-programs",
+   "quote": "teaches youth (who will reach the age of 12 by Dec. 31, 2025) and adults the basic hunting skills used in upland bird hunting"
+  },
+  {
+   "name": "Wyo Deer Hunt",
+   "kind": "mentored",
+   "what": "Mentored whitetail doe hunt on a private ranch west of Meeteetse for new hunters.",
+   "ages": "youth who turn 12 by Dec. 31, 2025; adult women and families",
+   "who": "youth, adult women, families",
+   "how": "Fill out the program interest form.",
+   "dates": "September 2025 (the page has not been updated)",
+   "species": [
+    "white-tailed deer"
+   ],
+   "url": "https://wgfd.wyo.gov/education-camps/wy-hunt-fish/wy-hunt-fish-programs",
+   "quote": "on a mentored whitetail doe hunt at a private ranch in the Wood River Valley west of Meeteetse in September 2025."
+  },
+  {
+   "name": "Spring Creek Antelope Hunt",
+   "kind": "mentored",
+   "what": "Mentored pronghorn hunt on private ranches near Cheyenne.",
+   "who": "youth and adults",
+   "how": "Fill out the program interest form.",
+   "dates": "fall 2024 season (the page has not been updated)",
+   "species": [
+    "antelope"
+   ],
+   "url": "https://wgfd.wyo.gov/education-camps/wy-hunt-fish/wy-hunt-fish-programs",
+   "quote": "mentored hunt on private ranches in Southeast Wyoming near Cheyenne during the fall 2024 antelope season."
+  },
+  {
+   "name": "Youth Hunter Education Challenge (YHEC)",
+   "kind": "other",
+   "what": "Marksmanship, wildlife ID and safety competition; hunter education required.",
+   "ages": "9 to 18 (page); state rules list divisions up to 19",
+   "who": "youth",
+   "how": "Register for a local or state event.",
+   "dates": "June 13, 2026, Upton (state)",
+   "species": [],
+   "url": "https://wgfd.wyo.gov/education-camps/hunter-education",
+   "quote": "The Youth Hunter Education Challenge is a competition for ages 9 to 18."
+  },
+  {
+   "name": "Wyoming Game and Fish Youth Camps",
+   "kind": "other",
+   "what": "Summer camps centred on agency careers, including archery; not a hunt.",
+   "ages": "12-15 at start of camp",
+   "who": "youth",
+   "how": "Apply from January 1, 2027.",
+   "dates": "Boys June 13-19, 2027; girls July 11-17, 2027",
+   "species": [],
+   "url": "https://wgfd.wyo.gov/education-camps/camps/youth-camps",
+   "quote": "Ages: 12-15 (must be 12-15 at the start of camp to attend)"
+  },
+  {
+   "name": "Elk Hunt Area 21 youth-only season",
+   "kind": "youth-hunt",
+   "what": "Youth-only any-elk season on a general license.",
+   "ages": "youth",
+   "who": "Residents and nonresidents",
+   "how": "Hunt with a general elk license.",
+   "dates": "2026: Oct. 11-12; special archery Sep. 1-30",
+   "species": [
+    "elk"
+   ],
+   "url": "https://wgfd.wyo.gov/media/33695/download",
+   "quote": "21   Gen-    Sep. 1    Sep. 30    Oct. 11    Oct. 12             Any elk; youth only"
+  },
+  {
+   "name": "Hunter Education Family Camp",
+   "kind": "clinic",
+   "what": "Family camp where participants earn hunter and bowhunter education certificates.",
+   "ages": "minimum 10 with an adult (2025-season news page)",
+   "how": "Apply January 1 to March 31.",
+   "cost": "$150 per person",
+   "dates": "camps table shows July 21-25, year not printed",
+   "species": [],
+   "url": "https://wgfd.wyo.gov/education-camps/camps/family-camp",
+   "quote": "Hunting Camp teaches families the basics of hunting in Wyoming, while earning their hunter education and bowhunter education certificates."
+  }
+ ]
+}

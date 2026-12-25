@@ -1,6 +1,6 @@
 import { SITE, ACCESS } from '../site.config.mjs';
 import { STATES, LIVE_STATES, SOON_STATES, SOURCE_CATEGORIES, APPS_COVERED, APP_SCREENS } from './states.mjs';
-import { esc, pageHead, crumbs, disclaimerBlock, DISCLAIMER } from './layout.mjs';
+import { hasRoute, esc, pageHead, crumbs, disclaimerBlock, DISCLAIMER } from './layout.mjs';
 import { stateData, dataYearOf, changelogEntries } from './site-data.mjs';
 import { finderStates as finderStateList } from './finder-states.mjs';
 import { homeFacts } from './home-facts.mjs';
@@ -28,7 +28,7 @@ try {
 // Section modules written by other areas, each exporting pages() → [{path, ...}]. Each is optional: a module
 // that does not exist yet is skipped, so the build works while they are written. Any other error is real and
 // stops the build. Their pages are added after this file's own; a duplicate path is skipped (first one wins).
-const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs'];
+const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs', './program-pages.mjs'];
 const SECTIONS = [];
 const PROFILE = typeof process !== 'undefined' && process.env.HUNTPLAN_BUILD_PROFILE === '1'; // build.mjs profile output
 for (const spec of SECTION_MODULES) {
@@ -451,6 +451,7 @@ ${tourFeature(s)}
   </div>
   <aside class="side">
     <div class="side-card"><h3>Species</h3>${speciesTags(s)}</div>
+    ${hasRoute(`/${s.slug}/access/`) ? `<div class="side-card"><h3>Access and youth</h3><a href="/${s.slug}/access/">Places to hunt →</a><a href="/${s.slug}/youth/">Youth hunting →</a></div>` : ''}
     <div class="side-card"><h3>Data year</h3><p>${dataYearLabel(s)}</p><a href="/data-status/">Data status</a></div>
     ${links.length ? `<div class="side-card"><h3>Official ${esc(s.agencyShort)} links</h3>${links.map(([l, u]) => extLink(u, l)).join('')}</div>` : ''}
     <div class="side-card"><h3>Official sources</h3><p>${esc(s.agency)}</p><a href="/sources/${s.slug}/">${esc(s.name)} sources →</a></div>

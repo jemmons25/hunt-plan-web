@@ -413,6 +413,7 @@ ${band}
   <aside class="side">
     <div class="side-card"><h3>Species</h3><ul class="tags">${arr(s.species).map((x) => `<li>${esc(cap(x))}</li>`).join('')}</ul></div>
     <div class="side-card"><h3>Point system</h3><p>${esc(s.pointSystem)}</p>${linkIf('/plan/', '<a href="/plan/">Plan your points →</a>')}</div>
+    ${linkIf(`/${s.slug}/access/`, `<div class="side-card"><h3>Access and youth</h3><a href="/${s.slug}/access/">Places to hunt →</a><a href="/${s.slug}/youth/">Youth hunting →</a></div>`)}
     <div class="side-card"><h3>Data year</h3><p>${s.dataYear ? `${esc(s.dataYear)} data` : 'Data Coming Soon'}</p><a href="/data-status/">Data status</a></div>
     <div class="side-card"><h3>Official ${esc(s.agencyShort)} site</h3><a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agency)}</a></div>
     <div class="side-card"><h3>Official sources</h3><p>${esc(plural(arr(s.sources).length, 'agency document'))} on this page</p><a href="/sources/${s.slug}/">${esc(s.name)} sources →</a></div>

@@ -1,0 +1,729 @@
+{
+ "state": "new-mexico",
+ "checked": "2026-12-25",
+ "access": [
+  {
+   "name": "Open Gate Program",
+   "kind": "walk-in",
+   "what": "The Department leases private land for public hunting, fishing and trapping, and pays for right-of-way across private land to public land. Most properties allow two guests per licensee, ban camping and fires, and are open from two hours before to two hours after sunrise/sunset.",
+   "who": "Properly licensed sportspersons; big game may be limited to drawn hunters by species and GMU.",
+   "how": "Pick a property in the Property Locator table and enter at the signed entrance during the agreed seasons; no written permission or special use permit is needed.",
+   "cost": "No fee on the property; funded by the Habitat Management and Access Validation",
+   "size": "24 property rows in the table marked 'Updated 11-19-2026' (includes fishing and access-only). Page text still says 'For the 2022-2023 License Year, the Open Gate program has 26 active properties.'",
+   "season": "Per property; most agreements run April 1 to March 31",
+   "units": "Table lists GMUs 2B, 8 & 43, 16A, 16E, 17, 18, 24, 27, 32, 33, 36, 40, 42, 45, 46, 51A, 55A, 55B",
+   "species": [
+    "dove",
+    "quail",
+    "pheasant",
+    "sandhill crane",
+    "waterfowl",
+    "spring turkey",
+    "fall turkey",
+    "pronghorn",
+    "deer",
+    "javelina",
+    "cougar",
+    "bighorn sheep",
+    "furbearers"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/hunting/maps/open-gate-program/",
+   "map_url": "https://nmdgf.maps.arcgis.com/apps/webappviewer/index.html?id=7415ec21fc974b60b05cad50a3b82e56",
+   "quote": "No fee or special use permit is required to hunt, fish, or trap on an Open Gate property.",
+   "page_date": "2026-10-07"
+  },
+  {
+   "name": "Elk Private Lands Use System (EPLUS)",
+   "kind": "ranch-permit",
+   "what": "The Department gives a share of elk hunting opportunity to qualifying private landowners. Primary and Special Zone landowners get authorizations they may sell, barter or trade; Secondary Zone licenses are over the counter with a landowner's ranch code, unlimited in number.",
+   "who": "Residents and nonresidents (different fees); Junior/Senior license not issued to nonresidents. A hunter may not hold both a private-land and a public-draw elk license in one year.",
+   "how": "Get an authorization number or ranch code from a participating landowner (Primary/Special lists are on the page), then buy the private-land elk license.",
+   "cost": "Antlerless $79 R / $582 NR; Mature-Bull or Either-Sex $109 / $782; Quality Antlerless $79 / $1,007; Quality Mature-Bull or Either-Sex $109 / $1,007; Junior/Senior $79 / Not Issued. Price of the authorization itself is private and not published.",
+   "season": "Unit-wide follows the unit's draw hunts; Special and Secondary ranch-only: Sept. 1-24 archery, any 5 consecutive days Oct. 1-Dec. 31 rifle (fact sheet Rev. 08/2026)",
+   "units": "Primary, Special (GMU 54 west of NM 199, and 55A) and Secondary zones",
+   "species": [
+    "elk"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/hunting/maps/eplus/",
+   "map_url": "https://nmdgf.maps.arcgis.com/apps/webappviewer/index.html?id=9be4fa42a53c4158b6588d157714b17c",
+   "quote": "Through EPLUS the New Mexico Department of Wildlife distributes a portion of the State’s elk hunting opportunity to qualifying private landowners.",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "EPLUS Unit-Wide ranches",
+   "kind": "ranch-permit",
+   "what": "Primary Zone ranches that chose the unit-wide option open their whole ranch to elk hunters for each public elk hunt. No camping; vehicle access may be restricted equally for all.",
+   "who": "Holders of a public draw elk license or a private-land unit-wide elk license in the same GMU.",
+   "how": "Find the ranch on the unit-wide map and enter during your licensed dates (scouting two days before); no notice to the landowner is needed.",
+   "cost": "No access charge stated; page says hunters are allowed free access",
+   "season": "Public elk hunts; map updated each year in early August",
+   "units": "Primary Management Zone",
+   "species": [
+    "elk"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/hunting/maps/eplus/",
+   "map_url": "https://experience.arcgis.com/experience/6079aed4c8c347dd924111e8bfb91861",
+   "quote": "Unit-wide private ranches are open during each public elk hunt for the sole purpose of hunting elk.",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Private-Land Only Licenses and Landowner Ranch Registration (deer, pronghorn, oryx, Barbary sheep)",
+   "kind": "ranch-permit",
+   "what": "Landowners register a ranch each year to get a ranch code; hunters need the code to buy a private-land only license. The license is not limited to that ranch, but written permission is needed on every private property and it is not valid on public land.",
+   "who": "Residents and nonresidents; Junior/Senior private-land deer license not issued to nonresidents.",
+   "how": "Get a ranch code from a registered landowner, then buy the license online, by phone, at vendors or NMDOW offices.",
+   "cost": "Deer Standard $53 R / $385 NR; Deer Quality $53 / $610; Deer Junior/Senior $28 / Not Issued; Pronghorn $63 / $410; Oryx $178 / $1,610",
+   "season": "By private-land hunt code",
+   "units": "GMUs by hunt code; private-land deer in 2A, 2B, 2C, 4 and 5A uses the separate process below",
+   "species": [
+    "deer",
+    "pronghorn",
+    "oryx",
+    "Barbary sheep"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "map_url": "https://experience.arcgis.com/experience/f89be70b30f945a0bfb811b419844807",
+   "quote": "All landowners who intend to allow private land-only hunting for deer, pronghorn, oryx and Barbary sheep must register their property annually with the Department to obtain a ranch code.",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Private-Land Only Deer Hunting in Units 2A, 2B, 2C, 4 and 5A",
+   "kind": "ranch-permit",
+   "what": "In these units a private-land deer hunter needs a landowner's authorization code and hunt code and must go through the public draw. Unit 5A public-land license holders may not hunt private land at all.",
+   "who": "Draw applicants with a landowner authorization; in 5A only one person per application.",
+   "how": "Get the codes from the landowner and apply in the draw by March 17, 2027.",
+   "units": "2A, 2B, 2C, 4, 5A",
+   "species": [
+    "deer"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "quote": "To hunt deer only on private land in these units, hunters must obtain an authorization code and a hunt code from the landowner and must apply through the regular public draw.",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Ranch-wide Agreements (Pronghorn)",
+   "kind": "permission",
+   "what": "A landowner enrolls deeded and public-leased acres as one ranch open to public-draw pronghorn hunters, and receives pronghorn license authorizations for it.",
+   "who": "Public-draw pronghorn license holders.",
+   "how": "Hunt a listed ranch in your unit on your draw license.",
+   "size": "Ranch-wide List on the pronghorn page has 12 ranches (no year printed)",
+   "units": "List shows GMUs 12, 15, 16, 18, 33, 37, 38, 50",
+   "species": [
+    "pronghorn"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "map_url": "https://nmdgf.maps.arcgis.com/apps/instant/basic/index.html?appid=ce3201db9f8c4e449e27065d16ecdafc",
+   "quote": "landowners to enroll their ranch’s private-deeded and public-leased acres as one",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Unitization Agreements",
+   "kind": "permission",
+   "what": "Agreements among landowners, NMDOW, the State Land Office and/or BLM in which some State Trust or BLM land is closed as if private and the ranch's private land opens to public hunters.",
+   "who": "Hunters with a valid license for the season and species named in each agreement; permission from the lessee is needed on the closed BLM/State Trust parcels.",
+   "how": "Read the ranch's agreement map, follow posted signs and hunt the opened private land.",
+   "size": "Unitized ranch page lists 7 agreements for 2026-2027 (3 Rivers, Armstrong, Brown Brothers, Carey Well, I Bar X, Pajarito, Stoval)",
+   "units": "18, 32, 36, 37, 38, 39",
+   "species": [],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "map_url": "https://wildlife.dgf.nm.gov/hunting/maps/unitized-ranch/",
+   "quote": "These agreements increase public hunting access during the hunting season to previously inaccessible areas",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "State Trust Land access (State Wildlife Commission / Commissioner of Public Lands agreement)",
+   "kind": "state-land",
+   "what": "Licensees may hunt protected species on legally accessible State Trust Land, scout 14 days before the season, take up to three guests and camp at designated sites with the agricultural lessee's permission. Vehicles only on established open roads; some areas are unavailable.",
+   "who": "NMDOW licensees, during the seasons their licenses are valid. Trapping not allowed. Private-land only licenses may not be used.",
+   "how": "Check the State Land Office hunting access map and enter by public road, open established road or lawfully accessed adjacent land.",
+   "season": "Agreement: unitized ranch page says easement secured through March 31, 2028",
+   "species": [
+    "big game",
+    "small game",
+    "turkey",
+    "protected furbearers"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "map_url": "https://mapservice.nmstatelands.org/HuntingInformation/",
+   "quote": "provides access for hunting and fishing of protected species on State Trust Land by NMDOW licensees during the seasons for which their licenses are valid.",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "State Wildlife Commission Lands / Wildlife Management Areas (WMAs)",
+   "kind": "wildlife-area",
+   "what": "All WMAs are closed to hunting unless listed as open in the rule booklet. Up to three guests; camping and vehicles only where designated.",
+   "who": "Licensed hunters. Only New Mexico residents may apply for big-game, upland or turkey draw hunts held only on WMAs.",
+   "how": "Hold the license for a season listed for that WMA plus an HMAV.",
+   "cost": "HMAV $4 plus license",
+   "units": "By WMA; see booklet listings by species and GMU",
+   "species": [
+    "big game",
+    "turkey",
+    "upland game",
+    "waterfowl",
+    "dove"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "map_url": "https://wildlife.dgf.nm.gov/conservation/state-game-commission-lands/",
+   "quote": "Only New Mexico residents may apply for big-game, upland-game or turkey draw hunts held",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Habitat Management and Access Validation (HMAV)",
+   "kind": "other",
+   "what": "Required validation for hunting, fishing and trapping; the money leases private land, opens landlocked public land and maintains Commission property.",
+   "who": "All hunters except age 17 and younger and resident 100% disabled veteran card holders (also resident anglers 70+).",
+   "how": "Bought once per license year; added automatically with the first license purchase if required.",
+   "cost": "$4 resident and nonresident",
+   "species": [],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "quote": "Funds from the sale are used to lease access to private lands for public use, provide",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Habitat Stamp",
+   "kind": "other",
+   "what": "Required to hunt or fish on U.S. Forest Service and BLM lands; funds habitat work.",
+   "who": "Hunters and anglers, with age and disabled-veteran exceptions; not required on withdrawn BLM lands in Unit 28, other public property or private property.",
+   "how": "Buy it once per license year and carry it in the field.",
+   "cost": "$10 resident and nonresident",
+   "species": [],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "quote": "Hunters and anglers must purchase and possess a current Habitat Stamp for U.S.",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Vehicle Use: Driving Off-Road or on a Closed Road",
+   "kind": "travel-management",
+   "what": "During protected-species seasons it is unlawful to drive off established roads or on closed roads on public land with a licensed hunter in the vehicle, and on private land without written permission. 'Public land' includes unitization, ranch-wide, unit-wide and Department-paid access lands.",
+   "who": "All hunters, anglers and trappers.",
+   "how": "Stay on established open roads; snowmobile and retrieval exceptions apply where areas are not closed to vehicles.",
+   "species": [],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "quote": "During the seasons established for any protected species, it is unlawful to drive or ride in a",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Written permission to hunt private land (Landowner-Sportsperson Agreement / Criminal Trespass)",
+   "kind": "permission",
+   "what": "Written permission is required to enter private land to hunt. It is not required on property in a unitization, paid-access, unit-wide or ranch-wide agreement for the species hunted.",
+   "who": "Everyone.",
+   "how": "Get the landowner's signature on the downloadable form or the booklet's clip-out agreement and carry it.",
+   "species": [],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "map_url": "https://wildlife.dgf.nm.gov/download/written-permission-to-hunt-private-land/",
+   "quote": "Hunters must possess written permission before entering private lands",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Youth-only waterfowl hunts at Bernardo WMA (Bernardo Youth Hunt Unit)",
+   "kind": "wildlife-area",
+   "what": "A WMA unit reserved for resident youth waterfowl hunters and guests; blinds first-come, first-served until 1 p.m. with a non-hunting supervising adult.",
+   "who": "Residents; youth 17 or younger with an adult 18 or older; at least half of each blind (max four) must be youth.",
+   "how": "Arrive and take a blind on an open day.",
+   "units": "Bernardo WMA",
+   "species": [
+    "waterfowl"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2026-2027-new-mexico-migratory-game-bird-hunting-rules-and-info/?wpdmdl=55779",
+   "quote": "The Bernardo Youth Hunt Unit is open for waterfowl hunts for resident youth and their"
+  },
+  {
+   "name": "WMA pheasant draw permit hunts (W.S. Huey, Bernardo, Jackson Lake)",
+   "kind": "reservation",
+   "what": "Drawn permits are required for all pheasant hunts on W.S. Huey and for youth-only pheasant hunts on Bernardo and Jackson Lake WMAs.",
+   "who": "Resident only (heading of the section); youth hunts need a non-hunting adult.",
+   "how": "Apply online or by phone by August 11, then buy a Game-Hunting License if drawn.",
+   "season": "2027: Bernardo youth Oct. 16; Huey and Jackson Lake youth Dec. 4; Huey open Dec. 11",
+   "units": "W.S. Huey, Bernardo, Jackson Lake WMAs",
+   "species": [
+    "pheasant"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "quote": "Permits (issued by drawing) are required for all pheasant hunts on W.S. Huey and",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Valle Vidal (Carson National Forest) draw-only hunting",
+   "kind": "other",
+   "what": "Deer, elk, bear and turkey hunting is by draw only; closed to all small-game hunting. No off-road travel; camping only in campgrounds or more than half a mile from the road.",
+   "who": "Drawn hunters; some once-in-a-lifetime and youth hunt limits.",
+   "how": "Apply for a Valle Vidal hunt code in the draw.",
+   "season": "West side closed May 1-June 30; east side closed Jan. 1-March 31",
+   "units": "Valle Vidal unit",
+   "species": [
+    "deer",
+    "elk",
+    "bear",
+    "turkey"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "quote": "The Valle Vidal unit is open",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Valles Caldera National Preserve hunting (federal, listed by NMDOW)",
+   "kind": "reservation",
+   "what": "Unit 6B is closed to hunting and trapping except elk and turkey draw hunts; hunters need a special-use permit and orientation.",
+   "who": "Drawn elk and turkey hunters.",
+   "how": "Draw the hunt, get the permit and attend orientation.",
+   "cost": "$35 special-use permit and $25 7-day entrance fee (NPS passes waive the entrance fee)",
+   "units": "6B",
+   "species": [
+    "elk",
+    "turkey"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "map_url": "https://nps.gov/vall/index.htm",
+   "quote": "Hunters must obtain a",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Fort Bliss / McGregor Range access pass (military, listed by NMDOW)",
+   "kind": "reservation",
+   "what": "All hunters and guests on Fort Bliss need an access pass and proof of hunter education; Unit 28 big game is draw only.",
+   "who": "All hunters and guests; mentor-youth hunters are not eligible.",
+   "how": "Get the pass at ftbliss.isportsman.net.",
+   "cost": "$100 access pass",
+   "units": "28, parts of 19 and 34",
+   "species": [
+    "big game"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "map_url": "https://ftbliss.isportsman.net/",
+   "quote": "including all of Unit 28 and portions of Unit 19 and Unit 34, are required to purchase",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Military reservations and other controlled lands (WSMR, Kirtland AFB and others)",
+   "kind": "other",
+   "what": "Some military lands allow hunting with their permission and may charge fees or cancel hunts. National parks and state parks are closed unless named; wildlife refuges are closed unless federal rules open them.",
+   "who": "Hunters with permission from the land manager.",
+   "how": "Contact the installation for access conditions before the hunt.",
+   "cost": "WSMR access fees printed differ by hunt ($60, $160 and $185 appear); Jornada $150",
+   "units": "Closures possible in parts of GMUs 10, 13, 18, 19, 20, 28 and 34",
+   "species": [
+    "oryx"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "quote": "Hunters must obtain permission and conditions of access directly",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Marquez/LBar Wildlife Management Area",
+   "kind": "wildlife-area",
+   "what": "Reached by an easement road or from Cibola National Forest land. Closed during WMA draw hunts for turkey, deer and elk except to draw license holders and their guests.",
+   "who": "Licensed hunters; special draw hunters are emailed access instructions.",
+   "how": "Apply for the LBar WMA draw hunt, or hunt other open seasons per the booklet.",
+   "season": "General recreation closed Nov 15-June 30 (upper) and Nov 15-May 15 (lower)",
+   "species": [
+    "turkey",
+    "deer",
+    "elk"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/wp-content/uploads/2024/08/MarquezLBar-Access-for-Website-01_02_2024.pdf",
+   "quote": "WMA is closed to access during WMA draw hunts for turkey, deer, and elk, except for"
+  },
+  {
+   "name": "White Sands Missile Range access",
+   "kind": "permission",
+   "what": "Military range with its own access conditions; oryx hunters may be charged an access fee and population-management applicants need a security-sponsor code.",
+   "who": "Contact the range; hunter education required for all ages.",
+   "how": "Contact White Sands Missile Range for access information before applying or hunting.",
+   "cost": "\"White Sands Missile Range ($185), Ft. Bliss ($100) and Jornada Experimental Range ($150) may charge an access fee to all oryx hunters.\"",
+   "species": [
+    "oryx"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "quote": "may charge an access fee to all oryx hunters."
+  },
+  {
+   "name": "Population Management Hunts",
+   "kind": "other",
+   "what": "Hunts, mostly for female animals in specific areas, offered to draw applicants who selected the 5th choice and did not draw; the hunter is contacted if a hunt is scheduled.",
+   "who": "Draw applicants for that species.",
+   "how": "Select the 5th-choice option on the draw application.",
+   "cost": "Appropriate license fee; some ranges may charge access fees",
+   "species": [
+    "Barbary sheep",
+    "bighorn sheep",
+    "deer",
+    "elk",
+    "ibex",
+    "oryx",
+    "pronghorn"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "quote": "White Sands Missile Range (WSMR): To be eligible for population management"
+  },
+  {
+   "name": "Habitat Protection Act road closures",
+   "kind": "travel-management",
+   "what": "Motor vehicles may not be used on roads closed under the Habitat Protection Act or other federal rule.",
+   "who": "All hunters.",
+   "how": "Check closures with the land agency before using Forest Service or BLM roads.",
+   "species": [],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "quote": "to use vehicles in areas closed under the Habitat Protection Act."
+  }
+ ],
+ "youth": [
+  {
+   "name": "Youth-Only Hunts (draw)",
+   "kind": "youth-hunt",
+   "what": "Draw hunts limited to youth; a hunter education or mentor-youth number is needed.",
+   "ages": "17 or younger on opening day",
+   "who": "Residents and nonresidents, except hunts printed as resident only; antlerless elk and WMA-only hunts are resident only",
+   "how": "Apply for the youth hunt code in the big game draw (turkey and bear have their own draws).",
+   "cost": "Same draw fees as the license for the species, except Junior elk and deer resident fees",
+   "dates": "2027 big game deadline March 17, 2027; turkey Feb. 10, 2027",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn",
+    "javelina",
+    "turkey",
+    "oryx",
+    "ibex",
+    "bighorn sheep",
+    "bear"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "quote": "To qualify for youth-only hunts, applicants must be 17 years of age or younger on",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Youth Encouragement Elk Hunts",
+   "kind": "youth-hunt",
+   "what": "Antlerless elk licenses sold online first come, first served, not drawn. For the first 14 days only resident youth who applied and drew no deer, elk, pronghorn, ibex, oryx, Barbary or bighorn license may buy; leftovers go to any youth eligible to buy an elk license.",
+   "ages": "Youth",
+   "who": "Residents first 14 days; then any eligible youth (nonresident fee is printed)",
+   "how": "Buy online by hunt code; sale closes 14 days before each hunt.",
+   "cost": "$70 resident, $573 non-resident (2027-28); $67 resident, $563 non-resident (2026-27)",
+   "dates": "2027-28: Nov. 27 - Dec. 1 and Dec. 26-30; 2026-27: Nov. 28-Dec. 2 and Dec. 26-30",
+   "species": [
+    "elk"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "quote": "Only eligible resident youth hunters who have submitted a valid application for a",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Mentor-Youth Hunter Program",
+   "kind": "mentored",
+   "what": "A first-time youth without hunter education passes an online quiz and hunts under a mentor, within sight and hearing. Ages 8-9 small game only; ages 10-17 deer, pronghorn, turkey, javelina and small game. Once only, two license years. Not valid on White Sands Missile Range or Fort Bliss.",
+   "ages": "8-17",
+   "who": "Residents and nonresidents not distinguished on the pages read; mentor must be 18 or older with a Game-Hunting License",
+   "how": "Youth and mentor each take the 25-question quiz through their NMDOW accounts (80% to pass).",
+   "species": [
+    "deer",
+    "pronghorn",
+    "turkey",
+    "javelina",
+    "small game"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "quote": "years of age may hunt small game only. Mentor-youth hunters 10",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Youth Hunter Education rule",
+   "kind": "education",
+   "what": "Every hunter 17 and younger needs a hunter education number or a mentor-youth number before buying a Game-Hunting License. Online course from age 9; other states' numbers are not accepted for hunters under 9. Bowhunter education is not required.",
+   "ages": "17 and younger",
+   "who": "All",
+   "how": "Take an online or instructor-led course (traditional, or field day for 10 and older).",
+   "cost": "Some online vendors charge a fee",
+   "species": [],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "quote": "Before purchasing a Game-Hunting License, all hunters 17 years of age and younger",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Junior licenses (reduced fee)",
+   "kind": "license",
+   "what": "Game-Hunting $10 resident / $20 nonresident; Game-Hunting & Fishing $15 resident (not issued to nonresidents); private-land deer $28 resident; draw deer $35 resident; draw elk A, MB or ES $70 resident; private-land elk Junior/Senior $70 resident; Junior Trapper $20 resident (ages 12-17).",
+   "ages": "17 and younger at time of purchase",
+   "who": "Only the Game-Hunting License is issued to nonresident juniors",
+   "how": "Buy online, by phone, at vendors or NMDOW offices, or through the draw application.",
+   "cost": "See what (2027-28 prices)",
+   "dates": "For purchases on or after April 1, 2027",
+   "species": [
+    "deer",
+    "elk",
+    "small game"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "quote": "Junior Game-Hunting License 1  $10  $20",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Once-in-a-Youth hunts (Valle Vidal elk, Florida Mountains ibex, White Sands oryx)",
+   "kind": "draw-advantage",
+   "what": "Youth-only licenses that can be drawn once. Holding a Valle Vidal once-in-a-youth license does not block the adult once-in-a-lifetime one. The Valle Vidal youth antlerless hunt is resident only.",
+   "ages": "17 or younger",
+   "who": "Antlerless Valle Vidal: residents only",
+   "how": "Apply for the youth hunt code in the draw.",
+   "species": [
+    "elk",
+    "ibex",
+    "oryx"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "quote": "Once-in-a-Youth Mature Bull: Only hunters 17 years or younger who have never",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Youth-only bighorn sheep licenses",
+   "kind": "draw-advantage",
+   "what": "A youth may draw one youth-only Rocky Mountain ram and one youth-only desert ram license, in addition to the lifetime limits for ram licenses.",
+   "ages": "17 or younger on the first day of the hunt",
+   "who": "Not limited by residency in the text read",
+   "how": "Apply in the bighorn draw by March 17, 2027.",
+   "cost": "Ram $160 resident / $3,523 nonresident",
+   "dates": "2027: Aug. 20-29, Oct. 2-6, Nov. 19-28",
+   "species": [
+    "bighorn sheep"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "quote": "one youth-only Rocky Mountain bighorn sheep ram license and one youth-only",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Youth-Only Spring OTC License Hunt (turkey)",
+   "kind": "season",
+   "what": "Early spring turkey weekend for youth in all open units; draw-permit areas are closed to it.",
+   "ages": "17 or younger",
+   "who": "Residents and nonresidents",
+   "how": "Buy a turkey license over the counter.",
+   "cost": "$35 resident, $125 non-resident (turkey license)",
+   "dates": "April 9-11, 2027; April 10-12, 2026",
+   "species": [
+    "turkey"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "quote": "An early youth-only turkey hunt is available April 9-11 in all open units for spring",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Youth-only private-land elk season dates (primary management zone)",
+   "kind": "season",
+   "what": "Ranch-only youth season dates on private land in the primary elk management zone.",
+   "ages": "17 or younger",
+   "how": "Get written permission or an authorization from the landowner and buy a private-land elk license.",
+   "dates": "2027: Oct. 16-20 (unit 34), Oct. 9-13 (13, 15, 17); 2026: Oct. 10-14",
+   "species": [
+    "elk"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "quote": "Youth Only Season Dates",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Youth-only Pheasant Hunts (Bernardo, W.S. Huey, Jackson Lake WMAs)",
+   "kind": "youth-hunt",
+   "what": "Three drawn youth pheasant hunts; youth need a Game-Hunting License and a non-hunting adult. Up to two hunters per application.",
+   "ages": "17 or younger",
+   "who": "Residents only",
+   "how": "Apply online or by phone by August 11.",
+   "cost": "$7 resident application fee plus Game-Hunting License ($10 junior)",
+   "dates": "2027: Oct. 16 (Bernardo), Dec. 4 (Huey, Jackson Lake)",
+   "species": [
+    "pheasant"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "quote": "Three youth-only pheasant hunts are available by drawing. Youth hunters must have",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Youth Sandhill Crane Hunt (MRGV)",
+   "kind": "youth-hunt",
+   "what": "Drawn youth-only crane hunt on Bernardo or Casa Colorada WMA; 24 permits, bag and possession 3.",
+   "ages": "17 or younger",
+   "who": "Residents only",
+   "how": "Apply in the crane draw; up to two per application.",
+   "cost": "$7 resident application fee",
+   "dates": "Nov. 21, 2026",
+   "species": [
+    "sandhill crane"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2026-2027-new-mexico-migratory-game-bird-hunting-rules-and-info/?wpdmdl=55779",
+   "quote": "Youth Sandhill Crane Hunt (residents only)"
+  },
+  {
+   "name": "Federal Youth Waterfowl Days",
+   "kind": "season",
+   "what": "Youth-only duck and coot days (plus gallinules in the Pacific Flyway); an adult 18 or older accompanies and may not hunt ducks. Hunters 16 and older need a federal Duck Stamp. Several WMAs open.",
+   "ages": "17 or younger",
+   "who": "Residents and nonresidents",
+   "how": "Hunt on those dates with a license; no special permit.",
+   "dates": "2026: Oct. 3-4, Oct. 24-25 (Central); Oct. 10-11 (Pacific)",
+   "species": [
+    "waterfowl"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2026-2027-new-mexico-migratory-game-bird-hunting-rules-and-info/?wpdmdl=55779",
+   "quote": "Youth hunters must be 17 years of age or younger and fully licensed (a special hunt permit"
+  },
+  {
+   "name": "Youth Waterfowl Hunts at Bernardo (Youth Unit)",
+   "kind": "youth-hunt",
+   "what": "Youth unit with first-come blinds for youth and guests; at least half of each blind must be youth.",
+   "ages": "Youth",
+   "who": "Residents only",
+   "how": "Pick a blind from half an hour before sunrise to 1 p.m.; adult 18 or older supervises and does not hunt.",
+   "species": [
+    "waterfowl"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2026-2027-new-mexico-migratory-game-bird-hunting-rules-and-info/?wpdmdl=55779",
+   "quote": "The Bernardo Youth Hunt Unit is open for waterfowl hunts for resident youth and their"
+  },
+  {
+   "name": "Draw License Donations to youth",
+   "kind": "other",
+   "what": "A big game license that cannot be refunded or transferred can be given through a Commission-approved nonprofit to a youth (also resident veterans or first responders).",
+   "ages": "17 or younger on the first day of the hunt",
+   "who": "Residency limit is printed for veterans and first responders, not youth",
+   "how": "Contact an approved nonprofit organization that promotes hunting.",
+   "species": [],
+   "url": "https://wildlife.dgf.nm.gov/hunting/applications-and-draw-information/hunting-license-donations/",
+   "quote": "Youth recipient must be 17 or younger on the first day of the hunt",
+   "page_date": "2026-06-04"
+  },
+  {
+   "name": "Bosque del Apache NWR youth spring turkey hunt (federal refuge)",
+   "kind": "youth-hunt",
+   "what": "The 2027 book says the refuge hunt is suspended while capacity is evaluated; information expected February 2027.",
+   "ages": "17 and younger",
+   "how": "Check the refuge page in February 2027.",
+   "dates": "April and May 2027 if held",
+   "species": [
+    "turkey"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "quote": "Youth Spring Turkey Hunt Suspended",
+   "page_date": "2026-12-11"
+  },
+  {
+   "name": "Hunter Education Camps",
+   "kind": "clinic",
+   "what": "Department hunter education camps; the advanced camp was marked full when read.",
+   "ages": "At least 10",
+   "how": "Register with an NMDOW customer number and finish homework first.",
+   "species": [],
+   "url": "https://wildlife.dgf.nm.gov/education/hunter-education/",
+   "quote": "all participants must be at least 10 years of age or older",
+   "page_date": "2026-12-23"
+  },
+  {
+   "name": "Skills Camps (hunting, fishing, shooting)",
+   "kind": "clinic",
+   "what": "Weekend camps for new hunters, anglers and shooters; youth need hunter education or a mentor-youth number for hunting camps. Aimed at families and newcomers, not youth only.",
+   "ages": "All; 17 and under need certificate for hunting camps",
+   "how": "Check the events calendar.",
+   "species": [],
+   "url": "https://wildlife.dgf.nm.gov/education/skills-camps/",
+   "quote": "Youth 17 and under must have a valid Hunter Education certificate or a Mentored Youth certificate",
+   "page_date": "2026-09-09"
+  },
+  {
+   "name": "Youth Hunter Education Challenge (YHEC)",
+   "kind": "education",
+   "what": "Yearly competition in 8 events at the NRA Whittington Center in Raton for youth who finished hunter education.",
+   "ages": "Youth, by age class",
+   "how": "Register at the New Mexico YHEC site.",
+   "cost": "FREE",
+   "dates": "First weekend of June",
+   "species": [],
+   "url": "https://wildlife.dgf.nm.gov/education/shooting-program/",
+   "quote": "Each year on the first weekend of June, youth from around the state compete in the Youth Hunter Education Challenge",
+   "page_date": "2026-10-29"
+  },
+  {
+   "name": "National Archery in the Schools Program",
+   "kind": "education",
+   "what": "School archery program.",
+   "ages": "Grades 4 and up are named in the curricula",
+   "how": "Through participating schools.",
+   "species": [],
+   "url": "https://wildlife.dgf.nm.gov/education/archery/",
+   "quote": "The National Archery in Schools Program introduces students to competitive archery at school",
+   "page_date": "2022-11-21"
+  },
+  {
+   "name": "Youth-only off-range oryx hunts",
+   "kind": "youth-hunt",
+   "what": "Monthly statewide off-range oryx hunt codes for youth only; not once-in-a-lifetime.",
+   "ages": "17 or younger",
+   "who": "Per hunt code",
+   "how": "Apply in the draw.",
+   "dates": "June 2026 through March 2027, month by month (ORX-1-205 to ORX-1-224)",
+   "species": [
+    "oryx"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2026-2027-new-mexico-hunting-rules-and-info/?wpdmdl=52826",
+   "quote": "Any Legal – Youth Only Jun. 1-30 ORX-1-205 S 24 ES",
+   "page_date": "2026-2027 rules booklet"
+  },
+  {
+   "name": "Once-In-A-Youth ibex license (IBX-1-103)",
+   "kind": "draw-advantage",
+   "what": "One ibex license in the Florida Mountains for a youth who has not held an ibex youth license.",
+   "ages": "17 or younger",
+   "who": "Youth",
+   "how": "Apply in the draw for IBX-1-103.",
+   "dates": "Dec. 27, 2026-Jan. 10, 2027",
+   "species": [
+    "ibex"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2026-2027-new-mexico-hunting-rules-and-info/?wpdmdl=52826",
+   "quote": "in-a-youth. A youth hunter may apply for this once-in-a-youth draw license if she/he",
+   "page_date": "2026-2027 rules booklet"
+  },
+  {
+   "name": "Youth-only javelina hunt (JAV-1-100)",
+   "kind": "youth-hunt",
+   "what": "A statewide (except GMU 28) javelina draw hunt for youth only, 180 licenses.",
+   "ages": "17 or younger",
+   "who": "Youth",
+   "how": "Apply in the draw.",
+   "cost": "$65 resident, $178 nonresident (2027-28 draw javelina license)",
+   "dates": "Feb. 1-Mar. 31, 2027",
+   "species": [
+    "javelina"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2026-2027-new-mexico-hunting-rules-and-info/?wpdmdl=52826",
+   "quote": "GMU 28 / Youth Only",
+   "page_date": "2026-2027 rules booklet"
+  },
+  {
+   "name": "Junior Trapper License",
+   "kind": "license",
+   "what": "Furbearer license for resident youth; hunter education also required to hunt furbearers. Residents 11 and younger need no license.",
+   "ages": "12-17",
+   "who": "Residents (nonresident junior not issued)",
+   "how": "Buy over the counter.",
+   "cost": "$20 resident",
+   "dates": "2027-2028",
+   "species": [
+    "furbearers"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-over-the-counter-otc-license-fees/?wpdmdl=57206",
+   "quote": "Junior Trapper License $20 Not Issued"
+  },
+  {
+   "name": "Javelina Hunting Camp",
+   "kind": "clinic",
+   "what": "Beginner javelina hunt camp at Caballo Lake State Park for families and adults without experience. The same page also says it is free and open for adults 18 and older, so youth eligibility is unclear.",
+   "ages": "page is contradictory: \"families and adults\" and \"adults, 18 years of age and older\"",
+   "how": "Buy javelina license and stamps first, then register online.",
+   "cost": "workshop free; licenses and stamps extra",
+   "dates": "Feb. 26-28, 2027",
+   "species": [
+    "javelina"
+   ],
+   "url": "https://wildlife.dgf.nm.gov/event/javelina-hunting-camp/2027-02-26/",
+   "quote": "Open to families and adults with no hunting experience or no javelina hunting experience.",
+   "page_date": "2026-12-24"
+  }
+ ]
+}
