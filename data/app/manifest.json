@@ -1,10 +1,10 @@
 {
   "repo": "jemmons25/ORHUNTPLAN",
   "repoUrl": "https://github.com/jemmons25/ORHUNTPLAN",
-  "ref": "multi-state",
-  "commit": "b246335290f9444cbc4357bdd4eca1b1beee21bd",
-  "syncedAt": "2026-12-25T05:26:50.320Z",
-  "contentHash": "dbdc99aee424ad341e97efa1c69eaa8a467eca4c6c5b71dbc7fbbb73c7680451",
+  "ref": "claude/project-thread-6mtw2m",
+  "commit": "3c09833f8d1c8b64965d3998c6b0fb72bb476f6d",
+  "syncedAt": "2026-12-25T17:45:43.908Z",
+  "contentHash": "5434402b7a682a71bbd257758bf73fc2e060081b273f901ef3a5ffa979ebb365",
   "states": [
     {
       "slug": "idaho",
@@ -76,17 +76,17 @@
       "agency": "ODFW",
       "appVersion": "2.1.5",
       "build": "159",
-      "dataVersion": "2026.72-odfw-2025-harvest",
-      "verifiedAt": "2026-12-23",
-      "huntCount": 654,
-      "huntsShownInApp": 654,
+      "dataVersion": "2027.01-odfw-2027-regulations",
+      "verifiedAt": "2026-12-25",
+      "huntCount": 652,
+      "huntsShownInApp": 652,
       "years": [
-        2026
+        2027
       ],
       "unitCount": 69,
       "videoCount": 105,
       "videoPartCount": 315,
-      "sourceCount": 5,
+      "sourceCount": 6,
       "files": [
         "app/oregon/draw-odds.json",
         "app/oregon/extra/deerTransitionGuide.json",
@@ -113,15 +113,15 @@
         "app/oregon/videos.json",
         "app/oregon/wilderness.json",
         "sources/oregon.json",
-        "states/oregon/2026.json"
+        "states/oregon/2027.json"
       ],
-      "contentHash": "2eee9d9f4fb196a803ca7f1b2953288596725bae84ba62d5e1447b6494643c65",
+      "contentHash": "ca5a1c96a65798eb80dd951acd9735b5f3df48c673c5420a59c91f348d598380",
       "origin": {
         "repo": "jemmons25/ORHUNTPLAN",
         "repoUrl": "https://github.com/jemmons25/ORHUNTPLAN",
-        "ref": null,
-        "commit": "b34c35765d004ba2e57a9126dbef8e1135048ccb",
-        "syncedAt": "2026-12-23T23:45:39.690Z"
+        "ref": "claude/project-thread-6mtw2m",
+        "commit": "3c09833f8d1c8b64965d3998c6b0fb72bb476f6d",
+        "syncedAt": "2026-12-25T17:45:43.908Z"
       }
     }
   ]

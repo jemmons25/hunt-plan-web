@@ -1,12 +1,12 @@
 {
   "format": "huntplan-western-planner-source/1",
   "repo": "jemmons25/ORHUNTPLAN",
-  "commit": "b246335290f9444cbc4357bdd4eca1b1beee21bd",
+  "commit": "3c09833f8d1c8b64965d3998c6b0fb72bb476f6d",
   "copiedBy": "scripts/sync-western-planner.mjs",
   "note": "planner/*.js and planner/models/*.js copied unchanged with a header line; load.js node imports replaced by ./node-shim.js; tests in tests/western-planner/ with their \"../\" imports pointed at engine/western/.",
   "engine": {
     "planner/evaluate.js": {
-      "sha256": "c9d5d91cb229c0fc3cbd1c376cdf89a08c69a19c8b67d4ad301a0fd290be6a10"
+      "sha256": "7026462fc20d804e68f86c91bd089466b3bff59491eb6593fb06fc7e5f885959"
     },
     "planner/filters.js": {
       "sha256": "7ffb948c0ccf573b050931b882ea489bb216342ae3a6b1d05cf8d46eba19eabb"
@@ -18,7 +18,7 @@
       "sha256": "8eff508a15cb30ed8792a27b7e43fde548e22e587e270cf0eb9c8d538ef1559c"
     },
     "planner/load.js": {
-      "sha256": "b36dbce8869a2e721de1e22ce5c1d7597a3ed24de6cfed03fbe0b80ac6f61383",
+      "sha256": "a23513c036b8afc54bb99101116285abc77b36811d72e84cdb4ceb0d559d1efc",
       "patched": "node imports → ./node-shim.js"
     },
     "planner/models/bonus.js": {
@@ -55,7 +55,7 @@
       "sha256": "b015ae621df8d263c4a425f037b82416bdc9647f67ce064fafddb4b530c840b4"
     },
     "planner/plan.js": {
-      "sha256": "b949f238046a7f2c1ab7f89f5ce1db3a502cff0c66cbed456cb7cc029678cb50"
+      "sha256": "215de81ce07395dd00bfb94f51e61cdfe3a1c16be4a1c4b44df350b566defc75"
     },
     "planner/planner_shapes.js": {
       "sha256": "edf41881101709cc324cc1625437e42b81faa8ad1f4e33047d742809482346a9"
@@ -64,7 +64,7 @@
       "sha256": "a8b182c45a87efb723daafc76b473ac18dcbcf4ebb963d3ac561b0a28b4f7c58"
     },
     "planner/score.js": {
-      "sha256": "91994476b51c26f9f503fab9eb9e9bd3a50b508de11edcc2b7951f0ad7b0922a"
+      "sha256": "d08f209912cc64a551a51dfe5675ee477fd56b1e07e7f4fd0c3ce2b1a5c96551"
     },
     "planner/strategies.js": {
       "sha256": "5ac833a403c12ccb1191dd0ffa1370b180cd86a971442645ec43449f7ead879a"
@@ -76,6 +76,10 @@
   "tests": {
     "planner/test/ak.test.js": {
       "sha256": "bcae35ad8d8944cc54b092ec33e0c20e75cfd89f995dac20d60dbcf8a861e572",
+      "patched": "imports \"../\" → \"../../engine/western/\""
+    },
+    "planner/test/costs_party.test.js": {
+      "sha256": "1dfb1d30cccfad001ba93275f6743a6415930fb854ba78fcca7af9a2381d6552",
       "patched": "imports \"../\" → \"../../engine/western/\""
     },
     "planner/test/filters.test.js": {

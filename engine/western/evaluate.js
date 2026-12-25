@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/evaluate.js at b246335290f9444cbc4357bdd4eca1b1beee21bd by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/evaluate.js at 3c09833f8d1c8b64965d3998c6b0fb72bb476f6d by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // One hunt, one hunter: everything the filters, suggestions and plans need, each with the records it came
 // from. Rules come from the state's own files only (draws.json, planner.json); none is carried between states.
 import { computedLabel, costLabel, money, RESIDENCY_WORDS } from './labels.js';
@@ -372,6 +372,50 @@ function oncePerYear(c) {
   return c.period === 'annual' || /\b(first annual|once a year|per year)\b/i.test((c.required_for || []).join(' '));
 }
 
+// ---- When a fee is charged, and whether it comes back (planner.json fee_timing) ----
+// fee_timing: [{ cost_ids?, draw_ids?, charged, refundable_if_not_drawn (true | false | null), quote, source_url, page?, note? }],
+// the same items as the website's data/fees/<slug>.json. Without the list, costs are split by item as before.
+export const FEE_CHARGED = ['with application', 'only if drawn', 'at purchase', 'not stated'];
+const TIMING_NOT_STATED = Object.freeze({ charged: 'not stated', refundable: null, source: null });
+
+/**
+ * When one cost is charged for these draws. An entry naming the cost wins; an entry naming only draws speaks of that
+ * drawing's own charges, never of a yearly hunting license or stamp. (The website's costs.js feeTiming reads it the same way.)
+ */
+export function feeTimingFor(list, cost, drawIds = []) {
+  const items = Array.isArray(list) ? list.filter((x) => x && typeof x === 'object') : [];
+  const has = (x, k) => Array.isArray(x[k]) && x[k].length > 0;
+  const inDraw = (x) => !has(x, 'draw_ids') || x.draw_ids.some((d) => drawIds.includes(d));
+  const named = items.filter((x) => (x.cost_ids || []).includes(cost.key));
+  const own = !(cost.once_per_year && !cost.species);
+  const hit = named.find((x) => has(x, 'draw_ids') && inDraw(x)) || named.find((x) => !has(x, 'draw_ids'))
+    || (own ? items.find((x) => !has(x, 'cost_ids') && has(x, 'draw_ids') && inDraw(x)) : null);
+  if (!hit || !FEE_CHARGED.includes(hit.charged)) return TIMING_NOT_STATED;
+  return { charged: hit.charged, refundable: typeof hit.refundable_if_not_drawn === 'boolean' ? hit.refundable_if_not_drawn : null,
+    source: hit.quote || hit.source_url ? { quote: hit.quote || null, url: hit.source_url || null, page: hit.page ?? null } : null };
+}
+
+const cents = (n) => Math.round(n * 100) / 100;
+
+// An application fee the agency prints inside the tag price (Arizona's $13 / $15, New Mexico's $7 / $13).
+const isInsideFee = (c) => c.item === 'application fee' && (c.included_in_license_fee === true || /\balready inside\b|\bincluded in every draw license fee\b/i.test([c.name, c.agency_name, c.label].filter(Boolean).join(' ')));
+const tagIncludesFee = (c) => /nonrefundable application fee/i.test(String(c.includes || ''));
+
+/** The application fee inside this tag's printed price, or null. A state that marks its tags (includes) is read by the marks. */
+function insideFeeFor(costs, tag, resWord, drawIds) {
+  const marked = costs.some((c) => c.item === 'tag' && tagIncludesFee(c));
+  if (marked && !tag.fee_inside) return null;
+  return costs.find((c) => isInsideFee(c) && (c.residency === 'both' || c.residency === resWord) && toNumber(c.amount) !== null
+    && (!c.species || !tag.species || String(c.species).split(/[;,]/).some((sp) => speciesMatches(tag.species, sp.trim())))
+    // Where the fee names its draws, only a tag from one of those draws has it inside (not Arizona's hunter pool).
+    && (marked || [...(c.draw_ids || []), ...(c.required_for || [])].some((d) => drawIds.some((x) => sameSeries(x, d))))) || null;
+}
+
+/** "each further one": a price for a second license or tag, never part of the first one's cost (Montana Antelope B). */
+const isEachFurther = (c) => (c.required_for || []).some((r) => /\beach (further|additional)\b/i.test(String(r)));
+/** The record says one of several licenses is enough (Arizona: General Hunting or Combination). */
+const isEitherOr = (c) => /either this or|\(one of them\)|one license is needed/i.test(`${c.note || ''} ${c.required_for_words || ''}`);
+
 export function costFor(bundle, hunt, residency, drawIds, stepDrawIds, opts = {}) {
   const costs = (bundle.planner && bundle.planner.costs) || [];
   const resWord = residency === 'R' ? 'resident' : 'nonresident';
@@ -379,16 +423,27 @@ export function costFor(bundle, hunt, residency, drawIds, stepDrawIds, opts = {}
   // theirs alone and take the place of the plain nonresident item of the same kind and species (Alaska).
   const alien = !!opts.alien && residency !== 'R';
   const ids = [...drawIds, ...stepDrawIds, hunt.hunt_id, hunt.join_key];
-  const items = [];
+  const allDrawIds = [...new Set([...drawIds, ...stepDrawIds])];
+  let items = [];
+  const eachFurther = [];
+  const feesAsPrinted = allDrawIds.map((id) => bundle.drawsById.get(id)).filter(Boolean).map((d) => ({ draw_id: d.draw_id, fees: d.fees ?? null }));
   // A hunt_features line may name its costs (cost_ids / cost_keys, per residency); those are used as named.
   const f = hunt.features || {};
   const named = f.cost_ids || f.cost_keys || null;
-  const namedFor = (k) => (named && !Array.isArray(named) && Array.isArray(named[k]) && named[k].length ? named[k] : null);
-  const namedIds = named ? (Array.isArray(named) ? named : ((alien && namedFor('nonresident_alien')) || named[resWord] || named[residency] || [])) : null;
+  const listOf = (k) => (named && !Array.isArray(named) && Array.isArray(named[k]) && named[k].length ? named[k] : null);
+  const namedIds = named ? (Array.isArray(named) ? named : ((alien && listOf('nonresident_alien')) || listOf(resWord) || listOf(residency) || [])) : null;
+  if (namedIds && !namedIds.length) {
+    // The state job looked at this hunt and tied no fee to it for this residency. That is an answer: nothing is
+    // matched and added up in its place (Alaska's two years of application fees were).
+    const other = listOf(residency === 'R' ? 'nonresident' : 'resident') || listOf(residency === 'R' ? 'NR' : 'R');
+    const who = residency === 'R' ? 'nonresidents' : 'residents';
+    return { known: false, not_applicable: !!other, fees_as_printed: feesAsPrinted,
+      reason: other ? `the fees recorded for this hunt are for ${who} only` : `no ${resWord} fees are recorded for this hunt${f.cost_ids_note ? ` (${f.cost_ids_note})` : ''}` };
+  }
   costs.forEach((c, i) => {
     if (!(c.residency === 'both' || c.residency === resWord)) return;
     if (c.nonresident_alien_only === true && !alien) return;
-    if (namedIds && namedIds.length) {
+    if (namedIds) {
       if (!namedIds.includes(c.cost_id) && !namedIds.includes(c.cost_key)) return;
     } else {
       const req = c.required_for || [];
@@ -396,37 +451,83 @@ export function costFor(bundle, hunt, residency, drawIds, stepDrawIds, opts = {}
       if (c.species && !speciesMatches(hunt.species, c.species)) return;
     }
     if (c.optional === true) return; // an optional point fee is shown with the point purchases, not added here
-    items.push({ nonresident_alien_only: c.nonresident_alien_only === true, item: c.item, name: c.name || c.agency_name || c.label || (c.required_for || []).find((r) => /\s/.test(String(r)) && /[a-z]/.test(String(r))) || (c.item ? `${c.item}${c.species ? ` (${c.species})` : ''}` : null) || c.note || (c.required_for || [])[0], note: c.note || null, required_for: c.required_for || [], species: c.species || null, amount: toNumber(c.amount), once_per_year: oncePerYear(c), key: c.cost_id || `${bundle.state}:${c.name || c.item}:${c.species || ''}:${resWord}`, source: c.source || null, record_id: `${bundle.state}/planner.json#costs[${i}]` });
+    const row = { nonresident_alien_only: c.nonresident_alien_only === true, item: c.item, name: c.name || c.agency_name || c.label || (c.required_for || []).find((r) => /\s/.test(String(r)) && /[a-z]/.test(String(r))) || (c.item ? `${c.item}${c.species ? ` (${c.species})` : ''}` : null) || c.note || (c.required_for || [])[0], note: c.note || null, required_for: c.required_for || [], species: c.species || null, amount: toNumber(c.amount), once_per_year: oncePerYear(c), key: c.cost_id || `${bundle.state}:${c.name || c.item}:${c.species || ''}:${resWord}`, source: c.source || null, record_id: `${bundle.state}/planner.json#costs[${i}]` };
+    // Read here, kept off the row's own fields: how the record describes itself.
+    Object.defineProperty(row, 'fee_inside', { value: tagIncludesFee(c) });
+    Object.defineProperty(row, 'either_or', { value: isEitherOr(c) });
+    Object.defineProperty(row, 'exact_draw', { value: (c.required_for || []).some((r) => ids.includes(r)) });
+    if (isEachFurther(c)) eachFurther.push(row); else items.push(row);
   });
+  if (!namedIds) {
+    // The same application fee recorded for two years of one drawing is one fee: this hunt's own year is kept.
+    const plain = (x) => `${x.species || ''}|${String(x.name || '').replace(/\b\d{4}\b/g, '')}`;
+    items = items.filter((x) => x.item !== 'application fee' || x.exact_draw || !items.some((y) => y !== x && y.item === x.item && y.exact_draw && plain(y) === plain(x)));
+  }
   if (alien) {
     const alienKinds = new Set(items.filter((x) => x.nonresident_alien_only).map((x) => `${x.item}|${x.species || ''}`));
-    for (let j = items.length - 1; j >= 0; j -= 1) {
-      const x = items[j];
-      if (!x.nonresident_alien_only && alienKinds.has(`${x.item}|${x.species || ''}`)) items.splice(j, 1);
-    }
+    items = items.filter((x) => x.nonresident_alien_only || !alienKinds.has(`${x.item}|${x.species || ''}`));
   }
-  const feesAsPrinted = [...new Set([...drawIds, ...stepDrawIds])].map((id) => bundle.drawsById.get(id)).filter(Boolean).map((d) => ({ draw_id: d.draw_id, fees: d.fees ?? null }));
   if (!items.length) return { known: false, reason: bundle.planner ? `planner.json has no ${resWord} costs for this hunt's draws` : 'no planner.json costs for this state', fees_as_printed: feesAsPrinted };
   // Several licenses named for one hunt are choices, not all needed (Montana: Big Game Combination or Elk
-  // Combination). The lowest is counted and the others are listed as "or".
+  // Combination). The lowest is counted and the others are listed as "or". Where no hunt names its licenses, only
+  // those whose record says "either this or" are choices (Arizona's General or Combination license).
   const isPrereq = (x) => /prerequisite|conservation|base hunting|every hunting license/i.test(`${x.name} ${x.note || ''} ${(x.required_for || []).join(' ')}`);
   // Only items the agency calls a license can be alternatives; fees, permits, stamps and validations are all added.
-  const choiceLicenses = items.filter((x) => /^licen[cs]e$/i.test(String(x.item || '')) && x.amount !== null && !isPrereq(x));
-  const alternatives = [];
-  if (namedIds && choiceLicenses.length > 1) {
-    const bySpend = [...choiceLicenses].sort((a, b) => a.amount - b.amount);
-    alternatives.push(...bySpend.slice(1));
-  }
+  const choiceLicenses = items.filter((x) => /^licen[cs]e$/i.test(String(x.item || '')) && x.amount !== null && !isPrereq(x) && (namedIds || x.either_or));
+  const alternatives = choiceLicenses.length > 1 ? [...choiceLicenses].sort((a, b) => a.amount - b.amount).slice(1) : [];
   const counted = items.filter((x) => !alternatives.includes(x));
-  const sum = (list) => list.reduce((a, x) => a + (x.amount || 0), 0);
-  const toApply = counted.filter((x) => x.item !== 'tag');
-  const ifDrawn = counted.filter((x) => x.item === 'tag');
-  return {
+  const total = (list) => { const n = cents(list.reduce((a, x) => a + (x.amount || 0), 0)); return { total: n, words: money(n), items: list }; };
+  const base = {
     known: true, items: counted, or_instead: alternatives.length ? alternatives.map((x) => ({ ...x, words: `or ${x.name} (${money(x.amount)})` })) : [], fees_as_printed: feesAsPrinted,
-    to_apply: { total: sum(toApply), words: money(sum(toApply)), items: toApply },
-    if_drawn: { total: sum(ifDrawn), words: money(sum(ifDrawn)), items: ifDrawn },
-    computed_label: costLabel(bundle.agency),
+    ...(eachFurther.length ? { each_further: eachFurther } : {}), computed_label: costLabel(bundle.agency),
   };
+  const timing = bundle.planner.fee_timing;
+  const kinds = allDrawIds.map((id) => String((bundle.drawsById.get(id) || {}).kind || '').toLowerCase()).filter(Boolean);
+  const drawn = kinds.length ? kinds.some((k) => k === 'draw' || k === 'second draw') : String(hunt.season_type || '').toLowerCase() === 'controlled';
+  if (!Array.isArray(timing) || !timing.length || !drawn) {
+    return { ...base, to_apply: total(counted.filter((x) => x.item !== 'tag')), if_drawn: total(counted.filter((x) => x.item === 'tag')) };
+  }
+  // With the agency's own timing: each fee goes where the agency charges it. A tag price with the application fee
+  // inside it is two charges, the fee and the rest.
+  const part = (x, of, over = {}) => {
+    const t = feeTimingFor(timing, of, allDrawIds);
+    // "At purchase" doesn't say before or after the drawing, so, like "not stated", the fee stays where its item puts
+    // it: a license is bought to apply, a tag once drawn (New Mexico's bear and turkey licenses, California's pig tags).
+    const byItem = x.item === 'tag' ? 'if_drawn' : 'to_apply';
+    const paid = t.charged === 'with application' ? 'to_apply' : t.charged === 'only if drawn' ? 'if_drawn' : byItem;
+    return { ...x, charged: t.charged, refundable: t.refundable, timing_source: t.source, paid, ...over };
+  };
+  const parts = counted.flatMap((x) => {
+    const fee = x.item === 'tag' ? insideFeeFor(costs, x, resWord, allDrawIds) : null;
+    const amount = fee ? toNumber(fee.amount) : null;
+    if (!fee || x.amount === null || x.amount <= amount) return [part(x, x)];
+    const feeRow = { key: fee.cost_id, species: fee.species || null, once_per_year: false };
+    const said = `${bundle.agency} prints ${money(x.amount)} with the ${money(amount)} application fee in it.`;
+    return [
+      part({ ...x, item: 'application fee', name: `Application fee (inside the price of ${x.name})`, amount, key: `${x.key}#application-fee`, note: said, source: fee.source || x.source, once_per_year: false }, feeRow, { inside: x.key }),
+      part({ ...x, amount: cents(x.amount - amount), note: said }, x, { less_application_fee: amount }),
+    ];
+  });
+  const upfront = parts.filter((x) => x.paid === 'to_apply');
+  const notStated = parts.filter((x) => x.charged === 'not stated').map((x) => x.name);
+  return {
+    ...base, fee_timing_used: true,
+    to_apply: {
+      ...total(upfront),
+      // What comes back if you don't draw, what doesn't, and what the agency doesn't say. The three add up to the total.
+      refunded_if_not_drawn: total(upfront.filter((x) => x.refundable === true)),
+      kept_if_not_drawn: total(upfront.filter((x) => x.refundable === false)),
+      refund_not_stated: total(upfront.filter((x) => x.refundable === null)),
+    },
+    if_drawn: total(parts.filter((x) => x.paid === 'if_drawn')),
+    timing_not_stated: notStated,
+  };
+}
+
+/** "$577 of that can be refunded if you don't draw", or null when nothing is refunded or the agency's timing isn't loaded. */
+export function refundWords(cost) {
+  const r = cost && cost.known && cost.to_apply.refunded_if_not_drawn;
+  return r && r.total > 0 ? `${r.words} of that can be refunded if you don't draw` : null;
 }
 
 /**

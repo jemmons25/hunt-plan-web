@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/plan.js at b246335290f9444cbc4357bdd4eca1b1beee21bd by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/plan.js at 3c09833f8d1c8b64965d3998c6b0fb72bb476f6d by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Short, medium and long-term plans per hunter and party, across every loaded state (Oregon's My Plan, run
 // across states). Every line carries the record ids it came from; every figure HuntPlan works out carries
 // computed_label; a year count is never a forecast.
@@ -396,16 +396,20 @@ function sumCosts(lines, extraItems = [], otcLines = []) {
     const key = it.once_per_year ? `${state}|${it.key}` : `${state}|${it.key}|${l ? l.record_id : it.for}`;
     if (!byKey.has(key)) {
       byKey.set(key, { state, agency, kind: it.item, name: it.name, amount: it.amount ?? null, amount_words: money(it.amount), counted: it.once_per_year ? 'once for the year' : 'for this line',
-        total: it.item === 'tag' ? 'if_all_drawn' : 'to_apply', for: [], record_id: it.record_id || null, note: it.note || null });
+        total: (it.paid ? it.paid === 'if_drawn' : it.item === 'tag') ? 'if_all_drawn' : 'to_apply', refundable: it.refundable ?? null, timed: !!it.paid, for: [], record_id: it.record_id || null, note: it.note || null });
     }
     const row = byKey.get(key);
+    // One yearly item on two lines: paid up front if either needs it, refundable only if both lines say so.
+    if (it.paid === 'to_apply') row.total = 'to_apply';
+    if (it.paid && (it.refundable ?? null) !== row.refundable) row.refundable = row.refundable === false || it.refundable === false ? false : null;
     const f = l ? l.record_id : it.for;
     if (f && !row.for.includes(f)) row.for.push(f);
     if (it.amount === null || it.amount === undefined) nullAmounts.push(`${state} ${it.name}: amount not printed`);
   };
   for (const l of lines) {
     if (!l.cost || !l.cost.known) { unknown += 1; noCost.push(`${l.state} ${l.hunt_id}: ${(l.cost && l.cost.reason) || 'no cost recorded'}`); continue; }
-    for (const it of l.cost.items) add(it, l, l.state, l.agency);
+    // The parts as charged (a tag price with the application fee in it is two charges), not only the printed lines.
+    for (const it of [...l.cost.to_apply.items, ...l.cost.if_drawn.items]) add(it, l, l.state, l.agency);
     for (const o of l.cost.or_instead || []) orInstead.push(`${l.state} ${l.hunt_id}: ${o.words} (not counted; the lower-priced license is)`);
   }
   for (const it of extraItems) {
@@ -416,6 +420,8 @@ function sumCosts(lines, extraItems = [], otcLines = []) {
   const sum = (list) => Math.round(list.reduce((a, r) => a + (r.amount || 0), 0) * 100) / 100;
   const applyRows = rows.filter((r) => r.total === 'to_apply');
   const tagRows = rows.filter((r) => r.total === 'if_all_drawn');
+  const backRows = applyRows.filter((r) => r.refundable === true);
+  const tagsUpFront = applyRows.some((r) => r.timed && r.kind === 'tag');
   const byState = {};
   for (const r of rows) {
     const b = byState[r.state] || (byState[r.state] = { to_apply: 0, if_all_drawn: 0, agency: r.agency, computed_label: costLabel(r.agency) });
@@ -428,7 +434,9 @@ function sumCosts(lines, extraItems = [], otcLines = []) {
   return {
     to_apply: sum(applyRows), to_apply_words: money(sum(applyRows)),
     to_apply_includes: applyRows,
-    to_apply_means: 'Licenses, application fees, point fees, permits, stamps and validations for the lines you apply for this year (a license bought once a year is counted once). Where an agency\'s license includes the tag (Montana\'s general licenses, California\'s deer tag application), it is here and the line shows no tag.',
+    to_apply_means: 'Licenses, application fees, point fees, permits, stamps and validations for the lines you apply for this year (a license bought once a year is counted once). Where an agency\'s license includes the tag (Montana\'s general licenses, California\'s deer tag application), it is here and the line shows no tag.' + (tagsUpFront ? ' Where the agency charges the tag or license price when you apply, that price is here too.' : '') + (backRows.length ? ` ${money(sum(backRows))} of it can be refunded if you draw nothing.` : ''),
+    // The part of "to apply" the agency gives back if you don't draw (planner.json fee_timing); 0 where none is recorded.
+    refunded_if_not_drawn: sum(backRows), refunded_if_not_drawn_words: money(sum(backRows)), refunded_if_not_drawn_includes: backRows,
     if_all_drawn: sum(tagRows), if_all_drawn_words: money(sum(tagRows)),
     if_all_drawn_includes: tagRows,
     if_all_drawn_means: 'Tags bought only if drawn, for every line you apply for, as if every one were drawn. Added to "To apply", not instead of it.',
@@ -474,26 +482,75 @@ function waitingPeriods(bundle, hunter, lines) {
   return out;
 }
 
-/** Party points by the state's party rule (planner.json point_systems.party_rule); never assumed. */
-export function partyPoints(system, memberPoints) {
+/**
+ * The most hunters the agency lets on one application, or null where planner.json has no figure. party_rule spells it
+ * max_group_size, max_hunters, max_party_size or group_size_max; a map (or max_hunters_by_species) gives one per species.
+ */
+export function partyLimit(rule, { species = null, tags = null } = {}) {
+  if (!rule) return null;
+  let max = null;
+  for (const v of [rule.max_group_size, rule.max_hunters, rule.max_party_size, rule.group_size_max, rule.max_hunters_by_species]) {
+    if (v === null || v === undefined) continue;
+    if (typeof v === 'object') {
+      if (!species) continue;
+      const k = Object.keys(v).find((x) => x.toLowerCase() === String(species).toLowerCase()) || Object.keys(v).find((x) => speciesMatches(species, x));
+      if (k) max = toNumber(v[k]);
+    } else max = toNumber(v);
+    if (max !== null) break;
+  }
+  if (max === null || max <= 0) return null;
+  // Washington: "the maximum group size is equal to the number of permits" where a hunt has fewer.
+  if (rule.never_more_than_permits === true && toNumber(tags) !== null && toNumber(tags) > 0 && toNumber(tags) < max) return { max: toNumber(tags), by_permits: true };
+  return { max, by_permits: false };
+}
+
+/**
+ * Party points by the state's party rule (planner.json point_systems.party_rule); never assumed.
+ * opts: { species, tags, residencies } of the hunt and members, where known (a limit may depend on them).
+ * refused: true means the agency doesn't take this party in this drawing; `reason` says why.
+ */
+export function partyPoints(system, memberPoints, opts = {}) {
   if (!system) return { points: null, reason: 'no point system recorded' };
-  if (system.kind === 'none') return { points: 0, reason: null };
   const rule = system.party_rule;
+  const source = (rule && rule.source) || null;
+  const size = memberPoints.length;
+  if (rule && size > 1) {
+    if (rule.method === 'not allowed') return { points: null, not_allowed: true, refused: true, reason: 'the agency does not allow party applications in this drawing', source };
+    const lim = partyLimit(rule, opts);
+    if (lim && size > lim.max) {
+      return { points: null, refused: true, max_party_size: lim.max, party_size: size, source,
+        reason: lim.by_permits && lim.max === 1 ? 'a party may not be larger than the hunt\'s permits, and this hunt has 1'
+          : lim.max === 1 ? `the agency takes no party applications for ${opts.species || 'this hunt'}: one hunter to an application`
+          : `the agency allows at most ${lim.max} hunters in a party for this drawing${lim.by_permits ? ' (never more than the hunt\'s permits)' : ''}; yours has ${size}` };
+    }
+    const res = [...new Set(opts.residencies || [])];
+    if (rule.residents_only === true && res.includes('NR')) return { points: null, refused: true, reason: 'the agency lets only residents apply as a party in this drawing', source };
+    if (rule.same_residency_only === true && res.length > 1) return { points: null, refused: true, reason: 'the agency does not let residents and nonresidents share a party in this drawing', source };
+  }
+  if (system.kind === 'none') return { points: 0, reason: null };
   if (!rule || !rule.method) return { points: null, reason: `planner.json gives no party rule for ${system.system_id}; points are shown per hunter` };
-  if (rule.method === 'not allowed') return { points: null, not_allowed: true, reason: 'the agency does not allow party applications in this drawing', source: rule.source || null };
-  const maxSize = Number(rule.max_group_size ?? rule.max_hunters);
-  if (Number.isFinite(maxSize) && maxSize > 0 && memberPoints.length > maxSize) return { points: null, reason: `the agency allows at most ${maxSize} hunters in a party for this drawing`, source: rule.source || null };
+  if (rule.method === 'not allowed') return { points: null, not_allowed: true, reason: 'the agency does not allow party applications in this drawing', source };
   if (memberPoints.some((p) => p === null || p === undefined)) return { points: null, reason: 'a member\'s points are not entered' };
-  const avg = memberPoints.reduce((a, b) => a + b, 0) / memberPoints.length;
+  const avg = memberPoints.reduce((a, b) => a + b, 0) / size;
   const d = Number.isFinite(Number(rule.decimals)) ? Number(rule.decimals) : 0;
   const f = 10 ** d;
   let pts;
-  if (rule.method === 'average_rounded') pts = Math.round(avg * f) / f;
-  else if (rule.method === 'average_truncated') pts = Math.trunc(avg * f) / f;
+  if (rule.method === 'average_rounded') {
+    const low = Math.floor(avg * f + 1e-9);
+    const half = Math.abs(avg * f - low - 0.5) < 1e-9;
+    if (half && !['up', 'down'].includes(rule.half_rule)) {
+      // The agency says "nearest" and not which way a half goes: the average is given as it is, and figures use the lower.
+      const lower = low / f;
+      const upper = (low + 1) / f;
+      return { points: Math.round(avg * 1e6) / 1e6, points_for_figures: lower, half_not_stated: true, either: [lower, upper], rule: rule.method, decimals: d, source, computed_label: null,
+        note: `The party's average is ${Math.round(avg * 1e6) / 1e6}. The agency rounds to the nearest ${d ? `${1 / f}` : 'whole number'} but doesn't print how a half is rounded, so HuntPlan uses the lower, ${lower}, for the figures shown (${upper} is the other).` };
+    }
+    pts = half && rule.half_rule === 'down' ? low / f : Math.round(avg * f) / f;
+  } else if (rule.method === 'average_truncated') pts = Math.trunc(avg * f) / f;
   else if (rule.method === 'average') pts = Math.round(avg * 1e6) / 1e6;
   else if (rule.method === 'lowest') pts = Math.min(...memberPoints);
   else return { points: null, reason: `party rule "${rule.method}" is not one the engine reads` };
-  return { points: pts, rule: rule.method, decimals: d, source: rule.source || null, computed_label: null };
+  return { points: pts, rule: rule.method, decimals: d, source, computed_label: null };
 }
 
 function planForHunter(bundles, profile, hunter, ctx) {
@@ -681,6 +738,7 @@ function partyPlan(bundles, profile, party, ctx) {
   const threshold = drawThreshold(strategy.key, prefs.certainty);
   const groups = wantedGroups(profile, members[0]);
   const lines = [];
+  const refused = new Map();
   for (const bundle of statesAllowed(bundles, prefs)) {
     const residencies = [...new Set(members.map((m) => residencyFor(m, bundle.state)))];
     const byGroup = new Map();
@@ -691,8 +749,23 @@ function partyPlan(bundles, profile, party, ctx) {
       if (evs.some((e) => e.open.open === false || (e.youth.youth_only && !e.youth.eligible))) continue;
       const lead = evs[0];
       const sys = lead.point_system ? bundle.planner.point_systems.find((p) => p.system_id === lead.point_system.system_id) : null;
-      const pp = residencies.length === 1 ? partyPoints(sys, evs.map((e) => e.points)) : { points: null, reason: 'members apply as residents and nonresidents here; see the agency group rules' };
-      const at = pp.points !== null && pp.points !== undefined ? evaluateHunt(bundle, hunt, { hunter: members[0], today: ctx.today, pointsOverride: pp.points }) : lead;
+      const asked = partyPoints(sys, evs.map((e) => e.points), { species: hunt.species, tags: hunt.tags_total, residencies: evs.map((e) => e.residency) });
+      // A hunt marked over the counter can still be a drawing for these members (Wyoming's and Idaho's general hunts for nonresidents).
+      const inDrawing = lead.main_draws.some((d) => /^(second )?draw$/i.test(String((bundle.drawsById.get(d.draw_id) || {}).kind || '')));
+      const sold = lead.otc.otc === true && !inDrawing;
+      // The agency takes no such party in this drawing (too many hunters, or none at all): never listed as "apply as a party".
+      if (asked.refused && !sold) {
+        const k = `${bundle.state}|${asked.reason}`;
+        if (!refused.has(k)) refused.set(k, { state: bundle.state, agency: bundle.agency, system_ids: [], species: [], hunts: 0, reason: asked.reason, max_party_size: asked.max_party_size ?? null, source: asked.source || null });
+        const row = refused.get(k);
+        row.hunts += 1;
+        if (!row.system_ids.includes(sys.system_id)) row.system_ids.push(sys.system_id);
+        if (!row.species.includes(lead.species)) row.species.push(lead.species);
+        continue;
+      }
+      const pp = asked.refused ? { points: null, reason: 'sold without a drawing, so there is no party application' } : residencies.length === 1 ? asked : { points: null, reason: 'members apply as residents and nonresidents here; see the agency group rules' };
+      const figurePoints = pp.points_for_figures ?? pp.points;
+      const at = figurePoints !== null && figurePoints !== undefined ? evaluateHunt(bundle, hunt, { hunter: members[0], today: ctx.today, pointsOverride: figurePoints }) : lead;
       const cls = classify(at, threshold);
       if (!['ready', 'otc', 'random'].includes(cls)) continue;
       const s = evs.reduce((a, e) => a + scoreHunt(e, prefs, strategy.key).score, 0);
@@ -706,12 +779,16 @@ function partyPlan(bundles, profile, party, ctx) {
       const top = items.find((x) => !x.noWeapon.length) || items[0];
       if (!top) continue;
       const group = (top.at.main_draws || []).map((d) => bundle.drawsById.get(d.draw_id)).filter(Boolean).map((d) => ({ draw_id: d.draw_id, group_rules: d.group_rules || null }));
-      lines.push({ ...lineFrom(top.at, { hunter: null, action: top.cls === 'otc' ? 'buy over the counter' : 'apply as a party', prefs, score: { score: top.s, label: RANK_LABEL, what: 'HuntPlan ranking (all members added); not an agency figure.' } }),
+      const line = lineFrom(top.at, { hunter: null, action: top.cls === 'otc' ? 'buy over the counter' : 'apply as a party', prefs, score: { score: top.s, label: RANK_LABEL, what: 'HuntPlan ranking (all members added); not an agency figure.' } });
+      if (top.pp.note) line.reason = [top.pp.note, ...line.reason];
+      lines.push({ ...line,
         party_id: party.id, members: members.map((m, i) => ({ hunter_id: m.id, name: m.name, residency: top.evs[i].residency, points: top.evs[i].points, weapon_flag: top.evs[i].weapon.flag })),
         party_points: top.pp, agency_group_rules: group, weapon_note: top.noWeapon.length ? `Not one of the weapons of: ${top.noWeapon.join(', ')}` : null });
     }
   }
-  return { party_id: party.id, name: party.name, members: members.map((m) => m.id), short_term: lines.sort((a, b) => (b.ranking.score - a.ranking.score)) };
+  return { party_id: party.id, name: party.name, members: members.map((m) => m.id), short_term: lines.sort((a, b) => (b.ranking.score - a.ranking.score)),
+    // Drawings that don't take this party, with the reason (its size, or no parties at all).
+    not_as_party: [...refused.values()].map((x) => ({ ...x, words: `${x.agency}: ${x.reason} (${x.species.join(', ')}).` })) };
 }
 
 /**
