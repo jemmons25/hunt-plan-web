@@ -510,7 +510,7 @@ ${CHART_ASSETS}`
     `${crumbs([['/', 'Home'], ['/hunts/', 'Hunt Finder'], ['/hunts/compare/', 'Compare']])}
 ${pageHead('Hunt Finder', 'Compare hunts', 'Put up to four hunts side by side: seasons on one calendar, tags on one scale, and only the differences if you like.')}
 <section class="section hf-page"><div class="wrap">
-  <div id="compare" data-states='${esc(JSON.stringify(finderStates.map(({ slug, name, hasPoints, source, agency }) => ({ slug, name, hasPoints, source, agency }))))}'>
+  <div id="compare" data-states='${esc(JSON.stringify(finderStates.map(({ slug, name, abbr, hasPoints, source, agency }) => ({ slug, name, abbr, hasPoints, source, agency }))))}'>
     <div class="empty-state">
       <h2>Pick hunts to compare</h2>
       <p>Add hunts from the <a href="/hunts/">Hunt Finder</a> in any of the ${finderStates.length} states, then compare them here. Comparison needs JavaScript. Draw odds need a subscription to that state.</p>
@@ -643,7 +643,7 @@ ${app('account')}`,
     const l = restCover.filter((r) => k(r) > 0);
     return [fmtNum(l.reduce((n, r) => n + k(r), 0)), l.length];
   };
-  const [restDraw, restDrawStates] = restWith((r) => r.full + r.part);
+  const [restDraw, restDrawStates] = restWith((r) => r.full);
   const [restYears, restYearStates] = restWith((r) => r.years);
   const [restHarvest, restHarvestStates] = restWith((r) => r.harvest);
   add(
@@ -1359,7 +1359,7 @@ ${appsCovered}
 <li><strong>Subscription and transaction records:</strong> retained by Apple, Google, RevenueCat and/or HuntPlan as needed for subscription validation, accounting, fraud prevention, support and legal compliance.</li>
 <li><strong>Website account, profiles, saved hunts and plans:</strong> kept while your account is open and deleted when you delete it. Sessions and password-reset links expire automatically.</li>
 <li><strong>Linked app subscriptions:</strong> kept while your account is open, including after the app subscription lapses (so a renewal unlocks the website again without linking again). Deleted when you unlink the app or delete your account. Unlinking or deleting does not delete the app’s RevenueCat record or your purchase, which Apple, Google and RevenueCat keep as described above.</li>
-<li><strong>Data reports:</strong> kept while they help us maintain accurate data; they are not linked to an account.</li>
+<li><strong>Data reports:</strong> kept while they help us maintain accurate data. A report sent while you are signed in is linked to your account and is deleted with it.</li>
 <li><strong>Support emails:</strong> retained as needed to respond to requests and keep support records.</li>
 <li><strong>Website/server logs and backups:</strong> retained by our hosting provider under its operational and security practices; database recovery copies expire within 30 days.</li>
 </ul>
@@ -1427,7 +1427,7 @@ ${legalWrap(`
 <ul>
 <li><strong>Purchase records:</strong> Apple, Google and RevenueCat keep transaction records under their policies. Records needed for tax and accounting may be kept as long as the law requires, then deleted.</li>
 <li><strong>Recovery copies:</strong> our hosting provider’s database recovery copies expire within 30 days.</li>
-<li><strong>Data reports:</strong> reports of incorrect hunt data aren’t linked to an account and are kept to maintain accurate data. Email us to remove an email address you included in one.</li>
+<li><strong>Data reports:</strong> reports of incorrect hunt data are kept to maintain accurate data. Reports you sent while signed in, or with your account’s email address, are deleted with the account. Email us to remove an email address you included in one.</li>
 <li><strong>Support emails</strong> you sent us; ask and we’ll delete them too.</li>
 </ul>
 <h2>Subscriptions are separate</h2>

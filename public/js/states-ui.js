@@ -73,7 +73,7 @@ function picker(root) {
     const n = counts.filter(Boolean).length;
     status.textContent = `${btn.textContent}: ${n} of ${tiles.length} states have hunts in this data. Darker squares have more hunt numbers, which isn’t the same as more tags.`;
     const a = document.createElement('a');
-    a.href = `/hunts/?species=${encodeURIComponent(g)}`;
+    a.href = `/hunts/?${new URLSearchParams({ species: g, states: tiles.filter((t, i) => counts[i]).map((t) => t.getAttribute('href').split('/')[1]).join(','), youth: 'all' })}`;
     a.textContent = `See every ${g} hunt in the Hunt Finder`;
     more.replaceChildren(a);
   };

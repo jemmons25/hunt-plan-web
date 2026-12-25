@@ -87,6 +87,13 @@ export async function loadHuntRecord(context, state, year, code) {
   return doc && typeof doc === 'object' && doc.huntCode !== undefined ? doc : null;
 }
 
+/** The app's premium hunts for a state (paid), or null where it has none. */
+export async function loadPremiumHunts(context, state) {
+  const doc = await cachedAssetJson(context, `/_data/${state}/app/premium-hunts.json`);
+  const list = Object.values((doc && doc.files) || {}).map((f) => f && f.premiumHunts).find(Array.isArray);
+  return list && list.length ? list : null;
+}
+
 /** Source[] for a state ([] when missing). */
 export async function loadSources(context, state) {
   const doc = await cachedAssetJson(context, `/_data/${state}/sources.json`);

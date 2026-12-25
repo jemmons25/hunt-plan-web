@@ -21,7 +21,8 @@ test('two or more years means two different years with a figure', () => {
   const h = (...years) => westernHuntCoverage({ odds: [{ odds_year: 2026, applicants_first_choice: 1, tags_drawn_first_choice: 1 }], history: [{ years }] }).years;
   assert.equal(h({ year: 2026, applicants: 1 }), false);
   assert.equal(h({ year: 2025, applicants: null, tags: 4 }), false);
-  assert.equal(h({ year: 2025, applicants: 0 }), true);
+  assert.equal(h({ year: 2025, applicants: 12 }), false, 'applicants alone are not a draw result');
+  assert.equal(h({ year: 2025, applicants: 12, drawn: 0 }), true);
   assert.equal(appHuntCoverage({ year: 2026, applicants: { total: 2 }, successful: { total: 1 }, details: { firstChoiceApplicants2025: 'N/A' } }).years, false);
 });
 

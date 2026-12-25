@@ -24,7 +24,7 @@ export const CHARTS_UI = '<script type="module" src="/js/charts-ui.js"></script>
  * What one western hunt's paid record holds:
  *   draw     'full' (a draw percent, or both applicants and tags drawn, at any point level), 'part' (only one of the
  *            two, for example applicants without how many of them drew) or null
- *   years    draw figures for two or more different years
+ *   years    draw results (tags drawn or a percent, not applicants alone) for two or more different years
  *   harvest  a harvest success percent from the agency
  */
 export function westernHuntCoverage(h) {
@@ -37,9 +37,9 @@ export function westernHuntCoverage(h) {
   }));
   const some = (test) => rows.some((r) => r.figs.some(test));
   const draw = some(([a, d, p]) => isNum(p) || (isNum(a) && isNum(d))) ? 'full' : some(([a, d]) => isNum(a) || isNum(d)) ? 'part' : null;
-  const years = new Set(rows.filter((r) => isNum(r.year) && r.figs.some((f) => f.some(isNum))).map((r) => r.year));
+  const years = new Set(rows.filter((r) => isNum(r.year) && r.figs.some(([, d, p]) => isNum(d) || isNum(p))).map((r) => r.year));
   for (const x of h.history || [])
-    for (const y of x.years || []) if (isNum(y.year) && [y.applicants, y.drawn, y.drawn_all_choices, y.odds_pct_published].some(isNum)) years.add(y.year);
+    for (const y of x.years || []) if (isNum(y.year) && [y.drawn, y.drawn_all_choices, y.odds_pct_published].some(isNum)) years.add(y.year);
   return { draw, years: years.size > 1, harvest: !!h.features && isNum(h.features.harvest_success_published) };
 }
 

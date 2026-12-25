@@ -35,6 +35,12 @@ function init(root) {
         return dir === 'asc' ? x - y : y - x;
       }) : items;
       ul.append(...order);
+      // No heading over a list with nothing left in it.
+      const empty = items.every((li) => li.hidden);
+      for (let el = ul.previousElementSibling; el && /^(P|H[2-4])$/.test(el.tagName); el = el.previousElementSibling) {
+        el.hidden = empty;
+        if (el.tagName !== 'P') break;
+      }
     }
     const on = q || nmin || pmin || pmax || s;
     status.textContent = on ? `${shown} of ${total} shown.${unknown ? ` ${unknown} more ${unknown === 1 ? 'has' : 'have'} no published land figure.` : ''}` : `${total} listed.`;

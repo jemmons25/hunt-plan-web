@@ -26,6 +26,7 @@ export function finderHref({ slug = '', species = '', month = '' } = {}) {
   if (slug) q.set('states', slug);
   if (species) q.set('species', species);
   if (month) q.set('months', month);
+  if (String(q)) q.set('youth', 'all'); // the map counts youth hunts too
   return `/hunts/${String(q) ? `?${q}` : ''}`;
 }
 

@@ -125,6 +125,7 @@ body.hunt .page-head { padding: 40px 0 72px; }
 .agency-card { margin: 0 0 22px; padding: 20px 22px; background: var(--forest); background-image: var(--topo); color: var(--cream); border-radius: 12px; }
 .agency-card h2 { font-size: 1.2rem; margin-bottom: 6px; }
 .agency-card p { margin-bottom: 10px; }
+.agency-card .small { color: inherit; }
 .agency-card .agency-line { margin: 0 0 12px; padding: 14px 16px; background: var(--paper); color: var(--ink); border-left: 4px solid var(--accent); font-size: .92rem; line-height: 1.55; }
 .agency-card a { color: #f0c58c; }
 .agency-card a:hover { color: #fff; }

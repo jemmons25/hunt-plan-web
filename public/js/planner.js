@@ -120,6 +120,8 @@ async function init(root) {
       <div class="pl-out" aria-labelledby="pl-out-h"></div>
     </div>`;
     if (lastPlan) renderPlan(lastPlan);
+    const saveBtn = root.querySelector('[data-save-plan]');
+    if (saveBtn) saveBtn.hidden = !(lastPlan && lastPlan.plan);
   }
 
   function huntersHTML() {
@@ -400,7 +402,7 @@ async function init(root) {
       const points = {};
       box.querySelectorAll('[data-new-points]').forEach((inp) => {
         if (inp.value === '') return;
-        (points[inp.dataset.newPoints] ||= {})[inp.dataset.species] = Math.max(0, Math.floor(Number(inp.value)));
+        (points[inp.dataset.newPoints] ||= {})[inp.dataset.species] = Math.min(40, Math.max(0, Math.floor(Number(inp.value) || 0)));
       });
       const p = { id: uid(), name, homeState, residency: homeState !== 'other' ? 'resident' : 'nonresident', points };
       profiles.push(p);

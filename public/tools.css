@@ -52,6 +52,7 @@
 .tool-points input, .tool-youth input { font: 500 .95rem var(--font-body); padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 6px; width: 100%; min-width: 0; }
 .tool-youth { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; margin-top: 8px; }
 .tool-youth label.tool-inline { flex-direction: row; font-size: .88rem; color: var(--ink); }
+.tool-hunter input[type="checkbox"], .tool-plan-setup input[type="checkbox"], .tool-seg input[type="radio"] { width: auto; flex: none; }
 .tool-youth input[type="number"] { width: 6em; }
 .tool-weapons { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
 

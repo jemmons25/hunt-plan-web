@@ -18,6 +18,7 @@ import * as offerings from '../functions/api/offerings.js';
 import * as webhook from '../functions/api/revenuecat/webhook.js';
 import * as hunts from '../functions/api/hunts.js';
 import * as huntOne from '../functions/api/hunt.js';
+import * as premiumHunts from '../functions/api/premium-hunts.js';
 import * as apiPublic from '../functions/_lib/public-fields.js';
 import * as dataLib from '../src/data.mjs';
 import * as savedHunts from '../functions/api/saved-hunts.js';
@@ -649,6 +650,20 @@ test('app subscribers: RevenueCat entitlement "pro" (and its alias/products) unl
   // state_<slug> and all_states still work.
   assert.equal(buildAccess(['state_idaho']).states.idaho, 'included');
   assert.equal(buildAccess(['all_states']).states.idaho, 'included');
+});
+
+test('GET /api/premium-hunts: the list only for a subscriber of that state', async () => {
+  env.ASSETS = makeAssets({ '/_data/oregon/app/premium-hunts.json': { files: { premium: { premiumHunts: [{ officialCode: 'L1', odds2026Percent: 1.5 }] } } } });
+  let r = await call(premiumHunts, 'GET', '/api/premium-hunts?state=oregon');
+  assert.deepEqual([r.status, r.body.paid, r.body.premiumHunts], [200, false, undefined]);
+  const { cookie } = await newUser();
+  env.REVENUECAT_SECRET_KEY = 'sk';
+  fetchHandler = () => rcSubscriber({ pro: { expires_date: FUTURE, product_identifier: 'orhuntplan_pro_monthly' } });
+  r = await call(premiumHunts, 'GET', '/api/premium-hunts?state=oregon', { cookie });
+  assert.equal(r.body.paid, true);
+  assert.equal(r.body.premiumHunts[0].officialCode, 'L1');
+  r = await call(premiumHunts, 'GET', '/api/premium-hunts?state=idaho', { cookie });
+  assert.deepEqual([r.body.paid, r.body.premiumHunts], [false, undefined]);
 });
 
 test('GET /api/hunt: public fields when locked, whole record when entitled (app "pro")', async () => {

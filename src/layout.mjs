@@ -112,6 +112,7 @@ ${indexMeta}
 <link rel="stylesheet" href="/styles.css">
 ${extraCss}
 ${path === '' ? homeJsonLd(desc) : ''}
+<script type="module" src="/js/header.js"></script>
 </head>
 <body class="${bodyClass}">
 <a class="skip" href="#main">Skip to content</a>

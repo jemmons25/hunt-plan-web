@@ -42,8 +42,21 @@ export function clockText(time, zone) {
  *   o: opens, c: closes, ct: clock text, x: results, xt: results are tentative, b: buy by, y: printed as a yearly date,
  *   a: anchor }. Dates are ISO or absent.
  */
+/** Species keys of a draw's own words: one word for the same animal, "all" for a draw open to every species. */
+export function speciesKeys(list) {
+  const out = new Set();
+  for (const x of list || []) {
+    const s = String(x).toLowerCase();
+    const k = { 'wild turkey': 'turkey', 'black bear': 'bear', cougar: 'mountain lion', 'gray wolf': 'wolf', geese: 'goose' }[s] || s;
+    if (k) out.add(k);
+  }
+  return [...out];
+}
+// "deer" in a draw covers mule deer and white-tailed deer, and a hunter who picks "deer" wants those too.
+const KINDS = ['deer', 'bighorn sheep'];
+const hasSpecies = (sp, want) => sp.includes('all') || sp.includes(want) || KINDS.some((k) => want === k ? sp.some((s) => s.endsWith(` ${k}`)) : want.endsWith(` ${k}`) && sp.includes(k));
 export const matches = (w, f = {}) =>
-  (!f.state || w.s === f.state) && (!f.species || (w.sp || []).includes(f.species)) && (!f.res || w.rc === f.res || w.rc === 'both') && (!f.type || kindGroup(w.k) === f.type);
+  (!f.state || w.s === f.state) && (!f.species || hasSpecies(w.sp || [], f.species)) && (!f.res || w.rc === f.res || w.rc === 'both') && (!f.type || kindGroup(w.k) === f.type);
 
 export const VIEWS = [
   ['closing', 'Closing next', 'c'],
@@ -81,6 +94,7 @@ const EMPTY = {
 export function cards(view, list, { todayOf = null, base = '', max = 6 } = {}) {
   if (!list.length) return `<p class="dl-empty">${EMPTY[view]}</p>`;
   const key = VIEWS.find((v) => v[0] === view)[2];
+  const rest = list.length - max;
   return `<ul class="dl-cards">${list
     .slice(0, max)
     .map((w) => {
@@ -96,7 +110,7 @@ export function cards(view, list, { todayOf = null, base = '', max = 6 } = {}) {
       return `<li class="dl-card${n !== null && n <= 7 ? ' is-soon' : ''}"><div class="dl-leaf"><span class="dl-leaf-m">${MON[+iso.slice(5, 7) - 1]}</span><span class="dl-leaf-d">${+iso.slice(8, 10)}</span><span class="dl-leaf-n">${esc(foot)}</span></div>
 <div class="dl-card-b"><p class="dl-card-s"><strong>${esc(w.n)}</strong> · ${esc(w.k)}</p><p class="dl-card-t"><a href="${base ? `${base.replace('*', w.s)}` : ''}#${esc(w.a)}">${esc(w.t)}</a></p>${meter}<p class="dl-card-w">${esc(line)}</p><p class="dl-card-w">${esc(w.r)}</p></div></li>`;
     })
-    .join('')}</ul>`;
+    .join('')}</ul>${rest > 0 ? `<p class="small dl-rest">The ${max} soonest of ${list.length}. ${todayOf ? 'Every one is in the list below.' : ''}</p>` : ''}`;
 }
 
 /* ------------------------------------------------------------ timeline -- */
