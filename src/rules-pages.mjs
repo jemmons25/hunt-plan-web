@@ -21,7 +21,7 @@
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { esc, pageHead, crumbs, disclaimerBlock } from './layout.mjs';
+import { esc, pageHead, crumbs, disclaimerBlock, hasRoute } from './layout.mjs';
 import { crossStateSlugs, westernState } from './western-data.mjs';
 import { CROSS_STATE, codeSlug } from './western-slugs.mjs';
 import { agencyName } from './western-agency.mjs';
@@ -350,7 +350,7 @@ ${subjectBars(m)}
 ${nrOnly.length ? sectionLinks(m, nrOnly) : '<p>HuntPlan labelled no section as nonresident only. Sections for everyone apply to nonresidents too.</p>'}
 <h2 class="h-sub" id="residents">Sections for residents only (${rOnly.length})</h2>
 ${rOnly.length ? sectionLinks(m, rOnly) : '<p>HuntPlan labelled no section as resident only. Sections for everyone apply to residents too.</p>'}
-<p><a href="/${slug}/glossary/">${esc(name)} glossary →</a> · <a href="/rules/">Rules for other states</a></p>
+<p>${hasRoute(`/draw-systems/${slug}/`) ? `<a href="/draw-systems/${slug}/">How the ${esc(name)} draw works →</a> · ` : ''}<a href="/${slug}/glossary/">${esc(name)} glossary →</a> · <a href="/rules/">Rules for other states</a></p>
 <p class="small rules-note">${esc(LABELS_NOTE)} The subjects that gather the topics are HuntPlan’s too.</p>`)}
 <script type="module" src="/js/rules-search.js"></script>`,
   };

@@ -1,6 +1,6 @@
 import { SITE, ACCESS } from '../site.config.mjs';
 import { STATES, LIVE_STATES, SOON_STATES, SOURCE_CATEGORIES, APPS_COVERED, APP_SCREENS } from './states.mjs';
-import { esc, pageHead, crumbs, disclaimerBlock, DISCLAIMER } from './layout.mjs';
+import { esc, pageHead, crumbs, disclaimerBlock, hasRoute, DISCLAIMER } from './layout.mjs';
 import { stateData, dataYearOf, changelogEntries } from './site-data.mjs';
 import { finderStates as finderStateList } from './finder-states.mjs';
 import { homeFacts } from './home-facts.mjs';
@@ -28,7 +28,7 @@ try {
 // Section modules written by other areas, each exporting pages() → [{path, ...}]. Each is optional: a module
 // that does not exist yet is skipped, so the build works while they are written. Any other error is real and
 // stops the build. Their pages are added after this file's own; a duplicate path is skipped (first one wins).
-const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs'];
+const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs', './draw-system-pages.mjs'];
 const SECTIONS = [];
 const PROFILE = typeof process !== 'undefined' && process.env.HUNTPLAN_BUILD_PROFILE === '1'; // build.mjs profile output
 for (const spec of SECTION_MODULES) {
@@ -442,6 +442,7 @@ ${tourFeature(s)}
   <div style="min-width:0">
     ${drawTopic ? (drawTopic.sections || []).filter((sec) => (sec.points || []).length).map((sec) => fold(sec.heading, points(sec.points), { count: `${sec.points.length} ${sec.points.length === 1 ? 'rule' : 'rules'}` })).join('') : ''}
     ${nrBullets.length ? fold('Nonresidents', points(nrBullets), { count: `${nrBullets.length} ${nrBullets.length === 1 ? 'rule' : 'rules'}` }) : ''}
+    ${hasRoute(`/draw-systems/${s.slug}/`) ? `<p><a href="/draw-systems/${s.slug}/">How the ${esc(s.name)} draw works, step by step →</a></p>` : ''}
     ${d && d.guide ? `<p><a href="/${s.slug}/guide/draw-rules/">Full ${esc(s.name)} draw rules${d.rules && d.rules.rulesMarkdown ? ', with the agency’s own words' : ''} →</a></p>` : ''}
     <p class="small">Draw rules as the ${esc(d ? name : 'HuntPlan')} app applies them. Confirm current rules with the <a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agency)}</a> before applying.</p>
     <h2 class="h-sub" id="hunts">${esc(s.name)} hunts</h2>
