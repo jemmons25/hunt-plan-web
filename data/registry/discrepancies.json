@@ -1,0 +1,157 @@
+{
+ "_about": "Hand-kept list of places where a record and the agency disagree, or the agency contradicts itself. Shown on /data-quality/. priority: 1 high (wrong or contradictory), 2 medium (a doubt or gap), 3 low. record: the hunt’s page code, or words. status: open, asked (we wrote to the agency) or fixed (kept as a record). Never put draw odds, applicant, point or harvest figures here: this list is public.",
+ "items": [
+  {
+   "priority": 1,
+   "state": "colorado",
+   "record": "ef128l1r",
+   "ours": "Season 2026-09-01 to 2026-01-31, as printed",
+   "agency": "Chapter W-2, page 166: “09/01/2026 - 01/31/2026”. The end is before the start, so the agency’s own line is probably a misprint",
+   "url": "https://cpw.widen.net/content/bw0r7vszga/pdf/Chapter-W-2--Big-Game-Regulations.pdf",
+   "status": "open",
+   "date": "2026-12-25",
+   "note": "Ask CPW which year the season ends."
+  },
+  {
+   "priority": 1,
+   "state": "utah",
+   "record": "pd1056",
+   "ours": "40 tags in all, with 63 for residents and 4 for nonresidents",
+   "agency": "The Hunt Planner record for PD1056 gives a quota of 63 resident and 4 nonresident",
+   "url": "https://dwrapps.utah.gov/huntboundary/HaNumber?hn=PD1056",
+   "status": "open",
+   "date": "2026-12-25",
+   "note": "The 40 comes from another Utah page. The three numbers can’t all be right."
+  },
+  {
+   "priority": 1,
+   "state": "utah",
+   "record": "bi6538",
+   "ours": "On the current hunt list",
+   "agency": "The Hunt Planner record is marked 2025",
+   "url": "https://dwrapps.utah.gov/huntboundary/HaNumber?hn=BI6538",
+   "status": "open",
+   "date": "2026-12-25",
+   "note": "Take it off the current list, or load the current year’s record if there is one."
+  },
+  {
+   "priority": 1,
+   "state": "utah",
+   "record": "br1018",
+   "ours": "On the current hunt list",
+   "agency": "The Hunt Planner record is marked 2025, although its season words name 2026 dates",
+   "url": "https://dwrapps.utah.gov/huntboundary/HaNumber?hn=BR1018",
+   "status": "open",
+   "date": "2026-12-25",
+   "note": "Check whether the 2026 hunt has its own record."
+  },
+  {
+   "priority": 1,
+   "state": "utah",
+   "record": "br7324",
+   "ours": "On the current hunt list",
+   "agency": "The Hunt Planner record is marked 2025",
+   "url": "https://dwrapps.utah.gov/huntboundary/HaNumber?hn=BR7324",
+   "status": "open",
+   "date": "2026-12-25",
+   "note": "Take it off the current list, or load the current year’s record if there is one."
+  },
+  {
+   "priority": 1,
+   "state": "utah",
+   "record": "db1075",
+   "ours": "On the current hunt list",
+   "agency": "The Hunt Planner record is marked 2025",
+   "url": "https://dwrapps.utah.gov/huntboundary/HaNumber?hn=DB1075",
+   "status": "open",
+   "date": "2026-12-25",
+   "note": "Take it off the current list, or load the current year’s record if there is one."
+  },
+  {
+   "priority": 1,
+   "state": "utah",
+   "record": "db1076",
+   "ours": "On the current hunt list",
+   "agency": "The Hunt Planner record is marked 2025",
+   "url": "https://dwrapps.utah.gov/huntboundary/HaNumber?hn=DB1076",
+   "status": "open",
+   "date": "2026-12-25",
+   "note": "Take it off the current list, or load the current year’s record if there is one."
+  },
+  {
+   "priority": 1,
+   "state": "utah",
+   "record": "rs1001",
+   "ours": "On the current hunt list",
+   "agency": "The Hunt Planner record is marked 2025",
+   "url": "https://dwrapps.utah.gov/huntboundary/HaNumber?hn=RS1001",
+   "status": "open",
+   "date": "2026-12-25",
+   "note": "Take it off the current list, or load the current year’s record if there is one."
+  },
+  {
+   "priority": 1,
+   "state": "utah",
+   "record": "rs1003",
+   "ours": "On the current hunt list",
+   "agency": "The Hunt Planner record is marked 2025",
+   "url": "https://dwrapps.utah.gov/huntboundary/HaNumber?hn=RS1003",
+   "status": "open",
+   "date": "2026-12-25",
+   "note": "Take it off the current list, or load the current year’s record if there is one."
+  },
+  {
+   "priority": 1,
+   "state": "utah",
+   "record": "rs1006",
+   "ours": "On the current hunt list",
+   "agency": "The Hunt Planner record is marked 2025",
+   "url": "https://dwrapps.utah.gov/huntboundary/HaNumber?hn=RS1006",
+   "status": "open",
+   "date": "2026-12-25",
+   "note": "Take it off the current list, or load the current year’s record if there is one."
+  },
+  {
+   "priority": 1,
+   "state": "utah",
+   "record": "cg9999",
+   "ours": "On the current hunt list",
+   "agency": "The Hunt Planner record is marked 2023",
+   "url": "https://dwrapps.utah.gov/huntboundary/HaNumber?hn=CG9999",
+   "status": "open",
+   "date": "2026-12-25",
+   "note": "Take it off the current list, or load the current year’s record if there is one."
+  },
+  {
+   "priority": 2,
+   "state": "nevada",
+   "record": "3151-181",
+   "ours": "Unit 181",
+   "agency": "Quota report, page 17: “181 East*A”. Unit 181 is split into East and West, and both parts show as 181",
+   "url": "https://www.ndow.org/wp-content/uploads/2026/08/CR-26-11-2026-2027-Big-Game-Quota-NBWC-Approved-May-2026.pdf",
+   "status": "open",
+   "date": "2026-12-25"
+  },
+  {
+   "priority": 2,
+   "state": "nevada",
+   "record": "8151-035",
+   "ours": "Unit 035",
+   "agency": "Quota report, page 21: “035D Jacksons”. Unit 035 is split, and both parts show as 035",
+   "url": "https://www.ndow.org/wp-content/uploads/2026/08/CR-26-11-2026-2027-Big-Game-Quota-NBWC-Approved-May-2026.pdf",
+   "status": "open",
+   "date": "2026-12-25"
+  },
+  {
+   "priority": 2,
+   "state": "alaska",
+   "record": "Hunting licenses",
+   "ours": "$45 resident, $160 nonresident (the regulations booklet, pages 9 and 10)",
+   "agency": "AS 16.05.340(a) prints $35 resident and $130 nonresident",
+   "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=16.05.330&secEnd=16.05.430",
+   "status": "open",
+   "date": "2026-12-25",
+   "note": "The booklet’s price is the one shown. Both figures are kept."
+  }
+ ]
+}
