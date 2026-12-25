@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/models/common.js at e5042e0983062a9e9309e6dc553feb8d02398418 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/models/common.js at e67507237b2a2e7a8077b928b2f594c02482904f by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // What every draw model shares: reading the agency's published drawing table at a hunter's point level.
 // No model simulates a drawing. A chance is the agency's printed percent, or drawn / applicants at that
 // level worked out by HuntPlan (labelled); otherwise the model says what is missing.

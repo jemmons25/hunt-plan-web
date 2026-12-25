@@ -3,7 +3,7 @@
   "generatedBy": "scripts/sync-western-data.mjs",
   "app": {
     "repo": "jemmons25/ORHUNTPLAN",
-    "commit": "090d04fc35c1686bea7a85be5b3a9560bdf6624e"
+    "commit": "e67507237b2a2e7a8077b928b2f594c02482904f"
   },
   "generated": "2026-12-25T18:24:45Z",
   "shared": {
@@ -34,8 +34,8 @@
           "bytes": 145
         },
         "state-data/ak/app/hunts.json": {
-          "sha256": "e5e9ce3d6c96103290ece984a86ddd542922e63c3a0951f1bec968bec286c63b",
-          "bytes": 13646094,
+          "sha256": "0c2f4f1863c17434a5c50872e24d92bbc8906f50d267e001e5893d49ac509e3f",
+          "bytes": 13694251,
           "records": 1582
         },
         "state-data/ak/app/odds.json": {
@@ -59,8 +59,8 @@
           "records": 169
         },
         "planner-data/ak/planner.json": {
-          "sha256": "2f9c54d2151d2ad3660d33a53bdb91b17e809892e5994d1d18d5e289b532529a",
-          "bytes": 10844889,
+          "sha256": "f2df4d9217e71728b6a52e8cd13a879224596218c060e5db912b60328baa78d8",
+          "bytes": 10869716,
           "records": {
             "point_systems": 8,
             "history": 301,
@@ -74,7 +74,7 @@
         "hunts": 1158,
         "hunt_lines_attached": 1582,
         "hunt_lines_unattached": 0,
-        "hunts_current": 1158,
+        "hunts_current": 1097,
         "hunts_with_other_years": 424,
         "odds_records": 2512,
         "odds_attached": 2512,
@@ -111,8 +111,8 @@
           "bytes": 145
         },
         "state-data/az/app/hunts.json": {
-          "sha256": "5f64f391ef8b47e3a22870fe21537f1bda5c974407f28c173ff3c8eac8ed7ced",
-          "bytes": 9858760,
+          "sha256": "3af9a6ee2e1db1cd2c0bec3fad58e73cb3fe8575957ea3c42642c22f72783586",
+          "bytes": 9929344,
           "records": 1313
         },
         "state-data/az/app/odds.json": {
@@ -136,8 +136,8 @@
           "records": 143
         },
         "planner-data/az/planner.json": {
-          "sha256": "eaec3b4d1f31d08243fcdae42bc9c9b4943da3252c7a884a612ef5549761454c",
-          "bytes": 51432042,
+          "sha256": "bdcc6a94d42326d707f50c7efb0e6928715d2103768af0cd1ae968f7b4330f94",
+          "bytes": 51447370,
           "records": {
             "point_systems": 5,
             "history": 7542,
@@ -187,8 +187,8 @@
           "bytes": 141
         },
         "state-data/ca/app/hunts.json": {
-          "sha256": "641d7f244d845c33d56b113785327db21d4b570a1f5965606b62ff2c8dda6dc4",
-          "bytes": 3302675,
+          "sha256": "edd5ba0cffb9482b9b130c534ee60f965befbbba9f8731b5ce309cde1044f77a",
+          "bytes": 3302481,
           "records": 414
         },
         "state-data/ca/app/odds.json": {
@@ -212,8 +212,8 @@
           "records": 129
         },
         "planner-data/ca/planner.json": {
-          "sha256": "30cd5981e5017604fce455149e69e75d67b7abe5757ccd07691396eb7be426e9",
-          "bytes": 5536610,
+          "sha256": "e198b22ffb3fe08918e0d6c939b6d89f84457b651558123c32288339525bb3d7",
+          "bytes": 5535704,
           "records": {
             "point_systems": 6,
             "history": 235,
@@ -262,8 +262,8 @@
           "bytes": 145
         },
         "state-data/co/app/hunts.json": {
-          "sha256": "f8a2eb423240fce10f5dc5828637b942cb1a99a996e8de532f1b821fbfa7fee7",
-          "bytes": 42113441,
+          "sha256": "f846ebc528a691491dd931da854fb3ed69b38398f341129d508040e06038404b",
+          "bytes": 42154322,
           "records": 4034
         },
         "state-data/co/app/odds.json": {
@@ -272,8 +272,8 @@
           "records": 11274
         },
         "state-data/co/app/draws.json": {
-          "sha256": "1ab22ef6f8a895a4933095cd9c895eea15d3448a296a63e724cb2e48c60e62f5",
-          "bytes": 160981,
+          "sha256": "d802f420af4db01876d6bfc41128d8923ee6f9b88635a4731bfea34bfffc721d",
+          "bytes": 162117,
           "records": 24
         },
         "state-data/co/app/regulations.json": {
@@ -287,12 +287,12 @@
           "records": 137
         },
         "planner-data/co/planner.json": {
-          "sha256": "efbbb0dd7e695fbc8bcb1977418687d502b3d9faa0b6e24687ae3c85c563941d",
-          "bytes": 62453784,
+          "sha256": "d6ea2fc3ddc5f10d77fa4542887f051be139915414e5f3d243b95e45ab992952",
+          "bytes": 62479751,
           "records": {
             "point_systems": 12,
             "history": 5528,
-            "costs": 35,
+            "costs": 52,
             "hunt_features": 4034
           }
         }
@@ -329,18 +329,18 @@
       "st": "MT",
       "agency": "Montana Fish, Wildlife & Parks",
       "joinKey": "hunt_id",
-      "check": "MT: hunts 1846 (no id 0), odds 2854, regulations 1717, draws 75, glossary 150, boundaries 0, join key hunt_id (hunt_id + species + license_type); problems: 0",
+      "check": "MT: hunts 1852 (no id 0), odds 2854, regulations 1717, draws 75, glossary 150, boundaries 0, join key hunt_id (hunt_id + species + license_type); problems: 0",
       "generated": "2026-12-25T16:08:09Z",
       "huntPages": true,
       "files": {
         "state-data/mt/app/check.txt": {
-          "sha256": "e0a45dc88442087c04041e24687f4942001c8f1090a9ff0e04fc3e1feebb75ea",
+          "sha256": "7d2169e9cfcd292f99226d4972553af5eccb134044e178aaa803c7c332705b01",
           "bytes": 366
         },
         "state-data/mt/app/hunts.json": {
-          "sha256": "de06455f704c4333763c6c40ecea473c2c35c26660227b3e620ea07930e99ee8",
-          "bytes": 14707358,
-          "records": 1846
+          "sha256": "2fe5fcf1ecb8b93fbf1c1f4a92e0f4162c99a63e74c848287377a731b85e9151",
+          "bytes": 15057984,
+          "records": 1852
         },
         "state-data/mt/app/odds.json": {
           "sha256": "975be6922393da41f1acfebac129a265bca831a323b700db7730eb8803b79657",
@@ -348,8 +348,8 @@
           "records": 2854
         },
         "state-data/mt/app/draws.json": {
-          "sha256": "ecb6f3e6b65699e493d9c7f7405c36045cab2da7a9146ef22fb5eec9a5b36800",
-          "bytes": 727474,
+          "sha256": "a75bf1164b47c8002a10a32bdeb61ad1f0eec6bd896306880c881f80eb860377",
+          "bytes": 735232,
           "records": 75
         },
         "state-data/mt/app/regulations.json": {
@@ -363,22 +363,22 @@
           "records": 150
         },
         "planner-data/mt/planner.json": {
-          "sha256": "6bb4bf735c094bafbef04fc96192257922eb2e8abc7259f6da696c98e0b1ded0",
-          "bytes": 27014468,
+          "sha256": "bceb4ccff1ab2676d08eed93fe4fa64216aff1a01d17d7d188e937809916b170",
+          "bytes": 27037831,
           "records": {
             "point_systems": 2,
             "history": 1175,
-            "costs": 72,
-            "hunt_features": 1427
+            "costs": 82,
+            "hunt_features": 1433
           }
         }
       },
       "counts": {
-        "hunt_records": 1846,
-        "hunts": 1455,
-        "hunt_lines_attached": 1846,
+        "hunt_records": 1852,
+        "hunts": 1461,
+        "hunt_lines_attached": 1852,
         "hunt_lines_unattached": 0,
-        "hunts_current": 1455,
+        "hunts_current": 1461,
         "hunts_with_other_years": 0,
         "odds_records": 2854,
         "odds_attached": 2854,
@@ -395,8 +395,8 @@
         "planner_history": 1175,
         "planner_history_attached": 1050,
         "planner_history_unattached": 125,
-        "planner_hunt_features": 1427,
-        "planner_hunt_features_attached": 1427,
+        "planner_hunt_features": 1433,
+        "planner_hunt_features_attached": 1433,
         "planner_hunt_features_unattached": 0
       },
       "drawSystemsSection": "0fcd27ccd7193e18d7963a32a2463a6561990b04eeaa7a49fd5b8c90c657b9bd"
@@ -414,8 +414,8 @@
           "bytes": 145
         },
         "state-data/nm/app/hunts.json": {
-          "sha256": "c926eb7cbc8a0b5ea214dc27933a9610e9ff749196c968e180d1b47877077a96",
-          "bytes": 17987649,
+          "sha256": "df714ca25948f00514e27b5bfba9acc7fcba02a510418d292c90db5056179797",
+          "bytes": 18152802,
           "records": 2665
         },
         "state-data/nm/app/odds.json": {
@@ -424,8 +424,8 @@
           "records": 6197
         },
         "state-data/nm/app/draws.json": {
-          "sha256": "3be9614e26a98e58960edf21dc06b4758d9ac09ef4ba9f5edf0e12de8b11a37a",
-          "bytes": 341331,
+          "sha256": "c3cd4ad99a3e6c4cdd54189a2738219ded3c9bf05e029263ec2cb4dba297a294",
+          "bytes": 341373,
           "records": 44
         },
         "state-data/nm/app/regulations.json": {
@@ -439,8 +439,8 @@
           "records": 266
         },
         "planner-data/nm/planner.json": {
-          "sha256": "1a7de09fec2be5ac66d4fdbec6c866946d6debb2aee9b40e8c2be693c54a7c29",
-          "bytes": 29866629,
+          "sha256": "4af51ac13df72b757267492f23e8237fed1700e7394de7f14c51fbb6053ac325",
+          "bytes": 30455366,
           "records": {
             "point_systems": 2,
             "history": 3682,
@@ -491,8 +491,8 @@
           "bytes": 144
         },
         "state-data/nv/app/hunts.json": {
-          "sha256": "e09b04311e12100912dc0ffecf6619f280c83cc7c5d5617211a22983dc688b75",
-          "bytes": 8450059,
+          "sha256": "7301a943c5377abe5efac3636b70608226aa7b14f89301471b4026f688dc8314",
+          "bytes": 8463817,
           "records": 1145
         },
         "state-data/nv/app/odds.json": {
@@ -516,8 +516,8 @@
           "records": 133
         },
         "planner-data/nv/planner.json": {
-          "sha256": "b2f7ef62d43511b3e99e82c1b736bbaab5b6382993c198a81812bbacb6f6f051",
-          "bytes": 21160331,
+          "sha256": "98b37da2294aa5001f815decf6e94023635c1cf431e4bc01425922c5507d57ec",
+          "bytes": 21160354,
           "records": {
             "point_systems": 8,
             "history": 2144,
@@ -567,8 +567,8 @@
           "bytes": 144
         },
         "state-data/ut/app/hunts.json": {
-          "sha256": "250697c8fdb0d552a351fc8522b240cfedfa3f16a33ec06ae0f0384c1e49ba04",
-          "bytes": 25125690,
+          "sha256": "6cf96e90ef6ea8a75277827cab53192fc698517e7face482000a326c1bbe22ea",
+          "bytes": 25477810,
           "records": 1445
         },
         "state-data/ut/app/odds.json": {
@@ -592,8 +592,8 @@
           "records": 176
         },
         "planner-data/ut/planner.json": {
-          "sha256": "ba5ff1c488e1a20a21057947458630cc5d0b5212cc55bcc499284cb131fe3521",
-          "bytes": 31076608,
+          "sha256": "3fbea7ff4961a8c389b27192f295f41bd44f37af145e41655dcba473f4d9c53f",
+          "bytes": 31125689,
           "records": {
             "point_systems": 14,
             "history": 2144,
@@ -607,7 +607,7 @@
         "hunts": 1445,
         "hunt_lines_attached": 1445,
         "hunt_lines_unattached": 0,
-        "hunts_current": 1445,
+        "hunts_current": 1438,
         "hunts_with_other_years": 0,
         "odds_records": 2867,
         "odds_attached": 2867,
@@ -644,8 +644,8 @@
           "bytes": 146
         },
         "state-data/wa/app/hunts.json": {
-          "sha256": "58edf0a0247a847ad5bb824b5897d6351129783e6d91efa74f5ee779b2bc35ab",
-          "bytes": 14469317,
+          "sha256": "5d5953d9829c372acacd1edc6f9e794ee1abcef40f649d5172801b4d7decd224",
+          "bytes": 14505079,
           "records": 1112
         },
         "state-data/wa/app/odds.json": {
@@ -654,8 +654,8 @@
           "records": 2224
         },
         "state-data/wa/app/draws.json": {
-          "sha256": "c878c73d59987c6d78a5230bdacaf5423f23113d14e0e8a1c9a51d77a91d3bdd",
-          "bytes": 174302,
+          "sha256": "0c935acf789a973a4bd870225a32e1915fbb655d0a0b3b80b72dadf240b6a957",
+          "bytes": 176200,
           "records": 21
         },
         "state-data/wa/app/regulations.json": {
@@ -725,8 +725,8 @@
           "bytes": 144
         },
         "state-data/wy/app/hunts.json": {
-          "sha256": "7e00b1171274996374b1bf492cb8925896d7dd26dc53415a0488c3bba9916f02",
-          "bytes": 16288513,
+          "sha256": "69cf7582c54426755cb98ea4d19d77144f984fa7224db89cc5f9ee7dc71c6dbb",
+          "bytes": 17736728,
           "records": 1063
         },
         "state-data/wy/app/odds.json": {
@@ -735,8 +735,8 @@
           "records": 4593
         },
         "state-data/wy/app/draws.json": {
-          "sha256": "dd96ec9629c77160c7003182af2e3bf25cdb6f93d7777734a11a4f938164d10b",
-          "bytes": 1298719,
+          "sha256": "7d087478e7e5be0f71ce3539e0f99792de0af14a995fa17788838f6cb52f9948",
+          "bytes": 1309098,
           "records": 100
         },
         "state-data/wy/app/regulations.json": {
@@ -750,12 +750,12 @@
           "records": 336
         },
         "planner-data/wy/planner.json": {
-          "sha256": "81953672be6c8b0485dc27b6957c450c7d0b28fa9c1468e2ca94d096f12eb878",
-          "bytes": 31707427,
+          "sha256": "6175ced8b12b63cbf8619b3d18e629aa9efb9f106fe7f4c6ba66fae81e1022bd",
+          "bytes": 31840470,
           "records": {
             "point_systems": 3,
             "history": 3182,
-            "costs": 55,
+            "costs": 75,
             "hunt_features": 1063
           }
         }
@@ -802,8 +802,8 @@
           "bytes": 143
         },
         "state-data/id/app/hunts.json": {
-          "sha256": "74fd245aea535d1e61758e93f378673e28b541d894a506003629acb544081791",
-          "bytes": 9185043,
+          "sha256": "c866c7c2236a5e72720b5911883563461e2dca7d8a876c58d9ce1141a04e09ec",
+          "bytes": 9240098,
           "records": 930
         },
         "state-data/id/app/odds.json": {
@@ -812,8 +812,8 @@
           "records": 1860
         },
         "state-data/id/app/draws.json": {
-          "sha256": "08db560cb25a84ef3f57cbf01866f34865d51c9e6d61d629d60808cfba457b60",
-          "bytes": 703975,
+          "sha256": "342ea7c4bb7c33be7bac487b820400b4062a280f728a93ff2e3fe5a1ecee89c2",
+          "bytes": 709827,
           "records": 66
         },
         "state-data/id/app/regulations.json": {
@@ -827,12 +827,12 @@
           "records": 162
         },
         "planner-data/id/planner.json": {
-          "sha256": "41d3c2428439f5a99d4fed995d76f1ad09202752a873b0fa2ee7dd00db3cbf65",
-          "bytes": 14963839,
+          "sha256": "51a5dd65d905499aa750213572a98fa9ef942b40586a0c6aa55268aa64b5bf2d",
+          "bytes": 14979198,
           "records": {
             "point_systems": 3,
             "history": 1227,
-            "costs": 59,
+            "costs": 77,
             "hunt_features": 930
           }
         }

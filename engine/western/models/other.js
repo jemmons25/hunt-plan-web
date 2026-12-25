@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/models/other.js at e5042e0983062a9e9309e6dc553feb8d02398418 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/models/other.js at e67507237b2a2e7a8077b928b2f594c02482904f by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Any other system: the planner reads the published table and gives the agency's own words; nothing more.
 import { makeModel, systemQuote, splitWords } from './common.js';
 

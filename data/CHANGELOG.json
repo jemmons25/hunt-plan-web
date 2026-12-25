@@ -46,5 +46,17 @@
     "state": "oregon",
     "year": 2027,
     "summary": "Synced from OR HuntPlan 2.1.5 (build 159), data 2027.01-odfw-2027-regulations: 652 hunts, app commit 090d04fc35c1."
+  },
+  {
+    "date": "2026-12-25",
+    "state": "idaho",
+    "year": 2026,
+    "summary": "Synced from ID HuntPlan 1.0.0 (build 1), data id-2026.1-step5: 850 hunts, app commit e67507237b2a."
+  },
+  {
+    "date": "2026-12-25",
+    "state": "oregon",
+    "year": 2027,
+    "summary": "Synced from OR HuntPlan 2.1.5 (build 159), data 2027.01-odfw-2027-regulations: 652 hunts, app commit e67507237b2a."
   }
 ]

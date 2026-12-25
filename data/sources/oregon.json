@@ -74,7 +74,7 @@
     "state": "oregon",
     "title": "OR HuntPlan hunt list (data version 2027.01-odfw-2027-regulations)",
     "publisher": "Oregon Department of Fish and Wildlife",
-    "url": "https://github.com/jemmons25/ORHUNTPLAN/blob/9dbbb1dcc8edde42a5e1075644d8ef2742918a65/states/or/data/hunts.json",
+    "url": "https://github.com/jemmons25/ORHUNTPLAN/blob/e67507237b2a2e7a8077b928b2f594c02482904f/states/or/data/hunts.json",
     "category": "hunt-codes",
     "year": 2027,
     "retrievedAt": "2026-12-25"
@@ -94,7 +94,7 @@
     "state": "oregon",
     "title": "Oregon Department of Fish and Wildlife 2027 draw results as loaded in OR HuntPlan",
     "publisher": "Oregon Department of Fish and Wildlife",
-    "url": "https://github.com/jemmons25/ORHUNTPLAN/blob/9dbbb1dcc8edde42a5e1075644d8ef2742918a65/states/or/data",
+    "url": "https://github.com/jemmons25/ORHUNTPLAN/blob/e67507237b2a2e7a8077b928b2f594c02482904f/states/or/data",
     "category": "draw-results",
     "year": 2027,
     "retrievedAt": "2026-12-25"
