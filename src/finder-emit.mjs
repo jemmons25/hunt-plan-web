@@ -13,7 +13,7 @@
 //            as that number), lowp: the agency's printed text when it is not one number ("< 10"), why: no_odds_reason,
 //            (y is null when the agency publishes no odds year: no drawing, no figures)
 //            lv: [[point_level, point_level_min, point_level_max, printed, applicants, drawn, odds_pct_published]] } ],
-//     hs: harvest_success_published | null, hsy: harvest_year, hsw: reason when null,
+//     hs: harvest_success_published (Wyoming: or harvest_success_worked_out) | null, hsn: note on it, hsy: harvest_year, hsw: reason when null,
 //     pl: public_land_pct_published | null, plm: public_land_pct_measured | null, plml: its label, plw: reason,
 //     tq: trophy_or_quality (agency designation) | null, ti: [{ kind, year, value }] agency trophy figures, tw: reason }
 
@@ -245,7 +245,8 @@ export function finderPaidRow(paid, pub = {}, slug = '') {
   }));
   const row = { o };
   if (f) {
-    row.hs = num(f.harvest_success_published);
+    row.hs = num(f.harvest_success_published) ?? num(f.harvest_success_worked_out);
+    if (row.hs !== null && f.harvest_success_note) row.hsn = f.harvest_success_note;
     row.hsy = f.harvest_year ?? f.harvest_success_year ?? null;
     if (row.hs === null) row.hsw = siteWords(reasonOf('harvest_success_published', f, pf));
     row.pl = num(f.public_land_pct_published);

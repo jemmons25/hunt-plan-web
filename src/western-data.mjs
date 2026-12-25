@@ -39,6 +39,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CROSS_STATE, CROSS_STATE_SLUGS, WESTERN_SLUGS } from './western-slugs.mjs';
+import { wyomingHarvest } from './wyoming-harvest.mjs';
 import {
   holdsPaidLine, huntListingRows, huntRefs, normText, numberTokens, paidTextIndex, proShownTexts, withheldCollector, withheldTexts, withholdPaidText,
 } from './western-fields.mjs';
@@ -236,7 +237,9 @@ export function westernPaid(slug) {
   if (!CROSS_STATE_SLUGS.includes(slug)) return null;
   const v = load(slug, 'paid', () => {
     const paid = readCache(slug, 'hunts.paid.json');
-    return paid ? { hunts: paid.hunts, state: paid.state_paid } : null;
+    if (!paid) return null;
+    if (slug === 'wyoming') for (const h of Object.values(paid.hunts)) if (h.features) h.features = wyomingHarvest(h.features);
+    return { hunts: paid.hunts, state: paid.state_paid };
   });
   return v || missing(slug);
 }

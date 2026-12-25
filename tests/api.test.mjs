@@ -483,6 +483,22 @@ test('entitlements from RevenueCat: single state, expired, cache, fallback', asy
   assert.equal((await call(entitlementsApi, 'GET', '/api/entitlements')).status, 401);
 });
 
+test('OWNER_EMAILS gives only the listed accounts every state, with no RevenueCat', async () => {
+  const owner = await newUser('owner@example.com');
+  const other = await newUser('other@example.com');
+  env.OWNER_EMAILS = ' Owner@Example.com , second@example.com';
+  let r = await call(me, 'GET', '/api/me', { cookie: owner.cookie });
+  assert.equal(r.body.access.states.oregon, 'included');
+  assert.equal(r.body.access.states.idaho, 'included');
+  assert.equal(r.body.access.source, 'owner');
+  assert.equal(fetchCalls.length, 0, 'RevenueCat is not asked');
+  r = await call(me, 'GET', '/api/me', { cookie: other.cookie });
+  assert.equal(r.body.access.states.oregon, 'locked');
+  env.OWNER_EMAILS = '';
+  r = await call(me, 'GET', '/api/me', { cookie: owner.cookie });
+  assert.equal(r.body.access.states.oregon, 'locked');
+});
+
 test('webhook: auth required, refreshes cache from the API', async () => {
   const { user } = await newUser();
   let r = await call(webhook, 'POST', '/api/revenuecat/webhook', { body: { event: { app_user_id: user.id } }, origin: null });
