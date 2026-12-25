@@ -3,6 +3,7 @@
 import { esc, extLink } from './hunt-html.mjs';
 import { APPLY_LINKS } from './agency-links.mjs';
 import { costCard } from '../public/js/cost-view.js';
+import { costForHunt } from '../public/js/costs.js';
 
 export const HUNT_TOP_ASSETS = '<link rel="stylesheet" href="/hunt-top.css"><script type="module" src="/js/hunt-top.js"></script>';
 
@@ -44,7 +45,11 @@ ${btn('save', 'Save')}${btn('compare', 'Compare')}${planHref ? a(planHref, 'Add 
 }
 
 /** The cost card in the page's column width. doc null: the state has no fee list yet, and the card says so. */
-export const costSection = (doc, code, { slug, agency }) => costCard(doc, code, { slug, agency });
+export const costSection = (doc, code, { slug, agency }) => {
+  // Open on the residency that can have the hunt when the other can't.
+  const shut = (r) => { const c = doc && doc.hunts[code] && costForHunt(doc, code, { residency: r }); return !!(c && c.closed); };
+  return costCard(doc, code, { slug, agency, residency: shut('R') && !shut('NR') ? 'NR' : 'R' });
+};
 
 /** The first thing on a cancelled hunt's page: the agency's own words, and where they are printed. */
 export const cancelledBox = (c, agency) => (c ? `<p class="callout hunt-cancelled"><strong>This hunt is cancelled.</strong> ${esc(agency)}: “${esc(c.text)}”${c.source && c.source.url ? ` ${extLink(pdfPage(c.source.url, c.source.page), 'Where it is printed')}` : ''}</p>` : '');

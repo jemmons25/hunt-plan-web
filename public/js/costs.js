@@ -340,7 +340,7 @@ function oneCost({ costs, fees = null, pick = null, residency, age = 'adult', ag
     if (inside && inside.amount !== null && (amount === null || amount > inside.amount) && (c.has_fee || !lines.some((x) => x.has_fee))) {
       return [
         row({ of: inside, cost_id: inside.cost_id, item: 'application fee', name: 'Application fee', amount: inside.amount, inside: c.cost_id, source: inside.source }),
-        row(amount === null ? {} : { amount: cents(amount - inside.amount), note: `The agency prints ${dollars(amount)} with the application fee in it.` }),
+        row(amount === null ? {} : { amount: cents(amount - inside.amount), note: `The agency prints ${dollars(amount)} with the application fee in it` }),
       ];
     }
     return [row({})];

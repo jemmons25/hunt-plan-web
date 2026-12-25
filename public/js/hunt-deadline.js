@@ -28,11 +28,13 @@ export function drawName(d) {
   return n.length <= 58 ? n : n.replace(/\s*[(:].*$/, '').trim() || n;
 }
 
+/** "23:45" as a clock most people read: "11:45 p.m.". Any other wording stays as the agency has it. */
+const clock = (t) => String(t).replace(/^([01]?\d|2[0-3]):([0-5]\d)$/, (_, h, m) => `${h % 12 || 12}${m === '00' ? '' : `:${m}`} ${h < 12 ? 'a.m.' : 'p.m.'}`);
 function timeOf(at) {
   if (isBlank(at.time)) return '';
   // A time with no zone printed says so (the agency's record keeps a note in the zone's place).
-  const zone = isBlank(at.time_zone) ? '' : /^not (?:printed|stated)/i.test(at.time_zone) ? '(no time zone printed)' : at.time_zone;
-  return `, ${[String(at.time).replace(/\s+as (?:the|its) [^,;)]* prints? it$/i, ''), zone].filter(Boolean).join(' ')}`;
+  const zone = isBlank(at.time_zone) ? '' : /^not (?:printed|stated)/i.test(at.time_zone) ? '(no time zone printed)' : String(at.time_zone).replace(/\s+as (?:the|its) [^,;)]* prints? it\b.*$/i, '');
+  return `, ${[clock(String(at.time).replace(/\s+as (?:the|its) [^,;)]* prints? it$/i, '')), zone].filter(Boolean).join(' ')}`;
 }
 const say = (list) => list.filter(Boolean).map((s) => (/[.!?]$/.test(s) ? s : `${s}.`)).join(' ').replace(/\.$/, '');
 

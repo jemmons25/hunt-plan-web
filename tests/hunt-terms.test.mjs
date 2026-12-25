@@ -1,6 +1,7 @@
 // The optional hunt fields (more than one window, words for dates, cancelled, not drawn, legal animal), the deadline a
 // hunt really belongs to, and youth prices that depend on age. Small made-up hunts; no agency figure is used here.
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { closedTo, hasArcheryWindow, legalAnimal, obtainOf, seasonEnd, seasonRows, term, youthWords } from '../public/js/hunt-terms.js';
 import { deadlineTile } from '../public/js/hunt-deadline.js';
@@ -11,6 +12,7 @@ import { huntPageParts, seasonParts, seasonSummary } from '../src/western-hunt-r
 import { westernFacts } from '../src/charts-huntlists.mjs';
 import { groupLicense } from '../src/costs-data.mjs';
 import { APPLICANT_NOTE, freeOddsNotes, splitDrawResults } from '../src/western-fields.mjs';
+import { costSection } from '../src/hunt-top.mjs';
 import { publicDetails } from '../src/data.mjs';
 import { publicDetails as apiDetails } from '../functions/_lib/public-fields.js';
 
@@ -214,7 +216,26 @@ test('last year’s point figures leave Oregon’s free record; the overlap stay
 test('a “no odds” note that counts applicants is Pro, and a drawing’s results leave its free record', () => {
   const free = freeOddsNotes({ odds: [{ residency: 'NR', no_odds_reason: 'no nonresident applied as first choice: the report prints 0 first-choice applicants' }, { residency: 'R', no_odds_reason: 'over the counter' }] });
   assert.deepEqual(free.odds.map((o) => o.no_odds_reason), [APPLICANT_NOTE, 'over the counter']);
+  assert.deepEqual(splitDrawResults([{ draw_id: 'C', notes: ['Real note.', 'Entries are on X (drawing_statistics).'] }]).draws[0].notes, ['Real note.']);
   const { draws, results } = splitDrawResults([{ draw_id: 'A', name: 'a', drawing_statistics: { n: 1 } }, { draw_id: 'B' }]);
   assert.deepEqual(draws, [{ draw_id: 'A', name: 'a' }, { draw_id: 'B' }]);
   assert.deepEqual(results, { A: { drawing_statistics: { n: 1 } } });
+});
+
+test('a deadline time reads as a clock, without the booklet note', () => {
+  const at = (time, time_zone) => deadlineTile([{ ...D('X-2027', '2027-06-01', { name: 'Draw' }), apply_close: { date: '2027-06-01', time, time_zone } }], TODAY, { year: 2027 }).value;
+  assert.equal(at('23:45', 'MST'), 'Jun 1, 2027, 11:45 p.m. MST');
+  assert.equal(at('17:00', null), 'Jun 1, 2027, 5 p.m.');
+  assert.equal(at('midnight', 'mountain time (MT) as the booklet prints it; Chapter 44 says "12:00 midnight"'), 'Jun 1, 2027, midnight mountain time (MT)');
+});
+
+test('the cost card opens on the residency that can have the hunt', () => {
+  const set = { species: 'elk', R: { draws: [], kind: 'draw', closed: true, ids: [], tag: false }, NR: { draws: [], kind: 'draw', ids: [], tag: false } };
+  const html = costSection({ costs: [], fees: null, sets: [set], hunts: { x: [0] } }, 'x', { slug: 'nevada', agency: 'NDOW' });
+  assert.match(html, /data-res="NR" aria-pressed="true"/);
+});
+
+test('compare calendar: a bar is as long as its dates, so a closed gap stays open on a phone', () => {
+  const css = readFileSync(new URL('../public/compare.css', import.meta.url), 'utf8');
+  assert.match(css, /\.tl-track \.tl-bar \{[^}]*padding: 0;/, 'styles.css gives .tl-bar side padding meant for another chart');
 });

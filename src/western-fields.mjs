@@ -105,8 +105,11 @@ const DRAW_RESULT_RE = /^drawing_statistics/i;
 /** Draw records without their results (Idaho Super Hunt `drawing_statistics`: entries and tags drawn), and those results. */
 export function splitDrawResults(draws) {
   const results = {};
-  const free = (draws || []).map((d) => {
-    if (!d || typeof d !== 'object') return d;
+  // A note that only points at the withheld field tells a reader nothing.
+  const pointer = (n) => typeof n === 'string' && /\(drawing_statistics\)/.test(n);
+  const free = (draws || []).map((x) => {
+    if (!x || typeof x !== 'object') return x;
+    const d = Array.isArray(x.notes) && x.notes.some(pointer) ? { ...x, notes: x.notes.filter((n) => !pointer(n)) } : x;
     const keep = Object.entries(d).filter(([k]) => !DRAW_RESULT_RE.test(k));
     if (keep.length === Object.keys(d).length) return d;
     results[d.draw_id] = Object.fromEntries(Object.entries(d).filter(([k]) => DRAW_RESULT_RE.test(k)));
