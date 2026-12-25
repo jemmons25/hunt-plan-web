@@ -37,7 +37,7 @@ export function finderStates(appStates, { dataYearOf = () => null, huntCount = (
       dataYear: Math.max(...st.hunts.map((h) => Number(h.year) || 0)) || null,
       source: 'western',
       agency: agencyName(w.slug, (st.manifest && st.manifest.agency) || (st.plannerPublic && st.plannerPublic.agency)),
-      count: st.hunts.length,
+      count: st.hunts.filter((h) => h.current !== false).length, // the Hunt Finder leaves out earlier hunt numbers
     });
   }
   return out;

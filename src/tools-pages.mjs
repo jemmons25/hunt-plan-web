@@ -7,8 +7,12 @@
 
 import { LIVE_STATES } from './states.mjs';
 import { esc, pageHead, crumbs, disclaimerBlock } from './layout.mjs';
-import { proLock } from './hunt-common.mjs';
-import { TOOLS, toolAppliesTo, TOOL_STATE_SLUGS } from '../engine/tools/index.js';
+import { proLock, stateCtx } from './hunt-common.mjs';
+import { publicFields } from './data.mjs';
+import { TOOLS, toolAppliesTo, TOOL_STATE_SLUGS, createTools } from '../engine/tools/index.js';
+import { CHART_ASSETS, barList, chartCard, splitBar } from '../public/js/charts.js';
+import { overlapChart } from '../public/js/tools-charts.js';
+import { textRanges } from '../public/js/finder-core.js';
 
 const STYLES = ['/hunts.css', '/app.css', '/tools.css'];
 const toolStates = () => LIVE_STATES.filter((s) => TOOL_STATE_SLUGS.includes(s.slug));
@@ -78,6 +82,77 @@ const EXPLAIN = {
   },
 };
 
+// ---------------------------------------------------------------------------
+// Charts. The overlap example runs the free tool on the public hunt list at build time; the other two draw rules the
+// page already prints. Nothing here is a figure a subscriber pays for.
+
+const freeTools = new Map();
+function freeToolsFor(slug) {
+  if (!freeTools.has(slug)) freeTools.set(slug, createTools(slug, stateCtx(slug).hunts.map((h) => publicFields(h).details || {})));
+  return freeTools.get(slug);
+}
+const oneRange = (h) => {
+  const r = textRanges(h.seasonDatesText || '', 2026);
+  return r.length === 1 && r[0].end >= r[0].start ? r[0] : null;
+};
+const sharedDays = (a, b) => Math.min(a.end, b.end) - Math.max(a.start, b.start) + 1;
+/** True when the tool can read most of the state's season dates (it can't read IDFG's "Nov 1 - Nov 24" yet). */
+const readsSeasons = (slug) => {
+  const t = freeToolsFor(slug);
+  return t.HUNTS.filter((h) => t.core.parseSeasonRange(h.seasonDatesText)).length * 2 > t.HUNTS.length;
+};
+
+let example;
+/**
+ * A real hunt to open the overlap tool with: { slug, hunt, result } or null. The first hunt, in code order, with 5 to 8
+ * overlapping hunts of two or more species, one season each, whose overlap days match the calendar.
+ */
+export function overlapExample() {
+  if (example !== undefined) return example;
+  example = null;
+  for (const slug of TOOL_STATE_SLUGS) {
+    const t = freeToolsFor(slug);
+    for (const hunt of t.HUNTS) {
+      const own = oneRange(hunt);
+      if (!own || hunt.isGeneral) continue;
+      const result = t.overlapPressure({ code: hunt.huntNumber });
+      const rows = result.rows;
+      if (rows.length < 5 || rows.length > 8 || new Set(rows.map((r) => r.hunt.species)).size < 2) continue;
+      if (!rows.every((r) => { const o = oneRange(r.hunt); return o && sharedDays(own, o) === r.overlapDays; })) continue;
+      return (example = { slug, hunt, result });
+    }
+  }
+  return example;
+}
+const exampleChart = (level) => {
+  const x = overlapExample();
+  return x ? overlapChart({ slug: x.slug, hunt: x.hunt, rows: x.result.visibleRows, hidden: x.result.hiddenCount, level }) : '';
+};
+
+const poolChart = () => chartCard({
+  title: 'Oregon gives 75% of a hunt’s tags to points',
+  sub: 'How each controlled hunt’s tags are split between first-choice applicants',
+  body: splitBar([{ label: 'Most preference points first', cls: 'c-usfs', value: 75 }, { label: 'Drawn at random', cls: 'c-blm', value: 25 }], { label: 'Share of the tags' }),
+  note: 'Bighorn sheep, mountain goat and Premium Hunts are random draws and don’t use points.',
+});
+const creepChart = () => chartCard({
+  title: 'How fast the draw level climbs in this tool',
+  sub: 'Point creep the tool assumes for each kind of hunt, in points a year',
+  body: barList([['Normal hunt', 0.04], ['Better hunt', 0.085], ['Premium hunt', 0.13], ['Big Three elk hunt', 0.17]].map(([label, value]) => ({ label, value, tip: `${label}: ${value} points a year` })), { format: (n) => String(n) }),
+  note: 'These are HuntPlan’s planning assumptions, not agency figures. You gain one point a year, so your net gain is 1 minus the creep.',
+});
+const TOOL_CHARTS = { 'draw-odds': poolChart, 'seed-calculator': poolChart, 'target-hunts': creepChart };
+
+const svg = (d) => `<svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const ICONS = {
+  'draw-odds': svg('<path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/>'),
+  'seed-calculator': svg('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>'),
+  'target-hunts': svg('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/>'),
+  'overlap-pressure': svg('<path d="M3 6h11M8 12h13M5 18h9"/>'),
+  'second-choice': svg('<path d="M4 6h10M4 12h6M4 18h4"/><path d="m14 15 3 3 5-6"/>'),
+  'my-hunt-plan': svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+};
+
 const lockItems = {
   'draw-odds': ['First-choice chance at your party’s points', 'Random vs preference path and crossover', 'Second-choice and combined odds'],
   'seed-calculator': ['Point-pool cutoff group and your point-pool chance', 'Random-pool and leftover seed estimates', 'Your odds from your distance ABOVE the seed'],
@@ -89,7 +164,7 @@ const lockItems = {
 
 function statesLine(tool) {
   return toolStates()
-    .map((s) => `<li><strong>${esc(s.name)}:</strong> ${toolAppliesTo(tool, s.slug) ? 'available' : 'does not apply'}${EXPLAIN[tool.key]?.states?.[s.slug] ? ` — ${esc(EXPLAIN[tool.key].states[s.slug])}` : ''}</li>`)
+    .map((s) => `<li><strong>${esc(s.name)}:</strong> ${toolAppliesTo(tool, s.slug) ? 'available' : 'does not apply'}${EXPLAIN[tool.key]?.states?.[s.slug] ? ` — ${esc(EXPLAIN[tool.key].states[s.slug])}` : ''}${tool.key === 'overlap-pressure' && !readsSeasons(s.slug) ? `. It can’t read ${esc(s.agencyShort)}’s season dates yet, so no overlaps show.` : ''}</li>`)
     .join('');
 }
 
@@ -98,19 +173,21 @@ function toolBody(tool) {
   const states = toolStates().map((s) => ({ slug: s.slug, name: s.name, agency: s.agencyShort || s.agency, applies: toolAppliesTo(tool, s.slug), hasPoints: !!s.hasPoints }));
   const lockState = { name: states.filter((s) => s.applies).map((s) => s.name).join(' or ') || 'state' };
   const free = tool.key === 'overlap-pressure';
+  const ex0 = free ? overlapExample() : null;
   return `${crumbs([['/', 'Home'], ['/tools/', 'Tools'], [`/tools/${tool.key}/`, tool.title]])}
 ${pageHead('Planning tools', esc(tool.title), esc(tool.summary))}
 <section class="section section-tight"><div class="wrap state-layout">
   <div class="hunt-main">
-    <div id="tool-app" class="tool-app" data-tool="${esc(tool.key)}" data-states='${esc(JSON.stringify(states))}' aria-live="polite">
-      ${free ? '<p class="small">Loading hunts…</p>' : proLock(tool.title, lockItems[tool.key] || [], lockState, 'tool-lock')}
+    <div id="tool-app" class="tool-app" data-tool="${esc(tool.key)}" data-states='${esc(JSON.stringify(states))}'${ex0 ? ` data-example="${esc(ex0.hunt.huntNumber)}" data-example-state="${esc(ex0.slug)}"` : ''} aria-live="polite">
+      ${free ? `<div class="tool-example"><p class="small">Loading hunts…</p>${exampleChart('h2')}</div>` : proLock(tool.title, lockItems[tool.key] || [], lockState, 'tool-lock')}
     </div>
     <h2 class="h-sub">How it works</h2>
-    <div class="callout tool-explain">
-      <p><strong>You enter:</strong></p><ul>${ex.inputs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-      <p><strong>It works out:</strong></p><ul>${ex.computes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-      ${ex.note ? `<p class="small">${esc(ex.note)}</p>` : ''}
+    ${TOOL_CHARTS[tool.key] ? TOOL_CHARTS[tool.key]() : ''}
+    <div class="tool-explain">
+      <div><h3>You enter</h3><ul>${ex.inputs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div><h3>It works out</h3><ul>${ex.computes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
     </div>
+    ${ex.note ? `<p class="small">${esc(ex.note)}</p>` : ''}
     <h2 class="h-sub">States</h2>
     <ul class="link-list">${statesLine(tool)}</ul>
     <p class="small">Same math as the ${esc(tool.app)} screen in the HuntPlan apps, run on the same app data. Numbers come only from the agencies’ published data; anything they did not publish says so.</p>
@@ -121,6 +198,7 @@ ${pageHead('Planning tools', esc(tool.title), esc(tool.summary))}
     <div class="side-card"><h3>More planning</h3><a href="/hunts/">Hunt Finder</a><a href="/five-year-plan/">Five-Year Planner</a><a href="/pricing/">Plans &amp; pricing</a></div>
   </aside>
 </div></section>
+${CHART_ASSETS}
 <script type="module" src="/js/tools.js"></script>`;
 }
 
@@ -128,9 +206,16 @@ function indexBody() {
   return `${crumbs([['/', 'Home'], ['/tools/', 'Tools']])}
 ${pageHead('Planning tools', 'Draw planning tools', 'The HuntPlan apps’ planning tools on the web: draw odds for your party, the seed calculator, years to draw, overlapping hunt pressure, second-choice search and the My Hunt Plan advisor. Included with a subscription, the same as Pro in the apps.')}
 <section class="section section-tight"><div class="wrap">
+  ${exampleChart() ? `<div class="tool-feature">
+    <div><p class="tool-feature-tag"><span class="chip">Free</span></p><h2>Overlapping Hunt Pressure</h2>
+      <p>Type a hunt code and see every other hunt open in the same ground at the same time, with its tag number. No account needed.</p>
+      <p><a class="btn btn-accent" href="/tools/overlap-pressure/">Check your hunt</a></p></div>
+    ${exampleChart()}
+  </div>` : ''}
+  <h2 class="h-sub">All planning tools</h2>
   <div class="tool-grid">
     ${TOOLS.map((t) => `<a class="link-card tool-card" href="/tools/${esc(t.key)}/">
-      <h2>${esc(t.title)}</h2>
+      ${ICONS[t.key] || ''}<h3>${esc(t.title)}</h3>
       <p>${esc(t.summary)}</p>
       <p class="tool-card-states">${toolStates().map((s) => `<span class="chip chip-sm${toolAppliesTo(t, s.slug) ? '' : ' chip-off'}">${esc(s.name)}${toolAppliesTo(t, s.slug) ? '' : ': does not apply'}</span>`).join(' ')}${t.key === 'overlap-pressure' ? ' <span class="chip chip-sm">Free</span>' : ' <span class="pill pill-pro">Pro</span>'}</p>
     </a>`).join('\n    ')}
@@ -140,7 +225,8 @@ ${pageHead('Planning tools', 'Draw planning tools', 'The HuntPlan apps’ planni
     <p>Idaho has no preference points, so the Seed Calculator and the years-to-draw tool do not apply there, as in the Idaho app.</p>
   </div>
   ${disclaimerBlock()}
-</div></section>`;
+</div></section>
+${CHART_ASSETS}`;
 }
 
 /** /tools/ and /tools/<key>/ for every tool. */

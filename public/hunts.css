@@ -104,3 +104,58 @@
   .video-card img { width: 120px; flex: none; aspect-ratio: auto; height: auto; }
   .video-card > div { padding: 10px 12px; }
 }
+
+/* Hunt pages: at-a-glance strip, jump links, the agency's own line, Pro result tiles (src/charts-huntpage.mjs) */
+body.hunt .page-head { padding: 40px 0 72px; }
+.glance { position: relative; z-index: 1; margin-top: -44px; }
+.glance dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin: 0; background: var(--line); gap: 1px; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+.glance dl > div { background: var(--paper); padding: 16px 18px; min-width: 0; }
+.glance dt { color: var(--olive); font-size: .76rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
+.glance dd { margin: 0; }
+.glance-v { display: block; font: 700 1.14rem/1.3 var(--font-head); color: var(--forest); overflow-wrap: break-word; }
+.glance-v::first-letter { text-transform: uppercase; }
+.glance-v.is-none { color: var(--muted); font-weight: 500; }
+.glance-s { display: block; margin-top: 4px; font-size: .84rem; line-height: 1.4; color: var(--muted); }
+.glance [data-deadline] { background: #f8ead3; }
+.glance [data-deadline] .glance-s, .glance [data-deadline] dt { color: #4f5230; }
+.hunt-body { padding-top: 24px; }
+.hunt-jump { margin-bottom: 18px; }
+.hunt-jump > a { min-height: 40px; }
+.hunt-main .hunt-chips { margin-bottom: 16px; }
+.agency-card { margin: 0 0 22px; padding: 20px 22px; background: var(--forest); background-image: var(--topo); color: var(--cream); border-radius: 12px; }
+.agency-card h2 { font-size: 1.2rem; margin-bottom: 6px; }
+.agency-card p { margin-bottom: 10px; }
+.agency-card .agency-line { margin: 0 0 12px; padding: 14px 16px; background: var(--paper); color: var(--ink); border-left: 4px solid var(--accent); font-size: .92rem; line-height: 1.55; }
+.agency-card a { color: #f0c58c; }
+.agency-card a:hover { color: #fff; }
+.agency-card :focus-visible { outline-color: var(--accent); }
+.agency-where { font-size: .92rem; overflow-wrap: anywhere; }
+.agency-card p:last-child { margin-bottom: 0; }
+.pro-none h2 { font-size: 1.2rem; }
+.pro-none p { margin: 0; }
+.pro-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.pro-stats > div { flex: 1 1 118px; min-width: 0; padding: 10px 12px; background: var(--cream); border: 1px solid var(--line); border-radius: 8px; }
+.pro-stats dt { font-size: .78rem; line-height: 1.3; color: var(--muted); }
+.pro-stats dd { margin: 2px 0 0; font-weight: 700; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.pro-stats .is-big { order: -1; flex-basis: 130px; background: var(--forest); border-color: var(--forest); color: var(--cream); }
+.pro-stats .is-big dt { color: #d8d3c6; }
+.pro-stats .is-big dd { font: 700 1.6rem/1.15 var(--font-head); }
+.paid-block > h4 { font-size: 1rem; margin: 18px 0 8px; }
+.paid-block .chart { padding: 16px; margin-bottom: 14px; }
+.paid-block summary { min-height: 32px; cursor: pointer; font-weight: 600; }
+@media (max-width: 600px) {
+  .glance dl { grid-template-columns: 1fr 1fr; }
+  .glance dl > div { padding: 12px 14px; }
+  .glance dl > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .glance-v { font-size: 1.02rem; }
+  .pro-lock, .paid-panel { padding: 18px 14px; }
+  .paid-block .ch-lines { overflow: visible; }
+  .paid-block .yl-text { font-size: 19px; }
+  .paid-block .yl-line { stroke-width: 3.5; }
+  .paid-block .yl-dot { r: 8px; }
+  .agency-card { padding: 16px 14px; }
+}
+.paid-panel p, .paid-panel li { overflow-wrap: anywhere; }
+/* A column whose tick label is thinned out keeps the label's height, so every bar stands on the same line. */
+.ch-odds li { position: relative; overflow-wrap: normal; white-space: nowrap; }
+.ch-odds li:has(> .ch-tick.visually-hidden) .ch-col { margin-bottom: 1.6em; }

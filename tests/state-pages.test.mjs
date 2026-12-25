@@ -135,7 +135,8 @@ test('every western state page links to its hunts, draws, rules and glossary, wi
       assert.ok(byPath.has(`${slug}/${sec}/`), `${slug}: /${slug}/${sec}/ is built`);
     }
     const c = stateCounts(STATES.find((s) => s.slug === slug));
-    assert.equal(c.hunts, st.hunts.length);
+    assert.equal(c.hunts, st.hunts.filter((h) => h.current !== false).length);
+    assert.equal(c.hunts + c.earlier, st.hunts.length);
     assert.equal(c.draws, st.draws.length);
     assert.equal(c.rules, st.manifest.counts.regulations);
     assert.equal(c.glossary, st.manifest.counts.glossary);
@@ -250,4 +251,28 @@ test('point-system cards: share qualifier, line notes and fee notes shown; inter
   assert.ok(!html.includes('(CO-PREF-DEER-ELK-PRONGHORN-BEAR)') && !html.includes('(CO-HYBRID-DRAW)') && !html.includes('(see costs)'), 'no internal ids');
   assert.ok(html.includes('returned license that took five or more points'), 'reissue "when" kept');
   assert.ok(!html.includes('then as the agency does not state'), 'secondary draw wording');
+});
+
+test('state pages open with the figures and charts; the next deadline is left to the visitor’s browser', { skip: skipData }, () => {
+  for (const s of LIVE_STATES) {
+    const html = bodyOf(`${s.slug}/`);
+    const at = (x) => { const i = html.indexOf(x); assert.ok(i > 0, `${s.slug}: ${x}`); return i; };
+    assert.ok(at('id="counts"') < at('id="charts"') && at('id="charts"') < at('id="deadlines"') && at('id="deadlines"') < at('id="draw"'), `${s.slug}: order`);
+    assert.ok(html.includes(`href="/hunts/?states=${s.slug}&amp;species=`), `${s.slug}: species bars open the Hunt Finder`);
+    if (s.slug === 'oregon') continue; // ODFW's date is printed with no year, so it is shown as printed
+    const tile = html.slice(at('id="sp-next"'), at('id="counts"'));
+    assert.ok(!/\b20\d\d\b/.test(tile), `${s.slug}: no date is baked into the tile`);
+  }
+  assert.ok(bodyOf('oregon/').includes('id="sp-tour"') && !bodyOf('oregon/').includes('<video'));
+  assert.ok(!bodyOf('idaho/').includes('sp-tour'));
+  assert.ok(bodyOf('alaska/').includes('>Dall sheep</a>') && !bodyOf('alaska/').includes('>Bighorn sheep</a>'));
+});
+
+test('next deadline tile: draws and points only, never a sale, raffle or auction', { skip: skipData }, () => {
+  const rows = WESTERN_SLUGS.flatMap((slug) => deadlineRows(westernState(slug).draws));
+  assert.ok(rows.some((r) => r.apply));
+  for (const r of rows.filter((x) => x.apply)) {
+    assert.match(r.rec.kind, /draw|points/i);
+    assert.equal(r.label, 'Application deadline');
+  }
 });

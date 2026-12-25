@@ -40,11 +40,14 @@ export const PAID_PLANNER_KEYS = Object.freeze([
   'history_files', 'history_files_not_used', 'hunt_features',
 ]);
 
+/** Hunt Finder fields left out of a row when there is nothing to say (src/finder-rules.mjs). */
+export const HUNT_FINDER_OPTIONAL = Object.freeze(['say', 'lim', 'stext', 'cat', 'prv', 'wait']);
 /** The only keys of a Hunt Finder row (dist/data/w/<slug>/index.json hunts[]), all public. `youthOnly` and `open`
  * ({ R, NR }: true | false | null) follow the planner's youthCheck / openTo rules (src/finder-emit.mjs). */
 export const HUNT_FINDER_FIELDS = Object.freeze([
   'code', 'hunt_id', 'name', 'species', 'weapon', 'units', 'season', 'tags', 'residency', 'closedNR', 'kind', 'kinds',
-  'season_type', 'year', 'current', 'youthOnly', 'open', 'draws',
+  'season_type', 'year', 'current', 'youthOnly', 'open', 'draws', 'ps', 'how', 'bag',
+  ...HUNT_FINDER_OPTIONAL,
 ]);
 
 

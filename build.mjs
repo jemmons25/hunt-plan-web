@@ -259,12 +259,16 @@ async function emitData(out) {
     console.warn(`warning: src/data.mjs failed to load (${e.message}); hunt data skipped`);
   }
   const { getAdapter } = await import(pathToFileURL('engine/index.js').href);
+  const reports = await import(pathToFileURL('src/finder-reports.mjs').href);
   if (lib && existsSync('data/states')) {
     for (const state of readdirSync('data/states').sort()) {
       const dir = join('data/states', state);
       if (!statSync(dir).isDirectory()) continue;
       const adapter = getAdapter(state);
       const sources = lib.loadSources(state);
+      const appData = (name) => (existsSync(join('data/app', state, name)) ? JSON.parse(readFileSync(join('data/app', state, name), 'utf8')) : null);
+      const harvest = Object.values((appData('harvest.json') || {}).files || {})[0]?.hunts || {};
+      const wild = reports.wildernessByUnit(appData('land-ownership.json'));
       writeJson(join(out, '_data', state, 'sources.json'), sources);
       writeJson(join(out, 'data', 'sources', `${state}.json`), sources);
       for (const f of readdirSync(dir).filter((n) => /^\d{4}\.json$/.test(n)).sort()) {
@@ -286,6 +290,21 @@ async function emitData(out) {
           const row = { ...top };
           if (details && details.pointKey) row.pointKey = details.pointKey;
           if (table) row.appOdds = table;
+          // Paid: the app's own target points (its "years away" is counted from them, oregon/src/finder/filters.js).
+          if (details && typeof details.targetPoints === 'number') row.targetPoints = details.targetPoints;
+          if (details) {
+            // Paid: the app's second-choice chance, only where it has the counts (without them the app shows a flat 75%).
+            const second = state === 'oregon' && adapter.appRules && adapter.appRules.secondChoiceChanceNumber ? adapter.appRules.secondChoiceChanceNumber(details) : null;
+            if (second === 0 || (second !== null && Number(details.secondChoiceApplicants2025) > 0)) row.secondChoicePct = second;
+            if (details.noOddsReason) row.oddsNote = details.noOddsReason;
+            const nr = details.nonResidentGeneralDraw2026;
+            if (nr && nr.noOddsReason) row.nrNote = nr.noOddsReason;
+          }
+          // Paid: the reported figures the Hunt Finder filters on (src/finder-reports.mjs).
+          const rp = reports.appReports(h, harvest, wild);
+          if (Object.keys(rp).length) row.reports = rp;
+          const land = state === 'idaho' ? reports.idahoPublicShare(details) : null;
+          if (land) row.publicShare = land;
           rows.push(row);
           toolRows.push({ id: h.id, huntCode: h.huntCode, details: toolRecord(details) });
         }

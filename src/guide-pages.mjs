@@ -15,6 +15,7 @@
 
 import { STATES } from './states.mjs';
 import { esc, pageHead, crumbs, disclaimerBlock } from './layout.mjs';
+import { RULES_CHART_ASSETS, feeBars, mechanicCard, stateSplit } from './charts-rules.mjs';
 
 let dataMod = null;
 try {
@@ -333,11 +334,7 @@ ${w.good ? `<p><strong>Good to know:</strong> ${esc(w.good)}</p>` : ''}</div>`
   return `<h2 class="visually-hidden">Weapons and what they require</h2><div class="steps three">${cards}</div>${perSpecies}<div class="prose">${regsHtml}</div>${wLink ? `<p>${extLink(wLink, 'Official weapon rules')}</p>` : ''}`;
 }
 
-function feeTable(rows) {
-  return arr(rows).length
-    ? `<table class="table"><thead><tr><th>Item</th><th>Planning price</th></tr></thead><tbody>${rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</tbody></table>`
-    : '';
-}
+const feeTable = (rows) => (arr(rows).length ? RULES_CHART_ASSETS + feeBars(rows) : '');
 
 function drawRulesBody(s, d) {
   const T = (d.text && d.text.TOOL_TEXT) || {};
@@ -416,6 +413,12 @@ export function guideSummary(s) {
     .join('')}<a class="link-card" href="/${s.slug}/guide/weapons/"><strong>Weapon guide</strong><span>What each weapon season needs.</span></a><a class="link-card" href="/${s.slug}/guide/draw-rules/"><strong>Draw rules</strong><span>Party, choices, nonresidents, fees and leftover tags.</span></a></div>`;
 }
 
+/** How this state's drawing works, drawn: the split of tags and the kind of drawing. */
+function drawFigure(s, d) {
+  const step = arr(d.guide && d.guide.DRAW_STEPS).find((x) => x.icon === 'ic_trend');
+  return `${RULES_CHART_ASSETS}<section class="rc-guide" aria-label="How the drawing works"><h2 class="visually-hidden">How the drawing works</h2>${mechanicCard(s.hasPoints ? 'preference' : 'random', { links: false })}${stateSplit(s.slug, step && step.text)}</section>`;
+}
+
 /** Every guide page for every state with synced app data. */
 export function guidePages() {
   const out = [];
@@ -439,7 +442,7 @@ export function guidePages() {
 ${pageHead(`${esc(s.name)} · ${esc(appName)} Guide`, `${esc(s.name)} hunting guide`, `The plain-words guide from the ${esc(appName)} app. Free in the app, and here.`)}
 ${wrap(
   `/${base}`,
-  `${steps.length ? `<h2 class="h-sub">The draw in ${steps.length} steps</h2><div class="steps">${steps.map((st) => `<div class="step"><h3>${esc(st.title)}</h3><p>${esc(st.text)}</p></div>`).join('')}</div>` : ''}
+  `${steps.length ? `<h2 class="h-sub">The draw in ${steps.length} steps</h2><ol class="rc-steps">${steps.map((st) => `<li><h3>${esc(st.title)}</h3><p>${esc(st.text)}</p></li>`).join('')}</ol>${drawFigure(s, d)}` : ''}
 <h2 class="h-sub">Guide topics</h2>${guideSummary(s)}
 <p><a href="/${base}regulations/">Regulation notes →</a></p>
 ${honesty.length ? `<h2 class="h-sub">Where the numbers come from</h2>${ul(honesty)}` : ''}`
@@ -453,7 +456,7 @@ ${honesty.length ? `<h2 class="h-sub">Where the numbers come from</h2>${ul(hones
         description: `${t.title} — ${t.summary} From the ${appName} guide.`,
         body: `${crumbs([...crumbBase, [`/${base}${t.key}/`, t.title]])}
 ${pageHead(`${esc(s.name)} guide`, esc(t.title), esc(t.summary))}
-${wrap(`/${base}${t.key}/`, topicBody(s, d, t))}`,
+${wrap(`/${base}${t.key}/`, `${t.key === 'draw' ? drawFigure(s, d) : ''}${topicBody(s, d, t)}`)}`,
       });
     }
 

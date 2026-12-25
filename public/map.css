@@ -1,6 +1,5 @@
-/* Unit maps (src/map-pages.mjs). Colours follow the app's hunt map: units with hunts in colour, others grey,
-   cream boundary lines. Works without JS (layer + shading toggles use :has(); js/map.js adds search, the hover
-   card and a class fallback for browsers without :has()). */
+/* Unit maps (src/map-pages.mjs). Units are shaded by a free figure, picked above the map. js/map.js adds
+   search, the hover card, the legend's unit finder and figures printed on the map. */
 .map-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px 40px; align-items: start; }
@@ -15,58 +14,102 @@
 .map-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 12px; }
 .map-controls .seg { position: relative; display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; margin: 0; background: var(--paper); }
 .map-controls .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.map-controls .seg legend { float: left; padding: 6px 4px 6px 12px; font-weight: 600; font-size: .9rem; }
 .map-controls .seg label { padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: .9rem; cursor: pointer; color: var(--muted); }
 .map-controls .seg input:checked + label { background: var(--forest); color: var(--cream); }
+@media (max-width: 560px) {
+  .map-controls .seg { flex-wrap: wrap; border-radius: 14px; width: 100%; }
+  .map-controls .seg legend:not(.map-sr) { width: 100%; padding: 6px 12px 0; }
+  .map-controls .seg label { flex: 1 1 auto; padding: 10px 8px; text-align: center; }
+}
 .map-controls .seg input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 2px; }
 .map-check { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .9rem; cursor: pointer; }
 .map-check input { width: 18px; height: 18px; accent-color: var(--forest); }
 .map-search { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; flex: 1 1 260px; }
 .map-search label { font-weight: 600; font-size: .9rem; }
 .map-search input { flex: 1 1 160px; min-width: 0; font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); }
-.map-search .small { flex-basis: 100%; color: var(--muted); min-height: 1.2em; }
+.map-search .small { color: var(--muted); }
 
 .map-frame { position: relative; background: #e9e4d6; border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; }
 .statemap { display: block; width: 100%; height: auto; max-height: 82vh; margin-inline: auto; }
-.statemap .r path { fill: #cfc9ba; stroke: #fbf7ec; stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: fill .12s; }
-.statemap .r.on path { fill: #4f6b3f; }
+.statemap .r path { fill: var(--c, #fff); stroke: #fbf7ec; stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: fill .15s, opacity .15s; }
 .statemap a.r { cursor: pointer; }
 .statemap a.r:focus { outline: none; }
-.statemap .r:hover path, .statemap a.r:focus path, .statemap .r:target path, .statemap .r.is-hit path, .statemap .r.is-hover path { fill: var(--accent); }
+.statemap .r:hover path, .statemap a.r:focus path, .statemap .r:target path, .statemap .r.is-hit path, .statemap .r.is-hover path { fill: var(--pick); stroke: var(--charcoal); stroke-width: 2; }
 .statemap a.r:focus-visible path { stroke: var(--charcoal); stroke-width: 3; }
-.statemap .lbl text { font-family: var(--font-body); font-weight: 800; text-anchor: middle; pointer-events: none; fill: #fff; }
-.statemap .lbl text.off { fill: #5d5a50; }
+.statemap .lbl text { font-family: var(--font-body); font-weight: 800; text-anchor: middle; pointer-events: none; fill: var(--charcoal); paint-order: stroke; stroke: rgb(255 255 255 / .8); stroke-width: 2.4px; stroke-linejoin: round; }
+.map-layout:is([data-fig="hunts"], :has(#ml-hunts:checked)) text[data-d~="h"]:not(.is-dim),
+.map-layout:is([data-fig="pub"], :has(#ml-pub:checked)) text[data-d~="p"]:not(.is-dim),
+.map-layout:is([data-fig="priv"], :has(#ml-priv:checked)) text[data-d~="v"]:not(.is-dim) { fill: #fff; stroke: none; }
+.statemap .lbl text.is-dim { opacity: .45; }
 
-/* Layer toggle: units (default) or Oregon 2026 deer hunt areas + the western WMUs the deer map still uses. */
+/* Layer switch: units (default) or Oregon's 2026 deer hunt areas and the western WMUs the deer map still uses.
+   The switches work without JS through :has(); js/map.js also sets the attributes for browsers without it. */
 .statemap .lyr-deer, .statemap .lbl-deer { display: none; }
-.map-layout:has(#ml-deer:checked) .lyr-deer, .map-layout:has(#ml-deer:checked) .lbl-deer,
-.map-layout[data-layer="deer"] .lyr-deer, .map-layout[data-layer="deer"] .lbl-deer { display: inline; }
-.map-layout:has(#ml-deer:checked) .lyr-units .r:not(.west), .map-layout:has(#ml-deer:checked) .lbl-units text:not(.west),
-.map-layout[data-layer="deer"] .lyr-units .r:not(.west), .map-layout[data-layer="deer"] .lbl-units text:not(.west) { display: none; }
+.map-layout:is([data-layer="deer"], :has(#ml-deer:checked)) .lyr-deer, .map-layout:is([data-layer="deer"], :has(#ml-deer:checked)) .lbl-deer { display: inline; }
+.map-layout:is([data-layer="deer"], :has(#ml-deer:checked)) .lyr-units .r:not(.west), .map-layout:is([data-layer="deer"], :has(#ml-deer:checked)) .lbl-units text:not(.west) { display: none; }
 
-/* Known public land shading (land-ownership.json known_public_pct only). */
-.map-layout:has(#ml-pub:checked) .r[data-b="0"] path, .map-layout[data-pub="1"] .r[data-b="0"] path, .sw-b0 { fill: #efe8d2; background: #efe8d2; }
-.map-layout:has(#ml-pub:checked) .r[data-b="1"] path, .map-layout[data-pub="1"] .r[data-b="1"] path, .sw-b1 { fill: #cdd5a8; background: #cdd5a8; }
-.map-layout:has(#ml-pub:checked) .r[data-b="2"] path, .map-layout[data-pub="1"] .r[data-b="2"] path, .sw-b2 { fill: #9db27a; background: #9db27a; }
-.map-layout:has(#ml-pub:checked) .r[data-b="3"] path, .map-layout[data-pub="1"] .r[data-b="3"] path, .sw-b3 { fill: #678b4f; background: #678b4f; }
-.map-layout:has(#ml-pub:checked) .r[data-b="4"] path, .map-layout[data-pub="1"] .r[data-b="4"] path, .sw-b4 { fill: #355a31; background: #355a31; }
-.map-layout:has(#ml-pub:checked) .r[data-b="x"] path, .map-layout[data-pub="1"] .r[data-b="x"] path, .sw-bx { fill: #f7f4ec; background: #f7f4ec; }
-.map-layout:has(#ml-pub:checked) .lbl text, .map-layout[data-pub="1"] .lbl text { fill: var(--charcoal); paint-order: stroke; stroke: rgb(255 255 255 / .75); stroke-width: 2px; }
-.map-layout:has(#ml-pub:checked) .r:hover path, .map-layout:has(#ml-pub:checked) a.r:focus path, .map-layout:has(#ml-pub:checked) .r.is-hit path,
-.map-layout:has(#ml-pub:checked) .r.is-hover path, .map-layout:has(#ml-pub:checked) .r:target path,
-.map-layout[data-pub="1"] .r:hover path, .map-layout[data-pub="1"] a.r:focus path, .map-layout[data-pub="1"] .r.is-hit path,
-.map-layout[data-pub="1"] .r.is-hover path, .map-layout[data-pub="1"] .r:target path { fill: var(--accent); }
-.lg-pub { display: none; }
-.map-layout:has(#ml-pub:checked) .lg-pub, .map-layout[data-pub="1"] .lg-pub { display: block; }
+/* Shades. h = number of hunts, p = known public land, v = private land as printed; x = nothing published. Each goes
+   from light to dark, and the hover color is picked to stand out from the ramp in use. */
+.map-layout { --pick: var(--accent); }
+.map-layout:is([data-fig="hunts"], :has(#ml-hunts:checked)) { --pick: #2b6b4a; }
+.map-layout:is([data-fig="hunts"], :has(#ml-hunts:checked)) [data-bh="0"], .sw-h0 { --c: #cfc9ba; }
+.map-layout:is([data-fig="hunts"], :has(#ml-hunts:checked)) [data-bh="1"], .sw-h1 { --c: #f7e0b8; }
+.map-layout:is([data-fig="hunts"], :has(#ml-hunts:checked)) [data-bh="2"], .sw-h2 { --c: #eebd7b; }
+.map-layout:is([data-fig="hunts"], :has(#ml-hunts:checked)) [data-bh="3"], .sw-h3 { --c: #dc9145; }
+.map-layout:is([data-fig="hunts"], :has(#ml-hunts:checked)) [data-bh="4"], .sw-h4 { --c: #b5651f; }
+.map-layout:is([data-fig="hunts"], :has(#ml-hunts:checked)) [data-bh="5"], .sw-h5 { --c: #7a3c0d; }
+.map-layout:is([data-fig="pub"], :has(#ml-pub:checked)) [data-bp="0"], .sw-p0 { --c: #e6e3b8; }
+.map-layout:is([data-fig="pub"], :has(#ml-pub:checked)) [data-bp="1"], .sw-p1 { --c: #c2d29b; }
+.map-layout:is([data-fig="pub"], :has(#ml-pub:checked)) [data-bp="2"], .sw-p2 { --c: #8fb075; }
+.map-layout:is([data-fig="pub"], :has(#ml-pub:checked)) [data-bp="3"], .sw-p3 { --c: #55854f; }
+.map-layout:is([data-fig="pub"], :has(#ml-pub:checked)) [data-bp="4"], .sw-p4 { --c: #24522f; }
+.map-layout:is([data-fig="priv"], :has(#ml-priv:checked)) [data-bv="0"], .sw-v0 { --c: #e1e7ec; }
+.map-layout:is([data-fig="priv"], :has(#ml-priv:checked)) [data-bv="1"], .sw-v1 { --c: #b6c7d4; }
+.map-layout:is([data-fig="priv"], :has(#ml-priv:checked)) [data-bv="2"], .sw-v2 { --c: #86a1b6; }
+.map-layout:is([data-fig="priv"], :has(#ml-priv:checked)) [data-bv="3"], .sw-v3 { --c: #557892; }
+.map-layout:is([data-fig="priv"], :has(#ml-priv:checked)) [data-bv="4"], .sw-v4 { --c: #2c4c64; }
+.map-layout:is([data-fig="hunts"], :has(#ml-hunts:checked)):is([data-layer="deer"], :has(#ml-deer:checked)) [data-bd="0"] { --c: #cfc9ba; }
+.map-layout:is([data-fig="hunts"], :has(#ml-hunts:checked)):is([data-layer="deer"], :has(#ml-deer:checked)) [data-bd="1"] { --c: #f7e0b8; }
+.map-layout:is([data-fig="hunts"], :has(#ml-hunts:checked)):is([data-layer="deer"], :has(#ml-deer:checked)) [data-bd="2"] { --c: #eebd7b; }
+.map-layout:is([data-fig="hunts"], :has(#ml-hunts:checked)):is([data-layer="deer"], :has(#ml-deer:checked)) [data-bd="3"] { --c: #dc9145; }
+.map-layout:is([data-fig="hunts"], :has(#ml-hunts:checked)):is([data-layer="deer"], :has(#ml-deer:checked)) [data-bd="4"] { --c: #b5651f; }
+.map-layout:is([data-fig="hunts"], :has(#ml-hunts:checked)):is([data-layer="deer"], :has(#ml-deer:checked)) [data-bd="5"] { --c: #7a3c0d; }
+.sw, .map-thumb path { fill: var(--c, #fff); background: var(--c, #fff); }
+.statemap .r.is-dim path { opacity: .22; }
+.statemap .r.is-in path { stroke: var(--charcoal); stroke-width: 2; }
 
 .map-legend { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; display: grid; gap: 12px; }
 .map-legend h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--olive); font-family: var(--font-body); margin-bottom: 6px; }
-.map-legend p { margin: 0 0 4px; display: flex; align-items: center; gap: 8px; font-size: .92rem; }
-.map-legend p.small { display: block; color: var(--muted); font-size: .82rem; margin-top: 6px; }
+.map-legend p.small { color: var(--muted); font-size: .82rem; margin: 10px 0 0; }
+.lg-block { display: none; }
+.map-layout:is([data-fig="hunts"], :has(#ml-hunts:checked)) .lg-hunts.lg-units,
+.map-layout:is([data-fig="pub"], :has(#ml-pub:checked)) .lg-pub.lg-units,
+.map-layout:is([data-fig="priv"], :has(#ml-priv:checked)) .lg-priv.lg-units { display: block; }
+.map-layout.map-layout:is([data-layer="deer"], :has(#ml-deer:checked)) .lg-hunts.lg-units,
+.map-layout.map-layout:is([data-layer="deer"], :has(#ml-deer:checked)) .lg-pub.lg-units,
+.map-layout.map-layout:is([data-layer="deer"], :has(#ml-deer:checked)) .lg-priv.lg-units { display: none; }
+.map-layout:is([data-fig="hunts"], :has(#ml-hunts:checked)):is([data-layer="deer"], :has(#ml-deer:checked)) .lg-hunts.lg-deer,
+.map-layout:is([data-fig="pub"], :has(#ml-pub:checked)):is([data-layer="deer"], :has(#ml-deer:checked)) .lg-pub.lg-deer,
+.map-layout:is([data-fig="priv"], :has(#ml-priv:checked)):is([data-layer="deer"], :has(#ml-deer:checked)) .lg-priv.lg-deer { display: block; }
+.lg-rows { display: grid; gap: 2px; }
+.lg-row { display: grid; grid-template-columns: 18px 84px 1fr 24px; gap: 10px; align-items: center; min-height: 34px; padding: 4px 6px; margin: 0 -6px; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--ink); font: 500 .9rem var(--font-body); text-align: left; cursor: pointer; }
+.lg-row:hover:not(:disabled) { background: var(--cream); }
+.lg-row[aria-pressed="true"] { border-color: var(--charcoal); background: var(--cream); font-weight: 700; }
+.lg-row:disabled { cursor: default; }
+.lg-bar { height: 10px; }
+.lg-bar i { display: block; height: 100%; min-width: 0; border-radius: 0 3px 3px 0; background: var(--olive); }
+.lg-n { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) { .lg-row { min-height: 44px; } }
 .sw { display: inline-block; flex: none; width: 18px; height: 14px; border-radius: 3px; border: 1px solid rgb(28 33 29 / .25); }
-.sw-on { background: #4f6b3f; }
-.sw-off { background: #cfc9ba; }
-.sw-hl { background: var(--accent); }
 
+.map-scroll { overflow: hidden; }
+.map-frame.is-big .map-scroll { overflow: auto; max-height: 80vh; }
+.map-frame.is-big .statemap { width: 240%; max-width: none; max-height: none; }
+.map-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 10px 0 0; min-height: 44px; }
+.map-tools[hidden] { visibility: hidden; }
+@media (min-width: 901px) { .map-zoom { display: none; } }
+.map-more summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
 .map-attrib { font-size: .82rem; color: var(--muted); margin: 8px 0 0; }
 
 .map-tip { position: absolute; z-index: 2; pointer-events: none; max-width: 260px; background: var(--charcoal); color: var(--cream); border-radius: 8px; padding: 8px 12px; font-size: .85rem; line-height: 1.4; box-shadow: var(--shadow); }

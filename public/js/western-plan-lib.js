@@ -100,14 +100,16 @@ export function systemApplies(sys, residency) {
 /**
  * The points inputs for one hunter in one state: every point system with points that applies to the hunter's
  * residency there, one input per species the system names (narrowed to the species chosen, when any match), or
- * one input for the whole system. speciesMatches is the engine's (normalize.js).
+ * one input for the whole system. speciesMatches is the engine's (normalize.js). With `today`, a system whose rules
+ * start later is left out: it is not used in any drawing yet.
  */
-export function pointInputs(meta, hunter, residency, wanted, speciesMatches) {
+export function pointInputs(meta, hunter, residency, wanted, speciesMatches, today = '') {
   const st = meta.st;
   const held = (hunter.points && hunter.points[st]) || {};
   const out = [];
   for (const sys of (meta.planner && meta.planner.point_systems) || []) {
     if (!POINT_KINDS_WITH_POINTS.includes(sys.kind) || !systemApplies(sys, residency)) continue;
+    if (today && sys.effective_from && sys.effective_from > today) continue; // rules not in force yet (Colorado's 2028 draws)
     const species = (sys.applies_to && Array.isArray(sys.applies_to.species) ? sys.applies_to.species : []).map((s) => String(s).toLowerCase());
     const narrowed = wanted && wanted.length ? species.filter((s) => wanted.some((w) => speciesMatches(s, w))) : species;
     if (wanted && wanted.length && species.length && !narrowed.length) continue;

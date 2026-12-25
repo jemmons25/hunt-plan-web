@@ -25,6 +25,7 @@ import { esc, pageHead, crumbs, disclaimerBlock } from './layout.mjs';
 import { crossStateSlugs, westernState } from './western-data.mjs';
 import { CROSS_STATE, codeSlug } from './western-slugs.mjs';
 import { agencyName } from './western-agency.mjs';
+import { RULES_CHART_ASSETS, rulesMatrix, subjectBars, subjectsOf } from './charts-rules.mjs';
 
 export const RULES_CSS = '/rules.css';
 export const PAGE_TEXT = 120000; // characters of agency text per topic page (one long section may exceed it)
@@ -199,7 +200,7 @@ export function sourceHtml(src, extra) {
 // leaves it out of its banned-placeholder check, because that text is never edited here.
 const vb = (s) => `<span data-verbatim>${esc(s)}</span>`;
 const crumbsFor = (items) => crumbs([['/', 'Home'], ...items]);
-const wrap = (inner) => `<section class="section"><div class="wrap rules-main">${inner}${disclaimerBlock()}</div></section>`;
+const wrap = (inner, cls = '') => `<section class="section section-tight"><div class="wrap rules-main${cls ? ` ${cls}` : ''}">${inner}${disclaimerBlock()}</div></section>`;
 const resChip = (r) => `<span class="chip chip-sm rules-res" data-res="${esc(r)}">${esc(RES_LABEL[r] || r || 'Not labelled')}</span>`;
 const yearText = (m) => (m.years.length ? m.years.join(', ') : '');
 const comingSoon = (slug, what) => wrap(`<div class="empty-state"><h2>Data Coming Soon</h2><p>${esc(nameOf(slug))} ${esc(what)} are not loaded in this build yet.</p></div>`);
@@ -260,11 +261,12 @@ function topicPages(m) {
         description: `${m.name} hunting regulations filed under “${t.label}”: ${plural(t.records.length, 'section')}, the ${m.agency || 'agency'}’s text word for word with booklet and page.`,
         styles: [RULES_CSS, '/hunts.css'],
         body: `${crumbsFor([...base, [`/${t.pages[0].path}`, t.label], ...(many ? [[`/${p.path}`, `Page ${p.n}`]] : [])])}
-${pageHead(`${esc(m.name)} rules · HuntPlan topic`, esc(t.label), `${plural(t.records.length, 'section')} from the ${esc(m.agency || 'agency')}’s ${esc(yearText(m))} regulations${many ? `, split over ${t.pages.length} pages` : ''}. Each section is the agency’s text, word for word.`)}
+${pageHead(`${esc(m.name)} rules · HuntPlan topic`, esc(t.label[0].toUpperCase() + t.label.slice(1)), `${plural(t.records.length, 'section')} from the ${esc(m.agency || 'agency')}’s ${esc(yearText(m))} regulations${many ? `, split over ${t.pages.length} pages` : ''}. Each section is the agency’s text, word for word.`)}
 ${wrap(`<p class="small rules-note">${esc(LABELS_NOTE)} Each section is filed under the first topic HuntPlan gave it; its other topics are listed under it. <a href="/${m.slug}/rules/">All ${esc(m.name)} topics and search</a> · <a href="/${m.slug}/glossary/">${esc(m.name)} glossary</a></p>
 ${resFilter(`res-${t.slug}-${p.n}`)}
 ${pager}
 ${many ? `<p class="small">This page: “${vb(first.section)}” to “${vb(last.section)}”.</p>` : ''}
+${contents(m, p.records)}
 <div class="rules-list">${p.records.map((r) => recordHtml(m, r)).join('\n')}</div>
 ${pager.replace('pages">', 'pages, bottom of page">')}
 <p><a href="/${m.slug}/rules/">← All ${esc(m.name)} rule topics</a></p>`)}
@@ -275,11 +277,27 @@ ${pager.replace('pages">', 'pages, bottom of page">')}
   return out;
 }
 
+/** The sections on one topic page, closed until asked for. Left out on short pages. */
+const contents = (m, records) =>
+  records.length < 5
+    ? ''
+    : `<details class="rules-toc"><summary>Jump to a section (${records.length} on this page)</summary><ol>${records.map((r) => `<li><a href="#${esc(m.byId.get(r.id).anchor)}">${vb(r.section)}</a></li>`).join('')}</ol></details>`;
+
+/** Sections grouped under their topic, one closed list per topic. */
 function sectionLinks(m, records) {
+  return m.topics
+    .map((t) => [t, records.filter((r) => m.byId.get(r.id).topic === t)])
+    .filter(([, l]) => l.length)
+    .sort((a, b) => b[1].length - a[1].length)
+    .map(([t, l]) => `<details class="rules-toc"><summary>${esc(t.label)} (${l.length})</summary>${linkList(m, l)}</details>`)
+    .join('');
+}
+
+function linkList(m, records) {
   return `<ul class="link-list">${records
     .map((r) => {
       const at = m.byId.get(r.id);
-      return `<li><a href="/${at.page.path}#${esc(at.anchor)}">${vb(r.section)}</a> <span class="small">(${esc(at.topic.label)})</span></li>`;
+      return `<li><a href="/${at.page.path}#${esc(at.anchor)}">${vb(r.section)}</a></li>`;
     })
     .join('')}</ul>`;
 }
@@ -299,20 +317,22 @@ function indexPage(slug) {
   const c = countRes(m.records);
   const rOnly = m.records.filter((r) => r.residency === 'R');
   const nrOnly = m.records.filter((r) => r.residency === 'NR');
-  const rows = m.topics
-    .map((t) => `<tr><td><a href="/${t.pages[0].path}">${esc(t.label)}</a>${t.pages.length > 1 ? ` <span class="small">(${t.pages.length} pages)</span>` : ''}</td><td>${t.records.length}</td><td>${t.counts.all}</td><td>${t.counts.R}</td><td>${t.counts.NR}</td></tr>`)
+  const only = (t) => [t.counts.R ? `${t.counts.R} for residents only` : '', t.counts.NR ? `${t.counts.NR} for nonresidents only` : ''].filter(Boolean).join(', ');
+  const cards = subjectsOf(m)
+    .map((g) => `<section class="rules-subject" id="${g.id}"><h3>${esc(g.subject)} <span class="learn-count">${plural(g.n, 'section')}</span></h3><ul>${g.topics
+      .map((t) => `<li><a href="/${t.pages[0].path}">${esc(t.label)}</a><strong>${t.records.length.toLocaleString('en-US')}</strong>${only(t) ? `<span class="small">${only(t)}</span>` : ''}</li>`)
+      .join('')}</ul></section>`)
     .join('');
   const topicOpts = m.topics.map((t, i) => `<option value="${i}">${esc(t.label)}</option>`).join('');
   return {
     path: `${slug}/rules/`,
     title: `${name} Hunting Rules by Topic`,
     description: `Every ${name} hunting regulation section HuntPlan holds (${plural(m.records.length, 'section')}), grouped by topic, with resident and nonresident lists and search. The ${m.agency || 'agency'}’s own words.`,
-    styles: [RULES_CSS, '/hunts.css'],
+    styles: [RULES_CSS, '/hunts.css', '/learn.css'],
     body: `${crumbsFor(head)}
 ${pageHead(`${esc(name)} · Rules`, `${esc(name)} hunting rules`, `${plural(m.records.length, 'section')} of the ${esc(m.agency || 'agency')}’s ${esc(yearText(m))} regulations, in the agency’s own words, grouped by topic.`)}
-${wrap(`<p class="small rules-note">${esc(LABELS_NOTE)}</p>
-<p><a href="/${slug}/glossary/">${esc(name)} glossary →</a> · <a href="/rules/">Rules for other states</a></p>
-<form class="rules-search" id="rules-search" data-slug="${esc(slug)}" data-index="/data/w/${esc(slug)}/rules-index.json" role="search" hidden>
+${RULES_CHART_ASSETS}
+${wrap(`<form class="rules-search" id="rules-search" data-slug="${esc(slug)}" data-index="/data/w/${esc(slug)}/rules-index.json" role="search" hidden>
 <h2 class="h-sub">Search ${esc(name)} rules</h2>
 <div class="rules-search-row">
 <label>Words to find<input type="search" name="q" autocomplete="off" placeholder="e.g. hunter orange, transport, bonus point"></label>
@@ -322,13 +342,16 @@ ${wrap(`<p class="small rules-note">${esc(LABELS_NOTE)}</p>
 <p class="small" id="rules-search-status" aria-live="polite"></p>
 <ol class="rules-results" id="rules-search-results"></ol>
 </form>
-<h2 class="h-sub">Topics</h2>
-<p class="small">“Residents” and “Nonresidents” count the sections HuntPlan labelled as only for that group. Sections for everyone apply to both. Totals: ${c.all} for everyone, ${c.R} residents only, ${c.NR} nonresidents only${c.other ? `, ${c.other} other` : ''}.</p>
-<div class="table-scroll"><table class="table table-compact rules-topics"><thead><tr><th scope="col">Topic (HuntPlan label)</th><th scope="col">Sections</th><th scope="col">Everyone</th><th scope="col">Residents only</th><th scope="col">Nonresidents only</th></tr></thead><tbody>${rows}</tbody></table></div>
+${subjectBars(m)}
+<h2 class="h-sub" id="topics">Every topic</h2>
+<p class="small">${c.all.toLocaleString('en-US')} sections are for everyone, ${c.R.toLocaleString('en-US')} for residents only and ${c.NR.toLocaleString('en-US')} for nonresidents only${c.other ? `, and ${c.other} have no residency label` : ''}.</p>
+<div class="rules-subjects">${cards}</div>
 <h2 class="h-sub" id="nonresidents">Sections for nonresidents only (${nrOnly.length})</h2>
 ${nrOnly.length ? sectionLinks(m, nrOnly) : '<p>HuntPlan labelled no section as nonresident only. Sections for everyone apply to nonresidents too.</p>'}
 <h2 class="h-sub" id="residents">Sections for residents only (${rOnly.length})</h2>
-${rOnly.length ? sectionLinks(m, rOnly) : '<p>HuntPlan labelled no section as resident only. Sections for everyone apply to residents too.</p>'}`)}
+${rOnly.length ? sectionLinks(m, rOnly) : '<p>HuntPlan labelled no section as resident only. Sections for everyone apply to residents too.</p>'}
+<p><a href="/${slug}/glossary/">${esc(name)} glossary →</a> · <a href="/rules/">Rules for other states</a></p>
+<p class="small rules-note">${esc(LABELS_NOTE)} The subjects that gather the topics are HuntPlan’s too.</p>`)}
 <script type="module" src="/js/rules-search.js"></script>`,
   };
 }
@@ -408,14 +431,14 @@ function rulesHub(slugs) {
     .map((slug) => {
       const m = rulesModel(slug);
       const g = m ? m.glossary.length : 0;
-      return `<div class="learn-state"><h2>${esc(nameOf(slug))}</h2>${
+      return `<div class="learn-state"><h3>${esc(nameOf(slug))}</h3>${
         m
           ? `<p class="small">${esc(m.agency)} · ${esc(yearText(m))}</p><ul class="learn-links"><li><a href="/${slug}/rules/">Rules by topic</a><span class="small">${plural(m.records.length, 'section')} in ${plural(m.topics.length, 'topic')}</span></li><li><a href="/${slug}/glossary/">Glossary</a><span class="small">${plural(g, 'term')}</span></li>${slug === 'idaho' ? '<li><a href="/idaho/guide/">Idaho guide</a><span class="small">The plain-words guide from the Idaho app</span></li>' : ''}</ul>`
           : `<p>Data Coming Soon.</p><ul class="learn-links"><li><a href="/${slug}/rules/">Rules</a></li><li><a href="/${slug}/glossary/">Glossary</a></li></ul>`
       }</div>`;
     })
     .join('');
-  const or = `<div class="learn-state"><h2>${OREGON.name}</h2><p class="small">From the OR HuntPlan app’s guide</p><ul class="learn-links"><li><a href="/oregon/guide/regulations/">Regulation notes</a></li><li><a href="/oregon/guide/words/">Words you will see</a></li><li><a href="/oregon/guide/">Oregon guide</a></li></ul></div>`;
+  const or = `<div class="learn-state"><h3>${OREGON.name}</h3><p class="small">From the OR HuntPlan app’s guide</p><ul class="learn-links"><li><a href="/oregon/guide/regulations/">Regulation notes</a></li><li><a href="/oregon/guide/words/">Words you will see</a></li><li><a href="/oregon/guide/">Oregon guide</a></li></ul></div>`;
   return {
     path: 'rules/',
     title: 'Hunting Rules by State',
@@ -423,9 +446,12 @@ function rulesHub(slugs) {
     styles: [RULES_CSS, '/learn.css'],
     body: `${crumbsFor([['/rules/', 'Rules']])}
 ${pageHead('Rules', 'Hunting rules by state', 'Each state’s regulations in the agency’s own words, grouped by topic so you can find what you need before you hunt out of state.')}
-${wrap(`<p class="small rules-note">${esc(LABELS_NOTE)}</p>
-<p><a href="/glossary/">Look up a word across states →</a></p>
-<div class="learn-states">${or}${cards}</div>`)}`,
+${RULES_CHART_ASSETS}
+${wrap(`${rulesMatrix(slugs.map(rulesModel).filter(Boolean))}
+<p><a href="/oregon/guide/regulations/">Oregon’s rule notes</a> are in its guide, so Oregon isn’t in the chart. <a href="/glossary/">Look up a word across states</a>.</p>
+<h2 class="h-sub">Rules and glossary for each state</h2>
+<div class="learn-states rules-hub">${or}${cards}</div>
+<p class="small rules-note">${esc(LABELS_NOTE)}</p>`, 'rules-wide')}`,
   };
 }
 
@@ -454,6 +480,10 @@ export function glossaryGroups(slugs = crossStateSlugs()) {
   return groups;
 }
 
+/** A filter box over a list already on the page (public/js/rules-learn.js); hidden without JavaScript. */
+export const filterBox = (label, items, groups) =>
+  `<div class="rc-filter" data-list-filter="${esc(items)}" data-group="${esc(groups)}" role="search" hidden><label>${esc(label)}<input type="search" autocomplete="off"></label><p class="small" role="status"></p></div>`;
+
 function glossaryHubs(slugs) {
   const groups = [...glossaryGroups(slugs).values()].sort((a, b) => a.key.localeCompare(b.key, 'en'));
   const letters = [...new Set(groups.map((g) => g.letter))].sort((a, b) => (a === '0-9' ? -1 : b === '0-9' ? 1 : a.localeCompare(b)));
@@ -469,14 +499,16 @@ function glossaryHubs(slugs) {
     styles: [RULES_CSS, '/learn.css'],
     body: `${crumbsFor([['/glossary/', 'Glossary']])}
 ${pageHead('Glossary', 'Hunting words across states', 'The same word can mean different things in different states. Pick a word to see each state’s own definition side by side. HuntPlan never merges them.')}
-${wrap(`${letterNav('')}
+${RULES_CHART_ASSETS}
+${wrap(`${filterBox('Find a word', '.gl-index > li', '.gl-letter')}
+${letterNav('')}
 <p>State glossaries: ${slugs.map((s) => `<a href="/${s}/glossary/">${esc(nameOf(s))}</a>`).join(' · ')} · Oregon: <a href="/oregon/guide/words/">words you will see</a></p>
 ${letters
   .map(
-    (l) => `<h2 class="h-sub" id="letter-${l}"><a href="/glossary/${l}/">${l.toUpperCase()}</a></h2><ul class="gl-index">${groups
+    (l) => `<section class="gl-letter"><h2 class="h-sub" id="letter-${l}"><a href="/glossary/${l}/">${l.toUpperCase()}</a></h2><ul class="gl-index">${groups
       .filter((g) => g.letter === l)
       .map((g) => `<li><a href="/glossary/${l}/#${esc(gAnchor(g))}">${vb(g.label)}</a> <span class="small">${[...new Set(g.terms.map((t) => stateAbbr(t.slug)))].join(' ')}</span></li>`)
-      .join('')}</ul>`
+      .join('')}</ul></section>`
   )
   .join('')}`)}`,
   });

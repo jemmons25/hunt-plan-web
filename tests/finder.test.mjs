@@ -11,10 +11,11 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
 import * as F from '../public/js/finder-core.js';
+import * as C from '../public/js/finder-charts.js';
 import { finderDeadlines, finderOpen, finderPaidRow, finderYouth } from '../src/finder-emit.mjs';
 import { finderStates, stateHasNoPoints } from '../src/finder-states.mjs';
 import { huntFinderRow } from '../src/western-emit.mjs';
-import { HUNT_FINDER_FIELDS, PAID_ODDS_FIELDS } from '../src/western-fields.mjs';
+import { HUNT_FINDER_FIELDS, HUNT_FINDER_OPTIONAL, PAID_ODDS_FIELDS } from '../src/western-fields.mjs';
 import * as middleware from '../functions/_middleware.js';
 import * as signup from '../functions/api/auth/signup.js';
 import * as finderApi from '../functions/api/w/finder.js';
@@ -262,7 +263,7 @@ test('build: open to residents / nonresidents follows the planner openTo rule', 
 test('build: Hunt Finder rows stay public (no paid key), with open and youthOnly', () => {
   const h = { code: 'a', hunt_id: 'A', name: 'n', species: 's', weapon: 'w', units: [], season_dates: [], tags_total: null, tags_resident: null, tags_nonresident: null, residency: { R: true, NR: true, combined: false }, closed_to_nonresidents: null, kind: 'draw', season_type: 'controlled', year: 2026, current: true, youth: null, features: { _ref: 'x' }, draws: [{ draw_id: 'D1', residency: 'R' }] };
   const r = huntFinderRow(h, new Map());
-  assert.deepEqual(Object.keys(r).sort(), [...HUNT_FINDER_FIELDS].sort());
+  assert.deepEqual(Object.keys(r).filter((k) => !HUNT_FINDER_OPTIONAL.includes(k)).sort(), HUNT_FINDER_FIELDS.filter((k) => !HUNT_FINDER_OPTIONAL.includes(k)).sort());
   assert.deepEqual(r.open, { R: true, NR: false });
   assert.equal(r.youthOnly, false);
   const text = JSON.stringify(r);
@@ -407,9 +408,77 @@ test('GET /api/w/finder: Pro figures only for all_states / western; saved hunts 
   }
 });
 
-test('the browser module imports nothing (runs as-is in node and the browser)', () => {
-  const src = readFileSync(new URL('../public/js/finder-core.js', import.meta.url), 'utf8');
-  assert.ok(!/^\s*import\s/m.test(src));
-  assert.ok(!/document\.|window\./.test(src));
+test('most tags: a range keeps both ends, and a hunt with no number is counted once', () => {
+  const list = [
+    w({ code: 'a', hunt_id: 'A', tags: { total: 50, resident: null, nonresident: null } }),
+    w({ code: 'b', hunt_id: 'B', tags: { total: 8, resident: null, nonresident: null } }),
+    w({ code: 'c', hunt_id: 'C', tags: { total: null, resident: null, nonresident: null } }),
+    w({ code: 'l', hunt_id: 'L', tags: { total: null, resident: null, nonresident: null, lines: [[3, null, null], [30, null, null]] } }),
+  ];
+  assert.deepEqual(codes(run(list, { minTags: '6', maxTags: '10' })), ['B'], 'no line of L is between 6 and 10');
+  assert.deepEqual(codes(run(list, { maxTags: '30' })), ['B', 'L']);
+  const out = run(list, { minTags: '6', maxTags: '60', unpublished: true });
+  assert.deepEqual(codes(out), ['A', 'B', 'C', 'L']);
+  assert.deepEqual(out.left.map((x) => [x.key, x.count]), [['minTags', 1]]);
+});
+
+test('a sort turned around still keeps missing figures last', () => {
+  const list = [w({ code: 'a', hunt_id: 'A', tags: { total: 50 } }), w({ code: 'b', hunt_id: 'B', tags: { total: 0 } }), w({ code: 'c', hunt_id: 'C', tags: { total: null }, season: [] })];
+  const order = (over) => { const f = { ...F.emptyFilters(), ...over }; return F.searchRows(run(list, over).rows, '', F.sorterFor(f, ctx())).map((x) => x.F.code); };
+  assert.deepEqual(order({ sort: 'tags' }), ['A', 'B', 'C']);
+  assert.deepEqual(order({ sort: 'tags', dir: 'rev' }), ['B', 'A', 'C']);
+  assert.deepEqual(order({ sort: 'season', dir: 'rev' }), ['A', 'B', 'C']);
+  assert.deepEqual(order({ dir: 'rev' }), ['C', 'B', 'A']);
+  assert.equal(F.parseFilters(new URLSearchParams('sort=tags&dir=rev')).dir, 'rev');
+  assert.equal(F.parseFilters(new URLSearchParams('dir=x')).dir, '');
+});
+
+test('live charts count the matching hunts without their own filter; missing figures are counted, never zero', () => {
+  const list = [
+    w({ code: 'a', hunt_id: 'A' }),
+    w({ code: 'b', hunt_id: 'B', season: [{ open: '2026-10-25', close: '2026-11-02' }], tags: { total: null } }),
+    w({ code: 'c', hunt_id: 'C', season: [], species: 'moose' }),
+  ];
+  const f = { ...F.emptyFilters(), species: 'elk', months: [9] };
+  const kept = F.applyFilters(list, f, ctx()).rows;
+  assert.deepEqual(kept.map((x) => x.F.code), ['A']);
+  const months = F.monthTally(F.facetRows(list, f, ctx(), ['months'], kept));
+  assert.deepEqual([months.counts[8], months.counts[9], months.counts[10], months.missing], [1, 1, 1, 0], 'October keeps its count while September is picked');
+  assert.deepEqual(F.monthTally(F.facetRows(list, F.emptyFilters(), ctx(), ['months'])).missing, 1);
+  assert.deepEqual(F.tally(F.facetRows(list, { ...f, months: [] }, ctx(), ['species']), (x) => x.group), [{ key: 'elk', value: 2 }, { key: 'moose', value: 1 }]);
+  assert.deepEqual(F.tagFigures(F.facetRows(list, F.emptyFilters(), ctx(), ['minTags', 'maxTags'])), { values: [10, 10], missing: 1 });
+  assert.equal(F.facetRows(list, { ...F.emptyFilters(), code: 'b' }, ctx(), ['months']).length, 1, 'the typed code counts too');
+});
+
+test('finder and compare drawings: every column is a named button; a missing figure has words and no bar', () => {
+  const months = C.monthsCard({ counts: [0, 0, 0, 0, 0, 0, 0, 0, 2778, 1, 0, 0], missing: 3 }, [10]);
+  assert.match(months, /September has the most: 2,778 hunts/);
+  assert.match(months, /data-key="10" aria-pressed="true"><span class="visually-hidden">October, 1 hunt</);
+  assert.match(months, /3 hunts with no season dates are left out/);
+  assert.deepEqual(C.tagRange(0), { minTags: '', maxTags: '5' });
+  assert.deepEqual(C.tagRange(7), { minTags: '501', maxTags: '' });
+  assert.match(C.tagsCard({ values: [], missing: 4 }, '', ''), /None of these hunts prints one tag number/);
+  assert.match(C.tagsCard({ values: [1, 5, 9, 700], missing: 0 }, '6', '10'), /The middle hunt has 5 tags/);
+  const bars = C.compareBars('Tags', '', [{ name: 'A <b>', value: 0 }, { name: 'B', value: null, text: 'Not published by X' }, { name: 'C', value: 4 }]);
+  assert.equal((bars.match(/<i /g) || []).length, 2);
+  assert.match(bars, /Not published by X/);
+  assert.ok(!bars.includes('A <b>'));
+  assert.equal(C.compareBars('Tags', '', [{ name: 'A', value: null, text: 'x' }, { name: 'B', value: 1 }]), '', 'one figure compares nothing');
+  const day = (s) => Date.parse(s) / 86400000;
+  assert.deepEqual([C.yearDay(day('2026-07-01')), C.yearDay(day('2027-06-30')), C.yearDay(day('2028-02-29'))], [0, 364, C.yearDay(day('2027-02-28'))]);
+  assert.equal((C.strip([{ start: day('2026-12-01'), end: day('2027-01-15') }]).match(/<i /g) || []).length, 1, 'winter is one bar');
+  assert.equal(C.strip([]), '');
+  assert.deepEqual(F.sharedDays([{ start: 1, end: 9 }], [{ start: 5, end: 20 }, { start: 30, end: 31 }]), [{ start: 5, end: 9 }]);
+  assert.deepEqual(F.sharedDays([{ start: 1, end: 4 }], [{ start: 5, end: 20 }]), []);
+});
+
+test('the browser modules run as-is in node and the browser: finder-core imports only the report catalog, which imports nothing', () => {
+  const read = (n) => readFileSync(new URL(`../public/js/${n}`, import.meta.url), 'utf8');
+  const core = read('finder-core.js');
+  const catalog = read('finder-reports.js');
+  assert.deepEqual([...core.matchAll(/^\s*import\s.*?from '([^']+)'/gm)].map((m) => m[1]), ['./finder-reports.js']);
+  assert.equal((core.match(/^\s*import\s/gm) || []).length, 1);
+  assert.ok(!/^\s*import\s/m.test(catalog));
+  for (const src of [core, catalog]) assert.ok(!/document\.|window\./.test(src));
   void mkdtempSync; void tmpdir; void rmSync;
 });

@@ -4,13 +4,12 @@
 //
 // The static page lists each state's point systems in the agency's own words (public planner.json fields, from
 // .cache/western-planner/<slug>/meta.json), so it is useful without JavaScript. Nothing paid is read here.
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { esc, pageHead, crumbs, disclaimerBlock } from './layout.mjs';
 import { CROSS_STATE } from './western-slugs.mjs';
-import { PLANNER_CACHE } from './plan-emit.mjs';
+import { metaOf, pointSystemCharts } from './charts-planner.mjs';
+import { planPreview } from '../public/js/planner-charts.js';
 
-const STYLES = ['/hunts.css', '/app.css', '/plan.css'];
+const STYLES = ['/hunts.css', '/app.css', '/charts.css', '/plan.css'];
 
 // The engine's own kinds (engine/western/load.js POINT_KINDS), in plain words.
 export const KIND_WORDS = {
@@ -23,16 +22,6 @@ export const KIND_WORDS = {
   loyalty: 'Loyalty points',
   other: 'Other',
 };
-
-function metaOf(slug) {
-  const file = join(PLANNER_CACHE, slug, 'meta.json');
-  if (!existsSync(file)) return null;
-  try {
-    return JSON.parse(readFileSync(file, 'utf8'));
-  } catch {
-    return null;
-  }
-}
 
 function stateCard(entry, meta) {
   if (!meta) {
@@ -54,17 +43,21 @@ function body() {
   const metas = CROSS_STATE.map((e) => [e, metaOf(e.slug)]);
   const states = metas.map(([e, m]) => ({ slug: e.slug, st: e.st.toUpperCase(), name: e.name, ready: !!m }));
   return `${crumbs([['/', 'Home'], ['/plan/', 'Western planner']])}
-${pageHead('Western planner', 'Plan your western hunts for the next 20 years', 'Tell us who is in your party, where you live, your points in every state and what you want to hunt. The planner lays out what to apply for this year, where to build points, every deadline and what it costs, from each agency’s own records.')}
+${pageHead('Western planner', 'Plan your western hunts for the next 20 years', 'Pick your states and species. See every deadline and what each hunt costs, from each agency’s own records. With Pro, see what to apply for each year and when your points reach a hunt.')}
 <section class="section section-tight"><div class="wrap">
   <div id="western-plan" data-states='${esc(JSON.stringify(states))}'>
     <div class="empty-state">
       <h2>The planner needs JavaScript</h2>
       <p>The Western planner runs in your browser. Turn on JavaScript to enter your hunters and points and build a plan. Your entries stay in this browser, and in your account when you <a href="/account/">sign in</a>.</p>
     </div>
+    ${planPreview()}
   </div>
-  <h2 class="h-sub">How each state draws</h2>
-  <p>Every state runs its own drawing. These are the point systems the planner reads, named the way each agency names them.</p>
-  <div class="wp-state-grid">${metas.map(([e, m]) => stateCard(e, m)).join('\n')}</div>
+  <h2 class="h-sub">Where do points matter?</h2>
+  <p>Every state runs its own drawing. Some save your points for later years, and some draw everyone at random.</p>
+  ${pointSystemCharts()}
+  <details class="wp-all-systems"><summary>Every point system, by the agency’s own name</summary>
+    <div class="wp-state-grid">${metas.map(([e, m]) => stateCard(e, m)).join('\n')}</div>
+  </details>
   <div class="callout">
     <p><strong>Free:</strong> deadlines, costs, point systems, point-only purchases, same-year rules and hunts that fit your weapons, months and species.</p>
     <p><span class="pill pill-pro">Pro</span> <strong>With a subscription:</strong> draw chances at your points, years until your points reach a hunt, earlier years’ results, and a full plan that picks what to apply for each year.</p>

@@ -163,6 +163,24 @@ same users (the Hunt Finder's Pro filters); 403 `subscription_required` otherwis
 
 ## 8. Hunt Finder (`/hunts/`)
 
+**"What can you draw?"** (points search) follows OR HuntPlan's Find Hunts screen: No drawing, Good chance (50% or
+better), Possible (25% to 49%), Long shot (under 25%), plus Points needed and No draw figures.
+- `src/finder-rules.mjs` (build): which points a hunt uses, how each residency gets the tag, who it is closed to and
+  who may use it. State rules the planner engine doesn't read live here, never in `engine/western` (a byte copy).
+- `public/js/finder-fit.js` (browser and tests): reads the agency's own line at the hunter's points. No percent is made
+  up where nobody applied. A good chance rests on five applicants or more.
+- `public/js/finder-hunter.js`: home state and points, kept in the Western planner's profile. Points kept per licence
+  type or category (Montana, Nevada, Washington, Utah pursuit) use the id `<planner system>.TYPE`.
+- `src/finder-reports.mjs` (build) and `public/js/finder-reports.js` (catalog, browser and tests): the "Harvest, herd and
+  land reports" filters. The build moves each state's figures into the paid row (`rp`, `gr`; Oregon and Idaho: `reports`,
+  `publicShare`) under one key per kind of report; the catalog holds its words and the states that report it, and
+  `tests/finder-reports.test.mjs` checks that list against the files. A hunt with several units or herds keeps each
+  figure, and a filter asks whether any fits. The only worked-out figures are days per hunter, antler-class shares and
+  public land added up by area. Montana reports by district and California antlers by deer zone, and the labels say so.
+  Oregon's newer deer hunts carry the 2025 hunt they replaced, as in the app. Public row fields: `cat` (the agency's
+  hunt type), `prv` (private land only), `wait` (waiting period in years, 999 = once in a lifetime).
+- One drawing printed on two lines (Montana 411-20) carries all its results on both: `shareTwinOdds` in the sync script.
+
 `public/js/hunt-finder.js` searches Oregon, Idaho and every western state at once; filter logic is
 `public/js/finder-core.js` (no imports; tested in `tests/finder.test.mjs`). A western state's list loads only when
 it is picked; filters live in the URL. Saved western hunts use the id `w:<slug>:<code>` (`functions/api/saved-hunts.js`).

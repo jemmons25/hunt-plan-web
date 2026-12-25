@@ -8,6 +8,7 @@ import {
   titleCase, setStatus, toast, focusEl, emptyHTML, lockHTML, signInHref, isNum, residencyFor,
 } from './lib.js';
 import { loadStateHunts, seasonText } from './hunt-data.js';
+import { pointsHeldChart } from './planner-charts.js';
 
 const LOCAL_HUNTERS = 'hp_local_hunters';
 const LOCAL_PLAN = 'hp_local_plan';
@@ -74,6 +75,8 @@ async function init(root) {
     ...(storedPlan && storedPlan.settings ? storedPlan.settings : {}),
   };
   if (urlState && !settings.states.includes(urlState)) settings.states.push(urlState);
+  settings.states = settings.states.filter((s) => bySlug[s]); // a plan saved when this page listed more states
+  if (!settings.states.length) settings.states = states.map((s) => s.slug);
   settings.hunterIds = settings.hunterIds.filter((id) => profiles.some((p) => p.id === id));
   if (!settings.hunterIds.length && profiles[0]) settings.hunterIds = [profiles[0].id];
   let lastPlan = null;
@@ -86,7 +89,7 @@ async function init(root) {
     const speciesAll = [...new Set(settings.states.flatMap((s) => (bySlug[s] && bySlug[s].species) || []))];
     root.innerHTML = `
     <div class="pl">
-      ${signedIn ? '' : `<div class="callout pl-local" role="note"><strong>Local-only mode.</strong> You’re not signed in, so hunters and plans are kept only in this browser. <a href="${esc(signInHref())}">Sign in or create an account</a> to save plans across devices and use subscription data.</div>`}
+      ${signedIn ? '' : `<div class="callout pl-local" role="note"><strong>Saved in this browser.</strong> <a href="${esc(signInHref())}">Sign in or create an account</a> to keep plans across devices and use your subscription.</div>`}
       ${loadError ? `<div class="callout hp-warn" role="alert">${esc(loadError)}</div>` : ''}
       <form class="pl-setup" novalidate>
         <fieldset class="pl-box"><legend>Hunters</legend>
@@ -313,6 +316,7 @@ async function init(root) {
     return `<section class="pl-hunter" aria-labelledby="pl-h-${esc(h.hunterId)}">
       <h3 id="pl-h-${esc(h.hunterId)}">${esc(h.name || 'Hunter')}</h3>
       ${h.notes.length ? `<ul class="small">${h.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+      ${okStates.map((s) => pointsHeldChart(h.years, { state: s, name: (bySlug[s] || {}).name || titleCase(s) })).join('')}
       ${table}${cards}
       ${overlaps ? `<div class="pl-overlaps" role="note"><h4>Season conflicts</h4>${overlaps}</div>` : ''}
       ${reasons ? `<details class="pl-why"><summary>Why these hunts</summary>${reasons}</details>` : ''}

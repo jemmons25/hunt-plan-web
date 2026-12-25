@@ -51,3 +51,10 @@
 /* Tables keep normal word breaking (they scroll sideways inside .table-scroll on small screens). */
 .learn-main table { overflow-wrap: normal; }
 .learn-main td:first-child { white-space: nowrap; }
+.learn-state > h3[id] { font-size: 1.5rem; margin-top: 0; }
+.learn-state h4 { font-size: 1.05rem; margin: 18px 0 8px; }
+
+/* Video tours: one row that scrolls sideways */
+.learn-strip { display: flex; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 12px; }
+.learn-strip .video-card { flex: 0 0 250px; flex-direction: column; scroll-snap-align: start; }
+.learn-strip .video-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; }

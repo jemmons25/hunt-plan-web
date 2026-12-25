@@ -1,0 +1,81 @@
+/* The hunt lists: species index, filter bar, sortable tables (src/charts-huntlists.mjs, public/js/huntlists-table.js). */
+.hl-off, .hl-species[hidden], .hl-box[hidden], .hl tr[hidden] { display: none !important; }
+
+/* Species index: the page's navigation and its chart in one. */
+.hl-index th:first-child { width: 190px; }
+.hl-index th.hl-n, .hl-index td.hl-n { width: 64px; text-align: right; padding-right: 10px; font-weight: 600; }
+.hl-index tbody th a { display: flex; align-items: center; min-height: 36px; font-size: .95rem; }
+.hl-index td { height: 36px; }
+.hl-index .hl-none { color: var(--muted); background: #f1ebde; }
+
+/* One species: weapons by month, and tag sizes beside it. */
+.hl-charts { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 18px; margin: 0 0 18px; }
+.hl-charts.hl-one { grid-template-columns: minmax(0, 1fr); }
+.hl-charts .chart { margin: 0; }
+.hl-charts .ch-heat th:first-child { width: 118px; }
+.hl-charts .ch-heat { font-size: .78rem; }
+.hl-charts .ch-heat td { height: 40px; }
+.hl-charts .ch-col { height: 140px; }
+.hl-charts .ch-tick { font-size: .72rem; }
+@media (max-width: 960px) { .hl-charts { grid-template-columns: minmax(0, 1fr); } }
+
+/* Filter bar */
+@media (scripting: none) { .jump > .hl-go { display: none; } }
+.hl-tools { display: grid; grid-template-columns: minmax(200px, 1.5fr) repeat(3, minmax(130px, 1fr)); gap: 10px 14px; margin: 0 0 18px; padding: 16px 20px 10px; background: var(--forest); background-image: var(--topo); color: var(--cream); border-radius: 12px; }
+@media (scripting: none) { .hl-tools { display: none; } }
+.hl-field { min-width: 0; }
+.hl-field label { display: block; margin: 0 0 4px; font-size: .84rem; font-weight: 600; }
+.hl-field input, .hl-field select { width: 100%; height: 44px; margin: 0; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font: 500 1rem var(--font-body); }
+.hl-field :focus-visible, .hl-clear:focus-visible { outline: 3px solid #f0c58c; outline-offset: 2px; }
+.hl-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 44px; }
+.hl-status { margin: 0; font-size: .92rem; }
+.hl-clear { flex: none; min-height: 44px; padding: 0 14px; border: 0; background: none; color: #f0c58c; font: 600 .95rem var(--font-body); text-decoration: underline; cursor: pointer; }
+.hl-clear[hidden] { display: none; }
+@media (max-width: 800px) { .hl-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px 14px 8px; } .hl-foot { min-height: 58px; } }
+@media (max-width: 640px) { .hl-field.hl-q, .hl-field.hl-o { grid-column: 1 / -1; } }
+
+/* Tables. Fixed columns: a long list lays out in one pass and nothing moves when it is sorted. */
+.hl-box { margin: 0 0 16px; }
+.hl { table-layout: fixed; overflow: clip; }
+.hl a { font-weight: 600; }
+.hl td { overflow-wrap: anywhere; }
+.hl td:nth-child(5) { font-variant-numeric: tabular-nums; }
+.hl td[data-s] { padding-bottom: 15px; background: no-repeat 12px calc(100% - 7px) / calc(100% - 24px) 5px; }
+
+@media (min-width: 641px) {
+  .hl [data-k=h] { width: 15%; } .hl [data-k=w] { width: 19%; } .hl [data-k=s] { width: 26%; } .hl [data-k=t] { width: 13%; } .hl [data-k=y] { width: 7%; }
+  .hl th { padding: 0; height: 58px; vertical-align: middle; white-space: nowrap; }
+  .hl th:not(:has(button)) { padding: 0 12px; }
+  .hl th button { display: flex; align-items: center; gap: 7px; width: 100%; height: 44px; padding: 0 12px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .hl th button:hover { background: #e2d8c2; }
+  .hl th button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .hl th button::after { content: ''; width: 9px; height: 12px; opacity: .45; background: currentColor; clip-path: polygon(50% 0, 100% 42%, 0 42%, 0 58%, 100% 58%, 50% 100%, 0 58%, 0 42%); }
+  .hl th[aria-sort] button::after { opacity: 1; height: 7px; background: var(--accent-dk); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .hl th[aria-sort=descending] button::after { transform: rotate(180deg); }
+  /* Month letters over the season lines, July to June. */
+  .hl th:has(button) { padding-bottom: 14px; position: relative; }
+  .hl th[data-k=s]:has(button)::after { content: 'J A S O N D J F M A M J'; content: 'J A S O N D J F M A M J' / ''; position: absolute; left: 12px; right: 12px; bottom: 4px; padding: 0 1.2%; color: var(--muted); font-size: .68rem; line-height: 14px; text-align: justify; text-align-last: justify; }
+  .hl th[aria-sort] { box-shadow: inset 0 -3px 0 var(--accent); }
+}
+/* The heads stay in view down a long list. */
+@media (min-width: 821px) { .hl thead th { position: sticky; top: 65px; z-index: 1; } }
+
+/* Phones: one short card per hunt, no sideways scrolling. Cards off screen are not drawn until they are near. */
+@media (max-width: 640px) {
+  .table-compact.hunt-list.hl { display: block; min-width: 0; }
+  .hl tbody { display: block; }
+  .table-compact.hl thead { display: none; }
+  .table-compact.hl tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; padding: 9px 14px 11px; border-bottom: 1px solid var(--line); content-visibility: auto; contain-intrinsic-size: auto 104px; }
+  .table-compact.hl td { display: block; padding: 0; border: 0; }
+  .hl td:nth-child(1) a { display: inline-flex; align-items: center; min-height: 32px; font-size: 1.02rem; }
+  .hl td:nth-child(5) { grid-area: 1 / 2; align-self: center; font-weight: 600; text-align: right; }
+  .hl td:nth-child(5)::before { content: 'Tags: '; font-weight: 500; color: var(--muted); }
+  .hl td:nth-child(6)::before { content: 'Year: '; color: var(--muted); }
+  .hl td:nth-child(n+2):nth-child(-n+4), .hl td:nth-child(6) { grid-column: 1 / -1; }
+  .hl td:nth-child(3) { color: var(--muted); }
+  .table-compact.hl td[data-s] { padding-bottom: 10px; background-position: 0 calc(100% - 1px); background-size: 100% 5px; }
+  .hl-index th:first-child { width: 112px; }
+  .hl-index th.hl-n, .hl-index td.hl-n { width: 46px; padding-right: 6px; }
+  .hl-index tbody th a, .hl-index td { min-height: 40px; height: 40px; }
+  .hl-index .hl-none { font-size: .74rem; }
+}

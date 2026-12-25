@@ -8,6 +8,8 @@
 import { LIVE_STATES } from './states.mjs';
 import { esc, NOT_PUBLISHED, isBlank, shown, num, fmtInt, fmtPct, plural, fmtDate, factsList, extLink, HUNTS_CSS, proLock } from './hunt-html.mjs';
 import { stateData, publicFields } from './site-data.mjs';
+import { landChart } from './chart-data.mjs';
+import { appFacts, listHead, seasonAttr, tagAttr } from './charts-huntlists.mjs';
 
 export { NOT_PUBLISHED, isBlank, shown, num, fmtInt, fmtPct, plural, fmtDate, factsList, extLink, HUNTS_CSS, proLock };
 
@@ -243,13 +245,13 @@ const pctCell = (row, key) => shown(fmtPct(isBlank(row[key]) ? null : row[key]))
 const acresCell = (row, key) => shown(fmtInt(isBlank(row[key]) ? null : row[key]));
 
 /** Land ownership panel for one app land row (Oregon 38-column row or Idaho IDFG land-by-manager row). */
-export function landPanel(row, { heading = 'Land ownership', viaLink = '' } = {}) {
+export function landPanel(row, { heading = 'Land ownership', viaLink = '', chart = true } = {}) {
   if (!row) return '';
   const idfg = Array.isArray(row.idfg_land_by_manager) && row.idfg_land_by_manager.length;
   let body;
   if (idfg) {
     body = `${row.label ? `<p class="small">${esc(row.label)}</p>` : ''}
-<div class="table-scroll"><table class="table table-compact"><thead><tr><th>Managing agency</th><th>Percent of the area (as printed)</th></tr></thead><tbody>${row.idfg_land_by_manager
+<div class="table-scroll" tabindex="0" role="region" aria-label="Land by managing agency"><table class="table table-compact" style="min-width:0"><thead><tr><th>Managing agency</th><th>Percent of the area (as printed)</th></tr></thead><tbody>${row.idfg_land_by_manager
       .map((m) => `<tr><td>${esc(m.manager)}</td><td>${esc(shown(m.printed))}</td></tr>`)
       .join('')}</tbody></table></div>
 ${row.idfg_land_by_manager_usable === false && row.idfg_land_note ? `<p class="small">${esc(row.idfg_land_note)}</p>` : ''}
@@ -272,7 +274,7 @@ ${Array.isArray(row.idfg_access_yes) && row.idfg_access_yes.length ? `<p class="
     ], 'facts-tight')}
 <p class="small">Wilderness, WSA and roadless are overlays and are not added twice into public land.${row.land_data_source ? ` Source: ${esc(row.land_data_source)}.` : ''}${row.calculation_method ? ` Method: ${esc(row.calculation_method)}.` : ''}${row.last_calculated ? ` Calculated ${esc(fmtDate(row.last_calculated))}.` : ''}</p>`;
   }
-  return `<h2 class="h-sub">${esc(heading)}</h2>${viaLink}${body}`;
+  return `<h2 class="h-sub">${esc(heading)}</h2>${viaLink}${chart ? landChart(row) : ''}${body}`;
 }
 
 /** TMA rows (Oregon/Idaho app shape: areaNo, units, closureName, effectivePeriod, location, mapUrls). */
@@ -375,15 +377,29 @@ export function tagCountText(h) {
   return text;
 }
 
-/** Hunt list table rows linking to hunt pages. */
-export function huntRowsTable(ctx, codes, { showSpecies = true } = {}) {
+/**
+ * Hunt list table rows linking to hunt pages. `sortFor` = the id of the table's heading: adds the sort keys that
+ * public/js/huntlists-table.js reads (hunt list pages, with src/charts-huntlists.mjs listTools and LIST_STYLES).
+ */
+export function huntRowsTable(ctx, codes, { showSpecies = true, sortFor = '' } = {}) {
   const rows = codes.map((c) => ctx.huntByCode.get(String(c))).filter(Boolean);
   if (!rows.length) return '';
+  if (sortFor)
+    return `<div class="hl-box" data-for="${esc(sortFor)}"><table class="table table-compact hunt-list hl">${listHead(['h', 'n', 'w', 's', 't'], { t: `${ctx.year || ''} tags`.trim() })}<tbody>${rows
+      .map(({ hunt: h, path }) => {
+        const tags = shown(tagCountText(h));
+        const f = huntFacts(ctx, h);
+        return `<tr><td><a href="/${path}">${esc(h.huntCode)}</a></td><td>${esc(h.name)}</td><td>${esc(shown(weaponLabel(ctx, h)))}</td><td${seasonAttr(f)}>${esc(seasonText(h))}</td><td${tagAttr(f, tags)}>${esc(tags)}</td></tr>`;
+      })
+      .join('')}</tbody></table></div>`;
   return `<div class="table-scroll"><table class="table table-compact hunt-list"><thead><tr><th>Hunt</th><th>Name</th>${showSpecies ? '<th>Species</th>' : ''}<th>Weapon</th><th>Season</th><th>${esc(ctx.year || '')} tags</th></tr></thead><tbody>${rows
     .map(({ hunt: h, path }) => {
       return `<tr><td><a href="/${path}"><strong>${esc(h.huntCode)}</strong></a></td><td>${esc(h.name)}</td>${showSpecies ? `<td>${esc(h.species)}</td>` : ''}<td>${esc(weaponLabel(ctx, h))}</td><td>${esc(seasonText(h))}</td><td>${esc(shown(tagCountText(h)))}</td></tr>`;
     })
     .join('')}</tbody></table></div>`;
 }
+
+/** A hunt's record for the hunt list charts and sort keys. */
+export const huntFacts = (ctx, h) => appFacts(h, ctx.s, { weapon: weaponLabel(ctx, h), tagText: tagCountText(h) });
 
 export const stateCtxs = () => LIVE_STATES.map((s) => stateCtx(s.slug));

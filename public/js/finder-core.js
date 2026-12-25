@@ -1,5 +1,5 @@
 // Hunt Finder filter logic, shared by the browser (public/js/hunt-finder.js) and the tests (tests/finder.test.mjs).
-// Pure functions, no DOM, no imports, so it runs unchanged under node.
+// Pure functions, no DOM, so it runs unchanged under node.
 //
 // Every state's hunts become one record shape (fromAppHunt for Oregon and Idaho, fromWesternRow for the western
 // states' /data/w/<slug>/index.json rows), and one set of filters runs over all of them. The filters follow the app
@@ -7,6 +7,8 @@
 // figure is missing is never read as zero. It is left out of that filter's results and counted, with the reason, in
 // `left`, and the finder offers to show those hunts too, marked "Not published by <agency>".
 // Word-for-word copies from the planner are named above each block (planner/normalize.js, planner/models/common.js).
+
+import { REPORTS, LAND_OPTIONS, WAIT_OPTIONS, figures, reportFits, reportWords } from './finder-reports.js';
 
 /* ------------------------------------------------------------ words -- */
 
@@ -137,7 +139,16 @@ export function monthsOf(ranges) {
   return [...months].sort((a, b) => a - b);
 }
 
-function isoRanges(list) {
+/** Seasons the agency prints only in words ("Nov 07 2026 - Jan 31 2027", "Aug 10 – Sept 20", "no closed season"). */
+export function wordRanges(text, year) {
+  const t = String(text || '');
+  const y = Number((/\b(20\d\d)\b/.exec(t) || [])[1]) || Number(year) || 2026;
+  if (/^no closed season$/i.test(t.trim())) return [{ start: Date.UTC(y, 6, 1) / 86400000, end: Date.UTC(y + 1, 5, 30) / 86400000 }];
+  return textRanges(t.replace(/(\d{1,2}),?\s+20\d\d\b/g, '$1'), y);
+}
+
+/** Seasons with both dates printed, as day ranges. */
+export function isoRanges(list) {
   const out = [];
   for (const s of list || []) {
     const a = isoDay(s && s.open);
@@ -145,6 +156,29 @@ function isoRanges(list) {
     if (a !== null && b !== null) out.push({ start: a, end: b });
   }
   return out;
+}
+
+/* ---------------------------------------------------- the bag limit -- */
+
+// New Mexico prints codes (its rules glossary): FAD / FAMD / FAWTD fork-antlered deer, MB mature bull, ES either sex,
+// A antlerless, APRE/6 six-point elk, F/IM a female or a young male, ESWTD either-sex white-tailed deer.
+const NM_BAG = { FAD: 'male', FAMD: 'male', FAWTD: 'male', MB: 'male', ES: 'either', ESWTD: 'either', A: 'female', 'MB/A': 'either', 'F/IM': 'either', 'APRE/6': 'male', 'APRE/6/A': 'either', Ram: 'male', Ewe: 'female' };
+
+/** "male" | "female" | "either" | null from the agency's bag limit words. null when the words don't say. */
+export function bagClass(text) {
+  const raw = String(text || '').trim();
+  if (!raw) return null;
+  if (NM_BAG[raw]) return NM_BAG[raw];
+  // What may NOT be taken ("cows accompanied by calves prohibited") says nothing about what may.
+  const t = raw.toLowerCase().replace(/(\d) ?(?:pt|point)s?\. ?min\.?/g, '$1 point antlered').replace(/\bdoes not\b/g, ' ')
+    .split(/[.;]|,(?=[^,]*(?:prohibit|may not|except))/).filter((x) => !/prohibit|may not|except|accompanied|discouraged/.test(x)).join(' ; ');
+  if (/any [a-z ]+ with at least one antler/.test(t)) return 'male';
+  if (/either[- ]sex|either sex|^\s*(either|both)\s*$|preferably (a )?(male|female)|hunter.?s choice|any (deer|elk|moose|pronghorn|antelope|bison|sheep|mountain goat|goat|(wild )?turkey|mule deer|white-?tailed deer|whitetail deer)\b(?! with)/.test(t)) return 'either';
+  if (/^\s*one (elk|deer|pronghorn|(?:white|black)-tailed deer)\s*$/.test(t)) return 'either';
+  const female = /antlerless|\bfemales?\b|\bcows?\b|\bdoes?\b|\bewes?\b|\bnann(y|ies)\b|horns shorter than/.test(t);
+  const male = /\bantlered\b|\bmales?\b|\bfull[- ]curl\b|\bbulls?\b|\bbucks?\b|\brams?\b|\bspikes?\b|forked horn|visible antler|horns longer than|\bbilly\b/.test(t.replace(/spike(-| )?(fork)? or (smaller|less)/g, ' '));
+  if (male && female) return /or|and|[;,/]/.test(t) ? 'either' : null;
+  return male ? 'male' : female ? 'female' : null;
 }
 
 /* ------------------------------------------------------- the record -- */
@@ -189,8 +223,18 @@ export function fromAppHunt(h, state) {
     kind,
     tags: { total, R: toNum(d.residentTags2026), NR: toNum(d.nonResidentTags2026) },
     closedNR,
-    open: { R: h.residency !== 'nonresident', NR: h.residency === 'resident' || closedNR === true ? false : true },
+    open: { R: h.residency !== 'nonresident', NR: h.residency === 'resident' || closedNR === true || h.nrNote ? false : true },
     youth: typeof d.isYouth === 'boolean' ? d.isYouth : null,
+    how: { R: null, NR: null },
+    say: { R: null, NR: null },
+    limits: appLimits(d),
+    seasonWords: null,
+    pointsKnown: true,
+    points: appPoints(h, state),
+    bag: bagClass(h.bagLimit || d.bagLimit),
+    category: null,
+    privateOnly: typeof d.isPrivateLandOnly === 'boolean' ? d.isPrivateLandOnly : null,
+    wait: null,
     drawIds: [],
     deadlines: [],
     year: h.year ?? null,
@@ -199,6 +243,50 @@ export function fromAppHunt(h, state) {
     href: null,
     raw: h,
   };
+}
+
+/** Limits the app's own record prints on a hunt: "(Youth hunt only)" in the dates, or tags kept for outfitters. */
+function appLimits(d) {
+  const out = [];
+  if (d.isOutfitterAllocated === true) out.push('Outfitter allocation tags');
+  const seasons = String(d.seasonDatesText || '').split(';');
+  const only = seasons.map((x) => (/\(((?:youth|private land|\d-point|white-tailed)[^)]*only[^)]*)\)/i.exec(x) || [])[1]);
+  if (only.length && only.every(Boolean)) out.push(...new Set(only));
+  return out;
+}
+
+// Oregon's points by animal: the keys OR HuntPlan's points code uses (engine/western/profile.js importOregonPointsCode).
+// An animal the app draws at random (bighorn sheep, mountain goat) has no point key.
+const OREGON_POINTS = { buckDeer: 'buck deer', elk: 'elk', pronghorn: 'pronghorn', antlerlessDeer: 'antlerless deer', springBear: 'spring bear' };
+function appPoints(h, state) {
+  const species = state.hasPoints ? OREGON_POINTS[(h.details || {}).pointKey || h.pointKey] : null;
+  if (!species) return { R: null, NR: null };
+  const ref = { key: `OR~OR-PREF~${species}`, id: 'OR-PREF', species, kind: 'preference', name: 'preference points', perYear: 1, cap: null };
+  return { R: ref, NR: ref };
+}
+
+/** A western row's point systems ("<system id>|<species>" for residents and nonresidents) with the state's facts. */
+function westernPoints(row, index) {
+  const one = (ref) => {
+    if (!ref) return null;
+    const [id, species = ''] = String(ref).split('|');
+    const s = (index && index.systems && index.systems[id]) || {};
+    return { key: `${(index && index.st) || ''}~${id}~${species}`, id, species, kind: s.kind || null, name: s.name || id, perYear: s.perYear ?? null, cap: s.cap ?? null, of: s.of || null, hunts: s.hunts || null };
+  };
+  const p = Array.isArray(row.ps) ? row.ps : [];
+  return { R: one(p[0]), NR: one(p[1]) };
+}
+
+/** Days of open season the agency prints, counted once where two of its seasons overlap; null with no dates. */
+export function seasonDays(ranges) {
+  let days = 0;
+  let last = -Infinity;
+  for (const r of [...(ranges || [])].sort((a, b) => a.start - b.start)) {
+    const from = Math.max(r.start, last + 1);
+    if (r.end >= from) days += r.end - from + 1;
+    last = Math.max(last, r.end);
+  }
+  return days || null;
 }
 
 /** Each line's own tag figure (0 total, 1 resident, 2 nonresident) of a hunt whose lines print different ones. */
@@ -217,7 +305,8 @@ export function parseWesternSavedId(id) {
  * `index` is the whole file (its `deadlines` map and `agency`), `state` = { slug, name, agency, hasPoints }.
  */
 export function fromWesternRow(row, index, state) {
-  const ranges = isoRanges(row.season);
+  const dated = isoRanges(row.season);
+  const ranges = dated.length ? dated : wordRanges(row.stext, row.year);
   const w = weaponClasses(row.weapon);
   const deadlines = (row.draws || []).map((id) => ({ id, ...((index && index.deadlines && index.deadlines[id]) || {}) }));
   const t = row.tags || {};
@@ -255,6 +344,16 @@ export function fromWesternRow(row, index, state) {
     closedNR,
     open: { R: open.R === undefined ? true : open.R, NR: open.NR === undefined ? null : open.NR },
     youth: typeof row.youthOnly === 'boolean' ? row.youthOnly : null,
+    how: { R: (row.how && row.how[0]) ?? null, NR: (row.how && row.how[1]) ?? null },
+    say: { R: (row.say && row.say[0]) ?? null, NR: (row.say && row.say[1]) ?? null },
+    limits: Array.isArray(row.lim) ? row.lim : [],
+    seasonWords: row.stext || null,
+    pointsKnown: Array.isArray(row.ps),
+    points: westernPoints(row, index),
+    bag: row.bag ?? null,
+    category: row.cat ?? null,
+    privateOnly: typeof row.prv === 'boolean' ? row.prv : null,
+    wait: isNum(row.wait) ? row.wait : null,
     drawIds: row.draws || [],
     deadlines,
     year: row.year ?? null,
@@ -272,8 +371,10 @@ const RES_CODE = { resident: 'R', nonresident: 'NR' };
 /** The hunt's application deadlines for a residency ('' = both), sorted, as { id, name, close, closeTime }. */
 export function deadlinesFor(F, residency = '') {
   const r = RES_CODE[residency] || null;
+  // A tag that is simply bought has a sale that ends, not an application deadline.
+  if (r && F.how && F.how[r] === 'otc') return [];
   return (F.deadlines || [])
-    .filter((d) => d.close && (!r || residencyMatches(d.residency, r)))
+    .filter((d) => d.close && !/over the counter/i.test(d.kind || '') && (!r || residencyMatches(d.residency, r)))
     .sort((a, b) => a.close.localeCompare(b.close));
 }
 
@@ -290,14 +391,16 @@ export function addDays(today, n) {
 
 /* ------------------------------------------------------ draw figures -- */
 
-// planner/models/common.js printedRange, levelOf, inRange, rowFor (copied, reading the compact paid row).
+// planner/models/common.js printedRange, levelOf, inRange, rowFor (reading the compact paid row; "<=" added).
 function pnum(t) {
   const x = String(t);
   return Number(x.startsWith('.') ? `0${x}` : x);
 }
 export function printedRange(text) {
   const t = String(text || '').replace(/\s*(PP|BP|points?|pts?)\s*$/i, '').trim();
-  let m = t.match(/^<\s*(\.?\d+(?:\.\d+)?)$/);
+  let m = t.match(/^(?:<=|≤)\s*(\.?\d+(?:\.\d+)?)$/); // Wyoming's "<= 5": that level and every one below it
+  if (m) return { min: 0, max: pnum(m[1]), printed: text };
+  m = t.match(/^<\s*(\.?\d+(?:\.\d+)?)$/);
   if (m) return { min: -Infinity, max: pnum(m[1]), max_exclusive: true, printed: text };
   m = t.match(/^(\.?\d+(?:\.\d+)?)\s*[–-]\s*(\.?\d+(?:\.\d+)?)$/);
   if (m) return { min: pnum(m[1]), max: pnum(m[2]), printed: text };
@@ -308,7 +411,7 @@ export function printedRange(text) {
   return null;
 }
 // A compact level line: [point_level, point_level_min, point_level_max, printed, applicants, drawn, odds_pct_published]
-function levelOf(row) {
+export function levelOf(row) {
   const [l, a, b, pr] = row;
   if (isNum(l)) return { exact: l };
   if (isNum(a) || isNum(b)) return { min: isNum(a) ? a : -Infinity, max: isNum(b) ? b : Infinity, printed: pr };
@@ -326,9 +429,13 @@ function rowFor(rows, p) {
   return ranges.length ? ranges[0].r : null;
 }
 const pct1 = (n) => Math.round(n * 10) / 10;
+/** A range line as the agency prints it ("<= 5"), else its two ends. */
+const printedLevel = (row) => String(row[3] || [row[1], row[2]].filter(isNum).join(' to ')).replace(/\s*(PP|BP|points?|pts?)\s*$/i, '');
 
 /** planner/labels.js computedLabel (Joe's approved words). */
 export const computedLabel = (agency) => `Worked out by HuntPlan from the agency's counts. Not published by ${agency || 'the agency'}.`;
+/** "CPW’s", "Utah Division of Wildlife Resources’". */
+export const own = (name) => `${name || 'the agency'}${/s$/i.test(name || '') ? '’' : '’s'}`;
 export const notPublishedBy = (agency) => `Not published by ${agency || 'the agency'}`;
 
 /**
@@ -349,17 +456,19 @@ export function readPool(pool, points, agency, { usesPoints = true } = {}) {
   if (rows.length && usesPoints) {
     if (p === null || !Number.isFinite(p)) return { status: 'points_not_entered', pct: null, low, words: `${agency} prints this drawing by point level. Enter your points to see your level.` };
     const row = rowFor(rows, p);
-    if (!row) return { status: 'no_line_at_your_points', pct: null, low, words: `${agency}'s ${year} table has no line at ${p} points. HuntPlan does not fill the gap.` };
+    if (!row) return { status: 'no_line_at_your_points', pct: null, low, words: `${own(agency)} ${year} table has no line at ${p} points. HuntPlan does not fill the gap.` };
     const [, , , , applicants, drawn, published] = row;
-    if (applicants === 0) return { status: 'no_applicants_at_level', pct: null, low, words: `No applicants at this level in ${agency}'s ${year} drawing.` };
+    if (applicants === 0) return { status: 'no_applicants_at_level', pct: null, low, words: `No applicants at this level in ${own(agency)} ${year} drawing.` };
     const f = fig(applicants, drawn, published);
-    const words = isNum(drawn) ? `${agency}'s ${year} drawing at ${p} points: ${drawn} of ${applicants} drew.` : `${agency}'s ${year} drawing at ${p} points: ${applicants ?? 'not printed'} applied.`;
+    const lv = levelOf(row);
+    const where = 'exact' in lv ? `at ${p} point${p === 1 ? '' : 's'}` : `for its “${printedLevel(row)}” points line (you hold ${p})`;
+    const words = isNum(drawn) ? `${own(agency)} ${year} drawing ${where}: ${drawn} of ${applicants} drew.` : `${own(agency)} ${year} drawing ${where}: ${applicants ?? 'not printed'} applied.`;
     return { status: f.pct === null ? 'drawn_not_published' : 'by_point_level', ...f, low, applicants, drawn, words: withSignal(words, applicants, drawn, f.pct, agency, 'at this level') };
   }
-  if (pool.a === 0) return { status: 'no_applicants', pct: null, low, words: `No applicants in ${agency}'s ${year} drawing.` };
+  if (pool.a === 0) return { status: 'no_applicants', pct: null, low, words: `No applicants in ${own(agency)} ${year} drawing.` };
   if (isNum(pool.a) || isNum(pool.pub)) {
     const f = fig(pool.a, pool.d, pool.pub);
-    const words = isNum(pool.d) ? `${agency}'s ${year} drawing, first-choice applicants: ${pool.d} of ${pool.a} drew.` : `${agency}'s ${year} drawing, first-choice applicants: ${pool.a ?? 'not printed'}.`;
+    const words = isNum(pool.d) ? `${own(agency)} ${year} drawing, first-choice applicants: ${pool.d} of ${pool.a} drew.` : `${own(agency)} ${year} drawing, first-choice applicants: ${pool.a ?? 'not printed'}.`;
     return { status: f.pct === null ? 'drawn_not_published' : 'overall_only', ...f, low, applicants: pool.a, drawn: pool.d, words: withSignal(words, pool.a, pool.d, f.pct, agency, 'applied') };
   }
   return { status: 'not_published', pct: null, low, words: pool.why || `Draw figures for this hunt are not published by ${agency}.` };
@@ -370,10 +479,10 @@ export function readPool(pool, points, agency, { usesPoints = true } = {}) {
 export const FEW_APPLICANTS = 5;
 function withSignal(words, applicants, drawn, pct, agency, where) {
   if (isNum(applicants) && applicants > 0 && isNum(drawn) && drawn >= applicants) {
-    return `${words} Every applicant drew (${drawn.toLocaleString('en-US')} of ${applicants.toLocaleString('en-US')}), so ${agency}'s figure says how many applied, not how hard the hunt is to draw.`;
+    return `${words} Every applicant drew (${drawn.toLocaleString('en-US')} of ${applicants.toLocaleString('en-US')}), so ${own(agency)} figure says how many applied, not how hard the hunt is to draw.`;
   }
   if (isNum(applicants) && applicants > 0 && applicants < FEW_APPLICANTS && isNum(pct)) {
-    return `${words} Only ${applicants} applicant${applicants === 1 ? '' : 's'} ${where}, so ${agency}'s ${pct}% rests on ${applicants} application${applicants === 1 ? '' : 's'}.`;
+    return `${words} Only ${applicants} applicant${applicants === 1 ? '' : 's'} ${where}, so ${own(agency)} ${pct}% rests on ${applicants} application${applicants === 1 ? '' : 's'}.`;
   }
   return words;
 }
@@ -383,7 +492,10 @@ export function poolsFor(paid, residency) {
   const all = (paid && paid.o) || [];
   const r = residency === 'nonresident' ? 'NR' : 'R';
   const mine = all.filter((x) => x.r === r);
-  return mine.length ? mine : all.filter((x) => x.r === 'combined');
+  const both = all.filter((x) => x.r === 'combined');
+  // A residency's own record with no figure in it never hides the one the agency prints for everybody together.
+  const holds = (x) => isNum(x.a) || isNum(x.pub) || isNum(x.low) || (x.lv || []).length > 0;
+  return mine.length && (mine.some(holds) || !both.some(holds)) ? mine : both;
 }
 
 /** The primary line, chosen as planner/models/common.js makeModel().chance does. */
@@ -415,6 +527,8 @@ export function westernPaidView(paid, state) {
     },
     harvest: isNum(paid.hs) ? { value: paid.hs, year: paid.hsy ?? null } : { skip: why(paid.hsw) },
     publicLand: isNum(paid.pl) ? { value: paid.pl } : isNum(paid.plm) ? { value: paid.plm, measured: true, label: paid.plml || null } : { skip: why(paid.plw) },
+    report: (key, res) => (key === 'applicants' ? poolsFor(paid, res).map((p) => p.a) : (paid.rp || {})[key]),
+    grades: paid.gr || [],
     trophy: paid.tq || (paid.ti && paid.ti.length) ? { designation: paid.tq || null, figures: paid.ti || [] } : { skip: why(paid.tw) },
   };
 }
@@ -423,19 +537,24 @@ export function westernPaidView(paid, state) {
 
 export const RES_OPTIONS = { resident: 'Resident', nonresident: 'Open to nonresidents', 'closed-nr': 'Closed to nonresidents' };
 export const KIND_OPTIONS = { draw: 'Drawn hunts', general: 'General season / over the counter', other: 'Other permits (registration, Tier II, …)' };
-export const YOUTH_OPTIONS = { only: 'Youth hunts only', exclude: 'Leave out youth-only hunts' };
+export const YOUTH_OPTIONS = { all: 'Show youth-only hunts too', only: 'Youth hunts only', exclude: 'Leave out youth-only hunts' };
 export const DEADLINE_OPTIONS = { 30: 'Deadline in the next 30 days', 60: 'Deadline in the next 60 days', 90: 'Deadline in the next 90 days' };
 export const TROPHY_OPTIONS = { any: 'Any agency trophy or quality figure', designation: 'Agency quality or trophy designation' };
-export const SORTS = { code: 'Hunt code', name: 'Hunt name', season: 'Season start', tags: 'Tags (most first)', deadline: 'Next deadline', chance: 'Draw chance (best first)' };
+export const SORTS = { code: 'Hunt code', name: 'Hunt name', season: 'Season start', tags: 'Most tags', nrtags: 'Most nonresident tags', species: 'Species', state: 'State', deadline: 'Next deadline', chance: 'Best draw chance', points: 'Best use of my points', harvest: 'Highest harvest success', public: 'Most public land' };
+/** A sort by one reported figure: "rep:hunters". */
+export const reportSort = (sort) => (/^rep:/.test(sort || '') && REPORTS[sort.slice(4)] ? sort.slice(4) : null);
 
 /** Filters that read Pro (paid) figures. */
-export const PAID_FILTERS = ['minChance', 'maxPtsNeeded', 'minHarvest', 'minPublic', 'trophy'];
+export const PAID_FILTERS = ['strategy', 'fit', 'minChance', 'maxPtsNeeded', 'minHarvest', 'minPublic', 'trophy', 'rep', 'grade'];
 
 /** Defaults; list filters are arrays. */
 export function emptyFilters() {
-  return { code: '', states: [], species: '', weapons: [], res: '', unit: '', months: [], kind: '', minTags: '', minNRTags: '', youth: '', deadline: '', unpublished: false,
-    pts: '', minChance: '', maxPtsNeeded: '', minHarvest: '', minPublic: '', trophy: '', sort: 'code' };
+  return { cat: '', land: '', wait: '', minDays: '', grade: '', rep: {}, code: '', states: [], species: '', weapons: [], res: '', unit: '', months: [], kind: '', minTags: '', maxTags: '', minNRTags: '', youth: '', deadline: '', unpublished: false,
+    home: '', held: {}, bag: '', alone: false, apart: false, strategy: '', fit: '', pts: '', minChance: '', maxPtsNeeded: '', minHarvest: '', minPublic: '', trophy: '', sort: 'code', dir: '' };
 }
+
+/** More than any agency's table goes to (Arizona bison reaches 47). */
+export const POINTS_MAX = 60;
 
 const list = (v) => String(v || '').split(',').map((x) => x.trim()).filter(Boolean);
 const numStr = (v, max = 100000) => {
@@ -462,17 +581,40 @@ export function parseFilters(params, states = []) {
   f.months = [...new Set(list(get('months')).map(Number).filter((m) => Number.isInteger(m) && m >= 1 && m <= 12))].sort((a, b) => a - b);
   f.kind = KIND_OPTIONS[get('kind')] ? get('kind') : '';
   f.minTags = numStr(get('minTags'));
+  f.maxTags = numStr(get('maxTags'));
   f.minNRTags = numStr(get('minNRTags'));
   f.youth = YOUTH_OPTIONS[get('youth')] ? get('youth') : '';
   f.deadline = DEADLINE_OPTIONS[get('deadline')] ? get('deadline') : '';
   f.unpublished = get('unpublished') === '1';
-  f.pts = numStr(get('pts'), 40);
+  f.home = /^[A-Z]{2}$/.test(get('home')) ? get('home') : '';
+  // Points held in one state's system: "CO~CO-PREF-…~elk~5" (pointsKey in finder-fit.js, then the points).
+  for (const x of params.getAll('held')) {
+    const m = /^([A-Z]{2}~[A-Za-z0-9_.:-]{1,80}~[a-z0-9 '()/-]{0,60})~(\d{1,2}(?:\.\d{1,3})?)$/.exec(x);
+    if (m) f.held[m[1]] = m[2];
+  }
+  f.bag = ['male', 'female', 'either'].includes(get('bag')) ? get('bag') : '';
+  f.alone = get('alone') === '1';
+  f.apart = get('apart') === '1';
+  f.strategy = ['now', 'soon', 'long', 'second'].includes(get('strategy')) ? get('strategy') : '';
+  f.fit = ['general', 'likely', 'possible', 'longshot', 'ask', 'unknown'].includes(get('fit')) ? get('fit') : '';
+  f.pts = numStr(get('pts'), POINTS_MAX);
   f.minChance = numStr(get('minChance'), 100);
-  f.maxPtsNeeded = numStr(get('maxPtsNeeded'), 40);
+  f.maxPtsNeeded = numStr(get('maxPtsNeeded'), POINTS_MAX);
   f.minHarvest = numStr(get('minHarvest'), 100);
   f.minPublic = numStr(get('minPublic'), 100);
   f.trophy = TROPHY_OPTIONS[get('trophy')] ? get('trophy') : '';
-  f.sort = SORTS[get('sort')] ? get('sort') : (get('sort') === 'rate' ? 'chance' : 'code');
+  for (const x of params.getAll('rep')) { // "hunters~10~200", either end may be empty
+    const [k, a = '', b = ''] = x.split('~');
+    const range = [a, b].map((n) => numStr(n, 1e7));
+    if (Object.hasOwn(REPORTS, k) && range.some((n) => n !== '')) f.rep[k] = range;
+  }
+  f.cat = /^[a-z-]+\|.{1,120}$/.test(get('cat')) ? get('cat') : '';
+  f.grade = /^[a-z-]+\|.{1,120}$/.test(get('grade')) ? get('grade') : '';
+  f.land = LAND_OPTIONS[get('land')] ? get('land') : '';
+  f.wait = WAIT_OPTIONS[get('wait')] ? get('wait') : '';
+  f.minDays = numStr(get('minDays'), 366);
+  f.sort = SORTS[get('sort')] || reportSort(get('sort')) ? get('sort') : (get('sort') === 'rate' ? 'chance' : 'code');
+  f.dir = get('dir') === 'rev' ? 'rev' : '';
   return f;
 }
 
@@ -483,12 +625,17 @@ export function filtersToParams(f) {
   for (const [k, v] of Object.entries(f)) {
     if (!(k in d)) continue;
     if (Array.isArray(v)) { if (v.length) q.set(k, v.join(',')); continue; }
-    if (k === 'unpublished') { if (v) q.set(k, '1'); continue; }
+    if (k === 'held') { for (const [key, n] of Object.entries(v || {})) if (n !== '' && n !== null) q.append('held', `${key}~${n}`); continue; }
+    if (k === 'rep') { for (const [key, r] of Object.entries(v || {})) if (r.some((n) => n !== '')) q.append('rep', `${key}~${r[0]}~${r[1]}`); continue; }
+    if (typeof d[k] === 'boolean') { if (v) q.set(k, '1'); continue; }
     if (k === 'sort' && v === 'code') continue;
     if (v !== '' && v !== null && v !== undefined) q.set(k, String(v));
   }
   return q;
 }
+
+/** "GMU 124" → "124". */
+export const bareUnit = (x) => String(x).trim().toLowerCase().replace(/^(gmu|unit|hd|zone|area)s?\s+/, '');
 
 const SKIP = (reason) => ({ skip: reason });
 
@@ -505,9 +652,24 @@ export const FILTER_TESTS = [
     if (F.open.NR === null) return SKIP('The agency files do not say whether nonresidents may hunt it');
     return v === 'nonresident' ? F.open.NR === true : F.open.NR === false;
   }],
-  ['unit', 'Unit', (F, v) => {
+  // The hunter's home state says which side of each state's rules they are on (ctx.res), so a hunt closed to them goes.
+  ['home', 'Open to you', (F, v, f, ctx) => {
+    const r = ctx.res ? ctx.res(F) : null;
+    if (!r) return true;
+    return r === 'nonresident' ? (F.open.NR === null ? SKIP('The agency files do not say whether nonresidents may hunt it') : F.open.NR) : F.open.R !== false;
+  }],
+  ['bag', 'What you can take', (F, v) => (F.bag ? (v === 'male' ? F.bag !== 'female' : F.bag === v) : SKIP('The agency’s bag limit line does not say which sex'))],
+  ['alone', 'No overlapping hunts', (F, v, f, ctx) => {
+    const n = ctx.overlaps ? ctx.overlaps(F) : null;
+    return n === null ? SKIP('No unit or season dates printed') : n === 0;
+  }],
+  ['apart', 'Clear of your saved hunts', (F, v, f, ctx) => (!ctx.savedClash ? true : F.ranges.length ? !ctx.savedClash(F) : SKIP('No season dates printed'))],
+  ['unit', 'Unit', (F, v, f, ctx) => {
     const u = v.trim().toLowerCase();
-    return !u || F.units.some((x) => x.toLowerCase() === u || x.toLowerCase().startsWith(u));
+    // A unit that exists is that unit; a part of a name ("wal") finds every unit that starts with it.
+    if (ctx && ctx.isUnit && ctx.isUnit(bareUnit(u))) return F.units.some((x) => bareUnit(x) === bareUnit(u));
+    // "124" also finds "GMU 124" and "Unit 124".
+    return !u || F.units.some((x) => { const y = x.toLowerCase(); return y.startsWith(u) || bareUnit(y).startsWith(u); });
   }],
   ['months', 'Season months', (F, v) => (F.months.length ? F.months.some((m) => v.includes(m)) : SKIP('No season dates printed'))],
   ['kind', 'Kind of hunt', (F, v) => {
@@ -519,27 +681,47 @@ export const FILTER_TESTS = [
     const by = lineTags(F, 0);
     return by.length ? by.some((n) => n >= Number(v)) : SKIP('No tag number published');
   }],
+  // A hunt with no tag number is already counted by minTags when both ends are set.
+  ['maxTags', 'Tags available', (F, v, f) => {
+    if (F.tags.total !== null) return F.tags.total <= Number(v);
+    const by = lineTags(F, 0);
+    if (!by.length) return f.minTags !== '' ? true : SKIP('No tag number published');
+    return by.some((n) => n <= Number(v) && n >= Number(f.minTags || 0));
+  }],
   ['minNRTags', 'Nonresident tags', (F, v) => {
     if (F.open.NR === false) return false;
     if (F.tags.NR !== null) return F.tags.NR >= Number(v);
     const by = lineTags(F, 2);
     return by.length ? by.some((n) => n >= Number(v)) : SKIP('No nonresident tag number published');
   }],
-  ['youth', 'Youth', (F, v) => (F.youth === null ? SKIP('The agency files do not say whether it is youth-only') : v === 'only' ? F.youth : !F.youth)],
+  ['youth', 'Youth', (F, v) => (v === 'all' ? true : v === 'quiet' ? F.youth !== true : F.youth === null ? SKIP('The agency files do not say whether it is youth-only') : v === 'only' ? F.youth : !F.youth)],
   ['deadline', 'Deadline', (F, v, f, ctx) => {
-    const ds = deadlinesFor(F, f.res === 'resident' ? 'resident' : f.res ? 'nonresident' : '');
+    const ds = deadlinesFor(F, ctx.res && f.home ? ctx.res(F) : f.res === 'resident' ? 'resident' : f.res ? 'nonresident' : '');
     if (!ds.length) return SKIP('No application deadline printed for this hunt');
     const until = addDays(ctx.today, v);
     return ds.some((d) => d.close >= ctx.today && d.close <= until);
   }],
+  ['cat', 'Agency hunt type', (F, v) => (v.startsWith(`${F.slug}|`) ? (F.category ? v === `${F.slug}|${F.category}` : SKIP('No hunt type printed')) : false)],
+  ['land', 'Private land', (F, v) => (F.privateOnly === null ? SKIP('The data does not say whether it is private land only') : F.privateOnly === (v === 'private'))],
+  ['wait', 'Waiting period', (F, v) => (F.wait === null ? SKIP('No waiting period loaded for this hunt') : F.wait <= Number(v))],
+  ['minDays', 'Season length', (F, v) => { const n = seasonDays(F.ranges); return n === null ? SKIP('No season dates printed') : n >= Number(v); }],
+  ['grade', 'Agency rating', (F, v, f, ctx) => (v.startsWith(`${F.slug}|`) ? paidTest(F, ctx, (P) => P.grades.some((g) => v === `${F.slug}|${g}`)) : false)],
+  ['strategy', 'Draw strategy', (F, v, f, ctx) => (ctx.strategy ? paidTest(F, ctx, () => ctx.strategy(F, v)) : true)],
   ['minChance', 'Draw chance at my points', (F, v, f, ctx) => paidTest(F, ctx, (P) => {
+    if (ctx.fit) { // the finder's own reading: a hunt with no drawing stays in, as in the app
+      const x = ctx.fit(F);
+      if (x.group === 'general') return true;
+      if (x.group === 'ask') return { pending: 'Enter your points to see your level.' };
+      if (x.pct === null) return x.group === 'likely' && Number(v) <= 50 ? true : SKIP('No draw figure at your points');
+      return x.pct >= Number(v);
+    }
     const c = P.chance(f.res === 'nonresident' || f.res === 'closed-nr' ? 'nonresident' : 'resident', f.pts);
     if (c && c.status === 'points_not_entered') return { pending: 'Enter your points to see your level.' };
     if (!c || c.pct === null || c.pct === undefined) return SKIP(c ? c.words : 'No draw figures');
     return c.pct >= Number(v);
   })],
   ['maxPtsNeeded', 'Points needed last year', (F, v, f, ctx) => paidTest(F, ctx, (P) => {
-    const r = P.low(f.res === 'nonresident' ? 'nonresident' : 'resident');
+    const r = P.low(ctx.res ? ctx.res(F) : f.res === 'nonresident' ? 'nonresident' : 'resident');
     return r.skip ? r : r.value <= Number(v);
   })],
   ['minHarvest', 'Harvest success', (F, v, f, ctx) => paidTest(F, ctx, (P) => (P.harvest.skip ? P.harvest : P.harvest.value >= Number(v)))],
@@ -557,7 +739,21 @@ function paidTest(F, ctx, fn) {
   return fn(P);
 }
 
-const active = (k, v) => (Array.isArray(v) ? v.length > 0 : v !== '' && v !== null && v !== undefined && v !== false);
+/** One reported figure against its range. A hunt with several (one for each unit or herd) fits when any of them does. */
+const reportTest = (key) => (F, v, f, ctx) => paidTest(F, ctx, (P) => {
+  const ok = reportFits(P.report(key, reportRes(F, f, ctx)), v);
+  return ok === null ? SKIP(REPORTS[key].in.includes(F.slug) ? 'No figure for this hunt' : 'Not reported by this state, or not loaded in HuntPlan') : ok;
+});
+const reportRes = (F, f, ctx) => (ctx.res ? ctx.res(F) : f.res === 'nonresident' ? 'nonresident' : 'resident');
+
+/** The reported figures a filter or the sort reads, in words, for the hunt's line in the results. */
+export function activeReportWords(F, f, ctx) {
+  const keys = [...new Set([...Object.keys(f.rep || {}), reportSort(f.sort)].filter(Boolean))];
+  const P = keys.length && ctx.paid ? ctx.paid(F) : null;
+  return P ? keys.map((k) => reportWords(k, P.report(k, reportRes(F, f, ctx)))).filter(Boolean) : [];
+}
+
+const active = (k, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).length > 0 : Array.isArray(v) ? v.length > 0 : v !== '' && v !== null && v !== undefined && v !== false);
 
 /**
  * Run the filters (not the code search). Returns { rows, left, locked, pending }:
@@ -568,7 +764,8 @@ const active = (k, v) => (Array.isArray(v) ? v.length > 0 : v !== '' && v !== nu
  * Each kept row is { F, notes: [{ key, label, reason }] }.
  */
 export function applyFilters(all, f, ctx) {
-  const tests = FILTER_TESTS.filter(([k]) => active(k, f[k]));
+  const tests = [...FILTER_TESTS.filter(([k]) => active(k, f[k])).map(([k, label, test]) => [k, label, test, f[k]]),
+    ...Object.entries(f.rep || {}).map(([k, range]) => [`rep.${k}`, REPORTS[k].label, reportTest(k), range])];
   const left = new Map();
   const locked = {};
   let pending = 0;
@@ -577,8 +774,8 @@ export function applyFilters(all, f, ctx) {
     let keep = true;
     const notes = [];
     let isPending = false;
-    for (const [k, label, test] of tests) {
-      const r = test(F, f[k], f, ctx);
+    for (const [k, label, test, value] of tests) {
+      const r = test(F, value, f, ctx);
       if (r === true) continue;
       if (r === false) { keep = false; break; }
       if (r.locked) { locked[F.slug] = (locked[F.slug] || 0) + 1; keep = false; break; }
@@ -599,46 +796,136 @@ export function applyFilters(all, f, ctx) {
   return { rows, left: [...left.values()], locked, pending };
 }
 
-/** Code / name search over filtered rows: exact codes first, then codes starting with the text, then names. */
+/** How a hunt matches the typed code or name: 0 exact code, 1 code starts with it, 2 name holds it, -1 no match. */
+function textRank(F, q, qText) {
+  if (q && F.codes.includes(q)) return 0;
+  if (q && F.codes.some((c) => c.startsWith(q))) return 1;
+  return qText.length >= 3 && F.nameLower.includes(qText) ? 2 : -1;
+}
+
+/** Code / name search over filtered rows: exact codes first, then codes starting with the text, then names. No sorter: the matches as they come. */
 export function searchRows(rows, text, sorter) {
   const q = normCode(text);
   const qText = String(text || '').trim().toLowerCase();
-  if (!q && !qText) return [...rows].sort(sorter);
-  const exact = [], prefix = [], name = [];
-  for (const x of rows) {
-    if (q && x.F.codes.includes(q)) exact.push(x);
-    else if (q && x.F.codes.some((c) => c.startsWith(q))) prefix.push(x);
-    else if (qText.length >= 3 && x.F.nameLower.includes(qText)) name.push(x);
+  const groups = [[], [], []];
+  if (!q && !qText) groups[0] = [...rows];
+  else {
+    for (const x of rows) {
+      const n = textRank(x.F, q, qText);
+      if (n >= 0) groups[n].push(x);
+    }
   }
-  return [...exact.sort(sorter), ...prefix.sort(sorter), ...name.sort(sorter)];
+  return sorter ? groups.flatMap((g) => g.sort(sorter)) : groups.flat();
 }
 
-const byCode = (a, b) => a.F.code.localeCompare(b.F.code, 'en', { numeric: true }) || a.F.slug.localeCompare(b.F.slug);
+// One collator for every comparison: localeCompare with options builds a new one on each call (slow on 4,000 hunts).
+const collator = new Intl.Collator('en', { numeric: true });
+const byCode = (a, b) => collator.compare(a.F.code, b.F.code) || collator.compare(a.F.slug, b.F.slug);
 
-/** A sort function for rows. Missing figures sort last, never as zero. ctx as in applyFilters. */
+/**
+ * A sort function for rows. Missing figures sort last in both directions, never as zero. f.dir 'rev' turns the sort
+ * around (fewest tags first, latest season first). ctx as in applyFilters.
+ */
 export function sorterFor(f, ctx) {
-  if (f.sort === 'name') return (a, b) => a.F.name.localeCompare(b.F.name) || byCode(a, b);
-  if (f.sort === 'season') return (a, b) => (a.F.seasonStart ?? Infinity) - (b.F.seasonStart ?? Infinity) || byCode(a, b);
-  if (f.sort === 'tags') return (a, b) => (b.F.tags.total ?? -1) - (a.F.tags.total ?? -1) || byCode(a, b);
-  if (f.sort === 'deadline') {
-    const res = f.res === 'resident' ? 'resident' : f.res ? 'nonresident' : '';
-    const key = (F) => (nextDeadline(F, res, ctx.today) || {}).close || '9999';
-    return (a, b) => key(a.F).localeCompare(key(b.F)) || byCode(a, b);
-  }
-  if (f.sort === 'chance') {
-    const res = f.res === 'nonresident' || f.res === 'closed-nr' ? 'nonresident' : 'resident';
+  const turn = f.dir === 'rev' ? -1 : 1;
+  const by = (key, sign = 1) => {
     const memo = new Map();
-    const pct = (F) => {
-      if (!memo.has(F.key)) {
-        const P = ctx.entitled && ctx.entitled(F.slug) && ctx.paid ? ctx.paid(F) : null;
-        const c = P ? P.chance(res, f.pts) : null;
-        memo.set(F.key, c && isNum(c.pct) ? c.pct : -1);
-      }
+    const get = (F) => {
+      if (!memo.has(F.key)) memo.set(F.key, key(F) ?? null);
       return memo.get(F.key);
     };
-    return (a, b) => pct(b.F) - pct(a.F) || byCode(a, b);
+    return (a, b) => {
+      const x = get(a.F);
+      const y = get(b.F);
+      if (x === null || y === null) return (x === null) - (y === null) || byCode(a, b);
+      return (typeof x === 'string' ? collator.compare(x, y) : x - y) * sign * turn || byCode(a, b);
+    };
+  };
+  if (f.sort === 'name') return by((F) => F.name);
+  if (f.sort === 'species') return by((F) => F.species);
+  if (f.sort === 'state') return by((F) => F.slug);
+  if (f.sort === 'season') return by((F) => F.seasonStart);
+  if (f.sort === 'tags') return by((F) => F.tags.total, -1);
+  if (f.sort === 'nrtags') return by((F) => (F.open.NR === false ? null : F.tags.NR), -1);
+  if (f.sort === 'deadline') {
+    const res = f.res === 'resident' ? 'resident' : f.res ? 'nonresident' : '';
+    return by((F) => (nextDeadline(F, ctx.res && f.home ? ctx.res(F) : res, ctx.today) || {}).close);
   }
-  return byCode;
+  const paid = (F) => (ctx.entitled && ctx.entitled(F.slug) && ctx.paid ? ctx.paid(F) : null);
+  if (ctx.fit && f.sort === 'chance') return by((F) => { const x = paid(F) ? ctx.fit(F) : null; return x ? (x.group === 'general' ? 101 : x.pct) : null; }, -1);
+  if (ctx.fit && f.sort === 'points') {
+    const need = by((F) => { const x = paid(F) ? ctx.fit(F) : null; return x && x.group === 'likely' && isNum(x.need) ? x.need : null; }, -1);
+    return need;
+  }
+  const rk = reportSort(f.sort);
+  if (rk) {
+    const low = !!REPORTS[rk].low; // of several figures, the one the order is about
+    return by((F) => { const P = paid(F); const v = P ? figures(P.report(rk, reportRes(F, f, ctx))) : []; return v.length ? Math[low ? 'min' : 'max'](...v) : null; }, low ? 1 : -1);
+  }
+  if (f.sort === 'harvest') return by((F) => { const P = paid(F); return P && !P.harvest.skip ? P.harvest.value : null; }, -1);
+  if (f.sort === 'public') return by((F) => { const P = paid(F); return P && !P.publicLand.skip ? P.publicLand.value : null; }, -1);
+  if (f.sort === 'chance') {
+    const res = f.res === 'nonresident' || f.res === 'closed-nr' ? 'nonresident' : 'resident';
+    return by((F) => {
+      const P = ctx.entitled && ctx.entitled(F.slug) && ctx.paid ? ctx.paid(F) : null;
+      const c = P ? P.chance(res, f.pts) : null;
+      return c && isNum(c.pct) ? c.pct : null;
+    }, -1);
+  }
+  return (a, b) => byCode(a, b) * turn;
+}
+
+/* ------------------------------------------------- figures for charts -- */
+
+/**
+ * The hunts one chart counts: every filter and the typed text, except the chart's own filters `keys`, so the months
+ * you didn't pick keep their counts beside the ones you did. `kept` is applyFilters' rows for the same filters.
+ */
+export function facetRows(all, f, ctx, keys, kept) {
+  const none = emptyFilters();
+  const off = Object.fromEntries(keys.map((k) => [k, none[k]]));
+  const rows = keys.some((k) => active(k, f[k])) || !kept ? applyFilters(all, { ...f, ...off }, ctx).rows : kept;
+  return searchRows(rows, f.code);
+}
+
+/** Hunts with a season day in each month (index 0 = January), and how many hunts print no season dates. */
+export function monthTally(rows) {
+  const counts = Array(12).fill(0);
+  let missing = 0;
+  for (const { F } of rows) {
+    if (!F.months.length) missing++;
+    for (const m of F.months) counts[m - 1]++;
+  }
+  return { counts, missing };
+}
+
+/** Rows counted by key(F), most first: [{ key, value }]. A null key is left out. */
+export function tally(rows, key) {
+  const m = new Map();
+  for (const { F } of rows) {
+    const k = key(F);
+    if (k !== null && k !== undefined && k !== '') m.set(k, (m.get(k) || 0) + 1);
+  }
+  return [...m].map(([k, value]) => ({ key: k, value })).sort((a, b) => b.value - a.value || collator.compare(a.key, b.key));
+}
+
+/** Published whole-hunt tag figures in order, and how many hunts have none (each hunt's own figure; never added up). */
+export function tagFigures(rows) {
+  const values = rows.map(({ F }) => F.tags.total).filter(isNum).sort((a, b) => a - b);
+  return { values, missing: rows.length - values.length };
+}
+
+/** Days two hunts are both open, as day ranges. Only a comparison of the dates the agencies printed. */
+export function sharedDays(a, b) {
+  const out = [];
+  for (const x of a) {
+    for (const y of b) {
+      const start = Math.max(x.start, y.start);
+      const end = Math.min(x.end, y.end);
+      if (start <= end && !out.some((r) => r.start === start && r.end === end)) out.push({ start, end });
+    }
+  }
+  return out.sort((x, y) => x.start - y.start);
 }
 
 /** Species options across the loaded hunts: the planner's species groups first, then each state's own word. */

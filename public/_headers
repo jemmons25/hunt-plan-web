@@ -6,7 +6,7 @@
 # (data/app/<state>/videos.json baseUrl). Only that one host is allowed for media/images.
 # If the bucket's public URL changes, change it here too — scripts/qa.mjs fails until it matches.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://pub-5e96cbf62a1b48ca92830a461d79dfb6.r2.dev; media-src 'self' https://pub-5e96cbf62a1b48ca92830a461d79dfb6.r2.dev; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://pub-5e96cbf62a1b48ca92830a461d79dfb6.r2.dev; media-src 'self' https://pub-5e96cbf62a1b48ca92830a461d79dfb6.r2.dev; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -36,6 +36,10 @@
 # (scripts/qa.mjs fails when two rules set Cache-Control for the same file).
 /data/*
   Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+# Font files never change under the same name (a new version gets a new name).
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
 
 /*.png
   Cache-Control: public, max-age=86400

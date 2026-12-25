@@ -4,8 +4,11 @@ import { dirname, join } from 'node:path';
 import * as lib from './western-data.mjs';
 import { WESTERN_SHARD_SIZE, shardName } from './western-slugs.mjs';
 import { HUNT_FINDER_FIELDS, withheldForPro } from './western-fields.mjs';
-import { finderDeadlines, finderOpen, finderPaidRow, finderYouth } from './finder-emit.mjs';
+import { finderDeadlines, finderPaidRow, finderYouth } from './finder-emit.mjs';
+import { finderHunter, finderSystems } from './finder-rules.mjs';
+import { westernFacts } from './finder-reports.mjs';
 import { agencyName } from './western-agency.mjs';
+import { proKindsFor } from './pro-kinds.mjs';
 // ---------------------------------------------------------------------------
 // emitWestern(): the 10 new western states from .cache/western (scripts/sync-western-data.mjs; docs/WESTERN-DATA.md).
 //
@@ -61,7 +64,7 @@ export function emitWestern(out, { slugs = lib.westernSlugs(), require = process
         // verbatim with its source, and shown in the hunt page's Pro section (public/js/western-hunt.js).
         const withheld = withheldForPro(lib.huntWithheld(slug, h.code), paid.hunts[h.code]);
         pd[h.code] = withheld.length ? { ...paid.hunts[h.code], withheld } : paid.hunts[h.code];
-        finderPaid[h.code] = finderPaidRow(paid.hunts[h.code], h);
+        finderPaid[h.code] = finderPaidRow(paid.hunts[h.code], h, slug);
       }
       writeJson(join(base, 'pub', `${shardName(n)}.json`), { slug, shard: shardName(n), hunts: pub });
       writeJson(join(base, 'paid', `${shardName(n)}.json`), { slug, shard: shardName(n), hunts: pd });
@@ -107,9 +110,11 @@ export function emitWestern(out, { slugs = lib.westernSlugs(), require = process
       commit,
       agency: agencyName(slug, state.manifest.agency),
       count: state.hunts.length,
-      hunts: state.hunts.map((h) => huntFinderRow(h, drawsById)),
+      hunts: state.hunts.map((h) => huntFinderRow(h, drawsById, { st: state.st, planner: state.plannerPublic, slug })),
+      systems: finderSystems(state.plannerPublic, state.st),
       deadlines: finderDeadlines(state.draws),
     });
+    proKindsFor(slug); // read now, while the paid data is loaded (page.json, src/western-hunt-pages.mjs)
     lib.releaseWesternPaid(slug);
     index.states[slug] = { count: state.hunts.length, shards, commit };
   }
@@ -131,14 +136,29 @@ export function emitWestern(out, { slugs = lib.westernSlugs(), require = process
 export function finderTags(h) {
   const t = { total: h.tags_total ?? null, resident: h.tags_resident ?? null, nonresident: h.tags_nonresident ?? null };
   if (h.tags_as_printed) t.printed = h.tags_as_printed;
+  else if (t.total === null) { // Colorado prints the word in the quota column
+    const words = new Set((h.lines || []).map((l) => (l.quota && l.quota.number_printed) || ''));
+    if (words.size === 1 && /^unlimited$/i.test([...words][0])) t.printed = [...words][0];
+  }
   if (h.tags_basis === 'by_line')
     t.lines = (h.lines || []).filter((l) => !(l.extra && l.extra.is_whole_hunt_total === true)).map((l) => [l.tags_total ?? null, l.tags_resident ?? null, l.tags_nonresident ?? null]);
   return t;
 }
 
 /** One compact public Hunt Finder row (fields moved from the public hunt record; nothing paid). Keys: HUNT_FINDER_FIELDS. */
-export function huntFinderRow(h, drawsById = new Map()) {
+export function huntFinderRow(h, drawsById = new Map(), { st = h.st, planner = null, slug = '' } = {}) {
+  const { ps, how, open, say, lim, bag } = finderHunter(h, { st, planner, drawsById });
+  const words = [...new Set((h.season_dates || []).map((d) => d.text).filter(Boolean))].join('; ');
+  const undated = !(h.season_dates || []).some((d) => d.open || d.close);
   return {
+    ps,
+    how,
+    bag,
+    // Left out when there is nothing to say (most rows).
+    ...(say.some(Boolean) ? { say } : {}),
+    ...(lim.length ? { lim } : {}),
+    ...(undated && words ? { stext: words } : {}),
+    ...westernFacts(h, slug, lim),
     code: h.code,
     hunt_id: h.hunt_id,
     name: h.name,
@@ -155,7 +175,7 @@ export function huntFinderRow(h, drawsById = new Map()) {
     year: h.year,
     current: h.current,
     youthOnly: finderYouth(h),
-    open: finderOpen(h, drawsById),
+    open,
     draws: [...new Set((h.draws || []).map((d) => d.draw_id).filter(Boolean))],
   };
 }
