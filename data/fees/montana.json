@@ -1,5 +1,228 @@
 {
   "state": "montana",
-  "checked": null,
-  "items": []
+  "checked": "2026-12-25",
+  "items": [
+    {
+      "cost_ids": [
+        "MT-COST-018",
+        "MT-COST-019",
+        "MT-COST-020"
+      ],
+      "draw_ids": [
+        "MT-NR-COMBO-2026",
+        "MT-NR-COMBO-2027"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": true,
+      "quote": "Drawing refunds are typically processed and mailed within a few weeks following the respective drawing. Refunds for nonresident combination licenses & elk permits are typically issued near the end of April and arrive via USPS mail by early May.",
+      "source_url": "https://fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/misc/questions-after-the-nr-combo-ec-v2.pdf",
+      "page": 1,
+      "note": "Combination licenses ($1,112 / $1,312 / $760). FWP does not print \"pay in full when you apply\"; it follows from FWP refunding applicants who are not drawn, and from FWP saying payment is NOT required only for the Alternates List and Surplus List. What comes back: the combination price. What does not: Conservation $10, Base Hunting $50, any $5 application fee. FWP gives no refund percentage for unsuccessful applicants; the 80%/50% figures are for people who drew and hand the license back."
+    },
+    {
+      "cost_ids": [
+        "MT-COST-001",
+        "MT-COST-002",
+        "MT-COST-003",
+        "MT-COST-004"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "Prerequisite licenses such as a Conservation License, Base Hunting License and Aquatic Invasive Species Prevention Pass are also nonrefundable.",
+      "source_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 16,
+      "note": "Base Hunting is \"charged at the time the hunter purchases or applies for his/her first hunting license\" (p.13)."
+    },
+    {
+      "cost_ids": [
+        "MT-COST-006",
+        "MT-COST-008",
+        "MT-COST-011",
+        "MT-COST-021"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "NOTE: In addition to the fees listed below, all applications require a nonrefundable $5 application fee. The exception is moose, sheep, goat and bison which have a $50 application fee.",
+      "source_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/fees",
+      "page": null
+    },
+    {
+      "cost_ids": [
+        "MT-COST-014",
+        "MT-COST-024"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "Elk permits are nonrefundable.",
+      "source_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 11
+    },
+    {
+      "cost_ids": [
+        "MT-COST-012",
+        "MT-COST-015",
+        "MT-COST-017",
+        "MT-COST-022",
+        "MT-COST-025",
+        "MT-COST-027",
+        "MT-COST-028"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": true,
+      "source_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 9,
+      "note": "The 2026 Drawing Results table (p.9) has a Refunds column: Deer B, Elk B and 900-20 drawn Mid-June, refunds End of Aug.; Antelope drawn Early Aug., refunds Early Sep. So the license price is paid up front and refunded; the $5 is not. No sentence says it outright."
+    },
+    {
+      "cost_ids": [
+        "MT-COST-032",
+        "MT-COST-033",
+        "MT-COST-036",
+        "MT-COST-037",
+        "MT-COST-040",
+        "MT-COST-041"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "There is a $10 resident/$50 nonresident nonrefundable application fee required with the application. A successful applicant must purchase the license on or before Aug. 1st",
+      "source_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-msgb-final-for-web.pdf",
+      "page": 6
+    },
+    {
+      "cost_ids": [
+        "MT-COST-030",
+        "MT-COST-031",
+        "MT-COST-034",
+        "MT-COST-035",
+        "MT-COST-038",
+        "MT-COST-039"
+      ],
+      "charged": "only if drawn",
+      "refundable_if_not_drawn": null,
+      "quote": "There is a $10 resident/$50 nonresident nonrefundable application fee required with the application. A successful applicant must purchase the license on or before Aug. 1st",
+      "source_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-msgb-final-for-web.pdf",
+      "page": 6,
+      "note": "Moose, sheep, goat license bought by Aug. 1. Unlimited sheep licenses differ (nonrefundable, p.32)."
+    },
+    {
+      "cost_ids": [
+        "MT-COST-042",
+        "MT-COST-043"
+      ],
+      "draw_ids": [
+        "MT-BISON-2026",
+        "MT-BISON-2027"
+      ],
+      "charged": "only if drawn",
+      "refundable_if_not_drawn": null,
+      "quote": "A successful applicant must purchase the license prior to hunting.",
+      "source_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-msgb-final-for-web.pdf",
+      "page": 6
+    },
+    {
+      "cost_ids": [
+        "MT-COST-044",
+        "MT-COST-045"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "There is a $10 resident/$50 nonresident nonrefundable application fee required with the application.",
+      "source_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-msgb-final-for-web.pdf",
+      "page": 6
+    },
+    {
+      "cost_ids": [
+        "MT-COST-046",
+        "MT-COST-047",
+        "MT-COST-051"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": null,
+      "quote": "If you elect to purchase a preference point, select “YES” on the preference point question. The additional $100 fee will be added to your total.",
+      "source_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15,
+      "note": "Bonus point $2/$20 is likewise added to the total. Refund of an unused point is not stated."
+    },
+    {
+      "cost_ids": [
+        "MT-COST-048",
+        "MT-COST-049",
+        "MT-COST-050"
+      ],
+      "draw_ids": [
+        "MT-PREFERENCE-POINT-ONLY-2026"
+      ],
+      "charged": "at purchase",
+      "refundable_if_not_drawn": null,
+      "quote": "Those who do not apply for a combination license may purchase one preference point for $100 between July 1 and Dec. 31.",
+      "source_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "page": 15
+    },
+    {
+      "cost_ids": [
+        "MT-COST-005",
+        "MT-COST-007",
+        "MT-COST-009",
+        "MT-COST-010",
+        "MT-COST-013",
+        "MT-COST-016",
+        "MT-COST-023",
+        "MT-COST-026",
+        "MT-COST-052",
+        "MT-COST-053",
+        "MT-COST-054",
+        "MT-COST-055",
+        "MT-COST-056",
+        "MT-COST-057",
+        "MT-COST-058",
+        "MT-COST-059",
+        "MT-COST-060",
+        "MT-COST-061",
+        "MT-COST-062",
+        "MT-COST-063"
+      ],
+      "charged": "at purchase",
+      "refundable_if_not_drawn": null,
+      "quote": "Over-the-Counter",
+      "source_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/fees",
+      "page": null
+    },
+    {
+      "cost_ids": [
+        "MT-COST-064",
+        "MT-COST-066",
+        "MT-COST-068",
+        "MT-COST-070"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "$10 (resident) or $50 (nonresident) application fee for swan and crane must be paid at the time of application",
+      "source_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-mig-bird--webless-final-for-web.pdf",
+      "page": 2
+    },
+    {
+      "cost_ids": [
+        "MT-COST-065",
+        "MT-COST-067",
+        "MT-COST-069",
+        "MT-COST-071"
+      ],
+      "charged": "not stated",
+      "refundable_if_not_drawn": null,
+      "quote": "No published wording found",
+      "source_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-mig-bird--webless-final-for-web.pdf",
+      "page": 3,
+      "note": "Unsuccessful applicants may ask for their Montana Migratory Bird License back before June 30, 2026 (p.2)."
+    },
+    {
+      "cost_ids": [
+        "MT-COST-072"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": true,
+      "quote": "If unsuccessful in the hound drawing, the department will refund the Nonresident Hound License-Spring Black Bear fee of $250.",
+      "source_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-black-bear-final-for-web.pdf",
+      "page": 2
+    }
+  ]
 }

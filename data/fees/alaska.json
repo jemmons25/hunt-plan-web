@@ -1,5 +1,115 @@
 {
   "state": "alaska",
-  "checked": null,
-  "items": []
+  "checked": "2026-12-25",
+  "items": [
+    {
+      "cost_ids": [
+        "AK-2026-DRAW-APP-BLACK-BEAR",
+        "AK-2026-DRAW-APP-BROWN-BEAR",
+        "AK-2026-DRAW-APP-CARIBOU",
+        "AK-2026-DRAW-APP-ELK",
+        "AK-2026-DRAW-APP-MOOSE",
+        "AK-2026-DRAW-APP-MOUNTAIN-GOAT",
+        "AK-2026-DRAW-APP-DALL-SHEEP",
+        "AK-2026-DRAW-APP-BISON",
+        "AK-2026-DRAW-APP-MUSKOX",
+        "AK-2027-DRAW-APP-BLACK-BEAR",
+        "AK-2027-DRAW-APP-BROWN-BEAR",
+        "AK-2027-DRAW-APP-CARIBOU",
+        "AK-2027-DRAW-APP-ELK",
+        "AK-2027-DRAW-APP-MOOSE",
+        "AK-2027-DRAW-APP-MOUNTAIN-GOAT",
+        "AK-2027-DRAW-APP-DALL-SHEEP",
+        "AK-2027-DRAW-APP-BISON",
+        "AK-2027-DRAW-APP-MUSKOX"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "All applications submitted are final and application fees will not be refunded.",
+      "source_url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2027-2028-draw-supplement.pdf",
+      "page": 1
+    },
+    {
+      "cost_ids": [
+        "AK-R-HUNTING-LICENSE",
+        "AK-NR-HUNTING-LICENSE",
+        "AK-NR-SMALL-GAME-LICENSE",
+        "AK-ALIEN-HUNTING-LICENSE",
+        "AK-R-HUNTING-LICENSE-STATUTE",
+        "AK-NR-HUNTING-LICENSE-STATUTE",
+        "AK-ALIEN-HUNTING-LICENSE-STATUTE",
+        "AK-NR-SMALL-GAME-LICENSE-STATUTE",
+        "AK-R-HUNTING-LICENSE-SURCHARGE-STATUTE",
+        "AK-NR-HUNTING-LICENSE-SURCHARGE-STATUTE"
+      ],
+      "charged": "at purchase",
+      "refundable_if_not_drawn": false,
+      "quote": "If I am not drawn, can I get a refund on the hunting license? A refund is not permitted. It is part of the draw permit process.",
+      "source_url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.drawfaqs",
+      "page": null,
+      "note": "The license must be bought (or applied for) before applying: 'You must obtain or have applied for an Alaska big game hunting license prior to applying (except Alaska residents 17 years of age and younger).' (supplement p.1)"
+    },
+    {
+      "cost_ids": [
+        "AK-ALIEN-TAG-BISON",
+        "AK-ALIEN-TAG-BLACK-BEAR",
+        "AK-ALIEN-TAG-BROWN-BEAR",
+        "AK-ALIEN-TAG-CARIBOU",
+        "AK-ALIEN-TAG-DALL-SHEEP",
+        "AK-ALIEN-TAG-DEER",
+        "AK-ALIEN-TAG-ELK",
+        "AK-ALIEN-TAG-MOOSE",
+        "AK-ALIEN-TAG-MOUNTAIN-GOAT",
+        "AK-ALIEN-TAG-MUSKOX",
+        "AK-ALIEN-TAG-WOLF",
+        "AK-ALIEN-TAG-WOLVERINE",
+        "AK-NR-TAG-BISON",
+        "AK-NR-TAG-BLACK-BEAR",
+        "AK-NR-TAG-BROWN-BEAR",
+        "AK-NR-TAG-CARIBOU",
+        "AK-NR-TAG-DALL-SHEEP",
+        "AK-NR-TAG-DEER",
+        "AK-NR-TAG-ELK",
+        "AK-NR-TAG-MOOSE",
+        "AK-NR-TAG-MOUNTAIN-GOAT",
+        "AK-NR-TAG-MUSKOX",
+        "AK-NR-TAG-WOLF",
+        "AK-NR-TAG-WOLVERINE",
+        "AK-R-TAG-BROWN-BEAR",
+        "AK-R-TAG-MUSKOX-1",
+        "AK-R-TAG-MUSKOX-2",
+        "AK-R-TAG-MUSKOX-3"
+      ],
+      "charged": "only if drawn",
+      "refundable_if_not_drawn": null,
+      "quote": "For hunts that take place in two calendar years, permit winners will need to purchase a locking-tag (if applicable) and hunting license for each calendar year they plan to hunt.",
+      "source_url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2027-2028-draw-supplement.pdf",
+      "page": 1,
+      "note": "Drawing hunts: bought by winners, never with the application. General and registration hunts: bought before hunting. No refund statement is printed for tags."
+    },
+    {
+      "cost_ids": [
+        "AK-WATERFOWL-STAMP"
+      ],
+      "charged": "at purchase",
+      "refundable_if_not_drawn": null,
+      "quote": "An Alaska Waterfowl Conservation Stamp ($10.00) is required to hunt waterfowl unless you:",
+      "source_url": "2026-2027 waterfowl booklet (ADF&G), page 3",
+      "page": 3
+    },
+    {
+      "draw_ids": [
+        "AK-2027-TIER2",
+        "AK-2027-CSH",
+        "AK-2026-REGISTRATION",
+        "AK-2026-TARGETED"
+      ],
+      "charged": "not stated",
+      "refundable_if_not_drawn": null,
+      "quote": "No fee is printed for Tier II, community harvest, registration or targeted permits.",
+      "source_url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.tier",
+      "page": null,
+      "note": "This is our reading, not a quote."
+    }
+  ]
 }

@@ -1,5 +1,151 @@
 {
   "state": "arizona",
-  "checked": null,
-  "items": []
+  "checked": "2026-12-25",
+  "items": [
+    {
+      "cost_ids": [
+        "AZ-APP-R",
+        "AZ-APP-NR",
+        "AZ-POINT-R",
+        "AZ-POINT-NR"
+      ],
+      "draw_ids": [
+        "AZ-PE-2026",
+        "AZ-FALL-2026",
+        "AZ-SPRING-2027",
+        "AZ-PE-BONUS-2026",
+        "AZ-FALL-BONUS-2026",
+        "AZ-SPRING-BONUS-2027"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "The permit application fee; and",
+      "source_url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/07/23151541/26-0723-Law-and-Rules-Book.pdf",
+      "page": 117,
+      "note": "$13 resident / $15 nonresident, inside each printed permit-tag price. R12-4-104 F.1 (online). Not refunded: R12-4-104 N, 'A permit application fee.'"
+    },
+    {
+      "cost_ids": [
+        "AZ-TAG-PRONGHORN-R",
+        "AZ-TAG-PRONGHORN-NR",
+        "AZ-TAG-ELK-R",
+        "AZ-TAG-ELK-NR",
+        "AZ-TAG-DEER-R",
+        "AZ-TAG-DEER-NR",
+        "AZ-TAG-TURKEY-R",
+        "AZ-TAG-TURKEY-NR",
+        "AZ-TAG-JAVELINA-R",
+        "AZ-TAG-JAVELINA-NR",
+        "AZ-TAG-BEAR-R",
+        "AZ-TAG-BEAR-NR",
+        "AZ-TAG-BIGHORN-R",
+        "AZ-TAG-BIGHORN-NR",
+        "AZ-TAG-BISON-R",
+        "AZ-TAG-BISON-NR",
+        "AZ-TAG-BISON-COW-YEARLING-R",
+        "AZ-TAG-BISON-COW-YEARLING-NR",
+        "AZ-TAG-BISON-YEARLING-R",
+        "AZ-TAG-BISON-YEARLING-NR",
+        "AZ-TAG-CRANE-R",
+        "AZ-TAG-CRANE-NR",
+        "AZ-TAG-RAPTOR-R",
+        "AZ-TAG-RAPTOR-NR",
+        "AZ-TAG-TURKEY-YOUTH-R",
+        "AZ-TAG-TURKEY-YOUTH-NR",
+        "AZ-TAG-JAVELINA-YOUTH-R",
+        "AZ-TAG-JAVELINA-YOUTH-NR",
+        "AZ-TAG-ELK-YOUTH-R",
+        "AZ-TAG-ELK-YOUTH-NR",
+        "AZ-TAG-DEER-YOUTH-R",
+        "AZ-TAG-DEER-YOUTH-NR"
+      ],
+      "charged": "only if drawn",
+      "refundable_if_not_drawn": null,
+      "quote": "If an applicant is successful in the computer draw, the Department shall charge the hunt permit-tag fee using the credit or debit card furnished by the applicant.",
+      "source_url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/07/23151541/26-0723-Law-and-Rules-Book.pdf",
+      "page": 117,
+      "note": "Online applications: the tag price less the $13/$15 application fee is charged only if drawn, so there is nothing to refund. The printed price includes the application fee. A mailed first-come application is paid in full with the application."
+    },
+    {
+      "cost_ids": [
+        "AZ-LIC-HUNT-R",
+        "AZ-LIC-COMBO-R",
+        "AZ-LIC-COMBO-NR",
+        "AZ-LIC-YOUTH-COMBO-R",
+        "AZ-LIC-YOUTH-COMBO-NR"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "A license fee submitted with a valid application",
+      "source_url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/07/23151541/26-0723-Law-and-Rules-Book.pdf",
+      "page": 117,
+      "note": "Only when the hunter does not already hold a license valid on the draw deadline; the short-term license cannot be used to apply. Otherwise at purchase."
+    },
+    {
+      "cost_ids": [
+        "AZ-NP-ELK-R",
+        "AZ-NP-ELK-NR",
+        "AZ-NP-ARCHERY-DEER-R",
+        "AZ-NP-ARCHERY-DEER-NR",
+        "AZ-NP-BEAR-R",
+        "AZ-NP-BEAR-NR",
+        "AZ-NP-LION-R",
+        "AZ-NP-LION-NR",
+        "AZ-NP-JAVELINA-R",
+        "AZ-NP-JAVELINA-NR",
+        "AZ-NP-ARCHERY-TURKEY-R",
+        "AZ-NP-ARCHERY-TURKEY-NR",
+        "AZ-NP-TURKEY-YOUTH-R",
+        "AZ-NP-TURKEY-YOUTH-NR",
+        "AZ-NP-RAPTOR-NR",
+        "AZ-STAMP-MIGRATORY-R",
+        "AZ-STAMP-MIGRATORY-NR",
+        "AZ-STAMP-FEDERAL-R",
+        "AZ-STAMP-FEDERAL-NR",
+        "AZ-LIC-SHORT-R",
+        "AZ-LIC-SHORT-NR",
+        "AZ-LION-PURSUIT-R",
+        "AZ-LION-PURSUIT-NR"
+      ],
+      "charged": "at purchase",
+      "refundable_if_not_drawn": false,
+      "quote": "counter at Department offices or license dealers.",
+      "source_url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/04081122/2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 7,
+      "note": "Not a draw."
+    },
+    {
+      "cost_ids": [
+        "AZ-POOL-APP-R",
+        "AZ-POOL-APP-NR"
+      ],
+      "draw_ids": [
+        "AZ-POOL-2026"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "You must submit a $13 application fee",
+      "source_url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/04081122/2026-27-Arizona-Hunting-Regulations.pdf",
+      "page": 51,
+      "note": "Per species, per year. Refund: the same rule on application fees; page 51 prints no refund of it."
+    },
+    {
+      "cost_ids": [
+        "AZ-RNP-DEER-R",
+        "AZ-RNP-DEER-NR",
+        "AZ-RNP-JAVELINA-YOUTH-R",
+        "AZ-RNP-JAVELINA-YOUTH-NR"
+      ],
+      "draw_ids": [
+        "AZ-POOL-2026",
+        "AZ-COMPANION-2026"
+      ],
+      "charged": "only if drawn",
+      "refundable_if_not_drawn": null,
+      "quote": "Obtain a restricted nonpermit-tag as prescribed under this Section, and",
+      "source_url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/07/23151541/26-0723-Law-and-Rules-Book.pdf",
+      "page": null,
+      "note": "R12-4-115 H. Bought only after AZGFD calls and offers a hunt (pool), or by the holder of the matching drawn tag (companion)."
+    }
+  ]
 }
