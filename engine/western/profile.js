@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/profile.js at f00516d811afaeb371658e1170ededc86954ef94 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/profile.js at b405226a0036b1a194c247287c24d98556d3fe91 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Hunters, their points in every state (in each state's own point systems), party groups, preferences and
 // saved hunts. Plain JSON: device storage is the app's job. Import and export as a text code in the style of
 // Oregon's ORHP-POINTS message, prefixed WHP-PROFILE.

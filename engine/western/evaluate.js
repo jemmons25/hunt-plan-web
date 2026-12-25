@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/evaluate.js at f00516d811afaeb371658e1170ededc86954ef94 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/evaluate.js at b405226a0036b1a194c247287c24d98556d3fe91 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // One hunt, one hunter: everything the filters, suggestions and plans need, each with the records it came
 // from. Rules come from the state's own files only (draws.json, planner.json); none is carried between states.
 import { computedLabel, costLabel, money, RESIDENCY_WORDS } from './labels.js';
@@ -48,17 +48,25 @@ export function huntDraws(bundle, hunt, residency) {
   let ds = all.filter((d) => !pointsOnly.includes(d) && !alsoValid.includes(d));
   if (!ds.length) ds = all;
   const stepIds = new Set();
+  const isDrawing = (id) => ds.some((d) => d.draw_id === id && kindOfD(d) === 'draw');
   for (const d of ds) {
     const rec = bundle.drawsById.get(d.draw_id);
+    // A sale of what a drawing left over follows that drawing (California's premium deer): the hunt is still
+    // applied for in the drawing.
+    const sale = /leftover|first-come/.test(kindOfD(d));
     // A step "after the drawing" / "after that draw" names the drawing this sale follows (Alaska's undersubscribed
     // permits, Nevada's second draw, Arizona's first-come and reissue): that drawing is not a step to take first, so
     // a hunt entered in both is applied for in the drawing, with the later sale shown as a later chance.
-    for (const s of (rec && rec.requires) || []) if (s && s.draw_id && stepAppliesTo(s, residency) && !AFTER_STEP.test(String(s.when || ''))) stepIds.add(s.draw_id);
+    for (const s of (rec && rec.requires) || []) if (s && s.draw_id && stepAppliesTo(s, residency) && !AFTER_STEP.test(String(s.when || '')) && !(sale && isDrawing(s.draw_id))) stepIds.add(s.draw_id);
   }
   // A draw that another draw names as a step is a step, unless this hunt is entered in it as a later choice
   // (California A31: the First-Deer drawing is named in the first-come tag's steps and takes A31 as a 2nd/3rd choice).
   const laterChoiceNote = (d) => LATER_CHOICE_ONLY.test(String(d.choice_note || ''));
   let main = ds.filter((d) => !stepIds.has(d.draw_id) || laterChoiceNote(d));
+  // Never leave a hunt that is drawn with only the sale of its leftovers (California's apprentice deer hunts, whose
+  // second-deer drawing names the first-deer drawing as a step).
+  const plain = (d) => kindOfD(d) === 'draw' && !laterChoiceNote(d) && !SPECIAL_DRAW.test(String((bundle.drawsById.get(d.draw_id) || {}).name || ''));
+  if (!main.some(plain) && main.some((d) => /leftover|first-come/.test(kindOfD(d)))) main = [...ds.filter(plain), ...main];
   if (!main.length) main = ds;
   const bySeries = new Map();
   for (const d of main) {
@@ -162,6 +170,14 @@ function systemApplies(ps, residency) {
 }
 
 /** The state's point system for this hunt (planner.json point_systems), or null with the reason. */
+/** The system of a drawing as it is for a hunt the agency keeps points out of. */
+function noPoints(system, features) {
+  const source = features.points_used_source ? [].concat(features.points_used_source) : [];
+  const quote = source[0] && source[0].quote;
+  return { ...system, system_id: `${system.system_id}-NOT-USED`, kind: 'none', applies_to_note: null, how_tags_are_split: null, points_lost_when: null, waiting_periods: system.waiting_periods,
+    buy_without_applying: { allowed: false, words: 'no points in this hunt' }, words: quote || 'Points are not used for this hunt.', source };
+}
+
 export function pointSystemFor(bundle, hunt, residency, drawIds = null, opts = {}) {
   const systems = (bundle.planner && bundle.planner.point_systems) || [];
   if (!bundle.planner) return { system: null, why: 'no_planner', reason: `HuntPlan has no point rules loaded for ${bundle.state}` };
@@ -188,6 +204,8 @@ export function pointSystemFor(bundle, hunt, residency, drawIds = null, opts = {
   const byDraw = fits.filter((ps) => (ps.applies_to.draw_ids || []).some((id) => ids.some((x) => sameSeries(x, id))));
   const pick = (list) => list.find((ps) => !(ps.applies_to.species || []).length || (ps.applies_to.species || []).some((s) => speciesMatches(hunt.species, s))) || null;
   const s1 = pick(byDraw);
+  // One drawing can hold hunts that neither use nor earn points (Nevada's depredation and management hunts).
+  if (s1 && opts.huntOwn !== false && f.points_used === false && f.points_used_source && s1.kind !== 'none') return { system: noPoints(s1, f), matched_by: 'hunt_features.points_used' };
   if (s1) return { system: s1, matched_by: 'draw_id' };
   const bySpecies = fits.filter((ps) => !(ps.applies_to.draw_ids || []).length && (ps.applies_to.species || []).some((s) => speciesMatches(hunt.species, s)));
   if (bySpecies[0]) return { system: bySpecies[0], matched_by: 'species' };
@@ -310,6 +328,8 @@ function poolsFor(bundle, hunt, residency, drawIds) {
   return hasFigures ? [...pools, ...hist.filter((h) => !pools.some((p) => p.odds_year === h.odds_year))] : [...hist, ...pools];
 }
 
+const NONRESIDENT_ONLY = /^non-?residents?(?: only)?$/i;
+
 export function openTo(bundle, hunt, residency) {
   const all = hunt.draws || [];
   const mine = drawsForResidency(bundle, hunt, residency);
@@ -319,15 +339,18 @@ export function openTo(bundle, hunt, residency) {
     if (hunt.closed_to_nonresidents === false) return { open: true };
     return { open: mine.length ? true : null, reason: mine.length ? null : 'the agency files do not say whether nonresidents may hunt it' };
   }
-  if (hunt.closed_to_residents === true) return { open: false, reason: 'a nonresident license (agency)' };
+  if (hunt.closed_to_residents === true || NONRESIDENT_ONLY.test(String((hunt.features && hunt.features.residency) || ''))) return { open: false, reason: 'a nonresident license (agency)' };
   if (all.length && !mine.length) return { open: false, reason: 'no resident draw or sale listed for this hunt' };
   return { open: true };
 }
 
 export function otcFor(bundle, hunt, residency) {
-  if (hunt.features && typeof hunt.features.otc === 'boolean') return { otc: hunt.features.otc, basis: 'from the agency\'s hunt lists' };
   const g = huntDraws(bundle, hunt, residency);
   const kindsOf = (arr) => [...new Set(arr.map((d) => (bundle.drawsById.get(d.draw_id) || {}).kind).filter(Boolean))].join(', ');
+  // The hunt-wide mark can be true for one residency only: Wyoming sells general tags to residents and draws them for
+  // nonresidents. A drawing this hunter must enter, with no sale beside it, comes first.
+  if (hunt.features && hunt.features.otc === true && g.apply.length && !g.otc.length) return { otc: false, basis: `the agency lists it as: ${kindsOf(g.apply)}` };
+  if (hunt.features && typeof hunt.features.otc === 'boolean') return { otc: hunt.features.otc, basis: 'from the agency\'s hunt lists' };
   if (g.apply.length) return { otc: false, basis: `the agency lists it as: ${kindsOf(g.apply)}` };
   if (g.otc.length) return { otc: true, basis: `the agency lists it as: ${kindsOf(g.otc)}` };
   const kinds = g.all.map((d) => (bundle.drawsById.get(d.draw_id) || {}).kind).filter(Boolean);

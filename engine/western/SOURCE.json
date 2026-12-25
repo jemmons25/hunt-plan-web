@@ -1,12 +1,12 @@
 {
   "format": "huntplan-western-planner-source/1",
   "repo": "jemmons25/ORHUNTPLAN",
-  "commit": "f00516d811afaeb371658e1170ededc86954ef94",
+  "commit": "b405226a0036b1a194c247287c24d98556d3fe91",
   "copiedBy": "scripts/sync-western-planner.mjs",
   "note": "planner/*.js and planner/models/*.js copied unchanged with a header line; load.js node imports replaced by ./node-shim.js; tests in tests/western-planner/ with their \"../\" imports pointed at engine/western/.",
   "engine": {
     "planner/evaluate.js": {
-      "sha256": "4255d3001a08d8c04fa46a424c2bc7b2317e6c672dd1874127aef3ce3ee8a44e"
+      "sha256": "124bf81254871cff680adb9921df7a3a78858dce3bab504f5c92822c3c9c387e"
     },
     "planner/filters.js": {
       "sha256": "b4e0c91342a6abffb9acf790b599cbc0d84acc23ba36269b5af25547505857c3"
@@ -327,6 +327,10 @@
     },
     "planner/test/ut_wa.test.js": {
       "sha256": "c6ee6a07a326c3e11ea73ffe312a1a5a2bdc8747830ee4adb9224358b4e6a0eb",
+      "patched": "imports \"../\" → \"../../engine/western/\""
+    },
+    "planner/test/who_and_how.test.js": {
+      "sha256": "d46e5afac4fa0b5ea2dc8b05eff80b5ce6852f5af2e7a6e82aad493e42881759",
       "patched": "imports \"../\" → \"../../engine/western/\""
     }
   }

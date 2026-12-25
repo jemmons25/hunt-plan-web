@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/load.js at f00516d811afaeb371658e1170ededc86954ef94 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/load.js at b405226a0036b1a194c247287c24d98556d3fe91 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Reads each state's app files (state-data/<st>/app/*.json) and its planner.json, checks planner.json against
 // _shared/PLANNER_FORMAT.md, and reports what is missing per state instead of failing.
 import { fs, path, fileURLToPath, process } from './node-shim.js'; // website: was the three node imports (scripts/sync-western-planner.mjs)
