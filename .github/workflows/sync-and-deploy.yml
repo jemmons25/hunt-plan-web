@@ -41,6 +41,10 @@ on:
         description: 'Fail the run if it cannot deploy (Cloudflare secrets missing)'
         type: boolean
         default: false
+      accept_big_change:
+        description: 'I checked it: accept a state losing over 30% of its hunts, or a hunt code used twice'
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -153,6 +157,28 @@ jobs:
           # From here on the build must have the western data, and the tests compare it with the app files.
           echo "HUNTPLAN_REQUIRE_WESTERN=1" >> "$GITHUB_ENV"
           echo "HUNTPLAN_APP_DIR=$APP" >> "$GITHUB_ENV"
+
+      # Added, removed and changed hunts against the index committed at the last sync (data/registry/hunts/), into the
+      # run summary. Stops the run only for clear corruption: a state lost over 30% of its hunts, seasons or tag
+      # numbers, or a code is used twice. After a sync it saves the new index and keeps every row that left in
+      # data/registry/archive/ (docs/YEARLY-UPDATE.md); the commit step below commits them with the data.
+      - name: Compare the hunt data with the last version
+        env:
+          DATA_DIFF_ALLOW_DROP: ${{ github.event_name == 'workflow_dispatch' && inputs.accept_big_change && '1' || '0' }}
+        run: |
+          WRITE=""
+          if [ "$DO_SYNC" = "true" ]; then WRITE="--write"; fi
+          node scripts/data-diff.mjs --base git:HEAD --summary "$GITHUB_STEP_SUMMARY" --json "$RUNNER_TEMP/data-review/data-diff.json" $WRITE
+          node scripts/validate-western.mjs --summary "$GITHUB_STEP_SUMMARY" --md "$RUNNER_TEMP/data-review/validation.md" > /dev/null
+
+      - name: Upload the data comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-review
+          path: ${{ runner.temp }}/data-review
+          retention-days: 90
+          if-no-files-found: ignore
 
       - name: What changed in data/
         id: changes

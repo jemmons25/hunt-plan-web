@@ -1,0 +1,96 @@
+# Every week: has an agency changed a page or file the site's data comes from?
+# Plain-language guide: docs/YEARLY-UPDATE.md
+#
+# Runs scripts/check-sources.mjs, uploads the report, and opens or updates ONE GitHub issue labelled "data-review" when
+# something needs a person to read it. It never changes hunt data, never commits and never deploys.
+# What it saw last time is kept in the Actions cache and merged with the copy committed in data/registry/snapshots/.
+
+name: Source watch
+
+on:
+  schedule:
+    - cron: '41 10 * * 1' # Mondays, 10:41 UTC
+  workflow_dispatch:
+    inputs:
+      states:
+        description: 'States to check, like idaho,utah (empty = all)'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+  issues: write # the one "data-review" issue
+
+concurrency:
+  group: source-watch
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Bring back what the last check saw
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/source-watch
+          key: source-watch-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: source-watch-
+
+      - name: Check the agencies' pages
+        id: check
+        env:
+          STATES: ${{ inputs.states }}
+        run: |
+          set -- --state-dir .cache/source-watch --report report/source-check.md --minutes 120
+          if [ -n "$STATES" ]; then set -- "$@" --state "$STATES"; fi
+          node scripts/check-sources.mjs "$@"
+          head -c 900000 report/source-check.md >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p report/snapshots && cp .cache/source-watch/*.json report/snapshots/
+
+      - name: Keep what this check saw
+        if: steps.check.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/source-watch
+          key: source-watch-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-check
+          path: report
+          retention-days: 90
+          if-no-files-found: ignore
+
+      - name: Open or update the review issue
+        if: steps.check.outputs.waiting != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          WAITING: ${{ steps.check.outputs.waiting }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="Agency sources to read again: $WAITING"
+          # An issue body holds 65,536 characters; the whole report is in the run's files.
+          node -e '
+            const fs = require("node:fs");
+            let t = fs.readFileSync("report/source-check.md", "utf8");
+            if (t.length > 55000) t = t.slice(0, t.lastIndexOf("\n", 55000)) + "\n\nThe list is longer than an issue can hold.";
+            fs.writeFileSync("report/issue.md", `${t}\nFull report: ${process.env.RUN_URL}\n`);'
+          gh label create data-review --description "An agency page changed: read it before the data is updated" --color B08D57 2>/dev/null || true
+          NUMBER=$(gh issue list --label data-review --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -n "$NUMBER" ]; then
+            gh issue edit "$NUMBER" --title "$TITLE" --body-file report/issue.md
+          else
+            gh issue create --title "$TITLE" --label data-review --body-file report/issue.md
+          fi

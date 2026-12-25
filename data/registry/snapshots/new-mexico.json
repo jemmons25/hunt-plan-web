@@ -1,0 +1,3177 @@
+{
+ "slug": "new-mexico",
+ "sources": {
+  "2026-2027-nm-hunting-rules-and-info": {
+   "url": "https://wildlife.dgf.nm.gov/download/2026-2027-new-mexico-hunting-rules-and-info/?wpdmdl=52826",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:37.611Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/2026-2027-new-mexico-hunting-rules-and-info/?wpdmdl=52826",
+     "sha256": "9f73e6d58659b62290784ce25833833e001b7a6a8be5e43f2f98fc410b081dbb",
+     "bytes": 8235909,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:37.611Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:35.856Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:35.856Z",
+   "last_ok": "2026-12-25T16:56:35.856Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "2026-2027-nm-migratory-game-bird-rules-and-info": {
+   "url": "https://wildlife.dgf.nm.gov/download/2026-2027-new-mexico-migratory-game-bird-hunting-rules-and-info/?wpdmdl=55779",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:48.777Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/2026-2027-new-mexico-migratory-game-bird-hunting-rules-and-info/?wpdmdl=55779",
+     "sha256": "749d7f3314a3fce80b1346db52749be57f21373caccdf0ff7aa4907d826100e3",
+     "bytes": 8731029,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:48.777Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:47.764Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:47.764Z",
+   "last_ok": "2026-12-25T16:56:47.764Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "2027-2028-draw-licenses-and-fees": {
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-draw-licenses-and-fees/?wpdmdl=57207",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:07.712Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/2027-2028-draw-licenses-and-fees/?wpdmdl=57207",
+     "sha256": "3a955ed54d057f27fe8782091a9cfb0bdfcb2f9b243f11db9e936fecd61b864b",
+     "bytes": 292221,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:07.712Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:06.923Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:06.923Z",
+   "last_ok": "2026-12-25T16:57:06.923Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "2027-2028-hunt-code-key": {
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-hunt-code-key/?wpdmdl=57569",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:12.703Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/2027-2028-hunt-code-key/?wpdmdl=57569",
+     "sha256": "8d552302805123069fe0416a79c94fccb923d98865cd2aabb108e5b02dec87ea",
+     "bytes": 347482,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:12.703Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:11.436Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:11.436Z",
+   "last_ok": "2026-12-25T16:57:11.436Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "2027-2028-nm-hunting-rules-and-info-rev2026-12-11": {
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:22.550Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+     "sha256": "2860e4b75f9ca0a5df3517358cb7b8f1a1897c39765ad3c88dc2460e1d112d85",
+     "bytes": 7757120,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:22.550Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:21.742Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:21.742Z",
+   "last_ok": "2026-12-25T16:57:21.742Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "2027-2028-otc-license-fees": {
+   "url": "https://wildlife.dgf.nm.gov/download/2027-2028-over-the-counter-otc-license-fees/?wpdmdl=57206",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:28.012Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/2027-2028-over-the-counter-otc-license-fees/?wpdmdl=57206",
+     "sha256": "271a5ec995b23bcdba64aa5fdff673ca52433a0524c120bac931de2c59265c77",
+     "bytes": 394420,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:28.012Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:26.744Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:26.744Z",
+   "last_ok": "2026-12-25T16:57:26.744Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "26-27-big-game-draw-faq": {
+   "url": "https://wildlife.dgf.nm.gov/download/26-27-big-game-draw-frequently-asked-questions/?wpdmdl=53341",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:34.555Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/26-27-big-game-draw-frequently-asked-questions/?wpdmdl=53341",
+     "sha256": "595531da8b1c700a5bfba21b1dce2aa66c9bc0d4109a31bfdce12411b9eac80b",
+     "bytes": 386001,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:34.555Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:32.302Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:32.302Z",
+   "last_ok": "2026-12-25T16:57:32.302Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "applications-and-draw-information": {
+   "url": "https://wildlife.dgf.nm.gov/hunting/applications-and-draw-information/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:53.589Z",
+     "final_url": "https://wildlife.dgf.nm.gov/hunting/applications-and-draw-information/",
+     "sha256": "3fb71ff4129b9de8bf0a2de2d9a64fad9a5aabd70b23b060eb05f5e4cc940eab",
+     "bytes": 280059,
+     "last_modified": "Thu, 24 Dec 2026 21:32:24 GMT",
+     "text_sha": "f7ffe453d6dfe45b6ccaca0c3bab7fc09e43f2b121a71773302bec6ef6d0941c",
+     "title": "Big-Game and Draw Hunts - NMDOW",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:53.589Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:01:48.495Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:01:48.495Z",
+   "last_ok": "2026-12-25T17:01:48.495Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:32:24 GMT"
+  },
+  "bear-sport-harvest-12-1-26": {
+   "url": "https://wildlife.dgf.nm.gov/download/bear-season-harvest-limit/?wpdmdl=44985",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:44.033Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/bear-season-harvest-limit/?wpdmdl=44985",
+     "sha256": "382e8fca0bf8ab2c975187cae9ac2c188b0d6e3528aa7da051d0d25e5ee7c18a",
+     "bytes": 140887,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:44.033Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:45.890Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:45.890Z",
+   "last_ok": "2026-12-25T16:57:45.890Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "calendar-hunting-events": {
+   "url": "https://wildlife.dgf.nm.gov/calendar/category/hunting-events/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:40.239Z",
+     "final_url": "https://wildlife.dgf.nm.gov/calendar/category/hunting-events/",
+     "sha256": "98342ebc73606f706978266ff5c98bb7de45a839458e2c4084a62b930bdfd918",
+     "bytes": 301277,
+     "last_modified": "Thu, 24 Dec 2026 23:13:59 GMT",
+     "text_sha": "52238fb4ed73225f32bfbe60fa473a28e1503f60127e66317d274a328d9875fe",
+     "title": "Events from December 28 - February 27, 2027 › Hunting Events › - NMDOW",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:40.239Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:37.668Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:37.668Z",
+   "last_ok": "2026-12-25T16:55:37.668Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 23:13:59 GMT"
+  },
+  "cougar-sport-harvest-12-21-26": {
+   "url": "https://wildlife.dgf.nm.gov/download/cougar-harvest/?wpdmdl=53432",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:10.050Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/cougar-harvest/?wpdmdl=53432",
+     "sha256": "0841bf4a1c82e07e5b8beeade70c80eb4c291796b120ba84f60cc57abd56480d",
+     "bytes": 131161,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:10.050Z",
+     "class": "changed",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:11.822Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": {
+    "class": "changed",
+    "since": "2026-12-25T16:44:10.050Z",
+    "latest": "2026-12-25T16:44:10.050Z",
+    "note": "The file is not the one we read on 2026-12-24"
+   },
+   "last_checked": "2026-12-25T16:58:11.822Z",
+   "last_ok": "2026-12-25T16:58:11.822Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "enhancement-hunts": {
+   "url": "https://wildlife.dgf.nm.gov/hunting/applications-and-draw-information/enhancement-hunts/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:01.071Z",
+     "final_url": "https://wildlife.dgf.nm.gov/hunting/applications-and-draw-information/enhancement-hunts/",
+     "sha256": "1d5f6c2be321608c86cbd3b9d9e18b12d7a9261ed7987fd8a6fe305d749851de",
+     "bytes": 321331,
+     "last_modified": "Thu, 24 Dec 2026 21:42:54 GMT",
+     "text_sha": "33c5d017d9cc0b8cf8d7c78a168aab86eb6ea69491f7497e53fef9e4b34a4996",
+     "title": "Enhancement Hunts - NMDOW",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:01.071Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:01:56.432Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:01:56.432Z",
+   "last_ok": "2026-12-25T17:01:56.432Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:42:54 GMT"
+  },
+  "event-deadline-for-special-military-veteran-hunt-applications": {
+   "url": "https://wildlife.dgf.nm.gov/event/deadline-for-special-military-veteran-hunt-applications/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:28.374Z",
+     "final_url": "https://wildlife.dgf.nm.gov/event/deadline-for-special-military-veteran-hunt-applications/",
+     "sha256": "cb8edeef463e1b8c6508e22006d2d1f84819b2d178373be8457e323d4995412f",
+     "bytes": 293192,
+     "last_modified": "Fri, 25 Dec 2026 01:05:21 GMT",
+     "text_sha": "e3d254ba0b49101b115674420ae9711179fbcb4799f1cf8951621d196064a844",
+     "title": "Deadline for special military/veteran hunt applications - NMDOW",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:28.374Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:01:25.038Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:01:25.038Z",
+   "last_ok": "2026-12-25T17:01:25.038Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 01:05:21 GMT"
+  },
+  "event-deadline-pheasant-sandhill-crane": {
+   "url": "https://wildlife.dgf.nm.gov/event/deadline-to-apply-for-pheasant-and-sandhill-crane-draw-permits/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:32.033Z",
+     "final_url": "https://wildlife.dgf.nm.gov/event/deadline-to-apply-for-pheasant-and-sandhill-crane-draw-permits/",
+     "sha256": "3bf3029d6a855b69e70571ad47618ba858675ca4db8c67a7b73567c0cb5f3083",
+     "bytes": 282190,
+     "last_modified": "Fri, 25 Dec 2026 01:19:53 GMT",
+     "text_sha": "602ca8affb31b0497daaab4233b0ef76c92479db3ad1636ac58ce7bb3069549e",
+     "title": "Deadline to apply for pheasant and Sandhill crane draw permits - NMDOW",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:32.033Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:01:28.941Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:01:28.941Z",
+   "last_ok": "2026-12-25T17:01:28.941Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 01:19:53 GMT"
+  },
+  "event-draw-application-deadline": {
+   "url": "https://wildlife.dgf.nm.gov/event/draw-application-deadline/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:37.776Z",
+     "final_url": "https://wildlife.dgf.nm.gov/event/draw-application-deadline/",
+     "sha256": "2274b150b2d9466befe21dc7992ae37bfcbc6c1b6b075eb5912132fcac03f495",
+     "bytes": 289515,
+     "last_modified": "Thu, 24 Dec 2026 21:44:52 GMT",
+     "text_sha": "97f273b0855ddb97fc83df83fd6eec2e3f143d10cf7b36c23b5d0c77dee564a7",
+     "title": "Draw application deadline - NMDOW",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:37.776Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:01:32.753Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:01:32.753Z",
+   "last_ok": "2026-12-25T17:01:32.753Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:44:52 GMT"
+  },
+  "event-draw-application-opens-pheasant-sandhill-crane": {
+   "url": "https://wildlife.dgf.nm.gov/event/draw-application-opens-for-pheasant-sandhill-crane-permits/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:41.694Z",
+     "final_url": "https://wildlife.dgf.nm.gov/event/draw-application-opens-for-pheasant-sandhill-crane-permits/",
+     "sha256": "f7c143fa562dd5ab205437db341d8f516ddbbe46ef35033aecaedfcdcaad3efe",
+     "bytes": 282391,
+     "last_modified": "Fri, 25 Dec 2026 01:27:55 GMT",
+     "text_sha": "201d6bcca55283deed8e332e6d0144a1bc2b6991f13246a4b9a3f07a256cca52",
+     "title": "Draw application opens for pheasant, Sandhill crane permits - NMDOW",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:41.694Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:01:36.927Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:01:36.927Z",
+   "last_ok": "2026-12-25T17:01:36.927Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 01:27:55 GMT"
+  },
+  "exceptions-license-information": {
+   "url": "https://wildlife.dgf.nm.gov/hunting/licenses-and-permits/exceptions-license-information/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:28.354Z",
+     "final_url": "https://wildlife.dgf.nm.gov/hunting/licenses-and-permits/exceptions-license-information/",
+     "sha256": "e7333d9e1341d41b03efd86ea13c0c3d3a1a453d75cd65ab6e4b134c054eb902",
+     "bytes": 300828,
+     "last_modified": "Thu, 24 Dec 2026 21:22:09 GMT",
+     "text_sha": "1eb048caa6935545cd6f6500a386c347748c75a2d05b24c7a7bb19bc95d85bdb",
+     "title": "Age, Disability, Military - NMDOW",
+     "links": [
+      "Licensing Information for Person with Disabilities (Updated 01-13-2026) → wildlife.dgf.nm.gov/download/licensing-information-for-person-with-disabilities-updated-01-13-2026/?wpdmdl=53412",
+      "Licensing Information for Person with Disabilities (Updated 6-5-2024) → wildlife.dgf.nm.gov/download/disabilities-licensing-information/?wpdmdl=44872",
+      "Mobility Impaired Certification Application (Updated 06-18-2026) → wildlife.dgf.nm.gov/download/mobility-impaired-certification-application-updated-06-18-2026/?wpdmdl=55523",
+      "Mobility Impaired Certification Application (Updated 1-19-2024) → wildlife.dgf.nm.gov/download/mobility-impaired-certification-application/?wpdmdl=44875",
+      "Mobility Impaired Certification Information (Updated 06-18-2026) → wildlife.dgf.nm.gov/download/mobility-impaired-certification-information-updated-06-18-2026/?wpdmdl=55522",
+      "Mobility-Impaired-Information ( Updated 2-14-2023) → wildlife.dgf.nm.gov/download/mobility-impaired-information/?wpdmdl=44876",
+      "Reasonable Accommodation-Fillable (Updated 6-09-2023) → wildlife.dgf.nm.gov/download/reasonable-accommodation-fillable/?wpdmdl=45794",
+      "Reasonable Accommodation-Fillable (Updated 8-12-2026) → wildlife.dgf.nm.gov/download/reasonable-accommodation-fillable-updated-8-12-2026/?wpdmdl=53766"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:28.354Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:02:25.629Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:02:25.629Z",
+   "last_ok": "2026-12-25T17:02:25.629Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:22:09 GMT"
+  },
+  "guide-outfitter-information": {
+   "url": "https://wildlife.dgf.nm.gov/hunting/guide-outfitter-information/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:12.754Z",
+     "final_url": "https://wildlife.dgf.nm.gov/hunting/guide-outfitter-information/",
+     "sha256": "0c1e183c235d844248d0a68d34b83c99ad46be342741376111ee72a6b0b7541e",
+     "bytes": 261106,
+     "last_modified": "Thu, 24 Dec 2026 21:46:32 GMT",
+     "text_sha": "95f3f17b629154a2251e9c47edeca9b3b756e55667e9f6a730b9e2817471b023",
+     "title": "Guide & Outfitter Information - NMDOW",
+     "links": [
+      "Active Outfitters List (10-2-2026) → wildlife.dgf.nm.gov/download/active-outfitters-report/?wpdmdl=44340",
+      "Outfitter Application Renewal Form 2023 → wildlife.dgf.nm.gov/download/outfitter-application-renewal-form/?wpdmdl=44349"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:12.754Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:02:10.312Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:02:10.312Z",
+   "last_ok": "2026-12-25T17:02:10.312Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:46:32 GMT"
+  },
+  "guide-outfitter-regulation-19-30-8-nmac": {
+   "url": "https://wildlife.dgf.nm.gov/download/guide-outfitter-regulation-19_30_8-nmac/?wpdmdl=44344",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:52.742Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/guide-outfitter-regulation-19_30_8-nmac/?wpdmdl=44344",
+     "sha256": "cef1b295c5aef636be725917dccf10a81a2cad88df91be2c2b82390c92c67c92",
+     "bytes": 113582,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:52.742Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:51.802Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:51.802Z",
+   "last_ok": "2026-12-25T16:59:51.802Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "hunting-news-page1": {
+   "url": "https://wildlife.dgf.nm.gov/hunting/hunting-news/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:20.442Z",
+     "final_url": "https://wildlife.dgf.nm.gov/hunting/hunting-news/",
+     "sha256": "4c1028afdc5197ec6bed5ad63f644c786a3e253ec35177a996e49106e20cbb8a",
+     "bytes": 255824,
+     "last_modified": "Thu, 24 Dec 2026 23:02:47 GMT",
+     "text_sha": "1deb143a0605267fe5ae1956d2f3d2b90c07f690e0e76cb18616ed3e91ed0154",
+     "title": "Hunting News - NMDOW",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:20.442Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:02:17.951Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:02:17.951Z",
+   "last_ok": "2026-12-25T17:02:17.951Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 23:02:47 GMT"
+  },
+  "news-leftover-draw-licenses-go-on-sale-july-8-2026": {
+   "url": "https://wildlife.dgf.nm.gov/leftover-draw-licenses-go-on-sale-july-8-2026/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:49:00.418Z",
+     "final_url": "https://wildlife.dgf.nm.gov/leftover-draw-licenses-go-on-sale-july-8-2026/",
+     "sha256": "cfe04535f441729b7581f7be3ae56be69f2a3c5a00c25795b3973227f136aed9",
+     "bytes": 256931,
+     "last_modified": "Thu, 24 Dec 2026 21:38:33 GMT",
+     "text_sha": "3a687af5549426c38aaad1e22b0fdb5da6bacae06d13e36fff38b54872fd73c0",
+     "title": "Leftover draw licenses go on sale July 8 - NMDOW",
+     "links": [
+      "in the 2026-2027 Hunting Rules and Information Booklet → read.dgf.nm.gov/e3t/Ctc/OU+113/d5tjYM04/VWqSf93BFrP_W1zgXx-97h1LHW7gFL9V5QY0B-N7Y8_2T3lYM-W7lCdLW6lZ3lCVKbggc7B4ZvWW3jhlbb2dGtN6W33DphL7rFRSfW8y5rjB92QljnW4Q8Npw7yHDgNW4H0LDm3vZdrgW3y28Nl3lJCz-W37Pmrs4_1b69W5QBFyh571kfBW6lnzwP1bSVs0W8G5Vmh7ftHL4MwT7mhJR9KwW5-ZWFY67W07XW74D3hX2fflPgW47qt6w4YCMDjW81TkSS8_QS77W70j4Qg2m6N4tVmDKtN46dgZpW2R1JW45PzwRsN4z_6sTS2CDyW6GyYp899VlKDW55vkKl14xKMVW1nXtRy3QdnB7W51dY4f4Sbl3vf748dNb04"
+     ],
+     "year": 2026
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:49:00.418Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:02:56.634Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:02:56.634Z",
+   "last_ok": "2026-12-25T17:02:56.634Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:38:33 GMT"
+  },
+  "news-youth-encouragement-elk-license-sale-begins-july-22-2026": {
+   "url": "https://wildlife.dgf.nm.gov/youth-encouragement-elk-license-sale-begins-july-22-2026/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:49:21.703Z",
+     "final_url": "https://wildlife.dgf.nm.gov/youth-encouragement-elk-license-sale-begins-july-22-2026/",
+     "sha256": "324166e33f0da21a4392b635f83b0681d38bdc7b3b4dbd57982d5e3b29682e50",
+     "bytes": 254893,
+     "last_modified": "Thu, 24 Dec 2026 22:00:45 GMT",
+     "text_sha": "0fce33d85cc2707e449517a08d9678409519bcfad38d505c8da838dc7de662ee",
+     "title": "Youth encouragement Elk license sale begins July 22 - NMDOW",
+     "links": [
+      "2026-2027 Hunting Rules and Information Booklet → wildlife.dgf.nm.gov/home/publications/"
+     ],
+     "year": 2026
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:49:21.703Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:03:13.472Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:03:13.472Z",
+   "last_ok": "2026-12-25T17:03:13.472Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 22:00:45 GMT"
+  },
+  "nm-2026-bear-turkey-draw-odds": {
+   "url": "https://wildlife.dgf.nm.gov/download/2026-bear-and-turkey-draw-odds-report/?wpdmdl=55353",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:52.848Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/2026-bear-and-turkey-draw-odds-report/?wpdmdl=55353",
+     "sha256": "d0ffa6ee48d186d302d047050a4d132c7cdea52109f9a7b0d70bb1c930a43234",
+     "bytes": 14269,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:52.848Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:52.283Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:52.283Z",
+   "last_ok": "2026-12-25T16:56:52.283Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "nm-2026-draw-odds-complete-report": {
+   "url": "https://wildlife.dgf.nm.gov/download/2026-big-game-drawing-odds-complete-report/?wpdmdl=56113",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:57.955Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/2026-big-game-drawing-odds-complete-report/?wpdmdl=56113",
+     "sha256": "18465fd6f774376ff5ef2cfa132f221c574295a559136a9a80dd26249a5cf684",
+     "bytes": 231502,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:57.955Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:57.660Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:57.660Z",
+   "last_ok": "2026-12-25T16:56:57.660Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "nm-2026-draw-odds-summary-report": {
+   "url": "https://wildlife.dgf.nm.gov/download/2026-big-game-drawing-odds-summary-report/?wpdmdl=56112",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:02.640Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/2026-big-game-drawing-odds-summary-report/?wpdmdl=56112",
+     "sha256": "570ca6dc87b28274b099f1b687b286bb781a33dc5e5c794d3e69248ac304d5ad",
+     "bytes": 170447,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:02.640Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:02.410Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:02.410Z",
+   "last_ok": "2026-12-25T16:57:02.410Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "nm-2026-rule-19-31-13-deer-underline-strikethrough-final": {
+   "url": "https://wildlife.dgf.nm.gov/download/19-31-13-deer-underline-strike-final/?wpdmdl=55801",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:27.366Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/19-31-13-deer-underline-strike-final/?wpdmdl=55801",
+     "sha256": "53303c2c99590360452e93c0e868c5160200e84acccd78afb0be40e17bfdef0f",
+     "bytes": 1412555,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:27.366Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:24.851Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:24.851Z",
+   "last_ok": "2026-12-25T16:56:24.851Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "nm-cougar-zone-closure-update-cmz-d-closed-2026-12-21": {
+   "url": "https://wildlife.dgf.nm.gov/cougar-hunting-zone-closure-update-cmz-d-is-closed/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:56.786Z",
+     "final_url": "https://wildlife.dgf.nm.gov/cougar-hunting-zone-closure-update-cmz-d-is-closed/",
+     "sha256": "726f57a99c7d1a490e4ed05e094bb97b8729be10545c67d08dbec429daa2a005",
+     "bytes": 253679,
+     "last_modified": "Thu, 24 Dec 2026 21:25:15 GMT",
+     "text_sha": "ffdd32cf464213d37da35bd947a281915c3b3469ec837b8d907430952a26dc17",
+     "title": "Cougar hunting zone closure update: CMZ D is closed - NMDOW",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:56.786Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:58.380Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:58.380Z",
+   "last_ok": "2026-12-25T16:55:58.380Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:25:15 GMT"
+  },
+  "nm-eplus-2027-28-initial-application-primary-zone-download-page": {
+   "url": "https://wildlife.dgf.nm.gov/download/eplus-2027-28-initial-application-and-agreement-primary-zone/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:02.752Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/eplus-2027-28-initial-application-and-agreement-primary-zone/",
+     "sha256": "6ecce1ce6db62d04a5c9080e7e7aaa7d0a6753fe4c80ba775981dd30aaaf1a5e",
+     "bytes": 242544,
+     "last_modified": "Fri, 25 Dec 2026 16:39:07 GMT",
+     "text_sha": "44cabe668f7a406e6e43a3d7224a3817b9cd66d63fc3114554da0959037826a1",
+     "title": "EPLUS 2027-28 Initial Application and Agreement Primary Zone - NMDOW",
+     "links": [
+      "Download → wildlife.dgf.nm.gov/download/eplus-2027-28-initial-application-and-agreement-primary-zone/?wpdmdl=57069"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:02.752Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:06.999Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:06.999Z",
+   "last_ok": "2026-12-25T16:59:06.999Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:39:07 GMT"
+  },
+  "nm-final-rulemaking-record-manner-method-2026-download-page": {
+   "url": "https://wildlife.dgf.nm.gov/download/final-rulemaking-record-manner-method-2026/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:23.194Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/final-rulemaking-record-manner-method-2026/",
+     "sha256": "21cb88f0125952b3983696938db0028fe23aa21adc07b553bf5b4c6d9d9e9a7a",
+     "bytes": 242957,
+     "last_modified": "Fri, 25 Dec 2026 16:45:22 GMT",
+     "text_sha": "61354419dd002595aa1ebabe8483e177f3c6a37e2c7157cf1228eec66c3a5828",
+     "title": "Final Rulemaking Record - Manner & Method 2026 - NMDOW",
+     "links": [
+      "Download → wildlife.dgf.nm.gov/download/final-rulemaking-record-manner-method-2026/?wpdmdl=57508"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:23.194Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:25.970Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:25.970Z",
+   "last_ok": "2026-12-25T16:59:25.970Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:45:22 GMT"
+  },
+  "nm-gmu-boundary-descriptions-19-30-4-nmac-rule-hearing-record": {
+   "url": "https://wildlife.dgf.nm.gov/download/boundary-descriptions-for-game-management-units-rule-19_30_4-nmac-rule-hearing-record/?wpdmdl=43877",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:05.532Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/boundary-descriptions-for-game-management-units-rule-19_30_4-nmac-rule-hearing-record/?wpdmdl=43877",
+     "sha256": "54508731d91bba84b12e4eda17ba1c8429585ad95b3fc2a23a78c7efab53ecf1",
+     "bytes": 5243754,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:05.532Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:07.089Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:07.089Z",
+   "last_ok": "2026-12-25T16:58:07.089Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "nm-gmu-boundary-descriptions-commission-item07": {
+   "url": "https://wildlife.dgf.nm.gov/download/07-gmu-boundary-descriptions/?wpdmdl=43789",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:11.478Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/07-gmu-boundary-descriptions/?wpdmdl=43789",
+     "sha256": "a4f8902a2eebb9913febe3479f6c55649b801d3e08f70e932c94243f2df9053c",
+     "bytes": 776796,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:11.478Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:13.375Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:13.375Z",
+   "last_ok": "2026-12-25T16:56:13.375Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "nm-gmu-boundary-rule-commission-item07": {
+   "url": "https://wildlife.dgf.nm.gov/download/07-boundary-rule/?wpdmdl=43795",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:06.567Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/07-boundary-rule/?wpdmdl=43795",
+     "sha256": "3b7d6cf33500f65a60ac2ec10d87d65a6530a2a2ca27d53fd4d664ce18d0d4ec",
+     "bytes": 830383,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:06.567Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:08.456Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:08.456Z",
+   "last_ok": "2026-12-25T16:56:08.456Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "nm-manner-and-method-2026-summary-of-proposed-changes": {
+   "url": "https://wildlife.dgf.nm.gov/download/manner-and-method-2026-summary-of-proposed-changes/?wpdmdl=57021",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:08.066Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/manner-and-method-2026-summary-of-proposed-changes/?wpdmdl=57021",
+     "sha256": "f938b52db49f3c66219d627ee6353bba81cc51b38c74cf1d2297f0236997641c",
+     "bytes": 124406,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:08.066Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:05.637Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:05.637Z",
+   "last_ok": "2026-12-25T17:00:05.637Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "nm-ranch-registration-for-private-land-hunting-page": {
+   "url": "https://wildlife.dgf.nm.gov/ranch-registration-for-private-land-hunting/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:49:04.458Z",
+     "final_url": "https://wildlife.dgf.nm.gov/ranch-registration-for-private-land-hunting/",
+     "sha256": "27780ff4e407eb836398a609aaa53d8824d54fdc15791a1a76089e9e03bbaa6a",
+     "bytes": 263121,
+     "last_modified": "Thu, 24 Dec 2026 21:38:02 GMT",
+     "text_sha": "9bd7e18c8ce5d30e4b7616d864a08a3adc2c77e8607c6b928aca148750e135bd",
+     "title": "Ranch Registration for Private-Land Hunting - NMDOW",
+     "links": [
+      "2026 Ranch Registration Information Sheet → wildlife.dgf.nm.gov/download/2026-ranch-registration-information-sheet/?wpdmdl=57715"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:49:04.458Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:03:00.333Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:03:00.333Z",
+   "last_ok": "2026-12-25T17:03:00.333Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:38:02 GMT"
+  },
+  "nm-recipe-catalogue-search-harvest-report": {
+   "url": "https://wildlife.dgf.nm.gov/wp-json/wp/v2/wpdmpro?search=harvest+report&per_page=100&_fields=id,date,modified,link,title",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:49:09.327Z",
+     "final_url": "https://wildlife.dgf.nm.gov/wp-json/wp/v2/wpdmpro?search=harvest+report&per_page=100&_fields=id,date,modified,link,title",
+     "sha256": "eee5f7d4107731b61346ca8d8762473bbd0835371ad3544e02d8970a2961e915",
+     "bytes": 20531,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:49:09.327Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:03:05.213Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:03:05.213Z",
+   "last_ok": "2026-12-25T17:03:05.213Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "nm-recipe-catalogue-search-odds": {
+   "url": "https://wildlife.dgf.nm.gov/wp-json/wp/v2/wpdmpro?search=odds&per_page=100&_fields=id,date,modified,link,title",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:49:17.901Z",
+     "final_url": "https://wildlife.dgf.nm.gov/wp-json/wp/v2/wpdmpro?search=odds&per_page=100&_fields=id,date,modified,link,title",
+     "sha256": "4993a9041b1994ccd51a09e6673a3d6bdfbb6fd21e8f3eeef4a0bda0d816057e",
+     "bytes": 6304,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:49:17.901Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:03:09.927Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:03:09.927Z",
+   "last_ok": "2026-12-25T17:03:09.927Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "nm-scr-0-101-hunt-letter-2026-download-page": {
+   "url": "https://wildlife.dgf.nm.gov/download/scr-0-101-hunt-letter-2026/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:05.270Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/scr-0-101-hunt-letter-2026/",
+     "sha256": "e1a7cbb33f6341f444b9d0416072bc260fc0001c01e13314e9b1d5662bfa2eb3",
+     "bytes": 242497,
+     "last_modified": "Fri, 25 Dec 2026 16:47:05 GMT",
+     "text_sha": "bf12115983ebbfd845b9078a406b94752b904471ef87f6b95e0b31f0c087a992",
+     "title": "SCR-0-101 hunt letter 2026 - NMDOW",
+     "links": [
+      "Download → wildlife.dgf.nm.gov/download/scr-0-101-hunt-letter-2026/?wpdmdl=56995"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:05.270Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:01:01.785Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:01:01.785Z",
+   "last_ok": "2026-12-25T17:01:01.785Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:47:05 GMT"
+  },
+  "nm-state-statute-17-3-16-nmsa": {
+   "url": "https://wildlife.dgf.nm.gov/download/nm-state-statute-17_3_16-nmsa/?wpdmdl=44348",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:45.138Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/nm-state-statute-17_3_16-nmsa/?wpdmdl=44348",
+     "sha256": "76b73f9f2dfc0ffd7f621b7ef901d9eea93f9bdec0bd8e2829fcb4f8d33f129f",
+     "bytes": 177375,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:45.138Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:43.519Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:43.519Z",
+   "last_ok": "2026-12-25T17:00:43.519Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "nm-summary-of-hunt-code-changes-4-9-2026": {
+   "url": "https://wildlife.dgf.nm.gov/download/summary-of-hunt-code-changes/?wpdmdl=54855",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:10.074Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/summary-of-hunt-code-changes/?wpdmdl=54855",
+     "sha256": "f00f9583297d31f57470138f20ee3e32cf8f95fb98ea3bb39d3e9b4af9828c0e",
+     "bytes": 121900,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:10.074Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:01:06.606Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:01:06.606Z",
+   "last_ok": "2026-12-25T17:01:06.606Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "nmac-19-31-10-manner-and-method-final-clean-eff-2027-04-01": {
+   "url": "https://wildlife.dgf.nm.gov/download/19-031-0010-final-clean-with-sra-edits/?wpdmdl=57061",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:17.522Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/19-031-0010-final-clean-with-sra-edits/?wpdmdl=57061",
+     "sha256": "8da7b2d1148f631ed11dec9d40b07ab7fe69540b1a56c3636a108a427226d2b3",
+     "bytes": 161026,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:17.522Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:18.584Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:18.584Z",
+   "last_ok": "2026-12-25T16:56:18.584Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "nmdow-draw-odds-how-draw-works": {
+   "url": "https://wildlife.dgf.nm.gov/hunting/applications-and-draw-information/how-new-mexico-draw-works/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:05.067Z",
+     "final_url": "https://wildlife.dgf.nm.gov/hunting/applications-and-draw-information/how-new-mexico-draw-works/",
+     "sha256": "35c22570031756d18182dd3b080f453d4450c0ae7b5d3a9879ad48c18ccdfefa",
+     "bytes": 279384,
+     "last_modified": "Thu, 24 Dec 2026 21:37:37 GMT",
+     "text_sha": "b00e44011aabf42522106eb79c69eb371670524ee1f06d05c3a178a612da339a",
+     "title": "Draw Info, Odds & Success Tips - NMDOW",
+     "links": [
+      "2019 Complete Drawing Odds Report → wildlife.dgf.nm.gov/download/2019-complete-drawing-odds-report/?wpdmdl=44863",
+      "2020 Big-Game and Turkey Draw Odds Summary → wildlife.dgf.nm.gov/download/2020-drawing-odds-summary/?wpdmdl=44867",
+      "2020 Pheasant and Crane Draw Odds Report → wildlife.dgf.nm.gov/download/2020-draw-3-odds-report/?wpdmdl=44865",
+      "2020-Drawing-Odds-Complete-Report → wildlife.dgf.nm.gov/download/2020-drawing-odds-complete-report/?wpdmdl=44866",
+      "2021 Bear and Turkey Draw Odds Report → wildlife.dgf.nm.gov/download/2021-bear-and-turkey-draw-odds-report/?wpdmdl=48728",
+      "2021 Pheasant and Crane Draw Odds Report → wildlife.dgf.nm.gov/download/2021-pheasant-and-crane-draw-odds-report/?wpdmdl=48727",
+      "2021-Big-Game-Drawing-Odds-Complete-Report → wildlife.dgf.nm.gov/download/2021-big-game-drawing-odds-complete-report/?wpdmdl=44868",
+      "2022 Bear and Turkey Draw Odds Report → wildlife.dgf.nm.gov/download/2022-bear-and-turkey-draw-odds-report/?wpdmdl=48731",
+      "2022 Big-Game Draw Odds Complete Report → wildlife.dgf.nm.gov/download/2022-big-game-draw-odds-complete-report/?wpdmdl=48730",
+      "2022 Pheasant and Crane Draw Odds Report → wildlife.dgf.nm.gov/download/2022-pheasant-and-crane-draw-odds-report/?wpdmdl=48729",
+      "2023 Bear and Turkey Draw Odds Report → wildlife.dgf.nm.gov/download/2023-bear-and-turkey-draw-odds-report/?wpdmdl=48733",
+      "2023 Big Game Draw Odds Complete Report → wildlife.dgf.nm.gov/download/2023-big-game-draw-odds-complete-report/?wpdmdl=48734",
+      "2023 Big Game Draw Odds Summary → wildlife.dgf.nm.gov/download/2023-big-game-draw-odds-summary/?wpdmdl=48735",
+      "2023 Pheasant and Crane Draw Odds Report → wildlife.dgf.nm.gov/download/2023-pheasant-and-crane-draw-odds-report/?wpdmdl=48736",
+      "2024 Bear and Turkey Draw Odds Report → wildlife.dgf.nm.gov/download/2024-bear-and-turkey-draw-odds-report/?wpdmdl=48995",
+      "2024 Drawing Odds Complete Report → wildlife.dgf.nm.gov/download/2024-drawing-odds-complete-report/?wpdmdl=48997",
+      "2024 Drawing Odds Summary Report → wildlife.dgf.nm.gov/download/2024-drawing-odds-summary-report/?wpdmdl=48996",
+      "2024 Pheasant and Crane Draw Odds Report → wildlife.dgf.nm.gov/download/2024-pheasant-and-crane-draw-odds-report/?wpdmdl=50808",
+      "2025 Bear and Turkey Draw Odds Report → wildlife.dgf.nm.gov/download/2025-bear-and-turkey-draw-odds-report/?wpdmdl=50810",
+      "2025 Drawing Odds Complete Report → wildlife.dgf.nm.gov/download/2025-drawing-odds-complete-report/?wpdmdl=52046",
+      "2025 Drawing Odds Summary Report → wildlife.dgf.nm.gov/download/2025-drawing-odds-summary-report/?wpdmdl=52047",
+      "2025 Pheasant and Sandhill Crane Drawing Odds Report → wildlife.dgf.nm.gov/download/2025-26-pheasant-and-sandhill-crane-drawing-odds-report/?wpdmdl=55365",
+      "2026 Bear and Turkey Draw Odds Report → wildlife.dgf.nm.gov/download/2026-bear-and-turkey-draw-odds-report/?wpdmdl=55353",
+      "2026 Big Game Drawing Odds Complete Report → wildlife.dgf.nm.gov/download/2026-big-game-drawing-odds-complete-report/?wpdmdl=56113",
+      "2026 Big Game Drawing Odds Summary Report → wildlife.dgf.nm.gov/download/2026-big-game-drawing-odds-summary-report/?wpdmdl=56112"
+     ],
+     "year": 2026
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:05.067Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:02:02.986Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:02:02.986Z",
+   "last_ok": "2026-12-25T17:02:02.986Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:37:37 GMT"
+  },
+  "nmdow-elk-overview": {
+   "url": "https://wildlife.dgf.nm.gov/hunting/information-by-animal/big-game/elk/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:24.616Z",
+     "final_url": "https://wildlife.dgf.nm.gov/hunting/information-by-animal/big-game/elk/",
+     "sha256": "9ff71a5f56934c86d0e5e98217d8d9471ceb1d7bc8892bf7a8e4332bec463f99",
+     "bytes": 263173,
+     "last_modified": "Thu, 24 Dec 2026 21:36:03 GMT",
+     "text_sha": "ccf2b911ac02da17f61988b05a68b81154fa5a2fd05dd99c0f7ff2b314af994f",
+     "title": "Elk - NMDOW",
+     "links": [
+      "CWD Results 2025-2026 Hunting Season → wildlife.dgf.nm.gov/download/cwd-results/?wpdmdl=48316"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:24.616Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:02:21.975Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:02:21.975Z",
+   "last_ok": "2026-12-25T17:02:21.975Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:36:03 GMT"
+  },
+  "nmdow-gmu-maps": {
+   "url": "https://wildlife.dgf.nm.gov/hunting/maps/big-game-unit-maps-pdfs/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:37.027Z",
+     "final_url": "https://wildlife.dgf.nm.gov/hunting/maps/big-game-unit-maps-pdfs/",
+     "sha256": "91be00b61430ee37022fbeda7d8495a3f10a5ee216cc35f4abbf3a64101fac65",
+     "bytes": 252358,
+     "last_modified": "Thu, 24 Dec 2026 21:26:16 GMT",
+     "text_sha": "e422083e973f65f1409feb82add9de05aac2df142fa3bafbb376be9a836a0355",
+     "title": "Game Management Unit (GMU) - NMDOW",
+     "links": [
+      "New Mexico GMU, KMZ file (October 2017) → wildlife.dgf.nm.gov/download/nm-gmu-kmz-2017-kmz/?wpdmdl=45036",
+      "New Mexico GMU, Shapefile zip (October 2017) → wildlife.dgf.nm.gov/download/nm-gmu-shapefile-2017/?wpdmdl=44883",
+      "Silver-City-Antlerless-Hunt-Letter-2020_2021 → wildlife.dgf.nm.gov/download/silver-city-antlerless-hunt-letter-2020_2021/?wpdmdl=44878",
+      "Silver-City-Deer-Management-Area-2021 → wildlife.dgf.nm.gov/download/silver-city-deer-management-area-2021/?wpdmdl=44879"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:37.027Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:02:33.347Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:02:33.347Z",
+   "last_ok": "2026-12-25T17:02:33.347Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:26:16 GMT"
+  },
+  "nmdow-harvest-reports": {
+   "url": "https://wildlife.dgf.nm.gov/hunting/harvest-reporting-information/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:16.422Z",
+     "final_url": "https://wildlife.dgf.nm.gov/hunting/harvest-reporting-information/",
+     "sha256": "c72a1c64ca2139e6acb3d82aa11c81bd89ea4f62db34a8b02976b223da666774",
+     "bytes": 329128,
+     "last_modified": "Thu, 24 Dec 2026 21:32:51 GMT",
+     "text_sha": "dd8611998085a67ffd6e939cbc3550dc2b55449a211c88c9653bed98a7f18d58",
+     "title": "Harvest Report Information - NMDOW",
+     "links": [
+      "2016-Elk-Harvest-Report → wildlife.dgf.nm.gov/download/2016-elk-harvest-report/?wpdmdl=44815",
+      "2016-Turkey-Harvest-Report → wildlife.dgf.nm.gov/download/2016-turkey-harvest-report/?wpdmdl=44816",
+      "2016_2017-Barbary-Sheep-Harvest-Report → wildlife.dgf.nm.gov/download/2016_2017-barbary-sheep-harvest-report/?wpdmdl=44806",
+      "2016_2017-Bighorn-Sheep-Harvest-Results → wildlife.dgf.nm.gov/download/2016_2017-bighorn-sheep-harvest-results/?wpdmdl=44807",
+      "2016_2017-Deer-Harvest-Report → wildlife.dgf.nm.gov/download/2016_2017-deer-harvest-report/?wpdmdl=44808",
+      "2016_2017-Furbearer-Harvest-Report → wildlife.dgf.nm.gov/download/2016_2017-furbearer-harvest-report/?wpdmdl=44809",
+      "2016_2017-Ibex-Harvest-Report → wildlife.dgf.nm.gov/download/2016_2017-ibex-harvest-report/?wpdmdl=44810",
+      "2016_2017-Javelina-Harvest-Report → wildlife.dgf.nm.gov/download/2016_2017-javelina-harvest-report/?wpdmdl=44811",
+      "2016_2017-Oryx-Harvest-Report → wildlife.dgf.nm.gov/download/2016_2017-oryx-harvest-report/?wpdmdl=44812",
+      "2016_2017-Pronghorn-Harvest-Report → wildlife.dgf.nm.gov/download/2016_2017-pronghorn-harvest-report/?wpdmdl=44813",
+      "2016_2017-Resident-Upland-Game-Harvest-Report → wildlife.dgf.nm.gov/download/2016_2017-resident-upland-game-harvest-report/?wpdmdl=44814",
+      "2017-Elk-Harvest-Report → wildlife.dgf.nm.gov/download/2017-elk-harvest-report/?wpdmdl=44826",
+      "2017-Turkey-Harvest-Report → wildlife.dgf.nm.gov/download/2017-turkey-harvest-report/?wpdmdl=44827",
+      "2017_2018-Barbary-Sheep-Harvest-Report → wildlife.dgf.nm.gov/download/2017_2018-barbary-sheep-harvest-report/?wpdmdl=44817",
+      "2017_2018-Bighorn-Sheep-Harvest-Results → wildlife.dgf.nm.gov/download/2017_2018-bighorn-sheep-harvest-results/?wpdmdl=44818",
+      "2017_2018-Deer-Harvest-Report → wildlife.dgf.nm.gov/download/2017_2018-deer-harvest-report/?wpdmdl=44819",
+      "2017_2018-Furbearer-Harvest-Report → wildlife.dgf.nm.gov/download/2017_2018-furbearer-harvest-report/?wpdmdl=44820",
+      "2017_2018-Ibex-Harvest-Report → wildlife.dgf.nm.gov/download/2017_2018-ibex-harvest-report/?wpdmdl=44821",
+      "2017_2018-Javelina-Harvest-Report → wildlife.dgf.nm.gov/download/2017_2018-javelina-harvest-report/?wpdmdl=44822",
+      "2017_2018-Oryx-Harvest-Report → wildlife.dgf.nm.gov/download/2017_2018-oryx-harvest-report/?wpdmdl=44823",
+      "2017_2018-Pronghorn-Harvest-Report → wildlife.dgf.nm.gov/download/2017_2018-pronghorn-harvest-report/?wpdmdl=44824",
+      "2017_2018-Resident-Upland-Game-Harvest-Report → wildlife.dgf.nm.gov/download/2017_2018-resident-upland-game-harvest-report/?wpdmdl=44825",
+      "2018-Elk-Harvest-Report → wildlife.dgf.nm.gov/download/2018-elk-harvest-report/?wpdmdl=44837",
+      "2018-Turkey-Harvest-Report → wildlife.dgf.nm.gov/download/2018-turkey-harvest-report/?wpdmdl=44838",
+      "2018_2019-Barbary-Sheep-Harvest-Report → wildlife.dgf.nm.gov/download/2018_2019-barbary-sheep-harvest-report/?wpdmdl=44828",
+      "2018_2019-Bighorn-Sheep-Harvest-Results → wildlife.dgf.nm.gov/download/2018_2019-bighorn-sheep-harvest-results/?wpdmdl=44829",
+      "2018_2019-Deer-Harvest-Report → wildlife.dgf.nm.gov/download/2018_2019-deer-harvest-report/?wpdmdl=44830",
+      "2018_2019-Furbearer-Harvest-Report → wildlife.dgf.nm.gov/download/2018_2019-furbearer-harvest-report/?wpdmdl=44831",
+      "2018_2019-Ibex-Harvest-Report → wildlife.dgf.nm.gov/download/2018_2019-ibex-harvest-report/?wpdmdl=44832",
+      "2018_2019-Javelina-Harvest-Report → wildlife.dgf.nm.gov/download/2018_2019-javelina-harvest-report/?wpdmdl=44833",
+      "2018_2019-Oryx-Harvest-Report → wildlife.dgf.nm.gov/download/2018_2019-oryx-harvest-report/?wpdmdl=44834",
+      "2018_2019-Pronghorn-Harvest-Report → wildlife.dgf.nm.gov/download/2018_2019-pronghorn-harvest-report/?wpdmdl=44835",
+      "2018_2019-Resident-Upland-Game-Harvest-Report → wildlife.dgf.nm.gov/download/2018_2019-resident-upland-game-harvest-report/?wpdmdl=44836",
+      "2019-2020-Bighorn-Ram-Scores → wildlife.dgf.nm.gov/download/2019-2020-bighorn-ram-scores/?wpdmdl=44849",
+      "2019-Turkey-Harvest-Results → wildlife.dgf.nm.gov/download/2019-turkey-harvest-results/?wpdmdl=44850",
+      "2019_2020-Barbary-Sheep-Harvest-Report → wildlife.dgf.nm.gov/download/2019_2020-barbary-sheep-harvest-report/?wpdmdl=44839",
+      "2019_2020-Bighorn-Sheep-Harvest-Results → wildlife.dgf.nm.gov/download/2019_2020-bighorn-sheep-harvest-results/?wpdmdl=44840",
+      "2019_2020-Deer-Harvest-Report → wildlife.dgf.nm.gov/download/2019_2020-deer-harvest-report/?wpdmdl=44841",
+      "2019_2020-Elk-Harvest-Report → wildlife.dgf.nm.gov/download/2019_2020-elk-harvest-report/?wpdmdl=44842",
+      "2019_2020-Furbearer-Harvest-Report → wildlife.dgf.nm.gov/download/2019_2020-furbearer-harvest-report/?wpdmdl=44843",
+      "2019_2020-Ibex-Harvest-Report → wildlife.dgf.nm.gov/download/2019_2020-ibex-harvest-report/?wpdmdl=44844",
+      "2019_2020-Javelina-Harvest-Report → wildlife.dgf.nm.gov/download/2019_2020-javelina-harvest-report/?wpdmdl=44845",
+      "2019_2020-Oryx-Harvest-Report → wildlife.dgf.nm.gov/download/2019_2020-oryx-harvest-report/?wpdmdl=44846",
+      "2019_2020-Pronghorn-Harvest-Report → wildlife.dgf.nm.gov/download/2019_2020-pronghorn-harvest-report/?wpdmdl=44847",
+      "2019_2020-Resident-Upland-Game-Harvest-Results → wildlife.dgf.nm.gov/download/2019_2020-resident-upland-game-harvest-results/?wpdmdl=44848",
+      "2020-Turkey-Harvest-Results → wildlife.dgf.nm.gov/download/2020-turkey-harvest-results/?wpdmdl=44862",
+      "2020_2021-Barbary-Sheep-Harvest-Report → wildlife.dgf.nm.gov/download/2020_2021-barbary-sheep-harvest-report/?wpdmdl=44851",
+      "2020_2021-Bighorn-Sheep-Harvest-Report → wildlife.dgf.nm.gov/download/2020_2021-bighorn-sheep-harvest-report/?wpdmdl=44852",
+      "2020_2021-Bighorn-Sheep-Ram-Scores → wildlife.dgf.nm.gov/download/2020_2021-bighorn-sheep-ram-scores/?wpdmdl=44853",
+      "2020_2021-Deer-Harvest-Report → wildlife.dgf.nm.gov/download/2020_2021-deer-harvest-report/?wpdmdl=44854",
+      "2020_2021-Elk-Harvest-Report → wildlife.dgf.nm.gov/download/2020_2021-elk-harvest-report/?wpdmdl=44855",
+      "2020_2021-Furbearer-Harvest-Report → wildlife.dgf.nm.gov/download/2020_2021-furbearer-harvest-report/?wpdmdl=44856",
+      "2020_2021-Ibex-Harvest-Report → wildlife.dgf.nm.gov/download/2020_2021-ibex-harvest-report/?wpdmdl=44857",
+      "2020_2021-Javelina-Harvest-Report → wildlife.dgf.nm.gov/download/2020_2021-javelina-harvest-report/?wpdmdl=44858",
+      "2020_2021-Oryx-Harvest-Report → wildlife.dgf.nm.gov/download/2020_2021-oryx-harvest-report/?wpdmdl=44859",
+      "2020_2021-Pronghorn-Harvest-Report → wildlife.dgf.nm.gov/download/2020_2021-pronghorn-harvest-report/?wpdmdl=44860",
+      "2020_2021-Resident-Upland-Game-Harvest-Results → wildlife.dgf.nm.gov/download/2020_2021-resident-upland-game-harvest-results/?wpdmdl=44861",
+      "2021 - Turkey Harvest Report → wildlife.dgf.nm.gov/download/2021-turkey-harvest-report/?wpdmdl=50285",
+      "2021-2022 Deer Harvest Report → wildlife.dgf.nm.gov/download/2021-2022-deer-harvest-report/?wpdmdl=50327",
+      "2021-2022 Elk Harvest Report → wildlife.dgf.nm.gov/download/2021-2022-elk-harvest-report/?wpdmdl=50328",
+      "2021-2022 Furbearer Harvest Report → wildlife.dgf.nm.gov/download/2021-2022-furbearer-harvest-report/?wpdmdl=46256",
+      "2021-2022 Ibex Harvest Report → wildlife.dgf.nm.gov/download/2021-2022-ibex-harvest-report/?wpdmdl=50329",
+      "2021-2022 Javelina Harvest Report → wildlife.dgf.nm.gov/download/2021-2022-javelina-harvest-report/?wpdmdl=50330",
+      "2021-2022 Oryx Harvest Report → wildlife.dgf.nm.gov/download/2021-2022-oryx-harvest-report/?wpdmdl=50331",
+      "2021-2022 Resident Upland Game Harvest Results → wildlife.dgf.nm.gov/download/2021-2022-resident-upland-game-harvest-results/?wpdmdl=50287",
+      "2022 - Turkey Harvest Report → wildlife.dgf.nm.gov/download/2022-turkey-harvest-report/?wpdmdl=50288",
+      "2022-2023 ANNUAL BEAR MORTALITY BY ZONE → wildlife.dgf.nm.gov/download/2022-2023-annual-bear-mortality-by-zone/?wpdmdl=48465",
+      "2022-2023 ANNUAL BEAR MORTALITY STATEWIDE → wildlife.dgf.nm.gov/download/2022-2023-annual-bear-mortality-statewide/?wpdmdl=48466",
+      "2022-2023 ANNUAL COUGAR MORTALITY By Zone → wildlife.dgf.nm.gov/download/2022-2023-annual-cougar-mortality-by-zone/?wpdmdl=48468",
+      "2022-2023 ANNUAL COUGAR MORTALITY Statewide → wildlife.dgf.nm.gov/download/2022-2023-annual-cougar-mortality-statewide/?wpdmdl=48469",
+      "2022-2023 Barbary Sheep Harvest Report → wildlife.dgf.nm.gov/download/2022-2023-barbary-sheep-harvest-report/?wpdmdl=48470",
+      "2022-2023 Bighorn Sheep Harvest Report → wildlife.dgf.nm.gov/download/2022-2023-bighorn-sheep-harvest-report/?wpdmdl=48471",
+      "2022-2023 Deer Harvest Report → wildlife.dgf.nm.gov/download/2022-2023-deer-harvest-report/?wpdmdl=48472",
+      "2022-2023 Elk Harvest Report → wildlife.dgf.nm.gov/download/2022-2023-elk-harvest-report/?wpdmdl=48473",
+      "2022-2023 Furbearer Harvest Report → wildlife.dgf.nm.gov/download/2022-2023-furbearer-harvest-report/?wpdmdl=48474",
+      "2022-2023 Ibex Harvest Report → wildlife.dgf.nm.gov/download/2022-2023-ibex-harvest-report/?wpdmdl=48475",
+      "2022-2023 Javelina Harvest Report → wildlife.dgf.nm.gov/download/2022-2023-javelina-harvest-report/?wpdmdl=48476",
+      "2022-2023 Oryx Harvest Report → wildlife.dgf.nm.gov/download/2022-2023-oryx-harvest-report/?wpdmdl=48477",
+      "2022-2023 Pronghorn Harvest Report → wildlife.dgf.nm.gov/download/2022-2023-pronghorn-harvest-report/?wpdmdl=48478",
+      "2022-2023 Resident Upland Game Harvest Results → wildlife.dgf.nm.gov/download/2022-2023-resident-upland-game-harvest-results/?wpdmdl=50289",
+      "2023 - Turkey Harvest Report → wildlife.dgf.nm.gov/download/2023-turkey-harvest-report/?wpdmdl=50290",
+      "2023 Bighorn Ram Scores → wildlife.dgf.nm.gov/download/2023-bighorn-ram-scores/?wpdmdl=50138",
+      "2023-2024 Barbary sheep harvest report → wildlife.dgf.nm.gov/download/2023-2024-barbary-sheep-harvest-report/?wpdmdl=48479",
+      "2023-2024 Bighorn Sheep Harvest Report → wildlife.dgf.nm.gov/download/2023-2024-bighorn-sheep-harvest-report/?wpdmdl=50139",
+      "2023-2024 Furbearer Harvest Report → wildlife.dgf.nm.gov/download/2023-2024-furbearer-harvest-report/?wpdmdl=49431",
+      "2023-2024 Resident Upland Game Harvest Results → wildlife.dgf.nm.gov/download/2023-2024-resident-upland-game-harvest-results/?wpdmdl=50291",
+      "2023-2024 deer harvest report → wildlife.dgf.nm.gov/download/2023-2024-deer-harvest-report/?wpdmdl=48481",
+      "2023-2024 elk harvest report → wildlife.dgf.nm.gov/download/2023-2024-elk-harvest-report/?wpdmdl=48482",
+      "2023-2024 ibex harvest report → wildlife.dgf.nm.gov/download/2023-2024-ibex-harvest-report/?wpdmdl=48483",
+      "2023-2024 javelina harvest report → wildlife.dgf.nm.gov/download/2023-2024-javelina-harvest-report/?wpdmdl=48484",
+      "2023-2024 oryx harvest report → wildlife.dgf.nm.gov/download/2023-2024-oryx-harvest-report/?wpdmdl=48485",
+      "2023-2024 pronghorn harvest report → wildlife.dgf.nm.gov/download/2023-2024-pronghorn-harvest-report/?wpdmdl=48486",
+      "2024 - Turkey Harvest Report → wildlife.dgf.nm.gov/download/2024-turkey-harvest-report/?wpdmdl=52673",
+      "2024-2025 Barbary Sheep Harvest Report → wildlife.dgf.nm.gov/download/2024-2025-barbary-sheep-harvest-report/?wpdmdl=51247",
+      "2024-2025 Bighorn Sheep Harvest Report → wildlife.dgf.nm.gov/download/2024-2025-bighorn-sheep-harvest-report/?wpdmdl=51249",
+      "2024-2025 Bighorn Sheep Ram Scores → wildlife.dgf.nm.gov/download/2024-2025-bighorn-sheep-ram-scores/?wpdmdl=51250",
+      "2024-2025 Deer Harvest Report → wildlife.dgf.nm.gov/download/2024-2025-deer-harvest-report/?wpdmdl=51251",
+      "2024-2025 Elk Harvest Report → wildlife.dgf.nm.gov/download/2024-2025-elk-harvest-report/?wpdmdl=51252",
+      "2024-2025 Furbearer Harvest Report → wildlife.dgf.nm.gov/download/2024-2025-furbearer-harvest-report/?wpdmdl=52652",
+      "2024-2025 Ibex Harvest Report → wildlife.dgf.nm.gov/download/2024-2025-ibex-harvest-report/?wpdmdl=51253",
+      "2024-2025 Javelina Harvest Report → wildlife.dgf.nm.gov/download/2024-2025-javelina-harvest-report/?wpdmdl=51254",
+      "2024-2025 Oryx Harvest Report → wildlife.dgf.nm.gov/download/2024-2025-oryx-harvest-report/?wpdmdl=51255",
+      "2024-2025 Pronghorn Harvest Report → wildlife.dgf.nm.gov/download/2024-2025-pronghorn-harvest-report/?wpdmdl=51256",
+      "2024-2025 Resident Upland Game Harvest Results → wildlife.dgf.nm.gov/download/2024-2025-resident-upland-game-harvest-results/?wpdmdl=52674",
+      "2025 - Turkey Harvest Report → wildlife.dgf.nm.gov/download/2025-turkey-harvest-report/?wpdmdl=56963",
+      "2025-2026 Barbary Sheep Harvest Report → wildlife.dgf.nm.gov/download/2025-2026-barbary-sheep-harvest-report/?wpdmdl=55157",
+      "2025-2026 Bighorn Sheep Harvest Report → wildlife.dgf.nm.gov/download/2025-2026-bighorn-sheep-harvest-report/?wpdmdl=57079",
+      "2025-2026 Bighorn Sheep Ram Scores → wildlife.dgf.nm.gov/download/2025-2026-bighorn-sheep-ram-scores/?wpdmdl=57080",
+      "2025-2026 Deer Harvest Report → wildlife.dgf.nm.gov/download/2025-2026-deer-harvest-report/?wpdmdl=55156",
+      "2025-2026 Elk Harvest Report → wildlife.dgf.nm.gov/download/2025-2026-elk-harvest-report/?wpdmdl=55155",
+      "2025-2026 Furbearer Harvest Report → wildlife.dgf.nm.gov/download/furbearer-harvest-report-2025-2026/?wpdmdl=57064",
+      "2025-2026 Ibex Harvest Report → wildlife.dgf.nm.gov/download/2025-2026-ibex-harvest-report/?wpdmdl=55154",
+      "2025-2026 Javelina Harvest Report → wildlife.dgf.nm.gov/download/2025-2026-javelina-harvest-report/?wpdmdl=55153",
+      "2025-2026 Oryx Harvest Report → wildlife.dgf.nm.gov/download/2025-2026-oryx-harvest-report/?wpdmdl=55152",
+      "2025-2026 Pronghorn Harvest Report → wildlife.dgf.nm.gov/download/2025-2026-pronghorn-harvest-report/?wpdmdl=55149",
+      "2025-2026 Resident Upland Game Harvest Results → wildlife.dgf.nm.gov/download/2025-2026-resident-upland-game-harvest-results/?wpdmdl=56964",
+      "Annual Bear Mortality Statewide - 2025-2026 → wildlife.dgf.nm.gov/download/annual-bear-mortality-statewide-2025-2026/?wpdmdl=56274",
+      "Annual Bear Mortality Statewide 2024-2025 → wildlife.dgf.nm.gov/download/annual-bear-mortality-statewide-2024-2025/?wpdmdl=52654",
+      "Annual Bear Mortality by Zone - 2025-2026 → wildlife.dgf.nm.gov/download/annual-bear-mortality-by-zone-2025-2026/?wpdmdl=56275",
+      "Annual Bear Mortality by Zone 2024-2025 → wildlife.dgf.nm.gov/download/annual-bear-mortality-by-zone-2024-2025/?wpdmdl=52653",
+      "Annual Cougar Mortality Statewide - 2025-2026 → wildlife.dgf.nm.gov/download/annual-cougar-mortality-statewide-2025-2026/?wpdmdl=56272",
+      "Annual Cougar Mortality by Statewide 2024-2025 → wildlife.dgf.nm.gov/download/annual-cougar-mortality-by-statewide-2024-2025/?wpdmdl=52656",
+      "Annual Cougar Mortality by Zone - 2025-2026 → wildlife.dgf.nm.gov/download/annual-cougar-mortality-by-zone-2025-2026/?wpdmdl=56273",
+      "Annual Cougar Mortality by Zone 2024-2025 → wildlife.dgf.nm.gov/download/annual-cougar-mortality-by-zone-2024-2025/?wpdmdl=52655"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:16.422Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:02:13.937Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:02:13.937Z",
+   "last_ok": "2026-12-25T17:02:13.937Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:32:51 GMT"
+  },
+  "publications": {
+   "url": "https://wildlife.dgf.nm.gov/home/publications/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:49.946Z",
+     "final_url": "https://wildlife.dgf.nm.gov/home/publications/",
+     "sha256": "26de405687f1a5cc7730885eb01ce2bc84fe0ec4495a8fe04d322f827c4fe30d",
+     "bytes": 459239,
+     "last_modified": "Thu, 24 Dec 2026 21:16:33 GMT",
+     "text_sha": "47921a4c235e76ca469b4087b88784acf04a85ee0bc1bda5fd78c8ac0e9d5ae8",
+     "title": "Publications - NMDOW",
+     "links": [
+      "(no words) → wildlife.dgf.nm.gov/download/publications/rib/2022/caceria/2022_2023-Nuevo-Mexico-Caceria-Reglas-e-Informacion.pdf",
+      "(no words) → wildlife.dgf.nm.gov/download/publications/rib/2022/hunting/2022_2023-New-Mexico-Hunting-Rules-and-Info.pdf",
+      "2020_2021-New-Mexico-Furbearer-Rules-and-Info → wildlife.dgf.nm.gov/download/2020_2021-new-mexico-furbearer-rules-and-info/?wpdmdl=44676",
+      "2020_2021-New-Mexico-Hunting-Rules-and-Info → wildlife.dgf.nm.gov/download/2020_2021-new-mexico-hunting-rules-and-info/?wpdmdl=44677",
+      "2020_2021-New-Mexico-Migratory-Game-Bird-Hunting-Rules-and-Info → wildlife.dgf.nm.gov/download/2020_2021-new-mexico-migratory-game-bird-hunting-rules-and-info/?wpdmdl=44678",
+      "2020_2021-New-Mexico-Upland-Game-Rules-and-Info → wildlife.dgf.nm.gov/download/2020_2021-new-mexico-upland-game-rules-and-info/?wpdmdl=44679",
+      "2020_21-New-Mexico-Fishing-Rules-and-Info → wildlife.dgf.nm.gov/download/2020_21-new-mexico-fishing-rules-and-info/?wpdmdl=44675",
+      "2021_2022-New-Mexico-Furbearer-Rules-and-Info → wildlife.dgf.nm.gov/download/2021_2022-new-mexico-furbearer-rules-and-info/?wpdmdl=44681",
+      "2021_2022-New-Mexico-Hunting-Rules-and-Info → wildlife.dgf.nm.gov/download/2021_2022-new-mexico-hunting-rules-and-info/?wpdmdl=44682",
+      "2021_2022-New-Mexico-Migratory-Game-Bird-Hunting-Rules-and-Info → wildlife.dgf.nm.gov/download/2021_2022-new-mexico-migratory-game-bird-hunting-rules-and-info/?wpdmdl=44683",
+      "2021_2022-New-Mexico-Upland-Game-Rules-and-Info → wildlife.dgf.nm.gov/download/2021_2022-new-mexico-upland-game-rules-and-info/?wpdmdl=44684",
+      "2021_22-New-Mexico-Fishing-Rules-and-Info → wildlife.dgf.nm.gov/download/2021_22-new-mexico-fishing-rules-and-info/?wpdmdl=44680",
+      "2022-2023-Nuevo-Mexico-Caza-en-las-Tierras-Altas-Reglas-e-Informacion → wildlife.dgf.nm.gov/download/2022-2023-nuevo-mexico-caza-en-las-tierras-altas-reglas-e-informacion/?wpdmdl=45443",
+      "2022_2023-Fishing-Whats-New-and-Important → wildlife.dgf.nm.gov/download/2022_2023-fishing-whats-new-and-important/?wpdmdl=45493",
+      "2022_2023-New-Mexico-Fishing-Rules-and-Info → wildlife.dgf.nm.gov/download/2022_2023-new-mexico-fishing-rules-and-info/?wpdmdl=44686",
+      "2022_2023-New-Mexico-Furbearer-Rules-and-Info → wildlife.dgf.nm.gov/download/2022_2023-new-mexico-furbearer-rules-and-info/?wpdmdl=45497",
+      "2022_2023-New-Mexico-Hunting-Rules-and-Info → wildlife.dgf.nm.gov/download/2022_2023-new-mexico-hunting-rules-and-info/?wpdmdl=44719",
+      "2022_2023-New-Mexico-Migratory-Game-Bird-Hunting-Rules-and-Info → wildlife.dgf.nm.gov/download/2022_2023-new-mexico-migratory-game-bird-hunting-rules-and-info/?wpdmdl=45504",
+      "2022_2023-New-Mexico-Upland-Game-Rules-and-Info → wildlife.dgf.nm.gov/download/2022_2023-new-mexico-upland-game-rules-and-info/?wpdmdl=45509",
+      "2022_2023-Nuevo-Mexico-Aves-Migratorias-de-Caza-Deportiva-Reglas-e-Informacion → wildlife.dgf.nm.gov/download/2022_2023-nuevo-mexico-aves-migratorias-de-caza-deportiva-reglas-e-informacion/?wpdmdl=45506",
+      "2022_2023-Nuevo-Mexico-Caceria-Reglas-e-Informacion → wildlife.dgf.nm.gov/download/2022_2023-nuevo-mexico-caceria-reglas-e-informacion/?wpdmdl=44685",
+      "2022_2023-Nuevo-Mexico-Pesca-Reglas-e-Informacion → wildlife.dgf.nm.gov/download/2022_2023-nuevo-mexico-pesca-reglas-e-informacion/?wpdmdl=45440",
+      "2022_2023-Nuevo-Mexico-Piliferos-Reglas-e-Informacion-Departamento-de-Caza-y-Pesca → wildlife.dgf.nm.gov/download/2022_2023-nuevo-mexico-piliferos-reglas-e-informacion-departamento-de-caza-y-pesca-2/?wpdmdl=45499",
+      "2022_2023-Pesca-Noticias-y-temas-importantes → wildlife.dgf.nm.gov/download/2022_2023-pesca-noticias-y-temas-importantes/?wpdmdl=45495",
+      "2023-2024 New Mexico Fishing Rules and Info → wildlife.dgf.nm.gov/download/2023-2024-new-mexico-fishing-rules-and-info/?wpdmdl=46216",
+      "2023-2024 New Mexico Furbearer Rules and Info → wildlife.dgf.nm.gov/download/2023-2024-new-mexico-furbearer-rules-and-info/?wpdmdl=46362",
+      "2023-2024 Nuevo Mexico Pesca Reglas e Informacion → wildlife.dgf.nm.gov/download/2023-2024-nuevo-mexico-pesca-reglas-e-informacion/?wpdmdl=46217",
+      "2023-2024 Nuevo Mexico Piliferos Reglas e Informacion → wildlife.dgf.nm.gov/download/2023-2024-nuevo-mexico-piliferos-reglas-e-informacion/?wpdmdl=46400",
+      "2023-2024-New-Mexico-Hunting-Rules-and-Info → wildlife.dgf.nm.gov/download/2023-2024-new-mexico-hunting-rules-and-info/?wpdmdl=45490",
+      "2023-2024-Nuevo Mexico-Cacería-Reglas-e-Información → wildlife.dgf.nm.gov/download/2023-2024-nuevo-mexico-caceria-reglas-e-informacion/?wpdmdl=45492",
+      "2024-2025 New Mexico Fishing Rules and Info → wildlife.dgf.nm.gov/download/2024-2025-new-mexico-fishing-rules-and-info/?wpdmdl=48312",
+      "2024-2025 New Mexico Hunting Rules and Info → wildlife.dgf.nm.gov/download/2024-2025-new-mexico-hunting-rules-and-info/?wpdmdl=48306",
+      "2024-2025 New Mexico Migratory Game Bird Hunting Rules and Information → wildlife.dgf.nm.gov/download/2024-2025-new-mexico-migratory-game-bird-hunting-rules-and-information/?wpdmdl=48404",
+      "2024-2025 Nuevo Mexico Aves De Caza Migratorias Suplemento → wildlife.dgf.nm.gov/download/2024-2025-nuevo-mexico-aves-de-caza-migratorias-suplemento/?wpdmdl=49189",
+      "2024-2025 Nuevo Mexico Normas E Informacion Sobre Pesca → wildlife.dgf.nm.gov/download/2024-2025-nuevo-mexico-normas-e-informacion-sobre-pesca/?wpdmdl=48313",
+      "2024-2025 Nuevo Mexico Normas é Información Sobre Caza → wildlife.dgf.nm.gov/download/2024-2025-nuevo-mexico-normas-e-informacion-sobre-caza/?wpdmdl=48310",
+      "2025-2026 New Mexico Fishing Rules and Info → wildlife.dgf.nm.gov/download/2025-2026-new-mexico-fishing-rules-and-info/?wpdmdl=50625",
+      "2025-2026 New Mexico Hunting Rules and Info → wildlife.dgf.nm.gov/download/2025-2026-new-mexico-hunting-rules-and-info/?wpdmdl=50250",
+      "2025-2026 New Mexico Migratory Game Bird Hunting Rules and Info → wildlife.dgf.nm.gov/download/2025-2026-new-mexico-migratory-game-bird-hunting-rules-and-info/?wpdmdl=51999",
+      "2025-2026 Nuevo Mexico Aves De Caza Migratorias Suplemento → wildlife.dgf.nm.gov/download/2025-2026-nuevo-mexico-aves-de-caza-migratorias-suplemento/?wpdmdl=52551",
+      "2025-2026 Nuevo Mexico Normas E Informacion Sobre Pesca → wildlife.dgf.nm.gov/download/2025-2026-nuevo-mexico-normas-e-informacion-sobre-pesca/?wpdmdl=50629",
+      "2025-2026 Nuevo Mexico Normas é Información Sobre Caza → wildlife.dgf.nm.gov/download/2025-2026-nuevo-mexico-normas-e-informacion-sobre-caza/?wpdmdl=50320",
+      "2026-2027 New Mexico Fishing Rules and Info → wildlife.dgf.nm.gov/download/2026-2027-new-mexico-fishing-rules-and-info/?wpdmdl=54201",
+      "2026-2027 New Mexico Hunting Rules and Info → wildlife.dgf.nm.gov/download/2026-2027-new-mexico-hunting-rules-and-info/?wpdmdl=52826",
+      "2026-2027 New Mexico Migratory Game Bird Hunting Rules and Info → wildlife.dgf.nm.gov/download/2026-2027-new-mexico-migratory-game-bird-hunting-rules-and-info/?wpdmdl=55779",
+      "2026-2027 Nuevo Mexico Normas E Informacion Sobre Pesca → wildlife.dgf.nm.gov/download/2026-2027-nuevo-mexico-normas-e-informacion-sobre-pesca/?wpdmdl=54202",
+      "2026-2027 Nuevo Mexico Normas é Información Sobre Caza → wildlife.dgf.nm.gov/download/2026-2027-nuevo-mexico-normas-e-informacion-sobre-caza/?wpdmdl=52981",
+      "2026-2027 Nuevo México Aves De Caza Migratorias Suplemento → wildlife.dgf.nm.gov/download/2026-2027-nuevo-mexico-aves-de-caza-migratorias-suplemento/?wpdmdl=55781",
+      "2027-2028 New Mexico Hunting Rules and Info → wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+      "2027-2028 Nuevo Mexico Normas é Información Sobre Caza → wildlife.dgf.nm.gov/download/2027-2028-nuevo-mexico-normas-e-informacion-sobre-caza/?wpdmdl=57721",
+      "Double E Ranch Management Plan 2017 → wildlife.dgf.nm.gov/download/double-e-ranch-management-plan-2017/?wpdmdl=43147",
+      "NMDGF Annual Report - Fiscal Year 2016 → wildlife.dgf.nm.gov/download/annual-report-fiscal-year-2016-new-mexico-game-fish/?wpdmdl=43905",
+      "NMDGF Annual Report - Fiscal Year 2017 → wildlife.dgf.nm.gov/download/annual-report-fiscal-year-2017-new-mexico-game-fish/?wpdmdl=43906",
+      "NMDGF Fisheries Management Plan 2022 → wildlife.dgf.nm.gov/download/nmdgf-fisheries-management-plan-2022/?wpdmdl=45515",
+      "Nongame Summary 2014-2019 (PDF) → wildlife.dgf.nm.gov/download/nongame-summary/?wpdmdl=43241",
+      "River Ranch Management Plan 2016 → wildlife.dgf.nm.gov/download/river-ranch-management-plan-2016/?wpdmdl=43148",
+      "WAFWA Mid-Winter 2020 Report → wildlife.dgf.nm.gov/download/nm-2020-wafwa-report-winter/?wpdmdl=43979"
+     ],
+     "year": 2027
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:49.946Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:01:44.881Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:01:44.881Z",
+   "last_ok": "2026-12-25T17:01:44.881Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:16:33 GMT"
+  },
+  "rules-penalties": {
+   "url": "https://wildlife.dgf.nm.gov/enforcement/rules-penalties/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:24.703Z",
+     "final_url": "https://wildlife.dgf.nm.gov/enforcement/rules-penalties/",
+     "sha256": "4ff6d414d7157c899bd9a97b841849c2c9bd8e74821811f3bb0dce310bb09a32",
+     "bytes": 270071,
+     "last_modified": "Thu, 24 Dec 2026 21:54:52 GMT",
+     "text_sha": "adf40f1d7e551b6173f5170e0770199f3f69ba3f439f34f0d9ba08901d13897e",
+     "title": "Rules and Penalties - NMDOW",
+     "links": [
+      "Revocation-List-PRA-Noncompliance-updated-09_04_2019 → wildlife.dgf.nm.gov/download/revocation-list-pra-noncompliance-updated-09_04_2019/?wpdmdl=44333",
+      "Revocation-List-Wildlife-Violation-Points-and-Unpaid-Penalty-Assessments-updated-09_04_2019 → wildlife.dgf.nm.gov/download/revocation-list-wildlife-violation-points-and-unpaid-penalty-assessments-updated-09_04_2019/?wpdmdl=44334"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:24.703Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:01:21.278Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:01:21.278Z",
+   "last_ok": "2026-12-25T17:01:21.278Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:54:52 GMT"
+  },
+  "wildlife-dgf-nm-gov-2027-2028-hunting-rulebook": {
+   "url": "https://wildlife.dgf.nm.gov/2027-2028-hunting-rulebook/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:36.529Z",
+     "final_url": "https://wildlife.dgf.nm.gov/2027-2028-hunting-rulebook/",
+     "sha256": "2cb61ca9e89b3d4147c9adbd9c97db9350c89488b596d54e78ad8edf255fc5f4",
+     "bytes": 289302,
+     "last_modified": "Thu, 24 Dec 2026 21:52:55 GMT",
+     "text_sha": "bb1448dd60c991a996174fd3e24a68d4cf201df3c585d87809103ddef6e86cb9",
+     "title": "2027-2028 Hunting Rulebook - NMDOW",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:36.529Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:32.025Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:32.025Z",
+   "last_ok": "2026-12-25T16:55:32.025Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:52:55 GMT"
+  },
+  "wildlife-dgf-nm-gov-commission-proposals-under-consideration": {
+   "url": "https://wildlife.dgf.nm.gov/commission/proposals-under-consideration/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:44.031Z",
+     "final_url": "https://wildlife.dgf.nm.gov/commission/proposals-under-consideration/",
+     "sha256": "ca2f9a331383cb0eb5630ffdd317c43ee71863163e1430efbfc07b3afbac792e",
+     "bytes": 263842,
+     "last_modified": "Thu, 24 Dec 2026 21:17:20 GMT",
+     "text_sha": "3cef8aa8c0c31b75b60d04498921b77f52615c49e2739961953e89df571db6d5",
+     "title": "Proposals Under Consideration - NMDOW",
+     "links": [
+      "2026 Manner and Method 19.031.0010 - Clean → wildlife.dgf.nm.gov/download/19-031-0010-final-clean-with-sra-edits/?wpdmdl=57061",
+      "2026 Manner and Method 19.031.0010 - Final Underline and Strikethrough → wildlife.dgf.nm.gov/download/19-031-0010-final-underline-and-strikethrough-with-state-records-edits/?wpdmdl=57062",
+      "2026 Manner and Method Technical Information → wildlife.dgf.nm.gov/download/2026-manner-and-method-technical-information/?wpdmdl=57020"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:44.031Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:43.789Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:43.789Z",
+   "last_ok": "2026-12-25T16:55:43.789Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:17:20 GMT"
+  },
+  "wildlife-dgf-nm-gov-conservation-public-land-user-stamp": {
+   "url": "https://wildlife.dgf.nm.gov/conservation/public-land-user-stamp/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:49.004Z",
+     "final_url": "https://wildlife.dgf.nm.gov/conservation/public-land-user-stamp-habitat-program/",
+     "sha256": "a1186079e2f9f5ffb31e807693c70ac8e013bf53f2a8ef36ae21dc100b74d006",
+     "bytes": 242961,
+     "last_modified": "Thu, 24 Dec 2026 21:32:35 GMT",
+     "text_sha": "8cc7576ef1a3c8cfbe1d9466db0a0ce5a42085766ee4a09bd2126945c22f47f7",
+     "title": "Public Land User Stamp (Habitat) Program - NMDOW",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:49.004Z",
+     "class": "moved",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:50.179Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": {
+    "class": "moved",
+    "since": "2026-12-25T16:41:49.004Z",
+    "latest": "2026-12-25T16:41:49.004Z",
+    "note": "Now at https://wildlife.dgf.nm.gov/conservation/public-land-user-stamp-habitat-program/",
+    "moved_to": "https://wildlife.dgf.nm.gov/conservation/public-land-user-stamp-habitat-program/"
+   },
+   "last_checked": "2026-12-25T16:55:50.179Z",
+   "last_ok": "2026-12-25T16:55:50.179Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:32:35 GMT"
+  },
+  "wildlife-dgf-nm-gov-conservation-state-game-commission-lands": {
+   "url": "https://wildlife.dgf.nm.gov/conservation/state-game-commission-lands/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:52.788Z",
+     "final_url": "https://wildlife.dgf.nm.gov/conservation/state-game-commission-lands/",
+     "sha256": "2c13d73bdd20f99de8590075b9b8cf1d2670adff49d1421c32054ba133b1e041",
+     "bytes": 284545,
+     "last_modified": "Thu, 24 Dec 2026 21:17:11 GMT",
+     "text_sha": "fae5d8da3803e3f094e0bb00f47efa1012e3983748bc744048362382fd9f9a53",
+     "title": "State Wildlife Commission Lands - NMDOW",
+     "links": [
+      "Bear Canyon Lake Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Bear-Canyon-GAIN-WMA-NMDGF.pdf",
+      "Bernardo Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Bernardo-GAIN-WMA-NMDGF.pdf",
+      "Bert Clancy WMA / Pecos River Complex → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Pecos-Complex-GAIN-WMA-NMDGF.pdf",
+      "Bill Evans Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Bill-Evans-GAIN-WMA-NMDGF.pdf",
+      "Bluebird Mesa Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Bluebird-Mesa-GAIN-WMA-NMDGF.pdf",
+      "Charette Lakes Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Charette-Lakes-GAIN-WMA-NMDGF.pdf",
+      "Colin Neblett Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Colin-Neblett-GAIN-WMA-NMDGF.pdf",
+      "Edward Sargent Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Ed-Sargent-WA-WMA-NMDGF.pdf",
+      "Elliott Barker Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/E-Barker-GAIN-WMA-NMDGF.pdf",
+      "Glenwood Allred Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2025/06/Glenwood-Allred-WMA-NMDGF.pdf",
+      "Hammond Tract Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/San-Juan-Hammond-WMA-NMDGF.pdf",
+      "Heart Bar Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Heart-Bar-GAIN-WMA-NMDGF.pdf",
+      "Jackson Lake Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Jackson-Lake-GAIN-WMA-NMDGF.pdf",
+      "La Joya Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/La-Joya-WA-WMA-NMDGF.pdf",
+      "Lake Roberts Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Lake-Roberts-GAIN-WMA-NMDGF.pdf",
+      "Marquez/LBar WildlifeManagement Area → wildlife.dgf.nm.gov/wp-content/uploads/2024/08/MarquezLBar-Access-for-Website-01_02_2024.pdf",
+      "McAllister Lake Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/McAllister-Lake-GAIN-WMA-NMDGF.pdf",
+      "Mimbres River Tract → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Mimbres-GAIN-WMA-NMDGF.pdf",
+      "Navajo Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Navajo_dam_area-WMA-NMDGF.pdf",
+      "Prairie Chicken Wildlife Management Areas → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Prairie-Chicken-Areas-WMA-NMDGF.pdf",
+      "Red Rock Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2016/11/Red-Rock-GAIN-WMA-NMDGF.pdf",
+      "Rio Chama Fishing Easement → wildlife.dgf.nm.gov/wp-content/uploads/2014/06//Chama-River-Esmt-WMA-NMDGF.pdf",
+      "Rio Chama Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Rio-Chama-WA-WMA-NMDGF.pdf",
+      "Rio de los Pinos Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Rio-de-los-Pinos-WA-WMA-NMDGF.pdf",
+      "San Juan Fishing Easement → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/SanJuan-Fishing-Easement-WMA-NMDGF.pdf",
+      "Sandhills Prairie Conservation Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Sandhills-Prairie-GAIN-WMA-NMDGF.pdf",
+      "Socorro-Escondida Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Socorro-Escondida-GAIN-WMA-NMDGF.pdf",
+      "Tres Piedras Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Tres-Piedras-WA-WMA-NMDGF.pdf",
+      "Tucumcari Lake Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2021/09/Tucumcari-Lake-GAIN-WMA-NMDGF.pdf",
+      "Urraca Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Urraca-GAIN-WMA-NMDGF.pdf",
+      "W.A. Humphries Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Bill-Humphries-GAIN-WMA-NMDGF.pdf",
+      "W.S. Huey Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Wm-Huey-GAIN-WMA-NMDGF-C19Closure.pdf",
+      "Wagon Mound Lake Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Wagon-Mound-GAIN-WMA-NMDGF.pdf",
+      "Water Canyon Wildlife Management Area → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/Water-Canyon-GAIN-WMA-NMDGF.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:52.788Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:54.571Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:54.571Z",
+   "last_ok": "2026-12-25T16:55:54.571Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:17:11 GMT"
+  },
+  "wildlife-dgf-nm-gov-download-06c-workshop-items-draw-allocation-wpdmdl": {
+   "url": "https://wildlife.dgf.nm.gov/download/06c-workshop-items-draw-allocation/?wpdmdl=43743",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:01.835Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/06c-workshop-items-draw-allocation/?wpdmdl=43743",
+     "sha256": "126664df491e6733bf6aac209f1287ebc8a6271a975942dbdaefb369ff7e1d99",
+     "bytes": 740175,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:01.835Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:03.676Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:03.676Z",
+   "last_ok": "2026-12-25T16:56:03.676Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-bear-nonsport-mortality-wpdmdl-44981": {
+   "url": "https://wildlife.dgf.nm.gov/download/bear-nonsport-mortality/?wpdmdl=44981",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:39.252Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/bear-nonsport-mortality/?wpdmdl=44981",
+     "sha256": "fc7d3d14ef1ce08c7d95608152e12839d97ab6bd770d994aab39e75729bb5538",
+     "bytes": 176769,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:39.252Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:37.281Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:37.281Z",
+   "last_ok": "2026-12-25T16:57:37.281Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-bighorn-rule-clean-wpdmdl-55557": {
+   "url": "https://wildlife.dgf.nm.gov/download/bighorn-rule-clean/?wpdmdl=55557",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:54.835Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/bighorn-rule-clean/?wpdmdl=55557",
+     "sha256": "5c9342a28c14d1d76ccdc5b917dc483394f0efd38bf815af241c5e540d849454",
+     "bytes": 267493,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:54.835Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:57.076Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:57.076Z",
+   "last_ok": "2026-12-25T16:57:57.076Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-bighorn-sheep-technical-information-2027": {
+   "url": "https://wildlife.dgf.nm.gov/download/bighorn_sheep_technical_information_2027-2031/?wpdmdl=55496",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:49.667Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/bighorn_sheep_technical_information_2027-2031/?wpdmdl=55496",
+     "sha256": "b12e3461833ecd3ed52206f816a02c23df94f49abbaf87ef13f348286dca45bd",
+     "bytes": 1699047,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:49.667Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:52.265Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:52.265Z",
+   "last_ok": "2026-12-25T16:57:52.265Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-cougar-non-sport-mortality-wpdmdl-53434": {
+   "url": "https://wildlife.dgf.nm.gov/download/cougar-non-sport-mortality/?wpdmdl=53434",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:14.557Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/cougar-non-sport-mortality/?wpdmdl=53434",
+     "sha256": "ef97187fa9a293848498a27bbc118bd8e79bc564d1e8803cd2337b89f224ca39",
+     "bytes": 189866,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:14.557Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:16.467Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:16.467Z",
+   "last_ok": "2026-12-25T16:58:16.467Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-cwd-results-wpdmdl-48316": {
+   "url": "https://wildlife.dgf.nm.gov/download/cwd-results/?wpdmdl=48316",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:19.214Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/cwd-results/?wpdmdl=48316",
+     "sha256": "70d03e459036602d96db4e359a75000d28e4d4ff22a47f1ee312c607a9e1062e",
+     "bytes": 72426,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:19.214Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:20.950Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:20.950Z",
+   "last_ok": "2026-12-25T16:58:20.950Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-deer-rule-technical-information-2026-wpdm": {
+   "url": "https://wildlife.dgf.nm.gov/download/deer-rule-technical-information-2026/?wpdmdl=55832",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:39.017Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/deer-rule-technical-information-2026/?wpdmdl=55832",
+     "sha256": "a1787e9cefbdeb229dfbeea02215274cbe276821745ccda02082f3c80d8eb09b",
+     "bytes": 12857440,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:39.017Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:40.387Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:40.387Z",
+   "last_ok": "2026-12-25T16:58:40.387Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-elk-hunting-prospects-wpdmdl-45657": {
+   "url": "https://wildlife.dgf.nm.gov/download/elk-hunting-prospects/?wpdmdl=45657",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:59.018Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/elk-hunting-prospects/?wpdmdl=45657",
+     "sha256": "49e5fb007c8048bce6f72cd0bd53c0854b0c64c74f5c722f36283d61e1d70320",
+     "bytes": 14951937,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:59.018Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:03.505Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:03.505Z",
+   "last_ok": "2026-12-25T16:59:03.505Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-eplus-fact-sheet-2026-wpdmdl-56605": {
+   "url": "https://wildlife.dgf.nm.gov/download/eplus-fact-sheet-2026/?wpdmdl=56605",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:07.528Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/eplus-fact-sheet-2026/?wpdmdl=56605",
+     "sha256": "1b6c673958326af6ef88bc6c2ada32c027015e140ffadc40ce5796b6d43184dc",
+     "bytes": 245514,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:07.528Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:11.927Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:11.927Z",
+   "last_ok": "2026-12-25T16:59:11.927Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-eplus-landowner-list-pmz-updated-08-10-20": {
+   "url": "https://wildlife.dgf.nm.gov/download/eplus-landowner-list-pmz-updated-08-10-2026/?wpdmdl=55621",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:12.823Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/eplus-landowner-list-pmz-updated-08-10-2026/?wpdmdl=55621",
+     "sha256": "61246492b1c2c13ef2a1fc976eb5bbfb46cf7b19117925288306e995bbf7d970",
+     "bytes": 1519479,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:12.823Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:17.500Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:17.500Z",
+   "last_ok": "2026-12-25T16:59:17.500Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-eplus-landowner-list-spz-updated-08-10-20": {
+   "url": "https://wildlife.dgf.nm.gov/download/eplus-landowner-list-spz-updated-08-10-2026/?wpdmdl=56352",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:17.942Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/eplus-landowner-list-spz-updated-08-10-2026/?wpdmdl=56352",
+     "sha256": "353661388e85d6de9f6ca25b2fbf80001924e023926f7339f0ecd44642fefa71",
+     "bytes": 298588,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:17.942Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:22.299Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:22.299Z",
+   "last_ok": "2026-12-25T16:59:22.299Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-fort-bayard-management-area-wpdmdl-44963": {
+   "url": "https://wildlife.dgf.nm.gov/download/fort-bayard-management-area/?wpdmdl=44963",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:28.661Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/fort-bayard-management-area/?wpdmdl=44963",
+     "sha256": "9e285ba8dddfc1ecccc0b417f7eab2867a01b3a08a11a964befa8aba2ff89dc5",
+     "bytes": 1612959,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:28.661Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:31.569Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:31.569Z",
+   "last_ok": "2026-12-25T16:59:31.569Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-fort-summer-hunt-area-wpdmdl-50134": {
+   "url": "https://wildlife.dgf.nm.gov/download/fort-summer-hunt-area/?wpdmdl=50134",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:36.368Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/fort-summer-hunt-area/?wpdmdl=50134",
+     "sha256": "0e41f513b6c27f8bcccd53d34c80fede6a7bab54d847d201fbe72bd62e20d236",
+     "bytes": 1059219,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:36.368Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:36.886Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:36.886Z",
+   "last_ok": "2026-12-25T16:59:36.886Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-furbearer-harvest-report-2025-2026-wpdmdl": {
+   "url": "https://wildlife.dgf.nm.gov/download/furbearer-harvest-report-2025-2026/?wpdmdl=57064",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:41.236Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/furbearer-harvest-report-2025-2026/?wpdmdl=57064",
+     "sha256": "d4543cfa126f19f92d5a058b34cbdbda3de764b464bf153acce136ef51bcb975",
+     "bytes": 154205,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:41.236Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:41.237Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:41.237Z",
+   "last_ok": "2026-12-25T16:59:41.237Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-game-management-unit-48-map-supplemental": {
+   "url": "https://wildlife.dgf.nm.gov/download/game-management-unit-48-map-supplemental/?wpdmdl=44900",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:47.665Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/game-management-unit-48-map-supplemental/?wpdmdl=44900",
+     "sha256": "90cca98273b52165abf0b3ef5af32645da64385f465b26a9b46d11b5c06e0c39",
+     "bytes": 1232098,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:47.665Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:46.940Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:46.940Z",
+   "last_ok": "2026-12-25T16:59:46.940Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-i-gmu-map-3-wpdmdl-52830": {
+   "url": "https://wildlife.dgf.nm.gov/download/i-gmu-map-3/?wpdmdl=52830",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:57.604Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/i-gmu-map-3/?wpdmdl=52830",
+     "sha256": "bfbb586f6f90b2aa45a8d9af218f43f89065c7bc92c55ab43c259e293edd0682",
+     "bytes": 330063,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:57.604Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:56.313Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:56.313Z",
+   "last_ok": "2026-12-25T16:59:56.313Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-javelina-rule-19-31-21-clean-2027-2030-wp": {
+   "url": "https://wildlife.dgf.nm.gov/download/javelina-rule-19-31-21-clean-2027-2030/?wpdmdl=54893",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:03.599Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/javelina-rule-19-31-21-clean-2027-2030/?wpdmdl=54893",
+     "sha256": "75ac3ee40f097e0a55c08ac68e8d9dc13bfec204d94ac3e6f9f05433879885cc",
+     "bytes": 210175,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:03.599Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:00.945Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:00.945Z",
+   "last_ok": "2026-12-25T17:00:00.945Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-new-mexico-bighorn-sheep-hunt-areas-wpdmd": {
+   "url": "https://wildlife.dgf.nm.gov/download/new-mexico-bighorn-sheep-hunt-areas/?wpdmdl=44881",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:13.197Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/new-mexico-bighorn-sheep-hunt-areas/?wpdmdl=44881",
+     "sha256": "365092144fcccf42fd2fc9857c9191d953fa7773e6377830eadda84aa12dddb2",
+     "bytes": 608380,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:13.197Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:11.217Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:11.217Z",
+   "last_ok": "2026-12-25T17:00:11.217Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-new-mexico-bighorn-sheep-management-wpdmd": {
+   "url": "https://wildlife.dgf.nm.gov/download/new-mexico-bighorn-sheep-management/?wpdmdl=51880",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:24.896Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/new-mexico-bighorn-sheep-management/?wpdmdl=51880",
+     "sha256": "950e324f74ddb5aafe1c3a72b7022504aee6c950029cb641718a92743ef8aa0d",
+     "bytes": 6862499,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:24.896Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:22.660Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:22.660Z",
+   "last_ok": "2026-12-25T17:00:22.660Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-new-mexico-deer-hunting-prospects-wpdmdl": {
+   "url": "https://wildlife.dgf.nm.gov/download/new-mexico-deer-hunting-prospects/?wpdmdl=45001",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:40.277Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/new-mexico-deer-hunting-prospects/?wpdmdl=45001",
+     "sha256": "4932dfdc479a6026d701725ff0974136aecce68f6af7331d5b13d2221682d7e3",
+     "bytes": 13956460,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:40.277Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:37.509Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:37.509Z",
+   "last_ok": "2026-12-25T17:00:37.509Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-nmdgf-wmas-shapefile-wpdmdl-43352": {
+   "url": "https://wildlife.dgf.nm.gov/download/nmdgf_wmas_shapefile/?wpdmdl=43352",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:49.573Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/nmdgf_wmas_shapefile/?wpdmdl=43352",
+     "sha256": "2feb1b2e00d61133ef50f3a5cbee990202fd7379f7bf3708654bb77fdb7d35ae",
+     "bytes": 50060,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:49.573Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:48.010Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:48.010Z",
+   "last_ok": "2026-12-25T17:00:48.010Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-private-land-elk-pronghorn-antelope-licen": {
+   "url": "https://wildlife.dgf.nm.gov/download/private-land-elk-pronghorn-antelope-licenses-instructions/?wpdmdl=55708",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:54.540Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/private-land-elk-pronghorn-antelope-licenses-instructions/?wpdmdl=55708",
+     "sha256": "3f3c0d997051eba3103fc4e703a87f2f0084022e56eb35fc3d2b7c61a7719e1f",
+     "bytes": 248612,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:54.540Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:52.839Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:52.839Z",
+   "last_ok": "2026-12-25T17:00:52.839Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-pronghorn-antelope-19-31-15-clean-wpdmdl": {
+   "url": "https://wildlife.dgf.nm.gov/download/pronghorn_antelope_19-31-15_clean/?wpdmdl=55465",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:00.417Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/pronghorn_antelope_19-31-15_clean/?wpdmdl=55465",
+     "sha256": "5c94ff42c38c37a2977e81a52894904e012f73e8d0384b9a90e41c08090ac289",
+     "bytes": 516749,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:00.417Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:58.155Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:58.155Z",
+   "last_ok": "2026-12-25T17:00:58.155Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-technical-information-for-pronghorn-rule": {
+   "url": "https://wildlife.dgf.nm.gov/download/technical_information_for_pronghorn_rule_development_final/?wpdmdl=55467",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:15.921Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/technical_information_for_pronghorn_rule_development_final/?wpdmdl=55467",
+     "sha256": "1e1d260693efb45003a5cf3e47180966fec89e61041caeaf54e5e0740aa9b368",
+     "bytes": 1764895,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:15.921Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:01:11.984Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:01:11.984Z",
+   "last_ok": "2026-12-25T17:01:11.984Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-download-turkey-19-31-16-clean-wpdmdl-54857": {
+   "url": "https://wildlife.dgf.nm.gov/download/turkey_19-31-16-clean/?wpdmdl=54857",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:20.865Z",
+     "final_url": "https://wildlife.dgf.nm.gov/download/turkey_19-31-16-clean/?wpdmdl=54857",
+     "sha256": "c58d75185f16c068f3856fe5eb902cff623593bba9c43ad936a6b29cbfdce765",
+     "bytes": 150761,
+     "last_modified": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:20.865Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:01:17.283Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:01:17.283Z",
+   "last_ok": "2026-12-25T17:01:17.283Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "wildlife-dgf-nm-gov-home-digital-tools": {
+   "url": "https://wildlife.dgf.nm.gov/home/digital-tools/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:46.214Z",
+     "final_url": "https://wildlife.dgf.nm.gov/home/digital-tools/",
+     "sha256": "bdc3a296d39f37cc2a8d9a4453e52b7643d6c78dc5fd1015e05138a9d27c00da",
+     "bytes": 274081,
+     "last_modified": "Thu, 24 Dec 2026 21:33:21 GMT",
+     "text_sha": "b81a67454ca15b32ff2d12b88581ba10fcda9911d08fb5c6b854b2f0c0393e56",
+     "title": "Digital Tools - NMDOW",
+     "links": [
+      "(no words) → wildlife.state.nm.us/download/publications/rib/2021/migratory/2021_2022-New-Mexico-Migratory-Game-Bird-Hunting-Rules-and-Info.pdf",
+      "(no words) → wildlife.state.nm.us/download/publications/rib/2021/upland/2021_2022-New-Mexico-Upland-Game-Rules-and-Info.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:46.214Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:01:40.890Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:01:40.890Z",
+   "last_ok": "2026-12-25T17:01:40.890Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:33:21 GMT"
+  },
+  "wildlife-dgf-nm-gov-hunting-applications-and-draw-information-big-game": {
+   "url": "https://wildlife.dgf.nm.gov/hunting/applications-and-draw-information/big-game-records/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:57.246Z",
+     "final_url": "https://wildlife.dgf.nm.gov/hunting/applications-and-draw-information/big-game-records/",
+     "sha256": "dc84d8c2c3e75600ab46ed1dd25af19eb410fe60543e31115c63a44bf6a989bc",
+     "bytes": 356100,
+     "last_modified": "Thu, 24 Dec 2026 21:46:30 GMT",
+     "text_sha": "d667c911b6dbcd507379b3a273887b21c6498114051d003338ad4f3ac00b953a",
+     "title": "Big Game Records - NMDOW",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:57.246Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:01:52.349Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:01:52.349Z",
+   "last_ok": "2026-12-25T17:01:52.349Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:46:30 GMT"
+  },
+  "wildlife-dgf-nm-gov-hunting-applications-and-draw-information-populati": {
+   "url": "https://wildlife.dgf.nm.gov/hunting/applications-and-draw-information/population-management/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:09.162Z",
+     "final_url": "https://wildlife.dgf.nm.gov/hunting/applications-and-draw-information/population-management/",
+     "sha256": "3d812f9a33d399f6669c8cd861606732b999cc6b2f89e24b9316610baacd31a9",
+     "bytes": 259631,
+     "last_modified": "Thu, 24 Dec 2026 21:44:18 GMT",
+     "text_sha": "354978faef602ca9abe797d8918072191c533e64b6d2b479d3ffaae1c19b6e49",
+     "title": "Population Management - NMDOW",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:09.162Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:02:06.448Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:02:06.448Z",
+   "last_ok": "2026-12-25T17:02:06.448Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:44:18 GMT"
+  },
+  "wildlife-dgf-nm-gov-hunting-maps": {
+   "url": "https://wildlife.dgf.nm.gov/hunting/maps/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:33.318Z",
+     "final_url": "https://wildlife.dgf.nm.gov/hunting/maps/",
+     "sha256": "85f6ea66fbd2ee61bc08de71d6ebe3beec5968cb0d2cff4b43713c3407039e50",
+     "bytes": 262015,
+     "last_modified": "Thu, 24 Dec 2026 21:46:33 GMT",
+     "text_sha": "404460167465ec6afdc74a968000c09e747ddec587f7c35718d3a85fe345cbef",
+     "title": "Hunting Lands & Maps - NMDOW",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:33.318Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:02:29.389Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:02:29.389Z",
+   "last_ok": "2026-12-25T17:02:29.389Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:46:33 GMT"
+  },
+  "wildlife-dgf-nm-gov-hunting-maps-eplus": {
+   "url": "https://wildlife.dgf.nm.gov/hunting/maps/eplus/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:41.028Z",
+     "final_url": "https://wildlife.dgf.nm.gov/hunting/maps/eplus/",
+     "sha256": "931aac6948fe5520f9b1ffef051536ee7ffbc1fd06f951b71a92dded7d68f7b7",
+     "bytes": 323233,
+     "last_modified": "Thu, 24 Dec 2026 21:26:30 GMT",
+     "text_sha": "53d62c77aa79d948172d4db09987ddeb106165322b18de5b7cb7e554570e7550",
+     "title": "Elk Private Lands - EPLUS - NMDOW",
+     "links": [
+      "2023-2024 New Mexico Elk Hunting Prospects & Population Summary → wildlife.dgf.nm.gov/download/elk-hunting-prospects-2023-2024/?wpdmdl=45657",
+      "2027-28 Initial Application and Agreement Primary Zone → wildlife.dgf.nm.gov/download/eplus-2027-28-initial-application-and-agreement-primary-zone/?wpdmdl=57069",
+      "EPLUS 2026-27 Initial Application and Agreement Secondary Zone → wildlife.dgf.nm.gov/download/eplus-initial-application-and-agreement-secondary-zone/?wpdmdl=44887",
+      "EPLUS 2026-27 Initial Application and Agreement Special Zone → wildlife.dgf.nm.gov/download/eplus-initial-application-and-agreement-special-zone/?wpdmdl=44890",
+      "EPLUS Assignment of Authorized Ranch Contact Form (Updated 10-2-2025) → wildlife.dgf.nm.gov/download/eplus-assignment-of-authorized-ranch-contact-form-pdf/?wpdmdl=44891",
+      "EPLUS FACT SHEET 2026 → wildlife.dgf.nm.gov/download/eplus-fact-sheet-2026/?wpdmdl=56605",
+      "EPLUS Habitat Incentive Application 2027-2028 → wildlife.dgf.nm.gov/download/habitat-incentive-application-2027-2028/?wpdmdl=57183",
+      "EPLUS Landowner List PMZ (Updated 08-10-2026) → wildlife.dgf.nm.gov/download/eplus-landowner-list-pmz-updated-08-10-2026/?wpdmdl=55621",
+      "EPLUS Landowner List SPZ (Updated 08-10-2026) → wildlife.dgf.nm.gov/download/eplus-landowner-list-spz-updated-08-10-2026/?wpdmdl=56352"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:41.028Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:02:37.451Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:02:37.451Z",
+   "last_ok": "2026-12-25T17:02:37.451Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:26:30 GMT"
+  },
+  "wildlife-dgf-nm-gov-hunting-maps-lands-information": {
+   "url": "https://wildlife.dgf.nm.gov/hunting/maps/lands-information/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:45.133Z",
+     "final_url": "https://wildlife.dgf.nm.gov/hunting/maps/lands-information/",
+     "sha256": "33d47eabe3e8478d37a39c61c936beb8838b4ec97641c5ce436d31978b0e7855",
+     "bytes": 372252,
+     "last_modified": "Thu, 24 Dec 2026 21:35:51 GMT",
+     "text_sha": "e03b47db83d70eedb2cde920efc6b71f55c7c9163a401d3549443489dd17fc25",
+     "title": "Land Access Rules - NMDOW",
+     "links": [
+      "AGM-SLO-SGC-Easement-Campground-Addendum-Effective-04_01_2017v → wildlife.dgf.nm.gov/download/agm-slo-sgc-easement-campground-addendum-effective-04_01_2017v/?wpdmdl=44880",
+      "report regarding PFAS at Holloman Lake → env.nm.gov/wp-content/uploads/2025/01/Holloman-Lake-PFAS-Ecology-Report_1-08-2025-1.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:45.133Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:02:41.363Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:02:41.363Z",
+   "last_ok": "2026-12-25T17:02:41.363Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:35:51 GMT"
+  },
+  "wildlife-dgf-nm-gov-hunting-maps-open-gate-program": {
+   "url": "https://wildlife.dgf.nm.gov/hunting/maps/open-gate-program/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:48.964Z",
+     "final_url": "https://wildlife.dgf.nm.gov/hunting/maps/open-gate-program/",
+     "sha256": "d9e3e5179fc91d326dd98b6cef25b1b38c5cfebd32a938f5ad7920e90fc970a9",
+     "bytes": 308761,
+     "last_modified": "Thu, 24 Dec 2026 21:36:28 GMT",
+     "text_sha": "d98b846d7d25493d4b250691380f0b758e74514899f4294cb53fa60437e22ea2",
+     "title": "Open Gate Private Lands - NMDOW",
+     "links": [
+      "16A → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/game-management-unit-map-boundaries-highres-16a.pdf",
+      "16E → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/game-management-unit-map-boundaries-highres-16e.pdf",
+      "17 → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/game-management-unit-map-boundaries-highres-17.pdf",
+      "18 → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/game-management-unit-map-boundaries-highres-18.pdf",
+      "24 → wildlife.state.nm.us/wp-content/uploads/2014/06/game-management-unit-map-boundaries-highres-24.pdf",
+      "27 → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/game-management-unit-map-boundaries-highres-27.pdf",
+      "2B → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/game-management-unit-map-boundaries-highres-2b.pdf",
+      "32 → wildlife.dgf.nm.gov/wp-content/uploads/2025/02/GMU_32.pdf",
+      "33 → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/game-management-unit-map-boundaries-highres-33.pdf",
+      "36 → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/game-management-unit-map-boundaries-highres-36.pdf",
+      "40 → wildlife.state.nm.us/wp-content/uploads/2014/06/game-management-unit-map-boundaries-highres-40.pdf",
+      "42 → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/game-management-unit-map-boundaries-highres-42.pdf",
+      "45 → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/game-management-unit-map-boundaries-highres-45.pdf",
+      "46 → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/game-management-unit-map-boundaries-highres-46.pdf",
+      "51A → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/game-management-unit-map-boundaries-highres-51.pdf",
+      "55A → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/game-management-unit-map-boundaries-highres-55a.pdf",
+      "55B → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/game-management-unit-map-boundaries-highres-55b.pdf",
+      "8 & 43 → wildlife.dgf.nm.gov/wp-content/uploads/2014/06/game-management-unit-map-boundaries-highres-43.pdf",
+      "KMZ File → wildlife.state.nm.us/download/hunting/maps/open-gate/kmz/Open-Gate-OG155-Weatherby-Ranch.kmz"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:48.964Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:02:45.060Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:02:45.060Z",
+   "last_ok": "2026-12-25T17:02:45.060Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:36:28 GMT"
+  },
+  "wildlife-dgf-nm-gov-hunting-maps-pronghorn-private-lands": {
+   "url": "https://wildlife.dgf.nm.gov/hunting/maps/pronghorn-private-lands/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:52.757Z",
+     "final_url": "https://wildlife.dgf.nm.gov/hunting/maps/pronghorn-private-lands/",
+     "sha256": "67c2a35e76b86ef4bc0b10ca60c3b032508f9e67850bb284b16b866444a1c78d",
+     "bytes": 278790,
+     "last_modified": "Thu, 24 Dec 2026 21:46:34 GMT",
+     "text_sha": "1b2c7a06642cc46f37015ea742fab17636cf3fc39fa05daf7e284d99c360ce0d",
+     "title": "Pronghorn Private Lands - NMDOW",
+     "links": [
+      "PCRP Application (updated 02-20-2026) → wildlife.dgf.nm.gov/download/pcrp-application/?wpdmdl=44965",
+      "Ranch Wide Program Application (Updated 02-20-2026) → wildlife.dgf.nm.gov/download/ranch-wide-program-application/?wpdmdl=44969"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:52.757Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:02:48.822Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:02:48.822Z",
+   "last_ok": "2026-12-25T17:02:48.822Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:46:34 GMT"
+  },
+  "wildlife-dgf-nm-gov-hunting-maps-unitized-ranch": {
+   "url": "https://wildlife.dgf.nm.gov/hunting/maps/unitized-ranch/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:56.624Z",
+     "final_url": "https://wildlife.dgf.nm.gov/hunting/maps/unitized-ranch/",
+     "sha256": "36c8e8c73b5e6ae82e0ed41d70912b2a2cc902b1df7bcf25deed2269e131f5ec",
+     "bytes": 257256,
+     "last_modified": "Thu, 24 Dec 2026 21:46:34 GMT",
+     "text_sha": "730e6fe620f76fd8019d8c8cbcca1f52ce7e6498d225ab6bd90aa0421c377d61",
+     "title": "State Lands & Unitization - NMDOW",
+     "links": [
+      "3 Rivers 2026-2027 (GMU 36) → wildlife.dgf.nm.gov/download/3-rivers/?wpdmdl=52363",
+      "Armstrong Unitization 2026-2027 (GMU 37) → wildlife.dgf.nm.gov/download/armstrong-unitization-agreement/?wpdmdl=44971",
+      "Brown Brothers Ranch Unitization 2026-2027 (GMU 32) → wildlife.dgf.nm.gov/download/brown-brothers-ranch-unitization-agreement/?wpdmdl=44972",
+      "Carey Well Ranch Unitization 2026-2027 (GMU 18 & 38) → wildlife.dgf.nm.gov/download/carey-well-ranch-unitization-agreement/?wpdmdl=44973",
+      "I Bar X Unitization 2026-2027 (GMU 36) → wildlife.dgf.nm.gov/download/i-bar-x-unitization-agreement/?wpdmdl=44976",
+      "Pajarito Unitization 2026-2027 (GMUs 32 and 36) → wildlife.dgf.nm.gov/download/pajarito-unitization-agreement/?wpdmdl=44977",
+      "Stoval Unitization 2026-2027 (GMU 39) → wildlife.dgf.nm.gov/download/stoval-unitization-agreement/?wpdmdl=44978"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:56.624Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:02:52.664Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:02:52.664Z",
+   "last_ok": "2026-12-25T17:02:52.664Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Thu, 24 Dec 2026 21:46:34 GMT"
+  }
+ }
+}

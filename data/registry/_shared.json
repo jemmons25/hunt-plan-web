@@ -1,0 +1,223 @@
+{
+ "slug": "_shared",
+ "state": "All states",
+ "st": null,
+ "generatedBy": "scripts/build-registry.mjs",
+ "filesRead": 0,
+ "sources": [
+  {
+   "id": "usfs-mvum",
+   "title": "USFS MVUM",
+   "url": "https://apps.fs.usda.gov/ArcX/rest/services/EDW/EDW_MVUM_01/MapServer",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "blm-public-land-access-data",
+   "title": "BLM Public Land Access Data",
+   "url": "https://www.blm.gov/programs/recreation/recreation-programs/travel-and-transportation/public-lands-access-data",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "blm-gis-data",
+   "title": "BLM GIS Data",
+   "url": "https://www.blm.gov/services/geospatial/GISData",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "usgs-geospatial-dataset-guide",
+   "title": "USGS geospatial dataset guide",
+   "url": "https://ghsc.code-pages.usgs.gov/lhp/wildcat/resources/datasets.html",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "landfire-elevation",
+   "title": "LANDFIRE elevation",
+   "url": "https://landfire.gov/topographic/elevation",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "noaa-daily-normals",
+   "title": "NOAA daily normals",
+   "url": "https://www.ncei.noaa.gov/access/search/datasets/normals-daily-1991-2020/",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "noaa-ncei-normals",
+   "title": "NOAA NCEI normals",
+   "url": "https://www.ncei.noaa.gov/access/us-climate-normals/index.html",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "usgs-nlcd",
+   "title": "USGS NLCD",
+   "url": "https://www.usgs.gov/centers/eros/science/annual-nlcd-data-access",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "usgs-pad-us-overview",
+   "title": "USGS PAD-US overview",
+   "url": "https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-overview",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "usgs-pad-us-web-services",
+   "title": "USGS PAD-US web services",
+   "url": "https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-web-services",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,654 @@
+{
+ "_about": "Hand-kept list of official pages to watch, one list a state (and _shared for federal pages). scripts/build-registry.mjs merges it with the files the site's data was read from. status is official-public or official-public-archive (an older year, not checked weekly). release_window only when the agency itself states one, with its words and address.",
+ "states": {
+  "alaska": [
+   {
+    "title": "ADFG Harvest Information",
+    "url": "https://secure.wildlife.alaska.gov/DWC/HarvestInformation",
+    "status": "official-public"
+   },
+   {
+    "title": "ADFG Harvest Lookup",
+    "url": "https://secure.wildlife.alaska.gov/DWC/HarvestInformation/HarvestLookup",
+    "status": "official-public"
+   },
+   {
+    "title": "ADFG drawing permits",
+    "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.drawmoreinfo",
+    "status": "official-public"
+   },
+   {
+    "title": "ADFG hunting maps",
+    "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntingmaps.main",
+    "status": "official-public"
+   },
+   {
+    "title": "2027-2028 Alaska Drawing Permit Hunt Supplement",
+    "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2027-2028-draw-supplement.pdf",
+    "status": "official-public",
+    "feeds": [
+     "hunts",
+     "deadlines",
+     "fees",
+     "draw results",
+     "rules"
+    ],
+    "release_window": {
+     "text": "Drawing results will be announced on the third Friday of February.",
+     "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2027-2028-draw-supplement.pdf"
+    }
+   }
+  ],
+  "arizona": [
+   {
+    "title": "AZGFD survey harvest and draw odds",
+    "url": "https://www.azgfd.com/hunting/hunt-draw-and-licenses/harvest-reporting/",
+    "status": "official-public"
+   },
+   {
+    "title": "AZGFD 2025 elk harvest summary",
+    "url": "https://azgfd-live-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/09/04131725/2025-AZ-Elk-Harvest-Summary.pdf",
+    "status": "official-public"
+   },
+   {
+    "title": "AZGFD where to hunt",
+    "url": "https://www.azgfd.com/hunting/where-to-hunt/",
+    "status": "official-public"
+   },
+   {
+    "title": "AZGFD unit page guide",
+    "url": "https://www.azgfd.com/2026/08/19/plan-your-next-hunt-on-azgfds-website/",
+    "status": "official-public"
+   }
+  ],
+  "california": [
+   {
+    "title": "CDFW drawing statistics",
+    "url": "https://wildlife.ca.gov/Licensing/Statistics/Big-Game-Drawing",
+    "status": "official-public"
+   },
+   {
+    "title": "CDFW 2025 deer harvest",
+    "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=245246",
+    "status": "official-public"
+   },
+   {
+    "title": "CDFW elk hunting",
+    "url": "https://wildlife.ca.gov/Hunting/Elk",
+    "status": "official-public"
+   },
+   {
+    "title": "CDFW elk age and harvest",
+    "url": "https://wildlife.ca.gov/Conservation/Mammals/Elk/Harvest-Data",
+    "status": "official-public"
+   },
+   {
+    "title": "CDFW elk management",
+    "url": "https://wildlife.ca.gov/Conservation/Mammals/Elk",
+    "status": "official-public"
+   },
+   {
+    "title": "CDFW hunting digest",
+    "url": "https://wildlife.ca.gov/Publications/Hunting-Digest",
+    "status": "official-public"
+   },
+   {
+    "title": "CDFW GIS maps",
+    "url": "https://wildlife.ca.gov/Data/GIS/IMAPS",
+    "status": "official-public"
+   },
+   {
+    "title": "CDFW SHARE",
+    "url": "https://wildlife.ca.gov/Hunting/SHARE",
+    "status": "official-public"
+   },
+   {
+    "title": "CDFW big game licensing and drawing page",
+    "url": "https://wildlife.ca.gov/Licensing/Hunting/Big-Game",
+    "status": "official-public",
+    "feeds": [
+     "fees",
+     "deadlines",
+     "rules"
+    ],
+    "release_window": {
+     "text": "Drawing results will be available ten business days after the June 2 drawing application deadline.",
+     "url": "https://wildlife.ca.gov/Licensing/Hunting/Big-Game"
+    }
+   }
+  ],
+  "colorado": [
+   {
+    "title": "CPW Elk statistics",
+    "url": "https://cpw.state.co.us/activities/hunting/big-game/hunting-elk/elk-statistics",
+    "status": "official-public"
+   },
+   {
+    "title": "CPW Maps GIS",
+    "url": "https://cpw.state.co.us/maps-and-gis",
+    "status": "official-public"
+   },
+   {
+    "title": "CPW Where to Hunt / Hunting Atlas",
+    "url": "https://cpw.state.co.us/activities/hunting/where-hunt",
+    "status": "official-public"
+   },
+   {
+    "title": "CPW walk-in access",
+    "url": "https://cpw.state.co.us/activities/hunting/where-hunt/walk-access-program",
+    "status": "official-public"
+   },
+   {
+    "title": "CPW state trust land finder",
+    "url": "https://cpw.state.co.us/stl-finder",
+    "status": "official-public"
+   }
+  ],
+  "idaho": [
+   {
+    "title": "IDFG Hunt Planner",
+    "url": "https://idfg.idaho.gov/ifwis/huntplanner/",
+    "status": "official-public"
+   },
+   {
+    "title": "IDFG example controlled elk hunt",
+    "url": "https://idfg.idaho.gov/ifwis/huntPlanner/hunt/70186",
+    "status": "official-public"
+   },
+   {
+    "title": "IDFG example unit",
+    "url": "https://fishgame.idaho.gov/ifwis/huntplanner/unit.aspx?ID=1",
+    "status": "official-public"
+   },
+   {
+    "title": "IDFG Odd Finder",
+    "url": "https://idfg.idaho.gov/ifwis/huntplanner/oddfinder.aspx",
+    "status": "official-public"
+   },
+   {
+    "title": "IDFG Access Yes",
+    "url": "https://idfg.idaho.gov/access/yes",
+    "status": "official-public"
+   }
+  ],
+  "montana": [
+   {
+    "title": "FWP hunt by species",
+    "url": "https://fwp.mt.gov/hunt/by-species/",
+    "status": "official-public"
+   },
+   {
+    "title": "FWP regulations",
+    "url": "https://fwp.mt.gov/hunt/regulations",
+    "status": "official-public"
+   },
+   {
+    "title": "FWP drawing statistics",
+    "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/drawing-statistics",
+    "status": "official-public"
+   },
+   {
+    "title": "FWP elk management report",
+    "url": "https://fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/elk-management-plan/elk-management-report-intro.pdf",
+    "status": "official-public"
+   },
+   {
+    "title": "FWP block management maps",
+    "url": "https://fwp.mt.gov/hunt/access/blockmanagement/guide-maps",
+    "status": "official-public"
+   },
+   {
+    "title": "FWP elk regulations page",
+    "url": "https://fwp.mt.gov/hunt/regulations/elk",
+    "status": "official-public",
+    "feeds": [
+     "hunts",
+     "fees",
+     "rules"
+    ],
+    "release_window": {
+     "text": "Elk regulations are typically posted late February.",
+     "url": "https://fwp.mt.gov/hunt/regulations/elk"
+    }
+   },
+   {
+    "title": "FWP deer regulations page",
+    "url": "https://fwp.mt.gov/hunt/regulations/deer",
+    "status": "official-public",
+    "feeds": [
+     "hunts",
+     "fees",
+     "rules"
+    ],
+    "release_window": {
+     "text": "Deer, elk and antelope regulations are typically posted late February.",
+     "url": "https://fwp.mt.gov/hunt/regulations/deer"
+    }
+   },
+   {
+    "title": "FWP antelope regulations page",
+    "url": "https://fwp.mt.gov/hunt/regulations/antelope",
+    "status": "official-public",
+    "feeds": [
+     "hunts",
+     "fees",
+     "rules"
+    ],
+    "release_window": {
+     "text": "Antelope regulations are typically posted late February.",
+     "url": "https://fwp.mt.gov/hunt/regulations/antelope"
+    }
+   },
+   {
+    "title": "FWP moose regulations page",
+    "url": "https://fwp.mt.gov/hunt/regulations/moose",
+    "status": "official-public",
+    "feeds": [
+     "hunts",
+     "fees",
+     "rules"
+    ],
+    "release_window": {
+     "text": "Moose, Bighorn Sheep and Mountain Goat regulations are typically posted late February.",
+     "url": "https://fwp.mt.gov/hunt/regulations/moose"
+    }
+   },
+   {
+    "title": "FWP bighorn sheep regulations page",
+    "url": "https://fwp.mt.gov/hunt/regulations/bighorn-sheep",
+    "status": "official-public",
+    "feeds": [
+     "hunts",
+     "fees",
+     "rules"
+    ],
+    "release_window": {
+     "text": "Bighorn Sheep regulations are typically posted late February.",
+     "url": "https://fwp.mt.gov/hunt/regulations/bighorn-sheep"
+    }
+   },
+   {
+    "title": "FWP mountain goat regulations page",
+    "url": "https://fwp.mt.gov/hunt/regulations/mountain-goat",
+    "status": "official-public",
+    "feeds": [
+     "hunts",
+     "fees",
+     "rules"
+    ],
+    "release_window": {
+     "text": "Moose, Bighorn Sheep and Mountain Goat regulations are typically posted late February.",
+     "url": "https://fwp.mt.gov/hunt/regulations/mountain-goat"
+    }
+   },
+   {
+    "title": "FWP black bear regulations page",
+    "url": "https://fwp.mt.gov/hunt/regulations/black-bear",
+    "status": "official-public",
+    "feeds": [
+     "hunts",
+     "fees",
+     "rules"
+    ],
+    "release_window": {
+     "text": "Black Bear regulations are typically posted late February.",
+     "url": "https://fwp.mt.gov/hunt/regulations/black-bear"
+    }
+   },
+   {
+    "title": "FWP mountain lion regulations page",
+    "url": "https://fwp.mt.gov/hunt/regulations/mountain-lion",
+    "status": "official-public",
+    "feeds": [
+     "hunts",
+     "fees",
+     "rules"
+    ],
+    "release_window": {
+     "text": "Mountain Lion regulations are typically posted late February.",
+     "url": "https://fwp.mt.gov/hunt/regulations/mountain-lion"
+    }
+   },
+   {
+    "title": "FWP bison regulations page",
+    "url": "https://fwp.mt.gov/hunt/regulations/bison",
+    "status": "official-public",
+    "feeds": [
+     "hunts",
+     "fees",
+     "rules"
+    ],
+    "release_window": {
+     "text": "Bison regulations are typically posted early March.",
+     "url": "https://fwp.mt.gov/hunt/regulations/bison"
+    }
+   },
+   {
+    "title": "FWP turkey regulations page",
+    "url": "https://fwp.mt.gov/hunt/regulations/turkey",
+    "status": "official-public",
+    "feeds": [
+     "hunts",
+     "fees",
+     "rules"
+    ],
+    "release_window": {
+     "text": "Turkey regulations are typically posted early March.",
+     "url": "https://fwp.mt.gov/hunt/regulations/turkey"
+    }
+   }
+  ],
+  "nevada": [
+   {
+    "title": "NDOW Hunt Statistics",
+    "url": "https://www.ndow.org/blog/hunt-statistics/",
+    "status": "official-public"
+   },
+   {
+    "title": "NDOW elk statistics historical definitions",
+    "url": "https://ndow-production-media.s3-us-gov-west-1.amazonaws.com/wp-content/uploads/2023/02/2022-Elk-Harvest-by-Unit-Group.pdf",
+    "status": "official-public"
+   },
+   {
+    "title": "NDOW 2024 example elk data",
+    "url": "https://ndow-production-media.s3-us-gov-west-1.amazonaws.com/wp-content/uploads/2025/06/2024-Elk-Harvest-by-Unit-Group.pdf",
+    "status": "official-public"
+   },
+   {
+    "title": "NDOW planning resources / HuntNV",
+    "url": "https://www.ndow.org/blog/top-10-big-game-resources/",
+    "status": "official-public"
+   },
+   {
+    "title": "NDOW biologist sheets",
+    "url": "https://www.ndow.org/blog/hunt-information-sheets/",
+    "status": "official-public"
+   },
+   {
+    "title": "NDOW boundaries",
+    "url": "https://www.ndow.org/blog/hunt-unit-boundaries/",
+    "status": "official-public"
+   }
+  ],
+  "new-mexico": [
+   {
+    "title": "NMDOW draw odds how draw works",
+    "url": "https://wildlife.dgf.nm.gov/hunting/applications-and-draw-information/how-new-mexico-draw-works/",
+    "status": "official-public"
+   },
+   {
+    "title": "NMDOW harvest reports",
+    "url": "https://wildlife.dgf.nm.gov/hunting/harvest-reporting-information/",
+    "status": "official-public"
+   },
+   {
+    "title": "NMDOW 2021-22 elk report",
+    "url": "https://wildlife.dgf.nm.gov/download/2021-2022-elk-harvest-report/",
+    "status": "official-public-archive"
+   },
+   {
+    "title": "NMDOW elk overview",
+    "url": "https://wildlife.dgf.nm.gov/hunting/information-by-animal/big-game/elk/",
+    "status": "official-public"
+   },
+   {
+    "title": "NMDOW GMU maps",
+    "url": "https://wildlife.dgf.nm.gov/hunting/maps/big-game-unit-maps-pdfs/",
+    "status": "official-public"
+   }
+  ],
+  "oregon": [
+   {
+    "title": "ODFW harvest statistics",
+    "url": "https://myodfw.com/articles/big-game-hunting-harvest-statistics",
+    "status": "official-public"
+   },
+   {
+    "title": "ODFW 2025 any legal weapon elk harvest",
+    "url": "https://myodfw.com/sites/default/files/2026-04/Elk_Any_Legal_Weapon_Harvest_Summary.pdf",
+    "status": "official-public"
+   },
+   {
+    "title": "ODFW point reports",
+    "url": "https://myodfw.com/articles/point-summary-reports",
+    "status": "official-public"
+   },
+   {
+    "title": "ODFW big game statistics",
+    "url": "https://myodfw.com/articles/big-game-hunting-statistics",
+    "status": "official-public"
+   },
+   {
+    "title": "ODFW controlled hunt navigation",
+    "url": "https://myodfw.com/articles/controlled-hunt-navigation",
+    "status": "official-public"
+   },
+   {
+    "title": "ODFW Hunt Planning",
+    "url": "https://myodfw.com/hunt-planning-resources",
+    "status": "official-public"
+   },
+   {
+    "title": "ODFW hunting access map",
+    "url": "https://myodfw.com/articles/hunting-access-map",
+    "status": "official-public"
+   },
+   {
+    "title": "ODFW big game hunting",
+    "url": "https://myodfw.com/big-game-hunting",
+    "status": "official-public"
+   },
+   {
+    "title": "ODFW how to check and earn preference points",
+    "url": "https://myodfw.com/articles/how-check-and-earn-preference-points",
+    "status": "official-public"
+   },
+   {
+    "title": "ODFW legal hunting methods and weapon restrictions",
+    "url": "https://myodfw.com/articles/legal-hunting-methods-and-weapon-restrictions",
+    "status": "official-public"
+   },
+   {
+    "title": "Oregon hunting regulations (eRegulations, the agency's web copy)",
+    "url": "https://www.eregulations.com/oregon/hunting",
+    "status": "official-public"
+   },
+   {
+    "title": "ODFW Wildlife Management Units layer",
+    "url": "https://nrimp.dfw.state.or.us/arcgis/rest/services/ODFW_Admin/WildlifeManagementUnits/FeatureServer/0",
+    "status": "official-public"
+   },
+   {
+    "title": "ODFW Eastern Oregon Deer Hunt Areas layer",
+    "url": "https://nrimp.dfw.state.or.us/arcgis/rest/services/ORHAM/ODFW_Eastern_Oregon_Deer_Hunt_Areas/FeatureServer/0",
+    "status": "official-public"
+   },
+   {
+    "title": "ODFW fishing and hunting regulations (every booklet)",
+    "url": "https://myodfw.com/articles/oregon-fishing-hunting-regulations-and-updates",
+    "status": "official-public",
+    "feeds": [
+     "hunts",
+     "deadlines",
+     "fees",
+     "rules"
+    ]
+   },
+   {
+    "title": "2026 Oregon Big Game Hunting Regulations",
+    "url": "https://www.eregulations.com/assets/docs/resources/OR/26ORHD_LR3.pdf",
+    "status": "official-public",
+    "feeds": [
+     "hunts",
+     "deadlines",
+     "fees",
+     "rules"
+    ]
+   },
+   {
+    "title": "2027 Oregon Big Game Hunting Regulations",
+    "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+    "status": "official-public",
+    "feeds": [
+     "hunts",
+     "deadlines",
+     "fees",
+     "rules"
+    ]
+   }
+  ],
+  "utah": [
+   {
+    "title": "DWR maps and tables",
+    "url": "https://wildlife.utah.gov/maps",
+    "status": "official-public"
+   },
+   {
+    "title": "DWR draw odds archive",
+    "url": "https://wildlife.utah.gov/biggame/odds",
+    "status": "official-public"
+   },
+   {
+    "title": "DWR annual big game report 2024",
+    "url": "https://wildlife.utah.gov/pdf/annual-reports/big-game/24_bg_report.pdf",
+    "status": "official-public"
+   },
+   {
+    "title": "DWR annual big game report 2025-26",
+    "url": "https://wildlife.utah.gov/pdf/annual-reports/big-game/25_bg_report.pdf",
+    "status": "official-public"
+   },
+   {
+    "title": "DWR Hunt Planner",
+    "url": "https://dwrapps.utah.gov/huntboundary/hbstart?HN=EA1240",
+    "status": "official-public"
+   },
+   {
+    "title": "DWR herd management example",
+    "url": "https://wildlife.utah.gov/pdf/bg/plans/elk_23_24_25.pdf",
+    "status": "official-public"
+   },
+   {
+    "title": "DWR walk-in access",
+    "url": "https://wildlife.utah.gov/walkinaccess",
+    "status": "official-public"
+   }
+  ],
+  "washington": [
+   {
+    "title": "WDFW harvest reports",
+    "url": "https://wdfw.wa.gov/hunting/management/game-harvest",
+    "status": "official-public"
+   },
+   {
+    "title": "WDFW Hunt Planner",
+    "url": "https://geodataservices.wdfw.wa.gov/hunt-planner/",
+    "status": "official-public"
+   },
+   {
+    "title": "WDFW historical special hunt draw example",
+    "url": "https://wdfw.wa.gov/sites/default/files/2021-03/2020_ms_elk_general_drawing_results_by_hunt_choice.pdf",
+    "status": "official-public-archive"
+   },
+   {
+    "title": "WDFW private access",
+    "url": "https://privatelands.wdfw.wa.gov/private_lands/search.php",
+    "status": "official-public"
+   },
+   {
+    "title": "WDFW 2026 regulations example",
+    "url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+    "status": "official-public"
+   },
+   {
+    "title": "2026 Washington Big Game Hunting Regulations",
+    "url": "https://www.eregulations.com/assets/docs/resources/WA/26WAHD_LR2.pdf",
+    "status": "official-public",
+    "feeds": [
+     "hunts",
+     "deadlines",
+     "fees",
+     "rules"
+    ],
+    "release_window": {
+     "text": "Results for deer, elk, mountain goat, bighorn sheep, moose, and turkey will be available by the end of June.",
+     "url": "https://www.eregulations.com/assets/docs/resources/WA/26WAHD_LR2.pdf"
+    }
+   }
+  ],
+  "wyoming": [
+   {
+    "title": "WGFD Hunt Planner",
+    "url": "https://wgfd.wyo.gov/HuntPlanner",
+    "status": "official-public"
+   },
+   {
+    "title": "WGFD Harvest Reports and Surveys",
+    "url": "https://wgfd.wyo.gov/hunting-trapping/harvest-reports-surveys",
+    "status": "official-public"
+   },
+   {
+    "title": "WGFD 2026 hunt forecast",
+    "url": "https://wgfd.wyo.gov/news-events/2026-wyoming-game-and-fish-hunt-forecast",
+    "status": "official-public"
+   },
+   {
+    "title": "WGFD Hunter Management Areas",
+    "url": "https://wgfd.wyo.gov/Public-Access/Hunter-Management-Areas",
+    "status": "official-public"
+   }
+  ],
+  "_shared": [
+   {
+    "title": "USGS PAD-US overview",
+    "url": "https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-overview",
+    "status": "official-public"
+   },
+   {
+    "title": "USGS PAD-US web services",
+    "url": "https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-web-services",
+    "status": "official-public"
+   },
+   {
+    "title": "BLM Public Land Access Data",
+    "url": "https://www.blm.gov/programs/recreation/recreation-programs/travel-and-transportation/public-lands-access-data",
+    "status": "official-public"
+   },
+   {
+    "title": "BLM GIS Data",
+    "url": "https://www.blm.gov/services/geospatial/GISData",
+    "status": "official-public"
+   },
+   {
+    "title": "USFS MVUM",
+    "url": "https://apps.fs.usda.gov/ArcX/rest/services/EDW/EDW_MVUM_01/MapServer",
+    "status": "official-public"
+   },
+   {
+    "title": "USGS NLCD",
+    "url": "https://www.usgs.gov/centers/eros/science/annual-nlcd-data-access",
+    "status": "official-public"
+   },
+   {
+    "title": "LANDFIRE elevation",
+    "url": "https://landfire.gov/topographic/elevation",
+    "status": "official-public"
+   },
+   {
+    "title": "USGS geospatial dataset guide",
+    "url": "https://ghsc.code-pages.usgs.gov/lhp/wildcat/resources/datasets.html",
+    "status": "official-public"
+   },
+   {
+    "title": "NOAA NCEI normals",
+    "url": "https://www.ncei.noaa.gov/access/us-climate-normals/index.html",
+    "status": "official-public"
+   },
+   {
+    "title": "NOAA daily normals",
+    "url": "https://www.ncei.noaa.gov/access/search/datasets/normals-daily-1991-2020/",
+    "status": "official-public"
+   }
+  ]
+ }
+}
