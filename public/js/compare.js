@@ -189,7 +189,7 @@ async function init(root) {
       const l = c.P.low(resFor(c));
       return l.skip && !l.printed ? muted(l.skip) : `Lowest level drawn: ${esc(l.printed || l.value)}${l.year ? ` <span class="small">(${esc(l.year)})</span>` : ''}`;
     })],
-    ['Harvest success', pro((c) => (isNum(c.h.harvestSuccess) ? fmtPct(c.h.harvestSuccess) : 'Data unavailable'), (c) => (c.P.harvest.skip ? muted(c.P.harvest.skip) : `${esc(c.P.harvest.value)}%${c.P.harvest.year ? ` <span class="small">(${esc(c.P.harvest.year)})</span>` : ''}`))],
+    ['Harvest success', pro((c) => (isNum(c.h.harvestSuccess) ? fmtPct(c.h.harvestSuccess) : 'Data unavailable'), (c) => (c.P.harvest.skip ? muted(c.P.harvest.skip) : `${esc(c.P.harvest.value)}%${c.P.harvest.year ? ` <span class="small">(${esc(c.P.harvest.year)})</span>` : ''}${c.P.harvest.note ? `<br><span class="small">${esc(c.P.harvest.note)}</span>` : ''}`))],
   ];
   /** The days each pair is open at once, from the printed dates (only hunts of the same data year). */
   function overlapNote(cols) {

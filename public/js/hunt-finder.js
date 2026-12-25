@@ -974,7 +974,7 @@ async function init(root) {
     const miss = `<span class="hp-locked-cell">${esc(notPublishedBy(F.agency))}</span>`;
     return `${fitCardHTML(F)}<dl class="hf-stats">
       ${s.hasPoints ? `<div><dt>Lowest points drawn last year</dt><dd>${low.printed ? esc(low.printed) : low.skip ? miss : esc(low.value)}</dd></div>` : ''}
-      <div><dt>Harvest success</dt><dd>${hs.skip ? miss : `${esc(hs.value)}%${hs.year ? ` <span class="small">(${esc(hs.year)})</span>` : ''}`}</dd></div>
+      <div><dt>Harvest success</dt><dd>${hs.skip ? miss : `${esc(hs.value)}%${hs.year ? ` <span class="small">(${esc(hs.year)})</span>` : ''}${hs.note ? `<span class="hf-hint">${esc(hs.note)}</span>` : ''}`}</dd></div>
       <div><dt>Public land</dt><dd>${pl.skip ? miss : `${esc(pl.value)}%${pl.measured ? ' <span class="small">(measured by HuntPlan)</span>' : ''}`}</dd></div>
     </dl>`;
   }

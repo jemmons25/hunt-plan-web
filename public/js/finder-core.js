@@ -538,7 +538,7 @@ export function westernPaidView(paid, state) {
         ? { skip: `${agency} prints “${text.lowp}”, not one number`, printed: text.lowp, year: text.y }
         : { skip: `${agency} prints no lowest point level drawn for this hunt` };
     },
-    harvest: isNum(paid.hs) ? { value: paid.hs, year: paid.hsy ?? null } : { skip: why(paid.hsw) },
+    harvest: isNum(paid.hs) ? { value: paid.hs, year: paid.hsy ?? null, note: paid.hsn || '' } : { skip: why(paid.hsw) },
     publicLand: isNum(paid.pl) ? { value: paid.pl } : isNum(paid.plm) ? { value: paid.plm, measured: true, label: paid.plml || null } : { skip: why(paid.plw) },
     report: (key, res) => (key === 'applicants' ? poolsFor(paid, res).map((p) => p.a) : (paid.rp || {})[key]),
     grades: paid.gr || [],

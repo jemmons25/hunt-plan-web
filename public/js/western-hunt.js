@@ -180,8 +180,16 @@ function harvestBlock(f) {
     out.push(`<dl class="facts facts-tight">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>${small(h.match ? `Matched: ${h.match}` : '')}${srcLine(h.source)}`);
   }
   if (!blank(f.harvest_success_published)) out.push(`<p><strong>Success rate (as published${year ? `, ${esc(year)}` : ''}):</strong> ${isNum(f.harvest_success_published) ? pct(f.harvest_success_published) : txt(f.harvest_success_published)}</p>`);
+  if (isNum(f.harvest_success_worked_out)) out.push(`<p><strong>Success rate (worked out${year ? `, ${esc(year)}` : ''}):</strong> ${pct(f.harvest_success_worked_out)}</p>`);
+  if (Array.isArray(f.harvest_lines) && f.harvest_lines.length > 1) { // Wyoming: a line for each area, residency and kind of deer
+    const RES = { all: 'Everyone', R: 'Residents', NR: 'Nonresidents' };
+    out.push(table(['Hunt area', 'Hunters', 'Taken', 'Hunter days', 'Success'], f.harvest_lines.map((l) => [
+      esc([l.area, l.kind, l.residency !== 'all' && RES[l.residency]].filter(Boolean).join(' · ')), int(l.hunters), int(l.taken), int(l.days), l.hunters ? pct(l.success_pct) : 'No hunters',
+    ])));
+  }
+  const shown = new Set(['harvest', 'harvest_success_published', 'harvest_success_worked_out', 'harvest_lines', 'harvest_total', ...(isNum(f.harvest_success_worked_out) ? ['harvest_success_published_reason', 'harvest_year'] : [])]);
   for (const k of keys) {
-    if (k === 'harvest' || k === 'harvest_success_published') continue;
+    if (shown.has(k)) continue;
     const v = f[k];
     // The year is on the success line; the other two are notes about our copy of the file.
     if (blank(v) || (/_year$/.test(k) && !blank(f.harvest_success_published)) || /_as_stored_by_|_found_in_/.test(k)) continue;
