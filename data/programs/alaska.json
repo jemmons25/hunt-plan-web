@@ -1,0 +1,589 @@
+{
+ "state": "alaska",
+ "checked": "2026-12-25",
+ "access": [
+  {
+   "name": "Military lands (recreation access permit)",
+   "kind": "permission",
+   "what": "Civilians may hunt on some military lands. A recreation access permit is required before entry; access can close on short notice and a fee may be charged.",
+   "who": "Residents and nonresidents",
+   "how": "Get the permit from the installation before entering (Eielson, Fort Wainwright/Donnelly via usartrak.isportsman.net, JBER via jber.recaccess.com).",
+   "cost": "\"an access fee may be charged\"",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/static/regulations/wildliferegulations/pdfs/regulations_complete.pdf",
+   "quote": "Civilians are allowed to hunt on some\nmilitary lands. Hunters must obtain\na recreation access permit prior to\nentering military lands.",
+   "page_date": "2026-07-09 (2026-2027 regulations)"
+  },
+  {
+   "name": "Joint Base Elmendorf-Richardson Management Area",
+   "kind": "permission",
+   "what": "Big game may be taken on the base only by permit; small game, fur animals and unclassified game need a military police access permit. Basic Hunter Education is required.",
+   "who": "Residents and nonresidents",
+   "how": "Get a drawing permit for big game or a military police access permit for other game.",
+   "units": "14C",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/static/regulations/wildliferegulations/pdfs/regulations_complete.pdf",
+   "quote": "with an access permit from the military police. Basic Hunter Education certification required",
+   "page_date": "2026-07-09 (2026-2027 regulations)"
+  },
+  {
+   "name": "JBER moose drawing hunts (base access fee)",
+   "kind": "permission",
+   "what": "The drawing supplement says JBER requires successful applicants to pay a $175 access fee and may require a weapon proficiency test.",
+   "who": "Hunt-specific limits apply (some JBER hunts are for veterans, qualified disabled veterans and disabled active-duty military)",
+   "how": "Draw the hunt, then meet the base's requirements.",
+   "cost": "$175 access fee",
+   "units": "14C",
+   "species": [
+    "moose"
+   ],
+   "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2027-2028-draw-supplement.pdf",
+   "quote": "pay a $175 access fee,",
+   "page_date": "2026-12-03"
+  },
+  {
+   "name": "Delta bison range and private farmland access (Delta Junction)",
+   "kind": "other",
+   "what": "The Delta Junction Bison Range is state land open to hunting. Surrounding private property needs the landowner's permission and some owners charge access fees; military land needs a Recreation Access Permit and USARTRAK check-in.",
+   "who": "Residents and nonresidents",
+   "how": "Drawing permit holders complete orientation, then use the range or get landowner or military permission.",
+   "units": "20D",
+   "species": [
+    "bison"
+   ],
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=deltabison.wherehunt",
+   "quote": "When hunting on private property you must obtain permission from landowners before entering their land. Some landowners do not allow hunting and others may charge access fees."
+  },
+  {
+   "name": "Copper River bison private-land trespass permits",
+   "kind": "permission",
+   "what": "Most bison in this hunt are on private land during the hunt period. Trespass permits may be available for some private lands and not others.",
+   "who": "Residents and nonresidents",
+   "how": "Arrange a trespass permit with the landowner before or after drawing.",
+   "species": [
+    "bison"
+   ],
+   "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2027-2028-draw-supplement.pdf",
+   "quote": "most bison are found on private lands. Trespass permits may be available for some private",
+   "page_date": "2026-12-03"
+  },
+  {
+   "name": "Regional Native Corporation lands (land use permits)",
+   "kind": "permission",
+   "what": "Native village and regional corporations are the state's largest private landowners. Hunters must contact them about land use permits and fees; some lands are closed to non-shareholders. These are private-owner programs, not ADF&G programs.",
+   "who": "Residents and nonresidents",
+   "how": "Call the corporation for your unit from the table on page 8 of the regulations.",
+   "cost": "\"land use permit and/or fees\" may be required",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/static/regulations/wildliferegulations/pdfs/regulations_complete.pdf",
+   "quote": "If you wish to hunt on\nthese private lands, you must contact\nthe appropriate land management office\nto determine if a land use permit and/or\nfees are required.",
+   "page_date": "2026-07-09 (2026-2027 regulations)"
+  },
+  {
+   "name": "Afognak and Kodiak Island private land access permits",
+   "kind": "permission",
+   "what": "Much of south and east Afognak Island and northern Kodiak Island is privately owned and subject to land use fees.",
+   "who": "Residents and nonresidents",
+   "how": "Buy an access permit from the landowner.",
+   "cost": "land use fees (amount not printed)",
+   "units": "8",
+   "species": [
+    "brown bear"
+   ],
+   "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2027-2028-draw-supplement.pdf",
+   "quote": "Much of south and east Afognak Island and northern Kodiak Island is privately owned and subject to land use fees. Access permits are available from land owners.",
+   "page_date": "2026-12-03"
+  },
+  {
+   "name": "State lands",
+   "kind": "state-land",
+   "what": "State lands are open to hunting unless closed by state, local or municipal laws. No ADF&G access program or fee is described.",
+   "who": "Residents and nonresidents",
+   "how": "Hunt under state regulations, checking local closures.",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/static/regulations/wildliferegulations/pdfs/regulations_complete.pdf",
+   "quote": "State lands are open to hunting unless\nthey are closed by state, local, or\nmunicipal laws.",
+   "page_date": "2026-07-09 (2026-2027 regulations)"
+  },
+  {
+   "name": "State Refuge lands",
+   "kind": "wildlife-area",
+   "what": "Most state game refuge lands are open to hunting, but some have access or registration requirements.",
+   "who": "Residents and nonresidents",
+   "how": "Call the nearest ADF&G office before hunting a refuge.",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/static/regulations/wildliferegulations/pdfs/regulations_complete.pdf",
+   "quote": "Most state refuge lands are open to\nhunting, but there may be access or\nregistration requirements.",
+   "page_date": "2026-07-09 (2026-2027 regulations)"
+  },
+  {
+   "name": "Creamer's Field Migratory Waterfowl Refuge",
+   "kind": "reservation",
+   "what": "Hunting and trapping are by registration only; moose hunting is typically bow and arrow or muzzleloader only.",
+   "who": "Residents and nonresidents",
+   "how": "Register with ADF&G and use the refuge hunt map.",
+   "units": "20B",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=creamersfield.access",
+   "quote": "Hunting and trapping are allowed by registration only."
+  },
+  {
+   "name": "Anchorage Coastal Wildlife Refuge",
+   "kind": "wildlife-area",
+   "what": "Only small game and deleterious exotic wildlife may be hunted; shooting or archery needs Basic Hunter Education and an ADF&G registration permit. Motorized vehicles need a permit.",
+   "who": "Residents and nonresidents",
+   "how": "Get the registration permit and carry your certificate.",
+   "season": "Sept 1-Mar 31 for shotguns and air rifles",
+   "units": "14C",
+   "species": [
+    "small game",
+    "waterfowl"
+   ],
+   "url": "https://www.adfg.alaska.gov/static/regulations/wildliferegulations/pdfs/regulations_complete.pdf",
+   "quote": "a Registration permit from ADF&G, present certification in the field upon request.",
+   "page_date": "2026-07-09 (2026-2027 regulations)"
+  },
+  {
+   "name": "Palmer Hay Flats State Game Refuge",
+   "kind": "travel-management",
+   "what": "State refuge used for waterfowl hunting, with restrictions on motorized vehicles, boats and aircraft set by the refuge General Permit.",
+   "who": "Residents and nonresidents",
+   "how": "Follow the General Permit vehicle rules.",
+   "units": "14A",
+   "species": [
+    "waterfowl"
+   ],
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=palmerhayflats.main",
+   "quote": "Waterfowl hunting, bird dog (retriever) training,"
+  },
+  {
+   "name": "Mendenhall Wetlands State Game Refuge",
+   "kind": "wildlife-area",
+   "what": "State refuge open to waterfowl hunting.",
+   "who": "Residents and nonresidents",
+   "how": "Hunt under state and refuge rules.",
+   "units": "1C",
+   "species": [
+    "waterfowl"
+   ],
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=mendenhallwetlands.main",
+   "quote": "Waterfowl hunters expend over 2,000 hunter days and take over 3,000 ducks annually on the refuge."
+  },
+  {
+   "name": "McNeil River State Game Sanctuary and Refuge",
+   "kind": "wildlife-area",
+   "what": "The sanctuary needs an ADF&G access permit (viewing). The refuge is open to hunting except brown bear.",
+   "who": "Residents and nonresidents",
+   "how": "Hunt the refuge under state rules; other activities may need a Special Area Permit.",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=mcneilriver.permits",
+   "quote": "The McNeil River State Game Refuge is closed to the hunting of brown bear but open to legal hunting and trapping of other species."
+  },
+  {
+   "name": "Dalton Highway Corridor Management Area",
+   "kind": "travel-management",
+   "what": "Five miles each side of the Dalton Highway from the Yukon River north: big game, small game and fur animals by bow and arrow only (small game also by falconry), Prudhoe Bay Closed Area closed to big game, motorized restrictions.",
+   "who": "Residents and nonresidents",
+   "how": "Hunt by bow and stop at any ADF&G check station.",
+   "units": "20, 24-26",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/static/regulations/wildliferegulations/pdfs/regulations_complete.pdf",
+   "quote": "bow and arrow only, and small game may be taken by falconry.",
+   "page_date": "2026-07-09 (2026-2027 regulations)"
+  },
+  {
+   "name": "Controlled Use Areas (motorized/aircraft access limits)",
+   "kind": "travel-management",
+   "what": "Alaska limits motorized or aircraft access for hunting in named areas, including Northeast Chichagof, Naknek, Izembek, Kenai, Kalskag, Upper Kuskokwim, Holitna-Hoholitna, Wood River, Yanert, Delta, Bison Range, Ladue River, Macomb Plateau, Glacier Mountain, Koyukuk and Paradise (also Lower Kenai, 15C). Rules differ by area; example: Kenai closes moose-hunting use of aircraft.",
+   "who": "Residents and nonresidents",
+   "how": "Read the area's rule on the unit page before planning transport.",
+   "units": "multiple (see unit pages)",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/static/regulations/wildliferegulations/pdfs/regulations_complete.pdf",
+   "quote": "2 Kenai Controlled Use Area: Unit\n15A north of the Sterling Hwy. The area is\nclosed during moose hunting season to\nthe use of aircraft for hunting moose,",
+   "page_date": "2026-07-09 (2026-2027 regulations)"
+  },
+  {
+   "name": "Anchorage-area management areas (Eagle River, Anchorage, Eklutna Lake, Chugach State Park, Birchwood)",
+   "kind": "other",
+   "what": "Hunting in these Unit 14C areas is closed except for listed species and weapons, several only by permit, some requiring hunter education or weapon certification.",
+   "who": "Residents and nonresidents",
+   "how": "Check the area rule and get the permit named for the species.",
+   "units": "14C",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/static/regulations/wildliferegulations/pdfs/regulations_complete.pdf",
+   "quote": "2 Eagle River Management Area: Eagle River drainage upstream from the Old",
+   "page_date": "2026-07-09 (2026-2027 regulations)"
+  },
+  {
+   "name": "Hunter Access Program (Pittman-Robertson Hunter Access Grant Program)",
+   "kind": "other",
+   "what": "ADF&G grants and staff work to build or repair trails, roads, parking lots, boat launches and similar facilities on public land. It does not open private land by itself.",
+   "who": "Hunters, trappers and other users; grant applicants must be public or non-profit organizations",
+   "how": "Use the completed project pages or project map to find developed access points.",
+   "size": "more than a dozen projects since 2016",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=access.hunter",
+   "map_url": "https://www.adfg.alaska.gov/index.cfm?adfg=hunteraccess.projectmap",
+   "quote": "Since 2016, Pittman-Robertson funds have been used to help construct more than a dozen Hunter Access projects on public land."
+  },
+  {
+   "name": "Private lands (Native corporation and other private land)",
+   "kind": "permission",
+   "what": "Private land needs the landowner's permission for access or hunting. ADF&G has no walk-in or paid landowner program on the pages checked.",
+   "who": "All hunters",
+   "how": "Contact the owner or Native corporation; the regulations book lists corporation phone numbers by unit.",
+   "size": "Native corporation entitlement 45.5 million acres; page on Fishing and Hunting Access says nearly 46 million acres owned by Native villages and corporations, 12% of Alaska private",
+   "units": "1-26",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=access.private",
+   "quote": "Privately owned lands require permission from the landowner to use legally in any"
+  },
+  {
+   "name": "ANCSA 17(b) easements",
+   "kind": "other",
+   "what": "Public access easements across Native corporation land to reach public land and water. Hunting is not allowed on the easement itself.",
+   "how": "Travel the easement by the allowed method to reach public land.",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=access.trails",
+   "quote": "Hunting, fishing, or any other kind of recreation is not allowed on a 17(b) easement because the underlying land belongs to the Native Corporation."
+  },
+  {
+   "name": "RS 2477 rights-of-way",
+   "kind": "other",
+   "what": "Old rights-of-way, often trails, that the public can use to cross federal, state, municipal and private land. ADF&G works with DNR to assert them.",
+   "how": "Check DNR case files for the route.",
+   "size": "Over 650 routes",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=access.trails",
+   "quote": "Over 650 routes were found to qualify under the RS 2477 statute."
+  },
+  {
+   "name": "Access brochures: Ayakulik River, Chuitna River, Karluk River",
+   "kind": "other",
+   "what": "ADF&G/DNR brochures showing where there is legal access across land held by specific Native corporations.",
+   "how": "Read the brochure and land status map for the river.",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=access.locating",
+   "quote": "ADF&G developed brochures, in conjunction with DNR, to inform users where there is legal access across lands held by specific Native corporations."
+  },
+  {
+   "name": "Critical Habitat Area special area permit for off-road vehicles (example: Dude Creek)",
+   "kind": "travel-management",
+   "what": "Off-road vehicle use of Critical Habitat Area lands requires a special area permit.",
+   "how": "Call (907) 465-4105 for the Dude Creek permit.",
+   "season": "2026-2027 regulations, effective July 1, 2026 through June 30, 2027",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/static/regulations/wildliferegulations/pdfs/regulations_complete.pdf",
+   "quote": "use of Critical Habitat Area lands requires a special area"
+  },
+  {
+   "name": "Management Areas with Hunting Restrictions",
+   "kind": "other",
+   "what": "Road-system, town and special areas with their own limits on weapons, permits, certification or vehicles (Anchorage, Eagle River, Eklutna Lake, Palmer/Wasilla, Fairbanks, Skilak Loop, Dalton Highway Corridor and others).",
+   "who": "All hunters",
+   "how": "Check the area for your unit before hunting.",
+   "size": "23 management areas linked on the page, including youth hunt areas",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntingmaps.managementareas",
+   "quote": "The area is closed to hunting except that"
+  },
+  {
+   "name": "Hunter education requirement for certain management areas and refuges",
+   "kind": "other",
+   "what": "Basic Hunter Education is required before hunting in Eagle River, Eklutna Lake, JBER and Palmer/Wasilla areas and the Anchorage Coastal and Mendenhall refuges; extra weapon courses apply in weapons restricted areas.",
+   "who": "All hunters",
+   "how": "Carry proof of certification.",
+   "season": "2026-2027 regulations, effective July 1, 2026 through June 30, 2027",
+   "units": "1C, 14A, 14C",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/static/regulations/wildliferegulations/pdfs/regulations_complete.pdf",
+   "quote": "hunters must successfully complete a Basic Hunter Education"
+  }
+ ],
+ "youth": [
+  {
+   "name": "Youth Drawing Hunts",
+   "kind": "youth-hunt",
+   "what": "Draw hunts marked Y instead of D that only youth can apply for; an adult 21 or older must go along and the bag limit counts against both.",
+   "ages": "10-17 by the starting date of the hunt",
+   "who": "Residents and nonresidents; some hunts are residents only. A nonresident youth must be with a resident parent, stepparent or legal guardian.",
+   "how": "Apply online during the draw period; Basic Hunter Education is required before the hunt.",
+   "cost": "$5 per hunt number (moose, caribou)",
+   "dates": "Apply November 1 - December 15, 2026 (5 p.m. AKST) for 2027-2028 hunts",
+   "species": [
+    "moose",
+    "caribou"
+   ],
+   "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2027-2028-draw-supplement.pdf",
+   "quote": "Youth who will be 10-17 years old by the starting date of the hunt are eligible to apply and can only hunt a youth permit while they are 10-17 years",
+   "page_date": "2026-12-03"
+  },
+  {
+   "name": "Youth general season Dall sheep hunts",
+   "kind": "season",
+   "what": "General season youth-only full-curl ram hunts in many units, ahead of the Aug 10 season; harvest ticket.",
+   "ages": "10-17",
+   "who": "Residents and nonresidents (separate bag limit lines). Nonresidents need a guide or qualifying resident relative.",
+   "how": "Get a harvest ticket and hunt with a resident adult 21 or older.",
+   "dates": "Aug 1-Aug 5, 2026",
+   "species": [
+    "dall sheep"
+   ],
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/regulations_complete.pdfF4FABFEA04F84DC3012883459CAC68B5536D84B54ADFAC1BE626F863AC94BC83/regulations_complete.pdf",
+   "quote": "youth hunt - a hunt limited to a child",
+   "page_date": "2026-07-09"
+  },
+  {
+   "name": "Yakutat Youth Hunt Management Area (Unit 5A deer)",
+   "kind": "youth-hunt",
+   "what": "Youth-only deer season, one buck, harvest ticket.",
+   "ages": "10-17",
+   "who": "Residents and nonresidents",
+   "how": "Hunt with a licensed resident adult 21 or older; Basic Hunter Education required.",
+   "dates": "Oct 15 - Oct 31",
+   "species": [
+    "deer"
+   ],
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/regulations_complete.pdfF4FABFEA04F84DC3012883459CAC68B5536D84B54ADFAC1BE626F863AC94BC83/regulations_complete.pdf",
+   "quote": "from Oct 15 - Oct 31 by youth hunters age 10-17, Basic Hunter Education is required.",
+   "page_date": "2026-07-09"
+  },
+  {
+   "name": "Kodiak Road System Management Area youth deer hunt (Unit 8)",
+   "kind": "youth-hunt",
+   "what": "Late youth-only deer season with bow, crossbow or muzzleloader; one deer, harvest ticket.",
+   "ages": "10-17",
+   "who": "Residents and nonresidents",
+   "how": "Needs hunter education and the weapon certification.",
+   "dates": "Nov 16-Dec 31",
+   "species": [
+    "deer"
+   ],
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/regulations_complete.pdfF4FABFEA04F84DC3012883459CAC68B5536D84B54ADFAC1BE626F863AC94BC83/regulations_complete.pdf",
+   "quote": "for youth hunters age 10-17 by bow and arrow,",
+   "page_date": "2026-07-09"
+  },
+  {
+   "name": "RG025 Unit 1D youth mountain goat registration hunt",
+   "kind": "youth-hunt",
+   "what": "Youth-only goat registration hunt near Haines; one goat every four regulatory years.",
+   "ages": "10 - 17",
+   "who": "Alaska residents only",
+   "how": "Get the registration permit, pass the goat ID quiz, have Basic Hunter Education, hunt with a licensed resident 21 or older.",
+   "dates": "09/15/2026 - 11/15/2026",
+   "species": [
+    "mountain goat"
+   ],
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntingmaps.find_hunt&huntnum=RG025",
+   "quote": "You must be an Alaska resident youth age 10 - 17, and you must have a Basic Hunter Education certificate."
+  },
+  {
+   "name": "Unit 20C youth moose season (registration permit RM781)",
+   "kind": "youth-hunt",
+   "what": "Youth-hunt-only moose season in Unit 20C, one bull, before the general resident season.",
+   "ages": "youth hunt: 10-17",
+   "who": "Residents only",
+   "how": "Get the registration permit online or in person beginning July 1.",
+   "dates": "Aug 25-Aug 31, 2026",
+   "species": [
+    "moose"
+   ],
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/regulations_complete.pdfF4FABFEA04F84DC3012883459CAC68B5536D84B54ADFAC1BE626F863AC94BC83/regulations_complete.pdf",
+   "quote": "Junction, Tok, Minto, and Tanana beginning July 1. Youth hunt only",
+   "page_date": "2026-07-09"
+  },
+  {
+   "name": "Hatcher Pass Youth Management Area youth small game season",
+   "kind": "season",
+   "what": "From Aug 10 to Aug 25 only youth may hunt small game in this part of Unit 14A.",
+   "ages": "17 years old or younger",
+   "how": "Go with a licensed hunter 21 or older who has hunter education if the youth does not.",
+   "dates": "August 10 to August 25",
+   "species": [
+    "small game"
+   ],
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/regulations_complete.pdfF4FABFEA04F84DC3012883459CAC68B5536D84B54ADFAC1BE626F863AC94BC83/regulations_complete.pdf",
+   "quote": "except that small game",
+   "page_date": "2026-07-09"
+  },
+  {
+   "name": "Skilak Loop Wildlife Management Area youth small game season",
+   "kind": "season",
+   "what": "Youth may hunt small game with .22 rimfire, shotgun or crossbow where adults are limited to bow or falconry; waterfowl booklet says western portion only.",
+   "ages": "17 years old or younger",
+   "how": "Go with a licensed hunter 21 or older; youth or adult must have hunter education.",
+   "dates": "Aug 10 through Mar 31",
+   "species": [
+    "small game"
+   ],
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/waterfowl.pdfD77F74C300466BB4351620EC22A444400D33A06F5838137808E472C0EB1BF96D/waterfowl.pdf",
+   "quote": "August 10 through March 31, only in the western portion of the area, and only",
+   "page_date": "2026-06-03"
+  },
+  {
+   "name": "Mendenhall Wetlands State Game Refuge youth-only waterfowl hunt",
+   "kind": "season",
+   "what": "The first two days of the waterfowl season are youth only in this Juneau refuge.",
+   "ages": "17 years of age or younger",
+   "how": "Youth and the adult (21+, hunter education) register online or in Douglas first.",
+   "dates": "September 1-2, 2026",
+   "species": [
+    "waterfowl"
+   ],
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/waterfowl.pdfD77F74C300466BB4351620EC22A444400D33A06F5838137808E472C0EB1BF96D/waterfowl.pdf",
+   "quote": "September 1-2 (first two days of season): Youth-only hunt.",
+   "page_date": "2026-06-03"
+  },
+  {
+   "name": "Big game bag limit rule for hunters under 10 (hunting on behalf of an adult)",
+   "kind": "mentored",
+   "what": "Under 10 has no big game bag limit or permits; may take big game only on behalf of a licensed adult 18+ who directly supervises. Note: the license page says the supervisor must be at least 16, the regulations say 18.",
+   "ages": "Under 10",
+   "who": "Residents and nonresidents",
+   "how": "The animal counts against the adult.",
+   "species": [
+    "big game"
+   ],
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/regulations_complete.pdfF4FABFEA04F84DC3012883459CAC68B5536D84B54ADFAC1BE626F863AC94BC83/regulations_complete.pdf",
+   "quote": "on behalf of a licensed hunter at least",
+   "page_date": "2026-07-09"
+  },
+  {
+   "name": "Youth 10-17 hunting on behalf of an adult permit holder",
+   "kind": "mentored",
+   "what": "A youth with Basic Hunter Education may hunt a permit held by a supervising adult (not for harvest tickets).",
+   "ages": "10-17 with hunter education, or under 10",
+   "how": "Adult permit holder, 18+ and licensed, supervises directly.",
+   "species": [
+    "big game"
+   ],
+   "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2027-2028-draw-supplement.pdf",
+   "quote": "under the age of 10, are allowed to hunt on behalf of an adult permit holder under the direct and",
+   "page_date": "2026-12-03"
+  },
+  {
+   "name": "Youth license rules and license prices",
+   "kind": "license",
+   "what": "Residents under 18 need no hunting license (unless proxying) and no state duck stamp. Nonresidents of any age need a license; no youth price is listed. Nonresidents also need locking tags for big game.",
+   "ages": "Resident under 18; nonresident any age",
+   "who": "Resident and nonresident",
+   "how": "Nonresidents buy a license and tags online or from a vendor.",
+   "cost": "Resident annual hunting $45.00 (18+); nonresident annual hunting $160.00; nonresident small game $60.00; state waterfowl stamp $10.00",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=license.general",
+   "quote": "Residents under the age of 18 do not need a hunting, sport fishing, or trapping license, unless they are proxying or guiding."
+  },
+  {
+   "name": "Hunter education rule for youth",
+   "kind": "education",
+   "what": "Under 18 in Units 7, 13, 14, 15 and 20: Basic Hunter Education or direct supervision of a qualified licensed hunter 18+. Required for every Youth Drawing hunt. No minimum age to take the course; designed for 10 and up. Mendenhall age cutoff is printed as under 13 in the waterfowl booklet and under 10 on the hunter education page.",
+   "ages": "Under 18",
+   "who": "Residents and nonresidents",
+   "how": "Take the course (online part plus field day).",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/regulations_complete.pdfF4FABFEA04F84DC3012883459CAC68B5536D84B54ADFAC1BE626F863AC94BC83/regulations_complete.pdf",
+   "quote": "If you are under 18 years of age, you must have either",
+   "page_date": "2026-07-09"
+  },
+  {
+   "name": "Minimum age for permits and own bag limit",
+   "kind": "other",
+   "what": "At 10 a hunter has their own big game bag limit, harvest tickets and permits; draw applicants must be 10 by the hunt start.",
+   "ages": "10 or older",
+   "who": "Residents and nonresidents",
+   "how": "Apply or get tickets in the youth's own name.",
+   "species": [
+    "big game"
+   ],
+   "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2027-2028-draw-supplement.pdf",
+   "quote": "All hunters must be 10 years of age or older by the starting date of the hunt to obtain a permit.",
+   "page_date": "2026-12-03"
+  },
+  {
+   "name": "Draw application without a license for resident youth",
+   "kind": "other",
+   "what": "Residents 17 and younger may apply for drawing hunts without holding or applying for a hunting license. No youth preference, set-aside or extra points was found beyond the Y hunts; the draw is random.",
+   "ages": "17 years of age and younger",
+   "who": "Alaska residents",
+   "how": "Apply online.",
+   "cost": "$5 per hunt number (brown bear, black bear, caribou, elk, goat, moose, sheep); $10 (bison, muskox)",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2027-2028-draw-supplement.pdf",
+   "quote": "Alaska residents 17 years of age and younger).",
+   "page_date": "2026-12-03"
+  },
+  {
+   "name": "Outdoor Youth Days",
+   "kind": "clinic",
+   "what": "Three-day day camp at Rabbit Creek Shooting Park, Anchorage: firearm safety, rifle, shotgun, archery, survival, fishing.",
+   "ages": "10-14 years old",
+   "how": "Register online from April 27, 2027; 30 students per session.",
+   "cost": "$160 per student",
+   "dates": "June 7-9 and June 14-16, 2027",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntered.youthdays",
+   "quote": "The camp is for students aged 10-14 years old."
+  },
+  {
+   "name": "Rabbit Creek Youth Shotgun League",
+   "kind": "clinic",
+   "what": "Eight-week coached clay target league at Rabbit Creek and JBER; hunter education required first.",
+   "ages": "10-15 years old",
+   "how": "Sign up with the online form.",
+   "cost": "$300",
+   "dates": "Spring league starts the week of March 22 (2027); fall sessions Sept-Nov",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntered.rcshotgunleague",
+   "quote": "Our participants are 10-15 years old."
+  },
+  {
+   "name": "YC831 Fortymile Zones 1 and 3 Youth Hunt",
+   "kind": "youth-hunt",
+   "what": "Youth drawing hunt for one caribou per lifetime, open before the registration hunt. 30 permits in both 2026-27 and 2027-28.",
+   "ages": "10-17",
+   "who": "Residents and nonresidents",
+   "how": "Draw permit; resident adult 21+ accompanies.",
+   "dates": "Aug. 1-21 (2026 and 2027)",
+   "species": [
+    "caribou"
+   ],
+   "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2027-2028-draw-supplement.pdf",
+   "quote": "Resident and nonresident youth who will be 10 to 17 years old by the starting date of the hunt are eligible"
+  },
+  {
+   "name": "National Archery in the Schools Program (NASP)",
+   "kind": "education",
+   "what": "School archery program supported by ADF&G.",
+   "ages": "4th-12th graders",
+   "who": "Students at participating schools",
+   "how": "Through a participating school.",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntered.youth",
+   "quote": "4th–12th graders"
+  },
+  {
+   "name": "Camp Habitat",
+   "kind": "other",
+   "what": "Nature and ecology day camps at Creamer's Field, Fairbanks, co-sponsored by ADF&G. Not a hunting course.",
+   "ages": "4-11",
+   "who": "Not limited by residency on the page",
+   "how": "Register on the Friends of Creamer's Field website.",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=outdooreducation.camphabitat",
+   "quote": "Nature Education & Ecology Camps for Youth Aged 4–11"
+  },
+  {
+   "name": "Alaskans Afield",
+   "kind": "clinic",
+   "what": "Hands-on hunting, shooting and outdoor classes for youth and adults; schedules by community.",
+   "ages": "Youth and adults (no ages printed)",
+   "who": "Not limited by residency on the page",
+   "how": "Pre-register and pay per class.",
+   "cost": "Cost per class varies",
+   "species": [],
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=outdooreducation.alaskansafield",
+   "quote": "Classes are designed for both youth and adults."
+  }
+ ]
+}

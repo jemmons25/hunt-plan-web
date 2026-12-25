@@ -1,0 +1,660 @@
+{
+ "state": "idaho",
+ "checked": "2026-12-25",
+ "access": [
+  {
+   "name": "Access Yes!",
+   "kind": "walk-in",
+   "what": "Fish and Game pays willing landowners to allow access to private land, or through it to public land. Each property sets its own terms (limits, contact, dates, activities).",
+   "who": "Hunters and anglers",
+   "how": "Pick a property from the list, map or regional guide and follow its access requirements.",
+   "size": "about 328,000 acres of private property enrolled as of August 2026",
+   "units": "2026 guide covers: 4, 6, 8, 13, 14, 18, 22, 23, 24, 31, 32, 32A, 39, 41 (Panhandle/Clearwater/Southwest); 44-49, 52, 54, 56, 57 (Magic Valley); 30, 30A, 50, 58, 60, 60A, 61, 62, 63A, 65, 66, 67, 69, 71, 72, 73, 73A, 75, 76 (Southeast/Upper Snake/Salmon)",
+   "species": [],
+   "url": "https://idfg.idaho.gov/access/yes",
+   "map_url": "https://idfg.idaho.gov/ifwis/huntplanner/yes/map/",
+   "quote": "Access Yes! is a program designed to improve access to private land or through private land to public land by compensating willing landowners who provide access.",
+   "page_date": "2026-08-13 (grant article with acreage)"
+  },
+  {
+   "name": "Large Tracts Program - Rayonier (legacy PotlatchDeltic)",
+   "kind": "other",
+   "what": "Lease that opens legacy PotlatchDeltic timberland, now run by Rayonier, to the public. Motorized travel only on open full-sized roads.",
+   "how": "No special hunting permit; follow Rayonier rules and posted signs. Off-road vehicles under 50 inches need a Rayonier permit.",
+   "size": "566,011 acres (authorized May 2019)",
+   "species": [],
+   "url": "https://idfg.idaho.gov/access/large-tracts/Rayonier",
+   "map_url": "https://idfg.idaho.gov/access/large-tracts/maps",
+   "quote": "PotlatchDeltic Corporation authorized Idaho Fish and Game to provide public access to 566,011 acres of private land for hunting, fishing, trapping"
+  },
+  {
+   "name": "Large Tracts Program - North Idaho Timber Group (Conditional Access Program)",
+   "kind": "other",
+   "what": "Lease with a north Idaho timber group opening private timberland to hunting, fishing and trapping. Off-road motor use is prohibited.",
+   "how": "Go in under the group's posted rules; travel by motor only on roads open to full-sized vehicles.",
+   "size": "336,630 acres (October 2019)",
+   "species": [],
+   "url": "https://idfg.idaho.gov/access/large-tracts/north-idaho-group",
+   "map_url": "https://idfg.idaho.gov/access/large-tracts/maps",
+   "quote": "Idaho Fish and Game partnered with a northern Idaho forest group to provide public access to 336,630 acres of private land"
+  },
+  {
+   "name": "Access - Idaho Endowment Partnership (state endowment trust lands)",
+   "kind": "state-land",
+   "what": "Fish and Game and the Department of Lands keep state endowment trust land open for hunting, fishing and trapping. Some areas may be restricted.",
+   "how": "Check the access area layer in the Hunt Planner Map Center.",
+   "size": "2.3 million acres",
+   "species": [],
+   "url": "https://idfg.idaho.gov/access/endowment",
+   "map_url": "https://idfg.idaho.gov/ifwis/huntplanner/mapcenter/?reference=128",
+   "quote": "State agencies ensure access to 2.3 million acres of endowment lands in Idaho"
+  },
+  {
+   "name": "Wildlife Management Areas (31 WMAs)",
+   "kind": "wildlife-area",
+   "what": "Fish and Game lands open to hunting and other use. Some WMAs close parts seasonally to protect wildlife.",
+   "how": "Check the WMA page and its Rules for Public Use before going.",
+   "size": "31 WMAs, 275 to 85,000 acres",
+   "species": [],
+   "url": "https://idfg.idaho.gov/access",
+   "map_url": "https://idfg.idaho.gov/wma",
+   "quote": "Idaho Fish and Game has 31 Wildlife Management Areas (WMAs), which range from 275 to 85,000 acres."
+  },
+  {
+   "name": "Wildlife Habitat Areas (WHAs)",
+   "kind": "wildlife-area",
+   "what": "Smaller Fish and Game parcels set aside for wildlife; each has its own priorities.",
+   "how": "Check the specific area before going.",
+   "size": "29 parcels",
+   "species": [],
+   "url": "https://idfg.idaho.gov/access",
+   "quote": "Idaho Fish and Game has 29 parcels of land set aside as Wildlife Habitat Areas."
+  },
+  {
+   "name": "WMA Upland Game Bird Permit (pheasant release areas)",
+   "kind": "wildlife-area",
+   "what": "Extra permit to hunt stocked pheasants on listed WMAs and access properties. Youth under 18 with a license or passport do not need it.",
+   "who": "Required for ages 18 and older",
+   "how": "Buy the permit with a hunting license and notch it for each bird.",
+   "season": "2026: residents Oct 15-Dec 31, nonresidents Oct 20-Dec 31",
+   "species": [
+    "pheasant"
+   ],
+   "url": "https://idfg.idaho.gov/hunt/pheasant/stocking/permit",
+   "quote": "If you plan to hunt pheasants at a Wildlife Management Area or an access agreement property where pheasants are stocked, you must have a valid hunting license and Upland Game Bird permit."
+  },
+  {
+   "name": "Sterling WMA youth and ADA hunting blind",
+   "kind": "wildlife-area",
+   "what": "WMA open to hunting, with stocked pheasants and one first-come blind reserved for youth and ADA hunters. The WMA also surrounds two private parcels that are open under WMA rules.",
+   "who": "Blind: youth and ADA hunters",
+   "how": "Arrive and use the blind first come, first served.",
+   "size": "4,106 acres",
+   "units": "68A",
+   "species": [
+    "pheasant",
+    "waterfowl",
+    "mule deer",
+    "white-tailed deer"
+   ],
+   "url": "https://idfg.idaho.gov/visit/wma/sterling",
+   "quote": "A hunting blind only for youth and ADA hunters is located at Johnson Pond. The blind is available on first come, first serve basis."
+  },
+  {
+   "name": "Boise River WMA motorized access and closures",
+   "kind": "travel-management",
+   "what": "Vehicles stay on designated routes and entry points; some roads are open only by date and part of the Cornell Segment closes Feb 1-April 14.",
+   "who": "Everyone",
+   "how": "Enter at designated points and follow the road dates.",
+   "size": "41,500 acres",
+   "season": "Boise Front road May 1-Nov 15; Charcoal road Sept 1-Dec 31",
+   "units": "39",
+   "species": [],
+   "url": "https://idfg.idaho.gov/visit/wma/boise-river",
+   "quote": "Motorized vehicles on the WMA are only allowed on designated routes and access is limited to designated entry points."
+  },
+  {
+   "name": "Fort Boise WMA day-use hours and seasonal closure",
+   "kind": "wildlife-area",
+   "what": "Day-use only (5 AM to 10 PM), interior roads closed to motors, and portions closed to entry Feb 1 to July 31.",
+   "who": "Everyone",
+   "how": "Hunt on foot within the access hours.",
+   "size": "1,548 acres",
+   "species": [
+    "waterfowl",
+    "pheasant",
+    "quail"
+   ],
+   "url": "https://idfg.idaho.gov/visit/wma/fort-boise",
+   "quote": "Fort Boise WMA is a day-use only area, with access hours from 5:00 AM"
+  },
+  {
+   "name": "Motorized Hunting Rule",
+   "kind": "travel-management",
+   "what": "In listed units, big game hunters may drive only on established roads open to full-sized vehicles. Exceptions cover game retrieval, packing camp, disabled permit holders and private land with permission.",
+   "who": "All big game hunters",
+   "how": "Stay on established roads in the listed units.",
+   "season": "Aug 30 - Nov 14",
+   "units": "29, 32, 32A, 37A, 45, 50, 51, 52, 52A, 53, 56, 58, 59, 59A, 66, 66A, 69, 73, 75, 76, 77, 78 (2026 Big Game Seasons & Rules p.105)",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn",
+    "moose",
+    "bighorn sheep",
+    "mountain goat"
+   ],
+   "url": "https://idfg.idaho.gov/hunt/access/motorized-vehicles",
+   "quote": "The motorized hunting rule applies only to big game animals, including moose, bighorn sheep and mountain goats, in designated units from August 30 through November 14."
+  },
+  {
+   "name": "Idaho Trespass Law (written permission for private land)",
+   "kind": "permission",
+   "what": "Hunting private land requires written or other lawful permission. A first trespass conviction carries a one-year license revocation.",
+   "who": "Everyone",
+   "how": "Get permission first; a permission form is on page 113 of the big game rules.",
+   "species": [],
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+   "quote": "No person shall enter or remain on private land to shoot any"
+  },
+  {
+   "name": "Landowner Appreciation Program (LAP)",
+   "kind": "ranch-permit",
+   "what": "Controlled hunt tags reserved for registered landowners; a winner may designate who gets the tag. Tags may not be sold. It does not itself open land to the public.",
+   "who": "Registered landowners (640+ acres for the first drawing; 320-639 for leftovers) and their designees; nonresident limits do not apply",
+   "how": "Landowner registers, applies May 15-June 15 (spring bear Jan 15-Feb 15) and designates the hunter.",
+   "cost": "Application fee $6.25 resident, $18.00 nonresident, per species",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn",
+    "black bear"
+   ],
+   "url": "https://idfg.idaho.gov/sites/default/files/2026_lap_brochure_web.pdf",
+   "quote": "LAP tags are made available for controlled hunts"
+  },
+  {
+   "name": "Landowner Permission Hunts (LPH)",
+   "kind": "permission",
+   "what": "Depredation hunts in chronic-damage areas. Fish and Game gives vouchers to landowners, who hand them to hunters to redeem for a tag.",
+   "who": "Eligible hunters chosen by landowners owning more than 159 acres in the hunt area; resident and nonresident fees printed",
+   "how": "Get a voucher from an eligible landowner; there is no draw application.",
+   "cost": "Application fee $6.25 resident, $18.00 nonresident (tag extra)",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn"
+   ],
+   "url": "https://idfg.idaho.gov/sites/default/files/lph_brochure_2026_final_web.pdf",
+   "quote": "Landowner Permission Hunts (LPH) are a form of"
+  },
+  {
+   "name": "Depredation Hunts",
+   "kind": "other",
+   "what": "Short-notice hunts on small areas to relieve crop damage, limited to a few hunters.",
+   "who": "Idaho residents, or a nonresident landowner residing in a contiguous state",
+   "how": "Mail the Depredation Hunt application (p.113) to the regional office; one per species per year.",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn",
+    "black bear",
+    "turkey"
+   ],
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+   "quote": "These hunts are sometimes used to relieve big game damage"
+  },
+  {
+   "name": "Godde/Kroetch Access Program",
+   "kind": "permission",
+   "what": "Private property (Godde Family and Kroetch Land and Timber) opened by permit; typically opens Aug 30 for archery deer and elk.",
+   "who": "Permit holders",
+   "how": "Get a permit in person at the Panhandle Regional Office.",
+   "season": "typically from Aug 30 (2026 reopened Sept 8 after fire delay)",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "url": "https://idfg.idaho.gov/visit/regional/panhandle/goddekroetch-access-program",
+   "quote": "Access to the property is granted by permit only, as they are available.",
+   "page_date": "2026-08-19 update article: https://idfg.idaho.gov/article/updates-goddekroetch-access-program"
+  },
+  {
+   "name": "Winchester State Park Waterfowl Hunt (Managed Hunt)",
+   "kind": "reservation",
+   "what": "Limited waterfowl hunting at Winchester Lake from six designated locations.",
+   "who": "Registered hunters; max 4 per blind",
+   "how": "Sign up in advance (up to one week ahead, three times a week).",
+   "size": "six designated hunting locations",
+   "units": "11",
+   "species": [
+    "waterfowl"
+   ],
+   "url": "https://idfg.idaho.gov/visit/regional/clearwater/winchester-state-park-waterfowl-hunt",
+   "quote": "have agreed to allow limited public hunting for all waterfowl game species on this state property in Game Management Unit 11",
+   "page_date": "2026-10-13 sign-up article: https://idfg.idaho.gov/article/hunters-must-sign-advance-winchester-lake-waterfowl-hunting"
+  },
+  {
+   "name": "Anderson Family Trust Upland Game Bird managed hunt",
+   "kind": "reservation",
+   "what": "Walk-in upland hunting on private land by sign-up, two parties a day. The page still names the 2025 season.",
+   "who": "Registered hunters; upland game only",
+   "how": "Sign up, park in the marked area and display the registration.",
+   "season": "Aug 30-Oct 9 and Oct 25-Nov 30 (page says 2025 season)",
+   "units": "71",
+   "species": [
+    "upland game"
+   ],
+   "url": "https://idfg.idaho.gov/visit/regional/southeast/anderson-family-trust",
+   "quote": "have agreed to allow limited public hunting for all upland game species on this private property"
+  },
+  {
+   "name": "Flinders Ranch LLC & Sandhill Crane managed hunt",
+   "kind": "reservation",
+   "what": "Sandhill crane hunting on private land by registration, one party of up to 4 a day.",
+   "who": "Registered hunters",
+   "how": "Register for dates (up to 5 days) and hunt only confirmed dates.",
+   "season": "September 2026 and October 2026",
+   "units": "73",
+   "species": [
+    "sandhill crane"
+   ],
+   "url": "https://idfg.idaho.gov/visit/regional/southeast/flinders-ranch-llc-sandhill-crane",
+   "quote": "have agreed to allow limited public hunting for Sandhill Crane on this private property in Game Management Unit 73 for the 2026 hunting season."
+  },
+  {
+   "name": "Idaho Shooting Preserves (licensed, private)",
+   "kind": "other",
+   "what": "Private businesses where hunters pay to shoot released birds; not public access.",
+   "who": "Paying customers",
+   "how": "Contact a licensed preserve.",
+   "cost": "varies by preserve",
+   "season": "August 15 to April 15",
+   "species": [
+    "pheasant",
+    "chukar"
+   ],
+   "url": "https://idfg.idaho.gov/hunt/shooting/preserves",
+   "quote": "a number of commercial \"shooting preserves\" exist that allow a hunter to hunt domestic upland game birds for a fee"
+  },
+  {
+   "name": "Farragut WMA / Farragut State Park day use fee and hunting limits",
+   "kind": "wildlife-area",
+   "what": "Motor visitors to the state park or WMA pay a day use fee; walking or non-motorized entry is free. Hunting is limited to archery for white-tailed deer and turkey.",
+   "who": "All visitors",
+   "how": "Enter on foot or pay the day use fee; check the regulations for restrictions.",
+   "cost": "day use fee (amount not printed) for motor vehicles",
+   "units": "Unit 2",
+   "species": [
+    "white-tailed deer",
+    "turkey"
+   ],
+   "url": "https://idfg.idaho.gov/visit/wma/farragut",
+   "quote": "Hunting is limited to archery for White-tailed Deer and Turkey."
+  },
+  {
+   "name": "Clagstone Meadows",
+   "kind": "walk-in",
+   "what": "Private Stimson timberland open year-round for non-motorized hunting, trapping and hiking. No motor vehicles or overnight camping; the Stimson Reserve is closed.",
+   "who": "Public, with daily self-registration",
+   "how": "Self-register each day at one of three access sites.",
+   "season": "year-round",
+   "species": [
+    "big game",
+    "upland game",
+    "trapping"
+   ],
+   "url": "https://idfg.idaho.gov/visit/regional/panhandle/clagstone-meadows",
+   "quote": "Users must self-register daily at one of the three access sites before entering the property."
+  },
+  {
+   "name": "Large Tracts Travel Restrictions (motorized restriction maps)",
+   "kind": "travel-management",
+   "what": "On Large Tracts private land, motor travel is limited to designated routes; off-route travel is illegal (I.C. § 36-126).",
+   "who": "All users",
+   "how": "Make a map with the Maps on Demand tool or pick one up at Panhandle or Clearwater offices.",
+   "units": "Panhandle and Clearwater areas",
+   "species": [
+    "all"
+   ],
+   "url": "https://idfg.idaho.gov/access/large-tracts/maps",
+   "map_url": "https://idfg.idaho.gov/ifwis/access/large-tracts/maps-on-demand",
+   "quote": "Motorized travel off designated routes is illegal."
+  }
+ ],
+ "youth": [
+  {
+   "name": "Youth Only Controlled Hunts (big game)",
+   "kind": "youth-hunt",
+   "what": "Controlled hunts open only to youth, for deer, elk, pronghorn and fall black bear. A 9 year old may apply but must be 10 at the hunt. Passport holders may not apply.",
+   "ages": "9 to 17 to apply; 10 to 17 to hunt",
+   "who": "Residents and nonresidents",
+   "how": "Apply in the controlled hunt drawing (May 1 - June 5).",
+   "cost": "$6.25 application resident; $18.00 nonresident (plus license and tag)",
+   "dates": "2026 season dates per hunt",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn",
+    "black bear"
+   ],
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+   "quote": "Hunters must be 9 to 17 years of age to apply for a youth only",
+   "page_date": "2026 booklet"
+  },
+  {
+   "name": "Youth only hunts: second drawing / leftover access for seniors and disabled",
+   "kind": "draw-advantage",
+   "what": "Youth-only hunts left over after the first period can also be applied for by hunters 65 or older or with a disabled license/DAV license, so they are not youth-only at that stage.",
+   "ages": "youth, 65+, disabled",
+   "how": "Second application period or first-come leftover sale.",
+   "dates": "second application period August 5 - 15",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn",
+    "black bear"
+   ],
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+   "quote": "65 or older, or those possessing a Resident Disabled Hunting",
+   "page_date": "2026 booklet"
+  },
+  {
+   "name": "Youth general season deer hunts (antlerless, \"Youth hunt only\")",
+   "kind": "season",
+   "what": "Many general deer seasons have an antlerless season for youth only (regular and white-tailed tags); some on private land only.",
+   "ages": "10 to 17",
+   "how": "Buy a general season deer tag.",
+   "cost": "see license and tag prices",
+   "dates": "Mostly Oct 10 - Oct 31; units 22, 32 Oct 10 - Oct 24",
+   "species": [
+    "deer"
+   ],
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+   "quote": "Hunters must be 10 to 17 years of age to hunt big game in",
+   "page_date": "2026 booklet"
+  },
+  {
+   "name": "Youth Resident General Elk Tag",
+   "kind": "season",
+   "what": "A resident aged 10-17 with a general elk zone tag may hunt any A or B tag elk season in that zone until 18. Controlled hunts excluded.",
+   "ages": "10 and 17 inclusive at purchase",
+   "who": "Residents only",
+   "how": "Buy a general season elk zone tag.",
+   "species": [
+    "elk"
+   ],
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+   "quote": "Youth resident elk hunters who purchase a general season elk zone",
+   "page_date": "2026 booklet"
+  },
+  {
+   "name": "Tag Designation to Youth",
+   "kind": "other",
+   "what": "A holder of a big game or turkey controlled hunt tag (not moose, sheep, goat, grizzly) may give it to their own minor child or grandchild. Residents to resident youth, nonresidents to nonresident youth; one per species per year.",
+   "ages": "under 18",
+   "who": "resident to resident; nonresident to nonresident",
+   "how": "File the designation form with the tag at an IDFG office before the hunt opens.",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn",
+    "black bear",
+    "turkey"
+   ],
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+   "quote": "may designate that tag to his or her minor child",
+   "page_date": "2026 booklet"
+  },
+  {
+   "name": "Swan tag designation to child or grandchild",
+   "kind": "other",
+   "what": "A swan controlled hunt tag holder may designate it to their child or grandchild under 18.",
+   "ages": "under 18",
+   "how": "Designate the tag before hunting.",
+   "dates": "2026-27",
+   "species": [
+    "swan"
+   ],
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+   "quote": "Resident adults can only designate tags to resident youth;"
+  },
+  {
+   "name": "Youth-Only Turkey General Season (spring)",
+   "kind": "youth-hunt",
+   "what": "The week before the general spring turkey opener is youth only in most units (April 8-14); in some units the youth season runs April 8 - May 25.",
+   "ages": "8 or 9 with hunting passport, or 10 to 17 with license",
+   "who": "not restricted by residency",
+   "how": "Buy a turkey tag.",
+   "cost": "Resident youth turkey tag $10.75 (price lock) / $12.50; nonresident junior mentored $44.75",
+   "dates": "April 8 - April 14 or April 8 - May 25",
+   "species": [
+    "turkey"
+   ],
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027.pdf",
+   "quote": "Spring Turkey - Youth Only - Male or Bearded Turkey"
+  },
+  {
+   "name": "Youth-Only Turkey Controlled Hunts 9001, 9002 (spring), 9011, 9012 (fall)",
+   "kind": "youth-hunt",
+   "what": "Youth-only turkey controlled hunts. Passport holders are not eligible.",
+   "ages": "9 to 17 to apply; 10 to 17 to hunt",
+   "who": "not restricted by residency",
+   "how": "Apply in the turkey controlled hunt drawing.",
+   "dates": "spring April 8 - May 25; fall Aug 30 - Oct 9 and Sep 15 - Dec 31",
+   "species": [
+    "turkey"
+   ],
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027.pdf",
+   "quote": "Youth-only controlled hunt application eligibility is limited to"
+  },
+  {
+   "name": "Youth Pheasant Hunt Season",
+   "kind": "youth-hunt",
+   "what": "Statewide pheasant season for licensed youth before the general opener. No upland game bird permit needed.",
+   "ages": "17 years of age or younger",
+   "who": "licensed hunters; nonresident 5-day delay does not apply to the youth season",
+   "how": "Hunt with a license or passport.",
+   "cost": "upland game bird permit not required under 18",
+   "dates": "October 8-14, 2026; October 8-14, 2027",
+   "species": [
+    "pheasant"
+   ],
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027.pdf",
+   "quote": "It is open statewide for all licensed hunters 17 years of age or younger,"
+  },
+  {
+   "name": "Palouse Youth-only Area (pheasant stocking release area, location code 05)",
+   "kind": "other",
+   "what": "An Upland Game Bird Permit release area listed as youth-only.",
+   "who": "youth (as named)",
+   "how": "Hunt the release area.",
+   "species": [
+    "pheasant"
+   ],
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027.pdf",
+   "quote": "Palouse Youth-only Area"
+  },
+  {
+   "name": "Youth and Veterans/Active Military Waterfowl Hunting Weekend",
+   "kind": "youth-hunt",
+   "what": "Two-day duck, goose and coot season. An adult 18+ with a license must accompany youth; adults may not shoot unless veteran or active military. HIP permit required; federal duck stamp not required at 15 and younger.",
+   "ages": "17 years of age and younger",
+   "who": "licensed hunters",
+   "how": "Hunt with a license and HIP permit.",
+   "cost": "HIP $1.75 resident (price lock) / $5.00 nonresident",
+   "dates": "September 26-27, 2026",
+   "species": [
+    "duck",
+    "goose",
+    "coot"
+   ],
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+   "quote": "Open to licensed hunters 17 years of age and"
+  },
+  {
+   "name": "Hunting Passport (mentored hunting program)",
+   "kind": "mentored",
+   "what": "First-time hunters try hunting for one calendar year with a mentor and without hunter education. No controlled hunt applications (may receive a designated LAP tag). 10+ for big game and sandhill crane, 8+ for other game. 8 year olds may re-buy each year until 10.",
+   "ages": "8 or older, no maximum",
+   "who": "residents and nonresidents, first-time hunters",
+   "how": "Buy at a vendor or IDFG office; hunt within normal hearing range of a licensed adult mentor (max 2 per mentor).",
+   "cost": "$1.75",
+   "dates": "calendar year",
+   "species": [
+    "big game",
+    "turkey",
+    "upland game",
+    "waterfowl",
+    "furbearers"
+   ],
+   "url": "https://idfg.idaho.gov/hunt/passport",
+   "quote": "The minimum age to hold a Hunting Passport is eight years of age; there is no maximum age."
+  },
+  {
+   "name": "Junior Hunting License / Junior Combination License (resident)",
+   "kind": "license",
+   "what": "Resident youth licenses. Resident youth under 12 must be accompanied by a licensed adult.",
+   "ages": "Junior Hunting 10-17 (9 year old may buy to apply); Junior Combination 14-17",
+   "who": "residents",
+   "how": "Buy the license.",
+   "cost": "Junior Hunting $7.25 price lock / $8.25; Junior Combination $17.50 / $19.75; youth tags deer $10.75/$12.50, elk $16.50/$18.75, bear $6.75/$7.75, turkey $10.75/$12.50",
+   "species": [
+    "all"
+   ],
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+   "quote": "Junior Hunting (10-17 yrs)",
+   "page_date": "2026 booklet"
+  },
+  {
+   "name": "Junior Mentored Hunting License (nonresident) and Junior Mentored tags",
+   "kind": "license",
+   "what": "Reduced-price nonresident youth license and tags. Youth must be accompanied by a licensed adult who holds a tag for the same species.",
+   "ages": "10-17",
+   "who": "nonresidents",
+   "how": "Buy license and Jr. Mentored tags.",
+   "cost": "license $91.75 (3-year $271.75); deer $176.75; elk $299.75; bear $116.75; second bear $41.75; turkey $44.75",
+   "species": [
+    "deer",
+    "elk",
+    "black bear",
+    "turkey"
+   ],
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+   "quote": "Junior Mentored Hunting (10-17 yrs)",
+   "page_date": "2026 booklet"
+  },
+  {
+   "name": "Youth Trapping license",
+   "kind": "license",
+   "what": "Junior trapping license for youth who completed trapper education.",
+   "ages": "under 17 (junior license page)",
+   "who": "residents price printed",
+   "how": "Complete trapper education then buy.",
+   "cost": "$7.25 price lock / $8.25",
+   "species": [
+    "furbearers"
+   ],
+   "url": "https://idfg.idaho.gov/press/growing-idahos-next-generation-hunters-and-anglers",
+   "quote": "A junior trapping license is available to any youth under 17 years of age who has completed trapper education."
+  },
+  {
+   "name": "Minimum age and accompaniment rules",
+   "kind": "other",
+   "what": "Big game: 10 or older with license. Resident youth under 12 must be accompanied by an adult 18+. Nonresident youth 12-17 with a full-price license need not be accompanied.",
+   "ages": "10 for big game",
+   "how": "Applies in the field.",
+   "species": [
+    "big game"
+   ],
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+   "quote": "Only properly licensed youth 10 or",
+   "page_date": "2026 booklet"
+  },
+  {
+   "name": "Hunter and Bowhunter Education requirement",
+   "kind": "education",
+   "what": "Anyone born on or after January 1, 1975 needs hunter education to buy a hunting license unless they held a license before. Archery permit needs bowhunter education or proof of a prior Idaho archery hunt. Passport is the exception to hunter education.",
+   "ages": "course offered to ages 9 and older (2022 IDFG article)",
+   "how": "Take in-person or online course.",
+   "species": [
+    "all"
+   ],
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027.pdf",
+   "quote": "born on or after January 1, 1975, unless they have held a valid"
+  },
+  {
+   "name": "Mentored youth pheasant hunt for hunter education graduates (Magic Valley Region)",
+   "kind": "mentored",
+   "what": "Regional event at Niagara Springs WMA for new hunter-ed graduates with volunteer mentors; described in 2022 and 2023 articles. No 2026 date found.",
+   "ages": "17 and younger",
+   "who": "Magic Valley hunter ed graduates",
+   "how": "By invitation after in-person course.",
+   "species": [
+    "pheasant"
+   ],
+   "url": "https://idfg.idaho.gov/press/fish-and-game-hosts-mentored-youth-pheasant-hunt-hunter-education-graduates",
+   "quote": "are invited to participate in a mentored youth pheasant hunt",
+   "page_date": "2022-10-03"
+  },
+  {
+   "name": "Mentored youth waterfowl hunt (Magic Valley Region)",
+   "kind": "mentored",
+   "what": "Mentored hunt at Hagerman WMA for recent hunter-ed graduates; 2023 article. No 2026 date found.",
+   "who": "selected hunter ed graduates",
+   "how": "Selected from course graduates.",
+   "species": [
+    "waterfowl"
+   ],
+   "url": "https://idfg.idaho.gov/article/mentoring-hunter-education-graduates-grow-next-generation-idaho-hunters",
+   "quote": "mentored waterfowl hunt at the Hagerman Wildlife Management Area",
+   "page_date": "2023-12-12"
+  },
+  {
+   "name": "Resident youth tags (Jr/Sr/DAV prices)",
+   "kind": "license",
+   "what": "Reduced tag prices for resident junior license holders.",
+   "ages": "Junior license holders",
+   "who": "Residents",
+   "how": "Buy with a junior hunting or junior combination license.",
+   "cost": "With Price Lock / without: deer $10.75/$12.50, elk $16.50/$18.75, bear $6.75/$7.75, turkey $10.75/$12.50",
+   "species": [
+    "deer",
+    "elk",
+    "black bear",
+    "turkey"
+   ],
+   "url": "https://idfg.idaho.gov/licenses/fees-resident",
+   "quote": "Valid with senior combination license (age 65 or older), junior combination, junior hunting and disabled combination class V."
+  },
+  {
+   "name": "Nonresident Junior Mentored general tags outside the Nonresident Draw",
+   "kind": "draw-advantage",
+   "what": "Junior Mentored hunters do not need the nonresident draw for regular or white-tailed deer or uncapped elk zones, which are unlimited for them. Capped elk zones still need the draw.",
+   "ages": "10-17",
+   "who": "Nonresidents with a Junior Mentored license",
+   "how": "Buy general tags after the draw, in late March.",
+   "dates": "2027 nonresident proclamation",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+   "quote": "Regular and white-tailed deer tags are unlimited for Junior Mentored hunters."
+  },
+  {
+   "name": "Palouse Youth-Only Area (Access Yes!)",
+   "kind": "other",
+   "what": "Privately owned, youth only pheasant release area enrolled in Access Yes!.",
+   "ages": "Youth",
+   "who": "Youth; sign-up required",
+   "how": "Sign up online before going.",
+   "dates": "2026 stocking season",
+   "species": [
+    "pheasant"
+   ],
+   "url": "https://idfg.idaho.gov/article/pheasant-stocking-returns-clearwater-region-fall",
+   "quote": "This property is a privately-owned, youth only area enrolled in Fish and Game’s Access Yes! Program."
+  }
+ ]
+}

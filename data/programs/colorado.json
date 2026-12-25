@@ -1,0 +1,790 @@
+{
+ "state": "colorado",
+ "checked": "2026-12-25",
+ "access": [
+  {
+   "name": "Walk-in Access Program",
+   "kind": "walk-in",
+   "what": "Private properties posted with boundary signs that are open to hunting on foot. Some are open to big game as well as small game, waterfowl and furbearers; others are not open to big game.",
+   "who": "All hunters, resident and nonresident",
+   "how": "Carry a small game license and habitat stamp and hunt posted properties on foot; no permit or landowner permission is needed.",
+   "cost": "Small game license and habitat stamp required (habitat stamp printed as $12.15 on the SWA Finder page)",
+   "size": "about 166,493 acres (Where to Hunt page, no year printed)",
+   "season": "Regular: September 1 through end of February; Late Cropland: opening day of pheasant season through end of February; Extended: opening day of pheasant season through end of March; Big Game: September 1 through end of December",
+   "units": "Atlas county maps: Baca, Bent, Cheyenne, Crowley/Otero, Dolores, Eagle, Garfield, Kiowa, Kit Carson, Logan, Mesa, Morgan/Weld, Phillips, Prowers, Sedgwick, Washington, Yuma",
+   "species": [
+    "small game",
+    "waterfowl",
+    "furbearers",
+    "big game on some properties"
+   ],
+   "url": "https://cpw.state.co.us/activities/hunting/where-hunt/walk-access-program",
+   "map_url": "https://ndismaps.nrel.colostate.edu/index.html?app=HuntingAtlas",
+   "quote": "Hunters do not need to purchase a special permit, stamp or get permission from the landowner to hunt on these properties."
+  },
+  {
+   "name": "Big Game Access Program",
+   "kind": "walk-in",
+   "what": "CPW and landowners offer big game hunting on many Walk-in Access properties in eastern Colorado. These are signed with yellow Walk-In boundary signs.",
+   "who": "Walk-in rules apply",
+   "how": "Find the yellow properties in the Walk-in Atlas maps and hunt them with a valid license for the season.",
+   "season": "Big Game Walk-In Access Properties: September 1 through end of December",
+   "units": "Eastern Colorado",
+   "species": [
+    "big game (deer, elk and pronghorn named in property hours)"
+   ],
+   "url": "https://cpw.state.co.us/activities/hunting/where-hunt/walk-access-program",
+   "map_url": "https://ndismaps.nrel.colostate.edu/index.html?app=HuntingAtlas",
+   "quote": "CPW and partnering landowners are offering big game hunting access on many Walk-In Access (WIA) properties in Eastern Colorado."
+  },
+  {
+   "name": "Ranching for Wildlife (RFW)",
+   "kind": "ranch-permit",
+   "what": "Enrolled private ranches give free hunting access to people who draw that ranch license.",
+   "who": "Colorado residents only",
+   "how": "Apply for the ranch hunt code in the CPW draw; the license is valid only for that season and ranch.",
+   "cost": "Access free of charge to license holders (license fees apply)",
+   "size": "25 ranches currently enrolled; around 1 million acres (ranch finder page, no year printed)",
+   "units": "Ranch list GMUs: 3, 4, 5, 6, 10, 11, 12, 13, 16, 23, 25, 26, 35, 40, 84, 85, 104, 105, 110, 136, 143, 144, 147, 161, 171, 211, 214, 301, 441, 851, 861",
+   "species": [
+    "elk",
+    "deer",
+    "pronghorn",
+    "turkey",
+    "moose",
+    "bighorn sheep"
+   ],
+   "url": "https://cpw.state.co.us/hunting/ranching-for-wildlife/hunter-information",
+   "map_url": "https://cpw.state.co.us/hunting/ranching-for-wildlife",
+   "quote": "Public Ranching for Wildlife (RFW) licenses are available only to Colorado residents through the CPW draw process."
+  },
+  {
+   "name": "Bighorn Sheep Access Program",
+   "kind": "ranch-permit",
+   "what": "Partnerships with private landowners provide public bighorn sheep hunting on private ranches.",
+   "who": "Colorado residents only",
+   "how": "Apply in the CPW primary draw when a ranch offers a public license; not every ranch does each year.",
+   "size": "about 525,000 acres (Where to Hunt page, no year printed); ranches listed: Bader, Bar NI, Black Canyon-Hidden Mesa, Canyonlands, Culebra, Layton, Purgatoire, Ranch Land, River Canyon, Trinchera",
+   "species": [
+    "bighorn sheep"
+   ],
+   "url": "https://cpw.state.co.us/hunting/big-game/bighorn-sheep-access-program",
+   "quote": "Bighorn Sheep Access Program licenses are open to Colorado residents only."
+  },
+  {
+   "name": "State Trust Lands Hunting and Fishing Access Program",
+   "kind": "state-land",
+   "what": "CPW leases State Land Board trust land to open it to hunting and fishing. Trust land not enrolled is not open to the public.",
+   "who": "Anyone 16 or older needs a current hunting or fishing license",
+   "how": "Find a property in the STL Finder and follow the posted signs; access is by foot or horseback unless posted otherwise.",
+   "cost": "Hunting or fishing license (W-9 #902.B.5)",
+   "size": "973,000 acres of nearly 3 million State Trust Land surface acres (no year printed)",
+   "season": "W-9 #902: closed March 1 through August 31 unless otherwise posted; property rules vary",
+   "species": [],
+   "url": "https://cpw.state.co.us/stl-finder",
+   "map_url": "https://ndismaps.nrel.colostate.edu/index.html?app=HuntingAtlas",
+   "quote": "Public access for hunting and fishing on 973,000 acres of State Trust Land (STL) is made possible through the State Trust Lands Hunting and Fishing Access Program"
+  },
+  {
+   "name": "State Wildlife Areas",
+   "kind": "wildlife-area",
+   "what": "State-owned or privately owned lands managed by CPW for wildlife recreation; allowed activities differ by area.",
+   "who": "Age 16 or older needs a hunting or fishing license or SWA pass; youth under 16 need a license to hunt",
+   "how": "Check the property rules, then enter with a hunting license, fishing license or SWA pass.",
+   "cost": "SWA pass: annual $43.87; 1 day $10.00; youth/senior annual $11.96; income-eligible resident annual $11.96",
+   "size": "about 350 SWAs (no year printed)",
+   "species": [],
+   "url": "https://cpw.state.co.us/swa-finder",
+   "quote": "To enter an SWA, visitors are required to hold either a current SWA pass or a valid hunting or fishing license."
+  },
+  {
+   "name": "Hunting Reservations",
+   "kind": "reservation",
+   "what": "Some CPW-managed properties require a reservation to hunt big game, small game, waterfowl or turkey.",
+   "who": "Holders of the current license for that species",
+   "how": "Reserve on CPWShop.com or call 1-800-244-5613; big game up to 45 days before the season, small game and waterfowl up to 14 days before the hunt.",
+   "cost": "Free",
+   "units": "Big game reservation list: Collins Mountain Ranch SWA, Crooked Wash Ranch SWA, Flanders Ranch SWA, Grand Junction Wildlife Area, Louisiana Purchase Ranch SWA, Orchard Mesa SWA, Pot Creek SWA, Tilman Bishop SWA (no GMUs printed)",
+   "species": [
+    "big game",
+    "small game",
+    "waterfowl",
+    "turkey"
+   ],
+   "url": "https://cpw.state.co.us/activities/hunting/where-hunt/hunting-reservations",
+   "map_url": "https://ndismaps.nrel.colostate.edu/index.html?app=HuntingAtlas",
+   "quote": "Reservations are free, but not transferable."
+  },
+  {
+   "name": "Youth mentor hunting properties",
+   "kind": "wildlife-area",
+   "what": "Some State Wildlife Areas and State Trust Lands limit all or part of hunting to youth mentor hunting.",
+   "who": "Hunters under 18; under 16 must have a mentor who is 18 or older",
+   "how": "A youth hunts the property with a mentor who meets the hunter education rule.",
+   "units": "Examples read: Flagler Reservoir SWA, Melon Valley SWA (weekend limit); trust lands Beddows Mountain (rifle), Coal Bank Gulch, Fly Gulch",
+   "species": [],
+   "url": "https://cpw.state.co.us/sites/default/files/dam/hnbhqzkhjb/chapter-w-9--wildlife-properties.pdf",
+   "quote": "Youth hunters under 16 years of age shall at all times be accompanied by a mentor when hunting on youth mentor properties.",
+   "page_date": "07/16/2026"
+  },
+  {
+   "name": "Higel State Wildlife Area access permit",
+   "kind": "reservation",
+   "what": "From September 1 through February 14 the area is open only Saturdays, Sundays and Wednesdays (plus holidays) with a permit; no more than 25 permits a day.",
+   "how": "Request a free permit by email or phone, up to 14 days and not less than two days ahead.",
+   "cost": "No charge",
+   "season": "September 1 through February 14",
+   "species": [],
+   "url": "https://cpw.state.co.us/sites/default/files/dam/hnbhqzkhjb/chapter-w-9--wildlife-properties.pdf",
+   "quote": "A maximum of 25 permits will be issued per day and are available at no charge",
+   "page_date": "07/16/2026"
+  },
+  {
+   "name": "Jumping Cow SWA (Access Easement)",
+   "kind": "permission",
+   "what": "Private land open only to pronghorn, deer and small game hunters who have a permit.",
+   "who": "Permit holders with a valid license; on the Woodard Unit mobility-impaired and mentored youth get priority",
+   "how": "Apply for the free permit drawing through the CPW Denver office; fall applications are due the third Monday in August, spring turkey the third Monday in March.",
+   "cost": "Free permit (license required)",
+   "size": "14733 acres.",
+   "units": "GMU 105",
+   "species": [
+    "pronghorn",
+    "deer",
+    "small game"
+   ],
+   "url": "https://cpw.state.co.us/state-wildlife-areas/jumping-cow-swa-access-easement",
+   "quote": "Permits are free and available through a drawing process."
+  },
+  {
+   "name": "Yarmony Ranch SWA limited access permit",
+   "kind": "permission",
+   "what": "Elk, moose and pronghorn hunting on this property needs a limited access permit; elk archery and rifle permits are drawn.",
+   "who": "Holders of a matching license; youth and hunters with disabilities get preference in the elk drawing",
+   "how": "Draw or obtain the permit from CPW after you hold the license; the 2026 elk application deadline was August 13, 2026.",
+   "size": "3719 acres.",
+   "season": "2026 rifle 2nd-4th seasons; archery September 2-8, 16-22, 23-29",
+   "units": "GMU 171",
+   "species": [
+    "elk",
+    "moose",
+    "pronghorn"
+   ],
+   "url": "https://cpw.state.co.us/state-wildlife-areas/yarmony-ranch-fishing-and-hunting-easement",
+   "quote": "At Yarmony Ranch SWA, elk hunting is allowed with a limited access permit. Permits are limited and distributed though a drawing."
+  },
+  {
+   "name": "Fishers Peak State Park hunting (Special Activity Permit)",
+   "kind": "reservation",
+   "what": "Hunting in the park is allowed only with a permit from a CPW limited-license drawing: 29 elk, 6 deer, 5 bear, 3 mountain lion and 15 spring turkey permits.",
+   "who": "Draw winners; hunter education required",
+   "how": "Apply on the park page when each species application opens.",
+   "season": "2026 season dates on the license",
+   "species": [
+    "elk",
+    "deer",
+    "black bear",
+    "mountain lion",
+    "turkey"
+   ],
+   "url": "https://cpw.state.co.us/state-parks/fishers-peak-state-park/fishers-peak-state-park-park-highlights",
+   "quote": "Hunting at Fishers Peak State Park is permitted only with a Special Activity Permit."
+  },
+  {
+   "name": "Lone Mesa State Park hunting access permits",
+   "kind": "reservation",
+   "what": "A limited number of permits for elk, deer and black bear are issued by an annual June draw. Spring over-the-counter turkey hunting needs no permit.",
+   "who": "Holders of a valid hunting license",
+   "how": "Apply in the June draw and hold a hunting license.",
+   "season": "2026: archery September 2–30; muzzleloader September 12–20; rifle October 14–18, October 24–November 3, November 7–15, November 18–22",
+   "species": [
+    "elk",
+    "deer",
+    "black bear",
+    "turkey"
+   ],
+   "url": "https://cpw.state.co.us/state-parks/lone-mesa-state-park/lone-mesa-state-park-park-highlights",
+   "quote": "Lone Mesa hunting access permits are issued by an annual draw held in June of each year."
+  },
+  {
+   "name": "State park hunting",
+   "kind": "other",
+   "what": "State parks that offer hunting, often with limits on type and time, reservations or drawings.",
+   "how": "Check the rules of the specific park.",
+   "size": "31 state parks (no year printed)",
+   "species": [],
+   "url": "https://cpw.state.co.us/activities/hunting/where-hunt",
+   "quote": "31 state parks offer hunting, often with restrictions on the type of hunting available, the time allowed for hunts, require hunting reservations, or limit the number of hunters through a drawing."
+  },
+  {
+   "name": "Landowner Preference Program",
+   "kind": "ranch-permit",
+   "what": "Owners of at least 160 contiguous acres of agricultural land can draw vouchers and transfer them to hunters. A voucher gives permission to hunt all the registered land for that season.",
+   "who": "Any eligible hunter the landowner transfers a voucher to; some vouchers only for immediate family or youth 12-17",
+   "how": "Get a voucher directly from the landowner and redeem it for a license, paying the license fee.",
+   "cost": "Landowner fees: $8.93 per application; leftover choice $25 female, $40 either-sex or male; no fee to register",
+   "units": "Only GMUs where all rifle licenses for the species are totally limited",
+   "species": [
+    "mule deer",
+    "white-tailed deer",
+    "elk",
+    "pronghorn"
+   ],
+   "url": "https://cpw.state.co.us/landowner-preference-program",
+   "quote": "The transfer of a voucher to a hunter includes permission to access and hunt all of the registered land for the entire season for which the voucher was awarded."
+  },
+  {
+   "name": "Colorado Wildlife Habitat Program (public access easements)",
+   "kind": "other",
+   "what": "CPW funds conservation easements, public access easements and land purchases; some give public hunting access.",
+   "who": "Funding goes to landowners; hunters use the resulting properties under their rules",
+   "how": "Hunters use the resulting easement properties (many are listed as SWAs); landowners apply for funding.",
+   "size": "163,700 acres of public easement access; 2026 budget at least $11,000,000",
+   "species": [],
+   "url": "https://cpw.state.co.us/colorado-wildlife-habitat-program",
+   "quote": "163,700 acres of public easement access secured by the program"
+  },
+  {
+   "name": "James M. John State Wildlife Area hunting access permit",
+   "kind": "wildlife-area",
+   "what": "Licensed big game hunters need a drawn access permit during archery, muzzleloader and regular rifle bear, deer and elk seasons. The area is closed December 1 to June 30.",
+   "who": "Licensed big game hunters",
+   "how": "Apply online from July 1; due July 21.",
+   "season": "Fall",
+   "species": [
+    "bear",
+    "deer",
+    "elk"
+   ],
+   "url": "https://cpw.state.co.us/sites/default/files/dam/hnbhqzkhjb/chapter-w-9--wildlife-properties.pdf",
+   "quote": "Applications for fall hunting access\n      permits are available July 1 online. Applications are due July 21.",
+   "page_date": "07/16/2026"
+  },
+  {
+   "name": "Tamarack Ranch State Wildlife Area waterfowl lottery (Augmentation Ponds)",
+   "kind": "wildlife-area",
+   "what": "From the first day of the second duck season through dark goose season, the augmentation ponds are hunted only by lottery.",
+   "who": "Licensed waterfowl hunters",
+   "how": "Mail a letter or postcard to CPW Brush Service Center postmarked by September 30.",
+   "species": [
+    "waterfowl"
+   ],
+   "url": "https://cpw.state.co.us/sites/default/files/dam/hnbhqzkhjb/chapter-w-9--wildlife-properties.pdf",
+   "quote": "waterfowl hunting is allowed only through a lottery drawing.",
+   "page_date": "07/16/2026"
+  },
+  {
+   "name": "Miller Ranch State Wildlife Area mentored youth hunting permits",
+   "kind": "reservation",
+   "what": "North of Gunnison County Road 7, hunting is only for mentored youth with a free permit; four a day.",
+   "who": "Youth with a mentor; mentors may not hunt",
+   "how": "Reserve through the Gunnison Service Center (970-641-7060) 2 to 30 days ahead.",
+   "cost": "Free",
+   "season": "Area closed March 1 through June 30",
+   "species": [],
+   "url": "https://cpw.state.co.us/sites/default/files/dam/hnbhqzkhjb/chapter-w-9--wildlife-properties.pdf",
+   "quote": "A maximum of four free permits will be available daily on a first-come, first-\n      served basis.",
+   "page_date": "07/16/2026"
+  }
+ ],
+ "youth": [
+  {
+   "name": "Youth Draw Preference",
+   "kind": "draw-advantage",
+   "what": "At least 15% of limited doe pronghorn, antlerless and either-sex deer, and antlerless elk licenses in each GMU are available to youth. GMUs 54, 55, 66, 67, 551 (all antlerless deer) and code D-F-006-P5-R are set at 50%. Air Force Academy and Ranching for Wildlife excluded. Youth also get preference on all secondary draw codes. No group applications.",
+   "ages": "12–17",
+   "how": "Apply in the draw with only youth-preference-eligible or youth-only hunt codes.",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn"
+   ],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting",
+   "quote": "A minimum of 15 percent of limited licenses for doe pronghorn, antlerless and either-sex deer, and antlerless elk for each GMU shall be available for youth ages 12–17 who meet hunter education requirements </hunting/education-outreach>. These licenses are available by draw for all seasons and methods of take, including early and late rifle seasons. Licenses not drawn by youth are available to the public. The Air Force Academy unit and Ranching for Wildlife hunts are excluded from this."
+  },
+  {
+   "name": "Youth-only limited deer and elk hunt codes (K codes)",
+   "kind": "youth-hunt",
+   "what": "Deer DF043K1M/K2R/K3R (10 licenses each) and elk EE851K2R/K3R (2 each, Bosque del Oso SWA).",
+   "ages": "12–17 (youth big game rule)",
+   "how": "Apply through the draw.",
+   "dates": "2026: muzzleloader 09/12-09/20; 2nd rifle 10/24-11/01; 3rd rifle 11/07-11/15",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "url": "https://cpw.state.co.us/sites/default/files/dam/ykldhjuxtt/chw02-as-approved-may-2026.pdf",
+   "quote": "43, 47, 431, 471 – Youth only                     DF043K1M                              10",
+   "page_date": "As approved 05/06/2026"
+  },
+  {
+   "name": "Youth-only limited turkey licenses (spring and fall)",
+   "kind": "youth-hunt",
+   "what": "Seven youth-only turkey codes (TM059K1R, TM091K1R, TM103K1R, TM124K1R, TE091K1R, TE103K1R, TE124K1R).",
+   "ages": "under 18; no minimum age",
+   "how": "Apply through the draw.",
+   "dates": "2026: spring 04/11-05/31; fall 09/01-10/23",
+   "species": [
+    "turkey"
+   ],
+   "url": "https://cpw.state.co.us/sites/default/files/dam/itadrdzzou/ch-w3-as-approved-july-2026.pdf",
+   "quote": "91, 92, 96, 101, 102-youth only       TM091K1R       04/11/2026     5/31/2026            125",
+   "page_date": "As approved 07/16/2026"
+  },
+  {
+   "name": "Youth Extended Season: deer",
+   "kind": "season",
+   "what": "Youth with an unfilled limited antlerless deer license may hunt a later antlerless rifle season in the mapped unit group after the original season ends.",
+   "ages": "12–17",
+   "how": "Buy a limited antlerless deer license first, then use it in an eligible later rifle season.",
+   "dates": "2026 eligible hunts are in a Google spreadsheet linked from the page",
+   "species": [
+    "deer"
+   ],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting/extended-youth-season-deer-hunts",
+   "quote": "Youth ages 12-17 have an opportunity to keep hunting if they don’t harvest a deer with their original antlerless license. To participate in the extended season, youth must first purchase a limited license for an antlerless deer. Limited licenses can be purchased through the primary and secondary draws, the leftover (remaining) license list, and/or vouchers​."
+  },
+  {
+   "name": "Youth Extended Season: elk",
+   "kind": "season",
+   "what": "Youth with an unfilled limited cow or either-sex elk license may hunt a later antlerless rifle season; either-sex licenses can be converted to cow.",
+   "ages": "12–17",
+   "how": "Buy a limited license first; convert an either-sex license online or at a CPW office.",
+   "species": [
+    "elk"
+   ],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting/extended-youth-season-elk-hunts",
+   "quote": "Youth ages 12-17 have an opportunity to keep hunting if they don’t harvest an elk with their original cow or either-sex license. To participate in the extended season, youth must first purchase a limited license for an antlerless elk. Limited licenses can be purchased through the primary and secondary draws, the leftover (remaining) license list, and/or vouchers​."
+  },
+  {
+   "name": "Youth late season: pronghorn does",
+   "kind": "season",
+   "what": "Youth with an unfilled pronghorn doe or either-sex license from a finished season may join any December or January doe season.",
+   "ages": "12–17",
+   "how": "Convert an either-sex license to doe, then hunt an eligible December or January doe season.",
+   "species": [
+    "pronghorn"
+   ],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting/extended-youth-season-pronghorn-hunts",
+   "quote": "Youths ages 12-17 can participate in any December or January pronghorn doe season if they have an unfilled pronghorn doe or either-sex license for a season that has ended. Licenses must be valid for the current hunting year."
+  },
+  {
+   "name": "Youth Extended Fall Season: turkey",
+   "kind": "season",
+   "what": "Youth with an unfilled fall turkey license can keep hunting over Thanksgiving week in the units on the original license, with a mentor who cannot hunt.",
+   "ages": "under 18",
+   "how": "Use the unfilled fall license.",
+   "dates": "2026: Saturday before through Sunday after Thanksgiving (page gives the rule)",
+   "species": [
+    "turkey"
+   ],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting",
+   "quote": "Youth under 18 with an unfilled fall turkey license can hunt turkey from the Saturday before Thanksgiving to the Sunday after Thanksgiving in the units listed on their original fall license. All hunters must follow all applicable regulations and must be accompanied by a mentor, who cannot hunt. Youth turkey hunters should be aware that big-game hunters may also be in the field during this season."
+  },
+  {
+   "name": "Youth big game license minimum age",
+   "kind": "license",
+   "what": "Big game hunters must be 12; at 11 a youth may apply if turning 12 before the season ends.",
+   "ages": "12–17",
+   "who": "Residents and nonresidents",
+   "how": "Apply or buy at 11, hunt once 12.",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn",
+    "bear"
+   ],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting",
+   "quote": "Youth hunting big game: Youth must be ages 12 to 17 to hunt big game in Colorado. Starting at age 11, hunters can purchase or apply for a license if they will reach the age of 12 before the season's end. Youth cannot hunt with the license until they turn 12. Youth who meet hunter education requirements have the opportunity to hunt big game in several ways: through the draw(s) or over the counter for regular seasons for deer, elk, pronghorn and bear; during the youth extended season for female deer, elk or pronghorn; and through youth outreach licenses."
+  },
+  {
+   "name": "Youth big game, turkey, small game and lion license prices",
+   "kind": "license",
+   "what": "Fee table on the youth page. Chapter W-0 prints the same licenses before surcharges (e.g. youth big game $17.55 resident, $127.32 nonresident).",
+   "ages": "under 18 (big game 12–17)",
+   "who": "Residents and nonresidents",
+   "how": "Buy or apply.",
+   "cost": "Resident / nonresident: bear $19.93/$64.10; deer, elk, pronghorn $20.30/$130.07 each; small game and furbearer $2.53/$2.53; turkey $20.62/$130.39; mountain lion $61.62/$825.03 (listed as Mountain Lion License); sheep, moose, goat $385.66/$2,823.53 (no youth discount)",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn",
+    "bear",
+    "turkey",
+    "small game",
+    "furbearer",
+    "mountain lion"
+   ],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting",
+   "quote": "Youth Hunting License Fees"
+  },
+  {
+   "name": "Youth preference point fee waiver",
+   "kind": "draw-advantage",
+   "what": "Youth get no preference or reduced price for sheep or goat or moose, but the point fee is waived.",
+   "ages": "youth",
+   "who": "Residents and nonresidents",
+   "how": "Apply in the primary draw.",
+   "cost": "$50 resident / $100 nonresident fee waived",
+   "species": [
+    "bighorn sheep",
+    "mountain goat",
+    "moose"
+   ],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting",
+   "quote": "The primary draw </activities/primary-draw> opens March 1st. Youth are not given preference or reduced cost licenses for moose licenses. However, the $50 preference point fee for residents or $100 preference point fee for nonresidents is waived for youth applicants. You can only submit one application per species, per draw, per year. A limited number of limited licenses are available for specific units and dates for moose are issued through the primary draw, and occasionally on the leftover list or reissue list. Primary draw applications are due in early April. Preference points can be spent or earned through the primary draw only."
+  },
+  {
+   "name": "Youth small game license and mentor rule",
+   "kind": "license",
+   "what": "Under-18s need a small game license; with a youth license they need a mentor 18+ who meets hunter education rules.",
+   "ages": "17 and younger",
+   "who": "Residents and nonresidents",
+   "how": "Buy a youth small game license and hunt with a mentor.",
+   "cost": "$2.53",
+   "species": [
+    "small game",
+    "furbearer"
+   ],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting",
+   "quote": "Youth hunting small game, waterfowl, and turkey: People under age 18 must have a license to hunt small game. A youth small game license is for hunters 17 and younger. If a youth plans on hunting with a youth small-game license, they must be accompanied by a mentor and must meet hunter education requirements. A mentor must be 18 or older and must meet hunter education requirements; mentors aren't required to hunt. While hunting, youths and mentors must be able to see and hear each other without binoculars, radios, or other aids. Youths also have the option to purchase an adult small-game license as long as they meet hunter education requirements."
+  },
+  {
+   "name": "Youth turkey license and mentor rule",
+   "kind": "license",
+   "what": "No minimum age for turkey; hunter education required; under 16 needs a mentor.",
+   "ages": "under 18; no minimum",
+   "who": "Residents and nonresidents",
+   "how": "Apply or buy.",
+   "cost": "$20.62 resident / $130.39 nonresident",
+   "species": [
+    "turkey"
+   ],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting",
+   "quote": "Youth under age 18 can buy or apply for a reduced-cost turkey license. All hunters, including those younger than 18, must meet hunter education requirements. Those under 16 must also be accompanied by a mentor while hunting. There is no minimum age to hunt turkey, as long as these requirements are met. A mentor must be 18 or older and must meet hunter education requirements. Mentors aren’t required to hunt. While hunting, youth and mentors must be able to see and hear each other without binoculars, radios or other aids. Youth younger than 18 can buy an adult license as long as they meet hunter education requirements. At age 18, youth must buy an adult license. Visit the Turkey Hunting page </hunting/turkey> for more information."
+  },
+  {
+   "name": "Waterfowl Youth Season",
+   "kind": "season",
+   "what": "Youth-only waterfowl days; mentors cannot hunt. Dates are in the Small Game and Waterfowl brochure.",
+   "ages": "17 and younger",
+   "how": "Hunt with a mentor on the youth days.",
+   "species": [
+    "waterfowl"
+   ],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting",
+   "quote": "Hunting in youth seasons is restricted to youth ages 17 and younger with a mentor. Mentors cannot hunt during youth waterfowl seasons. Check the Colorado Small Game and Waterfowl brochure for specific dates for youth hunting opportunities <https://cpw.widencollective.com/assets/share/asset/fxhixb1r1q>."
+  },
+  {
+   "name": "Hunter education requirement",
+   "kind": "education",
+   "what": "Anyone born on or after January 1, 1949 must complete hunter education before applying or buying a license.",
+   "ages": "all born 1949 or later",
+   "who": "Residents and nonresidents",
+   "how": "Take a course; youth big game also needs it.",
+   "species": [],
+   "url": "https://cpw.state.co.us/activities/hunting/education-and-outreach",
+   "quote": "Colorado law requires that anyone born on or after January 1, 1949, complete an approved hunter education course before applying for or buying a Colorado hunting license. C​olo​rado Parks and Wildlife Hunter Education Courses, led by certified volunteer hunter education instructors and/or Colorado Parks and Wildlife staff, are offered throughout the state year-round."
+  },
+  {
+   "name": "Apprentice Hunter Certificate",
+   "kind": "mentored",
+   "what": "Free one-year waiver of hunter education, obtainable twice; a mentor must stay in sight and earshot. Not accepted for mentored hunt applications.",
+   "ages": "10 and older (12 for big game)",
+   "how": "Get it through cpwshop, a CPW office or agent; valid March 1 to March 31 of the next year.",
+   "cost": "free",
+   "species": [],
+   "url": "https://cpw.state.co.us/activities/hunting/new-hunting",
+   "quote": "An apprentice certificate can be obtained for hunters who are at least 10 years old (age 12 for big game) and who must be accompanied by a mentor in the field. This hunter education waiver can be obtained twice in a lifetime."
+  },
+  {
+   "name": "Hunter Outreach Program: youth mentored big game, small game, waterfowl and fall turkey hunts",
+   "kind": "mentored",
+   "what": "Free mentored hunts; priority to novices; completed hunter education required.",
+   "ages": "12-17 big game; 17 and under turkey, small game, waterfowl",
+   "how": "Apply online.",
+   "cost": "free",
+   "dates": "Applications June 1 to 30 annually; hunts typically September to February",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn",
+    "small game",
+    "waterfowl",
+    "turkey"
+   ],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting/mentored-hunts-novice-youth",
+   "quote": "This mentored hunt application is open June 1 to 30 annually. Mentored hunts for big and small game species will typically occur between September and February. There may be limited fall turkey hunting opportunities from year to year."
+  },
+  {
+   "name": "Turkey Mentored Hunt (spring)",
+   "kind": "mentored",
+   "what": "Turkey education in the field during the spring season.",
+   "ages": "17 and under (mentored page); 12-17 (youth page)",
+   "how": "Apply online.",
+   "cost": "free",
+   "dates": "Application February 12 to 28",
+   "species": [
+    "turkey"
+   ],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting/mentored-hunts-novice-youth",
+   "quote": "The program is designed to provide basic education in turkey hunting. Turkey biology, habitat and tactics are taught in the field during the spring turkey hunting season. This hunt application is open February 12 to 28."
+  },
+  {
+   "name": "Jim Bulger Memorial Cow Moose Hunt",
+   "kind": "youth-hunt",
+   "what": "One youth each year gets a free guided cow moose hunt near Walden, with Silver Spur Ranches and Spur Outfitters.",
+   "ages": "youth",
+   "how": "Apply.",
+   "cost": "free",
+   "dates": "Application June 1 to July 15 annually",
+   "species": [
+    "moose"
+   ],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting/mentored-hunts-novice-youth",
+   "quote": "Each year, Colorado Parks and Wildlife,​ in partnership with Silver Spur Ranches and Spur Outfitters, offers one youth hunter a free guided cow moose hunt near Walden, Colorado. This hunt application is open June 1 to July 15 annually."
+  },
+  {
+   "name": "Youth Outreach Hunting Licenses (turkey)",
+   "kind": "youth-hunt",
+   "what": "Up to 200 extra turkey licenses a year for organizations running youth hunts.",
+   "ages": "under 18",
+   "who": "through qualified organizations",
+   "how": "The organization requests them in writing at least 60 days before the hunt.",
+   "species": [
+    "turkey"
+   ],
+   "url": "https://cpw.state.co.us/sites/default/files/dam/itadrdzzou/ch-w3-as-approved-july-2026.pdf",
+   "quote": "5. Licenses are limited to youth hunters under 18 years of age.",
+   "page_date": "As approved 07/16/2026"
+  },
+  {
+   "name": "Ranching for Wildlife youth licenses and youth hunts",
+   "kind": "youth-hunt",
+   "what": "About two-thirds of ranches run youth hunting; approved youth turkey licenses may add up to 15% of a ranch allocation.",
+   "who": "RFW is described as a resident opportunity",
+   "how": "Through the ranch youth program or the draw.",
+   "species": [
+    "turkey",
+    "elk",
+    "deer",
+    "pronghorn"
+   ],
+   "url": "https://cpw.state.co.us/hunting/ranching-for-wildlife",
+   "quote": "About two-thirds of the ranches actively participate in exceptional youth hunting opportunities."
+  },
+  {
+   "name": "Horsethief Canyon SWA youth turkey mentor hunt",
+   "kind": "youth-hunt",
+   "what": "Spring turkey access there is youth mentor hunting only, by access permit; mentors may not hunt.",
+   "ages": "youth",
+   "how": "Apply to the CPW Northwest Region Service Center, Grand Junction.",
+   "dates": "Application deadline March 31",
+   "species": [
+    "turkey"
+   ],
+   "url": "https://cpw.state.co.us/sites/default/files/dam/itadrdzzou/ch-w3-as-approved-july-2026.pdf",
+   "quote": "a. Turkey hunting access is limited to the spring turkey season and is restricted to youth",
+   "page_date": "As approved 07/16/2026"
+  },
+  {
+   "name": "Youth-mentor areas on State Wildlife Areas and State Trust Lands",
+   "kind": "other",
+   "what": "Properties with youth-only or youth-priority access: Escalante (Lower Roubideau), Flagler Reservoir, Horsethief Canyon, Melon Valley, Miller Ranch, Sand Draw, Whitehorse, Jumping Cow, Cross Canyon, Elliot, Oak Ridge SWAs; Beddows Mountain, Coal Bank Gulch, Fly Gulch trust lands. Rules differ by property.",
+   "ages": "under 18; under 16 needs a mentor",
+   "how": "Follow each property rule; some need permits (Miller Ranch: up to 4 free a day).",
+   "species": [],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting/mentored-hunts-novice-youth",
+   "quote": "The following properties offer youths under 18 additional opportunities for youth-mentor hunting. Youth hunters under 16 must be accompanied by a mentor. Mentors must be at least 18 and comply with hunter license and education requirements. All properties allow mentors to hunt along with youth."
+  },
+  {
+   "name": "Rookie Sportsperson Program",
+   "kind": "mentored",
+   "what": "Year-long mentored program in the Pikes Peak region with mentored turkey, dove, pheasant and big game hunts.",
+   "who": "individuals and families new to hunting",
+   "how": "Apply online.",
+   "dates": "2026 program March 2026 to January 2027; deadline January 19, 2026",
+   "species": [
+    "turkey",
+    "dove",
+    "pheasant",
+    "big game"
+   ],
+   "url": "https://cpw.state.co.us/activities/hunting/new-hunting/rookie-sportsperson",
+   "quote": "​​The Rookie Sportsperson Program offers opportunities for individuals and/or families with limited outdoor experience to try their hand at hunting, fishing, and outdoor recreation. ​Priority is given to applicants who are new to hunting and whose family/friends are also new to hunting."
+  },
+  {
+   "name": "Mentored Pheasant Hunts for Adults and Youth",
+   "kind": "clinic",
+   "what": "Classroom, field clinic and mentored pheasant hunts; youth 18 and under need a parent or guardian at all sessions.",
+   "ages": "12 or older",
+   "who": "adults and youth",
+   "how": "Register for a clinic.",
+   "species": [
+    "pheasant"
+   ],
+   "url": "https://cpw.state.co.us/activities/hunting/new-hunting/mentored-pheasant-hunts-adults-and-youth",
+   "quote": "Hunters ages 12 or older who have completed a hunter education class"
+  },
+  {
+   "name": "Youth exemption from 2028 preference point fees",
+   "kind": "draw-advantage",
+   "what": "From January 1, 2028 deer, elk, bear and pronghorn preference points carry a fee ($15 resident, $30 nonresident); youth are exempt from preference point fees.",
+   "ages": "Youth as defined by 33-4-117 C.R.S.",
+   "who": "Residents and nonresidents",
+   "how": "Automatic for youth applicants.",
+   "dates": "from January 1, 2028 (March 5-6, 2025 Commission packet)",
+   "species": [
+    "deer",
+    "elk",
+    "bear",
+    "pronghorn",
+    "moose",
+    "bighorn sheep",
+    "mountain goat"
+   ],
+   "url": "https://cpw.state.co.us/sites/default/files/dam/wxsdpinzlp/12.draw-changes_final_main.pdf",
+   "quote": "Youth as defined by 33-4-117 C.R.S., lifetime license holders, and Colorado resident military personnel on active duty outside Colorado are exempt from preference point fees.",
+   "page_date": "2025-02-21"
+  },
+  {
+   "name": "Youth residency status",
+   "kind": "other",
+   "what": "A child under 18 has the residency of the parent, guardian or person they mostly live with.",
+   "ages": "under 18",
+   "who": "Residents and nonresidents",
+   "how": "Applies when licensing.",
+   "species": [],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting",
+   "quote": "Children under the age of 18 have the same residency status as their parent, legal guardian or person with whom they live the majority of the time per court order."
+  },
+  {
+   "name": "Escalante SWA - Lower Roubideau youth area",
+   "kind": "other",
+   "what": "Closed to the public Aug. 1-March 14 except youth fishing and hunting.",
+   "ages": "youth under 18 (under 16 must have a mentor)",
+   "who": "youth with a mentor",
+   "how": "Go with a mentor; check property rules.",
+   "species": [],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting/mentored-hunts-novice-youth",
+   "quote": "Public access is prohibited in the Lower Roubideau tract youth area as posted, Aug. 1–March 14 except for youth fishing and hunting."
+  },
+  {
+   "name": "Flagler Reservoir SWA",
+   "kind": "other",
+   "what": "Hunting is youth/mentor only; one mentor per youth may hunt.",
+   "ages": "youth under 18 (under 16 must have a mentor)",
+   "who": "youth with a mentor",
+   "how": "Go with a mentor; check property rules.",
+   "species": [],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting/mentored-hunts-novice-youth",
+   "quote": "Hunting open to youth/mentors only. Only one mentor per youth may hunt."
+  },
+  {
+   "name": "Melon Valley SWA",
+   "kind": "other",
+   "what": "Weekend hunting is youth/mentor only.",
+   "ages": "youth under 18 (under 16 must have a mentor)",
+   "who": "youth with a mentor",
+   "how": "Go with a mentor; check property rules.",
+   "species": [],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting/mentored-hunts-novice-youth",
+   "quote": "On weekends, hunting limited to youth/ mentor hunting; only 1 mentor per youth may hunt."
+  },
+  {
+   "name": "Miller Ranch SWA",
+   "kind": "other",
+   "what": "Youth mentor hunting only by free permit, maximum 4 a day. W-9 text says mentors are not allowed to hunt.",
+   "ages": "youth under 18 (under 16 must have a mentor)",
+   "who": "youth with a mentor",
+   "how": "Reserve with the Gunnison office 2 to 30 days ahead, 970-641-7060.",
+   "species": [],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting/mentored-hunts-novice-youth",
+   "quote": "Hunting prohibited except for youth/mentor hunting by permit. Maximum 4 free permits available daily, first come, first served."
+  },
+  {
+   "name": "Sand Draw SWA",
+   "kind": "other",
+   "what": "Youth/mentor hunting only.",
+   "ages": "youth under 18 (under 16 must have a mentor)",
+   "who": "youth with a mentor",
+   "how": "Go with a mentor; check property rules.",
+   "species": [],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting/mentored-hunts-novice-youth",
+   "quote": "Hunting open only to youth/mentors. One mentor per youth may hunt."
+  },
+  {
+   "name": "Whitehorse SWA",
+   "kind": "other",
+   "what": "Youth/mentor waterfowl hunting only, for participants in CPW's youth hunter program.",
+   "ages": "youth under 18 (under 16 must have a mentor)",
+   "who": "youth with a mentor",
+   "how": "Get area wildlife manager authorization and attend orientation.",
+   "species": [
+    "waterfowl"
+   ],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting/mentored-hunts-novice-youth",
+   "quote": "Open only for youth/mentor waterfowl hunting when authorized by area wildlife manager as participants in CPW youth hunter program."
+  },
+  {
+   "name": "Jumping Cow SWA",
+   "kind": "other",
+   "what": "Permit access; Woodard Unit permits go first to mobility-impaired and mentored youth hunters.",
+   "ages": "youth under 18 (under 16 must have a mentor)",
+   "who": "youth with a mentor",
+   "how": "Apply for an access permit after buying a license.",
+   "species": [],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting/mentored-hunts-novice-youth",
+   "quote": "Permits on Woodard Unit issued with priority given to mobility-impaired hunters and to mentored youth hunters."
+  },
+  {
+   "name": "Cross Canyon SWA",
+   "kind": "other",
+   "what": "First two days of rifle deer and elk seasons are youth plus non-hunting mentor only.",
+   "ages": "youth under 18 (under 16 must have a mentor)",
+   "who": "youth with a mentor",
+   "how": "Go with a mentor; check property rules.",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting/mentored-hunts-novice-youth",
+   "quote": "Access during the first two days of the rifle deer and elk seasons is restricted to youth and a non-hunting mentor only."
+  },
+  {
+   "name": "Elliott SWA youth-mentor areas",
+   "kind": "other",
+   "what": "Posted youth-mentor-only areas within the check-station waterfowl system.",
+   "ages": "youth under 18 (under 16 must have a mentor)",
+   "who": "youth with a mentor",
+   "how": "Go with a mentor; check property rules.",
+   "species": [
+    "waterfowl"
+   ],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting/mentored-hunts-novice-youth",
+   "quote": "Hunters must comply with youth-mentor-only area restrictions as posted."
+  },
+  {
+   "name": "Beddows Mountain State Trust Land",
+   "kind": "other",
+   "what": "Rifle hunting is allowed only for youth mentor hunting; mentors cannot use rifles.",
+   "ages": "youth under 18 (under 16 must have a mentor)",
+   "who": "youth with a mentor",
+   "how": "Go with a mentor; check property rules.",
+   "species": [],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting/mentored-hunts-novice-youth",
+   "quote": "Rifle hunting restricted to youth mentor hunting only. Mentors cannot use rifles."
+  },
+  {
+   "name": "Coal Bank Gulch State Trust Land",
+   "kind": "other",
+   "what": "Youth/mentor hunting only, with limited methods.",
+   "ages": "youth under 18 (under 16 must have a mentor)",
+   "who": "youth with a mentor",
+   "how": "Go with a mentor; check property rules.",
+   "species": [],
+   "url": "https://cpw.state.co.us/activities/hunting/youth-hunting/mentored-hunts-novice-youth",
+   "quote": "Only youth/mentor hunting allowed, only one mentor per youth may hunt."
+  }
+ ]
+}

@@ -16,8 +16,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { CROSS_STATE } from './western-slugs.mjs';
 import { withheldCollector, withheldTexts, withholdPaidText } from './western-fields.mjs';
-import { proHolds, textFilter, westernState } from './western-data.mjs';
+import { proHolds, textFilter, washingtonResults, westernState } from './western-data.mjs';
 import { agencyName } from './western-agency.mjs';
+import { washingtonHarvest } from './washington-harvest.mjs';
 import { wyomingHarvest } from './wyoming-harvest.mjs';
 
 export const PLANNER_CACHE = join(process.cwd(), '.cache', 'western-planner');
@@ -72,6 +73,8 @@ export function emitPlanner(out, { cache = PLANNER_CACHE, require = process.env.
       const pub = JSON.parse(readFileSync(join(dir, `pub-${info.file}.json`), 'utf8'));
       const paid = JSON.parse(readFileSync(join(dir, `paid-${info.file}.json`), 'utf8'));
       if (slug === 'wyoming') for (const h of Object.values(paid.hunts)) if (h.features) h.features = wyomingHarvest(h.features);
+      const wa = slug === 'washington' ? washingtonResults() : null;
+      if (wa) for (const h of pub.hunts) { const p = paid.hunts[h.record_id]; if (p && p.features) p.features = washingtonHarvest(p.features, h, wa); }
       const pubParts = partsBySize(pubText(pub.hunts, true));
       pubParts.forEach((hunts, n) => { writeJson(join(pubBase, `pub-${info.file}-${n}.json`), { format: pub.format, st: meta.st, group: g, part: n, parts: pubParts.length, hunts }); files += 1; });
       // Paid: the hunts' odds and features in parts, then the history lines in parts (joinBundle merges them all).

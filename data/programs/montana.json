@@ -1,0 +1,646 @@
+{
+ "state": "montana",
+ "checked": "2026-12-25",
+ "access": [
+  {
+   "name": "Block Management Program",
+   "kind": "block-management",
+   "what": "Landowner agreements that give managed hunting access on enrolled private land and isolated public land. Type I areas: the hunter gives own permission (sign-in box or none). Type II: landowner or FWP staff gives permission, often with reservations.",
+   "who": "Hunters; the program page gives no residency limit",
+   "how": "Pick a BMA in the 2026 Access Guide, get its map and rules, then sign in, reserve or ask permission as its type requires.",
+   "cost": "free (\"free public hunting experiences\")",
+   "size": "about 1,200 landowners, about 6.8 million acres (2026). Guide by region: R1 over 630,000; R2 about 420,000; R3 over 518,000 (124 landowners); R4 1,265,269 (162 BMAs); R5 about 499,289 (107 BMAs); R6 1,253,110 (210 BMAs); R7 1,985,409 (245 BMAs; the same guide later says 247 BMAs)",
+   "season": "dates vary by BMA (table column \"Dates Open to Hunting\")",
+   "units": "FWP Regions 1-7; each BMA lists its hunting district",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn",
+    "black bear",
+    "upland birds",
+    "turkey",
+    "waterfowl"
+   ],
+   "url": "https://fwp.mt.gov/hunt/access/blockmanagement/about",
+   "map_url": "https://fwp.mt.gov/hunt/access/blockmanagement/guide-maps",
+   "quote": "approximately 1,200 landowners have enrolled about 6.8 million acres of land in the Block Management Program",
+   "page_date": "guide edits posted 10/8/26"
+  },
+  {
+   "name": "Block Management Access Corridor",
+   "kind": "permission",
+   "what": "FWP pays landowners to let the public cross private land to reach adjacent public land for hunting.",
+   "who": "Residents and nonresidents",
+   "how": "Use the posted corridor under its map and rules; the landowner may limit hunter numbers and times.",
+   "cost": "free public access",
+   "season": "agreements cover September 1-January 1",
+   "species": [],
+   "url": "https://fwp.mt.gov/hunt/landownerprograms/block-management-access-corridor",
+   "quote": "provides a payment to offset the impacts from allowing free public access to adjacent public lands for hunting."
+  },
+  {
+   "name": "Upland Game Bird Enhancement Program",
+   "kind": "walk-in",
+   "what": "Habitat projects on private and public land that are open to free public upland game bird hunting. All projects are walk-in; some need landowner permission, some are run through Block Management.",
+   "who": "Resident and nonresident hunters",
+   "how": "Look up the project in the Projects Access Guide for its permission method, then walk in.",
+   "cost": "free",
+   "size": "over 600 active habitat projects; nearly 740,000 acres for public upland game bird hunting (2026 guide)",
+   "season": "fall upland game bird season only",
+   "species": [
+    "upland game birds",
+    "ring-necked pheasant",
+    "sharp-tailed grouse",
+    "gray partridge",
+    "wild turkey"
+   ],
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/conservation/upland-game-bird-enhancement/2026/2026-uplandbird-pag-final-for-web.pdf",
+   "map_url": "https://fwp.mt.gov/conservation/habitat/upland-game-bird-enhancement-program/access-guide",
+   "quote": "All projects are walk-in only from established roads, signed access trails, or parking areas unless further permission is"
+  },
+  {
+   "name": "Open Fields for Game Bird Hunters",
+   "kind": "walk-in",
+   "what": "Lease payments to landowners to keep CRP and other cover open to walk-in game bird hunting. Part of the Upland Game Bird Enhancement Program.",
+   "who": "Public hunters",
+   "how": "Walk in on enrolled, signed land; no further permission needed.",
+   "cost": "free",
+   "size": "up to 640 CRP acres per contiguous parcel; no statewide total printed on the page",
+   "species": [
+    "upland game birds"
+   ],
+   "url": "https://fwp.mt.gov/ugbep",
+   "quote": "Enrolled acres are open to free public walk-in game bird hunting with no further permission."
+  },
+  {
+   "name": "CRP Add-on Lease Option",
+   "kind": "walk-in",
+   "what": "An extra $10 per CRP acre lease for CRP on private or State Trust land that opens the acres to walk-in game bird hunting.",
+   "who": "Public hunters",
+   "how": "Walk in on enrolled acres; no further permission needed.",
+   "cost": "free",
+   "size": "up to 640 CRP acres per contiguous parcel or State Trust lease",
+   "species": [
+    "upland game birds"
+   ],
+   "url": "https://fwp.mt.gov/ugbep",
+   "quote": "Enrolled acres are open to free public walk-in game bird hunting with no further permission."
+  },
+  {
+   "name": "Public Access Land Agreements (PALA)",
+   "kind": "permission",
+   "what": "Paid agreements that open or improve free public access to isolated or under-accessible state or federal land, through private land.",
+   "who": "Public hunters and anglers",
+   "how": "Open the project's map and rules on the public-land list and follow its dates and travel rules.",
+   "cost": "free public access",
+   "species": [],
+   "url": "https://fwp.mt.gov/pala",
+   "map_url": "https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/otheraccessinformation/publicaccessmaps.pdf",
+   "quote": "seeks to open or improve free public access to isolated parcels of state or federal land for hunting or fishing."
+  },
+  {
+   "name": "Unlocking Public Lands Program",
+   "kind": "permission",
+   "what": "Landowners get a $750 tax credit per agreement to let the public cross private land to reach otherwise inaccessible state, BLM or Forest Service land. It gives no right to hunt the private land.",
+   "who": "Members of the public",
+   "how": "Cross only on the enrolled route to the public parcel.",
+   "cost": "free public access",
+   "season": "access at least 6 months and 1 day, starting no later than June 30 through December 31",
+   "species": [],
+   "url": "https://fwp.mt.gov/aboutfwp/access/unlocking-public-lands",
+   "map_url": "https://fwp.mt.gov/gis/maps/huntPlanner/",
+   "quote": "to allow members of the public to cross parcels of enrolled private land to gain access to otherwise inaccessible parcels of state or federal"
+  },
+  {
+   "name": "Access Public Lands",
+   "kind": "other",
+   "what": "FWP funds agreements for access corridors to public land, landowner incentives, signing and patrol.",
+   "who": "Public hunters",
+   "how": "Use the project's map and rules on the public-land list.",
+   "species": [],
+   "url": "https://fwp.mt.gov/hunt/access/public-lands",
+   "map_url": "https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/otheraccessinformation/publicaccessmaps.pdf",
+   "quote": "Access Public Lands was created to improve access to state and federal lands"
+  },
+  {
+   "name": "Elk Hunting Access Agreements",
+   "kind": "ranch-permit",
+   "what": "A landowner gets an elk license or permit, valid only on their property, in exchange for free public elk hunting; at least three public hunters per landowner license or permit.",
+   "who": "Resident and nonresident hunters who already hold the required permit, elk B license or general elk license",
+   "how": "Sign up on the public list in MyFWP July 1-15; FWP randomly picks two of each three, the landowner may pick one.",
+   "cost": "no access fee may be charged",
+   "size": "2026 master list (marked draft revised) numbers proposals up to at least 46; approved total not printed on the page",
+   "season": "public sign-up July 1-15; access throughout the general rifle season",
+   "species": [
+    "elk"
+   ],
+   "url": "https://fwp.mt.gov/hunt/landownerprograms/public-elk-access-agreements",
+   "map_url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/jun-12/parks/eha/2026-eha-master-list_draft_revised-me-5_27.pdf",
+   "quote": "Hunters must hold the required permit, elk B license or general elk license prior to sign-up to be eligible to participate in the opportunity drawing."
+  },
+  {
+   "name": "Long-term Hunting Access",
+   "kind": "permission",
+   "what": "Access easements that secure free public hunting on private land permanently.",
+   "who": "Residents and nonresidents",
+   "how": "Hunt under the property map and rules; the landowner sets each year when and how.",
+   "cost": "free",
+   "season": "September 1-January 1 at least",
+   "species": [],
+   "url": "https://fwp.mt.gov/hunt/landownerprograms/long-term-hunting-access",
+   "quote": "secure and allow free public hunting access to private lands in perpetuity through an access easement."
+  },
+  {
+   "name": "Managed Access Project Sites",
+   "kind": "permission",
+   "what": "Case-by-case access on private land aimed at harvest of one species, sometimes with a hunt coordinator.",
+   "who": "Residents and nonresidents",
+   "how": "Access as set by the landowner with FWP; contact the FWP region.",
+   "species": [
+    "elk"
+   ],
+   "url": "https://fwp.mt.gov/hunt/landownerprograms/mgmt-access-project-sites",
+   "quote": "achieve a species-specific level of harvest."
+  },
+  {
+   "name": "Recreation Management Area - Biennial Rule Program",
+   "kind": "other",
+   "what": "Commission-adopted rules that manage year-round public recreation on large private tracts, mostly corporate timber or organization land in western Montana.",
+   "who": "Residents and visitors",
+   "how": "Follow the area's adopted rules and map.",
+   "season": "year-round; rules valid two years",
+   "units": "Listed: Stimson Lumber Company, Regions 1 and 2",
+   "species": [],
+   "url": "https://fwp.mt.gov/hunt/landownerprograms/recreational-mgmt-areas",
+   "map_url": "https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/otheraccessinformation/privateaccessmaps.pdf",
+   "quote": "provide for enforcement and access management of year-round public recreation on large tracts of land."
+  },
+  {
+   "name": "Regional Access Projects",
+   "kind": "permission",
+   "what": "Regional agreements that create, protect or improve hunting access to and through private land.",
+   "who": "Residents and nonresidents",
+   "how": "Use the project's map and rules on the private-land list.",
+   "size": "listed projects include Buxbaum Ranch, Clark Fork Islands, Sapphire Ranch PTHFV, Keyes Ranch Whitetail Doe Hunt, Blackman Waterfowl, Sterling Ranch",
+   "species": [],
+   "url": "https://fwp.mt.gov/hunt/landownerprograms/regional-access-projects",
+   "map_url": "https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/otheraccessinformation/privateaccessmaps.pdf",
+   "quote": "to create, protect or improve access to private lands."
+  },
+  {
+   "name": "Conservation Easements (FWP-managed hunter use)",
+   "kind": "permission",
+   "what": "FWP conservation easements with public access, mostly run through Block Management; others show in the Hunt Planner.",
+   "who": "Public hunters",
+   "how": "Check the Hunt Planner or the BMA guide for the easement rules.",
+   "size": "Region 4: 42,518 acres (2026 guide); Region 3: 18 easements (2026 guide)",
+   "species": [],
+   "url": "https://fwp.mt.gov/hunt/access/private-lands",
+   "map_url": "https://myfwp.mt.gov/fwpPub/planahunt",
+   "quote": "Public access to most conservation easements is managed through the Block Management Program"
+  },
+  {
+   "name": "Wildlife Management Areas",
+   "kind": "wildlife-area",
+   "what": "FWP-owned areas with free public hunting; all have season-of-use limits and motor vehicles stay on designated routes.",
+   "who": "All resident and nonresident hunters with a valid license and/or permit",
+   "how": "Check the area map, rules and open dates, then hunt.",
+   "cost": "free",
+   "season": "winter-range WMAs typically closed December 2 to noon May 15; dates vary by site",
+   "species": [],
+   "url": "https://fwp.mt.gov/hunt/access/public-lands",
+   "map_url": "https://fwp.mt.gov/binaries/content/assets/fwp/conservation/wmas/wma-open-close/wma-open-close-chart-1.pdf",
+   "quote": "Hunting on WMAs is open to all resident and nonresident hunters with a valid hunting license and/or permit."
+  },
+  {
+   "name": "Marias River WMA Hunting Access (deer access drawing)",
+   "kind": "reservation",
+   "what": "Deer hunters need to win a random drawing to hunt Marias River WMA. Other species are open without it.",
+   "who": "Deer hunters holding a license valid in HD 406; Nov 16-29 periods need a 406-50 or 406-51 permit; apprentice hunters may not apply",
+   "how": "Apply online June 1 to June 30; one application, no parties.",
+   "size": "8,865 acres (2026 guide); 10 hunters per period, 5 in the two permit periods",
+   "season": "2026: archery Sept 5-Oct 18; rifle Oct 24-Nov 29",
+   "units": "HD 406",
+   "species": [
+    "deer"
+   ],
+   "url": "https://fwp.mt.gov/hunt/access/marias-river-wma",
+   "map_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/access/marias-river-wma/mariasriverwmaduplexed-2026.pdf",
+   "quote": "approved a random drawing for deer-hunter access to Montana's Marias River Wildlife Management Area"
+  },
+  {
+   "name": "State Trust Lands (DNRC school trust land)",
+   "kind": "state-land",
+   "what": "State school trust land is open to hunting where legally reachable by public road, navigable river or federal land; otherwise the neighbor must give permission to cross.",
+   "who": "Anyone holding a Conservation License",
+   "how": "Buy a Conservation License and reach the parcel legally.",
+   "size": "5.5 million acres",
+   "species": [],
+   "url": "https://fwp.mt.gov/hunt/access/public-lands",
+   "quote": "recreational activities that occur on state school trust land require possession of a Conservation License"
+  },
+  {
+   "name": "Fishing Access Sites and State Parks (hunting where allowed)",
+   "kind": "other",
+   "what": "Some FWP fishing access sites and state parks allow hunting, often with weapon limits.",
+   "how": "Check the site's rules or call the region first.",
+   "species": [
+    "deer",
+    "waterfowl"
+   ],
+   "url": "https://fwp.mt.gov/hunt/access/public-lands",
+   "map_url": "https://fwp.mt.gov/gis/maps/huntPlanner/",
+   "quote": "Some sites also allow hunting."
+  },
+  {
+   "name": "Limited Access Areas (Region 2)",
+   "kind": "other",
+   "what": "Small FWP-administered access areas with some hunting.",
+   "who": "Public hunters",
+   "how": "Check the area's map in the Hunt Planner.",
+   "size": "2026 guide: Sapphire PTHFV 430; Clark Fork Islands 270; Buxbaum Boulder Creek 1,193; Manley Ranch 4,600; Fivemile Creek 2,960; Douglas Creek 2,240 acres",
+   "units": "Region 2",
+   "species": [],
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/access/block-management/2026-fwpblockmanegment-finalproof.pdf",
+   "quote": "FWP administers Limited Access Areas throughout the region."
+  },
+  {
+   "name": "Montana Correctional Enterprises (prison) Ranch",
+   "kind": "permission",
+   "what": "Department of Corrections ranch near Deer Lodge with big game and bird hunting; the archery-only part needs written permission, the rifle area does not.",
+   "who": "Public hunters",
+   "how": "Get the MCE map and rules; for the archery area get written permission.",
+   "size": "31,000 acres in the 2026 guide; the public-lands web page says 23,000 acres",
+   "season": "archery-area permission August 1 - December 15",
+   "units": "Region 2",
+   "species": [
+    "deer",
+    "elk",
+    "upland birds"
+   ],
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/access/block-management/2026-fwpblockmanegment-finalproof.pdf",
+   "quote": "The archery-only portion of the ranch"
+  },
+  {
+   "name": "Hay Draw Travel Management Area (Cooperative Management Agreement)",
+   "kind": "travel-management",
+   "what": "A travel management area on the FWP public-land access list, run under a cooperative management agreement. Rules are in its map file.",
+   "who": "Public hunters",
+   "how": "Follow the area's map and rules.",
+   "units": "Region 7",
+   "species": [],
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/otheraccessinformation/publicaccessmaps.pdf",
+   "quote": "Hay Draw Travel Management Area",
+   "page_date": "updated 7/2/2026"
+  },
+  {
+   "name": "Hunt Roster (game damage, management and dispersal hunts)",
+   "kind": "other",
+   "what": "A random roster FWP draws from for hunts that reduce wildlife damage, mostly on private land. Hunts are not guaranteed.",
+   "who": "Hunters with conservation, base hunting and a valid general deer, elk or antelope license",
+   "how": "Register on MyFWP June 15 - July 15, one hunting district per species; FWP calls if a hunt occurs.",
+   "season": "hunts can take place Aug. 15 to Feb. 15",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn"
+   ],
+   "url": "https://fwp.mt.gov/conservation/landowner-programs/game-damage-program",
+   "quote": "The sign up period for the Hunt Roster is June 15–July 15 each year."
+  },
+  {
+   "name": "Landowner Sponsor (Nonresident Landowner Sponsor Deer Combination)",
+   "kind": "ranch-permit",
+   "what": "Landowners with 640 or more contiguous acres sponsor nonresident deer hunters to hunt their deeded land.",
+   "who": "Nonresidents sponsored by a Montana landowner",
+   "how": "Apply for the sponsored Combination license in the Online Licensing System.",
+   "size": "2,000 licenses a year; up to two sponsored hunters per landowner before a random drawing",
+   "species": [
+    "deer"
+   ],
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/landowner-preference-sponsor",
+   "quote": "2,000 sponsored Combination licenses are set aside annually."
+  },
+  {
+   "name": "Nonresident upland bird 10-day restriction (SB 514)",
+   "kind": "other",
+   "what": "An access limit: nonresident upland bird hunters may not hunt public lands, Block Management or other FWP access program lands during the first 10 days of the upland bird seasons.",
+   "who": "nonresidents only",
+   "how": "Nonresidents wait until the 11th day on those lands.",
+   "species": [
+    "upland birds"
+   ],
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/councils--committees/plpw/2026/aug/2027-final-draft-plpw-report.pdf",
+   "quote": "Senate Bill 514 prohibits non-resident upland bird hunters from hunting public lands or private"
+  }
+ ],
+ "youth": [
+  {
+   "name": "Special 2-day Youth Deer Hunt (Youth Statewide Two-day Deer Hunt)",
+   "kind": "youth-hunt",
+   "what": "Two days of deer hunting for youth only; no elk. Deer and sex allowed are those open on the first day of the general firearm season in that district. Adult at least 18 must accompany.",
+   "ages": "10-15",
+   "who": "Residents and nonresidents",
+   "how": "Use a general deer license, deer permit or Deer B license.",
+   "dates": "Oct 15-16, 2026",
+   "species": [
+    "deer"
+   ],
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+   "quote": "Lawfully licensed hunters 10 through 15 years of age may hunt deer during the Statewide Two-day Youth Only Deer Hunt Oct.",
+   "page_date": "2026-08-25"
+  },
+  {
+   "name": "Youth Waterfowl Season",
+   "kind": "youth-hunt",
+   "what": "Two-day statewide youth season for ducks, mergansers, geese and coots. Nonhunting adult required (18+, or 21+ mentor for apprentices). Canyon Ferry shooting hours end at noon.",
+   "ages": "10-15",
+   "who": "Residents and nonresidents",
+   "how": "Licensed youth hunt on these days with a nonhunting adult.",
+   "dates": "Sept. 26-27, 2026",
+   "species": [
+    "duck",
+    "merganser",
+    "goose",
+    "coot"
+   ],
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-mig-bird--webless-final-for-web.pdf",
+   "quote": "Special Youth Waterfowl Hunt Sept. 26-27, 2026 - Youth 10 to"
+  },
+  {
+   "name": "Youth Pheasant Hunt",
+   "kind": "youth-hunt",
+   "what": "Two youth-only days for ring-necked pheasant before the general season. Bag limit 3 cocks daily.",
+   "ages": "15 and under (12-15 hunter-ed certified, or apprentice 10-15)",
+   "who": "Residents and nonresidents",
+   "how": "Licensed youth hunt with a nonhunting adult.",
+   "dates": "Sep. 19-20, 2026",
+   "species": [
+    "ring-necked pheasant"
+   ],
+   "url": "https://fwp.mt.gov/hunt/youth",
+   "quote": "Youth Pheasant Hunt Sep. 19 - Sep. 20 and Youth Waterfowl Hunt Sept. 26-27. Licensed hunters, 15 and under"
+  },
+  {
+   "name": "Youth-only district opportunities (deer general license and permits, elk general license, permits and B licenses)",
+   "kind": "youth-hunt",
+   "what": "Specific hunting districts give some deer and elk opportunities to youth only, and others to youth plus Permit to Hunt from a Vehicle holders.",
+   "ages": "deer 10-15; elk and permits 12-15",
+   "who": "Residents and nonresidents",
+   "how": "Check the district table; limited permits are applied for in the drawing.",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+   "quote": "Some hunting districts ofer special opportunities for youth ages 10-15. See hunting district specifc regulations and page 124.",
+   "page_date": "2026-08-25"
+  },
+  {
+   "name": "Youth Elk Permits and Elk B Licenses",
+   "kind": "draw-advantage",
+   "what": "Some elk permits and Elk B licenses are limited to youth applicants with hunter education. Youth 15 at the start of the season stay eligible for youth areas with a general license.",
+   "ages": "12 (by Jan 16, 2027)-15",
+   "who": "Residents and nonresidents",
+   "how": "Apply in the drawing with proof of hunter education.",
+   "species": [
+    "elk"
+   ],
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+   "quote": "Elk permits and Elk B Licenses only for youth 12 (by Jan 16, 2027) -15 years of age to hunt elk as listed in the specifc hunting district",
+   "page_date": "2026-08-25"
+  },
+  {
+   "name": "Bad Rock Canyon WMA youth hunting (general season, youth 2-day deer, spring turkey)",
+   "kind": "youth-hunt",
+   "what": "Permit-only access on this WMA in HD 170. During the general and spring turkey seasons only youth 10-15 and PTHFV holders are eligible, chosen by random drawing.",
+   "ages": "10-15",
+   "who": "Residents and nonresidents",
+   "how": "Submit the application to the FWP Region 1 office.",
+   "dates": "applications Sept. 1-30, 2026 (general/youth deer); April 1-30, 2026 (spring turkey)",
+   "species": [
+    "deer",
+    "elk",
+    "turkey"
+   ],
+   "url": "https://fwp.mt.gov/aboutfwp/regions/region1/bad-rock-canyon-wma-youth-hunt",
+   "quote": "Only youth hunters ages 10-15 and hunters with a permit to hunt from a vehicle (PTHFV) are eligible to hunt on the WMA during the General Hunting Season"
+  },
+  {
+   "name": "Apprentice Hunter Program",
+   "kind": "mentored",
+   "what": "Hunt up to two license years without hunter education, with a mentor 21+. Not eligible for limited-quota drawings, bighorn sheep, black bear, mountain lion or wolf; no elk license under 15.",
+   "ages": "10 or older",
+   "who": "Residents and nonresidents",
+   "how": "Buy the apprentice certification online or at an FWP office, then buy licenses.",
+   "cost": "$5",
+   "species": [
+    "deer",
+    "elk (15+)",
+    "upland birds",
+    "waterfowl",
+    "turkey"
+   ],
+   "url": "https://fwp.mt.gov/hunt/education/apprentice-hunter",
+   "quote": "The Apprentice Hunter program allows anyone 10 or older to hunt for up to two years without completing a hunter education course."
+  },
+  {
+   "name": "Apprentice Trapper",
+   "kind": "mentored",
+   "what": "Youth or adults can trap up to two license years without trapper education, with a mentor.",
+   "ages": "10 or older",
+   "who": "Residents and nonresidents",
+   "how": "Get an apprentice trapping certificate and buy a trapping license.",
+   "species": [
+    "furbearers",
+    "wolf",
+    "bobcat"
+   ],
+   "url": "https://fwp.mt.gov/hunt/education/apprentice-hunter",
+   "quote": "Individuals 10 years and older can obtain an apprentice trapping certificate"
+  },
+  {
+   "name": "Hunter education requirement and minimum age",
+   "kind": "education",
+   "what": "Youth who turn 12 by January 16, 2027 may hunt any game species with a valid license after August 15, 2026, after hunter education. Under 14 must be accompanied to carry or use a firearm. Course age minimum is 10.",
+   "ages": "12 (by Jan 16, 2027); course from 10",
+   "who": "Residents and nonresidents",
+   "how": "Complete an approved hunter education course.",
+   "species": [],
+   "url": "https://fwp.mt.gov/hunt/youth",
+   "quote": "If a hunter turns 12 by January 16, 2027, they may hunt any game species with a valid license during an open season after August 15, 2026."
+  },
+  {
+   "name": "Resident Youth Combination license",
+   "kind": "license",
+   "what": "Fishing, upland game bird (not turkey), general deer and general elk. Conservation license, base hunting license and AIS pass are extra.",
+   "ages": "12-17",
+   "who": "Residents only",
+   "how": "Buy as a resident youth.",
+   "cost": "$31",
+   "species": [
+    "deer",
+    "elk",
+    "upland birds"
+   ],
+   "url": "https://fwp.mt.gov/hunt/youth",
+   "quote": "Includes fishing, upland game bird (excluding turkey), general deer and general elk licenses."
+  },
+  {
+   "name": "Nonresident Youth Combination licenses (sponsored Big Game, Elk or Deer)",
+   "kind": "license",
+   "what": "Discounted combination license for a youth sponsored by an adult immediate-family member holding a listed current license; sponsor accompanies the hunt. Quota unlimited.",
+   "ages": "12-17",
+   "who": "Nonresidents only",
+   "how": "Apply online or at an FWP office.",
+   "cost": "Big Game $723.50 (16-17) / $716 (under 16); Elk $623.50 / $616; Deer $447.50 / $440",
+   "species": [
+    "deer",
+    "elk",
+    "upland birds"
+   ],
+   "url": "https://fwp.mt.gov/hunt/youth",
+   "quote": "A youth, age 12-17, can be sponsored for a discounted Big Game, Elk, or Deer Combination license by a parent, grandparent, or sibling at least 18 years of age"
+  },
+  {
+   "name": "Youth discounted resident and nonresident individual licenses (2026 fee schedule)",
+   "kind": "license",
+   "what": "Resident 12-17 prices: general deer $8, general elk $10, upland bird $5, state migratory bird $5. Nonresident youth column: Deer B $37.50, Elk B $135, migratory bird $75, upland bird $63.50 (certification needed for some discounts).",
+   "ages": "12-17 (resident)",
+   "who": "Residents and nonresidents",
+   "how": "Buy at FWP or online.",
+   "species": [
+    "deer",
+    "elk",
+    "upland birds",
+    "migratory birds"
+   ],
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/buyandapply/license-ambassador/license-fees-for-2026_web.pdf",
+   "quote": "RESIDENT LICENSE TYPE                    LICENSE   YOUTH (12-17)    DISABLED"
+  },
+  {
+   "name": "Youth Trapping License (resident, ages 6-11)",
+   "kind": "license",
+   "what": "Free trapping license for resident children, valid only for mink and muskrat.",
+   "ages": "6 through 11",
+   "who": "Residents only",
+   "how": "Get it at an FWP office.",
+   "cost": "Free",
+   "species": [
+    "mink",
+    "muskrat"
+   ],
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-wolf-and-furbearer-final-for-web.pdf",
+   "quote": "Available to resident conservation license holders 6 through",
+   "page_date": "2026-09-08"
+  },
+  {
+   "name": "Exceptional Youth License",
+   "kind": "other",
+   "what": "One-time free combination or individual license for a youth with a life-threatening illness; hunter education waived; adult or outfitter must accompany.",
+   "ages": "under 18 (application form says at least 12; regulations say minimum age may be waived)",
+   "who": "Residents and nonresidents",
+   "how": "Mail the application with physician certification.",
+   "cost": "Free",
+   "species": [
+    "deer",
+    "elk",
+    "antelope"
+   ],
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-exceptional-youth-draft.final2.pdf",
+   "quote": "the applicant must be UNDER 18 YEARS OF AGE at time of application but at least age 12"
+  },
+  {
+   "name": "Youth firearm supervision rule",
+   "kind": "other",
+   "what": "Youth under 14 must be with a parent or custodian, firearms safety instructor or authorized adult to carry or use a firearm.",
+   "ages": "under 14",
+   "who": "Residents and nonresidents",
+   "how": "Hunt with a qualifying adult.",
+   "species": [],
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+   "quote": "In order to carry or use a frearm in public, a youth under 14 years of age must be accompanied by a person having charge or",
+   "page_date": "2026-08-25"
+  },
+  {
+   "name": "Youth Deer & Elk Hunts - age carry-over",
+   "kind": "other",
+   "what": "A youth who is 15 when the general season starts may hunt youth areas with a general license after turning 16.",
+   "ages": "15 at season start",
+   "who": "Residents and nonresidents",
+   "how": "No extra step.",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+   "quote": "Youth that are 15 years of age at the start of the general deer and elk season are eligible to hunt in the youth areas with a general license"
+  },
+  {
+   "name": "Minimum hunting age and age-12 rule",
+   "kind": "other",
+   "what": "Licensed youth 10+ may hunt in open season with restrictions; a youth turning 12 by Jan. 16, 2027 may apply in special drawings and hunt any species the license covers after Aug. 15, 2026. MSGB regulations except spring turkey and spring black bear from the after-Aug.-15 rule.",
+   "ages": "10+ (apprentice); 12 (or 12 by Jan. 16, 2027)",
+   "who": "Residents and nonresidents",
+   "how": "Buy licenses after completing hunter education.",
+   "species": [
+    "all game"
+   ],
+   "url": "https://fwp.mt.gov/hunt/youth",
+   "quote": "State law allows any resident and nonresident youth 10 or older to hunt with a valid license during an open season, with certain restrictions applying."
+  },
+  {
+   "name": "Bowhunter Education (youth)",
+   "kind": "education",
+   "what": "In-person course 11 and older; online plus field day for ages 12-17. Apprentices need it and must be 12 before Jan. 16 to get a bow and arrow license.",
+   "ages": "11+ in person; 12-17 online + field day",
+   "who": "Residents and nonresidents",
+   "how": "Take the course before buying a bow and arrow license.",
+   "cost": "Free (in-person course)",
+   "species": [],
+   "url": "https://fwp.mt.gov/hunt/education/bowhunter",
+   "quote": "In-person, Instructor-led Course (11 and older)"
+  },
+  {
+   "name": "Nonresident youth upland game bird license price",
+   "kind": "license",
+   "what": "Nonresidents 12-17 pay $63.50 for the Upland Game Bird license (18 and over $127).",
+   "ages": "12-17",
+   "who": "Nonresidents only",
+   "how": "Buy with the Conservation and Base Hunting licenses.",
+   "cost": "$63.50",
+   "species": [
+    "upland birds"
+   ],
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-upgbrd-final-for-web.pdf",
+   "quote": "$63.50 Ages 12-17*"
+  },
+  {
+   "name": "Nonresident minor of a Montana resident parent",
+   "kind": "other",
+   "what": "Unmarried nonresident minors 12-17 whose parent or guardian is a lawful Montana resident hunt and fish as residents.",
+   "ages": "12 (by Jan. 16, 2027) to 17",
+   "who": "Nonresidents only",
+   "how": "Qualify through the resident parent or guardian.",
+   "species": [],
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+   "quote": "• Nonresident unmarried minors, at least"
+  },
+  {
+   "name": "Youth bonus point retention",
+   "kind": "draw-advantage",
+   "what": "No youth draw preference found; the regulations only say a youth who no longer qualifies keeps accumulated points, and points require being old enough to apply.",
+   "ages": "age eligible to apply",
+   "who": "Residents and nonresidents",
+   "how": "Automatic.",
+   "species": [
+    "moose",
+    "bighorn sheep",
+    "mountain goat",
+    "bison"
+   ],
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-msgb-final-for-web.pdf",
+   "quote": "will not lose accumulated points."
+  }
+ ]
+}

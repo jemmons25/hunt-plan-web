@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { levelOdds, rangeFor } from '../src/agency-updates.mjs';
 import { wyomingHarvest } from '../src/wyoming-harvest.mjs';
+import { washingtonHarvest, washingtonIndex } from '../src/washington-harvest.mjs';
 import { loadAllSources, loadHunts } from '../src/data.mjs';
 
 const updates = JSON.parse(readFileSync(new URL('../data/agency-updates/oregon.json', import.meta.url)));
@@ -85,4 +86,19 @@ test('Wyoming: no hunters is no figure, another license’s line is left out, an
   assert.equal(other.harvest_success_published, 50);
   const f = { harvest_success_published: null };
   assert.equal(wyomingHarvest(f), f);
+});
+
+test('Washington: last year’s results need the same number, name and species', () => {
+  const rec = (over) => ({ year: 2025, hunt_id: '1', name: 'Hill Buck', species: 'deer', applicants_all_choices: 75, permits_issued: 5, hunters: 4, harvest: 1, success_pct_published: 25, hunter_days: null,
+    columns_as_printed: { 'Antlered Harvest': '1', 'Antlerless Harvest': '0', '4 Point': '1' }, source: { url: 'https://wdfw.wa.gov/x', table: '1 - Hill Buck' }, ...over });
+  const index = washingtonIndex({ records: [rec({}), rec({ hunt_id: '2', name: 'Quiet', hunters: 0, harvest: 0, success_pct_published: 0 })] });
+  const f = { harvest_success_published: null, null_reasons: { harvest_success_published: 'old', wilderness: 'w' } };
+  const got = washingtonHarvest(f, { hunt_id: '1', name: 'HILL BUCK', species: 'deer' }, index);
+  assert.equal(got.harvest_success_published, 25);
+  assert.deepEqual(got.null_reasons, { wilderness: 'w' });
+  assert.equal(got.harvest_applicants_2025, 75);
+  assert.match(washingtonHarvest(f, { hunt_id: '1', name: 'Other', species: 'deer' }, index).null_reasons.harvest_success_published, /different hunt under this number/);
+  assert.match(washingtonHarvest(f, { hunt_id: '2', name: 'Quiet', species: 'deer' }, index).harvest_success_published_reason, /no hunters/);
+  assert.equal(washingtonHarvest(f, { hunt_id: '9', name: 'New', species: 'deer' }, index), f);
+  assert.equal(washingtonHarvest(f, { hunt_id: '1', name: 'Hill Buck', species: 'deer' }, null), f);
 });

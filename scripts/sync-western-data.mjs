@@ -320,6 +320,15 @@ async function importState(appDir, entry, loadState, drawSystemsText) {
     files[rel].records = Array.isArray(raw[name].records) ? raw[name].records.length : null;
     if (files[rel].records !== raw[name].record_count) throw new Error(`${rel}: record_count ${raw[name].record_count} but ${files[rel].records} records`);
   }
+  // Washington: last year's permit hunt results (src/washington-harvest.mjs), once the app repo has them.
+  const extraOutputs = {};
+  const harvestRel = `state-data/${st}/app/harvest_2025.json`;
+  if (st === 'wa' && existsSync(join(appDir, harvestRel))) {
+    const doc = JSON.parse(readSource(appDir, harvestRel, files).toString('utf8'));
+    files[harvestRel].records = doc.records.length;
+    if (doc.records.length !== doc.record_count) throw new Error(`${harvestRel}: record_count ${doc.record_count} but ${doc.records.length} records`);
+    extraOutputs['harvest_2025.json'] = doc;
+  }
   const plannerRel = `planner-data/${st}/planner.json`;
   const planner = JSON.parse(readSource(appDir, plannerRel, files).toString('utf8'));
   files[plannerRel].records = {
@@ -505,6 +514,7 @@ async function importState(appDir, entry, loadState, drawSystemsText) {
       'regulations.json': raw.regulations,
       'glossary.json': raw.glossary,
       'planner.pub.json': plannerPub,
+      ...extraOutputs,
     },
     drawSystemsText,
   };

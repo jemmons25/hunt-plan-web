@@ -187,7 +187,8 @@ function harvestBlock(f) {
       esc([l.area, l.kind, l.residency !== 'all' && RES[l.residency]].filter(Boolean).join(' · ')), int(l.hunters), int(l.taken), int(l.days), l.hunters ? pct(l.success_pct) : 'No hunters',
     ])));
   }
-  const shown = new Set(['harvest', 'harvest_success_published', 'harvest_success_worked_out', 'harvest_lines', 'harvest_total', ...(isNum(f.harvest_success_worked_out) ? ['harvest_success_published_reason', 'harvest_year'] : [])]);
+  if (f.harvest_antler_points) out.push(`<p class="small"><strong>Antler points:</strong> ${esc(Object.entries(f.harvest_antler_points).map(([k, v]) => `${k} ${v}`).join(', '))}</p>`);
+  const shown = new Set(['harvest', 'harvest_success_published', 'harvest_success_worked_out', 'harvest_lines', 'harvest_total', 'harvest_antler_points', ...(isNum(f.harvest_success_worked_out) ? ['harvest_success_published_reason', 'harvest_year'] : [])]);
   for (const k of keys) {
     if (shown.has(k)) continue;
     const v = f[k];

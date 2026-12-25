@@ -1,0 +1,12 @@
+/* Hunting access and youth programs (/access/, /youth/, /<state>/access/, /<state>/youth/). Tokens from styles.css. */
+.pg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 18px; margin: 0 0 28px; align-items: start; }
+.pg-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; min-width: 0; overflow-wrap: anywhere; }
+.pg-card h2, .pg-card h3 { margin-top: 0; }
+.pg-card > :last-child { margin-bottom: 0; }
+.pg-card .facts-tight div { grid-template-columns: 84px 1fr; gap: 10px; padding: 7px 12px; }
+.pg-card blockquote { margin: 0 0 12px; padding: 2px 0 2px 12px; border-left: 3px solid var(--line); font-size: .93rem; }
+.pg-past { font-weight: 600; }
+.pg-kinds { list-style: none; margin: 0; padding: 0; }
+.pg-kinds li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; }
+.pg-card details { margin: 0 0 12px; }
+.pg-card summary { cursor: pointer; font-weight: 600; padding: 8px 0; color: var(--accent-dk); }

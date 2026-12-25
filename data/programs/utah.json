@@ -1,0 +1,766 @@
+{
+ "state": "utah",
+ "checked": "2026-12-25",
+ "access": [
+  {
+   "name": "Walk-in Access (WIA) Program",
+   "kind": "walk-in",
+   "what": "DWR leases hunting, trapping or fishing privileges on private land and opens it to the public. Each property's lease sets which activities, dates and weapons are allowed; access is usually foot traffic only.",
+   "who": "Any person with an annual WIA authorization number.",
+   "how": "Get the free annual authorization number online or from a DWR office, check the property's rules on the WIA map, and carry the number on the property.",
+   "cost": "There is no fee to obtain the authorization",
+   "size": "49,597 acres, 116 properties, 39.4 miles of stream, 221 acres of flat water (2025, from news release of May 13, 2026)",
+   "units": "Majority in northern Utah",
+   "species": [],
+   "url": "https://wildlife.utah.gov/walkinaccess",
+   "map_url": "https://experience.arcgis.com/experience/2cb690e760b444e7a280af164e6f6766/page/Properties-Map",
+   "quote": "A Walk-in Access property is an area of private land on which the Utah Division of Wildlife Resources has leased certain hunting, trapping or fishing privileges.",
+   "page_date": "2026-09-15"
+  },
+  {
+   "name": "Cooperative Wildlife Management Unit (CWMU) program",
+   "kind": "ranch-permit",
+   "what": "Private land units where the operator sells vouchers for private permits and a share of permits goes to the public drawing. Public hunters may hunt only the CWMU on their permit.",
+   "who": "Public drawing: Utah residents only. Nonresidents can only get a voucher from the CWMU landowner or operator. CWMU members, operators, spouses and dependent children cannot apply in the public drawing. Note: the turkey guidebook prints a nonresident CWMU turkey permit fee, so the residents-only statement should be shown for big game.",
+   "how": "Residents apply in the DWR draw; anyone can get a voucher from the operator and redeem it for a permit.",
+   "size": "more than two million acres (2026 page); 130 CWMUs for the 2027-29 seasons, 1,994 private and 1,265 public permits each year (news, Dec. 4, 2026)",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn",
+    "moose",
+    "turkey"
+   ],
+   "url": "https://wildlife.utah.gov/cwmu",
+   "map_url": "https://utahdnr.maps.arcgis.com/apps/webappviewer/index.html?id=425f8a25467c45eba3fa2b90c789b75a",
+   "quote": "If you're not a resident of Utah, you cannot apply for a CWMU permit in the public drawing. You can, however, obtain a permit voucher directly from the CWMU landowner or operator.",
+   "page_date": "2026-11-25"
+  },
+  {
+   "name": "Limited-Entry Landowner Association Permit Program",
+   "kind": "ranch-permit",
+   "what": "Associations of private landowners on limited-entry units receive vouchers. Under option 1 the vouchers are good on the whole unit and the association must let assigned public hunters onto all its land; under option 2 they are good only on association land and no public access is required.",
+   "who": "Voucher holders; public access applies only to option 1 associations.",
+   "how": "A hunter gets a voucher from an association operator; DWR posts a list of operators with phone numbers.",
+   "size": "14 associations on the DWR operator list (page updated March 14, 2026; counted from the list, not a printed total)",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn"
+   ],
+   "url": "https://wildlife.utah.gov/news/2026/12/04/wildlife-board-approves-reinstating-pilot-mountain-bighorn-sheep-hunt-and-cwmu-recommendations-and-other-items",
+   "quote": "Option 1: Vouchers are valid for the entire unit, and LOAs must allow assigned public hunters access to all LOA lands.",
+   "page_date": "2026-12-04"
+  },
+  {
+   "name": "Private Lands Only limited-entry landowner vouchers (landowners not in an association)",
+   "kind": "ranch-permit",
+   "what": "Landowners on limited-entry units with eligible land who are not in an association may get buck deer, bull elk or buck pronghorn vouchers for their own private land.",
+   "who": "Qualifying landowners (at least 640 acres of eligible private land).",
+   "how": "The landowner applies to DWR; the voucher is used on that private land.",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn"
+   ],
+   "url": "https://wildlife.utah.gov/rules/r657-43",
+   "quote": "The division may provide vouchers to individual Landowners on limited entry units with eligible lands that are not enrolled in a Landowner Association to hunt buck deer, bull elk and buck pronghorn on their own private land.",
+   "page_date": "2026-06-23"
+  },
+  {
+   "name": "General Season Landowner Buck Deer Permit Program",
+   "kind": "ranch-permit",
+   "what": "Landowners can get general-season buck deer permits for use only on their own private land, or unit-wide permits issued through a landowner draw.",
+   "who": "Qualifying landowners; unit-wide vouchers may be redeemed only by the landowner or immediate family.",
+   "how": "The landowner submits an application to DWR; DWR posts the landowner draw odds.",
+   "species": [
+    "deer"
+   ],
+   "url": "https://wildlife.utah.gov/rules/r657-43",
+   "quote": "A General Season Landowner - Unit Wide - Buck Deer Permit that Landowners can seek through a draw process and is usable throughout the general season unit.",
+   "page_date": "2026-06-23"
+  },
+  {
+   "name": "Wildlife and Waterfowl Management Areas (WMA) digital access permit / license requirement",
+   "kind": "wildlife-area",
+   "what": "DWR-owned areas where people 18 or older need a free WMA digital access permit or a hunting, fishing or combination license to enter in class 1 and 2 counties (Davis, Salt Lake, Utah, Weber). It expands to class 1-4 counties July 1, 2027 and all WMAs July 1, 2028.",
+   "who": "Anyone 18 or older, any residency stated.",
+   "how": "Watch the educational video for the free permit (valid 365 days) or carry a Utah license.",
+   "cost": "free digital access permit (or a Utah license)",
+   "size": "149 WMAs; over 500,000 acres, or 780 square miles (news, March 27, 2026); 30 WMAs require it now, 110 from July 1, 2027",
+   "units": "30 WMAs in class 1 and 2 counties in 2026",
+   "species": [],
+   "url": "https://wildlife.utah.gov/wmas",
+   "map_url": "https://experience.arcgis.com/experience/2cb690e760b444e7a280af164e6f6766/",
+   "quote": "State law requires that anyone 18 years of age or older must obtain either a free digital access permit"
+  },
+  {
+   "name": "WMA motorized vehicle restrictions",
+   "kind": "travel-management",
+   "what": "Motor vehicles on state wildlife management areas are limited to county roads, parking areas and posted-open routes; seasonal closures may occur.",
+   "who": "All users.",
+   "how": "Stay on county roads or routes marked open.",
+   "species": [],
+   "url": "https://wildlife.utah.gov/guidebooks/field_regs.pdf",
+   "quote": "Motorized vehicle travel on state wildlife management areas is restricted to county roads, parking areas, and areas marked or posted open to motorized vehicle travel.",
+   "page_date": "2026-05-29"
+  },
+  {
+   "name": "Waterfowl management area rest areas",
+   "kind": "wildlife-area",
+   "what": "Named parts of Clear Lake, Desert Lake, Farmington Bay, Ogden Bay, Public Shooting Grounds and Salt Creek WMAs are closed to all entry as wildlife rest areas.",
+   "who": "All users.",
+   "how": "Do not enter; maps at DWR offices or wildlife.utah.gov/waterfowl.",
+   "species": [
+    "waterfowl"
+   ],
+   "url": "https://wildlife.utah.gov/guidebooks/waterfowl-upland-game-turkey-guidebook.pdf",
+   "quote": "These areas are closed to the public, and trespass of any kind is prohib"
+  },
+  {
+   "name": "WMA closures for sponsored youth and beginner pheasant hunts",
+   "kind": "wildlife-area",
+   "what": "Some areas close to the general public for organized youth and beginner pheasant hunts: Gordon Creek WMA (upper fields) Oct. 31, and Annabella, Pahvant, Pine Canyon and part of Ogden Bay WMAs Nov. 14 (2026).",
+   "who": "General public excluded on those days; youth hunts are for age 17 or younger, beginner hunts any age.",
+   "how": "Register for the event through wildlife.utah.gov/uplandgame/youth.",
+   "season": "Oct. 31 and Nov. 14, 2026",
+   "species": [
+    "pheasant"
+   ],
+   "url": "https://wildlife.utah.gov/guidebooks/field_regs.pdf",
+   "quote": "WMA closures for sponsored pheasant hunts: Some wildlife management areas will"
+  },
+  {
+   "name": "Big game hunting on waterfowl management areas",
+   "kind": "wildlife-area",
+   "what": "Waterfowl management areas are closed to big game hunting except archery season on Bicknell Bottoms, Browns Park, Clear Lake, Desert Lake, Locomotive Springs and Redmond, and archery, muzzleloader and any legal weapon seasons on Stewart Lake.",
+   "who": "Holders of big game permits.",
+   "how": "Hunt only the listed areas in the listed seasons.",
+   "season": "2026",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "url": "https://wildlife.utah.gov/guidebooks/field_regs.pdf",
+   "quote": "waterfowl management areas are closed to big game hunting."
+  },
+  {
+   "name": "WMA special-use permit for waterfowl guiding",
+   "kind": "wildlife-area",
+   "what": "Guides paid more than $100 need a special-use permit to guide or transport hunters across a WMA.",
+   "who": "Guides and outfitters only.",
+   "how": "Apply by Aug. 30 with proof of insurance.",
+   "cost": "$600 permit fee plus a handling fee for each WMA",
+   "species": [
+    "waterfowl"
+   ],
+   "url": "https://wildlife.utah.gov/wmaguiding",
+   "quote": "Since 2021, the Utah Wildlife Board has required guides and outfitters to have a special-use permit before guiding or transporting hunters across a waterfowl management area (WMA)."
+  },
+  {
+   "name": "Accessible hunting blinds on Waterfowl Management Areas",
+   "kind": "reservation",
+   "what": "ADA-accessible duck blinds at Farmington Bay (1, reservation required), Public Shooting Grounds (4, first come) and Salt Creek (1, first come).",
+   "who": "Hunters with physical challenges.",
+   "how": "Reserve the Farmington Bay blind by phone; the others are first come, first served.",
+   "species": [
+    "waterfowl"
+   ],
+   "url": "https://wildlife.utah.gov/accessibility/hunting",
+   "quote": "One ADA-accessible duck hunting blind is available; a reservation is required.",
+   "page_date": "2026-04-26"
+  },
+  {
+   "name": "Depredation hunter pool",
+   "kind": "permission",
+   "what": "When big game or turkey damage crops, DWR may hold short-notice hunts on small areas with few hunters.",
+   "who": "Applicants to the pool; species limits apply.",
+   "how": "Apply online between July 1 and January 31, each year.",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn",
+    "bighorn sheep",
+    "turkey"
+   ],
+   "url": "https://wildlife.utah.gov/depredation",
+   "quote": "The online depredation hunter pool application system will accept applications from July 1 through January 31.",
+   "page_date": "2026-03-04"
+  },
+  {
+   "name": "Turkey CWMU permits and public land in CWMUs",
+   "kind": "ranch-permit",
+   "what": "Turkey CWMUs give the public an equal number of permits through the drawing. Public land inside a CWMU is restricted only for the species the CWMU is enrolled in, so upland game may be hunted there.",
+   "who": "Turkey drawing or voucher from the operator.",
+   "how": "Apply in the turkey drawing or buy a permit from a CWMU operator.",
+   "cost": "CWMU turkey permit: $40 resident, $175 nonresident (guidebook fee table)",
+   "species": [
+    "turkey",
+    "upland game"
+   ],
+   "url": "https://wildlife.utah.gov/guidebooks/waterfowl-upland-game-turkey-guidebook.pdf",
+   "quote": "Public land use is restricted only for those species the CWMU is"
+  },
+  {
+   "name": "Extended archery areas",
+   "kind": "other",
+   "what": "Listed areas where archery hunters may keep hunting deer or elk after the regular archery seasons.",
+   "who": "Archery permit holders; Archery Ethics Course each year.",
+   "how": "Take the course, carry the certificate, hunt only listed areas and dates.",
+   "season": "Page prints 2025 dates for deer (Sept. 13-Oct. 15, 2025 in the first table); use the current guidebook",
+   "species": [
+    "deer",
+    "elk"
+   ],
+   "url": "https://wildlife.utah.gov/extendedarchery",
+   "quote": "Before hunting in any of Utah's extended archery areas, you must complete the division's Archery Ethics Course each year"
+  },
+  {
+   "name": "State park hunting",
+   "kind": "state-land",
+   "what": "Hunting is allowed within state park boundaries except areas and hunts closed by the Division of State Parks. The waterfowl/upland guidebook also says hunting discharge is prohibited in parks unless signs designate them open.",
+   "who": "Licensed hunters.",
+   "how": "Check the State Parks rule before going.",
+   "species": [],
+   "url": "https://wildlife.utah.gov/guidebooks/field_regs.pdf",
+   "quote": "Hunting of wildlife is allowed within the boundaries of all state park areas, except those"
+  },
+  {
+   "name": "Antelope Island State Park bison hunt",
+   "kind": "reservation",
+   "what": "The bison hunt is run by Utah State Parks, which may require a course before the permit is issued and charges extra park fees.",
+   "who": "Hunters who drew an Antelope Island bison permit.",
+   "how": "Wait for State Parks to send course details.",
+   "cost": "extra park-related fees (amount not printed)",
+   "species": [
+    "bison"
+   ],
+   "url": "https://wildlife.utah.gov/guidebooks/field_regs.pdf",
+   "quote": "Because the Antelope Island hunt is administered by Utah State Parks, your hunt will"
+  },
+  {
+   "name": "Native American trust lands (tribal permit)",
+   "kind": "permission",
+   "what": "Hunting on tribal trust land needs a permit from the tribe that owns it and follows tribal wildlife rules. These are not state trust lands.",
+   "who": "Anyone holding the tribe's permit.",
+   "how": "Get the permit from the tribe.",
+   "species": [],
+   "url": "https://wildlife.utah.gov/guidebooks/field_regs.pdf",
+   "quote": "To hunt on Native American trust lands, you must obtain a permit from the Native"
+  },
+  {
+   "name": "Private land written permission",
+   "kind": "permission",
+   "what": "Written permission is needed to hunt private land; DWR does not guarantee access or keep owner names, and offers a downloadable permission card.",
+   "who": "All hunters.",
+   "how": "Get documented permission from the owner before hunting.",
+   "species": [],
+   "url": "https://wildlife.utah.gov/guidebooks/field_regs.pdf",
+   "quote": "The DWR cannot guarantee access to private land, and the agency does not have"
+  },
+  {
+   "name": "Military installations and national wildlife refuges closures",
+   "kind": "other",
+   "what": "Military installations in Utah, including Camp Williams, are closed without authorized permission. National wildlife refuges are closed unless the managing authority declares them open.",
+   "who": "All hunters.",
+   "how": "Check refuge rules; get permission for military land.",
+   "species": [],
+   "url": "https://wildlife.utah.gov/guidebooks/field_regs.pdf",
+   "quote": "All of the military installations in Utah, including Camp Williams, are closed to hunting and"
+  },
+  {
+   "name": "Commercial hunting areas",
+   "kind": "other",
+   "what": "Private commercial areas for pheasant, partridge and quail, licensed separately from wild bird hunting; they typically charge per bird.",
+   "who": "Hunter education or trial-hunting authorization required; no hunting license needed.",
+   "how": "Book with the area; season Aug. 31 to March 31.",
+   "season": "Aug. 31 to March 31",
+   "species": [
+    "pheasant",
+    "partridge",
+    "quail"
+   ],
+   "url": "https://wildlife.utah.gov/guidebooks/waterfowl-upland-game-turkey-guidebook.pdf",
+   "quote": "CHAs typically charge on a per-bird"
+  },
+  {
+   "name": "Big game depredation mitigation permits and vouchers",
+   "kind": "ranch-permit",
+   "what": "Where big game damage private cropland, DWR may give the landowner or lessee permit vouchers to designate who hunts.",
+   "who": "Person designated by the landowner; a hunting or combination license is needed to redeem",
+   "how": "Get a voucher from an affected landowner or lessee.",
+   "species": [
+    "deer",
+    "elk",
+    "pronghorn"
+   ],
+   "url": "https://wildlife.utah.gov/rules/r657-44",
+   "quote": "allowing the landowner or lessee to designate who may obtain a big game mitigation permit."
+  },
+  {
+   "name": "DWR-organized youth and beginner upland game hunts",
+   "kind": "reservation",
+   "what": "DWR organizes hunts for youth and beginners and closes parts of some WMAs to the public for them; registration links are posted on the page. None were open for registration when read.",
+   "who": "Youth hunts: 17 or younger. Beginner hunts: all ages; for Hunter Education graduates or Trial Hunting participants",
+   "how": "Register through the page when events are posted.",
+   "season": "Fall; 2026 closures: Oct. 31 Gordon Creek WMA (upper fields); Nov. 14 Annabella, Pahvant, Pine Canyon WMAs and part of Ogden Bay WMA",
+   "species": [
+    "pheasant",
+    "upland game"
+   ],
+   "url": "https://wildlife.utah.gov/uplandgame/youth",
+   "quote": "Each fall, the DWR organizes upland game hunts for youth and beginning hunters"
+  },
+  {
+   "name": "Lee Kay Wildlife Management Area access",
+   "kind": "wildlife-area",
+   "what": "A habitat and field dog training area with a locked vehicle gate. A license or digital access permit is required; hunting is prohibited there.",
+   "who": "Anyone 18 or older",
+   "how": "Apply with a license or permit number to get Bluetooth gate access.",
+   "cost": "No separate fee; license or free permit",
+   "size": "approximately 934 acres",
+   "species": [
+    "dog training only"
+   ],
+   "url": "https://wildlife.utah.gov/leekay/access",
+   "quote": "Hunting is prohibited on the Lee Kay WMA.",
+   "page_date": "2026-12-18"
+  },
+  {
+   "name": "DWR access and conservation easements",
+   "kind": "other",
+   "what": "DWR buys access and conservation easements that keep land privately owned while allowing public access.",
+   "how": "Use follows each property's rules.",
+   "size": "DWR says it is steward of over 600,000 acres of habitat (WMAs and easements)",
+   "species": [],
+   "url": "https://wildlife.utah.gov/lands",
+   "quote": "the DWR purchases access and conservation easements, which allow private landowners to maintain ownership and control of their land while also accommodating public access.",
+   "page_date": "2026-12-18"
+  },
+  {
+   "name": "Legislature-funded purchase of trust land parcels (Book Cliffs roadless area)",
+   "kind": "state-land",
+   "what": "$50 million was allocated in 2025 for DWR to buy large school trust land parcels to secure hunting and fishing access; one is a 50,608-acre Book Cliffs parcel now bought as a WMA.",
+   "how": "Hunt it under DWR wildlife management area rules.",
+   "size": "50,608 acres",
+   "units": "Book Cliffs, northern Grand County",
+   "species": [
+    "big game"
+   ],
+   "url": "https://wildlife.utah.gov/news/2026/06/18/dwr-acquires-book-cliffs-roadless-area-property-as-wildlife-management-area",
+   "quote": "the Utah Legislature allocated $50 million to the DWR, specifically for the purchase of large trust land parcels, to secure hunting, fishing and public access on these properties into the future.",
+   "page_date": "2026-06-18"
+  },
+  {
+   "name": "National wildlife refuges (federal; as noted by DWR)",
+   "kind": "other",
+   "what": "Utah refuges are closed to hunting unless the managing authority declares them open; Fish Springs has expanded hunting and requires hunter registration.",
+   "who": "Per refuge rules",
+   "how": "Check refuge-specific rules; register at Fish Springs.",
+   "species": [
+    "waterfowl",
+    "deer",
+    "pronghorn",
+    "upland game"
+   ],
+   "url": "https://wildlife.utah.gov/guidebooks/field_regs.pdf",
+   "quote": "Remember: All national wildlife refuges in Utah are closed to hunting unless they are"
+  }
+ ],
+ "youth": [
+  {
+   "name": "Draw-only youth any bull/hunter's choice elk (EB1007)",
+   "kind": "youth-hunt",
+   "what": "Youth-only drawn elk hunt on general-season any bull units; a bull or antlerless elk may be taken. A youth may draw only one during their youth years.",
+   "ages": "12-17 (17 or younger on July 31)",
+   "who": "Residents and nonresidents",
+   "how": "Apply in the big game drawing.",
+   "cost": "$50 resident, $749 nonresident",
+   "dates": "Sept. 12-22, 2026; Sept. 18-28, 2027",
+   "species": [
+    "elk"
+   ],
+   "url": "https://wildlife.utah.gov/guidebooks/biggameapp.pdf",
+   "quote": "If you draw a permit, you may",
+   "page_date": "2026-01-30"
+  },
+  {
+   "name": "Draw-only youth elk: 2027 approved dates",
+   "kind": "season",
+   "what": "2027 dates of the draw-only youth elk hunt.",
+   "ages": "youth",
+   "how": "See the 2027 general-season dates sheet.",
+   "dates": "Sept. 18 - Sept. 28, 2027",
+   "species": [
+    "elk"
+   ],
+   "url": "https://wildlife.utah.gov/pdf/dates/general-season-hunt-dates-2027.pdf",
+   "quote": "Draw-only youth any bull/hunter's choice elk   Sept. 18, 2027 - Sept. 28, 2027"
+  },
+  {
+   "name": "General-season youth elk permit",
+   "kind": "youth-hunt",
+   "what": "Unlimited over-the-counter youth elk permit, valid in all general seasons on any bull and spike units. Holders may not hunt the draw-only youth hunt.",
+   "ages": "17 or younger on July 31; 12 to hunt",
+   "who": "Residents and nonresidents",
+   "how": "Buy over the counter or online from July 7.",
+   "cost": "$50 resident, $749 nonresident",
+   "dates": "2026 sales from July 7; seasons Aug. 15 - Nov. 14, 2026 by weapon and unit",
+   "species": [
+    "elk"
+   ],
+   "url": "https://wildlife.utah.gov/guidebooks/biggameapp.pdf",
+   "quote": "there will be an unlimited number of general-season youth elk permits",
+   "page_date": "2026-01-30"
+  },
+  {
+   "name": "Youth general-season buck deer set-aside",
+   "kind": "draw-advantage",
+   "what": "20% of general-season buck deer permits go to youth. Youth who draw any legal weapon or restricted rifle permits may hunt all general seasons on the unit.",
+   "ages": "17 or younger on July 31",
+   "who": "Residents and nonresidents",
+   "how": "Apply in the big game drawing; a youth-only group keeps youth eligibility.",
+   "cost": "$40 resident, $499 nonresident",
+   "species": [
+    "mule deer"
+   ],
+   "url": "https://wildlife.utah.gov/guidebooks/biggameapp.pdf",
+   "quote": "Twenty percent of Utah’s general-season buck deer permits are allocated to youth in",
+   "page_date": "2026-01-30"
+  },
+  {
+   "name": "Youth-only archery deer permits (over the counter)",
+   "kind": "license",
+   "what": "Extra youth-only general-season archery deer permits sold after the drawing; buying one does not cost the youth general deer preference points.",
+   "ages": "17 or younger",
+   "how": "Buy at DWR offices, license agents or online from July 7.",
+   "dates": "July 7, 2026",
+   "species": [
+    "mule deer"
+   ],
+   "url": "https://wildlife.utah.gov/guidebooks/biggameapp.pdf",
+   "quote": "youth-only archery deer permits will be available for purchase over the counter at all DWR",
+   "page_date": "2026-01-30"
+  },
+  {
+   "name": "Youth Dedicated Hunter permits",
+   "kind": "draw-advantage",
+   "what": "20% of Dedicated Hunter Program buck deer permits are set aside for youth; youth pay a lower program fee.",
+   "ages": "12-17 (fee table)",
+   "who": "Residents and nonresidents",
+   "how": "Apply to the Dedicated Hunter Program in the drawing.",
+   "cost": "$120 resident, $915 nonresident",
+   "species": [
+    "mule deer"
+   ],
+   "url": "https://wildlife.utah.gov/hunting/youth",
+   "quote": "20% of all Dedicated Hunter Program [/dedicatedhunters] buck deer permits",
+   "page_date": "Oct. 20, 2026"
+  },
+  {
+   "name": "Youth antlerless set-aside",
+   "kind": "draw-advantage",
+   "what": "20% of antlerless deer, antlerless elk and doe pronghorn permits are reserved for youth.",
+   "ages": "17 or younger on July 31, 2026; 12 to hunt",
+   "how": "Apply in the June antlerless drawing, alone or in a youth-only group.",
+   "species": [
+    "mule deer",
+    "elk",
+    "pronghorn"
+   ],
+   "url": "https://wildlife.utah.gov/guidebooks/antlerless_guidebook.pdf",
+   "quote": "A full 20% of the permits for antlerless deer, antlerless elk and doe pronghorn have",
+   "page_date": "2026-05-29"
+  },
+  {
+   "name": "Youth turkey limited-entry and fall management set-aside",
+   "kind": "draw-advantage",
+   "what": "15% of limited-entry turkey permits and 15% of fall management harvest permits are set aside for youth.",
+   "ages": "17 or younger on July 31",
+   "who": "youth turkey fee: $25 resident, $175 nonresident (fees page)",
+   "how": "Apply alone or in a youth-only group.",
+   "cost": "$25 resident, $175 nonresident youth wild turkey",
+   "species": [
+    "turkey"
+   ],
+   "url": "https://wildlife.utah.gov/guidebooks/waterfowl-upland-game-turkey-guidebook.pdf",
+   "quote": "Fifteen percent of Utah’s turkey limited-"
+  },
+  {
+   "name": "Youth crane, swan and grouse set-aside",
+   "kind": "draw-advantage",
+   "what": "15% of sandhill crane, tundra swan, greater sage-grouse and sharp-tailed grouse permits are reserved for youth.",
+   "ages": "17 or younger on July 31, 2026",
+   "who": "up to four residents and nonresidents may apply together",
+   "how": "Apply alone or in a youth-only group.",
+   "species": [
+    "sandhill crane",
+    "tundra swan",
+    "sage-grouse",
+    "sharp-tailed grouse"
+   ],
+   "url": "https://wildlife.utah.gov/guidebooks/waterfowl-upland-game-turkey-guidebook.pdf",
+   "quote": "Fifteen percent of each year’s sandhill crane, tundra swan, greater sage-grouse and"
+  },
+  {
+   "name": "Youth-only group applications and youth draw order",
+   "kind": "draw-advantage",
+   "what": "Up to four youth can apply as a youth-only group; an adult in the group removes everyone from the youth reserve. Youth general deer is drawn just before adult general deer.",
+   "ages": "17 or younger",
+   "how": "Apply alone or with youth only.",
+   "species": [
+    "mule deer",
+    "elk",
+    "turkey",
+    "upland game",
+    "waterfowl"
+   ],
+   "url": "https://wildlife.utah.gov/guidebooks/biggameapp.pdf",
+   "quote": "Up to four youth can apply together in a youth-only",
+   "page_date": "2026-01-30"
+  },
+  {
+   "name": "Utah's Youth Turkey Hunt",
+   "kind": "youth-hunt",
+   "what": "Three-day statewide youth hunt for youth holding a general-season turkey permit, or who did not fill a limited-entry permit.",
+   "ages": "17 or younger on July 31, 2027",
+   "how": "Get a spring turkey permit; general-season permits on sale March 11, 2027.",
+   "cost": "$25 resident, $175 nonresident youth permit",
+   "dates": "April 30 - May 2, 2027",
+   "species": [
+    "turkey"
+   ],
+   "url": "https://wildlife.utah.gov/guidebooks/waterfowl-upland-game-turkey-guidebook.pdf",
+   "quote": "pate in Utah’s Youth Turkey Hunt from"
+  },
+  {
+   "name": "Youth Waterfowl Hunt",
+   "kind": "youth-hunt",
+   "what": "One youth day in each zone for ducks, coots and dark and white-fronted geese; tundra swan (permit) in the Northern Zone only.",
+   "ages": "17 or younger on July 31, 2026",
+   "who": "any youth with a valid license; residency not stated",
+   "how": "License and HIP number required; under 16 needs an adult 21+.",
+   "dates": "Northern Zone Sept. 19, 2026; Southern Zone Sept. 26, 2026",
+   "species": [
+    "duck",
+    "goose",
+    "coot",
+    "tundra swan"
+   ],
+   "url": "https://wildlife.utah.gov/guidebooks/waterfowl-upland-game-turkey-guidebook.pdf",
+   "quote": "Utah’s youth hunts are open to all youth who have a valid hunting or combination license"
+  },
+  {
+   "name": "Youth chukar and gray partridge hunt",
+   "kind": "season",
+   "what": "Statewide youth-only season.",
+   "ages": "17 or younger on July 31",
+   "how": "Valid hunting or combination license; under 16 needs an adult.",
+   "dates": "Sept. 19-21, 2026",
+   "species": [
+    "chukar and gray partridge"
+   ],
+   "url": "https://wildlife.utah.gov/news/2026/08/26/what-hunters-should-know-about-the-upland-game-hunts",
+   "quote": "Chukar and gray partridge: Sept. 19-21",
+   "page_date": "2026-08-26"
+  },
+  {
+   "name": "Youth quail hunt",
+   "kind": "season",
+   "what": "Statewide youth-only season.",
+   "ages": "17 or younger on July 31",
+   "how": "Valid hunting or combination license; under 16 needs an adult.",
+   "dates": "Oct. 31 - Nov. 2, 2026",
+   "species": [
+    "California and Gambel's quail"
+   ],
+   "url": "https://wildlife.utah.gov/news/2026/08/26/what-hunters-should-know-about-the-upland-game-hunts",
+   "quote": "Quail: Oct. 31 to Nov. 2",
+   "page_date": "2026-08-26"
+  },
+  {
+   "name": "Youth pheasant hunt",
+   "kind": "season",
+   "what": "Statewide youth-only season.",
+   "ages": "17 or younger on July 31",
+   "how": "Valid hunting or combination license; under 16 needs an adult.",
+   "dates": "Oct. 31 - Nov. 5, 2026",
+   "species": [
+    "ring-necked pheasant"
+   ],
+   "url": "https://wildlife.utah.gov/news/2026/08/26/what-hunters-should-know-about-the-upland-game-hunts",
+   "quote": "Pheasant: Oct. 31 to Nov. 5",
+   "page_date": "2026-08-26"
+  },
+  {
+   "name": "Organized youth and beginner upland hunts",
+   "kind": "youth-hunt",
+   "what": "DWR-organized pheasant and upland hunts for hunter-education graduates and trial hunters; some WMAs closed for them (Gordon Creek Oct. 31; Annabella, Pahvant, Pine Canyon, part of Ogden Bay Nov. 14). No events open for registration when read.",
+   "ages": "youth hunts 17 or younger; beginner hunts any age",
+   "how": "Register through the page when events are posted.",
+   "dates": "November 2026",
+   "species": [
+    "pheasant"
+   ],
+   "url": "https://wildlife.utah.gov/uplandgame/youth",
+   "quote": "Each fall, the DWR organizes upland game hunts for youth and beginning hunters"
+  },
+  {
+   "name": "Utah's Hunter Mentoring Program",
+   "kind": "mentored",
+   "what": "An adult 21+ shares a permit with up to four minors (one at a time, one animal per permit). Swan and crane permits excluded. Youth are limited to one mentored hunt of a species and sex per year.",
+   "ages": "under 18 to apply; 12 to hunt big game; bear 12 by end of the permit year",
+   "who": "resident or nonresident youth and mentors",
+   "how": "Mentor files the application at a DWR office in person or by mail.",
+   "species": [
+    "big game",
+    "black bear",
+    "turkey",
+    "sage-grouse",
+    "sharp-tailed grouse"
+   ],
+   "url": "https://wildlife.utah.gov/mentoring",
+   "quote": "Any qualifying adult (age 21 or older) can mentor up to four resident or nonresident youth",
+   "page_date": "March 9, 2026"
+  },
+  {
+   "name": "Utah's Trial Hunting Program",
+   "kind": "mentored",
+   "what": "Try hunting for up to three years before hunter education, supervised by a licensed hunter over 21. No limited-entry, once-in-a-lifetime, CWMU, dedicated hunter, sportsman or convention draw permits.",
+   "ages": "12 or older to hunt; 11 to apply",
+   "who": "Residents and nonresidents",
+   "how": "Pass the online orientation course and exam, then buy a license.",
+   "species": [
+    "deer",
+    "elk",
+    "bear",
+    "turkey",
+    "upland game",
+    "waterfowl"
+   ],
+   "url": "https://wildlife.utah.gov/trialhunting",
+   "quote": "Utah's Trial Hunting Program is open to both residents and nonresidents.",
+   "page_date": "Oct. 7, 2026"
+  },
+  {
+   "name": "Youth and age-based hunting and combination licenses",
+   "kind": "license",
+   "what": "Reduced license prices for minors.",
+   "ages": "resident 13 and younger, 14-17; nonresident 17 and younger",
+   "who": "Residents and nonresidents",
+   "how": "Buy online, at DWR offices or license agents.",
+   "cost": "Hunting: resident $11 (13 and younger), $16 (14-17); nonresident $44 (17 and younger). Combination: resident $20 (14-17), nonresident $58 (17 and younger)",
+   "species": [],
+   "url": "https://wildlife.utah.gov/guidebooks/biggameapp.pdf",
+   "quote": "13 and under   $11          $44",
+   "page_date": "2026-01-30"
+  },
+  {
+   "name": "Big game minimum age",
+   "kind": "other",
+   "what": "Must be 12 to hunt big game; may apply at 11 if 12 by Dec. 31. Under 16 must be with an adult 21+.",
+   "ages": "12 to hunt; 11 to apply",
+   "how": "Apply in the drawing.",
+   "dates": "must be 12 by Dec. 31, 2026",
+   "species": [
+    "big game"
+   ],
+   "url": "https://wildlife.utah.gov/guidebooks/biggameapp.pdf",
+   "quote": "To hunt big game in Utah, you must be at least 12 years old.",
+   "page_date": "2026-01-30"
+  },
+  {
+   "name": "Small game and waterfowl: no minimum age",
+   "kind": "other",
+   "what": "No age limit for upland game, turkey or migratory birds with hunter education. Under 14 needs parent, guardian or approved adult 21+; 14-15 an adult 21+.",
+   "how": "License plus hunter education.",
+   "species": [
+    "upland game",
+    "turkey",
+    "waterfowl"
+   ],
+   "url": "https://wildlife.utah.gov/guidebooks/waterfowl-upland-game-turkey-guidebook.pdf",
+   "quote": "there are no age restrictions for upland game, turkey"
+  },
+  {
+   "name": "Black bear minimum age",
+   "kind": "other",
+   "what": "12 by Dec. 31 of the permit year.",
+   "ages": "12",
+   "how": "An 11-year-old turning 12 that year may apply.",
+   "species": [
+    "black bear"
+   ],
+   "url": "https://wildlife.utah.gov/guidebooks/black-bear-cougar-furbearer-guidebook.pdf",
+   "quote": "To hunt or pursue a black bear in Utah, you must be at least 12 years old by Dec. 31, 2026.",
+   "page_date": "2026-01-15"
+  },
+  {
+   "name": "Cougar and furbearer: no minimum age",
+   "kind": "other",
+   "what": "No age restrictions for cougar hunting or furbearer trapping; under 16 must be accompanied. Furharvester and hunter education rules apply.",
+   "how": "License and required course.",
+   "species": [
+    "cougar",
+    "furbearer"
+   ],
+   "url": "https://wildlife.utah.gov/hunting/youth",
+   "quote": "there are no age restrictions for individuals who can hunt and trap furbearers and cougars.",
+   "page_date": "Oct. 20, 2026"
+  },
+  {
+   "name": "Utah Hunter Education",
+   "kind": "education",
+   "what": "Required to get a hunting license if born after Dec. 31, 1965, so it applies to youth; under 16 bring a parent to class.",
+   "ages": "born after Dec. 31, 1965",
+   "who": "$12 resident, $17 nonresident certificate",
+   "how": "Online course plus field day ($29.95 extra online fee) or in-person course.",
+   "cost": "$12 resident, $17 nonresident",
+   "species": [],
+   "url": "https://wildlife.utah.gov/huntereducation",
+   "quote": "Completion of a basic hunter education course is required to obtain a hunting license in Utah if you were born after Dec. 31, 1965.",
+   "page_date": "Oct. 9, 2026"
+  },
+  {
+   "name": "Utah Hunting Skills Challenge",
+   "kind": "education",
+   "what": "Hunting, shooting and safety competition with youth divisions; junior and senior competitors can go to the national Youth Hunter Education Challenge.",
+   "ages": "Junior 14 and under; Senior 15-18; Adult 19+",
+   "who": "hunter education graduates",
+   "how": "Register through the DWR Eventbrite page.",
+   "cost": "$35",
+   "dates": "May 15-16, 2026 (past)",
+   "species": [],
+   "url": "https://wildlife.utah.gov/uhsc",
+   "quote": "The 2026 Utah Hunting Skills Challenge state competition will be held May 15-16",
+   "page_date": "April 16, 2026"
+  },
+  {
+   "name": "Youth upland game and waterfowl slams",
+   "kind": "other",
+   "what": "Collect-a-species challenges with a reduced youth entry fee; one upland slam is youth only.",
+   "ages": "17 and under",
+   "how": "Register on the slam page.",
+   "cost": "$10",
+   "species": [
+    "upland game",
+    "waterfowl"
+   ],
+   "url": "https://wildlife.utah.gov/news/2026/08/26/what-hunters-should-know-about-the-upland-game-hunts",
+   "quote": "one is for youth only",
+   "page_date": "2026-08-26"
+  },
+  {
+   "name": "Adult accompaniment rule",
+   "kind": "other",
+   "what": "Hunters under 16 must be accompanied by a person 21 or older (under 14: parent, guardian or other responsible adult approved by them).",
+   "ages": "under 16",
+   "who": "Residents and nonresidents",
+   "how": "Adult stays close enough to see and speak to the youth.",
+   "species": [],
+   "url": "https://wildlife.utah.gov/hunting/youth",
+   "quote": "hunters under 16 years old must be accompanied by a parent, legal guardian or other responsible person who is 21 years of age or older",
+   "page_date": "Oct. 20, 2026"
+  }
+ ]
+}
