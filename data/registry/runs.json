@@ -33,5 +33,15 @@
    "skipped": 7,
    "unreachable": 3
   }
+ },
+ {
+  "at": "2026-12-25T18:14:55.687Z",
+  "kind": "hunt data update",
+  "states": 10,
+  "hunts": 17229,
+  "added": 8,
+  "removed": 10,
+  "changed": 644,
+  "reused": 1
  }
 ]

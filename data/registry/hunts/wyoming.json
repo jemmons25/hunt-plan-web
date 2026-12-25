@@ -1,4 +1,4 @@
-{"slug":"wyoming","commit":"b246335290f9444cbc4357bdd4eca1b1beee21bd","years":["2026"],"count":1063,
+{"slug":"wyoming","commit":"3c09833f8d1c8b64965d3998c6b0fb72bb476f6d","years":["2026"],"count":1063,
 "fees": {
 "WY-COST-001": {"n":"license","r":"resident","a":57,"y":null},
 "WY-COST-002": {"n":"license","r":"resident","a":43,"y":null},
@@ -39,7 +39,22 @@
 "WY-COST-037": {"n":"point fee","r":"resident","a":7,"y":null},
 "WY-COST-038": {"n":"point fee","r":"resident","a":7,"y":null},
 "WY-COST-039": {"n":"point fee","r":"nonresident","a":150,"y":null},
-"WY-COST-040": {"n":"point fee","r":"nonresident","a":150,"y":null}
+"WY-COST-040": {"n":"point fee","r":"nonresident","a":150,"y":null},
+"WY-COST-041": {"n":"license","r":"resident","a":47,"y":null},
+"WY-COST-042": {"n":"license","r":"nonresident","a":373,"y":null},
+"WY-COST-043": {"n":"license","r":"resident","a":32,"y":null},
+"WY-COST-044": {"n":"license","r":"nonresident","a":373,"y":null},
+"WY-COST-045": {"n":"license","r":"resident","a":21,"y":null},
+"WY-COST-046": {"n":"license","r":"nonresident","a":187,"y":null},
+"WY-COST-047": {"n":"license","r":"resident","a":16,"y":null},
+"WY-COST-048": {"n":"license","r":"nonresident","a":74,"y":null},
+"WY-COST-049": {"n":"license","r":"resident","a":16,"y":null},
+"WY-COST-050": {"n":"license","r":"nonresident","a":74,"y":null},
+"WY-COST-051": {"n":"point fee","r":"nonresident","a":75,"y":2027},
+"WY-COST-052": {"n":"point fee","r":"nonresident","a":75,"y":2027},
+"WY-COST-053": {"n":"point fee","r":"nonresident","a":75,"y":2027},
+"WY-COST-054": {"n":"permit","r":"resident","a":15.5,"y":null},
+"WY-COST-055": {"n":"permit","r":"nonresident","a":15.5,"y":null}
 },
 "draws": {
 "WY-SUPERTAG-2026": {"n":"2026 Super Tag License raffle","y":2026,"o":"2025-02-14","c":"2026-02-02","r":"2026-02-13"},

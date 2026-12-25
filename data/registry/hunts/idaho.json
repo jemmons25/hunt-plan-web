@@ -44,7 +44,21 @@
 "ID-NR-swan": {"n":"Swan","r":"nonresident","a":74.25,"y":2026},
 "ID-NR-moose-bighorn-sheep-mountain-goat": {"n":"Moose, Bighorn Sheep, Mountain Goat","r":"nonresident","a":2626.75,"y":2026},
 "ID-NR-application-for-deer-elk-pronghorn-bear": {"n":"Application for deer, elk, pronghorn, bear, or Turkey","r":"nonresident","a":18,"y":2026},
-"ID-NR-application-for-moose-sheep-or-mt-goat": {"n":"Application for moose, sheep or mt. goat","r":"nonresident","a":45.75,"y":2026}
+"ID-NR-application-for-moose-sheep-or-mt-goat": {"n":"Application for moose, sheep or mt. goat","r":"nonresident","a":45.75,"y":2026},
+"ID-R-sandhill-crane-with-price-lock": {"n":"Sandhill Crane","r":"resident","a":18,"y":2026},
+"ID-R-sandhill-crane-without-price-lock": {"n":"Sandhill Crane","r":"resident","a":22.75,"y":2026},
+"ID-NR-sandhill-crane": {"n":"Sandhill Crane","r":"nonresident","a":74.25,"y":2026},
+"ID-R-sage-grouse-without-price-lock": {"n":"Sage-Grouse Tag","r":"resident","a":22.75,"y":2026},
+"ID-NR-sage-grouse": {"n":"Sage-grouse","r":"nonresident","a":74.25,"y":2026},
+"ID-R-migratory-bird-hip-permit-with-price-lock": {"n":"Migratory Bird","r":"resident","a":1.75,"y":2026},
+"ID-R-migratory-bird-hip-permit-without-price-lock": {"n":"Migratory Bird","r":"resident","a":2.75,"y":2026},
+"ID-NR-migratory-bird-hip-permit": {"n":"Migratory Bird","r":"nonresident","a":5,"y":2026},
+"ID-R-turkey-special-unit": {"n":"Turkey - Special Unit","r":"resident","a":5,"y":2026},
+"ID-NR-turkey-special-unit": {"n":"Turkey - Special Unit","r":"nonresident","a":5,"y":2026},
+"ID-NR-hunting-dav": {"n":"Hunting - Disabled American Veteran (DAV)","r":"nonresident","a":31.75,"y":2026},
+"ID-NR-access-depredation-fee-for-jr-dav": {"n":"Access / Depredation Fee for Jr/DAV","r":"nonresident","a":4,"y":2026},
+"ID-NR-deer-dav": {"n":"Deer - DAV","r":"nonresident","a":23.75,"y":2026},
+"ID-NR-elk-dav": {"n":"Elk - DAV","r":"nonresident","a":39.75,"y":2026}
 },
 "draws": {
 "ID-OTC-TAGS-2026": {"n":"General season over-the-counter tags: black bear, mountain lion, turkey and gray wolf (202","y":2026,"o":"2025-12-01","c":null,"r":null},

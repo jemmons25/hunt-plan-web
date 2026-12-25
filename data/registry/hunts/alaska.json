@@ -1,4 +1,4 @@
-{"slug":"alaska","commit":"b246335290f9444cbc4357bdd4eca1b1beee21bd","years":["2026","2027"],"count":1158,
+{"slug":"alaska","commit":"3c09833f8d1c8b64965d3998c6b0fb72bb476f6d","years":["2026","2027"],"count":1158,
 "fees": {
 "AK-R-HUNTING-LICENSE": {"n":"Resident license fees: Hunting","r":"resident","a":45,"y":null},
 "AK-NR-HUNTING-LICENSE": {"n":"Nonresident license fees: Hunting (all game)","r":"nonresident","a":160,"y":null},
@@ -55,7 +55,8 @@
 "AK-R-TAG-BROWN-BEAR": {"n":"Resident locking-tag fees: Brown/grizzly bear","r":"resident","a":25,"y":null},
 "AK-R-TAG-MUSKOX-1": {"n":"Resident locking-tag fees, Muskox nonsubsistence hunts, Unit 18: Drawing","r":"resident","a":500,"y":null},
 "AK-R-TAG-MUSKOX-2": {"n":"Resident locking-tag fees, Muskox nonsubsistence hunts, Unit 18: Registration","r":"resident","a":25,"y":null},
-"AK-R-TAG-MUSKOX-3": {"n":"Resident locking-tag fees, Muskox nonsubsistence hunts, Unit 21D, 24D, 26B: Draw","r":"resident","a":500,"y":null}
+"AK-R-TAG-MUSKOX-3": {"n":"Resident locking-tag fees, Muskox nonsubsistence hunts, Unit 21D, 24D, 26B: Draw","r":"resident","a":500,"y":null},
+"AK-WATERFOWL-STAMP": {"n":"Alaska Waterfowl Conservation Stamp","r":"both","a":10,"y":null}
 },
 "draws": {
 "AK-2026-DRAWING": {"n":"2026-2027 Drawing permit hunts (one application period)","y":2026,"o":"2025-11-01","c":"2025-12-15","r":"2026-02-20"},
@@ -75,7 +76,7 @@
 "AK-2027-KODIAK-FIRST-COME": {"n":"Kodiak brown bear: permit pickup, cancellations, alternates and first-come permits (2027-2","y":2027,"o":"2027-02-26","c":null,"r":null},
 "AK-2027-TIER2": {"n":"2027-2028 Tier II subsistence permit applications (scored, residents only)","y":2027,"o":"2026-11-01","c":"2026-12-15","r":"2027-02-19"},
 "AK-2027-TIER1-NELCHINA": {"n":"Tier I Nelchina caribou (Unit 13), 2027-2028","y":2027,"o":null,"c":null,"r":null},
-"AK-2027-CSH": {"n":"2027-2028 Copper Basin Community Subsistence Harvest (CSH) applications","y":2027,"o":"2026-10-01","c":"2026-12-15","r":null}
+"AK-2027-CSH": {"n":"2027-2028 Copper Basin Community Subsistence Harvest (CSH) applications","y":2027,"o":"2026-10-01","c":"2026-12-15","r":"2027-02-19"}
 },
 "hunts": [
 {"c":"ac999","id":"AC999","sp":"caribou","u":["20B","20D","20E","20F","25C"],"n":"AC999 To be determined","y":2026,"k":"targeted","w":"any legal weapon","b":"Residents: One (1) bull; Nonresidents: No open season","s":[["2026-12-01","2027-03-31"]],"t":[400,null,null]},
