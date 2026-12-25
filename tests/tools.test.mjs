@@ -367,11 +367,13 @@ describe('parity with the mobile apps: planning tools', { skip: APP_DIR ? false 
       // second-choice search: the app screen's filter + sort, per species × weapon × query
       const items = [];
       for (const species of A.SPECIES) for (const weapon of [['All'], ['Archery'], ['Rifle', 'Muzzleloader']]) for (const query of ['', 'cr', 'unit', String(codes[0]).slice(0, 2)]) items.push({ species, weapon, query });
-      const appSecond = ({ species, weapon, query }) => {
+      // One known difference: App.js passes hunt.weaponType to weaponMatches, which reads a hunt, so the app's screen is
+      // empty once a weapon is picked. The website passes the hunt. Everything else must match the app.
+      const appSecond = ({ species, weapon, query }, weaponFilter = (hunt, picked) => app.core.weaponMatches(hunt, picked)) => {
         const queryText = String(query || '').trim().toLowerCase();
         const queryCompact = app.core.normalizeSearchCode(queryText);
         return A.HUNTS.filter((hunt) => hunt.species === species)
-          .filter((hunt) => app.core.weaponMatches(hunt.weaponType, weapon))
+          .filter((hunt) => weaponFilter(hunt, weapon))
           .filter((hunt) => A.isSecondChoiceViable(hunt))
           .filter((hunt) => !app.core.isAiExcludedHunt(hunt, []))
           .filter((hunt) => {
@@ -382,7 +384,11 @@ describe('parity with the mobile apps: planning tools', { skip: APP_DIR ? false 
           .sort((a, b) => A.secondChoiceChanceNumber(b) - A.secondChoiceChanceNumber(a) || String(a.huntNumber).localeCompare(String(b.huntNumber), undefined, { numeric: true }))
           .slice(0, 100).map((h) => [h, A.formatChance(A.secondChoiceChanceNumber(h))]);
       };
-      const r2 = compare(slug, 'second-choice search', items, appSecond, (it) => web.secondChoiceSearch({ ...it, hunters: [] }).map((r) => [r.hunt, r.chanceText]));
+      const asShipped = (hunt, picked) => app.core.weaponMatches(hunt.weaponType, picked);
+      const picked = items.filter((it) => it.weapon[0] !== 'All');
+      assert.ok(picked.every((it) => appSecond(it, asShipped).length === 0), 'the app finds hunts with a weapon picked: compare with its own filter again');
+      assert.ok(picked.some((it) => web.secondChoiceSearch({ ...it, hunters: [] }).length > 0), 'the website finds hunts with a weapon picked');
+      const r2 = compare(slug, 'second-choice search', items, (it) => appSecond(it), (it) => web.secondChoiceSearch({ ...it, hunters: [] }).map((r) => [r.hunt, r.chanceText]));
       assert.deepEqual([...r1.mismatches, ...r2.mismatches].slice(0, 3), []);
     });
 
