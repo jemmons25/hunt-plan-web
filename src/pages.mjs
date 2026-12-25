@@ -28,7 +28,7 @@ try {
 // Section modules written by other areas, each exporting pages() → [{path, ...}]. Each is optional: a module
 // that does not exist yet is skipped, so the build works while they are written. Any other error is real and
 // stops the build. Their pages are added after this file's own; a duplicate path is skipped (first one wins).
-const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs', './dashboard-pages.mjs', './calendar-pages.mjs', './data-quality-pages.mjs', './western-map-pages.mjs', './program-pages.mjs', './draw-system-pages.mjs'];
+const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs', './dashboard-pages.mjs', './calendar-pages.mjs', './data-quality-pages.mjs', './western-map-pages.mjs', './program-pages.mjs', './draw-system-pages.mjs', './compare-pages.mjs'];
 const SECTIONS = [];
 const PROFILE = typeof process !== 'undefined' && process.env.HUNTPLAN_BUILD_PROFILE === '1'; // build.mjs profile output
 for (const spec of SECTION_MODULES) {
@@ -497,30 +497,10 @@ ${tourFeature(s)}
         : comingSoon('Hunt data is being verified', 'The Hunt Finder fills in as each state’s data year is verified against official agency sources. Every hunt will show its hunt code, data year and source.')
     }
   </div>
-  <p class="small"><a href="/hunts/compare/">Compare hunts side by side →</a></p>
+  <p class="small"><a href="/compare/">Compare hunts side by side →</a></p>
   ${disclaimerBlock()}
 </div></section>
 ${app('hunt-finder')}
-<link rel="stylesheet" href="/finder.css">
-${CHART_ASSETS}`
-  );
-
-  add(
-    'hunts/compare/',
-    'Compare Hunts',
-    'Compare up to four western hunts side by side: seasons on one calendar, tag numbers, land, residency, weapon and units, with draw odds for subscribers.',
-    `${crumbs([['/', 'Home'], ['/hunts/', 'Hunt Finder'], ['/hunts/compare/', 'Compare']])}
-${pageHead('Hunt Explorer', 'Compare hunts', 'Put up to four hunts side by side: seasons on one calendar, tags on one scale, and only the differences if you like.')}
-<section class="section hf-page"><div class="wrap">
-  <div id="compare" data-states='${esc(JSON.stringify(finderStates.map(({ slug, name, abbr, hasPoints, source, agency }) => ({ slug, name, abbr, hasPoints, source, agency }))))}'>
-    <div class="empty-state">
-      <h2>Pick hunts to compare</h2>
-      <p>Add hunts from the <a href="/hunts/">Hunt Finder</a> in any of the ${finderStates.length} states, then compare them here. Comparison needs JavaScript. Draw odds need a subscription to that state.</p>
-    </div>
-  </div>
-  ${disclaimerBlock()}
-</div></section>
-${app('compare')}
 <link rel="stylesheet" href="/finder.css">
 ${CHART_ASSETS}`
   );

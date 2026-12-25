@@ -40,8 +40,11 @@ stated: the page shows the price and says the timing isn't recorded. `validateFe
 | Key | What |
 |---|---|
 | `hp.residency` | `R` or `NR`. The home state in `hp_western_profile` wins when set. |
-| `hp.saved` | Hunts saved signed out, a JSON list of hunt ids. Moved to the account on the next signed-in hunt page. Event `hp:saved`. |
-| `hp_compare` (sessionStorage) | The site's existing compare list, up to 4 of `{ id, state }`. Used instead of a new `hp.compare`. Read it with `getCompare`/`setCompare` in `lib.js`; window event `hp:compare`. |
+| `hp.saved` | Hunts saved signed out, a JSON list of hunt ids. Read by the dashboard, calendar, account page and budget. Never moved by itself: signed in, `importOffer` (hunt-saves.js) offers to add them to the account, without duplicates. Event `hp:saved`. |
+| `hp_compare` | The compare list, up to 4 of `{ id, state }`, kept between visits (an old sessionStorage list is moved over once). Use `getCompare`/`setCompare` in `lib.js`; window event `hp:compare`. |
+| `hp_compare_who` (sessionStorage) | Home state, age and points typed on /compare/, for this visit only. Never in the address. |
+| `hp.comparisons` | Named comparisons, up to 20 of `{ name, hunts, saved }`. This device only: there is no account API for them. |
+| `hp.budget` | The budget's own choices: `{ limit, out, who, own, apart, points }` (budget-core.js `readSettings`). This device only. |
 | `hp_western_profile`, `hp_western_settings` | The planner's own keys. "Add to plan" adds the hunt, and picks its state and species. |
 
 Hunt ids are `w:<slug>:<code>` for western states, and the app's id (`idaho-2026-1001`) for Oregon and Idaho.
@@ -50,3 +53,16 @@ Hunt ids are `w:<slug>:<code>` for western states, and the app's id (`idaho-2026
 
 "Official hunt number" appears only when the agency prints it (`huntNumber` in `src/hunt-top.mjs`). Otherwise the page says
 "Listed as", or that the agency prints none.
+
+## Fee lines nobody is charged by default
+
+In a fee file with its own `costs` (Oregon): `optional: true` marks a line that is not part of a normal application
+(combination and Sports Pac licenses, pioneer and duplicate tags, parking, point saver), so it is never added to a hunt.
+`youth_same: true` marks a price the agency prints once for every age.
+
+## Budget rules (`public/js/budget-core.js`)
+
+- Hunts for the same hunter, state, animal and drawing are choices on one application: the most costly is counted, and
+  the hunter can switch to counting each one.
+- A license is counted once a year for each hunter in each state (`annualBudget`).
+- A missing price is listed and makes the total "or more", never $0.

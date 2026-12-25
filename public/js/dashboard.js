@@ -7,6 +7,8 @@ import { ANIMALS, LOCAL_STATES, boxesFor, isSetUp, pointsHeld, statesToFollow } 
 import { animalChips, boxesHtml, homeSelect, loadFacts, openStore, readJson, saveStates, savedWords, speciesMatches, todayIso, wireBoxes, words } from './my-hunter-ui.js';
 import { LOCAL_SETTINGS, US_STATES } from './western-plan-lib.js';
 import { deadlineRows, lookRows, planLines, savedHunt } from './dashboard-lib.js';
+import { importOffer, loadSaved, localNote, localSaved, SAVED_EVENT } from './hunt-saves.js';
+import { initDashBudget } from './budget-view.js';
 
 const $ = (id) => document.getElementById(id);
 const setup = $('dash-setup');
@@ -115,10 +117,10 @@ async function init() {
     if (saved === null) { box.innerHTML = '<p class="small">Loading…</p>'; return; }
     if (saved.error) { box.innerHTML = retry('Saved hunts'); return; }
     const local = ((store.profile() || {}).saved_hunts || []).map((s) => savedHunt(s && s.record_id, states)).filter(Boolean);
-    const list = saved.list.length ? saved.list : local;
-    if (list.length) { box.innerHTML = `<ul class="dash-list">${list.slice(0, 6).map((h) => huntLi(h, h.note ? `: ${esc(h.note.slice(0, 60))}` : '')).join('')}</ul>${me ? `<p class="small"><a href="/account/#saved">${list.length > 6 ? `All ${list.length} saved hunts` : 'Notes and dates in your account'}</a></p>` : ''}`; return; }
-    box.innerHTML = me ? '<p>No saved hunts yet. Open a hunt and press Save.</p>'
-      : `<p>Sign in to save hunts and see them here.</p><p><a class="btn btn-sm hp-btn-quiet" href="${esc(signInHref())}">Sign in</a></p>`;
+    // Saved hunts (account and this browser) first, then the planner's own list; a hunt on both shows once.
+    const list = [...saved.list, ...local].filter((h, i, all) => all.findIndex((x) => x.slug === h.slug && x.code.toLowerCase() === h.code.toLowerCase()) === i);
+    if (list.length) { box.innerHTML = `<ul class="dash-list">${list.slice(0, 6).map((h) => huntLi(h, h.note ? `: ${esc(h.note.slice(0, 60))}` : '')).join('')}</ul>${me ? `<p class="small"><a href="/account/#saved">${list.length > 6 ? `All ${list.length} saved hunts` : 'Notes and dates in your account'}</a></p>` : `${list.length > 6 ? `<p class="small">And ${list.length - 6} more in your <a href="/budget/">budget</a>.</p>` : ''}${localNote()}`}`; return; }
+    box.innerHTML = '<p>No saved hunts yet. Open a hunt and press Save. You don’t need an account.</p>';
   }
 
   function drawPlans() {
@@ -148,16 +150,28 @@ async function init() {
     drawSetup();
     const ready = !editing;
     for (const id of ['dash-dates', 'dash-points', 'dash-saved', 'dash-plan', 'dash-look']) $(id).hidden = !ready;
-    if (!ready) return;
+    if (!ready) { $('dash-budget').hidden = true; return; }
     drawDates(); drawPoints(); drawSaved(); drawPlans(); drawLook();
     document.dispatchEvent(new CustomEvent('dash:ready', { detail: { choices: store.choices(), states: follow() } })); // for the budget slot
   }
 
-  if (!me) saved = { list: [] };
+  const fromIds = (ids) => ids.map((id) => savedHunt(id, states)).filter(Boolean);
+  if (!me) {
+    saved = { list: fromIds(localSaved()) };
+    addEventListener('storage', (e) => { if (e.key === 'hp.saved') { saved = { list: fromIds(localSaved()) }; if (!editing) { drawSaved(); window.dispatchEvent(new CustomEvent(SAVED_EVENT)); } } });
+  }
+  initDashBudget($('dash-budget'), states, opened);
+  // Hunts saved in this browser before signing in: offered once, above the list.
+  const offer = (mine) => {
+    const box = document.createElement('div');
+    $('dash-saved').querySelector('.dash-head').after(box);
+    importOffer(box, mine, () => window.dispatchEvent(new CustomEvent(SAVED_EVENT)));
+  };
   drawAll();
   if (me) {
     const [s, p] = await Promise.all([api('/api/saved-hunts'), api('/api/plans')]);
     saved = s.ok ? { list: listFrom(s.data, 'savedHunts').map((x) => { const h = savedHunt(x.huntId, states); return h && { ...h, note: x.note || '' }; }).filter(Boolean) } : { error: s.error };
+    if (s.ok) { const mine = await loadSaved(); saved.list.push(...fromIds(mine.local)); offer(mine); }
     plans = p.ok ? { list: listFrom(p.data, 'plans') } : { error: p.error };
     if (!editing) { drawSaved(); drawPlans(); }
   }
