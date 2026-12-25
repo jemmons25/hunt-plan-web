@@ -21,9 +21,9 @@ export const PAID_ODDS_FIELDS = Object.freeze([
  * California "2025 Estimated Hunter Success (as printed)" and "Date Tag Quota Filled (as printed)",
  * Washington "2025 APPS/AVG POINTS" (and the other years' spellings) and apps_avg_points,
  * Nevada remaining_after_2026_main_draw, California digest_row_values / also_printed_in (the Digest's drawing
- * row: applicants, hunter success).
+ * row: applicants, hunter success), and California drawing_statistics (applicants by choice, drawn) with its notes.
  */
-export const PAID_EXTRA_RE = /hunter success|apps\b|apps_|quota filled|remaining_after|^digest_row_values$|^also_printed_in$/i;
+export const PAID_EXTRA_RE = /hunter success|apps\b|apps_|quota filled|remaining_after|^digest_row_values$|^also_printed_in$|^drawing_statistics/i;
 
 /** Keys of a hunts.json line's `quota` that are draw results (Colorado "<pool>_2026_draw": level and drawn). */
 export const PAID_QUOTA_RE = /_draw$/;
@@ -106,6 +106,13 @@ export const INTERNAL_NOTE_RE = new RegExp(
     String.raw`\bapp/[a-z_]+\.json\b`,
   ].join('|'),
 );
+
+/** Keys that hold only the project's own record of a decision or an audit, never the agency's data. */
+const INTERNAL_KEY_RE = /^(?:joe_decision\w*|audit_item|decision_file|decided_by)$/;
+
+/** A source title without a working note in its last clause ("License Fee List (WGFD web page), read again … for
+ * Joe's decision …" → "License Fee List (WGFD web page)"). */
+export const cleanTitle = (t) => (typeof t === 'string' && INTERNAL_NOTE_RE.test(t) ? splitTop(t, /^[,;]\s+/).filter((_, i) => i % 2 === 0).filter((c) => !INTERNAL_NOTE_RE.test(c)).join(', ') || null : t);
 
 /** Data field names in reader-facing text ("see point_systems", "(closed_to_nonresidents; extra.null_reason …)"):
  * the parenthesis or "see …" clause that names one is taken out; a sentence that needs it to make sense stays. */
@@ -474,6 +481,7 @@ export function withholdPaidText(slug, value, opts = {}) {
     const mine = []; // the texts withheld from this object's own string keys
     for (const [k, x] of Object.entries(v)) {
       const p = path ? `${path}.${k}` : k;
+      if (INTERNAL_KEY_RE.test(k)) { count('notes', JSON.stringify(x), where(p, a)()); continue; }
       if (re && PAID_TEXT_KEY_RE.test(k)) { count('fields', x, where(p, a)()); continue; }
       if (re && PAID_TEXT_OBJECT_KEYS.has(k) && x && typeof x === 'object' && (re.test(JSON.stringify(x)) || /♦/.test(JSON.stringify(x)))) { count('fields', x, where(p, [...a, x])()); continue; }
       if (typeof x === 'string') {

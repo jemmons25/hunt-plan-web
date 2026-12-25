@@ -5,7 +5,7 @@
 //
 // Reads, per state (src/western-slugs.mjs CROSS_STATE: the 10 new states and Idaho):
 //   state-data/<st>/app/{hunts,odds,draws,regulations,glossary}.json   (state-data/_shared/APP_FORMAT.md)
-//   state-data/<st>/app/check.txt                                     (must end "problems: 0", else this fails)
+//   state-data/<st>/app/check.txt                                     (result line must end "problems: 0"; "note:" lines may follow)
 //   planner-data/<st>/planner.json                                     (state-data/_shared/PLANNER_FORMAT.md)
 //   state-data/_shared/DRAW_SYSTEMS.md                                 (the state's section, as text)
 // and writes:
@@ -298,14 +298,22 @@ export function shareTwinOdds(hunts, records) {
   return out;
 }
 
+/** A state's check.txt: its result line, and any "note:" lines the app repo prints after it. A note is not a problem. */
+export function readCheck(text) {
+  const all = String(text).split('\n').map((l) => l.trim()).filter(Boolean);
+  const isNote = (l) => /^note:/i.test(l);
+  return { line: all.filter((l) => !isNote(l)).pop() || '', notes: all.filter(isNote) };
+}
+
 async function importState(appDir, entry, loadState, drawSystemsText) {
   const { st, slug } = entry;
   const files = {};
   const raw = {};
   const checkRel = `state-data/${st}/app/check.txt`;
   const checkText = readSource(appDir, checkRel, files).toString('utf8').trim();
-  const checkLine = checkText.split('\n').filter(Boolean).pop() || '';
+  const { line: checkLine, notes } = readCheck(checkText);
   if (!/problems: 0\s*$/.test(checkLine)) throw new Error(`${checkRel} does not say "problems: 0": ${checkLine}`);
+  for (const n of notes) console.log(`${checkRel}: ${n}`);
   for (const name of APP_FILES) {
     const rel = `state-data/${st}/app/${name}.json`;
     raw[name] = JSON.parse(readSource(appDir, rel, files).toString('utf8'));
