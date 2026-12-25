@@ -28,6 +28,7 @@ section lists only what a command run in this environment proved. Re-run `npm ru
 | Rejection log | `docs/compliance/REJECTION-LOG.md` |
 | Official source inventory | `data/sources/<state>.json` → `/sources/<state>/` |
 | Store submission packages (listing text, review notes, IDs, URLs, notices check) | `store/<state>/` — `node scripts/store-package.mjs` |
+| **12-state audit, December 2026: findings, fixes, open items** | `docs/AUDIT-2026-12.md` |
 | Data changelog | `data/CHANGELOG.json` |
 
 ## What's built
