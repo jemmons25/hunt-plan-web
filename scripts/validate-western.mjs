@@ -11,6 +11,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PRIORITY, RULES, checkAppHunt, checkDraws, checkDuplicates, checkFees, checkHunt, checkOdds, priceOnFile } from '../src/data-rules.mjs';
+import { dataYear } from '../src/data.mjs';
 import { CROSS_STATE_SLUGS, WESTERN_SLUGS } from '../src/western-slugs.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -61,7 +62,7 @@ for (const slug of slugs) {
     }
   }
   if (!WESTERN_SLUGS.includes(slug)) {
-    const doc = readJson(join(ROOT, 'data', 'states', slug, '2027.json')) || readJson(join(ROOT, 'data', 'states', slug, '2026.json'));
+    const doc = readJson(join(ROOT, 'data', 'states', slug, `${dataYear(slug)}.json`));
     if (doc) {
       hunts = doc.hunts.length;
       findings.push(...checkDuplicates(slug, doc.hunts.map((h) => ({ code: h.huntCode, hunt_id: h.huntCode, species: h.species, units: h.units, weapon: h.weapon, season_dates: [{ open: h.seasonStart, close: h.seasonEnd }], year: h.year, bag_limit: h.bagLimit, name: h.name }))));

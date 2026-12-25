@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import { cpSync, mkdtempSync, readFileSync, writeFileSync, readdirSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { DEFAULT_DATA_DIR, PUBLIC_FIELDS, isPublicDetail } from '../src/data.mjs';
+import { DEFAULT_DATA_DIR, PUBLIC_FIELDS, dataYear, isPublicDetail } from '../src/data.mjs';
 
 const SENTINEL = 'PAIDXSENTINELX';
 const tmp = mkdtempSync(join(tmpdir(), 'learn-test-'));
@@ -31,7 +31,7 @@ for (const state of readdirSync(join(dataDir, 'states'))) {
 }
 // Paid app files and the paid columns of the premium list.
 const PAID_APP_FILES = ['draw-odds', 'projected-odds', 'harvest'];
-const PREMIUM_PUBLIC = new Set(['species', 'officialCode', 'unitNumber', 'unitName', 'tagCount', 'tagCount2026']);
+const PREMIUM_PUBLIC = new Set(['species', 'officialCode', 'unitNumber', 'unitName', 'tagCount', 'tagCount2026', 'tagCount2027']);
 for (const state of readdirSync(join(dataDir, 'app')).filter((x) => !x.endsWith('.json'))) {
   for (const name of PAID_APP_FILES) {
     const p = join(dataDir, 'app', state, `${name}.json`);
@@ -111,12 +111,13 @@ test('FAQ page has FAQPage JSON-LD matching the visible questions', () => {
 });
 
 test('species pages list every hunt the app shows, with its tag count', () => {
-  const file = JSON.parse(readFileSync(join(DEFAULT_DATA_DIR, 'states', 'oregon', '2026.json'), 'utf8'));
+  const file = JSON.parse(readFileSync(join(DEFAULT_DATA_DIR, 'states', 'oregon', `${dataYear('oregon')}.json`), 'utf8'));
   const elk = file.hunts.filter((h) => h.species === 'Elk' && !(h.details && h.details.shownInApp === false));
   const page = list.find((p) => p.path === 'oregon/elk/');
   for (const h of elk) assert.ok(page.body.includes(`<strong>${h.huntCode}</strong>`), `oregon/elk/ is missing hunt ${h.huntCode}`);
-  const sample = elk.find((h) => typeof h.details.tagsAuthorized2026 === 'number');
-  assert.ok(page.body.includes(`<td>${sample.details.tagsAuthorized2026.toLocaleString('en-US')}</td>`), 'tag count shown');
+  const tagsOf = (h) => h.details[`tagsAuthorized${dataYear('oregon')}`];
+  const sample = elk.find((h) => typeof tagsOf(h) === 'number');
+  assert.ok(page.body.includes(`<td>${tagsOf(sample).toLocaleString('en-US')}</td>`), 'tag count shown');
   // Idaho hunts the app hides get no species page.
   assert.ok(!list.some((p) => /^idaho\/(mountain-lion|gray-wolf)\/$/.test(p.path)));
 });

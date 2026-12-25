@@ -45,10 +45,10 @@ function firstChoiceYears(d) {
  */
 export function ownYearResult(h) {
   const d = { ...(h.details || {}) };
-  const y = h.year;
+  const y = h.drawYear ?? h.year;
   const a = h.applicants;
   const s = h.successful;
-  if (!y || !a || !s || !isNum(a.total) || isNum(d[`firstChoiceApplicants${y}`]) || isNum(d[`residentFirstChoiceApplicants${y}`])) return d;
+  if (!y || !a || !s || !isNum(a.total) || isNum(d[`firstChoiceDrawn${y}`]) || isNum(d[`residentFirstChoiceDrawn${y}`])) return d;
   for (const [p, k] of [['residentFirstChoice', 'resident'], ['nonResidentFirstChoice', 'nonresident'], ['firstChoice', 'total']]) {
     if (!isNum(a[k])) continue;
     d[`${p}Applicants${y}`] = a[k];
@@ -60,14 +60,14 @@ export function ownYearResult(h) {
   return d;
 }
 
-function firstChoiceBlock(d, state) {
+function firstChoiceBlock(d, state, own) {
   const out = [];
   const trend = Array.isArray(d.historicDrawTrend) ? d.historicDrawTrend : [];
   for (const y of firstChoiceYears(d)) {
     // An earlier year's total that the history table below already has is not repeated.
-    if (y !== '2026' && trend.some((r) => String(r.year) === y && r.totalApps === d[`firstChoiceApplicants${y}`])) continue;
-    const printed = y === '2026' ? d.drawOddsPrintedPct2026 : null;
-    const worked = y === '2026' ? d.drawnPctWorkedOut2026 : null;
+    if (y !== String(own) && trend.some((r) => String(r.year) === y && r.totalApps === d[`firstChoiceApplicants${y}`])) continue;
+    const printed = d[`drawOddsPrintedPct${y}`] || null;
+    const worked = d[`drawnPctWorkedOut${y}`] || null;
     const groups = [['Residents', 'residentFirstChoice', 'Resident'], ['Nonresidents', 'nonResidentFirstChoice', 'Nonresident'], ['All applicants', 'firstChoice', 'All']]
       .filter(([, p]) => isNum(d[`${p}Applicants${y}`]) || isNum(d[`${p}Drawn${y}`]))
       .map(([label, p, key]) => {
@@ -185,7 +185,7 @@ function historyBlock(d) {
   return section('Draw history', chart + table(['Year', 'Tags', 'Res. applied', 'Res. drew', 'Res. odds', 'Nonres. applied', 'Nonres. drew', 'Nonres. odds', 'Target pts', 'Target odds', 'Random'], body, 'history-table'), 'First-choice results by year. Odds = drew ÷ applied.');
 }
 
-function harvestBlock(d) {
+function harvestBlock(d, year) {
   const rows = Array.isArray(d.successRateRows) ? d.successRateRows : [];
   if (!rows.length && blank(d.successRateLabel) && blank(d.successRateNotes)) return '';
   const dated = rows.some((r) => !blank(r.year));
@@ -195,7 +195,7 @@ function harvestBlock(d) {
     .map((r) => (r.antlerClasses && typeof r.antlerClasses === 'object' ? Object.entries(r.antlerClasses).map(([k, v]) => `${esc(k)} ${blank(v) ? NP : esc(v)}`).join(' · ') : ''))
     .filter(Boolean);
   return section(
-    'Harvest',
+    year ? `${year} harvest` : 'Harvest',
     `<p><strong>Success rate:</strong> ${txt(d.successRateLabel)}${!blank(d.successRateSource) ? ` <span class="small">· ${esc(d.successRateSource)}</span>` : ''}</p>${!blank(d.successRateNotes) ? `<p class="small">${esc(String(d.successRateNotes).replace(/; the unit lines are in [\w.]+\.json \([^)]*\)/, ''))}</p>` : ''}${table(head, body)}${extra.length ? `<p class="small">${extra.join('<br>')}</p>` : ''}`
   );
 }
@@ -213,14 +213,16 @@ export function renderHunt(el, data) {
   const state = el.dataset.state;
   const parts = [];
   if (!blank(d.noOddsReason)) parts.push(`<p class="callout">${esc(d.noOddsReason)}</p>`);
+  // New this year, or the same number on another area: the app's note says why no earlier result is shown.
+  if (d.isNew === true || d[`areaChangedFor${h.year}`] === true) parts.push(`<p class="callout"><strong>No draw history yet.</strong> ${blank(d.drawNotes) ? '' : esc(d.drawNotes)}</p>`);
   if (d.isGeneral) parts.push('<p class="callout">General season hunt: no controlled draw.</p>');
-  parts.push(firstChoiceBlock(d, state));
+  parts.push(firstChoiceBlock(d, state, h.drawYear ?? h.year));
   parts.push(pointBlocks(d));
   parts.push(randomBlock(d));
   parts.push(secondChoiceBlock(d));
   parts.push(nrGeneralBlock(d));
   parts.push(historyBlock(d));
-  parts.push(harvestBlock(d));
+  parts.push(harvestBlock(d, h.harvestYear));
   parts.push(agencyLineBlock(d));
   const inner = parts.filter(Boolean).join('');
   el.innerHTML = focusTables(`<section class="paid-panel" aria-labelledby="paid-h"><div class="pro-lock-head"><span class="pill pill-pro">Pro</span><h2 id="paid-h">Draw odds, history and harvest</h2></div>
@@ -230,20 +232,28 @@ ${inner || `<p>${NP}: the agency has no draw or harvest figures for this hunt in
 
 /* --------------------------------------------------------- premium panel -- */
 
-function renderPremium(el, data) {
+/** The Premium Hunts table (exported for tests). */
+export function renderPremium(el, data) {
   const list = Array.isArray(data.premiumHunts) ? data.premiumHunts : [];
   const sorted = [...list].sort((a, b) => (Number(b.odds2026Percent) || 0) - (Number(a.odds2026Percent) || 0));
-  const rows = sorted.map((p) => [
+  const notes = [];
+  const rows = sorted.map((p) => {
+    // The same number on another area this year: no earlier result is this hunt's, and the app says so.
+    const moved = Object.keys(p).some((k) => /^areaChangedFor\d{4}$/.test(k) && p[k] === true);
+    if (moved && !blank(p.areaChangeNote)) notes.push(`<p class="small"><strong>${esc(p.officialCode)}:</strong> ${esc(p.areaChangeNote)}</p>`);
+    return [
     `<strong>${esc(p.officialCode)}</strong>`,
     esc(p.species),
     `Unit ${esc(p.unitNumber)}${p.unitName ? ` · ${esc(p.unitName)}` : ''}`,
-    `${pct(p.odds2026Percent)}${isNum(p.odds2026OneIn) ? ` / 1 in ${int(p.odds2026OneIn)}` : ''}`,
-    pct(p.fiveYearAvgOddsPercent),
-    int(p.firstChoice2026),
-    txt(p.trend),
-  ]);
+    moved ? 'N/A' : `${pct(p.odds2026Percent)}${isNum(p.odds2026OneIn) ? ` / 1 in ${int(p.odds2026OneIn)}` : ''}`,
+    moved ? 'N/A' : pct(p.fiveYearAvgOddsPercent),
+    moved ? 'N/A' : int(p.firstChoice2026),
+    moved ? 'N/A' : txt(p.trend),
+    ];
+  });
   el.innerHTML = focusTables(`<section class="paid-panel"><div class="pro-lock-head"><span class="pill pill-pro">Pro</span><h2>Premium Hunts by best 2026 odds</h2></div>
 ${table(['Code', 'Species', 'Unit', '2026 odds', '5-year avg odds', '2026 1st choice', 'Trend'], rows)}
+${notes.join('')}
 <p class="small">Odds shown use 2026 first-choice results. Premium hunts are random; no points are used.</p></section>`, 'Pro table');
 }
 

@@ -168,9 +168,11 @@ async function init(root) {
     if (c.h) return hasPaid(c.h) ? app(c) : PRO;
     return c.P ? western(c) : PRO;
   };
+  /** The year of a result that is older than the hunt's own season. */
+  const pastYear = (y, own) => (y && y !== own ? ` <span class="small">(${esc(y)})</span>` : '');
   const onPage = (c) => `<a href="${esc(c.F.href)}">On the hunt page</a>`;
   const PAID = [
-    ['First-choice applicants', pro((c) => residencyLines(c.h.applicants, fmtNum), onPage)],
+    ['First-choice applicants', pro((c) => `${residencyLines(c.h.applicants, fmtNum)}${c.h.applicants ? pastYear(c.h.drawYear, c.h.year) : ''}`, onPage)],
     [who.home ? 'Draw odds (your residency in each state)' : `Draw odds (${fmtResidency(who.res).toLowerCase()})`, pro((c) => {
       const p = c.s.hasPoints ? Math.floor(ptsFor(c) || 0) : 0;
       const o = appOddsFor(c.p.state, c.h, resFor(c), p);
@@ -189,7 +191,7 @@ async function init(root) {
       const l = c.P.low(resFor(c));
       return l.skip && !l.printed ? muted(l.skip) : `Lowest level drawn: ${esc(l.printed || l.value)}${l.year ? ` <span class="small">(${esc(l.year)})</span>` : ''}`;
     })],
-    ['Harvest success', pro((c) => (isNum(c.h.harvestSuccess) ? fmtPct(c.h.harvestSuccess) : 'Data unavailable'), (c) => (c.P.harvest.skip ? muted(c.P.harvest.skip) : `${esc(c.P.harvest.value)}%${c.P.harvest.year ? ` <span class="small">(${esc(c.P.harvest.year)})</span>` : ''}${c.P.harvest.note ? `<br><span class="small">${esc(c.P.harvest.note)}</span>` : ''}`))],
+    ['Harvest success', pro((c) => (isNum(c.h.harvestSuccess) ? `${fmtPct(c.h.harvestSuccess)}${pastYear(c.h.harvestYear, c.h.year)}` : 'Data unavailable'), (c) => (c.P.harvest.skip ? muted(c.P.harvest.skip) : `${esc(c.P.harvest.value)}%${c.P.harvest.year ? ` <span class="small">(${esc(c.P.harvest.year)})</span>` : ''}${c.P.harvest.note ? `<br><span class="small">${esc(c.P.harvest.note)}</span>` : ''}`))],
   ];
   /** The days each pair is open at once, from the printed dates (only hunts of the same data year). */
   function overlapNote(cols) {

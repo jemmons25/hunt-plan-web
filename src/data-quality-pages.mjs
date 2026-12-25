@@ -9,11 +9,12 @@
 // The JSON and the page say only THAT a draw report or harvest figure is missing, never what a published one says:
 // those figures are Pro (docs/WESTERN-DATA.md section 3).
 
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { esc, pageHead } from './layout.mjs';
 import { LIVE_STATES } from './states.mjs';
+import { loadHunts } from './data.mjs';
 import { westernPaid, westernState } from './western-data.mjs';
 import { WESTERN_SLUGS } from './western-slugs.mjs';
 import { westernReports } from './finder-reports.mjs';
@@ -83,9 +84,9 @@ function load(slug) {
     })));
   }
   // Oregon and Idaho: the app's own files. The app keeps fees apart from hunts, so a price is not counted per hunt.
-  const doc = readJson(newestYearFile(slug));
-  if (!doc) return null;
-  return tally(slug, doc.hunts.map((h) => {
+  const hunts = loadHunts(slug);
+  if (!hunts.length) return null;
+  return tally(slug, hunts.map((h) => {
     const row = appRow(h);
     const d = h.details || {};
     const has = (o) => !!o && Object.values(o).some(isNum);
@@ -98,11 +99,6 @@ function load(slug) {
       },
     };
   }));
-}
-function newestYearFile(slug) {
-  const dir = join(ROOT, 'data', 'states', slug);
-  const years = existsSync(dir) ? readdirSync(dir).filter((f) => /^\d{4}\.json$/.test(f)).sort() : [];
-  return join(dir, years[years.length - 1] || 'none');
 }
 
 export const recordsDoc = (q, state) => ({

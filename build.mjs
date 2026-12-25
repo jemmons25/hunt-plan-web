@@ -282,7 +282,7 @@ async function emitData(out) {
         (dataIndex.states[state] ||= []).push(year);
         if (doc.verifiedAt && (!dataVersion || doc.verifiedAt > dataVersion)) dataVersion = doc.verifiedAt;
         const { hunts: appHunts = [], ...meta } = doc;
-        const hunts = applyAgencyUpdates(appHunts, lib.loadAgencyUpdates(state), year); // the agency's own figures over the app's
+        const hunts = applyAgencyUpdates(appHunts, lib.loadAgencyUpdates(state)); // last drawing's counts, and the agency's own figures over the app's
         const seen = new Map();
         const rows = [];
         const toolRows = [];

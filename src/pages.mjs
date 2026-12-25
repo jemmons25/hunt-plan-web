@@ -862,7 +862,7 @@ ${pageHead(`${s.name} · ${dataYearLabel(s)}`, `${esc(s.name)} official sources`
   }
   ${
     metaDocs.length
-      ? `<h2 class="h-sub">Agency documents named in the app’s data files</h2><ul>${metaDocs
+      ? `<h2 class="h-sub">Agency documents named in the app’s data files</h2><ul class="doc-list">${metaDocs
           .map((m) => `<li>${m.url ? extLink(m.url, m.title) : esc(m.title)}${m.published ? ` <span class="small">· published ${esc(m.published)}</span>` : ''}</li>`)
           .join('')}</ul>`
       : ''

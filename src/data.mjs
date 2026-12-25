@@ -59,7 +59,7 @@ export const PUBLIC_FIELDS = [
 // Allowlist: any detail field not listed here is paid. Matches what the apps show free (hunt list, seasons,
 // weapons, bag limits, tag counts, official descriptions, unit, land and access text); draw odds tables, projections,
 // harvest/success statistics, point and strategy fields are paid. Tag counts are free (tagsAuthorized<year>,
-// tagsIssued2026, residentTags2026, nonResidentTags2026, nonResidentTagLimitsByUnit, zoneTagLimits2026,
+// tagsIssued2026, residentTags<year>, nonResidentTags<year>, nonResidentTagLimitsByUnit, zoneTagLimits2026,
 // tagsPrintedText); the app's modeled preference/random split (modeledPreferenceTags/modeledRandomTags, part of
 // its odds model), sameSeasonTagPressure and the tag columns inside odds/history/second-drawing objects stay paid.
 
@@ -67,7 +67,7 @@ export const PUBLIC_DETAIL_FIELDS = new Set([
   'huntNumber', 'huntName', 'huntNameNote', 'species', 'speciesAgency', 'series', 'pointKey', 'state',
   'unitNumber', 'unitName', 'unitCodes', 'huntArea', 'huntAreaCode', 'elkZone', 'elkTag',
   'weaponType', 'weaponTypePrinted', 'bagLimit', 'seasonStart', 'seasonEnd', 'seasonDatesText', 'seasonDates', 'seasonType',
-  'tagsIssued2026', 'tagsIssued2026Label', 'tagsIssued2026Source', 'tagsPrintedText', 'residentTags2026', 'nonResidentTags2026',
+  'tagsIssued2026', 'tagsIssued2026Label', 'tagsIssued2026Source', 'tagsPrintedText',
   'nonResidentTagLimitsByUnit', 'zoneTagLimits2026',
   'isGeneral', 'isNew', 'isYouth', 'isControlled', 'isExtraTagHunt', 'isOutfitterAllocated', 'isPrivateLandOnly',
   'closedToNonresidents', 'closedToNonresidentsNote', 'huntIdIsAgencyNumber',
@@ -82,7 +82,7 @@ export const PUBLIC_DETAIL_FIELDS = new Set([
   'bullCowRatio', 'buckDoeRatio', 'herdObjectiveStatus', 'estimatedElkPopulation', 'elkSurveyUnit', 'elkDataSource',
   'recapVideoKey', 'shownInApp',
 ]);
-const PUBLIC_DETAIL_PATTERNS = [/^tagsAuthorized\d{4}$/];
+const PUBLIC_DETAIL_PATTERNS = [/^(?:tagsAuthorized|residentTags|nonResidentTags|privateLandWarning|areaChangedFor)\d{4}$/];
 export const isPublicDetail = (k) => PUBLIC_DETAIL_FIELDS.has(k) || PUBLIC_DETAIL_PATTERNS.some((re) => re.test(k));
 
 /** Public subset of an app-synced hunt's `details` object. */
@@ -187,7 +187,7 @@ export function loadHunts(state, year, opts = {}) {
   const file = loadStateYearFile(state, y, opts);
   if (!file || !isVisible(file, opts)) return [];
   if (!Array.isArray(file.hunts)) return [];
-  return applyAgencyUpdates(file.hunts, loadAgencyUpdates(state, opts), y);
+  return applyAgencyUpdates(file.hunts, loadAgencyUpdates(state, opts));
 }
 
 /**

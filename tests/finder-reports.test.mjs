@@ -8,6 +8,7 @@ import { finderPaidRow } from '../src/finder-emit.mjs';
 import { REPORTS, REPORT_GROUPS, reportFits, reportWords, rangeWords } from '../public/js/finder-reports.js';
 import { activeReportWords, applyFilters, emptyFilters, filtersToParams, fromWesternRow, parseFilters, seasonDays, sorterFor, westernPaidView } from '../public/js/finder-core.js';
 import { WESTERN_SLUGS } from '../src/western-slugs.mjs';
+import { dataYear, loadHunts } from '../src/data.mjs';
 import * as lib from '../src/western-data.mjs';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
@@ -65,7 +66,7 @@ test('Idaho and Oregon figures come only from the line the app joined to the hun
   for (const [state, file] of [['oregon', 'odfw_2025_harvest_by_hunt'], ['idaho', 'idfg_2025_harvest_by_hunt']]) {
     const lines = read(`data/app/${state}/harvest.json`).files[file].hunts;
     let n = 0;
-    for (const x of read(`data/states/${state}/2026.json`).hunts) {
+    for (const x of read(`data/states/${state}/${dataYear(state)}.json`).hunts) {
       const r = appReports(x, lines, state === 'oregon' ? wildernessByUnit(read('data/app/oregon/land-ownership.json')) : {});
       if (r.hunters === undefined) continue;
       n++;
@@ -99,6 +100,7 @@ test('report filters: kept in the link, locked without Pro, counted when not rep
   assert.deepEqual(applyFilters(F, q, { ...ctx, entitled: () => false }).locked, { utah: 4 });
 });
 
+const WA_HARVEST = ['hunters', 'taken', 'males', 'days', 'deer4'];
 test('the catalog names exactly the states whose files hold each figure', { skip: !cached }, () => {
   const has = {};
   const add = (k, slug) => (has[k] ||= new Set()).add(slug);
@@ -115,14 +117,16 @@ test('the catalog names exactly the states whose files hold each figure', { skip
   const wild = wildernessByUnit(read('data/app/oregon/land-ownership.json'));
   for (const state of ['oregon', 'idaho']) {
     const lines = Object.values(read(`data/app/${state}/harvest.json`).files)[0].hunts;
-    for (const h of read(`data/states/${state}/2026.json`).hunts) {
+    for (const h of loadHunts(state)) {
       for (const k of Object.keys(appReports(h, lines, wild))) add(k, state);
       if (h.applicants && typeof h.applicants.resident === 'number') add('applicants', state);
     }
   }
   for (const [k, r] of Object.entries(REPORTS)) {
     assert.ok(REPORT_GROUPS[r.group], k);
-    assert.deepEqual([...(has[k] || [])].sort(), [...r.in].sort(), k);
+    // Washington's harvest figures come only from the app repo's harvest_2025.json: until it is synced, none may show.
+    const wait = !lib.washingtonResults() && WA_HARVEST.includes(k);
+    assert.deepEqual([...(has[k] || [])].sort(), r.in.filter((s) => !(wait && s === 'washington')).sort(), k);
   }
   assert.deepEqual(Object.keys(has).filter((k) => !REPORTS[k]), []);
 });

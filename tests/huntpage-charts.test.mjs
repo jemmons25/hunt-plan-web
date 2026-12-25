@@ -7,7 +7,7 @@ import { huntPages, idahoDrawIds, paidItems } from '../src/hunt-pages.mjs';
 import { LIVE_STATES } from '../src/states.mjs';
 import { lockItems, proKinds } from '../src/western-hunt-render.mjs';
 import { levelChart, levelLabel, levelOrder, levelPools, pctText } from '../public/js/huntpage-charts.js';
-import { ownYearResult, renderHunt } from '../public/js/hunt-detail.js';
+import { ownYearResult, renderHunt, renderPremium } from '../public/js/hunt-detail.js';
 import { render } from '../public/js/western-hunt.js';
 
 const draw = (year, date) => ({ name: `Draw ${year}`, season_year: year, apply_close: { date } });
@@ -122,4 +122,24 @@ test('western panel: a reason and the counts the agency does print are both show
   assert.match(el.innerHTML, /Nonresidents · Special Random/);
   assert.match(el.innerHTML, /Nonresidents · Random/);
   assert.doesNotMatch(el.innerHTML, /Worked out|As printed/);
+});
+
+test('last year’s draw on this year’s hunt is headed by its own year, and a new hunt says it has none yet', () => {
+  const el = { dataset: { state: 'oregon' }, innerHTML: '' };
+  renderHunt(el, { year: 2027, hunt: { year: 2027, drawYear: 2026, harvestYear: 2025, applicants: { resident: 40, nonresident: 2, total: 42 }, successful: { resident: 10, nonresident: 1, total: 11 }, details: { firstChoiceApplicants2026: 42, successRateLabel: '30%' } } });
+  assert.match(el.innerHTML, /<h3>2026 first-choice draw<\/h3>/);
+  assert.match(el.innerHTML, /<h3>2025 harvest<\/h3>/);
+  assert.doesNotMatch(el.innerHTML, /2027 first-choice draw|No draw history yet/);
+  renderHunt(el, { year: 2027, hunt: { year: 2027, details: { isNew: true, drawNotes: 'New in <2027>.' } } });
+  assert.match(el.innerHTML, /No draw history yet\.<\/strong> New in &lt;2027&gt;\./);
+  renderHunt(el, { year: 2027, hunt: { year: 2027, details: { isNew: false, areaChangedFor2027: true, drawNotes: 'Another area.' } } });
+  assert.match(el.innerHTML, /No draw history yet\.<\/strong> Another area\./);
+});
+
+test('a premium hunt whose area changed shows N/A and the reason, never the old odds', () => {
+  const el = { dataset: { state: 'oregon' }, innerHTML: '' };
+  renderPremium(el, { premiumHunts: [{ officialCode: 'N32', species: 'Premium Elk', unitNumber: '1', areaChangedFor2027: true, areaChangeNote: 'A new area.', odds2026Percent: null }, { officialCode: 'N1', species: 'Premium Elk', unitNumber: '2', odds2026Percent: 0.5, fiveYearAvgOddsPercent: 0.4, firstChoice2026: 200, trend: 'Steady' }] });
+  assert.match(el.innerHTML, /N32[\s\S]*N\/A[\s\S]*N\/A[\s\S]*N\/A/);
+  assert.match(el.innerHTML, /<strong>N32:<\/strong> A new area\./);
+  assert.doesNotMatch(el.innerHTML, /N1:<\/strong>/);
 });

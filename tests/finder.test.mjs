@@ -12,6 +12,8 @@ import { DatabaseSync } from 'node:sqlite';
 
 import * as F from '../public/js/finder-core.js';
 import * as C from '../public/js/finder-charts.js';
+import { oregonRanges } from '../public/js/calendar-core.js';
+import { loadHunts } from '../src/data.mjs';
 import { finderDeadlines, finderOpen, finderPaidRow, finderYouth } from '../src/finder-emit.mjs';
 import { finderStates, stateHasNoPoints } from '../src/finder-states.mjs';
 import { huntFinderRow } from '../src/western-emit.mjs';
@@ -486,4 +488,32 @@ test('the browser modules run as-is in node and the browser: finder-core imports
   assert.ok(!/^\s*import\s/m.test(catalog));
   for (const src of [core, catalog]) assert.ok(!/document\.|window\./.test(src));
   void mkdtempSync; void tmpdir; void rmSync;
+});
+
+test('Oregon seasons keep the year ODFW prints: next January is next year', () => {
+  const OR = { slug: 'oregon', name: 'Oregon', agency: 'ODFW', hasPoints: true };
+  const iso = (n) => new Date(n * 86400000).toISOString().slice(0, 10);
+  const of = (text, year = 2027) => F.fromAppHunt({ id: 'x', huntCode: 'x', year, details: { seasonDatesText: text } }, OR).ranges.map((r) => [iso(r.start), iso(r.end)]);
+  assert.deepEqual(of('Jan. 1 - Jan. 31, 2028'), [['2028-01-01', '2028-01-31']]);
+  assert.deepEqual(of('Dec. 1 - Jan. 31, 2028'), [['2027-12-01', '2028-01-31']]);
+  assert.deepEqual(of('Aug. 29 - Sep. 27'), [['2027-08-29', '2027-09-27']]);
+  assert.deepEqual(of('Dec. 1 - Dec. 31; Jan. 1 - Mar. 31, 2028'), [['2027-12-01', '2027-12-31'], ['2028-01-01', '2028-03-31']]);
+  assert.deepEqual(of('Jan. 1 - Jan. 31, 2027', 2026), [['2027-01-01', '2027-01-31']]);
+  // Every Oregon hunt reads as the calendar's own reader does (written apart, public/js/calendar-core.js).
+  let n = 0;
+  for (const h of loadHunts('oregon')) {
+    const mine = F.fromAppHunt(h, OR).ranges;
+    const theirs = oregonRanges(h.details.seasonDatesText, h.year);
+    if (!theirs.length) continue;
+    assert.deepEqual(mine, theirs, `${h.huntCode} ${h.details.seasonDatesText}`);
+    n += 1;
+  }
+  assert.ok(n > 600, `${n} hunts`);
+});
+
+test('resident and nonresident tags are the hunt year’s own', () => {
+  const OR = { slug: 'oregon', name: 'Oregon', agency: 'ODFW', hasPoints: true };
+  const t = (d, year = 2027) => F.fromAppHunt({ id: 'x', huntCode: 'x', year, details: d }, OR).tags;
+  assert.deepEqual(t({ tagsAuthorized2026: 5, tagsAuthorized2027: 9, residentTags2026: 4, residentTags2027: 8, nonResidentTags2027: 1 }), { total: 9, R: 8, NR: 1 });
+  assert.deepEqual([t({ residentTags2026: 4 }).R, t({ residentTags2026: 4 }, 2026).R], [null, 4]);
 });

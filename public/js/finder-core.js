@@ -145,8 +145,13 @@ export function wordRanges(text, year) {
   const t = String(text || '');
   const y = Number((/\b(20\d\d)\b/.exec(t) || [])[1]) || Number(year) || 2026;
   if (/^no closed season$/i.test(t.trim())) return [{ start: Date.UTC(y, 6, 1) / 86400000, end: Date.UTC(y + 1, 5, 30) / 86400000 }];
+  return yearRanges(t, y);
+}
+
+/** The same, where `y` is the year of the dates that print none. A printed year belongs to the dates beside it: "Aug. 15 - Dec. 31, 2026 and Jan. 1 - Mar. 31, 2027". */
+export function yearRanges(text, y) {
+  const t = String(text || '');
   if (!/\b20\d\d\b/.test(t)) return textRanges(t, y);
-  // A printed year belongs to the dates beside it: "Aug. 15 - Dec. 31, 2026 and Jan. 1 - Mar. 31, 2027".
   const out = [];
   for (const m of t.matchAll(YEAR_RANGE)) {
     const [d1, d2] = [Number(m[2]), Number(m[5] || m[2])];
@@ -200,7 +205,9 @@ export const KIND_WORDS = { draw: 'Drawn hunt', general: 'General season' };
 /** The kind group a filter uses: "draw", "general" or "other" (registration, Tier II, …); null when not stated. */
 export const kindGroup = (kind) => (!kind ? null : kind === 'draw' || kind === 'general' ? kind : 'other');
 
-const tagKey = (d) => Object.keys(d || {}).filter((k) => /^tagsAuthorized\d{4}$/.test(k)).sort().pop();
+const newestKey = (d, stem) => Object.keys(d || {}).filter((k) => k.startsWith(stem) && /^\d{4}$/.test(k.slice(stem.length)) && d[k] !== null).sort().pop();
+/** The newest year's value of a field the app names by year: newestField(details, 'residentTags') → residentTags2027. */
+export const newestField = (d, stem) => { const k = newestKey(d, stem); return k ? d[k] : undefined; };
 
 /**
  * An Oregon or Idaho hunt (public row from /data/<state>/<year>.json, paid fields merged when entitled).
@@ -208,10 +215,9 @@ const tagKey = (d) => Object.keys(d || {}).filter((k) => /^tagsAuthorized\d{4}$/
  */
 export function fromAppHunt(h, state) {
   const d = h.details || {};
-  const tk = tagKey(d);
-  const total = isNum(h.tags) ? h.tags : tk ? toNum(d[tk]) : null;
+  const total = isNum(h.tags) ? h.tags : toNum(newestField(d, 'tagsAuthorized'));
   const iso = isoRanges([{ open: h.seasonStart || d.seasonStart, close: h.seasonEnd || d.seasonEnd }, ...(Array.isArray(d.seasonDates) ? d.seasonDates : [])]);
-  const ranges = iso.length ? iso : textRanges(d.seasonDatesText || '', h.year);
+  const ranges = iso.length ? iso : yearRanges(d.seasonDatesText || '', h.year);
   const closedNR = typeof d.closedToNonresidents === 'boolean' ? d.closedToNonresidents : null;
   const weapon = h.weapon || d.weaponType || null;
   const w = weaponClasses(weapon);
@@ -234,7 +240,7 @@ export function fromAppHunt(h, state) {
     months: monthsOf(ranges),
     seasonStart: ranges.length ? Math.min(...ranges.map((r) => r.start)) : null,
     kind,
-    tags: { total, R: toNum(d.residentTags2026), NR: toNum(d.nonResidentTags2026) },
+    tags: { total, R: toNum(d[`residentTags${h.year}`]), NR: toNum(d[`nonResidentTags${h.year}`]) },
     closedNR,
     open: { R: h.residency !== 'nonresident', NR: h.residency === 'resident' || closedNR === true || h.nrNote ? false : true },
     youth: typeof d.isYouth === 'boolean' ? d.isYouth : null,

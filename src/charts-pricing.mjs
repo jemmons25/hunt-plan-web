@@ -48,7 +48,7 @@ export function appHuntCoverage(h) {
   const d = h.details || {};
   const any = (o) => !!o && Object.values(o).some(isNum);
   const draw = any(h.applicants) && any(h.successful) ? 'full' : any(h.applicants) || any(h.successful) ? 'part' : null;
-  const years = new Set(draw ? [h.year] : []);
+  const years = new Set(draw ? [h.drawYear ?? h.year] : []);
   if (isNum(d.firstChoiceApplicants2025)) years.add(2025);
   for (const y of d.historicDrawTrend || []) if (isNum(y.year) && [y.totalApps, y.residentApps, y.totalDrawn].some(isNum)) years.add(y.year);
   return { draw, years: years.size > 1, harvest: isNum(h.harvestSuccess) || /\d/.test(String(d.successRateLabel ?? '')) };

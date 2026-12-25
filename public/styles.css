@@ -260,3 +260,4 @@ input:disabled, select:disabled { background: var(--track); }
 
 /* 404 */
 .not-found { padding: 96px 0; text-align: center; }
+.doc-list li { overflow-wrap: anywhere; }

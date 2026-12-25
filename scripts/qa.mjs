@@ -44,6 +44,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { HUNT_FINDER_FIELDS, PAID_ODDS_FIELDS, PAID_PLANNER_KEYS, isPaidFeatureKey } from '../src/western-fields.mjs';
+import { dataYear } from '../src/data.mjs';
 import { checkDistLimits, LIMITS } from './check-dist-limits.mjs';
 import { checkSealed } from './check-sealed.mjs';
 import { checkPaidText } from './check-paid-text.mjs';
@@ -182,7 +183,7 @@ const headersFor = (path) => {
 };
 const HEADERS = HEADER_BLOCKS.find((b) => b.pattern === '/*')?.headers || {};
 if (!HEADERS['Content-Security-Policy']) fail('_headers', 'no Content-Security-Policy on /*');
-if (!/max-age=\d+/.test(headersFor('/data/oregon/2026.json')['Cache-Control'] || '')) fail('_headers', 'no Cache-Control for /data/*');
+if (!/max-age=\d+/.test(headersFor(`/data/oregon/${dataYear('oregon')}.json`)['Cache-Control'] || '')) fail('_headers', 'no Cache-Control for /data/*');
 if (!/max-age=\d+/.test(headersFor('/data/w/colorado/index.json')['Cache-Control'] || '')) fail('_headers', 'no Cache-Control for /data/w/* (western Hunt Finder lists)');
 if (!/no-store/.test(headersFor('/_data/w/colorado/pub/000.json')['Cache-Control'] || '')) fail('_headers', '/_data/w/* is not no-store');
 if (!/max-age=\d+/.test(headersFor('/js/app.js')['Cache-Control'] || '')) fail('_headers', 'no Cache-Control for /js/*');

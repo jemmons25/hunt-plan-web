@@ -20,7 +20,7 @@ import { westernManifest, westernState } from './western-data.mjs';
 import { RULES_CHART_ASSETS, entriesChart, mechanicsSection, speciesCharts, speciesIndexCharts, splitChart } from './charts-rules.mjs';
 import { statesBarChart } from './chart-data.mjs';
 import { filterBox } from './rules-pages.mjs';
-import { fromAppHunt } from '../public/js/finder-core.js';
+import { fromAppHunt, newestField } from '../public/js/finder-core.js';
 import { appData, officialLinks, extLink, ODDS_LEVELS, ODDS_GENERAL, ODDS_UNKNOWN } from './guide-pages.mjs';
 
 export const LEARN_CSS = '<link rel="stylesheet" href="/learn.css">';
@@ -87,7 +87,7 @@ function premiumFor(ctx, species) {
     for (const p of arr(f && f.premiumHunts)) {
       if (!p || !p.officialCode) continue;
       if (String(p.species || '').replace(/^Premium\s+/i, '') !== species) continue;
-      out.push({ code: p.officialCode, unit: p.unitNumber, unitName: p.unitName, tags: p.tagCount2026 ?? p.tagCount });
+      out.push({ code: p.officialCode, unit: p.unitNumber, unitName: p.unitName, tags: newestField(p, 'tagCount') ?? p.tagCount });
     }
     break;
   }
@@ -572,7 +572,7 @@ export function faqItems() {
         `<p>${esc(pg)}</p><p>The ${esc(appName)} app lists ${esc(prem.length)} premium hunts: ${[...new Set(prem.map((p) => p.species))]
           .map((sp) => `${esc(prem.filter((p) => p.species === sp).length)} ${esc(String(sp).replace(/^Premium\s+/i, '').toLowerCase())}`)
           
-          .join(', ')}${prem.every((p) => (p.tagCount2026 ?? p.tagCount) === 1) ? ', one tag each' : ''}.${party ? ` ${esc(party)}` : ''}</p><p><a href="/${s.slug}/premium-hunts/">Every ${esc(s.name)} Premium Hunt by unit →</a></p>`,
+          .join(', ')}${prem.every((p) => (newestField(p, 'tagCount') ?? p.tagCount) === 1) ? ', one tag each' : ''}.${party ? ` ${esc(party)}` : ''}</p><p><a href="/${s.slug}/premium-hunts/">Every ${esc(s.name)} Premium Hunt by unit →</a></p>`,
         cite
       );
     }

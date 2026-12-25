@@ -13,11 +13,12 @@ test('entries follow the agency’s printed formula, and none is made up where i
   assert.equal(R.entriesFor(sys('nevada', 'NV-BG-BONUS'), 3), 10);
   assert.equal(R.entriesFor(sys('arizona', 'AZ-BONUS'), 3), 4);
   assert.equal(R.entriesFor(sys('utah', 'UT-BONUS-LE-DEER'), 0), 1);
-  assert.equal(R.entriesFor(sys('montana', 'MT-BONUS-SQUARED'), 3), null);
-  assert.deepEqual(R.formulaStates().map((x) => x.slug).sort(), ['arizona', 'nevada', 'utah'], 'Colorado’s 2028 formula is not in effect');
+  assert.equal(R.entriesFor(sys('montana', 'MT-BONUS-SQUARED'), 10), 101); // FWP, page 41: "if you have 10 bonus points, you get 101 'raffle tickets'"
+  assert.equal(R.entriesFor({ kind: 'bonus_squared', entries_formula: null }, 3), null, 'no formula printed, none made up');
+  assert.deepEqual(R.formulaStates().map((x) => x.slug).sort(), ['arizona', 'montana', 'nevada', 'utah'], 'Colorado’s 2028 formula is not in effect');
   const html = R.entriesChart(3);
   assert.match(html, /This is not your chance of drawing/);
-  assert.equal((html.match(/<blockquote>/g) || []).length, 3, 'every formula has its quote');
+  assert.equal((html.match(/<blockquote>/g) || []).length, 4, 'every formula has its quote');
 });
 
 test('tag shares come from the rule and add to 100', { skip }, () => {

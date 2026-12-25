@@ -22,6 +22,7 @@ import { idfgLandChart, tagBinsBySpecies } from './chart-data.mjs';
 import { LIST_SCRIPTS, LIST_STYLES, listTools, speciesCharts, speciesIndex } from './charts-huntlists.mjs';
 import { inWords } from './western-hunt-render.mjs';
 import { fromAppHunt } from '../public/js/finder-core.js';
+import { startsOver } from './past-draw.mjs';
 import { CHART_ASSETS, chartCard, seasonStrip, tagCompare } from '../public/js/charts.js';
 import { focusTables } from '../public/js/huntpage-charts.js';
 import { agencyCard, deadlineTiles, glanceStrip, jumpLinks, tileText } from './charts-huntpage.mjs';
@@ -83,6 +84,12 @@ export function paidItems(s, full) {
 /** The locked panel. A hunt with no draw or harvest record says so instead of selling one. */
 function huntLock(s, full) {
   const items = paidItems(s, full);
+  if (startsOver(full)) {
+    // New this year, or the same number on another area: earlier results are not this hunt's. The app says why.
+    const why = (full.details || {}).drawNotes;
+    const p = `<p><strong>No draw history yet.</strong> ${esc(isBlank(why) ? `${s.agencyShort} lists this hunt as new for ${full.year}.` : why)}</p>`;
+    return `<section class="pro-lock pro-none" id="hunt-lock" aria-labelledby="hunt-lock-h"><h2 id="hunt-lock-h">No draw odds for this hunt yet</h2>${p}</section>`;
+  }
   if (items.length) return proLock('What Pro shows for this hunt', items, s, 'hunt-lock');
   return `<section class="pro-lock pro-none" id="hunt-lock" aria-labelledby="hunt-lock-h"><h2 id="hunt-lock-h">No draw odds for this hunt</h2><p>HuntPlan has no draw, history or harvest record from ${esc(s.agencyShort)} for this hunt, so Pro adds nothing to this page. Everything we have is free above and below.</p></section>`;
 }
@@ -113,7 +120,7 @@ export function idahoDrawIds(line) {
 }
 
 let idahoDraws = null;
-let oregonDue; // { day, rest } from the app's own draw step ("… applications are due May 15 at 11:59 p.m. Pacific.")
+let oregonDue; // { day, rest, bear } from the app's own draw step ("… applications are due May 15 at 11:59 p.m. Pacific.")
 function deadlineFor(ctx, h, full, today) {
   const d = h.details || {};
   if (ctx.state === 'idaho') {
@@ -128,10 +135,13 @@ function deadlineFor(ctx, h, full, today) {
   if (oregonDue === undefined) {
     const step = ((appFile(ctx.state, 'guide') || {}).guide?.DRAW_STEPS || []).find((x) => x.icon === 'ic_calendar');
     const m = /due ([A-Z][a-z]+ \d{1,2}) at ([^.]*(?:[ap]\.m\.)[^.]*)\./.exec((step && step.text) || '');
-    oregonDue = m ? { day: m[1], rest: m[2] } : null;
+    const bear = /[Ss]pring bear is earlier: ([A-Z][a-z]+ \d{1,2})\./.exec((step && step.text) || '');
+    oregonDue = m ? { day: m[1], rest: m[2], bear: bear && bear[1] } : null;
   }
-  // The app gives one date for the big game controlled hunts; ODFW runs spring bear earlier, so none is claimed there.
-  if (!oregonDue || /spring bear/i.test(h.species)) return { label: 'Next deadline', value: null, subHtml: extLink(ctx.s.agencyUrl, `Check with ${ctx.s.agencyShort}`) };
+  // ODFW runs the spring bear drawing earlier: its own day from the same step, or none is claimed.
+  const bear = /spring bear/i.test(h.species);
+  if (oregonDue && bear && oregonDue.bear) return { label: 'Apply by', value: oregonDue.bear, sub: 'Each year' };
+  if (!oregonDue || bear) return { label: 'Next deadline', value: null, subHtml: extLink(ctx.s.agencyUrl, `Check with ${ctx.s.agencyShort}`) };
   return { label: 'Apply by', value: oregonDue.day, sub: `Each year, ${oregonDue.rest}` };
 }
 
@@ -309,11 +319,12 @@ function huntBody(ctx, entry, full) {
   const season = seasonText(h);
   const weapon = weaponLabel(ctx, h);
   const cut = (v) => !isBlank(v) && tileText(v).cut;
-  const split = !isBlank(d.residentTags2026) || !isBlank(d.nonResidentTags2026);
+  const [tagsR, tagsNR] = [d[`residentTags${year}`], d[`nonResidentTags${year}`]];
+  const split = !isBlank(tagsR) || !isBlank(tagsNR);
   const draw = s.hasPoints ? ((h.drawType ?? (full && full.drawType)) === 'random' ? 'Random draw (points are not used)' : d.isGeneral ? 'General season (no draw)' : 'Controlled hunt, preference points') : d.isGeneral ? 'General season' : 'Random draw, no points';
   const glance = glanceStrip([
     { label: 'Season', value: season },
-    { label: `${year} tags`, value: tags, sub: split ? `Resident ${shown(fmtInt(d.residentTags2026) ?? d.residentTags2026)}, nonresident ${shown(fmtInt(d.nonResidentTags2026) ?? d.nonResidentTags2026)}` : '' },
+    { label: `${year} tags`, value: tags, sub: split ? `Resident ${shown(fmtInt(tagsR) ?? tagsR)}, nonresident ${shown(fmtInt(tagsNR) ?? tagsNR)}` : '' },
     { label: 'Weapon', value: weapon },
     { label: 'Who can apply', value: who },
     ...[deadlineFor(ctx, h, full, new Date().toISOString().slice(0, 10))].flat(),

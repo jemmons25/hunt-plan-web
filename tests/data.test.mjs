@@ -419,10 +419,10 @@ test('tag counts are free; draw results, odds, history and harvest stay paid (Jo
   assert.deepEqual(pub, { huntCode: 'X1', tags: 12, details: { tagsAuthorized2026: 12, residentTags2026: 10, nonResidentTags2026: 2 } });
   // Real synced data: every hunt's public copy keeps its tag count.
   for (const state of ['oregon', 'idaho']) {
-    for (const h of loadHunts(state, 2026, { includeUnverified: true })) {
+    for (const h of loadHunts(state, { includeUnverified: true })) {
       const p = publicFields(h);
       assert.equal(p.tags, h.tags, `${state} ${h.huntCode}`);
-      if (h.details && 'tagsAuthorized2026' in h.details) assert.deepEqual(p.details.tagsAuthorized2026, h.details.tagsAuthorized2026);
+      for (const k of Object.keys(h.details || {}).filter((x) => /^tagsAuthorized\d{4}$/.test(x))) assert.deepEqual(p.details[k], h.details[k]);
       for (const k of ['applicants', 'successful', 'pointsDrawn', 'harvestSuccess']) assert.ok(!(k in p));
     }
   }

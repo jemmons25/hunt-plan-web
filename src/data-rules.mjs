@@ -6,6 +6,7 @@
 //   3 = tidiness: a format or an agency oddity to look at
 // A finding never fixes anything. A missing figure is reported as missing, never filled in.
 
+import { newestField } from '../public/js/finder-core.js';
 import { finderOpen, finderStated } from './finder-emit.mjs';
 
 export const RULES = Object.freeze({
@@ -128,7 +129,7 @@ export function checkAppHunt(state, h, { year }) {
   if (h.tags != null && (!Number.isInteger(h.tags) || h.tags < 0)) add('tags-invalid', String(h.tags));
   const draw = d.isGeneral !== true;
   if (draw && h.tags === 0) add('tags-zero', h.name || '');
-  if (draw && h.tags == null) add(/unlimited/i.test(JSON.stringify([d.tagsText, d.tagsAuthorizedText, d.tagsNote, d.quotaNote, d.tagsAuthorized2026 ?? null])) ? 'tags-in-quota' : 'tags-missing', h.name || '');
+  if (draw && h.tags == null) add(/unlimited/i.test(JSON.stringify([d.tagsText, d.tagsAuthorizedText, d.tagsNote, d.quotaNote, newestField(d, 'tagsAuthorized') ?? null])) ? 'tags-in-quota' : 'tags-missing', h.name || '');
   if (draw && !CODE_FORMAT[state].test(String(h.huntCode))) add('code-format', String(h.huntCode));
   if (h.year !== year) add('year-mixed', `${h.year} hunt in the ${year} file`);
   if (!arr(h.sourceIds).length) add('source-missing', '');
