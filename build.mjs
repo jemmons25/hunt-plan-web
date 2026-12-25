@@ -148,6 +148,8 @@ const { emitWesternHuntAssets } = await import(pathToFileURL('src/western-hunt-p
 const westernHuntPaths = emitWesternHuntAssets(OUT, all);
 const { emitPlanner } = await import(pathToFileURL('src/plan-emit.mjs').href);
 const plannerIndex = emitPlanner(OUT);
+const { emitDrawDates } = await import(pathToFileURL('src/draw-dates.mjs').href);
+emitDrawDates(OUT); // dist/data/w/draw-dates.json, the Hunt Finder's deadlines for the species picked
 {
   // Paid figures and working notes taken out of public text (src/western-fields.mjs withholdPaidText).
   const { withheldStats } = await import(pathToFileURL('src/western-data.mjs').href);
