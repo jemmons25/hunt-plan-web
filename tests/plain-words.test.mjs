@@ -54,7 +54,5 @@ test('no built page shows a developer word', { skip: !existsSync(join(DIST, 'ind
       if (statSync(f).isDirectory()) { if (n !== '_data' && n !== 'data') walk(f); } else if (n.endsWith('.html')) for (const w of codeWordsIn(readerText(readFileSync(f, 'utf8')))) bad.push(`${f.slice(DIST.length)}: ${w.what}: ${w.text}`);
     }
   })(DIST);
-  // Waiting on public/js/costs.js feeSource (falls back to the saved file's name when Idaho's fee page has no title).
-  const left = bad.filter((x) => !x.includes('page_licenses_fees-resident'));
-  assert.deepEqual(left.slice(0, 20), [], `${left.length} found`);
+  assert.deepEqual(bad.slice(0, 20), [], `${bad.length} found`);
 });

@@ -3,7 +3,7 @@
   "generatedBy": "scripts/sync-western-data.mjs",
   "app": {
     "repo": "jemmons25/ORHUNTPLAN",
-    "commit": "e67507237b2a2e7a8077b928b2f594c02482904f"
+    "commit": "f00516d811afaeb371658e1170ededc86954ef94"
   },
   "generated": "2026-12-25T18:24:45Z",
   "shared": {
@@ -750,12 +750,12 @@
           "records": 336
         },
         "planner-data/wy/planner.json": {
-          "sha256": "6175ced8b12b63cbf8619b3d18e629aa9efb9f106fe7f4c6ba66fae81e1022bd",
-          "bytes": 31840470,
+          "sha256": "98d6fdf060884171edd9f34761f5b7644e2918dea2450621105d1869558747b6",
+          "bytes": 31857381,
           "records": {
             "point_systems": 3,
             "history": 3182,
-            "costs": 75,
+            "costs": 79,
             "hunt_features": 1063
           }
         }

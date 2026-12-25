@@ -50,3 +50,21 @@ test('a license needed only in one case is listed apart and never added in', () 
   assert.deepEqual(c.items.map((x) => x.key), ['A']);
   assert.deepEqual(c.conditional.map((x) => [x.key, x.amount, x.words]), [['B', 16, 'Only if you hunt the special archery season.']]);
 });
+
+test('fees the hunt\'s own record names for one case only are listed apart with their words', () => {
+  const costs = [
+    { cost_id: 'A', residency: 'resident', item: 'license', name: 'Bird license', amount: 16 },
+    { cost_id: 'P', residency: 'resident', item: 'permit', name: 'Pheasant permit', amount: 15.5 },
+  ];
+  const features = { cost_ids: { resident: ['A'] }, conditional_cost_ids: { resident: ['P'], nonresident: [], when: 'if you hunt on listed lands', note: 'See page 17.' } };
+  const c = costFor({ state: 'WY', planner: { costs }, drawsById: new Map() }, { hunt_id: '1', species: 'pheasant', features }, 'R', [], []);
+  assert.deepEqual(c.items.map((x) => x.key), ['A']);
+  assert.deepEqual(c.conditional.map((x) => [x.key, x.amount, x.words]), [['P', 15.5, 'Needed only if you hunt on listed lands. See page 17.']]);
+});
+
+test('no message a hunter reads holds a data field name, a file name or an unfilled <agency name>', () => {
+  assert.equal(splitWords({ how_tags_are_split: [{ share_pct: 100, by: 'random draw number, lowest first (the regulation\'s computerized drawing)' }] }), '100% at random: every application gets draw numbers, and the lowest numbers are picked first');
+  const src = ['plan.js', 'evaluate.js', 'suggest.js', 'score.js'].map((f) => fs.readFileSync(['../', '../../engine/western/'].map((d) => new URL(d + f, import.meta.url)).find((u) => fs.existsSync(u)), 'utf8')).join('\n').replace(/^\s*(?:\/\/|\*|\/\*).*$/gm, '');
+  assert.doesNotMatch(src, /<agency name>|<map source>/);
+  assert.doesNotMatch(src, /(?:reason|basis): `?'?hunt_features\./);
+});

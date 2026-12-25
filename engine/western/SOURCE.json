@@ -1,12 +1,12 @@
 {
   "format": "huntplan-western-planner-source/1",
   "repo": "jemmons25/ORHUNTPLAN",
-  "commit": "e67507237b2a2e7a8077b928b2f594c02482904f",
+  "commit": "f00516d811afaeb371658e1170ededc86954ef94",
   "copiedBy": "scripts/sync-western-planner.mjs",
   "note": "planner/*.js and planner/models/*.js copied unchanged with a header line; load.js node imports replaced by ./node-shim.js; tests in tests/western-planner/ with their \"../\" imports pointed at engine/western/.",
   "engine": {
     "planner/evaluate.js": {
-      "sha256": "c12254d201c12b236d1b033d1a3abd8bd263bb0086004104d694c6a77a67c505"
+      "sha256": "4255d3001a08d8c04fa46a424c2bc7b2317e6c672dd1874127aef3ce3ee8a44e"
     },
     "planner/filters.js": {
       "sha256": "b4e0c91342a6abffb9acf790b599cbc0d84acc23ba36269b5af25547505857c3"
@@ -28,7 +28,7 @@
       "sha256": "7511b5d441dee09acbc396a92b948c571e7849fdf5471d3cd5a048c4d4184988"
     },
     "planner/models/common.js": {
-      "sha256": "6988fdb439d1cafcdbbfdfc546f6656b6d0fb82f75d49b58ff757c92ee96a65a"
+      "sha256": "df8c654b0e6728386aa56130e74ba73dc2112adbd27d0cf22c147473b678950d"
     },
     "planner/models/hybrid.js": {
       "sha256": "e66a88f8e023d91434590e0f61cb6c4c781c3362feffa60832bced6fae895f77"
@@ -55,7 +55,7 @@
       "sha256": "b015ae621df8d263c4a425f037b82416bdc9647f67ce064fafddb4b530c840b4"
     },
     "planner/plan.js": {
-      "sha256": "4ab040c9e44ffd20239551900d86cd9aa218ff66fa09b8368d52652bbf84c3c6"
+      "sha256": "1559af9b7ef2b1bb505294893b80508503bce1d3a0b06897dff4db82edc2d3c6"
     },
     "planner/planner_shapes.js": {
       "sha256": "edf41881101709cc324cc1625437e42b81faa8ad1f4e33047d742809482346a9"
@@ -302,7 +302,7 @@
       "patched": "imports \"../\" → \"../../engine/western/\""
     },
     "planner/test/plain_words.test.js": {
-      "sha256": "8d5bcb99c122fc4acfe16fda1e1116ded165b8c2608dabc7c77ec913bd38e30b",
+      "sha256": "486c159f68be86f08ee762346f7002bb0b85a66e773ea7c52ac93f221d7fac4e",
       "patched": "imports \"../\" → \"../../engine/western/\""
     },
     "planner/test/plan.test.js": {

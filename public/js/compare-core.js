@@ -1,7 +1,7 @@
 // The logic of /compare/ with no DOM and no fetch (tests/compare.test.mjs): links, hunt numbers, the shared season axis,
 // cost parts and named comparisons. Dates and prices are the agencies' own; nothing here estimates.
 import { oregonRanges } from './calendar-core.js';
-import { isoRanges, parseWesternSavedId } from './finder-core.js';
+import { isoRanges, parseWesternSavedId, windowRanges } from './finder-core.js';
 import { pointsKey } from './finder-fit.js';
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -77,6 +77,8 @@ export const rangeText = (r, year = false) => `${dayText(r.start)}${year && at(r
 /** A hunt's printed seasons as day ranges. Oregon prints a year only beside a date outside the list's own year. */
 export function seasonRanges(F) {
   if (!F) return [];
+  const listed = windowRanges(F.raw && F.raw.details);
+  if (listed) return listed;
   if (F.slug === 'oregon') return oregonRanges((F.raw.details || {}).seasonDatesText, Number(F.year));
   // Dates listed one by one say more than their first and last day, which would draw a closed gap as open.
   const dated = isoRanges((F.raw && F.raw.details && F.raw.details.seasonDates) || []);

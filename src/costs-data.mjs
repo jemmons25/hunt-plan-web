@@ -46,11 +46,32 @@ const isDraw = (ev, hunt, bundle) => {
 // license) is the hunt's own license: nothing more is needed to hunt one of them. Cranes and swans need their own permit.
 const UPLAND = /grouse|pheasant|partridge|chukar|quail|ptarmigan|upland/i;
 const MIGRATORY = /duck|goose|geese|coot|dove|snipe|rail\b|rails\b|merganser|waterfowl|brant|pigeon|gallinule|moorhen|migratory/i;
+const WATERFOWL = /duck|goose|geese|merganser|waterfowl|brant|scaup/i;
+const SMALL_GAME = /rabbit|hare\b|squirrel|small game/i;
 const COVERS = [[/upland/i, UPLAND], [/migratory/i, MIGRATORY], [/small game|game bird/i, new RegExp(`${UPLAND.source}|${MIGRATORY.source}|rabbit|hare|squirrel|small game`, 'i')]];
 export function groupLicense(items, species) {
   const sp = String(species || '');
   if (!sp || /crane|swan|turkey/i.test(sp)) return false;
   return items.some((c) => c.item === 'license' && COVERS.some(([of, animals]) => of.test(`${c.species || ''} ${c.name}`) && animals.test(sp)));
+}
+
+/**
+ * What a small game or bird hunt still lacks, or '' when its named fees are complete: a hunting license, every stamp the
+ * state sells for that kind of bird, and for ducks and geese the federal duck stamp (from age 16). null: not such a hunt,
+ * or the agency sells a tag or permit for the animal (sage-grouse, crane, swan, turkey).
+ */
+export function birdHuntLacks(items, lines, species, residency) {
+  const sp = String(species || '');
+  if (!(UPLAND.test(sp) || MIGRATORY.test(sp) || SMALL_GAME.test(sp)) || /crane|swan|turkey|sage.?grouse|sharp-tailed grouse|other birds/i.test(sp)) return null;
+  if (possibleTags(lines, { species: sp, residency }).some((id) => lines.find((c) => c.cost_id === id).item === 'tag')) return null;
+  const licenses = items.filter((c) => c.item === 'license' && !/stamp|validation/i.test(c.name));
+  if (!licenses.length) return 'license';
+  const has = (re) => items.some((c) => re.test(c.name));
+  const under16 = licenses.some((c) => /\bunder 16\b/i.test(c.name));
+  if (WATERFOWL.test(sp) && !under16 && !has(/federal (?:duck|waterfowl|migratory)/i)) return 'stamp';
+  const sold = lines.filter((c) => c.residency !== (residency === 'R' ? 'NR' : 'R') && c.amount > 0 && /stamp|validation|migratory bird/i.test(c.name) && !/federal/i.test(c.name));
+  const needs = (c) => (/migratory/i.test(c.name) && MIGRATORY.test(sp)) || (/duck|waterfowl/i.test(c.name) && WATERFOWL.test(sp)) || (/upland/i.test(c.name) && UPLAND.test(sp));
+  return sold.some((c) => needs(c) && !items.some((x) => x.name === c.name)) && !under16 && !licenses.some((c) => c.ages === 'youth') ? 'stamp' : '';
 }
 
 /** An archery license the agency asks for in archery seasons, by residency: shown beside the total, never in it. */
@@ -63,21 +84,24 @@ function archeryExtras(lines, hunt, page, residency, ids) {
 
 /** The hunt's cost record for one residency, with what the hunt page knows: closed, cancelled, had without a drawing. */
 function pickFor(bundle, hunt, residency, lines, byId, today, page = null) {
-  const p = pickLines(bundle, hunt, residency, lines, byId, today);
+  const own = page && obtainOf(page, residency);
+  const p = pickLines(bundle, hunt, residency, lines, byId, today, !!own);
   if (page && cancelledOf(page)) return { draws: p.draws, kind: p.kind, closed: true, why: 'cancelled', ids: [], tag: false };
-  const obtain = page && obtainOf(page, residency);
+  const obtain = own;
   if (p.closed || (page && page.kind === 'closed') || (page && !obtain && closedTo(page)[residency])) return { draws: p.draws, kind: p.kind, closed: true, ids: [], tag: false };
-  const extras = archeryExtras(lines, hunt, page, residency, [...p.ids, ...(p.choice || [])]);
+  const said = p.extras || [];
+  const extras = [...said, ...archeryExtras(lines, hunt, page, residency, [...p.ids, ...(p.choice || []), ...said.map((x) => x[0])])];
   const out = { ...p, ...(extras.length ? { extras } : {}) };
   // A permit from a landowner, an operator or a sale: there is no application to pay for.
   return obtain ? { ...out, kind: 'general', obtain: true, ids: p.ids.filter((id) => byId.get(id).item !== 'application fee') } : out;
 }
 
-function pickLines(bundle, hunt, residency, lines, byId, today) {
+/** obtained: this residency gets the hunt without the drawing (a Utah CWMU permit), so a drawing closed to it closes nothing. */
+function pickLines(bundle, hunt, residency, lines, byId, today, obtained = false) {
   const ev = evaluateHunt(bundle, hunt, { residency, today });
   const draws = [...new Set([...ev.main_draws, ...(ev.step_draws || [])].map((d) => d.draw_id))];
   const kind = isDraw(ev, hunt, bundle) ? 'draw' : 'general';
-  if (ev.open.open === false) return { draws, kind, closed: true, ids: [], tag: false };
+  if (ev.open.open === false && !obtained) return { draws, kind, closed: true, ids: [], tag: false };
   const f = hunt.features || {};
   const named = f.cost_ids && !Array.isArray(f.cost_ids) ? f.cost_ids : null;
   const word = residency === 'R' ? 'resident' : 'nonresident';
@@ -102,8 +126,11 @@ function pickLines(bundle, hunt, residency, lines, byId, today) {
   const all = [...items, ...choice.map((id) => byId.get(id))];
   // ADF&G's fee table has a resident locking tag for some animals only; the others need none.
   const noTag = bundle.state === 'AK' && residency === 'R' && !possibleTags(lines, { species: hunt.species, residency }).length && items.some((c) => c.item === 'license');
-  const tag = noTag || tagCovered(all, hunt.species) || groupLicense(all, hunt.species);
-  return { draws, kind, ids: items.filter((c) => !choice.includes(c.cost_id)).map((c) => c.cost_id), ...(choice.length ? { choice } : {}), tag, ...(tag ? {} : { why: 'none', possible: possibleTags(lines, { species: hunt.species, residency }) }) };
+  const lacks = named ? birdHuntLacks(all, lines, hunt.species, residency) : null;
+  const tag = lacks ? false : noTag || tagCovered(all, hunt.species) || groupLicense(all, hunt.species) || lacks === '';
+  // Named for this hunt but needed only in one case (Wyoming's archery license, New Mexico's habitat stamp).
+  const some = (ev.cost.conditional || []).filter((x) => byId.has(x.key)).map((x) => [x.key, x.words]);
+  return { draws, kind, ids: items.filter((c) => !choice.includes(c.cost_id)).map((c) => c.cost_id), ...(some.length ? { extras: some } : {}), ...(choice.length ? { choice } : {}), tag, ...(tag ? {} : { why: lacks || 'none', possible: possibleTags(lines, { species: hunt.species, residency }) }) };
 }
 
 function westernDoc(slug) {

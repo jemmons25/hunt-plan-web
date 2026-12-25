@@ -221,7 +221,7 @@ function plainWestern(s, h, ix) {
   return {
     slug: s.slug, abbr: s.abbr, page: h.code, codes: [upper(h.hunt_id), upper(h.code)], animal: String(h.species || '').toLowerCase(), weapon: String(h.weapon || '').toLowerCase(), seasons: dated.length ? dated : spoken(h.stext, h.year),
     kinds: h.kinds || [h.kind], units: (h.units || []).map(String), nr: h.open ? h.open.NR : null, r: h.open ? h.open.R : null, youth: h.youthOnly === true, bag: h.bag, tags: h.tags && typeof h.tags.total === 'number' ? h.tags.total : null, how: h.how || [null, null], ps: h.ps,
-    closes: (h.draws || []).map((d) => ix.deadlines[d]).filter((d) => d && d.close && !/over the counter/i.test(d.kind || '')).map((d) => d.close), year: h.year, name: String(h.name || '').toLowerCase(),
+    closes: (h.draws || []).map((d) => ix.deadlines[d]).filter((d) => d && d.close && ['draw', 'second draw'].includes(d.kind) && (!d.draw_order || d.draw_order <= 3) && !/landowner|leftover/i.test(d.name || '')).map((d) => d.close), year: h.year, name: String(h.name || '').toLowerCase(),
   };
 }
 function plainApp(s, h) {

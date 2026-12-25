@@ -3,7 +3,7 @@
 import {
   COMPARE_MAX, compareHref, debounce, esc, fmtDate, fmtNum, fmtSeason, getCompare, initHeader, isNum, lockHTML, readJSONAttr, setCompare, titleCase, toast,
 } from './lib.js';
-import { POINTS_MAX, nextDeadline, pointsProblem, searchRows, sorterFor } from './finder-core.js';
+import { POINTS_MAX, deadlinesFor, laterWords, nextDeadline, pointsProblem, searchRows, sorterFor } from './finder-core.js';
 import { FIT_GROUPS, whoQuery } from './finder-fit.js';
 import { strip } from './finder-charts.js';
 import { createHunterStore } from './finder-hunter.js';
@@ -380,10 +380,10 @@ function init() {
     const { f } = last.p;
     const res = f.home || f.res ? last.ctx.res(F) : '';
     if (F.source === 'app') return F.kind === 'general' ? quiet('See the hunt page') : `<a href="/deadlines/?state=${esc(F.slug)}">See deadlines</a>`;
-    if (res && F.how[res === 'nonresident' ? 'NR' : 'R'] === 'otc') return quiet('No application');
+    if (res && (F.how[res === 'nonresident' ? 'NR' : 'R'] === 'otc' || F.noDraw === (res === 'nonresident' ? 'NR' : 'R'))) return quiet('No application');
     const next = nextDeadline(F, res, today);
-    if (next) return `${esc(fmtDate(next.close))}${next.closeTime ? ` <span class="small">${esc(next.closeTime)}</span>` : ''}`;
-    const dated = F.deadlines.filter((d) => d.close).map((d) => d.close).sort();
+    if (next) return `${esc(fmtDate(next.close))}${[next.closeTime, laterWords(next, F)].filter(Boolean).length ? ` <span class="small">${esc([next.closeTime, laterWords(next, F)].filter(Boolean).join(', '))}</span>` : ''}`;
+    const dated = deadlinesFor(F, res).map((d) => d.close).sort();
     return quiet(dated.length ? `Closed ${esc(fmtDate(dated.at(-1)))}` : F.deadlines.length ? 'Not published' : 'No application');
   }
   function costOf(F) {

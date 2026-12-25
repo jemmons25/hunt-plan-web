@@ -66,9 +66,9 @@ export const PUBLIC_FIELDS = [
 export const PUBLIC_DETAIL_FIELDS = new Set([
   'huntNumber', 'huntName', 'huntNameNote', 'species', 'speciesAgency', 'series', 'pointKey', 'state',
   'unitNumber', 'unitName', 'unitCodes', 'huntArea', 'huntAreaCode', 'elkZone', 'elkTag',
-  'weaponType', 'weaponTypePrinted', 'bagLimit', 'seasonStart', 'seasonEnd', 'seasonDatesText', 'seasonDates', 'seasonType',
+  'weaponType', 'weaponTypePrinted', 'agencyWeapon', 'agencyWeaponSource', 'bagLimit', 'seasonStart', 'seasonEnd', 'seasonDatesText', 'seasonDates', 'seasonType', 'season_windows', 'seasonWindows', 'huntYear', 'huntYearNote',
   'tagsIssued2026', 'tagsIssued2026Label', 'tagsIssued2026Source', 'tagsPrintedText',
-  'nonResidentTagLimitsByUnit', 'zoneTagLimits2026',
+  'nonResidentTagLimitsByUnit', 'zoneTagLimits2026', 'zoneTagLimits2027',
   'isGeneral', 'isNew', 'isYouth', 'isControlled', 'isExtraTagHunt', 'isOutfitterAllocated', 'isPrivateLandOnly',
   'closedToNonresidents', 'closedToNonresidentsNote', 'huntIdIsAgencyNumber',
   'regulationPage', 'sourcePage', 'sourceFile', 'agencySource', 'restrictionNotes', 'boundaryDescription',

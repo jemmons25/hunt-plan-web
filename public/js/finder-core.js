@@ -8,6 +8,7 @@
 // `left`, and the finder offers to show those hunts too, marked "Not published by <agency>".
 // Word-for-word copies from the planner are named above each block (planner/normalize.js, planner/models/common.js).
 
+import { isOpenDraw, nextOf, spellMonths } from './hunt-deadline.js';
 import { REPORTS, LAND_OPTIONS, WAIT_OPTIONS, figures, reportFits, reportWords } from './finder-reports.js';
 
 /* ------------------------------------------------------------ words -- */
@@ -163,7 +164,7 @@ export function bookRanges(text, year) {
 
 /** The same, where `y` is the year of the dates that print none. A printed year belongs to the dates beside it: "Aug. 15 - Dec. 31, 2026 and Jan. 1 - Mar. 31, 2027". */
 export function yearRanges(text, y) {
-  const t = String(text || '');
+  const t = spellMonths(text);
   if (!/\b20\d\d\b/.test(t)) return textRanges(t, y);
   const out = [];
   for (const m of t.matchAll(YEAR_RANGE)) {
@@ -187,6 +188,13 @@ export function isoRanges(list) {
     if (a !== null && b !== null) out.push({ start: a, end: b });
   }
   return out;
+}
+
+/** An app hunt's own list of open windows (`season_windows`), as day ranges; null when it has none. */
+export function windowRanges(d) {
+  const w = d && (d.season_windows || d.seasonWindows);
+  const r = Array.isArray(w) ? isoRanges(w.map((x) => ({ open: x && x.start, close: x && x.end }))) : [];
+  return r.length ? r : null;
 }
 
 /* ---------------------------------------------------- the bag limit -- */
@@ -229,7 +237,7 @@ export const newestField = (d, stem) => { const k = newestKey(d, stem); return k
 export function fromAppHunt(h, state) {
   const d = h.details || {};
   const total = isNum(h.tags) ? h.tags : toNum(newestField(d, 'tagsAuthorized'));
-  const iso = isoRanges([{ open: h.seasonStart || d.seasonStart, close: h.seasonEnd || d.seasonEnd }, ...(Array.isArray(d.seasonDates) ? d.seasonDates : [])]);
+  const iso = windowRanges(d) || isoRanges([{ open: h.seasonStart || d.seasonStart, close: h.seasonEnd || d.seasonEnd }, ...(Array.isArray(d.seasonDates) ? d.seasonDates : [])]);
   const ranges = iso.length ? iso : yearRanges(d.seasonDatesText || '', h.year);
   const closedNR = typeof d.closedToNonresidents === 'boolean' ? d.closedToNonresidents : null;
   const weapon = h.weapon || d.weaponType || null;
@@ -340,7 +348,8 @@ export function fromWesternRow(row, index, state, { twin = false } = {}) {
   const dated = isoRanges(row.season);
   const ranges = dated.length ? dated : (state.slug === 'alaska' ? bookRanges : wordRanges)(row.stext, row.year);
   const w = weaponClasses(row.weapon);
-  const deadlines = (row.draws || []).map((id) => ({ id, ...((index && index.deadlines && index.deadlines[id]) || {}) }));
+  // `due`: a closing date the agency prints for this hunt alone; it wins over the drawing's (src/western-emit.mjs).
+  const deadlines = (row.draws || []).map((id) => ({ id, ...((index && index.deadlines && index.deadlines[id]) || {}), ...(row.due && row.due[id] ? { close: row.due[id], closeTime: null } : {}) }));
   const t = row.tags || {};
   const closedNR = typeof row.closedNR === 'boolean' ? row.closedNR : null;
   const open = row.open && typeof row.open === 'object' ? row.open : { R: true, NR: closedNR === true ? false : null };
@@ -381,6 +390,7 @@ export function fromWesternRow(row, index, state, { twin = false } = {}) {
     how: { R: (row.how && row.how[0]) ?? null, NR: (row.how && row.how[1]) ?? null },
     say: { R: (row.say && row.say[0]) ?? null, NR: (row.say && row.say[1]) ?? null },
     limits: Array.isArray(row.lim) ? row.lim : [],
+    noDraw: row.nd || null,
     seasonWords: row.stext || null,
     pointsKnown: Array.isArray(row.ps),
     points: westernPoints(row, index),
@@ -429,17 +439,21 @@ const RES_CODE = { resident: 'R', nonresident: 'NR' };
 /** The hunt's application deadlines for a residency ('' = both), sorted, as { id, name, close, closeTime }. */
 export function deadlinesFor(F, residency = '') {
   const r = RES_CODE[residency] || null;
-  // A tag that is simply bought has a sale that ends, not an application deadline.
-  if (r && F.how && F.how[r] === 'otc') return [];
+  // A tag that is simply bought, or had from a landowner or an operator, has no application deadline.
+  if (r && ((F.how && F.how[r] === 'otc') || F.noDraw === r)) return [];
+  // The main and second drawings only: never a landowner, points, raffle, leftover or sale date (hunt-deadline.js).
   return (F.deadlines || [])
-    .filter((d) => d.close && !/over the counter/i.test(d.kind || '') && (!r || residencyMatches(d.residency, r)))
+    .filter((d) => d.close && isOpenDraw(d) && (!r || residencyMatches(d.residency, r)))
     .sort((a, b) => a.close.localeCompare(b.close));
 }
 
-/** The next deadline on or after `today` (YYYY-MM-DD), or null. */
+/** The next deadline on or after `today` (YYYY-MM-DD), or null: the main drawing's, else the second one's. */
 export function nextDeadline(F, residency, today) {
-  return deadlinesFor(F, residency).find((d) => d.close >= today) || null;
+  return nextOf(deadlinesFor(F, residency), today);
 }
+
+/** "for 2027 hunts" when a deadline is for a later season than the hunt's own dates, else ''. */
+export const laterWords = (d, F) => (Number(d.seasonYear) > Number(F.year) ? `for ${d.seasonYear} hunts` : '');
 
 /** today (YYYY-MM-DD) + n days. */
 export function addDays(today, n) {

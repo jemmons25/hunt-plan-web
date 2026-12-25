@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/score.js at e67507237b2a2e7a8077b928b2f594c02482904f by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/score.js at f00516d811afaeb371658e1170ededc86954ef94 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Ranking by the hunter's preferences (a HuntPlan ranking, labelled as worked out), and the plain-words
 // reasons, every one from a record. Built after Oregon's scoreAiHunt: chance, points fit, success, saved
 // (target) hunts first, the strategy's own boost; without Oregon's land/terrain guesses or point creep.

@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { packRows } from '../public/js/pack.js';
 
 /** `details` fields no list, filter, sort or card reads (tests/list-emit.test.mjs checks the pages' code against it). */
-export const LONG_DETAILS = Object.freeze(['idfgLandByManager', 'idfgLandByManagerNote', 'agencySource', 'boundaryDescription', 'officialDescriptionFull', 'officialDescriptionPreview',
+export const LONG_DETAILS = Object.freeze(['idfgLandByManager', 'idfgLandByManagerNote', 'agencySource', 'agencyWeaponSource', 'huntYearNote', 'zoneTagLimits2027', 'boundaryDescription', 'officialDescriptionFull', 'officialDescriptionPreview',
   'officialDescriptionTitle', 'officialDescriptionSource', 'tmaDetails', 'tmaMapUrl', 'legacyHunts', 'legacySummary', 'wildernessDetails', 'wildernessRules', 'accessNotes', 'restrictionNotes',
   'nonResidentTagLimitsByUnit', 'zoneTagLimits2026', 'huntableLandText', 'conditionalAccessText', 'deerTransitionNote', 'deerHerdDataNote', 'herdObjectiveStatus', 'mapSourceUrl', 'travelManagementArea']);
 

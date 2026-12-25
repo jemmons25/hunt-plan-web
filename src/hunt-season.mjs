@@ -1,35 +1,21 @@
-// The optional hunt fields the state data may carry (each on its hunts.json line), as the lists, filters and calendar read
-// them. Nothing here adds a fact: absent means "nothing special".
-//   season_windows  [{ start, end, note }]  the agency prints more than one open window: closed in between
-//   season_note     the agency's words when it prints no dates: then the hunt has no dates here
-//   cancelled       { text, source }        the agency called the hunt off
-//   obtain          { how, text, source }   the tag is not had through the draw shown
+// The dates and terms of a hunt as the lists, filters and calendar read them. Every rule about the optional hunt fields
+// (more than one window, words for dates, cancelled, not drawn) is in public/js/hunt-terms.js, which the hunt pages and
+// compare read too, so a list and the page it opens can't disagree.
+import { cancelledOf, obtainOf, seasonRows, term } from '../public/js/hunt-terms.js';
 
-const lines = (h) => (h.lines && h.lines.length ? h.lines : [h]);
-const same = (h, key) => { const all = lines(h).map((l) => l[key]); return all.every(Boolean) ? all[0] : null; };
+export { cancelledOf, obtainOf };
 
-/** The days a hunt is open: [{ open, close }]. A window the agency prints wins over the line's outer dates. */
+/** The days a hunt is open: [{ open, close }], one for each window; none where the agency gives words and no dates. */
 export function huntSeasons(h) {
   if (cancelledOf(h)) return [];
-  if (!lines(h).some((l) => (l.season_windows || []).length || l.season_note)) return (h.season_dates || []).map((d) => ({ open: d.open ?? null, close: d.close ?? null }));
-  return lines(h).flatMap((l) => (l.season_note ? [] : (l.season_windows || []).length
-    ? l.season_windows.map((w) => ({ open: w.start ?? null, close: w.end ?? null }))
-    : (l.season_dates || []).map((d) => ({ open: d.open ?? null, close: d.close ?? null }))));
+  const seen = new Set();
+  const rows = seasonRows(h).filter((r) => !r.note);
+  const dated = rows.some((r) => r.open || r.close); // a row of words beside dated rows adds no days
+  return rows.filter((r) => !dated || r.open || r.close).map((d) => ({ open: d.open ?? null, close: d.close ?? null }))
+    .filter((d) => { const k = `${d.open}|${d.close}`; return !seen.has(k) && seen.add(k); });
 }
 /** The agency's season words when no line prints dates, or null. */
-export const seasonNote = (h) => same(h, 'season_note');
-/** { text, source } when every line of the hunt is called off, or null. */
-export const cancelledOf = (h) => same(h, 'cancelled');
-/** { how, text, source } when the tag is had another way than the draw shown, or null. */
-export const obtainOf = (h) => same(h, 'obtain');
-
-/** How each way of getting the tag reads: [kind, how the tag is had, pill]. */
-export const OBTAIN = {
-  landowner_permit: ['landowner permit', 'special', 'Landowner permit'],
-  cwmu: ['cwmu permit', 'special', 'CWMU permit'],
-  first_come: ['first come', 'otc', 'First come, first served'],
-  registration: ['registration', 'otc', 'Registration hunt'],
-};
+export const seasonNote = (h) => term(h, 'season_note');
 
 const dayOf = (iso) => String(iso || '').slice(0, 10);
 /** The last day the agency prints for a hunt, or null when a season has no closing day (or no dates at all). */
@@ -55,4 +41,21 @@ export function markEnded(hunts, today) {
     const last = h.current !== false && Number(h.year) < Number(main) ? lastDay(h) : null;
     return last && last < today ? { ...h, current: false, over: true } : h;
   });
+}
+
+/**
+ * Two pages of one hunt number (New Mexico's 2026-27 and 2027-28 bear seasons) point at each other: the older hunt gets
+ * nextYear { code, year }, the newer one lastYear { code, year, end }. `same_hunt_next_year` names the newer record.
+ */
+export function linkYears(hunts, codeOf) {
+  const at = new Map(hunts.map((h, i) => [h.code, i]));
+  const out = [...hunts];
+  hunts.forEach((h, i) => {
+    const key = term(h, 'same_hunt_next_year') || (h.features && h.features.same_hunt_next_year);
+    const n = key ? at.get(codeOf(key)) : undefined;
+    if (n === undefined || n === i) return;
+    out[i] = { ...out[i], nextYear: { code: hunts[n].code, year: hunts[n].year } };
+    out[n] = { ...out[n], lastYear: { code: h.code, year: h.year, end: cancelledOf(h) ? null : lastDay(h) } };
+  });
+  return out;
 }

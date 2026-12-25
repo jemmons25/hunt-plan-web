@@ -22,7 +22,7 @@ import { costPanel } from './cost-view.js';
 import { huntPicker, publicFile } from './hunt-picker.js';
 import { loadSaved, toggleSaved } from './hunt-saves.js';
 import { costParts, heldIn, levelRows, NAMED_KEY, picksFrom, pointBoxes, readNamed, refOf, seasonRanges, timeline, withNamed, codeKey } from './compare-core.js';
-import { deadlineTile } from './hunt-deadline.js';
+import { deadlineTile, huntDraws } from './hunt-deadline.js';
 import { privateLandWords } from './hunt-terms.js';
 import { costChart, levelCharts, seasonChart } from './compare-view.js';
 
@@ -209,7 +209,8 @@ async function init(root) {
     if (c.more.obtain && c.more.obtain[code(c)]) return `<strong>${esc(c.more.obtain[code(c)])}</strong><br><span class="small">No drawing</span>`;
     // The same reading as the hunt page: the drawing this hunt belongs to, named, with a passed date marked as passed.
     const all = (c.facts && c.facts.draws) || [];
-    const mine = (c.F.raw.draws || []).map((id) => all.find((x) => x.draw_id === id)).filter((x) => x && (!['R', 'NR'].includes(x.residency) || x.residency === code(c)));
+    const due = c.F.raw.due || {};
+    const mine = huntDraws((c.F.raw.draws || []).map((id) => ({ draw_id: id, apply_close: due[id] ? { date: due[id] } : null })), new Map(all.map((x) => [x.draw_id, x]))).filter((x) => (!['R', 'NR'].includes(x.residency) || x.residency === code(c)));
     const last = c.F.ranges.length ? new Date(Math.max(...c.F.ranges.map((r) => r.end)) * 86400000).toISOString().slice(0, 10) : null;
     const t = deadlineTile(mine, today, { all, kind: c.F.kind, year: c.F.year, seasonEnd: last });
     if (t) return `${t.date || t.value ? `${t.date ? '<strong>' : ''}${esc(t.value)}${t.date ? '</strong>' : ''}` : muted('Not published yet')}${t.sub ? `<br><span class="small">${esc(t.sub)}</span>` : ''}`;

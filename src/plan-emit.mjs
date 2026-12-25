@@ -18,6 +18,7 @@ import { CROSS_STATE } from './western-slugs.mjs';
 import { splitDrawResults, withheldCollector, withheldTexts, withholdPaidText } from './western-fields.mjs';
 import { proHolds, textFilter, washingtonResults, westernState } from './western-data.mjs';
 import { agencyName } from './western-agency.mjs';
+import { plainGaps } from '../public/js/plain-text.js';
 import { washingtonHarvest } from './washington-harvest.mjs';
 import { wyomingHarvest } from './wyoming-harvest.mjs';
 
@@ -98,6 +99,10 @@ export function emitPlanner(out, { cache = PLANNER_CACHE, require = process.env.
     // (src/western-agency.mjs); computed_label is the engine's label and stays as it is.
     const pubMeta = pubText(rest);
     if (pubMeta.planner && typeof pubMeta.planner === 'object' && typeof pubMeta.planner.agency === 'string') pubMeta.planner = { ...pubMeta.planner, agency: agencyName(slug, pubMeta.planner.agency) };
+    // What the agency doesn't publish, in whole plain sentences. Notes on how our records were made stay in the app
+    // repository: they are neither the hunter's business nor the agency's words (public/js/plain-text.js plainGaps).
+    if (pubMeta.planner && typeof pubMeta.planner === 'object') pubMeta.planner = { ...pubMeta.planner, gaps: plainGaps(all.planner && all.planner.gaps) };
+    if (pubMeta.report) pubMeta.report = { ...pubMeta.report, notes: [], problems: [] };
     writeJson(join(pubBase, 'meta.json'), { ...pubMeta, agency: agencyName(slug, rest.agency), slug, name, groups });
     if (hasHunts) {
       const lost = kept.items.filter((w) => !withheldTexts(w).every((t) => proHolds(slug, t)));

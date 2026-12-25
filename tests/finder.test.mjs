@@ -479,14 +479,15 @@ test('finder and compare drawings: every column is a named button; a missing fig
   assert.deepEqual(F.sharedDays([{ start: 1, end: 4 }], [{ start: 5, end: 20 }]), []);
 });
 
-test('the browser modules run as-is in node and the browser: finder-core imports only the report catalog, which imports nothing', () => {
+test('the browser modules run as-is in node and the browser: finder-core imports only the deadline rules and the report catalog, which import nothing', () => {
   const read = (n) => readFileSync(new URL(`../public/js/${n}`, import.meta.url), 'utf8');
   const core = read('finder-core.js');
   const catalog = read('finder-reports.js');
-  assert.deepEqual([...core.matchAll(/^\s*import\s.*?from '([^']+)'/gm)].map((m) => m[1]), ['./finder-reports.js']);
-  assert.equal((core.match(/^\s*import\s/gm) || []).length, 1);
-  assert.ok(!/^\s*import\s/m.test(catalog));
-  for (const src of [core, catalog]) assert.ok(!/document\.|window\./.test(src));
+  const deadline = read('hunt-deadline.js');
+  assert.deepEqual([...core.matchAll(/^\s*import\s.*?from '([^']+)'/gm)].map((m) => m[1]), ['./hunt-deadline.js', './finder-reports.js']);
+  assert.equal((core.match(/^\s*import\s/gm) || []).length, 2);
+  for (const src of [catalog, deadline]) assert.ok(!/^\s*import\s/m.test(src));
+  for (const src of [core, catalog, deadline]) assert.ok(!/document\.|window\./.test(src));
   void mkdtempSync; void tmpdir; void rmSync;
 });
 

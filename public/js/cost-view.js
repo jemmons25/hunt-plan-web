@@ -28,7 +28,7 @@ function timing(l) {
 }
 
 const feeRow = (l) => {
-  const sub = [l.owned ? 'You have it' : '', timing(l), l.note, l.amount === null ? l.why : '', l.year ? `${l.year} price` : ''].filter(Boolean).join('. ');
+  const sub = [l.owned ? 'You have it' : '', timing(l), l.note, l.only_if, l.amount === null ? l.why : '', l.year ? `${l.year} price` : ''].filter(Boolean).join('. ');
   return `<tr${l.owned ? ' class="is-owned"' : ''}><th scope="row">${esc(l.name)}${sub ? `<span class="cost-sub">${esc(sub)}</span>` : ''}</th><td>${l.amount === null ? 'Not known' : l.owned ? '$0' : esc(dollars(l.amount))}</td></tr>`;
 };
 const sumRow = (label, n, cls = '') => `<tr class="cost-sum ${cls}"><th scope="row">${label}</th><td>${esc(dollars(n))}</td></tr>`;
@@ -59,8 +59,9 @@ export function costPanel(c, { agency = 'the agency', fees = null, open = false 
     : known
     ? `<p class="cost-line"><strong class="cost-big">${c.total === 0 && !c.lines.length ? 'No license or tag fee' : esc(dollars(c.total))}</strong> <span>in all for a ${esc(who)}${c.drawn && c.lines.length ? ' who draws this hunt' : ''}</span></p>`
     : `<p class="cost-line"><strong class="cost-big is-none">${c.listed ? `${esc(dollars(c.listed))} so far` : 'Full price not known'}</strong> <span>${esc(why.reason)}</span></p>`;
-  const before = c.lines.filter((l) => l.item !== 'tag');
-  const tags = c.lines.filter((l) => l.item === 'tag');
+  const early = (l) => l.item !== 'tag' || (c.drawn && l.when === 'with application'); // costs.js beforeTag
+  const before = c.lines.filter(early);
+  const tags = c.lines.filter((l) => !early(l));
   const rows = [
     ...before.map(feeRow),
     c.applyCost !== null && before.length > 1 ? sumRow(c.drawn ? 'Licenses and fees to apply' : 'Licenses and fees', c.applyCost) : '',
@@ -71,7 +72,7 @@ export function costPanel(c, { agency = 'the agency', fees = null, open = false 
   const silent = c.lines.length && !pay.length && c.lines.some((l) => l.when === 'not stated');
   return `${lead}
 ${pay.length ? `<dl class="cost-pay">${pay.map(([k, n]) => `<div><dt>${k}</dt><dd>${esc(dollars(n))}</dd></div>`).join('')}</dl>` : ''}
-${(c.extras || []).map((x) => `<p class="small cost-extra"><strong>${esc(x.name)}, ${esc(dollars(x.amount))}:</strong> an extra, not in the total. You need it only if you hunt ${esc(x.for_what || 'the archery season')}.</p>`).join('')}
+${(c.extras || []).map((x) => `<p class="small cost-extra"><strong>${esc(x.name)}, ${esc(dollars(x.amount))}:</strong> an extra, not in the total. ${x.words ? esc(x.words) : `You need it only if you hunt ${esc(x.for_what || 'the archery season')}.`}</p>`).join('')}
 <details class="cost-more"${open ? ' open' : ''}><summary>See every fee</summary>
 ${c.age_shown ? `<p class="small">The fees below are for a hunter ${esc(c.age_shown)}.</p>` : ''}
 ${rows ? `<table class="cost-table"><tbody>${rows}</tbody></table>` : ''}

@@ -8,6 +8,7 @@
 //   src: [source index, page], a: anchor on /<state>/draws/, dr: draw id, lp: from last season's record,
 //   se: { g: species, k: draw | general | other, n: hunts, on: hunts on this very day, from, to } for season events }
 import { daysBetween, shortDate, todayIn } from './deadlines-core.js';
+import { spellMonths } from './hunt-deadline.js';
 
 export const TYPES = [
   ['apply-open', 'Applications open', 'Opens'],
@@ -288,7 +289,7 @@ const RANGE = new RegExp(`\\b${DAY}\\s*[-–]\\s*${DAY}`, 'g');
  */
 export function oregonRanges(text, year) {
   const out = [];
-  for (const m of String(text || '').matchAll(RANGE)) {
+  for (const m of spellMonths(text).matchAll(RANGE)) {
     const [m1, m2] = [MON[m[1].slice(0, 3).toLowerCase()], MON[m[4].slice(0, 3).toLowerCase()]];
     const wraps = m2 < m1 || (m2 === m1 && Number(m[5]) < Number(m[2]));
     const y2 = Number(m[6]) || (m[3] ? Number(m[3]) : year) + (wraps ? 1 : 0);

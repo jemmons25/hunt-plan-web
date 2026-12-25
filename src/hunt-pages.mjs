@@ -29,6 +29,7 @@ import { CHART_ASSETS, chartCard, seasonStrip, tagCompare } from '../public/js/c
 import { focusTables } from '../public/js/huntpage-charts.js';
 import { agencyCard, deadlineTiles, glanceStrip, jumpLinks, tileText } from './charts-huntpage.mjs';
 import { westernState } from './western-data.mjs';
+import { sourceLabel } from './source-names.mjs';
 import { costCode, costsDoc, setOregonHunts } from './costs-data.mjs';
 import { HUNT_TOP_ASSETS, actionRow, appHuntNumber, checkedLine, costSection, drawFor, numberLine } from './hunt-top.mjs';
 
@@ -129,7 +130,10 @@ function deadlineFor(ctx, h, full, today) {
     idahoDraws ||= new Map(((westernState('idaho') || {}).draws || []).map((x) => [x.draw_id, x]));
     const line = applyLines(full && full.details).find(([k]) => k.startsWith('Application codes'));
     const list = idahoDrawIds(line && line[1]).map((id) => idahoDraws.get(id)).filter(Boolean);
-    const tiles = deadlineTiles((r) => list.filter((x) => drawFor(x, r)), today);
+    const open = { label: 'Deadline', value: 'No drawing', sub: 'Sold without an application' };
+    // General deer and elk: only nonresidents have a drawing. Residents buy the tag.
+    const instead = (r) => (d.isGeneral && !list.some((x) => drawFor(x, r)) && !(r === 'NR' && d.closedToNonresidents === true) ? open : null);
+    const tiles = deadlineTiles((r) => list.filter((x) => drawFor(x, r)), today, null, { all: [...idahoDraws.values()], kind: d.isGeneral ? 'general' : 'draw', year: d.huntYear || h.year, instead });
     if (tiles[0]) return tiles;
     return d.isGeneral ? { label: 'Deadline', value: 'No drawing', sub: 'Sold without an application' } : { label: 'Next deadline', value: null };
   }
@@ -166,8 +170,8 @@ function sourceBlock(ctx, h, { quoted = false } = {}) {
     lines.push(`<li>${extLink(src.url, src.title || src.url)}${src.publisher ? ` — ${esc(src.publisher)}` : ''}${src.year ? ` · ${esc(src.year)}` : ''}${src.retrievedAt ? ` · retrieved ${esc(fmtDate(src.retrievedAt))}` : ''}</li>`);
   const a = d.agencySource;
   if (a && typeof a === 'object')
-    lines.push(`<li>Agency line: ${a.url ? extLink(a.url, a.file || 'agency file') : esc(a.file || '')}${a.printedPage != null ? `, printed page ${esc(a.printedPage)}` : ''}${a.pdfPage != null ? ` (PDF page ${esc(a.pdfPage)})` : ''}${a.line && !quoted ? `<br><code class="agency-line">${esc(a.line)}</code>` : ''}</li>`);
-  else if (!isBlank(d.sourceFile)) lines.push(`<li>Agency file: ${esc(d.sourceFile)}${!isBlank(d.regulationPage) ? `, regulation page ${esc(d.regulationPage)}` : ''}</li>`);
+    lines.push(`<li>Agency line: ${a.url ? extLink(a.url, sourceLabel(a.file || '')) : esc(sourceLabel(a.file || ''))}${a.printedPage != null ? `, printed page ${esc(a.printedPage)}` : ''}${a.pdfPage != null ? ` (PDF page ${esc(a.pdfPage)})` : ''}${a.line && !quoted ? `<br><code class="agency-line">${esc(a.line)}</code>` : ''}</li>`);
+  else if (!isBlank(d.sourceFile)) lines.push(`<li>${esc(sourceLabel(d.sourceFile).replace(/^./, (c) => c.toUpperCase()))}${!isBlank(d.regulationPage) ? `, regulation page ${esc(d.regulationPage)}` : ''}</li>`);
   if (!isBlank(d.officialDescriptionSource)) lines.push(`<li>Official description: ${esc(d.officialDescriptionSource)}</li>`);
   if (!isBlank(d.specialRequirementSource)) lines.push(`<li>Special requirement: ${esc(d.specialRequirementSource)}</li>`);
   if (!isBlank(d.transitionSource)) lines.push(`<li>Deer area transition: ${esc(d.transitionSource)}</li>`);
@@ -240,7 +244,15 @@ ${factsList([
   ['Total capped tags', cell(z.total_capped_tags, z.total_capped_tags_as_printed)],
 ])}
 ${!isBlank(z.star_note) ? `<p class="small">${esc(z.star_note)}</p>` : ''}${!isBlank(z.agency_caveat) ? `<p class="small">${esc(z.agency_caveat)}</p>` : ''}
-${line.url ? `<p class="small">Source: ${extLink(line.url, line.file || 'agency proclamation')}${line.page ? `, page ${esc(line.page)}` : ''}.</p>` : ''}`);
+${line.url ? `<p class="small">Source: ${extLink(line.url, sourceLabel(line.file || ''))}${line.page ? `, page ${esc(line.page)}` : ''}.</p>` : ''}`);
+  }
+  const z7 = d.zoneTagLimits2027;
+  if (z7 && typeof z7 === 'object') {
+    const src = z7.source || {};
+    const cells = [['Nonresident tags', z7.nonresident], ['Outfitter allocated tags', z7.outfitter], ['Resident tags', z7.resident], ['Total capped tags', z7.total]].filter(([, v]) => !isBlank(v));
+    if (cells.length) out.push(`<h2 class="h-sub">Zone tag limits for 2027</h2>
+${factsList(cells.map(([k, v]) => [k, fmtInt(v) ?? v]))}
+<p class="small">Only the numbers IDFG prints are here.${src.url ? ` Source: ${extLink(src.url, sourceLabel(src.file || ''))}${src.page ? `, page ${esc(src.page)}` : ''}.` : ''}</p>`);
   }
   const rows = Array.isArray(d.nonResidentTagLimitsByUnit) ? d.nonResidentTagLimitsByUnit.filter((r) => r && typeof r === 'object') : [];
   if (rows.length) {
@@ -249,7 +261,7 @@ ${line.url ? `<p class="small">Source: ${extLink(line.url, line.file || 'agency 
 <div class="table-scroll"><table class="table table-compact"><thead><tr><th>Unit</th><th>Nonresident tags</th><th>Outfitter allocation</th><th>Total</th></tr></thead><tbody>${rows
       .map((r) => `<tr><td>${esc(shown(r.unit))}</td><td>${esc(shown(fmtInt(r.nonresident_tags)))}</td><td>${esc(shown(fmtInt(r.outfitter_allocation_tags)))}</td><td>${esc(shown(fmtInt(r.total)))}</td></tr>`)
       .join('')}</tbody></table></div>
-${src ? `<p class="small">Source: ${esc(src.file)}${src.page ? `, page ${esc(src.page)}` : ''}.</p>` : ''}`);
+${src ? `<p class="small">Source: ${src.url ? extLink(src.url, sourceLabel(src.file)) : esc(sourceLabel(src.file))}${src.page ? `, page ${esc(src.page)}` : ''}.</p>` : ''}`);
   }
   return out.join('\n');
 }
@@ -355,10 +367,10 @@ function huntBody(ctx, entry, full) {
     agency: s.agencyShort,
     line,
     url: a ? a.url : regsUrl,
-    title: a ? a.file || 'Agency file' : isBlank(d.sourceFile) && isBlank(d.regulationPage) ? null : `${s.agencyShort} regulations`,
+    title: a ? sourceLabel(a.file || '') : isBlank(d.sourceFile) && isBlank(d.regulationPage) ? null : `${s.agencyShort} regulations`,
     where: a
       ? [a.printedPage != null ? `printed page ${a.printedPage}` : null, a.pdfPage != null ? `PDF page ${a.pdfPage}` : null]
-      : [isBlank(d.regulationPage) ? null : `regulation page ${d.regulationPage}`, isBlank(d.sourceFile) ? null : `file ${d.sourceFile}`],
+      : [isBlank(d.regulationPage) ? null : `regulation page ${d.regulationPage}`, isBlank(d.sourceFile) ? null : sourceLabel(d.sourceFile)],
   });
 
   const unitLinks = units.length
@@ -375,8 +387,9 @@ ${glance}
   <div class="hunt-main">
     ${costSection(costDoc(ctx), costCode(h.huntCode), { slug: state, agency: s.agencyShort })}
     ${actionRow({ slug: state, st: s.abbr, huntId: h.id, planHref: `/five-year-plan/?state=${state}&hunt=${encodeURIComponent(h.id)}`, regs: { url: a && a.url ? a.url : regsUrl, page: a && a.url ? a.pdfPage : null }, draw: !d.isGeneral, agency: s.agencyShort })}
-    ${checkedLine(checked ? fmtDate(checked) : null, a && a.url ? [{ url: a.url, title: a.file || 'Agency file', page: a.printedPage ?? null, year }] : [], { url: s.agencyUrl, name: s.agency })}
+    ${checkedLine(checked ? fmtDate(checked) : null, a && a.url ? [{ url: a.url, title: sourceLabel(a.file || ''), page: a.printedPage ?? null, year }] : [], { url: s.agencyUrl, name: s.agency })}
     ${jumpLinks([['details', 'Details'], ['hunt-paid', 'Draw odds'], video && ['video', 'Video tour'], ['access', 'Land and access'], ['sources', 'Sources']])}
+    ${!isBlank(d.huntYearNote) ? `<p class="callout"><strong>${esc(d.huntYear || year)} hunt.</strong> ${esc(s.agencyShort)}: “${esc(typeof d.huntYearNote === 'object' ? d.huntYearNote.text : d.huntYearNote)}”</p>` : ''}
     ${chips.length ? `<div class="hunt-chips">${chips.map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</div>` : ''}
     ${chartCard({ title: 'Season', body: seasonStrip(seasonRanges(fromAppHunt(h, s))) })}
     ${tagCompare({ bins: tagBinsBySpecies(state)[h.species], tags: h.tags, species: h.species, state: s.name })}
@@ -385,6 +398,7 @@ ${glance}
     ${factsList(facts)}
     ${unitLinks ? `<p class="small">Unit pages:</p>${unitLinks}` : ''}
     ${seasonsTable(d)}
+    ${!isBlank(d.agencyWeapon) && d.agencyWeapon !== weapon ? `<p class="small"><strong>Weapon:</strong> ${esc(d.agencyWeapon)}${d.agencyWeaponSource && d.agencyWeaponSource.url ? ` (${extLink(d.agencyWeaponSource.url, sourceLabel(d.agencyWeaponSource.file || ''))}${d.agencyWeaponSource.page ? `, page ${esc(d.agencyWeaponSource.page)}` : ''})` : ''}.</p>` : ''}
     ${tagLimitsBlock(d)}
     ${!isBlank(d.restrictionNotes) ? `<p class="callout"><strong>Restriction:</strong> ${esc(d.restrictionNotes)}</p>` : ''}
     ${(d.cwdTestingRequired || !isBlank(d.specialRequirement)) && !(!isBlank(d.specialRequirement) && String(d.restrictionNotes || '').includes(d.specialRequirement)) ? `<p class="callout"><strong>Special requirement:</strong> ${esc(shown(d.specialRequirement, 'CWD sampling required'))}</p>` : ''}

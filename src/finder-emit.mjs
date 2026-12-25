@@ -117,6 +117,7 @@ export function finderDeadlines(draws) {
       seasonYear: d.season_year ?? null,
       open: dateOf(d.apply_open),
       close: dateOf(close),
+      ...(d.draw_order ? { draw_order: d.draw_order } : {}),
       closeTime: close && (close.time || close.time_zone) ? [close.time, close.time_zone].filter(Boolean).join(' ') : null,
     };
   }

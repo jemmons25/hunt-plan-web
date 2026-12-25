@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/models/common.js at e67507237b2a2e7a8077b928b2f594c02482904f by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/models/common.js at f00516d811afaeb371658e1170ededc86954ef94 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // What every draw model shares: reading the agency's published drawing table at a hunter's point level.
 // No model simulates a drawing. A chance is the agency's printed percent, or drawn / applicants at that
 // level worked out by HuntPlan (labelled); otherwise the model says what is missing.
@@ -34,7 +34,7 @@ export const SPLIT_WORDS = {
 
 const isShare = (v) => v !== null && v !== undefined && v !== '' && Number.isFinite(Number(v));
 /** A split's words. A code this file doesn't know is left out, never shown as a code; words pass through. */
-const byWords = (by, own) => own || SPLIT_WORDS[by] || (/\s/.test(String(by || '')) ? String(by) : null);
+const byWords = (by, own) => own || SPLIT_WORDS[by] || (/^random draw number/i.test(String(by || '')) ? 'at random: every application gets draw numbers, and the lowest numbers are picked first' : null) || (/\s/.test(String(by || '')) ? String(by) : null);
 
 export function splitWords(system) {
   const split = system && Array.isArray(system.how_tags_are_split) ? system.how_tags_are_split : null;

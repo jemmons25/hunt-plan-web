@@ -22,7 +22,7 @@ import { loadStateList, loadHuntDetail, seasonText, appOddsFor, hasPaidDetail, t
 import {
   DREW_OPTIONS, MONTH_LABELS, POINTS_MAX, WEAPONS, WEAPON_WORDS, RES_OPTIONS, KIND_OPTIONS, KIND_WORDS, YOUTH_OPTIONS, DEADLINE_OPTIONS, TROPHY_OPTIONS, SORTS, PAID_FILTERS,
   BIG_GAME_GROUPS, bareUnit, emptyFilters, parseWesternSavedId, parseFilters, filtersToParams, applyFilters, searchRows, sorterFor, speciesOptions, fromAppHunt, fromWesternRow, pointsProblem, statePool, notListed, ymWords,
-  westernPaidView, activeReportWords, reportSort, nextDeadline, notPublishedBy, normCode, facetRows, monthTally, tally, tagFigures,
+  westernPaidView, activeReportWords, reportSort, deadlinesFor, laterWords, nextDeadline, notPublishedBy, normCode, facetRows, monthTally, tally, tagFigures,
 } from './finder-core.js';
 import {
   FIT_GROUPS, STRATEGIES, closedTo, BAG_OPTIONS, fitApp, fitWestern, matchesStrategy, needWords, overlapCounter, pointsFor, rangesMeet, residencyIn, systemsIn, whoQuery,
@@ -1103,10 +1103,10 @@ async function init(root) {
 
   function deadlineText(F, short = false) {
     const res = f.home ? resOf(F) : f.res === 'resident' ? 'resident' : f.res ? 'nonresident' : '';
-    if (res && F.how && F.how[res === 'nonresident' ? 'NR' : 'R'] === 'otc') return '<span class="hp-locked-cell">No application</span>';
+    if (res && ((F.how && F.how[res === 'nonresident' ? 'NR' : 'R'] === 'otc') || F.noDraw === (res === 'nonresident' ? 'NR' : 'R'))) return '<span class="hp-locked-cell">No application</span>';
     const next = nextDeadline(F, res, today);
-    if (next) return `${esc(fmtDate(next.close))}${next.closeTime ? ` <span class="small">${esc(next.closeTime)}</span>` : ''}`;
-    const dated = F.deadlines.filter((d) => d.close);
+    if (next) return `${esc(fmtDate(next.close))}${[next.closeTime, laterWords(next, F)].filter(Boolean).length ? ` <span class="small">${esc([next.closeTime, laterWords(next, F)].filter(Boolean).join(', '))}</span>` : ''}`;
+    const dated = deadlinesFor(F, res);
     if (dated.length) return `<span class="hp-locked-cell">Closed ${esc(fmtDate(dated.map((d) => d.close).sort().pop()))}</span>`;
     return `<span class="hp-locked-cell">${esc(F.deadlines.length ? (short ? 'Not published' : notPublishedBy(F.agency)) : 'No application')}</span>`;
   }

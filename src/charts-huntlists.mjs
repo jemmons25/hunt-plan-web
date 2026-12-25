@@ -67,7 +67,7 @@ const isArchery = (r) => [r.season, r.label, r.kind].some((x) => typeof x === 's
 function tagKeyOf(v) {
   if (isBlank(v)) return null;
   if (/^unl(imited|\.)?\b/i.test(String(v).trim())) return 'u';
-  return num(String(v).replace(/,/g, ''));
+  return num(String(v).replace(/^\s*up to\s+/i, '').replace(/,/g, ''));
 }
 /** The largest of several separate figures. They are never added together. */
 const largest = (keys) => (keys.includes('u') ? 'u' : keys.some((k) => k !== null) ? Math.max(...keys.filter((k) => k !== null)) : null);

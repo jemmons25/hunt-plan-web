@@ -243,7 +243,8 @@ async function savedHunts(ids) {
       if (!h) return [];
       const iso = (n) => new Date(n * 86400000).toISOString().slice(0, 10);
       const det = h.details || {};
-      const seasons = x.code ? h.season : x.slug === 'oregon' ? oregonRanges(det.seasonDatesText, h.year).map((y) => ({ open: iso(y.start), close: iso(y.end) })) : det.seasonDates && det.seasonDates.length ? det.seasonDates : [{ open: h.seasonStart, close: h.seasonEnd }];
+      const listed = det.season_windows || det.seasonWindows;
+      const seasons = x.code ? h.season : Array.isArray(listed) && listed.length ? listed.map((w) => ({ open: w.start, close: w.end })) : x.slug === 'oregon' ? oregonRanges(det.seasonDatesText, h.year).map((y) => ({ open: iso(y.start), close: iso(y.end) })) : det.seasonDates && det.seasonDates.length ? det.seasonDates : [{ open: h.seasonStart, close: h.seasonEnd }];
       return [{ s: x.slug, id: `${x.slug}-${x.code || h.huntCode}`, n: `${x.code ? h.hunt_id || h.code : h.huntCode}: ${h.name}`, g: speciesGroup(h.species), year: h.year, st: x.slug === 'oregon' ? 'yearly' : 'confirmed', draws: h.draws || [], seasons: (seasons || []).map((y) => [y.open, y.close]), href: x.code ? `/${x.slug}/hunts/${encodeURIComponent(x.code)}/` : `/hunts/?hunt=${encodeURIComponent(x.id)}` }];
     });
   }));

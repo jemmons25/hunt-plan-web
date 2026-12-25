@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/plan.js at e67507237b2a2e7a8077b928b2f594c02482904f by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/plan.js at f00516d811afaeb371658e1170ededc86954ef94 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Short, medium and long-term plans per hunter and party, across every loaded state (Oregon's My Plan, run
 // across states). Every line carries the record ids it came from; every figure HuntPlan works out carries
 // computed_label; a year count is never a forecast.
@@ -818,10 +818,10 @@ export function buildPlan(bundles, profile, opts = {}) {
     format: 'WHP-PLAN', built_utc: new Date().toISOString(), today, plan_year: py.year, plan_year_basis: py.basis,
     strategy: { key: strategy.key, title: strategy.title, text: strategy.text },
     rules: {
-      computed_label: 'Each chance HuntPlan works out carries "Worked out by HuntPlan from the agency\'s counts. Not published by <agency name>." A figure the agency printed carries no such label.',
-      cost_label: 'Each cost HuntPlan adds up carries "Added up by HuntPlan from <agency name>\'s printed fees."',
+      computed_label: 'Each chance HuntPlan works out carries "Worked out by HuntPlan from the agency\'s counts. Not published by" and the agency\'s name. A figure the agency printed carries no such label.',
+      cost_label: 'Each cost HuntPlan adds up carries "Added up by HuntPlan from" the agency\'s "printed fees."',
       rank_label: `Each ranking and suggestion order carries "${RANK_LABEL}"`,
-      land_label: 'Each public-land share HuntPlan measured carries "Measured by HuntPlan from <map source> maps. Not published by <agency name>."',
+      land_label: 'Each public-land share HuntPlan measured carries "Measured by HuntPlan from" the map it was measured on, and "Not published by" and the agency\'s name.',
       not_a_forecast: 'Years until your points reach a hunt count from the lowest point level drawn in the agency\'s latest published year, with earlier years beside it. They are not forecasts.',
       never_simulated: 'No drawing is simulated. Chances are the agency\'s figures at your point level, or the overall figure (said so), or "not published".',
     },

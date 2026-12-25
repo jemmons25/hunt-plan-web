@@ -1,7 +1,7 @@
 {
  "app": {
   "repo": "jemmons25/ORHUNTPLAN",
-  "commit": "e67507237b2a2e7a8077b928b2f594c02482904f"
+  "commit": "de721ada8af91dc9217987015fb9b362b1a3c853"
  },
  "states": {
   "alaska": {
@@ -454,7 +454,7 @@
     },
     "fwp_page_nonresident-fees_2026-12-24.html": {
      "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/fees",
-     "title": "Nonresident License Fees (FWP web page), read live 2026-12-24 for decision J-13 (prices from the agency fee page)",
+     "title": "Nonresident License Fees (FWP web page), read 2026-12-24",
      "published": "not stated",
      "retrieved_utc": "2026-12-24T14:49:00Z"
     },
@@ -472,7 +472,7 @@
     },
     "fwp_page_resident-fees_2026-12-24.html": {
      "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/resident-licenses/fees",
-     "title": "Resident License Fees (FWP web page), read live 2026-12-24 for decision J-13 (prices from the agency fee page)",
+     "title": "Resident License Fees (FWP web page), read 2026-12-24",
      "published": "not stated",
      "retrieved_utc": "2026-12-24T14:48:58Z"
     },

@@ -39,13 +39,13 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CROSS_STATE, CROSS_STATE_SLUGS, WESTERN_SLUGS } from './western-slugs.mjs';
+import { CROSS_STATE, CROSS_STATE_SLUGS, WESTERN_SLUGS, codeSlug } from './western-slugs.mjs';
 import { washingtonHarvest, washingtonIndex } from './washington-harvest.mjs';
 import { wyomingHarvest } from './wyoming-harvest.mjs';
-import { markEnded } from './hunt-season.mjs';
+import { linkYears, markEnded } from './hunt-season.mjs';
 import {
   holdsPaidLine, huntListingRows, huntRefs, normText, numberTokens, paidTextIndex, proShownTexts, withheldCollector, withheldTexts, withholdPaidText,
-  freeOddsNotes, splitDrawResults,
+  TAGS_IN_WORDS, freeOddsNotes, splitDrawResults,
 } from './western-fields.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -129,16 +129,15 @@ export function westernState(slug, { includeIdahoHunts = false } = {}) {
           const out = freeOddsNotes(withholdPaidText(slug, h, { ...f, success: true, onWithhold: c.onWithhold }));
           if (f.stats.lines !== before.lines || f.stats.texts !== before.texts) f.stats.hunts = (f.stats.hunts || 0) + 1;
           if (c.items.length) f.withheld.hunts.set(h.code, c.items);
-          // tags_as_printed is only the agency's word for an unlimited tag count ("Unlimited", "UNL"), as
-          // scripts/sync-western-data.mjs mergeLines writes it now; an older cache also carried other quota text
-          // there (Montana's lion harvest quota "Male Quota - | … | Overall Quota UNL"), which the Quota box shows.
-          if (out.tags_as_printed != null && !/^\s*(unlimited|unl)\.?\s*$/i.test(String(out.tags_as_printed))) out.tags_as_printed = null;
+          // tags_as_printed is only the agency's words for a tag count ("Unlimited", "UNL", "up to 25"). Other quota
+          // text (Montana's lion harvest quota "Male Quota - | … | Overall Quota UNL") is shown in the Quota box.
+          if (out.tags_as_printed != null && !TAGS_IN_WORDS.test(String(out.tags_as_printed))) out.tags_as_printed = null;
           return out;
         });
         const c = withheldCollector({ file: 'hunts.json' });
         const unattachedLines = withholdPaidText(slug, doc.unattachedLines || [], { ...f, success: true, onWithhold: c.onWithhold });
         f.withheld.state.push(...c.items);
-        return { ...doc, hunts: markEnded(hunts, buildDay()), unattachedLines };
+        return { ...doc, hunts: linkYears(markEnded(hunts, buildDay()), codeSlug), unattachedLines };
       });
     // Regulations, glossary, draws, planner notes: a withheld text that no hunt's Pro section shows is marked
     // paid_not_in_pro, so its page says it is left out because it prints draw figures, not "part of Pro".

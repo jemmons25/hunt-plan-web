@@ -47,7 +47,7 @@ function moreOf(h) {
 }
 /** The state's draw records in short, for the same deadline the hunt page shows (public/js/hunt-deadline.js). */
 const drawsOf = (draws) => draws.map((d) => ({
-  draw_id: d.draw_id, name: d.name, kind: d.kind, residency: d.residency, season_year: d.season_year,
+  draw_id: d.draw_id, name: d.name, kind: d.kind, ...(d.draw_order ? { draw_kind: d.draw_kind, draw_order: d.draw_order } : {}), residency: d.residency, season_year: d.season_year,
   apply_close: d.apply_close && (d.apply_close.date || d.apply_close.as_printed) ? { date: d.apply_close.date ?? null, time: d.apply_close.time ?? null, time_zone: d.apply_close.time_zone ?? null, ...(d.apply_close.date ? {} : { as_printed: String(d.apply_close.as_printed).slice(0, 80) }) } : null,
 }));
 

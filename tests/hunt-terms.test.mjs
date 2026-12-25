@@ -126,9 +126,9 @@ test('the deadline is the normal drawing’s, never a second, landowner or lefto
   const t = deadlineTile(list, TODAY, { year: 2026 });
   assert.equal(t.label, 'Last printed deadline');
   assert.equal(t.value, 'Feb 2, 2026');
-  assert.equal(t.sub, 'Passed. Nonresident elk (regular). The next date isn’t published yet. A second drawing closes Jan 20, 2027');
+  assert.equal(t.sub, 'Passed. Nonresident elk (regular). The next date isn’t published yet. The leftover drawing closes Jan 20, 2027');
   const all = [...list, D('WY-NR-ELK-2027', '2027-02-01', { name: 'Nonresident elk (regular)' })];
-  assert.deepEqual(deadlineTile(list, TODAY, { all, year: 2026 }), { label: '2027 deadline', value: 'Feb 1, 2027', sub: 'Nonresident elk (regular). This page shows the 2026 hunt', date: '2027-02-01' });
+  assert.deepEqual(deadlineTile(list, TODAY, { all, year: 2026 }), { label: 'Next deadline', value: 'Feb 1, 2027', sub: 'Nonresident elk (regular). For 2027 hunts. This page shows the 2026 hunt', date: '2027-02-01' });
 });
 
 test('next year’s drawing with no date: last year’s date is marked as passed, and a printed day is quoted', () => {

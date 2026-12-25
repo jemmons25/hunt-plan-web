@@ -23,14 +23,20 @@ export function obtainOf(h, residency = null) {
   return o && (!w || w === residency) ? o : null;
 }
 
-/** The words for how a permit that isn't drawn is had. */
+/**
+ * How a permit that isn't drawn is had: words (hunt page, compare), pill (lists), kind (the Hunt Explorer's hunt kind) and how
+ * it counts there: 'otc' anyone can simply get it, 'special' only some can.
+ */
 export const OBTAIN = Object.freeze({
-  landowner_permit: 'From the landowner',
-  first_come: 'First come, first served',
-  registration: 'By registration',
-  cwmu: 'From the CWMU operator',
+  landowner_permit: { words: 'From the landowner', pill: 'Landowner permit', kind: 'landowner permit', how: 'special' },
+  first_come: { words: 'First come, first served', pill: 'First come, first served', kind: 'first come', how: 'otc' },
+  registration: { words: 'By registration', pill: 'Registration hunt', kind: 'registration', how: 'otc' },
+  cwmu: { words: 'From the CWMU operator', pill: 'CWMU permit', kind: 'cwmu permit', how: 'special' },
+  offered: { words: 'Offered to hunters who drew another tag', pill: 'Offered after another draw', kind: 'offered after a draw', how: 'special' },
 });
-export const obtainWords = (o) => (o ? OBTAIN[o.how] || 'Not by a drawing' : null);
+const OTHER_WAY = Object.freeze({ words: 'Not by a drawing', pill: 'Not by a drawing', kind: 'other permit', how: 'special' });
+export const obtainWay = (o) => (o ? OBTAIN[o.how] || OTHER_WAY : null);
+export const obtainWords = (o) => (o ? obtainWay(o).words : null);
 
 /** The animal that is legal, in the agency's words: its own field, Washington's column, or Wyoming's license limitation. */
 export function legalAnimal(h) {
@@ -70,7 +76,8 @@ export function seasonRows(h) {
   const rows = Array.isArray(h && h.season_dates) ? h.season_dates : [];
   if (own(h, 'season_note') || Array.isArray(h && h.season_windows)) return lineRows(h, rows);
   const lines = linesOf(h);
-  if (!lines.some((l) => own(l, 'season_note') || Array.isArray(l.season_windows))) return rows.filter(Boolean).flatMap((r) => splitRow(r, []));
+  // An earlier year's entry (otherYears) holds only its printed lines.
+  if ((Array.isArray(h && h.season_dates) || !lines.length) && !lines.some((l) => own(l, 'season_note') || Array.isArray(l.season_windows))) return rows.filter(Boolean).flatMap((r) => splitRow(r, []));
   const seen = new Set();
   return lines.flatMap((l) => lineRows(l, Array.isArray(l.season_dates) ? l.season_dates : [])).filter((r) => { const k = JSON.stringify(r); return !seen.has(k) && seen.add(k); });
 }
@@ -99,6 +106,39 @@ export function seasonEnd(h) {
 export const privateLandWords = (d, agency = 'The agency') => (d && d.isPrivateLandOnly === true
   ? `This hunt is on private land only${d.publicLandPercent === 0 ? ` (${agency} prints 0% public land for it)` : ''}. Public land in the hunt area isn’t open to it.` : null);
 
+/* ------------------------------------------------------- the notes -- */
+
+/** Where our own records' names slipped into a note: "(rules section NV-SG-p12-…)", "see … in data/x.json". */
+const cleanNote = (t) => String(t).replace(/\s*\((?:rules|regulations?) section [A-Z]{2}-[^)]*\)/g, '').replace(/\s+in\s+data\/[\w.-]+\.json/g, '').trim();
+const OURS = /^weapon set from\b/i;
+/**
+ * What the agency's list adds about one hunt, in the order a reader needs it: [{ about, text, source }]. Who it is closed to, a
+ * weapon rule, a word on the dates, and why no resident and nonresident split is given.
+ */
+export function huntNotes(h) {
+  const out = [];
+  const add = (about, v) => {
+    const n = said(v);
+    const text = n && cleanNote(n.text);
+    if (text && !OURS.test(text) && !out.some((x) => x.text === text)) out.push({ about, text, source: n.source || null });
+  };
+  for (const l of linesOf(h).length ? linesOf(h) : [h || {}]) {
+    const x = l.extra || {};
+    add('Residents', l.closed_to_residents_note || x.closed_to_residents_note);
+    add('Weapon', l.weapon_note || x.weapon_note);
+    add('Season', x.season_note);
+    add('Tags', l.quota && l.quota.split_note);
+  }
+  return out;
+}
+
+/** The last day of an earlier season printed under the same number that isn't over yet: { year, end, code } or null. */
+export function stillOpen(h, today) {
+  const ys = (Array.isArray(h.otherYears) ? h.otherYears : []).filter((y) => Number(y.year) < Number(h.year) && !cancelledOf(y)).map((y) => ({ year: y.year, end: seasonEnd(y), code: null }));
+  const all = [...ys, ...(h.lastYear ? [h.lastYear] : [])].filter((y) => y.end && y.end >= today);
+  return all.sort((a, b) => b.year - a.year)[0] || null;
+}
+
 /* ---------------------------------------------------- who may hunt it -- */
 
 /** Is it closed to residents (R) or to nonresidents (NR), as the agency lists it? Every line of the hunt must say so. */
@@ -106,7 +146,7 @@ export function closedTo(h) {
   const lines = linesOf(h);
   const noRes = (x) => !!x && (/^(?:nr|nonresident)$/i.test(String(x.residency ?? '')) || x.nonresidents_only === true || x.residents_may_apply === false || x.closed_to_residents === true);
   return {
-    R: noRes(h && h.features) || (lines.length > 0 && lines.every((l) => noRes(l.extra))),
+    R: (!!h && h.closed_to_residents === true) || noRes(h && h.features) || (lines.length > 0 && lines.every((l) => l.closed_to_residents === true || noRes(l.extra))),
     NR: !!h && h.closed_to_nonresidents === true,
   };
 }

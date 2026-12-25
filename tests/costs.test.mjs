@@ -27,7 +27,7 @@ const REAL = [
   ['california', 'c', 'R', 106.92, 106.92],
   ['colorado', 'ef011w4r', 'R', 130.58, 60.18],
   ['idaho', '1001', 'NR', 564.75, 213],
-  ['new-mexico', 'der-stw-r1-fad-pub', 'R', 89, 36],
+  ['new-mexico', 'der-stw-r1-fad-pub', 'R', 89, 89], // NMDOW booklet p. 18: "Application and full license fees for each species are charged at the time the application is submitted."
   ['nevada', '2151-011', 'R', 112, 52],
   ['utah', 'db1501', 'NR', 764, 165],
   ['washington', '1000', 'NR', 751.37, 751.37],
@@ -111,10 +111,10 @@ test('missing prices stay missing: New Mexico, California', { skip }, () => {
   const nm = costsDoc('new-mexico').costs.filter((x) => x.amount === null);
   assert.ok(nm.length >= 10 && nm.every((x) => x.why));
   const ca = cost('california', 'youth-waterfowl-ne', 'R');
-  assert.equal(ca.total, null);
-  // CDFW's Digest page 7: Junior Hunting License $17.02. The Federal Duck Stamp ("age 16 and older") isn't a junior's.
-  assert.equal(ca.listed, 17.02);
-  assert.match(ca.unknown[0].reason, /no tag price/);
+  // CDFW's Digest page 7: Junior Hunting License $17.02. No waterfowl tag is sold, the state's duck validation is "not
+  // under a junior hunting license", and the Federal Duck Stamp ("age 16 and older") isn't a junior's: the total is whole.
+  assert.equal(ca.total, 17.02);
+  assert.deepEqual(ca.unknown, []);
   assert.ok(ca.skipped.some((x) => /Duck Stamp/.test(x.name)));
   const doc = costsDoc('new-mexico');
   const line = nm.find((x) => x.item === 'tag' && x.residency === 'NR');

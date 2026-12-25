@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/evaluate.js at e67507237b2a2e7a8077b928b2f594c02482904f by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/evaluate.js at f00516d811afaeb371658e1170ededc86954ef94 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // One hunt, one hunter: everything the filters, suggestions and plans need, each with the records it came
 // from. Rules come from the state's own files only (draws.json, planner.json); none is carried between states.
 import { computedLabel, costLabel, money, RESIDENCY_WORDS } from './labels.js';
@@ -177,7 +177,7 @@ export function pointSystemFor(bundle, hunt, residency, drawIds = null, opts = {
       const sys = systems.find((ps) => ps.system_id === named);
       if (sys && systemApplies(sys, residency)) return { system: sys, matched_by: 'hunt_features.point_system_id', basis };
       if (sys) return { system: null, why: 'none_covers_hunt', reason: `${named} is for ${sys.applies_to.residency}s only`, basis };
-      return { system: null, why: 'none_covers_hunt', reason: `hunt_features.point_system_id ${named} is not in planner.json point_systems`, basis };
+      return { system: null, why: 'none_covers_hunt', reason: 'HuntPlan has no record of the point system this hunt uses', basis };
     }
     if (f.point_system_id === null && (f.point_system_id_null_reason || f.point_system_null_reason)) {
       return { system: null, why: 'none_covers_hunt', reason: f.point_system_id_null_reason || f.point_system_null_reason, basis };
@@ -465,6 +465,12 @@ export function costFor(bundle, hunt, residency, drawIds, stepDrawIds, opts = {}
     Object.defineProperty(row, 'exact_draw', { value: (c.required_for || []).some((r) => ids.includes(r)) });
     if (isEachFurther(c)) eachFurther.push(row); else items.push(row);
   });
+  // Lines the hunt's record names for one case only (New Mexico's habitat stamp on federal land, Wyoming's pheasant permit).
+  const only = f.conditional_cost_ids;
+  for (const id of (only && (only[resWord] || only[residency])) || []) {
+    const c = costs.find((x) => x.cost_id === id);
+    if (c && !conditional.some((x) => x.key === id)) conditional.push({ key: id, item: c.item, name: c.name || c.agency_name || c.item, amount: toNumber(c.amount), words: [`Needed only ${only.when}.`, only.note].filter(Boolean).join(' '), source: c.source || null });
+  }
   if (!namedIds) {
     // The same application fee recorded for two years of one drawing is one fee: this hunt's own year is kept.
     const plain = (x) => `${x.species || ''}|${String(x.name || '').replace(/\b\d{4}\b/g, '')}`;

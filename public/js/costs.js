@@ -64,17 +64,24 @@ function plainName(c) {
   return cap(n);
 }
 
+/** What a source is called on a page: its title, never the name of the file it was saved under. */
+export function sourceTitle(title, file = '') {
+  const t = text(title).replace(/,? read (?:live |again )?\d{4}-\d{2}-\d{2}.*$/i, '');
+  if (t && !/^[\w.-]+\.(?:pdf|html?|json|txt|xlsx?|csv)$/i.test(t)) return t;
+  return /\.pdf$/i.test(file || t) ? 'Agency booklet or rule (PDF)' : file || t ? 'Agency web page' : null;
+}
+
 function feeSource(src, files) {
   const s = src && typeof src === 'object' ? src : {};
   const base = text(s.file).split('/').pop();
   const f = (files && base && files[base]) || null;
   const first = Array.isArray(s.items) && s.items[0] ? s.items[0].line : null;
   const quote = first || (s.row_as_printed && s.amount_as_printed ? `${s.row_as_printed}: ${s.amount_as_printed}` : null)
-    || (s.quote && s.amount_as_printed && !String(s.quote).includes(s.amount_as_printed) ? `${s.quote}: ${s.amount_as_printed}` : null) || s.line || s.quote || null;
+    || (s.quote && s.amount_as_printed && !String(s.quote).includes(s.amount_as_printed) ? `${s.quote}: ${s.amount_as_printed}` : null) || s.line || (/^no published wording/i.test(text(s.quote)) ? null : s.quote) || null;
   const date = String((f && f.published) || s.read_utc || (f && f.retrieved) || '').slice(0, 10);
   const url = s.url || (f && f.url) || null;
   return {
-    title: (f && f.title) || base || null,
+    title: sourceTitle((f && f.title) || text(s.label), base),
     url: /^https?:\/\//.test(String(url || '')) ? url : null,
     page: s.page ?? null,
     date: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null,
@@ -114,6 +121,9 @@ export function feeLine(c, { files = null } = {}) {
   if (kid) out.youth_amount = Number(kid[1]);
   if (c.youth_same === true) out.youth_same = true; // the agency's list says youths pay the same price
   if (out.amount === null) out.why = text(c.amount_null_reason) || 'No price is printed for this line.';
+  // Montana's nonresident youth price: only with an adult of the family as sponsor.
+  if (youth && /family sponsor/i.test(words)) out.only_if = 'Only with an adult of the immediate family as sponsor, and the youth must hunt with that adult. Without a sponsor a nonresident youth pays the regular price.';
+  if (text(c.conditional)) out.when_needed = text(c.conditional);
   if (c.price_option) out.price_option = c.price_option;
   const year = c.season_year || c.license_year;
   if (year) out.year = String(year);
@@ -185,8 +195,22 @@ export function feeTiming(fees, line, drawIds = []) {
 /* ------------------------------------------------------- picking lines -- */
 
 const words = (s) => String(s || '').toLowerCase().replace(/[^a-z]+/g, ' ').trim();
-const lastWord = (s) => words(s).split(' ').pop();
-const sameAnimal = (hunt, cost) => { const w = lastWord(hunt); return !!w && words(cost).split(' ').some((x) => x === w || `${x}s` === w || x === `${w}s`); };
+// "Spring Bear", "Antlerless Deer": the season or the sex, not another animal.
+const NOT_KIND = new Set(['spring', 'fall', 'buck', 'doe', 'bull', 'cow', 'antlerless', 'antlered', 'either', 'sex', 'wild', 'american']);
+const animalWords = (s) => words(s).split(' ').filter((w) => w && !NOT_KIND.has(w)).map((w) => w.replace(/s$/, ''));
+const animals = (s) => String(s || '').split(/[;,/]|\band\b|&/i).map(animalWords).filter((w) => w.length);
+/**
+ * Whether a fee for `cost` ("moose; bighorn sheep; mountain goat") is for the hunt's animal. The last word is the animal
+ * ("bear", "sheep"); the words before it must not say another kind: a black bear hunt never takes the brown bear tag.
+ */
+export function sameAnimal(hunt, cost) {
+  const mine = [...animals(hunt), animalWords(hunt)].filter((w) => w.length);
+  return animals(cost).some((c) => mine.some((h) => {
+    if (h.at(-1) !== c.at(-1)) return false;
+    const [a, b] = [new Set(h), new Set(c)];
+    return [...a].every((w) => b.has(w)) || [...b].every((w) => a.has(w));
+  }));
+}
 const forWho = (c, residency) => c.residency === 'both' || c.residency === residency;
 
 /** The agency's tag prices that could be this hunt's, when none is named for it. */
@@ -274,6 +298,8 @@ const WHY = {
   several: () => 'The agency’s list has more than one tag price for this animal and doesn’t say which one this hunt uses.',
   none: () => 'HuntPlan has no tag price from the agency tied to this hunt.',
   obtain: () => 'This permit isn’t drawn, and HuntPlan has no price for it from the agency.',
+  license: () => 'The hunting license isn’t in the fees HuntPlan has for this hunt. Check with the agency what else you need.',
+  stamp: () => 'You may also need a bird stamp that isn’t in the fees HuntPlan has for this hunt. Check with the agency.',
   empty: () => 'HuntPlan has no fees from the agency tied to this hunt.',
   other: (r) => `The agency’s fees tied to this hunt are for ${r === 'R' ? 'nonresidents' : 'residents'} only.`,
 };
@@ -333,7 +359,7 @@ function oneCost({ costs, fees = null, pick = null, residency, age = 'adult', ag
       // A general season has no drawing: a tag the drawing charges "only if drawn" is simply bought.
       if (kind === 'general' && t.when === 'only if drawn') t = { ...t, when: 'at purchase', refundable: null };
       const o = has(c0) || has(c);
-      return { cost_id: c.cost_id, item: c.item, species: c.species, name: c.name, amount, when: t.when, refundable: t.refundable, timing: t.source, required, optional: !required, once_per_year: c.once_per_year, owned: o, year: c.year || null, source: c.source, ...(amount === null ? { why } : {}), ...over, of: undefined };
+      return { cost_id: c.cost_id, item: c.item, species: c.species, name: c.name, amount, when: t.when, refundable: t.refundable, timing: t.source, required, optional: !required, ...(c.only_if ? { only_if: c.only_if } : {}), once_per_year: c.once_per_year, owned: o, year: c.year || null, source: c.source, ...(amount === null ? { why } : {}), ...over, of: undefined };
     };
     // A tag price with the application fee inside it is two charges: the fee, and the rest of the tag.
     const inside = kind === 'draw' && c.item === 'tag' ? lines.find((x) => x.inside_tag && forWho(x, residency) && (!x.species || sameAnimal(c.species || species, x.species))) : null;
@@ -380,8 +406,9 @@ function oneCost({ costs, fees = null, pick = null, residency, age = 'adult', ag
     if (reason) { unknown.push({ what, reason }); return null; }
     return sum(part);
   };
-  const beforeTag = pay.filter((x) => x.item !== 'tag');
   const drawn = kind === 'draw';
+  // To apply: the licenses and fees, and a tag price the agency takes with the application (Idaho moose, sheep and goat).
+  const beforeTag = pay.filter((x) => x.item !== 'tag' || (drawn && x.when === 'with application'));
   const noFee = drawn && gap && !beforeTag.some((x) => x.item === 'application fee') ? 'The application fee isn’t tied to this hunt in the agency’s list.' : null;
   const applyCost = p.closed || (!rows.length && !skipped.length) ? null : add('applyCost', beforeTag, noFee);
   let upfront = null;
@@ -400,7 +427,12 @@ function oneCost({ costs, fees = null, pick = null, residency, age = 'adult', ag
   const alts = options.map(asOption);
   const at = chosen ? alts.find((x) => x.cost_id === chosen.cost_id) : null;
   // Bought only by some hunters of this hunt (an archery license for its archery season): shown, never in the total.
-  const extras = p.closed ? [] : (p.extras || []).map((id) => byId.get(id)).filter((c) => c && c.amount !== null).map((c) => ({ cost_id: c.cost_id, name: c.name, amount: c.amount, for_what: c.extra_for || null, source: c.source }));
+  const extras = p.closed ? [] : (p.extras || []).map((x) => (Array.isArray(x) ? { c: byId.get(x[0]), words: x[1] } : { c: byId.get(x) })).filter((x) => x.c && x.c.amount !== null).map(({ c, words: w }) => {
+    // The youth price, where the agency prints one (Wyoming's archery license).
+    const y = age === 'youth' ? youthOf(c, lines, residency, ageYears, () => {}) : {};
+    const line = y.line || c;
+    return { cost_id: line.cost_id, name: line.name, amount: line.amount, for_what: c.extra_for || null, ...(w || c.when_needed ? { words: w || c.when_needed } : {}), source: line.source };
+  });
   return {
     residency, age, drawn, extras, obtain: !!p.obtain, closed: !!p.closed, lines: rows, skipped, applyCost, upfront, lostIfNotDrawn, ifDrawn, total, listed,
     choice: chosen && !p.closed ? { chosen: chosen.cost_id, options: alts } : null,
@@ -498,7 +530,7 @@ export function annualBudget(selections) {
     box.total = box.complete ? box.listed : null;
     if (!box.complete) failed.add('total');
     totals.total += box.listed;
-    totals.applyCost += sum(pay.filter((l) => l.item !== 'tag'));
+    totals.applyCost += sum(pay.filter((l) => l.item !== 'tag' || (l.drawn && l.when === 'with application')));
     totals.upfront += sum(pay.filter((l) => l.when === 'with application' || l.when === 'at purchase'));
     totals.lostIfNotDrawn += sum(pay.filter((l) => l.drawn && l.refundable === false && (l.when === 'with application' || l.when === 'at purchase')));
     totals.ifDrawn += sum(pay.filter((l) => l.when === 'only if drawn'));

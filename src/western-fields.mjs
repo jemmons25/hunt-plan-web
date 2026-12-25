@@ -41,7 +41,7 @@ export const PAID_PLANNER_KEYS = Object.freeze([
 ]);
 
 /** Hunt Finder fields left out of a row when there is nothing to say (src/finder-rules.mjs). */
-export const HUNT_FINDER_OPTIONAL = Object.freeze(['say', 'lim', 'stext', 'cat', 'prv', 'wait']);
+export const HUNT_FINDER_OPTIONAL = Object.freeze(['say', 'lim', 'stext', 'cat', 'prv', 'wait', 'due', 'nd']);
 /** The only keys of a Hunt Finder row (dist/data/w/<slug>/index.json hunts[]), all public. `youthOnly` and `open`
  * ({ R, NR }: true | false | null) follow the planner's youthCheck / openTo rules (src/finder-emit.mjs). */
 export const HUNT_FINDER_FIELDS = Object.freeze([
@@ -137,11 +137,19 @@ export const INTERNAL_NOTE_RE = new RegExp(
 );
 
 /** Keys that hold only the project's own record of a decision or an audit, never the agency's data. */
-const INTERNAL_KEY_RE = /^(?:joe_decision\w*|audit_item|decision_file|decided_by)$/;
+const INTERNAL_KEY_RE = /^(?:joe_decision\w*|audit_item|decision_file|decided_by|review_flags|price_basis|\w*_differ_decision)$/;
+/** The agency's words for a tag count that isn't one number: "Unlimited", "UNL", "up to 25". Other quota text (Montana's lion harvest limits) isn't a tag count. */
+export const TAGS_IN_WORDS = /^\s*(?:unlimited|unl|up to \d[\d,]*)\.?\s*$/i;
+/** Our own decision marks inside a sentence that stays: "…, as Joe decided (J-13)", "(Joe J-11, 2026-12-24)". */
+const DECISION_MARKS = [[/,? as Joe decided(?: \(J-\d+\))?/g, ''], [/\s*\((?:J-\d+ \()?Joe(?:'s|’s)?(?: rule)? ?J?-?\d*[^()]*\)?\)/g, ''], [/,? read live (\d{4}-\d{2}-\d{2}) for decision J-\d+ \([^()]*\)/g, ', read $1'], [/\s*\bfor decision J-\d+(?: \([^()]*\))?/g, '']];
+export const dropDecisions = (s) => (/\bJoe\b|decision J-\d/.test(s) ? DECISION_MARKS.reduce((t, [re, to]) => t.replace(re, to), s) : s);
 
 /** A source title without a working note in its last clause ("License Fee List (WGFD web page), read again … for
  * Joe's decision …" → "License Fee List (WGFD web page)"). */
-export const cleanTitle = (t) => (typeof t === 'string' && INTERNAL_NOTE_RE.test(t) ? splitTop(t, /^[,;]\s+/).filter((_, i) => i % 2 === 0).filter((c) => !INTERNAL_NOTE_RE.test(c)).join(', ') || null : t);
+export const cleanTitle = (raw) => {
+  const t = typeof raw === 'string' ? dropDecisions(raw) : raw;
+  return typeof t === 'string' && INTERNAL_NOTE_RE.test(t) ? splitTop(t, /^[,;]\s+/).filter((_, i) => i % 2 === 0).filter((c) => !INTERNAL_NOTE_RE.test(c)).join(', ') || null : t;
+};
 
 /** Data field names in reader-facing text ("see point_systems", "(closed_to_nonresidents; extra.null_reason …)"):
  * the parenthesis or "see …" clause that names one is taken out; a sentence that needs it to make sense stays. */
@@ -443,7 +451,8 @@ export function withholdPaidText(slug, value, opts = {}) {
   const lineIsPaid = (s) => (re && re.test(s)) || holdsPaidLine(index, s) || holdsTuple(tuples, s);
   const segIsPaid = (s) => (re && re.test(s)) || holdsPaidLine(index, s) || (success && SUCCESS_TEXT_RE.test(s));
   // → { text, paid } (text null when nothing is left)
-  const cleanText = (s, at, sink = null) => {
+  const cleanText = (raw, at, sink = null) => {
+    const s = dropDecisions(raw);
     if (!((re && re.test(s)) || SUCCESS_TEXT_RE.test(s) || NOTE_OR_FIELD_RE.test(s) || (index && index.size && numberTokens(s).length >= 2))) return { text: s, paid: false };
     const parts = s.split(SEGMENT_SPLIT);
     let paid = false;
@@ -510,7 +519,7 @@ export function withholdPaidText(slug, value, opts = {}) {
     const mine = []; // the texts withheld from this object's own string keys
     for (const [k, x] of Object.entries(v)) {
       const p = path ? `${path}.${k}` : k;
-      if (INTERNAL_KEY_RE.test(k)) { count('notes', JSON.stringify(x), where(p, a)()); continue; }
+      if (INTERNAL_KEY_RE.test(k) || (k === 'decision' && /^Joe\b/.test(String(x)))) { count('notes', JSON.stringify(x), where(p, a)()); continue; }
       if (re && PAID_TEXT_KEY_RE.test(k)) { count('fields', x, where(p, a)()); continue; }
       if (re && PAID_TEXT_OBJECT_KEYS.has(k) && x && typeof x === 'object' && (re.test(JSON.stringify(x)) || /♦/.test(JSON.stringify(x)))) { count('fields', x, where(p, [...a, x])()); continue; }
       if (typeof x === 'string') {

@@ -6,7 +6,8 @@ import { WESTERN_SHARD_SIZE, shardName } from './western-slugs.mjs';
 import { HUNT_FINDER_FIELDS, withheldForPro } from './western-fields.mjs';
 import { finderDeadlines, finderPaidRow, finderYouth } from './finder-emit.mjs';
 import { finderHunter, finderSystems } from './finder-rules.mjs';
-import { OBTAIN, cancelledOf, huntSeasons, obtainOf, seasonNote } from './hunt-season.mjs';
+import { cancelledOf, huntSeasons, obtainOf, seasonNote } from './hunt-season.mjs';
+import { obtainWay } from '../public/js/hunt-terms.js';
 import { mergeDraws, mergeLines } from '../scripts/sync-western-data.mjs';
 import { westernFacts } from './finder-reports.mjs';
 import { agencyName } from './western-agency.mjs';
@@ -181,6 +182,12 @@ export function finderTags(h) {
   return t;
 }
 
+/** { <draw id>: date } for the closing dates the agency prints for this hunt alone (California's special hunts), or null. */
+function dueOf(h) {
+  const own = (h.draws || []).filter((d) => d.apply_close && d.apply_close.date).map((d) => [d.draw_id, d.apply_close.date]);
+  return own.length ? Object.fromEntries(own) : null;
+}
+
 /** One compact public Hunt Finder row (fields moved from the public hunt record; nothing paid). Keys: HUNT_FINDER_FIELDS. */
 export function huntFinderRow(h, drawsById = new Map(), { st = h.st, planner = null, slug = '' } = {}) {
   const { ps, how, open, say, lim, bag } = finderHunter(h, { st, planner, drawsById });
@@ -189,8 +196,8 @@ export function huntFinderRow(h, drawsById = new Map(), { st = h.st, planner = n
   const undated = !season.some((d) => d.open || d.close);
   // Called off, or had another way than the draw named: then its draws and dates don't apply (src/hunt-season.mjs).
   const off = cancelledOf(h);
-  const own = OBTAIN[(obtainOf(h) || {}).how];
-  const kinds = own ? [own[0]] : Array.isArray(h.kinds) && h.kinds.length ? h.kinds : [h.kind ?? null];
+  const own = obtainWay(obtainOf(h));
+  const kinds = own ? [own.kind] : Array.isArray(h.kinds) && h.kinds.length ? h.kinds : [h.kind ?? null];
   return {
     ps,
     how,
@@ -210,13 +217,15 @@ export function huntFinderRow(h, drawsById = new Map(), { st = h.st, planner = n
     tags: finderTags(h),
     residency: h.residency,
     closedNR: h.closed_to_nonresidents ?? null,
-    kind: own ? own[0] : h.kind,
+    kind: own ? own.kind : h.kind,
     kinds,
     season_type: h.season_type,
     year: h.year,
     current: h.current,
     youthOnly: finderYouth(h),
     open,
+    ...(dueOf(h) && !off && !own ? { due: dueOf(h) } : {}),
+    ...(!own && !off && ['R', 'NR'].some((r) => obtainOf(h, r)) ? { nd: obtainOf(h, 'NR') ? 'NR' : 'R' } : {}), // no drawing for these hunters
     draws: off || own ? [] : [...new Set((h.draws || []).map((d) => d.draw_id).filter(Boolean))],
   };
 }

@@ -26,7 +26,9 @@ import { CHART_ASSETS, chartCard, seasonStrip, tagCompare } from '../public/js/c
 import { focusTables } from '../public/js/huntpage-charts.js';
 import { TILE_LINES, agencyCard, deadlineTiles, glanceStrip, jumpLinks, tileText } from './charts-huntpage.mjs';
 import { unitMapSVG } from './western/unit-map.mjs';
-import { cancelledOf, closedTo, hasArcheryWindow, legalAnimal, obtainOf, obtainWords, rowOnly, seasonEnd, seasonRows, youthWords } from '../public/js/hunt-terms.js';
+import { sourceTitle } from '../public/js/costs.js';
+import { cancelledOf, closedTo, hasArcheryWindow, huntNotes, legalAnimal, obtainOf, obtainWords, rowOnly, seasonEnd, seasonRows, stillOpen, youthWords } from '../public/js/hunt-terms.js';
+import { huntDraws } from '../public/js/hunt-deadline.js';
 import { HUNT_TOP_ASSETS, actionRow, cancelledBox, checkedLine, costSection, drawFor, huntNumber, numberLine } from './hunt-top.mjs';
 
 export const TOKENS = Object.freeze({ title: '@@HP_TITLE@@', description: '@@HP_DESC@@', path: '@@HP_PATH@@', body: '@@HP_BODY@@' });
@@ -174,6 +176,9 @@ export function tagsSummary(h) {
   return NOT_PUBLISHED;
 }
 
+/** New Mexico prints its bag limit as a letter code ("A", "ES"); the animal is said in words beside it. */
+const bagCode = (b) => /^[A-Z]{1,3}(?:[/ ,-][A-Z]{1,3})*$/.test(String(b ?? '').trim());
+
 /** Units / area text for lists and the facts box. */
 export function areaText(h) {
   const lines = Array.isArray(h.lines) ? h.lines : [];
@@ -201,16 +206,52 @@ const yesNo = (v) => (v === true ? 'Yes' : v === false ? 'No' : null);
 function sourceItem(meta, src, { quote = true } = {}) {
   if (!src || typeof src !== 'object' || isBlank(src.file)) return '';
   const rec = meta.sources && meta.sources[src.file];
-  const label = rec && rec.title ? `${rec.title} (${src.file})` : src.file;
+  const label = sourceTitle(rec && rec.title, src.file);
   const where = [src.page != null ? `page ${esc(src.page)}` : null, rec && /^\d{4}-\d{2}-\d{2}/.test(String(rec.published || '')) ? `published ${esc(fmtDate(rec.published))}` : null].filter(Boolean).join(' · ');
   const text = src.line ?? src.quote ?? null;
   const paid = src.paid_line_withheld === true || (!isBlank(text) && lineIsPaid(meta, text));
-  return `<li>${rec ? extLink(rec.url, label) : esc(label)}${where ? ` · ${where}` : ''}${quote && !isBlank(text) && !paid ? `<br><code class="agency-line">${esc(text)}</code>` : ''}${quote && paid ? `<br><span class="small">${PAID_LINE_NOTE}</span>` : ''}</li>`;
+  const url = (rec && rec.url) || (/^https?:\/\//.test(String(src.url || '')) ? src.url : null);
+  return `<li>${url ? extLink(url, label) : esc(label)}${where ? ` · ${where}` : ''}${quote && !isBlank(text) && !paid ? `<br><code class="agency-line">${esc(text)}</code>` : ''}${quote && paid ? `<br><span class="small">${PAID_LINE_NOTE}</span>` : ''}</li>`;
 }
 
 /** The record's first source: the line the "agency's own line" card quotes. */
 const shownSource = (h) => (h.lines || []).map((l) => l.source).find((x) => x && !isBlank(x.file)) || null;
 const sameLine = (a, b) => !!a && !!b && a.file === b.file && a.page === b.page && a.line === b.line;
+
+/** What the agency's list adds about this hunt (public/js/hunt-terms.js huntNotes), each with where it is printed. */
+function notesBlock(meta, h) {
+  return huntNotes(h).map((n) => {
+    const src = n.source && typeof n.source === 'object' ? n.source : null;
+    const rec = src && meta.sources && meta.sources[src.file];
+    const url = src && ((rec && rec.url) || (/^https?:/.test(String(src.url || '')) ? src.url : null));
+    return `<p class="small hunt-note"><strong>${esc(n.about)}:</strong> ${esc(n.text)}${url ? ` ${extLink(url, `${sourceTitle(rec && rec.title, src.file)}${src.page != null ? `, page ${src.page}` : ''}`)}` : ''}</p>`;
+  }).join('\n');
+}
+
+/**
+ * The line at the top of a page for an earlier year's hunt. It says "new hunt numbers" only where the agency made new
+ * ones; a cancelled hunt says so in its own box, and a number used again points at the newer page.
+ */
+export function earlierNote(meta, h, today) {
+  const what = `This is ${meta.name}’s ${h.year} hunt.`;
+  const list = `<a href="/${meta.slug}/hunts/">${esc(meta.name)} hunt list</a>`;
+  const end = seasonEnd(h);
+  const season = !end ? '' : end < today ? ` Its season ended ${fmtDate(end)}.` : ` Its season runs to ${fmtDate(end)}.`;
+  if (h.nextYear) return `${esc(what + season)} ${esc(meta.agencyShort)} uses the same hunt number again. <a href="/${meta.slug}/hunts/${esc(h.nextYear.code)}/">See the ${esc(h.nextYear.year)} hunt</a>.`;
+  if (cancelledOf(h)) return `${esc(what)} Find another hunt in the ${list}.`;
+  const note = String((h.features && h.features.plan_for_note) || '');
+  if (/old hunt code/i.test(note)) return `${esc(what + season)} ${esc(meta.agencyShort)} uses new hunt numbers for the next season${end && end >= today ? '' : ', so this page is kept for its draw history'}. Find the new hunt in the ${list}.`;
+  if (/its own record/i.test(note)) return `${esc(what + season)} The next season has its own page. Find it in the ${list}.`;
+  return `${esc(what + season)}${h.over && end ? ` ${esc(meta.agencyShort)} has not printed a newer season under this hunt number.` : ''} See this year’s hunts in the ${list}.`;
+}
+
+/** On the newer year's page, when the season before it isn't over: where to find that one. */
+function olderSeasonNote(meta, h, today) {
+  const o = h.current === false ? null : stillOpen(h, today);
+  if (!o) return '';
+  const href = o.code ? `/${meta.slug}/hunts/${o.code}/` : '#other-years';
+  return `<p class="callout">This page shows the ${esc(h.year)} hunt. The ${esc(o.year)} season under the same number isn’t over yet: it runs to ${esc(fmtDate(o.end))}. <a href="${esc(href)}">See the ${esc(o.year)} season</a>.</p>`;
+}
 
 function sourceCard(meta, h) {
   const src = shownSource(h);
@@ -224,7 +265,7 @@ function sourceCard(meta, h) {
     line: paid ? null : text,
     note: paid ? PAID_LINE_NOTE : '',
     url: rec && rec.url,
-    title: (rec && rec.title) || src.file,
+    title: sourceTitle(rec && rec.title, src.file),
     where: [src.page != null ? `page ${src.page}` : null, rec && /^\d{4}-\d{2}-\d{2}/.test(String(rec.published || '')) ? `published ${fmtDate(rec.published)}` : null],
     more: n > 1 ? `This hunt has ${n} printed lines; this is the first.` : '',
   });
@@ -483,7 +524,9 @@ function drawCards(site, meta, h, draws) {
   });
   const cards = sorted
     .map((a) => {
-      const d = byId.get(a.draw_id) || {};
+      const drawn = byId.get(a.draw_id) || {};
+      // A closing date the agency prints for this hunt alone stands in place of the drawing's (California's special hunts).
+      const d = a.apply_close && (a.apply_close.date || a.apply_close.as_printed) ? { ...drawn, apply_close: a.apply_close } : drawn;
       const name = d.name || a.draw_id;
       const results = d.results && typeof d.results === 'object' ? d.results : null;
       return `<div class="info-card"><p class="info-kicker">${esc(shown(d.season_year != null ? `${d.season_year} season` : null, 'Draw'))}${d.status ? ` · ${esc(d.status)}` : ''}</p>
@@ -589,7 +632,7 @@ function otherYearsBlock(meta, h) {
   const ys = Array.isArray(h.otherYears) ? h.otherYears : [];
   if (!ys.length) return '';
   const rows = ys.flatMap((y) => (y.lines || []).map((l) => ({ year: y.year, l })));
-  return `<h2 class="h-sub">Other years</h2>
+  return `<h2 class="h-sub" id="other-years">Other years</h2>
 <p>${esc(meta.agencyShort)} also printed this hunt number for ${esc(ys.map((y) => y.year).join(', '))}. This page shows the ${esc(h.year)} hunt; the other year's season and tags are below, as printed.</p>
 <div class="table-scroll"><table class="table table-compact"><thead><tr><th>Year</th><th>Season</th><th>Tags</th><th>Bag limit</th></tr></thead><tbody>${rows
     .map(({ year, l }) => `<tr><td>${esc(year)}</td><td>${esc(seasonSummary(l))}</td><td>${esc(tagsSummary(l))}</td><td>${esc(shown(l.bag_limit))}</td></tr>`)
@@ -639,7 +682,7 @@ ${actionRow({
     slug: meta.slug, st: meta.st, huntId: `w:${meta.slug}:${h.code}`, record: at ? at[1] : null, draw, apply, agency: meta.agencyShort,
     regs: rec && rec.url ? { url: rec.url, page: src.page } : null,
   })}
-${checkedLine(rec && rec.retrieved ? fmtDate(rec.retrieved) : null, rec && rec.url ? [{ url: rec.url, title: rec.title || src.file, page: src.page ?? null, year: h.year }] : [], { url: meta.agencyUrl, name: meta.agency })}`;
+${checkedLine(rec && rec.retrieved ? fmtDate(rec.retrieved) : null, rec && rec.url ? [{ url: rec.url, title: sourceTitle(rec.title, src.file), page: src.page ?? null, year: h.year }] : [], { url: meta.agencyUrl, name: meta.agency })}`;
 }
 
 export function huntPageParts({ site, meta, hunt: h, draws, costs = null, today = new Date().toISOString().slice(0, 10) }) {
@@ -687,7 +730,7 @@ export function huntPageParts({ site, meta, hunt: h, draws, costs = null, today 
   const noDate = h.kind === 'draw' || code ? { label: 'Next deadline', value: null, sub: h.current === false ? '' : 'See how to apply below' } : null;
   const set = costs && costs.hunts && costs.hunts[h.code] ? costs.sets[costs.hunts[h.code][0]] : null;
   // Each residency's own drawings, with a drawing that comes first (Montana's nonresident combination license).
-  const drawsOf = (r) => [...new Set([...(h.draws || []).map((x) => x.draw_id), ...(set ? set[r].draws : [])])].map((x) => byId.get(x)).filter((d) => d && drawFor(d, r));
+  const drawsOf = (r) => huntDraws([...(h.draws || []), ...(set ? set[r].draws.map((x) => ({ draw_id: x })) : [])], byId).filter((d) => drawFor(d, r));
   const agencyWords = 'No drawing. The agency’s words are below';
   const shut = { R: (closed.R && !obtainOf(h, 'R')) || !!(set && set.R.closed), NR: (closed.NR && !obtainOf(h, 'NR')) || !!(set && set.NR.closed) };
   // The hunt's own drawings come first; one that comes before them counts only when the hunt has none of its own.
@@ -712,7 +755,7 @@ export function huntPageParts({ site, meta, hunt: h, draws, costs = null, today 
   const facts = [
     ['Hunt type', kind],
     ...(parts.length > TILE_LINES || (parts.length < 2 && cut(season)) ? [['Season', parts.join('; ')]] : []),
-    ['What you can take', [legal, h.bag_limit].filter((x, i, l) => !isBlank(x) && l.indexOf(x) === i).map((x, i, l) => (i < l.length - 1 ? String(x).replace(/\.$/, '') : x)).join('. ') || null],
+    ['What you can take', [legal, bagCode(h.bag_limit) ? (isBlank(legal) ? h.bag_limit : null) : h.bag_limit].filter((x, i, l) => !isBlank(x) && l.indexOf(x) === i).map((x, i, l) => (i < l.length - 1 ? String(x).replace(/\.$/, '') : x)).join('. ') || null],
     ...(cut(weapon) ? [[weapons.length > 1 ? 'Weapons' : 'Weapon', weapon]] : []),
     ...(cut(tagsFact()) ? [[`${h.year} tags`, tagsFact()]] : []),
     ...(cut(who) ? [['Who can apply', who]] : []),
@@ -722,7 +765,7 @@ export function huntPageParts({ site, meta, hunt: h, draws, costs = null, today 
   ];
   const steps = stepsBlock(meta, h);
   const apply = drawsBlock(site, meta, h, draws);
-  const flags = [cancelled ? 'Cancelled' : null, youthOnly ? 'Youth only' : null, h.closed_to_nonresidents === true && !/residents? only/i.test(String(who || '')) ? 'Residents only' : null, h.current === false ? `${h.year} hunt number` : null].filter(Boolean);
+  const flags = [cancelled ? 'Cancelled' : null, youthOnly ? 'Youth only' : null, h.closed_to_nonresidents === true && !/residents? only/i.test(String(who || '')) ? 'Residents only' : null, h.current === false ? `${h.year} hunt` : null].filter(Boolean);
 
   // Under the strip: what to do with this hunt, and what it costs. An earlier year's hunt number has neither.
   const top = h.current === false ? '' : topBlock(meta, h, { costs, draw: set ? ['R', 'NR'].some((r) => !set[r].closed && set[r].kind === 'draw') : h.kind === 'draw', apply: cancelled || h.kind === 'closed' || (shut.R && shut.NR) ? null : obtain || h.kind === 'registration' || (h.kind === 'general' && seasonEnd(h) && seasonEnd(h) < today) ? 'visit' : 'apply' });
@@ -736,11 +779,12 @@ ${HUNT_TOP_ASSETS}${unitMap ? '\n<link rel="stylesheet" href="/western-map.css">
 ${glance}
 <section class="section section-tight hunt-body"><div class="wrap state-layout">
   <div class="hunt-main">
-    ${h.current === false ? '' : cancelledBox(cancelled, meta.agencyShort)}
+    ${cancelledBox(cancelled, meta.agencyShort)}
+    ${olderSeasonNote(meta, h, today)}
     ${top}
     ${jumpLinks([['details', 'Details'], ['hunt-paid', 'Draw odds'], apply && ['apply', 'How to apply'], steps && ['before', 'What you need first'], ['sources', 'Sources']])}
     ${flags.length ? `<div class="hunt-chips">${flags.map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</div>` : ''}
-    ${h.current === false ? `<p class="callout">This is ${esc(meta.name)}'s ${esc(h.year)} hunt number. ${esc(meta.agencyShort)} uses new hunt numbers for the current season, so this page is kept for its draw history. Find the current hunt in the <a href="/${meta.slug}/hunts/">${esc(meta.name)} hunt list</a>.</p>` : ''}
+    ${h.current === false ? `<p class="callout">${earlierNote(meta, h, today)}</p>` : ''}
     ${chartCard({ title: 'Season', body: cancelled ? '' : seasonStrip(isoRanges(seasonRows(h))) })}
     ${h.current === false ? '' : tagCompare({ bins: meta.tagBins && meta.tagBins[h.species], tags: h.tags_total, species: h.species, state: meta.name })}
     ${sourceCard(meta, h)}
@@ -749,6 +793,7 @@ ${glance}
     ${factsList(facts)}
     ${nullReasons(meta, h)}
     ${closedNote && typeof closedNote.text === 'string' ? `<p class="small">${esc(closedNote.text)}</p>` : ''}
+    ${notesBlock(meta, h)}
     ${seasonsTable(meta, h)}
     ${tagLinesBlock(meta, h)}
     ${wholeHuntBlock(meta, h)}
