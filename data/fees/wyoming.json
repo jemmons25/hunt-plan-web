@@ -1,0 +1,161 @@
+{
+  "state": "wyoming",
+  "checked": "2026-12-25",
+  "items": [
+    {
+      "cost_ids": [
+        "WY-COST-001",
+        "WY-COST-002",
+        "WY-COST-003",
+        "WY-COST-004",
+        "WY-COST-005",
+        "WY-COST-006",
+        "WY-COST-007",
+        "WY-COST-008",
+        "WY-COST-009",
+        "WY-COST-010",
+        "WY-COST-011",
+        "WY-COST-012",
+        "WY-COST-013",
+        "WY-COST-014",
+        "WY-COST-015",
+        "WY-COST-016",
+        "WY-COST-017",
+        "WY-COST-018",
+        "WY-COST-019",
+        "WY-COST-020",
+        "WY-COST-021",
+        "WY-COST-022",
+        "WY-COST-023",
+        "WY-COST-024",
+        "WY-COST-025",
+        "WY-COST-026",
+        "WY-COST-027",
+        "WY-YOUTH-R-ELK",
+        "WY-YOUTH-R-ELK-COWCALF",
+        "WY-YOUTH-R-DEER",
+        "WY-YOUTH-R-DEER-DOEFAWN",
+        "WY-YOUTH-R-ANTELOPE",
+        "WY-YOUTH-R-ANTELOPE-DOEFAWN",
+        "WY-YOUTH-R-EWELAMB",
+        "WY-YOUTH-NR-ELK",
+        "WY-YOUTH-NR-ELK-COWCALF",
+        "WY-YOUTH-NR-DEER",
+        "WY-YOUTH-NR-DEER-DOEFAWN",
+        "WY-YOUTH-NR-ANTELOPE",
+        "WY-YOUTH-NR-ANTELOPE-DOEFAWN",
+        "WY-YOUTH-NR-EWELAMB"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": true,
+      "quote": "Fees must be paid in full by Visa, MasterCard or Discover when the application is submitted. Unsuccessful applicants will receive a credit applied back to the original card used for the submission of the online application.",
+      "source_url": "https://wgfd.wyo.gov/media/34444/download",
+      "page": 1,
+      "note": "Every drawn license is paid in full up front. Nonresident special elk is $1,950 + $15. Not drawn: license price goes back to the card."
+    },
+    {
+      "cost_ids": [
+        "WY-COST-032",
+        "WY-COST-033"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "A nonrefundable application fee of $5 for big game and wild bison is included in the amount to be remitted for each license applied for in the initial license drawing.",
+      "source_url": "https://wgfd.wyo.gov/media/34444/download",
+      "page": 3,
+      "note": "Nonresident fee is $15 (p.4). Turkey has no application fee."
+    },
+    {
+      "cost_ids": [
+        "WY-COST-047",
+        "WY-COST-048",
+        "WY-COST-049",
+        "WY-COST-050"
+      ],
+      "draw_ids": [
+        "WY-NR-TURKEY-SPRING-2027",
+        "WY-R-TURKEY-SPRING-2027",
+        "WY-NR-TURKEY-FALL-2027",
+        "WY-R-TURKEY-FALL-2027"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": true,
+      "quote": "Fees must be paid in full by Visa, MasterCard or Discover when the application is submitted. Unsuccessful applicants will receive a credit applied back to the original card used for the submission of the online application.",
+      "source_url": "https://wgfd.wyo.gov/media/34444/download",
+      "page": 1,
+      "note": "Limited quota turkey. General turkey is charged at purchase."
+    },
+    {
+      "cost_ids": [
+        "WY-COST-034",
+        "WY-COST-035",
+        "WY-COST-036",
+        "WY-COST-037",
+        "WY-COST-038"
+      ],
+      "draw_ids": [
+        "WY-POINTS-NR-EDA-2027",
+        "WY-POINTS-MOOSE-SHEEP-2027"
+      ],
+      "charged": "at purchase",
+      "refundable_if_not_drawn": false,
+      "quote": "There is no application fee to purchase a preference point only.",
+      "source_url": "https://wgfd.wyo.gov/media/34444/download",
+      "page": 12,
+      "note": "Chapter 44 Section 21: points are not refunded after issuance except as that section allows."
+    },
+    {
+      "cost_ids": [
+        "WY-COST-039",
+        "WY-COST-040",
+        "WY-COST-051",
+        "WY-COST-052",
+        "WY-COST-053"
+      ],
+      "charged": "not stated",
+      "refundable_if_not_drawn": null,
+      "quote": "Customers may elect to have the cost of a preference point withheld from their refund following an unsuccessful draw result, point will be valid for the following year’s draw application.",
+      "source_url": "https://wgfd.wyo.gov/media/34444/download",
+      "page": 1,
+      "note": "When the point option is chosen on a nonresident application, the point price is kept out of the refund if not drawn. Otherwise paid when bought in the point window."
+    },
+    {
+      "cost_ids": [
+        "WY-COST-028",
+        "WY-COST-029",
+        "WY-COST-030",
+        "WY-COST-031",
+        "WY-COST-041",
+        "WY-COST-042",
+        "WY-COST-043",
+        "WY-COST-044",
+        "WY-COST-045",
+        "WY-COST-046",
+        "WY-COST-054",
+        "WY-COST-055",
+        "WY-YOUTH-R-ARCHERY",
+        "WY-YOUTH-NR-ARCHERY",
+        "WY-BIRD-R-12-MONTH",
+        "WY-BIRD-NR-YOUTH",
+        "WY-PHEASANT-PERMIT-R",
+        "WY-PHEASANT-PERMIT-NR"
+      ],
+      "charged": "at purchase",
+      "refundable_if_not_drawn": null,
+      "quote": "Licenses, permits, stamps, tags, preference points or competitive raffle chances issued under Title 23, Wyoming Statutes or this regulation become the permanent property of the licensee and shall not be cancelled, reserved for a future season or any fee refunded after issuance, except as specified in this section",
+      "source_url": "https://wgfd.wyo.gov/media/34010/download",
+      "page": 32
+    },
+    {
+      "draw_ids": [
+        "WY-SUPERTAG-2027",
+        "WY-SUPERTAG-2028"
+      ],
+      "charged": "at purchase",
+      "refundable_if_not_drawn": false,
+      "quote": "Super Tag and Super Tag Trifecta raffle ticket purchases are not refundable.",
+      "source_url": "https://wgfd.wyo.gov/media/34444/download",
+      "page": 14
+    }
+  ]
+}

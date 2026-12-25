@@ -17,9 +17,12 @@ import { joinBundle, groupOf, groupsForProfile } from '/engine/western/adapter.j
 import {
   LOCAL_PROFILE, LOCAL_SETTINGS, KIND_WORDS, MAX_HUNTERS, LONG_YEARS, US_STATES,
   stateAccess, partUrls, mergeParts, huntHref, reasonsShown, splitLong, pointInputs, sameNames, withPoint, readPointValue,
+  PARTY_METHOD, partyRuleWords, partySizes, partySizeWords, readAge, startStates, upcomingFirst,
 } from './western-plan-lib.js';
 import { drawCalendar, drawWindows, huntCostChart, planPreview, pointFeeChart, stateCostChart, timelineChart, timelineRows } from './planner-charts.js';
 import { compactDraw, nextDates, seriesOf, whenHTML } from './species-dates.js';
+import { shortDate } from './deadlines-core.js';
+import { plainGaps, plainText } from './plain-text.js';
 import { antlerlessOnly, hasTagPrice, insteadOf, mixSuggestions, pricesByDraw, readyBundle } from './western-plan-lib.js';
 
 const readLocal = (k, fb) => { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } };
@@ -67,7 +70,8 @@ async function init(root) {
   const checked = profile ? E.validateProfile(profile) : { profile: null, problems: [] };
   profile = checked.profile && !checked.problems.length ? checked.profile : E.createProfile();
   if (!profile.hunters.length) E.addHunter(profile, { name: 'Me', home_state: null, weapons: ['rifle'] });
-  const settings = { states: ready.slice(0, 3).map((s) => s.slug), party: profile.parties.length > 0, ...readLocal(LOCAL_SETTINGS, {}) };
+  // Nothing is ticked that nobody chose: only the home state and the states with points (My Points).
+  const settings = { states: startStates(ready, profile.hunters), party: profile.parties.length > 0, ...readLocal(LOCAL_SETTINGS, {}) };
   settings.states = (settings.states || []).filter((s) => index.states && index.states[s]);
   root.removeAttribute('aria-busy');
 
@@ -141,6 +145,7 @@ async function init(root) {
             ${profile.hunters.length < MAX_HUNTERS ? '<button type="button" class="btn btn-sm hp-btn-quiet" data-add-hunter>Add a hunter</button>' : ''}
             ${profile.hunters.length > 1 ? `<label class="hp-check"><input type="checkbox" name="party"${settings.party ? ' checked' : ''}> Plan us as one party (apply together where the state allows it)</label>` : ''}
           </div>
+          ${profile.hunters.length > 1 ? `<div class="wp-party" role="status">${settings.party ? partySizeHTML() : ''}</div>` : ''}
         </fieldset>
         <div class="hp-row">
           <button type="submit" class="btn btn-accent">Build my plan</button>
@@ -195,7 +200,7 @@ async function init(root) {
       <div class="hp-grid">
         <label>Name<input name="h-name" data-hunter="${id}" value="${esc(h.name)}" maxlength="60" autocomplete="off"></label>
         <label>Home state<select name="h-home" data-hunter="${id}"><option value="">Choose…</option>${US_STATES.map(([c, n]) => `<option value="${c}"${h.home_state === c ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
-        <label>Age (optional)<input name="h-age" data-hunter="${id}" type="number" min="0" max="120" inputmode="numeric" value="${h.age ?? ''}"></label>
+        <label>Age (optional)<input name="h-age" data-hunter="${id}" type="number" min="0" max="120" step="1" inputmode="numeric" value="${h.age ?? ''}"></label>
       </div>
       <div class="hp-checks wp-chips" role="group" aria-label="Weapons">
         ${E.WEAPONS.map((w) => `<label class="hp-check"><input type="checkbox" name="h-weapon" data-hunter="${id}" value="${esc(w)}"${h.weapons.includes(w) ? ' checked' : ''}> ${esc(w)}</label>`).join('')}
@@ -213,12 +218,38 @@ async function init(root) {
     </div>`;
   }
 
+  /** Each state's party limit for the animals picked, with a warning where this party is too big. Free. */
+  function partyLimits() {
+    const size = profile.hunters.length;
+    return settings.states.map((slug) => ({ name: bySlug[slug].name, slug, rows: metas.get(slug) ? partySizes(metas.get(slug), profile.preferences.species, size, E) : [] })).filter((x) => x.rows.length);
+  }
+  function partySizeHTML() {
+    const size = profile.hunters.length;
+    const all = partyLimits();
+    if (!all.length) return '<p class="hf-hint">Pick your states and animals to see how many hunters each state lets apply together.</p>';
+    const over = all.map((x) => ({ ...x, rows: x.rows.filter((r) => r.over) })).filter((x) => x.rows.length);
+    const line = (x) => `<li><strong>${esc(x.name)}:</strong> ${esc(partySizeWords(x.rows))}. <a href="/${esc(x.slug)}/draws/">Draw rules</a></li>`;
+    return `${over.length ? `<div class="callout hp-warn"><strong>Your party of ${size} is too big for ${esc(over.map((x) => x.name).join(', '))}.</strong> Split into smaller groups or apply alone there.</div>` : ''}
+      <p class="wp-sub">Most hunters on one application</p><ul class="small wp-party-list">${all.map(line).join('')}</ul>`;
+  }
+
   function hunterOf(id) { return profile.hunters.find((h) => h.id === id); }
 
   function update(id, changes) {
     try { E.updateHunter(profile, id, changes); } catch (err) { toast(err.message, 'error'); return false; }
     persist();
     return true;
+  }
+
+  /** A message right under the box, which stays as typed until it is put right. Nothing wrong is ever saved. */
+  function fieldError(input, text) {
+    const label = input.closest('label');
+    let p = label.querySelector('.wp-field-error');
+    if (!text) { if (p) p.remove(); input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); return; }
+    if (!p) { p = document.createElement('span'); p.className = 'wp-field-error'; p.id = `wp-err-${Math.random().toString(36).slice(2, 8)}`; p.setAttribute('role', 'alert'); label.append(p); }
+    p.textContent = text;
+    input.setAttribute('aria-invalid', 'true');
+    input.setAttribute('aria-describedby', p.id);
   }
 
   function readPrefs() {
@@ -268,6 +299,8 @@ async function init(root) {
     if (!readPrefs()) return;
     const status = root.querySelector('.pl-status');
     const out = root.querySelector('.pl-out');
+    const wrong = root.querySelector('.pl-setup [aria-invalid="true"]');
+    if (wrong) { setStatus(status, 'Fix the box marked in red first.', 'error'); wrong.closest('details:not([open])')?.setAttribute('open', ''); focusEl(wrong); return; }
     const { problems } = E.validateProfile(profile);
     if (problems.length) { setStatus(status, problems.join(' '), 'error'); return; }
     if (!settings.states.length) { setStatus(status, 'Choose at least one state.', 'error'); focusEl(root.querySelector('[name=state]')); return; }
@@ -333,7 +366,7 @@ async function init(root) {
     out.removeAttribute('aria-busy');
     renderPlan(last);
     showBuilt();
-    setStatus(status, [failed.length ? `Could not load: ${failed.join(', ')}.` : '', signedIn ? 'Plan built. Your entries are saved to your account.' : 'Plan built. Your entries are saved in this browser.'].filter(Boolean).join(' '), failed.length ? 'error' : 'success');
+    setStatus(status, [failed.length ? `Could not load: ${failed.join(', ')}.` : '', `Plan built. Your hunters, points and choices are kept ${signedIn ? 'in your account' : 'in this browser'}. The plan itself is not: next time, press “Build my plan” again.`].filter(Boolean).join(' '), failed.length ? 'error' : 'success');
     if (signedIn) { clearTimeout(saveTimer); saveAccount(); }
     focusEl(root.querySelector('#wp-out-h'));
   }
@@ -363,12 +396,20 @@ async function init(root) {
     return href ? `<a class="hp-code" href="${esc(href)}">${esc(code)}</a>` : `<span class="hp-code">${esc(code)}</span>`;
   }
 
+  /** A drawing's name and dates in one line, passed dates said to be passed. */
   function deadlineText(d) {
     if (!d) return '';
-    const when = d.apply_close ? `${d.apply_open ? `${d.apply_open} to ` : ''}${d.apply_close}` : (d.apply_open ? `opens ${d.apply_open}` : '');
+    const today = last ? last.today : todayIso();
+    const day = (x) => (/^\d{4}-\d{2}-\d{2}$/.test(x || '') ? shortDate(x) : x || '');
     const lp = d.last_published;
-    const last = lp ? `last published ${typeof lp === 'object' ? [lp.apply_close, lp.as_printed ? `(${lp.as_printed})` : ''].filter(Boolean).join(' ') : lp}` : '';
-    return [d.name || d.draw_id, when, d.status, d.as_printed, last].filter(Boolean).join(' · ');
+    const lastDay = lp ? day(typeof lp === 'object' ? lp.apply_close : lp) : '';
+    const past = d.apply_close && d.apply_close < today;
+    let when = '';
+    if (past) when = `closed ${day(d.apply_close)}; the next dates aren’t listed yet`;
+    else if (d.apply_close) when = `apply ${d.apply_open && d.apply_open > today ? `${day(d.apply_open)} to` : 'by'} ${day(d.apply_close)}`;
+    else if (d.apply_open) when = `${d.apply_open > today ? 'opens' : 'opened'} ${day(d.apply_open)}`;
+    else when = d.as_printed ? plainText(d.as_printed) : /over the counter/.test(d.status || '') ? 'sold over the counter, no deadline printed' : lastDay ? 'new dates aren’t out yet' : 'no deadline printed';
+    return [d.name || 'Drawing', when, lastDay ? `last deadline ${lastDay}` : ''].filter(Boolean).join(' · ');
   }
 
   function chanceHTML(l, locked) {
@@ -481,7 +522,7 @@ async function init(root) {
       section('Choices to make', st.choices.length ? list(st.choices.map((c) => c.words)) : ''),
       section('Same-year rules', st.same_year_rules_in_words.length ? list(st.same_year_rules_in_words.map((r) => r.words).filter(Boolean)) : ''),
       section('Application limits', st.application_limits.length ? list(st.application_limits.map((r) => [r.words, r.applies_to].filter(Boolean).join(' '))) : ''),
-      section('Deadlines, in date order', st.deadlines.length ? `<ol class="wp-deadlines">${st.deadlines.map((d) => `<li><strong>${esc(stName(d.state))}</strong> ${esc(deadlineText(d))}</li>`).join('')}</ol>` : ''),
+      section('Deadlines, soonest first', st.deadlines.length ? `<ol class="wp-deadlines">${upcomingFirst(st.deadlines, last.today).map((d) => `<li><strong>${esc(stName(d.state))}</strong> ${esc(deadlineText(d))}</li>`).join('')}</ol>` : ''),
       section('What it costs', costSummaryHTML(st.cost, anyLocked)),
       section('Over your budget', st.over_budget.length ? list(st.over_budget.map((o) => o.words)) : ''),
     ].join('');
@@ -554,7 +595,9 @@ async function init(root) {
       }
     }
     if (!rows.length) return '';
-    rows.sort((a, b) => a.sort.localeCompare(b.sort) || stName(a.st).localeCompare(stName(b.st)) || (b.price ? b.price.hunts : 0) - (a.price ? a.price.hunts : 0));
+    // A drawing whose next date isn't out (only a passed one is known) comes after every date still ahead.
+    const passed = (x) => (x.status === 'last' || x.status === 'none' ? 1 : 0);
+    rows.sort((a, b) => passed(a) - passed(b) || a.sort.localeCompare(b.sort) || stName(a.st).localeCompare(stName(b.st)) || (b.price ? b.price.hunts : 0) - (a.price ? a.price.hunts : 0));
     const cell = (x) => (x.kind === 'points only' ? pointPriceHTML(x.m, x, x.res)
       : x.price && x.price.prices.length ? x.price.prices.map((p) => priceHTML(p, species, x.price.prices.length > 1)).join('') : '<div class="sd-price"><span>No price recorded for this one.</span></div>');
     // Montana's fee page adds an application fee its combination line does not include.
@@ -565,7 +608,7 @@ async function init(root) {
     const rest = rows.filter((x) => !x.main);
     const cap = species.charAt(0).toUpperCase() + species.slice(1);
     return `<section class="sd" aria-label="${esc(cap)} deadlines and prices"><h4>${esc(cap)}: deadlines and prices</h4>
-      <p class="small">Soonest first. Prices add the licenses, fees and tag from each agency’s latest printed fees.</p>
+      <p class="small">Soonest first; drawings with no new date yet are at the end. Prices add the licenses, fees and tag from each agency’s latest printed fees.</p>
       ${main.length ? table(main, `${cap} deadlines and prices`) : '<p class="pl-na">No main drawing for this animal in your states.</p>'}
       ${rest.length ? `<details class="wp-more"><summary>Raffles, landowner, leftover and other special ${esc(species)} tags (${rest.length})</summary>${table(rest, `Special ${species} tags`)}</details>` : ''}
     </section>`;
@@ -601,8 +644,10 @@ async function init(root) {
     return Object.values(last.bundles).map((b) => {
       const m = metas.get(bySt[b.state].slug);
       const systems = ((m && m.planner && m.planner.point_systems) || []);
-      const dl = drawsOf(b).sort((a, c) => String(a.apply_close || '9999').localeCompare(String(c.apply_close || '9999')));
+      const dl = upcomingFirst(drawsOf(b), last.today);
       const limits = [...((m.planner && m.planner.same_year_limits) || []), ...((m.planner && m.planner.application_limits) || [])].map((l) => l.agency_words || (l.source && l.source.quote) || l.words).filter(Boolean);
+      const gaps = plainGaps(m.planner && m.planner.gaps);
+      const sizes = partySizes(m, last.species, profile.hunters.length, E);
       return `<details class="wp-state"><summary><strong>${esc(stName(b.state))}</strong> <span class="small">${esc(b.agency)}</span></summary>
         <h3>Point systems</h3>
         <ul class="wp-systems">${systems.map((s) => {
@@ -611,12 +656,13 @@ async function init(root) {
             <p class="small">${esc(E.modelFor(s).describe(s, b.agency))}</p>
             ${bw && bw.allowed ? `<p class="small"><strong>Buy a point without applying:</strong> ${esc(bw.words || 'allowed')}${bw.fee_resident != null ? ` · resident fee ${esc(bw.fee_resident)}` : ''}${bw.fee_nonresident != null ? ` · nonresident fee ${esc(bw.fee_nonresident)}` : ''}</p>` : ''}
             ${s.waiting_period_years ? `<p class="small"><strong>Waiting period:</strong> ${esc(s.waiting_period_years)} years after drawing.</p>` : ''}
-            ${s.party_rule && (s.party_rule.method || s.party_rule.words) ? `<p class="small"><strong>Party applications:</strong> ${esc(s.party_rule.words || s.party_rule.method)}</p>` : ''}
+            ${partyRuleWords(s.party_rule, plainText) ? `<p class="small"><strong>Party applications:</strong> ${esc(partyRuleWords(s.party_rule, plainText))}</p>` : ''}
           </li>`;
         }).join('')}</ul>
+        ${sizes.length ? `<h3>Applying as a party</h3><p class="small">${esc(partySizeWords(sizes).replace(/^./, (c) => c.toUpperCase()))}.</p>` : ''}
         ${dl.length ? `<h3>Draw deadlines for these hunts</h3><ol class="wp-deadlines">${dl.map((d) => `<li>${esc(deadlineText(d))}</li>`).join('')}</ol>` : ''}
         ${limits.length ? `<h3>Same-year rules</h3>${list(limits.map((w) => `${b.agency}: "${w}"`), 'small')}` : ''}
-        ${(m.planner && m.planner.gaps || []).length ? `<h3>Not published by ${esc(b.agency)}</h3>${list(m.planner.gaps.map((g) => (typeof g === 'string' ? g : g.words || g.what || JSON.stringify(g))), 'small')}` : ''}
+        ${gaps.length ? `<h3>What ${esc(b.agency)} does not publish</h3>${list(gaps, 'small')}` : ''}
       </details>`;
     }).join('');
   }
@@ -632,10 +678,16 @@ async function init(root) {
       ${Object.values(plan.hunts_year_notes || {}).length ? list(Object.values(plan.hunts_year_notes), 'small') : ''}
       ${empty.length ? `<p class="small">No ${esc(last.species.join(', '))} hunts in ${esc(empty.join(', '))}.</p>` : ''}
       ${plan.hunters.map((H, i) => hunterPlanHTML(H, suggestions[i], plan, i === 0 ? calendar : '')).join('')}
-      ${plan.parties.map((p) => `<section class="pl-party"><h3>${esc(p.name)}: applying together</h3>${isLockedAll() ? lockBox('Party plan', ['Hunts the whole party can draw this year, with party points by each state’s rule'], 'h4') : (p.short_term.length ? `<ul class="pl-apps">${p.short_term.map((l) => lineHTML(l, { planYear: plan.plan_year, extra: `<span class="small">${esc(l.party_points && l.party_points.points !== null && l.party_points.points !== undefined ? `Party points: ${l.party_points.points} (${l.party_points.rule})` : (l.party_points && l.party_points.reason) || '')}${l.weapon_note ? ` · ${esc(l.weapon_note)}` : ''}</span>` })).join('')}</ul>` : '<p class="pl-na">No hunt the whole party can draw this year with these choices.</p>')}</section>`).join('')}
+      ${plan.parties.map((p) => `<section class="pl-party"><h3>${esc(p.name)}: applying together</h3>${isLockedAll() ? lockBox('Party plan', ['Hunts the whole party can draw this year, with party points by each state’s rule'], 'h4') + partySizeHTML() : (p.short_term.length ? `<ul class="pl-apps">${p.short_term.map((l) => lineHTML(l, { planYear: plan.plan_year, extra: `<span class="small">${esc(l.party_points && l.party_points.points !== null && l.party_points.points !== undefined ? `Party points: ${l.party_points.points} (${PARTY_METHOD[l.party_points.rule] || 'by the state’s rule'})` : (l.party_points && l.party_points.reason) || '')}${l.weapon_note ? ` · ${esc(l.weapon_note)}` : ''}</span>` })).join('')}</ul>` : '<p class="pl-na">No hunt the whole party can draw this year with these choices.</p>')}</section>`).join('')}
       <h2 class="h-sub">Your states</h2>
       ${statesPanelHTML()}
       <details class="pl-why"><summary>How HuntPlan works these out</summary>${list(Object.values(plan.rules || {}), 'small')}</details>`;
+    plainNodes(out);
+  }
+  /** The last guard: no code word, "undefined" or "null" from a record or the engine ever reaches the page as it is. */
+  function plainNodes(el) {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) { const n = walk.currentNode; const t = plainText(n.data); if (t !== n.data) n.data = t; }
   }
   const isLockedAll = () => Object.keys(last.bundles).every(isLocked);
 
@@ -657,23 +709,25 @@ async function init(root) {
     if (t.name === 'species') { readPrefs(); const v = t.value; render(); focusEl(root.querySelector(`[name=species][value="${CSS.escape(v)}"]`)); return; }
     if (t.dataset.points !== undefined) {
       const v = readPointValue(t.value);
-      if (!v.ok) { // the box goes back to the points that are kept
-        toast(v.error, 'error');
-        t.value = t.defaultValue;
-        t.focus();
-        return;
-      }
+      if (!v.ok) { fieldError(t, v.error); return; }
+      fieldError(t, '');
       t.defaultValue = t.value;
       const h = hunterOf(hid);
       update(hid, { points: withPoint(h.points, t.dataset.st, t.dataset.sys, t.dataset.sp || null, v.value) });
       return;
     }
-    if (!hid) { if (['month', 'style', 'certainty', 'strategy', 'budget', 'party'].includes(t.name)) readPrefs(); return; }
+    if (!hid) { if (['month', 'style', 'certainty', 'strategy', 'budget', 'party'].includes(t.name)) readPrefs(); if (t.name === 'party') root.querySelector('.wp-party').innerHTML = settings.party ? partySizeHTML() : ''; return; }
     const h = hunterOf(hid);
     if (!h) return;
     if (t.name === 'h-name') update(hid, { name: t.value });
     else if (t.name === 'h-home') { update(hid, { home_state: t.value || null }); render(); focusEl(root.querySelector(`[name=h-home][data-hunter="${CSS.escape(hid)}"]`)); }
-    else if (t.name === 'h-age') update(hid, { age: t.value === '' ? null : Number(t.value) });
+    else if (t.name === 'h-age') {
+      const a = readAge(t.value, t.validity.badInput);
+      if (!a.ok) { fieldError(t, a.error); return; }
+      fieldError(t, '');
+      t.defaultValue = t.value;
+      update(hid, { age: a.value });
+    }
     else if (t.name === 'h-weapon') update(hid, { weapons: [...root.querySelectorAll(`[name=h-weapon][data-hunter="${CSS.escape(hid)}"]:checked`)].map((x) => x.value) });
     else if (t.name === 'h-youth') update(hid, { youth: t.checked });
     else if (t.name === 'h-alien') update(hid, { nonresident_alien: t.checked });

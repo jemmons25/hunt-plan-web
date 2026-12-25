@@ -1,0 +1,3216 @@
+{
+ "slug": "arizona",
+ "state": "Arizona",
+ "st": "AZ",
+ "generatedBy": "scripts/build-registry.mjs",
+ "filesRead": 321,
+ "sources": [
+  {
+   "id": "gis-usfs-recreation-camp-trailhead-az",
+   "title": "USFS Recreation Opportunities: campgrounds, dispersed camping and trailheads (Arizona box)",
+   "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0/query?where=markeractivity%20IN%20%28%27Campground%20Camping%27%2C%27Trailhead%27%2C%27Dispersed%20Camping%27%2C%27Horse%20Camping%27%2C%27Group%20Camping%27%29&geometry=-114.82,31.33,-109.04,37.01&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=recareaname,forestname,markeractivity,open_season_start,open_season_end,recareaurl,openstatus,feedescription&outSR=4326&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T19:14:08Z",
+   "sha256": "d5ea9f24bf393c45720cd6bfc21df96c7c6c0edf143c56babc206376780b6c62",
+   "bytes": 157023,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_usfs_recreation_camp_trailhead_az.geojson"
+  },
+  {
+   "id": "gis-usfs-wilderness-az",
+   "title": "Forest Service national wilderness areas (Arizona box)",
+   "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_Wilderness_01/MapServer/0/query?where=1%3D1&geometry=-114.82,31.33,-109.04,37.01&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=wildernessname,gis_acres,boundarystatus,wid&outSR=4326&geometryPrecision=6&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T19:14:02Z",
+   "sha256": "e988606ff9e60a4cc8414a47ac29b490989c1bf9b215d9f73dbe5f14aa314bd3",
+   "bytes": 2963664,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_usfs_wilderness_az.geojson"
+  },
+  {
+   "id": "gis-azgfd-gmu-item",
+   "title": "ArcGIS item record of AZGFD's Game Management Units layer (owner AZ_Game_Fish_Dept)",
+   "url": "https://www.arcgis.com/sharing/rest/content/items/d5f48aaaa05345939c2cf7e8a7e9f4e9?f=json",
+   "type": "json",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T19:13:17Z",
+   "sha256": "0e4a63fe3deca942bea5ddbebd1fbdb17ed6d94812633cf0eea23f5d8cdabd07",
+   "bytes": 3109,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_azgfd_gmu_item.json"
+  },
+  {
+   "id": "2026-27-arizona-hunting-regulations-live",
+   "title": "2026-2027 Arizona Hunting Regulations (AZGFD booklet; copy in the live bucket)",
+   "url": "https://azgfd-live-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/20151617/2026-27-Arizona-Hunting-Regulations.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:44:30Z",
+   "sha256": "345ad1d980ccf29319bbd8aa9a73b9d2923f0b96e2ad620fed53849e8eea9904",
+   "bytes": 5953576,
+   "last_modified": "Thu, 20 Aug 2026 22:16:18 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-27-Arizona-Hunting-Regulations_live.pdf"
+  },
+  {
+   "id": "azgfd-2025-elk-harvest-summary",
+   "title": "AZGFD 2025 elk harvest summary",
+   "url": "https://azgfd-live-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/09/04131725/2025-AZ-Elk-Harvest-Summary.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "2027-spring-regulations",
+   "title": "2027 Spring Turkey, Javelina, Bison, Bear and Raptor Capture Hunt Draw Information (AZGFD booklet)",
+   "url": "https://azgfd-live-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/09/08084903/2027-Spring-Regulations.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2027",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T17:44:31Z",
+   "sha256": "5d2d8756e6fcf4916c4ecd31803c825e08e1ced385fedf9079182df2ef8bc043",
+   "bytes": 2639355,
+   "last_modified": "Tue, 08 Sep 2026 15:49:04 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2027-Spring-Regulations.pdf"
+  },
+  {
+   "id": "bucket-listings-2021-01-xml",
+   "title": "AZGFD storage bucket listing wp-content/uploads/2021/01/ (one of 94 pages of this kind)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/?list-type=2&prefix=wp-content/uploads/2021/01/",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:35:13Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 94
+  },
+  {
+   "id": "2023-spring-draw-report-3-4-5-pass",
+   "title": "AZGFD draw report: 2023 Spring Draw Report 3 4 5 Pass (draw 2023 S)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/04/12150750/2023_Spring_Draw-Report_3-4-5-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:15Z",
+   "sha256": "aba1d470332f4e28f2e64ca48827656ccdb7c60b5929ae8a75ebeb36e458652b",
+   "bytes": 295038,
+   "last_modified": "Wed, 12 Apr 2023 22:07:52 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2023_Spring_Draw-Report_3-4-5-Pass.pdf"
+  },
+  {
+   "id": "2023-spring-draw-report-bonus-pass",
+   "title": "AZGFD draw report: 2023 Spring Draw Report Bonus Pass (draw 2023 S)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/04/12150754/2023_Spring_Draw-Report_Bonus-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:14Z",
+   "sha256": "bbf1db620b01e8a92b8803ef060cc6ace9de8b275cdea4c5cdccfdf10ba6d21b",
+   "bytes": 298557,
+   "last_modified": "Wed, 12 Apr 2023 22:07:55 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2023_Spring_Draw-Report_Bonus-Pass.pdf"
+  },
+  {
+   "id": "2023-spring-bonus-point-report",
+   "title": "AZGFD draw report: 2023 Spring Bonus Point Report (draw 2023 S)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/04/12151943/2023_Spring_Bonus-Point-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:12Z",
+   "sha256": "c4f0c4e4e1c9ea9035ae6508d9eddcc6fb1fdea8411e3862f381a8044b149116",
+   "bytes": 195055,
+   "last_modified": "Wed, 12 Apr 2023 22:19:45 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2023_Spring_Bonus-Point-Report.pdf"
+  },
+  {
+   "id": "2022-az-bighorn-sheep-draw-odds",
+   "title": "2022 AZ Bighorn Sheep Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/05/05093157/2022-AZ-Bighorn-Sheep-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:41:46Z",
+   "sha256": "0d13bc9872e8d64d7ff3009a5cb7e8e258a44d417f3aab37538b178aeb8519b9",
+   "bytes": 191829,
+   "last_modified": "Fri, 05 May 2023 16:31:58 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2022-AZ-Bighorn-Sheep-Draw-Odds.pdf"
+  },
+  {
+   "id": "2023-mid-bonus-point-report",
+   "title": "AZGFD draw report: 2023 Mid Bonus Point Report (draw 2023 M)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/05/05093904/2023_Mid_Bonus-Point-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:02Z",
+   "sha256": "d427c1119d379eef7994c585d633e657cc55068dc142376edb28ce316bac1945",
+   "bytes": 646273,
+   "last_modified": "Fri, 05 May 2023 16:39:05 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2023_Mid_Bonus-Point-Report.pdf"
+  },
+  {
+   "id": "2023-mid-draw-report-3-4-5-pass",
+   "title": "AZGFD draw report: 2023 Mid Draw Report 3 4 5 Pass (draw 2023 M)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/05/05093913/2023_Mid_Draw-Report_3-4-5-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:05Z",
+   "sha256": "c7cc6b129a53bd0e6ffb01d0b3fc1ab46ec8d3c77de6e4c166b82df2fce2248b",
+   "bytes": 308373,
+   "last_modified": "Fri, 05 May 2023 16:39:14 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2023_Mid_Draw-Report_3-4-5-Pass.pdf"
+  },
+  {
+   "id": "2023-mid-draw-report-bonus-pass",
+   "title": "AZGFD draw report: 2023 Mid Draw Report Bonus Pass (draw 2023 M)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/05/05093917/2023_Mid_Draw-Report_Bonus-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:03Z",
+   "sha256": "f007fda4dedc9f22173be0863bc5ca997eaa326bf128f8a9be200b4d439af122",
+   "bytes": 328466,
+   "last_modified": "Fri, 05 May 2023 16:39:19 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2023_Mid_Draw-Report_Bonus-Pass.pdf"
+  },
+  {
+   "id": "2023-fall-draw-bonus-point-report",
+   "title": "AZGFD draw report: 2023 Fall Draw Bonus Point Report (draw 2023 F)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/08/17094611/2023-Fall-Draw-Bonus-Point-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:07Z",
+   "sha256": "fa779a24d05e0af087b7227a73386da73f792725a1591a4db5ced0545b53c016",
+   "bytes": 681536,
+   "last_modified": "Thu, 17 Aug 2023 16:46:13 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2023-Fall-Draw-Bonus-Point-Report.pdf"
+  },
+  {
+   "id": "2023-fall-draw-report-3-4-5-pass",
+   "title": "AZGFD draw report: 2023 Fall Draw Report 3 4 5 Pass (draw 2023 F)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/08/17094618/2023-Fall-Draw-Report-3-4-5-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:10Z",
+   "sha256": "9701c5f0be5c9ec218fcb2249a7402fe8723e22d47f06b7a3410f23ad4320948",
+   "bytes": 345329,
+   "last_modified": "Thu, 17 Aug 2023 16:46:20 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2023-Fall-Draw-Report-3-4-5-Pass.pdf"
+  },
+  {
+   "id": "2023-fall-draw-report-bonus-pass",
+   "title": "AZGFD draw report: 2023 Fall Draw Report Bonus Pass (draw 2023 F)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/08/17094622/2023-Fall-Draw-Report-Bonus-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:08Z",
+   "sha256": "2ad56790017b027b5cd5250e1277e5baf203c37d396e0019e6a16437257338ab",
+   "bytes": 350243,
+   "last_modified": "Thu, 17 Aug 2023 16:46:24 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2023-Fall-Draw-Report-Bonus-Pass.pdf"
+  },
+  {
+   "id": "2023-az-bighorn-sheep-draw-odds",
+   "title": "2023 AZ Bighorn Sheep Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/01/03130741/2023-AZ-Bighorn-Sheep-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:41:48Z",
+   "sha256": "0fe2624aaef7590470dedfa0999404c75afa67c46eaaf63d663bd6dc1aab3316",
+   "bytes": 191732,
+   "last_modified": "Wed, 03 Jan 2024 20:07:42 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2023-AZ-Bighorn-Sheep-Draw-Odds.pdf"
+  },
+  {
+   "id": "2023-az-bison-draw-odds",
+   "title": "2023 AZ Bison Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/01/03130745/2023-AZ-Bison-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:41:50Z",
+   "sha256": "b644786ffaff8a6f73dd425222d102eb1e9a8e9b7def5dd2e40dddbf3c2873ce",
+   "bytes": 186525,
+   "last_modified": "Wed, 03 Jan 2024 20:07:46 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2023-AZ-Bison-Draw-Odds.pdf"
+  },
+  {
+   "id": "2023-az-deer-draw-odds",
+   "title": "2023 AZ Deer Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/01/03130748/2023-AZ-Deer-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:41:51Z",
+   "sha256": "a602e7fa033cc8f22eba11b01e50a4d043c72ac6690cefee85d34a70e5dfdc37",
+   "bytes": 202882,
+   "last_modified": "Wed, 03 Jan 2024 20:07:49 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2023-AZ-Deer-Draw-Odds.pdf"
+  },
+  {
+   "id": "2023-az-elk-draw-odds",
+   "title": "2023 AZ Elk Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/01/03130751/2023-AZ-Elk-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:41:53Z",
+   "sha256": "d73d402d8c7d6a37c6875d0eea6a8927109aa4b8d320bce9cc42d4d3c9705524",
+   "bytes": 206979,
+   "last_modified": "Wed, 03 Jan 2024 20:07:53 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2023-AZ-Elk-Draw-Odds.pdf"
+  },
+  {
+   "id": "2023-az-fall-javelina-draw-odds",
+   "title": "2023 AZ Fall Javelina Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/01/03130755/2023-AZ-Fall-Javelina-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:41:55Z",
+   "sha256": "0b1e2d23a61e47e142c7f3081c19d9c76f45fbd57155591558ec92242f551d13",
+   "bytes": 183785,
+   "last_modified": "Wed, 03 Jan 2024 20:07:56 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2023-AZ-Fall-Javelina-Draw-Odds.pdf"
+  },
+  {
+   "id": "2023-az-fall-turkey-draw-odds",
+   "title": "2023 AZ Fall Turkey Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/01/03130758/2023-AZ-Fall-Turkey-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:41:56Z",
+   "sha256": "c8ec3d864781260201489d05e704c71301eecc440b408da1f3f9bf59044413ad",
+   "bytes": 188624,
+   "last_modified": "Wed, 03 Jan 2024 20:08:00 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2023-AZ-Fall-Turkey-Draw-Odds.pdf"
+  },
+  {
+   "id": "2023-az-pronghorn-draw-odds",
+   "title": "2023 AZ Pronghorn Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/01/03130802/2023-AZ-Pronghorn-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:41:58Z",
+   "sha256": "e085e019a0f203921d3a3ecb713e9a668e189d640ac3b592e77b768600bc46ac",
+   "bytes": 189718,
+   "last_modified": "Wed, 03 Jan 2024 20:08:03 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2023-AZ-Pronghorn-Draw-Odds.pdf"
+  },
+  {
+   "id": "2023-az-sandhill-crane-draw-odds",
+   "title": "2023 AZ Sandhill Crane Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/01/03130805/2023-AZ-Sandhill-Crane-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:42:00Z",
+   "sha256": "2087e44b42051a27eacb15442d99e78e148f090d27902203693e05d2613d969d",
+   "bytes": 181743,
+   "last_modified": "Wed, 03 Jan 2024 20:08:06 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2023-AZ-Sandhill-Crane-Draw-Odds.pdf"
+  },
+  {
+   "id": "2023-az-spring-javelina-draw-odds",
+   "title": "2023 AZ Spring Javelina Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/01/03130808/2023-AZ-Spring-Javelina-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:42:01Z",
+   "sha256": "1a476a46b8829470b43a9e6f443c11d445009f824e73e58c3fd6e70bcd89981e",
+   "bytes": 195908,
+   "last_modified": "Wed, 03 Jan 2024 20:08:10 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2023-AZ-Spring-Javelina-Draw-Odds.pdf"
+  },
+  {
+   "id": "2023-az-spring-turkey-draw-odds",
+   "title": "2023 AZ Spring Turkey Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/01/03130812/2023-AZ-Spring-Turkey-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:42:03Z",
+   "sha256": "03333cff02f06b76117cf40df2b65334acee71c789e1e8db334d9b14b2fa5a38",
+   "bytes": 194776,
+   "last_modified": "Wed, 03 Jan 2024 20:08:13 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2023-AZ-Spring-Turkey-Draw-Odds.pdf"
+  },
+  {
+   "id": "2024-elk-pronghorn-bonus-point-report",
+   "title": "AZGFD draw report: 2024 Elk Pronghorn Bonus Point Report (draw 2024 M)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/03/28135125/2024-Elk-Pronghorn-Bonus-Point-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:17Z",
+   "sha256": "0b891a005b4dd38d9a3c5991863822fb3b0e85aa34a02ca18c74183f4acbba4b",
+   "bytes": 1828754,
+   "last_modified": "Thu, 28 Mar 2024 20:51:26 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-Elk-Pronghorn-Bonus-Point-Report.pdf"
+  },
+  {
+   "id": "2024-elk-pronghorn-draw-report-3-4-5-pass",
+   "title": "AZGFD draw report: 2024 Elk Pronghorn Draw Report 3 4 5 Pass (draw 2024 M)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/03/28135132/2024-Elk-Pronghorn-Draw-Report-3-4-5-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:22Z",
+   "sha256": "ecd5006c63e65e82458ffc6c6b656b6692db20ed18e150ab235e45927229e17a",
+   "bytes": 327782,
+   "last_modified": "Thu, 28 Mar 2024 20:51:34 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-Elk-Pronghorn-Draw-Report-3-4-5-Pass.pdf"
+  },
+  {
+   "id": "2024-elk-pronghorn-draw-report-bonus-pass",
+   "title": "AZGFD draw report: 2024 Elk Pronghorn Draw Report Bonus Pass (draw 2024 M)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/03/28135136/2024-Elk-Pronghorn-Draw-Report-Bonus-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:21Z",
+   "sha256": "059a843569052ffb2f5aa6606c5626568c45f20d0ce79493366dcba9040210ea",
+   "bytes": 324919,
+   "last_modified": "Thu, 28 Mar 2024 20:51:38 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-Elk-Pronghorn-Draw-Report-Bonus-Pass.pdf"
+  },
+  {
+   "id": "2024-spring-3-4-5-pass-report",
+   "title": "AZGFD draw report: 2024 Spring 3 4 5 Pass Report (draw 2024 S)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/03/28135738/2024-Spring-3-4-5-Pass-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:38Z",
+   "sha256": "df8783a7c3c48ca993ebc13c5caa6c7897e725dc1d80d1b51b2d17492e1c8d58",
+   "bytes": 262111,
+   "last_modified": "Thu, 28 Mar 2024 20:57:39 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-Spring-3-4-5-Pass-Report.pdf"
+  },
+  {
+   "id": "2024-spring-bonus-pass-report",
+   "title": "AZGFD draw report: 2024 Spring Bonus Pass Report (draw 2024 S)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/03/28135741/2024-Spring-Bonus-Pass-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:35Z",
+   "sha256": "cb64bc5cb8cadf4d967b57d43cd01e2aa40ef25a201b168e771f13fb5457dd83",
+   "bytes": 268259,
+   "last_modified": "Thu, 28 Mar 2024 20:57:43 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-Spring-Bonus-Pass-Report.pdf"
+  },
+  {
+   "id": "2024-spring-bonus-point-report",
+   "title": "AZGFD draw report: 2024 Spring Bonus Point Report (draw 2024 S)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/03/28135745/2024-Spring-Bonus-Point-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:31Z",
+   "sha256": "d36012a99c036e476dd5241621023dfbedb015faabb1ec27b5f8f0a2b514c4b0",
+   "bytes": 751070,
+   "last_modified": "Thu, 28 Mar 2024 20:57:46 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-Spring-Bonus-Point-Report.pdf"
+  },
+  {
+   "id": "2024-fall-bonus-point-report",
+   "title": "AZGFD draw report: 2024 Fall Bonus Point Report (draw 2024 F)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/07/17132547/2024-Fall-Bonus-Point-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:24Z",
+   "sha256": "5ca34294d2783a920d76a1067a580cc2c867047c82af6aadbbb0cd82006b14ef",
+   "bytes": 2081844,
+   "last_modified": "Wed, 17 Jul 2024 20:25:48 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-Fall-Bonus-Point-Report.pdf"
+  },
+  {
+   "id": "2024-fall-draw-report-3-4-5-pass",
+   "title": "AZGFD draw report: 2024 Fall Draw Report 3 4 5 Pass (draw 2024 F)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/07/17132553/2024-Fall-Draw-Report-3-4-5-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:30Z",
+   "sha256": "68dd9e62a134ebbefc99cdc98a5bada330d0bca17ab44e0ff52917bc4ba7de0b",
+   "bytes": 517502,
+   "last_modified": "Wed, 17 Jul 2024 20:25:55 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-Fall-Draw-Report-3-4-5-Pass.pdf"
+  },
+  {
+   "id": "2024-fall-draw-report-bonus-pass",
+   "title": "AZGFD draw report: 2024 Fall Draw Report Bonus Pass (draw 2024 F)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/07/17132558/2024-Fall-Draw-Report-Bonus-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:28Z",
+   "sha256": "9101b9ecdf82bbb5355b6cc91595ca0c3700070803a70ca7f83a6189880ec072",
+   "bytes": 607125,
+   "last_modified": "Wed, 17 Jul 2024 20:25:59 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-Fall-Draw-Report-Bonus-Pass.pdf"
+  },
+  {
+   "id": "2024-fall-bonus-point-report-stored-202409",
+   "title": "AZGFD draw report: 2024 Fall Bonus Point Report (draw 2024 F repost)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/09/03155509/2024-Fall-Bonus-Point-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:26Z",
+   "sha256": "e26d154570b25d9bc09ff94bf7624d5cf937933b4b80ba3f49ce155e3a2bc45e",
+   "bytes": 2074238,
+   "last_modified": "Tue, 03 Sep 2024 22:55:10 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-Fall-Bonus-Point-Report_stored_202409.pdf"
+  },
+  {
+   "id": "2024-az-bighorn-sheep-draw-odds",
+   "title": "2024 AZ Bighorn Sheep Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/12/02085454/2024-AZ-Bighorn-Sheep-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:42:05Z",
+   "sha256": "535c8cfe6d052b8d9947a13d6e2b952ab9d7e2e82d6cdf6588240d3868b7ff2e",
+   "bytes": 110222,
+   "last_modified": "Mon, 02 Dec 2024 15:54:56 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-AZ-Bighorn-Sheep-Draw-Odds.pdf"
+  },
+  {
+   "id": "2024-az-bison-draw-odds",
+   "title": "2024 AZ Bison Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/12/02085458/2024-AZ-Bison-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:42:06Z",
+   "sha256": "7979f3bc7d74994771fade29421288917dd00f599ac74be9ae99ecbab6891987",
+   "bytes": 100481,
+   "last_modified": "Mon, 02 Dec 2024 15:54:59 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-AZ-Bison-Draw-Odds.pdf"
+  },
+  {
+   "id": "2024-az-deer-draw-odds",
+   "title": "2024 AZ Deer Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/12/02085502/2024-AZ-Deer-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:42:08Z",
+   "sha256": "59e9c9128fcfe5a6783a379f1e781d6f4e35bef0721c5c1b7677fcfcbe27b8ad",
+   "bytes": 161751,
+   "last_modified": "Mon, 02 Dec 2024 15:55:03 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-AZ-Deer-Draw-Odds.pdf"
+  },
+  {
+   "id": "2024-az-elk-draw-odds",
+   "title": "2024 AZ Elk Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/12/02085505/2024-AZ-Elk-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:42:09Z",
+   "sha256": "126c7e0ef2758525e384b42fb24c632bb68f4f97834e966d41a9b150b79bf203",
+   "bytes": 164761,
+   "last_modified": "Mon, 02 Dec 2024 15:55:07 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-AZ-Elk-Draw-Odds.pdf"
+  },
+  {
+   "id": "2024-az-fall-javelina-draw-odds",
+   "title": "2024 AZ Fall Javelina Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/12/02085509/2024-AZ-Fall-Javelina-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:42:11Z",
+   "sha256": "750ed8b64a9060dd5b217594a93b884d3e556ccb639c0581d00ae454d8c49882",
+   "bytes": 96352,
+   "last_modified": "Mon, 02 Dec 2024 15:55:10 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-AZ-Fall-Javelina-Draw-Odds.pdf"
+  },
+  {
+   "id": "2024-az-fall-turkey-draw-odds",
+   "title": "2024 AZ Fall Turkey Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/12/02085512/2024-AZ-Fall-Turkey-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:42:13Z",
+   "sha256": "9a05035b593befd19af3f650e7e537c1f07ffb80e086bc89230392e015d2274e",
+   "bytes": 97133,
+   "last_modified": "Mon, 02 Dec 2024 15:55:13 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-AZ-Fall-Turkey-Draw-Odds.pdf"
+  },
+  {
+   "id": "2024-az-pronghorn-draw-odds",
+   "title": "2024 AZ Pronghorn Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/12/02085516/2024-AZ-Pronghorn-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:42:14Z",
+   "sha256": "ddbe46c7eebdf8285c5b76151a8e87e37eb926403cc974c6350f26e3b0398b3e",
+   "bytes": 113749,
+   "last_modified": "Mon, 02 Dec 2024 15:55:17 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-AZ-Pronghorn-Draw-Odds.pdf"
+  },
+  {
+   "id": "2024-az-sandhill-crane-draw-odds",
+   "title": "2024 AZ Sandhill Crane Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/12/02085519/2024-AZ-Sandhill-Crane-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:42:16Z",
+   "sha256": "74405e37d22e53655223470f050cde93e71f893517cf5a3bdb1658c609058110",
+   "bytes": 100244,
+   "last_modified": "Mon, 02 Dec 2024 15:55:20 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-AZ-Sandhill-Crane-Draw-Odds.pdf"
+  },
+  {
+   "id": "2024-az-spring-javelina-draw-odds",
+   "title": "2024 AZ Spring Javelina Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/12/02085522/2024-AZ-Spring-Javelina-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:42:18Z",
+   "sha256": "5813a9b97695ab0b5bbe6339bfcc4b0b6c1a7ac0b3741b9ea18a7baf415f19cf",
+   "bytes": 123856,
+   "last_modified": "Mon, 02 Dec 2024 15:55:23 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-AZ-Spring-Javelina-Draw-Odds.pdf"
+  },
+  {
+   "id": "2024-az-spring-turkey-draw-odds",
+   "title": "2024 AZ Spring Turkey Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/12/02085525/2024-AZ-Spring-Turkey-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:42:19Z",
+   "sha256": "5af21faaf762b3d0011c42d9c2fe17ddd0cad2b6f16e9f34c7722fb2cba15ce3",
+   "bytes": 114970,
+   "last_modified": "Mon, 02 Dec 2024 15:55:26 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-AZ-Spring-Turkey-Draw-Odds.pdf"
+  },
+  {
+   "id": "2025-spring-3-4-5-pass-report",
+   "title": "AZGFD draw report: 2025 Spring 3 4 5 Pass Report (draw 2025 S)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/02/27112806/2025-Spring-3-4-5-Pass-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:58Z",
+   "sha256": "69636a6ac415f36387a18fed73d1e123d86c21c6e63804383a268d6df9ceb351",
+   "bytes": 150719,
+   "last_modified": "Thu, 27 Feb 2025 18:28:08 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-Spring-3-4-5-Pass-Report.pdf"
+  },
+  {
+   "id": "2025-spring-bonus-pass-report",
+   "title": "AZGFD draw report: 2025 Spring Bonus Pass Report (draw 2025 S)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/02/27112811/2025-Spring-Bonus-Pass-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:56Z",
+   "sha256": "d5194d142fff5a3d0ea9cb4ace154928d2d80bd46dc61bcb429a079dd846de3e",
+   "bytes": 165848,
+   "last_modified": "Thu, 27 Feb 2025 18:28:12 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-Spring-Bonus-Pass-Report.pdf"
+  },
+  {
+   "id": "2025-spring-bonus-point-report",
+   "title": "AZGFD draw report: 2025 Spring Bonus Point Report (draw 2025 S)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/02/27112814/2025-Spring-Bonus-Point-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:55Z",
+   "sha256": "868e9acaf1be0cb9729426cc57417a64c5ac06a8c4a83a024cff84119787b4a5",
+   "bytes": 178266,
+   "last_modified": "Thu, 27 Feb 2025 18:28:16 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-Spring-Bonus-Point-Report.pdf"
+  },
+  {
+   "id": "2025-bonus-point-report",
+   "title": "AZGFD draw report: 2025 Bonus Point Report (draw 2025 M)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/05/15151918/2025-Bonus-Point-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:43Z",
+   "sha256": "9e636fb1da10f854f44ccdb7036463f21d1fc9bf7d0b23159480ed81334d2f04",
+   "bytes": 7051690,
+   "last_modified": "Thu, 15 May 2025 22:19:19 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-Bonus-Point-Report.pdf"
+  },
+  {
+   "id": "2025-elk-pronghorn-draw-report-3-4-5-pass",
+   "title": "AZGFD draw report: 2025 Elk Pronghorn Draw Report 3 4 5 Pass (draw 2025 M)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/05/15151930/2025-Elk-Pronghorn-Draw-Report-3-4-5-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:47Z",
+   "sha256": "60d1ddaa81186e7784058b682b1627aab534440851894e4ce5fdfb615b3a9968",
+   "bytes": 1074285,
+   "last_modified": "Thu, 15 May 2025 22:19:31 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-Elk-Pronghorn-Draw-Report-3-4-5-Pass.pdf"
+  },
+  {
+   "id": "2025-elk-pronghorn-draw-report-bonus-pass",
+   "title": "AZGFD draw report: 2025 Elk Pronghorn Draw Report Bonus Pass (draw 2025 M)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/05/15151934/2025-Elk-Pronghorn-Draw-Report-Bonus-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:45Z",
+   "sha256": "e05602c9168e0229e7661ae192669e7e012bbf0d1604ab331ef4abdb72ab5cd0",
+   "bytes": 1243499,
+   "last_modified": "Thu, 15 May 2025 22:19:36 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-Elk-Pronghorn-Draw-Report-Bonus-Pass.pdf"
+  },
+  {
+   "id": "2025-fall-bonus-point-report",
+   "title": "AZGFD draw report: 2025 Fall Bonus Point Report (draw 2025 F)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/07/17111316/2025-Fall-Bonus-Point-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:49Z",
+   "sha256": "29de911e8c28224959f4616180c738c6c9efdc3793ad8ffac4ae3f5e9ea0953d",
+   "bytes": 4564157,
+   "last_modified": "Thu, 17 Jul 2025 18:13:17 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-Fall-Bonus-Point-Report.pdf"
+  },
+  {
+   "id": "2025-fall-draw-bonus-pass",
+   "title": "AZGFD draw report: 2025 Fall Draw Bonus Pass (draw 2025 F)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/07/17111321/2025-Fall-Draw-Bonus-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:51Z",
+   "sha256": "62ec4e74108240e5b7e420e1796ff6c26e76fae749247a0396a1545238520270",
+   "bytes": 1320246,
+   "last_modified": "Thu, 17 Jul 2025 18:13:22 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-Fall-Draw-Bonus-Pass.pdf"
+  },
+  {
+   "id": "2025-fall-draw-3-4-5-pass",
+   "title": "AZGFD draw report: 2025 Fall Draw 3 4 5 Pass (draw 2025 F)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/07/17112118/2025-Fall-Draw-3-4-5-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:53Z",
+   "sha256": "713f1af6ee9dca5db2e5de62bacb362f7f89b57f1f3eee04016eaeb22aa7feff",
+   "bytes": 1146835,
+   "last_modified": "Thu, 17 Jul 2025 18:21:20 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-Fall-Draw-3-4-5-Pass.pdf"
+  },
+  {
+   "id": "2025-az-bighorn-sheep-draw-odds",
+   "title": "2025 AZ Bighorn Sheep Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/08/22144528/2025-AZ-Bighorn-Sheep-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:01Z",
+   "sha256": "3799e668c194a9fa8f051c709471e9c9b862db12161b356e79ba3d80d3730e1d",
+   "bytes": 78827,
+   "last_modified": "Fri, 22 Aug 2025 21:45:30 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Bighorn-Sheep-Draw-Odds.pdf"
+  },
+  {
+   "id": "2025-az-bison-draw-odds",
+   "title": "2025 AZ Bison Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/08/22144532/2025-AZ-Bison-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:02Z",
+   "sha256": "4edce046f90d5691babaa9e2d30494da26deaebeb96565edd55059ba5035df78",
+   "bytes": 68588,
+   "last_modified": "Fri, 22 Aug 2025 21:45:33 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Bison-Draw-Odds.pdf"
+  },
+  {
+   "id": "2025-az-deer-draw-odds",
+   "title": "2025 AZ Deer Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/08/22144535/2025-AZ-Deer-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:03Z",
+   "sha256": "080f0bf478a19535696bf892fd0aecdc7b21100710a030fb9bf32325b530adf5",
+   "bytes": 88390,
+   "last_modified": "Fri, 22 Aug 2025 21:45:37 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Deer-Draw-Odds.pdf"
+  },
+  {
+   "id": "2025-az-elk-draw-odds",
+   "title": "2025 AZ Elk Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/08/22144539/2025-AZ-Elk-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:05Z",
+   "sha256": "2a7557e3d696c29b3c8de7a8cb11f7609b498dac9e0a614f1ec1694119263f10",
+   "bytes": 90771,
+   "last_modified": "Fri, 22 Aug 2025 21:45:41 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Elk-Draw-Odds.pdf"
+  },
+  {
+   "id": "2025-az-fall-javelina-draw-odds",
+   "title": "2025 AZ Fall Javelina Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/08/22144545/2025-AZ-Fall-Javelina-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:06Z",
+   "sha256": "6dadd511486a67935e810c447f461fb1087c712b07a3cb399090cc49aefdef21",
+   "bytes": 66211,
+   "last_modified": "Fri, 22 Aug 2025 21:45:46 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Fall-Javelina-Draw-Odds.pdf"
+  },
+  {
+   "id": "2025-az-fall-turkey-draw-odds",
+   "title": "2025 AZ Fall Turkey Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/08/22144548/2025-AZ-Fall-Turkey-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:07Z",
+   "sha256": "663e6e24acbc66ee21974aa56b47696fa8728f1b4e3c74f60e284f32382c1f87",
+   "bytes": 70770,
+   "last_modified": "Fri, 22 Aug 2025 21:45:50 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Fall-Turkey-Draw-Odds.pdf"
+  },
+  {
+   "id": "2025-az-pronghorn-draw-odds",
+   "title": "2025 AZ Pronghorn Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/08/22144552/2025-AZ-Pronghorn-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:09Z",
+   "sha256": "bf1a68ac4fcf68c3bc90d75e5280fb2fc6cf4dada50aef1721bb9245f0ae4b52",
+   "bytes": 74412,
+   "last_modified": "Fri, 22 Aug 2025 21:45:53 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Pronghorn-Draw-Odds.pdf"
+  },
+  {
+   "id": "2025-az-spring-javelina-draw-odds",
+   "title": "2025 AZ Spring Javelina Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/08/22144559/2025-AZ-Spring-Javelina-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:10Z",
+   "sha256": "8f786c7e617c3489e81f0b6519eeb286aac18360e8fb2850e08046a8255a967d",
+   "bytes": 78814,
+   "last_modified": "Fri, 22 Aug 2025 21:46:00 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Spring-Javelina-Draw-Odds.pdf"
+  },
+  {
+   "id": "2025-az-spring-turkey-draw-odds",
+   "title": "2025 AZ Spring Turkey Draw Odds (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/08/22144602/2025-AZ-Spring-Turkey-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:12Z",
+   "sha256": "84840e365044c19429831e3cd3db01727a720154686744bf6bf42bfe0795c25c",
+   "bytes": 80032,
+   "last_modified": "Fri, 22 Aug 2025 21:46:03 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Spring-Turkey-Draw-Odds.pdf"
+  },
+  {
+   "id": "2026-spring-regulations-250908",
+   "title": "2026 Spring Turkey, Javelina, Bison, Bear and Raptor Capture Hunt Draw Information (AZGFD booklet)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/09/05122248/2026-Spring-Regulations_250908.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:49:33Z",
+   "sha256": "7eb438f0851ee7d75ee854aaa2acccee006590b432de7aaee9fdfef8cc1ac2b3",
+   "bytes": 2803355,
+   "last_modified": "Fri, 05 Sep 2025 19:22:49 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-Spring-Regulations_250908.pdf"
+  },
+  {
+   "id": "2026-s-bonus-pass-report",
+   "title": "AZGFD draw report: 2026 S Bonus Pass Report",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/11/21105428/2026-S-Bonus-Pass-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:44:56Z",
+   "sha256": "30f39150f1bce6715a71841071770f7862bea0e9e32fe61c588c6043c2c31ab7",
+   "bytes": 950564,
+   "last_modified": "Fri, 21 Nov 2025 17:54:30 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-S-Bonus-Pass-Report.pdf"
+  },
+  {
+   "id": "2026-s-pass-1-2-report",
+   "title": "AZGFD draw report: 2026 S Pass 1 2 Report",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/11/21105523/2026-S-Pass-1-2-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:44:54Z",
+   "sha256": "ee9ceb7243286d12835aa4c99c1132aa7e14f4bfd079225946d14594e4926d38",
+   "bytes": 963742,
+   "last_modified": "Fri, 21 Nov 2025 17:55:25 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-S-Pass-1-2-Report.pdf"
+  },
+  {
+   "id": "2026-s-pass-3-4-5-report",
+   "title": "AZGFD draw report: 2026 S Pass 3 4 5 Report",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/11/21105529/2026-S-Pass-3-4-5-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:44:58Z",
+   "sha256": "46af6fc1071913d366b8e147287b19179fa17b44fe43363358cc69b418895cfd",
+   "bytes": 838067,
+   "last_modified": "Fri, 21 Nov 2025 17:55:30 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-S-Pass-3-4-5-Report.pdf"
+  },
+  {
+   "id": "2026-spring-bonus-point-report",
+   "title": "AZGFD draw report: 2026 Spring Bonus Point Report",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/11/21105537/2026-Spring-Bonus-Point-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:44:53Z",
+   "sha256": "d90712928491778adf3ab997f0c683115ffbe6c2f1333d0e1d6f9368f6c43fe8",
+   "bytes": 2250981,
+   "last_modified": "Fri, 21 Nov 2025 17:55:39 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-Spring-Bonus-Point-Report.pdf"
+  },
+  {
+   "id": "2026-spring-individual-bonus-point-report",
+   "title": "AZGFD draw report: 2026 Spring Individual Bonus Point Report",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/11/21105545/2026-Spring-Individual-Bonus-Point-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:44:59Z",
+   "sha256": "8ad2fedc5845a7d6f0864747300820c5aed13a72dbf95a0ad64bc0805c993153",
+   "bytes": 750028,
+   "last_modified": "Fri, 21 Nov 2025 17:55:46 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-Spring-Individual-Bonus-Point-Report.pdf"
+  },
+  {
+   "id": "2026-pronghorn-and-elk-regulations-251223",
+   "title": "2026 Pronghorn and Elk Hunt Draw Information (AZGFD regulations booklet)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/12/23143704/2026-Pronghorn-and-Elk-Regulations_251223.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T17:44:26Z",
+   "sha256": "242dc65fc5817a6a94ee1c31a6406378cc77d3368a4ee4bc0f11fc1c0867c443",
+   "bytes": 3445167,
+   "last_modified": "Tue, 23 Dec 2025 21:37:05 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-Pronghorn-and-Elk-Regulations_251223.pdf"
+  },
+  {
+   "id": "2025-az-spring-turkey-harvest-summary-251226",
+   "title": "2025 AZ Spring Turkey Harvest Summary (AZGFD; stored 2025-12-26)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/12/26110448/2025-AZ-Spring-Turkey-Harvest-Summary.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:31Z",
+   "sha256": "6a24a7f05f561eaf421a23a8fdd73a73880502af01dc4fcac0f79080d172c77d",
+   "bytes": 766032,
+   "last_modified": "Fri, 26 Dec 2025 18:04:49 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Spring-Turkey-Harvest-Summary_251226.pdf"
+  },
+  {
+   "id": "2025-az-spring-javelina-harvest-summary",
+   "title": "2025 AZ Spring Javelina Harvest Summary (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/12/26110452/2025-AZ-Spring-Javelina-Harvest-Summary.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:28Z",
+   "sha256": "b82ab012af19310a8356ef480c2d04a2d1b7ac9c01c29d0a19049fb6a52a0e8e",
+   "bytes": 1365352,
+   "last_modified": "Fri, 26 Dec 2025 18:04:53 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Spring-Javelina-Harvest-Summary.pdf"
+  },
+  {
+   "id": "2026-elk-informational-handout",
+   "title": "2026 Elk Informational Handout (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/01/02103720/2026-Elk-Informational-Handout.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T17:44:33Z",
+   "sha256": "c61c3b643b6b5ae30bb28e8f580090e2263cf8816cd42cac6271f19e70c92b13",
+   "bytes": 2248430,
+   "last_modified": "Fri, 02 Jan 2026 17:37:22 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-Elk-Informational-Handout.pdf"
+  },
+  {
+   "id": "2026-javelina-informational-handout",
+   "title": "2026 Javelina Informational Handout (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/01/02103725/2026-Javelina-Informational-Handout.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:44:34Z",
+   "sha256": "7ead2c7f11ae8e1636ae313ab139e3c12b8f84f7d14b836cdc2fb22c2dae9d52",
+   "bytes": 634331,
+   "last_modified": "Fri, 02 Jan 2026 17:37:26 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-Javelina-Informational-Handout.pdf"
+  },
+  {
+   "id": "2025-az-bighorn-sheep-harvest-summary",
+   "title": "2025 AZ Bighorn Sheep Harvest Summary (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/01/13132145/2025-AZ-Bighorn-Sheep-Harvest-Summary.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:13Z",
+   "sha256": "382dd659ce03afc76bc5eb7a95a45395074201d51cfacf8b44e24d207d54b455",
+   "bytes": 803875,
+   "last_modified": "Tue, 13 Jan 2026 20:21:47 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Bighorn-Sheep-Harvest-Summary.pdf"
+  },
+  {
+   "id": "2025-az-mule-deer-survey-summary",
+   "title": "AZGFD 2025 Mule Deer Survey Summary",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/01/14113633/2025-AZ-Mule-Deer-Survey-Summary.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2026-01-14",
+   "last_fetched": "2026-12-24T07:46:40Z",
+   "sha256": "ee41a385fa2be42de2be86bea195b40bca99b16347bd5d885b434b76067b78ae",
+   "bytes": 114027,
+   "last_modified": "Wed, 14 Jan 2026 18:36:35 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Mule-Deer-Survey-Summary.pdf"
+  },
+  {
+   "id": "2025-az-bighorn-sheep-harvest-summary-2",
+   "title": "2025 AZ Bighorn Sheep Harvest Summary 2 (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/01/21131544/2025-AZ-Bighorn-Sheep-Harvest-Summary-2.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:15Z",
+   "sha256": "fc73a7cdd6b2279caadf4afbeadd60db985a217719c16d1a60de3f445de332a2",
+   "bytes": 702273,
+   "last_modified": "Wed, 21 Jan 2026 20:15:46 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Bighorn-Sheep-Harvest-Summary-2.pdf"
+  },
+  {
+   "id": "2025-az-elk-harvest-summary",
+   "title": "2025 AZ Elk Harvest Summary (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/01/23102434/2025-AZ-Elk-Harvest-Summary.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:16Z",
+   "sha256": "142e7ca5bc3077aabf60ac67e40dd0ee5682e51623305fa4d34ad3f51d1f008b",
+   "bytes": 851068,
+   "last_modified": "Fri, 23 Jan 2026 17:24:36 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Elk-Harvest-Summary.pdf"
+  },
+  {
+   "id": "2025-az-pronghorn-harvest-summary-1",
+   "title": "2025 AZ Pronghorn Harvest Summary 1 (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/01/23144004/2025-AZ-Pronghorn-Harvest-Summary-1.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:18Z",
+   "sha256": "3057e89f8c71718ca8b26ef0fa8be056752a5e370c3c9724eb289e119b240b79",
+   "bytes": 671231,
+   "last_modified": "Fri, 23 Jan 2026 21:40:06 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Pronghorn-Harvest-Summary-1.pdf"
+  },
+  {
+   "id": "2025-az-mountain-lion-harvest-summary",
+   "title": "2025 AZ Mountain Lion Harvest Summary (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/02/02142230/2025-AZ-Mountain-Lion-Harvest-Summary.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:19Z",
+   "sha256": "b84a8816c30fb5bb9b42c1b143cd7a53d2e2c8b8d6cdd009c663edb94a429012",
+   "bytes": 211543,
+   "last_modified": "Mon, 02 Feb 2026 21:22:31 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Mountain-Lion-Harvest-Summary.pdf"
+  },
+  {
+   "id": "2025-az-bison-harvest-summary",
+   "title": "2025 AZ Bison Harvest Summary (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/02/02142522/2025-AZ-Bison-Harvest-Summary.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:20Z",
+   "sha256": "01e1879b563a60dc05e992780cefdc699d5b34e04b71a528e34bf6bee77c3eec",
+   "bytes": 77558,
+   "last_modified": "Mon, 02 Feb 2026 21:25:23 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Bison-Harvest-Summary.pdf"
+  },
+  {
+   "id": "2025-az-black-bear-harvest-summary",
+   "title": "2025 AZ Black Bear Harvest Summary (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/02/20095944/2025-AZ-Black-Bear-Harvest-Summary.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:22Z",
+   "sha256": "1b88818153f46d33bc0fed9b50ef33936b1d826be5fd42796a4016f452689eef",
+   "bytes": 716037,
+   "last_modified": "Fri, 20 Feb 2026 16:59:45 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Black-Bear-Harvest-Summary.pdf"
+  },
+  {
+   "id": "2025-az-deer-harvest-summary",
+   "title": "2025 AZ Deer Harvest Summary (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/03/09102113/2025-AZ-Deer-Harvest-Summary.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:23Z",
+   "sha256": "6d2c70f75bd7227dcae6120ab5f12b24b8b24e32b0a8d2b302281962ac33c3e8",
+   "bytes": 796815,
+   "last_modified": "Mon, 09 Mar 2026 17:21:15 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Deer-Harvest-Summary.pdf"
+  },
+  {
+   "id": "2025-az-fall-javelina-harvest-summary",
+   "title": "2025 AZ Fall Javelina Harvest Summary (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/03/20141138/2025-AZ-Fall-Javelina-Harvest-Summary.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:25Z",
+   "sha256": "f22c7a7bc6adf1758dd7e34fbcc77db7260fcd6b082c09d99fab5f5146f4b123",
+   "bytes": 736114,
+   "last_modified": "Fri, 20 Mar 2026 21:11:40 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Fall-Javelina-Harvest-Summary.pdf"
+  },
+  {
+   "id": "2026-m-bonus-point-report",
+   "title": "AZGFD draw report: 2026 M Bonus Point Report",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/03/27091508/2026-M-Bonus-Point-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:44:38Z",
+   "sha256": "fe490a32020c90a3585e1201915d49d79f86f6c3c7eee13dd7f6c78fa7812b2c",
+   "bytes": 3978372,
+   "last_modified": "Fri, 27 Mar 2026 16:15:10 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-M-Bonus-Point-Report.pdf"
+  },
+  {
+   "id": "2026-m-draw-report-1-2-pass",
+   "title": "AZGFD draw report: 2026 M Draw Report 1 2 Pass",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/03/27091608/2026-M-Draw-Report-1-2-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:44:39Z",
+   "sha256": "0c91eb7c9625859ab00b582ee5ef759beb425e0ba923d80ffd97ac2c59c58384",
+   "bytes": 1247345,
+   "last_modified": "Fri, 27 Mar 2026 16:16:10 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-M-Draw-Report-1-2-Pass.pdf"
+  },
+  {
+   "id": "2026-m-draw-report-bonus-pass",
+   "title": "AZGFD draw report: 2026 M Draw Report Bonus Pass",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/03/27091637/2026-M-Draw-Report-Bonus-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:44:41Z",
+   "sha256": "ce6157185b6a4bf9f6515420dcb44d6847a7f1aa901aa66e613232a99250f7e9",
+   "bytes": 1227581,
+   "last_modified": "Fri, 27 Mar 2026 16:16:38 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-M-Draw-Report-Bonus-Pass.pdf"
+  },
+  {
+   "id": "2026-m-draw-report-3-4-5-pass",
+   "title": "AZGFD draw report: 2026 M Draw Report 3 4 5 Pass",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/03/27091644/2026-M-Draw-Report-3-4-5-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:44:42Z",
+   "sha256": "5ace96d6a263823d719a9d320a24b8148df19ec5763c94a19ff50c1cd2fa9c6f",
+   "bytes": 1056324,
+   "last_modified": "Fri, 27 Mar 2026 16:16:45 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-M-Draw-Report-3-4-5-Pass.pdf"
+  },
+  {
+   "id": "2026-m-individual-bonus-point",
+   "title": "AZGFD draw report: 2026 M Individual Bonus Point",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/03/27091651/2026-M-Individual-Bonus-Point.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:44:44Z",
+   "sha256": "fae559423c2c0601dbf12eabc94201aef73f5b3561dce3325d5e8b32aa93f319",
+   "bytes": 759627,
+   "last_modified": "Fri, 27 Mar 2026 16:16:52 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-M-Individual-Bonus-Point.pdf"
+  },
+  {
+   "id": "2025-az-deer-harvest-age-results",
+   "title": "AZGFD 2025 Deer Harvest Age Results",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/04/03104016/2025-AZ-Deer-Harvest-Age-Results.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2026-04-03",
+   "last_fetched": "2026-12-24T07:46:39Z",
+   "sha256": "f7841501d5bbde693216cdad14be8e60a7696010dcb7939449a21c8202bcb557",
+   "bytes": 718020,
+   "last_modified": "Fri, 03 Apr 2026 17:40:18 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Deer-Harvest-Age-Results.pdf"
+  },
+  {
+   "id": "2025-az-fall-turkey-harvest-summary",
+   "title": "2025 AZ Fall Turkey Harvest Summary (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/04/07134547/2025-AZ-Fall-Turkey-Harvest-Summary.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:27Z",
+   "sha256": "830afa3b321735b174b2a659c39f153c65d7eef39d64f00e75131c5a73d1b740",
+   "bytes": 747888,
+   "last_modified": "Tue, 07 Apr 2026 20:45:48 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Fall-Turkey-Harvest-Summary.pdf"
+  },
+  {
+   "id": "2026-2030-reptile-and-amphibian-regulations-260413",
+   "title": "2026-2030 Arizona Reptile and Amphibian Regulations (AZGFD booklet, stored 2026-04-13)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/04/13163158/2026-2030-Reptile-and-Amphibian-Regulations_260413.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T21:23:53Z",
+   "sha256": "28adc9b55a5660a18bcfef1714cbd6407a3ed95706d055cdd144e1cdaf6d3836",
+   "bytes": 289946,
+   "last_modified": "Mon, 13 Apr 2026 23:32:00 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2030-Reptile-and-Amphibian-Regulations_260413.pdf"
+  },
+  {
+   "id": "2026-27-arizona-hunting-regulations",
+   "title": "2026-2027 Arizona Hunting Regulations (AZGFD booklet; copy in the portal bucket)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/04081122/2026-27-Arizona-Hunting-Regulations.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T17:44:28Z",
+   "sha256": "345ad1d980ccf29319bbd8aa9a73b9d2923f0b96e2ad620fed53849e8eea9904",
+   "bytes": 5953576,
+   "last_modified": "Mon, 04 May 2026 15:11:24 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-27-Arizona-Hunting-Regulations.pdf"
+  },
+  {
+   "id": "2026-27-trapping-regulations",
+   "title": "2026-2027 Arizona Trapping Regulations (AZGFD booklet)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/04082322/2026-27-Trapping-Regulations.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T21:23:45Z",
+   "sha256": "afd9f778d9bccf8abf9f99d8cba3337ee1f3c47708ef0294c8451c6ac466ac8a",
+   "bytes": 216066,
+   "last_modified": "Mon, 04 May 2026 15:23:24 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-27-Trapping-Regulations.pdf"
+  },
+  {
+   "id": "2026-27-dove-and-pigeon-regulations",
+   "title": "2026-2027 Arizona Dove and Band-tailed Pigeon Regulations (AZGFD booklet)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/04082836/2026-27-Dove-and-Pigeon-Regulations.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T21:23:48Z",
+   "sha256": "82a527c66cc3e63b79309ee69f58d29c94bbbb8c38b971095dfa3da7167abfeb",
+   "bytes": 213936,
+   "last_modified": "Mon, 04 May 2026 15:28:37 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-27-Dove-and-Pigeon-Regulations.pdf"
+  },
+  {
+   "id": "2026-27-waterfowl-and-snipe-regulations-web",
+   "title": "2026-2027 Arizona Waterfowl and Snipe Regulations (AZGFD booklet)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/04082841/2026-27-Waterfowl-and-Snipe-Regulations_web.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T21:23:50Z",
+   "sha256": "f92f20b23656963691b9322b1e12f1fad15506549af40ce69660c9dcfdd34893",
+   "bytes": 1005188,
+   "last_modified": "Mon, 04 May 2026 15:28:42 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-27-Waterfowl-and-Snipe-Regulations_web.pdf"
+  },
+  {
+   "id": "2025-az-sandhill-crane-draw-odds",
+   "title": "AZGFD 2025 Sandhill Crane Draw Odds",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/05154306/2025-AZ-Sandhill-Crane-Draw-Odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2026-05-05",
+   "last_fetched": "2026-12-24T07:46:28Z",
+   "sha256": "3bc59dbdd8c7baeec9183b944fbf4617d3fdec7cdfa70ed71eb60363a457c2ac",
+   "bytes": 65400,
+   "last_modified": "Tue, 05 May 2026 22:43:07 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Sandhill-Crane-Draw-Odds.pdf"
+  },
+  {
+   "id": "2025-az-otc-archery-deer-harvest-summary",
+   "title": "2025 AZ OTC Archery Deer Harvest Summary (AZGFD)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/05/07154756/2025-AZ-OTC-Archery-Deer-Harvest-Summary.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:30Z",
+   "sha256": "40f13a66a6cec60cba6514f91b329f49f8be5c61ec891bedb1b312a1b8b4b262",
+   "bytes": 687247,
+   "last_modified": "Thu, 07 May 2026 22:47:58 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-OTC-Archery-Deer-Harvest-Summary.pdf"
+  },
+  {
+   "id": "2026f-fcfs-master-pdf-1",
+   "title": "AZGFD 2026 Fall first-come leftover hunt permit-tag list",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/06/29142705/2026F-FCFS-MASTER-PDF-1.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-06-29",
+   "last_fetched": "2026-12-24T07:46:42Z",
+   "sha256": "97ce6f6cf94edf374f32b2c7e49bf2d288a20c53d7fcad44ecb7419dda1b190a",
+   "bytes": 305957,
+   "last_modified": "Mon, 29 Jun 2026 21:27:07 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026F-FCFS-MASTER-PDF-1.pdf"
+  },
+  {
+   "id": "2025-az-spring-turkey-harvest-summary-260720",
+   "title": "AZ Spring Turkey Harvest Summary (AZGFD; file named 2025, stored 2026-07-20)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/07/20090641/2025-AZ-Spring-Turkey-Harvest-Summary.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:45:33Z",
+   "sha256": "e98d56fa8652ead98a5376f1fad018476cddc27807bbaf94c26d8bcbedffced4",
+   "bytes": 748778,
+   "last_modified": "Mon, 20 Jul 2026 16:06:43 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-AZ-Spring-Turkey-Harvest-Summary_260720.pdf"
+  },
+  {
+   "id": "2026-07-23-arizona-2027-turkey-bison-hunt-recommendations",
+   "title": "AZGFD Proposed Hunt Recommendations for the 2027 Spring and Fall Turkey and Bison Hunting Seasons (Aug 7, 2026 Commission meeting)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/07/23130355/2026-07-23-Arizona-2027-Turkey-Bison-Hunt-Recommendations.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2027",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-24T07:46:37Z",
+   "sha256": "5be422aa8c8a67566b51d3163f3fde4222e2baf1782df9c2fe79c87ab0525e96",
+   "bytes": 1409906,
+   "last_modified": "Thu, 23 Jul 2026 20:03:57 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-07-23-Arizona-2027-Turkey-Bison-Hunt-Recommendations.pdf"
+  },
+  {
+   "id": "26-0723-law-and-rules-book",
+   "title": "Arizona Game and Fish Laws and Rules book (AZGFD, file dated 26-0723)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/07/23151541/26-0723-Law-and-Rules-Book.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T17:44:36Z",
+   "sha256": "f70afb3002276b26a495017b483de87bc8413edc6fd7f667079fc3656463ee75",
+   "bytes": 7456733,
+   "last_modified": "Thu, 23 Jul 2026 22:15:43 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "26-0723-Law-and-Rules-Book.pdf"
+  },
+  {
+   "id": "2026-fall-bison-hunter-packet",
+   "title": "AZGFD 2026 Fall Bison Hunter Packet",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/07/28152604/2026-Fall-Bison-Hunter-Packet.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-28",
+   "last_fetched": "2026-12-24T07:46:45Z",
+   "sha256": "eaeab0af936fb3697ab1df152877aca6650cc04da56502fc3ae71c6055004651",
+   "bytes": 13716059,
+   "last_modified": "Tue, 28 Jul 2026 22:26:06 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-Fall-Bison-Hunter-Packet.pdf"
+  },
+  {
+   "id": "2026-f-draw-report-1-2-pass",
+   "title": "AZGFD draw report: 2026 F Draw Report 1 2 Pass",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/08/05153607/2026-F-Draw-Report-1-2-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:44:47Z",
+   "sha256": "d0b64b7ac5da81e00b053ba49e0557def6269965399536e064c5e57ad83e377f",
+   "bytes": 1329000,
+   "last_modified": "Wed, 05 Aug 2026 22:36:08 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-F-Draw-Report-1-2-Pass.pdf"
+  },
+  {
+   "id": "2026-f-draw-report-3-4-5-pass",
+   "title": "AZGFD draw report: 2026 F Draw Report 3 4 5 Pass",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/08/05153613/2026-F-Draw-Report-3-4-5-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:44:50Z",
+   "sha256": "4d3519f4ac6f9d583ea54667fad45400b9558ebd6f3ae8a0ecb15d4d11ab6ea9",
+   "bytes": 1126324,
+   "last_modified": "Wed, 05 Aug 2026 22:36:14 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-F-Draw-Report-3-4-5-Pass.pdf"
+  },
+  {
+   "id": "2026-f-draw-report-bonus-point-pass",
+   "title": "AZGFD draw report: 2026 F Draw Report Bonus Point Pass",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/08/05153620/2026-F-Draw-Report-Bonus-Point-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:44:48Z",
+   "sha256": "bb3731e2ffcf95c407cb3aab10e9f223414b8bf84b1468f015750acfe7067fb9",
+   "bytes": 1302155,
+   "last_modified": "Wed, 05 Aug 2026 22:36:21 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-F-Draw-Report-Bonus-Point-Pass.pdf"
+  },
+  {
+   "id": "2026-f-individual-bonus-point",
+   "title": "AZGFD draw report: 2026 F Individual Bonus Point",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/08/05153625/2026-F-Individual-Bonus-Point.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:44:51Z",
+   "sha256": "6240dfb22f0b615262a210f5a213e901fc761c3553e6fd63f6706afdcbe45aa1",
+   "bytes": 762696,
+   "last_modified": "Wed, 05 Aug 2026 22:36:27 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-F-Individual-Bonus-Point.pdf"
+  },
+  {
+   "id": "2026-f-bonus-point-report",
+   "title": "AZGFD draw report: 2026 F Bonus Point Report",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/08/16185459/2026-F-Bonus-Point-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T17:44:45Z",
+   "sha256": "87e9207aeb3c276dc3a4d9a74dcead33a8fbc6d66a0749405244ba6bc0a3d995",
+   "bytes": 3761729,
+   "last_modified": "Mon, 17 Aug 2026 01:55:00 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-F-Bonus-Point-Report.pdf"
+  },
+  {
+   "id": "gmu-32-08192026",
+   "title": "AZGFD Game Management Unit 32 map (revised 08/19/2026)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/08/19142029/GMU-32_08192026.pdf",
+   "type": "pdf",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-08-19",
+   "last_fetched": "2026-12-24T07:46:43Z",
+   "sha256": "5c0b91d1cefc4cdb92f2162226ed35101d4a0b6c930284314d45ca0aa1474af3",
+   "bytes": 434387,
+   "last_modified": "Wed, 19 Aug 2026 21:20:31 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "GMU-32_08192026.pdf"
+  },
+  {
+   "id": "2022-elk-and-pronghorn-bonus-point-report",
+   "title": "AZGFD draw report: 2022 Elk and Pronghorn Bonus Point Report (draw 2022 M)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/09/04141153/2022-Elk-and-Pronghorn-Bonus-Point-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:35:45Z",
+   "sha256": "e18cf06448e7b9301df0b91accdabd81cd85e121d9e7560ead19011b83ec344a",
+   "bytes": 2794060,
+   "last_modified": "Fri, 04 Sep 2026 21:11:55 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2022-Elk-and-Pronghorn-Bonus-Point-Report.pdf"
+  },
+  {
+   "id": "2022-elk-and-pronghorn-draw-report-bonus-pass",
+   "title": "AZGFD draw report: 2022 Elk and Pronghorn Draw Report Bonus Pass (draw 2022 M)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/09/04141207/2022-Elk-and-Pronghorn-Draw-Report-Bonus-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:35:47Z",
+   "sha256": "494bf40e0570f9d88405ce04682f165b83ccac6f673d33a8b265b80b9cdf355a",
+   "bytes": 1451594,
+   "last_modified": "Fri, 04 Sep 2026 21:12:08 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2022-Elk-and-Pronghorn-Draw-Report-Bonus-Pass.pdf"
+  },
+  {
+   "id": "2022-elk-and-pronghorn-draw-report-3-4-5-pass",
+   "title": "AZGFD draw report: 2022 Elk and Pronghorn Draw Report 3 4 5 Pass (draw 2022 M)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/09/04141213/2022-Elk-and-Pronghorn-Draw-Report-3-4-5-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:35:49Z",
+   "sha256": "2f5b078ebeab71768000c3da2ade78373308663a42da43f0c544cce8a48123b2",
+   "bytes": 1677890,
+   "last_modified": "Fri, 04 Sep 2026 21:12:15 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2022-Elk-and-Pronghorn-Draw-Report-3-4-5-Pass.pdf"
+  },
+  {
+   "id": "2022-fall-draw-report-3-4-5-pass",
+   "title": "AZGFD draw report: 2022 Fall Draw Report 3 4 5 Pass (draw 2022 F)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/09/04141751/2022-Fall-Draw-Report-3-4-5-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:35:54Z",
+   "sha256": "1c453d430173858bf9862003f69487990900c27f5009aed75d8bec311342d356",
+   "bytes": 962738,
+   "last_modified": "Fri, 04 Sep 2026 21:17:53 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2022-Fall-Draw-Report-3-4-5-Pass.pdf"
+  },
+  {
+   "id": "2022-fall-draw-report-bonus-point-pass",
+   "title": "AZGFD draw report: 2022 Fall Draw Report Bonus Point Pass (draw 2022 F)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/09/04141756/2022-Fall-Draw-Report-Bonus-Point-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:35:53Z",
+   "sha256": "55515a02990e5de2cc695240827eaed390b0c8da8f9a87e3f6593c081d64dc42",
+   "bytes": 981940,
+   "last_modified": "Fri, 04 Sep 2026 21:17:58 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2022-Fall-Draw-Report-Bonus-Point-Pass.pdf"
+  },
+  {
+   "id": "2022-fall-draw-report-bonus-point-report",
+   "title": "AZGFD draw report: 2022 Fall Draw Report Bonus Point Report (draw 2022 F)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/09/04141806/2022-Fall-Draw-Report-Bonus-Point-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:35:51Z",
+   "sha256": "653ce5ac78d7c82a04604dc383c856729d4cfa119cd47846adff4209e975b618",
+   "bytes": 2946339,
+   "last_modified": "Fri, 04 Sep 2026 21:18:07 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2022-Fall-Draw-Report-Bonus-Point-Report.pdf"
+  },
+  {
+   "id": "2022-spring-draw-report-3-4-5-pass",
+   "title": "AZGFD draw report: 2022 Spring Draw Report 3 4 5 Pass (draw 2022 S)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/09/04144742/2022-Spring-Draw-Report-3-4-5-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:00Z",
+   "sha256": "e53282940012581bbbfd01eb4df0cf3b994f33f3889b19f1dec95716f2fc1934",
+   "bytes": 493079,
+   "last_modified": "Fri, 04 Sep 2026 21:47:43 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2022-Spring-Draw-Report-3-4-5-Pass.pdf"
+  },
+  {
+   "id": "2022-spring-draw-report-bonus-pass",
+   "title": "AZGFD draw report: 2022 Spring Draw Report Bonus Pass (draw 2022 S)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/09/04144746/2022-Spring-Draw-Report-Bonus-Pass.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:35:58Z",
+   "sha256": "eb4b352e1f15ac26495aa21e123ec594a5de2933852351c4dcba0393e0dedac8",
+   "bytes": 495919,
+   "last_modified": "Fri, 04 Sep 2026 21:47:48 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2022-Spring-Draw-Report-Bonus-Pass.pdf"
+  },
+  {
+   "id": "2022-spring-draw-report-bonus-point-report",
+   "title": "AZGFD draw report: 2022 Spring Draw Report Bonus Point Report (draw 2022 S)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/09/04144753/2022-Spring-Draw-Report-Bonus-Point-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:35:56Z",
+   "sha256": "1d6d973b2b4c7619c22c819f38b2bb7338ea0e23672247db4b6854cb1c2888b7",
+   "bytes": 1817926,
+   "last_modified": "Fri, 04 Sep 2026 21:47:54 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2022-Spring-Draw-Report-Bonus-Point-Report.pdf"
+  },
+  {
+   "id": "2024-elk-pronghorn-bonus-point-report-stored-202609",
+   "title": "AZGFD draw report: 2024 Elk Pronghorn Bonus Point Report (draw 2024 M repost)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/09/10150933/2024-Elk-Pronghorn-Bonus-Point-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:19Z",
+   "sha256": "0b891a005b4dd38d9a3c5991863822fb3b0e85aa34a02ca18c74183f4acbba4b",
+   "bytes": 1828754,
+   "last_modified": "Thu, 10 Sep 2026 22:09:35 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-Elk-Pronghorn-Bonus-Point-Report_stored_202609.pdf"
+  },
+  {
+   "id": "2024-spring-bonus-pass-report-stored-202609",
+   "title": "AZGFD draw report: 2024 Spring Bonus Pass Report (draw 2024 S repost)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/09/10152024/2024-Spring-Bonus-Pass-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:37Z",
+   "sha256": "cb64bc5cb8cadf4d967b57d43cd01e2aa40ef25a201b168e771f13fb5457dd83",
+   "bytes": 268259,
+   "last_modified": "Thu, 10 Sep 2026 22:20:26 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-Spring-Bonus-Pass-Report_stored_202609.pdf"
+  },
+  {
+   "id": "2024-spring-bonus-point-report-stored-202609",
+   "title": "AZGFD draw report: 2024 Spring Bonus Point Report (draw 2024 S repost)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/09/10152028/2024-Spring-Bonus-Point-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:33Z",
+   "sha256": "d36012a99c036e476dd5241621023dfbedb015faabb1ec27b5f8f0a2b514c4b0",
+   "bytes": 751070,
+   "last_modified": "Thu, 10 Sep 2026 22:20:30 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-Spring-Bonus-Point-Report_stored_202609.pdf"
+  },
+  {
+   "id": "2024-spring-3-4-5-pass-report-stored-202609",
+   "title": "AZGFD draw report: 2024 Spring 3 4 5 Pass Report (draw 2024 S repost)",
+   "url": "https://azgfd-portal-wordpress-pantheon.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/09/10152037/2024-Spring-3-4-5-Pass-Report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:36:41Z",
+   "sha256": "df8783a7c3c48ca993ebc13c5caa6c7897e725dc1d80d1b51b2d17492e1c8d58",
+   "bytes": 262111,
+   "last_modified": "Thu, 10 Sep 2026 22:20:38 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-Spring-3-4-5-Pass-Report_stored_202609.pdf"
+  },
+  {
+   "id": "azgfd-unit-page-guide",
+   "title": "AZGFD unit page guide",
+   "url": "https://www.azgfd.com/2026/08/19/plan-your-next-hunt-on-azgfds-website/",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "azgfd-survey-harvest-and-draw-odds",
+   "title": "AZGFD survey harvest and draw odds",
+   "url": "https://www.azgfd.com/hunting/hunt-draw-and-licenses/harvest-reporting/",
+   "type": "html",
+   "feeds": [
+    "draw results",
+    "harvest",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "azgfd-where-to-hunt",
+   "title": "AZGFD where to hunt",
+   "url": "https://www.azgfd.com/hunting/where-to-hunt/",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "usgs-3dep-elev-stats-unit-1",
+   "title": "USGS 3DEP elevation statistics inside AZGFD game management unit 1 (one of 76 pages of this kind)",
+   "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/computeStatisticsHistograms",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T19:34:15Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 76
+  },
+  {
+   "id": "eregs-az-hunting-index",
+   "title": "Arizona Hunting Regulations (eRegulations landing page)",
+   "url": "https://www.eregulations.com/arizona/hunting",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-27",
+   "last_fetched": "2026-12-04T13:28:03Z",
+   "sha256": "6e9691118419f101b41f286ddb3f062b83b01700e9d952cc8b0462e6f7cc816a",
+   "bytes": 36375,
+   "last_modified": "Wed, 02 Dec 2026 16:20:15 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "eregs_az_hunting_index.html"
+  },
+  {
+   "id": "eregs-az-hunting-bag-limits",
+   "title": "Arizona Hunting Bag Limits (eRegulations page)",
+   "url": "https://www.eregulations.com/arizona/hunting/hunting-bag-limits",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2025-10-07",
+   "last_fetched": "2026-12-04T13:28:20Z",
+   "sha256": "898c45db895e3b1c64592db4fb6851f956e88f16892f6c2a687659441416b3ef",
+   "bytes": 40712,
+   "last_modified": "Wed, 02 Dec 2026 16:20:16 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "eregs_az_hunting_bag_limits.html"
+  },
+  {
+   "id": "eregs-az-hunting-licenses-and-fees",
+   "title": "Arizona Hunting Licenses and Fees (eRegulations page)",
+   "url": "https://www.eregulations.com/arizona/hunting/hunting-licenses-and-fees",
+   "type": "html",
+   "feeds": [
+    "fees"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2025-10-17",
+   "last_fetched": "2026-12-04T13:28:18Z",
+   "sha256": "892311243faf8cb659702a726be668d3fc405197872d44fedb837dd512e8aed6",
+   "bytes": 49738,
+   "last_modified": "Wed, 02 Dec 2026 16:20:17 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "eregs_az_hunting_licenses_and_fees.html"
+  },
+  {
+   "id": "eregs-az-hunting-seasons-and-dates",
+   "title": "Arizona Hunting Seasons and Dates (eRegulations page)",
+   "url": "https://www.eregulations.com/arizona/hunting/hunting-seasons-and-dates",
+   "type": "html",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2025-10-07",
+   "last_fetched": "2026-12-04T13:28:19Z",
+   "sha256": "6cc2b5ce4523af9a1c212e516a290bcf68d23df38dc14f71deee75f8bc487682",
+   "bytes": 46929,
+   "last_modified": "Wed, 02 Dec 2026 16:20:17 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "eregs_az_hunting_seasons_and_dates.html"
+  },
+  {
+   "id": "gis-blm-sma-az-army",
+   "title": "BLM Surface Management Agency (national layer), Arizona features, agency ARMY (one of 19 pages of this kind)",
+   "url": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1/query?where=ADMIN_ST%3D%27AZ%27%20AND%20ADMIN_AGENCY_CODE%3D%27ARMY%27&outFields=OBJECTID,ADMIN_AGENCY_CODE,ADMIN_UNIT_NAME,ADMIN_ST&outSR=4326&geometryPrecision=6&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T19:14:00Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 19
+  },
+  {
+   "id": "gis-azgfd-gmu-layer-info",
+   "title": "AZGFD Game Management Units layer: layer description (fields, edit dates)",
+   "url": "https://services2.arcgis.com/os1CphwIyxBDDUGn/arcgis/rest/services/Game_Management_Units/FeatureServer/0?f=json",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T19:13:18Z",
+   "sha256": "331126c420778753c992fe68375ecb5c6d1d78174c9648af5be0301dffe32f29",
+   "bytes": 13922,
+   "last_modified": "Mon, 31 Jan 2022 20:28:35 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_azgfd_gmu_layer_info.json"
+  },
+  {
+   "id": "gis-azgfd-game-management-units",
+   "title": "AZGFD Game Management Units (unit outlines)",
+   "url": "https://services2.arcgis.com/os1CphwIyxBDDUGn/arcgis/rest/services/Game_Management_Units/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&geometryPrecision=6&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2022-01-31",
+   "last_fetched": "2026-12-23T19:13:21Z",
+   "sha256": "a70be0fdefbde36095c33fa51be7a11f96ed46d6c3b9c0f71df8cdba331d0ef7",
+   "bytes": 7821603,
+   "last_modified": "Mon, 31 Jan 2022 20:28:35 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_azgfd_game_management_units.geojson"
+  },
+  {
+   "id": "gis-nifc-fires-2016on-1000ac-az",
+   "title": "NIFC InterAgency Fire Perimeter History, fires of 1,000 acres or more since 2016 (Arizona box)",
+   "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/InterAgencyFirePerimeterHistory_All_Years_View/FeatureServer/0/query?where=FIRE_YEAR_INT%3E%3D2016%20AND%20GIS_ACRES%3E%3D1000&geometry=-114.82,31.33,-109.04,37.01&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=INCIDENT,FIRE_YEAR_INT,GIS_ACRES,UNQE_FIRE_ID,AGENCY,SOURCE,MAP_METHOD&outSR=4326&geometryPrecision=5&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": "2016",
+   "year": 2016,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T19:14:04Z",
+   "sha256": "957258cdcfd74372c99fca18e4ae566ec21159b5e7a9d2f637739a701367e6de",
+   "bytes": 3311117,
+   "last_modified": "Wed, 22 Jul 2026 22:14:19 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_nifc_fires_2016on_1000ac_az.geojson"
+  },
+  {
+   "id": "gis-nifc-wfigs-fires-1000ac-az",
+   "title": "NIFC WFIGS Interagency Fire Perimeters, 1,000 acres or more (Arizona box)",
+   "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Interagency_Perimeters/FeatureServer/0/query?where=poly_GISAcres%3E%3D1000&geometry=-114.82,31.33,-109.04,37.01&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=poly_IncidentName,poly_GISAcres,attr_FireDiscoveryDateTime,poly_FeatureCategory,poly_IRWINID,attr_POOState&outSR=4326&geometryPrecision=5&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T19:14:07Z",
+   "sha256": "e4342866f8fa65a643e61465db0e14c5b1f51877f92c7daa7b99c771197cfa80",
+   "bytes": 11133174,
+   "last_modified": "Wed, 23 Dec 2026 19:12:05 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_nifc_wfigs_fires_1000ac_az.geojson"
+  },
+  {
+   "id": "census-tl-2024-04-place",
+   "title": "US Census TIGER/Line 2024 places, Arizona",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/PLACE/tl_2024_04_place.zip",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T19:14:09Z",
+   "sha256": "8f4971b0a3f6e025229befbc2ad9bdb55346463a1067d0cc610072b72860aca1",
+   "bytes": 2822728,
+   "last_modified": "Fri, 27 Jun 2025 20:04:01 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "census_tl_2024_04_place.zip"
+  },
+  {
+   "id": "census-tl-2024-04-prisecroads",
+   "title": "US Census TIGER/Line 2024 primary and secondary roads, Arizona",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/PRISECROADS/tl_2024_04_prisecroads.zip",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T19:14:11Z",
+   "sha256": "8215c89b3ee0f247e13f1f8fceb77360b19710c5af902fa7d94dd11ccf071bc1",
+   "bytes": 2587197,
+   "last_modified": "Fri, 27 Jun 2025 20:04:03 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "census_tl_2024_04_prisecroads.zip"
+  }
+ ]
+}

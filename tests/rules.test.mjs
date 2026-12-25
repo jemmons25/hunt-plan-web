@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { esc } from '../src/layout.mjs';
 import { crossStateSlugs, westernState } from '../src/western-data.mjs';
 import { pages, rulesModel, rulesIndex, glossaryEntries, glossaryGroups, emit, LABELS_NOTE } from '../src/rules-pages.mjs';
+import { plainNote } from '../src/source-names.mjs';
 
 const slugs = crossStateSlugs();
 const haveData = slugs.every((s) => westernState(s));
@@ -108,7 +109,7 @@ test('glossary: every term once per state, agency definition first, plain words 
       assert.equal(parts.length, 2, `${slug} ${g.term} once`);
       const one = parts[1].slice(0, parts[1].indexOf('</article>'));
       if (g.agency_definition) assert.ok(one.includes(`<div class="rules-text" data-verbatim>${esc(g.agency_definition)}</div>`), `${slug} ${g.term} definition`);
-      else assert.ok(one.includes(esc(g.not_defined_reason)), `${slug} ${g.term} not_defined_reason`);
+      else assert.ok(one.includes(esc(plainNote(g.not_defined_reason))), `${slug} ${g.term} not_defined_reason`);
       if (g.plain_words) {
         assert.ok(one.includes(esc(g.plain_words)), `${slug} ${g.term} plain words`);
         assert.ok(one.indexOf(esc(g.plain_words_label || 'In plain words, by HuntPlan')) > one.indexOf('The agency’s definition'), `${slug} ${g.term} agency first`);

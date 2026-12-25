@@ -22,10 +22,16 @@ import { idfgLandChart, tagBinsBySpecies } from './chart-data.mjs';
 import { LIST_SCRIPTS, LIST_STYLES, listTools, speciesCharts, speciesIndex } from './charts-huntlists.mjs';
 import { inWords } from './western-hunt-render.mjs';
 import { fromAppHunt } from '../public/js/finder-core.js';
+import { seasonRanges } from '../public/js/compare-core.js';
+import { privateLandWords } from '../public/js/hunt-terms.js';
+import { startsOver } from './past-draw.mjs';
 import { CHART_ASSETS, chartCard, seasonStrip, tagCompare } from '../public/js/charts.js';
 import { focusTables } from '../public/js/huntpage-charts.js';
-import { agencyCard, deadlineTile, glanceStrip, jumpLinks, tileText } from './charts-huntpage.mjs';
+import { agencyCard, deadlineTiles, glanceStrip, jumpLinks, tileText } from './charts-huntpage.mjs';
 import { westernState } from './western-data.mjs';
+import { sourceLabel } from './source-names.mjs';
+import { costCode, costsDoc, setOregonHunts } from './costs-data.mjs';
+import { HUNT_TOP_ASSETS, actionRow, appHuntNumber, checkedLine, costSection, drawFor, numberLine } from './hunt-top.mjs';
 
 export { huntSlug };
 export const seasonLabel = (h) => seasonText(h);
@@ -81,6 +87,12 @@ export function paidItems(s, full) {
 /** The locked panel. A hunt with no draw or harvest record says so instead of selling one. */
 function huntLock(s, full) {
   const items = paidItems(s, full);
+  if (startsOver(full)) {
+    // New this year, or the same number on another area: earlier results are not this hunt's. The app says why.
+    const why = (full.details || {}).drawNotes;
+    const p = `<p><strong>No draw history yet.</strong> ${esc(isBlank(why) ? `${s.agencyShort} lists this hunt as new for ${full.year}.` : why)}</p>`;
+    return `<section class="pro-lock pro-none" id="hunt-lock" aria-labelledby="hunt-lock-h"><h2 id="hunt-lock-h">No draw odds for this hunt yet</h2>${p}</section>`;
+  }
   if (items.length) return proLock('What Pro shows for this hunt', items, s, 'hunt-lock');
   return `<section class="pro-lock pro-none" id="hunt-lock" aria-labelledby="hunt-lock-h"><h2 id="hunt-lock-h">No draw odds for this hunt</h2><p>HuntPlan has no draw, history or harvest record from ${esc(s.agencyShort)} for this hunt, so Pro adds nothing to this page. Everything we have is free above and below.</p></section>`;
 }
@@ -111,24 +123,31 @@ export function idahoDrawIds(line) {
 }
 
 let idahoDraws = null;
-let oregonDue; // { day, rest } from the app's own draw step ("… applications are due May 15 at 11:59 p.m. Pacific.")
+let oregonDue; // { day, rest, bear } from the app's own draw step ("… applications are due May 15 at 11:59 p.m. Pacific.")
 function deadlineFor(ctx, h, full, today) {
   const d = h.details || {};
   if (ctx.state === 'idaho') {
     idahoDraws ||= new Map(((westernState('idaho') || {}).draws || []).map((x) => [x.draw_id, x]));
     const line = applyLines(full && full.details).find(([k]) => k.startsWith('Application codes'));
-    const tile = deadlineTile(idahoDrawIds(line && line[1]).map((id) => idahoDraws.get(id)), today);
-    if (tile) return tile;
+    const list = idahoDrawIds(line && line[1]).map((id) => idahoDraws.get(id)).filter(Boolean);
+    const open = { label: 'Deadline', value: 'No drawing', sub: 'Sold without an application' };
+    // General deer and elk: only nonresidents have a drawing. Residents buy the tag.
+    const instead = (r) => (d.isGeneral && !list.some((x) => drawFor(x, r)) && !(r === 'NR' && d.closedToNonresidents === true) ? open : null);
+    const tiles = deadlineTiles((r) => list.filter((x) => drawFor(x, r)), today, null, { all: [...idahoDraws.values()], kind: d.isGeneral ? 'general' : 'draw', year: d.huntYear || h.year, instead });
+    if (tiles[0]) return tiles;
     return d.isGeneral ? { label: 'Deadline', value: 'No drawing', sub: 'Sold without an application' } : { label: 'Next deadline', value: null };
   }
   if (d.isGeneral) return { label: 'Deadline', value: 'No drawing', sub: 'General season' };
   if (oregonDue === undefined) {
     const step = ((appFile(ctx.state, 'guide') || {}).guide?.DRAW_STEPS || []).find((x) => x.icon === 'ic_calendar');
     const m = /due ([A-Z][a-z]+ \d{1,2}) at ([^.]*(?:[ap]\.m\.)[^.]*)\./.exec((step && step.text) || '');
-    oregonDue = m ? { day: m[1], rest: m[2] } : null;
+    const bear = /[Ss]pring bear is earlier: ([A-Z][a-z]+ \d{1,2})\./.exec((step && step.text) || '');
+    oregonDue = m ? { day: m[1], rest: m[2], bear: bear && bear[1] } : null;
   }
-  // The app gives one date for the big game controlled hunts; ODFW runs spring bear earlier, so none is claimed there.
-  if (!oregonDue || /spring bear/i.test(h.species)) return { label: 'Next deadline', value: null, subHtml: extLink(ctx.s.agencyUrl, `Check with ${ctx.s.agencyShort}`) };
+  // ODFW runs the spring bear drawing earlier: its own day from the same step, or none is claimed.
+  const bear = /spring bear/i.test(h.species);
+  if (oregonDue && bear && oregonDue.bear) return { label: 'Apply by', value: oregonDue.bear, sub: 'Each year' };
+  if (!oregonDue || bear) return { label: 'Next deadline', value: null, subHtml: extLink(ctx.s.agencyUrl, `Check with ${ctx.s.agencyShort}`) };
   return { label: 'Apply by', value: oregonDue.day, sub: `Each year, ${oregonDue.rest}` };
 }
 
@@ -151,8 +170,8 @@ function sourceBlock(ctx, h, { quoted = false } = {}) {
     lines.push(`<li>${extLink(src.url, src.title || src.url)}${src.publisher ? ` — ${esc(src.publisher)}` : ''}${src.year ? ` · ${esc(src.year)}` : ''}${src.retrievedAt ? ` · retrieved ${esc(fmtDate(src.retrievedAt))}` : ''}</li>`);
   const a = d.agencySource;
   if (a && typeof a === 'object')
-    lines.push(`<li>Agency line: ${a.url ? extLink(a.url, a.file || 'agency file') : esc(a.file || '')}${a.printedPage != null ? `, printed page ${esc(a.printedPage)}` : ''}${a.pdfPage != null ? ` (PDF page ${esc(a.pdfPage)})` : ''}${a.line && !quoted ? `<br><code class="agency-line">${esc(a.line)}</code>` : ''}</li>`);
-  else if (!isBlank(d.sourceFile)) lines.push(`<li>Agency file: ${esc(d.sourceFile)}${!isBlank(d.regulationPage) ? `, regulation page ${esc(d.regulationPage)}` : ''}</li>`);
+    lines.push(`<li>Agency line: ${a.url ? extLink(a.url, sourceLabel(a.file || '')) : esc(sourceLabel(a.file || ''))}${a.printedPage != null ? `, printed page ${esc(a.printedPage)}` : ''}${a.pdfPage != null ? ` (PDF page ${esc(a.pdfPage)})` : ''}${a.line && !quoted ? `<br><code class="agency-line">${esc(a.line)}</code>` : ''}</li>`);
+  else if (!isBlank(d.sourceFile)) lines.push(`<li>${esc(sourceLabel(d.sourceFile).replace(/^./, (c) => c.toUpperCase()))}${!isBlank(d.regulationPage) ? `, regulation page ${esc(d.regulationPage)}` : ''}</li>`);
   if (!isBlank(d.officialDescriptionSource)) lines.push(`<li>Official description: ${esc(d.officialDescriptionSource)}</li>`);
   if (!isBlank(d.specialRequirementSource)) lines.push(`<li>Special requirement: ${esc(d.specialRequirementSource)}</li>`);
   if (!isBlank(d.transitionSource)) lines.push(`<li>Deer area transition: ${esc(d.transitionSource)}</li>`);
@@ -225,7 +244,15 @@ ${factsList([
   ['Total capped tags', cell(z.total_capped_tags, z.total_capped_tags_as_printed)],
 ])}
 ${!isBlank(z.star_note) ? `<p class="small">${esc(z.star_note)}</p>` : ''}${!isBlank(z.agency_caveat) ? `<p class="small">${esc(z.agency_caveat)}</p>` : ''}
-${line.url ? `<p class="small">Source: ${extLink(line.url, line.file || 'agency proclamation')}${line.page ? `, page ${esc(line.page)}` : ''}.</p>` : ''}`);
+${line.url ? `<p class="small">Source: ${extLink(line.url, sourceLabel(line.file || ''))}${line.page ? `, page ${esc(line.page)}` : ''}.</p>` : ''}`);
+  }
+  const z7 = d.zoneTagLimits2027;
+  if (z7 && typeof z7 === 'object') {
+    const src = z7.source || {};
+    const cells = [['Nonresident tags', z7.nonresident], ['Outfitter allocated tags', z7.outfitter], ['Resident tags', z7.resident], ['Total capped tags', z7.total]].filter(([, v]) => !isBlank(v));
+    if (cells.length) out.push(`<h2 class="h-sub">Zone tag limits for 2027</h2>
+${factsList(cells.map(([k, v]) => [k, fmtInt(v) ?? v]))}
+<p class="small">Only the numbers IDFG prints are here.${src.url ? ` Source: ${extLink(src.url, sourceLabel(src.file || ''))}${src.page ? `, page ${esc(src.page)}` : ''}.` : ''}</p>`);
   }
   const rows = Array.isArray(d.nonResidentTagLimitsByUnit) ? d.nonResidentTagLimitsByUnit.filter((r) => r && typeof r === 'object') : [];
   if (rows.length) {
@@ -234,7 +261,7 @@ ${line.url ? `<p class="small">Source: ${extLink(line.url, line.file || 'agency 
 <div class="table-scroll"><table class="table table-compact"><thead><tr><th>Unit</th><th>Nonresident tags</th><th>Outfitter allocation</th><th>Total</th></tr></thead><tbody>${rows
       .map((r) => `<tr><td>${esc(shown(r.unit))}</td><td>${esc(shown(fmtInt(r.nonresident_tags)))}</td><td>${esc(shown(fmtInt(r.outfitter_allocation_tags)))}</td><td>${esc(shown(fmtInt(r.total)))}</td></tr>`)
       .join('')}</tbody></table></div>
-${src ? `<p class="small">Source: ${esc(src.file)}${src.page ? `, page ${esc(src.page)}` : ''}.</p>` : ''}`);
+${src ? `<p class="small">Source: ${src.url ? extLink(src.url, sourceLabel(src.file)) : esc(sourceLabel(src.file))}${src.page ? `, page ${esc(src.page)}` : ''}.</p>` : ''}`);
   }
   return out.join('\n');
 }
@@ -258,6 +285,19 @@ function applyLinesBlock(d) {
   if (!rows.length) return '';
   return `<h2 class="h-sub">Application codes and tag quota</h2>
     ${factsList(rows.map(([k, v]) => (k.startsWith('Application codes') ? [k, `<ul class="checks">${v.split(' | ').map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`, true] : [k, v])))}`;
+}
+
+/** The state's fee document; Oregon's is made from its own hunts the first time (data/fees/oregon.json). */
+let oregonCosts;
+function costDoc(ctx) {
+  if (ctx.state !== 'oregon') return costsDoc(ctx.state);
+  if (oregonCosts === undefined) {
+    oregonCosts = setOregonHunts(ctx.huntEntries.map((e) => {
+      const d = e.hunt.details || {};
+      return { code: costCode(e.hunt.huntCode), species: e.hunt.species, general: d.isGeneral === true, youth: d.isYouth === true, closedNR: d.closedToNonresidents === true };
+    }), { agency: ctx.s.agencyShort });
+  }
+  return oregonCosts;
 }
 
 function huntBody(ctx, entry, full) {
@@ -288,19 +328,21 @@ function huntBody(ctx, entry, full) {
   for (const r of tmaRows) for (const m of r.mapUrls || []) addMap(m.url, `TMA ${r.areaNo || ''} ${m.label || 'map'}`.replace(/\s+/g, ' '));
   const unitName = !isBlank(d.unitName) ? d.unitName : h.units && h.units.join(', ');
   const subName = !isBlank(d.huntArea) && d.huntArea !== unitName ? d.huntArea : null;
-  const who = d.closedToNonresidents === true ? `${s.name} residents only${!isBlank(d.closedToNonresidentsNote) ? ` (${d.closedToNonresidentsNote})` : ''}` : d.isYouth ? 'Youth hunters (see the agency rules for ages)' : 'Residents and nonresidents';
+  const privateOnly = privateLandWords(d, s.agencyShort);
+  const who = d.closedToNonresidents === true ? `${d.isYouth ? 'Youth only. ' : ''}${s.name} residents only. Not open to nonresidents${!isBlank(d.closedToNonresidentsNote) ? ` (${d.closedToNonresidentsNote})` : ''}` : d.isYouth ? 'Youth only (see the agency rules for ages)' : d.isOutfitterAllocated ? 'Only hunters with a written agreement with a licensed outfitter' : 'Residents and nonresidents';
 
   const season = seasonText(h);
   const weapon = weaponLabel(ctx, h);
   const cut = (v) => !isBlank(v) && tileText(v).cut;
-  const split = !isBlank(d.residentTags2026) || !isBlank(d.nonResidentTags2026);
+  const [tagsR, tagsNR] = [d[`residentTags${year}`], d[`nonResidentTags${year}`]];
+  const split = !isBlank(tagsR) || !isBlank(tagsNR);
   const draw = s.hasPoints ? ((h.drawType ?? (full && full.drawType)) === 'random' ? 'Random draw (points are not used)' : d.isGeneral ? 'General season (no draw)' : 'Controlled hunt, preference points') : d.isGeneral ? 'General season' : 'Random draw, no points';
   const glance = glanceStrip([
     { label: 'Season', value: season },
-    { label: `${year} tags`, value: tags, sub: split ? `Resident ${shown(fmtInt(d.residentTags2026) ?? d.residentTags2026)}, nonresident ${shown(fmtInt(d.nonResidentTags2026) ?? d.nonResidentTags2026)}` : '' },
+    { label: `${year} tags`, value: tags, sub: split ? `Resident ${shown(fmtInt(tagsR) ?? tagsR)}, nonresident ${shown(fmtInt(tagsNR) ?? tagsNR)}` : '' },
     { label: 'Weapon', value: weapon },
     { label: 'Who can apply', value: who },
-    deadlineFor(ctx, h, full, new Date().toISOString().slice(0, 10)),
+    ...[deadlineFor(ctx, h, full, new Date().toISOString().slice(0, 10))].flat(),
   ]);
   const unitNumber = d.unitNumber ?? (Array.isArray(d.unitCodes) && d.unitCodes.length ? d.unitCodes.join(', ') : null);
   // What the strip shows in full is not repeated here.
@@ -320,14 +362,15 @@ function huntBody(ctx, entry, full) {
   const a = d.agencySource && typeof d.agencySource === 'object' ? d.agencySource : null;
   const regsUrl = appFile(state, 'guide')?.guide?.OFFICIAL_LINKS?.regs || s.agencyUrl;
   const line = a && !isBlank(a.line) ? a.line : null;
+  const checked = (yearInfo && yearInfo.verifiedAt) || (Array.isArray(h.sourceIds) ? h.sourceIds : []).map((id) => (ctx.srcById.get(id) || {}).retrievedAt).filter(Boolean).sort().at(-1) || null;
   const source = agencyCard({
     agency: s.agencyShort,
     line,
     url: a ? a.url : regsUrl,
-    title: a ? a.file || 'Agency file' : isBlank(d.sourceFile) && isBlank(d.regulationPage) ? null : `${s.agencyShort} regulations`,
+    title: a ? sourceLabel(a.file || '') : isBlank(d.sourceFile) && isBlank(d.regulationPage) ? null : `${s.agencyShort} regulations`,
     where: a
       ? [a.printedPage != null ? `printed page ${a.printedPage}` : null, a.pdfPage != null ? `PDF page ${a.pdfPage}` : null]
-      : [isBlank(d.regulationPage) ? null : `regulation page ${d.regulationPage}`, isBlank(d.sourceFile) ? null : `file ${d.sourceFile}`],
+      : [isBlank(d.regulationPage) ? null : `regulation page ${d.regulationPage}`, isBlank(d.sourceFile) ? null : sourceLabel(d.sourceFile)],
   });
 
   const unitLinks = units.length
@@ -335,21 +378,27 @@ function huntBody(ctx, entry, full) {
     : '';
 
   return `${crumbs([['/', 'Home'], ['/states/', 'States'], [`/${state}/`, s.name], [`/${state}/hunts/`, 'Hunts'], [`/${entry.path}`, `Hunt ${h.huntCode}`]])}
-${pageHead(`${esc(s.name)} · ${esc(h.species)} · ${esc(year)} data`, `${esc(h.huntCode)} — ${esc(h.name)}`, `Official hunt code <strong>${esc(h.huntCode)}</strong>. Always confirm with the <a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agency)}</a> before applying.`)}
+${pageHead([s.name, h.species, !isBlank(unitName) && String(unitName).length <= 32 && !String(h.name).includes(String(unitName)) ? unitName : null, `${year} data`].filter(Boolean).map(esc).join(' · '), `${esc(h.huntCode)} — ${esc(h.name)}`, numberLine(appHuntNumber(h.huntCode)))}
 ${HUNTS_CSS}
 ${CHART_ASSETS}
+${HUNT_TOP_ASSETS}
 ${glance}
 <section class="section section-tight hunt-body"><div class="wrap state-layout">
   <div class="hunt-main">
+    ${costSection(costDoc(ctx), costCode(h.huntCode), { slug: state, agency: s.agencyShort })}
+    ${actionRow({ slug: state, st: s.abbr, huntId: h.id, planHref: `/five-year-plan/?state=${state}&hunt=${encodeURIComponent(h.id)}`, regs: { url: a && a.url ? a.url : regsUrl, page: a && a.url ? a.pdfPage : null }, draw: !d.isGeneral, agency: s.agencyShort })}
+    ${checkedLine(checked ? fmtDate(checked) : null, a && a.url ? [{ url: a.url, title: sourceLabel(a.file || ''), page: a.printedPage ?? null, year }] : [], { url: s.agencyUrl, name: s.agency })}
     ${jumpLinks([['details', 'Details'], ['hunt-paid', 'Draw odds'], video && ['video', 'Video tour'], ['access', 'Land and access'], ['sources', 'Sources']])}
+    ${!isBlank(d.huntYearNote) ? `<p class="callout"><strong>${esc(d.huntYear || year)} hunt.</strong> ${esc(s.agencyShort)}: “${esc(typeof d.huntYearNote === 'object' ? d.huntYearNote.text : d.huntYearNote)}”</p>` : ''}
     ${chips.length ? `<div class="hunt-chips">${chips.map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</div>` : ''}
-    ${chartCard({ title: 'Season', body: seasonStrip(fromAppHunt(h, s).ranges) })}
+    ${chartCard({ title: 'Season', body: seasonStrip(seasonRanges(fromAppHunt(h, s))) })}
     ${tagCompare({ bins: tagBinsBySpecies(state)[h.species], tags: h.tags, species: h.species, state: s.name })}
     ${source}
     <h2 class="h-sub" id="details">Hunt details</h2>
     ${factsList(facts)}
     ${unitLinks ? `<p class="small">Unit pages:</p>${unitLinks}` : ''}
     ${seasonsTable(d)}
+    ${!isBlank(d.agencyWeapon) && d.agencyWeapon !== weapon ? `<p class="small"><strong>Weapon:</strong> ${esc(d.agencyWeapon)}${d.agencyWeaponSource && d.agencyWeaponSource.url ? ` (${extLink(d.agencyWeaponSource.url, sourceLabel(d.agencyWeaponSource.file || ''))}${d.agencyWeaponSource.page ? `, page ${esc(d.agencyWeaponSource.page)}` : ''})` : ''}.</p>` : ''}
     ${tagLimitsBlock(d)}
     ${!isBlank(d.restrictionNotes) ? `<p class="callout"><strong>Restriction:</strong> ${esc(d.restrictionNotes)}</p>` : ''}
     ${(d.cwdTestingRequired || !isBlank(d.specialRequirement)) && !(!isBlank(d.specialRequirement) && String(d.restrictionNotes || '').includes(d.specialRequirement)) ? `<p class="callout"><strong>Special requirement:</strong> ${esc(shown(d.specialRequirement, 'CWD sampling required'))}</p>` : ''}
@@ -376,7 +425,7 @@ ${glance}
       ...(!isBlank(d.accessNotes) && d.accessNotes !== d.travelManagementArea ? [['Access notes', d.accessNotes]] : []),
       ...(!isBlank(d.conditionalAccessText) ? [['Conditional access', d.conditionalAccessText]] : []),
     ])}
-    ${state === 'idaho' ? idfgLandBlock(d) : land ? landPanel(land.row, { heading: 'Land ownership', viaLink: land.via ? `<p class="small">From the <a href="/${land.via.path}">${esc(land.via.label)}</a> land dataset.</p>` : '' }) : `<h2 class="h-sub">Land ownership</h2><p>${NOT_PUBLISHED} for this hunt's area.</p>`}
+    ${state === 'idaho' ? idfgLandBlock(d) : land ? landPanel(land.row, { heading: privateOnly ? 'Land in the whole hunt area' : 'Land ownership', viaLink: `${privateOnly ? `<p class="callout">${esc(privateOnly)} The figures below are for the whole area.</p>` : ''}${land.via ? `<p class="small">From the <a href="/${land.via.path}">${esc(land.via.label)}</a> land dataset.</p>` : ''}` }) : `<h2 class="h-sub">Land ownership</h2><p>${NOT_PUBLISHED} for this hunt's area.</p>${privateOnly ? `<p>${esc(privateOnly)}</p>` : ''}`}
     ${tmaRows.length ? `<h2 class="h-sub">Travel Management Areas</h2>${tmaList(tmaRows)}` : ''}
 
     <h2 class="h-sub">Wilderness areas / rules</h2>
@@ -397,8 +446,6 @@ ${glance}
   <aside class="side">
     <div class="side-card"><h3>Actions</h3>
       <a href="/hunts/?state=${esc(state)}&amp;code=${encodeURIComponent(h.huntCode)}">Open in Hunt Finder</a>
-      <a href="/hunts/compare/?ids=${encodeURIComponent(h.id)}">Compare hunts</a>
-      <a href="/five-year-plan/?state=${esc(state)}&amp;hunt=${encodeURIComponent(h.id)}">Add to Five-Year Plan</a>
       ${d.agencySource && d.agencySource.url ? `<a href="${esc(d.agencySource.url)}" rel="noopener">Open agency source</a>` : ''}
     </div>
     ${locator ? `<div class="side-card side-map"><h3>Where it is</h3>${locator}</div>` : ''}

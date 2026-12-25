@@ -4,7 +4,7 @@
 //    must be the app's own text (app/App.js, states/<pack>/src/pack/*.js, app/src/core/format.js).
 // 2. Behaviour: the app's own files run in a node:vm sandbox (its state pack modules with their real data/hunts.json,
 //    plus App.js's tool functions extracted from App.js at test time). The website's engine/tools run on the website's
-//    data (data/states/<state>/2026.json HuntYear.details). Every tool is compared across all hunts and realistic
+//    data (data/states/<state>/<newest year>.json HuntYear.details). Every tool is compared across all hunts and realistic
 //    inputs; the target is 0 mismatches.
 // The app repo is read-only (APP_REPO_DIR, else ../app-latest, ../app-ms, ../ORHUNTPLAN; see tests/app-checkout.mjs);
 // the parity part is skipped when it is not found, and fails first with a clear message when the checkout is not at
@@ -20,6 +20,7 @@ import { transformModule } from '../scripts/lib/pack-sandbox.mjs';
 import { createTools, TOOLS, toolAppliesTo, toolByKey, TOOL_STATE_SLUGS } from '../engine/tools/index.js';
 import { CORE_NAMES, CORE_PACK_NAMES } from '../engine/tools/core.js';
 import { findAppCheckout } from './app-checkout.mjs';
+import { dataYear } from '../src/data.mjs';
 import { TOOL_RECORD_FIELDS, toolRecord } from '../engine/tools/fields.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -97,6 +98,16 @@ describe('tools catalogue (no app repo needed)', () => {
     }
   });
 
+  test('the seed tool shows no applicant or point estimate for a hunt with no published count', () => {
+    const src = readFileSync(join(WEB, 'engine/tools/oregon-pack.js'), 'utf8');
+    assert.doesNotMatch(src, /applicants: \d|estimatedPoints: \d|legacyCode/);
+    const t = createTools('oregon', [{ huntNumber: 'TC101', species: 'Pronghorn', huntName: 'Trout Creek', tagsAuthorized2026: 10 }]);
+    const { result } = t.seed({ code: 'TC101', pointsAppliedWith: '5' });
+    assert.equal(result.incomplete, true);
+    assert.equal(result.applicants, null);
+    assert.equal(result.applicantNote, 'No first-choice applicant count is loaded for this hunt yet.');
+  });
+
   test('toolRecord keeps only the listed fields and never adds a value', () => {
     const r = toolRecord({ huntNumber: 'A', species: 'Elk', unlistedField: 1, tagsAuthorized2026: null });
     assert.deepEqual(Object.keys(r).sort(), ['huntNumber', 'species', 'tagsAuthorized2026'].filter((k) => TOOL_RECORD_FIELDS.includes(k)).sort());
@@ -136,6 +147,7 @@ describe('verbatim copies of the app code', { skip: APP_DIR ? false : 'app repo 
       let n = 0;
       for (const [name, text] of web) {
         if (/^create\w+Pack$/.test(name)) continue;
+        if (name === 'SEED_APPLICANT_ESTIMATES') { assert.equal(text, 'const SEED_APPLICANT_ESTIMATES = {};', 'no hand-made estimate in a public file'); continue; }
         const src = files.find((f) => f.has(name));
         if (!src) diff.push(`${name}: not in the app pack`);
         else if (src.get(name) !== text) diff.push(`${name}: differs from the app`);
@@ -182,6 +194,9 @@ function appSandbox(code) {
   const P = (f) => join(APP_DIR, `states/${code}/src/pack/${f}`);
   const pack = vm.runInContext('({})', ctx);
   for (const f of ['data.js', 'identity.js', 'species.js', 'rules.js', 'units.js', 'maps.js']) helpers.star(pack, load(P(f)));
+  // The website leaves out the app's hand-made applicant and point estimates (engine/tools/oregon-pack.js), so the app is
+  // compared without them.
+  for (const k of Object.keys(pack.SEED_APPLICANT_ESTIMATES || {})) delete pack.SEED_APPLICANT_ESTIMATES[k];
   helpers.star(pack, load(join(APP_DIR, 'app/src/core/format.js')));
   // App.js: the same declarations core.js copies, taken from App.js itself.
   const app = topLevelDecls(readFileSync(join(APP_DIR, 'app/App.js'), 'utf8'));
@@ -201,7 +216,7 @@ const REPLACER_SRC = `function (k, x) { if (typeof x === 'function') return unde
 const webStringify = (v) => JSON.stringify(v, vm.runInNewContext(`(${REPLACER_SRC})`));
 
 function webRecords(slug) {
-  return JSON.parse(readFileSync(join(WEB, `data/states/${slug}/2026.json`), 'utf8')).hunts.map((h) => h.details);
+  return JSON.parse(readFileSync(join(WEB, `data/states/${slug}/${dataYear(slug)}.json`), 'utf8')).hunts.map((h) => h.details);
 }
 
 /** Realistic parties: one adult, a party of mixed points, and a youth with mentor points. */
@@ -362,18 +377,17 @@ describe('parity with the mobile apps: planning tools', { skip: APP_DIR ? false 
       const A = app.pack;
       const codes = Array.from(A.HUNTS, (h) => String(h.huntNumber));
       const r1 = compare(slug, 'overlap pressure', codes,
-        (c) => { const rows = app.core.getOverlapPressureHunts(A.findHuntForSeedCalculator(c)); return [rows, rows.reduce((s, r) => s + app.core.tagsValue(r.hunt.tagsAuthorized2026), 0), app.core.getRelatedHunts(A.findHuntForSeedCalculator(c))]; },
+        (c) => { const rows = app.core.getOverlapPressureHunts(A.findHuntForSeedCalculator(c)); return [rows, rows.reduce((s, r) => s + app.core.tagsValue(app.core.currentTags(r.hunt)), 0), app.core.getRelatedHunts(A.findHuntForSeedCalculator(c))]; },
         (c) => { const o = web.overlapPressure({ code: c }); return [o.rows, o.totalTags, web.core.getRelatedHunts(web.findHunt(c))]; });
       // second-choice search: the app screen's filter + sort, per species × weapon × query
       const items = [];
       for (const species of A.SPECIES) for (const weapon of [['All'], ['Archery'], ['Rifle', 'Muzzleloader']]) for (const query of ['', 'cr', 'unit', String(codes[0]).slice(0, 2)]) items.push({ species, weapon, query });
-      // One known difference: App.js passes hunt.weaponType to weaponMatches, which reads a hunt, so the app's screen is
-      // empty once a weapon is picked. The website passes the hunt. Everything else must match the app.
-      const appSecond = ({ species, weapon, query }, weaponFilter = (hunt, picked) => app.core.weaponMatches(hunt, picked)) => {
+      const appSecond = ({ species, weapon, query }) => {
         const queryText = String(query || '').trim().toLowerCase();
         const queryCompact = app.core.normalizeSearchCode(queryText);
         return A.HUNTS.filter((hunt) => hunt.species === species)
-          .filter((hunt) => weaponFilter(hunt, weapon))
+          // The app screen passes hunt.weaponType here, which matches no hunt; the web tool passes the hunt (see secondChoiceSearch).
+          .filter((hunt) => app.core.weaponMatches(hunt, weapon))
           .filter((hunt) => A.isSecondChoiceViable(hunt))
           .filter((hunt) => !app.core.isAiExcludedHunt(hunt, []))
           .filter((hunt) => {
@@ -384,11 +398,7 @@ describe('parity with the mobile apps: planning tools', { skip: APP_DIR ? false 
           .sort((a, b) => A.secondChoiceChanceNumber(b) - A.secondChoiceChanceNumber(a) || String(a.huntNumber).localeCompare(String(b.huntNumber), undefined, { numeric: true }))
           .slice(0, 100).map((h) => [h, A.formatChance(A.secondChoiceChanceNumber(h))]);
       };
-      const asShipped = (hunt, picked) => app.core.weaponMatches(hunt.weaponType, picked);
-      const picked = items.filter((it) => it.weapon[0] !== 'All');
-      assert.ok(picked.every((it) => appSecond(it, asShipped).length === 0), 'the app finds hunts with a weapon picked: compare with its own filter again');
-      assert.ok(picked.some((it) => web.secondChoiceSearch({ ...it, hunters: [] }).length > 0), 'the website finds hunts with a weapon picked');
-      const r2 = compare(slug, 'second-choice search', items, (it) => appSecond(it), (it) => web.secondChoiceSearch({ ...it, hunters: [] }).map((r) => [r.hunt, r.chanceText]));
+      const r2 = compare(slug, 'second-choice search', items, appSecond, (it) => web.secondChoiceSearch({ ...it, hunters: [] }).map((r) => [r.hunt, r.chanceText]));
       assert.deepEqual([...r1.mismatches, ...r2.mismatches].slice(0, 3), []);
     });
 

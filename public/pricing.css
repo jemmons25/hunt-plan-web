@@ -1,20 +1,20 @@
 /* /pricing/, /apps/, /apps/<state>/ and /<state>/premium-hunts/ (src/charts-pricing.mjs, src/pages.mjs, src/premium-pages.mjs). */
 
 /* Offers: free, the app's Pro, all states. */
-.page-pricing .page-head { padding: 36px 0 84px; }
+.page-pricing .page-head { padding: 22px 0 80px; }
 .section-offers { padding-top: 0; }
 .page-pricing .page-head h1 { max-width: none; }
 .offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: -64px; position: relative; }
 .offer { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 24px; box-shadow: var(--shadow); }
 .offer-main { border: 2px solid var(--accent); }
 .offer h2 { font-size: 1.15rem; margin: 0 0 8px; }
-.offer-price { font: 700 2.1rem/1.1 var(--font-head); color: var(--forest); margin: 0; }
+.offer-price { font: 700 2.1rem/1.1 var(--font-head); color: var(--forest-ink); margin: 0; }
 .offer-price small { font: 500 .95rem var(--font-body); color: var(--muted); }
 .offer-sub { color: var(--muted); font-size: .92rem; margin: 6px 0 16px; }
 .offer .checks { font-size: .95rem; margin-bottom: 20px; }
 .offer .btn { margin-top: auto; }
 .offer-terms { margin: 16px 0 0; font-size: .9rem; color: var(--muted); }
-@media (max-width: 900px) { .offers { grid-template-columns: minmax(0, 1fr); } .page-pricing .page-head { padding: 24px 0 68px; } }
+@media (max-width: 900px) { .offers { grid-template-columns: minmax(0, 1fr); } .page-pricing .page-head { padding: 16px 0 80px; } }
 
 /* Coverage: a table of bars; one card a state on a phone. */
 .cv-key { margin-bottom: 10px; }
@@ -26,7 +26,7 @@
 .cv-table strong { font-variant-numeric: tabular-nums; }
 .cv-sale { display: block; font-size: .78rem; font-weight: 500; color: var(--muted); }
 .cv-sale.is-on { color: var(--accent-dk); font-weight: 600; }
-.cv-track { display: flex; gap: 2px; height: 12px; margin-top: 4px; border-radius: 3px; overflow: hidden; background: #ece5d6; }
+.cv-track { display: flex; gap: 2px; height: 12px; margin-top: 4px; border-radius: 3px; overflow: hidden; background: var(--track); }
 .cv-track > span { flex: none; min-width: 2px; }
 @media (max-width: 700px) {
   .cv-table, .cv-table tbody { display: block; }
@@ -43,8 +43,8 @@
 .cv-list .cv-track { margin: 0; height: 16px; }
 .cv-list strong { text-align: right; font-variant-numeric: tabular-nums; }
 .cv-list + .ch-legend { margin-top: 12px; }
-.cv-tier { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px; font-size: .72rem; font-weight: 600; background: #dfe6d2; color: #354a1f; }
-.cv-tier.is-pro { background: #e7dcc2; color: #6a4a16; }
+.cv-tier { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px; font-size: .72rem; font-weight: 600; background: var(--good-mid); color: var(--good-ink); }
+.cv-tier.is-pro { background: var(--warn-mid); color: var(--warn-ink); }
 @media (max-width: 620px) {
   .cv-list li { grid-template-columns: 1fr auto; padding: 6px 0; }
   .cv-list .cv-track { grid-column: 1 / -1; grid-row: 2; }

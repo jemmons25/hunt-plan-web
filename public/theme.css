@@ -1,0 +1,215 @@
+/* Light and dark colors, the header with its menus, and the menu page. Loaded right after styles.css on every page.
+   Color rule for every stylesheet: use a token (styles.css :root and the list below), not a hex value, for any text,
+   border or background that sits on a page or a card. Chart series, maps and phone pictures keep fixed colors.
+   Text, surface and accent have separate tokens. Text: --ink, --muted, --link, --forest-ink. Surfaces: --page, --paper,
+   --soft, --sand, --field. Lines and marks: --line, --forest-mark. --forest, --forest-2 and --charcoal are dark in both
+   modes: backgrounds only, under --cream text. --cream is light in both modes: text on those only, never a surface.
+   Text on any other fixed light color is --on-light. tests/theme.test.mjs checks all of this. */
+:root {
+  color-scheme: light;
+  --page: #f6f1e7;
+  --on-light: #1c211d;
+  --field: #fff;
+  --soft: #faf6ec;
+  --track: #ece5d6;
+  --sand-dk: #ddd0b4;
+  --tint: rgb(31 58 43 / .06);
+  --forest-ink: #1f3a2b;
+  --link: #2b4d39;
+  --forest-mark: #1f3a2b;
+  --olive-bg: #5c643d;
+  --olive-dk: #4f5230;
+  --accent-dk-bg: #8f5a1f;
+  --line-2: #c9bea6;
+  --line-3: #8d8672;
+  --tick: #b9ae97;
+  --dim: #a9b8a0;
+  --dim-2: #c9c0ae;
+  --good-soft: #eef1e4;
+  --good-mid: #dfe6d2;
+  --good-ink: #2a3d18;
+  --warn-soft: #fbefd9;
+  --warn-mid: #e7dcc2;
+  --warn-ink: #6a430f;
+  --bad-soft: #f8e6e1;
+  --bad-ink: #8e2a1e;
+  --bad-line: #d9b2a8;
+  --sale-ink: #7a5c12;
+  --field-ink: #3d6176;
+}
+/* Dark, twice: the system's choice (unless Light is picked), and Dark picked on the site (public/js/theme.js).
+   tests/theme.test.mjs checks that the two lists match and that text keeps AA contrast. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #141a16;
+    --paper: #1d2520;
+    --sand: #2d372f;
+    --field: #121713;
+    --soft: #242d27;
+    --track: #354038;
+    --sand-dk: #3c483f;
+    --tint: rgb(255 255 255 / .07);
+    --charcoal: #0d110e;
+    --forest: #24432f;
+    --forest-2: #335c43;
+    --ink: #ece8dc;
+    --muted: #b0b5a8;
+    --line: #3a463d;
+    --forest-ink: #c0dcc9;
+    --link: #a6d0b5;
+    --forest-mark: #8fc0a0;
+    --olive: #bac68c;
+    --olive-dk: #cdd6a3;
+    --accent-dk: #e6ae6a;
+    --focus: #e6ae6a;
+    --line-2: #5b685e;
+    --line-3: #7d897f;
+    --tick: #5b685e;
+    --dim: #4d5e50;
+    --dim-2: #565e52;
+    --good-soft: #223026;
+    --good-mid: #2f4634;
+    --good-ink: #cfe5c0;
+    --warn-soft: #372c1a;
+    --warn-mid: #473819;
+    --warn-ink: #f3cd97;
+    --bad-soft: #3e221d;
+    --bad-ink: #f5aa9b;
+    --bad-line: #7c463b;
+    --sale-ink: #dcc06a;
+    --field-ink: #9cc3d9;
+    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 6px 20px rgb(0 0 0 / .25);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #141a16;
+  --paper: #1d2520;
+  --sand: #2d372f;
+  --field: #121713;
+  --soft: #242d27;
+  --track: #354038;
+  --sand-dk: #3c483f;
+  --tint: rgb(255 255 255 / .07);
+  --charcoal: #0d110e;
+  --forest: #24432f;
+  --forest-2: #335c43;
+  --ink: #ece8dc;
+  --muted: #b0b5a8;
+  --line: #3a463d;
+  --forest-ink: #c0dcc9;
+  --link: #a6d0b5;
+  --forest-mark: #8fc0a0;
+  --olive: #bac68c;
+  --olive-dk: #cdd6a3;
+  --accent-dk: #e6ae6a;
+  --focus: #e6ae6a;
+  --line-2: #5b685e;
+  --line-3: #7d897f;
+  --tick: #5b685e;
+  --dim: #4d5e50;
+  --dim-2: #565e52;
+  --good-soft: #223026;
+  --good-mid: #2f4634;
+  --good-ink: #cfe5c0;
+  --warn-soft: #372c1a;
+  --warn-mid: #473819;
+  --warn-ink: #f3cd97;
+  --bad-soft: #3e221d;
+  --bad-ink: #f5aa9b;
+  --bad-line: #7c463b;
+  --sale-ink: #dcc06a;
+  --field-ink: #9cc3d9;
+  --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 6px 20px rgb(0 0 0 / .25);
+}
+/* Links that stand alone in a list or a heading: at least 24px to tap. */
+.st-card h3 > a, .dw-state h3 > a, .rc-name > a, .wp-state-card summary, dd > a, .video-part > a { min-height: 24px; }
+/* Floating dark boxes need an edge on a dark page. */
+.ch-tip, .map-tip, .hp-toast { outline: 1px solid var(--line-2); }
+
+/* Header: five or six choices, the rest in menus. A menu's button is a link to /menu/ until header.js runs. */
+.site-header .brand { flex: none; }
+.site-nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.nav-group { position: relative; }
+.nav-top { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 13px; border: 0; border-radius: 6px; background: none; color: #d8d3c6; font: 500 .97rem/1.2 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.nav-top:hover, .nav-top.is-here, .nav-top[aria-expanded="true"] { color: #fff; background: rgb(255 255 255 / .09); }
+.nav-top.is-here { box-shadow: inset 0 -3px 0 var(--accent); }
+.nav-caret { width: 8px; height: 8px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) scale(.8); }
+.nav-top[aria-expanded="true"] .nav-caret { margin-top: 4px; transform: rotate(-135deg) scale(.8); }
+.nav-panel { display: none; }
+.nav-panel ul { list-style: none; margin: 0; padding: 0; }
+.nav-panel a { display: block; min-height: 44px; padding: 8px 12px; border-radius: 6px; color: var(--ink); text-decoration: none; }
+.nav-panel a b { display: block; font-weight: 600; line-height: 1.35; }
+.nav-panel a span { display: block; color: var(--muted); font-size: .86rem; line-height: 1.35; }
+.nav-panel a:hover, .nav-panel a[aria-current] { background: var(--sand); color: var(--ink); }
+.nav-panel a[aria-current] { box-shadow: inset 4px 0 0 var(--accent); }
+.site-header .nav-panel :focus-visible { outline-color: var(--focus); outline-offset: -2px; }
+.nav-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 6px; color: #d8d3c6; flex: none; }
+.nav-icon:hover { color: #fff; background: rgb(255 255 255 / .09); }
+.nav-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.site-header .header-cta { min-height: 40px; white-space: nowrap; }
+.menu-btn, .quick-nav { display: none; }
+
+/* Color choice: System, Light, Dark (shown by theme code, so never without JavaScript). */
+.theme-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: .86rem; }
+.theme-pick div { display: inline-flex; border: 1px solid var(--line-3); border-radius: 8px; overflow: hidden; }
+.theme-pick button { min-height: 40px; padding: 6px 12px; border: 0; background: none; color: inherit; font: 600 .86rem var(--font-body); cursor: pointer; }
+.theme-pick button + button { border-left: 1px solid var(--line-3); }
+.theme-pick button[aria-pressed="true"] { background: var(--forest-2); color: #fff; }
+.theme-pick button:focus-visible { outline-offset: -3px; }
+.nav-panel .theme-pick { margin-top: 6px; padding: 10px 12px 4px; border-top: 1px solid var(--line); color: var(--muted); }
+.site-footer .theme-pick { margin: 26px 0 -14px; }
+
+@media (min-width: 941px) {
+  .nav-group.is-open .nav-panel { display: block; position: absolute; top: calc(100% + 8px); left: 0; width: 310px; max-height: calc(100vh - 90px); overflow-y: auto; padding: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 40px rgb(0 0 0 / .28); }
+  .nav-group:nth-last-child(-n+2) .nav-panel { left: auto; right: 0; }
+  .nav-h { display: none; }
+}
+@media (max-width: 1080px) and (min-width: 941px) { .nav-top { padding-inline: 9px; font-size: .92rem; } .header-inner { gap: 14px; } }
+@media (max-width: 940px) {
+  html { scroll-padding-top: 116px; }
+  .header-inner { flex-wrap: wrap; gap: 0 8px; padding: 4px 0 0; min-height: 0; }
+  .site-header .brand { margin-right: auto; }
+  .menu-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; border: 1px solid rgb(255 255 255 / .28); border-radius: 8px; background: none; color: #fff; font: 600 .95rem var(--font-body); text-decoration: none; cursor: pointer; }
+  .menu-btn:hover { color: #fff; background: rgb(255 255 255 / .09); }
+  .menu-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+  .quick-nav { display: grid; grid-template-columns: 1.15fr .8fr 1fr .75fr .85fr; order: 5; width: calc(100% + 16px); margin-inline: -8px; }
+  .quick-nav a { display: grid; place-items: center; min-height: 42px; padding: 4px 2px; color: #d8d3c6; text-decoration: none; font-weight: 500; font-size: clamp(.8rem, 3.7vw, .95rem); white-space: nowrap; }
+  .quick-nav a:hover { color: #fff; }
+  .quick-nav a[aria-current], .quick-nav a.is-here { color: #fff; box-shadow: inset 0 -3px 0 var(--accent); }
+  .site-nav { display: none; }
+  .menu-open .site-nav { display: block; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100vh - 104px); max-height: calc(100dvh - 104px); overflow-y: auto; overscroll-behavior: contain; padding: 10px 16px 28px; background: var(--paper); color: var(--ink); border-bottom: 1px solid var(--line); box-shadow: 0 20px 40px rgb(0 0 0 / .3); }
+  .site-nav > a.nav-top, .site-nav .nav-group > .nav-top { display: none; } /* Dashboard and Deadlines are in the quick row; group names are headings here */
+  .nav-panel { display: block; padding: 10px 0 12px; border-bottom: 1px solid var(--line); }
+  .nav-group:last-child .nav-panel { border: 0; }
+  .nav-h { margin: 0 0 2px; padding: 0 12px; font: 600 .8rem var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--olive); }
+  .nav-panel ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+  .nav-panel a { display: flex; align-items: center; }
+  .nav-panel a span { display: none; }
+  html.menu-lock { overflow: hidden; }
+}
+@media (max-width: 380px) { .site-header .brand { font-size: 1.1rem; gap: 7px; } .site-header .logo-mark { width: 36px; height: 36px; } .site-header .header-cta { padding-inline: 10px; } .menu-btn { padding-inline: 9px; } }
+
+/* /menu/: every page, in the same groups as the header. */
+.menu-page { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+.menu-page section { padding: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; scroll-margin-top: 90px; }
+.menu-page h2 { margin: 0 0 6px; font-size: 1.2rem; }
+.menu-page ul { list-style: none; margin: 0; padding: 0; }
+.menu-page a { display: block; min-height: 44px; padding: 8px 0; text-decoration: none; }
+.menu-page a b { display: block; }
+.menu-page a span { color: var(--muted); font-size: .9rem; }
+
+/* Inner pages: less empty space between the page's title band and the page itself. */
+.page-head + .section:not(.section-offers) { padding-top: 28px; }
+.page-head.topo:has(+ .hf-page) { padding: 20px 0 18px; } .page-head.topo:has(+ .hf-page) .eyebrow { display: none; }
+@media (max-width: 640px) { .page-head { padding: 14px 0 16px; } .page-head + .section:not(.section-offers) { padding-top: 20px; } .page-head .lead { font-size: .95rem; } }
+
+/* The search box on the homepage, dashboard, /menu/ and the phone menu (src/nav.mjs searchBox). */
+.searchbox { display: flex; gap: 8px; max-width: 560px; margin: 0 0 20px; }
+.searchbox input { flex: 1; min-width: 0; min-height: 46px; padding: 8px 14px; border: 1px solid var(--line-3); border-radius: 8px; background: var(--field); color: var(--ink); font: 400 1rem var(--font-body); }
+.searchbox .btn { min-height: 46px; }
+.home-hero-cta .searchbox { flex: 1 0 100%; margin-bottom: 4px; }
+.dash > .searchbox { margin: 20px 0; }
+.nav-search { display: none; }
+@media (max-width: 940px) { .menu-open .nav-search { display: flex; max-width: none; margin: 0 0 12px; } }

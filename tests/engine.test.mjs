@@ -393,6 +393,7 @@ import { fileURLToPath } from 'node:url';
 import * as orEngine from '../engine/oregon.js';
 import * as idEngine from '../engine/idaho.js';
 import { findAppCheckout } from './app-checkout.mjs';
+import { dataYear } from '../src/data.mjs';
 
 const HERE = pathDirname(fileURLToPath(import.meta.url));
 const APP = findAppCheckout(HERE, ['states/or/src/pack/rules.js']);
@@ -430,7 +431,7 @@ function loadAppRules(pack) {
 function parity(pack, slug, engine) {
   const app = loadAppRules(pack);
   const appHunts = JSON.parse(readFileSync(pathJoin(APP_DIR, `states/${pack}/data/hunts.json`), 'utf8')).hunts;
-  const web = JSON.parse(readFileSync(new URL(`../data/states/${slug}/2026.json`, import.meta.url), 'utf8')).hunts;
+  const web = JSON.parse(readFileSync(new URL(`../data/states/${slug}/${dataYear(slug)}.json`, import.meta.url), 'utf8')).hunts;
   const byNumber = new Map(web.map((h) => [String(h.details.huntNumber), h]));
   let checks = 0;
   const mismatches = [];
@@ -469,7 +470,7 @@ describe('parity with the mobile apps (app rules run in a sandbox)', { skip: APP
   test('Oregon: every hunt × residency × points gives the app\'s label and detail', () => {
     const r = parity('or', 'oregon', orEngine);
     console.log(`# parity oregon: ${r.hunts} hunts, ${r.checks} checks, ${r.mismatches.length} mismatches`);
-    assert.equal(r.hunts, 654);
+    assert.equal(r.hunts, 652);
     assert.deepEqual(r.mismatches.slice(0, 5), []);
   });
   test('Idaho: every hunt × residency gives the app\'s label and detail (no points)', () => {

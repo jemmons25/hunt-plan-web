@@ -6,6 +6,9 @@ import { WESTERN_SHARD_SIZE, shardName } from './western-slugs.mjs';
 import { HUNT_FINDER_FIELDS, withheldForPro } from './western-fields.mjs';
 import { finderDeadlines, finderPaidRow, finderYouth } from './finder-emit.mjs';
 import { finderHunter, finderSystems } from './finder-rules.mjs';
+import { cancelledOf, huntSeasons, obtainOf, seasonNote } from './hunt-season.mjs';
+import { obtainWay } from '../public/js/hunt-terms.js';
+import { mergeDraws, mergeLines } from '../scripts/sync-western-data.mjs';
 import { westernFacts } from './finder-reports.mjs';
 import { agencyName } from './western-agency.mjs';
 import { proKindsFor } from './pro-kinds.mjs';
@@ -23,7 +26,9 @@ import { proKindsFor } from './pro-kinds.mjs';
 //   dist/_data/w/<slug>/paid/finder.json       { slug, hunts: { <code>: paid Hunt Finder row } } (src/finder-emit.mjs;
 //                                              GET /api/w/finder for entitled users)
 //   dist/data/w/<slug>/index.json              public Hunt Finder list (compact, no paid field) + `deadlines`
-//                                              (draws.json apply dates by draw id, src/finder-emit.mjs)
+//                                              (draws.json apply dates by draw id, src/finder-emit.mjs) and `earlier`
+//                                              (finderRows below); the browser loads it packed as list.json
+//                                              (src/list-emit.mjs)
 //   dist/data/w/index.json                     { states: [slug], commit }
 // Everything under /_data is blocked for browsers (functions/_middleware.js) and read by Functions through
 // env.ASSETS (functions/_lib/western.js). With HUNTPLAN_REQUIRE_WESTERN=1 (CI) a missing cache fails the build.
@@ -110,7 +115,7 @@ export function emitWestern(out, { slugs = lib.westernSlugs(), require = process
       commit,
       agency: agencyName(slug, state.manifest.agency),
       count: state.hunts.length,
-      hunts: state.hunts.map((h) => huntFinderRow(h, drawsById, { st: state.st, planner: state.plannerPublic, slug })),
+      ...finderRows(state),
       systems: finderSystems(state.plannerPublic, state.st),
       deadlines: finderDeadlines(state.draws),
     });
@@ -126,6 +131,38 @@ export function emitWestern(out, { slugs = lib.westernSlugs(), require = process
   writeJson(join(out, '_data', 'w', 'index.json'), index);
   writeJson(join(out, 'data', 'w', 'index.json'), { states: Object.keys(index.states), commit: Object.values(index.states)[0]?.commit || null });
   return index;
+}
+
+/**
+ * An earlier year of a hunt number the agency prints again (Alaska's 2026-27 DB468 beside its 2027-28 one), as a hunt of
+ * its own: that year's lines, dates, tags and draws.
+ */
+export function earlierYear(h, y) {
+  const m = mergeLines(y.lines);
+  const first = y.lines[0];
+  return {
+    ...h, year: y.year, lines: y.lines, otherYears: [], hunt_id: first.hunt_id, name: first.name, species: first.species, units: m.units, weapon: m.weapon, weapons: m.weapons,
+    season_dates: y.lines.flatMap((l) => l.season_dates || []), bag_limit: first.bag_limit, season_type: first.season_type, kind: m.kinds[0], kinds: m.kinds,
+    tags_total: m.tags[0], tags_resident: m.tags[1], tags_nonresident: m.tags[2], tags_basis: m.tagsBasis, tags_as_printed: m.tagsAsPrinted,
+    closed_to_nonresidents: first.closed_to_nonresidents, youth: first.youth ?? null, draws: mergeDraws(y.lines), odds: (h.odds || []).filter((o) => o.year === y.year), current: false,
+  };
+}
+
+const rowsOf = new WeakMap();
+/**
+ * A state's Hunt Finder rows: { hunts: every hunt, earlier: the rows of earlier years, with dates, printed under a number
+ * that is used again }. The page keeps the ones whose season is not over (public/js/finder-core.js statePool) and the
+ * calendar counts the same rows.
+ */
+export function finderRows(state) {
+  const had = rowsOf.get(state);
+  if (had) return had;
+  const drawsById = new Map((state.draws || []).filter((d) => d && d.draw_id).map((d) => [d.draw_id, d]));
+  const row = (h) => huntFinderRow(h, drawsById, { st: state.st, planner: state.plannerPublic, slug: state.slug });
+  const old = state.hunts.flatMap((h) => (h.otherYears || []).map((y) => row(earlierYear(h, y))));
+  const out = { hunts: state.hunts.map(row), earlier: old.filter((r) => r.stext || r.season.some((d) => d.open && d.close)) };
+  rowsOf.set(state, out);
+  return out;
 }
 
 /**
@@ -145,11 +182,22 @@ export function finderTags(h) {
   return t;
 }
 
+/** { <draw id>: date } for the closing dates the agency prints for this hunt alone (California's special hunts), or null. */
+function dueOf(h) {
+  const own = (h.draws || []).filter((d) => d.apply_close && d.apply_close.date).map((d) => [d.draw_id, d.apply_close.date]);
+  return own.length ? Object.fromEntries(own) : null;
+}
+
 /** One compact public Hunt Finder row (fields moved from the public hunt record; nothing paid). Keys: HUNT_FINDER_FIELDS. */
 export function huntFinderRow(h, drawsById = new Map(), { st = h.st, planner = null, slug = '' } = {}) {
   const { ps, how, open, say, lim, bag } = finderHunter(h, { st, planner, drawsById });
   const words = [...new Set((h.season_dates || []).map((d) => d.text).filter(Boolean))].join('; ');
-  const undated = !(h.season_dates || []).some((d) => d.open || d.close);
+  const season = huntSeasons(h);
+  const undated = !season.some((d) => d.open || d.close);
+  // Called off, or had another way than the draw named: then its draws and dates don't apply (src/hunt-season.mjs).
+  const off = cancelledOf(h);
+  const own = obtainWay(obtainOf(h));
+  const kinds = own ? [own.kind] : Array.isArray(h.kinds) && h.kinds.length ? h.kinds : [h.kind ?? null];
   return {
     ps,
     how,
@@ -157,7 +205,7 @@ export function huntFinderRow(h, drawsById = new Map(), { st = h.st, planner = n
     // Left out when there is nothing to say (most rows).
     ...(say.some(Boolean) ? { say } : {}),
     ...(lim.length ? { lim } : {}),
-    ...(undated && words ? { stext: words } : {}),
+    ...(undated && !off && (seasonNote(h) || words) ? { stext: seasonNote(h) || words } : {}),
     ...westernFacts(h, slug, lim),
     code: h.code,
     hunt_id: h.hunt_id,
@@ -165,17 +213,19 @@ export function huntFinderRow(h, drawsById = new Map(), { st = h.st, planner = n
     species: h.species,
     weapon: h.weapon,
     units: h.units,
-    season: (h.season_dates || []).map((d) => ({ open: d.open ?? null, close: d.close ?? null })),
+    season,
     tags: finderTags(h),
     residency: h.residency,
     closedNR: h.closed_to_nonresidents ?? null,
-    kind: h.kind,
-    kinds: Array.isArray(h.kinds) && h.kinds.length ? h.kinds : [h.kind ?? null],
+    kind: own ? own.kind : h.kind,
+    kinds,
     season_type: h.season_type,
     year: h.year,
     current: h.current,
     youthOnly: finderYouth(h),
     open,
-    draws: [...new Set((h.draws || []).map((d) => d.draw_id).filter(Boolean))],
+    ...(dueOf(h) && !off && !own ? { due: dueOf(h) } : {}),
+    ...(!own && !off && ['R', 'NR'].some((r) => obtainOf(h, r)) ? { nd: obtainOf(h, 'NR') ? 'NR' : 'R' } : {}), // no drawing for these hunters
+    draws: off || own ? [] : [...new Set((h.draws || []).map((d) => d.draw_id).filter(Boolean))],
   };
 }

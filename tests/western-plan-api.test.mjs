@@ -257,12 +257,13 @@ test('deleteUserStatements deletes western_profiles explicitly', () => {
   assert.ok(sql.includes('DELETE FROM western_profiles WHERE user_id = ?'));
 });
 
-test('plannerAccess: western states through all_states / western; Idaho through its own subscription', () => {
+test('plannerAccess: western states through all_states / western / their own plan; Idaho through its own subscription', () => {
   const map = defaultEntitlementMap();
   const acc = (ids) => buildAccess(ids, { map });
   assert.equal(plannerAccess(null, 'nevada'), 'locked');
   assert.equal(plannerAccess(acc([]), 'nevada'), 'locked');
-  assert.equal(plannerAccess(acc(['state_nevada']), 'nevada'), 'locked');
+  assert.equal(plannerAccess(acc(['state_nevada']), 'nevada'), 'included');
+  assert.equal(plannerAccess(acc(['state_utah']), 'nevada'), 'locked');
   assert.equal(plannerAccess(acc(['pro']), 'nevada'), 'locked');
   assert.equal(plannerAccess(acc(['western']), 'nevada'), 'included');
   assert.equal(plannerAccess(acc(['all_states']), 'nevada'), 'included');
@@ -302,13 +303,13 @@ test('GET /api/w/planner: 403 unless the state is included; streams the paid par
     assert.equal(r.headers.get('cache-control'), 'private, no-store');
     const { cookie } = await newUser(env, 'p@example.com');
     env.REVENUECAT_SECRET_KEY = 'sk_test';
-    for (const ids of [[], ['pro'], ['state_nevada'], ['state_idaho', 'state_oregon']]) {
+    for (const ids of [[], ['pro'], ['state_utah'], ['state_idaho', 'state_oregon']]) {
       entitlements = Object.fromEntries(ids.map((id) => [id, { expires_date: FUTURE, product_identifier: `p_${id}` }]));
       env.DB.db.exec('DELETE FROM entitlement_cache');
       r = await call(env, plannerApi, 'GET', q, { cookie });
       assert.equal(r.status, 403, `${ids.join('+') || 'nothing'} must not unlock nevada`);
     }
-    for (const id of ['western', 'all_states']) {
+    for (const id of ['western', 'all_states', 'state_nevada']) {
       entitlements = { [id]: { expires_date: FUTURE, product_identifier: `p_${id}` } };
       env.DB.db.exec('DELETE FROM entitlement_cache');
       r = await call(env, plannerApi, 'GET', q, { cookie });

@@ -30,13 +30,14 @@ async function init(root) {
 
   const priceText = (p) => (isNum(p.price) ? p.price.toLocaleString('en-US', { style: 'currency', currency: p.currency || 'USD' }) : String(p.price));
   const per = (p) => PERIOD[p.period] || (p.period ? [String(p.period), String(p.period)] : null);
-  const statesText = (p) => (p.states === 'all' ? `All HuntPlan states (${states.map((s) => s.name).join(', ')}, plus states added later)` : (Array.isArray(p.states) ? p.states.map(name).join(', ') : 'See plan details'));
+  const pickN = (p) => (p.states && typeof p.states === 'object' && !Array.isArray(p.states) && Number.isInteger(p.states.pick) ? p.states.pick : 0);
+  const statesText = (p) => (p.states === 'all' ? `All HuntPlan states (${states.map((s) => s.name).join(', ')}, plus states added later)` : pickN(p) ? `Any ${pickN(p)} states you choose (pick them on your Account page after buying; change them for 7 days after buying and after each renewal)` : (Array.isArray(p.states) ? p.states.map(name).join(', ') : 'See plan details'));
 
   root.classList.add('plans', 'hp-plans');
   root.setAttribute('aria-live', 'polite');
   root.innerHTML = plans.map((p) => {
     const period = per(p);
-    const featured = want && (p.states === 'all' || (Array.isArray(p.states) && p.states.includes(want)));
+    const featured = want && (p.states === 'all' || pickN(p) > 0 || (Array.isArray(p.states) && p.states.includes(want)));
     const isCurrent = current && (current === p.id || current === p.title);
     const covers = p.states === 'all' ? states.map((s) => s.slug) : Array.isArray(p.states) ? p.states : [];
     const allIncluded = covers.length > 0 && covers.every((s) => included[s] === 'included');

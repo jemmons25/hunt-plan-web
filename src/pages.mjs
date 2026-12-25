@@ -1,6 +1,7 @@
 import { SITE, ACCESS } from '../site.config.mjs';
 import { STATES, LIVE_STATES, SOON_STATES, SOURCE_CATEGORIES, APPS_COVERED, APP_SCREENS } from './states.mjs';
-import { hasRoute, esc, pageHead, crumbs, disclaimerBlock, DISCLAIMER } from './layout.mjs';
+import { esc, pageHead, crumbs, disclaimerBlock, hasRoute, DISCLAIMER } from './layout.mjs';
+import { searchBox } from './nav.mjs';
 import { stateData, dataYearOf, changelogEntries } from './site-data.mjs';
 import { finderStates as finderStateList } from './finder-states.mjs';
 import { homeFacts } from './home-facts.mjs';
@@ -28,7 +29,7 @@ try {
 // Section modules written by other areas, each exporting pages() → [{path, ...}]. Each is optional: a module
 // that does not exist yet is skipped, so the build works while they are written. Any other error is real and
 // stops the build. Their pages are added after this file's own; a duplicate path is skipped (first one wins).
-const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs', './program-pages.mjs'];
+const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs', './dashboard-pages.mjs', './calendar-pages.mjs', './data-quality-pages.mjs', './western-map-pages.mjs', './program-pages.mjs', './compare-pages.mjs', './search-pages.mjs', './draw-odds-pages.mjs', './draw-system-pages.mjs'];
 const SECTIONS = [];
 const PROFILE = typeof process !== 'undefined' && process.env.HUNTPLAN_BUILD_PROFILE === '1'; // build.mjs profile output
 for (const spec of SECTION_MODULES) {
@@ -278,6 +279,7 @@ export function pages() {
     </div>
     ${westMap(map)}
     <div class="cta-row home-hero-cta">
+      ${has('/search/') ? searchBox('home') : ''}
       ${go('/plan/', 'Plan the next 20 years', 'btn btn-ghost')}
       ${go('/deadlines/', 'See draw deadlines', 'btn btn-ghost')}
     </div>
@@ -442,6 +444,7 @@ ${tourFeature(s)}
   <div style="min-width:0">
     ${drawTopic ? (drawTopic.sections || []).filter((sec) => (sec.points || []).length).map((sec) => fold(sec.heading, points(sec.points), { count: `${sec.points.length} ${sec.points.length === 1 ? 'rule' : 'rules'}` })).join('') : ''}
     ${nrBullets.length ? fold('Nonresidents', points(nrBullets), { count: `${nrBullets.length} ${nrBullets.length === 1 ? 'rule' : 'rules'}` }) : ''}
+    ${hasRoute(`/draw-systems/${s.slug}/`) ? `<p><a href="/draw-systems/${s.slug}/">How the ${esc(s.name)} draw works, step by step →</a></p>` : ''}
     ${d && d.guide ? `<p><a href="/${s.slug}/guide/draw-rules/">Full ${esc(s.name)} draw rules${d.rules && d.rules.rulesMarkdown ? ', with the agency’s own words' : ''} →</a></p>` : ''}
     <p class="small">Draw rules as the ${esc(d ? name : 'HuntPlan')} app applies them. Confirm current rules with the <a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agency)}</a> before applying.</p>
     <h2 class="h-sub" id="hunts">${esc(s.name)} hunts</h2>
@@ -480,7 +483,7 @@ ${tourFeature(s)}
     'hunts/',
     `Hunt Finder: search hunts in ${finderStates.length} western states`,
     `Search ${fmtNum(T.hunts)} western hunts in ${finderStates.length} states at once by species, weapon, residency, season month, tags, deadline or official hunt code, from each wildlife agency’s own records.`,
-    `${pageHead('Hunt Finder', 'Find hunts in every western state', 'Pick an animal, then slide draw chance, harvest success, trophy figures and public land until only the hunts you want are left. You can also search by hunt code.')}
+    `${pageHead('Hunt Explorer', 'Find hunts in every western state', 'Pick an animal, then slide draw chance, harvest success, trophy figures and public land until only the hunts you want are left. You can also search by hunt code.')}
 <section class="section hf-page"><div class="wrap">
   <div id="hunt-finder" data-states='${esc(JSON.stringify(finderStates))}'>
     ${
@@ -496,30 +499,10 @@ ${tourFeature(s)}
         : comingSoon('Hunt data is being verified', 'The Hunt Finder fills in as each state’s data year is verified against official agency sources. Every hunt will show its hunt code, data year and source.')
     }
   </div>
-  <p class="small"><a href="/hunts/compare/">Compare hunts side by side →</a></p>
+  <p class="small"><a href="/compare/">Compare hunts side by side →</a></p>
   ${disclaimerBlock()}
 </div></section>
 ${app('hunt-finder')}
-<link rel="stylesheet" href="/finder.css">
-${CHART_ASSETS}`
-  );
-
-  add(
-    'hunts/compare/',
-    'Compare Hunts',
-    'Compare up to four western hunts side by side: seasons on one calendar, tag numbers, land, residency, weapon and units, with draw odds for subscribers.',
-    `${crumbs([['/', 'Home'], ['/hunts/', 'Hunt Finder'], ['/hunts/compare/', 'Compare']])}
-${pageHead('Hunt Finder', 'Compare hunts', 'Put up to four hunts side by side: seasons on one calendar, tags on one scale, and only the differences if you like.')}
-<section class="section hf-page"><div class="wrap">
-  <div id="compare" data-states='${esc(JSON.stringify(finderStates.map(({ slug, name, abbr, hasPoints, source, agency }) => ({ slug, name, abbr, hasPoints, source, agency }))))}'>
-    <div class="empty-state">
-      <h2>Pick hunts to compare</h2>
-      <p>Add hunts from the <a href="/hunts/">Hunt Finder</a> in any of the ${finderStates.length} states, then compare them here. Comparison needs JavaScript. Draw odds need a subscription to that state.</p>
-    </div>
-  </div>
-  ${disclaimerBlock()}
-</div></section>
-${app('compare')}
 <link rel="stylesheet" href="/finder.css">
 ${CHART_ASSETS}`
   );
@@ -570,7 +553,14 @@ ${CHART_ASSETS}`
     <li><strong>Points in view</strong> The points you hold each year, and the year the plan uses them.</li>
     <li><strong>No surprises</strong> Season overlaps flagged across states.</li>
   </ul>
-  <div class="callout"><strong>Hunting other western states?</strong> The <a href="/plan/">Western planner</a> covers 11 states for the next 20 years, with deadlines and costs.</div>
+  <div class="callout fy-pro"><p><span class="pill pill-pro">Pro</span> <strong>The finished plan needs a paid plan that covers ${esc(fiveNames.replace(' and ', ' or '))}.</strong> You can fill in the form for free, but the years stay locked until then. <a href="/pricing/">See plans</a></p>
+    <p>Free instead: the <a href="/plan/">Western planner</a> covers 11 other western states, with deadlines and costs. Your Oregon points stay on <a href="/points/">My Points</a>.</p></div>
+  <details class="fy-sample" open><summary>See what a plan looks like</summary>
+    <p class="small">An example with a made-up hunter who has 3 Oregon elk points. Your own plan names each hunt and shows the agency’s draw results for it.</p>
+    <div class="fy-wrap"><table class="table table-stack"><caption class="visually-hidden">Example five-year plan</caption><thead><tr><th scope="col">Year</th><th scope="col">Oregon elk</th><th scope="col">Idaho elk</th></tr></thead><tbody>
+      ${['Build a point|3 points held', 'Build a point|4 points held', 'Use points: the hunt you are saving for|5 points held', 'Start again|0 points held if drawn', 'Build a point|1 point held'].map((x, i) => { const [a, b] = x.split('|'); return `<tr><th scope="row">Year ${i + 1}</th><td data-label="Oregon elk"><strong>${a}</strong><br><span class="small">${b}</span></td><td data-label="Idaho elk"><strong>Apply</strong><br><span class="small">Random draw, no points</span></td></tr>`; }).join('')}
+    </tbody></table></div>
+  </details>
   <div id="planner" data-states='${esc(JSON.stringify(fiveStates))}'>
     <div class="empty-state">
       <h2>Your Five-Year Plan</h2>
@@ -588,7 +578,7 @@ ${app('planner')}`
     'Sign in to your HuntPlan account, manage state access, hunter profiles, saved hunts and account deletion.',
     `${pageHead('Account', 'Your HuntPlan website account', `Your website account for HuntPlan’s planning tools. The ${esc(appNames0())} apps don’t use an account: they keep your data on your device and your subscription with Apple or Google.`)}
 <section class="section"><div class="wrap narrow">
-  <div id="account-app">
+  <div id="account-app" data-hunter-states='${esc(JSON.stringify(fiveStates))}'>
     <div class="empty-state">
       <h2>Sign in to HuntPlan</h2>
       <p>Signing in, creating an account and managing your access need JavaScript turned on in your browser.</p>
@@ -861,7 +851,7 @@ ${pageHead(`${s.name} · ${dataYearLabel(s)}`, `${esc(s.name)} official sources`
   }
   ${
     metaDocs.length
-      ? `<h2 class="h-sub">Agency documents named in the app’s data files</h2><ul>${metaDocs
+      ? `<h2 class="h-sub">Agency documents named in the app’s data files</h2><ul class="doc-list">${metaDocs
           .map((m) => `<li>${m.url ? extLink(m.url, m.title) : esc(m.title)}${m.published ? ` <span class="small">· published ${esc(m.published)}</span>` : ''}</li>`)
           .join('')}</ul>`
       : ''
@@ -1171,6 +1161,7 @@ ${app('report')}`
   ${fieldCoverageChart()}
   ${freshChart()}
   ${traceFigure(bestTrace())}
+  <p><a href="/data-quality/">Data quality: what is missing, doubtful or waiting to be read →</a></p>
   <h2 class="h-sub" id="states">State by state</h2>
   <table class="table tr-states">
     <thead><tr><th>State</th><th>Data year</th><th>Status</th><th>Last checked</th><th>Sources</th></tr></thead>

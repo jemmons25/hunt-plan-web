@@ -7,7 +7,8 @@
 // the app's labels so they are never mistaken for agency numbers.
 
 import { api, esc, getMe } from './lib.js';
-import { chartCard, oddsColumns, yearLines } from './charts.js';
+import { mountCharts, panelBody } from './odds-mount.js';
+import { appModel } from './odds-model.js';
 import { focusTables, nobodyDrew, pctText, statTiles } from './huntpage-charts.js';
 
 const NP = 'Not published';
@@ -21,7 +22,7 @@ const txt = (v) => (blank(v) ? NP : esc(v));
 const table = (head, rows, cls = '') =>
   rows.length
     ? `<div class="table-scroll"><table class="table table-compact ${cls}"><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows
-        .map((r) => `<tr${r.cls ? ` class="${r.cls}"` : ''}>${(r.cells || r).map((c) => `<td>${c}</td>`).join('')}</tr>`)
+        .map((r) => `<tr${r.cls ? ` class="${r.cls}"` : ''}${r.yr ? ` data-yr="${esc(r.yr)}"` : ''}>${(r.cells || r).map((c) => `<td>${c}</td>`).join('')}</tr>`)
         .join('')}</tbody></table></div>`
     : '';
 const fold = (n, inner) => (n > 10 ? `<details><summary>By point level (${n} rows)</summary>${inner}</details>` : inner);
@@ -45,10 +46,10 @@ function firstChoiceYears(d) {
  */
 export function ownYearResult(h) {
   const d = { ...(h.details || {}) };
-  const y = h.year;
+  const y = h.drawYear ?? h.year;
   const a = h.applicants;
   const s = h.successful;
-  if (!y || !a || !s || !isNum(a.total) || isNum(d[`firstChoiceApplicants${y}`]) || isNum(d[`residentFirstChoiceApplicants${y}`])) return d;
+  if (!y || !a || !s || !isNum(a.total) || isNum(d[`firstChoiceDrawn${y}`]) || isNum(d[`residentFirstChoiceDrawn${y}`])) return d;
   for (const [p, k] of [['residentFirstChoice', 'resident'], ['nonResidentFirstChoice', 'nonresident'], ['firstChoice', 'total']]) {
     if (!isNum(a[k])) continue;
     d[`${p}Applicants${y}`] = a[k];
@@ -60,14 +61,14 @@ export function ownYearResult(h) {
   return d;
 }
 
-function firstChoiceBlock(d, state) {
+function firstChoiceBlock(d, state, own) {
   const out = [];
   const trend = Array.isArray(d.historicDrawTrend) ? d.historicDrawTrend : [];
   for (const y of firstChoiceYears(d)) {
     // An earlier year's total that the history table below already has is not repeated.
-    if (y !== '2026' && trend.some((r) => String(r.year) === y && r.totalApps === d[`firstChoiceApplicants${y}`])) continue;
-    const printed = y === '2026' ? d.drawOddsPrintedPct2026 : null;
-    const worked = y === '2026' ? d.drawnPctWorkedOut2026 : null;
+    if (y !== String(own) && trend.some((r) => String(r.year) === y && r.totalApps === d[`firstChoiceApplicants${y}`])) continue;
+    const printed = d[`drawOddsPrintedPct${y}`] || null;
+    const worked = d[`drawnPctWorkedOut${y}`] || null;
     const groups = [['Residents', 'residentFirstChoice', 'Resident'], ['Nonresidents', 'nonResidentFirstChoice', 'Nonresident'], ['All applicants', 'firstChoice', 'All']]
       .filter(([, p]) => isNum(d[`${p}Applicants${y}`]) || isNum(d[`${p}Drawn${y}`]))
       .map(([label, p, key]) => {
@@ -111,12 +112,7 @@ function pointBlocks(d) {
         cells: [`${esc(x.points)} pt${x.points === 1 ? '' : 's'}${target && x.points === target.points ? ' <span class="chip chip-sm">Target</span>' : ''}`, int(x.applicants), int(x.drawn), pct(x.oddsPct), x.projected2027Range && x.projected2027Range.label ? esc(x.projected2027Range.label) : '—'],
       }));
     const none = r.oddsByPoint2026.length > 1 && r.oddsByPoint2026.every((x) => !x.drawn && !x.oddsPct);
-    const chart = none ? nobodyDrew(r.oddsByPoint2026.filter((x) => x.applicants !== 0).length) : chartCard({
-      title: `Percent drawn at each point level: ${NAME[res]}`,
-      sub: 'Percent of first-choice applicants who drew in 2026, by points held',
-      level: 'h4',
-      body: oddsColumns(r.oddsByPoint2026.map((x) => ({ points: x.points, pct: x.oddsPct, target: !!target && x.points === target.points }))),
-    });
+    const chart = none ? nobodyDrew(r.oddsByPoint2026.filter((x) => x.applicants !== 0).length) : '';
     const facts = [];
     if (target) facts.push(`<strong>${res === 'All' ? 'Target' : `${esc(res)} target`}:</strong> ${esc(target.points)} pt${target.points === 1 ? '' : 's'} · ${pct(target.actual2026OddsPct)} in 2026${target.range2027 && target.range2027.label ? ` · 2027 est. ${esc(target.range2027.label)}` : ''}`);
     if (fifty) facts.push(`<strong>50% level:</strong> ${esc(fifty.points)} pt${fifty.points === 1 ? '' : 's'} · ${pct(fifty.actual2026OddsPct)} in 2026${fifty.range2027 && fifty.range2027.label ? ` · 2027 est. ${esc(fifty.range2027.label)}` : ''}`);
@@ -171,21 +167,13 @@ function nrGeneralBlock(d) {
 function historyBlock(d) {
   const rows = Array.isArray(d.historicDrawTrend) ? [...d.historicDrawTrend].sort((a, b) => a.year - b.year) : [];
   if (!rows.length) return '';
-  const body = rows.map((r) => [esc(r.year), int(r.tags), int(r.residentApps), int(r.residentDrawn), pct(r.residentOverallOddsPct), int(r.nonresidentApps), int(r.nonresidentDrawn), pct(r.nonresidentOverallOddsPct), blank(r.targetPoints) ? '—' : esc(r.targetPoints), pct(r.targetOddsPct), isNum(r.randomOddsPct) ? pct(r.randomOddsPct) : '—']);
+  const body = rows.map((r) => ({ yr: r.year, cells: [esc(r.year), int(r.tags), int(r.residentApps), int(r.residentDrawn), pct(r.residentOverallOddsPct), int(r.nonresidentApps), int(r.nonresidentDrawn), pct(r.nonresidentOverallOddsPct), blank(r.targetPoints) ? '—' : esc(r.targetPoints), pct(r.targetOddsPct), isNum(r.randomOddsPct) ? pct(r.randomOddsPct) : '—'] }));
   const a = d.historicFiveYearAverages;
   if (a) body.push({ cls: 'is-avg', cells: [`Avg${a.years ? ` ${esc(a.years)}` : ''}`, int(a.tags), '', '', pct(a.residentOverallOddsPct), '', '', '', blank(a.targetPoints) ? '—' : esc(a.targetPoints), pct(a.targetOddsPct), isNum(a.randomOddsPct) ? pct(a.randomOddsPct) : '—'] });
-  const line = (name, cls, key) => ({ name, cls, points: rows.map((r) => ({ year: Number(r.year), value: r[key] })) });
-  const pctOf = (v) => `${v.toLocaleString('en-US', { maximumFractionDigits: 1 })}%`;
-  const chart = chartCard({
-    title: 'Odds by year',
-    sub: 'Percent of first-choice applicants who drew',
-    level: 'h4',
-    body: yearLines([line('Residents', 'c-r', 'residentOverallOddsPct'), line('Nonresidents', 'c-nr', 'nonresidentOverallOddsPct')], { format: pctOf, label: 'First-choice odds by year for residents and nonresidents. The table below has every figure.' }),
-  });
-  return section('Draw history', chart + table(['Year', 'Tags', 'Res. applied', 'Res. drew', 'Res. odds', 'Nonres. applied', 'Nonres. drew', 'Nonres. odds', 'Target pts', 'Target odds', 'Random'], body, 'history-table'), 'First-choice results by year. Odds = drew ÷ applied.');
+  return section('Draw history', table(['Year', 'Tags', 'Res. applied', 'Res. drew', 'Res. odds', 'Nonres. applied', 'Nonres. drew', 'Nonres. odds', 'Target pts', 'Target odds', 'Random'], body, 'history-table'), 'First-choice results by year. Odds = drew ÷ applied.');
 }
 
-function harvestBlock(d) {
+function harvestBlock(d, year) {
   const rows = Array.isArray(d.successRateRows) ? d.successRateRows : [];
   if (!rows.length && blank(d.successRateLabel) && blank(d.successRateNotes)) return '';
   const dated = rows.some((r) => !blank(r.year));
@@ -195,9 +183,26 @@ function harvestBlock(d) {
     .map((r) => (r.antlerClasses && typeof r.antlerClasses === 'object' ? Object.entries(r.antlerClasses).map(([k, v]) => `${esc(k)} ${blank(v) ? NP : esc(v)}`).join(' · ') : ''))
     .filter(Boolean);
   return section(
-    'Harvest',
+    year ? `${year} harvest` : 'Harvest',
     `<p><strong>Success rate:</strong> ${txt(d.successRateLabel)}${!blank(d.successRateSource) ? ` <span class="small">· ${esc(d.successRateSource)}</span>` : ''}</p>${!blank(d.successRateNotes) ? `<p class="small">${esc(String(d.successRateNotes).replace(/; the unit lines are in [\w.]+\.json \([^)]*\)/, ''))}</p>` : ''}${table(head, body)}${extra.length ? `<p class="small">${extra.join('<br>')}</p>` : ''}`
   );
+}
+
+/** Oregon's deer hunts of 2025 that this area replaced, with the points each took then (Pro: src/data.mjs publicDetails). */
+export function oldPointsBlock(d) {
+  const rows = (Array.isArray(d.legacyHunts) ? d.legacyHunts : []).filter((r) => r && (!blank(r.oldPointLabel) || !blank(r.oldFullDrawPointLabel)));
+  if (!rows.length) return '';
+  return section('Points the 2025 hunts took', table(['2025 hunt', 'Name', 'Overlap', 'Points', 'Points for a sure tag'], rows.map((r) => [txt(r.oldHuntNumber), txt(r.oldHuntName), blank(r.percentOverlap) ? NP : `${esc(r.percentOverlap)}%`, txt(r.oldPointLabel), txt(r.oldFullDrawPointLabel)])), 'From the 2025 hunts whose land this area overlaps. Not this hunt’s own result.');
+}
+
+/** successRateRows in the shape of odds-model.js harvestRows. */
+export function harvestTable(d) {
+  const rows = (Array.isArray(d.successRateRows) ? d.successRateRows : []).filter((r) => isNum(r.hunters) || isNum(r.harvest) || isNum(r.successPct));
+  if (!rows.length) return null;
+  const years = [...new Set(rows.map((r) => r.year).filter((y) => !blank(y)))];
+  // Oregon's rows carry no year; the app's source line names it ("ODFW 2025 Estimated Harvest …").
+  const named = /\b(20\d\d)\b/.exec(d.successRateSource || '');
+  return { year: years.length === 1 ? years[0] : !years.length && named ? Number(named[1]) : null, rows: rows.map((r) => ({ label: [years.length > 1 ? r.year : null, r.area, r.weapon].filter((x) => !blank(x)).join(' · ') || r.huntCode || 'This hunt', hunters: isNum(r.hunters) ? r.hunters : null, taken: isNum(r.harvest) ? r.harvest : null, pct: isNum(r.successPct) && r.hunters !== 0 ? r.successPct : null, printed: r.hunters !== 0 && !blank(r.successRateLabel) ? String(r.successRateLabel) : null })) };
 }
 
 function agencyLineBlock(d) {
@@ -212,38 +217,54 @@ export function renderHunt(el, data) {
   const d = ownYearResult(h);
   const state = el.dataset.state;
   const parts = [];
-  if (!blank(d.noOddsReason)) parts.push(`<p class="callout">${esc(d.noOddsReason)}</p>`);
-  if (d.isGeneral) parts.push('<p class="callout">General season hunt: no controlled draw.</p>');
-  parts.push(firstChoiceBlock(d, state));
+  const top = [];
+  if (!blank(d.noOddsReason)) top.push(`<p class="callout">${esc(d.noOddsReason)}</p>`);
+  // New this year, or the same number on another area: the app's note says why no earlier result is shown.
+  if (d.isNew === true || d[`areaChangedFor${h.year}`] === true) top.push(`<p class="callout"><strong>No draw history yet.</strong> ${blank(d.drawNotes) ? '' : esc(d.drawNotes)}</p>`);
+  if (d.isGeneral) top.push('<p class="callout">General season hunt: no controlled draw.</p>');
+  parts.push(firstChoiceBlock(d, state, h.drawYear ?? h.year));
   parts.push(pointBlocks(d));
   parts.push(randomBlock(d));
   parts.push(secondChoiceBlock(d));
   parts.push(nrGeneralBlock(d));
   parts.push(historyBlock(d));
-  parts.push(harvestBlock(d));
+  parts.push(oldPointsBlock(d));
+  parts.push(harvestBlock(d, h.harvestYear));
   parts.push(agencyLineBlock(d));
-  const inner = parts.filter(Boolean).join('');
+  const line = d.drawOddsAgencyLine && d.drawOddsAgencyLine.line ? { file: d.drawOddsAgencyLine.file || null, page: null, line: d.drawOddsAgencyLine.line, url: d.drawOddsAgencyLine.url || null } : null;
+  const model = appModel(d, { st: state === 'idaho' ? 'ID' : 'OR', year: h.drawYear ?? h.year, source: line });
+  const harvest = harvestTable(d);
+  const inner = panelBody(harvest || model.groups.length > 0, parts.filter(Boolean).join(''), top.join(''));
   el.innerHTML = focusTables(`<section class="paid-panel" aria-labelledby="paid-h"><div class="pro-lock-head"><span class="pill pill-pro">Pro</span><h2 id="paid-h">Draw odds, history and harvest</h2></div>
 ${inner || `<p>${NP}: the agency has no draw or harvest figures for this hunt in the ${esc(data.year || '')} data.</p>`}
 <p class="small">Data year ${esc(data.year || h.year || '')}${data.verifiedAt ? ` · verified ${esc(String(data.verifiedAt).slice(0, 10))}` : ''}. Confirm with the agency before applying.</p></section>`, 'Pro table');
+  mountCharts(el, model, { harvest, species: h.species || model.species });
 }
 
 /* --------------------------------------------------------- premium panel -- */
 
-function renderPremium(el, data) {
+/** The Premium Hunts table (exported for tests). */
+export function renderPremium(el, data) {
   const list = Array.isArray(data.premiumHunts) ? data.premiumHunts : [];
   const sorted = [...list].sort((a, b) => (Number(b.odds2026Percent) || 0) - (Number(a.odds2026Percent) || 0));
-  const rows = sorted.map((p) => [
+  const notes = [];
+  const rows = sorted.map((p) => {
+    // The same number on another area this year: no earlier result is this hunt's, and the app says so.
+    const moved = Object.keys(p).some((k) => /^areaChangedFor\d{4}$/.test(k) && p[k] === true);
+    if (moved && !blank(p.areaChangeNote)) notes.push(`<p class="small"><strong>${esc(p.officialCode)}:</strong> ${esc(p.areaChangeNote)}</p>`);
+    return [
     `<strong>${esc(p.officialCode)}</strong>`,
     esc(p.species),
     `Unit ${esc(p.unitNumber)}${p.unitName ? ` · ${esc(p.unitName)}` : ''}`,
-    `${pct(p.odds2026Percent)}${isNum(p.odds2026OneIn) ? ` / 1 in ${int(p.odds2026OneIn)}` : ''}`,
-    pct(p.fiveYearAvgOddsPercent),
-    int(p.firstChoice2026),
-    txt(p.trend),
-  ]);
+    moved ? 'N/A' : `${pct(p.odds2026Percent)}${isNum(p.odds2026OneIn) ? ` / 1 in ${int(p.odds2026OneIn)}` : ''}`,
+    moved ? 'N/A' : pct(p.fiveYearAvgOddsPercent),
+    moved ? 'N/A' : int(p.firstChoice2026),
+    moved ? 'N/A' : txt(p.trend),
+    ];
+  });
   el.innerHTML = focusTables(`<section class="paid-panel"><div class="pro-lock-head"><span class="pill pill-pro">Pro</span><h2>Premium Hunts by best 2026 odds</h2></div>
 ${table(['Code', 'Species', 'Unit', '2026 odds', '5-year avg odds', '2026 1st choice', 'Trend'], rows)}
+${notes.join('')}
 <p class="small">Odds shown use 2026 first-choice results. Premium hunts are random; no points are used.</p></section>`, 'Pro table');
 }
 

@@ -619,6 +619,7 @@ export function drawOddsForPoint(hunt, points) {
   }
   const actual2026 = actual2026OddsForPoint(hunt, p, 'Resident');
   if (actual2026) return actual2026;
+  if (hunt.areaChangedFor2027) return { label: 'N/A', detail: hunt.drawNotes };
   if (hunt.isNew) {
     const target = Number(hunt.modelTargetPoints || hunt.targetPoints || hunt.pointValueLabel);
     if (Number.isFinite(target)) {
@@ -626,7 +627,7 @@ export function drawOddsForPoint(hunt, points) {
       const pct = Math.max(2, Math.min(95, 95 - diff * 22));
       return { label: formatPercent(pct), detail: `New hunt estimate using the 2026 deer model. Estimated target ${target} point${target === 1 ? '' : 's'}; hunter/party has ${p}.` };
     }
-    return { label: 'N/A', detail: 'New hunt. No direct 2025 draw history and no model estimate loaded.' };
+    return { label: 'N/A', detail: 'New hunt. ODFW has no draw results for it yet, so there is no chance to show.' };
   }
   const maxApplicantPoint = Number(hunt.modeledMaxApplicantPoint);
   if (Number.isFinite(maxApplicantPoint) && p > maxApplicantPoint) {
@@ -727,7 +728,9 @@ export function randomOddsSummaryForHunt(hunt, residency = 'Resident') {
     return { label: '100%', detail: firstChoiceAllDrawDetail(hunt) };
   }
   const exact = lower.includes('non') ? hunt.nonresidentRandomOddsPctApprox : hunt.modeledRandomOddsPct;
-  if (exact !== undefined && exact !== null && exact !== '' && Number.isFinite(Number(exact))) {
+  // 0% only because no one was left in the random pool is not a real 0% chance: use the 2026 result instead.
+  const emptyPool = Number(exact) === 0 && Number(hunt.modeledRandomPoolApplicants) === 0;
+  if (exact !== undefined && exact !== null && exact !== '' && Number.isFinite(Number(exact)) && !emptyPool) {
     const pool = hunt.modeledRandomPoolApplicants ? `${Number(hunt.modeledRandomPoolApplicants).toLocaleString()} pool apps` : '';
     const tags = hunt.modeledRandomTags ? `${hunt.modeledRandomTags} random tags` : '';
     return { label: formatPercent(exact), detail: [tags, pool].filter(Boolean).join(' / ') };
@@ -744,11 +747,17 @@ export function isPremiumHuntRecord(hunt) {
   return !!hunt?._isPremiumHunt || species.includes('premium') || weapon === 'premium' || code.includes('premium');
 }
 
+// First-choice applicants of a past drawing. Spring bear, sheep and goat hunts carry the 2026 count, all others 2025.
+function pastFirstChoiceCount(hunt) {
+  const only2026 = ['Spring Bear', 'Bighorn Sheep', 'Rocky Mountain Goat'].includes(hunt?.species);
+  return Number(only2026 ? hunt?.firstChoiceApplicants2026 : hunt?.firstChoiceApplicants2025);
+}
+
 export function isSecondChoiceViable(hunt) {
   const status = String(hunt?.secondChoiceStatus || '').toLowerCase();
   if (status.includes('likely')) return true;
   const tags = Number(hunt?.tagsAuthorized2026);
-  const first = Number(hunt?.firstChoiceApplicants2025);
+  const first = pastFirstChoiceCount(hunt);
   return Number.isFinite(tags) && Number.isFinite(first) && tags > first;
 }
 
@@ -756,7 +765,7 @@ export function secondChoiceChanceNumber(hunt) {
   if (!hunt) return null;
   if (!isSecondChoiceViable(hunt)) return 0;
   const tags = Number(hunt.tagsAuthorized2026);
-  const first = Number(hunt.firstChoiceApplicants2025);
+  const first = pastFirstChoiceCount(hunt);
   const second = Number(hunt.secondChoiceApplicants2025);
   if (Number.isFinite(tags) && Number.isFinite(first) && Number.isFinite(second) && second > 0) {
     return Math.max(1, Math.min(100, Math.round(((tags - first) / second) * 100)));
@@ -773,9 +782,9 @@ function nonResidentCapPercentForHunt(hunt) {
 }
 
 function estimateNonResidentTagCap(hunt) {
-  const explicit = Number(hunt?.nonResidentTags2026 ?? hunt?.nonresidentTags2026 ?? hunt?.nonResidentTagsAuthorized2026);
+  const explicit = Number(hunt?.nonResidentTags2027 ?? hunt?.nonResidentTags2026 ?? hunt?.nonresidentTags2026 ?? hunt?.nonResidentTagsAuthorized2026);
   if (Number.isFinite(explicit) && explicit >= 0) return explicit;
-  const total = Number(hunt?.tagsAuthorized2026 ?? hunt?.totalTags ?? hunt?.tags);
+  const total = Number(hunt?.tagsAuthorized2027 ?? hunt?.tagsAuthorized2026 ?? hunt?.totalTags ?? hunt?.tags);
   if (!Number.isFinite(total) || total <= 0) return null;
   const cap = nonResidentCapPercentForHunt(hunt) / 100;
   return Math.max(0, Math.floor(total * cap));
@@ -807,6 +816,7 @@ function nonResidentProjectedRowForPoint(hunt, points) {
 function nonResidentOddsForPoint(hunt, points) {
   if (!hunt) return { label: 'N/A', detail: 'No hunt selected.' };
   if (hunt.isGeneral) return { label: 'GEN', detail: 'General tag. No controlled-draw odds needed.' };
+  if (hunt.areaChangedFor2027 || (hunt.isNew && !hunt.projected2027ByResidency)) return { label: 'Unavailable', detail: hunt.drawNotes || 'New hunt. ODFW has no draw results for it yet.' };
   const p = Math.max(0, Number(points) || 0);
   const nrRecord = hunt?.projected2027ByResidency?.Nonresident;
   const projectedOverall = Array.isArray(nrRecord?.projected2027DrawOdds)

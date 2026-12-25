@@ -52,7 +52,7 @@ test('(2) Find leaves out hunts from a season not being planned (plan_for: false
   assert.equal(marked.length, old.length);
   for (const m of marked) {
     assert.equal(m.not_planned_season, true);
-    assert.match(m.not_planned_words, /not the one planned \(NM\/planner\.json hunt_features plan_for: false\)\./);
+    assert.match(m.not_planned_words, /not the one planned\.$/);
   }
   assert.equal(all.other_seasons.kept_marked, old.length);
 });

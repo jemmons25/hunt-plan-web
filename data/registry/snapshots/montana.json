@@ -1,0 +1,3753 @@
+{
+ "slug": "montana",
+ "sources": {
+  "2026-2027-legal-descriptions-finalfor-web": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-2027-legal-descriptions-finalfor-web.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:40.560Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-2027-legal-descriptions-finalfor-web.pdf",
+     "sha256": "48e618f521be0c207af6d530a7e43251c839a97d1675347170a6f74538acae91",
+     "bytes": 2381706,
+     "last_modified": "Thu, 18 Jun 2026 18:43:07 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:40.560Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:58.717Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:58.717Z",
+   "last_ok": "2026-12-25T16:56:58.717Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1786934595417\"",
+   "last_modified": "Thu, 18 Jun 2026 18:43:07 GMT"
+  },
+  "2026-black-bear-final-for-web": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-black-bear-final-for-web.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:49.968Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-black-bear-final-for-web.pdf",
+     "sha256": "8d83cafe3f623749f74e937a58fa8a7527086e7108caa9e1d9a73e838b070289",
+     "bytes": 9559318,
+     "last_modified": "Mon, 27 Apr 2026 17:23:42 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:49.968Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:02.454Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:02.454Z",
+   "last_ok": "2026-12-25T16:57:02.454Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1813792092927\"",
+   "last_modified": "Mon, 27 Apr 2026 17:23:42 GMT"
+  },
+  "2026-dea-regulations-final-with-low-resolution-maps-for-web": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:08.079Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+     "sha256": "8b24ddd13f2d4fb3fda0d3695ca4766618315e741cd36784dcca1795e018a7b7",
+     "bytes": 26148528,
+     "last_modified": "Tue, 25 Aug 2026 14:29:50 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:08.079Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:06.146Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:06.146Z",
+   "last_ok": "2026-12-25T16:57:06.146Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1800973172682\"",
+   "last_modified": "Tue, 25 Aug 2026 14:29:50 GMT"
+  },
+  "2026-elk-counts": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/counts/2026-elk-counts.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:53.037Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/counts/2026-elk-counts.pdf",
+     "sha256": "9ba77d60e6c700dc7624aaac34d7ebc03ebadee4b1e0e86a8e13293ae1b00169",
+     "bytes": 421756,
+     "last_modified": "Mon, 07 Dec 2026 16:52:26 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:53.037Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:36.256Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:36.256Z",
+   "last_ok": "2026-12-25T16:56:36.256Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1780566803212\"",
+   "last_modified": "Mon, 07 Dec 2026 16:52:26 GMT"
+  },
+  "2026-elk-population-status-map": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/pop-status/2026-elk-population-status-map.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:27.507Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/pop-status/2026-elk-population-status-map.pdf",
+     "sha256": "6dc9e686cc3ede82f33cc81f48eb6b94a21796a078600b80272145df39a3c62c",
+     "bytes": 17844159,
+     "last_modified": "Wed, 23 Dec 2026 16:21:59 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:27.507Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:47.678Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:47.678Z",
+   "last_ok": "2026-12-25T16:56:47.678Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1792861945264\"",
+   "last_modified": "Wed, 23 Dec 2026 16:21:59 GMT"
+  },
+  "2026-light-goose-regulations-final-for-web": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-light-goose-regulations-final-for-web.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:12.466Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-light-goose-regulations-final-for-web.pdf",
+     "sha256": "aeff3ba4ee73dccb3eb3fe4a6899245f074cf1f8d174bbca98abe1cd2f321140",
+     "bytes": 720207,
+     "last_modified": "Mon, 02 Feb 2026 23:09:21 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:12.466Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:09.842Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:09.842Z",
+   "last_ok": "2026-12-25T16:57:09.842Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1752479134583\"",
+   "last_modified": "Mon, 02 Feb 2026 23:09:21 GMT"
+  },
+  "2026-lion-final-for-web": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-lion-final-for-web.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:17.242Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-lion-final-for-web.pdf",
+     "sha256": "9e12bd5858c7d0515402eff16e1fe5a24c9b134d0e5077e9408b45413b0662e6",
+     "bytes": 1411560,
+     "last_modified": "Fri, 26 Jun 2026 17:01:18 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:17.242Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:13.370Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:13.370Z",
+   "last_ok": "2026-12-25T16:57:13.370Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1790188572463\"",
+   "last_modified": "Fri, 26 Jun 2026 17:01:18 GMT"
+  },
+  "2026-mig-bird-webless-final-for-web": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-mig-bird--webless-final-for-web.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:22.919Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-mig-bird--webless-final-for-web.pdf",
+     "sha256": "32abfbde3846ad9f9569a5c10cc2fa9e897e8305735a94a288e20b490057fda0",
+     "bytes": 2951747,
+     "last_modified": "Tue, 28 Apr 2026 16:06:38 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:22.919Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:16.963Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:16.963Z",
+   "last_ok": "2026-12-25T16:57:16.963Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1752247105804\"",
+   "last_modified": "Tue, 28 Apr 2026 16:06:38 GMT"
+  },
+  "2026-msgb-final-for-web": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-msgb-final-for-web.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:42.058Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-msgb-final-for-web.pdf",
+     "sha256": "5e8c71692a3685b18043e5e9136afed1a4cec22430426b028a8abee8f69d6e0d",
+     "bytes": 29198370,
+     "last_modified": "Mon, 23 Mar 2026 17:56:34 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:42.058Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:20.409Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:20.409Z",
+   "last_ok": "2026-12-25T16:57:20.409Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1792456839744\"",
+   "last_modified": "Mon, 23 Mar 2026 17:56:34 GMT"
+  },
+  "2026-upgbrd-final-for-web": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-upgbrd-final-for-web.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:46.832Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-upgbrd-final-for-web.pdf",
+     "sha256": "8786f83ecbe6de5f55176cc40b213a68fc08bd6e70a64a29911210bbbc82be0e",
+     "bytes": 977268,
+     "last_modified": "Mon, 02 Feb 2026 23:01:23 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:46.832Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:24.134Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:24.134Z",
+   "last_ok": "2026-12-25T16:57:24.134Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1747483805189\"",
+   "last_modified": "Mon, 02 Feb 2026 23:01:23 GMT"
+  },
+  "2026-wolf-and-furbearer-final-for-web": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-wolf-and-furbearer-final-for-web.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:54.435Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-wolf-and-furbearer-final-for-web.pdf",
+     "sha256": "83bb3cffd40259ee6ad4091896f54a422a6c37abf9f5d463c17dc3a52992772e",
+     "bytes": 7064863,
+     "last_modified": "Tue, 08 Sep 2026 20:23:56 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:54.435Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:27.413Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:27.413Z",
+   "last_ok": "2026-12-25T16:57:27.413Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1786804181891\"",
+   "last_modified": "Tue, 08 Sep 2026 20:23:56 GMT"
+  },
+  "2027-dea-regulations-proposals": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/2027-dea-regulations-proposals.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:19.553Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/2027-dea-regulations-proposals.pdf",
+     "sha256": "a5c08ffd434616e2b948bc2b6a4a610affbdf2764d6e45d91611d83d221a11b1",
+     "bytes": 123089,
+     "last_modified": "Tue, 03 Nov 2026 18:01:23 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:19.553Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:06.978Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:06.978Z",
+   "last_ok": "2026-12-25T16:56:06.978Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1781785056295\"",
+   "last_modified": "Tue, 03 Nov 2026 18:01:23 GMT"
+  },
+  "bonus-points-drawing-statistics": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/misc/bonus-points-drawing-statistics.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:53.457Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/misc/bonus-points-drawing-statistics.pdf",
+     "sha256": "4e18540349896ff7ee3add869aaf7522ceaa8fc7631015d6f7be4c656e878945",
+     "bytes": 1101073,
+     "last_modified": "Fri, 12 Apr 2024 17:14:20 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:53.457Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:44.492Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:44.492Z",
+   "last_ok": "2026-12-25T16:55:44.492Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1702499876763\"",
+   "last_modified": "Fri, 12 Apr 2024 17:14:20 GMT"
+  },
+  "bonus-points-faq-final-updated": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/bonus-points-faq--final-updated.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:48.625Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/bonus-points-faq--final-updated.pdf",
+     "sha256": "ee9dfe9f20828e2123a89c93e35e2c9f614ac8c43f9a83b546421112ef7b9f35",
+     "bytes": 2283834,
+     "last_modified": "Wed, 06 Mar 2024 21:45:55 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:48.625Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:40.914Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:40.914Z",
+   "last_ok": "2026-12-25T16:55:40.914Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1687436390702\"",
+   "last_modified": "Wed, 06 Mar 2024 21:45:55 GMT"
+  },
+  "corrections-to-the-2026-printed-black-bear-regulations": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/corrections-to-the-2026-printed-black-bear-regulations.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:05.269Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/corrections-to-the-2026-printed-black-bear-regulations.pdf",
+     "sha256": "46e46cb70f453d60b45284ea2e96e785193499ba8e91b85bcfb9a8e2c739c01c",
+     "bytes": 89534,
+     "last_modified": "Wed, 18 Mar 2026 17:36:33 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:05.269Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:34.835Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:34.835Z",
+   "last_ok": "2026-12-25T16:57:34.835Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1800565272376\"",
+   "last_modified": "Wed, 18 Mar 2026 17:36:33 GMT"
+  },
+  "corrections-to-the-2026-printed-dea-regulations-and-legal-descriptions": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/corrections-to-the-2026-printed-dea-regulations-and-legal-descriptions.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:09.439Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/corrections-to-the-2026-printed-dea-regulations-and-legal-descriptions.pdf",
+     "sha256": "106a8381c22c7f06692807ed20a885af5af65f5fbcf8f2fa0dfc21fcf125a62a",
+     "bytes": 93211,
+     "last_modified": "Mon, 24 Aug 2026 17:01:43 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:09.439Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:38.486Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:38.486Z",
+   "last_ok": "2026-12-25T16:57:38.486Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1778195593482\"",
+   "last_modified": "Mon, 24 Aug 2026 17:01:43 GMT"
+  },
+  "corrections-to-the-2026-printed-msgb-regulations": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/corrections-to-the-2026-printed-msgb-regulations.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:13.537Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/corrections-to-the-2026-printed-msgb-regulations.pdf",
+     "sha256": "29519ccae5907245839613acff9eb64eb49e2f5caafef1fb4b94b9dddb26f15d",
+     "bytes": 92797,
+     "last_modified": "Mon, 23 Mar 2026 17:57:25 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:13.537Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:42.245Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:42.245Z",
+   "last_ok": "2026-12-25T16:57:42.245Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1774357538143\"",
+   "last_modified": "Mon, 23 Mar 2026 17:57:25 GMT"
+  },
+  "drawing-statistics-reports": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/misc/drawing-statistics-reports.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:57.985Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/misc/drawing-statistics-reports.pdf",
+     "sha256": "492ee08432f490d980424f096a9f1a9363f523e9c60eb5d14b1171507ce0e17a",
+     "bytes": 1309558,
+     "last_modified": "Fri, 12 Apr 2024 17:14:21 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:57.985Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:47.986Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:47.986Z",
+   "last_ok": "2026-12-25T16:55:47.986Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1734395381163\"",
+   "last_modified": "Fri, 12 Apr 2024 17:14:21 GMT"
+  },
+  "elk-2026-distribution-map": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/distribution-map/elk-2026-distribution-map.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:58.281Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/distribution-map/elk-2026-distribution-map.pdf",
+     "sha256": "99b36b705520e986f35664b2ad829663d2e20a1c0f789cec6c2732a4f1d6047f",
+     "bytes": 1794574,
+     "last_modified": "Wed, 23 Dec 2026 16:35:01 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:58.281Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:39.893Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:39.893Z",
+   "last_ok": "2026-12-25T16:56:39.893Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1795904975944\"",
+   "last_modified": "Wed, 23 Dec 2026 16:35:01 GMT"
+  },
+  "fwp-antelope-regulations-page": {
+   "url": "https://fwp.mt.gov/hunt/regulations/antelope",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:53.185Z",
+     "final_url": "https://fwp.mt.gov/hunt/regulations/antelope",
+     "sha256": "b8954c3be75e3a879fa2635cea1a0ef08223b5fd2e251fe8fc29a0adbb42ed4c",
+     "bytes": 29667,
+     "last_modified": null,
+     "text_sha": "6b1ec0b70bcc91b58904ac0cc15b91ce575c9e3f877b11e315608a32ac5d2a61",
+     "title": "Hunt By Species: Antelope | Montana FWP",
+     "links": [
+      "2026 Deer, Elk, Antelope Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "Download now → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "Read the Article → fwp.mt.gov/binaries/content/assets/fwp/montana-outdoors/pronghornmigration.pdf"
+     ],
+     "year": 2026
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:53.185Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:17.462Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:17.462Z",
+   "last_ok": "2026-12-25T17:00:17.462Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-bighorn-sheep-regulations-page": {
+   "url": "https://fwp.mt.gov/hunt/regulations/bighorn-sheep",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:01.012Z",
+     "final_url": "https://fwp.mt.gov/hunt/regulations/bighorn-sheep",
+     "sha256": "a449f72e161b8cfaf5dbf7d142b6f5f9b5f7a1bf2ee77c177247573898b323ba",
+     "bytes": 46482,
+     "last_modified": null,
+     "text_sha": "15d959c9ab6cee251521fb531e53bf0c22615e8cf9a2b9ccf26035919fcb9927",
+     "title": "Hunt By Species: Bighorn Sheep | Montana FWP",
+     "links": [
+      "2010 Bighorn Sheep Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=64299",
+      "2011 Bighorn Sheep Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=64300",
+      "2012 Bighorn Sheep Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=64301",
+      "2013 Bighorn Sheep Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=64279",
+      "2014 Bighorn Sheep Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=66587",
+      "2015 Bighorn Sheep Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=74783",
+      "2016 Bighorn Sheep Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=78482",
+      "2017 Bighorn Sheep Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=84348",
+      "2018 Bighorn Sheep Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=89703",
+      "2019 Bighorn Sheep Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=94134",
+      "2020 Bighorn Sheep Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=99318",
+      "2021 Bighorn Sheep Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=104469",
+      "2022 Bighorn Sheep Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=108490",
+      "2023 Bighorn Sheep Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=110708",
+      "2024 Bighorn Sheep Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=112111",
+      "2025 Bighorn Sheep Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=114626",
+      "2026 Moose, Bighorn Sheep, Mountain Goat, Bison Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-msgb-final-for-web.pdf",
+      "Download form (PDF) → fwp-cms.mt.gov:8443/site/_cmsinternal/binaries/content/assets/fwp/hunt/forms/transfer-of-game-animal-or-wolf.pdf",
+      "Download now → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-msgb-final-for-web.pdf",
+      "Read the Article → fwp.mt.gov/binaries/content/assets/fwp/montana-outdoors/bighornsheep.pdf"
+     ],
+     "year": 2026
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:01.012Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:25.399Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:25.399Z",
+   "last_ok": "2026-12-25T17:00:25.399Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-bison-regulations-page": {
+   "url": "https://fwp.mt.gov/hunt/regulations/bison",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:04.866Z",
+     "final_url": "https://fwp.mt.gov/hunt/regulations/bison",
+     "sha256": "ca5adb8777f9d9377b4a25086d18d12a7564bffcdaac976e2b1897a09fae895a",
+     "bytes": 41097,
+     "last_modified": null,
+     "text_sha": "c6e62cf3bee5f4237b8d93584853a85f6661cbdea700cb4b594320a5377fac95",
+     "title": "Hunt By Species: Bison | Montana FWP",
+     "links": [
+      "2026 Bison Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-msgb-final-for-web.pdf",
+      "Download now → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-msgb-final-for-web.pdf",
+      "Frequently Asked Questions from Bison Hunters → fwp.mt.gov/binaries/content/assets/fwp/hunt/species/bison/final-2025-bison-fwp-faq_web.pdf"
+     ],
+     "year": 2026
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:04.866Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:29.213Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:29.213Z",
+   "last_ok": "2026-12-25T17:00:29.213Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-black-bear-regulations-page": {
+   "url": "https://fwp.mt.gov/hunt/regulations/black-bear",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:08.397Z",
+     "final_url": "https://fwp.mt.gov/hunt/regulations/black-bear",
+     "sha256": "16ade9ff0a5699e53e5eb3cb6855cb2941952138b52a3aebd3aec875de4f3b32",
+     "bytes": 42008,
+     "last_modified": null,
+     "text_sha": "78b98d298e99f015c962db4eb2189b88bb5cea3794149830614c347bf45be396",
+     "title": "Hunt By Species: Black Bear | Montana FWP",
+     "links": [
+      "2026 Black Bear Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-black-bear-final-for-web.pdf",
+      "Black Bear Management Units → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/bear_2026.pdf",
+      "Download Guide → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/township-range-section-guide---2026.pdf",
+      "Download Reminder → fwp.mt.gov/binaries/content/assets/fwp/hunt/species/black-bear/trs-reminder-for-black-bear-hunters.pdf",
+      "Download → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-black-bear-final-for-web.pdf",
+      "Download → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/bear_2026.pdf",
+      "Submission form → fwp.mt.gov/binaries/content/assets/fwp/hunt/species/black-bear/black-bear-tooth-submission-form-24-update-form.pdf",
+      "Trichinella Information Sheet → fwp.mt.gov/binaries/content/assets/fwp/hunt/species/black-bear/trichinosis-in-montana-bears3.pdf"
+     ],
+     "year": 2026
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:08.397Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:33.310Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:33.310Z",
+   "last_ok": "2026-12-25T17:00:33.310Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-block-management-maps": {
+   "url": "https://fwp.mt.gov/hunt/access/blockmanagement/guide-maps",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:30.368Z",
+     "final_url": "https://fwp.mt.gov/hunt/access/blockmanagement/guide-maps",
+     "sha256": "904a3e0394f8b33e245dfd5046c91c9f5e858de0ce362e970f5bc04c449d6217",
+     "bytes": 27344,
+     "last_modified": null,
+     "text_sha": "1125fa56b06e345fc48065547f43dfdce384853eedf3ab2f4ae723951d3293dd",
+     "title": "Block Management | Montana FWP",
+     "links": [
+      "2026 BMA Hunting Access Guide → fwp.mt.gov/binaries/content/assets/fwp/hunt/access/block-management/2026-fwpblockmanegment-finalproof.pdf",
+      "Edits to 2026 BMA Hunting Access Guide (10/8/26) → fwp.mt.gov/binaries/content/assets/fwp/hunt/access/block-management/edits-to-2026-block-management-access-guide-100826.pdf",
+      "Region 1 & 2 BMA Overview Map → fwp.mt.gov/binaries/content/assets/fwp/gisresources/hunting/hunteraccess/blockman/regionaloverviews/bma_r1r2_2026.pdf",
+      "Region 1 Property Maps → fwp.mt.gov/binaries/content/assets/fwp/gisresources/hunting/hunteraccess/blockman/regionaloverviews/region1maps2026.pdf",
+      "Region 2 Property Maps → fwp.mt.gov/binaries/content/assets/fwp/gisresources/hunting/hunteraccess/blockman/regionaloverviews/region2maps2026.pdf",
+      "Region 3 BMA Overview Map → fwp.mt.gov/binaries/content/assets/fwp/gisresources/hunting/hunteraccess/blockman/regionaloverviews/bma_r3_2026.pdf",
+      "Region 3 Property Maps → fwp.mt.gov/binaries/content/assets/fwp/gisresources/hunting/hunteraccess/blockman/regionaloverviews/region3maps2026.pdf",
+      "Region 4 BMA Overview Map → fwp.mt.gov/binaries/content/assets/fwp/gisresources/hunting/hunteraccess/blockman/regionaloverviews/bma_r4_2026.pdf",
+      "Region 4 Property Maps → fwp.mt.gov/binaries/content/assets/fwp/gisresources/hunting/hunteraccess/blockman/regionaloverviews/region4maps2026.pdf",
+      "Region 5 BMA Overview Map → fwp.mt.gov/binaries/content/assets/fwp/gisresources/hunting/hunteraccess/blockman/regionaloverviews/bma_r5_2026.pdf",
+      "Region 5 Property Maps → fwp.mt.gov/binaries/content/assets/fwp/gisresources/hunting/hunteraccess/blockman/regionaloverviews/region5maps2026.pdf",
+      "Region 6 BMA Overview Map - East → fwp.mt.gov/binaries/content/assets/fwp/gisresources/hunting/hunteraccess/blockman/regionaloverviews/bma_r6east_2026.pdf",
+      "Region 6 BMA Overview Map - West → fwp.mt.gov/binaries/content/assets/fwp/gisresources/hunting/hunteraccess/blockman/regionaloverviews/bma_r6west_2026.pdf",
+      "Region 6 Property Maps → fwp.mt.gov/binaries/content/assets/fwp/gisresources/hunting/hunteraccess/blockman/regionaloverviews/region6maps2026.pdf",
+      "Region 7 BMA Overview Map - North → fwp.mt.gov/binaries/content/assets/fwp/gisresources/hunting/hunteraccess/blockman/regionaloverviews/bma_r7north_2026.pdf",
+      "Region 7 BMA Overview Map - South → fwp.mt.gov/binaries/content/assets/fwp/gisresources/hunting/hunteraccess/blockman/regionaloverviews/bma_r7south_2026.pdf",
+      "Region 7 Property Maps → fwp.mt.gov/binaries/content/assets/fwp/gisresources/hunting/hunteraccess/blockman/regionaloverviews/region7maps2026.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:30.368Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:54.575Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:54.575Z",
+   "last_ok": "2026-12-25T16:59:54.575Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-deer-regulations-page": {
+   "url": "https://fwp.mt.gov/hunt/regulations/deer",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:12.414Z",
+     "final_url": "https://fwp.mt.gov/hunt/regulations/deer",
+     "sha256": "8f7b07c4ad20f7502a82d8314771cbbaf00a601098aed8fa2f6c1c2f72730e0d",
+     "bytes": 43420,
+     "last_modified": null,
+     "text_sha": "aced801d1682393c40d80cef98e371f46d47132772bfe5548ac8eb883e1870ca",
+     "title": "Hunt By Species: Deer | Montana FWP",
+     "links": [
+      "2026 Deer, Elk, Antelope Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "Download Now → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "Read the Article → fwp.mt.gov/binaries/content/assets/fwp/montana-outdoors/mule-deer.pdf"
+     ],
+     "year": 2026
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:12.414Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:37.293Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:37.293Z",
+   "last_ok": "2026-12-25T17:00:37.293Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-drawing-statistics": {
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/drawing-statistics",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:48.486Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/drawing-statistics",
+     "sha256": "781ae5f27d7c5d2a5d61fd57fba2439033b433f42f334bdb652ce7cf70c1f681",
+     "bytes": 26006,
+     "last_modified": null,
+     "text_sha": "ddb407c5de1b690975437db73be91b6868c1a78809f5fb225f62eb285db9f18b",
+     "title": "Drawing Statistics | Montana FWP",
+     "links": [
+      "Bonus Points Drawing Statistics → fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/misc/bonus-points-drawing-statistics.pdf",
+      "Drawing Statistics Reports → fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/misc/drawing-statistics-reports.pdf",
+      "Nonresident Combination Preference Point Statistics Reports → fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/misc/nonresident-combination-license-preference-points-statistics.pdf",
+      "Questions after the Nonresident Combo & Deer/Elk Permits → fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/misc/questions-after-the-nr-combo-ec-v2.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:48.486Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:16.525Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:16.525Z",
+   "last_ok": "2026-12-25T16:58:16.525Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-elk-management-report": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/elk-management-plan/elk-management-report-intro.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:13.855Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/elk-management-plan/elk-management-report-intro.pdf",
+     "sha256": "a97239ad74e0fa13972cd23209a0e615a6ae2dc703967d712c7e7c0752670ce4",
+     "bytes": 21856893,
+     "last_modified": "Wed, 29 Nov 2023 18:47:54 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:13.855Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:43.902Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:43.902Z",
+   "last_ok": "2026-12-25T16:56:43.902Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1671302531230\"",
+   "last_modified": "Wed, 29 Nov 2023 18:47:54 GMT"
+  },
+  "fwp-elk-regulations-page": {
+   "url": "https://fwp.mt.gov/hunt/regulations/elk",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:16.616Z",
+     "final_url": "https://fwp.mt.gov/hunt/regulations/elk",
+     "sha256": "e5831757a3c3ee82658f806fd92776a2c22c9a3d5154fa7888c19b047a95cb81",
+     "bytes": 50246,
+     "last_modified": null,
+     "text_sha": "41f9a5633e9d84c3dfad5bed94515ec174f7a89573dfbd70c587a52bbc7a7db1",
+     "title": "Hunt By Species: Elk | Montana FWP",
+     "links": [
+      "2026 Deer, Elk, Antelope Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "Download now → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf"
+     ],
+     "year": 2026
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:16.616Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:41.218Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:41.218Z",
+   "last_ok": "2026-12-25T17:00:41.218Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-hunt-by-species": {
+   "url": "https://fwp.mt.gov/hunt/by-species/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:45.889Z",
+     "final_url": "https://fwp.mt.gov/hunt/by-species/",
+     "sha256": "593bdec03db678f8222e9b71f86b8951b7b4069e52418947b191db7f23b0f1fd",
+     "bytes": 27833,
+     "last_modified": null,
+     "text_sha": "10cf0e9b49ecc74780f8a96a1a82fa0f6f33b8e26bb1e955d6dcb23e9a4f76c1",
+     "title": "HUNT :: Hunt By Species | Montana FWP",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:45.889Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:09.781Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:09.781Z",
+   "last_ok": "2026-12-25T17:00:09.781Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-moose-regulations-page": {
+   "url": "https://fwp.mt.gov/hunt/regulations/moose",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:20.620Z",
+     "final_url": "https://fwp.mt.gov/hunt/regulations/moose",
+     "sha256": "f5e1341305514f1888eba623ce1f90d75ec0d3f420f05aa48972a62974ede22c",
+     "bytes": 29532,
+     "last_modified": null,
+     "text_sha": "c3c7ab9a88792c177f694b0715910818c03680ee3da88e06b9b93940d17f7f04",
+     "title": "Hunt By Species: Moose | Montana FWP",
+     "links": [
+      "2026 Moose, Bighorn Sheep, Mountain Goat, Bison Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-msgb-final-for-web.pdf",
+      "Download now → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-msgb-final-for-web.pdf",
+      "Read the Article → fwp.mt.gov/binaries/content/assets/fwp/montana-outdoors/moose.pdf"
+     ],
+     "year": 2026
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:20.620Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:44.856Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:44.856Z",
+   "last_ok": "2026-12-25T17:00:44.856Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-mountain-goat-regulations-page": {
+   "url": "https://fwp.mt.gov/hunt/regulations/mountain-goat",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:24.247Z",
+     "final_url": "https://fwp.mt.gov/hunt/regulations/mountain-goat",
+     "sha256": "e0bddc6b31fc2ab2361b8415a19e196ab1e45271888a3f3c4bea055e21f72735",
+     "bytes": 44189,
+     "last_modified": null,
+     "text_sha": "890baef11b829f7e9166d8264ee6c67ca69f603e731636215214480f1182e8bf",
+     "title": "Hunt By Species: Mountain Goat | Montana FWP",
+     "links": [
+      "2010 Mountain Goat Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=102106",
+      "2011 Mountain Goat Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=102107",
+      "2012 Mountain Goat Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=102108",
+      "2013 Mountain Goat Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=102109",
+      "2014 Mountain Goat Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=102110",
+      "2015 Mountain Goat Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=102111",
+      "2016 Mountain Goat Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=102112",
+      "2017 Mountain Goat Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=102113",
+      "2018 Mountain Goat Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=102114",
+      "2019 Mountain Goat Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=102115",
+      "2020 Mountain Goat Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=102116",
+      "2021 Mountain Goat Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=104468",
+      "2022 Mountain Goat Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=108491",
+      "2023 Mountain Goat Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=110707",
+      "2024 Mountain Goat Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=112112",
+      "2025 Mountain Goat Horn Measurements → myfwp.mt.gov/getRepositoryFile?objectID=114625",
+      "2026 Moose, Bighorn Sheep, Mountain Goat, Bison Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-msgb-final-for-web.pdf",
+      "Download now → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-msgb-final-for-web.pdf"
+     ],
+     "year": 2026
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:24.247Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:48.525Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:48.525Z",
+   "last_ok": "2026-12-25T17:00:48.525Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-mountain-lion-regulations-page": {
+   "url": "https://fwp.mt.gov/hunt/regulations/mountain-lion",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:28.065Z",
+     "final_url": "https://fwp.mt.gov/hunt/regulations/mountain-lion",
+     "sha256": "9cfbcdb80b080733dd04f77ebcac9680a2a3dde599d11b537a670feb1c5a7fa8",
+     "bytes": 34650,
+     "last_modified": null,
+     "text_sha": "a675753dc271ade681ca0d2f490d588d610f38c5c1e3c02ef741ae49f5b01282",
+     "title": "Hunt By Species: Mountain Lion | Montana FWP",
+     "links": [
+      "2026 Mountain Lion Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-lion-final-for-web.pdf",
+      "Download form (PDF) → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/transfer-of-game-animal-or-wolf.pdf",
+      "Download form → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/transfer-of-game-animal-or-wolf.pdf",
+      "Download now → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-lion-final-for-web.pdf",
+      "Non-Resident Hound License FAQ → fwp.mt.gov/binaries/content/assets/fwp/hunt/species/wolf/faq-nr-hound-for-web-7.14.2021-final.pdf"
+     ],
+     "year": 2026
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:28.065Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:52.057Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:52.057Z",
+   "last_ok": "2026-12-25T17:00:52.057Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-mt-gov-aboutfwp-regions-region1": {
+   "url": "https://fwp.mt.gov/aboutfwp/regions/region1",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:40.308Z",
+     "final_url": "https://fwp.mt.gov/aboutfwp/regions/region1",
+     "sha256": "ce880cbb4ecea43d6557b7ab13294bc88716806fdf39bd6b368583e896c1d2ec",
+     "bytes": 54363,
+     "last_modified": null,
+     "text_sha": "2fad27be304e2af6e6da9ca1b8992bb6f07ea86871b4ce802db5066a1706a561",
+     "title": "FWP Region 1 (Northwest Montana) | Montana FWP",
+     "links": [
+      "Bighorn Sheep Report, 2018 → myfwp.mt.gov/getRepositoryFile?objectID=88025",
+      "Bighorn Sheep and Domestic Sheep and Goats, 2017, → myfwp.mt.gov/getRepositoryFile?objectID=81875",
+      "Black Bear and Lion Conflict Management Report (Cabinet-Yaak Ecosystem), 2017 → myfwp.mt.gov/getRepositoryFile?objectID=85312",
+      "Black Bear and Lion Conflict Management Report, 2016 → myfwp.mt.gov/getRepositoryFile?objectID=81434",
+      "Black Bear and Lion Conflict Management Report, 2018 → myfwp.mt.gov/getRepositoryFile?objectID=91420",
+      "Black Bear and Lion Conflict Management Report, 2019 → myfwp.mt.gov/getRepositoryFile?objectID=98052",
+      "Black Bear and Lion Conflict Management Report, 2020 → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/bears/wenum-2020-annual-rept-final.pdf",
+      "Grizzly Bear Management Report (Cabinet-Yaak Ecosystem), 2019 → myfwp.mt.gov/getRepositoryFile?objectID=95752",
+      "Grizzly Bear Management Report (NCDE Portion of Region 1), 2015 → myfwp.mt.gov/getRepositoryFile?objectID=86956",
+      "Grizzly Bear Management Report (NCDE Portion of Region 1), 2016 → myfwp.mt.gov/getRepositoryFile?objectID=86957",
+      "Grizzly Bear Management Report (NCDE Portion of Region 1), 2017 → myfwp.mt.gov/getRepositoryFile?objectID=85311",
+      "Grizzly Bear Management Report (NCDE Portion of Region 1), 2018 → myfwp.mt.gov/getRepositoryFile?objectID=91419",
+      "Grizzly Bear Management Report (NCDE Portion of Region 1), 2019 → myfwp.mt.gov/getRepositoryFile?objectID=95842",
+      "Grizzly Bear Management Report, 2014 → myfwp.mt.gov/getRepositoryFile?objectID=86955",
+      "Grizzly and Black Bear Management Report (Cabinet-Yaak Ecosystem), 2015-16 → myfwp.mt.gov/getRepositoryFile?objectID=81415",
+      "Grizzly and Black Bear Management Report (Cabinet-Yaak Ecosystem), 2018 → myfwp.mt.gov/getRepositoryFile?objectID=91421",
+      "Libby CWD Management Summary Report, 2022 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/other/libbycwd_annualreport2022final.pdf",
+      "Libby CWD Management Summary Report, 2025 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/other/libby_cwdsummary_final2.pdf",
+      "Mountain Goat Report, 2016 → myfwp.mt.gov/getRepositoryFile?objectID=81772",
+      "Mountain Lion Report, 2015 → myfwp.mt.gov/getRepositoryFile?objectID=81881",
+      "Ninepipe Wildlife Management Area Annual Report, 2017 → myfwp.mt.gov/getRepositoryFile?objectID=85313",
+      "Northwest Montana Large Mammal Monitoring Research Project, 2024 update → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/other/may-2024-update-nw-montana-camera-large-mammal-monitoring-project.pdf",
+      "Northwest Montana Wildlife Status Update, 2016 → myfwp.mt.gov/getRepositoryFile?objectID=81849",
+      "Regional Bear & Lion Conflict Management Report, 2023 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/other/2023-annual-rept-jun2024-nagt.pdf",
+      "Regional Bear & Lion Conflict Management Report, 2024 → fwp.mt.gov/binaries/content/assets/fwp/conservation/bears/grizzly-management/2024-annual-report-final.pdf",
+      "Regional Bear & Lion Conflict Management Report, 2025 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/reports/2025-r1-annual-bear-report-final.pdf",
+      "Regional Bear Report, 2022 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/other/2022-r1-annual-bear-report.pdf",
+      "Regional Big Game Survey Results, 2018 → myfwp.mt.gov/getRepositoryFile?objectID=89067",
+      "Regional Black Bear Harvest Report, 2024 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/other/bb_annual_report_2024_final.pdf",
+      "Regional Black Bear Harvest Report, 2025 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/reports/bb_annual_2025_final-7-29-2026.pdf",
+      "Regional Black Report, 2014 → myfwp.mt.gov/getRepositoryFile?objectID=71170",
+      "Regional Elk Report, 2022 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/other/r1_elk_annual_report_2022_final.pdf",
+      "Regional Elk Report, 2023 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/other/elk_r1_2023_annual_report_final.pdf",
+      "Regional Elk Report, 2024 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/other/elk_r1_2024_annual_report.pdf",
+      "Regional Elk Report, 2025 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/reports/elk_r1_2025_annual_report_final3.pdf",
+      "Regional Furbearer Report, 2022 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/other/r1-furbearers-2022--final.pdf",
+      "Regional Moose Report, 2016 → fwp.mt.gov/binaries/content/assets/fwp/conservation/moose/region-one-moose-annual-report2016.pdf",
+      "Regional Moose Report, 2025 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/reports/moose_r1_annual_report__2025_final.pdf",
+      "Regional Mountain Lion Harvest Report, 2025 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/reports/mountain-lion-r1-2025-annual-report---final-08-2026.pdf",
+      "Regional Mule Deer Report, 2021 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/other/final_-2021-mule-deer-annual-report.pdf",
+      "Regional Mule Deer Report, 2023 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/other/final_2023_md-report_v2.pdf",
+      "Regional Mule Deer Report, 2024 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/other/final_2024_md-report.pdf",
+      "Regional Mule Deer Report, 2025 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/reports/final_2025_mdannualreport.pdf",
+      "Regional Spring Black Bear Harvest and Access Summary, 2023 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/other/bb_spring_hunt_faq_2024.pdf",
+      "Regional Spring Black Bear Harvest and Access Summary, 2024 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/other/r1-spring-black-bear-season-info-2024.pdf",
+      "Regional Upland Game Bird Report, 2023 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/other/r1_upland_annual_report_2023_final.pdf",
+      "Regional Upland Game Bird Report, 2024 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/r1_upland_annual_report_2024_final.pdf",
+      "Regional Upland Game Bird Report, 2025 (PDF) → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/reports/r1_upland_annual_report_2025_final.pdf",
+      "Regional White-Tailed Deer Report, 2015 → myfwp.mt.gov/getRepositoryFile?objectID=71171",
+      "Regional White-tailed Deer Report, 2024 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/other/wtd_r1_annual_report_2024_final.pdf",
+      "Regional White-tailed Deer Report, 2025 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/reports/wtd_r1_annual_report_2025_final.pdf",
+      "Sanders County Elk Research Project Update, Feb. 2026 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/other/r1-elk-research-projectupdate_02-03-2026.pdf",
+      "White-tailed Deer Report, 2022 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/other/wtd_r1_annual_report_2022_final.pdf",
+      "White-tailed Deer Report, 2023 → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/wtd_r1_annual_report_2023_final.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:40.308Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:33.446Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:33.446Z",
+   "last_ok": "2026-12-25T16:55:33.446Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-mt-gov-aboutfwp-regions-region2-wildlife-annual-reports": {
+   "url": "https://fwp.mt.gov/aboutfwp/regions/region2/wildlife-annual-reports",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:43.790Z",
+     "final_url": "https://fwp.mt.gov/aboutfwp/regions/region2/wildlife-annual-reports",
+     "sha256": "a932e6c519d6b5e74deaea0d3beb8245233004ed8f8d2102b1f2614da54225e3",
+     "bytes": 22508,
+     "last_modified": null,
+     "text_sha": "f6181deb541a285c5a72c693f37a7200f086c0bd47d86acc4436c6ddac49f3cb",
+     "title": "Region 2 Wildlife Annual Reports | Montana FWP",
+     "links": [
+      "2023 State of the Elk → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r2/wildlife-quarterlies/r2-wildlife-quarterly_state-of-the-elk-special-edition-june-2023.pdf",
+      "2024 State of the Elk → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r2/wildlife-annual-reports/july2024_stateoftheelk_final-1.pdf",
+      "2025 State of the Elk → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r2/wildlife-annual-reports/june2025_stateoftheelk_compressed.pdf",
+      "2026 State of the Elk → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r2/wildlife-annual-reports/state-of-the-elk-r2-2026.pdf",
+      "Furbearer 2024 R2 annual report → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r2/wildlife-annual-reports/r2-furbearer-report-2024.pdf",
+      "Mountain lion 2023 R2 annual report → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r2/wildlife-annual-reports/2023-mountain-lion-r2-report.pdf",
+      "R2 Black Bear annual harvest report for 2022 → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r2/wildlife-annual-reports/r2_bb-harvest-summary-2022.pdf",
+      "White-tailed Deer 2026 R2 annual report → fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r2/wildlife-annual-reports/wtd_report_2026_final.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:43.790Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:37.064Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:37.064Z",
+   "last_ok": "2026-12-25T16:55:37.064Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-mt-gov-binaries-content-assets-fwp-hunt-regulations-2026-bear-2026": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/bear_2026.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:01.170Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/bear_2026.pdf",
+     "sha256": "a16d0fdc1c00d79e8779ebbe16cabcbdea0c2cbe1421ea0cea967163856673ce",
+     "bytes": 4883504,
+     "last_modified": "Mon, 02 Mar 2026 21:50:25 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:01.170Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:31.222Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:31.222Z",
+   "last_ok": "2026-12-25T16:57:31.222Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1760616682362\"",
+   "last_modified": "Mon, 02 Mar 2026 21:50:25 GMT"
+  },
+  "fwp-mt-gov-conservation-wildlife-management-antelope": {
+   "url": "https://fwp.mt.gov/conservation/wildlife-management/antelope",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:01.031Z",
+     "final_url": "https://fwp.mt.gov/conservation/wildlife-management/antelope",
+     "sha256": "a1347f593561276343ce5ae7056d6dffc67c2a6c43b53ad62460452f032993ca",
+     "bytes": 40098,
+     "last_modified": null,
+     "text_sha": "802ee4a367b53af4b217a0cf6bc68203ecc1d6d6cac23c38a9e8f5e514364fbf",
+     "title": "Antelope Conservation & Management | Montana FWP",
+     "links": [
+      "2004 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/isr601_ant.pdf",
+      "2006 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/ant.pdf",
+      "2007 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/3903_ant.pdf",
+      "2010 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/9392_ant2010.pdf",
+      "2011 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/copy-of-2011-antelope-numbers-web-copy-final.pdf",
+      "2011 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/ant2011.pdf",
+      "2012 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/2012-antelope-numbers-web-copy.pdf",
+      "2012 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/ant2012.pdf",
+      "2013 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/2013-antelope-numbers-web-copy.pdf",
+      "2013 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/ant2013.pdf",
+      "2014 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/2014-antelope-numbers-web-copy.pdf",
+      "2014 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/ant2014.pdf",
+      "2015 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/2015-antelope-numbers-web-copy.pdf",
+      "2015 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/ant2015.pdf",
+      "2016 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/2016-antelope-numbers-web-copy.pdf",
+      "2016 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/ant2016.pdf",
+      "2017 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/2017_antelope_numbers_web-.pdf",
+      "2017 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/ant2017.pdf",
+      "2018 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/2018-antelope-population-web-report.pdf",
+      "2018 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/ant2018.pdf",
+      "2019 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/2019-antelope-population-web-report.pdf",
+      "2019 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/ant2019.pdf",
+      "2020 Annual Report → fwp.mt.gov/binaries/content/assets/fwp/conservation/pronghorn/p-r-report---montana-pronghorn-project---2020.pdf",
+      "2020 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/2020-antelope-population-web-report.pdf",
+      "2020 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/ant2020.pdf",
+      "2021 Annual Report → fwp.mt.gov/binaries/content/assets/fwp/conservation/pronghorn/p-r-report---montana-pronghorn-project---2021.pdf",
+      "2021 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/pronghorn/2021-antelope-population-web-report.pdf",
+      "2021 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/pronghorn/ant2021.pdf",
+      "2022 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/pronghorn/2022-mt-antelope-estimates.pdf",
+      "2022 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/2022/antelope2022.pdf",
+      "2023 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/pronghorn/2023-mt-antelope-estimate.pdf",
+      "2023 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/2023/antelope2023.pdf",
+      "2024 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/pronghorn/annual-reports/2024-antelope-updated.pdf",
+      "2024 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/2024/antelope2024.pdf",
+      "2025 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/pronghorn/annual-reports/2025-antelope.pdf",
+      "2025 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/pronghorn/distribution-map/antelope-2025-distibution-map.pdf",
+      "2026 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/pronghorn/distribution-map/antelope-2026-distribution-map.pdf",
+      "Annual survival in a dynamic species: pronghorn survival patterns across their northern range → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-research/2026-gude-reports/h--wildlife-biology---2026---mcdevitt---annual-survival-in-a-dynamic-species-pronghorn-survival-patterns-across-their.pdf",
+      "Comparing Habitat Suitability and Connectivity Modeling Methods for Conserving Pronghorn Migrations → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/published_0049390.pdf",
+      "Evaluating patterns of plant phenological progression and pronghorn movement behaviors across diverse landscapes → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-research/2025-peer-reviewed-publications/a---wildlife-monographs---2025---proffitt---evaluating-patterns-of-plant-phenological-progression-and-pronghorn-movement.pdf",
+      "Factors Influencing Seasonal Migrations of Pronghorn Across the Northern Sagebrush Steppe → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/jakes_phd2015.pdf",
+      "Factors influencing pronghorn migration behavior and plasticity → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-research/2025-peer-reviewed-publications/b---ecosphere---2025---devoe---factors-influencing-pronghorn-migration-behavior-and-plasticity.pdf",
+      "Fence Types Influence Pronghorn Movement Responses → fwp.mt.gov/binaries/content/assets/fwp/conservation/pronghorn/15---ecosphere---2022---devoe---fence-types-influence-pronghorn-movement-responses.pdf",
+      "Modeling Fence Location and Density at a Regional Scale for Use in Wildlife Management → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/antelope/journal.pone.0083912.pdf",
+      "Montana Pronghorn Project 2022 → fwp.mt.gov/binaries/content/assets/fwp/conservation/pronghorn/2---p-r-report---montana-pronghorn-project---2022.pdf",
+      "Montana Pronghorn Project 2023 → fwp.mt.gov/binaries/content/assets/fwp/conservation/pronghorn/7---montana-pronghorn-project---2023-annual-pr-report.pdf",
+      "Montana Pronghorn Project 2024 - Final Report → fwp.mt.gov/binaries/content/assets/fwp/conservation/pronghorn/montana-pronghorn-project---2024-final-pr-report.pdf",
+      "Project Overview → fwp.mt.gov/binaries/content/assets/fwp/conservation/pronghorn/pronghornstudy.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:01.031Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:26.274Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:26.274Z",
+   "last_ok": "2026-12-25T16:59:26.274Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-mt-gov-conservation-wildlife-management-areas": {
+   "url": "https://fwp.mt.gov/conservation/wildlife-management-areas",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:56.845Z",
+     "final_url": "https://fwp.mt.gov/conservation/wildlife-management-areas",
+     "sha256": "096fc3ef4d1f397c0cb0678e59a8282d331dcca18b272585ce475d5e57d72c88",
+     "bytes": 29057,
+     "last_modified": null,
+     "text_sha": "b0ac2520f2d8bdeeade66a4737f19a6d3f464c0da807ac555a5d454065d72e80",
+     "title": "CONSERVATION :: Wildlife Management Areas | Montana FWP",
+     "links": [
+      "Commercial Use Fee Rule → fwp.mt.gov/binaries/content/assets/fwp/fish/fas/2026-commercial-use-permit-fee-rule-fas-wma_adopted.pdf",
+      "Commercial Use Permit Application → fwp.mt.gov/binaries/content/assets/fwp/stateparks/fees-and-regulations/final_cup_app.pdf",
+      "Special Use Permit Application → fwp.mt.gov/binaries/content/assets/fwp/fish/fas/final_sup_app.pdf",
+      "WMA Open/Close Dates → fwp.mt.gov/binaries/content/assets/fwp/conservation/wmas/wma-open-close/wma-open-close-chart-1.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:56.845Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:22.638Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:22.638Z",
+   "last_ok": "2026-12-25T16:59:22.638Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-mt-gov-conservation-wildlife-management-deer": {
+   "url": "https://fwp.mt.gov/conservation/wildlife-management/deer",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:04.776Z",
+     "final_url": "https://fwp.mt.gov/conservation/wildlife-management/deer",
+     "sha256": "3a32cf7a0410d12ffe263a7ed352c1ebab46b4102b22ae75c711043c6d9eca43",
+     "bytes": 45367,
+     "last_modified": null,
+     "text_sha": "1d3486c0e18114b0b73dbf79116aaf706694b285688608e4c237bb58153c9885",
+     "title": "Deer | Montana FWP",
+     "links": [
+      "2004 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/isr601_wtd.pdf",
+      "2006 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/wtd.pdf",
+      "2007 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/3903_wtd.pdf",
+      "2010 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/9392_wtd2010.pdf",
+      "2011 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/copy-of-wt-deer-est-for-web-2011-final.pdf",
+      "2011 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/wtd2011.pdf",
+      "2011 Mule Deer Hunter Survey Results → myfwp.mt.gov/getRepositoryFile?objectID=53311",
+      "2012 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/wt-deer-est-for-web-2012-final.pdf",
+      "2012 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/wtd2012.pdf",
+      "2013 CWD → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/human-dimension-surveys/2013-cwd-2-1.pdf",
+      "2013 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/wt-deer-est-for-web-2013-final.pdf",
+      "2013 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/wtd2013.pdf",
+      "2014 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/wt-deer-est-for-web-2014-final.pdf",
+      "2014 Hunting Access → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/human-dimension-surveys/2014-hunting-access-1-1.pdf",
+      "2015 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/md-deer-est-for-web-2015-final.pdf",
+      "2015 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/wt-deer-est-for-web-2015-final.pdf",
+      "2015 Landowner Management of Hunter Access → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/human-dimension-surveys/2015-landowner-management-of-hunting-access-1-1.pdf",
+      "2015 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/md-deer-est-for-web-2015-final.pdf",
+      "2015 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/wtd2015.pdf",
+      "2016 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/md-deer-est-for-web-2016-final.pdf",
+      "2016 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/wt-deer-est-for-web-2016-final.pdf",
+      "2016 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/md2016.pdf",
+      "2016 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/wtd2016.pdf",
+      "2017 Annual Report → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/mfwp-statewide-muledeer-study-annual-report-2017.pdf",
+      "2017 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/md-deer-est-for-web-2017-final.pdf",
+      "2017 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/wt-deer-est-for-web-2017-final.pdf",
+      "2017 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/md2017.pdf",
+      "2017 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/wtd2017.pdf",
+      "2018 Annual Report → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/mfwp-statewide-muledeer-study-annual-report-2018.pdf",
+      "2018 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/md-deer-est-for-web-2018-final.pdf",
+      "2018 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/wt-deer-est-for-web-2018-final.pdf",
+      "2018 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/md2018.pdf",
+      "2018 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/wtd2018.pdf",
+      "2019 Annual Report → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/mfwp-statewide-muledeer-study-annual-report-2019.pdf",
+      "2019 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/2019-mule-deer-report.pdf",
+      "2019 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/2019-whitetail-markdown-report.pdf",
+      "2019 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/md2019.pdf",
+      "2019 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/wtd2019.pdf",
+      "2020 Annual Report → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/mfwp-muledeer-study-annual-report-2020.pdf",
+      "2020 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/2020-mule-deer-population-chart.pdf",
+      "2020 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/2020-white-tailed-deer-population-chart.pdf",
+      "2020 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/md2020.pdf",
+      "2020 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/wtd2020.pdf",
+      "2021 CWD → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/human-dimension-surveys/2021-cwd-2-1.pdf",
+      "2021 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/2--2021-mule-deer-report.pdf",
+      "2021 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/3--whitetail-markdown-report.pdf",
+      "2021 Final Report → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/mfwp_muledeer_w-167-r_finalreport.pdf",
+      "2021 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/md2021.pdf",
+      "2021 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/wtd2021.pdf",
+      "2022 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/2022-mt-mule-deer-estimates.pdf",
+      "2022 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/2022-mt-whitetail-estimates.pdf",
+      "2022 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/md2022.pdf",
+      "2022 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/md_ahm_status_2022b_11_30_22.pdf",
+      "2022 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/wtd2022.pdf",
+      "2023 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/2023-mt-mule-deer-estimates.pdf",
+      "2023 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/2023-mt-whitetail-deer-estimates.pdf",
+      "2023 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/2023-map.pdf",
+      "2023 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/2023/muledeer2023.pdf",
+      "2023 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/2023/whitetaildeer2023.pdf",
+      "2023 Mule Deer Nonresident Hunter Survey Results → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/mule-deer-nr-deer-hunter-survey-2023.pdf",
+      "2023 Mule Deer Resident Hunter Survey Results → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/mule-deer-resident-deer-hunter-survey-2023.pdf",
+      "2023 Summary of Research → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/final-research-summary-no-53-mule-deer_.pdf",
+      "2024 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/2024-reports/2024-mule-deer-estimates.pdf",
+      "2024 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/2024-reports/2024-whitetail-deer-estimates.pdf",
+      "2024 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/2024/2024-ahm-map.pdf",
+      "2024 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/2024-reports/muledeer2024.pdf",
+      "2024 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/2024-reports/whitetaildeer2024.pdf",
+      "2025 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/2025/2025-mule-deer.pdf",
+      "2025 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/2025/2025-white-tailed-deer.pdf",
+      "2025 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/2025/2025-map.pdf",
+      "2025 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/2026/dist-map/mule-deer-2025-distribution-map.pdf",
+      "2025 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/2026/dist-map/white-tailed-deer-2025-distribution-map.pdf",
+      "2026 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/2026/2026-mule-deer-report-final.pdf",
+      "2026 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/2026/2026-white-tailed-deer-report-final.pdf",
+      "2026 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/2026/muledeer-2026-distibution-map.pdf",
+      "2026 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/2026/whitetaildeer-2026-distribution-map.pdf",
+      "Adaptive Harvest Management, 2021 → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/mule-deer-ahm-plan-final_2021.pdf",
+      "Best practices to account for capture probability and viewable area in camera-based abundance estimation → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/2022/17---moelleretal2022.pdf",
+      "Climate, habitat interactions, and mule deer resource selection on winter landscapes → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/2022/16---antonetal2022.pdf",
+      "Deer and Elk Hunter Recruitment, Retention, and Participation Trends in Montana → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/hunting/272_ftp-1.pdf",
+      "Distance, weather, and forage conditions drive timing of autumn migration in female mule deer → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/a---antonetal_2025_distance-weather-and-forage-conditions-drive-timing-of-autumn-migration-in-female-mule-deer.pdf",
+      "Ecology and Management of Mule Deer and White-tailed Deer in Montana → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/deer-bulletin-complete-2011webo1.pdf",
+      "Ecology of White-tailed Deer in the Salish Mountains, 2006 → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/wtdreport06-web.pdf",
+      "Forest disturbance shapes habitat selection but not migratory tendency for partially migratory ungulates → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-research/nw-large-mammal-monitoring/17--hayes-et-al-2024-.pdf",
+      "Missouri Breaks Mule Deer → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/muledeerinmissou00hamlred2-2.pdf",
+      "Monitoring ungulates in northern forests: Camera-based estimates of abundance for mule deer, white-tail deer, elk and moose in the Fisher Ri → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/elk/2022/11---mfwp_hd103_camerasungulates_finalreport.pdf",
+      "Mule Deer Survival in the Bitterroot Valley Progress Report - Spring 2016 → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/bitterroot-mule-deer-project-progress-report---spring-2016.pdf",
+      "Mule Deer Survival in the Bitterroot Valley Progress Report: Spring 2018 → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/sapphire-md-progress-report---spring-2018_final-1.pdf",
+      "Mule deer mortality in the northern Great Plains in a landscape altered by oil and natural gas extraction → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/2024/16---skelly-et-al-2024.pdf",
+      "Potential effects of oil and gas energy development on mule deer in eastern Montana → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/potential-effects-of-oil-and-gas-energy-development-on-mule-deer-in-eastern-montana-1.pdf",
+      "Resident-nonresident hunter perceptions of mule deer hunting and management in Montana → fwp.mt.gov/binaries/content/assets/fwp/conservation/deer/d---deer-and-elk-workshop-proceedings-final-2023-flagstaff-az.pdf",
+      "Sapphire Bitterroot Mule Deer Project Progress Report - Spring 2017 → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/deer/sapphire-bitterroot-md-project-progress-report---spring-2017.pdf",
+      "The Montana Deer and Elk Hunting Population → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/hunting/2014-schorr-et-al-montana-hunter-population-1.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:04.776Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:30.103Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:30.103Z",
+   "last_ok": "2026-12-25T16:59:30.103Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-mt-gov-gis-maps-huntplanner-index-js": {
+   "url": "https://fwp.mt.gov/gis/maps/huntPlanner/index.js",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:16.183Z",
+     "final_url": "https://fwp.mt.gov/gis/maps/huntPlanner/index.js",
+     "sha256": "de9e99bf95b35da4308da8097524538b78e0116f2ca827f971381cd26aee1460",
+     "bytes": 2288003,
+     "last_modified": "Tue, 27 Oct 2026 03:20:50 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:16.183Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:41.005Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:41.005Z",
+   "last_ok": "2026-12-25T16:59:41.005Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "W/\"2288003-1793071250000\"",
+   "last_modified": "Tue, 27 Oct 2026 03:20:50 GMT"
+  },
+  "fwp-mt-gov-hunt-access-blockmanagement": {
+   "url": "https://fwp.mt.gov/hunt/access/blockmanagement",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:26.510Z",
+     "final_url": "https://fwp.mt.gov/hunt/access/blockmanagement",
+     "sha256": "b96222ebe5599427d4e6ba964343357a8045593ea952849d95ff131fc93ecb01",
+     "bytes": 27196,
+     "last_modified": null,
+     "text_sha": "089ebc24382230d6fc8567c8201a326c9c92e39826bebb0561fc4d2899a3efea",
+     "title": "Block Management | Montana FWP",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:26.510Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:50.910Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:50.910Z",
+   "last_ok": "2026-12-25T16:59:50.910Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-mt-gov-hunt-access-blockmanagement-restrictions": {
+   "url": "https://fwp.mt.gov/hunt/access/blockmanagement/restrictions",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:34.345Z",
+     "final_url": "https://fwp.mt.gov/hunt/access/blockmanagement/restrictions",
+     "sha256": "9559e734333a100c07d1db291b65946d42d4b5c233fb7b9b0d00b16a1086f434",
+     "bytes": 24895,
+     "last_modified": null,
+     "text_sha": "5455853c6c5e3c1db9241b4066bae7f05da378fe9529aafd31afc689199a83d4",
+     "title": "BMA Fire Restrictions & Closures | Montana FWP",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:34.345Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:58.491Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:58.491Z",
+   "last_ok": "2026-12-25T16:59:58.491Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-mt-gov-hunt-access-private-lands": {
+   "url": "https://fwp.mt.gov/hunt/access/private-lands",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:38.076Z",
+     "final_url": "https://fwp.mt.gov/hunt/access/private-lands",
+     "sha256": "4dea70fc4119da698107048ef45e9aa9d068c8009c526d3b19e58ad3ac99e68c",
+     "bytes": 28927,
+     "last_modified": null,
+     "text_sha": "0305aef399f1c933831e7fbf86fee443ebe862a728b1108c5e4ac17af0b46d80",
+     "title": "Private Land Hunting Opportunities | Montana FWP",
+     "links": [
+      "Private Land Hunting Opportunities - Maps & Rules → fwp.mt.gov/binaries/content/assets/fwp/gisresources/otheraccessinformation/privateaccessmaps.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:38.076Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:02.336Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:02.336Z",
+   "last_ok": "2026-12-25T17:00:02.336Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-mt-gov-hunt-access-public-lands": {
+   "url": "https://fwp.mt.gov/hunt/access/public-lands",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:41.902Z",
+     "final_url": "https://fwp.mt.gov/hunt/access/public-lands",
+     "sha256": "535d3e14004e7ea2a9644889112aa2524efa59df99bffbab80b9f1a213a59477",
+     "bytes": 29534,
+     "last_modified": null,
+     "text_sha": "845217d58002ce82fa6208919bd5563397d928c999c9ce4ceaf6a0dde8879990",
+     "title": "Public Land Hunting Opportunities | Montana FWP",
+     "links": [
+      "Public Land Hunting Opportunities - Maps & Rules → fwp.mt.gov/binaries/content/assets/fwp/gisresources/otheraccessinformation/publicaccessmaps.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:41.902Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:05.983Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:05.983Z",
+   "last_ok": "2026-12-25T17:00:05.983Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-mt-gov-hunt-regulations-wolf": {
+   "url": "https://fwp.mt.gov/hunt/regulations/wolf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:35.362Z",
+     "final_url": "https://fwp.mt.gov/hunt/regulations/wolf",
+     "sha256": "13d01d1740b101a4f6ecba9513635d328a8cc19d88f74a1fcc3ae25f36fbb9ba",
+     "bytes": 37522,
+     "last_modified": null,
+     "text_sha": "009b756dc2595ef57b75828c42fe82b774b2d9551bfe438e6de29dd89b84a002",
+     "title": "Hunt By Species: Wolf | Montana FWP",
+     "links": [
+      "2017 wolf take by landowners under Senate Bill 200 → myfwp.mt.gov/getRepositoryFile?objectID=64924",
+      "2018 wolf take by landowners under Senate Bill 200 → myfwp.mt.gov/getRepositoryFile?objectID=85806",
+      "2019 wolf take by landowners under Senate Bill 200 → myfwp.mt.gov/getRepositoryFile?objectID=89718",
+      "2020 wolf take by landowners under Senate Bill 200 → myfwp.mt.gov/getRepositoryFile?objectID=98622",
+      "2026 Wolf Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-wolf-and-furbearer-final-for-web.pdf",
+      "Download data > → fwp.mt.gov/binaries/content/assets/fwp/hunt/species/wolf/wolfagoldashboardharvesttable.csv",
+      "Download form → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/transfer-of-game-animal-or-wolf.pdf",
+      "Download now → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-wolf-and-furbearer-final-for-web.pdf",
+      "Read the Article → fwp.mt.gov/binaries/content/assets/fwp/montana-outdoors/wolves2014.pdf"
+     ],
+     "year": 2026
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:35.362Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:01:00.003Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:01:00.003Z",
+   "last_ok": "2026-12-25T17:01:00.003Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-mt-gov-news-current-closures-restrictions": {
+   "url": "https://fwp.mt.gov/news/current-closures-restrictions",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:46.583Z",
+     "final_url": "https://fwp.mt.gov/news/current-closures-restrictions",
+     "sha256": "83e1869e78176a0e194d080f7f8b0ca4797f4e0523f6bfc5bb5694261e85dfa4",
+     "bytes": 19984,
+     "last_modified": null,
+     "text_sha": "f1488448f89b75c18ce319cc11868af84917cf22495da6c0bc29da77ba9c4cad",
+     "title": "FWP News | Montana FWP",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:46.583Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:01:11.487Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:01:11.487Z",
+   "last_ok": "2026-12-25T17:01:11.487Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-news-2026-12-20-lmu-413-pending-closure-to-male-lions": {
+   "url": "https://fwp.mt.gov/homepage/news/2026/dec/1220-lmu-413-pending-closure-to-male-lions",
+   "versions": [],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:19.452Z",
+     "class": "skipped",
+     "http": null
+    },
+    {
+     "at": "2026-12-25T16:59:44.156Z",
+     "class": "skipped",
+     "http": null
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:44.156Z",
+   "status": "skipped",
+   "http": null
+  },
+  "fwp-news-2026-12-22-commission-meeting": {
+   "url": "https://fwp.mt.gov/homepage/news/2026/dec/1222-commission-meeting",
+   "versions": [],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:22.574Z",
+     "class": "skipped",
+     "http": null
+    },
+    {
+     "at": "2026-12-25T16:59:47.353Z",
+     "class": "skipped",
+     "http": null
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:47.353Z",
+   "status": "skipped",
+   "http": null
+  },
+  "fwp-page-alternates-list": {
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/alternatesList.html",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:07.102Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/alternatesList.html",
+     "sha256": "f36293b582739e781955e9fcea941720209db331b663c59966a93c2cec2adc17",
+     "bytes": 21555,
+     "last_modified": null,
+     "text_sha": "9be61d540b429df82b093bcc7aa41cd645769cba17e9456176d3939cb7832ce7",
+     "title": "Nonresident Alternate's List | Montana FWP",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:07.102Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:34.634Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:34.634Z",
+   "last_ok": "2026-12-25T16:58:34.634Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-application-drawing-dates": {
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/application-drawing-dates",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:25.352Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/application-drawing-dates",
+     "sha256": "e36914316966356bb11be8d90270174dfd289ef711bbc7592ca133a3258862f3",
+     "bytes": 35595,
+     "last_modified": null,
+     "text_sha": "7e5212b43e2ee4d641f83e496cb6217042584d08853cf76a5a0fcb341d2240a8",
+     "title": "Applications, Drawings, And Bonus Points | Montana FWP",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:25.352Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:53.766Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:53.766Z",
+   "last_ok": "2026-12-25T16:57:53.766Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-base-requirements": {
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/base-requirements",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:29.102Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/base-requirements",
+     "sha256": "0bc4d06bbaa88ac983bd949d2bfc5f9c71ffc4bdf9b45ec562c4eea6abac2436",
+     "bytes": 23013,
+     "last_modified": null,
+     "text_sha": "cbf60796859cb0beb10acbf5f2471dd079db1f95034680770ce86df81a28e202",
+     "title": "Base Hunting Fees | Montana FWP",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:29.102Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:57.425Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:57.425Z",
+   "last_ok": "2026-12-25T16:57:57.425Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-bonus-points": {
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/bonus-points",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:36.434Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/bonus-points",
+     "sha256": "991257a375c3765ba9cbd5b0a3f4f6ad73fbe7fcdb5ebba1d9b50dca91d2b8de",
+     "bytes": 27675,
+     "last_modified": null,
+     "text_sha": "a77e0bbdec280e082f5f8e51a8a1479cc2eb3590d314e6ded4141df924416622",
+     "title": "Bonus Points | Montana FWP",
+     "links": [
+      "Bonus Points FAQ → fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/bonus-points-faq--final-updated.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:36.434Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:05.238Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:05.238Z",
+   "last_ok": "2026-12-25T16:58:05.238Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-combination-license-priority-pool": {
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/combination-license-priority-pool",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:10.921Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/combination-license-priority-pool",
+     "sha256": "f4cd1d6e3efef0d5aa620cf80e2cff490177212fbc39bb3c06f6034d1e559408",
+     "bytes": 22016,
+     "last_modified": null,
+     "text_sha": "4d695d0328c1124e0d46e789b04d033c6fa454c780569ac13c251d13b415cc1e",
+     "title": "Nonresident Combination License Priority Pool For Montana Landowners | Montana FWP",
+     "links": [
+      "2026 Nonresident Combination License Priority Pool for Montana Landowners Application → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-nonresident-priority-pool.final.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:10.921Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:38.368Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:38.368Z",
+   "last_ok": "2026-12-25T16:58:38.368Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-commission-december-2026-meeting": {
+   "url": "https://fwp.mt.gov/aboutfwp/commission/december-2026-meeting",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:36.542Z",
+     "final_url": "https://fwp.mt.gov/aboutfwp/commission/december-2026-meeting",
+     "sha256": "c4af0d9ad6569fb5b5f5a34206b422548c557c0f8a78afde2d0e10f541287627",
+     "bytes": 45294,
+     "last_modified": null,
+     "text_sha": "d3329fa0f9adad4512a466a4cc4150f4ca6cbb16922ce839819bc647be1cbe0c",
+     "title": "Fish And Wildlife Commission Meeting: December 10, 2026 | Montana FWP",
+     "links": [
+      "Agenda → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/agenda/draft-public-agenda-revised_12.01.26.pdf",
+      "Budget Priorities → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/budget-office/28_29_budget-priorities-final.pdf",
+      "CRC Process PowerPoint → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/water-cobra-species-classification-request-for-rulemaking/crc-process-powerpoint.pdf",
+      "Emailed Public Comment to Wargo Amendment #3 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/wargo-amendment-3-email-public-comments.pdf",
+      "Exhibit 1 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/fisheries-division/27-28-commercial-seine-license-approved-waterbody-list/2.-2027-proposed-bait-seining-waters.pdf",
+      "Exhibit 1 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/fisheries-division/sacajawea-lagoon-bass-removal-project/sacajawea-lagoon-smallmouth-removal-ea.pdf",
+      "Exhibit 1 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/informational-only/1.-updated-process-schedule-for-biennial-season-setting.pdf",
+      "Exhibit 1 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/land--water/upper-thompson--phase-2/upper_thompson_phase2_decision_notice_2026-10-09.pdf",
+      "Exhibit 1 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/parks/2.1-2026.11.24-proposed-commission-rule-draft_closing-sportsmanbridge-for-constuction.pdf",
+      "Exhibit 1 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/2.1-r3-339-wtd-archery-season-correction.pdf",
+      "Exhibit 1 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/cskt-hunting-regulations/2.-non-cskt-member-proposed-changes_2027.2028_final_.pdf",
+      "Exhibit 1 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/ehd-zones/2.-ehd-prone-areas-in-r6.pdf",
+      "Exhibit 1 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/water-cobra-species-classification-request-for-rulemaking/false-water-cobra-petition_8.1.2025.pdf",
+      "Exhibit 2 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/land--water/upper-thompson--phase-2/upper_thompson_phase2_draftea_2026-08-28.pdf",
+      "Exhibit 2 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/parks/3.-flathead-river-temp-closure-map.pdf",
+      "Exhibit 2 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/3.1-r3-380-elk.pdf",
+      "Exhibit 2 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/ehd-zones/3.-glendive_ehd_locations.pdf",
+      "Exhibit 2 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/water-cobra-species-classification-request-for-rulemaking/brazilian-smooth-snake-narrative-committee-final.pdf",
+      "Exhibit 3 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/land--water/upper-thompson--phase-2/sanders_county_los_upper_thompson_updated_2025.pdf",
+      "Exhibit 3 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/4.1-new-4-r4-417-elk-proposal.pdf",
+      "Exhibit 3 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/ehd-zones/4.-hemorrhagic-prone-areas_broadus-district_new.pdf",
+      "Exhibit 3 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/water-cobra-species-classification-request-for-rulemaking/draft_false-water-cobra_decision-tree.pdf",
+      "Exhibit 4 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/5.1-r4--regulation-fixes-2027-regulations.pdf",
+      "Exhibit 5 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/6.1-r4--turkey-fall-season-justification-2027.pdf",
+      "Exhibit 6 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/7.1-r6--620s-elk-quota-reduction.pdf",
+      "Exhibit 7 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/2027-dea-regulations-proposals.pdf",
+      "Exhibit 8 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/2027-upgbrd-turkey-proposal.pdf",
+      "Kirby Brooke Amendment #4 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/kirby-brooke-amendment-4-with-dept-response.pdf",
+      "Map → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/sdwma_propwinterrec.pdf",
+      "Proposal and Information Sheet → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/budget-office/final-pi-sheet---2027-buget-priorities.pdf",
+      "Proposal and Information Sheet → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/fisheries-division/27-28-commercial-seine-license-approved-waterbody-list/1.-2027-2028-approved-bait-seining-waters-pi.pdf",
+      "Proposal and Information Sheet → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/fisheries-division/sacajawea-lagoon-bass-removal-project/livingston-smallmouth-removal-pi.pdf",
+      "Proposal and Information Sheet → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/informational-only/pi-sheet-informational-only.pdf",
+      "Proposal and Information Sheet → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/land--water/ojohnson-reservoir-fas-land-use-license/1.-pi-johnson-reservoir.pdf",
+      "Proposal and Information Sheet → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/land--water/upper-thompson--phase-2/upper-thompson-phase-2-pi.pdf",
+      "Proposal and Information Sheet → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/parks/1.1-flathead-river-closure-pi-sheet.pdf",
+      "Proposal and Information Sheet → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/parks/winter-rec-use-at-spotted-dog-pi-sheet.pdf",
+      "Proposal and Information Sheet → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/pi-sheet.pdf",
+      "Proposal and Information Sheet → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/cskt-hunting-regulations/1.-pi-cskt-27-28-regs.pdf",
+      "Proposal and Information Sheet → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/ehd-zones/1.-p1-for-ehd.pdf",
+      "Proposal and Information Sheet → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/water-cobra-species-classification-request-for-rulemaking/1.-pi-brazilian-smooth-snake.pdf",
+      "Public Comments to Kirby Brooke Amendment #4 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/kirby-brooke-amendment-4-public-comments.pdf",
+      "Public Comments to Wargo Amendment #1 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/public-comments_corrected-11.19.26.pdf",
+      "Public Comments to Wargo Amendment #3 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/public-comments-wargo-amendment-3.pdf",
+      "Public Comments → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/budget-office/combined-budget-public-comments.pdf",
+      "Public Comments → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/fisheries-division/sacajawea-lagoon-bass-removal-project/public-comments-sacajawea-lagoon-smallmouth-removal.pdf",
+      "Public Comments → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/land--water/ojohnson-reservoir-fas-land-use-license/public-comments-johnson-reservoir.pdf",
+      "Public Comments → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/land--water/upper-thompson--phase-2/public-comment-upper-thompson-ce.pdf",
+      "Public Comments → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/parks/public-comments-on-spotted-dog.pdf",
+      "Public Comments → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/public-comments-for-quotas.pdf",
+      "Public Comments → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/cskt-hunting-regulations/public-comments-nonmember-fishing-and-bird-hunting.pdf",
+      "Public Comments → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/ehd-zones/public-comments-on-ehd.pdf",
+      "Wargo Amendment #1 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/wargo-amendment-1-with-department-response.pdf",
+      "Wargo Amendment #3 → fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/wargo-amendment-3-with-dept-response.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:36.542Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:29.416Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:29.416Z",
+   "last_ok": "2026-12-25T16:55:29.416Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-disabled-licenses": {
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/disabled-licenses",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:40.619Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/disabled-licenses",
+     "sha256": "020390ccd4a56079d68e91e56bda7219527d9da2c5851bf9ce150941d922ac2e",
+     "bytes": 27360,
+     "last_modified": null,
+     "text_sha": "bdfe4a0faf02ab201c7c35ae40905d1c466f9a905ce10deda5a344edae5678ca",
+     "title": "Disabled Hunting And Fishing Licenses | Montana FWP",
+     "links": [
+      "2026 Combat Disabled Application → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-combat-disabled.draft.final.pdf",
+      "2026 Disabled Antelope Application → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-disabled-antelope.final.pdf",
+      "2026 Exceptional Youth Application → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-exceptional-youth-draft.final.pdf",
+      "2026 Permit to Hunt from a Vehicle Application → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-pthfv.final.pdf",
+      "2026 Permit to Modify Archery Equipment Application → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-ptmae.final.pdf",
+      "2026 Resident Lifetime Fishing License for the Blind Application → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-resident-lifetime-fishing-for-the-blind.pdf",
+      "2026 Resident with a Disability Conservation License Application → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-resident-with-a-disability-conservation.final.pdf",
+      "2026 Terminal Adult Antelope License → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-terminally-ill-adult-antelope.final.pdf",
+      "Guidelines for those authorized with a Permit to Hunt From a Vehicle → fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/applications/guidelines-for-permit-to-hunt-from-a-vehicle.pdf",
+      "Guidelines for those authorized with a Permit to Modify Archery Equipment → fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/applications/guidelines-for-ptmae.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:40.619Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:08.872Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:08.872Z",
+   "last_ok": "2026-12-25T16:58:08.872Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-donation-programs": {
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/donation-programs",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:44.422Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/donation-programs",
+     "sha256": "e67cf90aebe75e16c0f8c2749e8d9344a9b9ae8ad3ab0991d6524b1df9e03ecf",
+     "bytes": 22937,
+     "last_modified": null,
+     "text_sha": "300b299f43a2ec7b16c1d6ad35bdc0867a19d21f2f4b0eba2ead82d2ff18a914",
+     "title": "Donation Programs | Montana FWP",
+     "links": [
+      "2026 Application to Donation of Hunting License to Military Veterans → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-donated-license-form---sponsored-by-nonprofit-org.final.pdf",
+      "2026 Disabled Veteran Application → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-disabled-veteran---donation-program.final.pdf",
+      "2026 Organizational Affidavit for Donated Licenses → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-nonprofit-organization-sponsoring-form---donation-program.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:44.422Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:12.720Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:12.720Z",
+   "last_ok": "2026-12-25T16:58:12.720Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-elk-population-and-distribution": {
+   "url": "https://fwp.mt.gov/conservation/wildlife-management/elk/population-and-distribution",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:08.611Z",
+     "final_url": "https://fwp.mt.gov/conservation/wildlife-management/elk/population-and-distribution",
+     "sha256": "2eebdcfc20ff539ae9400c3fdf6ed02aa2554fde931be5aac587b0add3c1039f",
+     "bytes": 28489,
+     "last_modified": null,
+     "text_sha": "4e67fa3bcb4f4d3db5f645b85a05937809a1978489cc4e1b68fa368694379b29",
+     "title": "Elk Population And Distribution | Montana FWP",
+     "links": [
+      "2010 Chart → myfwp.mt.gov/getRepositoryFile?objectID=46892",
+      "2010 Map → myfwp.mt.gov/getRepositoryFile?objectID=57157",
+      "2010 Map → myfwp.mt.gov/getRepositoryFile?objectID=60423",
+      "2011 Chart → myfwp.mt.gov/getRepositoryFile?objectID=60425",
+      "2011 Map → myfwp.mt.gov/getRepositoryFile?objectID=52445",
+      "2011 Map → myfwp.mt.gov/getRepositoryFile?objectID=60422",
+      "2012 Chart → myfwp.mt.gov/getRepositoryFile?objectID=59946",
+      "2012 Map → myfwp.mt.gov/getRepositoryFile?objectID=57158",
+      "2012 Map → myfwp.mt.gov/getRepositoryFile?objectID=58941",
+      "2013 Chart → myfwp.mt.gov/getRepositoryFile?objectID=60250",
+      "2013 Map → myfwp.mt.gov/getRepositoryFile?objectID=60385",
+      "2013 Map → myfwp.mt.gov/getRepositoryFile?objectID=60421",
+      "2014 Chart → myfwp.mt.gov/getRepositoryFile?objectID=64483",
+      "2014 Map → myfwp.mt.gov/getRepositoryFile?objectID=66734",
+      "2014 Map → myfwp.mt.gov/getRepositoryFile?objectID=66735",
+      "2015 Chart → myfwp.mt.gov/getRepositoryFile?objectID=69200",
+      "2015 Map → myfwp.mt.gov/getRepositoryFile?objectID=69190",
+      "2015 Map → myfwp.mt.gov/getRepositoryFile?objectID=69199",
+      "2016 Chart → myfwp.mt.gov/getRepositoryFile?objectID=76529",
+      "2016 Map → myfwp.mt.gov/getRepositoryFile?objectID=76580",
+      "2016 Map → myfwp.mt.gov/getRepositoryFile?objectID=76581",
+      "2017 Chart → myfwp.mt.gov/getRepositoryFile?objectID=81897",
+      "2017 Map → myfwp.mt.gov/getRepositoryFile?objectID=81898",
+      "2017 Map → myfwp.mt.gov/getRepositoryFile?objectID=81899",
+      "2018 Chart → myfwp.mt.gov/getRepositoryFile?objectID=87323",
+      "2018 Map → myfwp.mt.gov/getRepositoryFile?objectID=87324",
+      "2018 Map → myfwp.mt.gov/getRepositoryFile?objectID=87325",
+      "2019 Chart → myfwp.mt.gov/getRepositoryFile?objectID=93097",
+      "2019 Map → myfwp.mt.gov/getRepositoryFile?objectID=93166",
+      "2019 Map → myfwp.mt.gov/getRepositoryFile?objectID=94002",
+      "2020 Chart → myfwp.mt.gov/getRepositoryFile?objectID=98263",
+      "2020 Map → myfwp.mt.gov/getRepositoryFile?objectID=102256",
+      "2020 Map → myfwp.mt.gov/getRepositoryFile?objectID=98255",
+      "2021 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/2021-montana-elk-count-completed.pdf",
+      "2021 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/2021_montana_elkobjective_maps.pdf",
+      "2021 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/elk2021distribution.pdf",
+      "2022 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/elk-count-2022.pdf",
+      "2022 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/2022_montana_elkobjective_maps.pdf",
+      "2022 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/elk2022.pdf",
+      "2023 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/2023-montana-elk-counts.pdf",
+      "2023 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/elk-population-status-maps-2023-1.pdf",
+      "2023 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/elk2023.pdf",
+      "2024 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/elk/2024/elk2024_20241113.pdf",
+      "2024 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/elk/2024/elk2024.pdf",
+      "2024 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/wildlife-reports/elk/2024/elkobjective2024_number-combined.pdf",
+      "2025 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/counts/2025-elk-count.pdf",
+      "2025 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/counts/combinedelkobjectivemaps2025.pdf",
+      "2025 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/counts/elk-pop-estimate-2025.pdf",
+      "2026 Chart → fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/counts/2026-elk-counts.pdf",
+      "2026 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/distribution-map/elk-2026-distribution-map.pdf",
+      "2026 Map → fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/pop-status/2026-elk-population-status-map.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:08.611Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:33.637Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:33.637Z",
+   "last_ok": "2026-12-25T16:59:33.637Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-hunt-regulations-archive": {
+   "url": "https://fwp.mt.gov/hunt/regulations/archive",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:57.081Z",
+     "final_url": "https://fwp.mt.gov/hunt/regulations/archive",
+     "sha256": "857523ca691f3b776eb909b91f00c8ba267e7a954ecebdfe973a723b0a14da6e",
+     "bytes": 35019,
+     "last_modified": null,
+     "text_sha": "88fcf2f86c275d93acb93e543275111a76eb280096fe75cd045ca6314a73f8ed",
+     "title": "Archive Of Past Hunting Regulations | Montana FWP",
+     "links": [
+      "2019 Bison Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2019/2019-bison-regulation-book-02-25-2019.pdf",
+      "2019 Furbearer Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2019/2019-furbearer-final-for-web.pdf",
+      "2019 Migratory Bird and Webless Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2019/2019-mig-bird--webless-final.pdf",
+      "2019 Turkey Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2019/2019-turkey-regulations.pdf",
+      "2019 Upland Game Bird Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2019/2019-upgbrd-final-for-web.pdf",
+      "2019 Wolf Regulaitons → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2019/2019-wolf-final-for-web.pdf",
+      "2019 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2019/2019-black-bear-regulation-book_02-28-2019.pdf",
+      "2019 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2019/2019-lion-final-for-web.pdf",
+      "2020 Bison Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2020/2020-bison-regulations-final-for-web.pdf",
+      "2020 Fishing Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2020/2020-fishing-regulations-final-for-web.pdf",
+      "2020 Furbearer Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2020/2020-furbearer-final-for-web-12172020.pdf",
+      "2020 Migratory Bird and Webless Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2020/2020-mig-bird--webless-final-for-web.pdf",
+      "2020 Moose, Sheep, Goat Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2020/2020-msg-regulation-final-for-web.pdf",
+      "2020 Turkey Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2020/2020-turkey-final-for-web.pdf",
+      "2020 Upland Game Bird Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2020/2020-upgbrd-final-for-web.pdf",
+      "2020 Wolf Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2020/2020-wolf-final-for-web.pdf",
+      "2020 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2020/2020-black-bear-final-for-web.pdf",
+      "2020 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2020/2020-dea-regulations-final-entire-book.pdf",
+      "2020 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2020/2020-lion-final-for-web.pdf",
+      "2020/2021 Legal Descriptions → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2020/2020-lion-final-for-web.pdf",
+      "2021 Bison → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2021/2021-bison-regulations-final-for-web.pdf",
+      "2021 Fishing Regulations → fwp.mt.gov/binaries/content/assets/fwp/fish/regulations/2021-fishing-regulations-final-for-web.pdf",
+      "2021 Furbearer and Wolf Regualtions → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2021/2021-furbearer-final-for-web.pdf",
+      "2021 Migratory Bird and Webless Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2021/2021-mig-bird--webless-final-for-web.pdf",
+      "2021 Moose, Sheep, Goat → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2021/2021-msg-final-for-web.pdf",
+      "2021 Upland Game Bird Regulations Including Turkey → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2021/2021-upgbrd-final-for-web.pdf",
+      "2021 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2021/2021-dea-regulations-final-for-web.pdf",
+      "2021 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2021/2021-lion-final-for-web.pdf",
+      "2022 Fishing Regulations → fwp.mt.gov/binaries/content/assets/fwp/fish/regulations/2022-fishing-regulations-final-for-web.pdf",
+      "2022 Furbearer and Wolf Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2022/wolf-and-furbearer-final-for-web.pdf",
+      "2022 Migratory Bird and Webless Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2022/2022-mig-bird--webless-final-for-web.pdf",
+      "2022 Moose, Sheep, Goat, Bison → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2022/2022-msg-final-for-web.pdf",
+      "2022 Upland Game Bird Regulations Including Turkey → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2022/2022-upgbrd-final-web.pdf",
+      "2022 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2022/2022-black-bear-final-for-web.pdf",
+      "2022 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2022/2022-dea-regulations-final-for-web.pdf",
+      "2022 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2022/2022-lion-final-for-web.pdf",
+      "2022/2023 Legal Descriptions → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2022/2022-2023-legal-descriptions-final-for-web.pdf",
+      "2023 Fishing Regulations → fwp.mt.gov/binaries/content/assets/fwp/fish/regulations/2023-corrections-to-fishing-regs.pdf",
+      "2023 Furbearer and Wolf Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2023/2023-wolf-and-furbearer-final-for-web.pdf",
+      "2023 Migratory Bird and Webless Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2023/2023-mig-bird--webless-final-for-web.pdf",
+      "2023 Moose, Sheep, Goat, Bison → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2023/2023-msgb-final-for-web.pdf",
+      "2023 Upland Game Bird Regulations Including Turkey → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2023/2023-upgbrd-final-for-web.pdf",
+      "2023 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2023/2023-black-bear-final-for-web.pdf",
+      "2023 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2023/2023-dea-regulations-final-for-web.pdf",
+      "2023 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2023/2023-lion-final-for-web.pdf",
+      "2024 Fishing Regulations → fwp.mt.gov/binaries/content/assets/fwp/fish/regulations/2024-fishing-regulations-final-for-web.pdf",
+      "2024 Furbearer and Wolf Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2024/2024-wolf-and-furbearer-final-for-web.pdf",
+      "2024 Migratory Bird and Webless Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2024/2024-migratory-bird--webless-bird-final-for-web.pdf",
+      "2024 Moose, Sheep, Goat, Bison → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2024/2024-msgb-final-for-web.pdf",
+      "2024 Paddlefish Regulations → fwp.mt.gov/binaries/content/assets/fwp/fish/regulations/2024-paddlefish-regulations-final-for-print.pdf",
+      "2024 Upland Game Bird Regulations Including Turkey → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2024/2024-upgbrd-final-for-print.pdf",
+      "2024 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2024/2024-black-bear-final-for-print.pdf",
+      "2024 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2024/2024-dea-regulations-final-for-web-with-web-quality-maps.pdf",
+      "2024 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2024/2024-lion-final-for-web.pdf",
+      "2024/2025 Legal Description → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2024/2024-2025-legal-descriptions-final-for-web.pdf",
+      "2025 Fishing Regulations → fwp.mt.gov/binaries/content/assets/fwp/fish/regulations/2025_2026-fishing-regulations-final-for-web.pdf",
+      "2025 Furbearer and Wolf Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2025/2025-wolf-and-furbearer-final-for-web.pdf",
+      "2025 Migratory Bird and Webless Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2025/2025-mig-bird--webless-final-for-web.pdf",
+      "2025 Paddlefish Regulations → fwp.mt.gov/binaries/content/assets/fwp/fish/regulations/2025-paddlefish-final-for-print.pdf",
+      "2025 Turkey Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2025/2025-turkey-final-for-print.pdf",
+      "2025 Upland Game Bird Regulations Excluding Turkey → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2025/2025-upgbrd-final-for-web.pdf",
+      "2025 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2025/2025-black-bear-final-for-print.pdf",
+      "2025 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2025/2025-dea-regulations-final-for-web.pdf",
+      "2025 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2025/2025-lion-final-for-web.pdf",
+      "2025 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2025/2025-msgb-final-for-web-2.pdf",
+      "2026 Fishing Regulations → fwp.mt.gov/binaries/content/assets/fwp/fish/regulations/2026-fishing-regulations-final-for-web.pdf",
+      "2026 Furbearer and Wolf Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-wolf-and-furbearer-final-for-web.pdf",
+      "2026 Migratory Bird and Webless Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-mig-bird--webless-final-for-web.pdf",
+      "2026 Moose, Sheep, Goat, Bison Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-msgb-final-for-web.pdf",
+      "2026 Paddlefish Regulations → fwp.mt.gov/binaries/content/assets/fwp/fish/regulations/2026-paddlefish-final-for-print.pdf",
+      "2026 Upland Game Bird Regulations Including Turkey → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-upgbrd-final-for-web.pdf",
+      "2026 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-black-bear-final-for-web.pdf",
+      "2026 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "2026 → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-lion-final-for-web.pdf",
+      "2026/2027 Legal Descriptions → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-2027-legal-descriptions-finalfor-web.pdf",
+      "Moose, Sheep, Goat, Bison → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2025/2025-msgb-final-for-web-2.pdf",
+      "Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2021/2021-bison-regulations-final-for-web.pdf",
+      "Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2021/2021-msg-final-for-web.pdf",
+      "Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2022/2022-msg-final-for-web.pdf",
+      "Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2023/2023-msgb-final-for-web.pdf",
+      "Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2024/2024-msgb-final-for-web.pdf",
+      "Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2025/2025-msgb-final-for-web-2.pdf",
+      "s → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2024/2024-2025-legal-descriptions-final-for-web.pdf"
+     ],
+     "year": 2026
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:57.081Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:21.356Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:21.356Z",
+   "last_ok": "2026-12-25T17:00:21.356Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-hunt-roster": {
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/hunt-roster",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:52.421Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/hunt-roster",
+     "sha256": "690e8c2eb62f37afbc019242efc29ced8ff4c97efa6eeb1f3de5a3da59917095",
+     "bytes": 26334,
+     "last_modified": null,
+     "text_sha": "1eb4b078ff59607474975be2fc157c1f407b0550a3d0ff65e09aa15ba7cb9548",
+     "title": "Hunt Roster | Montana FWP",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:52.421Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:20.003Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:20.003Z",
+   "last_ok": "2026-12-25T16:58:20.003Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-hunt-seasons-2026-12-24": {
+   "url": "https://fwp.mt.gov/hunt/seasons",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:39.012Z",
+     "final_url": "https://fwp.mt.gov/hunt/seasons",
+     "sha256": "f99901a67fa9bffe760edcf7358eedd44c904bed39de5573e157c0358e8c0260",
+     "bytes": 38148,
+     "last_modified": null,
+     "text_sha": "4000b2a4dcfc0c23fff9e7f5ac2cb158baacbe016cf511f7f9d4ff7e4798451c",
+     "title": "HUNT :: Hunting Seasons | Montana FWP",
+     "links": [
+      "2026 Hunting Forecasts → fwp.mt.gov/hunt/seasons/forecasts",
+      "2026 Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "Season Date Card → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-season-date-card-5x4.25-final.pdf"
+     ],
+     "year": 2026
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:39.012Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:01:03.882Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:01:03.882Z",
+   "last_ok": "2026-12-25T17:01:03.882Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-hunt-youth": {
+   "url": "https://fwp.mt.gov/hunt/youth",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:42.841Z",
+     "final_url": "https://fwp.mt.gov/hunt/youth",
+     "sha256": "bfee6efa2768a090682c13c0f8ee2d46f7c3a12d23fd80aca275a1fed09d4457",
+     "bytes": 27717,
+     "last_modified": null,
+     "text_sha": "05197b553b0f97ce73d6cabd54ab9a5e682e8af1aa4636ca671292ff4efaf7f3",
+     "title": "Youth Hunting Opportunities | Montana FWP",
+     "links": [
+      "2026 Exceptional Youth Application → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-exceptional-youth-draft.final2.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:42.841Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:01:07.563Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:01:07.563Z",
+   "last_ok": "2026-12-25T17:01:07.563Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-hunting-license-basics": {
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/basics",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:32.934Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/basics",
+     "sha256": "b31047680660849655005458c538aaf3865dbac9faaf070baaa2cdfc2c2a2944",
+     "bytes": 22354,
+     "last_modified": null,
+     "text_sha": "f768660230c5ee50421a9f1e31b132828dd6565427cc650831dd23ac7496018f",
+     "title": "Hunting License Basics | Montana FWP",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:32.934Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:01.307Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:01.307Z",
+   "last_ok": "2026-12-25T16:58:01.307Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-hunting-licenses": {
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:21.119Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/hunting-licenses",
+     "sha256": "d959065e59eae76fac9605e8b76f1bb535fab11c88100d9361b46657bec2e136",
+     "bytes": 28989,
+     "last_modified": null,
+     "text_sha": "7b6057f51993d1fc3297c4815b1b1dd75855002f246f21b1a394f9ffcd3b59f3",
+     "title": "HUNT :: Hunting Licenses & Permits | Montana FWP",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:21.119Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:49.968Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:49.968Z",
+   "last_ok": "2026-12-25T16:57:49.968Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-landowner-preference-sponsor": {
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/landowner-preference-sponsor",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:56.334Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/landowner-preference-sponsor",
+     "sha256": "8f29e2d71893b2890846e88db88072dc1f025307f4c00489aabe2903d0a92d32",
+     "bytes": 23348,
+     "last_modified": null,
+     "text_sha": "111492f0e0d1bdd4c89dce66553c41689b8f0c8c8323c789d47665859ee43161",
+     "title": "Landowner Preference And Sponsors | Montana FWP",
+     "links": [
+      "2026 Landowner Preference → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-landowner-preference-additional-information.-final.pdf",
+      "2026 Resident Landowner Sponser Record/Report Form → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-los-report-form.final.pdf",
+      "Resident Landowner Sponsor Application → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2027-los-deer-application.final.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:56.334Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:23.477Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:23.477Z",
+   "last_ok": "2026-12-25T16:58:23.477Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-licenseandpermitfaq": {
+   "url": "https://fwp.mt.gov/buyandapply/licenseandpermitfaq",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:45.947Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/licenseandpermitfaq",
+     "sha256": "189c1f8de869b24ed4edd5245cbeb6c28323b6f3979fc63a127203b85f4dbb43",
+     "bytes": 37128,
+     "last_modified": null,
+     "text_sha": "ab202fdde1e6d1191b09bb1718122e2a621cba6518444b37c3a6f93b47c66dfd",
+     "title": "Licenses & Permits FAQ | Montana FWP",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:45.947Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:11.839Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:11.839Z",
+   "last_ok": "2026-12-25T16:59:11.839Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-military-licenses": {
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/military-licenses",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:59.874Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/military-licenses",
+     "sha256": "cef032197f1dc647619b2b09574d6ea317af9bb18489f326885be17898d9529e",
+     "bytes": 21694,
+     "last_modified": null,
+     "text_sha": "46bf1798f0fb0d2aa164a17bb75d69b18bb48d025098bb4f37484ea143e2e743",
+     "title": "Military Licenses | Montana FWP",
+     "links": [
+      "2026 Resident Licenses for Military and Their Dependents → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-resident-licenses-for-military-members.final.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:59.874Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:27.199Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:27.199Z",
+   "last_ok": "2026-12-25T16:58:27.199Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-native-come-home-to-hunt": {
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/native-come-home-to-hunt-licenses",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:18.668Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/native-come-home-to-hunt-licenses",
+     "sha256": "4f660ab8642add09770af6fd13e15b99bfa048fc4b1dc82c4c477bc2d4505d13",
+     "bytes": 22837,
+     "last_modified": null,
+     "text_sha": "fa4f0c4bfdb8b230e23298f69efe68b759f8604ca88d614d89410d18e49095e8",
+     "title": "Nonresident Native And Come Home To Hunt Licenses | Montana FWP",
+     "links": [
+      "2026 Come Home to Hunt Surplus Application → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-chth-surplus.pdf3.pdf",
+      "2026 Nonresident Native Required Additional Information → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-nonresident-native.final.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:18.668Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:45.665Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:45.665Z",
+   "last_ok": "2026-12-25T16:58:45.665Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-nonresident-fees-2026-12-24": {
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/fees",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:14.802Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/fees",
+     "sha256": "18756bf7e8d2f3cd5df19f3fef6265506382b8fecde7e6795da61cfc0c892c4d",
+     "bytes": 30074,
+     "last_modified": null,
+     "text_sha": "8576d6462bf5e172db91a9cfe86ba3d61781aa7ef3eed62d7f2c9e62aae341a6",
+     "title": "Nonresident License Fees | Montana FWP",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:14.802Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:42.336Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:42.336Z",
+   "last_ok": "2026-12-25T16:58:42.336Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-nonresident-licenses": {
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:03.268Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses",
+     "sha256": "0ebb32780bfcfad7c390dd1e450ec842bcb27d6ecbdb8eba31f75a4da48b40b2",
+     "bytes": 23084,
+     "last_modified": null,
+     "text_sha": "d232ebdb9747483238c9afa8677ae903ff4eb0671dd1a32c03655e750fddc309",
+     "title": "Hunting License Basics | Montana FWP",
+     "links": [
+      "FAQ: Questions after the Nonresident Combo & Deer/Elk Permits → fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/misc/questions-after-the-nr-combo-ec-v2.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:03.268Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:31.124Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:31.124Z",
+   "last_ok": "2026-12-25T16:58:31.124Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-nonresident-student-license": {
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/student-license",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:22.331Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/student-license",
+     "sha256": "dcbe4310dfcf239323402a3577cb78a787242742c0904a0c7a3b9f4b7c505a01",
+     "bytes": 23983,
+     "last_modified": null,
+     "text_sha": "827dbce89cfe7104fbd95432f966ac6bb80735e0d07903deb20747ed5618b37a",
+     "title": "Nonresident Student Hunting License | Montana FWP",
+     "links": [
+      "2026 Nonresident College Student form → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-nonresident-college-student-additional-information.final.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:22.331Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:49.526Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:49.526Z",
+   "last_ok": "2026-12-25T16:58:49.526Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-refunds": {
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/refunds",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:25.969Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/refunds",
+     "sha256": "22c824875ad71b299cb4288de95edcdece73d6645f02dc58f32d3a102c12987f",
+     "bytes": 22026,
+     "last_modified": null,
+     "text_sha": "68247bb4c3e18ee8e4a8def92f5a6b168baf2d4bacff8ce92bc3e11f8f91d7d4",
+     "title": "License Refunds | Montana FWP",
+     "links": [
+      "2026 Military Deferment Refund Application → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-military-deferment.final.pdf",
+      "Death/Medical Refund Application → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-emergency-refund-application.final.pdf",
+      "Nonresident Combination Any Reason Refund Application → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2026-any-reason-refund-application.final.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:25.969Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:53.290Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:53.290Z",
+   "last_ok": "2026-12-25T16:58:53.290Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-residencyinfo": {
+   "url": "https://fwp.mt.gov/buyandapply/residencyinfo",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:49.424Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/residencyinfo",
+     "sha256": "8de19211ee21de6654735cbbd6c05f9002d8d8824c1bf32599fa9dd424ea77e1",
+     "bytes": 25244,
+     "last_modified": null,
+     "text_sha": "33c678834a4328228b6018bbd465596d1eb9537e2576f84382284cd4609d346c",
+     "title": "Residency Requirements | Montana FWP",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:49.424Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:15.406Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:15.406Z",
+   "last_ok": "2026-12-25T16:59:15.406Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-resident-fees-2026-12-24": {
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/resident-licenses/fees",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:34.197Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/resident-licenses/fees",
+     "sha256": "ac6edf81f7c643b939ff4dcb3b382f0e3fc8479c2d799d243502c897a60eaa44",
+     "bytes": 25824,
+     "last_modified": null,
+     "text_sha": "33bfe44edba9e54ac1d8cb97d2242da2c4d76dbed2ac0ef4472c131e9780356c",
+     "title": "Resident License Fees | Montana FWP",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:34.197Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:00.894Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:00.894Z",
+   "last_ok": "2026-12-25T16:59:00.894Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-resident-licenses": {
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/resident-licenses",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:30.202Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/resident-licenses",
+     "sha256": "6c287d92eddc8504d2d0eeda78636bde3d36431d40dd2ebefcc64f8252b13b1b",
+     "bytes": 21085,
+     "last_modified": null,
+     "text_sha": "ba1600cc9dcf01be35024d9d4c1aa0aa6c9ec33df97434716c62ad6beb3c3786",
+     "title": "Hunting License Basics | Montana FWP",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:30.202Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:57.275Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:57.275Z",
+   "last_ok": "2026-12-25T16:58:57.275Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-sales-reports": {
+   "url": "https://fwp.mt.gov/buyandapply/sales-reports",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:53.010Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/sales-reports",
+     "sha256": "c1e308cbb7e0b8a11c9a0e75afef4340634d9affbb07905bd3ca59860929de3e",
+     "bytes": 20175,
+     "last_modified": null,
+     "text_sha": "7b56ddb5e67593de60e3b32d1783bcb7ecf756b032d2a82b84df1c43c439f2a4",
+     "title": "License Sales Reports | Montana FWP",
+     "links": [
+      "ALS 10-Year Application Comparison Report → fwp.mt.gov/binaries/content/assets/fwp/buyandapply/license-reports/10year-als-applications2026.pdf",
+      "ALS 10-Year License Sales Report → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/10year-lic-als-sales-2025.pdf",
+      "HB 593: Nonresident License Sales Report → fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2025-hb-593-report-1.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:53.010Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:18.943Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:18.943Z",
+   "last_ok": "2026-12-25T16:59:18.943Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-supertag": {
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/supertag",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:37.891Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/supertag",
+     "sha256": "b0b6601c39ed5402589a6eddb3354632b29eebb48d887d9427747830c22d749c",
+     "bytes": 22685,
+     "last_modified": null,
+     "text_sha": "a76997571b4475ce36f270d262593ea19ace73adbee76468594c5302bbd95f26",
+     "title": "Montana SuperTag Lottery | Montana FWP",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:37.891Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:04.697Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:04.697Z",
+   "last_ok": "2026-12-25T16:59:04.697Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-page-surplus-licenses": {
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/surplus-licenses",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:41.882Z",
+     "final_url": "https://fwp.mt.gov/buyandapply/hunting-licenses/surplus-licenses",
+     "sha256": "cb89b6cad4afa291723f6357f1a776833ec33e1a04df6435076dc67f21af918d",
+     "bytes": 22968,
+     "last_modified": null,
+     "text_sha": "97eb93920f521bd5186a789ef7dbe9e67b0f1fd773a4e61fd9da5592307bd400",
+     "title": "Surplus Licenses | Montana FWP",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:41.882Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:08.414Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:08.414Z",
+   "last_ok": "2026-12-25T16:59:08.414Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-regulations": {
+   "url": "https://fwp.mt.gov/hunt/regulations",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:49.447Z",
+     "final_url": "https://fwp.mt.gov/hunt/regulations",
+     "sha256": "2677405c74bbbfdf10e5f5967f5a63abf3879a4c8815b15a24db994678119301",
+     "bytes": 34520,
+     "last_modified": null,
+     "text_sha": "b7640ab1d58d0ab66f32d00b07a97f2dd7a83480f5f774d52804dd3b3a41cb8d",
+     "title": "HUNT :: Hunting Regulations | Montana FWP",
+     "links": [
+      "Black Bear Regs → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-black-bear-final-for-web.pdf",
+      "Corrections to the 2026 Deer, Elk, Antelope Hunting Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/corrections-to-the-2026-printed-dea-regulations-and-legal-descriptions.pdf",
+      "Corrections to the 2026 Printed Moose, Sheep, Goat, and Bison Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/corrections-to-the-2026-printed-msgb-regulations.pdf",
+      "Corrections to the Printed 2026 Black Bear Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/corrections-to-the-2026-printed-black-bear-regulations.pdf",
+      "Deer, Elk, Antelope Regs → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+      "Furbearer and Wolf Regs → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-wolf-and-furbearer-final-for-web.pdf",
+      "Legal Descriptions → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-2027-legal-descriptions-finalfor-web.pdf",
+      "Light Goose Regs → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-light-goose-regulations-final-for-web.pdf",
+      "Migratory Birds Regs → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-mig-bird--webless-final-for-web.pdf",
+      "Moose, Sheep, Goat, Bison Regs → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-msgb-final-for-web.pdf",
+      "Mountain Lion Regs → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-lion-final-for-web.pdf",
+      "Upland Game Bird Regs → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-upgbrd-final-for-web.pdf"
+     ],
+     "year": 2026
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:49.447Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:13.568Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:13.568Z",
+   "last_ok": "2026-12-25T17:00:13.568Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "fwp-turkey-regulations-page": {
+   "url": "https://fwp.mt.gov/hunt/regulations/turkey",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:48:31.835Z",
+     "final_url": "https://fwp.mt.gov/hunt/regulations/turkey",
+     "sha256": "4450c2f8b10433ea900ffc571d0b68550c694f1ad3b24d9b8bb0b13eda727879",
+     "bytes": 41990,
+     "last_modified": null,
+     "text_sha": "0fd14a585b6328ffa5b8e9888e4afc67e1b2d9dc4a0d8405ea66f3808f9b7cf3",
+     "title": "Hunt By Species: Turkey | Montana FWP",
+     "links": [
+      "2026 Turkey Regulations → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-upgbrd-final-for-web.pdf",
+      "Download now → fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-upgbrd-final-for-web.pdf"
+     ],
+     "year": 2026
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:48:31.835Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:56.117Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:56.117Z",
+   "last_ok": "2026-12-25T17:00:56.117Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "hunt-planner-map-page": {
+   "url": "https://fwp.mt.gov/gis/maps/huntPlanner/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:47:12.200Z",
+     "final_url": "https://fwp.mt.gov/gis/maps/huntPlanner/",
+     "sha256": "cbd209b0bd34cfc6b6fa5aec3b85071826d5c672606510ebac9b461059a64b3e",
+     "bytes": 51259,
+     "last_modified": "Tue, 27 Oct 2026 03:20:50 GMT",
+     "text_sha": "b295ad3ff6c46d97c340dde1cfce07d3ae51e0cb48d6df2447d7ec71c035c2ff",
+     "title": "MT FWP Hunt Planner",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:47:12.200Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:37.067Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:37.067Z",
+   "last_ok": "2026-12-25T16:59:37.067Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "W/\"51259-1793071250000\"",
+   "last_modified": "Tue, 27 Oct 2026 03:20:50 GMT"
+  },
+  "mt-commission-2026dec-1-updated-process-schedule-for-biennial-season-s": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/informational-only/1.-updated-process-schedule-for-biennial-season-setting.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:11.530Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/informational-only/1.-updated-process-schedule-for-biennial-season-setting.pdf",
+     "sha256": "a2b9a2bf63881a90a1d7ebe4b724fbb3051add6f518be74c5d258404326439a9",
+     "bytes": 389732,
+     "last_modified": "Tue, 03 Nov 2026 17:11:19 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:11.530Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:59.375Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:59.375Z",
+   "last_ok": "2026-12-25T16:55:59.375Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1809520050267\"",
+   "last_modified": "Tue, 03 Nov 2026 17:11:19 GMT"
+  },
+  "mt-commission-2026dec-2-1-r3-339-wtd-archery-season-correction": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/2.1-r3-339-wtd-archery-season-correction.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:15.632Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/2.1-r3-339-wtd-archery-season-correction.pdf",
+     "sha256": "e848204b33926c2430d73f3ad28645d436f2aea62cb1132674130bfb139a92d0",
+     "bytes": 294277,
+     "last_modified": "Thu, 29 Oct 2026 19:32:25 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:15.632Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:03.175Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:03.175Z",
+   "last_ok": "2026-12-25T16:56:03.175Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1759220954010\"",
+   "last_modified": "Thu, 29 Oct 2026 19:32:25 GMT"
+  },
+  "mt-commission-2026dec-2027-upgbrd-turkey-proposal": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/2027-upgbrd-turkey-proposal.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:23.081Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/2027-upgbrd-turkey-proposal.pdf",
+     "sha256": "c0797d6dc15d3fb74a6328bd32014c88a5cca6746775c8346860be6ff943f34c",
+     "bytes": 33316,
+     "last_modified": "Tue, 03 Nov 2026 18:01:23 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:23.081Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:10.592Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:10.592Z",
+   "last_ok": "2026-12-25T16:56:10.592Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1759801574143\"",
+   "last_modified": "Tue, 03 Nov 2026 18:01:23 GMT"
+  },
+  "mt-commission-2026dec-3-1-r3-380-elk": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/3.1-r3-380-elk.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:27.819Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/3.1-r3-380-elk.pdf",
+     "sha256": "0202bd28196726f76b139d4e97b306a69688dbd206ee97104e893747a08ca013",
+     "bytes": 1086427,
+     "last_modified": "Thu, 29 Oct 2026 19:32:30 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:27.819Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:14.114Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:14.114Z",
+   "last_ok": "2026-12-25T16:56:14.114Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1765955972715\"",
+   "last_modified": "Thu, 29 Oct 2026 19:32:30 GMT"
+  },
+  "mt-commission-2026dec-4-1-new-4-r4-417-elk-proposal": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/4.1-new-4-r4-417-elk-proposal.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:31.886Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/4.1-new-4-r4-417-elk-proposal.pdf",
+     "sha256": "6e8ed77ee807a0779f05f10b430f475153282535a2ce6e6ebe4f7a8c5a212264",
+     "bytes": 866441,
+     "last_modified": "Thu, 29 Oct 2026 19:32:35 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:31.886Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:17.729Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:17.729Z",
+   "last_ok": "2026-12-25T16:56:17.729Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1758475228158\"",
+   "last_modified": "Thu, 29 Oct 2026 19:32:35 GMT"
+  },
+  "mt-commission-2026dec-5-1-r4-regulation-fixes-2027-regulations": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/5.1-r4--regulation-fixes-2027-regulations.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:35.875Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/5.1-r4--regulation-fixes-2027-regulations.pdf",
+     "sha256": "5914615a171c5551a686249b77e19592ef8b4c2e5a674e23dbd917ca24d55428",
+     "bytes": 186644,
+     "last_modified": "Thu, 29 Oct 2026 19:32:36 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:35.875Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:21.363Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:21.363Z",
+   "last_ok": "2026-12-25T16:56:21.363Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1776857219502\"",
+   "last_modified": "Thu, 29 Oct 2026 19:32:36 GMT"
+  },
+  "mt-commission-2026dec-7-1-r6-620s-elk-quota-reduction": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/7.1-r6--620s-elk-quota-reduction.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:39.956Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/7.1-r6--620s-elk-quota-reduction.pdf",
+     "sha256": "3324a1b88f167cce92364388f2eba7195432e84fb9e02cfebaa4bdca2ff843d1",
+     "bytes": 211989,
+     "last_modified": "Thu, 29 Oct 2026 19:39:24 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:39.956Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:25.032Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:25.032Z",
+   "last_ok": "2026-12-25T16:56:25.032Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1828238954163\"",
+   "last_modified": "Thu, 29 Oct 2026 19:39:24 GMT"
+  },
+  "mt-commission-2026dec-kirby-brooke-amendment-4-with-dept-response": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/kirby-brooke-amendment-4-with-dept-response.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:44.239Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/kirby-brooke-amendment-4-with-dept-response.pdf",
+     "sha256": "a4ce9e96b71d21fe8af4deff18a75e7ad57ae1a285cc5d89c0ad68c335a3d2b1",
+     "bytes": 533340,
+     "last_modified": "Mon, 30 Nov 2026 20:56:30 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:44.239Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:28.883Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:28.883Z",
+   "last_ok": "2026-12-25T16:56:28.883Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1826882297105\"",
+   "last_modified": "Mon, 30 Nov 2026 20:56:30 GMT"
+  },
+  "mt-commission-2026dec-wargo-amendment-1-with-department-response": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/wargo-amendment-1-with-department-response.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:48.538Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/wargo-amendment-1-with-department-response.pdf",
+     "sha256": "4a98bae2f238e2e7d9924105c71b9646ab776f6da242b62adfc73a253f72e216",
+     "bytes": 369361,
+     "last_modified": "Fri, 13 Nov 2026 20:05:58 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:48.538Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:32.410Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:32.410Z",
+   "last_ok": "2026-12-25T16:56:32.410Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1794281953470\"",
+   "last_modified": "Fri, 13 Nov 2026 20:05:58 GMT"
+  },
+  "nonresident-combination-license-preference-points-statistics": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/misc/nonresident-combination-license-preference-points-statistics.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:03.331Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/misc/nonresident-combination-license-preference-points-statistics.pdf",
+     "sha256": "e86b2651fe0f9fca3cd92254aa279b30f6d6fa92095bd2d670a12a06d790c94c",
+     "bytes": 825146,
+     "last_modified": "Fri, 12 Apr 2024 17:14:22 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:03.331Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:51.634Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:51.634Z",
+   "last_ok": "2026-12-25T16:55:51.634Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1740317269007\"",
+   "last_modified": "Fri, 12 Apr 2024 17:14:22 GMT"
+  },
+  "privateaccessmaps": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/otheraccessinformation/privateaccessmaps.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:31.590Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/otheraccessinformation/privateaccessmaps.pdf",
+     "sha256": "a8779bd0a879e2003d822521221eb0998f6a7cf16ef23974515197a13c62bbb9",
+     "bytes": 122362,
+     "last_modified": "Tue, 06 Oct 2026 17:08:28 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:31.590Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:51.496Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:51.496Z",
+   "last_ok": "2026-12-25T16:56:51.496Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1793399463661\"",
+   "last_modified": "Tue, 06 Oct 2026 17:08:28 GMT"
+  },
+  "publicaccessmaps": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/otheraccessinformation/publicaccessmaps.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:35.266Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/otheraccessinformation/publicaccessmaps.pdf",
+     "sha256": "a70d683f2753e49b1f59d0756eabba8d20ba58132dfb1c76f75bcc8cfb355038",
+     "bytes": 142825,
+     "last_modified": "Tue, 29 Sep 2026 16:28:34 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:35.266Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:55.103Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:55.103Z",
+   "last_ok": "2026-12-25T16:56:55.103Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1796133658586\"",
+   "last_modified": "Tue, 29 Sep 2026 16:28:34 GMT"
+  },
+  "questions-after-the-nr-combo-ec-v2": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/misc/questions-after-the-nr-combo-ec-v2.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:07.171Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/misc/questions-after-the-nr-combo-ec-v2.pdf",
+     "sha256": "ff0c953ee102e95d184515c782211d55b1b15a89d9496d0eeba17569acd0957f",
+     "bytes": 55903,
+     "last_modified": "Fri, 12 Apr 2024 17:29:05 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:07.171Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:55.437Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:55.437Z",
+   "last_ok": "2026-12-25T16:55:55.437Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1727271890527\"",
+   "last_modified": "Fri, 12 Apr 2024 17:29:05 GMT"
+  },
+  "wolfagoldashboardharvesttable": {
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/species/wolf/wolfagoldashboardharvesttable.csv",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:17.276Z",
+     "final_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/species/wolf/wolfagoldashboardharvesttable.csv",
+     "sha256": "79707c251edd54a3cd1f1d605f3a5a7e6621f85ee043bc8727642cb0507709c5",
+     "bytes": 53174,
+     "last_modified": "Tue, 16 Sep 2025 16:28:29 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:17.276Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:46.085Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:46.085Z",
+   "last_ok": "2026-12-25T16:57:46.085Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1789592753604\"",
+   "last_modified": "Tue, 16 Sep 2025 16:28:29 GMT"
+  }
+ }
+}

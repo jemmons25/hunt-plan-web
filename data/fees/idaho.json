@@ -1,0 +1,191 @@
+{
+  "state": "idaho",
+  "checked": "2026-12-25",
+  "items": [
+    {
+      "cost_ids": [
+        "ID-R-application-for-deer-elk-pronghorn-bear-or-turkey-with-price-lock",
+        "ID-R-application-for-deer-elk-pronghorn-bear-or-turkey-without-price-lock",
+        "ID-R-application-for-moose-sheep-or-mt-goat-with-price-lock",
+        "ID-R-application-for-moose-sheep-or-mt-goat-without-price-lock",
+        "ID-NR-application-for-deer-elk-pronghorn-bear",
+        "ID-NR-application-for-moose-sheep-or-mt-goat"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "Applicants must pay a nonrefundable application fee (per person, per species) with each application.",
+      "source_url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "page": 109
+    },
+    {
+      "cost_ids": [
+        "ID-R-moose-bighorn-sheep-mountain-goat-with-price-lock",
+        "ID-R-moose-bighorn-sheep-mountain-goat-without-price-lock",
+        "ID-NR-moose-bighorn-sheep-mountain-goat"
+      ],
+      "draw_ids": [
+        "ID-CH-MSG-1-2026",
+        "ID-CH-MSG-2-2026",
+        "ID-CH-MSG-1-2027",
+        "ID-CH-MSG-2-2027"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": true,
+      "quote": "Entire tag amount plus nonrefundable application fee must be submitted at time of application. (Tag Fee + Regular App. Fee = Trophy Species App. Fee) If unsuccessful, applicant is refunded all but the regular application fee.",
+      "source_url": "https://idfg.idaho.gov/licenses/fees-resident",
+      "page": null,
+      "note": "Moose, bighorn sheep and mountain goat: the WHOLE tag price is paid up front (nonresident $2,626.75 + $45.75) and the tag part comes back if not drawn. Same sentence on the nonresident fee page."
+    },
+    {
+      "cost_ids": [
+        "ID-R-pronghorn-with-price-lock",
+        "ID-R-pronghorn-without-price-lock",
+        "ID-NR-pronghorn"
+      ],
+      "charged": "only if drawn",
+      "refundable_if_not_drawn": null,
+      "quote": "Applicants submit application fee to enter drawing for tags. Tag fee applies ONLY if drawn.",
+      "source_url": "https://idfg.idaho.gov/licenses/fees-resident",
+      "page": null
+    },
+    {
+      "cost_ids": [
+        "ID-R-deer-with-price-lock",
+        "ID-R-deer-without-price-lock",
+        "ID-R-elk-with-price-lock",
+        "ID-R-elk-without-price-lock",
+        "ID-R-bear-second-bear-and-mt-lion-second-mt-lion-with-price-lock",
+        "ID-R-bear-second-bear-and-mt-lion-second-mt-lion-without-price-lock",
+        "ID-NR-deer",
+        "ID-NR-elk",
+        "ID-NR-bear",
+        "ID-NR-deer-dav",
+        "ID-NR-elk-dav",
+        "ID-R-bear-without-price-lock",
+        "ID-R-bear-with-price-lock",
+        "ID-R-junior-deer-without-price-lock",
+        "ID-R-junior-deer-with-price-lock",
+        "ID-R-junior-elk-without-price-lock",
+        "ID-R-junior-elk-with-price-lock",
+        "ID-R-junior-bear-without-price-lock",
+        "ID-R-junior-bear-with-price-lock",
+        "ID-NR-junior-deer",
+        "ID-NR-junior-elk",
+        "ID-NR-junior-bear"
+      ],
+      "draw_ids": [
+        "ID-CH-1-2026",
+        "ID-CH-2-2026",
+        "ID-CH-EXTRA-1-2026",
+        "ID-CH-SPRING-BEAR-2027",
+        "ID-CH-1-2027",
+        "ID-CH-2-2027"
+      ],
+      "charged": "only if drawn",
+      "refundable_if_not_drawn": null,
+      "quote": "Hunters successful in drawing must then purchase the controlled hunt tag",
+      "source_url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "page": 109,
+      "note": "Controlled deer, elk and bear tags. General season tags bought without a drawing are charged at purchase."
+    },
+    {
+      "draw_ids": [
+        "ID-NR-GENERAL-2027-1",
+        "ID-NR-GENERAL-2027-2",
+        "ID-NR-DAV-2027"
+      ],
+      "charged": "only if drawn",
+      "refundable_if_not_drawn": null,
+      "quote": "Hunting license and application fees are nonrefundable, even if a hunter is not successful in drawing a tag.",
+      "source_url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+      "page": 5,
+      "note": "Nonresident Draw: license and $18 application fee paid to apply and kept; the tag is bought after drawing, by Jan 20 or Mar 20, 2027. The quote is about license and application fee."
+    },
+    {
+      "cost_ids": [
+        "ID-R-combination-hunting-fishing-with-price-lock",
+        "ID-R-combination-hunting-fishing-without-price-lock",
+        "ID-R-hunting-with-price-lock",
+        "ID-R-hunting-without-price-lock",
+        "ID-R-junior-hunting-10-17-yrs-with-price-lock",
+        "ID-R-junior-hunting-10-17-yrs-without-price-lock",
+        "ID-NR-combination-hunting-fishing",
+        "ID-NR-hunting-includes-three-day-fishing",
+        "ID-NR-hunting-dav",
+        "ID-NR-junior-mentored-hunting"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "Per IDAPA 13.01.04, fees for hunting licenses will not be refunded to unsuccessful or ineligible applicants. Application fees for controlled hunts are not refundable.",
+      "source_url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "page": 110,
+      "note": "A license must be held before applying."
+    },
+    {
+      "draw_ids": [
+        "ID-CH-SWAN-1-2026",
+        "ID-CH-SWAN-2-2026",
+        "ID-CH-SWAN-1-2027",
+        "ID-CH-SWAN-2-2027"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "Applicants must pay a nonrefundable application fee (per person) with each application. The fee is $6.25 for residents and $18.00 for nonresidents",
+      "source_url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "page": 13,
+      "note": "The swan tag price is separate; when it is charged is not stated in words."
+    },
+    {
+      "cost_ids": [
+        "ID-R-access-depredation-fee-for-adults-with-price-lock",
+        "ID-R-access-depredation-fee-for-adults-without-price-lock",
+        "ID-R-archery-or-muzzleloader-permit-with-price-lock",
+        "ID-R-archery-or-muzzleloader-permit-without-price-lock",
+        "ID-NR-access-depredation-fee-for-adult",
+        "ID-NR-archery-or-muzzleloader-permit",
+        "ID-R-migratory-bird-hip-permit-with-price-lock",
+        "ID-R-migratory-bird-hip-permit-without-price-lock",
+        "ID-NR-migratory-bird-hip-permit",
+        "ID-NR-access-depredation-fee-for-jr-dav",
+        "ID-R-access-depredation-fee-junior-without-price-lock",
+        "ID-R-access-depredation-fee-junior-with-price-lock",
+        "ID-NR-access-depredation-fee-junior"
+      ],
+      "charged": "not stated",
+      "refundable_if_not_drawn": null,
+      "quote": "No published wording found",
+      "source_url": "https://idfg.idaho.gov/licenses/fees-resident",
+      "page": null,
+      "note": "Access/depredation fee goes with the first annual license of the year; archery, muzzleloader and HIP permits are bought by the hunter apart from any drawing."
+    },
+    {
+      "cost_ids": [
+        "ID-R-gray-wolf-with-price-lock",
+        "ID-R-gray-wolf-without-price-lock",
+        "ID-R-turkey-with-price-lock",
+        "ID-R-turkey-without-price-lock",
+        "ID-R-swan-with-price-lock",
+        "ID-R-swan-without-price-lock",
+        "ID-NR-mountain-lion",
+        "ID-NR-gray-wolf",
+        "ID-NR-turkey",
+        "ID-NR-swan",
+        "ID-R-sandhill-crane-with-price-lock",
+        "ID-R-sandhill-crane-without-price-lock",
+        "ID-NR-sandhill-crane",
+        "ID-R-sage-grouse-without-price-lock",
+        "ID-NR-sage-grouse",
+        "ID-R-turkey-special-unit",
+        "ID-NR-turkey-special-unit",
+        "ID-R-junior-turkey-without-price-lock",
+        "ID-R-junior-turkey-with-price-lock",
+        "ID-NR-junior-turkey"
+      ],
+      "charged": "not stated",
+      "refundable_if_not_drawn": null,
+      "source_url": "https://idfg.idaho.gov/licenses/fees-resident",
+      "page": null,
+      "note": "Turkey, wolf, lion, swan, crane and sage-grouse tags. Outside a drawing they are simply bought. The booklets do not say in words when a drawn turkey or swan tag is charged."
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/filters.js at b246335290f9444cbc4357bdd4eca1b1beee21bd by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/filters.js at f00516d811afaeb371658e1170ededc86954ef94 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Filters 2.0: Oregon's Find Hunts filters and more, across every state at once. Each filter reads only a
 // figure the agency publishes (or a measured share, labelled). A hunt whose field is null is not treated as
 // zero: it is skipped by that filter and counted, with the reason, in `skipped`.
@@ -10,7 +10,7 @@ export const ENTER_POINTS = 'Enter your points to see your level.';
 
 function featureValue(hunt, field, label) {
   const f = hunt.features;
-  if (!f) return { skip: `planner.json has no hunt_features for this hunt (${label})` };
+  if (!f) return { skip: `HuntPlan has no record of this for this hunt (${label})` };
   const v = f[field];
   if (v === null || v === undefined) {
     const why = nullReasonFor(f, field) || `${label} not published by the agency`;
@@ -92,7 +92,7 @@ export const FILTERS = [
     // Only the agency's own figures (planner.json trophy_indicators, trophy_or_quality, designations); a share
     // HuntPlan works out from them (for example 6-point bulls of all bulls) carries computed_label.
     const f = h.features;
-    if (!f) return { skip: 'planner.json has no hunt_features for this hunt (trophy)' };
+    if (!f) return { skip: 'HuntPlan has no record of this for this hunt (trophy)' };
     const figs = f.trophy_figures || [];
     if (!figs.length) return { skip: (f.null_reasons && f.null_reasons.trophy_or_quality) || 'no trophy or quality figure published by the agency' };
     if (v === true) return true;
@@ -140,12 +140,12 @@ export const FILTERS = [
   } },
   { key: 'deadlineFrom', label: 'Deadline on or after', needs: 'eval', test: (h, ev, v) => {
     const ds = ev.deadlines.map((d) => d.apply_close).filter(Boolean);
-    if (!ds.length) return { skip: 'no deadline printed in draws.json' };
+    if (!ds.length) return { skip: 'no deadline printed' };
     return ds.some((d) => d >= v);
   } },
   { key: 'deadlineTo', label: 'Deadline on or before', needs: 'eval', test: (h, ev, v) => {
     const ds = ev.deadlines.map((d) => d.apply_close).filter(Boolean);
-    if (!ds.length) return { skip: 'no deadline printed in draws.json' };
+    if (!ds.length) return { skip: 'no deadline printed' };
     return ds.some((d) => d <= v);
   } },
 ];
@@ -221,7 +221,7 @@ export function filterHunts(bundles, filters = {}, ctx = {}) {
       }
       if (!keep) continue;
       const row = ev || evaluateHunt(bundle, hunt, { hunter: ctx.hunter, residency, today: ctx.today });
-      const marked = notPlanned ? { ...row, not_planned_season: true, not_planned_words: `${hunt.plan_season ? `${hunt.plan_season} season` : 'An earlier season'}: not the one planned (${st}/planner.json hunt_features plan_for: false).` } : row;
+      const marked = notPlanned ? { ...row, not_planned_season: true, not_planned_words: `${hunt.plan_season ? `${hunt.plan_season} season` : 'An earlier season'}: not the one planned.` } : row;
       if (notPlanned) otherSeasons.kept_marked += 1;
       out.push(pendingNotes.length ? { ...marked, filter_pending: pendingNotes } : marked);
     }
@@ -235,7 +235,7 @@ export function filterHunts(bundles, filters = {}, ctx = {}) {
   const skippedTotal = Object.values(perFilter).reduce((a, f) => a + f.skipped, 0);
   return {
     hunts: out, total, kept: out.length, applied: active.map((f) => f.key), per_filter: perFilter, other_seasons: otherSeasons,
-    other_seasons_note: otherSeasons.left_out ? `${otherSeasons.left_out} hunts from a season not being planned were left out (planner.json plan_for: false); set include_other_seasons to see them, marked.` : null,
+    other_seasons_note: otherSeasons.left_out ? `${otherSeasons.left_out} hunts from a season not being planned were left out.` : null,
     pending_note: Object.values(perFilter).some((f) => f.pending) ? `${Object.values(perFilter).reduce((a, f) => a + f.pending, 0)} hunts are kept without a draw chance because your points there are not entered: ${ENTER_POINTS}` : null,
     skipped_note: skippedTotal ? `${skippedTotal} hunts were left out because the agency publishes no figure for a filter you set (see per_filter reasons); they are not counted as zero.` : null,
     sort_label: sort === 'chance' ? "Sorted by each agency's printed draw percent where printed, otherwise drawn / applicants worked out by HuntPlan from the agency's counts (labelled on each hunt). Weak figures (every applicant drew, or fewer than 5 applicants) come after real draw chances; hunts with no figure come last." : null,

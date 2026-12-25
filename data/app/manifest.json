@@ -1,10 +1,10 @@
 {
   "repo": "jemmons25/ORHUNTPLAN",
   "repoUrl": "https://github.com/jemmons25/ORHUNTPLAN",
-  "ref": "multi-state",
-  "commit": "b246335290f9444cbc4357bdd4eca1b1beee21bd",
-  "syncedAt": "2026-12-25T05:26:50.320Z",
-  "contentHash": "dbdc99aee424ad341e97efa1c69eaa8a467eca4c6c5b71dbc7fbbb73c7680451",
+  "ref": "claude/project-thread-6mtw2m",
+  "commit": "e67507237b2a2e7a8077b928b2f594c02482904f",
+  "syncedAt": "2026-12-25T20:32:20.990Z",
+  "contentHash": "45037f84e9c01fb91076143aae167895a1c25d5646020c27de8cd1bc4d9e453b",
   "states": [
     {
       "slug": "idaho",
@@ -17,7 +17,7 @@
       "appVersion": "1.0.0",
       "build": "1",
       "dataVersion": "id-2026.1-step5",
-      "verifiedAt": "2026-12-24",
+      "verifiedAt": "2026-12-25",
       "huntCount": 850,
       "huntsShownInApp": 813,
       "years": [
@@ -57,13 +57,13 @@
         "sources/idaho.json",
         "states/idaho/2026.json"
       ],
-      "contentHash": "8ae3d69ffb6954b7a7ae59d3f7057aee8cc60974c1123e5eca8060152563390e",
+      "contentHash": "3089a52ae54159b69e134cdff8b715f8cac7e6d10ebfc7a68bda39cac27261a0",
       "origin": {
         "repo": "jemmons25/ORHUNTPLAN",
         "repoUrl": "https://github.com/jemmons25/ORHUNTPLAN",
-        "ref": "multi-state",
-        "commit": "b246335290f9444cbc4357bdd4eca1b1beee21bd",
-        "syncedAt": "2026-12-25T05:26:50.320Z"
+        "ref": "claude/project-thread-6mtw2m",
+        "commit": "e67507237b2a2e7a8077b928b2f594c02482904f",
+        "syncedAt": "2026-12-25T20:32:20.990Z"
       }
     },
     {
@@ -76,17 +76,17 @@
       "agency": "ODFW",
       "appVersion": "2.1.5",
       "build": "159",
-      "dataVersion": "2026.72-odfw-2025-harvest",
-      "verifiedAt": "2026-12-23",
-      "huntCount": 654,
-      "huntsShownInApp": 654,
+      "dataVersion": "2027.01-odfw-2027-regulations",
+      "verifiedAt": "2026-12-25",
+      "huntCount": 652,
+      "huntsShownInApp": 652,
       "years": [
-        2026
+        2027
       ],
       "unitCount": 69,
       "videoCount": 105,
       "videoPartCount": 315,
-      "sourceCount": 5,
+      "sourceCount": 6,
       "files": [
         "app/oregon/draw-odds.json",
         "app/oregon/extra/deerTransitionGuide.json",
@@ -113,15 +113,15 @@
         "app/oregon/videos.json",
         "app/oregon/wilderness.json",
         "sources/oregon.json",
-        "states/oregon/2026.json"
+        "states/oregon/2027.json"
       ],
-      "contentHash": "2eee9d9f4fb196a803ca7f1b2953288596725bae84ba62d5e1447b6494643c65",
+      "contentHash": "f0fc0537c7b5a7f68f4d8b5cbf8cf2838eeeee78a22496f39f7017f8f41f32a7",
       "origin": {
         "repo": "jemmons25/ORHUNTPLAN",
         "repoUrl": "https://github.com/jemmons25/ORHUNTPLAN",
-        "ref": null,
-        "commit": "b34c35765d004ba2e57a9126dbef8e1135048ccb",
-        "syncedAt": "2026-12-23T23:45:39.690Z"
+        "ref": "claude/project-thread-6mtw2m",
+        "commit": "e67507237b2a2e7a8077b928b2f594c02482904f",
+        "syncedAt": "2026-12-25T20:32:20.990Z"
       }
     }
   ]

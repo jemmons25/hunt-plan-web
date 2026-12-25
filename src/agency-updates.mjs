@@ -5,7 +5,12 @@
 // its source record and the line as printed, and are laid over the app's hunts as they are loaded (src/data.mjs
 // loadHunts). Remove a hunt from the file once the app data carries the right figure.
 //
-//   { state, year, retrievedAt, sources: [source records], hunts: { <code>: {
+// The file's `year` is the drawing its figures come from. The results stay right when the app moves to the next
+// year's regulations: they are then laid over the same hunts as last year's results, with their own year, and never
+// touch the new year's tags. A hunt that is new, gone or has another area takes nothing; each of those is listed in
+// `notCarried` with the reason, and tests/agency-updates.test.mjs fails when a figure is dropped without one.
+//
+//   { state, year, retrievedAt, notCarried?: { <code>: reason }, sources: [source records], hunts: { <code>: {
 //       harvest?: [{ unit, name, hunters?, tags?, days?, harvest, pct, bucks?, does?, male?, female?, line }],
 //       draw?: { tags, ra, rd, na, nd, ta, td, levels: [[points, apps, R apps, R drawn, NR apps, NR drawn]], line } } } }
 //   ra / rd = resident first-choice applicants / drawn; na / nd = nonresident; ta / td = all.
@@ -14,6 +19,8 @@
 // hunt's tags go out at random and are printed only as the hunt's total. So a level's own "drawn" is known only when
 // everyone in it drew by points. For the other levels the odds are worked out: the share of the hunters not drawn by
 // points who still drew (hunt total less the point draws, over applicants less the point draws).
+
+import { startsOver, withPastDraw } from './past-draw.mjs';
 
 const r2 = (n) => Math.round(n * 100) / 100;
 const sum = (list, k) => list.reduce((s, x) => s + (x[k] || 0), 0);
@@ -56,7 +63,7 @@ function drawRecord(old, residency, rows) {
   };
 }
 
-function withDraw(hunt, u, sourceId) {
+function withDraw(hunt, u, sourceId, year) {
   const d = hunt.details;
   const old = d.projected2027ByResidency || {};
   const pick = (a, b) => u.levels.map((l) => [l[0], b === null ? l[2] + l[4] : l[a], b === null ? l[3] + l[5] : l[b]]);
@@ -69,18 +76,17 @@ function withDraw(hunt, u, sourceId) {
   const { pointDrawRows, drawOddsFiles, countsFrom, ...rest } = d;
   return {
     ...hunt,
-    tags: u.tags,
+    ...(hunt.year === year ? { tags: u.tags } : { drawYear: year }),
     applicants: { resident: u.ra, nonresident: u.na, total: u.ta },
     successful: { resident: u.rd, nonresident: u.nd, total: u.td },
     sourceIds: [...hunt.sourceIds, sourceId],
     details: {
       ...rest,
-      tagsAuthorized2026: u.tags,
-      firstChoiceApplicants2025: u.ta,
-      totalApplicants2025: u.ta,
+      [`tagsAuthorized${year}`]: u.tags,
+      [`firstChoiceApplicants${year}`]: u.ta,
       targetPoints: target, targetPointsLabel: label, pointValueLabel: label, modelTargetPoints: target, modelTargetPointsLabel: label,
-      targetPointMethod: `Lowest point level with about 90% or better odds in 2026. ${WORKED_OUT}`,
-      drawNotes: `From ODFW’s 2026 Preference Point Draw Report. ${WORKED_OUT} Projected 2027 odds are estimates, not guarantees.`,
+      targetPointMethod: `Lowest point level with about 90% or better odds in ${year}. ${WORKED_OUT}`,
+      drawNotes: `From ODFW’s ${year} Preference Point Draw Report. ${WORKED_OUT} Projected 2027 odds are estimates, not guarantees.`,
       projected2027ByResidency: { ...old, Resident: R, Nonresident: NR, All },
     },
   };
@@ -97,7 +103,7 @@ function withHarvest(hunt, rows, source) {
   const value = pct === null || over ? null : r2(pct / 100);
   const notes = [
     rows.length > 1 ? `ODFW prints this hunt on ${rows.length} unit lines. The rate is worked out from them: ${taken} taken by ${base} hunters.` : '',
-    !base ? 'ODFW’s report shows no hunters for this hunt in 2025, so there is no rate.' : '',
+    !base ? 'ODFW’s report shows no hunters for this hunt in ${source.year}, so there is no rate.' : '',
     over ? 'ODFW prints more animals than tags for this hunt, so its percent is not used in searches.' : '',
     surveyed ? 'Hunter numbers are ODFW’s estimates from its mandatory harvest survey.' : 'ODFW prints the share of tags that took an animal.',
   ].filter(Boolean).join(' ');
@@ -106,6 +112,7 @@ function withHarvest(hunt, rows, source) {
   return {
     ...hunt,
     harvestSuccess: value,
+    harvestYear: source.year,
     sourceIds: [...hunt.sourceIds.filter((id) => id !== 'oregon-app-harvest'), source.id],
     details: {
       ...d,
@@ -122,16 +129,25 @@ function withHarvest(hunt, rows, source) {
   };
 }
 
-/** The app's hunts with the agency's figures laid over them. `updates` is one data/agency-updates file, or null. */
-export function applyAgencyUpdates(hunts, updates, year) {
-  if (!updates || updates.year !== year) return hunts;
+/** Can this file's figures be this hunt's? The same year, or last year's results of a hunt that didn't change. */
+export const updateApplies = (h, updates) => !!h && !!h.details && (h.year === updates.year || (h.year === updates.year + 1 && !startsOver(h)));
+
+/** Codes in the file that no hunt takes: { code, reason } (reason null when the file doesn't say why). */
+export function unappliedUpdates(hunts, updates) {
+  const byCode = new Map(hunts.map((h) => [h.huntCode, h]));
+  return Object.keys((updates && updates.hunts) || {}).filter((c) => !updateApplies(byCode.get(c), updates))
+    .map((code) => ({ code, reason: (updates.notCarried || {})[code] || null }));
+}
+
+/** The app's hunts with the last drawing's counts and the agency's figures laid over them. `updates` is one data/agency-updates file, or null. */
+export function applyAgencyUpdates(hunts, updates) {
   const source = (re) => updates.sources.find((s) => re.test(s.id));
   const HARVEST = { Pronghorn: /pronghorn/, 'Spring Bear': /black-bear/, 'Bighorn Sheep': /bighorn/, 'Rocky Mountain Goat': /goat/ };
   return hunts.map((h) => {
-    const u = updates.hunts[h.huntCode];
-    if (!u || !h.details) return h;
-    let out = h;
-    if (u.draw) out = withDraw(out, u.draw, source(/draw$/).id);
+    let out = withPastDraw(h);
+    const u = updates && updates.hunts[h.huntCode];
+    if (!u || !updateApplies(h, updates)) return out;
+    if (u.draw) out = withDraw(out, u.draw, source(/draw$/).id, updates.year);
     if (u.harvest) out = withHarvest(out, u.harvest, source(HARVEST[h.species]));
     return out;
   });

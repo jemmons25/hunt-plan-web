@@ -32,8 +32,8 @@ export function compactDraw(d, groupOf) {
   const time = close && clockText(d.apply_close.time, d.apply_close.time_zone);
   if (time) out.t = time;
   if (printed) out.p = printed[0];
-  if (d.landowners_only || SPECIAL.test(out.n)) out.x = 2; // for some hunters only
-  else if (!MAIN_KINDS.includes(out.k)) out.x = 1; // sold, raffled or auctioned
+  if (d.landowners_only || [6, 7].includes(Number(d.draw_order)) || (!d.draw_order && SPECIAL.test(out.n))) out.x = 2; // for some hunters only
+  else if (!MAIN_KINDS.includes(out.k) || Number(d.draw_order) === 4) out.x = 1; // sold, raffled or auctioned
   return out;
 }
 

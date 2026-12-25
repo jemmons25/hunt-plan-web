@@ -12,7 +12,7 @@ import { publicFields } from './data.mjs';
 import { TOOLS, toolAppliesTo, TOOL_STATE_SLUGS, createTools } from '../engine/tools/index.js';
 import { CHART_ASSETS, barList, chartCard, splitBar } from '../public/js/charts.js';
 import { overlapChart } from '../public/js/tools-charts.js';
-import { textRanges } from '../public/js/finder-core.js';
+import { yearRanges } from '../public/js/finder-core.js';
 
 const STYLES = ['/hunts.css', '/app.css', '/tools.css'];
 const toolStates = () => LIVE_STATES.filter((s) => TOOL_STATE_SLUGS.includes(s.slug));
@@ -92,7 +92,7 @@ function freeToolsFor(slug) {
   return freeTools.get(slug);
 }
 const oneRange = (h) => {
-  const r = textRanges(h.seasonDatesText || '', 2026);
+  const r = yearRanges(h.seasonDatesText || '', 2027);
   return r.length === 1 && r[0].end >= r[0].start ? r[0] : null;
 };
 const sharedDays = (a, b) => Math.min(a.end, b.end) - Math.max(a.start, b.start) + 1;

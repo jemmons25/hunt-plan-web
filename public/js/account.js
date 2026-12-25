@@ -7,6 +7,10 @@ import {
   safeNext, residencyFor, stateFromId, emptyHTML, fmtDate,
 } from './lib.js';
 import { parseWesternSavedId, fromWesternRow, nextDeadline, deadlinesFor } from './finder-core.js';
+import { importOffer, loadSaved, localSaved } from './hunt-saves.js';
+import { initStatePicks } from './state-picks.js';
+import { hunterFromMyPoints, readWholePoints } from './my-hunter.js';
+import { readAge } from './western-plan-lib.js';
 
 const accountRoot = document.getElementById('account-app');
 const resetRoot = document.getElementById('reset-app');
@@ -33,7 +37,9 @@ async function initAccount(root) {
 
 function renderSignedOut(root, states, tab = 'in') {
   const next = safeNext(new URLSearchParams(location.search).get('next'), '');
+  const here = localSaved().length;
   root.innerHTML = `
+  ${here ? `<p class="callout"><strong>${here} saved ${here === 1 ? 'hunt is' : 'hunts are'} in this browser.</strong> Sign in or create an account and you can add ${here === 1 ? 'it' : 'them'} to it. <a href="/dashboard/">See ${here === 1 ? 'it' : 'them'} on your dashboard</a></p>` : ''}
   <div class="acct-auth">
     <div class="acct-tabs" role="tablist" aria-label="Sign in or create an account">
       <button type="button" role="tab" id="acct-tab-in" aria-controls="acct-panel-in">Sign in</button>
@@ -169,6 +175,10 @@ function renderSignedIn(root, me, states) {
       <h2 id="my-access-h" class="acct-h2">My Access</h2>
       <div class="acct-access-box">${accessHTML(access, states)}</div>
     </section>
+    <section id="my-states" class="acct-section" aria-labelledby="my-states-h"${access.picks ? '' : ' hidden'}>
+      <h2 id="my-states-h" class="acct-h2">Choose your states</h2>
+      <div class="acct-picks-box" aria-live="polite"></div>
+    </section>
     <section id="apps" class="acct-section" aria-labelledby="apps-h">
       <h2 id="apps-h" class="acct-h2">Apps linked</h2>
       <div class="acct-apps" aria-live="polite"><p class="small">Loading linked apps…</p></div>
@@ -180,6 +190,7 @@ function renderSignedIn(root, me, states) {
     </section>
     <section id="saved" class="acct-section" aria-labelledby="saved-h">
       <h2 id="saved-h" class="acct-h2">Saved hunts</h2>
+      <div class="acct-import" hidden></div>
       <div class="acct-saved" aria-live="polite"><p class="small">Loading saved hunts…</p></div>
     </section>
     <section id="delete" class="acct-section acct-danger" aria-labelledby="delete-h">
@@ -197,14 +208,29 @@ function renderSignedIn(root, me, states) {
   });
 
   initApps(root.querySelector('.acct-apps'), root.querySelector('.acct-access-box'), states, me.appLinks);
-  initHunters(root.querySelector('.acct-hunters'), states);
+  if (access.picks) {
+    initStatePicks(root.querySelector('.acct-picks-box'), (a) => {
+      const box = root.querySelector('.acct-access-box');
+      if (box) box.innerHTML = accessHTML(a, states);
+    });
+  }
+  // Hunters feed the Five-Year Plan, so their point boxes use its states and the animals its points are kept by.
+  let planStates = states;
+  try { planStates = JSON.parse(root.dataset.hunterStates || 'null') || states; } catch { /* the usual list */ }
+  initHunters(root.querySelector('.acct-hunters'), planStates);
   initSaved(root.querySelector('.acct-saved'), states);
+  loadSaved().then((s) => importOffer(root.querySelector('.acct-import'), s, () => {
+    const old = root.querySelector('.acct-saved');
+    const box = old.cloneNode(false); // a fresh box, so the list's own listeners are not added twice
+    old.replaceWith(box);
+    initSaved(box, states);
+  }));
   initDelete(root.querySelector('#delete'));
   if (location.hash) focusEl(root.querySelector(location.hash.replace(/[^#\w-]/g, '')), { preventScroll: false });
 }
 
 function accessHTML(access, states) {
-  // The western states' access is in access.western (docs/WESTERN-PLAN.md); access.states calls them coming-soon.
+  // Western states: their access is Access.western (all-states, their own state plan, or a 3-state pick).
   const western = access.western || {};
   const map = { ...(access.states || {}), ...western };
   for (const s of states) if (!(s.slug in map)) map[s.slug] = 'locked';
@@ -279,13 +305,15 @@ async function initHunters(box, states) {
   }
   let profiles = listFrom(r.data, 'profiles', 'hunters').map((p) => ({ points: {}, ...p }));
   let savedCount = profiles.length; // hunters stored on the account: removing the last one still needs a save
+  // Home state and points kept on My Points: offered as the first hunter, saved only when the person says so.
+  const mine = profiles.length ? null : hunterFromMyPoints(r.data && r.data.western, states);
   const pointStates = states.filter((s) => s.hasPoints);
   const noPointStates = states.filter((s) => !s.hasPoints);
 
   function render(focusIndex) {
     box.innerHTML = `
       <form class="acct-hunter-form" novalidate>
-        ${profiles.length ? profiles.map((p, i) => hunterHTML(p, i)).join('') : '<p class="small">No hunters yet. Add yourself to get started.</p>'}
+        ${profiles.length ? profiles.map((p, i) => hunterHTML(p, i)).join('') : noHuntersHTML()}
         <p class="hp-status" role="status" hidden></p>
         <div class="hp-row">
           <button type="button" class="btn btn-sm hp-btn-quiet" data-add>Add hunter</button>
@@ -297,6 +325,12 @@ async function initHunters(box, states) {
       const target = fs[focusIndex] ? fs[focusIndex].querySelector('input') : box.querySelector('[data-add]');
       if (target) target.focus();
     }
+  }
+
+  function noHuntersHTML() {
+    if (!mine) return '<p class="small">No hunters yet. Add yourself to get started.</p>';
+    return `<p class="small">Your home state and points from <a href="/points/">My Points</a> are saved in your account. The Five-Year Plan uses its own list of hunters: add yourself with the same details, check them, then select “Save hunters”.</p>
+      <div class="hp-row"><button type="button" class="btn btn-sm hp-btn-forest" data-add-mine>Add me from My Points</button></div>`;
   }
 
   function hunterHTML(p, i) {
@@ -319,11 +353,21 @@ async function initHunters(box, states) {
         <div class="hp-grid hp-grid-points">${(s.species || []).map((sp) => {
           const key = `${s.slug}:${sp}`;
           const v = (p.points[s.slug] && typeof p.points[s.slug] === 'object' ? p.points[s.slug][sp] : undefined) ?? '';
-          return `<label>${esc(sp)}<input type="number" min="0" max="40" inputmode="numeric" data-points="${esc(key)}" value="${esc(v)}"></label>`;
+          return `<label>${esc(sp)}<input type="number" min="0" max="99" step="1" inputmode="numeric" data-points="${esc(key)}" value="${esc(v)}"></label>`;
         }).join('')}</div></fieldset>`).join('')}
       ${noPointStates.length ? `<p class="hf-hint">${esc(noPointStates.map((s) => s.name).join(' and '))} ${noPointStates.length > 1 ? 'have' : 'has'} No Preference Point System, so there are no points to enter.</p>` : ''}
       <button type="button" class="hp-link-btn hp-danger-link" data-remove="${i}">Remove ${esc(p.name || 'this hunter')}</button>
     </fieldset>`;
+  }
+
+  /** The first box with an age or points that can't be right: { input, error }. Nothing is changed for the hunter. */
+  function wrongBox() {
+    for (const input of box.querySelectorAll('[name=age], [data-points]')) {
+      const v = (input.name === 'age' ? readAge : readWholePoints)(input.value, input.validity.badInput);
+      input.toggleAttribute('aria-invalid', false);
+      if (!v.ok) { input.setAttribute('aria-invalid', 'true'); return { input, error: v.error }; }
+    }
+    return null;
   }
 
   function collect() {
@@ -342,7 +386,7 @@ async function initHunters(box, states) {
         const sp = rest.join(':');
         pts[st] ||= {};
         if (inp.value === '') delete pts[st][sp];
-        else pts[st][sp] = Math.max(0, Math.floor(Number(inp.value)));
+        else pts[st][sp] = Number(inp.value);
       });
       p.points = pts;
     });
@@ -352,6 +396,11 @@ async function initHunters(box, states) {
     if (e.target.name === 'homeState') { collect(); const i = Number(e.target.closest('fieldset').dataset.i); render(); box.querySelectorAll('fieldset.acct-hunter')[i].querySelector('[name=homeState]').focus(); }
   });
   box.addEventListener('click', (e) => {
+    if (e.target.closest('[data-add-mine]')) {
+      profiles.push({ id: uid(), ...mine });
+      render(0);
+      return;
+    }
     if (e.target.closest('[data-add]')) {
       collect();
       profiles.push({ id: uid(), name: '', residency: 'nonresident', homeState: null, points: {} });
@@ -370,8 +419,10 @@ async function initHunters(box, states) {
   });
   box.addEventListener('submit', async (e) => {
     e.preventDefault();
-    collect();
     const status = box.querySelector('.hp-status');
+    const wrong = wrongBox();
+    if (wrong) { setStatus(status, wrong.error, 'error'); wrong.input.focus(); return; }
+    collect();
     const blank = profiles.findIndex((p) => !p.name);
     if (blank !== -1) { setStatus(status, 'Every hunter needs a name.', 'error'); box.querySelectorAll('fieldset.acct-hunter')[blank].querySelector('[name=name]').focus(); return; }
     setStatus(status, 'Saving…');

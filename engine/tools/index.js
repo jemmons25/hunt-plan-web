@@ -198,7 +198,7 @@ export function createTools(slug, records) {
       rows: related,
       visibleRows,
       hiddenCount: Math.max(0, related.length - visibleRows.length),
-      totalTags: related.reduce((sum, row) => sum + core.tagsValue(row.hunt.tagsAuthorized2026), 0),
+      totalTags: related.reduce((sum, row) => sum + core.tagsValue(core.currentTags(row.hunt)), 0),
       preview: (row) => ({
         target: pack.targetPointsDisplay(row.hunt, res),
         random: pack.randomOddsSummaryForHunt(row.hunt, res),

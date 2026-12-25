@@ -8,6 +8,7 @@
 // `left`, and the finder offers to show those hunts too, marked "Not published by <agency>".
 // Word-for-word copies from the planner are named above each block (planner/normalize.js, planner/models/common.js).
 
+import { isOpenDraw, nextOf, spellMonths } from './hunt-deadline.js';
 import { REPORTS, LAND_OPTIONS, WAIT_OPTIONS, figures, reportFits, reportWords } from './finder-reports.js';
 
 /* ------------------------------------------------------------ words -- */
@@ -145,8 +146,26 @@ export function wordRanges(text, year) {
   const t = String(text || '');
   const y = Number((/\b(20\d\d)\b/.exec(t) || [])[1]) || Number(year) || 2026;
   if (/^no closed season$/i.test(t.trim())) return [{ start: Date.UTC(y, 6, 1) / 86400000, end: Date.UTC(y + 1, 5, 30) / 86400000 }];
+  return yearRanges(t, y);
+}
+
+/**
+ * Alaska's regulation book runs July 1 to June 30, so a date it prints with no year before July ("Mar 1 – June 15" in the
+ * 2026-2027 book) is in the book's second year.
+ */
+export function bookRanges(text, year) {
+  if (/\b20\d\d\b/.test(String(text || ''))) return wordRanges(text, year);
+  return wordRanges(text, year).map((r) => {
+    const [a, b] = [r.start, r.end].map((d) => new Date(d * 86400000));
+    if (a.getUTCMonth() >= 6) return r;
+    return { start: Date.UTC(a.getUTCFullYear() + 1, a.getUTCMonth(), a.getUTCDate()) / 86400000, end: Date.UTC(b.getUTCFullYear() + 1, b.getUTCMonth(), b.getUTCDate()) / 86400000 };
+  });
+}
+
+/** The same, where `y` is the year of the dates that print none. A printed year belongs to the dates beside it: "Aug. 15 - Dec. 31, 2026 and Jan. 1 - Mar. 31, 2027". */
+export function yearRanges(text, y) {
+  const t = spellMonths(text);
   if (!/\b20\d\d\b/.test(t)) return textRanges(t, y);
-  // A printed year belongs to the dates beside it: "Aug. 15 - Dec. 31, 2026 and Jan. 1 - Mar. 31, 2027".
   const out = [];
   for (const m of t.matchAll(YEAR_RANGE)) {
     const [d1, d2] = [Number(m[2]), Number(m[5] || m[2])];
@@ -169,6 +188,13 @@ export function isoRanges(list) {
     if (a !== null && b !== null) out.push({ start: a, end: b });
   }
   return out;
+}
+
+/** An app hunt's own list of open windows (`season_windows`), as day ranges; null when it has none. */
+export function windowRanges(d) {
+  const w = d && (d.season_windows || d.seasonWindows);
+  const r = Array.isArray(w) ? isoRanges(w.map((x) => ({ open: x && x.start, close: x && x.end }))) : [];
+  return r.length ? r : null;
 }
 
 /* ---------------------------------------------------- the bag limit -- */
@@ -200,7 +226,9 @@ export const KIND_WORDS = { draw: 'Drawn hunt', general: 'General season' };
 /** The kind group a filter uses: "draw", "general" or "other" (registration, Tier II, …); null when not stated. */
 export const kindGroup = (kind) => (!kind ? null : kind === 'draw' || kind === 'general' ? kind : 'other');
 
-const tagKey = (d) => Object.keys(d || {}).filter((k) => /^tagsAuthorized\d{4}$/.test(k)).sort().pop();
+const newestKey = (d, stem) => Object.keys(d || {}).filter((k) => k.startsWith(stem) && /^\d{4}$/.test(k.slice(stem.length)) && d[k] !== null).sort().pop();
+/** The newest year's value of a field the app names by year: newestField(details, 'residentTags') → residentTags2027. */
+export const newestField = (d, stem) => { const k = newestKey(d, stem); return k ? d[k] : undefined; };
 
 /**
  * An Oregon or Idaho hunt (public row from /data/<state>/<year>.json, paid fields merged when entitled).
@@ -208,10 +236,9 @@ const tagKey = (d) => Object.keys(d || {}).filter((k) => /^tagsAuthorized\d{4}$/
  */
 export function fromAppHunt(h, state) {
   const d = h.details || {};
-  const tk = tagKey(d);
-  const total = isNum(h.tags) ? h.tags : tk ? toNum(d[tk]) : null;
-  const iso = isoRanges([{ open: h.seasonStart || d.seasonStart, close: h.seasonEnd || d.seasonEnd }, ...(Array.isArray(d.seasonDates) ? d.seasonDates : [])]);
-  const ranges = iso.length ? iso : textRanges(d.seasonDatesText || '', h.year);
+  const total = isNum(h.tags) ? h.tags : toNum(newestField(d, 'tagsAuthorized'));
+  const iso = windowRanges(d) || isoRanges([{ open: h.seasonStart || d.seasonStart, close: h.seasonEnd || d.seasonEnd }, ...(Array.isArray(d.seasonDates) ? d.seasonDates : [])]);
+  const ranges = iso.length ? iso : yearRanges(d.seasonDatesText || '', h.year);
   const closedNR = typeof d.closedToNonresidents === 'boolean' ? d.closedToNonresidents : null;
   const weapon = h.weapon || d.weaponType || null;
   const w = weaponClasses(weapon);
@@ -234,7 +261,7 @@ export function fromAppHunt(h, state) {
     months: monthsOf(ranges),
     seasonStart: ranges.length ? Math.min(...ranges.map((r) => r.start)) : null,
     kind,
-    tags: { total, R: toNum(d.residentTags2026), NR: toNum(d.nonResidentTags2026) },
+    tags: { total, R: toNum(d[`residentTags${h.year}`]), NR: toNum(d[`nonResidentTags${h.year}`]) },
     closedNR,
     open: { R: h.residency !== 'nonresident', NR: h.residency === 'resident' || closedNR === true || h.nrNote ? false : true },
     youth: typeof d.isYouth === 'boolean' ? d.isYouth : null,
@@ -317,19 +344,22 @@ export function parseWesternSavedId(id) {
  * A western state's Hunt Finder row (dist/data/w/<slug>/index.json, src/western-emit.mjs huntFinderRow).
  * `index` is the whole file (its `deadlines` map and `agency`), `state` = { slug, name, agency, hasPoints }.
  */
-export function fromWesternRow(row, index, state) {
+export function fromWesternRow(row, index, state, { twin = false } = {}) {
   const dated = isoRanges(row.season);
-  const ranges = dated.length ? dated : wordRanges(row.stext, row.year);
+  const ranges = dated.length ? dated : (state.slug === 'alaska' ? bookRanges : wordRanges)(row.stext, row.year);
   const w = weaponClasses(row.weapon);
-  const deadlines = (row.draws || []).map((id) => ({ id, ...((index && index.deadlines && index.deadlines[id]) || {}) }));
+  // `due`: a closing date the agency prints for this hunt alone; it wins over the drawing's (src/western-emit.mjs).
+  const deadlines = (row.draws || []).map((id) => ({ id, ...((index && index.deadlines && index.deadlines[id]) || {}), ...(row.due && row.due[id] ? { close: row.due[id], closeTime: null } : {}) }));
   const t = row.tags || {};
   const closedNR = typeof row.closedNR === 'boolean' ? row.closedNR : null;
   const open = row.open && typeof row.open === 'object' ? row.open : { R: true, NR: closedNR === true ? false : null };
   return {
-    key: `${state.slug}|${row.code}`,
+    // A number used again for a later season is another hunt: its key and id carry the year.
+    key: `${state.slug}|${row.code}${twin ? `@${row.year}` : ''}`,
     slug: state.slug,
     source: 'western',
-    id: westernSavedId(state.slug, row.code),
+    id: `${westernSavedId(state.slug, row.code)}${twin ? `@${row.year}` : ''}`,
+    twin,
     code: String(row.hunt_id || row.code),
     urlCode: row.code,
     codes: [...new Set([normCode(row.hunt_id), normCode(row.code)].filter(Boolean))],
@@ -360,6 +390,7 @@ export function fromWesternRow(row, index, state) {
     how: { R: (row.how && row.how[0]) ?? null, NR: (row.how && row.how[1]) ?? null },
     say: { R: (row.say && row.say[0]) ?? null, NR: (row.say && row.say[1]) ?? null },
     limits: Array.isArray(row.lim) ? row.lim : [],
+    noDraw: row.nd || null,
     seasonWords: row.stext || null,
     pointsKnown: Array.isArray(row.ps),
     points: westernPoints(row, index),
@@ -371,10 +402,34 @@ export function fromWesternRow(row, index, state) {
     deadlines,
     year: row.year ?? null,
     current: row.current !== false,
+    drawOver: false,
+    seasonYear: null,
     agency: (index && index.agency) || state.agency || null,
-    href: `/${state.slug}/hunts/${encodeURIComponent(row.code)}/`,
+    // A twin's own dates are further down the page of the number both seasons share.
+    href: `/${state.slug}/hunts/${encodeURIComponent(row.code)}/${twin ? '#other-years:~:text=Other%20years' : ''}`,
     raw: row,
   };
+}
+
+/** "2026-27 season" where the agency's book covers a hunting year (Alaska, New Mexico), else "2026 season". */
+export const seasonYearWords = (slug, year) => (!Number(year) ? null : ['alaska', 'new-mexico'].includes(slug) ? `${year}-${String((Number(year) + 1) % 100).padStart(2, '0')} season` : `${year} season`);
+
+/** The last open day of a record (YYYY-MM-DD), or null when no dates are printed. */
+export const lastOpenDay = (F) => (F.ranges.length ? new Date(Math.max(...F.ranges.map((r) => r.end)) * 86400000).toISOString().slice(0, 10) : null);
+
+/**
+ * The hunts of one western state to search: { records, older }. This year's list, and the earlier years' hunts whose
+ * season is not over on `today`, each with its season year when the state's list holds more than one. `past` keeps every
+ * earlier hunt with dates (a month of the calendar can lie behind us). `older` counts the ones left out.
+ */
+export function statePool(index, info, { today, past = false } = {}) {
+  const now = index.hunts.filter((r) => r.current !== false).map((r) => fromWesternRow(r, index, info));
+  const before = [...index.hunts.filter((r) => r.current === false).map((r) => fromWesternRow(r, index, info)), ...(index.earlier || []).map((r) => fromWesternRow(r, index, info, { twin: true }))];
+  const kept = before.filter((F) => F.ranges.length && (past || lastOpenDay(F) >= today));
+  for (const F of kept) F.drawOver = true;
+  const records = [...now, ...kept];
+  if (new Set(records.map((F) => F.year)).size > 1) for (const F of records) F.seasonYear = seasonYearWords(info.slug, F.year);
+  return { records, older: before.filter((F) => !F.twin).length - kept.filter((F) => !F.twin).length, kept: kept.length };
 }
 
 /* --------------------------------------------------------- deadlines -- */
@@ -384,17 +439,21 @@ const RES_CODE = { resident: 'R', nonresident: 'NR' };
 /** The hunt's application deadlines for a residency ('' = both), sorted, as { id, name, close, closeTime }. */
 export function deadlinesFor(F, residency = '') {
   const r = RES_CODE[residency] || null;
-  // A tag that is simply bought has a sale that ends, not an application deadline.
-  if (r && F.how && F.how[r] === 'otc') return [];
+  // A tag that is simply bought, or had from a landowner or an operator, has no application deadline.
+  if (r && ((F.how && F.how[r] === 'otc') || F.noDraw === r)) return [];
+  // The main and second drawings only: never a landowner, points, raffle, leftover or sale date (hunt-deadline.js).
   return (F.deadlines || [])
-    .filter((d) => d.close && !/over the counter/i.test(d.kind || '') && (!r || residencyMatches(d.residency, r)))
+    .filter((d) => d.close && isOpenDraw(d) && (!r || residencyMatches(d.residency, r)))
     .sort((a, b) => a.close.localeCompare(b.close));
 }
 
-/** The next deadline on or after `today` (YYYY-MM-DD), or null. */
+/** The next deadline on or after `today` (YYYY-MM-DD), or null: the main drawing's, else the second one's. */
 export function nextDeadline(F, residency, today) {
-  return deadlinesFor(F, residency).find((d) => d.close >= today) || null;
+  return nextOf(deadlinesFor(F, residency), today);
 }
+
+/** "for 2027 hunts" when a deadline is for a later season than the hunt's own dates, else ''. */
+export const laterWords = (d, F) => (Number(d.seasonYear) > Number(F.year) ? `for ${d.seasonYear} hunts` : '');
 
 /** today (YYYY-MM-DD) + n days. */
 export function addDays(today, n) {
@@ -546,6 +605,13 @@ export function westernPaidView(paid, state) {
   };
 }
 
+/** Animals an agency has seasons for that HuntPlan's list leaves out, with the agency's own page of them. */
+export const NOT_LISTED = {
+  idaho: { groups: ['wolf', 'mountain lion'], text: 'Idaho’s wolf and mountain lion seasons aren’t in HuntPlan’s list yet, so none show here. That doesn’t mean there is no season.', href: 'https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf', link: 'See them in Idaho Fish and Game’s big game rules (PDF)' },
+};
+/** The notes to show for the animals and states searched ([] states = all). */
+export const notListed = (groups, states) => Object.entries(NOT_LISTED).filter(([slug, x]) => (!states.length || states.includes(slug)) && x.groups.some((g) => groups.includes(g))).map(([, x]) => x);
+
 /* ------------------------------------------------------------ filters -- */
 
 export const RES_OPTIONS = { resident: 'Resident', nonresident: 'Open to nonresidents', 'closed-nr': 'Closed to nonresidents' };
@@ -558,16 +624,37 @@ export const SORTS = { code: 'Hunt code', name: 'Hunt name', season: 'Season sta
 export const reportSort = (sort) => (/^rep:/.test(sort || '') && REPORTS[sort.slice(4)] ? sort.slice(4) : null);
 
 /** Filters that read Pro (paid) figures. */
-export const PAID_FILTERS = ['strategy', 'fit', 'minChance', 'maxPtsNeeded', 'minHarvest', 'minPublic', 'trophy', 'rep', 'grade'];
+export const PAID_FILTERS = ['strategy', 'fit', 'drew', 'minChance', 'maxPtsNeeded', 'minHarvest', 'minPublic', 'trophy', 'rep', 'grade'];
 
 /** Defaults; list filters are arrays. */
 export function emptyFilters() {
   return { cat: '', land: '', wait: '', minDays: '', grade: '', rep: {}, code: '', states: [], species: '', weapons: [], res: '', unit: '', months: [], kind: '', minTags: '', maxTags: '', minNRTags: '', youth: '', deadline: '', unpublished: false,
-    home: '', held: {}, bag: '', alone: false, apart: false, strategy: '', fit: '', pts: '', minChance: '', maxPtsNeeded: '', minHarvest: '', minPublic: '', trophy: '', sort: 'code', dir: '' };
+    home: '', held: {}, bag: '', alone: false, apart: false, strategy: '', fit: '', drew: '', nodraw: false, ym: '', pts: '', minChance: '', maxPtsNeeded: '', minHarvest: '', minPublic: '', trophy: '', sort: 'code', dir: '' };
 }
 
-/** More than any agency's table goes to (Arizona bison reaches 47). */
-export const POINTS_MAX = 60;
+/** One limit for every points box on the site, the one My Points uses. No agency's table goes past it. */
+export const POINTS_MAX = 99;
+/** What is wrong with typed points, in words, or '' when they can be used (or the box is empty). */
+export function pointsProblem(v) {
+  const t = String(v ?? '').trim();
+  if (!t) return '';
+  if (!/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(t)) return `“${t.slice(0, 20)}” is not a number. Type your points as a number from 0 to ${POINTS_MAX}.`;
+  if (Number(t) < 0) return `Points can’t be below 0. Type a number from 0 to ${POINTS_MAX}.`;
+  if (Number(t) > POINTS_MAX) return `${t.slice(0, 20)} is more points than any state gives. Type a number from 0 to ${POINTS_MAX}.`;
+  return '';
+}
+/** Draw results in bands, best to worst (/draw-odds/ draws them; a link from a bar brings one here as `drew`). */
+export const DREW_OPTIONS = { all: 'Everyone drew', over50: 'Over 50% drew', mid: '10% to 50% drew', under10: 'Under 10% drew', nobody: 'Nobody drew', none: 'No figure' };
+const MONTH_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/** "2026-10" → "October 2026". */
+export const ymWords = (ym) => `${MONTH_FULL[Number(ym.slice(5)) - 1]} ${ym.slice(0, 4)}`;
+/** True when one of the day ranges has a day in the month "YYYY-MM". */
+export function openInMonth(ranges, ym) {
+  const [y, m] = ym.split('-').map(Number);
+  const from = Date.UTC(y, m - 1, 1) / 86400000;
+  const to = Date.UTC(y, m, 0) / 86400000;
+  return ranges.some((r) => r.start <= to && r.end >= from && r.end >= r.start);
+}
 
 const list = (v) => String(v || '').split(',').map((x) => x.trim()).filter(Boolean);
 const numStr = (v, max = 100000) => {
@@ -610,7 +697,10 @@ export function parseFilters(params, states = []) {
   f.apart = get('apart') === '1';
   f.strategy = ['now', 'soon', 'long', 'second'].includes(get('strategy')) ? get('strategy') : '';
   f.fit = ['general', 'likely', 'possible', 'longshot', 'ask', 'unknown'].includes(get('fit')) ? get('fit') : '';
-  f.pts = numStr(get('pts'), POINTS_MAX);
+  f.drew = DREW_OPTIONS[get('drew')] ? get('drew') : '';
+  f.nodraw = get('nodraw') === '1';
+  f.ym = /^20\d\d-(0[1-9]|1[0-2])$/.test(get('ym')) ? get('ym') : '';
+  f.pts = pointsProblem(get('pts')) ? '' : numStr(get('pts'), POINTS_MAX);
   f.minChance = numStr(get('minChance'), 100);
   f.maxPtsNeeded = numStr(get('maxPtsNeeded'), POINTS_MAX);
   f.minHarvest = numStr(get('minHarvest'), 100);
@@ -685,6 +775,7 @@ export const FILTER_TESTS = [
     return !u || F.units.some((x) => { const y = x.toLowerCase(); return y.startsWith(u) || bareUnit(y).startsWith(u); });
   }],
   ['months', 'Season months', (F, v) => (F.months.length ? F.months.some((m) => v.includes(m)) : SKIP('No season dates printed'))],
+  ['ym', 'Open in the month', (F, v) => (F.ranges.length ? openInMonth(F.ranges, v) : SKIP('No season dates printed'))],
   ['kind', 'Kind of hunt', (F, v) => {
     const groups = (F.kinds && F.kinds.length ? F.kinds : [F.kind]).map(kindGroup).filter((g) => g !== null);
     return groups.length ? groups.includes(v) : SKIP('Kind of hunt not stated');
@@ -720,16 +811,18 @@ export const FILTER_TESTS = [
   ['minDays', 'Season length', (F, v) => { const n = seasonDays(F.ranges); return n === null ? SKIP('No season dates printed') : n >= Number(v); }],
   ['grade', 'Agency rating', (F, v, f, ctx) => (v.startsWith(`${F.slug}|`) ? paidTest(F, ctx, (P) => P.grades.some((g) => v === `${F.slug}|${g}`)) : false)],
   ['strategy', 'Draw strategy', (F, v, f, ctx) => (ctx.strategy ? paidTest(F, ctx, () => ctx.strategy(F, v)) : true)],
+  // The bar a hunt stands in on /draw-odds/, worked out by that page's own code (ctx.drew).
+  ['drew', 'Last draw result', (F, v, f, ctx) => paidTest(F, ctx, () => (ctx.drew ? ctx.drew(F) === v : SKIP('Draw results are not loaded')))],
+  // Only a hunt with a printed or worked-out percent can pass; `nodraw` (from Search) also keeps the ones with no drawing.
   ['minChance', 'Draw chance at my points', (F, v, f, ctx) => paidTest(F, ctx, (P) => {
-    if (ctx.fit) { // the finder's own reading: a hunt with no drawing stays in, as in the app
+    if (ctx.fit) {
       const x = ctx.fit(F);
-      if (x.group === 'general') return true;
-      if (x.group === 'ask') return { pending: 'Enter your points to see your level.' };
-      if (x.pct === null) return x.group === 'likely' && Number(v) <= 50 ? true : SKIP('No draw figure at your points');
-      return x.pct >= Number(v);
+      if (x.group === 'general') return f.nodraw ? true : SKIP('No drawing, so there is no draw chance');
+      if (x.group === 'ask') return SKIP('Enter your points to see your level');
+      return isNum(x.pct) ? x.pct >= Number(v) : SKIP('No draw figure at your points');
     }
     const c = P.chance(f.res === 'nonresident' || f.res === 'closed-nr' ? 'nonresident' : 'resident', f.pts);
-    if (c && c.status === 'points_not_entered') return { pending: 'Enter your points to see your level.' };
+    if (c && c.status === 'points_not_entered') return SKIP('Enter your points to see your level');
     if (!c || c.pct === null || c.pct === undefined) return SKIP(c ? c.words : 'No draw figures');
     return c.pct >= Number(v);
   })],
@@ -777,7 +870,9 @@ const active = (k, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Obje
  * Each kept row is { F, notes: [{ key, label, reason }] }.
  */
 export function applyFilters(all, f, ctx) {
-  const tests = [...FILTER_TESTS.filter(([k]) => active(k, f[k])).map(([k, label, test]) => [k, label, test, f[k]]),
+  // A draw result is read for one residency in each state, and by the drawing's own rules on who may enter.
+  const byDraw = f.drew ? ['res', 'home', 'youth'] : [];
+  const tests = [...FILTER_TESTS.filter(([k]) => active(k, f[k]) && !byDraw.includes(k)).map(([k, label, test]) => [k, label, test, f[k]]),
     ...Object.entries(f.rep || {}).map(([k, range]) => [`rep.${k}`, REPORTS[k].label, reportTest(k), range])];
   const left = new Map();
   const locked = {};

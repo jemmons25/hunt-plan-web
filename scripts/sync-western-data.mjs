@@ -32,7 +32,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { CROSS_STATE, codeSlug } from '../src/western-slugs.mjs';
-import { PAID_EXTRA_RE, PAID_PLANNER_KEYS, PAID_QUOTA_RE, isPaidFeatureKey } from '../src/western-fields.mjs';
+import { PAID_EXTRA_RE, PAID_PLANNER_KEYS, PAID_QUOTA_RE, TAGS_IN_WORDS, isPaidFeatureKey } from '../src/western-fields.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const APP_FILES = ['hunts', 'odds', 'draws', 'regulations', 'glossary'];
@@ -250,6 +250,8 @@ export function mergeLines(lines) {
   let tagsAsPrinted = null;
   if (blankText(tags[0])) {
     const printed = lines.map((l) => {
+      // The line's own words for its tags ("up to 25", Alaska) stand first.
+      if (typeof l.tags_as_printed === 'string' && TAGS_IN_WORDS.test(l.tags_as_printed)) return l.tags_as_printed.trim();
       const q = l.quota && typeof l.quota === 'object' ? l.quota : null;
       if (!q || q.kind !== 'unlimited') return null;
       const p = q.number_as_printed ?? q.printed ?? null;

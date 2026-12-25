@@ -1,0 +1,97 @@
+{
+  "state": "nevada",
+  "checked": "2026-12-25",
+  "items": [
+    {
+      "cost_ids": [
+        "NV-APP-TURKEY",
+        "NV-APP-TURKEY-GAME-TAG"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "Only the nonrefundable fees are charged at the time of application.",
+      "source_url": "https://www.eregulations.com/assets/docs/guides/26NVSG_LR.pdf",
+      "page": 40
+    },
+    {
+      "cost_ids": [
+        "NV-APP-BG",
+        "NV-APP-ELK-DAMAGE",
+        "NV-APP-GAME-TAG",
+        "NV-APP-PROCESSING",
+        "NV-APP-SILVER-STATE",
+        "NV-APP-PIW",
+        "NV-POINT-ONLY"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "Application fees are non-refundable and must be paid for every application submitted.",
+      "source_url": "https://www.eregulations.com/assets/docs/resources/NV/26NVBG_LR3.pdf",
+      "page": 9,
+      "note": "The fee table is headed \"Application Fees (Nonrefundable)\" (p.6). The $1 processing fee is nonrefundable under NAC 502.118(3)."
+    },
+    {
+      "cost_ids": [
+        "NV-LIC-HUNT-R"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": true,
+      "quote": "An applicant who fails to obtain a tag may request a refund of the fee for his/her hunting license if the license is not a combined hunting and fishing license",
+      "source_url": "https://www.eregulations.com/assets/docs/resources/NV/26NVBG_LR3.pdf",
+      "page": 12,
+      "note": "Hunter's choice: buy with the application (earns a bonus point if not drawn) or choose to buy only if drawn (no bonus point). The refund must be requested: license bought only to apply, no hunting done, received by the last weekday of August; the bonus point is then lost."
+    },
+    {
+      "cost_ids": [
+        "NV-LIC-COMBO-R",
+        "NV-LIC-YOUTH-R",
+        "NV-LIC-COMBO-NR",
+        "NV-LIC-YOUTH-NR"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "if the license is not a combined hunting and fishing license",
+      "source_url": "https://www.eregulations.com/assets/docs/resources/NV/26NVBG_LR3.pdf",
+      "page": 12,
+      "note": "These are combination licenses, so the refund does not apply. Every nonresident license sold for this is a combination license, so a nonresident's $155 is spent even if not drawn, unless they choose \"only if successful\", which earns no bonus point."
+    },
+    {
+      "cost_ids": [
+        "NV-TAG-MULE-DEER-R",
+        "NV-TAG-MULE-DEER-NR",
+        "NV-TAG-PRONGHORN-R",
+        "NV-TAG-PRONGHORN-NR",
+        "NV-TAG-BLACK-BEAR-R",
+        "NV-TAG-BLACK-BEAR-NR",
+        "NV-TAG-BIGHORN-SHEEP-R",
+        "NV-TAG-BIGHORN-SHEEP-NR",
+        "NV-TAG-MOUNTAIN-GOAT-R",
+        "NV-TAG-MOUNTAIN-GOAT-NR",
+        "NV-TAG-ELK-R",
+        "NV-TAG-ELK-ANTLERED-NR",
+        "NV-TAG-ELK-ANTLERLESS-NR",
+        "NV-TAG-MOOSE-R",
+        "NV-TAG-GUIDED-DEER-NR",
+        "NV-TAG-TURKEY-R",
+        "NV-TAG-TURKEY-NR"
+      ],
+      "charged": "only if drawn",
+      "refundable_if_not_drawn": null,
+      "quote": "The following fees will be collected after the draw, if awarded:",
+      "source_url": "https://www.eregulations.com/assets/docs/guides/26NVSG_LR.pdf",
+      "page": 40,
+      "note": "Printed for turkey (\"• Tag fee\"). The big game booklet text in the repo does not repeat the sentence; same online system. If a card fails, successful applicants have seven days to fix it before the tag goes to an alternate."
+    },
+    {
+      "cost_ids": [
+        "NV-TAG-LION-R",
+        "NV-TAG-LION-NR"
+      ],
+      "charged": "at purchase",
+      "refundable_if_not_drawn": null,
+      "quote": "Tags for all game species, except mountain lion, are awarded through a random, computerized tag draw process",
+      "source_url": "https://www.eregulations.com/assets/docs/resources/NV/26NVBG_LR3.pdf",
+      "page": 6
+    }
+  ]
+}

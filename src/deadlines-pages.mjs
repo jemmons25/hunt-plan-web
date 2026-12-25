@@ -15,6 +15,7 @@
 // date and never becomes an event. Draw records hold no paid fields (no odds, counts or history).
 // Agency file names are linked through data/western/draw-sources.json (scripts/sync-draw-sources.mjs).
 
+import { plainNote, sourceLabel } from './source-names.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,6 +23,7 @@ import { SITE } from '../site.config.mjs';
 import { esc, pageHead, crumbs } from './layout.mjs';
 import { HUNTS_CSS, fmtDate } from './hunt-common.mjs';
 import { westernState } from './western-data.mjs';
+import { citedUrls } from './western-fields.mjs';
 import { CROSS_STATE, codeSlug } from './western-slugs.mjs';
 import { appData } from './guide-pages.mjs';
 import { agencyName, agencyShortName } from './western-agency.mjs';
@@ -43,16 +45,22 @@ const blank = (v) => v == null || v === '' || (Array.isArray(v) && !v.length) ||
 // QA's banned-word scan (scripts/qa.mjs) is for our own placeholder text. Agency quotes are verbatim and may print
 // "TBD" or "NA"; verbatim text is marked data-verbatim so the scan skips it.
 const BANNED = /\b(TBD|TODO|FIXME|undefined|NaN|null)\b/;
-const txt = (s) => (BANNED.test(String(s)) ? `<span data-verbatim>${esc(s)}</span>` : esc(s));
+const txt = (s) => {
+  const t = plainNote(s); // our own notes may name a field or a saved file
+  return BANNED.test(t) ? `<span data-verbatim>${esc(t)}</span>` : esc(t);
+};
 const quote = (s) => `<q data-verbatim>${esc(s)}</q>`;
 
 // ---------------------------------------------------------------------------
 // Data
 
 let sourcesDoc;
-function sourceFiles(slug) {
+const ownUrls = new Map();
+/** { file: { url, title } } of a state's cited files; a page kept outside the source record has its address in the cite itself. */
+export function sourceFiles(slug) {
   if (sourcesDoc === undefined) sourcesDoc = existsSync(DRAW_SOURCES) ? JSON.parse(readFileSync(DRAW_SOURCES, 'utf8')) : null;
-  return (sourcesDoc && sourcesDoc.states && sourcesDoc.states[slug] && sourcesDoc.states[slug].files) || {};
+  if (!ownUrls.has(slug)) ownUrls.set(slug, Object.fromEntries(Object.entries(citedUrls((westernState(slug) || {}).draws || [])).map(([f, x]) => [f, { url: x.url, title: null, published: null, retrieved_utc: x.read }])));
+  return { ...ownUrls.get(slug), ...((sourcesDoc && sourcesDoc.states && sourcesDoc.states[slug] && sourcesDoc.states[slug].files) || {}) };
 }
 
 // Short agency names for the calendar's narrow cells (the draw pages use the full name from the manifest).
@@ -60,6 +68,9 @@ const AGENCY_SHORT = { AK: 'ADF&G', AZ: 'AZGFD', CA: 'CDFW', CO: 'CPW', ID: 'IDF
 
 const RES_LABEL = { R: 'Residents', NR: 'Nonresidents', both: 'Residents and nonresidents' };
 export const resLabel = (r) => RES_LABEL[r] || r || '';
+
+/** Dates in a draw record that are not a date for a hunter: the day a price was read, and season tables (hunts have them). */
+export const NOT_EVENTS = /date_read$|^season_\d+_statewide\.|\.worked_out\./;
 
 /** Labels for the record's date fields, in calendar order. */
 export const DATE_FIELDS = [
@@ -163,7 +174,7 @@ export function drawDates(rec) {
     if (top === 'more_dates') label = 'More dates';
     if (ctx.part && (top === 'periods' || top === 'codes')) label = `${ctx.part}: ${label.toLowerCase()}`;
     const printed = v.as_printed ?? v.text ?? null;
-    const notes = [ctx.partNote, v.note, v.year_basis, v.year_note, v.reason, v.status && v.status !== 'published' ? v.status : null, v.time_printed ? `Time as printed: ${v.time_printed}` : null].filter((x) => typeof x === 'string' && x);
+    const notes = [ctx.partNote, v.note, v.year_basis, v.year_note, v.reason, v.status && v.status !== 'published' ? v.status : null, v.time_printed ? `Time as printed: ${v.time_printed}` : null].filter((x) => typeof x === 'string' && x).map(plainNote);
     let cites = arr(v.source).length ? arr(v.source) : isObj(v.source) ? [v.source] : [];
     if (!cites.length) cites = citesFor(rec, fieldKey);
     if (!cites.length && top !== fieldKey) cites = citesFor(rec, top);
@@ -171,7 +182,7 @@ export function drawDates(rec) {
     out.push({ path: path.join('.'), field: fieldKey, label, date: v.date, time: v.time || null, time_zone: v.time_zone || null, printed, notes, cites, lastPublished: lpInfo });
   };
   walk(rec, [], {});
-  return out;
+  return out.filter((d) => !NOT_EVENTS.test(d.path));
 }
 
 /**
@@ -352,7 +363,7 @@ const KEY_LABEL = {
 export const humanize = (k) =>
   KEY_LABEL[k] ||
   String(k)
-    .replace(/_/g, ' ')
+    .replace(/[_.]/g, ' ')
     .replace(/\bnr\b/gi, 'nonresident')
     .replace(/^\w/, (c) => c.toUpperCase());
 
@@ -362,7 +373,7 @@ const fmtDay = (iso) => fmtDate(iso) || iso;
 function cite(c, ctx) {
   if (!isObj(c)) return txt(String(c));
   const f = c.file ? ctx.files[c.file] : null;
-  const name = (f && f.title) || c.file || 'Source';
+  const name = (f && f.title) || (c.file ? sourceLabel(c.file) : 'Source');
   const link = f && f.url ? `<a href="${esc(f.url)}" rel="noopener">${esc(name)}</a>` : esc(name);
   const page = c.page != null && c.page !== '' ? `, p. ${esc(c.page)}` : '';
   const q = c.quote || c.line;
@@ -512,10 +523,10 @@ function calendarRow(st, rec, anchor, ctx) {
   // printed, the way /<slug>/draws/ shows them.
   const undatedExtra = DATE_FIELDS.filter(([k]) => !CALENDAR_COLUMNS.includes(k) && isObj(rec[k]) && !(typeof rec[k].date === 'string' && ISO.test(rec[k].date)) && !blank(rec[k].as_printed ?? rec[k].text ?? rec[k].note ?? rec[k].reason));
   const srcUrls = [];
-  for (const d of dates) for (const c of d.cites) if (c.file && ctx.files[c.file] && !srcUrls.some((u) => u.url === ctx.files[c.file].url)) srcUrls.push({ url: ctx.files[c.file].url, title: ctx.files[c.file].title || c.file });
+  for (const d of dates) for (const c of d.cites) if (c.file && ctx.files[c.file] && !srcUrls.some((u) => u.url === ctx.files[c.file].url)) srcUrls.push({ url: ctx.files[c.file].url, title: ctx.files[c.file].title || sourceLabel(c.file) });
   if (!srcUrls.length) {
     const c = firstCite(rec);
-    if (c && ctx.files[c.file]) srcUrls.push({ url: ctx.files[c.file].url, title: ctx.files[c.file].title || c.file });
+    if (c && ctx.files[c.file]) srcUrls.push({ url: ctx.files[c.file].url, title: ctx.files[c.file].title || sourceLabel(c.file) });
   }
   return {
     sort: sd,
@@ -601,6 +612,7 @@ ${pageHead('Deadlines', 'Draw deadlines in every state', `See what is open, what
   <div class="info-card dl-cal"><h3>Put the dates in your calendar</h3>
   <p>One all-day event for each published date, with the agency source in every event.</p>
   <p>${states.length ? '<a class="btn btn-sm btn-accent" href="/deadlines/all.ics" download>All states (.ics)</a>' : ''}</p>
+  <p><a class="btn btn-sm btn-ghost btn-ghost-dark" href="/calendar/">See these dates on a calendar</a></p>
   <ul class="link-list dl-ics">${icsLinks}</ul></div>
   </div>
   <h2 class="h-sub" id="dated">Every published date, in order</h2>

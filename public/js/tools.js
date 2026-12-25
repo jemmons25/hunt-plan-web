@@ -530,13 +530,13 @@ function overlapView(view) {
       <div class="tool-chips">${r.visibleRows.map((row) => {
         const item = row.hunt;
         const on = sel && sel.hunt.huntNumber === item.huntNumber;
-        return `<button type="button" class="tool-chip${on ? ' is-on' : ''}" aria-pressed="${!!on}" data-ov="${esc(item.huntNumber)}"><strong>${esc(item.huntNumber)}</strong><span>${esc(item.species || 'Species')} · ${esc(item.bagLimit || 'Bag N/A')}</span><span>${esc(core.displayWeaponType(item.weaponType))} · ${esc(item.tagsAuthorized2026 || NA)} tags · ${esc(row.overlapDays ? `${row.overlapDays}d` : 'date match')}</span></button>`;
+        return `<button type="button" class="tool-chip${on ? ' is-on' : ''}" aria-pressed="${!!on}" data-ov="${esc(item.huntNumber)}"><strong>${esc(item.huntNumber)}</strong><span>${esc(item.species || 'Species')} · ${esc(item.bagLimit || 'Bag N/A')}</span><span>${esc(core.displayWeaponType(item.weaponType))} · ${esc(core.currentTags(item) || NA)} tags · ${esc(row.overlapDays ? `${row.overlapDays}d` : 'date match')}</span></button>`;
       }).join('')}</div>
       ${r.hiddenCount ? `<p class="small">+${r.hiddenCount} more lower-priority overlaps hidden to keep this section clean.</p>` : ''}
       ${sel ? `<div class="paid-panel tool-preview"><p class="tool-hunt">${huntTitle(view, sel.hunt)}</p>${facts([
         field('Why it shows', sel.matchType || 'Season / area overlap'),
         field('Season overlap', sel.overlapDays ? `${sel.overlapDays} day${sel.overlapDays === 1 ? '' : 's'}` : NA),
-        field('2026 tags', sel.hunt.tagsAuthorized2026 || NA),
+        field(`${core.currentTagsYear(sel.hunt)} tags`, core.currentTags(sel.hunt) || NA),
         field('Bag limit', sel.hunt.bagLimit || NA),
         field('Weapon', core.displayWeaponType(sel.hunt.weaponType)),
         field('Season', sel.hunt.seasonDatesText || NA),

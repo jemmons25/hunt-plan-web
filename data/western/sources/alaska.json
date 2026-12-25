@@ -2,10 +2,12 @@
  "slug": "alaska",
  "st": "AK",
  "app": {
-  "commit": "b246335290f9444cbc4357bdd4eca1b1beee21bd"
+  "commit": "de721ada8af91dc9217987015fb9b362b1a3c853"
  },
  "count": 866,
- "missing": [],
+ "missing": [
+  "ADF&G undersubscribed hunts page"
+ ],
  "files": {
   "2026-2027-draw-supplement.pdf": {
    "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2026-2027-draw-supplement.pdf",

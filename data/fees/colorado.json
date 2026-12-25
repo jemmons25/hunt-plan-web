@@ -1,0 +1,150 @@
+{
+  "state": "colorado",
+  "checked": "2026-12-25",
+  "items": [
+    {
+      "cost_ids": [
+        "CO-APP-R",
+        "CO-APP-NR"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "Per species, per draw & nonrefundable",
+      "source_url": "https://cpw.widen.net/s/5wvx7rggrd/colorado-big-game-hunting-brochure",
+      "page": 15
+    },
+    {
+      "cost_ids": [
+        "CO-2027-TURKEY-APP-R",
+        "CO-2027-TURKEY-APP-NR"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "Details (per species & nonrefundable)",
+      "source_url": "https://cpw.state.co.us/activities/hunting/turkey-hunting",
+      "page": null
+    },
+    {
+      "cost_ids": [
+        "CO-HABITAT-R",
+        "CO-HABITAT-NR"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "Habitat Stamps are nonrefundable, even if you are unsuccessful in the draw.",
+      "source_url": "https://cpw.widen.net/s/5wvx7rggrd/colorado-big-game-hunting-brochure",
+      "page": 16,
+      "note": "Bought once a year, before or with the first application or license; ages 18-64."
+    },
+    {
+      "cost_ids": [
+        "CO-2027-HABITAT-R",
+        "CO-2027-HABITAT-NR"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "2027 Habitat Stamp (required & nonrefundable)",
+      "source_url": "https://cpw.state.co.us/activities/hunting/turkey-hunting",
+      "page": null
+    },
+    {
+      "cost_ids": [
+        "CO-QUAL-SMALLGAME-R",
+        "CO-QUAL-SMALLGAME-NR",
+        "CO-QUAL-SPRINGTURKEY-R",
+        "CO-QUAL-SPRINGTURKEY-NR",
+        "CO-QUAL-FALLTURKEY-R",
+        "CO-QUAL-FALLTURKEY-NR",
+        "CO-QUAL-SMALLGAME-YOUTH-R",
+        "CO-QUAL-SPRINGTURKEY-YOUTH-R",
+        "CO-QUAL-SMALLGAME-YOUTH-NR",
+        "CO-QUAL-SPRINGTURKEY-YOUTH-NR"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "No refunds. Annual licenses, including qualifying licenses, are non-refundable.",
+      "source_url": "https://cpw.state.co.us/hunting/big-game/qualifying-license",
+      "page": null,
+      "note": "Must be held before applying, so the money is spent up front whether or not you draw."
+    },
+    {
+      "cost_ids": [
+        "CO-POINTFEE-MSG-R",
+        "CO-POINTFEE-MSG-NR"
+      ],
+      "charged": "not stated",
+      "refundable_if_not_drawn": false,
+      "quote": "If you apply for a point only or if you are unsuccessful in drawing your first choice license and you have opted in to receive a preference point, your credit card on file will be charged when the draw results are posted.",
+      "source_url": "https://cpw.state.co.us/activities/hunting/big-game/primary-draw",
+      "page": null,
+      "note": "None of the three allowed values fits. It is charged AFTER the draw, and only to people who did NOT draw their first choice (or applied for a point only) and opted in. Not charged if you draw first choice. \"false\" = the fee is the cost of not drawing."
+    },
+    {
+      "cost_ids": [
+        "CO-TAG-DEER-R",
+        "CO-TAG-DEER-NR",
+        "CO-TAG-ELK-R",
+        "CO-TAG-ELK-NR",
+        "CO-TAG-PRONGHORN-R",
+        "CO-TAG-PRONGHORN-NR",
+        "CO-TAG-BEAR-R",
+        "CO-TAG-BEAR-NR",
+        "CO-TAG-MOOSE-R",
+        "CO-TAG-MOOSE-NR",
+        "CO-TAG-RMBS-R",
+        "CO-TAG-RMBS-NR",
+        "CO-TAG-DBS-R",
+        "CO-TAG-DBS-NR",
+        "CO-TAG-GOAT-R",
+        "CO-TAG-GOAT-NR",
+        "CO-TAG-BEAR-YOUTH-R",
+        "CO-TAG-BEAR-YOUTH-NR",
+        "CO-TAG-DEER-YOUTH-R",
+        "CO-TAG-DEER-YOUTH-NR",
+        "CO-TAG-ELK-YOUTH-R",
+        "CO-TAG-ELK-YOUTH-NR",
+        "CO-TAG-PRONGHORN-YOUTH-R",
+        "CO-TAG-PRONGHORN-YOUTH-NR"
+      ],
+      "charged": "only if drawn",
+      "refundable_if_not_drawn": null,
+      "quote": "This is the fee you will be charged if you are successful in drawing and/or purchasing your license.",
+      "source_url": "https://cpw.widen.net/s/5wvx7rggrd/colorado-big-game-hunting-brochure",
+      "page": 15,
+      "note": "Nothing to refund if not drawn. If the card fails and payment is not made by the deadline, the license is forfeited. Leftover, reissued and over-the-counter licenses are paid at purchase."
+    },
+    {
+      "cost_ids": [
+        "CO-2027-TURKEY-SPRING-R",
+        "CO-2027-TURKEY-FALL-R",
+        "CO-2027-TURKEY-SPRING-FALL-NR",
+        "CO-2027-TURKEY-YOUTH-SPRING-R",
+        "CO-2027-TURKEY-YOUTH-FALL-R",
+        "CO-2026-TURKEY-YOUTH-R",
+        "CO-2027-TURKEY-YOUTH-SPRING-FALL-NR",
+        "CO-2026-TURKEY-YOUTH-NR"
+      ],
+      "charged": "only if drawn",
+      "refundable_if_not_drawn": null,
+      "quote": "If you draw a license, your credit card or CPW gift certificate on file in your online account will be charged after the draw.",
+      "source_url": "https://cpw.state.co.us/activities/hunting/turkey-hunting",
+      "page": null,
+      "note": "Over-the-counter turkey licenses are paid at purchase."
+    },
+    {
+      "draw_ids": [
+        "CO-LION-2026-27",
+        "CO-BG-OTC-2026",
+        "CO-BG-LEFTOVER-2026",
+        "CO-BG-REISSUE-2026",
+        "CO-TURKEY-OTC-SPRING-2027",
+        "CO-TURKEY-OTC-FALL-2027"
+      ],
+      "charged": "at purchase",
+      "refundable_if_not_drawn": null,
+      "quote": "Mountain lion licenses are over-the-counter licenses only and go on sale in March each year.",
+      "source_url": "https://cpw.state.co.us/activities/hunting/big-game/hunting-mountain-lion",
+      "page": null
+    }
+  ]
+}
