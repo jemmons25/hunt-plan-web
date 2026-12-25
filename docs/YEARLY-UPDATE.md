@@ -1,0 +1,84 @@
+# Keeping the hunt data right, every year
+
+A checklist for the owner. The website copies its data from the app repo (`ORHUNTPLAN`). So a change always goes:
+agency page → app data → website. Nothing here changes hunt data by itself.
+
+## Every week (about 5 minutes)
+
+GitHub checks the agencies’ pages every Monday (Actions → **Source watch**). If something changed, it opens or updates
+one issue labelled **data-review**.
+
+1. Open the issue. Start with **New hunting year found**, then **Changed**.
+2. Open the agency link. Is it about hunts, dates, fees, tags or rules we show?
+   - **No** (a news line, a fishing change): mark it as read (below).
+   - **Yes**: ask Claude in the app repo to read the new file and update that state’s data. Then mark it as read.
+3. **Moved**: put the new address in the app’s source record, or in `data/registry/hubs.json` for a page on that list.
+4. **Could not be reached**: wait a week. If it is still there, look for the page on the agency’s site.
+5. **Refused or behind a bot check**: open it yourself in a browser. The checker never gets around a block. Arizona
+   (azgfd.com) and Nevada (ndow.org) may always need this.
+
+Mark one as read, using the name at the end of its line, then commit `data/registry/snapshots/`:
+
+    node scripts/check-sources.mjs --accept idaho:page-rules-index --note "Updated in app data 2027.1"
+
+Close the issue when the list is done. The next change opens a new one.
+
+## Every year, for each state
+
+The agency’s own page says when a file comes out. We only write down a release time the agency states
+(`release_window` in `data/registry/<state>.json`). Otherwise the weekly check finds it.
+
+- [ ] **New regulations are out.** Read the hunts, dates, bag limits and codes into the app data.
+- [ ] **Do not trust old hunt numbers.** An agency can give last year’s number to a different hunt. See “Same number,
+      different hunt” in the run summary.
+- [ ] **Application dates.** Opening, closing and results dates, each with its year.
+- [ ] **Fees.** License, application, tag and point fees, for residents and nonresidents, each from the agency’s table.
+- [ ] **Tag numbers.** They often come out weeks after the regulations. Until then the site says “Not published”.
+- [ ] **Draw results**, after the drawing. Residents and nonresidents each from their own table.
+- [ ] **Harvest report**, when it comes out. It is about last season, so keep its own year.
+- [ ] **Rules.** Weapons, youth, residency, points, reporting.
+- [ ] **Maps.** Did any unit line change?
+- [ ] Every table read twice, by two separate reads.
+- [ ] Anything that disagrees goes in `data/registry/discrepancies.json`. It shows on `/data-quality/`.
+
+Missing is never 0 and never last year’s number.
+
+## When the app data is ready
+
+1. The website syncs every day, or at once with Actions → **Sync app data and deploy** → Run workflow.
+2. Open the run and read **What changed in the hunt data**: added, removed and changed hunts, fees, deadlines, reused
+   numbers and a “Look twice” list.
+3. Read **Data validation** under it. High findings come first. The full list is in the run’s `data-review` file.
+4. The run stops, and the live site stays as it was, when a state lost over 30% of its hunts, seasons or tag numbers, or
+   when a code is used twice. If the agency really did that, run it again with **accept_big_change** ticked.
+5. Look at `/data-quality/` and `/data-status/` on the live site.
+
+## Older years are kept
+
+| What | Where | Rule |
+|---|---|---|
+| Hunts, dates, tags, fees and deadlines, current | `data/registry/hunts/<state>.json` | One hunt a line; git keeps every version |
+| Hunts that left, or were replaced by a new year | `data/registry/archive/<state>-<year>.json` | Only added to, never edited |
+| What each agency page looked like | `data/registry/snapshots/<state>.json` | Versions are only added |
+| Checks and updates | `data/registry/runs.json` | One line a run, only added to |
+| Draw odds and harvest for past years | the app repo | Pro data. Never put it in `data/registry/` |
+
+## Commands
+
+| Do this | Command |
+|---|---|
+| Check the agencies’ pages | `node scripts/check-sources.mjs` (`--state utah`, `--host wildlife.utah.gov`) |
+| See what waits, without checking | `node scripts/check-sources.mjs --report-only` |
+| Compare the data with the last commit | `node scripts/data-diff.mjs` |
+| Compare with an older commit | `node scripts/data-diff.mjs --base git:<commit>` |
+| Check every hunt against the rules | `node scripts/validate-western.mjs --md report.md` |
+| Rebuild the source list after an app data update | `node scripts/build-registry.mjs --app-dir <ORHUNTPLAN folder>` |
+
+## Good to know
+
+- The weekly check keeps its memory in GitHub’s cache. The dates on `/data-quality/` come from the copy committed in
+  `data/registry/snapshots/`. To bring them up to date, run the checker on a computer and commit that folder and
+  `data/registry/runs.json`, or copy the `snapshots` folder from the run’s `source-check` file.
+- GitHub pauses scheduled runs in a repo with no activity for 60 days. Press **Enable workflow** if that happens.
+- A page made by a script in the browser can look unchanged to the checker. Open each state’s regulations page yourself
+  at the start of its application season.
