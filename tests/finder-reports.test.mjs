@@ -1,6 +1,7 @@
 // The Hunt Finder's report filters (src/finder-reports.mjs, public/js/finder-reports.js) against the state files.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { wyomingHarvest } from '../src/wyoming-harvest.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { appReports, idahoPublicShare, westernFacts, westernGrades, westernReports, wildernessByUnit } from '../src/finder-reports.mjs';
 import { finderPaidRow } from '../src/finder-emit.mjs';
@@ -28,13 +29,13 @@ test('Colorado: the harvest line’s own counts; days are hunter days ÷ hunters
   assert.deepEqual(r, { hunters: 37, taken: 10, days: 5.7, males: 10, ratio: 42, wild: [1, 10.3] });
 });
 
-test('Wyoming: figures come from the line the published success percent came from, not the first one', () => {
-  const src = (line) => ({ file: 'a.pdf', page: 1, line });
+test('Wyoming: figures are the hunt’s own lines, with mule deer and white-tailed deer kept apart', () => {
+  const src = (line) => ({ file: 'wgfd_harvest_2025_deer_m33467.pdf', page: line === 'A' ? 23 : 11, line });
   const f = { harvest_success_published: 41.2, harvest_success_source: src('B'), trophy_indicators: [
     { hunters_published: 1314, harvest_published: 339, hunter_days_published: 2947, antler_classes_published: { Buck: 337 }, source: src('A') },
     { hunters_published: 2780, harvest_published: 1145, hunter_days_published: 10550, antler_classes_published: { Buck: 1111 }, source: src('B') }] };
-  assert.deepEqual(westernReports({ features: f }, 'wyoming', 'deer'), { hunters: 2780, taken: 1145, days: 3.8, males: 1111 });
-  assert.deepEqual(westernReports({ features: { ...f, harvest_success_source: null } }, 'wyoming', 'deer'), {});
+  assert.deepEqual(westernReports({ features: wyomingHarvest(f) }, 'wyoming', 'deer'), { hunters: 2780, taken: 1145, days: 3.8, males: 1111 });
+  assert.deepEqual(westernReports({ features: { ...f, trophy_indicators: [] } }, 'wyoming', 'deer'), {});
 });
 
 test('Montana: the newest combined line of each district, never residents and nonresidents added again', () => {
@@ -119,9 +120,11 @@ test('the catalog names exactly the states whose files hold each figure', { skip
       if (h.applicants && typeof h.applicants.resident === 'number') add('applicants', state);
     }
   }
+  // These Washington figures come from harvest_2025.json, which app data synced before that file was added lacks.
+  const waPending = lib.washingtonResults() ? [] : ['hunters', 'taken', 'males', 'days', 'deer4'];
   for (const [k, r] of Object.entries(REPORTS)) {
     assert.ok(REPORT_GROUPS[r.group], k);
-    assert.deepEqual([...(has[k] || [])].sort(), [...r.in].sort(), k);
+    assert.deepEqual([...(has[k] || [])].sort(), r.in.filter((x) => x !== 'washington' || !waPending.includes(k)).sort(), k);
   }
   assert.deepEqual(Object.keys(has).filter((k) => !REPORTS[k]), []);
 });

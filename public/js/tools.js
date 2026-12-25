@@ -113,6 +113,12 @@ async function init(el) {
   await showState(ui);
 }
 
+/** The controls were drawn again: focus goes back to the button that was pressed. */
+function refocus(box, pressed) {
+  const same = (b) => Object.keys(pressed.dataset).length > 0 && Object.entries(pressed.dataset).every(([k, v]) => b.dataset[k] === v);
+  [...box.querySelectorAll('button')].find(same)?.focus({ preventScroll: true });
+}
+
 function stateTabs(ui) {
   if (ui.states.length < 2) return '';
   return `<div class="tool-tabs" role="tablist" aria-label="State">${ui.states.map((s) => `<button type="button" role="tab" class="tool-tab${s.slug === ui.slug ? ' is-on' : ''}" aria-selected="${s.slug === ui.slug}" data-state="${esc(s.slug)}">${esc(s.name)}</button>`).join('')}</div>`;
@@ -123,7 +129,7 @@ function bindTabs(ui) {
     if (b.dataset.state === ui.slug) return;
     ui.slug = b.dataset.state;
     const u = new URL(location.href); u.searchParams.set('state', ui.slug); history.replaceState(null, '', u);
-    showState(ui);
+    showState(ui).then(() => ui.el.querySelector('.tool-tab.is-on')?.focus({ preventScroll: true }));
   }));
 }
 
@@ -224,14 +230,23 @@ function partyEditor(view, { weapons = false } = {}) {
   </details>`;
 }
 
+/** Target hunts keep their hunters by name, as the app does: a new name follows, a removed hunter leaves (to = null). */
+function renameInTargets(view, from, to) {
+  const key = `targets.${view.st.slug}`;
+  const list = store.get(key, []);
+  if (!list.some((t) => (t.selectedHunters || []).includes(from))) return;
+  store.set(key, list.map((t) => ({ ...t, selectedHunters: (t.selectedHunters || []).map((n) => (n === from ? to : n)).filter(Boolean) })));
+}
+
 function bindParty(view, onChange) {
-  const root = view.ui.el.querySelector('.tool-party');
+  const root = view.ui.el.querySelector('.tool-party:not(.tool-plan-q)');
   if (!root) return;
   root.addEventListener('change', (e) => {
     const fs = e.target.closest('.tool-hunter');
     if (!fs) return;
     const h = view.hunters[Number(fs.dataset.i)];
     const t = e.target;
+    const before = view.hunters.map((x) => x.name);
     if (t.dataset.h === 'selected' || t.dataset.h === 'youthHunter') h[t.dataset.h] = t.checked;
     else if (t.dataset.h) h[t.dataset.h] = t.dataset.h === 'name' ? (t.value.trim() || `Hunter ${Number(fs.dataset.i) + 1}`) : t.value;
     else if (t.dataset.p) h.points = { ...(h.points || {}), [t.dataset.p]: t.value === '' ? '' : String(Math.max(0, Math.floor(Number(t.value) || 0))) };
@@ -243,6 +258,7 @@ function bindParty(view, onChange) {
     // names must be unique: the app matches hunters by name
     const seen = new Set();
     view.hunters.forEach((x, i) => { while (seen.has(x.name)) x.name = `${x.name} ${i + 1}`; seen.add(x.name); });
+    view.hunters.forEach((x, i) => { if (before[i] !== x.name) renameInTargets(view, before[i], x.name); });
     saveHunters(view);
     const sum = root.querySelector('summary');
     if (sum) sum.textContent = `Hunter party (${view.hunters.filter((x) => x.selected).length} applying)`;
@@ -258,7 +274,8 @@ function bindParty(view, onChange) {
       saveHunters(view);
       renderTool(view);
     } else if (e.target.dataset.remove !== undefined) {
-      view.hunters.splice(Number(e.target.dataset.remove), 1);
+      const [gone] = view.hunters.splice(Number(e.target.dataset.remove), 1);
+      renameInTargets(view, gone.name, null);
       if (!view.hunters.some((x) => x.selected)) view.hunters[0].selected = true;
       saveHunters(view);
       renderTool(view);
@@ -458,7 +475,8 @@ function targetView(view) {
   view.ui.el.querySelector('[data-add-target]').addEventListener('click', () => {
     const code = view.ui.el.querySelector('#tool-code').value.trim();
     const hunt = view.tools.findHunt(code);
-    if (!hunt) { out.insertAdjacentHTML('afterbegin', `<p class="hp-warn">No hunt found for ${esc(code)}.</p>`); return; }
+    out.querySelector('[data-target-error]')?.remove();
+    if (!hunt) { out.insertAdjacentHTML('afterbegin', `<p class="hp-warn" role="alert" data-target-error>${code ? `No hunt found for ${esc(code)}.` : 'Enter a hunt code first.'}</p>`); return; }
     const list = store.get(tk, []);
     if (!list.some((t) => String(t.huntNumber) === String(hunt.huntNumber))) list.unshift({ huntNumber: hunt.huntNumber, selectedHunters: names(), priority: 'Medium', notes: '', addedAt: new Date().toISOString() });
     store.set(tk, list);
@@ -561,6 +579,7 @@ function secondChoiceView(view) {
     if (b.dataset.weapon) st.weapon = core.toggleWeaponSelection(st.weapon, b.dataset.weapon);
     save();
     box.innerHTML = controls();
+    refocus(box, b);
     bindQuery();
     view.update();
   });
@@ -760,6 +779,7 @@ function planView(view) {
     else return;
     persist();
     setupBox.querySelector('.tool-plan-setup').outerHTML = setup();
+    refocus(setupBox, b);
   });
   setupBox.addEventListener('change', (e) => { if (e.target.matches('[data-youth]')) { st.includeYouth = e.target.checked; persist(); } });
 

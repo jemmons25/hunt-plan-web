@@ -19,13 +19,13 @@
 /*.css
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
-# JS and engine modules are not content-hashed, so keep the cache short so a new
-# deployment is picked up quickly and modules from different builds don't mix.
+# JS and engine modules are not content-hashed: the browser asks each time whether its copy is current (a small
+# "not modified" answer), so modules from two builds never mix. A page with one old module does not start at all.
 /js/*
-  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+  Cache-Control: public, max-age=0, must-revalidate
 
 /engine/*
-  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+  Cache-Control: public, max-age=0, must-revalidate
 
 # Public hunt data JSON. Changes whenever the app data is synced (auto-sync, several times a day at most).
 # File names are not hashed, so keep the cache short: fresh for 5 minutes, then the cached copy may be shown

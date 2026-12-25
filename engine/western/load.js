@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/load.js at 528d8fb413689aabc5cc7043b67678b130a52b9b by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/load.js at b246335290f9444cbc4357bdd4eca1b1beee21bd by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Reads each state's app files (state-data/<st>/app/*.json) and its planner.json, checks planner.json against
 // _shared/PLANNER_FORMAT.md, and reports what is missing per state instead of failing.
 import { fs, path, fileURLToPath, process } from './node-shim.js'; // website: was the three node imports (scripts/sync-western-planner.mjs)
@@ -318,6 +318,25 @@ export function joinHunts(st, huntsFile, oddsFile) {
   for (const { key, lines, odds } of groups.values()) {
     const species = String(lines[0].record.species || '');
     const baseId = `${st}:${key}:${species}`;
+    // One printed code sold two ways (Montana's Deer B 395-01: drawn in HD 380, over the counter in HD 391; the
+    // export notes these): when every odds record names its season_type, a drawing's figures join only the lines of
+    // that season_type. Each line keeps its own record id (`#<units>`), as when lines are drawn separately.
+    const lineTypes = [...new Set(lines.map((l) => String(l.record.season_type ?? '')))];
+    const oddsType = (o) => (o.record.extra && o.record.extra.season_type != null ? String(o.record.extra.season_type) : null);
+    const hasFigures = (o) => o.record.applicants_first_choice != null || o.record.tags_drawn_first_choice != null || (o.record.by_point_level || []).length > 0;
+    if (lines.length > 1 && lineTypes.length > 1 && odds.length && odds.every((o) => oddsType(o) !== null)
+        && odds.some((o) => hasFigures(o) && lineTypes.includes(oddsType(o)))) {
+      const used = new Set();
+      lines.forEach((line, i) => {
+        const t = String(line.record.season_type ?? '');
+        const own = odds.filter((o) => oddsType(o) === t);
+        let unitsId = (line.record.units || []).join('+') || String(i + 1);
+        if (used.has(unitsId)) unitsId = `${unitsId}~${i + 1}`;
+        used.add(unitsId);
+        hunts.push(makeHunt(st, [line], own, `${baseId}#${unitsId}`, `one of ${lines.length} lines printed under ${key}; this line is ${t || 'of no stated season type'}, and only odds records of that season type are joined to it`));
+      });
+      continue;
+    }
     if (lines.length === 1) { hunts.push(makeHunt(st, lines, odds, baseId)); continue; }
     const years = [...new Set(lines.map((l) => toNumber(l.record.year)).filter((y) => y !== null))].sort((a, b) => b - a);
     if (years.length > 1) {

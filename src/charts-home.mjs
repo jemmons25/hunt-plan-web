@@ -85,6 +85,7 @@ export function westMap(m = mapCounts()) {
     })
     .join('');
   return `<form class="west-map" id="west-map" action="/hunts/" method="get" data-counts="${esc(JSON.stringify(m.counts))}">
+<input type="hidden" name="youth" value="all">
 <fieldset class="wm-species"><legend class="visually-hidden">Species</legend>${radio('species', '', 'All hunts', { on: true })}${m.species.map((x) => radio('species', x.key, esc(x.label))).join('')}</fieldset>
 <svg class="wm-svg" viewBox="0 0 600 650" role="group" aria-label="Map of the number of hunts in each state">${states}</svg>
 <div class="wm-when"><fieldset class="wm-months"><legend>Open in <span class="wm-month-name">any month</span></legend><div class="wm-strip">${radio('months', '', 'Any', { on: true })}${HUNT_YEAR.map((n) => radio('months', String(n), `<span aria-hidden="true">${MONTHS[n - 1][0]}</span><span class="visually-hidden">${MONTH_NAMES[n - 1]}</span>`, { title: MONTH_NAMES[n - 1] })).join('')}</div></fieldset></div>

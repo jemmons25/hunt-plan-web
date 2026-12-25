@@ -120,6 +120,18 @@ export function pointInputs(meta, hunter, residency, wanted, speciesMatches, tod
   return out;
 }
 
+/** Point boxes that would read the same get what tells them apart (`sameName`): who the system is for, else its own id. */
+export function sameNames(inputs) {
+  const label = (x) => `${x.system.agency_name || x.system.system_id}|${x.species || ''}`;
+  const about = (x) => { const r = x.system.applies_to && x.system.applies_to.residency; return r && r !== 'both' ? `${r}s` : ''; };
+  return inputs.map((x) => {
+    const twins = inputs.filter((y) => label(y) === label(x));
+    if (twins.length < 2) return x;
+    const own = about(x);
+    return { ...x, sameName: own && twins.filter((y) => about(y) === own).length === 1 ? own : String(x.system.system_id) };
+  });
+}
+
 /** A copy of the hunter's points with one value set (a number 0-99) or cleared (null/''): never 0 for blank. */
 export function withPoint(points, st, systemId, species, value) {
   const p = JSON.parse(JSON.stringify(points || {}));
@@ -153,3 +165,127 @@ export const US_STATES = [
   ['SC', 'South Carolina'], ['SD', 'South Dakota'], ['TN', 'Tennessee'], ['TX', 'Texas'], ['UT', 'Utah'], ['VT', 'Vermont'], ['VA', 'Virginia'],
   ['WA', 'Washington'], ['WV', 'West Virginia'], ['WI', 'Wisconsin'], ['WY', 'Wyoming'],
 ];
+
+/* ---------------------------------------------------- prices by drawing -- */
+
+/**
+ * The joined bundle with two things put right before the engine reads its costs (the engine and its data are the app's):
+ * - Montana's license lines carry no name, so the agency's own words from the printed line are used.
+ * - A hunt sold both by drawing and over the counter names both tags; only one is ever bought, so the drawing's is left
+ *   out where the same license is also sold over the counter.
+ */
+export function readyBundle(bundle) {
+  const costs = ((bundle.planner && bundle.planner.costs) || []).map((c) => {
+    if (c.name || bundle.state !== 'MT' || c.item !== 'license') return c;
+    const m = /^([A-Z][A-Za-z ]*[a-z])\s*(?:-|\$)/.exec((c.source && c.source.quote) || '');
+    return m ? { ...c, name: m[1] } : c;
+  });
+  const byId = new Map(costs.map((c) => [c.cost_id, c]));
+  const way = (id, re) => { const c = byId.get(id); const r = c && c.item === 'tag' && (c.required_for || []).find((x) => re.test(x)); return r ? r.replace(re, '').trim() : null; };
+  const once = (ids) => {
+    const counter = new Set(ids.map((id) => way(id, /\(over the counter\)$/)).filter(Boolean));
+    return counter.size ? ids.filter((id) => !counter.has(way(id, /\(drawing\)$/))) : ids;
+  };
+  for (const h of bundle.hunts) {
+    const ids = h.features && h.features.cost_ids;
+    if (ids && !Array.isArray(ids)) h.features = { ...h.features, cost_ids: Object.fromEntries(Object.entries(ids).map(([k, v]) => [k, Array.isArray(v) ? once(v) : v])) };
+  }
+  if (bundle.planner) bundle.planner = { ...bundle.planner, costs };
+  return bundle;
+}
+
+const FEMALE = /antlerless|\bcows?\b|cal(?:f|ves)|\bdoes?\b|fawn|female|\bewes?\b|nanny/gi;
+const MALE = /\b(?:bulls?|bucks?|rams?|antlered|either|any|choice|male|billy)\b/i;
+/** True when a hunt's own words allow only antlerless (or female) animals: a cow tag is not the price of a bull hunt. */
+export function antlerlessOnly({ name, bag_limit: bag, features } = {}) {
+  const words = [name, bag || (features && features.bag)].filter((x) => typeof x === 'string').join(' ');
+  return femaleWords(words);
+}
+function femaleWords(words) {
+  const rest = words.replace(FEMALE, ' ');
+  return rest !== words && !MALE.test(rest);
+}
+
+/** Whether the recorded items include the animal's own tag or license. Without it the sum is licenses and fees only. */
+export function hasTagPrice(cost, species) {
+  const w = String(species || '').toLowerCase().split(/[ ,]/).pop();
+  return !!cost && cost.known && cost.items.some((x) => x.amount > 0 && (x.item === 'tag' || (x.item === 'license' && `${x.species || ''} ${x.name || ''}`.toLowerCase().includes(w))));
+}
+
+const licenseName = (x) => `${x.name}${x.species && !String(x.name).toLowerCase().includes(String(x.species).toLowerCase()) ? ` (${x.species})` : ''}`;
+/** What each license the hunter could buy instead would make the hunt cost: [{ name, amount, total }]. */
+export function insteadOf(cost) {
+  if (!cost || !cost.known) return [];
+  const total = cost.to_apply.total + cost.if_drawn.total;
+  // Only a license that adds an animal is worth offering (Montana's Big Game Combination adds deer).
+  return (cost.or_instead || []).filter((x) => x.species).map((alt) => {
+    const same = cost.items.filter((x) => x.item === 'license' && x.amount <= alt.amount && x.species).sort((a, b) => b.amount - a.amount)[0];
+    return same ? { name: licenseName(alt), amount: alt.amount, total: total - same.amount + alt.amount } : null;
+  }).filter(Boolean);
+}
+
+/**
+ * What a hunt costs in full (licenses, fees and the tag), per drawing, for one hunter and species. Keyed by the drawing's
+ * series (species-dates.js seriesOf). Each holds up to two prices, so a cow tag never stands for a bull hunt:
+ * { hunts, prices: [{ antlerless, hunts, low, high, items, instead, complete }] }.
+ */
+export function pricesByDraw(bundle, hunter, species, today, { evaluateHunt, speciesMatches, seriesOf }) {
+  const out = new Map();
+  for (const h of bundle.hunts) {
+    if (h.stub || h.plan_for === false || !speciesMatches(h.species, species)) continue;
+    const ev = evaluateHunt(bundle, h, { hunter, today });
+    if (ev.open.open === false || (ev.youth.youth_only && !ev.youth.eligible)) continue;
+    for (const { draw_id: id } of ev.main_draws) {
+      const key = seriesOf(id);
+      if (!out.has(key)) out.set(key, { hunts: 0, prices: [] });
+      const row = out.get(key);
+      row.hunts += 1;
+      if (!ev.cost.known) continue;
+      let total = ev.cost.to_apply.total + ev.cost.if_drawn.total;
+      let items = ev.cost.items.filter((x) => x.amount > 0);
+      let instead = insteadOf(ev.cost);
+      // Wyoming's regular and special drawings share hunts; each has its own license price.
+      if (bundle.state === 'WY') {
+        const special = /-SPECIAL$/.test(key) && ev.cost.or_instead.find((x) => /\(special\)/.test(x.name));
+        if (special) { items = items.map((x) => (/\(regular\)/.test(x.name) ? special : x)); total = items.reduce((n, x) => n + x.amount, 0); }
+        instead = [];
+      }
+      const tag = items.find((x) => x.item === 'tag');
+      const antlerless = antlerlessOnly(h) || !!(tag && femaleWords(tag.name));
+      const complete = hasTagPrice(ev.cost, ev.species);
+      let p = row.prices.find((x) => x.antlerless === antlerless && x.complete === complete);
+      if (!p) { p = { antlerless, complete, hunts: 0, low: Infinity, high: 0 }; row.prices.push(p); }
+      p.hunts += 1;
+      p.high = Math.max(p.high, total);
+      if (total < p.low) Object.assign(p, { low: total, items: items.map((x) => ({ name: /^each /i.test(x.name) ? x.item : licenseName(x), amount: x.amount })).sort((a, b) => b.amount - a.amount), instead });
+    }
+  }
+  for (const row of out.values()) {
+    if (row.prices.some((p) => p.complete)) row.prices = row.prices.filter((p) => p.complete);
+    row.prices.sort((a, b) => a.antlerless - b.antlerless);
+    // One price for every hunt in the drawing needs no split (Montana's combination licenses).
+    const [one, two] = row.prices;
+    if (two && row.prices.length === 2 && one.complete === two.complete && one.low === two.low && one.high === two.high) row.prices = [{ ...one, antlerless: false, hunts: one.hunts + two.hunts }];
+  }
+  return out;
+}
+
+/** The engine's ranked suggestions, at most `perGroup` a state and species, never all cow tags where other hunts exist. */
+export function mixSuggestions(ranked, isAntlerless, { limit = 12, perGroup = 3, groupOf = (x) => x } = {}) {
+  const groups = new Map();
+  for (const s of ranked) {
+    const k = `${s.state}|${groupOf(s.species)}`;
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(s);
+  }
+  const keep = new Set();
+  for (const all of groups.values()) {
+    const top = all.slice(0, perGroup);
+    if (top.every(isAntlerless)) {
+      const others = all.filter((s) => !isAntlerless(s)).slice(0, perGroup - 1);
+      top.splice(perGroup - others.length, others.length, ...others);
+    }
+    top.forEach((s) => keep.add(s));
+  }
+  return ranked.filter((s) => keep.has(s)).slice(0, limit);
+}

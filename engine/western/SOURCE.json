@@ -1,12 +1,12 @@
 {
   "format": "huntplan-western-planner-source/1",
   "repo": "jemmons25/ORHUNTPLAN",
-  "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b",
+  "commit": "b246335290f9444cbc4357bdd4eca1b1beee21bd",
   "copiedBy": "scripts/sync-western-planner.mjs",
   "note": "planner/*.js and planner/models/*.js copied unchanged with a header line; load.js node imports replaced by ./node-shim.js; tests in tests/western-planner/ with their \"../\" imports pointed at engine/western/.",
   "engine": {
     "planner/evaluate.js": {
-      "sha256": "8b8339af40f41a9c3378ec70e23ad2324f5833f1db3940ee0b8c78482566a7f5"
+      "sha256": "c9d5d91cb229c0fc3cbd1c376cdf89a08c69a19c8b67d4ad301a0fd290be6a10"
     },
     "planner/filters.js": {
       "sha256": "7ffb948c0ccf573b050931b882ea489bb216342ae3a6b1d05cf8d46eba19eabb"
@@ -18,7 +18,7 @@
       "sha256": "8eff508a15cb30ed8792a27b7e43fde548e22e587e270cf0eb9c8d538ef1559c"
     },
     "planner/load.js": {
-      "sha256": "5c1f86a124ac111ed16ddfc4cd8c81313c01ae28c6f118c08750eec237fa5f29",
+      "sha256": "b36dbce8869a2e721de1e22ce5c1d7597a3ed24de6cfed03fbe0b80ac6f61383",
       "patched": "node imports → ./node-shim.js"
     },
     "planner/models/bonus.js": {
@@ -28,7 +28,7 @@
       "sha256": "7511b5d441dee09acbc396a92b948c571e7849fdf5471d3cd5a048c4d4184988"
     },
     "planner/models/common.js": {
-      "sha256": "f24d7defab22ed73ddbe9f5fe7e3e4e68ec424bc609e83f4362ccd9d222d291f"
+      "sha256": "dcd0ed4557ae8709929c0941fb81476ed19b18d9b282be65b7d806e005b1f2e7"
     },
     "planner/models/hybrid.js": {
       "sha256": "d4b6480070ef4351dc12a7bbffbbd4388d8065b8c1bd27d35f9d38f50d7d6b1c"
@@ -277,8 +277,16 @@
     "planner/test/index.js": {
       "sha256": "0a4f3644d992235184a820b3d907fed88cd657bfc2246d070c1709e2b4514e6b"
     },
+    "planner/test/j14_season_note.test.js": {
+      "sha256": "6ebf69be613f10249184e39eabe616753d3ad3498f2abf2d87ef7fd29f966f0d",
+      "patched": "imports \"../\" → \"../../engine/western/\""
+    },
+    "planner/test/j15_second_chance.test.js": {
+      "sha256": "fec8336f47d42a95c13e0367c9d4b5f901ef7959294a254bd8e158f67cf85322",
+      "patched": "imports \"../\" → \"../../engine/western/\""
+    },
     "planner/test/load.test.js": {
-      "sha256": "2803cb683e213be37b6c2be1eb661176a53b264b2cbcc1f8f010fbe7ee5bca4f",
+      "sha256": "38c1d74db916f9a6ffb59e10d0da58d0ea7f609779492f5201d3d7101b8373d0",
       "patched": "imports \"../\" → \"../../engine/western/\""
     },
     "planner/test/models.test.js": {

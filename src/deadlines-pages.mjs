@@ -27,7 +27,7 @@ import { appData } from './guide-pages.mjs';
 import { agencyName, agencyShortName } from './western-agency.mjs';
 import { CHART_ASSETS, deadlineChart } from './chart-data.mjs';
 import { chartCard } from '../public/js/charts.js';
-import { VIEWS, cards, clockText, kindGroup, pick, timeline } from '../public/js/deadlines-core.js';
+import { VIEWS, cards, clockText, kindGroup, pick, speciesKeys, timeline } from '../public/js/deadlines-core.js';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const DRAW_SOURCES = join(ROOT, 'data', 'western', 'draw-sources.json');
@@ -192,7 +192,7 @@ export function windows(st, from = '') {
         k: rec.kind || 'draw',
         r: resLabel(rec.residency),
         rc: rec.residency || '',
-        sp: arr(rec.species).map(speciesKey),
+        sp: speciesKeys(arr(rec.species)),
         o: at('apply_open')?.date,
         c: c?.date,
         ct: (c && clockText(c.time, c.time_zone)) || undefined,
@@ -239,7 +239,6 @@ const YEARLY = /without a year|no year|year rule/i;
 const TENTATIVE = /tentative/i;
 const has = (d, re) => !!d && d.notes.some((n) => re.test(n));
 
-const speciesKey = (s) => String(s).toLowerCase();
 const KEY_ORDER = ['apply_close', 'apply_open', 'results', 'buy_by', 'modify_withdraw_by', 'surrender_by', 'licenses_by'];
 /**
  * The date a draw sorts by: its own deadline first, then its other own dates. A record whose only dates are the
@@ -390,6 +389,7 @@ export function dateHtml(v, ctx, { compact = false } = {}) {
   const printed = v.as_printed ?? v.text;
   if (printed) parts.push(`<span class="small">${compact ? '' : 'As printed: '}${quote(printed)}</span>`);
   for (const k of ['status', 'note', 'reason', 'year_basis', 'year_note', 'basis', 'time_printed']) {
+    if (k === 'basis' && v[k] === 'printed') continue; // our own mark, not the agency's words
     if (typeof v[k] === 'string' && v[k] && !(k === 'status' && v[k] === 'published')) parts.push(`<span class="small">${k === 'status' ? 'Status: ' : ''}${txt(v[k])}</span>`);
   }
   if (!v.date && !printed && !parts.length) parts.push(`<span class="dl-none">Not published by ${esc(ctx.agency)}</span>`);
@@ -519,7 +519,7 @@ function calendarRow(st, rec, anchor, ctx) {
   }
   return {
     sort: sd,
-    html: `<tr class="dl-row" data-state="${esc(st.slug)}" data-species="${esc(species.map(speciesKey).join('|'))}" data-res="${esc(rec.residency || '')}"${sd ? ` data-date="${sd}" data-last="${last}"` : ''}${open ? ` data-open="${open.date}"` : ''}${close ? ` data-close="${close.date}"` : ''} data-type="${kindGroup(rec.kind || 'draw')}">
+    html: `<tr class="dl-row" data-state="${esc(st.slug)}" data-species="${esc(speciesKeys(species).join('|'))}" data-res="${esc(rec.residency || '')}"${sd ? ` data-date="${sd}" data-last="${last}"` : ''}${open ? ` data-open="${open.date}"` : ''}${close ? ` data-close="${close.date}"` : ''} data-type="${kindGroup(rec.kind || 'draw')}">
 <td class="dl-when">${sd ? `<time datetime="${sd}">${esc(fmtDay(sd))}</time><span class="dl-what">${esc(main.label)}${has(main, WORKED_OUT) ? ', worked out by HuntPlan from the agency’s rule' : ''}</span>` : '<span class="dl-none">No date</span>'}</td>
 <td><a href="/${st.slug}/draws/">${esc(st.name)}</a></td>
 <td><a href="/${st.slug}/draws/#${anchor}"><strong>${txt(rec.name || rec.draw_id)}</strong></a><br><span class="chip chip-sm">${esc(rec.kind || 'draw')}</span> <span class="small">${esc(resLabel(rec.residency))}${species.length ? ` · ${esc(species.join(', '))}` : ''}</span>${rec.what_you_apply_for ? `<div class="small dl-c">${txt(rec.what_you_apply_for)}</div>` : ''}</td>
@@ -562,7 +562,7 @@ function calendarPage(states, orRows) {
     const anchors = drawAnchors(st.draws);
     st.draws.forEach((rec, i) => {
       total++;
-      for (const s of arr(rec.species)) speciesSet.set(speciesKey(s), s);
+      for (const s of speciesKeys(arr(rec.species))) if (s !== 'all') speciesSet.set(s, s);
       const row = calendarRow(st, rec, anchors[i], ctx);
       (row.sort ? dated : undated).push({ ...row, name: st.name, i });
     });

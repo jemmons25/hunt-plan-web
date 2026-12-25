@@ -17,6 +17,7 @@
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { applyAgencyUpdates } from './agency-updates.mjs';
 import { fileURLToPath } from 'node:url';
 
 export const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -131,7 +132,7 @@ export function loadSources(state, opts = {}) {
   if (!existsSync(path)) return [];
   const sources = readJson(path);
   if (!Array.isArray(sources)) throw new Error(`${path} must contain an array of sources`);
-  return sources;
+  return [...sources, ...((loadAgencyUpdates(state, opts) || {}).sources || [])];
 }
 
 /** Every Source across all registries, keyed by id. */
@@ -143,6 +144,12 @@ export function loadAllSources(opts = {}) {
     for (const source of loadSources(file.slice(0, -5), opts)) map.set(source.id, source);
   }
   return map;
+}
+
+/** data/agency-updates/<state>.json (src/agency-updates.mjs), or null. */
+export function loadAgencyUpdates(state, opts = {}) {
+  const path = join(dataDir(opts), 'agency-updates', `${state}.json`);
+  return existsSync(path) ? readJson(path) : null;
 }
 
 /** Raw file for one state/year, or null when it does not exist (ignores status). */
@@ -179,7 +186,8 @@ export function loadHunts(state, year, opts = {}) {
   if (y == null) return [];
   const file = loadStateYearFile(state, y, opts);
   if (!file || !isVisible(file, opts)) return [];
-  return Array.isArray(file.hunts) ? file.hunts : [];
+  if (!Array.isArray(file.hunts)) return [];
+  return applyAgencyUpdates(file.hunts, loadAgencyUpdates(state, opts), y);
 }
 
 /**

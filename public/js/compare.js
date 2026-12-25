@@ -10,7 +10,8 @@ import {
   getCompare, setCompare, compareHref, COMPARE_MAX, stateFromId, sourceHTML, emptyHTML, focusEl, isNum,
 } from './lib.js';
 import { loadStateHunts, seasonText, appOddsFor, targetPointsFor, loadWesternIndex, loadWesternFinderPaid } from './hunt-data.js';
-import { fromAppHunt, fromWesternRow, parseWesternSavedId, westernPaidView, nextDeadline, sharedDays, lineTags } from './finder-core.js';
+import { fromAppHunt, fromWesternRow, parseFilters, parseWesternSavedId, westernPaidView, nextDeadline, sharedDays, lineTags } from './finder-core.js';
+import { pointsFor, residencyIn, whoQuery } from './finder-fit.js';
 import { compareBadge, compareBars, compareSeasons, dayWords } from './finder-charts.js';
 import { splitBar } from './charts.js';
 
@@ -47,9 +48,11 @@ async function init(root) {
   };
 
   const q = new URLSearchParams(location.search);
-  const pts = Math.max(0, Math.floor(Number(q.get('pts')) || 0));
-  const hasPts = q.has('pts');
-  const res = q.get('res') === 'nonresident' ? 'nonresident' : 'resident';
+  // Who is hunting: home state or residency, and points for each state's system (finder-fit.js whoQuery).
+  const who = parseFilters(q, slugs);
+  if (who.res !== 'nonresident') who.res = 'resident';
+  const resFor = (c) => residencyIn(who, c.s.abbr || '');
+  const ptsFor = (c) => pointsFor(c.F, who, resFor(c));
   const fromUrl = (q.get('ids') || '').split(',').map((s) => s.trim()).filter(Boolean);
   let picks = fromUrl.length
     ? [...new Set(fromUrl)].slice(0, COMPARE_MAX).map((id) => ({ id, state: stateOf(id) })).filter((x) => x.state)
@@ -105,7 +108,7 @@ async function init(root) {
     return { value: null, text: c.h && i ? 'Not listed' : NOT(F) };
   };
   const tagCell = (i) => (c) => { const t = tagOf(c, i); return isNum(t.value) ? `<strong>${esc(t.text)}</strong>` : muted(t.text); };
-  const publicPct = (c) => (c.h && c.h.details && isNum(c.h.details.publicLandPercent) ? c.h.details.publicLandPercent : null);
+  const publicPct = (c) => (c.P && isNum(c.P.publicLand.value) ? c.P.publicLand.value : c.h && c.h.details && isNum(c.h.details.publicLandPercent) ? c.h.details.publicLandPercent : null);
 
   function landCell(c) {
     if (!c.h) {
@@ -134,9 +137,13 @@ async function init(root) {
     const r = line('resident', '');
     const nr = c.F.open.NR === false ? '' : line('nonresident', '');
     if (r && nr && r !== nr) return `Residents ${r}<br>Nonresidents ${nr}`;
-    if (r || nr) return r || nr;
-    const past = c.F.deadlines.filter((x) => x.close).map((x) => x.close).sort().pop();
-    return muted(past ? `Closed ${fmtDate(past)}` : c.F.deadlines.length ? NOT(c.F) : 'No application');
+    if (r && nr) return r;
+    if (r) return c.F.open.NR === false ? r : `Residents ${r}`;
+    if (nr) return `Nonresidents ${nr}`;
+    const closes = c.F.deadlines.filter((x) => x.close).map((x) => x.close).sort();
+    // A tag that is bought, not applied for: its later dates are the end of the sale.
+    if (closes.some((x) => x >= today)) return muted('No application: the tag is bought');
+    return muted(closes.length ? `Closed ${fmtDate(closes.pop())}` : c.F.deadlines.length ? NOT(c.F) : 'No application');
   }
 
   const FREE = [
@@ -164,25 +171,25 @@ async function init(root) {
   const onPage = (c) => `<a href="${esc(c.F.href)}">On the hunt page</a>`;
   const PAID = [
     ['First-choice applicants', pro((c) => residencyLines(c.h.applicants, fmtNum), onPage)],
-    [`Draw odds (${fmtResidency(res).toLowerCase()})`, pro((c) => {
-      const p = c.s.hasPoints ? pts : 0;
-      const o = appOddsFor(c.p.state, c.h, res, p);
+    [who.home ? 'Draw odds (your residency in each state)' : `Draw odds (${fmtResidency(who.res).toLowerCase()})`, pro((c) => {
+      const p = c.s.hasPoints ? Math.floor(ptsFor(c) || 0) : 0;
+      const o = appOddsFor(c.p.state, c.h, resFor(c), p);
       if (!o) return 'Data unavailable';
       return `${esc(o.label)}${c.s.hasPoints ? ` <span class="small">at ${p} point${p === 1 ? '' : 's'}</span>` : ''}`;
     }, (c) => {
-      const x = c.P.chance(res, hasPts ? pts : '');
+      const x = c.P.chance(resFor(c), ptsFor(c) ?? '');
       if (!x) return muted(NOT(c.F));
       return `${isNum(x.pct) ? `<strong>${esc(x.pct)}%</strong> ` : ''}<span class="small">${esc(x.words || '')}${x.label ? ` ${esc(x.label)}` : ''}</span>`;
     })],
     ['Points', pro((c) => {
       if (c.s.hasPoints === false) return 'No Preference Point System';
-      const t = targetPointsFor(c.h, res);
+      const t = targetPointsFor(c.h, resFor(c));
       return t === null ? esc((c.h.appOdds && c.h.appOdds.targetLabel) || 'Data unavailable') : `Target ${t} <span class="small">(HuntPlan 2027 projection)</span>`;
     }, (c) => {
-      const l = c.P.low(res);
+      const l = c.P.low(resFor(c));
       return l.skip && !l.printed ? muted(l.skip) : `Lowest level drawn: ${esc(l.printed || l.value)}${l.year ? ` <span class="small">(${esc(l.year)})</span>` : ''}`;
     })],
-    ['Harvest success', pro((c) => (isNum(c.h.harvestSuccess) ? fmtPct(c.h.harvestSuccess) : 'Data unavailable'), (c) => (c.P.harvest.skip ? muted(c.P.harvest.skip) : `${esc(c.P.harvest.value)}%${c.P.harvest.year ? ` <span class="small">(${esc(c.P.harvest.year)})</span>` : ''}`))],
+    ['Harvest success', pro((c) => (isNum(c.h.harvestSuccess) ? fmtPct(c.h.harvestSuccess) : 'Data unavailable'), (c) => (c.P.harvest.skip ? muted(c.P.harvest.skip) : `${esc(c.P.harvest.value)}%${c.P.harvest.year ? ` <span class="small">(${esc(c.P.harvest.year)})</span>` : ''}${c.P.harvest.note ? `<br><span class="small">${esc(c.P.harvest.note)}</span>` : ''}`))],
   ];
   /** The days each pair is open at once, from the printed dates (only hunts of the same data year). */
   function overlapNote(cols) {
@@ -207,8 +214,7 @@ async function init(root) {
       return;
     }
     const cols = await Promise.all(picks.map(column));
-    const extraQ = `${hasPts ? `&pts=${pts}` : ''}${res === 'nonresident' ? '&res=nonresident' : ''}`;
-    history.replaceState(null, '', `${compareHref(picks)}${extraQ}`);
+    history.replaceState(null, '', `${compareHref(picks)}${whoQuery(who)}`);
 
     const found = cols.filter((c) => c.F).length;
     status.textContent = `Comparing ${found} ${found === 1 ? 'hunt' : 'hunts'}`;
@@ -232,7 +238,7 @@ async function init(root) {
       bars(0, 'Tags for the whole hunt', 'Each hunt’s own published number, on one scale', 'More tags doesn’t mean easier to draw: that depends on how many people apply.'),
       bars(1, 'Tags for residents', 'Only where the agency prints a resident number', ''),
       bars(2, 'Tags for nonresidents', 'Only where the agency prints a nonresident number', ''),
-      compareBars('Public land', 'Percent of the hunt area or unit', live.map(({ c, name }) => ({ name, value: c.F ? publicPct(c) : null, text: c.F ? (c.h ? (c.p.state === 'idaho' ? 'By managing agency below' : NOT(c.F)) : 'Pro') : 'Not found' })), { format: (v) => `${v}%`, max: 100 }),
+      compareBars('Public land', 'Percent of the hunt area or unit', live.map(({ c, name }) => ({ name, value: c.F ? publicPct(c) : null, text: c.F ? (c.h ? (c.p.state === 'idaho' ? 'By managing agency below' : NOT(c.F)) : c.P ? c.P.publicLand.skip || '' : 'Pro') : 'Not found' })), { format: (v) => `${v}%`, max: 100 }),
     ].filter(Boolean).join('');
 
     const tr = (x) => `<tr${x.same ? ' class="is-same"' : ''}><th scope="row">${x.label}</th>${x.cells.map((v) => `<td>${v}</td>`).join('')}</tr>`;

@@ -148,6 +148,8 @@ const { emitWesternHuntAssets } = await import(pathToFileURL('src/western-hunt-p
 const westernHuntPaths = emitWesternHuntAssets(OUT, all);
 const { emitPlanner } = await import(pathToFileURL('src/plan-emit.mjs').href);
 const plannerIndex = emitPlanner(OUT);
+const { emitDrawDates } = await import(pathToFileURL('src/draw-dates.mjs').href);
+emitDrawDates(OUT); // dist/data/w/draw-dates.json, the Hunt Finder's deadlines for the species picked
 {
   // Paid figures and working notes taken out of public text (src/western-fields.mjs withholdPaidText).
   const { withheldStats } = await import(pathToFileURL('src/western-data.mjs').href);
@@ -259,6 +261,7 @@ async function emitData(out) {
     console.warn(`warning: src/data.mjs failed to load (${e.message}); hunt data skipped`);
   }
   const { getAdapter } = await import(pathToFileURL('engine/index.js').href);
+  const { applyAgencyUpdates } = await import(pathToFileURL('src/agency-updates.mjs').href);
   const reports = await import(pathToFileURL('src/finder-reports.mjs').href);
   if (lib && existsSync('data/states')) {
     for (const state of readdirSync('data/states').sort()) {
@@ -276,7 +279,8 @@ async function emitData(out) {
         const doc = JSON.parse(readFileSync(join(dir, f), 'utf8'));
         (dataIndex.states[state] ||= []).push(year);
         if (doc.verifiedAt && (!dataVersion || doc.verifiedAt > dataVersion)) dataVersion = doc.verifiedAt;
-        const { hunts = [], ...meta } = doc;
+        const { hunts: appHunts = [], ...meta } = doc;
+        const hunts = applyAgencyUpdates(appHunts, lib.loadAgencyUpdates(state), year); // the agency's own figures over the app's
         const seen = new Map();
         const rows = [];
         const toolRows = [];

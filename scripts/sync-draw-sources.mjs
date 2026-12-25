@@ -13,6 +13,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
+import { cleanTitle } from '../src/western-fields.mjs';
 import { CROSS_STATE } from '../src/western-slugs.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -57,7 +58,7 @@ function build(appDir) {
         problems.push(`${s.slug}: cited file ${f} has no web address in ${recordFile}`);
         continue;
       }
-      out[f] = { url, title: r.title || null, published: r.published || null, retrieved_utc: r.retrieved_utc || null };
+      out[f] = { url, title: cleanTitle(r.title) || null, published: r.published || null, retrieved_utc: r.retrieved_utc || null };
     }
     states[s.slug] = { st: s.st.toUpperCase(), from: `state-data/${s.st}/sources/source_record.json`, files: out };
   }

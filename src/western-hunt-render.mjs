@@ -32,6 +32,11 @@ export const TOKENS = Object.freeze({ title: '@@HP_TITLE@@', description: '@@HP_
 // Labels (shared with the static lists)
 
 /** Species as the agency's data names it, with a capital first letter ("dall sheep" → "Dall sheep"). */
+/** A species label inside a sentence: "elk", "California bighorn sheep", "Dall sheep", "Tier II". */
+export const inWords = (label) => String(label ?? '').toLowerCase()
+  .replace(/\b(california|dall|rocky mountain|american|rio grande|merriam|canada|sitka|shiras|gould|roosevelt|columbian|emperor|coues|barbary|nelson|abert|gambel)\b/g, (w) => w.replace(/\b[a-z]/g, (c) => c.toUpperCase()))
+  .replace(/\btier i+\b/g, (w) => `T${w.slice(1, 5)}${w.slice(5).toUpperCase()}`);
+
 export const speciesLabel = (sp) => {
   const s = String(sp ?? '').trim();
   return s ? s[0].toUpperCase() + s.slice(1) : 'Other';
@@ -227,6 +232,7 @@ function seasonsTable(meta, h) {
 function whoCanApply(meta, h, draws) {
   const f = h.features || {};
   if (!isBlank(f.who_may_apply_words) && typeof f.who_may_apply_words === 'string') return f.who_may_apply_words;
+  if (f.residency === 'nonresident') return 'Nonresidents only';
   if (h.closed_to_nonresidents === true) return `${meta.name} residents only`;
   if (h.closed_to_nonresidents === false) return 'Residents and nonresidents';
   // The hunt's own field is blank (not stated, which is not "closed"). When every draw it is applied for in is a
@@ -405,7 +411,9 @@ ${items.length ? `<details class="small"><summary>Agency lines (${esc(items.leng
 const when = (w) => {
   if (!w || typeof w !== 'object') return null;
   const d = fmtDate(w.date);
-  const t = [w.time, w.time_zone].filter((x) => !isBlank(x)).join(' ');
+  // An agency that prints no zone has a note in its place ("not printed (…)"): said in words, not run into the time.
+  const zone = isBlank(w.time_zone) ? '' : /^not printed/i.test(w.time_zone) ? '(no time zone printed)' : w.time_zone;
+  const t = [w.time, w.time && zone].filter((x) => !isBlank(x)).join(' ');
   return d ? `${d}${t ? `, ${t}` : ''}` : null;
 };
 
@@ -427,7 +435,7 @@ function drawsBlock(site, meta, h, draws) {
       const name = d.name || a.draw_id;
       const results = d.results && typeof d.results === 'object' ? d.results : null;
       return `<div class="info-card"><p class="info-kicker">${esc(shown(d.season_year != null ? `${d.season_year} season` : null, 'Draw'))}${d.status ? ` · ${esc(d.status)}` : ''}</p>
-<h3>${drawsPage ? `<a href="${drawsPage}#${esc(codeSlug(a.draw_id))}">${esc(name)}</a>` : esc(name)}</h3>
+<h3>${drawsPage ? `<a href="${drawsPage}#d-${esc(codeSlug(a.draw_id))}">${esc(name)}</a>` : esc(name)}</h3>
 ${factsList([
   isBlank(a.application_code)
     ? ['Application code', `None printed${codeReason(a) ? `: ${esc(codeReason(a))}` : ''}`, true]
@@ -672,16 +680,17 @@ ${glance}
 
     <h2 class="h-sub" id="sources">Official sources</h2>
     ${sourcesBlock(meta, h)}
-    <p class="small">Data year ${esc(h.year)}${meta.generated ? ` · HuntPlan data updated ${esc(fmtDate(meta.generated))}` : ''}. Something wrong? <a href="/report-data/">Report incorrect data</a> for hunt ${esc(id)}.</p>
+    <p class="small">Data year ${esc(h.year)}${meta.generated ? ` · HuntPlan data updated ${esc(fmtDate(meta.generated))}` : ''}. Something wrong? <a href="/report-data/?state=${esc(meta.slug)}&amp;huntCode=${encodeURIComponent(id)}&amp;year=${esc(h.year)}">Report incorrect data</a> for hunt ${esc(id)}.</p>
     ${disclaimerBlock()}
   </div>
   <aside class="side">
     <div class="side-card"><h3>Actions</h3>
-      <a href="/hunts/?state=${esc(meta.slug)}&amp;code=${encodeURIComponent(h.code)}">Open in Hunt Finder</a>
-      <a href="/five-year-plan/">Add to Five-Year Plan</a>
+      ${h.current === false ? '' : `<a href="/hunts/?state=${esc(meta.slug)}&amp;code=${encodeURIComponent(h.code)}">Open in Hunt Finder</a>
+      <a href="/hunts/compare/?ids=${encodeURIComponent(`w:${meta.slug}:${h.code}`)}">Compare hunts</a>
+      `}<a href="/plan/">Open the Western planner</a>
       ${agencySrc ? `<a href="${esc(agencySrc.url)}" rel="noopener">Open agency source</a>` : ''}
     </div>
-    <div class="side-card"><h3>${esc(meta.name)}</h3>${speciesHref ? `<a href="${esc(speciesHref)}">${esc(meta.name)} ${esc(sp.toLowerCase())} hunts</a>` : ''}<a href="/${esc(meta.slug)}/hunts/">All ${esc(meta.name)} hunts</a>${hasRoute(site, `/${meta.slug}/draws/`) ? `<a href="/${esc(meta.slug)}/draws/">${esc(meta.name)} draws</a>` : ''}${stateHref ? `<a href="${stateHref}">${esc(meta.name)} overview →</a>` : ''}<a href="/data-status/">Data status</a></div>
+    <div class="side-card"><h3>${esc(meta.name)}</h3>${speciesHref ? `<a href="${esc(speciesHref)}">${esc(meta.name)} ${esc(inWords(sp))} hunts</a>` : ''}<a href="/${esc(meta.slug)}/hunts/">All ${esc(meta.name)} hunts</a>${hasRoute(site, `/${meta.slug}/draws/`) ? `<a href="/${esc(meta.slug)}/draws/">${esc(meta.name)} draws</a>` : ''}${stateHref ? `<a href="${stateHref}">${esc(meta.name)} overview →</a>` : ''}<a href="/data-status/">Data status</a></div>
   </aside>
 </div></section>
 <script type="module" src="/js/western-hunt.js"></script>`;

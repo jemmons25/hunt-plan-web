@@ -2,9 +2,9 @@
  "slug": "washington",
  "st": "WA",
  "app": {
-  "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b"
+  "commit": "b246335290f9444cbc4357bdd4eca1b1beee21bd"
  },
- "count": 10,
+ "count": 11,
  "missing": [],
  "files": {
   "2026-Big-Game-Errata_5.21.26.pdf": {
@@ -66,6 +66,12 @@
    "title": "Chapter 220-412 WAC, Wildlife - Hunting - Permits, complete chapter (Washington Administrative Code, Washington State Legislature)",
    "published": "2026-10-22",
    "retrieved": "2026-12-04T13:48:54Z"
+  },
+  "wac_220-415_full_chapter.html": {
+   "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-415&full=true",
+   "title": "Chapter 220-415 WAC, Wildlife - Hunting - Big game (2026 deer, elk, moose, bighorn sheep and mountain goat special permits; general seasons; deer and elk area descriptions), complete chapter (Washington Administrative Code, Washington State Legislature)",
+   "published": "2026-08-27",
+   "retrieved": "2026-12-04T13:49:39Z"
   }
  }
 }

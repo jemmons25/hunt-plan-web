@@ -20,6 +20,7 @@ import { premiumPages } from './premium-pages.mjs';
 import { unitLocatorSvg } from './map-pages.mjs';
 import { idfgLandChart, tagBinsBySpecies } from './chart-data.mjs';
 import { LIST_SCRIPTS, LIST_STYLES, listTools, speciesCharts, speciesIndex } from './charts-huntlists.mjs';
+import { inWords } from './western-hunt-render.mjs';
 import { fromAppHunt } from '../public/js/finder-core.js';
 import { CHART_ASSETS, chartCard, seasonStrip, tagCompare } from '../public/js/charts.js';
 import { focusTables } from '../public/js/huntpage-charts.js';
@@ -390,14 +391,14 @@ ${glance}
 
     <h2 class="h-sub" id="sources">Official sources</h2>
     ${sourceBlock(ctx, h, { quoted: !!line })}
-    <p class="small">Data year ${esc(year)}${yearInfo && yearInfo.verifiedAt ? ` · last verified ${esc(fmtDate(yearInfo.verifiedAt))}` : ''}. Something wrong? <a href="/report-data/">Report incorrect data</a> for hunt ${esc(h.huntCode)}.</p>
+    <p class="small">Data year ${esc(year)}${yearInfo && yearInfo.verifiedAt ? ` · last verified ${esc(fmtDate(yearInfo.verifiedAt))}` : ''}. Something wrong? <a href="/report-data/?state=${esc(state)}&amp;huntCode=${encodeURIComponent(h.huntCode)}&amp;year=${esc(year)}">Report incorrect data</a> for hunt ${esc(h.huntCode)}.</p>
     ${disclaimerBlock()}
   </div>
   <aside class="side">
     <div class="side-card"><h3>Actions</h3>
       <a href="/hunts/?state=${esc(state)}&amp;code=${encodeURIComponent(h.huntCode)}">Open in Hunt Finder</a>
-      <a href="/hunts/compare/">Compare hunts</a>
-      <a href="/five-year-plan/">Add to Five-Year Plan</a>
+      <a href="/hunts/compare/?ids=${encodeURIComponent(h.id)}">Compare hunts</a>
+      <a href="/five-year-plan/?state=${esc(state)}&amp;hunt=${encodeURIComponent(h.id)}">Add to Five-Year Plan</a>
       ${d.agencySource && d.agencySource.url ? `<a href="${esc(d.agencySource.url)}" rel="noopener">Open agency source</a>` : ''}
     </div>
     ${locator ? `<div class="side-card side-map"><h3>Where it is</h3>${locator}</div>` : ''}
@@ -454,7 +455,7 @@ ${LIST_SCRIPTS}
   ${speciesIndex(groups.map((g) => ({ label: g.label, href: `#${g.id}`, count: g.codes.length, recs: g.recs })), { state: s.name })}
   ${ctx.videos.size ? `<p class="hl-video"><a class="btn btn-ghost btn-ghost-dark btn-sm" href="/${state}/videos/">Watch the unit video tours</a></p>` : ''}
   ${listTools([...recs.values()])}
-  ${groups.map((g) => `<section class="hl-species"><h2 class="h-sub" id="${esc(g.id)}">${esc(g.label)} <span class="count">${esc(plural(g.codes.length, 'hunt'))}</span></h2>${speciesCharts({ recs: g.recs, label: g.label.toLowerCase(), level: 'h3' })}${huntRowsTable(ctx, g.codes, { sortFor: g.id })}</section>`).join('\n')}
+  ${groups.map((g) => `<section class="hl-species"><h2 class="h-sub" id="${esc(g.id)}">${esc(g.label)} <span class="count">${esc(plural(g.codes.length, 'hunt'))}</span></h2>${speciesCharts({ recs: g.recs, label: inWords(g.label), level: 'h3' })}${huntRowsTable(ctx, g.codes, { sortFor: g.id })}</section>`).join('\n')}
   ${ctx.hidden ? `<p class="small">${esc(plural(ctx.hidden, 'hunt line'))} the ${esc(s.name)} app does not show yet (over-the-counter only species) are left out here too.</p>` : ''}
   <p class="small">Seasons, weapons and tag counts are free. Draw odds, applicants, history and harvest are part of a <a href="/pricing/">${esc(s.name)} subscription</a>.</p>
   ${disclaimerBlock()}

@@ -41,10 +41,10 @@ const MEASURED = new Set(['hornLength', 'hornBase', 'spread', 'elkPoints', 'age'
 const MALES = ['Bucks', 'Bulls', 'Rams', 'Billies', 'Boars', 'Buck', 'Bull', 'Ram', 'Billy'];
 const males = (classes) => { const k = MALES.filter((x) => num((classes || {})[x]) !== null); return k.length ? sum(k.map((x) => classes[x])) : null; };
 
-/** Wyoming prints a line for each area and residency: the one the hunt's published success percent came from. */
+/** Wyoming prints a line for each area and residency: the hunt's own lines added up (src/wyoming-harvest.mjs). */
 function wyomingLine(f) {
-  const s = f.harvest_success_source;
-  return s && (f.trophy_indicators || []).find((t) => t.source && t.source.file === s.file && t.source.page === s.page && t.source.line === s.line);
+  const t = f.harvest_total;
+  return t ? { hunters_published: t.hunters, harvest_published: t.taken, hunter_days_published: t.days, antler_classes_published: t.classes } : null;
 }
 
 function wildernessShares(f) {
@@ -80,6 +80,12 @@ export function westernReports(paid, slug, species = '') {
   put(out, 'sold', f.harvest_licenses_sold);
   put(out, 'males', males(h.by_sex_or_age) ?? (wy ? males(wy.antler_classes_published) : null)
     ?? x.estimated_harvest_bucks ?? x.estimated_harvest_bulls ?? x.estimated_harvest_males ?? x.harvest_rams);
+  if (slug === 'washington' && f.harvest) {
+    const by = h.by_sex_or_age || {};
+    put(out, 'males', by.Antlered ?? by.Male);
+    const p = f.harvest_antler_points || {}; // bucks "1 Point" to "5+ Point", bulls to "6+ Point"
+    if (/deer/i.test(species)) put(out, 'deer4', share([p['4 Point'], p['5+ Point']], Object.values(p)));
+  }
   // Antlers, horns, age and herd ratios.
   const named = {};
   for (const t of ti) {
@@ -199,6 +205,12 @@ export function appReports(hunt, harvest = {}, wildernessByUnit = {}) {
       if (/deer/i.test(hunt.species)) put(out, 'deer4', share([line.p4, line.p5, line.p6], classes));
       put(out, 'spike', hunt.species === 'Elk' ? share([line.spike], classes) : null);
     }
+  }
+  if (d.agencyHarvest) { // ODFW's own report lines (src/agency-updates.mjs)
+    put(out, 'hunters', d.agencyHarvest.hunters);
+    put(out, 'taken', d.agencyHarvest.taken);
+    put(out, 'days', perHunter(d.agencyHarvest.days, d.agencyHarvest.hunters));
+    put(out, 'males', d.agencyHarvest.males);
   }
   put(out, 'ratio', leading(/elk/i.test(hunt.species) ? d.bullCowRatio : d.buckDoeRatio, /^\s*(\d+)(?::100| bucks?:100)/));
   put(out, 'herd', /elk/i.test(hunt.species) ? leading(d.estimatedElkPopulation, /^\s*([\d,]+) elk/) : null);

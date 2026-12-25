@@ -13,7 +13,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { isWholeHuntLine, mergeDraws, mergeLines, wholeHuntOf, wholeHuntPrinted } from '../scripts/sync-western-data.mjs';
+import { isWholeHuntLine, kindOf, mergeDraws, mergeLines, wholeHuntOf, wholeHuntPrinted } from '../scripts/sync-western-data.mjs';
 import { huntPageParts, seasonSummary, tagsSummary, kindLabel } from '../src/western-hunt-render.mjs';
 import { huntFinderRow } from '../src/western-emit.mjs';
 import { finderOpen, finderPaidRow, pointLevel } from '../src/finder-emit.mjs';
@@ -264,9 +264,8 @@ test('imported data: the merged pages found by the second reads', { skip: skipDa
   for (const h of westernState('montana').hunts) for (const l of h.lines) assert.ok(h.weapon === l.weapon || (h.weapons || []).includes(l.weapon) || l.weapon == null, `${h.code}: ${l.weapon}`);
 
   const nm = westernState('new-mexico');
-  const ant = get('new-mexico', 'ant-2-212');
-  assert.deepEqual(ant.kinds, ['general', 'draw']);
-  assert.deepEqual(ant.lines.map((l) => l.tags_total), [3, 28]);
+  // A hunt number with a general line and a drawn line names both kinds; the agency's files decide which hunts those are.
+  for (const h of nm.hunts) assert.deepEqual([...(h.kinds || [h.kind])].sort(), [...new Set(h.lines.map((l) => kindOf(l.season_type)))].sort(), `${h.code}: kinds of its lines`);
   for (const code of ['bhs-1-201', 'bhs-1-202', 'bhs-2-203', 'bhs-1-204']) {
     const h = get('new-mexico', code);
     assert.ok(h.wholeHunt && h.wholeHunt.scope === 'this hunt' && h.wholeHunt.printed === false, `${code}: whole-code line kept, its figure is an added-up one`);
@@ -283,8 +282,9 @@ test('imported data: the merged pages found by the second reads', { skip: skipDa
   assert.deepEqual(br.units, br.lines[0].units, 'Utah BR1000 units as the agency prints them');
   assert.equal(br.units.length, 30);
 
-  const tk = get('wyoming', '001-gen-wild-turkey-area-1-the-entire-state-of-wyoming');
-  assert.equal(tk.draws.length, tk.lines[0].draws.length, 'Wyoming turkey keeps every draw entry');
+  const tk = westernState('wyoming').hunts.filter((h) => h.species === 'wild turkey' && h.lines.length === 1 && h.lines[0].draws?.length);
+  assert.ok(tk.length, 'Wyoming turkey hunts with draws');
+  for (const h of tk) assert.equal(h.draws.length, h.lines[0].draws.length, `${h.code} keeps every draw entry`);
 });
 
 test('imported data: paid finder rows keep a null odds year and Wyoming\'s printed point levels', { skip: skipData }, () => {

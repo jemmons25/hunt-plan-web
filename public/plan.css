@@ -174,3 +174,24 @@
 @media (forced-colors: active) { .tl-track i, .tl-key, .pc-bar i, .dc-track i, .dc-key, .pk { forced-color-adjust: none; } }
 .wp-out .hp-code { white-space: normal; overflow-wrap: anywhere; }
 .wp-out, .wp-out .wp-line > * { min-width: 0; }
+
+/* Deadlines and prices for the animal picked: the first thing in the plan */
+.sd { margin: 16px 0 24px; padding: 18px 20px; background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 0 0 12px 12px; box-shadow: var(--shadow); }
+.sd h4 { font: 700 1.3rem var(--font-head); margin: 0 0 2px; }
+.sd-table { width: 100%; table-layout: fixed; }
+.sd-table th:first-child, .sd-when { width: 24%; }
+.sd-table td, .sd-table tbody th { background: none; vertical-align: top; text-align: left; font-weight: 400; white-space: normal; overflow-wrap: anywhere; }
+.sd-when strong, .sd-price strong { font-size: 1.05rem; }
+.sd-when span, .sd-price > span:not(.wp-cow, .wp-sex), .sd-table th .small, .sd-note { display: block; font-size: .84rem; color: var(--muted); }
+.sd-when .sd-now { color: var(--forest-2); font-weight: 600; }
+.sd-past { color: var(--muted); }
+.sd-state { display: block; font-weight: 700; }
+.sd-price + .sd-price { margin-top: 10px; }
+.wp-cow, .wp-sex { display: inline-block; width: fit-content; padding: 1px 8px; border: 1px solid #c9bea6; border-radius: 999px; font-size: .78rem; font-weight: 600; background: var(--cream); }
+@media (max-width: 700px) {
+  .sd { padding: 14px; }
+  .sd-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sd-table, .sd-table tbody, .sd-table tr, .sd-table td, .sd-table tbody th { display: block; width: auto; }
+  .sd-table tr { padding: 12px 0; border-top: 1px solid var(--line); }
+  .sd-table td, .sd-table tbody th { padding: 2px 0; border: 0; }
+}

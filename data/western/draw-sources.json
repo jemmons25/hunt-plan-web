@@ -1,7 +1,7 @@
 {
  "app": {
   "repo": "jemmons25/ORHUNTPLAN",
-  "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b"
+  "commit": "b246335290f9444cbc4357bdd4eca1b1beee21bd"
  },
  "states": {
   "alaska": {
@@ -43,6 +43,30 @@
      "title": "2027-2028 Alaska Subsistence Permit Hunt Supplement (Tier I, Tier II, Community Harvest)",
      "published": "2026-10-26",
      "retrieved_utc": "2026-12-04T13:54:30Z"
+    },
+    "adfg_huntlicense_drawfaqs.html": {
+     "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.drawfaqs",
+     "title": "ADF&G web page: Drawing Hunt FAQs (huntlicense.drawfaqs)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:30:39Z"
+    },
+    "bog_2007-173_nonresident_drawing_permit_allocation_policy.pdf": {
+     "url": "https://www.adfg.alaska.gov/static/regulations/regprocess/gameboard/pdfs/findings/07173bog.pdf",
+     "title": "Alaska Board of Game finding 2007-173-BOG: Nonresident Drawing Permit Allocation Policy (162 Revised)",
+     "published": "2007-03-12",
+     "retrieved_utc": "2026-12-04T13:35:39Z"
+    },
+    "bog_soa_2026-12-02_acr.pdf": {
+     "url": "https://www.adfg.alaska.gov/static/regulations/regprocess/gameboard/pdfs/2026-2027/acr/soa-12.2.2026.pdf",
+     "title": "Board of Game Dec 2, 2026 Agenda Change Requests Summary of Actions",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-24T07:53:02Z"
+    },
+    "undersubscribed-2026-unit-22.pdf": {
+     "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/undersubscribed-2026-unit-22.pdf",
+     "title": "Undersubscribed 2026 Unit 22 hunts application (DB685, DB690, DM845)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-24T07:53:05Z"
     }
    }
   },
@@ -168,19 +192,19 @@
      "url": "https://wildlife.ca.gov/Hunting/Special-Hunts",
      "title": "CDFW web page: Special Hunts",
      "published": "not stated",
-     "retrieved_utc": "2026-12-23T22:42:32Z"
+     "retrieved_utc": "2026-12-24T08:38:45Z"
     },
     "wildlife.ca.gov_Hunting_Special-Hunts_Deer.html": {
      "url": "https://wildlife.ca.gov/Hunting/Special-Hunts/Deer",
      "title": "CDFW web page: Special Hunts - Deer",
      "published": "not stated",
-     "retrieved_utc": "2026-12-23T22:42:57Z"
+     "retrieved_utc": "2026-12-24T08:38:47Z"
     },
     "wildlife.ca.gov_Hunting_Special-Hunts_Wild-Pig.html": {
      "url": "https://wildlife.ca.gov/Hunting/Special-Hunts/Wild-Pig",
      "title": "CDFW web page: Special Hunts - Wild-Pig",
      "published": "not stated",
-     "retrieved_utc": "2026-12-23T22:42:54Z"
+     "retrieved_utc": "2026-12-24T08:38:49Z"
     },
     "wildlife.ca.gov_Hunting_Wild-Pig.html": {
      "url": "https://wildlife.ca.gov/Hunting/Wild-Pig",
@@ -218,6 +242,18 @@
    "st": "CO",
    "from": "state-data/co/sources/source_record.json",
    "files": {
+    "cpw_pwc_2026-11_item11_preference-pt-fees_final_main.pdf": {
+     "url": "https://cpw.state.co.us/sites/default/files/dam/sl9fbmeecc/item.11_preference-pt-fees_final_main.pdf",
+     "title": "Preference Point Fees for Bear, Elk, Deer, Pronghorn, and Turkey (final, November 4-5, 2026)",
+     "published": "2026-10-23",
+     "retrieved_utc": "2026-12-04T13:36:58Z"
+    },
+    "cpw_pwc_2026-11_regs-summary.pdf": {
+     "url": "https://cpw.state.co.us/sites/default/files/dam/dhm87wfzkb/november-2026-pwc-regs-summary.pdf",
+     "title": "November 2026 PWC Regulations Summary",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:36:54Z"
+    },
     "cpw_regs_2027_turkey-brochure.pdf": {
      "url": "https://cpw.widen.net/content/g0ofyas5kc/pdf/turkey.pdf",
      "title": "2027 Colorado Turkey brochure",
@@ -380,6 +416,12 @@
      "published": "not stated",
      "retrieved_utc": "2026-12-04T13:29:19Z"
     },
+    "fwp_page_hunt-seasons_2026-12-24.html": {
+     "url": "https://fwp.mt.gov/hunt/seasons",
+     "title": "Hunting Seasons (FWP web page), copy of 2026-12-24 with the 2027 SEASON column",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-24T07:49:08Z"
+    },
     "fwp_page_landowner-preference-sponsor.html": {
      "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/landowner-preference-sponsor",
      "title": "Landowner Preference & Sponsors (FWP web page)",
@@ -404,6 +446,12 @@
      "published": "not stated",
      "retrieved_utc": "2026-12-04T13:29:12Z"
     },
+    "fwp_page_nonresident-fees_2026-12-24.html": {
+     "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/fees",
+     "title": "Nonresident License Fees (FWP web page), read live 2026-12-24 for decision J-13 (prices from the agency fee page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-24T14:49:00Z"
+    },
     "fwp_page_nonresident-student-license.html": {
      "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/student-license",
      "title": "Nonresident College Student (FWP web page)",
@@ -415,6 +463,12 @@
      "title": "License Refunds (FWP web page)",
      "published": "not stated",
      "retrieved_utc": "2026-12-04T13:29:16Z"
+    },
+    "fwp_page_resident-fees_2026-12-24.html": {
+     "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/resident-licenses/fees",
+     "title": "Resident License Fees (FWP web page), read live 2026-12-24 for decision J-13 (prices from the agency fee page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-24T14:48:58Z"
     },
     "fwp_page_supertag.html": {
      "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/supertag",
@@ -452,17 +506,29 @@
      "published": "2026-11-18",
      "retrieved_utc": "2026-12-04T13:28:58Z"
     },
-    "2027-2028-NM-Hunting-Rules-and-Info.pdf": {
+    "2027-2028-NM-Hunting-Rules-and-Info_rev2026-12-11.pdf": {
      "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
-     "title": "2027-2028 New Mexico Hunting Rules and Info",
-     "published": "2026-11-18",
-     "retrieved_utc": "2026-12-04T13:28:33Z"
+     "title": "2027-2028 New Mexico Hunting Rules and Info (revised file HNT RIB 2027-28_ENGLISH_FINALonline121126a.pdf)",
+     "published": "2026-12-11",
+     "retrieved_utc": "2026-12-24T07:46:36Z"
     },
     "26-27-Big-Game-Draw-FAQ.pdf": {
      "url": "https://wildlife.dgf.nm.gov/download/26-27-big-game-draw-frequently-asked-questions/?wpdmdl=53341",
      "title": "26-27 Big Game Draw Frequently Asked Questions",
      "published": "2025-12-30",
      "retrieved_utc": "2026-12-04T13:28:50Z"
+    },
+    "NM-State-Statute-17_3_16-NMSA.pdf": {
+     "url": "https://wildlife.dgf.nm.gov/download/nm-state-statute-17_3_16-nmsa/?wpdmdl=44348",
+     "title": "NM State Statute 17-3-16 NMSA (copy posted on the NMDOW Guide & Outfitter page)",
+     "published": "2015-11-23",
+     "retrieved_utc": "2026-12-04T13:31:29Z"
+    },
+    "NMAC_19.31.10_manner_and_method_final_clean_eff_2027-04-01.pdf": {
+     "url": "https://wildlife.dgf.nm.gov/download/19-031-0010-final-clean-with-sra-edits/?wpdmdl=57061",
+     "title": "19.031.0010 - Final clean with SRA Edits (19.31.10 NMAC manner and method, amendment effective 4/1/2027)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-24T07:57:28Z"
     },
     "NM_2026_bear_turkey_draw_odds.xlsx": {
      "url": "https://wildlife.dgf.nm.gov/download/2026-bear-and-turkey-draw-odds-report/?wpdmdl=55353",
@@ -650,11 +716,11 @@
      "published": "2026-04-15",
      "retrieved_utc": "2026-12-04T13:50:53Z"
     },
-    "ndow_apply-buy-hunting.html": {
+    "ndow_apply-buy-hunting_2026-12-24.html": {
      "url": "https://www.ndow.org/apply-buy/apply-buy-hunting/",
-     "title": "NDOW Apply & Buy: Hunting licenses, tags and permits page",
-     "published": "2026-11-23",
-     "retrieved_utc": "2026-12-04T13:29:16Z"
+     "title": "NDOW Apply & Buy: Hunting licenses, tags and permits page (re-fetched 2026-12-24)",
+     "published": "2026-12-10",
+     "retrieved_utc": "2026-12-24T08:28:01Z"
     }
    }
   },
@@ -715,6 +781,12 @@
      "title": "Utah DWR: Utah draw application system overview (wildlife.utah.gov/draw)",
      "published": "not stated",
      "retrieved_utc": "2026-12-23T23:09:53Z"
+    },
+    "page_fees.html": {
+     "url": "https://wildlife.utah.gov/fees",
+     "title": "Fees (DWR web page)",
+     "published": "2026-10-08",
+     "retrieved_utc": "2026-12-04T13:30:11Z"
     },
     "page_licenses_permits.html": {
      "url": "https://wildlife.utah.gov/licenses/permits",
@@ -890,6 +962,12 @@
    "st": "WY",
    "from": "state-data/wy/sources/source_record.json",
    "files": {
+    "wgfd_draw_2026_elk_cowcalf_res_m33892.pdf": {
+     "url": "https://wgfd.wyo.gov/media/33892/download?inline",
+     "title": "Demand Report - Resident Cow/Calf Elk, Resident (State of Wyoming, Wyoming Game and Fish, Fiscal Division; report dated 6/15/2026)",
+     "published": "2026-06-15",
+     "retrieved_utc": "2026-12-04T13:30:55Z"
+    },
     "wgfd_draw_2026_leftover_bighornsheep_leftoverdraw_res_m33974.pdf": {
      "url": "https://wgfd.wyo.gov/media/33974/download?inline",
      "title": "Demand Report - Resident Leftover, Bighorn Sheep (State of Wyoming, Wyoming Game and Fish, Fiscal Division; report dated 07/07/2026)",
@@ -986,6 +1064,12 @@
      "published": "2026-08-11",
      "retrieved_utc": "2026-12-04T13:34:35Z"
     },
+    "wgfd_media_34444.pdf": {
+     "url": "https://wgfd.wyo.gov/media/34444/download",
+     "title": "2027 Wyoming Game and Fish Department Hunting License Application Information",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-24T07:46:38Z"
+    },
     "wgfd_news_commissioners-vote-increase-nr-preference-point-prices.html": {
      "url": "https://wgfd.wyo.gov/news-events/commissioners-vote-increase-non-resident-preference-point-prices",
      "title": "Commissioners vote to increase non-resident preference point prices (WGFD news release)",
@@ -997,6 +1081,12 @@
      "title": "Application Dates & Deadlines (WGFD web page)",
      "published": "not stated",
      "retrieved_utc": "2026-12-04T13:28:11Z"
+    },
+    "wgfd_page_application-dates-deadlines_2027.html": {
+     "url": "https://wgfd.wyo.gov/licenses-applications/application-dates-deadlines",
+     "title": "WGFD Application Dates & Deadlines (live, with 2027 dates), fetched 2026-12-24",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-24T07:46:40Z"
     },
     "wgfd_page_landowner-licenses.html": {
      "url": "https://wgfd.wyo.gov/licenses-applications/landowner-licenses",
@@ -1015,6 +1105,12 @@
      "title": "License Fee List (WGFD web page)",
      "published": "not stated",
      "retrieved_utc": "2026-12-04T13:28:32Z"
+    },
+    "wgfd_page_license-fee-list_2026-12-24.html": {
+     "url": "https://wgfd.wyo.gov/licenses-applications/license-fee-list",
+     "title": "License Fee List (WGFD web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-24T14:48:24Z"
     },
     "wgfd_page_licenses-applications.html": {
      "url": "https://wgfd.wyo.gov/licenses-applications",
@@ -1076,6 +1172,18 @@
      "published": "2026-04-22",
      "retrieved_utc": "2026-12-04T13:29:28Z"
     },
+    "article_msg_2027-28_comment_period_2026-12-14.html": {
+     "url": "https://idfg.idaho.gov/article/public-comment-period-2027-28-moose-bighorn-sheep-and-mountain-goat-seasons-now-open",
+     "title": "Public comment period for 2027-28 moose, bighorn sheep, and mountain goat seasons now open",
+     "published": "2026-12-14",
+     "retrieved_utc": "2026-12-24T07:46:21Z"
+    },
+    "article_nr_tag_draw_how_to_2026-11-10.html": {
+     "url": "https://idfg.idaho.gov/article/heres-how-navigate-and-successfully-apply-idahos-second-annual-nonresident-tag-draw",
+     "title": "Here's how to navigate (and successfully apply for) Idaho's second annual nonresident tag draw",
+     "published": "2026-11-10",
+     "retrieved_utc": "2026-12-24T07:46:30Z"
+    },
     "lph_brochure_2026_final_web.pdf": {
      "url": "https://idfg.idaho.gov/sites/default/files/lph_brochure_2026_final_web.pdf",
      "title": "Idaho 2026 Landowner Permission Hunts Deer, Elk, and Pronghorn",
@@ -1087,6 +1195,18 @@
      "title": "Controlled hunt Application Information (web page)",
      "published": "not stated",
      "retrieved_utc": "2026-12-04T13:28:19Z"
+    },
+    "page_licenses_fees-nonresident_2026-12-24.html": {
+     "url": "https://idfg.idaho.gov/licenses/fees-nonresident",
+     "title": "Nonresident fees (live 2026-12-24)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-24T07:46:27Z"
+    },
+    "page_licenses_fees-resident_2026-12-24.html": {
+     "url": "https://idfg.idaho.gov/licenses/fees-resident",
+     "title": "Resident fees (live 2026-12-24)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-24T07:46:28Z"
     },
     "page_licenses_tag_controlled.html": {
      "url": "https://idfg.idaho.gov/licenses/tag/controlled",
@@ -1100,6 +1220,12 @@
      "published": "not stated",
      "retrieved_utc": "2026-12-04T13:28:22Z"
     },
+    "page_licenses_tag_otc_2026-12-24.html": {
+     "url": "https://idfg.idaho.gov/licenses/tag/otc",
+     "title": "Over-the-counter tags (live 2026-12-24)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-24T07:47:39Z"
+    },
     "page_licenses_tag_quotas_nonresident.html": {
      "url": "https://idfg.idaho.gov/licenses/tag/quotas/nonresident",
      "title": "Nonresident General Season Deer and Elk Tags (web page)",
@@ -1112,6 +1238,12 @@
      "published": "not stated",
      "retrieved_utc": "2026-12-04T13:28:26Z"
     },
+    "page_msg_season_setting_2027-28_2026-12-24.html": {
+     "url": "https://idfg.idaho.gov/rules/hunt/moose-sheep-goat/seasons",
+     "title": "Moose, Bighorn Sheep, Mountain Goat Season Setting: 2027-2028 proposals",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-24T07:46:37Z"
+    },
     "page_second_application_period_unclaimed_leftover.html": {
      "url": "https://idfg.idaho.gov/item/tag/controlled-hunt/big-game/unclaimed",
      "title": "Second Application Period and Unclaimed / Leftover Controlled Hunt Tags (web page)",
@@ -1123,6 +1255,18 @@
      "title": "Super Hunt (web page)",
      "published": "not stated",
      "retrieved_utc": "2026-12-04T13:28:30Z"
+    },
+    "page_superhunt_odds.html": {
+     "url": "https://idfg.idaho.gov/superhunt/odds",
+     "title": "Super Hunt Drawing Statistics (web page)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-04T13:29:56Z"
+    },
+    "page_superhunt_odds_2026-12-24.html": {
+     "url": "https://idfg.idaho.gov/superhunt/odds",
+     "title": "Super Hunt Drawing Statistics (live 2026-12-24)",
+     "published": "not stated",
+     "retrieved_utc": "2026-12-24T07:46:23Z"
     },
     "page_tag_quotas-resident.html": {
      "url": "https://idfg.idaho.gov/tag/quotas-resident",

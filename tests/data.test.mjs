@@ -350,7 +350,7 @@ describe('src/data.mjs loaders', () => {
 
   test('real registry: curated entries are category-level and unverified; app entries come from the sync', () => {
     for (const state of ['oregon', 'idaho', 'new-mexico']) {
-      const curated = loadSources(state).filter((s) => !s.id.startsWith(`${state}-app-`));
+      const curated = loadSources(state).filter((s) => !s.id.startsWith(`${state}-app-`) && !s.id.startsWith('oregon-odfw-')); // (those: data/agency-updates)
       assert.equal(curated.length, 7);
       assert.equal(new Set(curated.map((s) => s.url)).size, 1);
       assert.ok(curated.every((s) => s.year === null && s.retrievedAt === null));

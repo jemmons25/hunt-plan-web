@@ -20,9 +20,9 @@ import { buildAccess, defaultEntitlementMap, entitlementMap, westernIncluded } f
 import { normalizeWesternCode } from '../functions/_lib/western.js';
 import { _resetWesternCache, textFilter, westernManifest, westernPaid, westernSlugs, westernState, WESTERN_CACHE_DIR } from '../src/western-data.mjs';
 import { emitWestern, huntFinderRow } from '../src/western-emit.mjs';
-import { HUNT_FINDER_FIELDS, HUNT_FINDER_OPTIONAL, PAID_EXTRA_RE, PAID_ODDS_FIELDS, PAID_QUOTA_RE, PUBLIC_ODDS_FIELDS, isPaidFeatureKey, withholdPaidText } from '../src/western-fields.mjs';
+import { HUNT_FINDER_FIELDS, HUNT_FINDER_OPTIONAL, PAID_EXTRA_RE, PAID_ODDS_FIELDS, PAID_QUOTA_RE, PUBLIC_ODDS_FIELDS, cleanTitle, isPaidFeatureKey, withholdPaidText } from '../src/western-fields.mjs';
 import { CROSS_STATE, WESTERN_SLUGS, codeSlug } from '../src/western-slugs.mjs';
-import { assignCodes, drawSystemsSection, kindOf } from '../scripts/sync-western-data.mjs';
+import { assignCodes, drawSystemsSection, kindOf, readCheck } from '../scripts/sync-western-data.mjs';
 import { TEST_PAID_KEY, sealedAssets } from './helpers/sealed-assets.mjs';
 
 const manifest = westernManifest();
@@ -576,4 +576,21 @@ test('withheld agency text: every line, sentence and field taken out of public r
     rmSync(out, { recursive: true, force: true });
     _resetWesternCache();
   }
+});
+
+test('check.txt: a note after the result line is not a problem; a problem still is', () => {
+  const ok = readCheck('MT: hunts 2; problems: 0\n\nnote: 1 join ids have more than one season_type\n');
+  assert.equal(ok.line, 'MT: hunts 2; problems: 0');
+  assert.deepEqual(ok.notes, ['note: 1 join ids have more than one season_type']);
+  assert.equal(readCheck('MT: hunts 2; problems: 3\nnote: x').line, 'MT: hunts 2; problems: 3');
+  assert.equal(readCheck('note: problems: 0').line, '');
+  assert.equal(readCheck('').line, '');
+});
+
+test('public text: the project’s decision notes are left out, agency words stay', () => {
+  assert.equal(cleanTitle("License Fee List (WGFD web page), read again 2026-12-24 for Joe's decision J-13 (fee page price is the price)"), 'License Fee List (WGFD web page)');
+  assert.equal(cleanTitle('2026 Big Game Regulations, Part 1'), '2026 Big Game Regulations, Part 1');
+  const out = withholdPaidText('washington', { extra: { joe_decision_j11: { shown: 29 }, audit_item: 'WA-02', master_hunters: true } });
+  assert.deepEqual(out, { extra: { master_hunters: true } });
+  assert.ok(PAID_EXTRA_RE.test('drawing_statistics') && !PAID_EXTRA_RE.test('statistics_title'));
 });

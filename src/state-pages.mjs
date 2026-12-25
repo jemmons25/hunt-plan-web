@@ -309,7 +309,7 @@ export function deadlineRows(draws) {
     const close = own.find((d) => d.path === 'apply_close');
     const first = close || [...own].sort((a, b) => a.date.localeCompare(b.date))[0];
     const open = own.find((d) => d.path === 'apply_open');
-    out.push({ date: first.date, label: first.label, apply: first === close && /draw|points/i.test(rec.kind || ''), time: timeWords(first), open: open && open !== first ? open.date : null, rec, anchor: anchors[i] });
+    out.push({ date: first.date, label: first.label, apply: first === close && /draw|points/i.test(rec.kind || '') && !/harvest report|incentive/i.test(rec.name || ''), time: timeWords(first), open: open && open !== first ? open.date : null, rec, anchor: anchors[i] });
   });
   return out.sort((a, b) => a.date.localeCompare(b.date) || String(a.rec.name || '').localeCompare(String(b.rec.name || '')));
 }
@@ -413,6 +413,7 @@ ${band}
   <aside class="side">
     <div class="side-card"><h3>Species</h3><ul class="tags">${arr(s.species).map((x) => `<li>${esc(cap(x))}</li>`).join('')}</ul></div>
     <div class="side-card"><h3>Point system</h3><p>${esc(s.pointSystem)}</p>${linkIf('/plan/', '<a href="/plan/">Plan your points →</a>')}</div>
+    ${linkIf(`/${s.slug}/access/`, `<div class="side-card"><h3>Access and youth</h3><a href="/${s.slug}/access/">Places to hunt →</a><a href="/${s.slug}/youth/">Youth hunting →</a></div>`)}
     <div class="side-card"><h3>Data year</h3><p>${s.dataYear ? `${esc(s.dataYear)} data` : 'Data Coming Soon'}</p><a href="/data-status/">Data status</a></div>
     <div class="side-card"><h3>Official ${esc(s.agencyShort)} site</h3><a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agency)}</a></div>
     <div class="side-card"><h3>Official sources</h3><p>${esc(plural(arr(s.sources).length, 'agency document'))} on this page</p><a href="/sources/${s.slug}/">${esc(s.name)} sources →</a></div>
