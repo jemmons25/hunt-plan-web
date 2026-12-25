@@ -67,11 +67,11 @@
         "MT-COST-027",
         "MT-COST-028"
       ],
-      "charged": "with application",
-      "refundable_if_not_drawn": true,
+      "charged": "not stated",
+      "refundable_if_not_drawn": null,
       "source_url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
       "page": 9,
-      "note": "The 2026 Drawing Results table (p.9) has a Refunds column: Deer B, Elk B and 900-20 drawn Mid-June, refunds End of Aug.; Antelope drawn Early Aug., refunds Early Sep. So the license price is paid up front and refunded; the $5 is not. No sentence says it outright."
+      "note": "FWP does not say in words when these licenses are charged. Its 2026 drawing results table (p.9) has a refunds column."
     },
     {
       "cost_ids": [
