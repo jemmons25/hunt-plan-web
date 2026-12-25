@@ -215,9 +215,9 @@ function renderSignedIn(root, me, states) {
 }
 
 function accessHTML(access, states) {
-  const map = { ...(access.states || {}) };
   // Western states: their access is Access.western (all-states, their own state plan, or a 3-state pick).
-  for (const [slug, v] of Object.entries(access.western || {})) map[slug] = v;
+  const western = access.western || {};
+  const map = { ...(access.states || {}), ...western };
   for (const s of states) if (!(s.slug in map)) map[s.slug] = 'locked';
   const name = (slug) => (states.find((s) => s.slug === slug) || {}).name || titleCase(slug);
   const order = { included: 0, locked: 1, 'coming-soon': 2 };
