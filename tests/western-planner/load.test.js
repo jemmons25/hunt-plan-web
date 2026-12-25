@@ -67,3 +67,16 @@ test('Nevada lines drawn separately stay separate hunts with their own odds, and
   // The whole-hunt total line (no figures) is not a hunt of its own.
   assert.ok(!bundles.NV.hunts.some((h) => h.raw && h.raw.extra && h.raw.extra.is_whole_hunt_total === true));
 });
+
+test('one code sold two ways (MT Deer B 395-01: drawn in HD 380, over the counter in HD 391): the drawing odds join only the drawn line', async () => {
+  const { joinHunts } = await import('../../engine/western/load.js');
+  const line = (units, season_type) => ({ state: 'MT', year: 2026, hunt_id: '395-01', species: 'deer', units, season_type, season_dates: [], extra: { license_type: 'Deer B License' } });
+  const odd = (residency, applicants) => ({ state: 'MT', year: 2026, hunt_id: '395-01', species: 'deer', residency, applicants_first_choice: applicants, tags_drawn_first_choice: null, by_point_level: [], extra: { season_type: 'controlled' } });
+  const { hunts } = joinHunts('MT', { join_key_used: 'hunt_id', records: [line(['380'], 'controlled'), line(['391'], 'otc')] },
+    { join_key_used: 'hunt_id', records: [odd('R', 333), odd('NR', 6)] });
+  assert.deepEqual(hunts.map((h) => h.record_id), ['MT:395-01:deer#380', 'MT:395-01:deer#391']);
+  const drawn = hunts[0], otc = hunts[1];
+  const count = (h) => Object.values(h.odds).flat().length;
+  assert.equal(count(drawn), 2, 'resident and nonresident drawing odds both on the HD 380 line');
+  assert.equal(count(otc), 0, 'no drawing odds on the over-the-counter HD 391 line');
+});

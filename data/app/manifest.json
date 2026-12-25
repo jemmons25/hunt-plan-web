@@ -2,9 +2,9 @@
   "repo": "jemmons25/ORHUNTPLAN",
   "repoUrl": "https://github.com/jemmons25/ORHUNTPLAN",
   "ref": "multi-state",
-  "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b",
-  "syncedAt": "2026-12-24T07:03:39.966Z",
-  "contentHash": "082f15019e73e4d020a253020446b6581d2ac966d7b3b521d3660a5e324d332f",
+  "commit": "b246335290f9444cbc4357bdd4eca1b1beee21bd",
+  "syncedAt": "2026-12-25T05:26:50.320Z",
+  "contentHash": "dbdc99aee424ad341e97efa1c69eaa8a467eca4c6c5b71dbc7fbbb73c7680451",
   "states": [
     {
       "slug": "idaho",
@@ -57,13 +57,13 @@
         "sources/idaho.json",
         "states/idaho/2026.json"
       ],
-      "contentHash": "917ff277189b6b21efbd7a7e21b81e41f882b793c22b262acbd4ea20c37084bc",
+      "contentHash": "8ae3d69ffb6954b7a7ae59d3f7057aee8cc60974c1123e5eca8060152563390e",
       "origin": {
         "repo": "jemmons25/ORHUNTPLAN",
         "repoUrl": "https://github.com/jemmons25/ORHUNTPLAN",
         "ref": "multi-state",
-        "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b",
-        "syncedAt": "2026-12-24T07:03:39.966Z"
+        "commit": "b246335290f9444cbc4357bdd4eca1b1beee21bd",
+        "syncedAt": "2026-12-25T05:26:50.320Z"
       }
     },
     {

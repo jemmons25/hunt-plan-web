@@ -2,7 +2,7 @@
  "slug": "new-mexico",
  "st": "NM",
  "app": {
-  "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b"
+  "commit": "b246335290f9444cbc4357bdd4eca1b1beee21bd"
  },
  "count": 7,
  "missing": [],
@@ -19,11 +19,11 @@
    "published": "not stated",
    "retrieved": "2026-12-23T21:25:33Z"
   },
-  "2027-2028-NM-Hunting-Rules-and-Info.pdf": {
+  "2027-2028-NM-Hunting-Rules-and-Info_rev2026-12-11.pdf": {
    "url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
-   "title": "2027-2028 New Mexico Hunting Rules and Info",
-   "published": "2026-11-18",
-   "retrieved": "2026-12-04T13:28:33Z"
+   "title": "2027-2028 New Mexico Hunting Rules and Info (revised file HNT RIB 2027-28_ENGLISH_FINALonline121126a.pdf)",
+   "published": "2026-12-11",
+   "retrieved": "2026-12-24T07:46:36Z"
   },
   "NMAC_19.31.12_barbary_sheep_oryx_ibex_official.html": {
    "url": "https://www.srca.nm.gov/parts/title19/19.031.0012.html",

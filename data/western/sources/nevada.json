@@ -2,9 +2,9 @@
  "slug": "nevada",
  "st": "NV",
  "app": {
-  "commit": "528d8fb413689aabc5cc7043b67678b130a52b9b"
+  "commit": "b246335290f9444cbc4357bdd4eca1b1beee21bd"
  },
- "count": 13,
+ "count": 15,
  "missing": [],
  "files": {
   "CR-25-04-A2-Heritage-Tag-Vendors-Seasons-and-Quotas-ADA.pdf": {
@@ -18,6 +18,12 @@
    "title": "Commission Regulation 26-03: 2026 Dream Tag Seasons and Quotas",
    "published": "2026-01",
    "retrieved": "2026-12-04T13:30:18Z"
+  },
+  "CR-26-04-Amendment-1-2027-Heritage-Tag-Seasons-and-Quotas-1.pdf": {
+   "url": "https://www.ndow.org/wp-content/uploads/2026/07/CR-26-04-Amendment-1-2027-Heritage-Tag-Seasons-and-Quotas-1.pdf",
+   "title": "Commission Regulation 26-04 Amendment 1 - 2027 Heritage Tag Seasons and Quotas",
+   "published": "2026-07-06",
+   "retrieved": "2026-12-04T13:52:48Z"
   },
   "CR-26-05-2026-Partnership-in-Wildlife-Seasons-and-Quotas-NBWC-Approved-January-2026.pdf": {
    "url": "https://www.ndow.org/wp-content/uploads/2026/01/CR-26-05-2026-Partnership-in-Wildlife-Seasons-and-Quotas-NBWC-Approved-January-2026.pdf",
@@ -54,6 +60,12 @@
    "title": "Commission Regulation 26-12: 2026 Black Bear Seasons and Quotas (approved May 2026)",
    "published": "2026-08-28",
    "retrieved": "2026-12-04T13:31:50Z"
+  },
+  "ereg_nv_big-game_big-game-tag-information.html": {
+   "url": "https://www.eregulations.com/nevada/hunting/big-game/big-game-tag-information",
+   "title": "Nevada Big Game Hunting regulations (eRegulations republication of NDOW booklet): big-game-tag-information",
+   "published": "2026-03-10",
+   "retrieved": "2026-12-04T13:28:20Z"
   },
   "ereg_nv_big-game_mountain-lion.html": {
    "url": "https://www.eregulations.com/nevada/hunting/big-game/mountain-lion",

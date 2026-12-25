@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/evaluate.js at 528d8fb413689aabc5cc7043b67678b130a52b9b by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/evaluate.js at b246335290f9444cbc4357bdd4eca1b1beee21bd by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // One hunt, one hunter: everything the filters, suggestions and plans need, each with the records it came
 // from. Rules come from the state's own files only (draws.json, planner.json); none is carried between states.
 import { computedLabel, costLabel, money, RESIDENCY_WORDS } from './labels.js';
@@ -243,6 +243,8 @@ function historyPools(bundle, key, residency) {
       tags_available: y.tags ?? null, tags_drawn_first_choice: y.drawn ?? null, odds_pct_published: y.odds_pct_published ?? null,
       lowest_point_level_drawn: y.lowest_point_level_drawn ?? null, by_point_level: y.by_point_level || [], pool: y.pool || h.pool || null,
       no_odds_reason: y.no_odds_reason || null, source_lines: y.source ? [y.source] : [], from: 'planner.history', ...descriptionsFor(h, y),
+      // Joe's decision J-14: a year kept as the same hunt whose dates moved carries "Last year's season was ...".
+      season_change_note: y.season_change_note || null,
       _ref: `${bundle.state}/planner.json#history[${h._index ?? i}].years(${y.year})`,
     });
   });
@@ -292,7 +294,7 @@ export function earlierYears(bundle, hunt, residency, key = null) {
   list.forEach((h, i) => {
     const matches = key && key.draw_id ? (h.draw_id && sameSeries(h.draw_id, key.draw_id) && speciesWordsMatch(h.species, hunt.species)) : (String(h.hunt_id) === String(hunt.join_key) || String(h.hunt_id) === String(hunt.hunt_id)) && lineMatch(h, { units: hunt.units, keys: huntKeys(hunt) }) && historySpeciesMatch(h, hunt.species);
     if (!matches || !(h.residency === resWord || h.residency === 'combined')) return;
-    for (const y of h.years || []) out.push({ year: y.year, ...descriptionsFor(h, y), hunt_number_printed: (h.hunt_number_by_year && h.hunt_number_by_year[y.year]) || null, renumbered_by: h.match === "renumbered (agency's crosswalk)" ? (h.crosswalk_source || (h.crosswalk && (h.crosswalk.file || h.crosswalk.source)) || null) : null, pool: y.pool || y.drawing || h.pool || null, lowest_point_level_drawn: y.lowest_point_level_drawn ?? null, applicants: y.applicants ?? null, drawn: y.drawn ?? null, match: h.match || null, source: y.source || null, record_id: `${bundle.state}/planner.json#history[${h._index ?? i}].years(${y.year})` });
+    for (const y of h.years || []) out.push({ year: y.year, ...descriptionsFor(h, y), hunt_number_printed: (h.hunt_number_by_year && h.hunt_number_by_year[y.year]) || null, renumbered_by: h.match === "renumbered (agency's crosswalk)" ? (h.crosswalk_source || (h.crosswalk && (h.crosswalk.file || h.crosswalk.source)) || null) : null, pool: y.pool || y.drawing || h.pool || null, season_change_note: y.season_change_note || null, lowest_point_level_drawn: y.lowest_point_level_drawn ?? null, applicants: y.applicants ?? null, drawn: y.drawn ?? null, match: h.match || null, source: y.source || null, record_id: `${bundle.state}/planner.json#history[${h._index ?? i}].years(${y.year})` });
   });
   return out.sort((a, b) => b.year - a.year || String(a.pool || "").localeCompare(String(b.pool || "")));
 }
