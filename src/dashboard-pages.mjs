@@ -2,8 +2,8 @@
 // changed); public/js/dashboard.js and points.js fill in what this browser or account holds.
 import { mkdirSync, readdirSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { esc, pageHead } from './layout.mjs';
-import { menuBody } from './nav.mjs';
+import { esc, hasRoute, pageHead } from './layout.mjs';
+import { menuBody, searchBox } from './nav.mjs';
 import { STATES } from './states.mjs';
 import { changelogEntries } from './site-data.mjs';
 import { slugify } from './data.mjs';
@@ -60,7 +60,9 @@ function dashboardBody(today) {
   <div id="dash" class="dash">
     <noscript><p class="callout">Your dashboard needs JavaScript. You can still open <a href="/deadlines/">every deadline</a>, <a href="/points/">how points work in each state</a> and <a href="/hunts/">the hunts</a>.</p></noscript>
     <div id="dash-setup" aria-live="polite"><p class="small dash-loading">Loading your dashboard…</p></div>
+    ${hasRoute('/search/') ? searchBox('dash') : ''}
     <div class="dash-grid">
+      <section id="dash-searches" class="dash-card dash-wide" aria-labelledby="dq-h" hidden><div class="dash-head"><h2 id="dq-h">Saved searches</h2><a href="/search/">Search hunts</a></div><div data-body></div></section>
       <section id="dash-dates" class="dash-card dash-wide" aria-labelledby="dd-h" hidden><div class="dash-head"><h2 id="dd-h">Next deadlines</h2><a href="/deadlines/">All deadlines</a></div><div data-body></div></section>
       <section id="dash-points" class="dash-card" aria-labelledby="dp-h" hidden><div class="dash-head"><h2 id="dp-h">My points</h2><a href="/points/">Edit points</a></div><div data-body></div></section>
       <section id="dash-saved" class="dash-card" aria-labelledby="ds-h" hidden><div class="dash-head"><h2 id="ds-h">Saved hunts</h2><a href="/hunts/">Find hunts</a></div><div data-body></div></section>
