@@ -17,6 +17,7 @@
 #draw-odds { min-height: 220px; }
 #draw-odds[aria-busy] { opacity: .55; }
 #draw-odds:empty::before { content: "Loading…"; color: var(--muted); }
+#draw-odds .pro-lock { margin-bottom: 18px; }
 .do-fig { padding: 18px; margin: 0 0 18px; }
 .do-bands { display: grid; gap: 4px; margin-top: 10px; }
 .do-bands button { display: grid; grid-template-columns: 190px 1fr 4.5em; gap: 12px; align-items: center; min-height: 46px; padding: 4px 8px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--ink); font: 600 .96rem/1.3 var(--font-body); text-align: left; cursor: pointer; }

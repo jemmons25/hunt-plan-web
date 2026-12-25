@@ -90,7 +90,7 @@ function levelFig(model, state, sub, big) {
   const list = y.levels.filter((l) => l.sub === sub);
   if (!list.length) return '';
   const id = `levels${sub ? `-${sub}` : ''}`;
-  const who = `${RES[g.res]}${g.pool ? `, ${g.pool.toLowerCase()}` : ''}${sub ? `, ${sub}` : ''}`;
+  const who = `${RES[g.res]}${g.pool ? `, ${g.pool.toLowerCase()}` : ''}${sub && subsOf(y).length > 1 ? `, ${sub}` : ''}`;
   const anyPct = list.some((l) => l.pct !== null);
   const anyDrawn = list.some((l) => isNum(l.drawn));
   const mode = anyPct ? state.mode : 'n';
@@ -106,11 +106,13 @@ function levelFig(model, state, sub, big) {
   };
   const shown = (l) => parts(l).filter(([k, v]) => v > 0 && (mode === 'pct' || !off.includes(k)));
   const max = mode === 'pct' ? 100 : top(Math.max(1, ...list.map((l) => shown(l).reduce((t, [, v]) => t + v, 0))));
-  const every = list.length > 40 ? 10 : list.length > 24 ? 5 : list.length > 12 ? 2 : 1;
+  // As many level names as fit on a phone (about 40 letters across), and none touching the hunter's own.
+  const need = (list.length * (Math.max(...list.map((l) => l.label.length)) + 1)) / 40;
+  const every = [1, 2, 5, 10].find((k) => k >= need) || 20;
   const cols = list.map((l, i) => {
     const bars = shown(l).map(([k, v]) => `<i class="k-${k}" style="height:${r2((v / max) * 100)}%"></i>`).join('');
     const zero = mode === 'pct' && l.pct === 0 ? '<i class="k-zero"></i>' : '';
-    return `<span class="ox-col${l.few ? ' is-few' : ''}${i === sel ? ' is-sel' : ''}${i === mine ? ' is-me' : ''}">${i === mine ? '<b class="ox-me">You</b>' : ''}<span class="ox-stack">${bars}${zero}</span><span class="ox-tick${i % every && i !== mine ? ' is-off' : ''}">${esc(l.label)}</span></span>`;
+    return `<span class="ox-col${l.few ? ' is-few' : ''}${i === sel ? ' is-sel' : ''}${i === mine ? ' is-me' : ''}">${i === mine ? '<b class="ox-me">You</b>' : ''}<span class="ox-stack">${bars}${zero}</span><span class="ox-tick${i !== mine && (i % every || (every > 1 && mine >= 0 && Math.abs(i - mine) < every)) ? ' is-off' : ''}">${esc(l.label)}</span></span>`;
   }).join('');
   const nobody = list.every((l) => !l.drawn) && anyDrawn;
   const src = new Set(list.map((l) => l.source).filter(Boolean));
@@ -180,7 +182,7 @@ function yearFigs(model, state, big, only) {
     }, big));
   }
   if (hasLine(s.pct) && want('pct')) out.push(figure('pct', {
-    title: 'Percent who drew, by year', sub: `${who}. First choice. ${tap}`,
+    title: 'Percent who drew, by year', sub: `${who}. ${g.countWord === 'applications' ? '' : 'First choice. '}${tap}`,
     body: lineChart(g, state, ['pct'], { id: 'pct', f: (v) => pctText(v, 1, 1), max: top(Math.max(1, ...s.pct.map((p) => p.value || 0))) }),
     note: [g.years.some((y) => y.source === 'computed') ? 'Worked out by HuntPlan: drew ÷ applied.' : 'The agency’s own percent.', g.years.some((y) => isFew(y.applicants)) ? 'Some years had fewer than 5 applicants.' : ''].filter(Boolean).join(' '),
     tableHtml: yearTable(g, asc, state),
@@ -233,7 +235,7 @@ export function harvestFig(h, big = false) {
   const rate = (r) => (r.printed ? `${r.printed} success` : isNum(r.pct) ? `${r.pct.toLocaleString('en-US', { maximumFractionDigits: 2 })}% success` : r.hunters === 0 ? 'No hunters' : 'Success not published');
   return figure('harvest', {
     title: `Harvest${h.year ? `, ${h.year}` : ''}`, sub: counts ? 'Hunters who went and animals they took. This is hunting success, not the chance of drawing.' : 'Share of hunters who took an animal. This is hunting success, not the chance of drawing.',
-    body: `<div class="ox-harvest">${h.rows.map((r) => `<div class="ox-h"><p><strong>${esc(r.label)}</strong> <span>${esc(rate(r))}</span></p>${counts ? `<div>${bar('hunters', r.hunters, max, `${n(r.hunters)} hunters`)}</div><div>${bar('taken', r.taken, max, `${n(r.taken)} ${word === 'Animals taken' ? 'taken' : 'successful'}`)}</div>` : `<div>${bar('taken', r.pct, 100, isNum(r.pct) ? `${r.pct}%` : 'Not published')}</div>`}</div>`).join('')}</div>`,
+    body: `<div class="ox-harvest">${h.rows.map((r) => `<div class="ox-h"><p><strong>${esc(r.label)}</strong> <span>${esc(rate(r))}</span></p>${counts ? `<div>${bar('hunters', r.hunters, max, isNum(r.hunters) ? `${n(r.hunters)} ${r.hunters === 1 ? 'hunter' : 'hunters'}` : 'Hunters not published')}</div><div>${bar('taken', r.taken, max, isNum(r.taken) ? `${n(r.taken)} ${word === 'Animals taken' ? 'taken' : 'successful'}` : 'Taken: not published')}</div>` : `<div>${bar('taken', r.pct, 100, isNum(r.pct) ? `${r.pct}%` : 'Not published')}</div>`}</div>`).join('')}</div>`,
     note: h.year ? 'One year of harvest figures, so there is no line to draw.' : '',
     tableHtml: table(['Area', 'Hunters', word, 'Success'], h.rows.map((r) => ({ cells: [r.label, n(r.hunters), n(r.taken), rate(r).replace(' success', '')] })), 'Harvest'),
   }, big);
@@ -249,12 +251,13 @@ export function headline(g, y, points) {
       const i = levelAt(list, points);
       if (i >= 0) return `${list[i].label === String(points) ? '' : `Your ${points} points are on the “${list[i].label}” line. `}${cap(levelWords(g, list[i], y))}`;
     }
+    if (y.levels.some((l) => l.weighted)) return 'This draw counts preference and weighted points apart. Tap your own column below.';
     return `The ${y.year} table has no line for ${points === 1 ? '1 point' : `${points} points`}.`;
   }
   if (y.applicants === 0) return `No one applied in this group in ${y.year}.`;
   const who = g.res === 'both' ? people(g, y.applicants) : `${g.res === 'R' ? 'resident' : 'nonresident'} ${people(g, y.applicants)}`;
   if (!isNum(y.applicants)) return `The agency does not print how many applied in ${y.year}.`;
-  return `${y.year}: ${n(y.applicants)} first-choice ${who}. ${isNum(y.drawn) ? `${n(y.drawn)} drew${y.pct !== null ? `: ${pctWords(y)}` : ''}.` : y.pct !== null || y.printed ? `The agency’s percent: ${pctWords(y)}.` : 'How many drew is not published.'}${isFew(y.applicants) ? ' Few applicants, so the percent says little.' : ''}`;
+  return `${y.year}: ${n(y.applicants)} ${g.countWord === 'applications' ? '' : 'first-choice '}${who}. ${isNum(y.drawn) ? `${n(y.drawn)} drew${y.pct !== null ? `: ${pctWords(y)}` : ''}.` : y.pct !== null || y.printed ? `The agency’s percent: ${pctWords(y)}.` : 'How many drew is not published.'}${isFew(y.applicants) ? ' Few applicants, so the percent says little.' : ''}`;
 }
 
 const ORDER = ['R', 'NR'];
