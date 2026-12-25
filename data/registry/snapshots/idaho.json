@@ -1,0 +1,3983 @@
+{
+ "slug": "idaho",
+ "sources": {
+  "2026-lap-brochure-web": {
+   "url": "https://idfg.idaho.gov/sites/default/files/2026_lap_brochure_web.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:54.787Z",
+     "final_url": "https://idfg.idaho.gov/sites/default/files/2026_lap_brochure_web.pdf",
+     "sha256": "9ab671f9f10e386e570052a4ba47665cf55d46b03bb19636c2b1112af85ff4e1",
+     "bytes": 1620153,
+     "last_modified": "Thu, 23 Apr 2026 20:37:16 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:54.787Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:45.207Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:45.207Z",
+   "last_ok": "2026-12-25T16:58:45.207Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"69ea82fc-18b8b9\"",
+   "last_modified": "Thu, 23 Apr 2026 20:37:16 GMT"
+  },
+  "article-icymi-commission-2026-11-18": {
+   "url": "https://idfg.idaho.gov/article/icymi-idaho-fish-and-game-commission-meeting-nov-18",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:03.988Z",
+     "final_url": "https://idfg.idaho.gov/article/icymi-idaho-fish-and-game-commission-meeting-nov-18",
+     "sha256": "73045cc35711970aa1e27a9df4b1ce7dd821de71144cb7ba5c12ec155ecd79a9",
+     "bytes": 148894,
+     "last_modified": null,
+     "text_sha": "02c3c757b02f295e38e5d66bc18d45f18f255f2088adb1c633c2e57a017df2de",
+     "title": "ICYMI: Idaho Fish and Game Commission Meeting Nov. 18 | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:03.988Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:55.456Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:55.456Z",
+   "last_ok": "2026-12-25T16:55:55.456Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "article-msg-2027-28-comment-period-2026-12-14": {
+   "url": "https://idfg.idaho.gov/article/public-comment-period-2027-28-moose-bighorn-sheep-and-mountain-goat-seasons-now-open",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:07.480Z",
+     "final_url": "https://idfg.idaho.gov/article/public-comment-period-2027-28-moose-bighorn-sheep-and-mountain-goat-seasons-now-open",
+     "sha256": "4ef9d15cf5cd7bfe1a689ac35a22d2ff4fd59921ad50fecd64ec6682fd018f43",
+     "bytes": 139802,
+     "last_modified": null,
+     "text_sha": "e1e53ac71985085db575701de4daa6a43dc5080e7f0b17631d286d8956595ee2",
+     "title": "Public comment period for 2027-28 moose, bighorn sheep, and mountain goat seasons is now open | Idaho Fish and Game",
+     "links": [
+      "Review 2027-2028 Proposals → idfg.idaho.gov/rules/hunt/moose-sheep-goat/seasons"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:07.480Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:58.903Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:58.903Z",
+   "last_ok": "2026-12-25T16:55:58.903Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "article-new-rules-tag-exchanges-lifetime-2026": {
+   "url": "https://idfg.idaho.gov/article/attention-hunters-and-anglers-new-rules-tag-exchanges-and-lifetime-licenses-will-be-effect",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:57.216Z",
+     "final_url": "https://idfg.idaho.gov/article/attention-hunters-and-anglers-new-rules-tag-exchanges-and-lifetime-licenses-will-be-effect",
+     "sha256": "ed115d2fd6243c211ea68420369f82ddd25e3915a5202efd813af7cb1283c389",
+     "bytes": 137135,
+     "last_modified": null,
+     "text_sha": "3ada1c9e8edffced32f3759ff8e4ca2e495527732703104e2e2176bb42351af4",
+     "title": "Attention hunters and anglers: New rules for tag exchanges and lifetime licenses will be in effect for 2026 | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:57.216Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:48.945Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:48.945Z",
+   "last_ok": "2026-12-25T16:55:48.945Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "article-nr-tag-draw-how-to-2026-11-10": {
+   "url": "https://idfg.idaho.gov/article/heres-how-navigate-and-successfully-apply-idahos-second-annual-nonresident-tag-draw",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:00.734Z",
+     "final_url": "https://idfg.idaho.gov/article/heres-how-navigate-and-successfully-apply-idahos-second-annual-nonresident-tag-draw",
+     "sha256": "ddd967bc8cc463f984ffb72431a93352e71ccb0dcf8a902dba0091c247aa6e74",
+     "bytes": 145262,
+     "last_modified": null,
+     "text_sha": "dc2cf145f5e81c6952e424b563614a91955249edc9cfe82c74e40af4fa6918e4",
+     "title": "Here's how to navigate (and successfully apply for) Idaho's second annual nonresident tag draw | Idaho Fish and Game",
+     "links": [
+      "2026 Big Game Seasons and Rules Booklet → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "2026 Idaho Big Game Seasons and Rules booklet → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "2027 Nonresident General Tags Supplemental Brochure → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf"
+     ],
+     "year": 2027
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:00.734Z",
+     "class": "new-year",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:52.289Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": {
+    "class": "new-year",
+    "since": "2026-12-25T16:42:00.734Z",
+    "latest": "2026-12-25T16:42:00.734Z",
+    "year": 2027,
+    "note": "Links to 2027: “2027 Nonresident General Tags Supplemental Brochure”",
+    "link": "2027 Nonresident General Tags Supplemental Brochure → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf"
+   },
+   "last_checked": "2026-12-25T16:55:52.289Z",
+   "last_ok": "2026-12-25T16:55:52.289Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "harvest-2026-turkey-general": {
+   "url": "https://idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2026",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:13.964Z",
+     "final_url": "https://idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2026",
+     "sha256": "5bf768d0f09d1c0250a2cf9de84755ea9db17b1530e3d07e904e331e63c9ac92",
+     "bytes": 98019,
+     "last_modified": "Fri, 25 Dec 2026 16:38:16 GMT",
+     "text_sha": "f8d73771c41f109a16881d045a398c8c9a0543a4118a9fbab11dd49d04b46be0",
+     "title": "2026 Turkey General Hunt Harvest Statistics | Idaho Fish and Game",
+     "links": [
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2010",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2011",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2012",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2013",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2014",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2015",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2016",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2017",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2018",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2019",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2020",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2021",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2022",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2023",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2024",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2025",
+      "2026 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2026"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:13.964Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:04.661Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:04.661Z",
+   "last_ok": "2026-12-25T16:57:04.661Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:38:16 GMT"
+  },
+  "huntlist-2025-bear": {
+   "url": "https://idfg.idaho.gov/ifwis/huntplanner/api/1.1/list/?game=4&limit=5000&offset=0&start=2025-01-01&end=2025-12-31",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:31.035Z",
+     "final_url": "https://idfg.idaho.gov/ifwis/huntplanner/api/1.1/list/?game=4&limit=5000&offset=0&start=2025-01-01&end=2025-12-31",
+     "sha256": "3576cdd91bf73268951f4c8e7e2d794ecf9b14e169dcd9f5434151eef7b0518e",
+     "bytes": 99,
+     "last_modified": "Fri, 25 Dec 2026 16:42:30 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:31.035Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:23.668Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:23.668Z",
+   "last_ok": "2026-12-25T16:56:23.668Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:56:23 GMT"
+  },
+  "huntplanner-area-296-example": {
+   "url": "https://idfg.idaho.gov/ifwis/huntplanner/area.aspx?id=296",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:37.429Z",
+     "final_url": "https://idfg.idaho.gov/ifwis/huntplanner/area.aspx?id=296",
+     "sha256": "27284ee1f0a3bb2d5621d5eb4a79d68d5ecdb42ab9fbd6c809d8d9121c1f5ae0",
+     "bytes": 33664,
+     "last_modified": "Fri, 25 Dec 2026 16:37:35 GMT",
+     "text_sha": "d1c0d73529ed54c6486b222983b2162f64788dbf1dca92eb70b79d5933511ee9",
+     "title": "Hunt Area | Idaho Hunt Planner",
+     "links": [
+      "Area 66-1 2024 Elk A Tag - Tex Creek Zone → idfg.idaho.gov/ifwis/huntplanner/hunt/?id=75343",
+      "Area 66-1 2025 Elk A Tag - Tex Creek Zone → idfg.idaho.gov/ifwis/huntplanner/hunt/?id=78205",
+      "Area 66-1 2025 Elk B Tag - Tex Creek Zone → idfg.idaho.gov/ifwis/huntplanner/hunt/?id=78206",
+      "Area 66-1 2026 Elk A Tag - Tex Creek Zone → idfg.idaho.gov/ifwis/huntplanner/hunt/?id=82158",
+      "Area 66-1 2026 Elk B Tag - Tex Creek Zone → idfg.idaho.gov/ifwis/huntplanner/hunt/?id=82159",
+      "Units 66 and 69 2024 Elk A Tag - Tex Creek Zone → idfg.idaho.gov/ifwis/huntplanner/hunt/?id=77238",
+      "Units 66 and 69 2024 Elk B Tag - Tex Creek Zone → idfg.idaho.gov/ifwis/huntplanner/hunt/?id=75345",
+      "Units 66 and 69 2024 Elk B Tag - Tex Creek Zone → idfg.idaho.gov/ifwis/huntplanner/hunt/?id=75346",
+      "Units 66 and 69 2024 Elk Controlled Hunt 2138 → idfg.idaho.gov/ifwis/huntplanner/hunt/?id=75347",
+      "Units 66 and 69 2025 Elk A Tag - Tex Creek Zone → idfg.idaho.gov/ifwis/huntplanner/hunt/?id=77275",
+      "Units 66 and 69 2025 Elk B Tag - Tex Creek Zone → idfg.idaho.gov/ifwis/huntplanner/hunt/?id=77239",
+      "Units 66 and 69 2025 Elk Controlled Hunt 2040 → idfg.idaho.gov/ifwis/huntplanner/hunt/?id=80936",
+      "Units 66 and 69 2025 Elk Controlled Hunt 2144 → idfg.idaho.gov/ifwis/huntplanner/hunt/?id=77274",
+      "Units 66 and 69 2026 Elk A Tag - Tex Creek Zone → idfg.idaho.gov/ifwis/huntplanner/hunt/?id=80941",
+      "Units 66 and 69 2026 Elk B Tag - Tex Creek Zone → idfg.idaho.gov/ifwis/huntplanner/hunt/?id=80937",
+      "Units 66 and 69 2026 Elk Controlled Hunt 2144 → idfg.idaho.gov/ifwis/huntplanner/hunt/?id=80938"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:37.429Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:30.223Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:30.223Z",
+   "last_ok": "2026-12-25T16:56:30.223Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:37:35 GMT"
+  },
+  "huntplanner-filter-page": {
+   "url": "https://idfg.idaho.gov/ifwis/huntplanner/filter/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:46.412Z",
+     "final_url": "https://idfg.idaho.gov/ifwis/huntplanner/filter/",
+     "sha256": "8722e590bd9a141aa9b333deb92e53706f6d145dc7ab4fe921cbde5d35c26c82",
+     "bytes": 79631,
+     "last_modified": null,
+     "text_sha": "b15fefa0ff56c5984ddf51002665eb99649f7cfc68098258accf7347e320d7b8",
+     "title": "Search Hunts | Idaho Hunt Planner",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:46.412Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:36.967Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:36.967Z",
+   "last_ok": "2026-12-25T16:56:36.967Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "huntplanner-hunt-75549": {
+   "url": "https://idfg.idaho.gov/ifwis/huntplanner/hunt?id=75549",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:50.020Z",
+     "final_url": "https://idfg.idaho.gov/ifwis/huntplanner/hunt/75549",
+     "sha256": "668c396d22aa14ca73a49f6b04de4b10692ae76e1939647eb852edf3967b94c8",
+     "bytes": 265249,
+     "last_modified": "Fri, 25 Dec 2026 16:37:47 GMT",
+     "text_sha": "d8327f542b524e2151b7b13bc593b0444bd64a0be6660033cd9178db24d00a14",
+     "title": "Hunt Area 10A-5 Moose Controlled Hunt 3042 | Idaho Hunt Planner",
+     "links": [
+      "High Resolution Adobe PDF Map → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID327.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:50.020Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:40.746Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:40.746Z",
+   "last_ok": "2026-12-25T16:56:40.746Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:37:47 GMT"
+  },
+  "huntplanner-mapindex-page": {
+   "url": "https://idfg.idaho.gov/ifwis/huntplanner/mapindex.aspx",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:00.842Z",
+     "final_url": "https://idfg.idaho.gov/ifwis/huntplanner/mapindex.aspx",
+     "sha256": "7f08e40ce7608381b9f50e2e1cf3092d89e55d775846fa4f700673226781177e",
+     "bytes": 1488816,
+     "last_modified": "Fri, 25 Dec 2026 16:37:58 GMT",
+     "text_sha": "1ee542b5e4f2ace4836a944cd6262cf92773c62e1eb6f0e3eaf83b03f4bc801e",
+     "title": "Hunt Area Map Index | Idaho Fish and Game",
+     "links": [
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID102.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1059.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1064.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1065.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID107.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID108.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1101.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1107.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1113.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1114.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1120.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1121.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1129.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1148.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1153.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1161.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID117.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1179.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID118.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1180.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1181.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1187.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1188.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1236.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1269.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1272.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1278.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1279.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1280.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1281.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1296.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1298.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1301.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1302.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1306.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1317.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1323.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1329.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1349.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1350.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1353.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1354.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1355.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1356.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1357.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1358.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1360.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1362.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1363.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1364.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1366.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1376.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1377.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID138.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1387.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID139.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1401.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1405.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID142.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1422.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1423.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1425.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1426.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID147.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID150.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1505.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1506.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1507.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1508.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1509.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID151.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1510.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1515.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID152.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1520.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1521.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1522.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1528.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1529.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID153.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1531.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1532.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1538.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1540.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1548.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1554.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1556.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1557.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1558.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1559.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1563.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1565.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1569.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1571.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1574.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID1591.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID164.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID172.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID173.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID174.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID175.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID176.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID177.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID178.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID179.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID180.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID181.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID182.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID183.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID184.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID185.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID186.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID187.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID188.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID189.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID190.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID191.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID192.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID193.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID194.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID195.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID196.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID197.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID198.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID199.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID200.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID201.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID202.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID203.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID204.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID205.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID206.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID207.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID208.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID209.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID210.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID211.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID212.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID213.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID214.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID215.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID216.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID217.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID218.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID219.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID220.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID221.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID222.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID223.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID224.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID225.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID226.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID227.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID228.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID229.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID230.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID231.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID232.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID233.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID234.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID235.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID236.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID237.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID238.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID239.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID240.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID241.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID242.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID243.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID244.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID245.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID246.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID247.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID248.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID249.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID250.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID251.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID252.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID253.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID254.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID255.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID256.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID257.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID258.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID259.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID26.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID260.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID261.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID262.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID263.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID264.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID265.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID266.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID267.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID268.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2682.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2683.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2684.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2686.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID269.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2694.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2695.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2696.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2698.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2699.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID270.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2703.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID271.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID272.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2728.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2730.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2733.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2734.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2735.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2737.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2738.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID274.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2746.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2747.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID275.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2754.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2755.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2756.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2757.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID276.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2761.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2762.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2764.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2769.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID277.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2771.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2778.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID278.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2787.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2789.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID279.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID28.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID280.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2801.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2808.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID281.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2814.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID282.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2824.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2825.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2826.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2827.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2828.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2829.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID283.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2830.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2832.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2833.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2834.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2835.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2836.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2837.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID284.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID285.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2855.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2857.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2859.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID286.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID2862.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID288.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID290.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID291.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID296.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID297.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID298.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID299.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID301.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID31.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID312.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID315.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID317.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID318.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID319.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID320.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID321.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID322.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID323.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID324.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID325.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID326.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID327.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID328.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID329.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID365.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID366.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID367.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID368.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID369.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID370.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID371.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID373.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID374.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID377.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID378.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID379.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID380.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID381.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID385.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID387.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID389.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID390.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID397.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID402.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID404.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID410.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID411.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID412.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID414.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID42.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID46.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID48.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID55.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID57.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID651.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID652.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID656.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID69.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID693.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID736.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID815.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID818.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID819.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID82.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID828.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID829.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID83.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID830.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID831.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID836.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID837.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID843.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID85.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID857.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID858.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID859.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID86.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID866.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID883.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID905.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID91.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID914.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID917.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID918.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID921.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID934.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID943.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID972.pdf",
+      "(no words) → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID978.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:00.842Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:51.053Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:51.053Z",
+   "last_ok": "2026-12-25T16:56:51.053Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:37:58 GMT"
+  },
+  "huntplanner-odds-page": {
+   "url": "https://idfg.idaho.gov/ifwis/huntplanner/odds/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:07.398Z",
+     "final_url": "https://idfg.idaho.gov/ifwis/huntplanner/odds/",
+     "sha256": "c108deb9d7a907332e3619a8710ff5da09296f85abb7a9c9fddc93c8c93aa5f0",
+     "bytes": 29373,
+     "last_modified": "Fri, 25 Dec 2026 16:36:57 GMT",
+     "text_sha": "c9d799e632379753bdbbbbf1397b6a757fcef07cec6d935a2604a73be7791836",
+     "title": "Drawing Odds | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:07.398Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:58.054Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:58.054Z",
+   "last_ok": "2026-12-25T16:56:58.054Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:56:58 GMT"
+  },
+  "huntplanner-tag-33471-example": {
+   "url": "https://idfg.idaho.gov/ifwis/huntplanner/tag?id=33471",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:17.864Z",
+     "final_url": "https://idfg.idaho.gov/ifwis/huntplanner/tag/33471",
+     "sha256": "12d05c0843ded6f7d157abb9798b0cc41ffcec721c39c75a2bfcef4509746d4c",
+     "bytes": 21226,
+     "last_modified": "Fri, 25 Dec 2026 16:38:19 GMT",
+     "text_sha": "58f663fdfc97a7e2f8c099b45aba84806ce4b07d395f31bc03aeca7ac41e9598",
+     "title": "Elk Controlled Hunt 2144 <br/><small>2026 Season</small> (2026) | Idaho Hunt Planner",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:17.864Z",
+     "class": "moved",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:08.167Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": {
+    "class": "moved",
+    "since": "2026-12-25T16:43:17.864Z",
+    "latest": "2026-12-25T16:43:17.864Z",
+    "note": "Now at https://idfg.idaho.gov/ifwis/huntplanner/tag/33471",
+    "moved_to": "https://idfg.idaho.gov/ifwis/huntplanner/tag/33471"
+   },
+   "last_checked": "2026-12-25T16:57:08.167Z",
+   "last_ok": "2026-12-25T16:57:08.167Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:38:19 GMT"
+  },
+  "huntplanner-unit-1-example": {
+   "url": "https://idfg.idaho.gov/ifwis/huntplanner/unit.aspx?ID=1",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:21.307Z",
+     "final_url": "https://idfg.idaho.gov/ifwis/huntplanner/unit.aspx?ID=1",
+     "sha256": "0e72006c4893a0c6bc468374e06fc5fbf3a60e225e342a0ad80d11f9c7eed296",
+     "bytes": 29555,
+     "last_modified": "Fri, 25 Dec 2026 16:38:23 GMT",
+     "text_sha": "4d65e5c23bd551f42d3c6d21ab7f0873bcd35c5f30865093577574df7ebdf4d2",
+     "title": "Unit 1 | Idaho Hunt Planner",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:21.307Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:11.420Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:11.420Z",
+   "last_ok": "2026-12-25T16:57:11.420Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:38:23 GMT"
+  },
+  "idaho-game-units-elk-zones-map": {
+   "url": "https://idfg.idaho.gov/sites/default/files/idaho-game-units-elk-zones-map.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:03.135Z",
+     "final_url": "https://idfg.idaho.gov/sites/default/files/idaho-game-units-elk-zones-map.pdf",
+     "sha256": "2fd6c429639f35b7bb6e50741416772e6b2cca6c163aa2dd19f00d9f144f8609",
+     "bytes": 1783906,
+     "last_modified": "Wed, 11 Feb 2026 19:55:12 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:03.135Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:51.763Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:51.763Z",
+   "last_ok": "2026-12-25T16:58:51.763Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"698cdea0-1b3862\"",
+   "last_modified": "Wed, 11 Feb 2026 19:55:12 GMT"
+  },
+  "idfg-access-yes": {
+   "url": "https://idfg.idaho.gov/access/yes",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:49.288Z",
+     "final_url": "https://idfg.idaho.gov/access/yes",
+     "sha256": "a767c11768efe2a6db1e3aec22b468139c67e12ee2b316fbacba2eb3f01d7dc6",
+     "bytes": 144221,
+     "last_modified": null,
+     "text_sha": "88138a6c73c8d67a3a24f04c364dde75b0f8834194d07b570b518f82b2ae300c",
+     "title": "Access Yes! | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:49.288Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:42.081Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:42.081Z",
+   "last_ok": "2026-12-25T16:55:42.081Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "idfg-example-controlled-elk-hunt": {
+   "url": "https://idfg.idaho.gov/ifwis/huntPlanner/hunt/70186",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:53.518Z",
+     "final_url": "https://idfg.idaho.gov/ifwis/huntPlanner/hunt/70186",
+     "sha256": "2fe3ae32c02b096cc8b2152bd0b1b1f9e85fc53f15e7cb5b946d55dff46816df",
+     "bytes": 131757,
+     "last_modified": "Fri, 25 Dec 2026 16:37:50 GMT",
+     "text_sha": "cd7285183bed25376f82062544d0eac2e0f962db1154a9415624a8a165472b62",
+     "title": "Hunt Area 48 Elk Controlled Hunt 2026 | Idaho Hunt Planner",
+     "links": [
+      "Elk Controlled Hunt 2026 → idfg.idaho.gov/ifwis/huntPlanner/tag/?id=26700",
+      "High Resolution Adobe PDF Map → idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID232.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:53.518Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:43.862Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:43.862Z",
+   "last_ok": "2026-12-25T16:56:43.862Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:37:50 GMT"
+  },
+  "idfg-hunt-planner": {
+   "url": "https://idfg.idaho.gov/ifwis/huntplanner/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:27.728Z",
+     "final_url": "https://idfg.idaho.gov/ifwis/huntplanner/",
+     "sha256": "fe593b66528311b1f042e52dc5dbcb825cb50685a88c3b702f089959cad564cf",
+     "bytes": 25449,
+     "last_modified": "Fri, 25 Dec 2026 16:36:05 GMT",
+     "text_sha": "6ebb25803b9f2a5b131af2418f207ef2b2ae52afdfe7b83de16688cc467ad108",
+     "title": "Idaho Hunt Planner | Idaho Fish and Game",
+     "links": [
+      "2024 Hunt Area Map Index → idfg.idaho.gov/ifwis/huntplanner/mapindex.aspx"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:27.728Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:20.507Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:20.507Z",
+   "last_ok": "2026-12-25T16:56:20.507Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:36:05 GMT"
+  },
+  "idfg-idaho-gov-access-large-tracts": {
+   "url": "https://idfg.idaho.gov/access/large-tracts",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:45.946Z",
+     "final_url": "https://idfg.idaho.gov/access/large-tracts",
+     "sha256": "28cda83c97377387fa384d243a1fb213e64e37d7c19a4bc1bcdbc2fedd8866b9",
+     "bytes": 142322,
+     "last_modified": null,
+     "text_sha": "8947629db0075f10cda835b6fb41ba59c0624e0ef9d7a2ded9fb1797e6f459ef",
+     "title": "Access - Large Tracts Program | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:45.946Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:38.652Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:38.652Z",
+   "last_ok": "2026-12-25T16:55:38.652Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "idfg-idaho-gov-article-2026-deer-and-elk-hunting-outlook": {
+   "url": "https://idfg.idaho.gov/article/2026-deer-and-elk-hunting-outlook",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:53.863Z",
+     "final_url": "https://idfg.idaho.gov/article/2026-deer-and-elk-hunting-outlook",
+     "sha256": "9df42818bd80df168dbfbceed099a928679c946638e0e4bcd07dd070db72d8a2",
+     "bytes": 199011,
+     "last_modified": null,
+     "text_sha": "f8728d6a3975c8a44425d9d52f772fb631b744c0c4b065651b5116eb8e20c922",
+     "title": "2026 Deer and Elk Hunting Outlook | Idaho Fish and Game",
+     "links": [
+      "IDFG seeks hunter input on potential hunt options before 2027 season setting → idfg.idaho.gov/article/idfg-seeks-hunter-input-potential-hunt-options-2027-season-setting"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:53.863Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:45.590Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:45.590Z",
+   "last_ok": "2026-12-25T16:55:45.590Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "idfg-idaho-gov-chodds": {
+   "url": "https://idfg.idaho.gov/CHodds",
+   "versions": [],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:11.019Z",
+     "class": "skipped",
+     "http": null
+    },
+    {
+     "at": "2026-12-25T16:56:02.755Z",
+     "class": "skipped",
+     "http": null
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:02.755Z",
+   "status": "skipped",
+   "http": null
+  },
+  "idfg-idaho-gov-fire": {
+   "url": "https://idfg.idaho.gov/fire",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:17.791Z",
+     "final_url": "https://idfg.idaho.gov/fire",
+     "sha256": "1183bf33b32454d0739974993486a2b4d91d1343620615a5652c0cf1fb6f089e",
+     "bytes": 137214,
+     "last_modified": null,
+     "text_sha": "1aaf1428fa0c36c968cb65738930d89420d4c69c565d825d373092868dce31a0",
+     "title": "Fire Information | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:17.791Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:09.657Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:09.657Z",
+   "last_ok": "2026-12-25T16:56:09.657Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "idfg-idaho-gov-hunt-access-motorized-vehicles": {
+   "url": "https://idfg.idaho.gov/hunt/access/motorized-vehicles",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:21.175Z",
+     "final_url": "https://idfg.idaho.gov/hunt/access/motorized-vehicles",
+     "sha256": "79f7e8f4c0ea8edbc3ab4239a5897268f54c44a1582962eb7f66fe15474595b5",
+     "bytes": 143511,
+     "last_modified": null,
+     "text_sha": "6a18aa1d1fcc9173f23173316e16ecbcac2c77e2dfcddd681f1363dda8a548ed",
+     "title": "Motorized Vehicles and Hunting | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:21.175Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:13.973Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:13.973Z",
+   "last_ok": "2026-12-25T16:56:13.973Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "idfg-idaho-gov-ifwis-huntplanner-download-pdf-hunt-id296": {
+   "url": "https://idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID296.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:43.065Z",
+     "final_url": "https://idfg.idaho.gov/ifwis/huntplanner/download/pdf/hunt_ID296.pdf",
+     "sha256": "d5b56926cc974463f0d815b765fadc846833e35db82325666dbfa7fc35e5939c",
+     "bytes": 10854268,
+     "last_modified": "Wed, 18 Oct 2023 22:53:16 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:43.065Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:33.331Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:33.331Z",
+   "last_ok": "2026-12-25T16:56:33.331Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"b65fdee1152da1:0\"",
+   "last_modified": "Wed, 18 Oct 2023 22:53:16 GMT"
+  },
+  "idfg-idaho-gov-ifwis-huntplanner-mapcenter": {
+   "url": "https://idfg.idaho.gov/ifwis/huntplanner/mapcenter",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:57.298Z",
+     "final_url": "https://idfg.idaho.gov/ifwis/huntplanner/mapcenter/",
+     "sha256": "77852d5599129fb9ae22439df84f4f50fc949ffd136507049830bd12ac14be26",
+     "bytes": 55098,
+     "last_modified": "Mon, 03 Nov 2025 23:59:20 GMT",
+     "text_sha": "3e524b96b37e57d4d4de93dfc4a6f87a9690b09e12a08286c7733c184e3115fb",
+     "title": "IDFG Hunt Planner Map Center",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:57.298Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:47.735Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:47.735Z",
+   "last_ok": "2026-12-25T16:56:47.735Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"9bf3dbde1d4ddc1:0\"",
+   "last_modified": "Mon, 03 Nov 2025 23:59:20 GMT"
+  },
+  "idfg-idaho-gov-ifwis-huntplanner-stats": {
+   "url": "https://idfg.idaho.gov/ifwis/huntplanner/stats/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:10.805Z",
+     "final_url": "https://idfg.idaho.gov/ifwis/huntplanner/stats/",
+     "sha256": "8281925b9fa8cdd4c99eb5aa90b3d555ea8a8499fcc0194551ea12bec6a1ac43",
+     "bytes": 355302,
+     "last_modified": "Fri, 25 Dec 2026 16:38:09 GMT",
+     "text_sha": "25330256a8bebfa69d8b42814f4ff4889cd40ca409d7a34b7efc1e04ee9ddbe9",
+     "title": "2025 Deer General Hunt Harvest Statistics | Idaho Fish and Game",
+     "links": [
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2010",
+      "2010 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2010",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2011",
+      "2011 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2011",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2012",
+      "2012 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2012",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2013",
+      "2013 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2013",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2014",
+      "2014 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2014",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2015",
+      "2015 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2015",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2016",
+      "2016 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2016",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2017",
+      "2017 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2017",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2018",
+      "2018 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2018",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2019",
+      "2019 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2019",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2020",
+      "2020 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2020",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=turkey&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2021",
+      "2021 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2021",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2022",
+      "2022 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2022",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2023",
+      "2023 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2023",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2024",
+      "2024 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2024",
+      "2025 General Deer → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=bear&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=california%20sheep&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=deer&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=elk&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=goat&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=moose&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=pronghorn&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=controlled&game=rocky%20mountain%20sheep&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=bear&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=deer&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=elk&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=lion&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2025",
+      "2025 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=wolf&yr=2025",
+      "2026 → idfg.idaho.gov/ifwis/huntplanner/stats/?season=general&game=turkey&yr=2026"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:10.805Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:01.190Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:01.190Z",
+   "last_ok": "2026-12-25T16:57:01.190Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:38:09 GMT"
+  },
+  "idfg-idaho-gov-licenses-tag-resident-elk": {
+   "url": "https://idfg.idaho.gov/licenses/tag/resident/elk",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:09.164Z",
+     "final_url": "https://idfg.idaho.gov/licenses/tag/resident/elk",
+     "sha256": "837dddd2d7964e5b2c9968b1202063bcfa6b3c17715946510ccca556ff3942c6",
+     "bytes": 146434,
+     "last_modified": null,
+     "text_sha": "aed21a32ee145d166d31911cdffd42bac15d0d5e879c98ecf3a55f901ce29f38",
+     "title": "Resident Capped Elk Zones | Idaho Fish and Game",
+     "links": [
+      "(no words) → idfg.idaho.gov/sites/default/files/2025_elk_management_zones_8.5x11_portrait.pdf",
+      "Capped Elk Zones Image » → idfg.idaho.gov/sites/default/files/2025_elk_management_zones_8.5x11_portrait.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:09.164Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:01.076Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:01.076Z",
+   "last_ok": "2026-12-25T16:58:01.076Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "idfg-idaho-gov-sites-default-files-2026-2027-uplandgame-web": {
+   "url": "https://idfg.idaho.gov/sites/default/files/2026-2027_uplandgame_web.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:59.617Z",
+     "final_url": "https://idfg.idaho.gov/sites/default/files/2026-2027_uplandgame_web.pdf",
+     "sha256": "8d85df043de020f99771085ca22734996e26e7c7c445fd7e6bb623d6f3a976b0",
+     "bytes": 8341399,
+     "last_modified": "Mon, 02 Feb 2026 17:58:16 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:59.617Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:48.631Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:48.631Z",
+   "last_ok": "2026-12-25T16:58:48.631Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"6980e5b8-7f4797\"",
+   "last_modified": "Mon, 02 Feb 2026 17:58:16 GMT"
+  },
+  "idfg-idaho-gov-yes": {
+   "url": "https://idfg.idaho.gov/yes",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:08.786Z",
+     "final_url": "https://idfg.idaho.gov/yes",
+     "sha256": "dbafba83fa4f2f867e47e72b07040f68323aacef5c8286ecf5dcd17c17fc5365",
+     "bytes": 140727,
+     "last_modified": null,
+     "text_sha": "f09c5bb62739b32d245ed09e93ed86272cf5267fc783fbc26b3dd846914ccddf",
+     "title": "Access Yes! | Idaho Fish and Game",
+     "links": [
+      "(no words) → idfg.idaho.gov/sites/default/files/accessyesr123_2026final.pdf",
+      "(no words) → idfg.idaho.gov/sites/default/files/accessyesr4_2026final.pdf",
+      "Download → idfg.idaho.gov/sites/default/files/accessyesr123_2026final.pdf",
+      "Download → idfg.idaho.gov/sites/default/files/accessyesr4_2026final.pdf",
+      "Download → idfg.idaho.gov/sites/default/files/accessyesr567_2026final.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:08.786Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:56.950Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:56.950Z",
+   "last_ok": "2026-12-25T16:59:56.950Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "idfg-odd-finder": {
+   "url": "https://idfg.idaho.gov/ifwis/huntplanner/oddfinder.aspx",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:03.929Z",
+     "final_url": "https://idfg.idaho.gov/ifwis/huntplanner/oddfinder.aspx",
+     "sha256": "1bc3c1087cd44323ae20fd1fdc0f37001a6c62fc7b3851b5218c974d4bb7c61b",
+     "bytes": 33220,
+     "last_modified": "Fri, 25 Dec 2026 16:38:02 GMT",
+     "text_sha": "6590012cee0de6ec16b5fd19e2ce60061da4caafbb4c98f69fd1e846dbd9ce33",
+     "title": "Odd Finder | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:03.929Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:54.555Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:54.555Z",
+   "last_ok": "2026-12-25T16:56:54.555Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:38:02 GMT"
+  },
+  "lph-brochure-2026-final-web": {
+   "url": "https://idfg.idaho.gov/sites/default/files/lph_brochure_2026_final_web.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:06.254Z",
+     "final_url": "https://idfg.idaho.gov/sites/default/files/lph_brochure_2026_final_web.pdf",
+     "sha256": "3964912aa69297f77f383aff62f4576693bea82deca719e88716663b026942a6",
+     "bytes": 1535788,
+     "last_modified": "Mon, 08 Jun 2026 16:11:52 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:06.254Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:55.031Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:55.031Z",
+   "last_ok": "2026-12-25T16:58:55.031Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"6a26e9c8-176f2c\"",
+   "last_modified": "Mon, 08 Jun 2026 16:11:52 GMT"
+  },
+  "lph-turkey-brochure-2026-web": {
+   "url": "https://idfg.idaho.gov/sites/default/files/lph-turkey_brochure_2026_web.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:09.479Z",
+     "final_url": "https://idfg.idaho.gov/sites/default/files/lph-turkey_brochure_2026_web.pdf",
+     "sha256": "c8cc10928422b5077d8484aed40cb16e5e8bbd83dda15845919ad8382a004a9f",
+     "bytes": 591883,
+     "last_modified": "Wed, 04 Feb 2026 15:26:59 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:09.479Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:58.186Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:58.186Z",
+   "last_ok": "2026-12-25T16:58:58.186Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"69836543-9080b\"",
+   "last_modified": "Wed, 04 Feb 2026 15:26:59 GMT"
+  },
+  "nonresident-draw-data-and-descriptions-2026-draw": {
+   "url": "https://idfg.idaho.gov/sites/default/files/nonresident-draw-data-and-descriptions_2026-draw.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:12.918Z",
+     "final_url": "https://idfg.idaho.gov/sites/default/files/nonresident-draw-data-and-descriptions_2026-draw.pdf",
+     "sha256": "35f4cfdba1011542feec07d6636c2bed43303192a8d4036bb17ad44bb2d53e22",
+     "bytes": 480169,
+     "last_modified": "Fri, 29 May 2026 16:18:05 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:12.918Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:01.686Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:01.686Z",
+   "last_ok": "2026-12-25T16:59:01.686Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"6a19bc3d-753a9\"",
+   "last_modified": "Fri, 29 May 2026 16:18:05 GMT"
+  },
+  "odds-2022-bear-draw1": {
+   "url": "https://idfg.idaho.gov/ifwis/huntplanner/api/1.1/odds/?biggame=4&yr=2022&draw=1",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:34.328Z",
+     "final_url": "https://idfg.idaho.gov/ifwis/huntplanner/api/1.1/odds/?biggame=4&yr=2022&draw=1",
+     "sha256": "25b0b2f5c385ae1c2c6a653a6fbf8ec1e07af2199b00e19c0a1494cda0e0b6e0",
+     "bytes": 2479,
+     "last_modified": "Fri, 25 Dec 2026 16:42:34 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:34.328Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:26.871Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:26.871Z",
+   "last_ok": "2026-12-25T16:56:26.871Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:56:26 GMT"
+  },
+  "page-cwd-2026-12-23": {
+   "url": "https://idfg.idaho.gov/cwd",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:14.508Z",
+     "final_url": "https://idfg.idaho.gov/cwd",
+     "sha256": "ef67f7d3d133c0783914ad5715f5f9bfdc17a436f03352425569f83a96aa2a11",
+     "bytes": 169445,
+     "last_modified": null,
+     "text_sha": "b30e6746372000ecf31666c82c39debede887e10bea2a86ce9f449846102ea43",
+     "title": "Chronic Wasting Disease in Idaho | Idaho Fish and Game",
+     "links": [
+      "2024 in review: Chronic wasting disease in Unit 1 in the Panhandle Region → idfg.idaho.gov/article/2024-review-chronic-wasting-disease-unit-1-panhandle-region",
+      "2026 CWD Hunting Rules handout → idfg.idaho.gov/sites/default/files/cwd_cheatsheet_2026.pdf",
+      "Collecting a lymph node sample → idfg.idaho.gov/sites/default/files/cwd_lnremoval_handout_2026.pdf",
+      "How to age your deer or elk → idfg.idaho.gov/sites/default/files/aging-deer-elk-cwd.pdf",
+      "Idaho Chronic Wasting Disease Awareness Week is Sept. 11-18, 2023 → idfg.idaho.gov/article/idaho-chronic-wasting-disease-awareness-week-sept-11-18-2023",
+      "What hunters need to know about CWD requirements for 2025 → idfg.idaho.gov/article/what-hunters-need-know-about-cwd-requirements-2025",
+      "What hunters need to know about CWD requirements for 2026 → idfg.idaho.gov/article/what-hunters-need-know-about-cwd-requirements-2026"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:14.508Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:06.197Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:06.197Z",
+   "last_ok": "2026-12-25T16:56:06.197Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-hunt-sage-grouse-2026-12-23": {
+   "url": "https://idfg.idaho.gov/hunt/sage-grouse",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:24.511Z",
+     "final_url": "https://idfg.idaho.gov/hunt/sage-grouse",
+     "sha256": "2792c03c7fd07f461d139ab9ee757353030ce84b17507689d20d73d491ffa804",
+     "bytes": 140334,
+     "last_modified": null,
+     "text_sha": "1a7d52f4346a3ec6b27af0ef2ad9418d64ddded2080e38f7df21519e19d75f73",
+     "title": "Sage-grouse Hunting | Idaho Fish and Game",
+     "links": [
+      "(no words) → idfg.idaho.gov/sites/default/files/sage-grouse-seasons-rules-2026-2027-print.pdf",
+      "(no words) → idfg.idaho.gov/sites/default/files/sage-grouse-seasons-rules-2026-2027.pdf",
+      "Download Document → idfg.idaho.gov/sites/default/files/sage-grouse-seasons-rules-2026-2027-print.pdf",
+      "Download Document → idfg.idaho.gov/sites/default/files/sage-grouse-seasons-rules-2026-2027.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:24.511Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:17.443Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:17.443Z",
+   "last_ok": "2026-12-25T16:56:17.443Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-licenses-controlled-apply": {
+   "url": "https://idfg.idaho.gov/licenses/controlled/apply",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:28.524Z",
+     "final_url": "https://idfg.idaho.gov/licenses/controlled/apply",
+     "sha256": "7f12de12697fe8f0b2fc7eb3e560e3f7b23a8b31e3683b82d20189328d5cd79c",
+     "bytes": 137429,
+     "last_modified": null,
+     "text_sha": "48b0a4c7f80c41e7250cd8aa801e8b074972fbc37739c3f09902a6d5bd5a9e9f",
+     "title": "Controlled Hunt Application Information | Idaho Fish and Game",
+     "links": [
+      "Deer, Elk, Pronghorn, Black Bear, Turkey → idfg.idaho.gov/sites/default/files/ch-worksheet-big-game-2022.pdf",
+      "Moose, Mountain Goat, Bighorn Sheep → idfg.idaho.gov/sites/default/files/ch-worksheet-moose-goat-sheep-2019.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:28.524Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:18.511Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:18.511Z",
+   "last_ok": "2026-12-25T16:57:18.511Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-licenses-fees-nonresident-2026-12-24": {
+   "url": "https://idfg.idaho.gov/licenses/fees-nonresident",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:31.808Z",
+     "final_url": "https://idfg.idaho.gov/licenses/fees-nonresident",
+     "sha256": "fd65b04b14dd498f5ca732dad69237788cea23b79062d07369436e2126767fcc",
+     "bytes": 170049,
+     "last_modified": null,
+     "text_sha": "07584c26dc2051a500d5a3f9e89849cef3ea3fadf6c966708c981fc0e94cbfe0",
+     "title": "License, Tag, and Permit Costs - Nonresidents | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:31.808Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:22.166Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:22.166Z",
+   "last_ok": "2026-12-25T16:57:22.166Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-licenses-fees-resident-2026-12-24": {
+   "url": "https://idfg.idaho.gov/licenses/fees-resident",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:35.343Z",
+     "final_url": "https://idfg.idaho.gov/licenses/fees-resident",
+     "sha256": "bc6690cc7414e317059a2642a20f10c356a19760ef527c9d64a946386fc2576e",
+     "bytes": 205240,
+     "last_modified": null,
+     "text_sha": "e6a2e307578e8e7dce04ce64f94bdda634e565dc2f7b486cd1ecd76d121924bb",
+     "title": "License, Tag, and Permit Costs - Residents | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:35.343Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:25.490Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:25.490Z",
+   "last_ok": "2026-12-25T16:57:25.490Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-licenses-forms-nonresident-refund": {
+   "url": "https://idfg.idaho.gov/licenses/forms/nonresident-refund",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:39.060Z",
+     "final_url": "https://idfg.idaho.gov/licenses/forms/refund",
+     "sha256": "739bfc21cfab6c43c804acb01d92565c0e9944c07ab36fb11c29a05ad6301a21",
+     "bytes": 138285,
+     "last_modified": null,
+     "text_sha": "f6dace2de2dcdb98e14172a6c253d707681a49cbffd0849adda9cef161c56dcc",
+     "title": "Refund Information | Idaho Fish and Game",
+     "links": [
+      "(no words) → idfg.idaho.gov/sites/default/files/medical-condition-form_july-2026.pdf",
+      "Hunter Medical Condition Form → idfg.idaho.gov/sites/default/files/medical-condition-form_july-2026.pdf",
+      "Refund Request Form → idfg.idaho.gov/sites/default/files/refundrequestform_july-2026.pdf",
+      "https://www.federalregister.gov/documents/2025/11/24/2025-20740/postmarks-and-postal-possession → federalregister.gov/documents/2025/11/24/2025-20740/postmarks-and-postal-possession"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:39.060Z",
+     "class": "moved",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:29.149Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": {
+    "class": "moved",
+    "since": "2026-12-25T16:43:39.060Z",
+    "latest": "2026-12-25T16:43:39.060Z",
+    "note": "Now at https://idfg.idaho.gov/licenses/forms/refund",
+    "moved_to": "https://idfg.idaho.gov/licenses/forms/refund"
+   },
+   "last_checked": "2026-12-25T16:57:29.149Z",
+   "last_ok": "2026-12-25T16:57:29.149Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-licenses-residency-requirements": {
+   "url": "https://idfg.idaho.gov/licenses/residency-requirements",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:42.492Z",
+     "final_url": "https://idfg.idaho.gov/licenses/residency-requirements",
+     "sha256": "3ecf7a1e8776f533c9963ab0c0707ef664dbb24e6a9308c9b39f239b2d2dfd46",
+     "bytes": 134582,
+     "last_modified": null,
+     "text_sha": "67521391409d4b0143d5b88d5eed7df890b7dd4072b7eb4e07cc10f058c378eb",
+     "title": "Idaho Residency Requirements | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:42.492Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:32.283Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:32.283Z",
+   "last_ok": "2026-12-25T16:57:32.283Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-licenses-tag-controlled": {
+   "url": "https://idfg.idaho.gov/licenses/tag/controlled",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:45.763Z",
+     "final_url": "https://idfg.idaho.gov/licenses/tag/controlled",
+     "sha256": "5aa80061be3a6f51862fe8164d551711e062fea428ec6bc0c78a45afa31ab56e",
+     "bytes": 141607,
+     "last_modified": null,
+     "text_sha": "be11749e65e38acaa07a75ca51d16c077111cf72e123d073086b790a3710b58f",
+     "title": "Controlled Hunt Information | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:45.763Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:35.529Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:35.529Z",
+   "last_ok": "2026-12-25T16:57:35.529Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-licenses-tag-controlled-results": {
+   "url": "https://idfg.idaho.gov/licenses/tag/controlled/results",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:49.239Z",
+     "final_url": "https://idfg.idaho.gov/licenses/tag/controlled/results",
+     "sha256": "6c777d4a89bb05dad943dc5428fea7e027868ea8509d8ff18196357b9209bf41",
+     "bytes": 140611,
+     "last_modified": null,
+     "text_sha": "530b20c8be3e405617285a65e8a69a1073463ad64ff8a7f01b4bff5c59aca81d",
+     "title": "Controlled Hunt Results Information | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:49.239Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:40.341Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:40.341Z",
+   "last_ok": "2026-12-25T16:57:40.341Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-licenses-tag-otc-2026-12-24": {
+   "url": "https://idfg.idaho.gov/licenses/tag/otc",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:52.327Z",
+     "final_url": "https://idfg.idaho.gov/licenses/tag/otc",
+     "sha256": "50675615bd2643b009809d4a45288662237fd4ceb882a92b58e36bff7cd641cb",
+     "bytes": 141288,
+     "last_modified": null,
+     "text_sha": "9d812afebe53c8e6f288f077c7aa75432c4aa9b2ec549a27218bf43830c29c90",
+     "title": "General Season Hunts | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:52.327Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:43.873Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:43.873Z",
+   "last_ok": "2026-12-25T16:57:43.873Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-licenses-tag-quotas-nonresident": {
+   "url": "https://idfg.idaho.gov/licenses/tag/quotas/nonresident",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:55.937Z",
+     "final_url": "https://idfg.idaho.gov/licenses/tag/quotas/nonresident",
+     "sha256": "5081d3195a5ea233ba08ca34e8a292feb4cf316d2edba2d8491ff1736694d178",
+     "bytes": 157547,
+     "last_modified": null,
+     "text_sha": "f5eb924f5978bf4895d28507565cb8018dc92c2d230599171847f9b903b0350c",
+     "title": "Nonresident Deer and Elk Tags | Idaho Fish and Game",
+     "links": [
+      "2026 Nonresident Draw Odds → idfg.idaho.gov/sites/default/files/nonresident-draw-data-and-descriptions_2026-draw.pdf",
+      "2027 Nonresident General Tags → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+      "2027 Nonresident Supplement brochure → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+      "2027 Nonresident Supplement for General Season Deer and Elk → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+      "Map: Idaho Game Management Units and Elk Zones → idfg.idaho.gov/sites/default/files/idaho-game-units-elk-zones-map.pdf",
+      "Nonresident Draw odds - 2026 → idfg.idaho.gov/sites/default/files/nonresident-draw-data-and-descriptions_2026-draw.pdf"
+     ],
+     "year": 2027
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:55.937Z",
+     "class": "new-year",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:47.454Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": {
+    "class": "new-year",
+    "since": "2026-12-25T16:43:55.937Z",
+    "latest": "2026-12-25T16:43:55.937Z",
+    "year": 2027,
+    "note": "Links to 2027: “2027 Nonresident Supplement brochure”",
+    "link": "2027 Nonresident Supplement brochure → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf"
+   },
+   "last_checked": "2026-12-25T16:57:47.454Z",
+   "last_ok": "2026-12-25T16:57:47.454Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-licenses-tag-second": {
+   "url": "https://idfg.idaho.gov/licenses/tag/second",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:12.580Z",
+     "final_url": "https://idfg.idaho.gov/licenses/tag/second",
+     "sha256": "6934c66d7754d49b1cf1828f7ce07307f72a75cc01a853d655cffefb55abb79a",
+     "bytes": 145959,
+     "last_modified": null,
+     "text_sha": "2b6a9f5b20fcb9588ec620f49bc8bdf959dfe74bfcd9372f80da8c0c63d3e326",
+     "title": "Second Tags | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:12.580Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:04.359Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:04.359Z",
+   "last_ok": "2026-12-25T16:58:04.359Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-msg-season-setting-2027-28-2026-12-24": {
+   "url": "https://idfg.idaho.gov/rules/hunt/moose-sheep-goat/seasons",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:41.008Z",
+     "final_url": "https://idfg.idaho.gov/rules/hunt/moose-sheep-goat/seasons",
+     "sha256": "4ef6b83d61d0c9eeb08f03c3b5395f8123e205215efddc7bc378815e663ed2c2",
+     "bytes": 154651,
+     "last_modified": null,
+     "text_sha": "936553581e7404f2d99509f0742a8b3fe4737d7812c960d371162d4631164c90",
+     "title": "Moose, Bighorn Sheep, Mountain Goat Season Setting | Idaho Fish and Game",
+     "links": [
+      "Idaho Bighorn Sheep Management Plan 2022-2027 → idfg.idaho.gov/sites/default/files/idaho-bighorn-sheep-management-plan-2022-2027.pdf",
+      "Idaho Moose Management Plan 2020-2025 → idfg.idaho.gov/sites/default/files/plan-moose.pdf",
+      "Idaho Mountain Goat Management Plan 2025-2030 → idfg.idaho.gov/sites/default/files/mtgoatplan_2025-30_final.pdf",
+      "Public comment period for 2027-28 moose, bighorn sheep, and mountain goat seasons is now open → idfg.idaho.gov/article/public-comment-period-2027-28-moose-bighorn-sheep-and-mountain-goat-seasons-now-open"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:41.008Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:31.609Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:31.609Z",
+   "last_ok": "2026-12-25T16:58:31.609Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-nonresident-limits-deer": {
+   "url": "https://idfg.idaho.gov/licenses/tag/quotas/nonresident/deer",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:59.217Z",
+     "final_url": "https://idfg.idaho.gov/licenses/tag/quotas/nonresident/deer",
+     "sha256": "5d47f9562dc7b3df0c43e6cc17799a504ad1707cdcf86e9576215517812b0f32",
+     "bytes": 140277,
+     "last_modified": null,
+     "text_sha": "aa25b12ff260c409707ba494cc21edb4a164a54769b47a0ec92fd399bd67d6aa",
+     "title": "Regular Deer Tag - Nonresident Limits | Idaho Fish and Game",
+     "links": [
+      "2027 Nonresident Supplement for General Season Deer and Elk → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+      "Map: Idaho Game Management Units and Elk Zones → idfg.idaho.gov/sites/default/files/idaho-game-units-elk-zones-map.pdf"
+     ],
+     "year": 2027
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:59.217Z",
+     "class": "new-year",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:50.608Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": {
+    "class": "new-year",
+    "since": "2026-12-25T16:43:59.217Z",
+    "latest": "2026-12-25T16:43:59.217Z",
+    "year": 2027,
+    "note": "Links to 2027: “2027 Nonresident Supplement for General Season Deer and Elk”",
+    "link": "2027 Nonresident Supplement for General Season Deer and Elk → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf"
+   },
+   "last_checked": "2026-12-25T16:57:50.608Z",
+   "last_ok": "2026-12-25T16:57:50.608Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-nonresident-limits-elk": {
+   "url": "https://idfg.idaho.gov/licenses/tag/quotas/nonresident/elk",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:02.765Z",
+     "final_url": "https://idfg.idaho.gov/licenses/tag/quotas/nonresident/elk",
+     "sha256": "1d0a8147914142d8bbc8fc282fcbee0e382a3cbef7546affbd6a100fcbf82e38",
+     "bytes": 140324,
+     "last_modified": null,
+     "text_sha": "f872fb61ac96cf455e58324dde7d34db1e1cdf2e26ec577bb439ecfd630d0de4",
+     "title": "Elk Tag - Nonresident Limits | Idaho Fish and Game",
+     "links": [
+      "2027 Nonresident Supplement for General Season Deer and Elk → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+      "Map: Idaho Game Management Units and Elk Zones → idfg.idaho.gov/sites/default/files/idaho-game-units-elk-zones-map.pdf"
+     ],
+     "year": 2027
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:02.765Z",
+     "class": "new-year",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:53.842Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": {
+    "class": "new-year",
+    "since": "2026-12-25T16:44:02.765Z",
+    "latest": "2026-12-25T16:44:02.765Z",
+    "year": 2027,
+    "note": "Links to 2027: “2027 Nonresident Supplement for General Season Deer and Elk”",
+    "link": "2027 Nonresident Supplement for General Season Deer and Elk → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf"
+   },
+   "last_checked": "2026-12-25T16:57:53.842Z",
+   "last_ok": "2026-12-25T16:57:53.842Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-nonresident-limits-wtdeer": {
+   "url": "https://idfg.idaho.gov/licenses/tag/quotas/nonresident/wtdeer",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:05.898Z",
+     "final_url": "https://idfg.idaho.gov/licenses/tag/quotas/nonresident/wtdeer",
+     "sha256": "a1d2b2ee631e12d36dd9eba9706865a98080f7cb64a65a10df18ca4d2b394c55",
+     "bytes": 140361,
+     "last_modified": null,
+     "text_sha": "c18dfed32bfdf288b259c8d0f150a31bf1ca54966c94af38a2447100c9acf801",
+     "title": "White-tailed Deer Tag - Nonresident Limits | Idaho Fish and Game",
+     "links": [
+      "2027 Nonresident Supplement for General Season Deer and Elk → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+      "Map: Idaho Game Management Units and Elk Zones → idfg.idaho.gov/sites/default/files/idaho-game-units-elk-zones-map.pdf"
+     ],
+     "year": 2027
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:05.898Z",
+     "class": "new-year",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:57.869Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": {
+    "class": "new-year",
+    "since": "2026-12-25T16:44:05.898Z",
+    "latest": "2026-12-25T16:44:05.898Z",
+    "year": 2027,
+    "note": "Links to 2027: “2027 Nonresident Supplement for General Season Deer and Elk”",
+    "link": "2027 Nonresident Supplement for General Season Deer and Elk → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf"
+   },
+   "last_checked": "2026-12-25T16:57:57.869Z",
+   "last_ok": "2026-12-25T16:57:57.869Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-press-5-day-capped-elk-waiting-period": {
+   "url": "https://idfg.idaho.gov/press/attention-elk-hunters-if-you-apply-controlled-elk-hunt-2020-you-will-be-ineligible-buy-capped",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:27.944Z",
+     "final_url": "https://idfg.idaho.gov/press/attention-elk-hunters-if-you-apply-controlled-elk-hunt-2020-you-will-be-ineligible-buy-capped",
+     "sha256": "bd04dfc73b08a527fda9715f36c63cfa0a96de03d47df1077986295017161717",
+     "bytes": 137718,
+     "last_modified": null,
+     "text_sha": "3532e30559cb42f4327e3a934b7fe417936e2881f3210485974cb52f40b8ad4d",
+     "title": "Attention elk hunters: If you apply for a controlled elk hunt in 2020, you can not buy a capped elk zone tag until five days after they go on sale | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:27.944Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:18.099Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:18.099Z",
+   "last_ok": "2026-12-25T16:58:18.099Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-press-ask-fish-and-game-controlled-hunt-process-2": {
+   "url": "https://idfg.idaho.gov/press/ask-fish-and-game-controlled-hunt-process-2",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:19.816Z",
+     "final_url": "https://idfg.idaho.gov/press/ask-fish-and-game-controlled-hunt-process-2",
+     "sha256": "114c663cfc73f5deee2e0852def0aefc73e2f87c584dc56dcf2da02f22839ce2",
+     "bytes": 134692,
+     "last_modified": null,
+     "text_sha": "98bdacc06cdd0f7086b5123309a007b296ab58b8bc05932239751dd3a697ff28",
+     "title": "Ask Fish and Game: Controlled Hunt Process | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:19.816Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:10.867Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:10.867Z",
+   "last_ok": "2026-12-25T16:58:10.867Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-press-ask-fish-and-game-controlled-hunt-process-3": {
+   "url": "https://idfg.idaho.gov/press/ask-fish-and-game-controlled-hunt-process-3",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:23.819Z",
+     "final_url": "https://idfg.idaho.gov/press/ask-fish-and-game-controlled-hunt-process-3",
+     "sha256": "83282ed8773beb0809d7bec9c3f751b5a69757edfec94fe6879d4f9acb435e74",
+     "bytes": 134763,
+     "last_modified": null,
+     "text_sha": "b1835c1ca785cc61beb132092160eb50d4eaf18a247e4a2b0aaebec1a14f3a6a",
+     "title": "Ask Fish and Game: Controlled Hunt Process | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:23.819Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:14.731Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:14.731Z",
+   "last_ok": "2026-12-25T16:58:14.731Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-reports-technical": {
+   "url": "https://idfg.idaho.gov/reports",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:31.083Z",
+     "final_url": "https://idfg.idaho.gov/reports",
+     "sha256": "83ce0843f59f39e48c34328294a64bbf65865ac3934359e84fbbafb18c7a51f7",
+     "bytes": 131918,
+     "last_modified": null,
+     "text_sha": "af7aa2719cadf5b480652d9524a9fd24d60c1dece232d67d27f7a40d45be65af",
+     "title": "Technical Reports | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:31.083Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:21.442Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:21.442Z",
+   "last_ok": "2026-12-25T16:58:21.442Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-rulemaking-13-0104-2401": {
+   "url": "https://idfg.idaho.gov/about/rulemaking/13-0104-2401",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:35.656Z",
+     "final_url": "https://idfg.idaho.gov/about/rulemaking/13-0104-2401",
+     "sha256": "33689bc3e70fd840dced31f93e6bfb7e503c5f3101300a21126cea65a2058266",
+     "bytes": 138560,
+     "last_modified": null,
+     "text_sha": "9df15e816d67a022ee38ca728ccbc2af8a636bd1cd6befc761e3a0d8f750bcfe",
+     "title": "Docket No. 13-0104-2401: Zero-based Regulation Rulemaking: Rules Governing Licensing | Idaho Fish and Game",
+     "links": [
+      "Chapters 4 and 8 rulemaking crosswalk » → idfg.idaho.gov/sites/default/files/13-0104-2401-13-0108-2401-rulemaking-crosswalk-1025.pdf",
+      "Chapters 4 and 8 rulemaking crosswalk → idfg.idaho.gov/sites/default/files/13-0104-2401-13-0108-2401-rulemaking-crosswalk-1025.pdf",
+      "May 1, 2024, Idaho Administrative Bulletin → adminrules.idaho.gov/bulletin/2024/05.pdf",
+      "May 2024 Idaho Administrative Bulletin » → adminrules.idaho.gov/bulletin/2024/05.pdf",
+      "October 1, 2025 Administrative Bulletin » → adminrules.idaho.gov/bulletin/2025/10.pdf",
+      "October 1, 2025, Idaho Administrative Bulletin → adminrules.idaho.gov/bulletin/2025/10.pdf",
+      "Proposed changes to the rule - June 2025 » → idfg.idaho.gov/sites/default/files/13-0104-2401-code-markup-0625.pdf",
+      "Proposed rule language - July 2025 » → idfg.idaho.gov/sites/default/files/13-0104-2401-proposed-final-0725.pdf",
+      "Proposed rule language - October 2025 » → idfg.idaho.gov/sites/default/files/13-0104-2401-proposed-rule-1025.pdf",
+      "Proposed rule language → idfg.idaho.gov/sites/default/files/13-0104-2401-proposed-rule-1025.pdf",
+      "Rulemaking Notice » → idfg.idaho.gov/d7/sites/default/files/13-0104-2401-rulemaking-notice-0524.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:35.656Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:28.263Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:28.263Z",
+   "last_ok": "2026-12-25T16:55:28.263Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-rulemaking-13-0109-2601": {
+   "url": "https://idfg.idaho.gov/about/rulemaking/13-0109-2601",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:39.084Z",
+     "final_url": "https://idfg.idaho.gov/about/rulemaking/13-0109-2601",
+     "sha256": "a3e20ee3359089398f29b3072f148172f419df01bdbf6486cf5440aa23592836",
+     "bytes": 137724,
+     "last_modified": null,
+     "text_sha": "a9584a74b4193a1c2561d265b850fc1d652f4825ec01f8d671de98a3f2539c98",
+     "title": "Docket No. 13-0109-2601: Expand electronic tagging options to game birds | Idaho Fish and Game",
+     "links": [
+      "April 1, 2026 Idaho Administrative Bulletin » → adminrules.idaho.gov/bulletin/2026/04.pdf",
+      "April 1, 2026, Idaho Administrative Bulletin → adminrules.idaho.gov/bulletin/2026/04.pdf",
+      "Draft rulemaking language » → idfg.idaho.gov/sites/default/files/13-0109-2601-draft-rulemaking-language-0326.pdf",
+      "Draft rulemaking language → idfg.idaho.gov/sites/default/files/13-0109-2601-rulemaking-language-0326.pdf",
+      "October 7, 2026, Idaho Administrative Bulletin » → files.dfm.idaho.gov/dfm-admin-website/bulletin/2026/10.pdf",
+      "October 7, 2026, Idaho Administrative Bulletin. → files.dfm.idaho.gov/dfm-admin-website/bulletin/2026/10.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:39.084Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:31.722Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:31.722Z",
+   "last_ok": "2026-12-25T16:55:31.722Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-rulemaking-13-0110-2601": {
+   "url": "https://idfg.idaho.gov/about/rulemaking/13-0110-2601",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:42.317Z",
+     "final_url": "https://idfg.idaho.gov/about/rulemaking/13-0110-2601",
+     "sha256": "1ed166a2abb64f4bcac2854a423cbb315d6627d1532fea0f98c5acdefe707982",
+     "bytes": 136180,
+     "last_modified": null,
+     "text_sha": "e66c1214fce84eea4c24c66cc47f12fa3e4e560a1876bd963e612350c2c1a1bd",
+     "title": "Docket No. 13-0110-2601: Rules Governing Importation, Possession, Release, Sale, or Salvage of Wildlife | Idaho Fish and Game",
+     "links": [
+      "Draft Rulemaking Language → idfg.idaho.gov/sites/default/files/13-0110-2601_proposed-rule-0526_0.pdf",
+      "May 5, 2026 Idaho Administrative Bulletin » → adminrules.idaho.gov/bulletin/2026/05.pdf",
+      "May 5, 2026, Idaho Administrative Bulletin → adminrules.idaho.gov/bulletin/2026/05.pdf",
+      "October 7, 2026, Idaho Administrative Bulletin » → files.dfm.idaho.gov/dfm-admin-website/bulletin/2026/10.pdf",
+      "October 7, 2026, Idaho Administrative Bulletin → files.dfm.idaho.gov/dfm-admin-website/bulletin/2026/10.pdf",
+      "Proposed rule language - May 2026 » → idfg.idaho.gov/sites/default/files/13-0110-2601_proposed-rule-0526_0.pdf",
+      "Proposed rulemaking Notice - May 2026 » → idfg.idaho.gov/sites/default/files/13-0110-2601_proposed-rule-0526.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:42.317Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:35.272Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:35.272Z",
+   "last_ok": "2026-12-25T16:55:35.272Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-rules-big-game": {
+   "url": "https://idfg.idaho.gov/rules/big-game",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:37.793Z",
+     "final_url": "https://idfg.idaho.gov/rules/big-game",
+     "sha256": "39805eb585c595a67682027e8da1f44eb415e45ec3232d3e38ee6c1c03ed1410",
+     "bytes": 160595,
+     "last_modified": null,
+     "text_sha": "75c9fb45e84a66f8420edf85d91ed2d3027b981fc97db781a427e9f5eec36623",
+     "title": "Big Game Seasons and Rules Brochure | Idaho Fish and Game",
+     "links": [
+      "(no words) → idfg.idaho.gov/sites/default/files/2026_lap_brochure_web.pdf",
+      "(no words) → idfg.idaho.gov/sites/default/files/lph_brochure_2026_final_web.pdf",
+      "(no words) → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2025.pdf",
+      "(no words) → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2026-2.pdf",
+      "(no words) → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+      "2025-2026 Moose, Sheep, & Goat → idfg.idaho.gov/rules/moose-sheep-goat",
+      "2025-2027 Fishing → idfg.idaho.gov/rules/fish",
+      "2026 Big Game → idfg.idaho.gov/rules/big-game",
+      "2026-2027 Migratory → idfg.idaho.gov/rules/migratory",
+      "2026-2027 Upland Game → idfg.idaho.gov/rules/upland",
+      "Black Bear Seasons → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "Brochure Corrections and Updates → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "Controlled Hunt Information → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "Deer Controlled Hunt Seasons → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "Deer General Seasons → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "Download Document → idfg.idaho.gov/sites/default/files/2026_lap_brochure_web.pdf",
+      "Download Document → idfg.idaho.gov/sites/default/files/lph_brochure_2026_final_web.pdf",
+      "Download Document → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2025.pdf",
+      "Download Document → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2026-2.pdf",
+      "Download Document → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+      "Download Full Brochure → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "Elk Controlled Hunt Seasons → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "Elk General Seasons → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "General Wildlife Laws → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "Gray Wolf Seasons → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "Introduction → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "Licenses, Tags and Permits → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "Mountain Lion Seasons → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "Pronghorn Controlled Hunt Seasons → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "Unit Map and Unit Boundary Descriptions → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "View Page 109 → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "View Page 11 → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "View Page 117 → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "View Page 2 → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "View Page 22 → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "View Page 3 → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "View Page 37 → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "View Page 51 → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "View Page 64 → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "View Page 69 → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "View Page 75 → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "View Page 78 → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "View Page 85 → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "View Page 96 → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:37.793Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:28.105Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:28.105Z",
+   "last_ok": "2026-12-25T16:58:28.105Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-rules-index": {
+   "url": "https://idfg.idaho.gov/rules",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:34.461Z",
+     "final_url": "https://idfg.idaho.gov/rules",
+     "sha256": "c75a9b132a3ceb35cd6cb2375efdfa2d8440ff31e960d5f61d4d652067cfdca6",
+     "bytes": 148886,
+     "last_modified": null,
+     "text_sha": "57c9257752428d388a618fc44cf3dfad116fc13f8dfa42a665e84f0a4d226e35",
+     "title": "Idaho Seasons and Rules | Idaho Fish and Game",
+     "links": [
+      "(no words) → idfg.idaho.gov/sites/default/files/2026-2027_uplandgame_web.pdf",
+      "(no words) → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "(no words) → idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf",
+      "(no words) → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "(no words) → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "2025-2026 Moose, Sheep, & Goat → idfg.idaho.gov/rules/moose-sheep-goat",
+      "2025-2027 Fishing → idfg.idaho.gov/rules/fish",
+      "2026 Big Game → idfg.idaho.gov/rules/big-game",
+      "2026 Nonresident General Tags and Tags Allocated to Outfitters → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2026-2.pdf",
+      "2026-2027 Migratory → idfg.idaho.gov/rules/migratory",
+      "2026-2027 Sage-grouse Seasons and Rules → idfg.idaho.gov/sites/default/files/sage-grouse-seasons-rules-2026-2027.pdf",
+      "2026-2027 Upland Game → idfg.idaho.gov/rules/upland",
+      "2027 Nonresident Supplement for General Season Deer and Elk → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+      "Download Document → idfg.idaho.gov/sites/default/files/2026-2027_uplandgame_web.pdf",
+      "Download Document → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+      "Download Document → idfg.idaho.gov/sites/default/files/seasons-rules-fish-2025-2027.pdf",
+      "Download Document → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "Download Document → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "Idaho 2026 Landowner Appreciation Program - Deer, Elk, Pronghorn and Bear → idfg.idaho.gov/sites/default/files/2026_lap_brochure_web.pdf",
+      "Idaho 2026 Landowner Permission Hunts - Turkey → idfg.idaho.gov/sites/default/files/lph-turkey_brochure_2026_web.pdf",
+      "Idaho 2026 Landowner Permission Hunts Deer, Elk, and Pronghorn → idfg.idaho.gov/sites/default/files/lph_brochure_2026_final_web.pdf",
+      "Idaho Seasons & Rules Governing Take of Peregrine Falcons From the Wild for Falconry Purposes (Mobile) → idfg.idaho.gov/sites/default/files/seasons-rules-falconry-peregine-2025-2027-mobile.pdf",
+      "Idaho Seasons & Rules Governing Take of Peregrine Falcons From the Wild for Falconry Purposes → idfg.idaho.gov/sites/default/files/seasons-rules-falconry-peregine-2025-2027.pdf"
+     ],
+     "year": 2027
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:34.461Z",
+     "class": "new-year",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:24.895Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": {
+    "class": "new-year",
+    "since": "2026-12-25T16:44:34.461Z",
+    "latest": "2026-12-25T16:44:34.461Z",
+    "year": 2027,
+    "note": "Links to 2027: “2027 Nonresident Supplement for General Season Deer and Elk”",
+    "link": "2027 Nonresident Supplement for General Season Deer and Elk → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf"
+   },
+   "last_checked": "2026-12-25T16:58:24.895Z",
+   "last_ok": "2026-12-25T16:58:24.895Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-rules-migratory": {
+   "url": "https://idfg.idaho.gov/rules/migratory",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:44.493Z",
+     "final_url": "https://idfg.idaho.gov/rules/migratory",
+     "sha256": "7890a418b2c76b9837529a1103cbcac8e41724bc352c0d9d5db943e1b5d59eb6",
+     "bytes": 152978,
+     "last_modified": null,
+     "text_sha": "d5fcca8651a0f961606ff83f845595df59b20ddcc7f20eb32ae66a51d81388d0",
+     "title": "Migratory Game Bird Seasons and Rules | Idaho Fish and Game",
+     "links": [
+      "2025-2026 Moose, Sheep, & Goat → idfg.idaho.gov/rules/moose-sheep-goat",
+      "2025-2027 Fishing → idfg.idaho.gov/rules/fish",
+      "2026 Big Game → idfg.idaho.gov/rules/big-game",
+      "2026-2027 Migratory → idfg.idaho.gov/rules/migratory",
+      "2026-2027 Upland Game → idfg.idaho.gov/rules/upland",
+      "Brochure Corrections and Updates → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "Canada Goose → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "Download Full Brochure → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "Ducks → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "Game Bird Identification → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "General Rules and Information → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "Intro Information → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "License, Tag, and Permit Fees → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "Light Goose → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "Mourning Doves and Crow → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "Sandhill Crane → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "Shooting Hours → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "Swan → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "View Page 10 → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "View Page 11 → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "View Page 12 → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "View Page 13 → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "View Page 14 → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "View Page 15 → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "View Page 2 → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "View Page 20 → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "View Page 24 → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "View Page 29 → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "View Page 5 → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "View Page 8 → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "View Page 9 → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+      "White-fronted Goose → idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:44.493Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:34.936Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:34.936Z",
+   "last_ok": "2026-12-25T16:58:34.936Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-rules-moose-sheep-goat": {
+   "url": "https://idfg.idaho.gov/rules/moose-sheep-goat",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:47.849Z",
+     "final_url": "https://idfg.idaho.gov/rules/moose-sheep-goat",
+     "sha256": "2120948b99614ae8da42d21b03eff77539ab66ff7c1295f8e9114f2a0f7c13c3",
+     "bytes": 151308,
+     "last_modified": null,
+     "text_sha": "0cbaa2568214e91b4e21e568824f388d7ccdb35b1ca802ac82626343724e4d19",
+     "title": "Moose, Bighorn Sheep, and Mountain Goat Seasons and Rules Brochure | Idaho Fish and Game",
+     "links": [
+      "2025-2026 Moose, Sheep, & Goat → idfg.idaho.gov/rules/moose-sheep-goat",
+      "2025-2027 Fishing → idfg.idaho.gov/rules/fish",
+      "2026 Big Game → idfg.idaho.gov/rules/big-game",
+      "2026-2027 Migratory → idfg.idaho.gov/rules/migratory",
+      "2026-2027 Upland Game → idfg.idaho.gov/rules/upland",
+      "Bighorn Sheep Hunting Information → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "Bighorn Sheep Maps → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "Brochure Corrections and Updates → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "Controlled Hunt Information → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "Download Full Brochure → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "General Wildlife Laws → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "Introduction Information → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "Licenses, Tags, and Permits → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "Moose Hunting Information → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "Moose Hunting Maps → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "Mountain Goat Hunting Information → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "Mountain Goat Maps → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "View Page 10 → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "View Page 17 → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "View Page 19 → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "View Page 2 → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "View Page 24 → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "View Page 25 → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "View Page 29 → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "View Page 3 → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "View Page 39 → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "View Page 43 → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+      "View Page 6 → idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:47.849Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:38.485Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:38.485Z",
+   "last_ok": "2026-12-25T16:58:38.485Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-rules-upland": {
+   "url": "https://idfg.idaho.gov/rules/upland",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:51.367Z",
+     "final_url": "https://idfg.idaho.gov/rules/upland",
+     "sha256": "6ede1054497cef9dc03ed976e318aa813e93417ce86fff2474fe8d253a0a85e5",
+     "bytes": 152830,
+     "last_modified": null,
+     "text_sha": "6eb9f9cfcd83bd7919706ad0f82bd116d7a1e8cbbbce5ee8be59145790b909ba",
+     "title": "Upland Game, Furbearer and Turkey Seasons and Rules | Idaho Fish and Game",
+     "links": [
+      "2025-2026 Moose, Sheep, & Goat → idfg.idaho.gov/rules/moose-sheep-goat",
+      "2025-2027 Fishing → idfg.idaho.gov/rules/fish",
+      "2026 Big Game → idfg.idaho.gov/rules/big-game",
+      "2026 Turkey LPH » → idfg.idaho.gov/rules/upland/turkey-2026-lph",
+      "2026-2027 Migratory → idfg.idaho.gov/rules/migratory",
+      "2026-2027 Upland Game → idfg.idaho.gov/rules/upland",
+      "Brochure Corrections and Updates → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+      "Contact Info, Table of Contents, What's New → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+      "Download Full Brochure → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+      "Falconry → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+      "Furbearers, Ground Squirrels → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+      "General Hunting Rules → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+      "General License Information, Residency Requirements, Fees → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+      "Peregrine Falcon Take: 2025-2027 » → idfg.idaho.gov/rules/peregrine",
+      "Season Information for Upland Game Animals → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+      "Season Information for Upland Game Birds → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+      "Unlawful Methods of Take → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+      "Upland Game Bird Identification → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+      "View Page 14 → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+      "View Page 15 → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+      "View Page 17 → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+      "View Page 19 → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+      "View Page 2 → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+      "View Page 31 → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+      "View Page 32 → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+      "View Page 44 → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+      "View Page 47 → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+      "View Page 6 → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+      "View Page 7 → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+      "Wild Turkey → idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:51.367Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:41.774Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:41.774Z",
+   "last_ok": "2026-12-25T16:58:41.774Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-second-application-period-unclaimed-leftover": {
+   "url": "https://idfg.idaho.gov/item/tag/controlled-hunt/big-game/unclaimed",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:25.372Z",
+     "final_url": "https://idfg.idaho.gov/licenses/tag/unsold-controlled-hunts",
+     "sha256": "145e4eb34c7c68070b111182df3d452474dc351e07413ff7191e39f41d0b44b7",
+     "bytes": 142831,
+     "last_modified": null,
+     "text_sha": "0ffad8ea3761d051c2061d721163ff9ec7e3f8fbd9e5ef72253c4a4b42a3c08d",
+     "title": "Controlled Hunt Tags Available | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:25.372Z",
+     "class": "moved",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:15.171Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": {
+    "class": "moved",
+    "since": "2026-12-25T16:43:25.372Z",
+    "latest": "2026-12-25T16:43:25.372Z",
+    "note": "Now at https://idfg.idaho.gov/licenses/tag/unsold-controlled-hunts",
+    "moved_to": "https://idfg.idaho.gov/licenses/tag/unsold-controlled-hunts"
+   },
+   "last_checked": "2026-12-25T16:57:15.171Z",
+   "last_ok": "2026-12-25T16:57:15.171Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-superhunt": {
+   "url": "https://idfg.idaho.gov/superhunt",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:43.512Z",
+     "final_url": "https://idfg.idaho.gov/superhunt",
+     "sha256": "b2dede4b32a32fd611414ae9c51f58feb8d6cd493009932ce5085ca178eeee86",
+     "bytes": 145185,
+     "last_modified": null,
+     "text_sha": "fe288465ba21489fe97bf7da7c7e5d01903107c1267fb347fe92da8a06388b9c",
+     "title": "Idaho Super Hunts | Idaho Fish and Game",
+     "links": [
+      "Winners announced for second 2026 Super Hunt drawing → idfg.idaho.gov/article/winners-announced-second-2026-super-hunt-drawing",
+      "order form → idfg.idaho.gov/sites/default/files/form_superhunt.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:43.512Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:31.123Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:31.123Z",
+   "last_ok": "2026-12-25T16:59:31.123Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-superhunt-odds-2026-12-24": {
+   "url": "https://idfg.idaho.gov/superhunt/odds",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:47.107Z",
+     "final_url": "https://idfg.idaho.gov/superhunt/odds",
+     "sha256": "b2fdce847d009ad13815833b63d9cc0e89d93aaf5fbb1d98d3feab64a9a80098",
+     "bytes": 158298,
+     "last_modified": null,
+     "text_sha": "34617f1e8a6a92983548895ecabf6046835ec4f92e209dbca514d9536a6ab88b",
+     "title": "Super Hunt Drawing Statistics | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:47.107Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:34.613Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:34.613Z",
+   "last_ok": "2026-12-25T16:59:34.613Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-tag-quotas-nonresident": {
+   "url": "https://idfg.idaho.gov/tag/quotas-nonresident",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:51.073Z",
+     "final_url": "https://idfg.idaho.gov/licenses/tag/quotas/nonresident",
+     "sha256": "5081d3195a5ea233ba08ca34e8a292feb4cf316d2edba2d8491ff1736694d178",
+     "bytes": 157547,
+     "last_modified": null,
+     "text_sha": "f5eb924f5978bf4895d28507565cb8018dc92c2d230599171847f9b903b0350c",
+     "title": "Nonresident Deer and Elk Tags | Idaho Fish and Game",
+     "links": [
+      "2026 Nonresident Draw Odds → idfg.idaho.gov/sites/default/files/nonresident-draw-data-and-descriptions_2026-draw.pdf",
+      "2027 Nonresident General Tags → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+      "2027 Nonresident Supplement brochure → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+      "2027 Nonresident Supplement for General Season Deer and Elk → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+      "Map: Idaho Game Management Units and Elk Zones → idfg.idaho.gov/sites/default/files/idaho-game-units-elk-zones-map.pdf",
+      "Nonresident Draw odds - 2026 → idfg.idaho.gov/sites/default/files/nonresident-draw-data-and-descriptions_2026-draw.pdf"
+     ],
+     "year": 2027
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:51.073Z",
+     "class": "new-year",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:39.016Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": {
+    "class": "new-year",
+    "since": "2026-12-25T16:45:51.073Z",
+    "latest": "2026-12-25T16:45:51.073Z",
+    "year": 2027,
+    "note": "Links to 2027: “2027 Nonresident Supplement brochure”",
+    "link": "2027 Nonresident Supplement brochure → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+    "moved_to": "https://idfg.idaho.gov/licenses/tag/quotas/nonresident"
+   },
+   "last_checked": "2026-12-25T16:59:39.016Z",
+   "last_ok": "2026-12-25T16:59:39.016Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-tag-quotas-nonresident-deer": {
+   "url": "https://idfg.idaho.gov/tag/quotas/nonresident/deer",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:58.007Z",
+     "final_url": "https://idfg.idaho.gov/licenses/tag/quotas/nonresident/deer",
+     "sha256": "5d47f9562dc7b3df0c43e6cc17799a504ad1707cdcf86e9576215517812b0f32",
+     "bytes": 140277,
+     "last_modified": null,
+     "text_sha": "aa25b12ff260c409707ba494cc21edb4a164a54769b47a0ec92fd399bd67d6aa",
+     "title": "Regular Deer Tag - Nonresident Limits | Idaho Fish and Game",
+     "links": [
+      "2027 Nonresident Supplement for General Season Deer and Elk → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+      "Map: Idaho Game Management Units and Elk Zones → idfg.idaho.gov/sites/default/files/idaho-game-units-elk-zones-map.pdf"
+     ],
+     "year": 2027
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:58.007Z",
+     "class": "new-year",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:46.360Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": {
+    "class": "new-year",
+    "since": "2026-12-25T16:45:58.007Z",
+    "latest": "2026-12-25T16:45:58.007Z",
+    "year": 2027,
+    "note": "Links to 2027: “2027 Nonresident Supplement for General Season Deer and Elk”",
+    "link": "2027 Nonresident Supplement for General Season Deer and Elk → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+    "moved_to": "https://idfg.idaho.gov/licenses/tag/quotas/nonresident/deer"
+   },
+   "last_checked": "2026-12-25T16:59:46.360Z",
+   "last_ok": "2026-12-25T16:59:46.360Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-tag-quotas-nonresident-elk": {
+   "url": "https://idfg.idaho.gov/tag/quotas/nonresident/elk",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:01.615Z",
+     "final_url": "https://idfg.idaho.gov/licenses/tag/quotas/nonresident/elk",
+     "sha256": "1d0a8147914142d8bbc8fc282fcbee0e382a3cbef7546affbd6a100fcbf82e38",
+     "bytes": 140324,
+     "last_modified": null,
+     "text_sha": "f872fb61ac96cf455e58324dde7d34db1e1cdf2e26ec577bb439ecfd630d0de4",
+     "title": "Elk Tag - Nonresident Limits | Idaho Fish and Game",
+     "links": [
+      "2027 Nonresident Supplement for General Season Deer and Elk → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+      "Map: Idaho Game Management Units and Elk Zones → idfg.idaho.gov/sites/default/files/idaho-game-units-elk-zones-map.pdf"
+     ],
+     "year": 2027
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:01.615Z",
+     "class": "new-year",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:49.914Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": {
+    "class": "new-year",
+    "since": "2026-12-25T16:46:01.615Z",
+    "latest": "2026-12-25T16:46:01.615Z",
+    "year": 2027,
+    "note": "Links to 2027: “2027 Nonresident Supplement for General Season Deer and Elk”",
+    "link": "2027 Nonresident Supplement for General Season Deer and Elk → idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+    "moved_to": "https://idfg.idaho.gov/licenses/tag/quotas/nonresident/elk"
+   },
+   "last_checked": "2026-12-25T16:59:49.914Z",
+   "last_ok": "2026-12-25T16:59:49.914Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-tag-quotas-resident": {
+   "url": "https://idfg.idaho.gov/tag/quotas-resident",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:54.654Z",
+     "final_url": "https://idfg.idaho.gov/licenses/tag/resident/elk",
+     "sha256": "837dddd2d7964e5b2c9968b1202063bcfa6b3c17715946510ccca556ff3942c6",
+     "bytes": 146434,
+     "last_modified": null,
+     "text_sha": "aed21a32ee145d166d31911cdffd42bac15d0d5e879c98ecf3a55f901ce29f38",
+     "title": "Resident Capped Elk Zones | Idaho Fish and Game",
+     "links": [
+      "(no words) → idfg.idaho.gov/sites/default/files/2025_elk_management_zones_8.5x11_portrait.pdf",
+      "Capped Elk Zones Image » → idfg.idaho.gov/sites/default/files/2025_elk_management_zones_8.5x11_portrait.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:54.654Z",
+     "class": "moved",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:42.790Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": {
+    "class": "moved",
+    "since": "2026-12-25T16:45:54.654Z",
+    "latest": "2026-12-25T16:45:54.654Z",
+    "note": "Now at https://idfg.idaho.gov/licenses/tag/resident/elk",
+    "moved_to": "https://idfg.idaho.gov/licenses/tag/resident/elk"
+   },
+   "last_checked": "2026-12-25T16:59:42.790Z",
+   "last_ok": "2026-12-25T16:59:42.790Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-tag-returns-2026-12-24": {
+   "url": "https://idfg.idaho.gov/tag/returns",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:05.164Z",
+     "final_url": "https://idfg.idaho.gov/licenses/tag/returns",
+     "sha256": "03c7d980c8001e90675d6f984d6faedc4ff32dba5e7d507c60b4ba7e199e0ae9",
+     "bytes": 141016,
+     "last_modified": null,
+     "text_sha": "9f410f1d72144da9f1375922329afcfd6ce500212ab563643ff2aa2ecd27d47f",
+     "title": "Returned Sold-Out Tags | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:05.164Z",
+     "class": "moved",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:53.352Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": {
+    "class": "moved",
+    "since": "2026-12-25T16:46:05.164Z",
+    "latest": "2026-12-25T16:46:05.164Z",
+    "note": "Now at https://idfg.idaho.gov/licenses/tag/returns",
+    "moved_to": "https://idfg.idaho.gov/licenses/tag/returns"
+   },
+   "last_checked": "2026-12-25T16:59:53.352Z",
+   "last_ok": "2026-12-25T16:59:53.352Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "page-unsold-controlled-hunts-2026-12-24": {
+   "url": "https://idfg.idaho.gov/licenses/tag/unsold-controlled-hunts",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:15.820Z",
+     "final_url": "https://idfg.idaho.gov/licenses/tag/unsold-controlled-hunts",
+     "sha256": "145e4eb34c7c68070b111182df3d452474dc351e07413ff7191e39f41d0b44b7",
+     "bytes": 142831,
+     "last_modified": null,
+     "text_sha": "0ffad8ea3761d051c2061d721163ff9ec7e3f8fbd9e5ef72253c4a4b42a3c08d",
+     "title": "Controlled Hunt Tags Available | Idaho Fish and Game",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:15.820Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:07.487Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:07.487Z",
+   "last_ok": "2026-12-25T16:58:07.487Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": null
+  },
+  "sage-grouse-seasons-rules-2026-2027": {
+   "url": "https://idfg.idaho.gov/sites/default/files/sage-grouse-seasons-rules-2026-2027.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:19.693Z",
+     "final_url": "https://idfg.idaho.gov/sites/default/files/sage-grouse-seasons-rules-2026-2027.pdf",
+     "sha256": "5228d04c1c601fdb2040131b51291115cdd744247885a64e1650500f9579da42",
+     "bytes": 983087,
+     "last_modified": "Mon, 20 Jul 2026 15:45:29 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:19.693Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:08.081Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:08.081Z",
+   "last_ok": "2026-12-25T16:59:08.081Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"6a5e4299-f002f\"",
+   "last_modified": "Mon, 20 Jul 2026 15:45:29 GMT"
+  },
+  "sage-grouse-seasons-rules-2026-2027-print": {
+   "url": "https://idfg.idaho.gov/sites/default/files/sage-grouse-seasons-rules-2026-2027-print.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:16.369Z",
+     "final_url": "https://idfg.idaho.gov/sites/default/files/sage-grouse-seasons-rules-2026-2027-print.pdf",
+     "sha256": "11b833c1271748a05d165e9284800b607acd9fa779a7e386a15668b559ba8320",
+     "bytes": 981279,
+     "last_modified": "Mon, 20 Jul 2026 15:49:06 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:16.369Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:04.983Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:04.983Z",
+   "last_ok": "2026-12-25T16:59:04.983Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"6a5e4372-ef91f\"",
+   "last_modified": "Mon, 20 Jul 2026 15:49:06 GMT"
+  },
+  "seasons-rules-big-game-2026-rev2026-12-08": {
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:23.108Z",
+     "final_url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf",
+     "sha256": "6dae38f7c81296b7ca03b86eb481d214232b8b2934c117f0f108a46690a8e89a",
+     "bytes": 6468751,
+     "last_modified": "Tue, 08 Dec 2026 19:41:01 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:23.108Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:11.307Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:11.307Z",
+   "last_ok": "2026-12-25T16:59:11.307Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"6b185d4d-62b48f\"",
+   "last_modified": "Tue, 08 Dec 2026 19:41:01 GMT"
+  },
+  "seasons-rules-big-game-supplemental-proclamation-2026-2": {
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2026-2.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:26.594Z",
+     "final_url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2026-2.pdf",
+     "sha256": "47a52f784eff699f8f73a19bc6124d19fd7010e1dd8a5c7bf2f61d69b6847c1e",
+     "bytes": 5111188,
+     "last_modified": "Tue, 28 Oct 2025 20:30:44 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:26.594Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:14.422Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:14.422Z",
+   "last_ok": "2026-12-25T16:59:14.422Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"690127f4-4dfd94\"",
+   "last_modified": "Tue, 28 Oct 2025 20:30:44 GMT"
+  },
+  "seasons-rules-big-game-supplemental-proclamation-2027": {
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:30.130Z",
+     "final_url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-supplemental-proclamation-2027.pdf",
+     "sha256": "c87aa198320a08dd27233db15ba8562f81b3868e7ea15f5ffb758f35c06c835c",
+     "bytes": 1600853,
+     "last_modified": "Mon, 09 Nov 2026 19:07:42 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:30.130Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:17.936Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:17.936Z",
+   "last_ok": "2026-12-25T16:59:17.936Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"6af219fe-186d55\"",
+   "last_modified": "Mon, 09 Nov 2026 19:07:42 GMT"
+  },
+  "seasons-rules-migratory-2026-27": {
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:33.238Z",
+     "final_url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-migratory-2026-27.pdf",
+     "sha256": "43e224d56d93e8275e7f5ed6af40107c7baccae6d6649017fa94f1746fdc1e92",
+     "bytes": 5034101,
+     "last_modified": "Sat, 21 Nov 2026 00:09:46 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:33.238Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:21.163Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:21.163Z",
+   "last_ok": "2026-12-25T16:59:21.163Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"6b00e14a-4cd075\"",
+   "last_modified": "Sat, 21 Nov 2026 00:09:46 GMT"
+  },
+  "seasons-rules-moose-sheep-goat-2025-26": {
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:36.593Z",
+     "final_url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-moose-sheep-goat-2025-26.pdf",
+     "sha256": "a179b77405b7a6741ab242a91cd1d6b7af40e2c56d0fe4062c6a8823fd96d532",
+     "bytes": 4471647,
+     "last_modified": "Fri, 06 Nov 2026 13:02:14 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:36.593Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:24.283Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:24.283Z",
+   "last_ok": "2026-12-25T16:59:24.283Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"6aedcfd6-443b5f\"",
+   "last_modified": "Fri, 06 Nov 2026 13:02:14 GMT"
+  },
+  "seasons-rules-upland-game-2026-2027-0": {
+   "url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:39.885Z",
+     "final_url": "https://idfg.idaho.gov/sites/default/files/seasons-rules-upland-game-2026-2027_0.pdf",
+     "sha256": "f457ab825fcdd6728d7c67b87935da715c9ba46d4a654415060d2137ecec02e4",
+     "bytes": 9327600,
+     "last_modified": "Fri, 20 Nov 2026 14:16:19 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:39.885Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:27.687Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:27.687Z",
+   "last_ok": "2026-12-25T16:59:27.687Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"6b005633-8e53f0\"",
+   "last_modified": "Fri, 20 Nov 2026 14:16:19 GMT"
+  }
+ }
+}

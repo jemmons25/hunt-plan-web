@@ -1,0 +1,1146 @@
+{
+ "slug": "washington",
+ "sources": {
+  "wdfw-2026-regulations-example": {
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:49.186Z",
+     "final_url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+     "sha256": "f75f29cf2d11dbbed5b913f202430e6b05fea1387ab63761116efe8819d9a35f",
+     "bytes": 23761886,
+     "last_modified": "Thu, 23 Apr 2026 22:57:56 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:49.186Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:41.233Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:41.233Z",
+   "last_ok": "2026-12-25T16:56:41.233Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "\"69eaa3f4-16a93de\"",
+   "last_modified": "Thu, 23 Apr 2026 22:57:56 GMT"
+  },
+  "wdfw-harvest-reports": {
+   "url": "https://wdfw.wa.gov/hunting/management/game-harvest",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:49.638Z",
+     "final_url": "https://wdfw.wa.gov/hunting/management/game-harvest",
+     "sha256": "6b1f7a12443b9e433ec17d32c98c3f5921cf25107cca292c7e5774f55165fc33",
+     "bytes": 114364,
+     "last_modified": "Fri, 25 Dec 2026 16:14:37 GMT",
+     "text_sha": "8d20a5a60e7b66f42437af884c50a3cf62b1ed3f2078aba66573a6eddffc3214",
+     "title": "Game harvest reports | Washington Department of Fish & Wildlife",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:49.638Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:42.085Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:42.085Z",
+   "last_ok": "2026-12-25T16:55:42.085Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "W/\"1798215277\"",
+   "last_modified": "Fri, 25 Dec 2026 16:14:37 GMT"
+  },
+  "wdfw-historical-special-hunt-draw-example": {
+   "url": "https://wdfw.wa.gov/sites/default/files/2021-03/2020_ms_elk_general_drawing_results_by_hunt_choice.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:42.090Z",
+     "final_url": "https://wdfw.wa.gov/sites/default/files/2021-03/2020_ms_elk_general_drawing_results_by_hunt_choice.pdf",
+     "sha256": "6c4a668eda79a4c69d1f47cbbc6f58656b5b2009be222c3d44399cf935834fa4",
+     "bytes": 75368,
+     "last_modified": "Tue, 23 Mar 2021 18:54:07 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:42.090Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:34.848Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:34.848Z",
+   "last_ok": "2026-12-25T16:56:34.848Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "\"605a394f-12668\"",
+   "last_modified": "Tue, 23 Mar 2021 18:54:07 GMT"
+  },
+  "wdfw-wa-gov-hunting-gmu": {
+   "url": "https://wdfw.wa.gov/hunting/gmu",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:35.900Z",
+     "final_url": "https://wdfw.wa.gov/hunting/locations",
+     "sha256": "28033668c01c75c2cd982c4af353c76ecfc641e916384fd421c9db4bdfacb4ff",
+     "bytes": 39231,
+     "last_modified": "Fri, 25 Dec 2026 16:18:42 GMT",
+     "text_sha": "21a968d25bacdc841a88256ef4378cd3d2f79ce569b73b7039b7168eefe88757",
+     "title": "Places to go hunting | Washington Department of Fish & Wildlife",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:35.900Z",
+     "class": "moved",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:28.728Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": {
+    "class": "moved",
+    "since": "2026-12-25T16:41:35.900Z",
+    "latest": "2026-12-25T16:41:35.900Z",
+    "note": "Now at https://wdfw.wa.gov/hunting/locations",
+    "moved_to": "https://wdfw.wa.gov/hunting/locations"
+   },
+   "last_checked": "2026-12-25T16:55:28.728Z",
+   "last_ok": "2026-12-25T16:55:28.728Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "W/\"1798215522\"",
+   "last_modified": "Fri, 25 Dec 2026 16:18:42 GMT"
+  },
+  "wdfw-wa-gov-hunting-locations": {
+   "url": "https://wdfw.wa.gov/hunting/locations",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:39.411Z",
+     "final_url": "https://wdfw.wa.gov/hunting/locations",
+     "sha256": "28033668c01c75c2cd982c4af353c76ecfc641e916384fd421c9db4bdfacb4ff",
+     "bytes": 39231,
+     "last_modified": "Fri, 25 Dec 2026 16:18:42 GMT",
+     "text_sha": "21a968d25bacdc841a88256ef4378cd3d2f79ce569b73b7039b7168eefe88757",
+     "title": "Places to go hunting | Washington Department of Fish & Wildlife",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:39.411Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:32.030Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:32.030Z",
+   "last_ok": "2026-12-25T16:55:32.030Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "W/\"1798215522\"",
+   "last_modified": "Fri, 25 Dec 2026 16:18:42 GMT"
+  },
+  "wdfw-wa-gov-hunting-locations-gmu": {
+   "url": "https://wdfw.wa.gov/hunting/locations/gmu",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:42.768Z",
+     "final_url": "https://wdfw.wa.gov/hunting/locations/gmu",
+     "sha256": "caf5b7308ae7143d3e28474d3a7c52e20a86690ac04b8dd98b0ed958991bea5a",
+     "bytes": 58245,
+     "last_modified": "Fri, 25 Dec 2026 16:24:28 GMT",
+     "text_sha": "fcc28a7ec5232a69b7a1bf97048fde672a2b31d392c9d699089d79e3db5f09da",
+     "title": "Game Management Units (GMUs) | Washington Department of Fish & Wildlife",
+     "links": [
+      "101 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_101.pdf",
+      "105 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_105.pdf",
+      "108 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_108.pdf",
+      "111 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_111.pdf",
+      "113 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_113.pdf",
+      "117 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_117.pdf",
+      "121 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_121.pdf",
+      "124 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_124.pdf",
+      "127 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_127.pdf",
+      "130 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_130.pdf",
+      "133 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_133.pdf",
+      "136 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_136.pdf",
+      "139 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_139.pdf",
+      "142 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_142.pdf",
+      "145 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_145.pdf",
+      "149 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_149.pdf",
+      "154 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_154.pdf",
+      "157 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_157.pdf",
+      "162 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_162.pdf",
+      "163 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_163.pdf",
+      "166 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_166.pdf",
+      "169 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_169.pdf",
+      "172 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_172.pdf",
+      "175 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_175.pdf",
+      "178 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_178.pdf",
+      "181 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_181.pdf",
+      "186 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_186.pdf",
+      "2020-2021 GMU Maps (large-print PDF format) (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/WA_GMU_17x11_StatewideColorRegions_2020.pdf",
+      "203 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_203.pdf",
+      "204 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_204.pdf",
+      "209 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_209.pdf",
+      "215 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_215.pdf",
+      "218 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_218.pdf",
+      "224 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_224.pdf",
+      "231 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_231.pdf",
+      "233 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_233.pdf",
+      "239 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_239.pdf",
+      "242 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_242.pdf",
+      "243 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_243.pdf",
+      "244 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_244.pdf",
+      "245 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_245.pdf",
+      "246 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_246.pdf",
+      "247 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_247.pdf",
+      "248 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_248.pdf",
+      "249 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_249.pdf",
+      "250 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_250.pdf",
+      "251 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_251.pdf",
+      "254 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_254.pdf",
+      "260 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_260.pdf",
+      "262 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_262.pdf",
+      "266 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_266.pdf",
+      "269 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_269.pdf",
+      "272 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_272.pdf",
+      "278 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_278.pdf",
+      "284 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_284.pdf",
+      "290 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_290.pdf",
+      "328 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_328.pdf",
+      "329 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_329.pdf",
+      "330 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_330.pdf",
+      "334 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_334.pdf",
+      "335 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_335.pdf",
+      "336 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_336.pdf",
+      "340 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_340.pdf",
+      "342 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_342.pdf",
+      "346 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_346.pdf",
+      "352 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_352.pdf",
+      "356 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_356.pdf",
+      "360 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_360.pdf",
+      "364 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_364.pdf",
+      "368 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_368.pdf",
+      "371 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_371.pdf",
+      "372 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_372.pdf",
+      "373 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_373.pdf",
+      "379 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_379.pdf",
+      "381 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_381.pdf",
+      "382 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_382.pdf",
+      "388 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_388.pdf",
+      "407 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_407.pdf",
+      "410 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_410.pdf",
+      "411 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_411.pdf",
+      "412 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_412.pdf",
+      "413 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_413.pdf",
+      "414 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_414.pdf",
+      "415 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_415.pdf",
+      "416 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_416.pdf",
+      "417 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_417.pdf",
+      "418 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_418.pdf",
+      "419 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_419.pdf",
+      "420 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_420.pdf",
+      "421 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_421.pdf",
+      "422 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_422.pdf",
+      "423 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_423.pdf",
+      "424 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_424.pdf",
+      "426 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_426.pdf",
+      "437 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_437.pdf",
+      "448 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_448.pdf",
+      "450 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_450.pdf",
+      "454 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_454.pdf",
+      "460 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_460.pdf",
+      "466 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_466.pdf",
+      "485 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_485.pdf",
+      "490 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_490.pdf",
+      "501 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_501.pdf",
+      "503 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_503.pdf",
+      "504 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_504.pdf",
+      "505 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_505.pdf",
+      "506 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_506.pdf",
+      "510 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_510.pdf",
+      "513 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_513.pdf",
+      "516 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_516.pdf",
+      "520 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_520.pdf",
+      "522 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_522.pdf",
+      "524 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_524.pdf",
+      "530 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_530.pdf",
+      "550 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_550.pdf",
+      "554 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_554.pdf",
+      "556 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_556.pdf",
+      "560 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_560.pdf",
+      "564 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_564.pdf",
+      "568 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_568.pdf",
+      "572 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_572.pdf",
+      "574 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_574.pdf",
+      "578 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_578.pdf",
+      "601 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_601.pdf",
+      "602 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_602.pdf",
+      "603 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_603.pdf",
+      "607 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_607.pdf",
+      "612 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_612.pdf",
+      "615 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_615.pdf",
+      "618 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_618.pdf",
+      "621 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_621.pdf",
+      "624 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_624.pdf",
+      "627 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_627.pdf",
+      "633 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_633.pdf",
+      "636 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_636.pdf",
+      "638 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_638.pdf",
+      "642 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_642.pdf",
+      "648 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_648.pdf",
+      "651 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_651.pdf",
+      "652 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_652.pdf",
+      "653 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_653.pdf",
+      "654 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_654.pdf",
+      "655 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_655.pdf",
+      "658 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_658.pdf",
+      "660 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_660.pdf",
+      "663 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_663.pdf",
+      "666 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_666.pdf",
+      "667 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_667.pdf",
+      "672 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_672.pdf",
+      "673 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_673.pdf",
+      "681 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_681.pdf",
+      "684 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_684.pdf",
+      "699 (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_699.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:42.768Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:35.543Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:35.543Z",
+   "last_ok": "2026-12-25T16:55:35.543Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "W/\"1798215868\"",
+   "last_modified": "Fri, 25 Dec 2026 16:24:28 GMT"
+  },
+  "wdfw-wa-gov-hunting-locations-private-lands": {
+   "url": "https://wdfw.wa.gov/hunting/locations/private-lands",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:46.239Z",
+     "final_url": "https://wdfw.wa.gov/hunting/locations/private-lands",
+     "sha256": "1508827b42cb726bb9241257bdceb0ea60f689aef0a7c59aaad738caca0e32d2",
+     "bytes": 52702,
+     "last_modified": "Fri, 25 Dec 2026 16:24:14 GMT",
+     "text_sha": "2d84d2f53174fa03eb84930b3d982b324530a6a7dcb65d1cf0da811012a46c98",
+     "title": "Hunting Access on Private Lands | Washington Department of Fish & Wildlife",
+     "links": [
+      "county-by-county breakdown (PDF) → wdfw.wa.gov/sites/default/files/2019-03/Private%20lands%20stats.pdf",
+      "local private lands biologist (PDF) → wdfw.wa.gov/sites/default/files/2024-01/wdfw-private-lands-biologists.pdf",
+      "private lands biologists (PDF) → wdfw.wa.gov/sites/default/files/2024-01/wdfw-private-lands-biologists.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:46.239Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:38.807Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:38.807Z",
+   "last_ok": "2026-12-25T16:55:38.807Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "W/\"1798215854\"",
+   "last_modified": "Fri, 25 Dec 2026 16:24:14 GMT"
+  },
+  "wdfw-wa-gov-hunting-management-game-harvest-2024-deer-individual": {
+   "url": "https://wdfw.wa.gov/hunting/management/game-harvest/2024/deer-individual",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:52.858Z",
+     "final_url": "https://wdfw.wa.gov/hunting/management/game-harvest/2024/deer-individual",
+     "sha256": "4a336e99591006bd7594f2eaceb9716ed75e82cfe737628d8905e96b6f6263da",
+     "bytes": 858611,
+     "last_modified": "Fri, 25 Dec 2026 15:41:03 GMT",
+     "text_sha": "3d9d40e608e87689cedbb5d14994c04eae8f58c5204dd495bb2bc76618d568fe",
+     "title": "2024 Deer individual hunts | Washington Department of Fish & Wildlife",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:52.858Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:45.449Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:45.449Z",
+   "last_ok": "2026-12-25T16:55:45.449Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "W/\"1798213263\"",
+   "last_modified": "Fri, 25 Dec 2026 15:41:03 GMT"
+  },
+  "wdfw-wa-gov-hunting-permits": {
+   "url": "https://wdfw.wa.gov/hunting/permits/",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:56.248Z",
+     "final_url": "https://wdfw.wa.gov/hunting/special-hunts",
+     "sha256": "7920b2359f410d69e48dfbd7ccfb957ae0ff77f7d330174f8a6e23e19d906d19",
+     "bytes": 40922,
+     "last_modified": "Fri, 25 Dec 2026 16:27:41 GMT",
+     "text_sha": "6e9fa2d7daf98128d728dbc0f05aa0ad8f027b20030790f05eee49eb28246fe6",
+     "title": "Special hunt permits and raffles | Washington Department of Fish & Wildlife",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:56.248Z",
+     "class": "moved",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:48.851Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": {
+    "class": "moved",
+    "since": "2026-12-25T16:41:56.248Z",
+    "latest": "2026-12-25T16:41:56.248Z",
+    "note": "Now at https://wdfw.wa.gov/hunting/special-hunts",
+    "moved_to": "https://wdfw.wa.gov/hunting/special-hunts"
+   },
+   "last_checked": "2026-12-25T16:55:48.851Z",
+   "last_ok": "2026-12-25T16:55:48.851Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "W/\"1798216061\"",
+   "last_modified": "Fri, 25 Dec 2026 16:27:41 GMT"
+  },
+  "wdfw-wa-gov-hunting-prospects": {
+   "url": "https://wdfw.wa.gov/hunting/prospects",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:59.539Z",
+     "final_url": "https://wdfw.wa.gov/hunting/locations/prospects",
+     "sha256": "9bded15596507f2584876f024aeab96b01463517188dd821be706c26128c9ecc",
+     "bytes": 41853,
+     "last_modified": "Fri, 25 Dec 2026 16:35:47 GMT",
+     "text_sha": "a6518c9b148fe35b5f4a655ff86ae6093004843140ccb79c2b13bd0a18b26e33",
+     "title": "Hunting prospects | Washington Department of Fish & Wildlife",
+     "links": [
+      "District 1 (PDF) → wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%201_District%201.pdf",
+      "District 10 (PDF) → wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%205_District%2010.pdf",
+      "District 11 (PDF) → wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%206_District%2011.pdf",
+      "District 12 (PDF) → wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%204_District%2012.pdf",
+      "District 13 (PDF) → wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%204_District%2013.pdf",
+      "District 14 (PDF) → wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%204_District%2014.pdf",
+      "District 15 (PDF) → wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%206_District%2015.pdf",
+      "District 16 (PDF) → wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%206_District%2016.pdf",
+      "District 17 (PDF) → wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%206_District%2017.pdf",
+      "District 2 (PDF) → wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%201_District%202.pdf",
+      "District 3 (PDF) → wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%201_District%203.pdf",
+      "District 4 (PDF) → wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%203_District%204.pdf",
+      "District 5 (PDF) → wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%202_District%205.pdf",
+      "District 6 (PDF) → wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%202_District%206.pdf",
+      "District 7 (PDF) → wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%202_District%207.pdf",
+      "District 8 (PDF) → wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%203_District%208.pdf",
+      "District 9 (PDF) → wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%205_District%209.pdf",
+      "Download complete statewide hunting prospects (PDF) → wdfw.wa.gov/sites/default/files/publications/02737/wdfw02737.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:59.539Z",
+     "class": "moved",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:52.260Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": {
+    "class": "moved",
+    "since": "2026-12-25T16:41:59.539Z",
+    "latest": "2026-12-25T16:41:59.539Z",
+    "note": "Now at https://wdfw.wa.gov/hunting/locations/prospects",
+    "moved_to": "https://wdfw.wa.gov/hunting/locations/prospects"
+   },
+   "last_checked": "2026-12-25T16:55:52.260Z",
+   "last_ok": "2026-12-25T16:55:52.260Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "W/\"1798216547\"",
+   "last_modified": "Fri, 25 Dec 2026 16:35:47 GMT"
+  },
+  "wdfw-wa-gov-hunting-regulations-big-game": {
+   "url": "https://wdfw.wa.gov/hunting/regulations/big-game",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:02.696Z",
+     "final_url": "https://wdfw.wa.gov/hunting/regulations/big-game",
+     "sha256": "2e2af958c3278c6fdd9b31b891d9c9a0115f9d3e86a3c2f18d59f634ee574db0",
+     "bytes": 38590,
+     "last_modified": "Fri, 25 Dec 2026 16:16:09 GMT",
+     "text_sha": "0233a72f771cd7ae79f11affed1977812d93681e793d66f325d48104b4753fef",
+     "title": "Big game hunting seasons and regulations | Washington Department of Fish & Wildlife",
+     "links": [
+      "2026-27 Big game hunting seasons and rules pamphlet → eregulations.com/washington/hunting"
+     ],
+     "year": 2026
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:02.696Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:55.550Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:55.550Z",
+   "last_ok": "2026-12-25T16:55:55.550Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "W/\"1798215369\"",
+   "last_modified": "Fri, 25 Dec 2026 16:16:09 GMT"
+  },
+  "wdfw-wa-gov-hunting-requirements-harvest-reporting": {
+   "url": "https://wdfw.wa.gov/hunting/requirements/harvest-reporting",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:06.212Z",
+     "final_url": "https://wdfw.wa.gov/hunting/requirements/harvest-reporting",
+     "sha256": "d1aef924d9e1e817ef5a635188326cb92801f7c6553261b24a65d70054cca08f",
+     "bytes": 60678,
+     "last_modified": "Fri, 25 Dec 2026 16:21:07 GMT",
+     "text_sha": "47ad9cb4085a41d7958716876d3276347fa5da6cf558483d9a2057702eb2fc01",
+     "title": "Reporting your harvest | Washington Department of Fish & Wildlife",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:06.212Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:58.856Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:58.856Z",
+   "last_ok": "2026-12-25T16:55:58.856Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "W/\"1798215667\"",
+   "last_modified": "Fri, 25 Dec 2026 16:21:07 GMT"
+  },
+  "wdfw-wa-gov-hunting-special-hunts": {
+   "url": "https://wdfw.wa.gov/hunting/special-hunts",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:09.637Z",
+     "final_url": "https://wdfw.wa.gov/hunting/special-hunts",
+     "sha256": "7920b2359f410d69e48dfbd7ccfb957ae0ff77f7d330174f8a6e23e19d906d19",
+     "bytes": 40922,
+     "last_modified": "Fri, 25 Dec 2026 16:27:41 GMT",
+     "text_sha": "6e9fa2d7daf98128d728dbc0f05aa0ad8f027b20030790f05eee49eb28246fe6",
+     "title": "Special hunt permits and raffles | Washington Department of Fish & Wildlife",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:09.637Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:02.166Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:02.166Z",
+   "last_ok": "2026-12-25T16:56:02.166Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "W/\"1798216061\"",
+   "last_modified": "Fri, 25 Dec 2026 16:27:41 GMT"
+  },
+  "wdfw-wa-gov-hunting-special-hunts-deer-elk-areas": {
+   "url": "https://wdfw.wa.gov/hunting/special-hunts/deer-elk-areas",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:12.946Z",
+     "final_url": "https://wdfw.wa.gov/hunting/special-hunts/deer-elk-areas",
+     "sha256": "6c9059a8ab4de4937cacbabbf92c0dba107b10396ca748fceeeb95c705fe9cca",
+     "bytes": 41994,
+     "last_modified": "Fri, 25 Dec 2026 15:45:37 GMT",
+     "text_sha": "fd1ee48776e3748caf9ae487ea6d1c5e6a94e0774ee09fcb54786fe898def7be",
+     "title": "Deer and elk special hunt areas | Washington Department of Fish & Wildlife",
+     "links": [
+      "1008 - West Wenaha (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Deer_1008.pdf",
+      "1008 - West Wenaha (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_1008.pdf",
+      "1009 - East Wenaha (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Deer_1009.pdf",
+      "1009 - East Wenaha (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_1009.pdf",
+      "1010 - Deer Area (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Deer_1010.pdf",
+      "1013 - Elk Area (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_1013.pdf",
+      "1015 - Turnbull (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_1015.pdf",
+      "1031 - Parker Lake (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Deer_1031.pdf",
+      "1040 - Deer Area (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Deer_1040.pdf",
+      "1075 - Elk Area (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_1075.pdf",
+      "1081 - Elk Area (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_1081.pdf",
+      "2010 - Benge (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Deer_2010.pdf",
+      "2011 - Lakeview (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Deer_2011.pdf",
+      "2012 - Methow Valley (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Deer_2012.pdf",
+      "2013 - North Okanogan (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Deer_2013.pdf",
+      "2014 - Central Okanogan (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Deer_2014.pdf",
+      "2015 - Omak (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Deer_2015.pdf",
+      "2016 - Conconully (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Deer_2016.pdf",
+      "2017 - Lake Chelan North (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Deer_2017.pdf",
+      "2032 - Malaga (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_2032.pdf",
+      "2033 - Peshastin (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_2033.pdf",
+      "2051 - Tronsen (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_2051.pdf",
+      "3071 - Whitcomb (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Deer_3071.pdf",
+      "3072 - Patterson (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Deer_3072.pdf",
+      "3334 - Ellensburg (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Deer_3334.pdf",
+      "3372 - Sunnyside (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Deer_3372.pdf",
+      "3681 - Ahtanum (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_3681.pdf",
+      "3682 - Ahtanum (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Deer_3682.pdf",
+      "3721 - Corral Canyon (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_3721.pdf",
+      "3722 - Blackrock (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_3722.pdf",
+      "3911 - Fairview (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_3911.pdf",
+      "3912 - Old Naches (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_3912.pdf",
+      "4601 - North Bend (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_4601.pdf",
+      "5057 - Carlton (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_5057.pdf",
+      "5058 - West Goat Rocks (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_5058.pdf",
+      "5059 - Mount Adams Wilderness (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_5059.pdf",
+      "5062 - Trout Lake (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_5062.pdf",
+      "5063 - Pumice Plain (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_5063.pdf",
+      "5064 - Upper Smith Creek (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_5064.pdf",
+      "5065 - Mount Whittier (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_5065.pdf",
+      "5066 - Norway Pass (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_5066.pdf",
+      "5099 - Mudflow (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_5099.pdf",
+      "5382 - Simcoe (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Deer_5382.pdf",
+      "6010 - Mallis (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_6010.pdf",
+      "6013 - Elk Area (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_6013.pdf",
+      "6014 - Elk Area (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_6014.pdf",
+      "6020 - Dungeness-Miller Peninsula (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Deer_6020.pdf",
+      "6030 - Joyce (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_6030.pdf",
+      "6054 - Puyallup River (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_6054.pdf",
+      "6061 - Twin Satsop Farm (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_6061.pdf",
+      "6064 - Quinault Valley (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_6064.pdf",
+      "6069 - Hanaford (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_6069.pdf",
+      "6071 - Dungeness (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_6071.pdf",
+      "6612 - Forks (PDF) → wdfw.wa.gov/sites/default/files/webmaps/gohunt/hunt_pdf/Elk_6612.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:12.946Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:05.542Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:05.542Z",
+   "last_ok": "2026-12-25T16:56:05.542Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "W/\"1798213537\"",
+   "last_modified": "Fri, 25 Dec 2026 15:45:37 GMT"
+  },
+  "wdfw-wa-gov-hunting-special-hunts-moose-area": {
+   "url": "https://wdfw.wa.gov/hunting/special-hunts/moose-area",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:16.263Z",
+     "final_url": "https://wdfw.wa.gov/hunting/special-hunts/moose-area",
+     "sha256": "fc0ed3c8e5afe1b4d66d4e1f2368869f50e89e0dfdc5c7f7034351edee1ef1ec",
+     "bytes": 37104,
+     "last_modified": "Fri, 25 Dec 2026 16:36:05 GMT",
+     "text_sha": "49a0e7a57a66672a5ea31f523ef47f1b62b28a750d0148cbfae4ee398c820581",
+     "title": "Moose area unit maps | Washington Department of Fish & Wildlife",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:16.263Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:08.635Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:08.635Z",
+   "last_ok": "2026-12-25T16:56:08.635Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "W/\"1798216565\"",
+   "last_modified": "Fri, 25 Dec 2026 16:36:05 GMT"
+  },
+  "wdfw-wa-gov-hunting-special-hunts-multi-season": {
+   "url": "https://wdfw.wa.gov/hunting/special-hunts/multi-season",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:19.573Z",
+     "final_url": "https://wdfw.wa.gov/hunting/special-hunts/multi-season",
+     "sha256": "8cf38b4f6e1c870df67eaef952753a98ea9d9e0eaa737288a3596b196e17696b",
+     "bytes": 38007,
+     "last_modified": "Fri, 25 Dec 2026 16:28:05 GMT",
+     "text_sha": "155ae18d179adbedd59d26af3baf96894cbb4b23ac02ea15a93f43cfe8135d90",
+     "title": "Deer and elk multi-season tags | Washington Department of Fish & Wildlife",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:19.573Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:11.818Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:11.818Z",
+   "last_ok": "2026-12-25T16:56:11.818Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "W/\"1798216085\"",
+   "last_modified": "Fri, 25 Dec 2026 16:28:05 GMT"
+  },
+  "wdfw-wa-gov-hunting-special-hunts-results": {
+   "url": "https://wdfw.wa.gov/hunting/special-hunts/results",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:22.795Z",
+     "final_url": "https://wdfw.wa.gov/hunting/special-hunts/results",
+     "sha256": "363b5dcab35cfd3a6402353d1b25754f98ba662618a716ab5be738575787c128",
+     "bytes": 38546,
+     "last_modified": "Fri, 25 Dec 2026 16:23:14 GMT",
+     "text_sha": "464e9d4f4174e597d5340d6ee55c522968e12ce6fab8ff34a153093312c2d232",
+     "title": "Special hunt permit drawing result summaries | Washington Department of Fish & Wildlife",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:22.795Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:15.162Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:15.162Z",
+   "last_ok": "2026-12-25T16:56:15.162Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "W/\"1798215794\"",
+   "last_modified": "Fri, 25 Dec 2026 16:23:14 GMT"
+  },
+  "wdfw-wa-gov-hunting-special-hunts-scotch-creek": {
+   "url": "https://wdfw.wa.gov/hunting/special-hunts/scotch-creek",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:26.198Z",
+     "final_url": "https://wdfw.wa.gov/hunting/special-hunts/scotch-creek",
+     "sha256": "81805da5cb3e4538c231d0362100a57849e01a9aa04b4c167d9d7c324d9f452b",
+     "bytes": 39580,
+     "last_modified": "Fri, 25 Dec 2026 16:28:08 GMT",
+     "text_sha": "74b22aeb0e009a86a3d60b7be359a7ed3e073404f8ac780deaa69f2dee31b9ec",
+     "title": "Limited-access Scotch Creek deer hunt | Washington Department of Fish & Wildlife",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:26.198Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:18.421Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:18.421Z",
+   "last_ok": "2026-12-25T16:56:18.421Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "W/\"1798216088\"",
+   "last_modified": "Fri, 25 Dec 2026 16:28:08 GMT"
+  },
+  "wdfw-wa-gov-newsroom-news-release-applications-limited-entry-deer-hunt": {
+   "url": "https://wdfw.wa.gov/newsroom/news-release/applications-limited-entry-deer-hunt-okanogan-county-opening-july-15",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:29.311Z",
+     "final_url": "https://wdfw.wa.gov/newsroom/news-release/applications-limited-entry-deer-hunt-okanogan-county-opening-july-15",
+     "sha256": "cd75b2c5740bcfcc700dcbcd0d4ea2244deb774f7680cc3787239c92f18d5d40",
+     "bytes": 36763,
+     "last_modified": "Fri, 25 Dec 2026 16:29:26 GMT",
+     "text_sha": "5ade68000714c212051daa3870f36715683b823074c5fbf812357def6c92d6ff",
+     "title": "Applications for limited-entry deer hunt in Okanogan County opening July 15 | Washington Department of Fish & Wildlife",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:29.311Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:21.861Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:21.861Z",
+   "last_ok": "2026-12-25T16:56:21.861Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "W/\"1798216166\"",
+   "last_modified": "Fri, 25 Dec 2026 16:29:26 GMT"
+  },
+  "wdfw-wa-gov-publications-02608": {
+   "url": "https://wdfw.wa.gov/publications/02608",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:32.532Z",
+     "final_url": "https://wdfw.wa.gov/publications/02608",
+     "sha256": "954229d07525d00587fc684e7cd8ef786945573974f94ad25d608fb1d22f0929",
+     "bytes": 36351,
+     "last_modified": "Fri, 25 Dec 2026 16:36:21 GMT",
+     "text_sha": "e5ee87dd9b585ec736cc1af21fc373ffe537b74a673c48809aeab9541cc04ac2",
+     "title": "2025 Big Game Hunting Seasons and Rules | Washington Department of Fish & Wildlife",
+     "links": [
+      "Download document (PDF) → wdfw.wa.gov/sites/default/files/publications/02608/wdfw02608.pdf",
+      "Errata - corrections to the pamphlet (PDF) → wdfw.wa.gov/sites/default/files/publications/02608/wdfw02608-errata.pdf",
+      "Pamphlet is also available in Spanish (PDF) → eregulations.com/assets/docs/resources/WA/25WAHD-For-SP-Translation-Quote.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:32.532Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:25.076Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:25.076Z",
+   "last_ok": "2026-12-25T16:56:25.076Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "W/\"1798216581\"",
+   "last_modified": "Fri, 25 Dec 2026 16:36:21 GMT"
+  },
+  "wdfw-wa-gov-publications-02694": {
+   "url": "https://wdfw.wa.gov/publications/02694",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:35.698Z",
+     "final_url": "https://wdfw.wa.gov/publications/02694",
+     "sha256": "05b7b5d8adca07c6eca29e9a693cbafdea2d1e6f56a05934ddf579c56ad7aae0",
+     "bytes": 34878,
+     "last_modified": "Fri, 25 Dec 2026 15:41:33 GMT",
+     "text_sha": "af8c581344e195241a9ce54ddd0467fcf4d9d4545c24ee0a12c9b20293ede88d",
+     "title": "2025 Game Status and Trend Report | Washington Department of Fish & Wildlife",
+     "links": [
+      "Download document (PDF) → wdfw.wa.gov/sites/default/files/publications/02694/wdfw02694.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:35.698Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:28.423Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:28.423Z",
+   "last_ok": "2026-12-25T16:56:28.423Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "W/\"1798213293\"",
+   "last_modified": "Fri, 25 Dec 2026 15:41:33 GMT"
+  },
+  "wdfw-wa-gov-publications-02706": {
+   "url": "https://wdfw.wa.gov/publications/02706",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:38.749Z",
+     "final_url": "https://wdfw.wa.gov/publications/02706",
+     "sha256": "12ca78fc4098e74c08e73796e19013c58c081efb35d6114e90468a95d97cd809",
+     "bytes": 36021,
+     "last_modified": "Fri, 25 Dec 2026 16:14:07 GMT",
+     "text_sha": "8a13933c5e39cdd7f687cdc397b7edef18b3874723d7c54f4864bc061c0cfc27",
+     "title": "2026 Big Game Hunting Seasons and Rules | Washington Department of Fish & Wildlife",
+     "links": [
+      "Corrections to the pamphlet (April 22, 2026) (PDF) → wdfw.wa.gov/sites/default/files/publications/02706/2026%20Big%20Game%20Pamphlet%20Corrections_4.22.26_web.pdf",
+      "Download document (PDF) → wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:38.749Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:31.575Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:31.575Z",
+   "last_ok": "2026-12-25T16:56:31.575Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "W/\"1798215247\"",
+   "last_modified": "Fri, 25 Dec 2026 16:14:07 GMT"
+  },
+  "wdfw-wa-gov-sites-default-files-publications-02706-2026-20big-20game-2": {
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02706/2026%20Big%20Game%20Pamphlet%20Corrections_4.22.26_web.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:45.445Z",
+     "final_url": "https://wdfw.wa.gov/sites/default/files/publications/02706/2026%20Big%20Game%20Pamphlet%20Corrections_4.22.26_web.pdf",
+     "sha256": "316b516e9deec8e9193c022c0bfc765d1dce1cfbfb7a740420763c2d4745bada",
+     "bytes": 225067,
+     "last_modified": "Thu, 23 Apr 2026 22:58:52 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:45.445Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:38.152Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:38.152Z",
+   "last_ok": "2026-12-25T16:56:38.152Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "\"69eaa42c-36f2b\"",
+   "last_modified": "Thu, 23 Apr 2026 22:58:52 GMT"
+  },
+  "wdfw-wa-gov-sites-default-files-publications-02737-prospects-2026-regi": {
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%201_District%201.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:52.835Z",
+     "final_url": "https://wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%201_District%201.pdf",
+     "sha256": "fcc06f8180b179ca954f724bebc32c203ad624303fa32f0479d9ba0e1238c09f",
+     "bytes": 8097103,
+     "last_modified": "Tue, 01 Sep 2026 16:32:29 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:52.835Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:44.520Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:44.520Z",
+   "last_ok": "2026-12-25T16:56:44.520Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "\"6a96fe1d-7b8d4f\"",
+   "last_modified": "Tue, 01 Sep 2026 16:32:29 GMT"
+  },
+  "wdfw-wa-gov-sites-default-files-webmaps-gmu-gmu-364": {
+   "url": "https://wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_364.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:56.111Z",
+     "final_url": "https://wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_364.pdf",
+     "sha256": "ed15220ee1ce4d2c73f3ba59f1ee511434edaa13e0f6a5a21ee29df5f2e8c3a1",
+     "bytes": 3359561,
+     "last_modified": "Thu, 15 Apr 2021 14:53:55 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:56.111Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:47.934Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:47.934Z",
+   "last_ok": "2026-12-25T16:56:47.934Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": "\"60785383-334349\"",
+   "last_modified": "Thu, 15 Apr 2021 14:53:55 GMT"
+  }
+ }
+}

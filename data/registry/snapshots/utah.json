@@ -1,0 +1,3713 @@
+{
+ "slug": "utah",
+ "sources": {
+  "2026-06-11-board-packet": {
+   "url": "https://wildlife.utah.gov/pdf/meetings/board/2026-06-11-board-packet.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:56.489Z",
+     "final_url": "https://wildlife.utah.gov/pdf/meetings/board/2026-06-11-board-packet.pdf",
+     "sha256": "8c900d9bf3e88f70b0f5a11a1fea763fe03522e8875c18d72dc72b2443e27701",
+     "bytes": 1018061,
+     "last_modified": "Mon, 08 Jun 2026 15:52:42 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:56.489Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:44.900Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:44.900Z",
+   "last_ok": "2026-12-25T16:58:44.900Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"f88cd-653c0002c6680\"",
+   "last_modified": "Mon, 08 Jun 2026 15:52:42 GMT"
+  },
+  "2026-08-recommended-changes-r657-62": {
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/2026-08-recommended-changes-r657-62.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:06.463Z",
+     "final_url": "https://wildlife.utah.gov/pdf/meetings/rac/2026-08-recommended-changes-r657-62.pdf",
+     "sha256": "e158326e3ebe7fc4ad145afca3d0c61135292a3e2ed757e25b83bfcee66e8e4d",
+     "bytes": 205514,
+     "last_modified": "Tue, 11 Aug 2026 22:44:32 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:06.463Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:55.338Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:55.338Z",
+   "last_ok": "2026-12-25T16:58:55.338Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"322ca-658cd36d91400\"",
+   "last_modified": "Tue, 11 Aug 2026 22:44:32 GMT"
+  },
+  "2026-11-cwmu-recommended-permits-summary": {
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/2026-11-cwmu-recommended-permits-summary.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:10.145Z",
+     "final_url": "https://wildlife.utah.gov/pdf/meetings/rac/2026-11-cwmu-recommended-permits-summary.pdf",
+     "sha256": "88eaaaa4f881b48ddcd389be3bb431ca6fac98d8e9aa7479764baa6c2aafbc27",
+     "bytes": 235167,
+     "last_modified": "Tue, 20 Oct 2026 22:26:36 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:10.145Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:59.084Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:59.084Z",
+   "last_ok": "2026-12-25T16:58:59.084Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"3969f-65e4d1f9adf00\"",
+   "last_modified": "Tue, 20 Oct 2026 22:26:36 GMT"
+  },
+  "2026-11-rac-agenda": {
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/2026-11-rac-agenda.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:13.942Z",
+     "final_url": "https://wildlife.utah.gov/pdf/meetings/rac/2026-11-rac-agenda.pdf",
+     "sha256": "ccb22d9320b07a7c9cd0a1a6209052a0e74805c7534a6cc6871a4ab8e352f4a4",
+     "bytes": 164122,
+     "last_modified": "Mon, 19 Oct 2026 18:24:28 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:13.942Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:02.677Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:02.677Z",
+   "last_ok": "2026-12-25T16:59:02.677Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"2811a-65e359fd3cf00\"",
+   "last_modified": "Mon, 19 Oct 2026 18:24:28 GMT"
+  },
+  "2026-12-03-board-agenda": {
+   "url": "https://wildlife.utah.gov/pdf/meetings/board/2026-12-03-board-agenda.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:59.600Z",
+     "final_url": "https://wildlife.utah.gov/pdf/meetings/board/2026-12-03-board-agenda.pdf",
+     "sha256": "547ccb3510aac1c25d6f108f3d83a18a06797dd5142ab25d112cea1051591975",
+     "bytes": 153155,
+     "last_modified": "Thu, 26 Nov 2026 20:13:58 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:59.600Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:48.374Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:48.374Z",
+   "last_ok": "2026-12-25T16:58:48.374Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"25643-6613395664d80\"",
+   "last_modified": "Thu, 26 Nov 2026 20:13:58 GMT"
+  },
+  "2026-12-03-board-packet": {
+   "url": "https://wildlife.utah.gov/pdf/meetings/board/2026-12-03-board-packet.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:03.117Z",
+     "final_url": "https://wildlife.utah.gov/pdf/meetings/board/2026-12-03-board-packet.pdf",
+     "sha256": "2b9bec574d7be43bb3ff61f30d26705861865e4a78456017e69d7d0b27549952",
+     "bytes": 1131995,
+     "last_modified": "Thu, 26 Nov 2026 20:19:46 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:03.117Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:51.919Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:51.919Z",
+   "last_ok": "2026-12-25T16:58:51.919Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1145db-66133aa245c80\"",
+   "last_modified": "Thu, 26 Nov 2026 20:19:46 GMT"
+  },
+  "2026-12-rac-agenda": {
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/2026-12-rac-agenda.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:17.795Z",
+     "final_url": "https://wildlife.utah.gov/pdf/meetings/rac/2026-12-rac-agenda.pdf",
+     "sha256": "e882fa594524363c8bed2415964d162b30088ad88ee7e00fd482a200c1d8d8c3",
+     "bytes": 168153,
+     "last_modified": "Wed, 25 Nov 2026 16:45:12 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:17.795Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:06.284Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:06.284Z",
+   "last_ok": "2026-12-25T16:59:06.284Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"290d9-6611c8cf35600\"",
+   "last_modified": "Wed, 25 Nov 2026 16:45:12 GMT"
+  },
+  "2026-antlerless-guidebook": {
+   "url": "https://wildlife.utah.gov/guidebooks/antlerless_guidebook.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:59.698Z",
+     "final_url": "https://wildlife.utah.gov/guidebooks/antlerless_guidebook.pdf",
+     "sha256": "fcfc868fb230f3004cf8903a9bcb61b41a16c954de49ceaec0dc88ad46d7bb01",
+     "bytes": 2935929,
+     "last_modified": "Wed, 03 Jun 2026 16:02:02 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:59.698Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:50.086Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:50.086Z",
+   "last_ok": "2026-12-25T16:56:50.086Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"2ccc79-6535b8c587280\"",
+   "last_modified": "Wed, 03 Jun 2026 16:02:02 GMT"
+  },
+  "2026-biggameapp": {
+   "url": "https://wildlife.utah.gov/guidebooks/biggameapp.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:03.274Z",
+     "final_url": "https://wildlife.utah.gov/guidebooks/biggameapp.pdf",
+     "sha256": "84e2e3529b527291eb7a8dbe4ab814f6687d719e5c0116fc7dc318756ed9cd75",
+     "bytes": 3167332,
+     "last_modified": "Mon, 06 Apr 2026 16:08:01 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:03.274Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:53.418Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:53.418Z",
+   "last_ok": "2026-12-25T16:56:53.418Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"305464-64eccdef29a40\"",
+   "last_modified": "Mon, 06 Apr 2026 16:08:01 GMT"
+  },
+  "2026-field-regs": {
+   "url": "https://wildlife.utah.gov/guidebooks/field_regs.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:09.913Z",
+     "final_url": "https://wildlife.utah.gov/guidebooks/field_regs.pdf",
+     "sha256": "a590b40a2e9f5399b92ae66bd272ba2dafe95574b6efcf273b620e810e0632e9",
+     "bytes": 4995726,
+     "last_modified": "Thu, 15 Oct 2026 16:15:00 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:09.913Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:00.031Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:00.031Z",
+   "last_ok": "2026-12-25T16:57:00.031Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"4c3a8e-65de359740900\"",
+   "last_modified": "Thu, 15 Oct 2026 16:15:00 GMT"
+  },
+  "25-landowner-general-season-buck-deer-odds": {
+   "url": "https://wildlife.utah.gov/pdf/bg/2025/25_landowner_general-season_buck_deer_odds.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:20.507Z",
+     "final_url": "https://wildlife.utah.gov/pdf/bg/2025/25_landowner_general-season_buck_deer_odds.pdf",
+     "sha256": "5907e7cc4a451a2e356c8a9881a2b2f35d8355d11b066421f592fe7a2683a512",
+     "bytes": 157654,
+     "last_modified": "Wed, 09 Jul 2025 21:26:12 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:20.507Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:09.787Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:09.787Z",
+   "last_ok": "2026-12-25T16:58:09.787Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"267d6-63985b9dd8500\"",
+   "last_modified": "Wed, 09 Jul 2025 21:26:12 GMT"
+  },
+  "black-bear-cougar-furbearer-guidebook": {
+   "url": "https://wildlife.utah.gov/guidebooks/black-bear-cougar-furbearer-guidebook.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:06.599Z",
+     "final_url": "https://wildlife.utah.gov/guidebooks/black-bear-cougar-furbearer-guidebook.pdf",
+     "sha256": "2fb72bce779b75e3bed627cd3407c830bebddddaf6dccf69091b60db6c6317f2",
+     "bytes": 3322370,
+     "last_modified": "Thu, 15 Oct 2026 16:20:52 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:06.599Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:56.826Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:56.826Z",
+   "last_ok": "2026-12-25T16:56:56.826Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"32b202-65de36e6f2100\"",
+   "last_modified": "Thu, 15 Oct 2026 16:20:52 GMT"
+  },
+  "dates-general-season-buck-deer-2027": {
+   "url": "https://wildlife.utah.gov/pdf/dates/general-season-buck-deer-2027.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:31.626Z",
+     "final_url": "https://wildlife.utah.gov/pdf/dates/general-season-buck-deer-2027.pdf",
+     "sha256": "f31f9a97dc4c3b11476a9cc6d6f76f68f3c71df8ff54aab883efdb8ee94d80df",
+     "bytes": 93238,
+     "last_modified": "Fri, 11 Dec 2026 21:47:04 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:31.626Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:20.343Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:20.343Z",
+   "last_ok": "2026-12-25T16:58:20.343Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"16c36-66262a1f88600\"",
+   "last_modified": "Fri, 11 Dec 2026 21:47:04 GMT"
+  },
+  "dates-general-season-hunt-dates-2027": {
+   "url": "https://wildlife.utah.gov/pdf/dates/general-season-hunt-dates-2027.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:34.890Z",
+     "final_url": "https://wildlife.utah.gov/pdf/dates/general-season-hunt-dates-2027.pdf",
+     "sha256": "a2ab1e6ec6538034592322d1581dc356385c09fa4ad838110606c55d65acda17",
+     "bytes": 77677,
+     "last_modified": "Fri, 11 Dec 2026 20:59:10 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:34.890Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:23.878Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:23.878Z",
+   "last_ok": "2026-12-25T16:58:23.878Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"12f6d-66261f6aac380\"",
+   "last_modified": "Fri, 11 Dec 2026 20:59:10 GMT"
+  },
+  "dates-limited-entry-buck-deer-2027": {
+   "url": "https://wildlife.utah.gov/pdf/dates/limited-entry-buck-deer-2027.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:38.587Z",
+     "final_url": "https://wildlife.utah.gov/pdf/dates/limited-entry-buck-deer-2027.pdf",
+     "sha256": "595aa6f116812c2fc74cd94a35b3432a489e5555aded6074f7567a3beefa0a05",
+     "bytes": 101289,
+     "last_modified": "Fri, 11 Dec 2026 21:54:18 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:38.587Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:27.506Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:27.506Z",
+   "last_ok": "2026-12-25T16:58:27.506Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"18ba9-66262bbd6d680\"",
+   "last_modified": "Fri, 11 Dec 2026 21:54:18 GMT"
+  },
+  "dates-limited-entry-bull-elk-2027": {
+   "url": "https://wildlife.utah.gov/pdf/dates/limited-entry-bull-elk-2027.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:42.306Z",
+     "final_url": "https://wildlife.utah.gov/pdf/dates/limited-entry-bull-elk-2027.pdf",
+     "sha256": "15c9cf9a84909723e37b2e5fe5d772e37d0bb41bbbb3c9a1cb8e51969ec26865",
+     "bytes": 115919,
+     "last_modified": "Fri, 11 Dec 2026 21:58:54 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:42.306Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:31.221Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:31.221Z",
+   "last_ok": "2026-12-25T16:58:31.221Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1c4cf-66262cc4a4380\"",
+   "last_modified": "Fri, 11 Dec 2026 21:58:54 GMT"
+  },
+  "dates-limited-entry-pronghorn-2027": {
+   "url": "https://wildlife.utah.gov/pdf/dates/limited-entry-pronghorn-2027.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:45.695Z",
+     "final_url": "https://wildlife.utah.gov/pdf/dates/limited-entry-pronghorn-2027.pdf",
+     "sha256": "39baea33029df0b42003a25c549c1b3aae8129f7afb4b88b7d72d574d78982ae",
+     "bytes": 76764,
+     "last_modified": "Fri, 11 Dec 2026 22:01:44 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:45.695Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:34.612Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:34.612Z",
+   "last_ok": "2026-12-25T16:58:34.612Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"12bdc-66262d66c4200\"",
+   "last_modified": "Fri, 11 Dec 2026 22:01:44 GMT"
+  },
+  "dates-once-in-a-lifetime-hunts-2027": {
+   "url": "https://wildlife.utah.gov/pdf/dates/once-in-a-lifetime-hunts-2027.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:49.156Z",
+     "final_url": "https://wildlife.utah.gov/pdf/dates/once-in-a-lifetime-hunts-2027.pdf",
+     "sha256": "2fd6ac6afc28a39d137d04a197733d1ffab5f8cc1cda60817d9b7cb11521d4f3",
+     "bytes": 95589,
+     "last_modified": "Fri, 11 Dec 2026 22:21:52 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:49.156Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:37.888Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:37.888Z",
+   "last_ok": "2026-12-25T16:58:37.888Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"17565-662631e6ce000\"",
+   "last_modified": "Fri, 11 Dec 2026 22:21:52 GMT"
+  },
+  "dwr-annual-big-game-report-2024": {
+   "url": "https://wildlife.utah.gov/pdf/annual-reports/big-game/24_bg_report.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:07.147Z",
+     "final_url": "https://wildlife.utah.gov/pdf/annual-reports/big-game/24_bg_report.pdf",
+     "sha256": "e93e9472c9abfad2659fb4d3c3d62e28c9bf9b75c403839107fba89711e9d5df",
+     "bytes": 14037480,
+     "last_modified": "Wed, 25 Feb 2026 23:07:26 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:07.147Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:55.431Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:55.431Z",
+   "last_ok": "2026-12-25T16:57:55.431Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"d631e8-64bae113f0780\"",
+   "last_modified": "Wed, 25 Feb 2026 23:07:26 GMT"
+  },
+  "dwr-annual-big-game-report-2025-26": {
+   "url": "https://wildlife.utah.gov/pdf/annual-reports/big-game/25_bg_report.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:10.354Z",
+     "final_url": "https://wildlife.utah.gov/pdf/annual-reports/big-game/25_bg_report.pdf",
+     "sha256": "fd68d2198a665146f7dfa2216250475e42be2ecd79fad5ef9d860af3fef57155",
+     "bytes": 3511153,
+     "last_modified": "Sat, 19 Dec 2026 00:45:20 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:10.354Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:59.100Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:59.100Z",
+   "last_ok": "2026-12-25T16:57:59.100Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"359371-662f1f0642800\"",
+   "last_modified": "Sat, 19 Dec 2026 00:45:20 GMT"
+  },
+  "dwr-draw-odds-archive": {
+   "url": "https://wildlife.utah.gov/biggame/odds",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:58.956Z",
+     "final_url": "https://wildlife.utah.gov/biggame/odds",
+     "sha256": "b66a9a1cff2ca8c92b08648ced2bdca60bc601a18e4f93be70d74bf1f7a8920c",
+     "bytes": 118469,
+     "last_modified": "Fri, 25 Dec 2026 16:41:58 GMT",
+     "text_sha": "4a64d31d850e65e66ad1b0292daa5d66a7794aac76e23b681f18d93c49407c35",
+     "title": "Drawing odds and points reports - Big game - Utah Division of Wildlife Resources",
+     "links": [
+      "2010 antlerless preference point draw results → wildlife.utah.gov/pdf/bg/2010/10_antlerless_points.pdf",
+      "2010 big game bonus point draw results → wildlife.utah.gov/pdf/bg/2010/10_bg_bonus_point_draw_results.pdf",
+      "2010 big game bonus point purchase results → wildlife.utah.gov/pdf/bg/2010/10_bonus_point_purchase.pdf",
+      "2010 big game draw results → wildlife.utah.gov/pdf/bg/2010/10_species_draw.pdf",
+      "2010 big game drawing odds report → wildlife.utah.gov/pdf/bg/2010/2010_biggame_odds.pdf",
+      "2010 bonus point summary by residency and species → wildlife.utah.gov/pdf/bg/2010/10_bonus_point_summary.pdf",
+      "2010-11 sportsman drawing odds report → wildlife.utah.gov/pdf/bg/2011/11_sportsman_odds.pdf",
+      "2011 antlerless preference point draw results → wildlife.utah.gov/pdf/bg/2011/11_antlerless-points.pdf",
+      "2011 big game bonus point draw results by hunt → wildlife.utah.gov/pdf/bg/2011/11_bg_bonus_point_draw_results_hunt.pdf",
+      "2011 big game bonus point draw results by species → wildlife.utah.gov/pdf/bg/2011/11_bg_bonus_point_draw_results_species.pdf",
+      "2011 big game bonus point purchase results → wildlife.utah.gov/pdf/bg/2011/11_bonus_point_purchase.pdf",
+      "2011 big game drawing odds report → wildlife.utah.gov/pdf/bg/2011/2011_biggame_odds.pdf",
+      "2011-12 preference point summary by residency and species → wildlife.utah.gov/pdf/bg/2012/11-12_preference_pt_summary.pdf",
+      "2011-12 sportsman drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_sportsman_odds.pdf",
+      "2012 Rocky Mountain bighorn bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_rm_bighorn.pdf",
+      "2012 Rocky Mountain goat bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_goat.pdf",
+      "2012 antlerless drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_antlerless_report.pdf",
+      "2012 antlerless preference point draw results → wildlife.utah.gov/pdf/bg/2012/12_antlerless_points.pdf",
+      "2012 big game drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_big_game_odds.pdf",
+      "2012 bison bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_bison.pdf",
+      "2012 bull moose bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_moose.pdf",
+      "2012 desert bighorn bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_desert_bighorn.pdf",
+      "2012 elk bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_elk.pdf",
+      "2012 general season deer preference point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_general_deer.pdf",
+      "2012 limited-entry deer bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_le_deer.pdf",
+      "2012 preference point summary by residency and species → wildlife.utah.gov/pdf/bg/2012/12_preference_pt_summary.pdf",
+      "2012 pronghorn bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_pronghorn.pdf",
+      "2013 Rocky Mountain bighorn bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2013/13_rm_bighorn.pdf",
+      "2013 antlerless drawing odds report → wildlife.utah.gov/pdf/bg/2013/13_antlerless_report.pdf",
+      "2013 antlerless preference point draw results → wildlife.utah.gov/pdf/bg/2013/13_antlerless_points.pdf",
+      "2013 big game drawing odds report → wildlife.utah.gov/pdf/bg/2013/13_big_game_odds_report.pdf",
+      "2013 bison bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2013/13_bison.pdf",
+      "2013 bull moose bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2013/13_moose.pdf",
+      "2013 desert bighorn bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2013/13_desert_bighorn.pdf",
+      "2013 elk bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2013/13_elk.pdf",
+      "2013 general season deer preference point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2013/13_general_deer.pdf",
+      "2013 limited-entry deer bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2013/13_le_deer.pdf",
+      "2013 mountain goat bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2013/13_goat.pdf",
+      "2013 preference point summary by residency and species → wildlife.utah.gov/pdf/bg/2013/13_preference_point_summary.pdf",
+      "2013 pronghorn bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2013/13_pronghorn.pdf",
+      "2013 sportsman drawing odds report → wildlife.utah.gov/pdf/bg/2013/2013_sportsman_permits.pdf",
+      "2014 Rocky Mountain bighorn bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_rm_bighorn.pdf",
+      "2014 antlerless bonus point draw results → wildlife.utah.gov/pdf/bg/2014/14_antlerless_bonus_point_draw.pdf",
+      "2014 antlerless bonus point purchase results → wildlife.utah.gov/pdf/bg/2014/14_antlerless_bonus_point_purchase.pdf",
+      "2014 antlerless drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_antlerless_report.pdf",
+      "2014 antlerless preference point draw results → wildlife.utah.gov/pdf/bg/2014/14_antlerless_points.pdf",
+      "2014 big game drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_big_game_odds_report.pdf",
+      "2014 bison bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_bison.pdf",
+      "2014 bull moose bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_moose.pdf",
+      "2014 dedicated hunter preference point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_dedicated_hunter_deer.pdf",
+      "2014 desert bighorn bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_desert_bighorn.pdf",
+      "2014 general-season deer preference point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_general_deer.pdf",
+      "2014 lifetime general-season deer permit drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_lifetime_general_deer.pdf",
+      "2014 limited-entry deer bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_le_deer.pdf",
+      "2014 limited-entry elk bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_elk.pdf",
+      "2014 mountain goat bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_mountain_goat.pdf",
+      "2014 preference and bonus point summaries by residency and species → wildlife.utah.gov/pdf/bg/2014/14_drawing_status.pdf",
+      "2014 pronghorn bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_pronghorn.pdf",
+      "2014 sportsman drawing odds report → wildlife.utah.gov/pdf/bg/2014/2014_sportsman_odds.pdf",
+      "2015 antlerless bonus point draw results → wildlife.utah.gov/pdf/bg/2015/15_antlerless_bonus_point_draw.pdf",
+      "2015 antlerless bonus point purchase results → wildlife.utah.gov/pdf/bg/2015/15_antlerless_bonus_point_purchase.pdf",
+      "2015 antlerless drawing odds report → wildlife.utah.gov/pdf/bg/2015/15_antlerless_report.pdf",
+      "2015 antlerless preference point draw results → wildlife.utah.gov/pdf/bg/2015/15_antlerless_points.pdf",
+      "2015 big game drawing odds report → wildlife.utah.gov/pdf/bg/2015/15_big_game_odds_report.pdf",
+      "2015 dedicated hunter preference point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2015/15_dedicated_hunter_deer.pdf",
+      "2015 general-season deer preference point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2015/15_general_deer.pdf",
+      "2015 lifetime general-season deer permit drawing odds report → wildlife.utah.gov/pdf/bg/2015/15_lifetime_general_deer.pdf",
+      "2015 preference point summary by residency and species → wildlife.utah.gov/pdf/bg/2015/15_point_summary.pdf",
+      "2015 youth any bull elk drawing odds report → wildlife.utah.gov/pdf/bg/2015/15_youth_any_bull_elk.pdf",
+      "2016 antlerless bonus point draw results → wildlife.utah.gov/pdf/bg/2016/16_antlerless_bonus_point_draw.pdf",
+      "2016 antlerless bonus point purchase results → wildlife.utah.gov/pdf/bg/2016/16_antlerless_bonus_point_purchase.pdf",
+      "2016 antlerless drawing odds report → wildlife.utah.gov/pdf/bg/2016/16_antlerless_report.pdf",
+      "2016 antlerless preference point draw results → wildlife.utah.gov/pdf/bg/2016/16_antlerless_points.pdf",
+      "2016 big game drawing odds report → wildlife.utah.gov/pdf/bg/2016/16_big_game_odds_report.pdf",
+      "2016 dedicated hunter preference point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2016/16_dedicated_hunter_deer.pdf",
+      "2016 general-season deer preference point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2016/16_general_deer.pdf",
+      "2016 lifetime general-season deer permit drawing odds report → wildlife.utah.gov/pdf/bg/2016/16_lifetime_general_deer.pdf",
+      "2016 preference point summary by residency and species → wildlife.utah.gov/pdf/bg/2016/16_point_summary.pdf",
+      "2016 sportsman drawing odds report → wildlife.utah.gov/pdf/bg/2016/2016_sportsman_odds.pdf",
+      "2016 youth any bull elk drawing odds report → wildlife.utah.gov/pdf/bg/2016/16_youth_any_bull_elk.pdf",
+      "2017 antlerless bonus point draw results → wildlife.utah.gov/pdf/bg/2017/17_antlerless_bonus_point_draw.pdf",
+      "2017 antlerless bonus point purchase results → wildlife.utah.gov/pdf/bg/2017/17_antlerless_bonus_point_purchase.pdf",
+      "2017 antlerless preference point draw results → wildlife.utah.gov/pdf/bg/2017/17_antlerless_points.pdf",
+      "2017 antlerless youth bonus point draw results → wildlife.utah.gov/pdf/bg/2017/17_antlerless_youth_bonus_point_draw.pdf",
+      "2017 antlerless youth preference point draw results → wildlife.utah.gov/pdf/bg/2017/17_antlerless_youth_points.pdf",
+      "2017 big game drawing odds report → wildlife.utah.gov/pdf/bg/2017/17_big_game_odds_report.pdf",
+      "2017 dedicated hunter preference point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2017/17_dedicated_hunter_deer.pdf",
+      "2017 general-season deer preference point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2017/17_general_deer.pdf",
+      "2017 lifetime general-season deer permit drawing odds report → wildlife.utah.gov/pdf/bg/2017/17_lifetime_general_deer.pdf",
+      "2017 preference point summary by residency and species → wildlife.utah.gov/pdf/bg/2017/17_point_summary.pdf",
+      "2017 sportsman drawing odds report → wildlife.utah.gov/pdf/bg/2017/2017_sportsman_odds.pdf",
+      "2017 youth any bull elk drawing odds report → wildlife.utah.gov/pdf/bg/2017/17_youth_any_bull_elk.pdf",
+      "2017 youth general-season deer preference point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2017/17_youth_general_deer.pdf",
+      "2018 Dedicated Hunter drawing odds report → wildlife.utah.gov/pdf/bg/2018/18_dedicated_hunter_deer.pdf",
+      "2018 antlerless drawing odds report → wildlife.utah.gov/pdf/bg/2018/18_antlerless_drawing_odds_report.pdf",
+      "2018 big game drawing odds report for limited-entry and once-in-a-lifetime → wildlife.utah.gov/pdf/bg/2018/18_big_game_odds_report.pdf",
+      "2018 general-season deer drawing odds report → wildlife.utah.gov/pdf/bg/2018/18_general_deer.pdf",
+      "2018 lifetime general-season deer drawing odds report → wildlife.utah.gov/pdf/bg/2018/18_lifetime_general_deer.pdf",
+      "2018 sportsman drawing odds report → wildlife.utah.gov/pdf/bg/2018/2018_sportsman_odds.pdf",
+      "2018 youth antlerless drawing odds report → wildlife.utah.gov/pdf/bg/2018/18_youth_antlerless_drawing_odds_report.pdf",
+      "2018 youth any bull elk drawing odds report → wildlife.utah.gov/pdf/bg/2018/18_youth_any_bull_elk.pdf",
+      "2018 youth general-season deer drawing odds report → wildlife.utah.gov/pdf/bg/2018/18_youth_general_deer.pdf",
+      "2018-19 sportsman drawing odds report → wildlife.utah.gov/pdf/bg/2018/18-19_sportsman_odds.pdf",
+      "2019 Dedicated Hunter drawing odds report → wildlife.utah.gov/pdf/bg/2019/19_dh_odds.pdf",
+      "2019 antlerless drawing odds report → wildlife.utah.gov/pdf/bg/2019/19_antlerless_drawing_odds_report.pdf",
+      "2019 big game drawing odds report for limited-entry and once-in-a-lifetime → wildlife.utah.gov/pdf/bg/2019/19_bg-odds.pdf",
+      "2019 general-season deer drawing odds report → wildlife.utah.gov/pdf/bg/2019/19_deer_odds.pdf",
+      "2019 lifetime general-season deer drawing odds report → wildlife.utah.gov/pdf/bg/2019/19_lifetime_deer.pdf",
+      "2019 youth Dedicated Hunter drawing odds report → wildlife.utah.gov/pdf/bg/2019/19_youth_dh_odds.pdf",
+      "2019 youth antlerless drawing odds report → wildlife.utah.gov/pdf/bg/2019/19_youth_antlerless_drawing_odds_report.pdf",
+      "2019 youth any bull elk drawing odds report → wildlife.utah.gov/pdf/bg/2019/19_youth_bull_elk.pdf",
+      "2019 youth general-season deer drawing odds report → wildlife.utah.gov/pdf/bg/2019/19_youth_deer.pdf",
+      "2019-20 sportsman drawing odds report → wildlife.utah.gov/pdf/bg/2019/19-20_sportsman_odds.pdf",
+      "Antlerless big game draw results → wildlife.utah.gov/pdf/bg/2020/20_antlerless_drawing_odds_report.pdf",
+      "Antlerless big game draw results → wildlife.utah.gov/pdf/bg/2021/21_antlerless_drawing_odds_report.pdf",
+      "Antlerless big game draw results → wildlife.utah.gov/pdf/bg/2022/22_antlerless_drawing_odds_report.pdf",
+      "Antlerless big game draw results → wildlife.utah.gov/pdf/bg/2023/23_antlerless_drawing_odds_report.pdf",
+      "Antlerless big game draw results → wildlife.utah.gov/pdf/bg/2024/24_antlerless_drawing_odds_report.pdf",
+      "Antlerless big game draw results → wildlife.utah.gov/pdf/bg/2025/25_antlerless_drawing_odds_report.pdf",
+      "Big game and antlerless bonus and preference point purchase results → wildlife.utah.gov/pdf/bg/2023/23_point-only_purchases_for_big_game_and_antlerless.pdf",
+      "Big game and antlerless bonus and preference point purchase results → wildlife.utah.gov/pdf/bg/2024/24_point-only_purchases_for_big_game_and_antlerless.pdf",
+      "Big game and antlerless bonus and preference point purchase results → wildlife.utah.gov/pdf/bg/2025/25_point-only_purchases_for_big_game_and_antlerless.pdf",
+      "Big game limited-entry & once-in-a-lifetime draw results → wildlife.utah.gov/pdf/bg/2020/20_bg-odds.pdf",
+      "Big game limited-entry & once-in-a-lifetime draw results → wildlife.utah.gov/pdf/bg/2021/21_bg-odds.pdf",
+      "Big game limited-entry & once-in-a-lifetime draw results → wildlife.utah.gov/pdf/bg/2022/22_bg-odds.pdf",
+      "Big game limited-entry & once-in-a-lifetime draw results → wildlife.utah.gov/pdf/bg/2023/23_bg-odds.pdf",
+      "Big game limited-entry & once-in-a-lifetime draw results → wildlife.utah.gov/pdf/bg/2024/24_bg-odds.pdf",
+      "Big game limited-entry & once-in-a-lifetime draw results → wildlife.utah.gov/pdf/bg/2025/25_bg-odds.pdf",
+      "Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2020/20_dh_odds.pdf",
+      "Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2021/21_dh_odds.pdf",
+      "Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2022/22_dh_odds.pdf",
+      "Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2023/23_dh_odds.pdf",
+      "Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2024/24_dh_odds.pdf",
+      "Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2025/25_dh_odds.pdf",
+      "General-season buck deer draw results → wildlife.utah.gov/pdf/bg/2020/20_deer_odds.pdf",
+      "General-season buck deer draw results → wildlife.utah.gov/pdf/bg/2021/21_deer_odds.pdf",
+      "General-season buck deer draw results → wildlife.utah.gov/pdf/bg/2022/22_deer_odds.pdf",
+      "General-season buck deer draw results → wildlife.utah.gov/pdf/bg/2024/24_deer_odds.pdf",
+      "General-season buck deer draw results → wildlife.utah.gov/pdf/bg/2025/25_deer_odds.pdf",
+      "General-season deer draw results → wildlife.utah.gov/pdf/bg/2023/23_deer_odds.pdf",
+      "Lifetime general-season deer draw results → wildlife.utah.gov/pdf/bg/2020/20_lifetime_deer.pdf",
+      "Lifetime general-season deer draw results → wildlife.utah.gov/pdf/bg/2021/21_lifetime_deer.pdf",
+      "Lifetime general-season deer draw results → wildlife.utah.gov/pdf/bg/2022/22_lifetime_deer.pdf",
+      "Lifetime general-season deer draw results → wildlife.utah.gov/pdf/bg/2023/23_lifetime_deer.pdf",
+      "Lifetime general-season deer draw results → wildlife.utah.gov/pdf/bg/2024/24_lifetime_deer.pdf",
+      "Lifetime general-season deer draw results → wildlife.utah.gov/pdf/bg/2025/25_lifetime_deer.pdf",
+      "Sportsman draw odds report → wildlife.utah.gov/pdf/bg/2020/20-21_sportsman_odds.pdf",
+      "Sportsman draw odds report → wildlife.utah.gov/pdf/bg/2021/21-22_sportsman_odds.pdf",
+      "Sportsman draw odds report → wildlife.utah.gov/pdf/bg/2022/22-23_sportsman_odds.pdf",
+      "Sportsman draw odds report → wildlife.utah.gov/pdf/bg/2023/23-24_sportsman_odds.pdf",
+      "Sportsman draw odds report → wildlife.utah.gov/pdf/bg/2024/24-25_sportsman_odds.pdf",
+      "Youth Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2020/20_youth_dh_odds.pdf",
+      "Youth Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2021/21_youth_dh_odds.pdf",
+      "Youth Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2022/22_youth_dh_odds.pdf",
+      "Youth Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2023/23_youth_dh_odds.pdf",
+      "Youth Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2024/24_youth_dh_odds.pdf",
+      "Youth Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2025/25_youth_dh_odds.pdf",
+      "Youth antlerless big game draw results → wildlife.utah.gov/pdf/bg/2020/20_youth_antlerless_drawing_odds_report.pdf",
+      "Youth antlerless big game draw results → wildlife.utah.gov/pdf/bg/2021/21_youth_antlerless_drawing_odds_report.pdf",
+      "Youth antlerless big game draw results → wildlife.utah.gov/pdf/bg/2022/22_youth_antlerless_drawing_odds_report.pdf",
+      "Youth antlerless big game draw results → wildlife.utah.gov/pdf/bg/2023/23_youth_antlerless_drawing_odds_report.pdf",
+      "Youth antlerless big game draw results → wildlife.utah.gov/pdf/bg/2024/24_youth_antlerless_drawing_odds_report.pdf",
+      "Youth antlerless big game draw results → wildlife.utah.gov/pdf/bg/2025/25_youth_antlerless_drawing_odds_report.pdf",
+      "Youth draw-only elk bonus point draw results → wildlife.utah.gov/pdf/bg/2020/20_youth_bull_elk.pdf",
+      "Youth draw-only elk bonus point draw results → wildlife.utah.gov/pdf/bg/2021/21_youth_bull_elk.pdf",
+      "Youth draw-only elk bonus point draw results → wildlife.utah.gov/pdf/bg/2022/22_youth_bull_elk.pdf",
+      "Youth draw-only elk bonus point draw results → wildlife.utah.gov/pdf/bg/2023/23_youth_elk.pdf",
+      "Youth draw-only elk bonus point draw results → wildlife.utah.gov/pdf/bg/2024/24_youth_elk.pdf",
+      "Youth draw-only elk draw results → wildlife.utah.gov/pdf/bg/2025/25_youth_elk.pdf",
+      "Youth general-season deer draw results → wildlife.utah.gov/pdf/bg/2020/20_youth_deer.pdf",
+      "Youth general-season deer draw results → wildlife.utah.gov/pdf/bg/2021/21_youth_deer.pdf",
+      "Youth general-season deer draw results → wildlife.utah.gov/pdf/bg/2022/22_youth_deer.pdf",
+      "Youth general-season deer draw results → wildlife.utah.gov/pdf/bg/2023/23_youth_deer.pdf",
+      "Youth general-season deer draw results → wildlife.utah.gov/pdf/bg/2024/24_youth_deer.pdf",
+      "Youth general-season deer draw results → wildlife.utah.gov/pdf/bg/2025/25_youth_deer.pdf"
+     ],
+     "year": 2019
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:58.956Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:50.280Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:50.280Z",
+   "last_ok": "2026-12-25T16:55:50.280Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:55:50 GMT"
+  },
+  "dwr-herd-management-example": {
+   "url": "https://wildlife.utah.gov/pdf/bg/plans/elk_23_24_25.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:27.832Z",
+     "final_url": "https://wildlife.utah.gov/pdf/bg/plans/elk_23_24_25.pdf",
+     "sha256": "8d3b133d4cc9a02252eceee2d3e48c74edc8e4c94a985cb3e18210cb55003c94",
+     "bytes": 485451,
+     "last_modified": "Thu, 18 Jul 2024 17:49:50 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:27.832Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:16.748Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:16.748Z",
+   "last_ok": "2026-12-25T16:58:16.748Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"7684b-61d8934926b80\"",
+   "last_modified": "Thu, 18 Jul 2024 17:49:50 GMT"
+  },
+  "dwr-maps-and-tables": {
+   "url": "https://wildlife.utah.gov/maps",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:36.188Z",
+     "final_url": "https://wildlife.utah.gov/maps",
+     "sha256": "0b53e3b2e4d61b62ab04ebe0a9a22da4abcecd080623f90f690ee3052155f515",
+     "bytes": 99958,
+     "last_modified": "Fri, 25 Dec 2026 16:43:36 GMT",
+     "text_sha": "5501d82326880dfad83c38547974f0f03249cc065830f9034a5754034594d533",
+     "title": "Maps - Utah Division of Wildlife Resources",
+     "links": [
+      "Cougar (management units) → wildlife.utah.gov/guidebooks/black-bear-cougar-furbearer-guidebook.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:36.188Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:26.134Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:26.134Z",
+   "last_ok": "2026-12-25T16:57:26.134Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:57:25 GMT"
+  },
+  "dwr-walk-in-access": {
+   "url": "https://wildlife.utah.gov/walkinaccess",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:25.408Z",
+     "final_url": "https://wildlife.utah.gov/walkinaccess",
+     "sha256": "d1e6bbeee364d680cbba86824aadb6b5a389b0cbd4de9d48724767ef7ed4556c",
+     "bytes": 93494,
+     "last_modified": "Fri, 25 Dec 2026 16:46:25 GMT",
+     "text_sha": "2e9a41ad7b5df649494e5f625c88fb1ae34d80321d9dabb3dbbef7783d59df26",
+     "title": "Walk-in Access Program - Utah Division of Wildlife Resources",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:25.408Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:15.929Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:15.929Z",
+   "last_ok": "2026-12-25T17:00:15.929Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 17:00:15 GMT"
+  },
+  "memorandum-2026-04-01-big-game-informational": {
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/memorandum-2026-04-01-big-game-informational.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:21.348Z",
+     "final_url": "https://wildlife.utah.gov/pdf/meetings/rac/memorandum-2026-04-01-big-game-informational.pdf",
+     "sha256": "4f8b93b61016def5de2986c4ccac998654eaaf6b3b341f09da5f3920a0565699",
+     "bytes": 233522,
+     "last_modified": "Wed, 01 Apr 2026 15:33:52 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:21.348Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:10.025Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:10.025Z",
+   "last_ok": "2026-12-25T16:59:10.025Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"39032-64e67cf9c7800\"",
+   "last_modified": "Wed, 01 Apr 2026 15:33:52 GMT"
+  },
+  "memorandum-2026-10-14-cwmu-and-loa-permit-recommendations": {
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/memorandum-2026-10-14-cwmu-and-loa-permit-recommendations.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:24.695Z",
+     "final_url": "https://wildlife.utah.gov/pdf/meetings/rac/memorandum-2026-10-14-cwmu-and-loa-permit-recommendations.pdf",
+     "sha256": "9e1573cacb4b75ca8f48b17cb515f2f7f930299a3d1d93af3b44b39e336f6eeb",
+     "bytes": 253906,
+     "last_modified": "Tue, 20 Oct 2026 22:35:58 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:24.695Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:13.484Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:13.484Z",
+   "last_ok": "2026-12-25T16:59:13.484Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"3dfd2-65e4d411a4f80\"",
+   "last_modified": "Tue, 20 Oct 2026 22:35:58 GMT"
+  },
+  "memorandum-2026-10-16-oial-hunt-structure-and-dates": {
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/memorandum-2026-10-16-oial-hunt-structure-and-dates.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:28.304Z",
+     "final_url": "https://wildlife.utah.gov/pdf/meetings/rac/memorandum-2026-10-16-oial-hunt-structure-and-dates.pdf",
+     "sha256": "1e9d8c608f9300dcb67a3c382ca3d92987a5676530054217ef4cb4d03c0a45e3",
+     "bytes": 175028,
+     "last_modified": "Tue, 20 Oct 2026 22:38:52 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:28.304Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:16.944Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:16.944Z",
+   "last_ok": "2026-12-25T16:59:16.944Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"2abb4-65e4d4b795700\"",
+   "last_modified": "Tue, 20 Oct 2026 22:38:52 GMT"
+  },
+  "news-2026-05-01-board-approves-2026-permits": {
+   "url": "https://wildlife.utah.gov/news/2026/05/01/utah-wildlife-board-approves-2026-big-game-hunting-permits",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:55.594Z",
+     "final_url": "https://wildlife.utah.gov/news/2026/05/01/utah-wildlife-board-approves-2026-big-game-hunting-permits",
+     "sha256": "6c32d80a7003e64744ad46917cd7b780a3776b467056806de655f75622277612",
+     "bytes": 103473,
+     "last_modified": "Fri, 25 Dec 2026 16:43:55 GMT",
+     "text_sha": "dd47e850079732527d7d8eb0e03af4e69b15afc138aaf13a3a8fd53a005921bb",
+     "title": "Utah Wildlife Board approves 2026 big game hunting permits - News - Utah Division of Wildlife Resources",
+     "links": [
+      "Utah Mule Deer Statewide Management Plan → wildlife.utah.gov/pdf/bg/plans/mule_deer_plan.pdf",
+      "statewide elk management plan → wildlife.utah.gov/pdf/bg/plans/elk_plan.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:55.594Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:44.778Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:44.778Z",
+   "last_ok": "2026-12-25T16:57:44.778Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:57:44 GMT"
+  },
+  "news-2026-10-13-sportsman-permits": {
+   "url": "https://wildlife.utah.gov/news/2026/10/13/apply-for-sportsman-hunting-permits-starting-october-20",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:59.311Z",
+     "final_url": "https://wildlife.utah.gov/news/2026/10/13/apply-for-sportsman-hunting-permits-starting-october-20",
+     "sha256": "7c4f2fd291797e26251859291f3d68bc507334ea2da53bfcad65bb7e55725b68",
+     "bytes": 90073,
+     "last_modified": "Fri, 25 Dec 2026 16:43:59 GMT",
+     "text_sha": "13126cdc4b412bae32209d9977cbeeffb580ef4ce8c6e6c8f88a6c8e7a4c8bbc",
+     "title": "Apply for Utah's most prized hunting permits, starting Oct. 20 - News - Utah Division of Wildlife Resources",
+     "links": [
+      "2027 sportsman permits → wildlife.utah.gov/sportsmanpermits"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:59.311Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:48.475Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:48.475Z",
+   "last_ok": "2026-12-25T16:57:48.475Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:57:48 GMT"
+  },
+  "page-bear-2026-12-23": {
+   "url": "https://wildlife.utah.gov/bear",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:42.003Z",
+     "final_url": "https://wildlife.utah.gov/bear",
+     "sha256": "92487736e34c1a1527481d065b1db14035b50aa570537707cc840097b1a470ad",
+     "bytes": 100730,
+     "last_modified": "Fri, 25 Dec 2026 16:41:41 GMT",
+     "text_sha": "aff9fb4cdbcda56d6559400961038c8c17bfe2bd4a385f28517fc1d69c49f02d",
+     "title": "Black bear - Utah Division of Wildlife Resources",
+     "links": [
+      "(no words) → wildlife.utah.gov/guidebooks/black-bear-cougar-furbearer-guidebook.pdf",
+      "2017-18 → wildlife.utah.gov/guidebooks/2017-18_cougar.pdf",
+      "2017-18 → wildlife.utah.gov/guidebooks/2017-18_furbearer.pdf",
+      "2018 → wildlife.utah.gov/guidebooks/2018_bear.pdf",
+      "2018-19 → wildlife.utah.gov/guidebooks/2018-19_cougar.pdf",
+      "2018-19 → wildlife.utah.gov/guidebooks/2018-19_furbearer.pdf",
+      "2019 → wildlife.utah.gov/guidebooks/2019_bear.pdf",
+      "2019-20 → wildlife.utah.gov/guidebooks/2019-20_cougar.pdf",
+      "2019-20 → wildlife.utah.gov/guidebooks/2019-20_furbearer.pdf",
+      "2020 → wildlife.utah.gov/guidebooks/2020_bear.pdf",
+      "2020-21 → wildlife.utah.gov/guidebooks/2020-21_cougar.pdf",
+      "2020-21 → wildlife.utah.gov/guidebooks/2020-21_furbearer.pdf",
+      "2021 → wildlife.utah.gov/guidebooks/2021_bear.pdf",
+      "2021-22 → wildlife.utah.gov/guidebooks/2021-22_cougar.pdf",
+      "2021-22 → wildlife.utah.gov/guidebooks/2021-22_furbearer.pdf",
+      "2022 → wildlife.utah.gov/guidebooks/2022_bear.pdf",
+      "2022-23 → wildlife.utah.gov/guidebooks/2022-23_cougar.pdf",
+      "2022-23 → wildlife.utah.gov/guidebooks/2022-23_furbearer.pdf",
+      "2023 → wildlife.utah.gov/guidebooks/2023-24_cougar.pdf",
+      "2023 → wildlife.utah.gov/guidebooks/2023_bear.pdf",
+      "2023-24 → wildlife.utah.gov/guidebooks/2023-24_furbearer.pdf",
+      "2024 → wildlife.utah.gov/guidebooks/2024_bear.pdf",
+      "2024 → wildlife.utah.gov/guidebooks/2024_cougar.pdf",
+      "2024-25 → wildlife.utah.gov/guidebooks/2024-25_furbearer.pdf",
+      "2025 (with bear) → wildlife.utah.gov/guidebooks/black-bear-and-cougar-guidebook-2025.pdf",
+      "2025 (with cougar) → wildlife.utah.gov/guidebooks/black-bear-and-cougar-guidebook-2025.pdf",
+      "2025 → wildlife.utah.gov/guidebooks/2025_cougar.pdf",
+      "2025-26 → wildlife.utah.gov/guidebooks/2025-26_furbearer.pdf",
+      "Black Bear, Cougar and Furbearer Guidebook → wildlife.utah.gov/guidebooks/black-bear-cougar-furbearer-guidebook.pdf",
+      "Black bears of Utah's East Tavaputs Plateau → wildlife.utah.gov/pdf/bear/east_tavaputs.pdf",
+      "Download → wildlife.utah.gov/guidebooks/black-bear-cougar-furbearer-guidebook.pdf",
+      "Utah Black Bear Management Plan, 2023-35 → wildlife.utah.gov/pdf/bear/black_bear_plan_2023-35.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:42.003Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:33.603Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:33.603Z",
+   "last_ok": "2026-12-25T16:55:33.603Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:55:33 GMT"
+  },
+  "page-biggame-2026-12-23": {
+   "url": "https://wildlife.utah.gov/biggame",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:54.706Z",
+     "final_url": "https://wildlife.utah.gov/biggame",
+     "sha256": "ebd5326752e20c6511a563e13ded1db753a8d628fad567dfa56636d70ca93eb9",
+     "bytes": 117267,
+     "last_modified": "Fri, 25 Dec 2026 16:41:54 GMT",
+     "text_sha": "4fba37539e5a780693fae4967e7650ec2b0b58bd49182ca7863efd90b3f0486d",
+     "title": "Hunting big game - Utah Division of Wildlife Resources",
+     "links": [
+      "(no words) → wildlife.utah.gov/guidebooks/antlerless_guidebook.pdf",
+      "(no words) → wildlife.utah.gov/guidebooks/biggameapp.pdf",
+      "(no words) → wildlife.utah.gov/guidebooks/field_regs.pdf",
+      "2016 → wildlife.utah.gov/guidebooks/2016_field_regs.pdf",
+      "2017 → wildlife.utah.gov/guidebooks/2017_field_regs.pdf",
+      "2018 → wildlife.utah.gov/guidebooks/2018_biggameapp.pdf",
+      "2018 → wildlife.utah.gov/guidebooks/2018_field_regs.pdf",
+      "2019 → wildlife.utah.gov/guidebooks/2019_biggameapp.pdf",
+      "2019 → wildlife.utah.gov/guidebooks/2019_field_regs.pdf",
+      "2020 → wildlife.utah.gov/guidebooks/2020_biggameapp.pdf",
+      "2020 → wildlife.utah.gov/guidebooks/2020_field_regs.pdf",
+      "2021 → wildlife.utah.gov/guidebooks/2021_biggameapp.pdf",
+      "2021 → wildlife.utah.gov/guidebooks/2021_field_regs.pdf",
+      "2022 → wildlife.utah.gov/guidebooks/2022_biggameapp.pdf",
+      "2022 → wildlife.utah.gov/guidebooks/2022_field_regs.pdf",
+      "2023 → wildlife.utah.gov/guidebooks/2023_biggameapp.pdf",
+      "2023 → wildlife.utah.gov/guidebooks/2023_field_regs.pdf",
+      "2024 → wildlife.utah.gov/guidebooks/2024_biggameapp.pdf",
+      "2024 → wildlife.utah.gov/guidebooks/2024_field_regs.pdf",
+      "2025 → wildlife.utah.gov/guidebooks/2025_biggameapp.pdf",
+      "2025 → wildlife.utah.gov/guidebooks/2025_field_regs.pdf",
+      "Antlerless Application Guidebook → wildlife.utah.gov/guidebooks/antlerless_guidebook.pdf",
+      "Big Game Application Guidebook → wildlife.utah.gov/guidebooks/biggameapp.pdf",
+      "Big Game Field Regulations Guidebook → wildlife.utah.gov/guidebooks/field_regs.pdf",
+      "Big game hunting on Antelope Island → wildlife.utah.gov/pdf/antelope-island-big-game-hunting.pdf",
+      "Bighorn sheep → wildlife.utah.gov/pdf/bg/plans/bighorn-plan.pdf",
+      "Book Cliffs → wildlife.utah.gov/pdf/bg/plans/bison_10.pdf",
+      "Deer check stations for chronic wasting disease (Fall 2026) → wildlife.utah.gov/deer/checkstations",
+      "Download the 2025 landowner permit drawing odds → wildlife.utah.gov/pdf/bg/2025/25_landowner_general-season_buck_deer_odds.pdf",
+      "Download the general-season permit application → wildlife.utah.gov/pdf/bg/gs-landowner-application-deer.pdf",
+      "Download the limited-entry deer/pronghorn permit application → wildlife.utah.gov/pdf/bg/le-landowner-application-deer-pronghorn.pdf",
+      "Download the limited-entry elk permit application → wildlife.utah.gov/pdf/bg/le-landowner-application-elk.pdf",
+      "Download → wildlife.utah.gov/guidebooks/antlerless_guidebook.pdf",
+      "Download → wildlife.utah.gov/guidebooks/biggameapp.pdf",
+      "Download → wildlife.utah.gov/guidebooks/field_regs.pdf",
+      "Henry Mountains → wildlife.utah.gov/pdf/bg/plans/bison_15.pdf",
+      "Material to read before taking the cow bison orientation → wildlife.utah.gov/pdf/bg/bison_orientation.pdf",
+      "Moose → wildlife.utah.gov/pdf/bg/plans/moose_plan.pdf",
+      "Mountain goat → wildlife.utah.gov/pdf/bg/plans/mtn_goat_plan.pdf",
+      "Pronghorn → wildlife.utah.gov/pdf/bg/plans/pronghorn_plan.pdf",
+      "Remaining and over-the-counter permits for the 2026 season → wildlife.utah.gov/remainingpermits",
+      "See buck, bull & once-in-a-lifetime harvest data since 2010 → wildlife.utah.gov/biggame/reports",
+      "Statewide Elk → wildlife.utah.gov/pdf/bg/plans/elk_plan.pdf",
+      "Statewide Mule Deer → wildlife.utah.gov/pdf/bg/plans/mule_deer_plan.pdf",
+      "approved season dates for 2027 big game hunts → wildlife.utah.gov/dates",
+      "download the latest annual report → wildlife.utah.gov/pdf/conservation-permits/conservation_permit_report.pdf"
+     ],
+     "year": 2027
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:54.706Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:45.903Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:45.903Z",
+   "last_ok": "2026-12-25T16:55:45.903Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:55:45 GMT"
+  },
+  "page-biggame-reports": {
+   "url": "https://wildlife.utah.gov/biggame/reports",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:02.843Z",
+     "final_url": "https://wildlife.utah.gov/biggame/reports",
+     "sha256": "c98c4e5acebd33cd179619bae1c4758d8f42cd2824fffc9480cde394db70ef06",
+     "bytes": 132765,
+     "last_modified": "Fri, 25 Dec 2026 16:42:02 GMT",
+     "text_sha": "4d27d7a3945af707c2d2437b42b10ed6cf87d23741ddd047be2990f737c1f838",
+     "title": "Harvest & survey data - Big game - Utah Division of Wildlife Resources",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:02.843Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:54.067Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:54.067Z",
+   "last_ok": "2026-12-25T16:55:54.067Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:55:53 GMT"
+  },
+  "page-board-meeting-2026-04-30": {
+   "url": "https://wildlife.utah.gov/meetings/2026/04/30/wildlife-board-meeting",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:43.886Z",
+     "final_url": "https://wildlife.utah.gov/meetings/2026/04/30/wildlife-board-meeting",
+     "sha256": "4c2a3695f5254240f37f8d9ce5ff90c3aa49f52d821c67c5819f83bc1441d090",
+     "bytes": 103404,
+     "last_modified": "Fri, 25 Dec 2026 16:43:43 GMT",
+     "text_sha": "d80077c6a414123f958b772868b5eba566eaf854c18de4c3c6b2b57d5d3c60f5",
+     "title": "Utah Wildlife Board Meeting - April 30, 2026 - Utah Division of Wildlife Resources",
+     "links": [
+      "2026 antlerless permit recommendations → wildlife.utah.gov/pdf/meetings/rac/table-2026-04-01-antlerless-tables.pdf",
+      "2026 buck deer permit recommendations → wildlife.utah.gov/pdf/meetings/rac/table-2026-04-01-buck-deer-tables.pdf",
+      "2026 buck pronghorn permit recommendations → wildlife.utah.gov/pdf/meetings/rac/table-2026-04-01-pronghorn-tables.pdf",
+      "2026 bull elk permit recommendations → wildlife.utah.gov/pdf/meetings/rac/table-2026-04-01-bull-elk-tables.pdf",
+      "2026 once-in-a-lifetime permit recommendations → wildlife.utah.gov/pdf/meetings/rac/table-2026-04-01-oilt-tables.pdf",
+      "Agenda → wildlife.utah.gov/pdf/meetings/board/2026-04-30-board-agenda.pdf",
+      "Beaver City (deer) boundary recommendation → wildlife.utah.gov/pdf/meetings/rac/map-2026-04-01-beaver-city-map.pdf",
+      "Box Elder, Grouse Creek (elk) boundary recommendation → wildlife.utah.gov/pdf/meetings/rac/map-2026-04-01-box-elder-grouse-creek-map.pdf",
+      "Feedback → wildlife.utah.gov/pdf/meetings/board/2026-04-30-board-feedback.pdf",
+      "Manti, Ferron Lower Escarpment (elk) boundary recommendation → wildlife.utah.gov/pdf/meetings/rac/map-2026-04-01-manti-ferron-creek-lower-escarpment-map.pdf",
+      "Memorandum → wildlife.utah.gov/pdf/meetings/rac/memorandum-2026-04-01-antlerless-recommendations.pdf",
+      "Memorandum → wildlife.utah.gov/pdf/meetings/rac/memorandum-2026-04-01-aquatics-recommendations.pdf",
+      "Memorandum → wildlife.utah.gov/pdf/meetings/rac/memorandum-2026-04-01-big-game-informational.pdf",
+      "Memorandum → wildlife.utah.gov/pdf/meetings/rac/memorandum-2026-04-01-bull-elk-recommendations.pdf",
+      "Memorandum → wildlife.utah.gov/pdf/meetings/rac/memorandum-2026-04-01-cwmu-recommendations.pdf",
+      "Memorandum → wildlife.utah.gov/pdf/meetings/rac/memorandum-2026-04-01-deer-permit-recommendations.pdf",
+      "Memorandum → wildlife.utah.gov/pdf/meetings/rac/memorandum-2026-04-01-oilt-recommendations.pdf",
+      "Memorandum → wildlife.utah.gov/pdf/meetings/rac/memorandum-2026-04-01-pronghorn-recommendations.pdf",
+      "Mt. Dutton, North (elk) boundary recommendation → wildlife.utah.gov/pdf/meetings/rac/map-2026-04-01-mt-dutton-north-map.pdf",
+      "North Slope, Three Corners (elk) boundary recommendation → wildlife.utah.gov/pdf/meetings/rac/map-2026-04-01-north-slope-three-corners-map.pdf",
+      "Packet → wildlife.utah.gov/pdf/meetings/board/2026-04-30-board-packet.pdf",
+      "Paunsaugunt, East Creek (elk) boundary recommendation → wildlife.utah.gov/pdf/meetings/rac/map-2026-04-01-paunsaugunt-east-creek-map.pdf",
+      "Proposed changes to R657-3c → wildlife.utah.gov/pdf/meetings/rac/rule-change-2026-04-01-r657-3c1.pdf",
+      "Proposed changes to R657-59a → wildlife.utah.gov/pdf/meetings/rac/rule-change-2026-04-01-r657-59a1.pdf",
+      "Proposed changes to R657-59b → wildlife.utah.gov/pdf/meetings/rac/rule-change-2026-04-01-r657-59b1.pdf",
+      "Proposed changes to R657-59c → wildlife.utah.gov/pdf/meetings/rac/rule-change-2026-04-01-r657-59c1.pdf",
+      "Proposed changes to R657-59d → wildlife.utah.gov/pdf/meetings/rac/rule-change-2026-04-01-r657-59d1.pdf",
+      "Proposed changes to R657-59e → wildlife.utah.gov/pdf/meetings/rac/rule-change-2026-04-01-r657-59e1.pdf",
+      "Wasatch Mountains, Avintaquin (elk) boundary recommendation → wildlife.utah.gov/pdf/meetings/rac/map-2026-04-01-wasatch-mtns-avintaquin-map.pdf",
+      "Wasatch Mountains, Current Creek (elk) boundary recommendation → wildlife.utah.gov/pdf/meetings/rac/map-2026-04-01-wasatch-mtns-current-creek-map.pdf",
+      "Wasatch Mountains, Red Creek West (elk) boundary recommendation → wildlife.utah.gov/pdf/meetings/rac/map-2026-04-01-wasatch-mtns-red-creek-west-map.pdf",
+      "Wasatch Mountains, West-Central (elk) boundary recommendation → wildlife.utah.gov/pdf/meetings/rac/map-2026-04-01-wasatch-mtns-west-central-map.pdf",
+      "Wasatch Mountains, Wildcat-Timber Canyon (elk) boundary recommendation → wildlife.utah.gov/pdf/meetings/rac/map-2026-04-01-wasatch-mtns-wildcat-timber-canyon-map.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:43.886Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:33.675Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:33.675Z",
+   "last_ok": "2026-12-25T16:57:33.675Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:57:33 GMT"
+  },
+  "page-board-meeting-2026-12-03": {
+   "url": "https://wildlife.utah.gov/meetings/2026/12/03/wildlife-board-meeting",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:47.461Z",
+     "final_url": "https://wildlife.utah.gov/meetings/2026/12/03/wildlife-board-meeting",
+     "sha256": "fadaff4c7740738421112a7e973f2480a301d64c55681a058b783ac345fbafc2",
+     "bytes": 96571,
+     "last_modified": "Fri, 25 Dec 2026 16:43:47 GMT",
+     "text_sha": "8198482b3eb022c367688d87cdb1cdbf47420cf4af7f0d3d7830f4ef1eb37e22",
+     "title": "Utah Wildlife Board Meeting - Dec. 3, 2026 - Utah Division of Wildlife Resources",
+     "links": [
+      "Agenda → wildlife.utah.gov/pdf/meetings/board/2026-12-03-board-agenda.pdf",
+      "CWMU permit recommendations → wildlife.utah.gov/pdf/meetings/rac/2026-11-cwmu-recommended-permits-summary.pdf",
+      "Feedback → wildlife.utah.gov/pdf/meetings/board/2026-12-03-board-feedback.pdf",
+      "Memorandum → wildlife.utah.gov/pdf/meetings/rac/memorandum-2026-10-14-cwmu-and-loa-permit-recommendations.pdf",
+      "Memorandum → wildlife.utah.gov/pdf/meetings/rac/memorandum-2026-10-16-oial-hunt-structure-and-dates.pdf",
+      "Packet → wildlife.utah.gov/pdf/meetings/board/2026-12-03-board-packet.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:47.461Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:37.499Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:37.499Z",
+   "last_ok": "2026-12-25T16:57:37.499Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:57:37 GMT"
+  },
+  "page-calendar": {
+   "url": "https://wildlife.utah.gov/calendar",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:06.780Z",
+     "final_url": "https://wildlife.utah.gov/calendar",
+     "sha256": "c0fe6270e8924469ef8b69ca11165bb8dbe231264b5c9b3e8f27bfbd80dda634",
+     "bytes": 88950,
+     "last_modified": "Fri, 25 Dec 2026 16:42:06 GMT",
+     "text_sha": "dc46caf12005f88d591a0bd41dcb886acc40f4245b770f23adec10cfcbf0c326",
+     "title": "Calendar: events, hunt season dates, public meetings & more - Utah Division of Wildlife Resources",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:06.780Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:57.922Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:57.922Z",
+   "last_ok": "2026-12-25T16:55:57.922Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:55:57 GMT"
+  },
+  "page-cougar-2026-12-23": {
+   "url": "https://wildlife.utah.gov/cougar",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:14.077Z",
+     "final_url": "https://wildlife.utah.gov/cougar",
+     "sha256": "6e0d9871fe48dd7e4c072c32ff6d45a5d1f3ea21ce0cb753cafb9ca909d9fea0",
+     "bytes": 101100,
+     "last_modified": "Fri, 25 Dec 2026 16:42:13 GMT",
+     "text_sha": "4528a4e6b87ddcfda7f20686c905fcd1d8f956506ab5f50ddf3986573c8a4054",
+     "title": "Cougar - Utah Division of Wildlife Resources",
+     "links": [
+      "(no words) → wildlife.utah.gov/guidebooks/black-bear-cougar-furbearer-guidebook.pdf",
+      "2017-18 → wildlife.utah.gov/guidebooks/2017-18_cougar.pdf",
+      "2017-18 → wildlife.utah.gov/guidebooks/2017-18_furbearer.pdf",
+      "2018 → wildlife.utah.gov/guidebooks/2018_bear.pdf",
+      "2018-19 → wildlife.utah.gov/guidebooks/2018-19_cougar.pdf",
+      "2018-19 → wildlife.utah.gov/guidebooks/2018-19_furbearer.pdf",
+      "2019 → wildlife.utah.gov/guidebooks/2019_bear.pdf",
+      "2019-20 → wildlife.utah.gov/guidebooks/2019-20_cougar.pdf",
+      "2019-20 → wildlife.utah.gov/guidebooks/2019-20_furbearer.pdf",
+      "2020 → wildlife.utah.gov/guidebooks/2020_bear.pdf",
+      "2020-21 → wildlife.utah.gov/guidebooks/2020-21_cougar.pdf",
+      "2020-21 → wildlife.utah.gov/guidebooks/2020-21_furbearer.pdf",
+      "2021 → wildlife.utah.gov/guidebooks/2021_bear.pdf",
+      "2021-22 → wildlife.utah.gov/guidebooks/2021-22_cougar.pdf",
+      "2021-22 → wildlife.utah.gov/guidebooks/2021-22_furbearer.pdf",
+      "2022 → wildlife.utah.gov/guidebooks/2022_bear.pdf",
+      "2022-23 → wildlife.utah.gov/guidebooks/2022-23_cougar.pdf",
+      "2022-23 → wildlife.utah.gov/guidebooks/2022-23_furbearer.pdf",
+      "2023 → wildlife.utah.gov/guidebooks/2023-24_cougar.pdf",
+      "2023 → wildlife.utah.gov/guidebooks/2023_bear.pdf",
+      "2023-24 → wildlife.utah.gov/guidebooks/2023-24_furbearer.pdf",
+      "2024 → wildlife.utah.gov/guidebooks/2024_bear.pdf",
+      "2024 → wildlife.utah.gov/guidebooks/2024_cougar.pdf",
+      "2024-25 → wildlife.utah.gov/guidebooks/2024-25_furbearer.pdf",
+      "2025 (with bear) → wildlife.utah.gov/guidebooks/black-bear-and-cougar-guidebook-2025.pdf",
+      "2025 (with cougar) → wildlife.utah.gov/guidebooks/black-bear-and-cougar-guidebook-2025.pdf",
+      "2025 → wildlife.utah.gov/guidebooks/2025_cougar.pdf",
+      "2025-26 → wildlife.utah.gov/guidebooks/2025-26_furbearer.pdf",
+      "Black Bear, Cougar and Furbearer Guidebook → wildlife.utah.gov/guidebooks/black-bear-cougar-furbearer-guidebook.pdf",
+      "Cougar management unit reference map → wildlife.utah.gov/guidebooks/black-bear-cougar-furbearer-guidebook.pdf",
+      "Download → wildlife.utah.gov/guidebooks/black-bear-cougar-furbearer-guidebook.pdf",
+      "cougar management unit → wildlife.utah.gov/guidebooks/black-bear-cougar-furbearer-guidebook.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:14.077Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:05.261Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:05.261Z",
+   "last_ok": "2026-12-25T16:56:05.261Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:56:05 GMT"
+  },
+  "page-cwmu": {
+   "url": "https://wildlife.utah.gov/cwmu",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:18.075Z",
+     "final_url": "https://wildlife.utah.gov/cwmu",
+     "sha256": "270340d2d2a05102e48a6ae1fc1901c7a12b2bec31505b2fc75970d5e1e198e1",
+     "bytes": 100902,
+     "last_modified": "Fri, 25 Dec 2026 16:42:17 GMT",
+     "text_sha": "7a208c4ec5cd4bf36f06b4936f0f5c78be97616f6ca2619548a7b500b0ba947a",
+     "title": "Cooperative Wildlife Management Units: information about the CWMU program - Utah Division of Wildlife Resources",
+     "links": [
+      "Agenda → wildlife.utah.gov/pdf/meetings/cwmuac/2021_agenda.pdf",
+      "Agenda → wildlife.utah.gov/pdf/meetings/cwmuac/2022_agenda.pdf",
+      "Agenda → wildlife.utah.gov/pdf/meetings/cwmuac/2023_agenda.pdf",
+      "Agenda → wildlife.utah.gov/pdf/meetings/cwmuac/2024_agenda.pdf",
+      "Agenda → wildlife.utah.gov/pdf/meetings/cwmuac/2025_agenda.pdf",
+      "Agenda → wildlife.utah.gov/pdf/meetings/cwmuac/2026-11-16-cwmuac-agenda.pdf",
+      "Agenda → wildlife.utah.gov/pdf/meetings/cwmuac/2026_agenda.pdf",
+      "Minutes → wildlife.utah.gov/pdf/meetings/cwmuac/2022-02-22-minutes.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:18.075Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:08.803Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:08.803Z",
+   "last_ok": "2026-12-25T16:56:08.803Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:56:08 GMT"
+  },
+  "page-dates-2026-12-23": {
+   "url": "https://wildlife.utah.gov/dates",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:21.796Z",
+     "final_url": "https://wildlife.utah.gov/dates",
+     "sha256": "75605b02f45987045b02212898a74207b289f58dbc8d990a27a1072c333f7a48",
+     "bytes": 93420,
+     "last_modified": "Fri, 25 Dec 2026 16:42:21 GMT",
+     "text_sha": "4684290b65b3c527357aaafd6d1fd7d4ef9ba65e18b60051fa3ad4a79bfc46bb",
+     "title": "Hunting season and application period dates - Utah Division of Wildlife Resources",
+     "links": [
+      "General-season buck deer (2027) → wildlife.utah.gov/pdf/dates/general-season-buck-deer-2027.pdf",
+      "General-season hunt dates (2027) → wildlife.utah.gov/pdf/dates/general-season-hunt-dates-2027.pdf",
+      "Limited-entry buck deer (2027) → wildlife.utah.gov/pdf/dates/limited-entry-buck-deer-2027.pdf",
+      "Limited-entry bull elk (2027) → wildlife.utah.gov/pdf/dates/limited-entry-bull-elk-2027.pdf",
+      "Limited-entry pronghorn (2027) → wildlife.utah.gov/pdf/dates/limited-entry-pronghorn-2027.pdf",
+      "Once-in-a-lifetime hunts (2027) → wildlife.utah.gov/pdf/dates/once-in-a-lifetime-hunts-2027.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:21.796Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:13.179Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:13.179Z",
+   "last_ok": "2026-12-25T16:56:13.179Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:56:13 GMT"
+  },
+  "page-dedicatedhunters": {
+   "url": "https://wildlife.utah.gov/dedicatedhunters",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:25.543Z",
+     "final_url": "https://wildlife.utah.gov/dedicatedhunters",
+     "sha256": "321247062c806c0b310a213317b7c63a958a19ba9fe225cec06f4407cedd9fba",
+     "bytes": 101015,
+     "last_modified": "Fri, 25 Dec 2026 16:42:25 GMT",
+     "text_sha": "d98a6460b2086019358437418e7e3e858880d5b606e193b80b559e683d6eb1af",
+     "title": "Dedicated Hunter volunteer program - Utah Division of Wildlife Resources",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:25.543Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:17.095Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:17.095Z",
+   "last_ok": "2026-12-25T16:56:17.095Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:56:16 GMT"
+  },
+  "page-dedicatedhunters-apply": {
+   "url": "https://wildlife.utah.gov/dedicatedhunters/apply",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:29.207Z",
+     "final_url": "https://wildlife.utah.gov/dedicatedhunters/apply",
+     "sha256": "55e97f6fe8a975e43392b84df254cb2bb41a2e521bdcecd97a81070295143046",
+     "bytes": 93006,
+     "last_modified": "Fri, 25 Dec 2026 16:42:29 GMT",
+     "text_sha": "2711227672026092d316ac2f21d5f2d43046668f8f02fcfa37a4b366cd45af25",
+     "title": "How to apply to the program - Dedicated Hunters - Utah Division of Wildlife Resources",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:29.207Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:20.824Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:20.824Z",
+   "last_ok": "2026-12-25T16:56:20.824Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:56:20 GMT"
+  },
+  "page-dedicatedhunters-deadlines": {
+   "url": "https://wildlife.utah.gov/dedicatedhunters/deadlines",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:33.162Z",
+     "final_url": "https://wildlife.utah.gov/dedicatedhunters/deadlines",
+     "sha256": "b7b92e96e27f7f3a4cbdd17dd2849eaac43c66ffd3ba13f8a050a8761fccf861",
+     "bytes": 91323,
+     "last_modified": "Fri, 25 Dec 2026 16:42:33 GMT",
+     "text_sha": "166c033025cbc35f89bf72aa04d2470709394291acfb0d85a9ad3876165a28ed",
+     "title": "Dates and reminders - Dedicated Hunters - Utah Division of Wildlife Resources",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:33.162Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:24.410Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:24.410Z",
+   "last_ok": "2026-12-25T16:56:24.410Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:56:24 GMT"
+  },
+  "page-draw-2026-12-23": {
+   "url": "https://wildlife.utah.gov/draw",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:41.183Z",
+     "final_url": "https://wildlife.utah.gov/draw",
+     "sha256": "1ce68168028d22f749ada0b42a31491058ad6d5b06c238f66700b496bff8805f",
+     "bytes": 112317,
+     "last_modified": "Fri, 25 Dec 2026 16:42:40 GMT",
+     "text_sha": "2c63429d35525abc255dd4d77b7233213b3ba1cbb70971a4ba70ec100a9509dd",
+     "title": "Overview - Utah Draw System for permit applications - Utah Division of Wildlife Resources",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:41.183Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:32.149Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:32.149Z",
+   "last_ok": "2026-12-25T16:56:32.149Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:56:31 GMT"
+  },
+  "page-fees": {
+   "url": "https://wildlife.utah.gov/fees",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:48.757Z",
+     "final_url": "https://wildlife.utah.gov/fees",
+     "sha256": "2424df87f2627dc972566fc9bda58617ca0b7183081afdb3ef343b044398e057",
+     "bytes": 148928,
+     "last_modified": "Fri, 25 Dec 2026 16:42:48 GMT",
+     "text_sha": "5fd968465e8cb2c23d4c21a4ee8b1e0fada55dfdc42b3937f660aa28c729ae66",
+     "title": "Fees: licenses, permits & miscellaneous - Utah Division of Wildlife Resources",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:48.757Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:39.575Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:39.575Z",
+   "last_ok": "2026-12-25T16:56:39.575Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:56:39 GMT"
+  },
+  "page-guidebooks-2026-12-23": {
+   "url": "https://wildlife.utah.gov/guidebooks",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:56.472Z",
+     "final_url": "https://wildlife.utah.gov/guidebooks",
+     "sha256": "c57f55ed9da66200dfafd95d9dfe2c723bd89ce775436133fdd8d549537c2d02",
+     "bytes": 141703,
+     "last_modified": "Fri, 25 Dec 2026 16:42:56 GMT",
+     "text_sha": "d0e5fb8fb25fc89e18bd59e6237eacb70a4eaf3d175cd06151936b4eec344c39",
+     "title": "Guidebooks - Utah Division of Wildlife Resources",
+     "links": [
+      "(no words) → wildlife.utah.gov/guidebooks/antlerless_guidebook.pdf",
+      "(no words) → wildlife.utah.gov/guidebooks/biggameapp.pdf",
+      "(no words) → wildlife.utah.gov/guidebooks/black-bear-cougar-furbearer-guidebook.pdf",
+      "(no words) → wildlife.utah.gov/guidebooks/field_regs.pdf",
+      "(no words) → wildlife.utah.gov/guidebooks/fishing_guidebook.pdf",
+      "(no words) → wildlife.utah.gov/guidebooks/waterfowl-upland-game-turkey-guidebook.pdf",
+      "2016 → wildlife.utah.gov/guidebooks/2016_field_regs.pdf",
+      "2017 → wildlife.utah.gov/guidebooks/2017_field_regs.pdf",
+      "2017 → wildlife.utah.gov/guidebooks/2017_fishing.pdf",
+      "2017-18 → wildlife.utah.gov/guidebooks/2017-18_cougar.pdf",
+      "2017-18 → wildlife.utah.gov/guidebooks/2017-18_furbearer.pdf",
+      "2017-18 → wildlife.utah.gov/guidebooks/2017-18_upland-turkey.pdf",
+      "2017-18 → wildlife.utah.gov/guidebooks/2017-18_waterfowl.pdf",
+      "2018 → wildlife.utah.gov/guidebooks/2018_bear.pdf",
+      "2018 → wildlife.utah.gov/guidebooks/2018_biggameapp.pdf",
+      "2018 → wildlife.utah.gov/guidebooks/2018_field_regs.pdf",
+      "2018 → wildlife.utah.gov/guidebooks/2018_fishing.pdf",
+      "2018-19 → wildlife.utah.gov/guidebooks/2018-19_cougar.pdf",
+      "2018-19 → wildlife.utah.gov/guidebooks/2018-19_furbearer.pdf",
+      "2018-19 → wildlife.utah.gov/guidebooks/2018-19_upland-turkey.pdf",
+      "2018-19 → wildlife.utah.gov/guidebooks/2018-19_waterfowl.pdf",
+      "2019 → wildlife.utah.gov/guidebooks/2019_bear.pdf",
+      "2019 → wildlife.utah.gov/guidebooks/2019_biggameapp.pdf",
+      "2019 → wildlife.utah.gov/guidebooks/2019_field_regs.pdf",
+      "2019 → wildlife.utah.gov/guidebooks/2019_fishing.pdf",
+      "2019-20 → wildlife.utah.gov/guidebooks/2019-20_cougar.pdf",
+      "2019-20 → wildlife.utah.gov/guidebooks/2019-20_furbearer.pdf",
+      "2019-20 → wildlife.utah.gov/guidebooks/2019-20_upland_turkey.pdf",
+      "2019-20 → wildlife.utah.gov/guidebooks/2019-20_waterfowl.pdf",
+      "2020 → wildlife.utah.gov/guidebooks/2020_bear.pdf",
+      "2020 → wildlife.utah.gov/guidebooks/2020_biggameapp.pdf",
+      "2020 → wildlife.utah.gov/guidebooks/2020_field_regs.pdf",
+      "2020 → wildlife.utah.gov/guidebooks/2020_fishing.pdf",
+      "2020-21 → wildlife.utah.gov/guidebooks/2020-21_cougar.pdf",
+      "2020-21 → wildlife.utah.gov/guidebooks/2020-21_furbearer.pdf",
+      "2020-21 → wildlife.utah.gov/guidebooks/2020-21_upland_turkey.pdf",
+      "2020-21 → wildlife.utah.gov/guidebooks/2020-21_waterfowl.pdf",
+      "2021 → wildlife.utah.gov/guidebooks/2021_bear.pdf",
+      "2021 → wildlife.utah.gov/guidebooks/2021_biggameapp.pdf",
+      "2021 → wildlife.utah.gov/guidebooks/2021_field_regs.pdf",
+      "2021 → wildlife.utah.gov/guidebooks/2021_fishing_guidebook.pdf",
+      "2021-22 → wildlife.utah.gov/guidebooks/2021-22_cougar.pdf",
+      "2021-22 → wildlife.utah.gov/guidebooks/2021-22_furbearer.pdf",
+      "2021-22 → wildlife.utah.gov/guidebooks/2021-22_upland_turkey.pdf",
+      "2021-22 → wildlife.utah.gov/guidebooks/2021-22_waterfowl.pdf",
+      "2022 → wildlife.utah.gov/guidebooks/2022_bear.pdf",
+      "2022 → wildlife.utah.gov/guidebooks/2022_biggameapp.pdf",
+      "2022 → wildlife.utah.gov/guidebooks/2022_field_regs.pdf",
+      "2022 → wildlife.utah.gov/guidebooks/2022_fishing_guidebook.pdf",
+      "2022-23 → wildlife.utah.gov/guidebooks/2022-23_cougar.pdf",
+      "2022-23 → wildlife.utah.gov/guidebooks/2022-23_furbearer.pdf",
+      "2022-23 → wildlife.utah.gov/guidebooks/2022-23_upland_turkey.pdf",
+      "2022-23 → wildlife.utah.gov/guidebooks/2022-23_waterfowl.pdf",
+      "2023 (guía en español) → wildlife.utah.gov/guidebooks/2023-guia-de-pesca.pdf",
+      "2023 → wildlife.utah.gov/guidebooks/2023-24_cougar.pdf",
+      "2023 → wildlife.utah.gov/guidebooks/2023_bear.pdf",
+      "2023 → wildlife.utah.gov/guidebooks/2023_biggameapp.pdf",
+      "2023 → wildlife.utah.gov/guidebooks/2023_field_regs.pdf",
+      "2023 → wildlife.utah.gov/guidebooks/2023_fishing_guidebook.pdf",
+      "2023-24 → wildlife.utah.gov/guidebooks/2023-24_furbearer.pdf",
+      "2023-24 → wildlife.utah.gov/guidebooks/2023-24_upland_turkey.pdf",
+      "2023-24 → wildlife.utah.gov/guidebooks/2023-24_waterfowl.pdf",
+      "2024 (guía en español) → wildlife.utah.gov/guidebooks/2024-guia-de-pesca.pdf",
+      "2024 → wildlife.utah.gov/guidebooks/2024_bear.pdf",
+      "2024 → wildlife.utah.gov/guidebooks/2024_biggameapp.pdf",
+      "2024 → wildlife.utah.gov/guidebooks/2024_cougar.pdf",
+      "2024 → wildlife.utah.gov/guidebooks/2024_field_regs.pdf",
+      "2024 → wildlife.utah.gov/guidebooks/2024_fishing_guidebook.pdf",
+      "2024-25 (guía en español) → wildlife.utah.gov/guidebooks/guia-de-animales-de-montana-y-pavos-2024.pdf",
+      "2024-25 (guía en español) → wildlife.utah.gov/guidebooks/guia-de-aves-acuaticas-2024.pdf",
+      "2024-25 → wildlife.utah.gov/guidebooks/2024-25_furbearer.pdf",
+      "2024-25 → wildlife.utah.gov/guidebooks/2024-25_upland_turkey.pdf",
+      "2024-25 → wildlife.utah.gov/guidebooks/2024-25_waterfowl.pdf",
+      "2025 (guía en español) → wildlife.utah.gov/guidebooks/2025-guia-de-pesca.pdf",
+      "2025 (with bear) → wildlife.utah.gov/guidebooks/black-bear-and-cougar-guidebook-2025.pdf",
+      "2025 (with cougar) → wildlife.utah.gov/guidebooks/black-bear-and-cougar-guidebook-2025.pdf",
+      "2025 → wildlife.utah.gov/guidebooks/2025_biggameapp.pdf",
+      "2025 → wildlife.utah.gov/guidebooks/2025_cougar.pdf",
+      "2025 → wildlife.utah.gov/guidebooks/2025_field_regs.pdf",
+      "2025 → wildlife.utah.gov/guidebooks/2025_fishing_guidebook.pdf",
+      "2025-26 → wildlife.utah.gov/guidebooks/2025-26_furbearer.pdf",
+      "2025-26 → wildlife.utah.gov/guidebooks/2025-26_upland_turkey.pdf",
+      "2025-26 → wildlife.utah.gov/guidebooks/2025-26_waterfowl.pdf",
+      "Antlerless Application Guidebook → wildlife.utah.gov/guidebooks/antlerless_guidebook.pdf",
+      "Big Game Application Guidebook → wildlife.utah.gov/guidebooks/biggameapp.pdf",
+      "Big Game Field Regulations Guidebook → wildlife.utah.gov/guidebooks/field_regs.pdf",
+      "Black Bear, Cougar and Furbearer Guidebook → wildlife.utah.gov/guidebooks/black-bear-cougar-furbearer-guidebook.pdf",
+      "Canyon View Park Pond (Utah County): → wildlife.utah.gov/pdf/guidebooks/emergency-changes/emergency-change-2026-07-02-canyon-view-park-pond.pdf",
+      "Crouse Reservoir (Uintah County): → wildlife.utah.gov/pdf/guidebooks/emergency-changes/emergency-change-2026-05-11-crouse-reservoir.pdf",
+      "Download → wildlife.utah.gov/guidebooks/antlerless_guidebook.pdf",
+      "Download → wildlife.utah.gov/guidebooks/biggameapp.pdf",
+      "Download → wildlife.utah.gov/guidebooks/black-bear-cougar-furbearer-guidebook.pdf",
+      "Download → wildlife.utah.gov/guidebooks/field_regs.pdf",
+      "Download → wildlife.utah.gov/guidebooks/fishing_guidebook.pdf",
+      "Download → wildlife.utah.gov/guidebooks/waterfowl-upland-game-turkey-guidebook.pdf",
+      "Effective Jan. 1 → wildlife.utah.gov/guidebooks/fishing_guidebook_2027.pdf",
+      "Fishing Guidebook → wildlife.utah.gov/guidebooks/fishing_guidebook.pdf",
+      "Grandpa's Pond (Stratton Pond) (Washington County): → wildlife.utah.gov/pdf/guidebooks/emergency-changes/emergency-change-2026-12-24-grandpas-pond.pdf",
+      "Guía en español → wildlife.utah.gov/guidebooks/aves-acuaticas-animales-de-montana-y-pavos.pdf",
+      "Guía en español → wildlife.utah.gov/guidebooks/guia-de-pesca.pdf",
+      "Minersville Reservoir (Beaver County): → wildlife.utah.gov/pdf/guidebooks/emergency-changes/emergency-change-2026-07-02-minersville-reservoir.pdf",
+      "Nine Mile Reservoir (Sanpete County): → wildlife.utah.gov/pdf/guidebooks/emergency-changes/emergency-change-2026-05-11-nine-mile-reservoir.pdf",
+      "Otter Creek Reservoir (Piute County): → wildlife.utah.gov/pdf/guidebooks/emergency-changes/emergency-change-2026-07-02-otter-creek-reservoir.pdf",
+      "Palisade Reservoir (Sanpete County): → wildlife.utah.gov/pdf/guidebooks/emergency-changes/emergency-change-2026-07-02-palisade-reservoir.pdf",
+      "Pineview Reservoir (Weber County): → wildlife.utah.gov/pdf/guidebooks/emergency-changes/emergency-change-2026-07-02-pineview-reservoir.pdf",
+      "Red Creek Reservoir (Duchesne County): → wildlife.utah.gov/pdf/guidebooks/emergency-changes/emergency-change-2026-07-02-red-creek-reservoir.pdf",
+      "Vernon Reservoir (Tooele County): → wildlife.utah.gov/pdf/guidebooks/emergency-changes/emergency-change-2026-07-02-vernon-reservoir.pdf",
+      "Waterfowl, Upland Game and Turkey Guidebook → wildlife.utah.gov/guidebooks/waterfowl-upland-game-turkey-guidebook.pdf",
+      "Woods Ranch Pond (Iron County): → wildlife.utah.gov/pdf/guidebooks/emergency-changes/emergency-change-2026-11-02-woods-ranch-pond.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:56.472Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:46.670Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:46.670Z",
+   "last_ok": "2026-12-25T16:56:46.670Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:56:46 GMT"
+  },
+  "page-hunting-reports": {
+   "url": "https://wildlife.utah.gov/hunting/reports",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:17.514Z",
+     "final_url": "https://wildlife.utah.gov/hunting/reports",
+     "sha256": "c6e5f8f5476806d7b87e6891632343f33cdf651ea1e5358868ab1438b684e95a",
+     "bytes": 103237,
+     "last_modified": "Fri, 25 Dec 2026 16:43:17 GMT",
+     "text_sha": "51f54adbd8a5a1807518a0d7e03f92bb5a9f993c0a663773dbf2ec298d468cb3",
+     "title": "Annual reports - Big game, black bear and cougar - Utah Division of Wildlife Resources",
+     "links": [
+      "2006-07 → wildlife.utah.gov/pdf/annual-reports/cougar/06-07_annual_report.pdf",
+      "2006-08 → wildlife.utah.gov/pdf/annual-reports/furbearer/harvest_06-08.pdf",
+      "2007 → wildlife.utah.gov/pdf/annual-reports/bear/07_black_bear_report.pdf",
+      "2007 → wildlife.utah.gov/pdf/annual-reports/big-game/07_bg_report.pdf",
+      "2008 → wildlife.utah.gov/pdf/annual-reports/bear/08_black_bear_report.pdf",
+      "2008 → wildlife.utah.gov/pdf/annual-reports/big-game/08_bg_report.pdf",
+      "2008 → wildlife.utah.gov/pdf/annual-reports/cougar/08_annual_report.pdf",
+      "2008-09 → wildlife.utah.gov/pdf/annual-reports/furbearer/harvest_08-09.pdf",
+      "2009 → wildlife.utah.gov/pdf/annual-reports/bear/09_black_bear_report.pdf",
+      "2009 → wildlife.utah.gov/pdf/annual-reports/big-game/09_bg_report.pdf",
+      "2009 → wildlife.utah.gov/pdf/annual-reports/cougar/09_annual_report.pdf",
+      "2009-10 → wildlife.utah.gov/pdf/annual-reports/furbearer/harvest_09-10.pdf",
+      "2010 → wildlife.utah.gov/pdf/annual-reports/bear/10_black_bear_report.pdf",
+      "2010 → wildlife.utah.gov/pdf/annual-reports/big-game/10_bg_report.pdf",
+      "2010 → wildlife.utah.gov/pdf/annual-reports/cougar/10_annual_report.pdf",
+      "2010-11 → wildlife.utah.gov/pdf/annual-reports/furbearer/harvest_10-11.pdf",
+      "2011 → wildlife.utah.gov/pdf/annual-reports/bear/11_black_bear_report.pdf",
+      "2011 → wildlife.utah.gov/pdf/annual-reports/big-game/11_bg_report.pdf",
+      "2011 → wildlife.utah.gov/pdf/annual-reports/cougar/11_cougar_annual_report.pdf",
+      "2011-12 → wildlife.utah.gov/pdf/annual-reports/furbearer/harvest_11-12.pdf",
+      "2012 → wildlife.utah.gov/pdf/annual-reports/bear/12_black_bear_report.pdf",
+      "2012 → wildlife.utah.gov/pdf/annual-reports/big-game/12_bg_report.pdf",
+      "2012 → wildlife.utah.gov/pdf/annual-reports/cougar/12_cougar_annual_report.pdf",
+      "2012-13 → wildlife.utah.gov/pdf/annual-reports/furbearer/harvest_12-13.pdf",
+      "2013 → wildlife.utah.gov/pdf/annual-reports/bear/13_black_bear_report.pdf",
+      "2013 → wildlife.utah.gov/pdf/annual-reports/big-game/13_bg_report.pdf",
+      "2013 → wildlife.utah.gov/pdf/annual-reports/cougar/13_cougar_annual_report.pdf",
+      "2013-14 → wildlife.utah.gov/pdf/annual-reports/furbearer/harvest_13-14.pdf",
+      "2014 → wildlife.utah.gov/pdf/annual-reports/bear/14_black_bear_report.pdf",
+      "2014 → wildlife.utah.gov/pdf/annual-reports/big-game/14_bg_report.pdf",
+      "2014 → wildlife.utah.gov/pdf/annual-reports/cougar/14_cougar_annual_report.pdf",
+      "2014-15 → wildlife.utah.gov/pdf/annual-reports/furbearer/harvest_14-15.pdf",
+      "2015 → wildlife.utah.gov/pdf/annual-reports/bear/15_black_bear_report.pdf",
+      "2015 → wildlife.utah.gov/pdf/annual-reports/big-game/15_bg_report.pdf",
+      "2015 → wildlife.utah.gov/pdf/annual-reports/cougar/15_cougar_annual_report.pdf",
+      "2015-16 → wildlife.utah.gov/pdf/annual-reports/furbearer/harvest_15-16.pdf",
+      "2016 → wildlife.utah.gov/pdf/annual-reports/bear/16_black_bear_report.pdf",
+      "2016 → wildlife.utah.gov/pdf/annual-reports/big-game/16_bg_report.pdf",
+      "2016 → wildlife.utah.gov/pdf/annual-reports/cougar/16_cougar_annual_report.pdf",
+      "2016-17 → wildlife.utah.gov/pdf/annual-reports/furbearer/harvest_16-17.pdf",
+      "2017 → wildlife.utah.gov/pdf/annual-reports/bear/17_black_bear_report.pdf",
+      "2017 → wildlife.utah.gov/pdf/annual-reports/big-game/17_bg_report.pdf",
+      "2017 → wildlife.utah.gov/pdf/annual-reports/cougar/17_cougar_annual_report.pdf",
+      "2017-18 → wildlife.utah.gov/pdf/annual-reports/furbearer/harvest_17-18.pdf",
+      "2018 → wildlife.utah.gov/pdf/annual-reports/bear/18_black_bear_report.pdf",
+      "2018 → wildlife.utah.gov/pdf/annual-reports/big-game/18_bg_report.pdf",
+      "2018 → wildlife.utah.gov/pdf/annual-reports/cougar/18_cougar_annual_report.pdf",
+      "2018-19 → wildlife.utah.gov/pdf/annual-reports/furbearer/harvest_18-19.pdf",
+      "2019 → wildlife.utah.gov/pdf/annual-reports/bear/19_black_bear_report.pdf",
+      "2019 → wildlife.utah.gov/pdf/annual-reports/big-game/19_bg_report.pdf",
+      "2019 → wildlife.utah.gov/pdf/annual-reports/cougar/19_cougar_annual_report.pdf",
+      "2019-20 → wildlife.utah.gov/pdf/annual-reports/furbearer/harvest_19-20.pdf",
+      "2020 → wildlife.utah.gov/pdf/annual-reports/bear/20_black_bear_report.pdf",
+      "2020 → wildlife.utah.gov/pdf/annual-reports/big-game/20_bg_report.pdf",
+      "2020 → wildlife.utah.gov/pdf/annual-reports/cougar/20_cougar_annual_report.pdf",
+      "2020-21 → wildlife.utah.gov/pdf/annual-reports/furbearer/harvest_20-21.pdf",
+      "2021 → wildlife.utah.gov/pdf/annual-reports/bear/21_black_bear_report.pdf",
+      "2021 → wildlife.utah.gov/pdf/annual-reports/big-game/21_bg_report.pdf",
+      "2021 → wildlife.utah.gov/pdf/annual-reports/cougar/21_cougar_annual_report.pdf",
+      "2021-22 → wildlife.utah.gov/pdf/annual-reports/furbearer/harvest_21-22.pdf",
+      "2022 → wildlife.utah.gov/pdf/annual-reports/bear/22_black_bear_report.pdf",
+      "2022 → wildlife.utah.gov/pdf/annual-reports/big-game/22_bg_report.pdf",
+      "2022 → wildlife.utah.gov/pdf/annual-reports/cougar/22_cougar_annual_report.pdf",
+      "2022-23 → wildlife.utah.gov/pdf/annual-reports/furbearer/harvest_22-23.pdf",
+      "2023 → wildlife.utah.gov/pdf/annual-reports/bear/23_black_bear_report.pdf",
+      "2023 → wildlife.utah.gov/pdf/annual-reports/big-game/23_bg_report.pdf",
+      "2023 → wildlife.utah.gov/pdf/annual-reports/cougar/23_cougar_annual_report.pdf",
+      "2023-24 → wildlife.utah.gov/pdf/annual-reports/furbearer/harvest_23-24.pdf",
+      "2024 → wildlife.utah.gov/pdf/annual-reports/bear/24_black_bear_report.pdf",
+      "2024 → wildlife.utah.gov/pdf/annual-reports/big-game/24_bg_report.pdf",
+      "2024 → wildlife.utah.gov/pdf/annual-reports/cougar/24_cougar_annual_report.pdf",
+      "2024-25 → wildlife.utah.gov/pdf/annual-reports/furbearer/harvest_24-25.pdf",
+      "2025 → wildlife.utah.gov/pdf/annual-reports/bear/25_black_bear_report.pdf",
+      "2025 → wildlife.utah.gov/pdf/annual-reports/big-game/25_bg_report.pdf",
+      "2025 → wildlife.utah.gov/pdf/annual-reports/cougar/25_cougar_annual_report.pdf",
+      "2025-26 → wildlife.utah.gov/pdf/annual-reports/furbearer/harvest_25-26.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:17.514Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:06.988Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:06.988Z",
+   "last_ok": "2026-12-25T16:57:06.988Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:57:06 GMT"
+  },
+  "page-licenses-faq": {
+   "url": "https://wildlife.utah.gov/licenses/faq",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:21.093Z",
+     "final_url": "https://wildlife.utah.gov/licenses/faq",
+     "sha256": "d0bc4efc54725f381796e8d65ceff92460af8a18fb522fb06f3e59e76f23b21b",
+     "bytes": 95231,
+     "last_modified": "Fri, 25 Dec 2026 16:43:20 GMT",
+     "text_sha": "84886855e2452234475f569fade8b6c9ef0cb1d2929394cf621620afc14cb27e",
+     "title": "Frequently asked questions - Licenses & permits - Utah Division of Wildlife Resources",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:21.093Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:11.128Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:11.128Z",
+   "last_ok": "2026-12-25T16:57:11.128Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:57:10 GMT"
+  },
+  "page-licenses-groups": {
+   "url": "https://wildlife.utah.gov/licenses/groups",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:24.663Z",
+     "final_url": "https://wildlife.utah.gov/licenses/groups",
+     "sha256": "90d3de4714852899d7bf231989e0d7fd26321bb6269117a3c1f6ebcc97aa85ed",
+     "bytes": 94529,
+     "last_modified": "Fri, 25 Dec 2026 16:43:24 GMT",
+     "text_sha": "17db9c4c247d611c5a7a04a6815b220a3f571855e3d57d0d52f6e60528d66e16",
+     "title": "Group applications - Licenses & permits - Utah Division of Wildlife Resources",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:24.663Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:14.991Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:14.991Z",
+   "last_ok": "2026-12-25T16:57:14.991Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:57:14 GMT"
+  },
+  "page-licenses-permits": {
+   "url": "https://wildlife.utah.gov/licenses/permits",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:28.780Z",
+     "final_url": "https://wildlife.utah.gov/licenses/permits",
+     "sha256": "85cf8db82dc39e21cbcf4c98bfe91f8faae8bb4b961c344759dfeef30208a077",
+     "bytes": 106831,
+     "last_modified": "Fri, 25 Dec 2026 16:43:28 GMT",
+     "text_sha": "add971703423482b8ed831ea8338758dabda03b00673a9586ae661d19a65bf40",
+     "title": "An explanation of Utah's hunting permit drawings - Utah Division of Wildlife Resources",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:28.780Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:18.889Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:18.889Z",
+   "last_ok": "2026-12-25T16:57:18.889Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:57:18 GMT"
+  },
+  "page-licenses-points": {
+   "url": "https://wildlife.utah.gov/licenses/points",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:32.636Z",
+     "final_url": "https://wildlife.utah.gov/licenses/points",
+     "sha256": "65240cf82c413ac94845d1f429d9cb72c3d362376213a4fd0dee3361e37d3148",
+     "bytes": 93655,
+     "last_modified": "Fri, 25 Dec 2026 16:43:32 GMT",
+     "text_sha": "3f98ef704de214f24fc4f1e439bd1fabbb5b4bc5733e9f5d4eb818782b5c0ef1",
+     "title": "How bonus and preference points work - Utah Division of Wildlife Resources",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:32.636Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:22.426Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:22.426Z",
+   "last_ok": "2026-12-25T16:57:22.426Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:57:22 GMT"
+  },
+  "page-meetings": {
+   "url": "https://wildlife.utah.gov/meetings",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:39.975Z",
+     "final_url": "https://wildlife.utah.gov/meetings",
+     "sha256": "c1b592706ddd92124cea405dd6c7af2cec2a083571e6239d22c326383f5a01a4",
+     "bytes": 114080,
+     "last_modified": "Fri, 25 Dec 2026 16:43:39 GMT",
+     "text_sha": "c088f2caf6b2852b971455f8d85bb0d70351c24ad328f40b27c4f82b9a1c57f2",
+     "title": "Schedules and agendas for Utah Wildlife Board and Regional Advisory Council meetings - Utah Division of Wildlife Resources",
+     "links": [
+      "2026 → wildlife.utah.gov/pdf/meetings/2026_schedule.pdf",
+      "2027 → wildlife.utah.gov/pdf/meetings/schedule.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:39.975Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:29.779Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:29.779Z",
+   "last_ok": "2026-12-25T16:57:29.779Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:57:29 GMT"
+  },
+  "page-military": {
+   "url": "https://wildlife.utah.gov/military",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:51.662Z",
+     "final_url": "https://wildlife.utah.gov/military",
+     "sha256": "163092c5964e8f1e9b41bd260c3d923e7e170e6d4c239734d04a231365401b16",
+     "bytes": 91244,
+     "last_modified": "Fri, 25 Dec 2026 16:43:51 GMT",
+     "text_sha": "0854d3586edb49ac0a5468a011e5f8e5c684eda38febc5189d93116f3bf87ddf",
+     "title": "Point application for deployed military personnel - Licenses & permits - Utah Division of Wildlife Resources",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:51.662Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:41.087Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:41.087Z",
+   "last_ok": "2026-12-25T16:57:41.087Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:57:40 GMT"
+  },
+  "page-odds": {
+   "url": "https://wildlife.utah.gov/odds",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:03.611Z",
+     "final_url": "https://wildlife.utah.gov/odds",
+     "sha256": "384b738666dee1265202bcec3e077a8f25e16319528ed90936a7932896f565bc",
+     "bytes": 117971,
+     "last_modified": "Fri, 25 Dec 2026 16:44:03 GMT",
+     "text_sha": "5b9ab07a90f713bb705b8999091e4c8aa7b124380ece818c513023a07e2f118b",
+     "title": "Drawing odds and point results - Utah Division of Wildlife Resources",
+     "links": [
+      "Bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2007_turkey_bonus_points.pdf",
+      "Bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2008_turkey_bonus_points.pdf",
+      "Bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2009_turkey_bonus_points.pdf",
+      "Bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2010_turkey_bonus_points.pdf",
+      "Bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2011_turkey_bonus_points.pdf",
+      "Bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2012_turkey_bonus_points.pdf",
+      "Bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2013_turkey_bonus_points.pdf",
+      "Bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2013_turkey_bonus_points_purchase.pdf",
+      "Bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2014_turkey_bonus_points.pdf",
+      "Bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2014_turkey_bonus_points_purchase.pdf",
+      "Bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2015_turkey_bonus_points.pdf",
+      "Bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2015_turkey_bonus_points_purchase.pdf",
+      "Bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2016_turkey_bonus_points.pdf",
+      "Bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2016_turkey_bonus_points_purchase.pdf",
+      "Bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2017_turkey_bonus_points_purchase.pdf",
+      "Bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2018_turkey_bonus_points.pdf",
+      "Bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2019_turkey_bonus_points.pdf",
+      "Bonus point results → wildlife.utah.gov/pdf/bear/09_bonus_points.pdf",
+      "Bonus point results → wildlife.utah.gov/pdf/bear/10_bonus_points.pdf",
+      "Bonus point results → wildlife.utah.gov/pdf/bear/11_bonus_points.pdf",
+      "Bonus point results → wildlife.utah.gov/pdf/bear/12_bonus_points.pdf",
+      "Bonus point results → wildlife.utah.gov/pdf/bear/13_bonus_points.pdf",
+      "Bonus point results → wildlife.utah.gov/pdf/bear/15_bonus_points.pdf",
+      "Bonus point results → wildlife.utah.gov/pdf/bear/16_bonus_points.pdf",
+      "Bonus point results → wildlife.utah.gov/pdf/bear/17_bonus_points.pdf",
+      "Bonus point results → wildlife.utah.gov/pdf/cougar/2007_bonus_points.pdf",
+      "Bonus point results → wildlife.utah.gov/pdf/cougar/2008_bonus_points.pdf",
+      "Bonus point results → wildlife.utah.gov/pdf/cougar/2009_cougar_bonus_points.pdf",
+      "Bonus point results → wildlife.utah.gov/pdf/cougar/2010_cougar_bonus_points.pdf",
+      "Bonus point results → wildlife.utah.gov/pdf/cougar/2011_cougar_bonus_points.pdf",
+      "Bonus point results → wildlife.utah.gov/pdf/cougar/2012_cougar_bonus_points.pdf",
+      "Bonus point results → wildlife.utah.gov/pdf/cougar/2013_cougar_bonus_points.pdf",
+      "Bonus point results → wildlife.utah.gov/pdf/cougar/2014_cougar_bonus_points.pdf",
+      "Bonus point results → wildlife.utah.gov/pdf/cougar/2015_cougar_bonus_points.pdf",
+      "Bonus point results → wildlife.utah.gov/pdf/cougar/2016_cougar_bonus_points.pdf",
+      "Bonus point results → wildlife.utah.gov/pdf/cougar/2017_cougar_bonus_points.pdf",
+      "Bonus point results → wildlife.utah.gov/pdf/cougar/2018_cougar_bonus_points.pdf",
+      "Drawing odds for sandhill crane → wildlife.utah.gov/pdf/uplandgame/08_crane_odds.pdf",
+      "Drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane → wildlife.utah.gov/pdf/uplandgame/09_crane_grouse_odds.pdf",
+      "Drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane → wildlife.utah.gov/pdf/uplandgame/10_crane_grouse_odds.pdf",
+      "Drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane → wildlife.utah.gov/pdf/uplandgame/12_crane_grouse_odds_report.pdf",
+      "Drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane → wildlife.utah.gov/pdf/uplandgame/13_crane_grouse_odds_report.pdf",
+      "Drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane → wildlife.utah.gov/pdf/uplandgame/15_crane_grouse_odds_report.pdf",
+      "Drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane, tundra swan → wildlife.utah.gov/pdf/uplandgame/16_swan_crane_grouse_odds_report.pdf",
+      "Drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane, tundra swan → wildlife.utah.gov/pdf/uplandgame/17_swan_crane_grouse_odds_report.pdf",
+      "Drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane, tundra swan → wildlife.utah.gov/pdf/uplandgame/18_swan_crane_grouse_odds_report.pdf",
+      "Drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane, tundra swan → wildlife.utah.gov/pdf/uplandgame/19_swan_crane_grouse_odds_report.pdf",
+      "Drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane, tundra swan → wildlife.utah.gov/pdf/uplandgame/20_swan_crane_grouse_odds_report.pdf",
+      "Drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane, tundra swan → wildlife.utah.gov/pdf/uplandgame/21_swan_crane_grouse_odds_report.pdf",
+      "Drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane, tundra swan → wildlife.utah.gov/pdf/uplandgame/22_swan_crane_grouse_odds_report.pdf",
+      "Drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane, tundra swan → wildlife.utah.gov/pdf/uplandgame/23_crane_grouse_tundra_swan_odds_report.pdf",
+      "Drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane, tundra swan → wildlife.utah.gov/pdf/uplandgame/24_crane_grouse_tundra_swan_odds_report.pdf",
+      "Drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane, tundra swan → wildlife.utah.gov/pdf/uplandgame/25_crane_grouse_tundra_swan_odds_report.pdf",
+      "Drawing odds for tundra swan → wildlife.utah.gov/pdf/waterfowl/09_swan_odds.pdf",
+      "Drawing odds for tundra swan → wildlife.utah.gov/pdf/waterfowl/10_swan_odds.pdf",
+      "Drawing odds for tundra swan → wildlife.utah.gov/pdf/waterfowl/11_swan_odds.pdf",
+      "Drawing odds for tundra swan → wildlife.utah.gov/pdf/waterfowl/12_swan_odds.pdf",
+      "Drawing odds for tundra swan → wildlife.utah.gov/pdf/waterfowl/13_swan_odds.pdf",
+      "Drawing odds for tundra swan → wildlife.utah.gov/pdf/waterfowl/14_swan_odds.pdf",
+      "Drawing odds for tundra swan → wildlife.utah.gov/pdf/waterfowl/15_swan_odds.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/bear/09_drawing_odds.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/bear/10_drawing_odds.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/bear/11_drawing_odds.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/bear/12_drawing_odds.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/bear/13_drawing_odds.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/bear/14_drawing_odds.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/bear/15_drawing_odds.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/bear/16_drawing_odds.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/bear/17_drawing_odds.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/bear/18_drawing_odds.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/bear/19_drawing_odds.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/bear/20_drawing_odds.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/bear/21_drawing_odds.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/bear/22_drawing_odds.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/bear/23_drawing_odds.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/bear/24_drawing_odds.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/bear/25_drawing_odds.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/cougar/2007_draw_odds.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/cougar/2008_draw_odds.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/cougar/2009_cougar_draw_odds.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/cougar/2010_cougar_odds.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/cougar/2011_cougar_odds_report.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/cougar/2012_cougar_odds_report.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/cougar/2013_cougar_odds_report.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/cougar/2014_cougar_odds_report.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/cougar/2015_cougar_odds_report.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/cougar/2016_cougar_odds_report.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/cougar/2017_cougar_odds_report.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/cougar/2018_cougar_odds_report.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/cougar/2019_cougar_odds_report.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/cougar/2020_cougar_odds_report.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/cougar/2021_cougar_odds_report.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/cougar/2022_cougar_odds_report.pdf",
+      "Drawing odds → wildlife.utah.gov/pdf/cougar/2023_cougar_odds_report.pdf",
+      "Drawing results and bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2017_turkey_bonus_points_and_draw_results.pdf",
+      "Drawing results and bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2020_turkey_bonus_points_draw_results.pdf",
+      "Drawing results and bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2021_turkey_bonus_points_draw_results.pdf",
+      "Drawing results and bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2022_turkey_bonus_points_draw_results.pdf",
+      "Drawing results and bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2023_turkey_bonus_points_draw_results.pdf",
+      "Drawing results and bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2024_turkey_bonus_points_draw_results.pdf",
+      "Drawing results and bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2025_turkey_bonus_points_draw_results.pdf",
+      "Drawing results → wildlife.utah.gov/pdf/uplandgame/turkey/2001_turkey_draw_odds.pdf",
+      "Drawing results → wildlife.utah.gov/pdf/uplandgame/turkey/2002_turkey_draw_odds.pdf",
+      "Drawing results → wildlife.utah.gov/pdf/uplandgame/turkey/2003_turkey_draw_odds.pdf",
+      "Drawing results → wildlife.utah.gov/pdf/uplandgame/turkey/2004_turkey_draw_odds.pdf",
+      "Drawing results → wildlife.utah.gov/pdf/uplandgame/turkey/2005_turkey_draw_odds.pdf",
+      "Drawing results → wildlife.utah.gov/pdf/uplandgame/turkey/2007_turkey_draw_odds.pdf",
+      "Drawing results → wildlife.utah.gov/pdf/uplandgame/turkey/2008_turkey_draw_odds.pdf",
+      "Drawing results → wildlife.utah.gov/pdf/uplandgame/turkey/2009_turkey_draw_odds.pdf",
+      "Drawing results → wildlife.utah.gov/pdf/uplandgame/turkey/2010_turkey_drawing_odds.pdf",
+      "Drawing results → wildlife.utah.gov/pdf/uplandgame/turkey/2011_turkey_drawing_odds.pdf",
+      "Drawing results → wildlife.utah.gov/pdf/uplandgame/turkey/2012_turkey_drawing_odds.pdf",
+      "Drawing results → wildlife.utah.gov/pdf/uplandgame/turkey/2013_turkey_drawing_odds.pdf",
+      "Drawing results → wildlife.utah.gov/pdf/uplandgame/turkey/2014_turkey_drawing_odds.pdf",
+      "Drawing results → wildlife.utah.gov/pdf/uplandgame/turkey/2015_turkey_drawing_odds.pdf",
+      "Drawing results → wildlife.utah.gov/pdf/uplandgame/turkey/2016_turkey_drawing_odds.pdf",
+      "Drawing results → wildlife.utah.gov/pdf/uplandgame/turkey/2018_turkey_drawing_odds.pdf",
+      "Harvest results → wildlife.utah.gov/pdf/uplandgame/turkey/2010_turkey_harvest_results.pdf",
+      "Harvest results → wildlife.utah.gov/pdf/uplandgame/turkey/2011_turkey_harvest_results.pdf",
+      "Purchase point results → wildlife.utah.gov/pdf/cougar/2010_cougar_purchase_points.pdf",
+      "Youth bonus point purchase results → wildlife.utah.gov/pdf/uplandgame/turkey/2019_youth_turkey_bonus_points.pdf",
+      "Youth drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane, tundra swan → wildlife.utah.gov/pdf/uplandgame/17_swan_crane_grouse_odds_report-youth.pdf",
+      "Youth drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane, tundra swan → wildlife.utah.gov/pdf/uplandgame/18_swan_crane_grouse_odds_report-youth.pdf",
+      "Youth drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane, tundra swan → wildlife.utah.gov/pdf/uplandgame/19_swan_crane_grouse_odds_report-youth.pdf",
+      "Youth drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane, tundra swan → wildlife.utah.gov/pdf/uplandgame/20_swan_crane_grouse_odds_report-youth.pdf",
+      "Youth drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane, tundra swan → wildlife.utah.gov/pdf/uplandgame/21_swan_crane_grouse_odds_report-youth.pdf",
+      "Youth drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane, tundra swan → wildlife.utah.gov/pdf/uplandgame/22_swan_crane_grouse_odds_report-youth.pdf",
+      "Youth drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane, tundra swan → wildlife.utah.gov/pdf/uplandgame/23_crane_grouse_tundra_swan_odds_report-youth.pdf",
+      "Youth drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane, tundra swan → wildlife.utah.gov/pdf/uplandgame/24_crane_grouse_tundra_swan_odds_report-youth.pdf",
+      "Youth drawing odds for sharp-tailed grouse, greater sage-grouse, sandhill crane, tundra swan → wildlife.utah.gov/pdf/uplandgame/25_crane_grouse_tundra_swan_odds_report-youth.pdf",
+      "Youth drawing results → wildlife.utah.gov/pdf/uplandgame/turkey/2020_youth_turkey_draw_results.pdf",
+      "Youth drawing results → wildlife.utah.gov/pdf/uplandgame/turkey/2021_youth_turkey_draw_results.pdf",
+      "Youth drawing results → wildlife.utah.gov/pdf/uplandgame/turkey/2022_youth_turkey_draw_results.pdf",
+      "Youth drawing results → wildlife.utah.gov/pdf/uplandgame/turkey/2023_youth_turkey_draw_results.pdf",
+      "Youth drawing results → wildlife.utah.gov/pdf/uplandgame/turkey/2024_youth_turkey_draw_results.pdf",
+      "Youth drawing results → wildlife.utah.gov/pdf/uplandgame/turkey/2025_youth_turkey_draw_results.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:03.611Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:52.064Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:52.064Z",
+   "last_ok": "2026-12-25T16:57:52.064Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:57:51 GMT"
+  },
+  "page-refunds": {
+   "url": "https://wildlife.utah.gov/refunds",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:49.873Z",
+     "final_url": "https://wildlife.utah.gov/refunds",
+     "sha256": "8596c01286f972e5cd53bb2635d72d8715a958c18cf1facde206ca3823b730d3",
+     "bytes": 99975,
+     "last_modified": "Fri, 25 Dec 2026 16:45:49 GMT",
+     "text_sha": "03bc23047890e3cf0400230615add0cd62ab9395e48b94bc9f8c93276d688768",
+     "title": "Surrendered permits and refunds - Utah Division of Wildlife Resources",
+     "links": [
+      "Affidavit for collection of personal property - Required for refunds involving deceased → wildlife.utah.gov/pdf/licenses/decedent-affidavit.pdf",
+      "Application for a refund due to military deployment, illness, injury or death → wildlife.utah.gov/pdf/licenses/refund-application.pdf",
+      "Download and complete the official application. → wildlife.utah.gov/pdf/licenses/natural-disaster-relief-application.pdf",
+      "Download, complete and return the variance application → wildlife.utah.gov/pdf/licenses/variance-application.pdf",
+      "Permit surrender form → wildlife.utah.gov/pdf/licenses/surrender.pdf",
+      "permit surrender form → wildlife.utah.gov/pdf/licenses/surrender.pdf",
+      "refund application form → wildlife.utah.gov/pdf/licenses/refund-application.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:49.873Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:38.725Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:38.725Z",
+   "last_ok": "2026-12-25T16:59:38.725Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:59:38 GMT"
+  },
+  "page-remainingpermits-2026-12-23": {
+   "url": "https://wildlife.utah.gov/remainingpermits",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:53.629Z",
+     "final_url": "https://wildlife.utah.gov/remainingpermits",
+     "sha256": "f31de6dfc033139ca22f1042aaef86990a7a74dd94f0f7de479eed3fdf890c89",
+     "bytes": 139700,
+     "last_modified": "Fri, 25 Dec 2026 16:45:53 GMT",
+     "text_sha": "8c17f281ab72c4f71374fc33fa8653b51f5515aa7b5a8b9acecd2c7654cc0b49",
+     "title": "Remaining and over-the-counter permits - 2026 - Utah Division of Wildlife Resources",
+     "links": [
+      "Big Game Field Regulations Guidebook → wildlife.utah.gov/guidebooks/field_regs.pdf",
+      "page 16 in the 2026 Antlerless Guidebook → wildlife.utah.gov/guidebooks/antlerless_guidebook.pdf"
+     ],
+     "year": 2026
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:53.629Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:42.637Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:42.637Z",
+   "last_ok": "2026-12-25T16:59:42.637Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:59:42 GMT"
+  },
+  "page-resident": {
+   "url": "https://wildlife.utah.gov/resident",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:57.407Z",
+     "final_url": "https://wildlife.utah.gov/resident",
+     "sha256": "0ebec3ae51a37121e1179fe5c9fb137b5d7e9c9f8f04e5674463155d9d05f50e",
+     "bytes": 86636,
+     "last_modified": "Fri, 25 Dec 2026 16:45:57 GMT",
+     "text_sha": "f8e25c4aa01a23b0a824bc4d19988acaa784b1fe367edaf02efaa0de0982271d",
+     "title": "Definition of Utah residency - Utah Division of Wildlife Resources",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:57.407Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:46.526Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:46.526Z",
+   "last_ok": "2026-12-25T16:59:46.526Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:59:46 GMT"
+  },
+  "page-rules-index-2026-12-24": {
+   "url": "https://wildlife.utah.gov/rules",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:01.696Z",
+     "final_url": "https://wildlife.utah.gov/rules",
+     "sha256": "62b982c5f1e15a094d3e6420a64555c7451d9f51a68af980e0629b673681aa26",
+     "bytes": 183523,
+     "last_modified": "Fri, 25 Dec 2026 16:46:01 GMT",
+     "text_sha": "7f4dbafc7e0a0af83fd50b13370861a2b5293aceda3411dee864549e34a31632",
+     "title": "Wildlife administrative rules - Utah Division of Wildlife Resources",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:01.696Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:50.433Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:50.433Z",
+   "last_ok": "2026-12-25T16:59:50.433Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:59:50 GMT"
+  },
+  "page-sportsmanpermits-2026-12-23": {
+   "url": "https://wildlife.utah.gov/sportsmanpermits",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:13.350Z",
+     "final_url": "https://wildlife.utah.gov/sportsmanpermits",
+     "sha256": "2367069db681a7f65e25a4ed59f88eb22c42eb0abc04a5fcdb3350b7c186ebe5",
+     "bytes": 100488,
+     "last_modified": "Fri, 25 Dec 2026 16:46:13 GMT",
+     "text_sha": "0ce53ef656198eff6235edb42a0414916b03b5923c8130edeb7b0b93d09bebfe",
+     "title": "Sportsman permits - Utah Division of Wildlife Resources",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:13.350Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:01.501Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:01.501Z",
+   "last_ok": "2026-12-25T17:00:01.501Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 17:00:01 GMT"
+  },
+  "page-waterfowl-2026-12-23": {
+   "url": "https://wildlife.utah.gov/waterfowl",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:29.142Z",
+     "final_url": "https://wildlife.utah.gov/waterfowl",
+     "sha256": "a3f8b711a3f3bfcb5062e4cda945ee70ab71e4271772dcd87f8b4600522123ee",
+     "bytes": 112264,
+     "last_modified": "Fri, 25 Dec 2026 16:46:28 GMT",
+     "text_sha": "5f3cefd2ad03b5cd2e26e621e8863e0f2195e2461990a6848df2f4638c22639f",
+     "title": "Hunting waterfowl and migratory game birds in Utah - Utah Division of Wildlife Resources",
+     "links": [
+      "(no words) → wildlife.utah.gov/guidebooks/waterfowl-upland-game-turkey-guidebook.pdf",
+      "2017-18 → wildlife.utah.gov/guidebooks/2017-18_upland-turkey.pdf",
+      "2017-18 → wildlife.utah.gov/guidebooks/2017-18_waterfowl.pdf",
+      "2018-19 → wildlife.utah.gov/guidebooks/2018-19_upland-turkey.pdf",
+      "2018-19 → wildlife.utah.gov/guidebooks/2018-19_waterfowl.pdf",
+      "2019-20 → wildlife.utah.gov/guidebooks/2019-20_upland_turkey.pdf",
+      "2019-20 → wildlife.utah.gov/guidebooks/2019-20_waterfowl.pdf",
+      "2020-21 → wildlife.utah.gov/guidebooks/2020-21_upland_turkey.pdf",
+      "2020-21 → wildlife.utah.gov/guidebooks/2020-21_waterfowl.pdf",
+      "2021-22 → wildlife.utah.gov/guidebooks/2021-22_upland_turkey.pdf",
+      "2021-22 → wildlife.utah.gov/guidebooks/2021-22_waterfowl.pdf",
+      "2022-23 → wildlife.utah.gov/guidebooks/2022-23_upland_turkey.pdf",
+      "2022-23 → wildlife.utah.gov/guidebooks/2022-23_waterfowl.pdf",
+      "2023-24 → wildlife.utah.gov/guidebooks/2023-24_upland_turkey.pdf",
+      "2023-24 → wildlife.utah.gov/guidebooks/2023-24_waterfowl.pdf",
+      "2024-25 (guía en español) → wildlife.utah.gov/guidebooks/guia-de-animales-de-montana-y-pavos-2024.pdf",
+      "2024-25 (guía en español) → wildlife.utah.gov/guidebooks/guia-de-aves-acuaticas-2024.pdf",
+      "2024-25 → wildlife.utah.gov/guidebooks/2024-25_upland_turkey.pdf",
+      "2024-25 → wildlife.utah.gov/guidebooks/2024-25_waterfowl.pdf",
+      "2025-26 → wildlife.utah.gov/guidebooks/2025-26_upland_turkey.pdf",
+      "2025-26 → wildlife.utah.gov/guidebooks/2025-26_waterfowl.pdf",
+      "Download → wildlife.utah.gov/guidebooks/waterfowl-upland-game-turkey-guidebook.pdf",
+      "Duck harvest and population data (until 2014) → wildlife.utah.gov/waterfowl/harvest",
+      "Guía en español → wildlife.utah.gov/guidebooks/aves-acuaticas-animales-de-montana-y-pavos.pdf",
+      "Joint Flyway Mourning Dove National Strategic Harvest Management Plan → wildlife.utah.gov/pdf/waterfowl/modo_plan.pdf",
+      "Pacific & Central Flyways Plan for Four Corners Band-tailed Pigeons → wildlife.utah.gov/pdf/waterfowl/ibp_plan.pdf",
+      "Waterfowl, Upland Game and Turkey Guidebook → wildlife.utah.gov/guidebooks/waterfowl-upland-game-turkey-guidebook.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:29.142Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:19.799Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:19.799Z",
+   "last_ok": "2026-12-25T17:00:19.799Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 17:00:19 GMT"
+  },
+  "rule-r657-04": {
+   "url": "https://wildlife.utah.gov/rules/r657-04",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:05.628Z",
+     "final_url": "https://wildlife.utah.gov/rules/r657-04",
+     "sha256": "ea3b0197973294f2556081612c6b74da83b45e1b003b7971801fbac665ae1c4e",
+     "bytes": 204366,
+     "last_modified": "Fri, 25 Dec 2026 16:46:05 GMT",
+     "text_sha": "0407e343c45840f19596ee36f9caa37a69125ad118d8ac9f1e0550b0f1d42e84",
+     "title": "Administrative rule R657-04 - Possession and release of pen-reared gamebirds - Utah Division of Wildlife Resources",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:05.628Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:54.143Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:54.143Z",
+   "last_ok": "2026-12-25T16:59:54.143Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:59:53 GMT"
+  },
+  "table-2026-04-01-antlerless-tables": {
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/table-2026-04-01-antlerless-tables.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:32.018Z",
+     "final_url": "https://wildlife.utah.gov/pdf/meetings/rac/table-2026-04-01-antlerless-tables.pdf",
+     "sha256": "9c749af5d919b300c2515f6c561c80ab3753ba1143d718f86f8a5a0d7568d3fc",
+     "bytes": 216822,
+     "last_modified": "Tue, 31 Mar 2026 23:44:27 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:32.018Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:20.498Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:20.498Z",
+   "last_ok": "2026-12-25T16:59:20.498Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"34ef6-64e5a8c3b8cc0\"",
+   "last_modified": "Tue, 31 Mar 2026 23:44:27 GMT"
+  },
+  "table-2026-04-01-buck-deer-tables": {
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/table-2026-04-01-buck-deer-tables.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:35.898Z",
+     "final_url": "https://wildlife.utah.gov/pdf/meetings/rac/table-2026-04-01-buck-deer-tables.pdf",
+     "sha256": "cb6867d2aa73e3a1b87d4e0c79c05d3d136fbcde4c96bffc38883e9cee453de8",
+     "bytes": 238121,
+     "last_modified": "Tue, 31 Mar 2026 23:44:28 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:35.898Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:24.216Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:24.216Z",
+   "last_ok": "2026-12-25T16:59:24.216Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"3a229-64e5a8c4acf00\"",
+   "last_modified": "Tue, 31 Mar 2026 23:44:28 GMT"
+  },
+  "table-2026-04-01-bull-elk-tables": {
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/table-2026-04-01-bull-elk-tables.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:39.042Z",
+     "final_url": "https://wildlife.utah.gov/pdf/meetings/rac/table-2026-04-01-bull-elk-tables.pdf",
+     "sha256": "3d50bc0a24b51f30263df4e1d157cff773d09cb9724f20fec86bf7d3d0bfc02b",
+     "bytes": 256954,
+     "last_modified": "Tue, 31 Mar 2026 23:44:29 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:39.042Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:27.862Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:27.862Z",
+   "last_ok": "2026-12-25T16:59:27.862Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"3ebba-64e5a8c5a1140\"",
+   "last_modified": "Tue, 31 Mar 2026 23:44:29 GMT"
+  },
+  "table-2026-04-01-oilt-tables": {
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/table-2026-04-01-oilt-tables.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:42.830Z",
+     "final_url": "https://wildlife.utah.gov/pdf/meetings/rac/table-2026-04-01-oilt-tables.pdf",
+     "sha256": "d95cca26dcf34c3cd62d0a076816566f22e08b9738a84396f61828a287f50c08",
+     "bytes": 170272,
+     "last_modified": "Tue, 31 Mar 2026 23:44:29 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:42.830Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:31.352Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:31.352Z",
+   "last_ok": "2026-12-25T16:59:31.352Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"29920-64e5a8c5a1140\"",
+   "last_modified": "Tue, 31 Mar 2026 23:44:29 GMT"
+  },
+  "table-2026-04-01-pronghorn-tables": {
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/table-2026-04-01-pronghorn-tables.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:45:45.902Z",
+     "final_url": "https://wildlife.utah.gov/pdf/meetings/rac/table-2026-04-01-pronghorn-tables.pdf",
+     "sha256": "661c9b99feed062c96474a2f31e9d2a921dd730eee547fd1a2242ad408e477f5",
+     "bytes": 191008,
+     "last_modified": "Tue, 31 Mar 2026 23:44:30 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:45:45.902Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:34.852Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:34.852Z",
+   "last_ok": "2026-12-25T16:59:34.852Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"2ea20-64e5a8c695380\"",
+   "last_modified": "Tue, 31 Mar 2026 23:44:30 GMT"
+  },
+  "waterfowl-upland-game-turkey-guidebook": {
+   "url": "https://wildlife.utah.gov/guidebooks/waterfowl-upland-game-turkey-guidebook.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:43:13.798Z",
+     "final_url": "https://wildlife.utah.gov/guidebooks/waterfowl-upland-game-turkey-guidebook.pdf",
+     "sha256": "9c33397d0699e5f86f3a80e342ac62cb1abe76c91588a7fe6967a45967a6f9a6",
+     "bytes": 6775139,
+     "last_modified": "Thu, 10 Sep 2026 21:09:14 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:43:13.798Z",
+     "class": "unchanged",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:57:03.446Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:57:03.446Z",
+   "last_ok": "2026-12-25T16:57:03.446Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"676163-65b2761449280\"",
+   "last_modified": "Thu, 10 Sep 2026 21:09:14 GMT"
+  },
+  "wildlife-utah-gov": {
+   "url": "https://wildlife.utah.gov",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:38.193Z",
+     "final_url": "https://wildlife.utah.gov/",
+     "sha256": "410d666f85ff67fc4f5cf1ffcd5323db7be5d129180524f0b533c75bf4efe15b",
+     "bytes": 182172,
+     "last_modified": "Fri, 25 Dec 2026 16:41:38 GMT",
+     "text_sha": "fbe097c381d8802bee6f7d9f145baff2d9ce47217f72071e03023400c0e08efc",
+     "title": "Hunt, fish & discover - Utah Division of Wildlife Resources",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:38.193Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:29.684Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:29.684Z",
+   "last_ok": "2026-12-25T16:55:29.684Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:55:29 GMT"
+  },
+  "wildlife-utah-gov-bear-harvest": {
+   "url": "https://wildlife.utah.gov/bear/harvest",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:45.863Z",
+     "final_url": "https://wildlife.utah.gov/bear/harvest",
+     "sha256": "7a0641877c97af88edbbf610f734ce8094a803b4d5b987c85d6094bd2e1ffe5f",
+     "bytes": 100724,
+     "last_modified": "Fri, 25 Dec 2026 16:41:45 GMT",
+     "text_sha": "3b74ab9016329a9ba19a661f2b39eb021463978a27579c8aefea8dddc0f1667f",
+     "title": "Bear harvest-objective hunting units - Utah Division of Wildlife Resources",
+     "links": [
+      "Utah Black Bear, Cougar and Furbearer Guidebook → wildlife.utah.gov/guidebooks/black-bear-cougar-furbearer-guidebook.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:45.863Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:37.431Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:55:37.431Z",
+   "last_ok": "2026-12-25T16:55:37.431Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:55:37 GMT"
+  },
+  "wildlife-utah-gov-bg-odds": {
+   "url": "https://wildlife.utah.gov/bg-odds.html",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:41:50.685Z",
+     "final_url": "https://wildlife.utah.gov/biggame/odds",
+     "sha256": "2e6b51336085977c7a5159c375c4c7ce0780bd3b6f4ce0fe0011485ff5c8caf1",
+     "bytes": 118469,
+     "last_modified": "Fri, 25 Dec 2026 16:41:50 GMT",
+     "text_sha": "4a64d31d850e65e66ad1b0292daa5d66a7794aac76e23b681f18d93c49407c35",
+     "title": "Drawing odds and points reports - Big game - Utah Division of Wildlife Resources",
+     "links": [
+      "2010 antlerless preference point draw results → wildlife.utah.gov/pdf/bg/2010/10_antlerless_points.pdf",
+      "2010 big game bonus point draw results → wildlife.utah.gov/pdf/bg/2010/10_bg_bonus_point_draw_results.pdf",
+      "2010 big game bonus point purchase results → wildlife.utah.gov/pdf/bg/2010/10_bonus_point_purchase.pdf",
+      "2010 big game draw results → wildlife.utah.gov/pdf/bg/2010/10_species_draw.pdf",
+      "2010 big game drawing odds report → wildlife.utah.gov/pdf/bg/2010/2010_biggame_odds.pdf",
+      "2010 bonus point summary by residency and species → wildlife.utah.gov/pdf/bg/2010/10_bonus_point_summary.pdf",
+      "2010-11 sportsman drawing odds report → wildlife.utah.gov/pdf/bg/2011/11_sportsman_odds.pdf",
+      "2011 antlerless preference point draw results → wildlife.utah.gov/pdf/bg/2011/11_antlerless-points.pdf",
+      "2011 big game bonus point draw results by hunt → wildlife.utah.gov/pdf/bg/2011/11_bg_bonus_point_draw_results_hunt.pdf",
+      "2011 big game bonus point draw results by species → wildlife.utah.gov/pdf/bg/2011/11_bg_bonus_point_draw_results_species.pdf",
+      "2011 big game bonus point purchase results → wildlife.utah.gov/pdf/bg/2011/11_bonus_point_purchase.pdf",
+      "2011 big game drawing odds report → wildlife.utah.gov/pdf/bg/2011/2011_biggame_odds.pdf",
+      "2011-12 preference point summary by residency and species → wildlife.utah.gov/pdf/bg/2012/11-12_preference_pt_summary.pdf",
+      "2011-12 sportsman drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_sportsman_odds.pdf",
+      "2012 Rocky Mountain bighorn bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_rm_bighorn.pdf",
+      "2012 Rocky Mountain goat bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_goat.pdf",
+      "2012 antlerless drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_antlerless_report.pdf",
+      "2012 antlerless preference point draw results → wildlife.utah.gov/pdf/bg/2012/12_antlerless_points.pdf",
+      "2012 big game drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_big_game_odds.pdf",
+      "2012 bison bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_bison.pdf",
+      "2012 bull moose bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_moose.pdf",
+      "2012 desert bighorn bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_desert_bighorn.pdf",
+      "2012 elk bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_elk.pdf",
+      "2012 general season deer preference point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_general_deer.pdf",
+      "2012 limited-entry deer bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_le_deer.pdf",
+      "2012 preference point summary by residency and species → wildlife.utah.gov/pdf/bg/2012/12_preference_pt_summary.pdf",
+      "2012 pronghorn bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2012/12_pronghorn.pdf",
+      "2013 Rocky Mountain bighorn bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2013/13_rm_bighorn.pdf",
+      "2013 antlerless drawing odds report → wildlife.utah.gov/pdf/bg/2013/13_antlerless_report.pdf",
+      "2013 antlerless preference point draw results → wildlife.utah.gov/pdf/bg/2013/13_antlerless_points.pdf",
+      "2013 big game drawing odds report → wildlife.utah.gov/pdf/bg/2013/13_big_game_odds_report.pdf",
+      "2013 bison bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2013/13_bison.pdf",
+      "2013 bull moose bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2013/13_moose.pdf",
+      "2013 desert bighorn bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2013/13_desert_bighorn.pdf",
+      "2013 elk bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2013/13_elk.pdf",
+      "2013 general season deer preference point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2013/13_general_deer.pdf",
+      "2013 limited-entry deer bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2013/13_le_deer.pdf",
+      "2013 mountain goat bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2013/13_goat.pdf",
+      "2013 preference point summary by residency and species → wildlife.utah.gov/pdf/bg/2013/13_preference_point_summary.pdf",
+      "2013 pronghorn bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2013/13_pronghorn.pdf",
+      "2013 sportsman drawing odds report → wildlife.utah.gov/pdf/bg/2013/2013_sportsman_permits.pdf",
+      "2014 Rocky Mountain bighorn bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_rm_bighorn.pdf",
+      "2014 antlerless bonus point draw results → wildlife.utah.gov/pdf/bg/2014/14_antlerless_bonus_point_draw.pdf",
+      "2014 antlerless bonus point purchase results → wildlife.utah.gov/pdf/bg/2014/14_antlerless_bonus_point_purchase.pdf",
+      "2014 antlerless drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_antlerless_report.pdf",
+      "2014 antlerless preference point draw results → wildlife.utah.gov/pdf/bg/2014/14_antlerless_points.pdf",
+      "2014 big game drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_big_game_odds_report.pdf",
+      "2014 bison bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_bison.pdf",
+      "2014 bull moose bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_moose.pdf",
+      "2014 dedicated hunter preference point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_dedicated_hunter_deer.pdf",
+      "2014 desert bighorn bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_desert_bighorn.pdf",
+      "2014 general-season deer preference point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_general_deer.pdf",
+      "2014 lifetime general-season deer permit drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_lifetime_general_deer.pdf",
+      "2014 limited-entry deer bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_le_deer.pdf",
+      "2014 limited-entry elk bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_elk.pdf",
+      "2014 mountain goat bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_mountain_goat.pdf",
+      "2014 preference and bonus point summaries by residency and species → wildlife.utah.gov/pdf/bg/2014/14_drawing_status.pdf",
+      "2014 pronghorn bonus point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2014/14_pronghorn.pdf",
+      "2014 sportsman drawing odds report → wildlife.utah.gov/pdf/bg/2014/2014_sportsman_odds.pdf",
+      "2015 antlerless bonus point draw results → wildlife.utah.gov/pdf/bg/2015/15_antlerless_bonus_point_draw.pdf",
+      "2015 antlerless bonus point purchase results → wildlife.utah.gov/pdf/bg/2015/15_antlerless_bonus_point_purchase.pdf",
+      "2015 antlerless drawing odds report → wildlife.utah.gov/pdf/bg/2015/15_antlerless_report.pdf",
+      "2015 antlerless preference point draw results → wildlife.utah.gov/pdf/bg/2015/15_antlerless_points.pdf",
+      "2015 big game drawing odds report → wildlife.utah.gov/pdf/bg/2015/15_big_game_odds_report.pdf",
+      "2015 dedicated hunter preference point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2015/15_dedicated_hunter_deer.pdf",
+      "2015 general-season deer preference point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2015/15_general_deer.pdf",
+      "2015 lifetime general-season deer permit drawing odds report → wildlife.utah.gov/pdf/bg/2015/15_lifetime_general_deer.pdf",
+      "2015 preference point summary by residency and species → wildlife.utah.gov/pdf/bg/2015/15_point_summary.pdf",
+      "2015 youth any bull elk drawing odds report → wildlife.utah.gov/pdf/bg/2015/15_youth_any_bull_elk.pdf",
+      "2016 antlerless bonus point draw results → wildlife.utah.gov/pdf/bg/2016/16_antlerless_bonus_point_draw.pdf",
+      "2016 antlerless bonus point purchase results → wildlife.utah.gov/pdf/bg/2016/16_antlerless_bonus_point_purchase.pdf",
+      "2016 antlerless drawing odds report → wildlife.utah.gov/pdf/bg/2016/16_antlerless_report.pdf",
+      "2016 antlerless preference point draw results → wildlife.utah.gov/pdf/bg/2016/16_antlerless_points.pdf",
+      "2016 big game drawing odds report → wildlife.utah.gov/pdf/bg/2016/16_big_game_odds_report.pdf",
+      "2016 dedicated hunter preference point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2016/16_dedicated_hunter_deer.pdf",
+      "2016 general-season deer preference point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2016/16_general_deer.pdf",
+      "2016 lifetime general-season deer permit drawing odds report → wildlife.utah.gov/pdf/bg/2016/16_lifetime_general_deer.pdf",
+      "2016 preference point summary by residency and species → wildlife.utah.gov/pdf/bg/2016/16_point_summary.pdf",
+      "2016 sportsman drawing odds report → wildlife.utah.gov/pdf/bg/2016/2016_sportsman_odds.pdf",
+      "2016 youth any bull elk drawing odds report → wildlife.utah.gov/pdf/bg/2016/16_youth_any_bull_elk.pdf",
+      "2017 antlerless bonus point draw results → wildlife.utah.gov/pdf/bg/2017/17_antlerless_bonus_point_draw.pdf",
+      "2017 antlerless bonus point purchase results → wildlife.utah.gov/pdf/bg/2017/17_antlerless_bonus_point_purchase.pdf",
+      "2017 antlerless preference point draw results → wildlife.utah.gov/pdf/bg/2017/17_antlerless_points.pdf",
+      "2017 antlerless youth bonus point draw results → wildlife.utah.gov/pdf/bg/2017/17_antlerless_youth_bonus_point_draw.pdf",
+      "2017 antlerless youth preference point draw results → wildlife.utah.gov/pdf/bg/2017/17_antlerless_youth_points.pdf",
+      "2017 big game drawing odds report → wildlife.utah.gov/pdf/bg/2017/17_big_game_odds_report.pdf",
+      "2017 dedicated hunter preference point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2017/17_dedicated_hunter_deer.pdf",
+      "2017 general-season deer preference point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2017/17_general_deer.pdf",
+      "2017 lifetime general-season deer permit drawing odds report → wildlife.utah.gov/pdf/bg/2017/17_lifetime_general_deer.pdf",
+      "2017 preference point summary by residency and species → wildlife.utah.gov/pdf/bg/2017/17_point_summary.pdf",
+      "2017 sportsman drawing odds report → wildlife.utah.gov/pdf/bg/2017/2017_sportsman_odds.pdf",
+      "2017 youth any bull elk drawing odds report → wildlife.utah.gov/pdf/bg/2017/17_youth_any_bull_elk.pdf",
+      "2017 youth general-season deer preference point purchase, bonus points, drawing odds report → wildlife.utah.gov/pdf/bg/2017/17_youth_general_deer.pdf",
+      "2018 Dedicated Hunter drawing odds report → wildlife.utah.gov/pdf/bg/2018/18_dedicated_hunter_deer.pdf",
+      "2018 antlerless drawing odds report → wildlife.utah.gov/pdf/bg/2018/18_antlerless_drawing_odds_report.pdf",
+      "2018 big game drawing odds report for limited-entry and once-in-a-lifetime → wildlife.utah.gov/pdf/bg/2018/18_big_game_odds_report.pdf",
+      "2018 general-season deer drawing odds report → wildlife.utah.gov/pdf/bg/2018/18_general_deer.pdf",
+      "2018 lifetime general-season deer drawing odds report → wildlife.utah.gov/pdf/bg/2018/18_lifetime_general_deer.pdf",
+      "2018 sportsman drawing odds report → wildlife.utah.gov/pdf/bg/2018/2018_sportsman_odds.pdf",
+      "2018 youth antlerless drawing odds report → wildlife.utah.gov/pdf/bg/2018/18_youth_antlerless_drawing_odds_report.pdf",
+      "2018 youth any bull elk drawing odds report → wildlife.utah.gov/pdf/bg/2018/18_youth_any_bull_elk.pdf",
+      "2018 youth general-season deer drawing odds report → wildlife.utah.gov/pdf/bg/2018/18_youth_general_deer.pdf",
+      "2018-19 sportsman drawing odds report → wildlife.utah.gov/pdf/bg/2018/18-19_sportsman_odds.pdf",
+      "2019 Dedicated Hunter drawing odds report → wildlife.utah.gov/pdf/bg/2019/19_dh_odds.pdf",
+      "2019 antlerless drawing odds report → wildlife.utah.gov/pdf/bg/2019/19_antlerless_drawing_odds_report.pdf",
+      "2019 big game drawing odds report for limited-entry and once-in-a-lifetime → wildlife.utah.gov/pdf/bg/2019/19_bg-odds.pdf",
+      "2019 general-season deer drawing odds report → wildlife.utah.gov/pdf/bg/2019/19_deer_odds.pdf",
+      "2019 lifetime general-season deer drawing odds report → wildlife.utah.gov/pdf/bg/2019/19_lifetime_deer.pdf",
+      "2019 youth Dedicated Hunter drawing odds report → wildlife.utah.gov/pdf/bg/2019/19_youth_dh_odds.pdf",
+      "2019 youth antlerless drawing odds report → wildlife.utah.gov/pdf/bg/2019/19_youth_antlerless_drawing_odds_report.pdf",
+      "2019 youth any bull elk drawing odds report → wildlife.utah.gov/pdf/bg/2019/19_youth_bull_elk.pdf",
+      "2019 youth general-season deer drawing odds report → wildlife.utah.gov/pdf/bg/2019/19_youth_deer.pdf",
+      "2019-20 sportsman drawing odds report → wildlife.utah.gov/pdf/bg/2019/19-20_sportsman_odds.pdf",
+      "Antlerless big game draw results → wildlife.utah.gov/pdf/bg/2020/20_antlerless_drawing_odds_report.pdf",
+      "Antlerless big game draw results → wildlife.utah.gov/pdf/bg/2021/21_antlerless_drawing_odds_report.pdf",
+      "Antlerless big game draw results → wildlife.utah.gov/pdf/bg/2022/22_antlerless_drawing_odds_report.pdf",
+      "Antlerless big game draw results → wildlife.utah.gov/pdf/bg/2023/23_antlerless_drawing_odds_report.pdf",
+      "Antlerless big game draw results → wildlife.utah.gov/pdf/bg/2024/24_antlerless_drawing_odds_report.pdf",
+      "Antlerless big game draw results → wildlife.utah.gov/pdf/bg/2025/25_antlerless_drawing_odds_report.pdf",
+      "Big game and antlerless bonus and preference point purchase results → wildlife.utah.gov/pdf/bg/2023/23_point-only_purchases_for_big_game_and_antlerless.pdf",
+      "Big game and antlerless bonus and preference point purchase results → wildlife.utah.gov/pdf/bg/2024/24_point-only_purchases_for_big_game_and_antlerless.pdf",
+      "Big game and antlerless bonus and preference point purchase results → wildlife.utah.gov/pdf/bg/2025/25_point-only_purchases_for_big_game_and_antlerless.pdf",
+      "Big game limited-entry & once-in-a-lifetime draw results → wildlife.utah.gov/pdf/bg/2020/20_bg-odds.pdf",
+      "Big game limited-entry & once-in-a-lifetime draw results → wildlife.utah.gov/pdf/bg/2021/21_bg-odds.pdf",
+      "Big game limited-entry & once-in-a-lifetime draw results → wildlife.utah.gov/pdf/bg/2022/22_bg-odds.pdf",
+      "Big game limited-entry & once-in-a-lifetime draw results → wildlife.utah.gov/pdf/bg/2023/23_bg-odds.pdf",
+      "Big game limited-entry & once-in-a-lifetime draw results → wildlife.utah.gov/pdf/bg/2024/24_bg-odds.pdf",
+      "Big game limited-entry & once-in-a-lifetime draw results → wildlife.utah.gov/pdf/bg/2025/25_bg-odds.pdf",
+      "Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2020/20_dh_odds.pdf",
+      "Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2021/21_dh_odds.pdf",
+      "Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2022/22_dh_odds.pdf",
+      "Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2023/23_dh_odds.pdf",
+      "Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2024/24_dh_odds.pdf",
+      "Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2025/25_dh_odds.pdf",
+      "General-season buck deer draw results → wildlife.utah.gov/pdf/bg/2020/20_deer_odds.pdf",
+      "General-season buck deer draw results → wildlife.utah.gov/pdf/bg/2021/21_deer_odds.pdf",
+      "General-season buck deer draw results → wildlife.utah.gov/pdf/bg/2022/22_deer_odds.pdf",
+      "General-season buck deer draw results → wildlife.utah.gov/pdf/bg/2024/24_deer_odds.pdf",
+      "General-season buck deer draw results → wildlife.utah.gov/pdf/bg/2025/25_deer_odds.pdf",
+      "General-season deer draw results → wildlife.utah.gov/pdf/bg/2023/23_deer_odds.pdf",
+      "Lifetime general-season deer draw results → wildlife.utah.gov/pdf/bg/2020/20_lifetime_deer.pdf",
+      "Lifetime general-season deer draw results → wildlife.utah.gov/pdf/bg/2021/21_lifetime_deer.pdf",
+      "Lifetime general-season deer draw results → wildlife.utah.gov/pdf/bg/2022/22_lifetime_deer.pdf",
+      "Lifetime general-season deer draw results → wildlife.utah.gov/pdf/bg/2023/23_lifetime_deer.pdf",
+      "Lifetime general-season deer draw results → wildlife.utah.gov/pdf/bg/2024/24_lifetime_deer.pdf",
+      "Lifetime general-season deer draw results → wildlife.utah.gov/pdf/bg/2025/25_lifetime_deer.pdf",
+      "Sportsman draw odds report → wildlife.utah.gov/pdf/bg/2020/20-21_sportsman_odds.pdf",
+      "Sportsman draw odds report → wildlife.utah.gov/pdf/bg/2021/21-22_sportsman_odds.pdf",
+      "Sportsman draw odds report → wildlife.utah.gov/pdf/bg/2022/22-23_sportsman_odds.pdf",
+      "Sportsman draw odds report → wildlife.utah.gov/pdf/bg/2023/23-24_sportsman_odds.pdf",
+      "Sportsman draw odds report → wildlife.utah.gov/pdf/bg/2024/24-25_sportsman_odds.pdf",
+      "Youth Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2020/20_youth_dh_odds.pdf",
+      "Youth Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2021/21_youth_dh_odds.pdf",
+      "Youth Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2022/22_youth_dh_odds.pdf",
+      "Youth Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2023/23_youth_dh_odds.pdf",
+      "Youth Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2024/24_youth_dh_odds.pdf",
+      "Youth Dedicated Hunter deer draw results → wildlife.utah.gov/pdf/bg/2025/25_youth_dh_odds.pdf",
+      "Youth antlerless big game draw results → wildlife.utah.gov/pdf/bg/2020/20_youth_antlerless_drawing_odds_report.pdf",
+      "Youth antlerless big game draw results → wildlife.utah.gov/pdf/bg/2021/21_youth_antlerless_drawing_odds_report.pdf",
+      "Youth antlerless big game draw results → wildlife.utah.gov/pdf/bg/2022/22_youth_antlerless_drawing_odds_report.pdf",
+      "Youth antlerless big game draw results → wildlife.utah.gov/pdf/bg/2023/23_youth_antlerless_drawing_odds_report.pdf",
+      "Youth antlerless big game draw results → wildlife.utah.gov/pdf/bg/2024/24_youth_antlerless_drawing_odds_report.pdf",
+      "Youth antlerless big game draw results → wildlife.utah.gov/pdf/bg/2025/25_youth_antlerless_drawing_odds_report.pdf",
+      "Youth draw-only elk bonus point draw results → wildlife.utah.gov/pdf/bg/2020/20_youth_bull_elk.pdf",
+      "Youth draw-only elk bonus point draw results → wildlife.utah.gov/pdf/bg/2021/21_youth_bull_elk.pdf",
+      "Youth draw-only elk bonus point draw results → wildlife.utah.gov/pdf/bg/2022/22_youth_bull_elk.pdf",
+      "Youth draw-only elk bonus point draw results → wildlife.utah.gov/pdf/bg/2023/23_youth_elk.pdf",
+      "Youth draw-only elk bonus point draw results → wildlife.utah.gov/pdf/bg/2024/24_youth_elk.pdf",
+      "Youth draw-only elk draw results → wildlife.utah.gov/pdf/bg/2025/25_youth_elk.pdf",
+      "Youth general-season deer draw results → wildlife.utah.gov/pdf/bg/2020/20_youth_deer.pdf",
+      "Youth general-season deer draw results → wildlife.utah.gov/pdf/bg/2021/21_youth_deer.pdf",
+      "Youth general-season deer draw results → wildlife.utah.gov/pdf/bg/2022/22_youth_deer.pdf",
+      "Youth general-season deer draw results → wildlife.utah.gov/pdf/bg/2023/23_youth_deer.pdf",
+      "Youth general-season deer draw results → wildlife.utah.gov/pdf/bg/2024/24_youth_deer.pdf",
+      "Youth general-season deer draw results → wildlife.utah.gov/pdf/bg/2025/25_youth_deer.pdf"
+     ],
+     "year": 2019
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:41:50.685Z",
+     "class": "moved",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:55:42.242Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": {
+    "class": "moved",
+    "since": "2026-12-25T16:41:50.685Z",
+    "latest": "2026-12-25T16:41:50.685Z",
+    "note": "Now at https://wildlife.utah.gov/biggame/odds",
+    "moved_to": "https://wildlife.utah.gov/biggame/odds"
+   },
+   "last_checked": "2026-12-25T16:55:42.242Z",
+   "last_ok": "2026-12-25T16:55:42.242Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:55:42 GMT"
+  },
+  "wildlife-utah-gov-contact": {
+   "url": "https://wildlife.utah.gov/contact",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:10.279Z",
+     "final_url": "https://wildlife.utah.gov/contact",
+     "sha256": "512202afa898fc73ab02bcbb850084f0113c5f12f70e29ace43c01f86491e0e0",
+     "bytes": 96157,
+     "last_modified": "Fri, 25 Dec 2026 16:42:10 GMT",
+     "text_sha": "793eeaa601b84a307a882d44c5febf4042d291c43da25ae888c2feb706f5ac8c",
+     "title": "Contact us - Utah Division of Wildlife Resources",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:10.279Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:01.622Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:01.622Z",
+   "last_ok": "2026-12-25T16:56:01.622Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:56:01 GMT"
+  },
+  "wildlife-utah-gov-deer-plans": {
+   "url": "https://wildlife.utah.gov/deer/plans",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:36.991Z",
+     "final_url": "https://wildlife.utah.gov/deer/plans",
+     "sha256": "8161a58b460a5b21a938ca531abb042a29e52cc9cd098be9cb11edcbf457a937",
+     "bytes": 92006,
+     "last_modified": "Fri, 25 Dec 2026 16:42:36 GMT",
+     "text_sha": "f336d7f9bbdebe19805c73c5ae619a57dcb771d1cedfc2c75b9b6c6542db721b",
+     "title": "Deer management plans, by unit - Utah Division of Wildlife Resources",
+     "links": [
+      "Beaver → wildlife.utah.gov/pdf/bg/plans/deer_22_2020.pdf",
+      "Book Cliffs → wildlife.utah.gov/pdf/bg/plans/deer_10_2020.pdf",
+      "Box Elder → wildlife.utah.gov/pdf/bg/plans/deer_01_2023.pdf",
+      "Cache → wildlife.utah.gov/pdf/bg/plans/deer_02_2023.pdf",
+      "Central Mountains (Central Region) → wildlife.utah.gov/pdf/bg/plans/deer_12_deer_16_2020_cr.pdf",
+      "Chalk Creek → wildlife.utah.gov/pdf/bg/plans/deer_06_2023.pdf",
+      "Dolores Triangle → wildlife.utah.gov/pdf/bg/plans/deer_13b_2025.pdf",
+      "East Canyon → wildlife.utah.gov/pdf/bg/plans/deer_05_2023.pdf",
+      "Fillmore → wildlife.utah.gov/pdf/bg/plans/deer_21_2020.pdf",
+      "Henry Mountains → wildlife.utah.gov/pdf/bg/plans/deer_15_2025.pdf",
+      "Kaiparowits → wildlife.utah.gov/pdf/bg/plans/deer_25_deer_26_2020.pdf",
+      "Kamas → wildlife.utah.gov/pdf/bg/plans/deer_07_2023.pdf",
+      "La Sal, La Sal Mountains → wildlife.utah.gov/pdf/bg/plans/deer_13a_2025.pdf",
+      "Manti → wildlife.utah.gov/pdf/bg/plans/deer_12_deer_16_2025.pdf",
+      "Monroe → wildlife.utah.gov/pdf/bg/plans/deer_23_2020.pdf",
+      "Morgan-South Rich → wildlife.utah.gov/pdf/bg/plans/deer_04_2023.pdf",
+      "Mt. Dutton → wildlife.utah.gov/pdf/bg/plans/deer_24_2020.pdf",
+      "Nine Mile → wildlife.utah.gov/pdf/bg/plans/deer_11_2020.pdf",
+      "North Slope → wildlife.utah.gov/pdf/bg/plans/deer_08_2020.pdf",
+      "Ogden → wildlife.utah.gov/pdf/bg/plans/deer_03_2023.pdf",
+      "Panguitch Lake → wildlife.utah.gov/pdf/bg/plans/deer_28_2020.pdf",
+      "Paunsaugunt → wildlife.utah.gov/pdf/bg/plans/deer_27_2020.pdf",
+      "Pine Valley → wildlife.utah.gov/pdf/bg/plans/deer_30_2020.pdf",
+      "Plateau → wildlife.utah.gov/pdf/bg/plans/deer_25_deer_26_2020.pdf",
+      "San Juan → wildlife.utah.gov/pdf/bg/plans/deer_14_2025.pdf",
+      "San Rafael (Central Region) → wildlife.utah.gov/pdf/bg/plans/deer_12_deer_16_2020_cr.pdf",
+      "San Rafael → wildlife.utah.gov/pdf/bg/plans/deer_12_deer_16_2025.pdf",
+      "South Slope → wildlife.utah.gov/pdf/bg/plans/deer_09_2020.pdf",
+      "Southwest Desert → wildlife.utah.gov/pdf/bg/plans/deer_20_2020.pdf",
+      "Wasatch Mountains → wildlife.utah.gov/pdf/bg/plans/deer_17_2023.pdf",
+      "West Desert Complex → wildlife.utah.gov/pdf/bg/plans/deer_18_19.pdf",
+      "Zion → wildlife.utah.gov/pdf/bg/plans/deer_29_2020.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:36.991Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:28.227Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:28.227Z",
+   "last_ok": "2026-12-25T16:56:28.227Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:56:28 GMT"
+  },
+  "wildlife-utah-gov-elk-plans": {
+   "url": "https://wildlife.utah.gov/elk/plans",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:45.158Z",
+     "final_url": "https://wildlife.utah.gov/elk/plans",
+     "sha256": "8f56a032bb42bef866f6e81fe5cf1b430da6cd2f82befae869b59e5c40ea656f",
+     "bytes": 89770,
+     "last_modified": "Fri, 25 Dec 2026 16:42:45 GMT",
+     "text_sha": "82424c61ff189c25403030a5be7e5631201e9cbe0f526ced39dcb806d0e5ae13",
+     "title": "Elk management plans, by unit - Utah Division of Wildlife Resources",
+     "links": [
+      "Beaver → wildlife.utah.gov/pdf/bg/plans/elk_22.pdf",
+      "Book Cliffs → wildlife.utah.gov/pdf/bg/plans/elk_10.pdf",
+      "Box Elder → wildlife.utah.gov/pdf/bg/plans/elk_01.pdf",
+      "Cache → wildlife.utah.gov/pdf/bg/plans/elk_02.pdf",
+      "Chalk Creek → wildlife.utah.gov/pdf/bg/plans/elk_06.pdf",
+      "East Canyon → wildlife.utah.gov/pdf/bg/plans/elk_05.pdf",
+      "Fillmore → wildlife.utah.gov/pdf/bg/plans/elk_21.pdf",
+      "Kamas → wildlife.utah.gov/pdf/bg/plans/elk_07.pdf",
+      "La Sal → wildlife.utah.gov/pdf/bg/plans/elk_13.pdf",
+      "Manti → wildlife.utah.gov/pdf/bg/plans/elk_16bc.pdf",
+      "Monroe, Mt. Dutton, Fishlake/Thousand Lakes & Boulder/Kaiparowits (Greater Plateau Complex) → wildlife.utah.gov/pdf/bg/plans/elk_23_24_25.pdf",
+      "Morgan-South Rich → wildlife.utah.gov/pdf/bg/plans/elk_04.pdf",
+      "Nebo → wildlife.utah.gov/pdf/bg/plans/elk_16a.pdf",
+      "Nine Mile → wildlife.utah.gov/pdf/bg/plans/elk_11.pdf",
+      "North Slope → wildlife.utah.gov/pdf/bg/plans/elk_08.pdf",
+      "Ogden → wildlife.utah.gov/pdf/bg/plans/elk_03.pdf",
+      "Panguitch Lake → wildlife.utah.gov/pdf/bg/plans/elk_28.pdf",
+      "Paunsaugunt → wildlife.utah.gov/pdf/bg/plans/elk_27.pdf",
+      "Pine Valley → wildlife.utah.gov/pdf/bg/plans/elk_30.pdf",
+      "San Juan → wildlife.utah.gov/pdf/bg/plans/elk_14.pdf",
+      "Southwest Desert → wildlife.utah.gov/pdf/bg/plans/elk_20.pdf",
+      "Vernal, Bonanza & Diamond → wildlife.utah.gov/pdf/bg/plans/elk_09bcd.pdf",
+      "Wasatch Mountains → wildlife.utah.gov/pdf/bg/plans/elk_17.pdf",
+      "West Desert Complex → wildlife.utah.gov/pdf/bg/plans/elk_18_19.pdf",
+      "Yellowstone → wildlife.utah.gov/pdf/bg/plans/elk_09a.pdf",
+      "Zion → wildlife.utah.gov/pdf/bg/plans/elk_29.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:45.158Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:35.916Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:35.916Z",
+   "last_ok": "2026-12-25T16:56:35.916Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:56:35 GMT"
+  },
+  "wildlife-utah-gov-goat-plans": {
+   "url": "https://wildlife.utah.gov/goat/plans",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:42:52.904Z",
+     "final_url": "https://wildlife.utah.gov/goat/plans",
+     "sha256": "75830a898befc91b7ffdfa793061caa4e3adc3d612d1a11282bbb0317518a7db",
+     "bytes": 90284,
+     "last_modified": "Fri, 25 Dec 2026 16:42:52 GMT",
+     "text_sha": "1bb069609a8a5096c15f819ae47f4fdf0ca842ce129f270fa4a7bf762645c406",
+     "title": "Mountain goat management plans, by unit - Utah Division of Wildlife Resources",
+     "links": [
+      "Beaver → wildlife.utah.gov/pdf/bg/plans/mountain_goat_beaver.pdf",
+      "Cache / Ogden / East Canyon → wildlife.utah.gov/pdf/bg/plans/mountain_goat_cache_ogden_east_canyon.pdf",
+      "La Sal Mountains → wildlife.utah.gov/pdf/bg/plans/mountain_goat_la_sal.pdf",
+      "Mount Dutton → wildlife.utah.gov/pdf/bg/plans/mountain_goat_mt_dutton.pdf",
+      "Uinta Mountains (Kamas / N. Slope / S. Slope) → wildlife.utah.gov/pdf/bg/plans/mountain_goat_uintas.pdf",
+      "Utah Wildlife Board → wildlife.utah.gov/pdf/meetings/board/2018-11_board_packet.pdf",
+      "Wasatch and Central Mountains → wildlife.utah.gov/pdf/bg/plans/mountain_goat_wasatch_central_mountains.pdf",
+      "all five Utah Regional Advisory Councils → wildlife.utah.gov/pdf/meetings/rac/2018-11_rac_packet.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:42:52.904Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:56:43.078Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:56:43.078Z",
+   "last_ok": "2026-12-25T16:56:43.078Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:56:42 GMT"
+  },
+  "wildlife-utah-gov-pdf-bg-2024-24-landowner-general-season-buck-deer-od": {
+   "url": "https://wildlife.utah.gov/pdf/bg/2024/24_landowner_general-season_buck_deer_odds.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:13.695Z",
+     "final_url": "https://wildlife.utah.gov/pdf/bg/2024/24_landowner_general-season_buck_deer_odds.pdf",
+     "sha256": "736cd4dadd58f84f2e957e9a62fb4932afb5c140450ab88b44bea77c7503b71d",
+     "bytes": 127541,
+     "last_modified": "Wed, 03 Jul 2024 22:16:22 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:13.695Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:02.774Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:02.774Z",
+   "last_ok": "2026-12-25T16:58:02.774Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"1f235-61c5f2e265980\"",
+   "last_modified": "Wed, 03 Jul 2024 22:16:22 GMT"
+  },
+  "wildlife-utah-gov-pdf-bg-2025-2026-03-06-2025-preliminary-bg-harvest": {
+   "url": "https://wildlife.utah.gov/pdf/bg/2025/2026-03-06-2025-preliminary-bg-harvest.pdf",
+   "versions": [],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:17.153Z",
+     "class": "unreachable",
+     "http": 404
+    },
+    {
+     "at": "2026-12-25T16:58:06.321Z",
+     "class": "unreachable",
+     "http": 404
+    }
+   ],
+   "review": {
+    "class": "unreachable",
+    "since": "2026-12-25T16:44:17.153Z",
+    "latest": "2026-12-25T16:58:06.321Z",
+    "note": "The page is gone (HTTP 404)"
+   },
+   "last_checked": "2026-12-25T16:58:06.321Z",
+   "status": "unreachable",
+   "http": 404
+  },
+  "wildlife-utah-gov-pdf-bg-plans-elk-03": {
+   "url": "https://wildlife.utah.gov/pdf/bg/plans/elk_03.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:23.889Z",
+     "final_url": "https://wildlife.utah.gov/pdf/bg/plans/elk_03.pdf",
+     "sha256": "9f4ad9e23aa65aec1fbbc2cb1dd48941a25cae2d341b677fbf9ecae3b393c882",
+     "bytes": 153761,
+     "last_modified": "Thu, 11 Jul 2024 20:11:32 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:23.889Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:13.323Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:13.323Z",
+   "last_ok": "2026-12-25T16:58:13.323Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"258a1-61cfe5e710500\"",
+   "last_modified": "Thu, 11 Jul 2024 20:11:32 GMT"
+  },
+  "wildlife-utah-gov-pdf-meetings-2026-schedule": {
+   "url": "https://wildlife.utah.gov/pdf/meetings/2026_schedule.pdf",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:44:52.780Z",
+     "final_url": "https://wildlife.utah.gov/pdf/meetings/2026_schedule.pdf",
+     "sha256": "db3fc0a081c8da8f2fe5fa86c7d088d37f9417255e1b22e0fe9f968c5ca5f083",
+     "bytes": 157355,
+     "last_modified": "Thu, 12 Nov 2026 23:43:00 GMT"
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:44:52.780Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:58:41.304Z",
+     "class": "unchanged",
+     "http": 304
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:58:41.304Z",
+   "last_ok": "2026-12-25T16:58:41.304Z",
+   "status": "unchanged",
+   "http": 304,
+   "etag": "\"266ab-6601cdf2ec900\"",
+   "last_modified": "Thu, 12 Nov 2026 23:43:00 GMT"
+  },
+  "wildlife-utah-gov-sheep-plans": {
+   "url": "https://wildlife.utah.gov/sheep/plans",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:09.455Z",
+     "final_url": "https://wildlife.utah.gov/sheep/plans",
+     "sha256": "428dbaee1bbd3d078d9902e8f0c183f2bb45a1c0ec1417e16e092956c8f68b9c",
+     "bytes": 92314,
+     "last_modified": "Fri, 25 Dec 2026 16:46:09 GMT",
+     "text_sha": "01fdb6c7c3e6e50e971185dd3b9d37160ce229a8c0c264889c878a59446f1a99",
+     "title": "Bighorn sheep management plans, by unit - Utah Division of Wildlife Resources",
+     "links": [
+      "Antelope Island → wildlife.utah.gov/pdf/bg/plans/bighorn_antelope_island.pdf",
+      "Book Cliffs, South (Rattlesnake) → wildlife.utah.gov/pdf/bg/plans/bighorn_book_cliffs_south.pdf",
+      "Box Elder, Newfoundland Mountain → wildlife.utah.gov/pdf/bg/plans/bighorn_box_elder_newfoundland_mountain.pdf",
+      "Box Elder, Pilot Mountain → wildlife.utah.gov/pdf/bg/plans/bighorn_box_elder_pilot_mountain.pdf",
+      "Central Mountains, Nebo → wildlife.utah.gov/pdf/bg/plans/bighorn_central_mountains_nebo.pdf",
+      "Fillmore, Oak Creek → wildlife.utah.gov/pdf/bg/plans/bighorn_fillmore_oak_creek.pdf",
+      "Henry Mountains → wildlife.utah.gov/pdf/bg/plans/bighorn_henry_mountains.pdf",
+      "Kaiparowits → wildlife.utah.gov/pdf/bg/plans/bighorn_kaiparowits.pdf",
+      "La Sal, Potash → wildlife.utah.gov/pdf/bg/plans/bighorn_la_sal_potash.pdf",
+      "Mineral Mountains → wildlife.utah.gov/pdf/bg/plans/bighorn_mineral_mountains.pdf",
+      "Nine Mile → wildlife.utah.gov/pdf/bg/plans/bighorn_nine_mile.pdf",
+      "Oquirrh-Stansbury, West → wildlife.utah.gov/pdf/bg/plans/bighorn_oquirrh_stansbury.pdf",
+      "Pine Valley → wildlife.utah.gov/pdf/bg/plans/bighorn_pine_valley.pdf",
+      "San Juan → wildlife.utah.gov/pdf/bg/plans/bighorn_san_juan.pdf",
+      "San Rafael → wildlife.utah.gov/pdf/bg/plans/bighorn_san_rafael.pdf",
+      "Uinta Mountains → wildlife.utah.gov/pdf/bg/plans/bighorn_uinta_mountains.pdf",
+      "Utah Wildlife Board → wildlife.utah.gov/pdf/meetings/board/2019-10_board_packet.pdf",
+      "Wasatch Mountains, Avintaquin → wildlife.utah.gov/pdf/bg/plans/bighorn_wasatch_mountains_avintaquin.pdf",
+      "Wasatch Mountains, West → wildlife.utah.gov/pdf/bg/plans/bighorn_wasatch_mountains_west.pdf",
+      "Zion → wildlife.utah.gov/pdf/bg/plans/bighorn_zion.pdf"
+     ],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:09.455Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T16:59:57.863Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T16:59:57.863Z",
+   "last_ok": "2026-12-25T16:59:57.863Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 16:59:57 GMT"
+  },
+  "wildlife-utah-gov-turkey": {
+   "url": "https://wildlife.utah.gov/turkey",
+   "versions": [],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:17.358Z",
+     "class": "unreachable",
+     "http": 404
+    },
+    {
+     "at": "2026-12-25T17:00:08.326Z",
+     "class": "unreachable",
+     "http": 404
+    }
+   ],
+   "review": {
+    "class": "unreachable",
+    "since": "2026-12-25T16:46:17.358Z",
+    "latest": "2026-12-25T17:00:08.326Z",
+    "note": "The page is gone (HTTP 404)"
+   },
+   "last_checked": "2026-12-25T17:00:08.326Z",
+   "status": "unreachable",
+   "http": 404
+  },
+  "wildlife-utah-gov-upland": {
+   "url": "https://wildlife.utah.gov/upland",
+   "versions": [],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:21.150Z",
+     "class": "unreachable",
+     "http": 404
+    },
+    {
+     "at": "2026-12-25T17:00:12.139Z",
+     "class": "unreachable",
+     "http": 404
+    }
+   ],
+   "review": {
+    "class": "unreachable",
+    "since": "2026-12-25T16:46:21.150Z",
+    "latest": "2026-12-25T17:00:12.139Z",
+    "note": "The page is gone (HTTP 404)"
+   },
+   "last_checked": "2026-12-25T17:00:12.139Z",
+   "status": "unreachable",
+   "http": 404
+  },
+  "wildlife-utah-gov-wmas": {
+   "url": "https://wildlife.utah.gov/wmas",
+   "versions": [
+    {
+     "n": 1,
+     "seen": "2026-12-25T16:46:32.719Z",
+     "final_url": "https://wildlife.utah.gov/wmas",
+     "sha256": "1d05d8b1332b5cb759601f59f2cbe9b154bf2ee43525d630206ffa7d11adca0d",
+     "bytes": 128149,
+     "last_modified": "Fri, 25 Dec 2026 16:46:32 GMT",
+     "text_sha": "4946c935b12a76840087c1b156f727641203bd2c831c150d30f6ae759701dcb6",
+     "title": "Wildlife/Waterfowl Management Areas - Utah Division of Wildlife Resources",
+     "links": [],
+     "year": null
+    }
+   ],
+   "checks": [
+    {
+     "at": "2026-12-25T16:46:32.719Z",
+     "class": "first",
+     "http": 200
+    },
+    {
+     "at": "2026-12-25T17:00:23.625Z",
+     "class": "unchanged",
+     "http": 200
+    }
+   ],
+   "review": null,
+   "last_checked": "2026-12-25T17:00:23.625Z",
+   "last_ok": "2026-12-25T17:00:23.625Z",
+   "status": "unchanged",
+   "http": 200,
+   "etag": null,
+   "last_modified": "Fri, 25 Dec 2026 17:00:23 GMT"
+  }
+ }
+}
