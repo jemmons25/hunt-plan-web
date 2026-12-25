@@ -4,7 +4,7 @@
 .ds-page h2[id], .ds-page h3[id] { scroll-margin-top: 8px; }
 .ds-page .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
 .ds-page .jump a { min-height: 40px; display: inline-flex; align-items: center; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-size: .9rem; font-weight: 600; text-decoration: none; }
-.ds-page .jump a:hover { border-color: var(--forest); }
+.ds-page .jump a:hover { border-color: var(--forest-mark); }
 
 .ds-short, .ds-cards { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); align-items: start; }
 .ds-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
@@ -12,11 +12,11 @@
 .ds-page li > p { margin: 0 0 6px; }
 
 /* The agency's words */
-.ds-q summary { display: inline-flex; align-items: center; min-height: 40px; cursor: pointer; font-size: .88rem; font-weight: 600; color: var(--forest-2); text-decoration: underline; text-underline-offset: 2px; }
+.ds-q summary { display: inline-flex; align-items: center; min-height: 40px; cursor: pointer; font-size: .88rem; font-weight: 600; color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
 .ds-q summary::-webkit-details-marker { display: none; }
 .ds-q summary::after { content: '+'; margin-left: 6px; font-weight: 700; }
 .ds-q[open] summary::after { content: '−'; }
-.ds-q blockquote { margin: 0 0 10px; padding: 10px 14px; border-left: 3px solid var(--olive); background: var(--cream); font-size: .92rem; overflow-wrap: anywhere; }
+.ds-q blockquote { margin: 0 0 10px; padding: 10px 14px; border-left: 3px solid var(--olive); background: var(--page); font-size: .92rem; overflow-wrap: anywhere; }
 .ds-q footer { margin-top: 6px; font-size: .85rem; color: var(--muted); }
 .ds-q footer a { display: inline-block; padding: 8px 0; }
 .ds-gap { font-size: .85rem; font-weight: 600; color: var(--muted); }
@@ -26,10 +26,10 @@
 .ds-calc-grid { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
 .ds-field label, .ds-members legend { display: block; font-weight: 600; margin-bottom: 4px; padding: 0; }
 .ds-field { margin: 0 0 14px; }
-.ds-calc input, .ds-calc select { width: 100%; min-height: 44px; padding: 8px 10px; font: inherit; color: var(--ink); background: #fff; border: 1.5px solid #8b8775; border-radius: 8px; }
+.ds-calc input, .ds-calc select { width: 100%; min-height: 44px; padding: 8px 10px; font: inherit; color: var(--ink); background: var(--field); border: 1.5px solid var(--line-3); border-radius: 8px; }
 .ds-members { border: 0; margin: 0 0 16px; padding: 0; }
 .ds-member { display: grid; grid-template-columns: 5.5em minmax(0, 7em) auto; gap: 10px; align-items: center; margin-bottom: 8px; }
-.ds-remove { min-height: 44px; justify-self: start; padding: 0 8px; border: 0; background: none; font: inherit; font-size: .9rem; color: var(--forest-2); text-decoration: underline; cursor: pointer; }
+.ds-remove { min-height: 44px; justify-self: start; padding: 0 8px; border: 0; background: none; font: inherit; font-size: .9rem; color: var(--link); text-decoration: underline; cursor: pointer; }
 .ds-page .btn { min-height: 44px; }
 .ds-big { margin: 0 0 12px; }
 .ds-big span { display: block; color: var(--muted); font-size: .92rem; }
@@ -37,7 +37,7 @@
 .ds-math { margin: 0 0 12px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .ds-math li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 18px; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .ds-math b { overflow-wrap: anywhere; }
-.ds-error { padding: 12px 14px; border-left: 4px solid var(--accent-dk); background: var(--cream); font-weight: 600; }
+.ds-error { padding: 12px 14px; border-left: 4px solid var(--accent-dk); background: var(--page); font-weight: 600; }
 
 /* Flowcharts: a numbered line of steps; a split shows a bar and one box for each share */
 .ds-flows { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); align-items: start; }
@@ -50,10 +50,10 @@
 .ds-bar { display: flex; gap: 2px; margin: 8px 0; font-size: .85rem; font-weight: 700; }
 .ds-part { flex: 0 1 auto; min-width: 3em; padding: 6px 4px; text-align: center; border-radius: 4px; background: var(--forest); color: #fff; }
 .ds-part-2 { background: var(--accent); color: #1c1308; }
-.ds-part-3 { background: var(--olive); color: #fff; }
+.ds-part-3 { background: var(--olive-bg); color: #fff; }
 .ds-part-rest { flex: 1; background: var(--sand); color: var(--ink); }
 .ds-fork { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
-.ds-branch { border: 1px solid var(--line); border-top: 4px solid var(--forest); border-radius: 6px; padding: 10px 12px; background: var(--cream); }
+.ds-branch { border: 1px solid var(--line); border-top: 4px solid var(--forest-mark); border-radius: 6px; padding: 10px 12px; background: var(--page); }
 .ds-branch-2 { border-top-color: var(--accent); }
 .ds-branch-3 { border-top-color: var(--olive); }
 .ds-branch strong, .ds-branch span { display: block; }

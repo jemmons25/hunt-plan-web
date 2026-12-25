@@ -19,6 +19,7 @@
 // text: `text`, `section`, `agency_definition` and source lines are shown exactly as the data file holds them.
 // Regulations and glossary are public (no paid field is read here).
 
+import { plainNote, sourceLabel } from './source-names.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { esc, pageHead, crumbs, disclaimerBlock, hasRoute } from './layout.mjs';
@@ -186,7 +187,7 @@ export function sourceHtml(src, extra) {
   const booklet = str(s.booklet || s.title || (extra && extra.booklet));
   const parts = [];
   if (booklet) parts.push(`<cite>${esc(booklet)}</cite>`);
-  if (s.file && s.file !== booklet) parts.push(`file ${esc(s.file)}`);
+  else if (s.file) parts.push(`<cite>${esc(sourceLabel(s.file))}</cite>`);
   const pg = pagesOf(s);
   if (pg) parts.push(esc(pg));
   if (s.law) parts.push(esc(s.law));
@@ -392,7 +393,7 @@ function termHtml(slug, entry, anchors) {
 ${arr(g.also_called).length ? `<p class="small"><strong>Also called:</strong> ${arr(g.also_called).map((x) => vb(x)).join(', ')}</p>` : ''}
 ${def
   ? `<div class="gl-def"><p class="gl-kicker">The agency’s definition</p><div class="rules-text" data-verbatim>${esc(def)}</div><p class="rules-src small"><strong>Source:</strong> ${sourceHtml(src)}</p></div>`
-  : `<div class="gl-def gl-none"><p class="gl-kicker">The agency’s definition</p><p>${esc(g.not_defined_reason || 'The agency does not define this term.')}</p>${src ? `<p class="rules-src small"><strong>Where the word is used:</strong> ${sourceHtml(src)}${src.line ? ` — “${vb(src.line)}”` : src.paid_line_withheld ? ` — <span class="small">${lineNote(src)}</span>` : ''}</p>` : ''}</div>`}
+  : `<div class="gl-def gl-none"><p class="gl-kicker">The agency’s definition</p><p>${esc(plainNote(g.not_defined_reason) || 'The agency does not define this term.')}</p>${src ? `<p class="rules-src small"><strong>Where the word is used:</strong> ${sourceHtml(src)}${src.line ? ` — “${vb(src.line)}”` : src.paid_line_withheld ? ` — <span class="small">${lineNote(src)}</span>` : ''}</p>` : ''}</div>`}
 ${otherDefs(g)}
 ${g.plain_words ? `<div class="gl-plain"><p class="gl-kicker">${esc(g.plain_words_label || 'In plain words, by HuntPlan')}</p><p>${vb(g.plain_words)}</p></div>` : ''}
 ${exampleHtml(g.example)}
@@ -530,7 +531,7 @@ ${list
         return `<div class="gl-state"><h3><a href="/${slug}/glossary/#${esc(anchor)}">${esc(nameOf(slug))}</a>${t.term !== g.label ? ` <span class="small">as “${vb(t.term)}”</span>` : ''}${arr(t.species).length ? ` <span class="chip chip-sm">${esc(arr(t.species).join(', '))}</span>` : ''}</h3>${
           t.agency_definition
             ? `<p class="gl-kicker">The agency’s definition</p><div class="rules-text" data-verbatim>${esc(t.agency_definition)}</div><p class="rules-src small"><strong>Source:</strong> ${sourceHtml(src)}</p>`
-            : `<p class="gl-kicker">The agency’s definition</p><p>${esc(t.not_defined_reason || 'The agency does not define this term.')}</p>`
+            : `<p class="gl-kicker">The agency’s definition</p><p>${esc(plainNote(t.not_defined_reason) || 'The agency does not define this term.')}</p>`
         }${t.plain_words ? `<p class="gl-kicker">${esc(t.plain_words_label || 'In plain words, by HuntPlan')}</p><p>${vb(t.plain_words)}</p>` : ''}</div>`;
       })
       .join('')}</section>`

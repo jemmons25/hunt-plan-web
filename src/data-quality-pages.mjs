@@ -84,9 +84,13 @@ function load(slug) {
     })));
   }
   // Oregon and Idaho: the app's own files. The app keeps fees apart from hunts, so a price is not counted per hunt.
-  const hunts = loadHunts(slug);
+  // Hunts the app keeps but does not show (Idaho mountain lion and wolf seasons) are left out, as on every other page, and
+  // counted in `hidden`, so this page and the home page give the same number.
+  const all = loadHunts(slug);
+  const hunts = all.filter((h) => !(h.details && h.details.shownInApp === false));
   if (!hunts.length) return null;
-  return tally(slug, hunts.map((h) => {
+  const hidden = all.filter((h) => !hunts.includes(h));
+  return { hidden, ...tally(slug, hunts.map((h) => {
     const row = appRow(h);
     const d = h.details || {};
     const has = (o) => !!o && Object.values(o).some(isNum);
@@ -98,7 +102,7 @@ function load(slug) {
         draw: row.k === 'draw' ? has(h.applicants) : null, harvest: isNum(h.harvestSuccess),
       },
     };
-  }));
+  })) };
 }
 
 export const recordsDoc = (q, state) => ({
@@ -134,6 +138,17 @@ export function auditLog({ runs = [], changelog = [], imports = [], reviewed = [
 }
 
 /* --------------------------------------------------------------------- page -- */
+
+const nameOfState = (slug) => (LIVE_STATES.find((s) => s.slug === slug) || { name: slug }).name;
+/** One sentence per state whose app keeps hunts it does not show: "37 Idaho gray wolf and mountain lion seasons". */
+export function hiddenLine(qs) {
+  return qs.filter((q) => list(q.hidden).length).map((q) => {
+    const kinds = [...new Set(q.hidden.map((h) => String(h.species).toLowerCase()))].sort();
+    const n = q.hidden.length;
+    return `${fmt(n)} more ${nameOfState(q.slug)} record${n === 1 ? '' : 's'} (${kinds.join(' and ')} seasons) ${n === 1 ? 'is' : 'are'} kept in our files but not shown in the app or on this site, so ${n === 1 ? 'it is' : 'they are'} not counted here.`;
+  }).join(' ');
+}
+
 
 const link = (slug, field, n, label) => `<a class="dq-n" href="/data-quality/?state=${slug}&amp;missing=${field}#records" aria-label="${esc(label)}">${fmt(n)}</a>`;
 const sortTable = (caption, cols, rows, cls = '') => `<div class="dq-scroll" role="region" aria-label="${esc(caption)}" tabindex="0"><table class="tr-table dq-table ${cls}" data-sort><caption class="visually-hidden">${esc(caption)}</caption><thead><tr>${cols.map((c, i) => `<th scope="col"${i ? ' class="tr-n"' : ''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
@@ -190,6 +205,7 @@ function body() {
   <dl class="tr-stats dq-stats">${tiles.map(([v, k]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   <h2 class="h-sub">State by state</h2>
   <p>A hunt is complete when it has season dates, a unit or area, a weapon, a bag limit, a price, the agency’s file and, for a draw, a tag number. Choose a number to see its records.</p>
+  ${hiddenLine(states.map((x) => x.q)) ? `<p class="small" id="not-shown">The ${fmt(total)} hunts are the same hunts the home page counts. ${esc(hiddenLine(states.map((x) => x.q)))} For those seasons, use the agency’s own booklet.</p>` : ''}
   ${sortTable('Checks and complete records by state', ['State', 'Sources last checked', 'Hunts', 'Complete', 'Incomplete', 'Discrepancies', 'Source updates'], overview)}
   <h2 class="h-sub" id="missing">What is missing</h2>
   <div class="dq-two">

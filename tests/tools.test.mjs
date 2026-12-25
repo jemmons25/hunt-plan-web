@@ -98,6 +98,16 @@ describe('tools catalogue (no app repo needed)', () => {
     }
   });
 
+  test('the seed tool shows no applicant or point estimate for a hunt with no published count', () => {
+    const src = readFileSync(join(WEB, 'engine/tools/oregon-pack.js'), 'utf8');
+    assert.doesNotMatch(src, /applicants: \d|estimatedPoints: \d|legacyCode/);
+    const t = createTools('oregon', [{ huntNumber: 'TC101', species: 'Pronghorn', huntName: 'Trout Creek', tagsAuthorized2026: 10 }]);
+    const { result } = t.seed({ code: 'TC101', pointsAppliedWith: '5' });
+    assert.equal(result.incomplete, true);
+    assert.equal(result.applicants, null);
+    assert.equal(result.applicantNote, 'No first-choice applicant count is loaded for this hunt yet.');
+  });
+
   test('toolRecord keeps only the listed fields and never adds a value', () => {
     const r = toolRecord({ huntNumber: 'A', species: 'Elk', unlistedField: 1, tagsAuthorized2026: null });
     assert.deepEqual(Object.keys(r).sort(), ['huntNumber', 'species', 'tagsAuthorized2026'].filter((k) => TOOL_RECORD_FIELDS.includes(k)).sort());
@@ -137,6 +147,7 @@ describe('verbatim copies of the app code', { skip: APP_DIR ? false : 'app repo 
       let n = 0;
       for (const [name, text] of web) {
         if (/^create\w+Pack$/.test(name)) continue;
+        if (name === 'SEED_APPLICANT_ESTIMATES') { assert.equal(text, 'const SEED_APPLICANT_ESTIMATES = {};', 'no hand-made estimate in a public file'); continue; }
         const src = files.find((f) => f.has(name));
         if (!src) diff.push(`${name}: not in the app pack`);
         else if (src.get(name) !== text) diff.push(`${name}: differs from the app`);
@@ -183,6 +194,9 @@ function appSandbox(code) {
   const P = (f) => join(APP_DIR, `states/${code}/src/pack/${f}`);
   const pack = vm.runInContext('({})', ctx);
   for (const f of ['data.js', 'identity.js', 'species.js', 'rules.js', 'units.js', 'maps.js']) helpers.star(pack, load(P(f)));
+  // The website leaves out the app's hand-made applicant and point estimates (engine/tools/oregon-pack.js), so the app is
+  // compared without them.
+  for (const k of Object.keys(pack.SEED_APPLICANT_ESTIMATES || {})) delete pack.SEED_APPLICANT_ESTIMATES[k];
   helpers.star(pack, load(join(APP_DIR, 'app/src/core/format.js')));
   // App.js: the same declarations core.js copies, taken from App.js itself.
   const app = topLevelDecls(readFileSync(join(APP_DIR, 'app/App.js'), 'utf8'));

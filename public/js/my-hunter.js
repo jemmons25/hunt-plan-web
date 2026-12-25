@@ -5,7 +5,7 @@
 // Reading never changes anything. A change is made on a copy of the stored profile and touches only that field, so
 // other hunters, parties, saved hunts and settings stay. A profile this version can't read is never overwritten without
 // a copy of it being kept first (BACKUP); one written by a newer version is not written at all.
-import { LOCAL_PROFILE, pointInputs, sameNames, withPoint } from './western-plan-lib.js';
+import { LOCAL_PROFILE, SAME_POINTS, pointInputs, sameNames, withPoint } from './western-plan-lib.js';
 
 export const BACKUP = 'hp_western_profile_backup';
 export const LOCAL_STATES = 'hp_dash_states';
@@ -67,6 +67,37 @@ export function withChoices(profile, change, blank) {
   return next;
 }
 
+/**
+ * The home state and points of My Points as a hunter of the Five-Year Plan and the account page, whose states are
+ * [{ slug, st?, name, hasPoints, species }] and whose points are { oregon: { Elk: 3 } }. Null when there is nothing to use.
+ */
+export function hunterFromMyPoints(profile, states) {
+  const c = choicesOf(profile);
+  const codes = { oregon: 'OR', idaho: 'ID' };
+  const points = {};
+  for (const s of states) {
+    if (!s.hasPoints) continue;
+    const held = Object.values(c.points[codes[s.slug]] || {}).filter(isObj);
+    for (const sp of s.species || []) {
+      const v = held.map((x) => x[sp.toLowerCase()]).find((x) => Number.isInteger(x) && x >= 0);
+      if (v !== undefined) (points[s.slug] ||= {})[sp] = v;
+    }
+  }
+  if (!c.home && !Object.keys(points).length) return null;
+  const home = states.find((s) => codes[s.slug] === c.home);
+  const h = (profile.hunters && profile.hunters[0]) || {};
+  const homeState = home ? home.slug : c.home ? 'other' : null;
+  return { name: typeof h.name === 'string' && h.name.trim() ? h.name.trim() : 'Me', homeState, residency: home ? 'resident' : 'nonresident', points };
+}
+
+/** Points typed for a hunter: '' (blank) or a whole number 0-99, the same limits as My Points. Never changed for them. */
+export function readWholePoints(text, bad = false) {
+  const t = String(text ?? '').trim();
+  if (t === '' && !bad) return { ok: true, value: null };
+  if (!/^\d{1,2}$/.test(t)) return { ok: false, error: 'Points must be a whole number from 0 to 99. Leave the box blank if you don’t know.' };
+  return { ok: true, value: Number(t) };
+}
+
 /** 'R', 'NR', or '' while the home state is not entered. */
 export const residencyIn = (c, st) => (c.nra ? 'NR' : !c.home ? '' : c.home === st ? 'R' : 'NR');
 
@@ -107,6 +138,8 @@ export function pointsHeld(states, c) {
   return states.map((s) => {
     const mine = isObj(c.points[s.st]) ? c.points[s.st] : {};
     const items = Object.entries(mine).flatMap(([id, v]) => {
+      const main = (SAME_POINTS[s.st] || {})[id];
+      if (main && mine[main] !== undefined) return []; // the same points, kept for a second draw
       const sys = s.systems.find((x) => x.system_id === id);
       const kind = sys ? sys.label || sys.agency_name : '';
       const twice = (sp) => s.systems.filter((x) => (x.applies_to.species || []).includes(sp)).length > 1;

@@ -28,11 +28,26 @@ test('the system’s dark and the picked dark are the same colors', () => {
 test('text tokens keep 4.5:1 on every surface they are used on, light and dark', () => {
   const pairs = [['ink', ['page', 'paper', 'sand', 'field', 'soft', 'track', 'good-soft', 'good-mid', 'warn-soft']], ['muted', ['page', 'paper', 'sand', 'field', 'soft']], ['link', ['page', 'paper', 'field', 'soft', 'good-soft', 'good-mid']],
     ['forest-ink', ['page', 'paper', 'sand', 'soft']], ['olive', ['page', 'paper', 'sand']], ['accent-dk', ['page', 'paper']], ['good-ink', ['good-mid']], ['warn-ink', ['warn-soft', 'warn-mid']], ['bad-ink', ['page', 'paper', 'bad-soft']],
-    ['cream', ['forest', 'forest-2', 'charcoal']]];
+    ['sale-ink', ['page', 'paper']], ['field-ink', ['page', 'paper']], ['on-light', ['cream', 'accent']], ['cream', ['forest', 'forest-2', 'charcoal']]];
   for (const [mode, t] of [['light', light], ['dark', dark]]) for (const [fg, list] of pairs) for (const bg of list) {
     const r = ratio(t[fg], t[bg]);
     assert.ok(r >= 4.5, `${mode}: --${fg} ${t[fg]} on --${bg} ${t[bg]} is ${r.toFixed(2)}`);
   }
+});
+
+test('dark surface colors are never text, and the light ones never carry the theme’s own text', () => {
+  const bad = [];
+  for (const f of readdirSync('public').filter((n) => n.endsWith('.css'))) {
+    const t = readFileSync(`public/${f}`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const [, sel, body] of t.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const says = (re) => re.test(body);
+      // Forest and charcoal stay dark in dark mode: as text they need an accent fill (or cream) behind them in the same rule.
+      if (says(/(?:^|[;\s])color:\s*var\(--(?:forest|forest-2|charcoal)\)/) && !says(/background(?:-color)?:\s*(?:var\(--(?:accent|cream|hot)\)|#)/)) bad.push(`${f}: ${sel.trim()} (dark text)`);
+      if (says(/background(?:-color)?:\s*var\(--cream\)/) && !says(/(?:^|[;\s])color:/) && !/phone-screen|vid-play/.test(sel)) bad.push(`${f}: ${sel.trim()} (cream surface)`);
+      if (says(/background(?:-color)?:\s*var\(--(?:page|paper|sand|soft|field)\)/) && says(/(?:^|[;\s])color:\s*(?:#|var\(--(?:on-light|cream)\))/)) bad.push(`${f}: ${sel.trim()} (fixed color on a theme surface)`);
+    }
+  }
+  assert.deepEqual(bad, []);
 });
 
 test('every token a stylesheet uses for color exists', () => {

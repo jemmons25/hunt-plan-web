@@ -26,7 +26,8 @@ a.hp-code:hover { background: var(--sand-dk); color: var(--forest-ink); }
 .btn:disabled { opacity: .55; cursor: not-allowed; }
 .hp-on-dark { background: transparent; color: var(--cream); border-color: rgb(255 255 255 / .4); }
 .hp-on-dark:hover { background: rgb(255 255 255 / .08); color: #fff; }
-.hp-link-btn { background: none; border: 0; padding: 4px 0; font: 600 .92rem var(--font-body); color: var(--link); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.hp-link-btn { min-height: 32px; background: none; border: 0; padding: 4px 0; font: 600 .92rem var(--font-body); color: var(--link); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+@media (max-width: 700px), (pointer: coarse) { .hp-link-btn { min-height: 44px; } }
 .hp-link-btn:hover { color: var(--accent-dk); }
 .hp-danger-link { color: var(--bad-ink); }
 
@@ -289,3 +290,7 @@ fieldset legend { font: 700 1.05rem var(--font-head); padding: 0 6px; }
   .hp-facts > div { grid-template-columns: 1fr; gap: 2px; }
   .hf-item { padding: 14px; }
 }
+
+/* A wide table scrolls inside its own box, never the page. */
+.pl { grid-template-columns: minmax(0, 1fr); } .pl > *, .pl-hunter, .pl-out { min-width: 0; }
+.pl input[aria-invalid="true"], .acct-hunter input[aria-invalid="true"] { border-color: var(--bad-ink); box-shadow: 0 0 0 1px var(--bad-ink); }

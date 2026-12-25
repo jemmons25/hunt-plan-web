@@ -195,3 +195,16 @@
   .sd-table tr { padding: 12px 0; border-top: 1px solid var(--line); }
   .sd-table td, .sd-table tbody th { padding: 2px 0; border: 0; }
 }
+
+/* Party sizes and box messages in the form */
+.wp-party:empty { display: none; }
+.wp-party { display: grid; gap: 6px; }
+.wp-party .callout { margin: 0; }
+.wp-party-list { margin: 0; padding-left: 1.1em; }
+.wp-field-error { display: block; color: var(--bad-ink); font-size: .85rem; font-weight: 600; }
+.wp-hunter input[aria-invalid="true"] { border-color: var(--bad-ink); box-shadow: 0 0 0 1px var(--bad-ink); }
+/* Five-Year Plan: what it costs and an example, before the form */
+.fy-pro p { margin: 0; } .fy-pro p + p { margin-top: 8px; }
+.fy-sample { margin: 0 0 20px; padding: 6px 16px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+.fy-sample > summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 600; color: var(--link); }
+.fy-sample .table { max-width: 720px; }

@@ -151,3 +151,55 @@ test('built public planner files carry no paid field', { skip: !hasBuiltPlanner 
   }
   assert.ok(scanned > 0);
 });
+
+/* ---- the free form: nothing chosen for the hunter, plain party rules, messages instead of silent changes ---- */
+
+const planner = (systems) => ({ st: 'CO', planner: { point_systems: systems } });
+const sys = (system_id, party_rule, species = ['deer', 'elk']) => ({ system_id, kind: 'preference', agency_name: system_id, applies_to: { species, residency: 'both' }, party_rule });
+
+test('startStates: only home states and states with points are ticked, never the first three', () => {
+  const ready = [{ st: 'AK', slug: 'alaska' }, { st: 'AZ', slug: 'arizona' }, { st: 'CO', slug: 'colorado' }, { st: 'WY', slug: 'wyoming' }];
+  assert.deepEqual(L.startStates(ready, []), []);
+  assert.deepEqual(L.startStates(ready, [{ home_state: null, points: {} }]), []);
+  assert.deepEqual(L.startStates(ready, [{ home_state: 'WY', points: { CO: { X: { elk: 0 } }, OR: { 'OR-PREF': { elk: 3 } } } }]), ['colorado', 'wyoming']);
+});
+
+test('readAge: a message for what can’t be an age, never a silent change', () => {
+  assert.deepEqual(L.readAge(''), { ok: true, value: null });
+  assert.deepEqual(L.readAge('40'), { ok: true, value: 40 });
+  for (const t of ['-5', '400', '12.5', 'x']) assert.equal(L.readAge(t).ok, false, t);
+  assert.equal(L.readAge('', true).ok, false, 'a number box that holds letters reads as empty');
+});
+
+test('Colorado: the hybrid draw uses the preference points, so they are asked once and kept for both', () => {
+  const meta = planner([sys('CO-PREF-DEER-ELK-PRONGHORN-BEAR'), { ...sys('CO-HYBRID-DRAW'), kind: 'hybrid' }]);
+  const boxes = L.pointInputs(meta, { points: { CO: { 'CO-HYBRID-DRAW': { elk: 6 } } } }, 'NR', ['elk'], E.speciesMatches);
+  assert.deepEqual(boxes.map((x) => [x.system.system_id, x.species, x.value]), [['CO-PREF-DEER-ELK-PRONGHORN-BEAR', 'elk', 6]], 'an older entry kept under the hybrid draw still shows');
+  const p = L.withPoint({}, 'CO', 'CO-PREF-DEER-ELK-PRONGHORN-BEAR', 'elk', 7);
+  assert.deepEqual(p, { CO: { 'CO-PREF-DEER-ELK-PRONGHORN-BEAR': { elk: 7 }, 'CO-HYBRID-DRAW': { elk: 7 } } });
+  assert.deepEqual(L.withPoint(p, 'CO', 'CO-PREF-DEER-ELK-PRONGHORN-BEAR', 'elk', ''), {});
+  assert.deepEqual(L.withPoint({}, 'WY', 'WY-X', null, 2), { WY: { 'WY-X': 2 } });
+});
+
+test('party rules in plain words, never the record’s code word', () => {
+  for (const method of ['average', 'average_rounded', 'average_truncated', 'lowest', 'not allowed']) {
+    const w = L.partyRuleWords({ method, decimals: 0 });
+    assert.ok(w.length > 20 && !/_/.test(w), w);
+  }
+  assert.equal(L.partyRuleWords({ words: 'up to four people' }), 'Up to four people.');
+  assert.equal(L.partyRuleWords({}), '');
+  assert.equal(L.partyRuleWords({ method: 'something_new' }), '');
+});
+
+test('party sizes: the largest any drawing takes, a warning when the party is bigger, no limit invented', () => {
+  const meta = planner([sys('A', { method: 'average_rounded', max_party_size: 4 }), sys('B', { method: 'not allowed' }), sys('C', { method: 'not allowed' }, ['bighorn sheep']), sys('D', { method: 'lowest' }, ['bear']), sys('E', {}, ['turkey'])]);
+  const rows = L.partySizes(meta, ['elk', 'bighorn sheep', 'bear', 'turkey'], 5, E);
+  assert.deepEqual(rows.map((r) => [r.species, r.max, r.over]), [['elk', 4, true], ['bighorn sheep', 1, true], ['bear', null, false]]);
+  assert.equal(L.partySizes(meta, ['elk'], 4, E)[0].over, false);
+  assert.equal(L.partySizeWords(rows), 'up to 4 hunters for elk; no party applications for bighorn sheep; parties allowed (our records give no largest size) for bear');
+});
+
+test('upcomingFirst: a passed date never leads', () => {
+  const d = [{ name: 'past', apply_close: '2026-05-01' }, { name: 'none' }, { name: 'last', last_published: { apply_close: '2026-04-01' } }, { name: 'later', apply_close: '2027-06-01' }, { name: 'soon', apply_open: '2026-12-01', apply_close: '2027-01-05' }, { name: 'older', apply_close: '2025-05-01' }];
+  assert.deepEqual(L.upcomingFirst(d, '2026-12-25').map((x) => x.name), ['soon', 'later', 'last', 'none', 'past', 'older']);
+});

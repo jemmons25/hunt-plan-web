@@ -72,7 +72,7 @@
   {
     "id": "idaho-app-hunts",
     "state": "idaho",
-    "title": "ID HuntPlan hunt list (states/id/data/hunts.json, data id-2026.1-step5)",
+    "title": "ID HuntPlan hunt list (data version id-2026.1-step5)",
     "publisher": "Idaho Department of Fish and Game",
     "url": "https://github.com/jemmons25/ORHUNTPLAN/blob/b246335290f9444cbc4357bdd4eca1b1beee21bd/states/id/data/hunts.json",
     "category": "hunt-codes",
@@ -92,7 +92,7 @@
   {
     "id": "idaho-app-draw-results",
     "state": "idaho",
-    "title": "Idaho Department of Fish and Game 2026 draw results as loaded in ID HuntPlan (id_2026_bighorn_sheep_draw_odds_update.json, id_2026_black_bear_draw_odds_update.json, id_2026_moose_draw_odds_update.json, id_2026_mountain_goat_draw_odds_update.json, id_2026_nonresident_general_draw_odds.json, id_2026_pronghorn_draw_odds_update.json, id_2026_super_hunt.json, idaho_deer_2026_draw_odds_update.json, idaho_elk_2026_draw_odds_app_ready.json)",
+    "title": "Idaho Department of Fish and Game 2026 draw results as loaded in ID HuntPlan",
     "publisher": "Idaho Department of Fish and Game",
     "url": "https://github.com/jemmons25/ORHUNTPLAN/blob/b246335290f9444cbc4357bdd4eca1b1beee21bd/states/id/data",
     "category": "draw-results",
