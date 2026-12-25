@@ -1,5 +1,5 @@
 /* The 12 state pages (/<slug>/): src/charts-statepage.mjs, src/state-pages.mjs, src/pages.mjs. Site colors and fonts only. */
-.state-page .page-head { padding: 44px 0 26px; }
+.state-page .page-head { padding: 22px 0 18px; }
 .sp-top { padding: 0 0 34px; background-position: 0 -120px; }
 .sp-band { display: grid; grid-template-columns: minmax(270px, 1fr) 2.4fr; gap: 14px; }
 .sp-figs { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
@@ -21,7 +21,7 @@
 .sp-top .sp-note { margin: 14px 0 0; color: #d8d3c6; }
 @media (max-width: 1000px) { .sp-band { grid-template-columns: 1fr; } }
 @media (max-width: 620px) {
-  .state-page .page-head { padding: 30px 0 20px; }
+  .state-page .page-head { padding: 14px 0 14px; }
   .sp-figs { grid-template-columns: 1fr 1fr; gap: 10px; }
   .sp-figs > div { padding: 14px; }
   .sp-links .btn { min-height: 44px; }
@@ -53,7 +53,7 @@
 .sp-gaps { padding-left: 1.2em; }
 .sp-gaps li { margin-bottom: 8px; }
 
-.sp-points { background: var(--forest); } .sp-weighted { background: var(--accent); } .sp-random { background: #2f74b8; }
+.sp-points { background: var(--forest-mark); } .sp-weighted { background: var(--accent); } .sp-random { background: #2f74b8; }
 .sp-pools { margin: 4px 0 14px; }
 .sp-pool-bar { display: flex; gap: 2px; height: 22px; border-radius: 4px; overflow: hidden; }
 .sp-pools ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .9rem; }
@@ -61,7 +61,7 @@
 .ps-card .facts { margin-bottom: 0; border: 0; border-radius: 0; background: none; }
 .ps-card .facts-tight div { grid-template-columns: 118px 1fr; padding: 7px 0; }
 .ps-more { border-top: 1px solid var(--line); margin-top: 6px; }
-.ps-more > summary { cursor: pointer; font-weight: 600; font-size: .9rem; color: var(--forest); padding: 11px 0; }
+.ps-more > summary { cursor: pointer; font-weight: 600; font-size: .9rem; color: var(--forest-ink); padding: 11px 0; }
 @media (max-width: 560px) { .ps-card .facts.facts-tight div { grid-template-columns: 104px 1fr; gap: 10px; font-size: .95rem; } }
 @media (forced-colors: active) { .sp-pool-bar span, .sp-key { forced-color-adjust: none; } }
 

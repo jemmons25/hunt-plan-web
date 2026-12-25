@@ -26,7 +26,7 @@
 .rules-search .h-sub { margin-top: 0; }
 .rules-search-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
 .rules-search label { display: grid; gap: 4px; font-weight: 600; font-size: .9rem; }
-.rules-search input, .rules-search select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; min-width: 0; }
+.rules-search input, .rules-search select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--field); min-width: 0; }
 .rules-results { padding-left: 1.4em; margin: 8px 0 0; }
 .rules-results li { margin-bottom: 10px; }
 .rules-results .small { display: block; color: var(--muted); }
