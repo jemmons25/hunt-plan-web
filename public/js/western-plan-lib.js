@@ -120,6 +120,18 @@ export function pointInputs(meta, hunter, residency, wanted, speciesMatches, tod
   return out;
 }
 
+/** Point boxes that would read the same get what tells them apart (`sameName`): who the system is for, else its own id. */
+export function sameNames(inputs) {
+  const label = (x) => `${x.system.agency_name || x.system.system_id}|${x.species || ''}`;
+  const about = (x) => { const r = x.system.applies_to && x.system.applies_to.residency; return r && r !== 'both' ? `${r}s` : ''; };
+  return inputs.map((x) => {
+    const twins = inputs.filter((y) => label(y) === label(x));
+    if (twins.length < 2) return x;
+    const own = about(x);
+    return { ...x, sameName: own && twins.filter((y) => about(y) === own).length === 1 ? own : String(x.system.system_id) };
+  });
+}
+
 /** A copy of the hunter's points with one value set (a number 0-99) or cleared (null/''): never 0 for blank. */
 export function withPoint(points, st, systemId, species, value) {
   const p = JSON.parse(JSON.stringify(points || {}));

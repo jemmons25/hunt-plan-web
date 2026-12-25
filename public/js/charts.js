@@ -124,7 +124,7 @@ export function seasonStrip(ranges, { max = 8 } = {}) {
     const pieces = r.end - r.start >= 364 ? [[0, 364]] : b >= a ? [[a, b]] : [[a, 364], [0, b]];
     return `<li data-tip="${esc(label)}"><span class="ss-label">${esc(label)}</span><span class="ss-track">${pieces.map(([x, y]) => `<span class="ss-bar" style="left:${r2((x / 365) * 100)}%;width:${r2(((y - x + 1) / 365) * 100)}%"></span>`).join('')}</span></li>`;
   });
-  return `<div class="ch-season"><ul>${rows.join('')}</ul><div class="ss-axis" aria-hidden="true">${HUNT_YEAR.map((m) => `<span>${MONTHS[m - 1]}</span>`).join('')}</div></div>${list.length > max ? `<p class="chart-note">${list.length - max} more season dates are listed on this page.</p>` : ''}`;
+  return `<div class="ch-season"><ul>${rows.join('')}</ul><div class="ss-axis" aria-hidden="true">${HUNT_YEAR.map((m) => `<span>${MONTHS[m - 1]}</span>`).join('')}</div></div>${list.length > max ? `<p class="chart-note">${list.length - max} more ${list.length - max === 1 ? 'season is' : 'seasons are'} listed on this page.</p>` : ''}`;
 }
 
 /* ---------------------------------------------------------- tag counts -- */

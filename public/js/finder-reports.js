@@ -53,13 +53,14 @@ export function reportFits(v, [min = '', max = ''] = []) {
   return list.some((n) => (min === '' || n >= Number(min)) && (max === '' || n <= Number(max)));
 }
 
+const ONE = { applicants: 'first-choice applicant', hunters: 'hunter', sold: 'license sold', taken: 'animal taken', males: 'male taken' };
 /** "134 hunters", "21.4 / 30.1% wilderness". */
 export function reportWords(key, v) {
   const list = figures(v);
   if (!list.length || !REPORTS[key]) return '';
   const shown = list.slice(0, 4).map((n) => n.toLocaleString('en-US')).join(' / ');
   const { unit } = REPORTS[key];
-  return `${shown}${list.length > 4 ? ` and ${list.length - 4} more` : ''}${unit.startsWith('%') ? '' : ' '}${unit}`;
+  return `${shown}${list.length > 4 ? ` and ${list.length - 4} more` : ''}${unit.startsWith('%') ? '' : ' '}${list.length === 1 && list[0] === 1 ? ONE[key] || unit : unit}`;
 }
 
 /** Words for a picked range: "Hunters in the field: 10 to 200". */

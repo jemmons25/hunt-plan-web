@@ -73,7 +73,7 @@ export function speciesGroup(species) {
   const t = String(species || '').toLowerCase();
   if (!t) return null;
   for (const [group, re] of SPECIES_GROUPS) if (re.test(t)) return group;
-  return t;
+  return t.replace(/\bgeese\b/g, 'goose').replace(/\bswans\b/g, 'swan'); // the agencies print both
 }
 
 /** planner/normalize.js residencyMatches (copied unchanged). residency: "R" | "NR". */
@@ -139,12 +139,25 @@ export function monthsOf(ranges) {
   return [...months].sort((a, b) => a - b);
 }
 
+const YEAR_RANGE = /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)[a-z]*\.?\s*(\d{1,2})(?!\d)(?:,?\s+(20\d\d)\b)?(?:\s*[-–]\s*(?:(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)[a-z]*\.?\s*)?(\d{1,2})(?!\d)(?:,?\s+(20\d\d)\b)?)?/g;
 /** Seasons the agency prints only in words ("Nov 07 2026 - Jan 31 2027", "Aug 10 – Sept 20", "no closed season"). */
 export function wordRanges(text, year) {
   const t = String(text || '');
   const y = Number((/\b(20\d\d)\b/.exec(t) || [])[1]) || Number(year) || 2026;
   if (/^no closed season$/i.test(t.trim())) return [{ start: Date.UTC(y, 6, 1) / 86400000, end: Date.UTC(y + 1, 5, 30) / 86400000 }];
-  return textRanges(t.replace(/(\d{1,2}),?\s+20\d\d\b/g, '$1'), y);
+  if (!/\b20\d\d\b/.test(t)) return textRanges(t, y);
+  // A printed year belongs to the dates beside it: "Aug. 15 - Dec. 31, 2026 and Jan. 1 - Mar. 31, 2027".
+  const out = [];
+  for (const m of t.matchAll(YEAR_RANGE)) {
+    const [d1, d2] = [Number(m[2]), Number(m[5] || m[2])];
+    if (!(d1 >= 1 && d1 <= 31 && d2 >= 1 && d2 <= 31)) continue;
+    const m1 = MONTH_INDEX[m[1].toLowerCase()];
+    const m2 = m[4] ? MONTH_INDEX[m[4].toLowerCase()] : m1;
+    const y1 = Number(m[3]) || (m[6] ? Number(m[6]) - (m2 < m1 ? 1 : 0) : y);
+    const y2 = Number(m[6]) || (m2 < m1 ? y1 + 1 : y1);
+    out.push({ start: Date.UTC(y1, m1, d1) / 86400000, end: Date.UTC(y2, m2, d2) / 86400000 });
+  }
+  return out;
 }
 
 /** Seasons with both dates printed, as day ranges. */
@@ -326,7 +339,7 @@ export function fromWesternRow(row, index, state) {
     group: speciesGroup(row.species),
     weaponText: row.weapon ?? null,
     weapons: w.classes.sort(),
-    units: (row.units || []).map(String),
+    units: (row.units || []).filter((u) => u !== null && u !== undefined).map(String),
     ranges,
     months: monthsOf(ranges),
     seasonStart: ranges.length ? Math.min(...ranges.map((r) => r.start)) : null,
@@ -634,8 +647,8 @@ export function filtersToParams(f) {
   return q;
 }
 
-/** "GMU 124" → "124". */
-export const bareUnit = (x) => String(x).trim().toLowerCase().replace(/^(gmu|unit|hd|zone|area)s?\s+/, '');
+/** "GMU 124" → "124", "061" → "61". */
+export const bareUnit = (x) => String(x).trim().toLowerCase().replace(/^(gmu|unit|hd|zone|area)s?\s+/, '').replace(/^0+(?=\d)/, '');
 
 const SKIP = (reason) => ({ skip: reason });
 
@@ -852,7 +865,8 @@ export function sorterFor(f, ctx) {
     return by((F) => (nextDeadline(F, ctx.res && f.home ? ctx.res(F) : res, ctx.today) || {}).close);
   }
   const paid = (F) => (ctx.entitled && ctx.entitled(F.slug) && ctx.paid ? ctx.paid(F) : null);
-  if (ctx.fit && f.sort === 'chance') return by((F) => { const x = paid(F) ? ctx.fit(F) : null; return x ? (x.group === 'general' ? 101 : x.pct) : null; }, -1);
+  // A hunt placed by its point level, with no percent printed, sorts at the foot of its group.
+  if (ctx.fit && f.sort === 'chance') return by((F) => { const x = paid(F) ? ctx.fit(F) : null; return x ? (x.group === 'general' ? 101 : isNum(x.pct) ? x.pct : { likely: 50, possible: 25, longshot: 0 }[x.group] ?? null) : null; }, -1);
   if (ctx.fit && f.sort === 'points') {
     const need = by((F) => { const x = paid(F) ? ctx.fit(F) : null; return x && x.group === 'likely' && isNum(x.need) ? x.need : null; }, -1);
     return need;

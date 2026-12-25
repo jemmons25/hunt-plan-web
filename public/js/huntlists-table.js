@@ -36,11 +36,19 @@ export function compareRows(a, b, dir) {
   return d * dir || a.i - b.i;
 }
 const squash = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
-/** Every word of the search is somewhere in the row; a hunt number matches with or without its dashes. */
-export function matchesText(hay, id, query) {
-  const q = query.trim().toLowerCase();
-  return !q || q.split(/\s+/).every((w) => hay.includes(w)) || (squash(q).length > 1 && id.includes(squash(q)));
+const unitKey = (u) => u.toLowerCase().replace(/^(?:gmu|unit|hd|zone|area)s?\s+/, '').replace(/^0+(?=\d)/, '');
+/**
+ * Every word of the search is somewhere in the row; a hunt number matches with or without its dashes. "unit 61",
+ * "gmu 061" and "61" also find the hunts of that unit (`units`: the row's data-u).
+ */
+export function matchesText(hay, id, query, units = '') {
+  const q = query.trim().toLowerCase().replace(/\b(?:units?|gmus?|hd|zones?|areas?)\s+(?=[a-z]?\d)/g, 'unit:');
+  if (!q) return true;
+  const mine = new Set(units.split('|').filter(Boolean).map(unitKey));
+  return q.split(/\s+/).every((w) => (w.startsWith('unit:') ? mine.has(unitKey(w.slice(5))) || (!mine.size && hay.includes(w.slice(5))) : hay.includes(w) || mine.has(unitKey(w)))) || (squash(q).length > 1 && id.includes(squash(q)));
 }
+/** "0:63-91,1:100-110" → [[0, [63, 91]], [1, [100, 110]]]: the seasons of a hunt by weapon. */
+export const parseWeaponSpans = (s) => (s ? s.split(',').map((x) => { const [w, span] = x.split(':'); return [w, span.split('-').map(Number)]; }) : null);
 
 const TRACK = '#e9e1d0';
 const HOT = '#c07a24';
@@ -119,7 +127,9 @@ function start(form) {
         const w = text('w');
         return {
           tr, i: i++, spans, w, hide: false,
-          hay: [...tr.cells].map((c) => c.textContent).join(' ').toLowerCase(),
+          sw: parseWeaponSpans(tr.cells[t.at.s].dataset.sw), units: tr.cells[t.at.n].dataset.u || '',
+          // Dates and tag counts are not searched: "61" is a unit, not a number of tags.
+          hay: ['h', 'n', 'w'].map(text).join(' ').toLowerCase(),
           id: squash(text('h')),
           keys: { h: i, n: text('n'), s: seasonKey(spans), t: tagKey(tr.cells[t.at.t].dataset.t, text('t')), w: w === NONE ? null : w },
         };
@@ -135,14 +145,16 @@ function start(form) {
     sorted = $('o').value;
     const opt = $('w').selectedOptions[0];
     const weapons = opt && opt.dataset.w ? new Set(opt.dataset.w.split('|')) : null;
+    const wclass = opt && opt.dataset.c;
     const month = Number($('m').value) - 1;
     const q = $('q').value;
     let total = 0, shown = 0, undated = 0, noKey = 0;
     for (const t of tables) {
       let n = 0;
       for (const r of t.rows) {
-        const base = matchesText(r.hay, r.id, q) && (!weapons || weapons.has(r.w));
-        const ok = base && (month < 0 || r.spans.some((s) => monthSpan(s, month)));
+        const mine = weapons && wclass && r.sw ? r.sw.filter(([w]) => w === wclass).map((x) => x[1]) : null;
+        const base = matchesText(r.hay, r.id, q, r.units) && (!weapons || weapons.has(r.w) || (mine && mine.length > 0));
+        const ok = base && (month < 0 || (mine || r.spans).some((s) => monthSpan(s, month)));
         if (base && !ok && !r.spans.length) undated++;
         if (r.hide === ok) r.tr.hidden = r.hide = !ok;
         if (!ok) continue;
@@ -180,8 +192,18 @@ function start(form) {
 
   for (const t of tables) for (const th of t.heads) if (th.dataset.k === 'h') th.setAttribute('aria-sort', 'ascending');
   for (const td of document.querySelectorAll('table.hl td[data-s]')) io.observe(td);
-  // The browser puts typed filters back after Back or a reload.
-  if ($('q').value || $('w').value || $('m').value || $('o').value !== 'h1') update();
+  // A species link to a section the filters hide shows the whole list again.
+  document.addEventListener('click', (e) => {
+    const a = e.target instanceof Element && e.target.closest('.hl-index a[href^="#"]');
+    const to = a && document.getElementById(a.hash.slice(1));
+    if (!to || !(to.closest('.hl-species[hidden]') || to.classList.contains('hl-off'))) return;
+    $('q').value = $('w').value = $('m').value = '';
+    update();
+  });
+  // The browser puts typed filters back after Back or a reload, some only once the page has loaded.
+  const restore = () => { if ($('q').value || $('w').value || $('m').value || $('o').value !== sorted) update(); };
+  restore();
+  addEventListener('pageshow', restore);
 }
 
 if (typeof document !== 'undefined') {

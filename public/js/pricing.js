@@ -25,7 +25,8 @@ async function init(root) {
 
   const want = new URLSearchParams(location.search).get('state');
   const current = me && me.access && me.access.plan;
-  const included = me && me.access && me.access.states ? me.access.states : {};
+  // The western states' access is in access.western; access.states calls them coming-soon.
+  const included = me && me.access ? { ...(me.access.states || {}), ...(me.access.western || {}) } : {};
 
   const priceText = (p) => (isNum(p.price) ? p.price.toLocaleString('en-US', { style: 'currency', currency: p.currency || 'USD' }) : String(p.price));
   const per = (p) => PERIOD[p.period] || (p.period ? [String(p.period), String(p.period)] : null);
@@ -37,7 +38,8 @@ async function init(root) {
     const period = per(p);
     const featured = want && (p.states === 'all' || (Array.isArray(p.states) && p.states.includes(want)));
     const isCurrent = current && (current === p.id || current === p.title);
-    const allIncluded = Array.isArray(p.states) && p.states.length && p.states.every((s) => included[s] === 'included');
+    const covers = p.states === 'all' ? states.map((s) => s.slug) : Array.isArray(p.states) ? p.states : [];
+    const allIncluded = covers.length > 0 && covers.every((s) => included[s] === 'included');
     let cta;
     if (isCurrent || allIncluded) cta = '<p class="hp-current"><strong>✓ Included in your access.</strong> <a href="/account/#my-access">View My Access</a></p>';
     else if (p.purchaseUrl) cta = `<a class="btn btn-accent" href="${esc(p.purchaseUrl)}">Subscribe — ${esc(priceText(p))}${period ? `/${esc(period[0])}` : ''}</a>`;

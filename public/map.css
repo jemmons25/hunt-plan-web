@@ -4,11 +4,10 @@
 
 .map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px 40px; align-items: start; }
 .map-main { min-width: 0; }
-.map-side { display: grid; gap: 14px; position: sticky; top: 84px; }
+.map-side { display: grid; gap: 14px; }
 .map-lists { grid-column: 1 / -1; min-width: 0; }
 @media (max-width: 900px) {
   .map-layout { grid-template-columns: minmax(0, 1fr); }
-  .map-side { position: static; }
 }
 
 .map-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 12px; }

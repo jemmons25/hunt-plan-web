@@ -215,8 +215,9 @@ export function createTools(slug, records) {
     const queryCompact = core.normalizeSearchCode(queryText);
     const rows = HUNTS
       .filter((hunt) => hunt.species === displaySpecies)
-      // App.js passes hunt.weaponType here (not the hunt); kept as the app does it.
-      .filter((hunt) => core.weaponMatches(hunt.weaponType, secondChoiceWeapon))
+      // The app's App.js passes hunt.weaponType here, which matches no hunt once a weapon is picked; the hunt itself
+      // is what weaponMatches reads.
+      .filter((hunt) => core.weaponMatches(hunt, secondChoiceWeapon))
       .filter((hunt) => pack.isSecondChoiceViable(hunt))
       .filter((hunt) => !core.isAiExcludedHunt(hunt, hunters.filter((h) => h.selected)))
       .filter((hunt) => {

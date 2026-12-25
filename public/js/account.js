@@ -10,12 +10,14 @@ import { parseWesternSavedId, fromWesternRow, nextDeadline, deadlinesFor } from 
 
 const accountRoot = document.getElementById('account-app');
 const resetRoot = document.getElementById('reset-app');
+const PASSWORD_MIN = 8;
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : `h-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`);
+const ACCESS_LABEL = { included: 'Included', locked: 'Locked', 'coming-soon': 'Coming Soon' };
+
+// Start only after the constants above exist: initReset() uses PASSWORD_MIN at once.
 initHeader();
 if (accountRoot) initAccount(accountRoot);
 if (resetRoot) initReset(resetRoot);
-
-const PASSWORD_MIN = 8;
-const uid = () => (crypto.randomUUID ? crypto.randomUUID() : `h-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`);
 
 /* ================================================================ auth == */
 
@@ -102,7 +104,8 @@ function renderSignedOut(root, states, tab = 'in') {
   });
   root.querySelector('[data-back]').addEventListener('click', () => show('in', 'tab'));
 
-  root.addEventListener('submit', async (e) => {
+  // On the auth block, not on root: root stays in the page after signing in and holds the hunter form then.
+  root.querySelector('.acct-auth').addEventListener('submit', async (e) => {
     e.preventDefault();
     const form = e.target;
     const kind = form.dataset.form;
@@ -149,8 +152,6 @@ function fail(status, message, field) {
 }
 
 /* =========================================================== signed in == */
-
-const ACCESS_LABEL = { included: 'Included', locked: 'Locked', 'coming-soon': 'Coming Soon' };
 
 function renderSignedIn(root, me, states) {
   const { user, access = {} } = me;
@@ -203,7 +204,9 @@ function renderSignedIn(root, me, states) {
 }
 
 function accessHTML(access, states) {
-  const map = { ...(access.states || {}) };
+  // The western states' access is in access.western (docs/WESTERN-PLAN.md); access.states calls them coming-soon.
+  const western = access.western || {};
+  const map = { ...(access.states || {}), ...western };
   for (const s of states) if (!(s.slug in map)) map[s.slug] = 'locked';
   const name = (slug) => (states.find((s) => s.slug === slug) || {}).name || titleCase(slug);
   const order = { included: 0, locked: 1, 'coming-soon': 2 };
@@ -215,7 +218,7 @@ function accessHTML(access, states) {
     <tbody>${rows.map(([slug, v]) => `<tr>
       <th scope="row">${esc(name(slug))}</th>
       <td><span class="hp-access hp-access-${esc(v)}">${v === 'included' ? '✓ ' : v === 'locked' ? '🔒︎ ' : ''}${esc(ACCESS_LABEL[v] || titleCase(v))}</span></td>
-      <td>${v === 'included' ? '<a href="/billing-help/">Manage subscription</a>' : v === 'locked' ? `<a class="btn btn-sm btn-accent" href="/pricing/?state=${encodeURIComponent(slug)}">Unlock ${esc(name(slug))}</a>` : '<span class="small">Not yet available</span>'}</td>
+      <td>${v === 'included' ? '<a href="/billing-help/">Manage subscription</a>' : v === 'locked' && slug in western ? '<a href="/pricing/">See plans</a>' : v === 'locked' ? `<a class="btn btn-sm btn-accent" href="/pricing/?state=${encodeURIComponent(slug)}">Unlock ${esc(name(slug))}</a>` : '<span class="small">Not yet available</span>'}</td>
     </tr>`).join('')}</tbody></table>
     <p class="small">${access.plan ? `Current plan: <strong>${esc(access.plan)}</strong>. ` : 'No active subscription. '}${anyLocked ? 'Locked states can be unlocked from <a href="/pricing/">Pricing &amp; plans</a>. Already subscribed in the app? <a href="#apps">Link your app subscription</a>. ' : ''}Subscriptions bought in the App Store or Google Play are managed there; see <a href="/billing-help/">Subscription &amp; billing help</a>. Access can take a minute to update after a purchase.</p>`;
 }
@@ -275,6 +278,7 @@ async function initHunters(box, states) {
     return;
   }
   let profiles = listFrom(r.data, 'profiles', 'hunters').map((p) => ({ points: {}, ...p }));
+  let savedCount = profiles.length; // hunters stored on the account: removing the last one still needs a save
   const pointStates = states.filter((s) => s.hasPoints);
   const noPointStates = states.filter((s) => !s.hasPoints);
 
@@ -285,7 +289,7 @@ async function initHunters(box, states) {
         <p class="hp-status" role="status" hidden></p>
         <div class="hp-row">
           <button type="button" class="btn btn-sm hp-btn-quiet" data-add>Add hunter</button>
-          <button type="submit" class="btn btn-sm btn-accent"${profiles.length ? '' : ' hidden'}>Save hunters</button>
+          <button type="submit" class="btn btn-sm btn-accent"${profiles.length || savedCount ? '' : ' hidden'}>Save hunters</button>
         </div>
       </form>`;
     if (focusIndex !== undefined) {
@@ -374,7 +378,8 @@ async function initHunters(box, states) {
     const r = await api('/api/profile', { method: 'PUT', body: { profiles } });
     if (!r.ok) { setStatus(status, r.unauthorized ? 'Your session ended. Sign in again to save.' : r.error, 'error'); return; }
     const back = listFrom(r.data, 'profiles', 'hunters');
-    if (back.length) profiles = back.map((p) => ({ points: {}, ...p }));
+    if (back.length || !profiles.length) profiles = back.map((p) => ({ points: {}, ...p }));
+    savedCount = profiles.length;
     render();
     setStatus(box.querySelector('.hp-status'), 'Hunters saved.', 'success');
   });
@@ -391,8 +396,24 @@ async function initSaved(box, states) {
   const slugs = states.map((s) => s.slug);
   const name = (slug) => (states.find((s) => s.slug === slug) || {}).name || titleCase(slug || 'Other');
 
+  // Oregon and Idaho hunts: the name from that year's public list.
   // Western hunts (w:<slug>:<code>): name, season and next deadline from that state's public Hunt Finder list,
   // loaded once per state that has a saved hunt.
+  const loadApp = async () => {
+    const files = new Map(); // "<state>/<year>" → ids
+    for (const it of items) {
+      const id = String(it.huntId || it.id);
+      const st = stateFromId(id, slugs);
+      const m = !westernOf(it) && st && id.startsWith(`${st}-`) ? /^(\d{4})-/.exec(id.slice(st.length + 1)) : null;
+      if (m) files.set(`${st}/${m[1]}`, true);
+    }
+    await Promise.all([...files.keys()].map(async (key) => {
+      const doc = await publicList(`/data/${key}.json`);
+      if (!doc) return; // list unavailable: the saved hunt shows its number and link only
+      const rows = new Map(doc.hunts.map((h) => [h.id, h]));
+      for (const it of items) it.hunt = rows.get(it.huntId || it.id) || it.hunt;
+    }));
+  };
   const western = new Map(); // id → finder-core record, or null when the hunt is not in the list
   const westernOf = (it) => {
     const id = it.huntId || it.id;
@@ -415,9 +436,10 @@ async function initSaved(box, states) {
     }));
   }
   const today = new Date().toISOString().slice(0, 10);
-  async function westernList(slug) {
+  const westernList = (slug) => publicList(`/data/w/${encodeURIComponent(slug)}/index.json`);
+  async function publicList(path) {
     try {
-      const res = await fetch(`/data/w/${encodeURIComponent(slug)}/index.json`, { headers: { Accept: 'application/json' } });
+      const res = await fetch(path, { headers: { Accept: 'application/json' } });
       const doc = res.ok ? await res.json() : null;
       return doc && Array.isArray(doc.hunts) ? doc : null;
     } catch { return null; }
@@ -477,7 +499,7 @@ async function initSaved(box, states) {
     focusEl(box.querySelector('[data-unsave]') || box.closest('section').querySelector('h2'));
   });
   render();
-  if (items.some(westernOf)) { await loadWestern(); render(); }
+  if (items.length) { await Promise.all([loadWestern(), loadApp()]); render(); }
 }
 
 /* -------------------------------------------------------------- delete -- */
