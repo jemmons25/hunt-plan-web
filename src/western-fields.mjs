@@ -573,3 +573,11 @@ export function withheldForPro(items, paidHunt) {
     return true;
   });
 }
+
+/** Addresses the records print beside the file name, for pages kept outside the source record: { file: { url, read } }. */
+export function citedUrls(value, out = {}) {
+  if (!value || typeof value !== 'object') return out;
+  if (!Array.isArray(value) && typeof value.file === 'string' && /^https?:\/\/\S+$/.test(String(value.url || ''))) out[value.file] ||= { url: value.url, read: value.date_read || null };
+  for (const v of Object.values(value)) citedUrls(v, out);
+  return out;
+}

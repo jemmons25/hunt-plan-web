@@ -5,10 +5,10 @@
 
 Every draw event is looked up in the state's draws.json by draw id and field (date, time, zone, printed words). Every
 season event's day must be the opening or closing day of a hunt of that species in hunts.pub.json (Idaho and Oregon: in
-data/states/<state>/2026.json, where Oregon prints "Nov. 1"). And, given an .ics file of all events, each start time is
+data/states/<state>/<newest year>.json, where Oregon prints "Nov. 1"). And, given an .ics file of all events, each start time is
 worked out again with Python's own time zone tables. Exits 1 on any difference. Prints three draw events per state.
 """
-import json, re, sys
+import glob, json, re, sys
 from datetime import datetime, date, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -52,7 +52,7 @@ for e in cal['events']:
 season = {}
 for s, evs in groups.items():
     if s in ('oregon', 'idaho'):
-        hunts = [{'species': h['species'], 'text': h['details'].get('seasonDatesText') or '', 'season_dates': h['details'].get('seasonDates') or []} for h in json.load(open(f'data/states/{s}/2026.json'))['hunts']]
+        hunts = [{'species': h['species'], 'text': h['details'].get('seasonDatesText') or '', 'season_dates': h['details'].get('seasonDates') or []} for h in json.load(open(max(glob.glob(f'data/states/{s}/20[0-9][0-9].json'))))['hunts']]
     else:
         hunts = json.load(open(f'{root}/{s}/hunts.pub.json')); hunts = hunts.get('records') or hunts.get('hunts') or hunts
     for e in evs:

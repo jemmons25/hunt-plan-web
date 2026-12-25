@@ -22,6 +22,7 @@ import { SITE } from '../site.config.mjs';
 import { esc, pageHead, crumbs } from './layout.mjs';
 import { HUNTS_CSS, fmtDate } from './hunt-common.mjs';
 import { westernState } from './western-data.mjs';
+import { citedUrls } from './western-fields.mjs';
 import { CROSS_STATE, codeSlug } from './western-slugs.mjs';
 import { appData } from './guide-pages.mjs';
 import { agencyName, agencyShortName } from './western-agency.mjs';
@@ -50,9 +51,12 @@ const quote = (s) => `<q data-verbatim>${esc(s)}</q>`;
 // Data
 
 let sourcesDoc;
-function sourceFiles(slug) {
+const ownUrls = new Map();
+/** { file: { url, title } } of a state's cited files; a page kept outside the source record has its address in the cite itself. */
+export function sourceFiles(slug) {
   if (sourcesDoc === undefined) sourcesDoc = existsSync(DRAW_SOURCES) ? JSON.parse(readFileSync(DRAW_SOURCES, 'utf8')) : null;
-  return (sourcesDoc && sourcesDoc.states && sourcesDoc.states[slug] && sourcesDoc.states[slug].files) || {};
+  if (!ownUrls.has(slug)) ownUrls.set(slug, Object.fromEntries(Object.entries(citedUrls((westernState(slug) || {}).draws || [])).map(([f, x]) => [f, { url: x.url, title: null, published: null, retrieved_utc: x.read }])));
+  return { ...ownUrls.get(slug), ...((sourcesDoc && sourcesDoc.states && sourcesDoc.states[slug] && sourcesDoc.states[slug].files) || {}) };
 }
 
 // Short agency names for the calendar's narrow cells (the draw pages use the full name from the manifest).
@@ -60,6 +64,9 @@ const AGENCY_SHORT = { AK: 'ADF&G', AZ: 'AZGFD', CA: 'CDFW', CO: 'CPW', ID: 'IDF
 
 const RES_LABEL = { R: 'Residents', NR: 'Nonresidents', both: 'Residents and nonresidents' };
 export const resLabel = (r) => RES_LABEL[r] || r || '';
+
+/** Dates in a draw record that are not a date for a hunter: the day a price was read, and season tables (hunts have them). */
+export const NOT_EVENTS = /date_read$|^season_\d+_statewide\.|\.worked_out\./;
 
 /** Labels for the record's date fields, in calendar order. */
 export const DATE_FIELDS = [
@@ -171,7 +178,7 @@ export function drawDates(rec) {
     out.push({ path: path.join('.'), field: fieldKey, label, date: v.date, time: v.time || null, time_zone: v.time_zone || null, printed, notes, cites, lastPublished: lpInfo });
   };
   walk(rec, [], {});
-  return out;
+  return out.filter((d) => !NOT_EVENTS.test(d.path));
 }
 
 /**
@@ -601,6 +608,7 @@ ${pageHead('Deadlines', 'Draw deadlines in every state', `See what is open, what
   <div class="info-card dl-cal"><h3>Put the dates in your calendar</h3>
   <p>One all-day event for each published date, with the agency source in every event.</p>
   <p>${states.length ? '<a class="btn btn-sm btn-accent" href="/deadlines/all.ics" download>All states (.ics)</a>' : ''}</p>
+  <p><a class="btn btn-sm btn-ghost btn-ghost-dark" href="/calendar/">See these dates on a calendar</a></p>
   <ul class="link-list dl-ics">${icsLinks}</ul></div>
   </div>
   <h2 class="h-sub" id="dated">Every published date, in order</h2>

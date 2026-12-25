@@ -9,10 +9,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from '../site.config.mjs';
-import { drawAnchors, drawDates, drawStates, oregonRows } from './deadlines-pages.mjs';
+import { NOT_EVENTS, drawAnchors, drawDates, drawStates, oregonRows } from './deadlines-pages.mjs';
 import { finderOpen } from './finder-emit.mjs';
 import { westernSlugs, westernState } from './western-data.mjs';
 import { STATES } from './states.mjs';
+import { dataYear } from './data.mjs';
 import { fromAppHunt, isoRanges, kindGroup, speciesGroup } from '../public/js/finder-core.js';
 import { seriesOf } from '../public/js/species-dates.js';
 import { TYPE_KEYS, oregonRanges, parseClock, zoneFor } from '../public/js/calendar-core.js';
@@ -30,7 +31,7 @@ const SALE = ['leftover sale', 'first-come', 'reissue'];
 const FIELD = /^(?:last_published\.)?(apply_open|apply_close|results|buy_by|surrender_by|licenses_by|modify_withdraw_by|first_come)(?:\.last_published)?$/;
 const PART = /^(?:periods\.\d+\.(apply_open|apply_close|results)|codes\.\d+\.(deadline)|(more_dates)\.\d+)$/;
 /** Dates in a draw record that are not a date for a hunter: the day a price was read, and season tables (hunts have them). */
-export const NOT_EVENTS = /date_read$|^season_\d+_statewide\.|\.worked_out\./;
+export { NOT_EVENTS };
 
 /** 'apply_close', 'more_dates', … for a date's path in the record; null when it is not a calendar date. */
 export function fieldOf(path) {
@@ -163,7 +164,7 @@ export function seasonHunts() {
     }
   }
   for (const slug of ['idaho', 'oregon']) {
-    const file = readJson('data', 'states', slug, '2026.json');
+    const file = readJson('data', 'states', slug, `${dataYear(slug)}.json`);
     for (const h of arr(file && file.hunts)) {
       const F = fromAppHunt(h, { slug, name: slug });
       const ranges = slug === 'oregon' ? oregonRanges(h.details.seasonDatesText, h.year) : isoRanges([...arr(h.details.seasonDates), ...(arr(h.details.seasonDates).length ? [] : [{ open: h.seasonStart, close: h.seasonEnd }])]);
