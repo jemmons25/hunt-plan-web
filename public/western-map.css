@@ -1,0 +1,43 @@
+/* Unit maps of the western states (src/western-map-pages.mjs), on top of map.css. */
+.wm-controls[hidden], .wm-zoom[hidden] { display: none; }
+.wm-controls { align-items: end; }
+.wm-field { display: grid; gap: 4px; flex: 1 1 200px; max-width: 320px; }
+.wm-field label { font-weight: 600; font-size: .9rem; }
+.wm-field input, .wm-field select { font: inherit; width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); }
+#wm-status { color: var(--muted); flex-basis: 100%; min-height: 1.4em; }
+@media (max-width: 560px) { .wm-field { max-width: none; flex-basis: 100%; } }
+
+.wm-svg { user-select: none; -webkit-user-select: none; }
+.wm-svg.is-zoomed { cursor: grab; touch-action: none; }
+.statemap.wm-svg .lbl text { stroke-width: .18em; }
+.statemap.wm-svg .lbl text.is-light { fill: #fff; stroke: none; }
+.statemap.wm-svg .r.is-on path { fill: var(--pick); stroke: var(--charcoal); stroke-width: 3; }
+.statemap.wm-svg .lbl text.is-on { fill: #fff; stroke: var(--charcoal); }
+.wm-zoom { display: flex; justify-content: flex-end; gap: 6px; margin: 0 0 8px; }
+.wm-zoom button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font: 700 1.05rem var(--font-body); cursor: pointer; }
+.wm-zoom button[data-zoom="all"] { font-size: .85rem; }
+.wm-zoom button:disabled { opacity: .5; cursor: default; }
+
+.wm-panel h2, .wm-missing h2 { font-size: 1.25rem; margin: 0 0 6px; }
+.wm-panel:focus { outline: none; }
+.wm-panel ul { list-style: none; margin: 8px 0; padding: 0; }
+.wm-panel li a { display: flex; justify-content: space-between; gap: 12px; min-height: 44px; align-items: center; border-top: 1px solid var(--line); }
+.wm-panel li span { font-weight: 400; color: var(--muted); white-space: nowrap; }
+.wm-panel summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.wm-panel details p { font-size: .88rem; max-height: 260px; overflow: auto; }
+.wm-panel details a, .wm-panel p a { display: inline; }
+.wm-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.wm-btns button { min-height: 44px; }
+.wm-panel .small { color: var(--muted); }
+.wm-missing { margin-bottom: 24px; max-width: 760px; }
+.wm-missing .btn { display: inline-block; padding: 10px 16px; }
+.wm-list li.is-on > * { border-color: var(--charcoal); box-shadow: inset 0 0 0 1px var(--charcoal); }
+.wm-states { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+
+/* Small map on a hunt page: unitMapSVG(). */
+.wm-loc { margin: 0; max-width: 320px; }
+.wm-loc svg { display: block; width: 100%; height: auto; max-height: 260px; }
+.wm-loc-bg { fill: #cfc9ba; stroke: #f3eee1; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.wm-loc-on { fill: var(--accent); stroke: var(--charcoal); stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.wm-loc figcaption { margin-top: 6px; font-size: .9rem; font-weight: 600; }
+.wm-loc figcaption .small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; }
