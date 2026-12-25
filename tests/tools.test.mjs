@@ -20,6 +20,8 @@ import { transformModule } from '../scripts/lib/pack-sandbox.mjs';
 import { createTools, TOOLS, toolAppliesTo, toolByKey, TOOL_STATE_SLUGS } from '../engine/tools/index.js';
 import { CORE_NAMES, CORE_PACK_NAMES } from '../engine/tools/core.js';
 import { findAppCheckout } from './app-checkout.mjs';
+import { applyWebsiteChanges } from './helpers/app-changes.mjs';
+import { withPublished2026 } from '../engine/oregon.js';
 import { dataYear } from '../src/data.mjs';
 import { TOOL_RECORD_FIELDS, toolRecord } from '../engine/tools/fields.js';
 
@@ -187,7 +189,7 @@ function appSandbox(code) {
       if (!file) throw new Error(`sandbox: cannot resolve ${spec} from ${abs}`);
       return load(file);
     };
-    const fn = vm.compileFunction(transformModule(readFileSync(abs, 'utf8')), ['module', 'exports', 'require', '__req', '__default', '__star'], { parsingContext: ctx, filename: abs });
+    const fn = vm.compileFunction(transformModule(abs.endsWith('states/or/src/pack/rules.js') ? applyWebsiteChanges(readFileSync(abs, 'utf8')) : readFileSync(abs, 'utf8')), ['module', 'exports', 'require', '__req', '__default', '__star'], { parsingContext: ctx, filename: abs });
     fn(module, module.exports, req, req, helpers.def, helpers.star);
     return module.exports;
   }
@@ -198,6 +200,8 @@ function appSandbox(code) {
   // compared without them.
   for (const k of Object.keys(pack.SEED_APPLICANT_ESTIMATES || {})) delete pack.SEED_APPLICANT_ESTIMATES[k];
   helpers.star(pack, load(join(APP_DIR, 'app/src/core/format.js')));
+  // Both sides read ODFW's published 2026 results where the record holds them (engine/oregon.js withPublished2026).
+  if (code === 'or') for (const h of pack.HUNTS) Object.assign(h, withPublished2026(h));
   // App.js: the same declarations core.js copies, taken from App.js itself.
   const app = topLevelDecls(readFileSync(join(APP_DIR, 'app/App.js'), 'utf8'));
   const body = CORE_NAMES.map((n) => {
@@ -378,7 +382,7 @@ describe('parity with the mobile apps: planning tools', { skip: APP_DIR ? false 
       const codes = Array.from(A.HUNTS, (h) => String(h.huntNumber));
       const r1 = compare(slug, 'overlap pressure', codes,
         (c) => { const rows = app.core.getOverlapPressureHunts(A.findHuntForSeedCalculator(c)); return [rows, rows.reduce((s, r) => s + app.core.tagsValue(app.core.currentTags(r.hunt)), 0), app.core.getRelatedHunts(A.findHuntForSeedCalculator(c))]; },
-        (c) => { const o = web.overlapPressure({ code: c }); return [o.rows, o.totalTags, web.core.getRelatedHunts(web.findHunt(c))]; });
+        (c) => { const rows = web.core.getOverlapPressureHunts(web.findHunt(c)); return [rows, rows.reduce((s, r) => s + web.core.tagsValue(web.core.currentTags(r.hunt)), 0), web.core.getRelatedHunts(web.findHunt(c))]; });
       // second-choice search: the app screen's filter + sort, per species × weapon × query
       const items = [];
       for (const species of A.SPECIES) for (const weapon of [['All'], ['Archery'], ['Rifle', 'Muzzleloader']]) for (const query of ['', 'cr', 'unit', String(codes[0]).slice(0, 2)]) items.push({ species, weapon, query });

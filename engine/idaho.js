@@ -13,6 +13,10 @@ import {
   computeOdds,
   classifyByOdds,
   isOpenTo,
+  isAgeEligible,
+  youthNote,
+  huntIdOf,
+  speciesKey,
   residencyOf,
   rankHunts,
   filterByGoals,
@@ -33,7 +37,27 @@ export const IDAHO_RULES = Object.freeze({
   hasPoints: false,
   /** Hunt choices HuntPlan offers per controlled-hunt application (first + second). Verify with IDFG — choice rules differ by species/period. */
   maxChoices: 2,
+  /** Youth-only controlled hunts: hunters 9 to 17 may apply, and must be 10 to 17 during the hunt (IDFG Big Game 2026, p. 95). */
+  youthAges: Object.freeze({ min: 9, max: 17 }),
 });
+
+const ONE_APPLICATION = new Set(['moose', 'bighorn sheep', 'mountain goat', 'grizzly bear']);
+const detail = (hunt, key) => hunt?.[key] ?? hunt?.details?.[key];
+const isOneApplication = (hunt) => ONE_APPLICATION.has(speciesKey(hunt?.species));
+const isExempt = (hunt) => ['black bear', 'gray wolf', 'turkey'].includes(speciesKey(hunt?.species))
+  || detail(hunt, 'isExtraTagHunt') === true || /unlimited/i.test(String(detail(hunt, 'tagsAuthorized2026') ?? ''));
+
+/**
+ * Whether one hunter may apply for both hunts in the same year. IDFG Big Game 2026 Seasons & Rules p. 109: "A person who
+ * applied for a bighorn sheep, mountain goat, or moose controlled hunt may not apply for any other controlled hunt in the
+ * same year in the first application period, except ... unlimited, extra deer, extra elk, extra pronghorn, black bear,
+ * turkey, or a designated depredation hunt." (IDAPA 13.01.04.320.11.a adds gray wolf.)
+ */
+export function canApplyForBoth(a, b) {
+  if (isOneApplication(a)) return isExempt(b);
+  if (isOneApplication(b)) return isExempt(a);
+  return true;
+}
 
 /** Historical odds in the hunter's residency pool. No points involved. */
 export function drawOdds(hunt, hunter) {
@@ -93,14 +117,19 @@ export function recommend(hunts, hunter, goals = {}) {
   ];
   if (!residency) return { choices: [], notes: [...notes, 'Set hunter residency to get recommendations.'] };
 
-  const ranked = rankHunts(filterByGoals(hunts, goals).filter((h) => isOpenTo(h, residency)), hunter, adapter);
   const targets = targetIdsFor(goals, STATE);
+  const pool = filterByGoals(hunts, goals).filter((h) => isOpenTo(h, residency) && (targets.has(huntIdOf(h)) || isAgeEligible(h, hunter, IDAHO_RULES.youthAges)));
+  notes.push(...youthNote(hunts, hunter, IDAHO_RULES.youthAges));
+  const ranked = rankHunts(pool, hunter, adapter);
   const highOdds = ranked.filter((r) => r.classification === 'realistic' || r.classification === 'stretch');
   const longShots = ranked.filter((r) => r.classification === 'long-shot');
   const choices = [];
   const used = new Set();
+  const picked = [];
+  const fits = (r) => !used.has(r.huntId) && picked.every((h) => canApplyForBoth(h, r.hunt));
   const push = (row, role, reason) => {
     if (!row || used.has(row.huntId)) return;
+    picked.push(row.hunt);
     choices.push({ huntId: row.huntId, role, reason });
     used.add(row.huntId);
   };
@@ -109,12 +138,18 @@ export function recommend(hunts, hunter, goals = {}) {
   if (target) push(target, 'first', `Your goal hunt (${target.classification}). ${target.basis}`);
   if (goals.preferLongShot && !target) push(longShots[0], 'first', `Long-shot first choice by preference. ${longShots[0]?.basis ?? ''}`.trim());
   const firstTaken = choices.length > 0;
-  const backup = highOdds.find((r) => !used.has(r.huntId));
+  const backup = highOdds.find(fits);
   push(backup, firstTaken ? 'second' : 'first', `${firstTaken ? 'Higher-odds backup' : 'Best historical odds that fit your goals'}: ${backup?.basis ?? ''}`);
 
   const n = isNum(goals.longShots) ? Math.max(0, goals.longShots) : 1;
-  longShots.filter((r) => !used.has(r.huntId)).slice(0, n)
-    .forEach((r) => push(r, 'long-shot', `Long-shot alternative (e.g. another species or a future year). ${r.basis}`));
+  for (let i = 0; i < n; i++) {
+    const r = longShots.find(fits);
+    if (!r) break;
+    push(r, 'long-shot', `Long-shot application. ${r.basis}`);
+  }
+  if (ranked.some((r) => isOneApplication(r.hunt))) {
+    notes.push('Applying for moose, bighorn sheep or mountain goat rules out most other Idaho controlled hunts that year, so this plan never mixes them. Unlimited, extra-tag and black bear hunts are still allowed (IDFG Big Game 2026, p. 109).');
+  }
 
   if (!choices.length) notes.push('No hunts with usable data matched your goals — Data Coming Soon.');
   return { choices, notes };

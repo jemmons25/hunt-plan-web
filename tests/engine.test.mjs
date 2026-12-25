@@ -393,6 +393,7 @@ import { fileURLToPath } from 'node:url';
 import * as orEngine from '../engine/oregon.js';
 import * as idEngine from '../engine/idaho.js';
 import { findAppCheckout } from './app-checkout.mjs';
+import { applyWebsiteChanges } from './helpers/app-changes.mjs';
 import { dataYear } from '../src/data.mjs';
 
 const HERE = pathDirname(fileURLToPath(import.meta.url));
@@ -419,7 +420,8 @@ function loadAppRules(pack) {
     vm.runInContext(`(function(module, exports){${read(pluginPath)}\n})`, ctx)(m, m.exports);
     Object.assign(plugin, m.exports);
   }
-  const rules = esmToScript(read(`states/${pack}/src/pack/rules.js`));
+  const source = read(`states/${pack}/src/pack/rules.js`);
+  const rules = esmToScript(pack === 'or' ? applyWebsiteChanges(source) : source);
   const factory = vm.runInContext(
     `(function(require, formatChance, formatPercent, getSelectedHunterObjects, pointValue, POINT_KEYS, HUNTS){${rules.body}\nreturn {${rules.names.join(',')}};})`,
     ctx,
@@ -435,7 +437,9 @@ function parity(pack, slug, engine) {
   const byNumber = new Map(web.map((h) => [String(h.details.huntNumber), h]));
   let checks = 0;
   const mismatches = [];
-  for (const appHunt of appHunts) {
+  for (const raw of appHunts) {
+    // Both sides read ODFW's published 2026 results where the record holds them (engine/oregon.js withPublished2026).
+    const appHunt = engine === orEngine ? orEngine.withPublished2026(raw) : raw;
     const h = byNumber.get(String(appHunt.huntNumber));
     if (!h) { mismatches.push({ hunt: appHunt.huntNumber, why: 'missing on website' }); continue; }
     const table = engine.oddsTable(h);
