@@ -990,7 +990,12 @@ async function init(root) {
       return { sort: first.sort, html: `<li><a class="hf-dates-st" href="/${esc(slug)}/draws/">${esc(stateName(slug))}</a>${line(first)}${more.length ? `<details data-state="${esc(slug)}"${open.includes(slug) ? ' open' : ''}><summary>${more.length} more</summary>${more.map(line).join('')}</details>` : ''}</li>` };
     }).filter(Boolean).sort((a, b) => a.sort.localeCompare(b.sort));
     if (!lines.length) return;
-    datesBox.innerHTML = `<h2 id="hf-dates-h">${esc(cap(f.species))} deadlines</h2><ul>${lines.map((l) => l.html).join('')}</ul><p><a href="/deadlines/?species=${encodeURIComponent(f.species)}">Every ${esc(f.species)} date</a> · <a href="/plan/">Prices and a plan for the years ahead</a></p>`;
+    const body = `<ul>${lines.map((l) => l.html).join('')}</ul><p><a href="/deadlines/?species=${encodeURIComponent(f.species)}">Every ${esc(f.species)} date</a> · <a href="/plan/">Prices and a plan for the years ahead</a></p>`;
+    const title = `<h2 id="hf-dates-h">${esc(cap(f.species))} deadlines</h2>`;
+    // Many states make a long list, so it stays folded and the hunts come first.
+    datesBox.innerHTML = lines.length > 3
+      ? `<details class="hf-dates-all" data-state="all"${open.includes('all') ? ' open' : ''}><summary>${title}<span>${lines.length} states</span></summary>${body}</details>`
+      : `${title}${body}`;
     datesBox.hidden = false;
   }
 
@@ -1599,7 +1604,7 @@ async function init(root) {
     if (e.target.closest('[data-states-all]')) { pickStates(slugs); return; }
     if (e.target.closest('[data-states-none]')) { pickStates([]); return; }
     if (e.target.closest('[data-unpublished]')) { f.unpublished = !f.unpublished; writeForm(); render(); return; }
-    if (e.target.closest('[data-go]')) { focusEl(count); return; }
+    if (e.target.closest('[data-go]')) { count.focus({ preventScroll: true }); count.scrollIntoView({ block: 'start' }); return; }
     if (e.target.closest('[data-more]')) { showMore(); return; }
     if (e.target.closest('[data-close]')) { closeDetail(); return; }
     if (e.target.closest('[data-retry]')) { load(); return; }
