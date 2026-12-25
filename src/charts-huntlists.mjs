@@ -10,6 +10,8 @@
 import { esc, isBlank, num, plural, NOT_PUBLISHED } from './hunt-html.mjs';
 import { WEAPONS, WEAPON_WORDS, isoRanges, textRanges, weaponClasses, fromAppHunt } from '../public/js/finder-core.js';
 import { HUNT_YEAR, MONTHS, MONTH_NAMES, chartCard, heatKey, heatStep, heatTable, tagBins, tagColumns } from '../public/js/charts.js';
+import { seasonRanges } from '../public/js/compare-core.js';
+import { cancelledOf, seasonRows } from '../public/js/hunt-terms.js';
 import { monthSpan } from '../public/js/huntlists-table.js';
 
 export const LIST_STYLES = ['/hunts.css', '/charts.css', '/huntlists.css'];
@@ -93,7 +95,7 @@ function facts({ rows, weapon, tagKey, tags, current }) {
 }
 
 export function westernFacts(h) {
-  const list = (Array.isArray(h.season_dates) ? h.season_dates : []).filter((r) => r && (r.open || r.close || !isBlank(r.text)));
+  const list = (cancelledOf(h) ? [] : seasonRows(h)).filter((r) => r && (r.open || r.close || !isBlank(r.text)));
   const rows = list.map((r) => {
     const iso = isoRanges([r]);
     // An opening date with no closing date still sorts; it is drawn as nothing.
@@ -107,10 +109,11 @@ export function westernFacts(h) {
 /** Oregon and Idaho. `s` = the state, `weapon` = the weapon as the page prints it, `tagText` = the tags as printed. */
 export function appFacts(h, s, { weapon, tagText }) {
   const rec = fromAppHunt(h, s);
+  const ranges = seasonRanges(rec);
   const list = (h.details && Array.isArray(h.details.seasonDates) ? h.details.seasonDates : []).filter(Boolean);
   const rows = list.length
     ? list.map((r) => ({ ranges: isoRanges([r]).length ? isoRanges([r]) : null, weapons: rowWeapons(r, weapon, false) }))
-    : rec.ranges.length ? [{ ranges: rec.ranges, weapons: words(weapon) }] : [];
+    : ranges.length ? [{ ranges, weapons: words(weapon) }] : [];
   return facts({ rows, weapon, tagKey: tagKeyOf(tagText), tags: typeof rec.tags.total === 'number' ? rec.tags.total : null, current: true });
 }
 

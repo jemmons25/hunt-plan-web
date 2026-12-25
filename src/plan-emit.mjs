@@ -9,13 +9,13 @@
 //   dist/data/w/<slug>/planner/pub-<g>-<n>.json      public  { hunts: [...] } the group's hunts without paid fields
 //   dist/_data/w/<slug>/planner/paid-<g>-<n>.json    blocked { hunts: { <record_id>: { odds, features } }, history: [] }
 //                                                            served only by GET /api/w/planner to entitled users
-//   dist/_data/w/<slug>/planner/index.json           blocked { groups: { <file>: { group, paid: n } } }
+//   dist/_data/w/<slug>/planner/index.json           blocked { groups: { <file>: { group, paid: n } }, draw_results?: { <draw_id>: … } }
 // Every file stays under PART_BYTES (Cloudflare Pages serves files up to 25 MiB; big groups such as Colorado elk
 // are split into parts). With HUNTPLAN_REQUIRE_WESTERN=1 (CI) a missing cache fails the build.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { CROSS_STATE } from './western-slugs.mjs';
-import { withheldCollector, withheldTexts, withholdPaidText } from './western-fields.mjs';
+import { splitDrawResults, withheldCollector, withheldTexts, withholdPaidText } from './western-fields.mjs';
 import { proHolds, textFilter, washingtonResults, westernState } from './western-data.mjs';
 import { agencyName } from './western-agency.mjs';
 import { washingtonHarvest } from './washington-harvest.mjs';
@@ -90,7 +90,10 @@ export function emitPlanner(out, { cache = PLANNER_CACHE, require = process.env.
       groups[g] = { file: info.file, hunts: info.hunts, pub: pubParts.length, paid: paidParts.length };
       paidIndex[info.file] = { group: g, paid: paidParts.length };
     }
-    const { groups: _g, ...rest } = meta;
+    const { groups: _g, ...all } = meta;
+    // A drawing's own results (Idaho Super Hunt entries and tags drawn) stay on the blocked side, with the paid parts.
+    const { draws, results } = splitDrawResults(all.draws);
+    const rest = all.draws ? { ...all, draws } : all;
     // The agency's name where the site writes it (meta.agency, meta.planner.agency) is the profile's
     // (src/western-agency.mjs); computed_label is the engine's label and stays as it is.
     const pubMeta = pubText(rest);
@@ -100,7 +103,7 @@ export function emitPlanner(out, { cache = PLANNER_CACHE, require = process.env.
       const lost = kept.items.filter((w) => !withheldTexts(w).every((t) => proHolds(slug, t)));
       if (lost.length) throw new Error(`emitPlanner: ${slug}: ${lost.length} withheld planner text(s) that no hunt's Pro section holds, e.g. ${JSON.stringify(lost[0]).slice(0, 300)}`);
     }
-    writeJson(join(paidBase, 'index.json'), { slug, st: meta.st, groups: paidIndex });
+    writeJson(join(paidBase, 'index.json'), { slug, st: meta.st, groups: paidIndex, ...(Object.keys(results).length ? { draw_results: results } : {}) });
     files += 2;
     index.states[slug] = { st: meta.st, name, agency: agencyName(slug, meta.agency), hunts: (meta.order || []).length, groups: Object.fromEntries(Object.entries(groups).map(([g, x]) => [g, { file: x.file, hunts: x.hunts }])) };
   }

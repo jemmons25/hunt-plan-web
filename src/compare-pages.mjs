@@ -9,6 +9,8 @@ import { finderStates } from './finder-states.mjs';
 import { textFilter, westernState } from './western-data.mjs';
 import { withholdPaidText } from './western-fields.mjs';
 import { codeSlug, WESTERN } from './western-slugs.mjs';
+import { cancelledOf, closedTo, legalAnimal, obtainOf, obtainWords, seasonRows, youthWords } from '../public/js/hunt-terms.js';
+import { seasonParts } from './western-hunt-render.mjs';
 import { appHuntNumber, huntNumber } from './hunt-top.mjs';
 
 const APPS = ['oregon', 'idaho'];
@@ -24,14 +26,39 @@ function shelf() {
 /** 0 = the agency prints this number, 1 = listed under this name, 2 = the agency prints no number. */
 const numberOf = (n) => [String(n.number || n.label), n.number ? 0 : n.none ? 2 : 1];
 
+/** What a hunt's list row can't say: every open window, words for dates, cancelled, no drawing, the legal animal. */
+function moreOf(h) {
+  const cancelled = cancelledOf(h);
+  const parts = seasonParts(h);
+  const ranges = seasonRows(h).filter((r) => r.open && r.close).map((r) => [r.open, r.close]);
+  const legal = legalAnimal(h);
+  const obtain = { R: obtainOf(h, 'R'), NR: obtainOf(h, 'NR') };
+  const closed = closedTo(h);
+  const youth = youthWords(h);
+  const out = {
+    ...(cancelled ? { cancelled: cancelled.text } : {}),
+    ...(parts.length > 1 || seasonRows(h).some((r) => r.note) ? { season: parts, ranges } : {}),
+    ...(legal ? { legal } : {}),
+    ...(obtain.R || obtain.NR ? { obtain: Object.fromEntries(Object.entries(obtain).filter(([, o]) => o).map(([r, o]) => [r, obtainWords(o)])) } : {}),
+    ...(closed.R ? { closedR: true } : {}),
+    ...(youth ? { youth } : {}),
+  };
+  return Object.keys(out).length ? out : null;
+}
+/** The state's draw records in short, for the same deadline the hunt page shows (public/js/hunt-deadline.js). */
+const drawsOf = (draws) => draws.map((d) => ({
+  draw_id: d.draw_id, name: d.name, kind: d.kind, residency: d.residency, season_year: d.season_year,
+  apply_close: d.apply_close && (d.apply_close.date || d.apply_close.as_printed) ? { date: d.apply_close.date ?? null, time: d.apply_close.time ?? null, time_zone: d.apply_close.time_zone ?? null, ...(d.apply_close.date ? {} : { as_printed: String(d.apply_close.as_printed).slice(0, 80) }) } : null,
+}));
+
 /** One state's file. rows: [{ code, number, kind, name, species, bag, src: { file, page, url, title } }]. */
-export function factsDoc(slug, rows) {
+export function factsDoc(slug, rows, { draws = null } = {}) {
   const species = shelf();
   const bags = shelf();
   const sources = shelf();
   const hunts = {};
-  for (const r of rows) hunts[r.code] = [r.number, r.kind, r.name, species.put(r.species), bags.put(r.bag), sources.put(r.src), r.page ?? null];
-  return { slug, species: species.list, bags: bags.list, sources: sources.list, hunts };
+  for (const r of rows) hunts[r.code] = [r.number, r.kind, r.name, species.put(r.species), bags.put(r.bag), sources.put(r.src), r.page ?? null, ...(r.more ? [r.more] : [])];
+  return { slug, species: species.list, bags: bags.list, sources: sources.list, ...(draws ? { draws } : {}), hunts };
 }
 
 export function westernRows(slug) {
@@ -47,7 +74,7 @@ export function westernRows(slug) {
     // The hunt's own bag words, or each area line's when they differ. Agency text with a paid figure in it stays out.
     const words = [h.bag_limit, ...(h.bag_limit ? [] : (h.lines || []).map((l) => l.bag_limit))].filter((x) => typeof x === 'string' && x.trim());
     const bag = withholdPaidText(slug, { bag: [...new Set(words.map(clean))].join('; ') }, hide).bag;
-    return { code: h.code, number, kind, name: clean(h.name || h.hunt_id), species: h.species || '', bag: typeof bag === 'string' ? bag : '', src: f && f.url ? { url: f.url, title: clean(f.title || src.file) } : null, page: src.page ?? null };
+    return { code: h.code, number, kind, name: clean(h.name || h.hunt_id), species: h.species || '', bag: typeof bag === 'string' ? bag : '', src: f && f.url ? { url: f.url, title: clean(f.title || src.file) } : null, page: src.page ?? null, more: moreOf(h) };
   });
 }
 function appRows(out, slug) {
@@ -70,7 +97,7 @@ export function emit(out) {
   for (const slug of [...APPS, ...WESTERN.map((w) => w.slug)]) {
     const rows = APPS.includes(slug) ? appRows(out, slug) : westernRows(slug);
     if (!rows.length) continue;
-    writeFileSync(join(dir, `${slug}.json`), JSON.stringify(factsDoc(slug, rows)));
+    writeFileSync(join(dir, `${slug}.json`), JSON.stringify(factsDoc(slug, rows, { draws: APPS.includes(slug) ? null : drawsOf(westernState(slug).draws || []) })));
     codes[slug] = rows.map((r) => [r.code, r.number, r.name, r.species]);
   }
   writeFileSync(join(dir, 'codes.json'), JSON.stringify(codes));

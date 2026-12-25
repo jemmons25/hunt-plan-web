@@ -43,6 +43,7 @@ import { washingtonHarvest, washingtonIndex } from './washington-harvest.mjs';
 import { wyomingHarvest } from './wyoming-harvest.mjs';
 import {
   holdsPaidLine, huntListingRows, huntRefs, normText, numberTokens, paidTextIndex, proShownTexts, withheldCollector, withheldTexts, withholdPaidText,
+  freeOddsNotes, splitDrawResults,
 } from './western-fields.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -120,7 +121,7 @@ export function westernState(slug, { includeIdahoHunts = false } = {}) {
         const hunts = doc.hunts.map((h) => {
           const before = { ...f.stats };
           const c = withheldCollector();
-          const out = withholdPaidText(slug, h, { ...f, success: true, onWithhold: c.onWithhold });
+          const out = freeOddsNotes(withholdPaidText(slug, h, { ...f, success: true, onWithhold: c.onWithhold }));
           if (f.stats.lines !== before.lines || f.stats.texts !== before.texts) f.stats.hunts = (f.stats.hunts || 0) + 1;
           if (c.items.length) f.withheld.hunts.set(h.code, c.items);
           // tags_as_printed is only the agency's word for an unlimited tag count ("Unlimited", "UNL"), as
@@ -151,7 +152,7 @@ export function westernState(slug, { includeIdahoHunts = false } = {}) {
       lazy(o, 'hunts', () => pub().hunts);
       lazy(o, 'unattachedLines', () => pub().unattachedLines || []);
     }
-    lazy(o, 'draws', () => records('draws.json'));
+    lazy(o, 'draws', () => splitDrawResults(records('draws.json')).draws);
     lazy(o, 'regulations', () => records('regulations.json'));
     lazy(o, 'glossary', () => records('glossary.json'));
     lazy(o, 'drawSystemsText', () => load(slug, 'drawSystemsText', () => readCache(slug, 'draw-systems.md', false) || null));

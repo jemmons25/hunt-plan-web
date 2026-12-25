@@ -29,10 +29,19 @@ export const PUBLIC_DETAIL_FIELDS = new Set([
 export const PUBLIC_DETAIL_PATTERNS = [/^(?:tagsAuthorized|residentTags|nonResidentTags|privateLandWarning|areaChangedFor)\d{4}$/];
 export const isPublicDetail = (k) => PUBLIC_DETAIL_FIELDS.has(k) || PUBLIC_DETAIL_PATTERNS.some((re) => re.test(k));
 
+/** Last year's point figures in Oregon's old-hunt notes ("old pts 5", oldPointLabel) are Pro: they are taken out here. */
+const POINT_KEY = /point/i;
+const freeOf = (v) => (Array.isArray(v) ? v.map(freeOf) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([k]) => !POINT_KEY.test(k)).map(([k, x]) => [k, freeOf(x)])) : v);
+function freeLegacy(k, v) {
+  if (k === 'legacyHunts') return freeOf(v);
+  const text = String(v ?? '').replace(/,?\s*old pts?\s+[^,;)]*/gi, '').replace(/\s*\(\s*\)/g, '');
+  return /\bp(?:oin)?ts?\b/i.test(text) ? null : text;
+}
+
 export function publicDetails(details) {
   const out = {};
   if (!details || typeof details !== 'object') return out;
-  for (const [k, v] of Object.entries(details)) if (isPublicDetail(k)) out[k] = v;
+  for (const [k, v] of Object.entries(details)) if (isPublicDetail(k)) out[k] = k === 'legacyHunts' || k === 'legacySummary' ? freeLegacy(k, v) : v;
   return out;
 }
 

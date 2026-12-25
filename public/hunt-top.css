@@ -56,3 +56,11 @@
   .cost-seg { width: 100%; }
   .cost-who { flex: 1; padding: 6px 12px; }
 }
+
+/* Several open windows in one tile, one to a line; a cancelled hunt's notice (src/charts-huntpage.mjs, src/hunt-top.mjs). */
+.glance-v.is-list { font-size: 1rem; }
+.glance-line { display: block; }
+.glance-line + .glance-line { margin-top: 4px; }
+.hunt-cancelled { border-left-color: var(--accent); }
+.hunt-main > .wm-loc { margin: 0 0 20px; }
+.cost-extra { margin: 10px 0 0; }

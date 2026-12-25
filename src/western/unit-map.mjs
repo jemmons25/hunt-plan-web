@@ -3,6 +3,9 @@
 import { SHAPES } from './unit-map-shapes.mjs';
 import { esc } from '../hunt-html.mjs';
 
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const monthOf = (d) => { const m = /^(\d{4})-(\d{2})/.exec(String(d)); return m ? `${MONTHS[m[2] - 1]} ${m[1]}` : String(d); };
+
 /** True when a western state's unit outlines are loaded. */
 export const hasUnitMap = (slug) => Object.hasOwn(SHAPES, slug);
 
@@ -41,5 +44,5 @@ export function unitMapSVG(slug, units, { code = '' } = {}) {
   const words = `${ids.length === 1 ? 'Unit' : 'Units'} ${ids.join(', ')}`;
   const href = `/${slug}/map/?${code ? `hunt=${encodeURIComponent(code)}` : `unit=${encodeURIComponent(ids[0])}`}`;
   const rest = Object.keys(paths).filter((id) => !on.has(id)).map((id) => paths[id]).join('');
-  return `<figure class="wm-loc"><a href="${esc(href)}"><svg viewBox="-6 -6 ${width + 12} ${height + 12}" role="img" aria-label="${esc(words)} on the state map"><path class="wm-loc-bg" d="${rest}"/><path class="wm-loc-on" d="${ids.map((id) => paths[id]).join('')}"/></svg></a><figcaption>${esc(words)}<span class="small">Simplified ${esc(String(published).slice(0, 4))} agency outlines, for planning only. A hunt can be open in only part of a unit. <a href="${esc(href)}">Open the unit map</a></span></figcaption></figure>`;
+  return `<figure class="wm-loc"><a href="${esc(href)}"><svg viewBox="-6 -6 ${width + 12} ${height + 12}" role="img" aria-label="${esc(words)} on the state map"><path class="wm-loc-bg" d="${rest}"/><path class="wm-loc-on" d="${ids.map((id) => paths[id]).join('')}"/></svg></a><figcaption>${esc(words)}<span class="small">Simplified from the agency’s unit map file of ${esc(monthOf(published))}, for planning only. A hunt can be open in only part of a unit. <a href="${esc(href)}">Open the unit map</a></span></figcaption></figure>`;
 }

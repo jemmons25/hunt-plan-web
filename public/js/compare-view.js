@@ -17,7 +17,7 @@ export function seasonChart(t, list) {
   const css = (x) => `left:${x.left}%;width:${x.width}%`;
   const step = t.months.length > 18 ? 3 : t.months.length > 9 ? 2 : 1;
   const wide = new Set(t.months.map((m) => m.year)).size > 1;
-  const axis = `<span class="tl-axis" aria-hidden="true">${t.months.map((m, i) => `<i style="${css(m)}">${i % step ? '' : `${m.label}${wide && (i === 0 || m.label === 'Jan' || (i >= step && t.months[i - step].year !== m.year)) ? ` ’${String(m.year).slice(2)}` : ''}`}</i>`).join('')}</span>`;
+  const axis = `<span class="tl-axis" aria-hidden="true">${t.months.map((m, i) => `<i style="${css(m)}">${i % step ? '' : `${m.label}${wide && (i === 0 || m.label === 'Jan' || (i >= step && t.months[i - step].year !== m.year)) ? `<span class="tl-y"> ’${String(m.year).slice(2)}</span>` : ''}`}</i>`).join('')}</span>`;
   const grid = t.months.slice(1).map((m) => `<i class="tl-month" style="left:${m.left}%"></i>`).join('');
   const rows = t.rows.map((bars, k) => {
     const h = list[k];

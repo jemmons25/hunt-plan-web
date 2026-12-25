@@ -19,7 +19,7 @@ export function residencyHere(st, profile, choice) {
 }
 
 function initCost(card, st) {
-  const state = { residency: residencyHere(st, readJson(LOCAL_PROFILE), read(RESIDENCY)) || 'R', age: 'adult', owned: false };
+  const state = { residency: residencyHere(st, readJson(LOCAL_PROFILE), read(RESIDENCY)) || (card.querySelector('[data-res][aria-pressed="true"]') || { dataset: { res: 'R' } }).dataset.res, age: 'adult', owned: false };
   const show = () => {
     card.querySelectorAll('[data-res]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.res === state.residency)));
     card.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== state.residency; });

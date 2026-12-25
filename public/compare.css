@@ -61,10 +61,11 @@
 .cmp-seasons .cmp-rows li { padding: 9px 0; }
 .tl-track { position: relative; grid-column: 1 / -1; display: block; height: 24px; margin-top: 4px; border-radius: 4px; background: var(--track); overflow: hidden; }
 .tl-month { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--paper); }
-.tl-bar { position: absolute; top: 3px; bottom: 3px; min-width: 4px; border-radius: 3px; background: var(--k); }
+.tl-track .tl-bar { position: absolute; top: 3px; bottom: 3px; min-width: 2px; padding: 0; border-radius: 3px; background: var(--k); }
 .tl-both { position: absolute; top: 0; bottom: 0; min-width: 4px; background: repeating-linear-gradient(135deg, #fff 0 2px, transparent 2px 7px); border-inline: 2px solid var(--ink); }
 .tl-axis { position: relative; display: block; height: 1.5em; font-size: .82rem; color: var(--muted); }
 .tl-axis i { position: absolute; font-style: normal; white-space: nowrap; padding-left: 3px; }
+@media (max-width: 640px) { .tl-axis { height: 2.8em; } .tl-axis .tl-y { display: block; } }
 .tl-shared { margin-top: 12px !important; }
 .tl-shared li { display: flex; gap: 10px; padding: 4px 0; font-size: .94rem; }
 .tl-key { flex: none; width: 22px; height: 16px; margin-top: 3px; border-inline: 2px solid var(--ink); background: repeating-linear-gradient(135deg, #fff 0 2px, #6d7569 2px 7px); }

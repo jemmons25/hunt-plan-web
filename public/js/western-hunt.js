@@ -268,6 +268,9 @@ async function lock(el, r) {
 async function init(el) {
   const { state, huntCode } = el.dataset;
   if (!state || !huntCode) return;
+  // The Pro panel is asked for only when this account has the state, so a free visit makes no refused request.
+  const me = await getMe();
+  if (!me || !me.access || (me.access.western || {})[state] !== 'included') return lock(el, null);
   const r = await api(`/api/w/hunt?${new URLSearchParams({ state, code: huntCode })}`);
   if (r.ok && r.data && r.data.paid && r.data.access === 'included' && r.data.hunt) return render(el, r.data);
   return lock(el, r);
