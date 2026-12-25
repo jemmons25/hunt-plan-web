@@ -45,11 +45,11 @@ export async function onRequest(context) {
     const nf = renderNotFound({ site, meta, slug, code: raw });
     return htmlResponse(site, request.method === 'HEAD' ? null : nf.html, 404);
   }
-  const [hunt, draws] = await Promise.all([loadWesternHunt(context, slug, code), loadWesternDraws(context, slug)]);
+  const [hunt, draws, costs] = await Promise.all([loadWesternHunt(context, slug, code), loadWesternDraws(context, slug), westernAssetJson(context, `/data/w/${slug}/costs.json`)]);
   if (!hunt) {
     const nf = renderNotFound({ site, meta, slug, code: raw });
     return htmlResponse(site, request.method === 'HEAD' ? null : nf.html, 404);
   }
-  const page = renderHuntPage({ site, meta, hunt, draws });
+  const page = renderHuntPage({ site, meta, hunt, draws, costs });
   return htmlResponse(site, request.method === 'HEAD' ? null : page.html, 200);
 }

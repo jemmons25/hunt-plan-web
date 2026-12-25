@@ -1,0 +1,58 @@
+/* Top of the hunt pages: the official hunt number, the buttons and the cost card (src/hunt-top.mjs). */
+.hunt-no { display: inline-flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: .95rem; }
+.hunt-no strong { font: 700 1.35rem/1.2 var(--font-head); color: #fff; border: 1.5px solid var(--accent); border-radius: 8px; padding: 4px 12px; }
+.glance [data-res-tile][hidden] { display: none; }
+.hunt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.hunt-actions .btn { min-height: 44px; }
+.hunt-actions [hidden] { display: none; }
+.hunt-actions [aria-pressed="true"] { background: var(--forest); color: #fff; }
+.hunt-actions [aria-pressed="true"] span::before { content: "✓ "; }
+.hunt-go { flex-basis: 100%; margin: 0; display: flex; gap: 6px 18px; flex-wrap: wrap; }
+.hunt-go:not(:has(a:not([hidden]))) { display: none; }
+.hunt-go a { padding: 10px 0; }
+
+.cost-card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 0 0 14px; }
+.cost-card [hidden] { display: none; }
+.cost-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+.cost-top h2 { font-size: 1.15rem; margin: 0; }
+.cost-seg { display: flex; border: 1.5px solid var(--forest); border-radius: 9px; overflow: hidden; }
+.cost-who { min-height: 46px; padding: 6px 16px; border: 0; background: transparent; color: var(--forest); font: 600 .82rem/1.25 var(--font-body); text-align: left; cursor: pointer; }
+.cost-who + .cost-who { border-left: 1.5px solid var(--forest); }
+.cost-who span, .cost-who strong { display: block; }
+.cost-who strong { font: 700 1.05rem/1.25 var(--font-head); }
+.cost-who[aria-pressed="true"] { background: var(--forest); color: #fff; }
+.cost-who:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
+.cost-line { margin: 12px 0 0; }
+.cost-big { font: 700 1.6rem/1.2 var(--font-head); color: var(--forest); margin-right: 4px; }
+.cost-big.is-none { font-size: 1.2rem; }
+.cost-pay { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 20px; margin: 12px 0 0; }
+.cost-pay dt { font-size: .84rem; color: var(--muted); }
+.cost-pay dd { margin: 0; font-weight: 700; }
+.cost-more > summary, .cost-src > summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 600; color: var(--forest); }
+.cost-table { width: 100%; border-collapse: collapse; margin: 0 0 12px; }
+.cost-table th, .cost-table td { padding: 9px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 500; vertical-align: top; }
+.cost-table td { text-align: right; white-space: nowrap; padding-left: 16px; font-variant-numeric: tabular-nums; }
+.cost-table .cost-sum th, .cost-table .cost-sum td { font-weight: 700; }
+.cost-table .cost-total th, .cost-table .cost-total td { border-bottom: 0; font-size: 1.08rem; color: var(--forest); }
+.cost-table .is-owned th { color: var(--muted); }
+.cost-sub { display: block; font-size: .84rem; font-weight: 400; color: var(--muted); }
+.cost-maybe { margin: 0 0 12px; padding-left: 20px; }
+.cost-set { display: flex; flex-wrap: wrap; gap: 0 22px; border-top: 1px solid var(--line); margin-top: 4px; padding-top: 4px; }
+.cost-check { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: .94rem; cursor: pointer; }
+.cost-check input { width: 20px; height: 20px; accent-color: var(--forest); }
+.cost-msg { margin: 0; }
+.cost-msg:empty { display: none; }
+.hunt-checked { margin: 0 0 18px; }
+
+@media (max-width: 640px) {
+  .page-head { padding: 20px 0 62px; }
+  .page-head h1 { font-size: 1.55rem; margin-bottom: 8px; }
+  .hunt-body { padding-top: 14px; }
+  .glance dl > [data-res-tile="R"]:nth-child(odd), .glance dl > [data-res-tile="NR"]:nth-child(even) { grid-column: 1 / -1; }
+  .glance dl > [data-res-tile="NR"]:last-child:nth-child(odd) { grid-column: auto; }
+  .hunt-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .hunt-actions .btn-accent, .hunt-go { grid-column: 1 / -1; }
+  .cost-card { padding: 14px 16px; }
+  .cost-seg { width: 100%; }
+  .cost-who { flex: 1; padding: 6px 12px; }
+}

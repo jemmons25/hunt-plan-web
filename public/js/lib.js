@@ -331,6 +331,7 @@ export function getCompare() {
 }
 export function setCompare(list) {
   try { sessionStorage.setItem(COMPARE_KEY, JSON.stringify(list.slice(0, COMPARE_MAX))); } catch { /* storage blocked */ }
+  if (typeof window !== 'undefined' && window.dispatchEvent && typeof CustomEvent === 'function') window.dispatchEvent(new CustomEvent('hp:compare'));
 }
 export const compareHref = (list) => `/hunts/compare/?ids=${list.map((x) => encodeURIComponent(x.id)).join(',')}`;
 

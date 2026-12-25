@@ -16,7 +16,7 @@ test('deadline tile: next date, else the last one marked as passed, else nothing
   const list = [draw(2026, '2026-04-07'), draw(2027, '2027-04-06')];
   assert.deepEqual(deadlineTile(list, '2026-12-24'), { label: 'Next deadline', value: 'Apr 6, 2027', sub: 'Draw 2027', date: '2027-04-06' });
   assert.equal(deadlineTile(list, '2027-04-06').date, '2027-04-06', 'the day itself still counts');
-  assert.deepEqual(deadlineTile([draw(2026, '2026-04-07')], '2026-12-24'), { label: 'Last deadline', value: 'Apr 7, 2026', sub: 'Passed. Draw 2026', date: null });
+  assert.deepEqual(deadlineTile([draw(2026, '2026-04-07')], '2026-12-24'), { label: 'Last printed deadline', value: 'Apr 7, 2026', sub: 'Passed. Draw 2026', date: null });
   assert.equal(deadlineTile([draw(2026, '2026-04-07'), draw(2027, null)], '2026-12-24').sub, 'Passed. The 2027 date isn’t published yet.');
   assert.equal(deadlineTile([draw(2026, '2026-04-07'), { ...draw(2026, '2026-06-26'), name: 'Leftover drawing' }], '2026-12-24').value, 'Apr 7, 2026');
   assert.equal(deadlineTile([draw(2027, null), undefined], '2026-12-24'), null);

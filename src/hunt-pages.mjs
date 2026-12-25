@@ -24,8 +24,10 @@ import { inWords } from './western-hunt-render.mjs';
 import { fromAppHunt } from '../public/js/finder-core.js';
 import { CHART_ASSETS, chartCard, seasonStrip, tagCompare } from '../public/js/charts.js';
 import { focusTables } from '../public/js/huntpage-charts.js';
-import { agencyCard, deadlineTile, glanceStrip, jumpLinks, tileText } from './charts-huntpage.mjs';
+import { agencyCard, deadlineTiles, glanceStrip, jumpLinks, tileText } from './charts-huntpage.mjs';
 import { westernState } from './western-data.mjs';
+import { costCode, costsDoc, setOregonHunts } from './costs-data.mjs';
+import { HUNT_TOP_ASSETS, actionRow, appHuntNumber, checkedLine, costSection, drawFor, numberLine } from './hunt-top.mjs';
 
 export { huntSlug };
 export const seasonLabel = (h) => seasonText(h);
@@ -117,8 +119,9 @@ function deadlineFor(ctx, h, full, today) {
   if (ctx.state === 'idaho') {
     idahoDraws ||= new Map(((westernState('idaho') || {}).draws || []).map((x) => [x.draw_id, x]));
     const line = applyLines(full && full.details).find(([k]) => k.startsWith('Application codes'));
-    const tile = deadlineTile(idahoDrawIds(line && line[1]).map((id) => idahoDraws.get(id)), today);
-    if (tile) return tile;
+    const list = idahoDrawIds(line && line[1]).map((id) => idahoDraws.get(id)).filter(Boolean);
+    const tiles = deadlineTiles((r) => list.filter((x) => drawFor(x, r)), today);
+    if (tiles[0]) return tiles;
     return d.isGeneral ? { label: 'Deadline', value: 'No drawing', sub: 'Sold without an application' } : { label: 'Next deadline', value: null };
   }
   if (d.isGeneral) return { label: 'Deadline', value: 'No drawing', sub: 'General season' };
@@ -260,6 +263,19 @@ function applyLinesBlock(d) {
     ${factsList(rows.map(([k, v]) => (k.startsWith('Application codes') ? [k, `<ul class="checks">${v.split(' | ').map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`, true] : [k, v])))}`;
 }
 
+/** The state's fee document; Oregon's is made from its own hunts the first time (data/fees/oregon.json). */
+let oregonCosts;
+function costDoc(ctx) {
+  if (ctx.state !== 'oregon') return costsDoc(ctx.state);
+  if (oregonCosts === undefined) {
+    oregonCosts = setOregonHunts(ctx.huntEntries.map((e) => {
+      const d = e.hunt.details || {};
+      return { code: costCode(e.hunt.huntCode), species: e.hunt.species, general: d.isGeneral === true, youth: d.isYouth === true, closedNR: d.closedToNonresidents === true };
+    }), { agency: ctx.s.agencyShort });
+  }
+  return oregonCosts;
+}
+
 function huntBody(ctx, entry, full) {
   const { s, state } = ctx;
   const h = entry.hunt;
@@ -300,7 +316,7 @@ function huntBody(ctx, entry, full) {
     { label: `${year} tags`, value: tags, sub: split ? `Resident ${shown(fmtInt(d.residentTags2026) ?? d.residentTags2026)}, nonresident ${shown(fmtInt(d.nonResidentTags2026) ?? d.nonResidentTags2026)}` : '' },
     { label: 'Weapon', value: weapon },
     { label: 'Who can apply', value: who },
-    deadlineFor(ctx, h, full, new Date().toISOString().slice(0, 10)),
+    ...[deadlineFor(ctx, h, full, new Date().toISOString().slice(0, 10))].flat(),
   ]);
   const unitNumber = d.unitNumber ?? (Array.isArray(d.unitCodes) && d.unitCodes.length ? d.unitCodes.join(', ') : null);
   // What the strip shows in full is not repeated here.
@@ -320,6 +336,7 @@ function huntBody(ctx, entry, full) {
   const a = d.agencySource && typeof d.agencySource === 'object' ? d.agencySource : null;
   const regsUrl = appFile(state, 'guide')?.guide?.OFFICIAL_LINKS?.regs || s.agencyUrl;
   const line = a && !isBlank(a.line) ? a.line : null;
+  const checked = (yearInfo && yearInfo.verifiedAt) || (Array.isArray(h.sourceIds) ? h.sourceIds : []).map((id) => (ctx.srcById.get(id) || {}).retrievedAt).filter(Boolean).sort().at(-1) || null;
   const source = agencyCard({
     agency: s.agencyShort,
     line,
@@ -335,12 +352,16 @@ function huntBody(ctx, entry, full) {
     : '';
 
   return `${crumbs([['/', 'Home'], ['/states/', 'States'], [`/${state}/`, s.name], [`/${state}/hunts/`, 'Hunts'], [`/${entry.path}`, `Hunt ${h.huntCode}`]])}
-${pageHead(`${esc(s.name)} · ${esc(h.species)} · ${esc(year)} data`, `${esc(h.huntCode)} — ${esc(h.name)}`, `Official hunt code <strong>${esc(h.huntCode)}</strong>. Always confirm with the <a href="${esc(s.agencyUrl)}" rel="noopener">${esc(s.agency)}</a> before applying.`)}
+${pageHead([s.name, h.species, !isBlank(unitName) && String(unitName).length <= 32 && !String(h.name).includes(String(unitName)) ? unitName : null, `${year} data`].filter(Boolean).map(esc).join(' · '), `${esc(h.huntCode)} — ${esc(h.name)}`, numberLine(appHuntNumber(h.huntCode)))}
 ${HUNTS_CSS}
 ${CHART_ASSETS}
+${HUNT_TOP_ASSETS}
 ${glance}
 <section class="section section-tight hunt-body"><div class="wrap state-layout">
   <div class="hunt-main">
+    ${costSection(costDoc(ctx), costCode(h.huntCode), { slug: state, agency: s.agencyShort })}
+    ${actionRow({ slug: state, st: s.abbr, huntId: h.id, planHref: `/five-year-plan/?state=${state}&hunt=${encodeURIComponent(h.id)}`, regs: { url: a && a.url ? a.url : regsUrl, page: a && a.url ? a.pdfPage : null }, draw: !d.isGeneral, agency: s.agencyShort })}
+    ${checkedLine(checked ? fmtDate(checked) : null, a && a.url ? [{ url: a.url, title: a.file || 'Agency file', page: a.printedPage ?? null, year }] : [], { url: s.agencyUrl, name: s.agency })}
     ${jumpLinks([['details', 'Details'], ['hunt-paid', 'Draw odds'], video && ['video', 'Video tour'], ['access', 'Land and access'], ['sources', 'Sources']])}
     ${chips.length ? `<div class="hunt-chips">${chips.map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</div>` : ''}
     ${chartCard({ title: 'Season', body: seasonStrip(fromAppHunt(h, s).ranges) })}
@@ -397,8 +418,6 @@ ${glance}
   <aside class="side">
     <div class="side-card"><h3>Actions</h3>
       <a href="/hunts/?state=${esc(state)}&amp;code=${encodeURIComponent(h.huntCode)}">Open in Hunt Finder</a>
-      <a href="/hunts/compare/?ids=${encodeURIComponent(h.id)}">Compare hunts</a>
-      <a href="/five-year-plan/?state=${esc(state)}&amp;hunt=${encodeURIComponent(h.id)}">Add to Five-Year Plan</a>
       ${d.agencySource && d.agencySource.url ? `<a href="${esc(d.agencySource.url)}" rel="noopener">Open agency source</a>` : ''}
     </div>
     ${locator ? `<div class="side-card side-map"><h3>Where it is</h3>${locator}</div>` : ''}
