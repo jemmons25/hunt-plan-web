@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/evaluate.js at 3c09833f8d1c8b64965d3998c6b0fb72bb476f6d by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/evaluate.js at 090d04fc35c1686bea7a85be5b3a9560bdf6624e by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // One hunt, one hunter: everything the filters, suggestions and plans need, each with the records it came
 // from. Rules come from the state's own files only (draws.json, planner.json); none is carried between states.
 import { computedLabel, costLabel, money, RESIDENCY_WORDS } from './labels.js';

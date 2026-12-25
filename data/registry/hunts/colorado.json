@@ -1,4 +1,4 @@
-{"slug":"colorado","commit":"3c09833f8d1c8b64965d3998c6b0fb72bb476f6d","years":["2026"],"count":4034,
+{"slug":"colorado","commit":"090d04fc35c1686bea7a85be5b3a9560bdf6624e","years":["2026"],"count":4034,
 "fees": {
 "CO-APP-R": {"n":"application fee","r":"resident","a":8.93,"y":2026},
 "CO-APP-NR": {"n":"application fee","r":"nonresident","a":11.49,"y":2026},

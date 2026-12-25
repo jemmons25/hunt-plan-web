@@ -1,7 +1,7 @@
 {
   "format": "huntplan-western-planner-source/1",
   "repo": "jemmons25/ORHUNTPLAN",
-  "commit": "3c09833f8d1c8b64965d3998c6b0fb72bb476f6d",
+  "commit": "090d04fc35c1686bea7a85be5b3a9560bdf6624e",
   "copiedBy": "scripts/sync-western-planner.mjs",
   "note": "planner/*.js and planner/models/*.js copied unchanged with a header line; load.js node imports replaced by ./node-shim.js; tests in tests/western-planner/ with their \"../\" imports pointed at engine/western/.",
   "engine": {

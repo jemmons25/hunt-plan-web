@@ -1,7 +1,7 @@
 {
  "app": {
   "repo": "jemmons25/ORHUNTPLAN",
-  "commit": "b246335290f9444cbc4357bdd4eca1b1beee21bd"
+  "commit": "090d04fc35c1686bea7a85be5b3a9560bdf6624e"
  },
  "states": {
   "alaska": {
@@ -43,6 +43,12 @@
      "title": "2027-2028 Alaska Subsistence Permit Hunt Supplement (Tier I, Tier II, Community Harvest)",
      "published": "2026-10-26",
      "retrieved_utc": "2026-12-04T13:54:30Z"
+    },
+    "ADF&G undersubscribed hunts page": {
+     "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.undersubscribed",
+     "title": null,
+     "published": null,
+     "retrieved_utc": "2026-12-25"
     },
     "adfg_huntlicense_drawfaqs.html": {
      "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.drawfaqs",
@@ -865,6 +871,18 @@
      "title": "Washington Big Game Hunting Seasons & Regulations 2026 (WDFW pamphlet, PDF hosted by eRegulations)",
      "published": "2026-05-21",
      "retrieved_utc": "2026-12-04T13:29:22Z"
+    },
+    "WDFW news release, Aug. 10, 2026": {
+     "url": "https://wdfw.wa.gov/newsroom/news-release/surplus-multi-season-elk-tags-available-aug-25-multi-season-deer-tags-available-aug-27",
+     "title": null,
+     "published": null,
+     "retrieved_utc": "2026-12-25"
+    },
+    "WDFW news release, May 14, 2026": {
+     "url": "https://wdfw.wa.gov/newsroom/news-release/wdfw-extends-special-hunt-application-submission-deadline-may-27",
+     "title": null,
+     "published": null,
+     "retrieved_utc": "2026-12-25"
     },
     "ereg_wa_gamebird_license-fees-information.html": {
      "url": "https://www.eregulations.com/washington/hunting/game-bird/license-fees-information",

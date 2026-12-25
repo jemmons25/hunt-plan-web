@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/models/weighted.js at 3c09833f8d1c8b64965d3998c6b0fb72bb476f6d by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/models/weighted.js at 090d04fc35c1686bea7a85be5b3a9560bdf6624e by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Weighted points: points weight a random drawing in the way the agency describes (planner.json words and
 // entries_formula). Same table reading as every model.
 import { makeModel, splitWords, systemQuote } from './common.js';
