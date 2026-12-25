@@ -7,6 +7,7 @@ import {
   safeNext, residencyFor, stateFromId, emptyHTML, fmtDate,
 } from './lib.js';
 import { parseWesternSavedId, fromWesternRow, nextDeadline, deadlinesFor } from './finder-core.js';
+import { initStatePicks } from './state-picks.js';
 
 const accountRoot = document.getElementById('account-app');
 const resetRoot = document.getElementById('reset-app');
@@ -169,6 +170,10 @@ function renderSignedIn(root, me, states) {
       <h2 id="my-access-h" class="acct-h2">My Access</h2>
       <div class="acct-access-box">${accessHTML(access, states)}</div>
     </section>
+    <section id="my-states" class="acct-section" aria-labelledby="my-states-h"${access.picks ? '' : ' hidden'}>
+      <h2 id="my-states-h" class="acct-h2">Choose your states</h2>
+      <div class="acct-picks-box" aria-live="polite"></div>
+    </section>
     <section id="apps" class="acct-section" aria-labelledby="apps-h">
       <h2 id="apps-h" class="acct-h2">Apps linked</h2>
       <div class="acct-apps" aria-live="polite"><p class="small">Loading linked apps…</p></div>
@@ -197,6 +202,12 @@ function renderSignedIn(root, me, states) {
   });
 
   initApps(root.querySelector('.acct-apps'), root.querySelector('.acct-access-box'), states, me.appLinks);
+  if (access.picks) {
+    initStatePicks(root.querySelector('.acct-picks-box'), (a) => {
+      const box = root.querySelector('.acct-access-box');
+      if (box) box.innerHTML = accessHTML(a, states);
+    });
+  }
   initHunters(root.querySelector('.acct-hunters'), states);
   initSaved(root.querySelector('.acct-saved'), states);
   initDelete(root.querySelector('#delete'));
@@ -204,9 +215,9 @@ function renderSignedIn(root, me, states) {
 }
 
 function accessHTML(access, states) {
-  // The western states' access is in access.western (docs/WESTERN-PLAN.md); access.states calls them coming-soon.
-  const western = access.western || {};
-  const map = { ...(access.states || {}), ...western };
+  const map = { ...(access.states || {}) };
+  // Western states: their access is Access.western (all-states, their own state plan, or a 3-state pick).
+  for (const [slug, v] of Object.entries(access.western || {})) map[slug] = v;
   for (const s of states) if (!(s.slug in map)) map[s.slug] = 'locked';
   const name = (slug) => (states.find((s) => s.slug === slug) || {}).name || titleCase(slug);
   const order = { included: 0, locked: 1, 'coming-soon': 2 };

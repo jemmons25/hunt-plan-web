@@ -20,6 +20,11 @@ RevenueCat decides **who has access to which state**. Apple, Google and web bill
   | `state_new_mexico` | New Mexico paid features |
   | `all_states` | every live state, including states added later |
   | `state_<slug_with_underscores>` | future states, e.g. `state_wyoming` |
+  | `three_states` | **any 3 states the customer chooses** (Joe, 2026-12-25: $12.99 a year). The choice is saved on the account (`/api/picks`, table `state_picks`), so the same 3 states open in every app and on the website. Picks can be changed freely for 7 days after the first choice and for 7 days after each renewal. |
+
+  Planned prices (Joe, 2026-12-25), set in the stores and RevenueCat, never in code: **any 3 states $12.99/year**
+  (`three_states`), **all states $49.99/year** (`all_states`). A western state's own entitlement (`state_alaska`, …)
+  opens that state on the website too.
 
 - **Server-side checks.** `GET /api/entitlements` and `/api/hunts` look up the signed-in user's entitlements on the server (using `REVENUECAT_SECRET_KEY`) and only send paid hunt fields for unlocked states. The secret key never reaches the browser.
 - **Webhook.** RevenueCat calls `POST /api/revenuecat/webhook` on purchases, renewals, cancellations and expirations. The function rejects any call whose `Authorization` header doesn't equal `REVENUECAT_WEBHOOK_AUTH`, then refreshes that customer's cached access.
@@ -34,7 +39,7 @@ RevenueCat dashboard → your HuntPlan project → **Apps**: one app per platfor
 ### 2. Products
 Create the subscription products in each store first (App Store Connect, Play Console), and web products in RevenueCat Web Billing (which connects to a Stripe account — verify current setup in RevenueCat's Web Billing docs). Then import/attach each product in RevenueCat → **Product catalog → Products**.
 
-Suggested product naming (pick once, never rename): `huntplan_oregon_annual`, `huntplan_idaho_annual`, `huntplan_new_mexico_annual`, `huntplan_all_states_annual`.
+Suggested product naming (pick once, never rename): `huntplan_oregon_annual`, `huntplan_idaho_annual`, `huntplan_new_mexico_annual`, `huntplan_three_states_annual` (attach to `three_states`), `huntplan_all_states_annual`.
 
 ### 3. Entitlements
 **Product catalog → Entitlements**: create the IDs in the table above **exactly**. Attach products:

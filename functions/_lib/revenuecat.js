@@ -86,6 +86,10 @@ export async function deleteSubscriber(env, appUserId) {
 
 function cleanStates(value) {
   if (value === 'all') return 'all';
+  // A "pick your states" plan: { pick: 3 } (the buyer chooses the states on their Account page).
+  if (value && typeof value === 'object' && !Array.isArray(value) && Number.isInteger(value.pick) && value.pick > 0 && value.pick <= 50) {
+    return { pick: value.pick };
+  }
   if (Array.isArray(value)) {
     const s = value.filter((v) => STATE_SLUGS.includes(v) || WESTERN_SLUGS.includes(v));
     return s.length ? [...new Set(s)] : null;
@@ -99,7 +103,7 @@ function strOrNull(v, max = 200) {
 
 /**
  * REVENUECAT_OFFERINGS_JSON: an array (or { plans: [...] }) of
- *   { id, title, price, period, states: ["oregon"] | "all", storeProductId }
+ *   { id, title, price, period, states: ["oregon"] | "all" | { pick: 3 }, storeProductId }
  * `price` is the display string exactly as charged (e.g. "$29.99"). Invalid entries are dropped.
  */
 export function parseOfferingsJson(text) {
@@ -171,7 +175,10 @@ export function plansFromV2(offeringsBody, entitlementsBody, entitlementMapping)
     let states = cleanStates(metaStates[pkg.lookup_key]);
     if (!states && product) {
       const ents = [...(productEntitlements.get(product.id) || [])];
+      const pickOf = (e) => entitlementMapping[e] && typeof entitlementMapping[e] === 'object' && !Array.isArray(entitlementMapping[e]) ? entitlementMapping[e].pick : 0;
+      const pick = Math.max(0, ...ents.map(pickOf).filter(Number.isInteger));
       if (ents.some((e) => entitlementMapping[e] === 'all')) states = 'all';
+      else if (pick > 0) states = { pick };
       else {
         const s = new Set();
         ents.forEach((e) => Array.isArray(entitlementMapping[e]) && entitlementMapping[e].forEach((x) => s.add(x)));
