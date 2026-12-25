@@ -41,7 +41,7 @@ export const PAID_PLANNER_KEYS = Object.freeze([
 ]);
 
 /** Hunt Finder fields left out of a row when there is nothing to say (src/finder-rules.mjs). */
-export const HUNT_FINDER_OPTIONAL = Object.freeze(['say', 'lim', 'stext']);
+export const HUNT_FINDER_OPTIONAL = Object.freeze(['say', 'lim', 'stext', 'cat', 'prv', 'wait']);
 /** The only keys of a Hunt Finder row (dist/data/w/<slug>/index.json hunts[]), all public. `youthOnly` and `open`
  * ({ R, NR }: true | false | null) follow the planner's youthCheck / openTo rules (src/finder-emit.mjs). */
 export const HUNT_FINDER_FIELDS = Object.freeze([

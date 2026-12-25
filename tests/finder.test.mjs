@@ -472,9 +472,13 @@ test('finder and compare drawings: every column is a named button; a missing fig
   assert.deepEqual(F.sharedDays([{ start: 1, end: 4 }], [{ start: 5, end: 20 }]), []);
 });
 
-test('the browser module imports nothing (runs as-is in node and the browser)', () => {
-  const src = readFileSync(new URL('../public/js/finder-core.js', import.meta.url), 'utf8');
-  assert.ok(!/^\s*import\s/m.test(src));
-  assert.ok(!/document\.|window\./.test(src));
+test('the browser modules run as-is in node and the browser: finder-core imports only the report catalog, which imports nothing', () => {
+  const read = (n) => readFileSync(new URL(`../public/js/${n}`, import.meta.url), 'utf8');
+  const core = read('finder-core.js');
+  const catalog = read('finder-reports.js');
+  assert.deepEqual([...core.matchAll(/^\s*import\s.*?from '([^']+)'/gm)].map((m) => m[1]), ['./finder-reports.js']);
+  assert.equal((core.match(/^\s*import\s/gm) || []).length, 1);
+  assert.ok(!/^\s*import\s/m.test(catalog));
+  for (const src of [core, catalog]) assert.ok(!/document\.|window\./.test(src));
   void mkdtempSync; void tmpdir; void rmSync;
 });

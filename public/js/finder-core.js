@@ -1,5 +1,5 @@
 // Hunt Finder filter logic, shared by the browser (public/js/hunt-finder.js) and the tests (tests/finder.test.mjs).
-// Pure functions, no DOM, no imports, so it runs unchanged under node.
+// Pure functions, no DOM, so it runs unchanged under node.
 //
 // Every state's hunts become one record shape (fromAppHunt for Oregon and Idaho, fromWesternRow for the western
 // states' /data/w/<slug>/index.json rows), and one set of filters runs over all of them. The filters follow the app
@@ -7,6 +7,8 @@
 // figure is missing is never read as zero. It is left out of that filter's results and counted, with the reason, in
 // `left`, and the finder offers to show those hunts too, marked "Not published by <agency>".
 // Word-for-word copies from the planner are named above each block (planner/normalize.js, planner/models/common.js).
+
+import { REPORTS, LAND_OPTIONS, WAIT_OPTIONS, figures, reportFits, reportWords } from './finder-reports.js';
 
 /* ------------------------------------------------------------ words -- */
 
@@ -230,6 +232,9 @@ export function fromAppHunt(h, state) {
     pointsKnown: true,
     points: appPoints(h, state),
     bag: bagClass(h.bagLimit || d.bagLimit),
+    category: null,
+    privateOnly: typeof d.isPrivateLandOnly === 'boolean' ? d.isPrivateLandOnly : null,
+    wait: null,
     drawIds: [],
     deadlines: [],
     year: h.year ?? null,
@@ -270,6 +275,18 @@ function westernPoints(row, index) {
   };
   const p = Array.isArray(row.ps) ? row.ps : [];
   return { R: one(p[0]), NR: one(p[1]) };
+}
+
+/** Days of open season the agency prints, counted once where two of its seasons overlap; null with no dates. */
+export function seasonDays(ranges) {
+  let days = 0;
+  let last = -Infinity;
+  for (const r of [...(ranges || [])].sort((a, b) => a.start - b.start)) {
+    const from = Math.max(r.start, last + 1);
+    if (r.end >= from) days += r.end - from + 1;
+    last = Math.max(last, r.end);
+  }
+  return days || null;
 }
 
 /** Each line's own tag figure (0 total, 1 resident, 2 nonresident) of a hunt whose lines print different ones. */
@@ -334,6 +351,9 @@ export function fromWesternRow(row, index, state) {
     pointsKnown: Array.isArray(row.ps),
     points: westernPoints(row, index),
     bag: row.bag ?? null,
+    category: row.cat ?? null,
+    privateOnly: typeof row.prv === 'boolean' ? row.prv : null,
+    wait: isNum(row.wait) ? row.wait : null,
     drawIds: row.draws || [],
     deadlines,
     year: row.year ?? null,
@@ -507,6 +527,8 @@ export function westernPaidView(paid, state) {
     },
     harvest: isNum(paid.hs) ? { value: paid.hs, year: paid.hsy ?? null } : { skip: why(paid.hsw) },
     publicLand: isNum(paid.pl) ? { value: paid.pl } : isNum(paid.plm) ? { value: paid.plm, measured: true, label: paid.plml || null } : { skip: why(paid.plw) },
+    report: (key, res) => (key === 'applicants' ? poolsFor(paid, res).map((p) => p.a) : (paid.rp || {})[key]),
+    grades: paid.gr || [],
     trophy: paid.tq || (paid.ti && paid.ti.length) ? { designation: paid.tq || null, figures: paid.ti || [] } : { skip: why(paid.tw) },
   };
 }
@@ -519,13 +541,15 @@ export const YOUTH_OPTIONS = { all: 'Show youth-only hunts too', only: 'Youth hu
 export const DEADLINE_OPTIONS = { 30: 'Deadline in the next 30 days', 60: 'Deadline in the next 60 days', 90: 'Deadline in the next 90 days' };
 export const TROPHY_OPTIONS = { any: 'Any agency trophy or quality figure', designation: 'Agency quality or trophy designation' };
 export const SORTS = { code: 'Hunt code', name: 'Hunt name', season: 'Season start', tags: 'Most tags', nrtags: 'Most nonresident tags', species: 'Species', state: 'State', deadline: 'Next deadline', chance: 'Best draw chance', points: 'Best use of my points', harvest: 'Highest harvest success', public: 'Most public land' };
+/** A sort by one reported figure: "rep:hunters". */
+export const reportSort = (sort) => (/^rep:/.test(sort || '') && REPORTS[sort.slice(4)] ? sort.slice(4) : null);
 
 /** Filters that read Pro (paid) figures. */
-export const PAID_FILTERS = ['strategy', 'fit', 'minChance', 'maxPtsNeeded', 'minHarvest', 'minPublic', 'trophy'];
+export const PAID_FILTERS = ['strategy', 'fit', 'minChance', 'maxPtsNeeded', 'minHarvest', 'minPublic', 'trophy', 'rep', 'grade'];
 
 /** Defaults; list filters are arrays. */
 export function emptyFilters() {
-  return { code: '', states: [], species: '', weapons: [], res: '', unit: '', months: [], kind: '', minTags: '', maxTags: '', minNRTags: '', youth: '', deadline: '', unpublished: false,
+  return { cat: '', land: '', wait: '', minDays: '', grade: '', rep: {}, code: '', states: [], species: '', weapons: [], res: '', unit: '', months: [], kind: '', minTags: '', maxTags: '', minNRTags: '', youth: '', deadline: '', unpublished: false,
     home: '', held: {}, bag: '', alone: false, apart: false, strategy: '', fit: '', pts: '', minChance: '', maxPtsNeeded: '', minHarvest: '', minPublic: '', trophy: '', sort: 'code', dir: '' };
 }
 
@@ -579,7 +603,17 @@ export function parseFilters(params, states = []) {
   f.minHarvest = numStr(get('minHarvest'), 100);
   f.minPublic = numStr(get('minPublic'), 100);
   f.trophy = TROPHY_OPTIONS[get('trophy')] ? get('trophy') : '';
-  f.sort = SORTS[get('sort')] ? get('sort') : (get('sort') === 'rate' ? 'chance' : 'code');
+  for (const x of params.getAll('rep')) { // "hunters~10~200", either end may be empty
+    const [k, a = '', b = ''] = x.split('~');
+    const range = [a, b].map((n) => numStr(n, 1e7));
+    if (Object.hasOwn(REPORTS, k) && range.some((n) => n !== '')) f.rep[k] = range;
+  }
+  f.cat = /^[a-z-]+\|.{1,120}$/.test(get('cat')) ? get('cat') : '';
+  f.grade = /^[a-z-]+\|.{1,120}$/.test(get('grade')) ? get('grade') : '';
+  f.land = LAND_OPTIONS[get('land')] ? get('land') : '';
+  f.wait = WAIT_OPTIONS[get('wait')] ? get('wait') : '';
+  f.minDays = numStr(get('minDays'), 366);
+  f.sort = SORTS[get('sort')] || reportSort(get('sort')) ? get('sort') : (get('sort') === 'rate' ? 'chance' : 'code');
   f.dir = get('dir') === 'rev' ? 'rev' : '';
   return f;
 }
@@ -592,6 +626,7 @@ export function filtersToParams(f) {
     if (!(k in d)) continue;
     if (Array.isArray(v)) { if (v.length) q.set(k, v.join(',')); continue; }
     if (k === 'held') { for (const [key, n] of Object.entries(v || {})) if (n !== '' && n !== null) q.append('held', `${key}~${n}`); continue; }
+    if (k === 'rep') { for (const [key, r] of Object.entries(v || {})) if (r.some((n) => n !== '')) q.append('rep', `${key}~${r[0]}~${r[1]}`); continue; }
     if (typeof d[k] === 'boolean') { if (v) q.set(k, '1'); continue; }
     if (k === 'sort' && v === 'code') continue;
     if (v !== '' && v !== null && v !== undefined) q.set(k, String(v));
@@ -666,6 +701,11 @@ export const FILTER_TESTS = [
     const until = addDays(ctx.today, v);
     return ds.some((d) => d.close >= ctx.today && d.close <= until);
   }],
+  ['cat', 'Agency hunt type', (F, v) => (v.startsWith(`${F.slug}|`) ? (F.category ? v === `${F.slug}|${F.category}` : SKIP('No hunt type printed')) : false)],
+  ['land', 'Private land', (F, v) => (F.privateOnly === null ? SKIP('The data does not say whether it is private land only') : F.privateOnly === (v === 'private'))],
+  ['wait', 'Waiting period', (F, v) => (F.wait === null ? SKIP('No waiting period loaded for this hunt') : F.wait <= Number(v))],
+  ['minDays', 'Season length', (F, v) => { const n = seasonDays(F.ranges); return n === null ? SKIP('No season dates printed') : n >= Number(v); }],
+  ['grade', 'Agency rating', (F, v, f, ctx) => (v.startsWith(`${F.slug}|`) ? paidTest(F, ctx, (P) => P.grades.some((g) => v === `${F.slug}|${g}`)) : false)],
   ['strategy', 'Draw strategy', (F, v, f, ctx) => (ctx.strategy ? paidTest(F, ctx, () => ctx.strategy(F, v)) : true)],
   ['minChance', 'Draw chance at my points', (F, v, f, ctx) => paidTest(F, ctx, (P) => {
     if (ctx.fit) { // the finder's own reading: a hunt with no drawing stays in, as in the app
@@ -699,7 +739,21 @@ function paidTest(F, ctx, fn) {
   return fn(P);
 }
 
-const active = (k, v) => (Array.isArray(v) ? v.length > 0 : v !== '' && v !== null && v !== undefined && v !== false);
+/** One reported figure against its range. A hunt with several (one for each unit or herd) fits when any of them does. */
+const reportTest = (key) => (F, v, f, ctx) => paidTest(F, ctx, (P) => {
+  const ok = reportFits(P.report(key, reportRes(F, f, ctx)), v);
+  return ok === null ? SKIP(REPORTS[key].in.includes(F.slug) ? 'No figure for this hunt' : 'Not reported by this state, or not loaded in HuntPlan') : ok;
+});
+const reportRes = (F, f, ctx) => (ctx.res ? ctx.res(F) : f.res === 'nonresident' ? 'nonresident' : 'resident');
+
+/** The reported figures a filter or the sort reads, in words, for the hunt's line in the results. */
+export function activeReportWords(F, f, ctx) {
+  const keys = [...new Set([...Object.keys(f.rep || {}), reportSort(f.sort)].filter(Boolean))];
+  const P = keys.length && ctx.paid ? ctx.paid(F) : null;
+  return P ? keys.map((k) => reportWords(k, P.report(k, reportRes(F, f, ctx)))).filter(Boolean) : [];
+}
+
+const active = (k, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).length > 0 : Array.isArray(v) ? v.length > 0 : v !== '' && v !== null && v !== undefined && v !== false);
 
 /**
  * Run the filters (not the code search). Returns { rows, left, locked, pending }:
@@ -710,7 +764,8 @@ const active = (k, v) => (Array.isArray(v) ? v.length > 0 : v !== '' && v !== nu
  * Each kept row is { F, notes: [{ key, label, reason }] }.
  */
 export function applyFilters(all, f, ctx) {
-  const tests = FILTER_TESTS.filter(([k]) => active(k, f[k]));
+  const tests = [...FILTER_TESTS.filter(([k]) => active(k, f[k])).map(([k, label, test]) => [k, label, test, f[k]]),
+    ...Object.entries(f.rep || {}).map(([k, range]) => [`rep.${k}`, REPORTS[k].label, reportTest(k), range])];
   const left = new Map();
   const locked = {};
   let pending = 0;
@@ -719,8 +774,8 @@ export function applyFilters(all, f, ctx) {
     let keep = true;
     const notes = [];
     let isPending = false;
-    for (const [k, label, test] of tests) {
-      const r = test(F, f[k], f, ctx);
+    for (const [k, label, test, value] of tests) {
+      const r = test(F, value, f, ctx);
       if (r === true) continue;
       if (r === false) { keep = false; break; }
       if (r.locked) { locked[F.slug] = (locked[F.slug] || 0) + 1; keep = false; break; }
@@ -801,6 +856,11 @@ export function sorterFor(f, ctx) {
   if (ctx.fit && f.sort === 'points') {
     const need = by((F) => { const x = paid(F) ? ctx.fit(F) : null; return x && x.group === 'likely' && isNum(x.need) ? x.need : null; }, -1);
     return need;
+  }
+  const rk = reportSort(f.sort);
+  if (rk) {
+    const low = !!REPORTS[rk].low; // of several figures, the one the order is about
+    return by((F) => { const P = paid(F); const v = P ? figures(P.report(rk, reportRes(F, f, ctx))) : []; return v.length ? Math[low ? 'min' : 'max'](...v) : null; }, low ? 1 : -1);
   }
   if (f.sort === 'harvest') return by((F) => { const P = paid(F); return P && !P.harvest.skip ? P.harvest.value : null; }, -1);
   if (f.sort === 'public') return by((F) => { const P = paid(F); return P && !P.publicLand.skip ? P.publicLand.value : null; }, -1);

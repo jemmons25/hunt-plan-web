@@ -6,6 +6,7 @@ import { WESTERN_SHARD_SIZE, shardName } from './western-slugs.mjs';
 import { HUNT_FINDER_FIELDS, withheldForPro } from './western-fields.mjs';
 import { finderDeadlines, finderPaidRow, finderYouth } from './finder-emit.mjs';
 import { finderHunter, finderSystems } from './finder-rules.mjs';
+import { westernFacts } from './finder-reports.mjs';
 import { agencyName } from './western-agency.mjs';
 import { proKindsFor } from './pro-kinds.mjs';
 // ---------------------------------------------------------------------------
@@ -63,7 +64,7 @@ export function emitWestern(out, { slugs = lib.westernSlugs(), require = process
         // verbatim with its source, and shown in the hunt page's Pro section (public/js/western-hunt.js).
         const withheld = withheldForPro(lib.huntWithheld(slug, h.code), paid.hunts[h.code]);
         pd[h.code] = withheld.length ? { ...paid.hunts[h.code], withheld } : paid.hunts[h.code];
-        finderPaid[h.code] = finderPaidRow(paid.hunts[h.code], h);
+        finderPaid[h.code] = finderPaidRow(paid.hunts[h.code], h, slug);
       }
       writeJson(join(base, 'pub', `${shardName(n)}.json`), { slug, shard: shardName(n), hunts: pub });
       writeJson(join(base, 'paid', `${shardName(n)}.json`), { slug, shard: shardName(n), hunts: pd });
@@ -109,7 +110,7 @@ export function emitWestern(out, { slugs = lib.westernSlugs(), require = process
       commit,
       agency: agencyName(slug, state.manifest.agency),
       count: state.hunts.length,
-      hunts: state.hunts.map((h) => huntFinderRow(h, drawsById, { st: state.st, planner: state.plannerPublic })),
+      hunts: state.hunts.map((h) => huntFinderRow(h, drawsById, { st: state.st, planner: state.plannerPublic, slug })),
       systems: finderSystems(state.plannerPublic, state.st),
       deadlines: finderDeadlines(state.draws),
     });
@@ -145,7 +146,7 @@ export function finderTags(h) {
 }
 
 /** One compact public Hunt Finder row (fields moved from the public hunt record; nothing paid). Keys: HUNT_FINDER_FIELDS. */
-export function huntFinderRow(h, drawsById = new Map(), { st = h.st, planner = null } = {}) {
+export function huntFinderRow(h, drawsById = new Map(), { st = h.st, planner = null, slug = '' } = {}) {
   const { ps, how, open, say, lim, bag } = finderHunter(h, { st, planner, drawsById });
   const words = [...new Set((h.season_dates || []).map((d) => d.text).filter(Boolean))].join('; ');
   const undated = !(h.season_dates || []).some((d) => d.open || d.close);
@@ -157,6 +158,7 @@ export function huntFinderRow(h, drawsById = new Map(), { st = h.st, planner = n
     ...(say.some(Boolean) ? { say } : {}),
     ...(lim.length ? { lim } : {}),
     ...(undated && words ? { stext: words } : {}),
+    ...westernFacts(h, slug, lim),
     code: h.code,
     hunt_id: h.hunt_id,
     name: h.name,

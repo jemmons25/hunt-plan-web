@@ -22,11 +22,12 @@ import { loadStateHunts, loadHuntDetail, seasonText, appOddsFor, hasPaidDetail, 
 import {
   MONTH_LABELS, POINTS_MAX, WEAPONS, WEAPON_WORDS, RES_OPTIONS, KIND_OPTIONS, KIND_WORDS, YOUTH_OPTIONS, DEADLINE_OPTIONS, TROPHY_OPTIONS, SORTS, PAID_FILTERS,
   bareUnit, emptyFilters, parseWesternSavedId, parseFilters, filtersToParams, applyFilters, searchRows, sorterFor, speciesOptions, fromAppHunt, fromWesternRow,
-  westernPaidView, nextDeadline, notPublishedBy, normCode, facetRows, monthTally, tally, tagFigures,
+  westernPaidView, activeReportWords, reportSort, nextDeadline, notPublishedBy, normCode, facetRows, monthTally, tally, tagFigures,
 } from './finder-core.js';
 import {
   FIT_GROUPS, STRATEGIES, closedTo, BAG_OPTIONS, fitApp, fitWestern, matchesStrategy, needWords, overlapCounter, pointsFor, rangesMeet, residencyIn, systemsIn,
 } from './finder-fit.js';
+import { LAND_OPTIONS, REPORTS, REPORT_GROUPS, WAIT_OPTIONS, figures, rangeWords, reportWords } from './finder-reports.js';
 import { createHunterStore } from './finder-hunter.js';
 import { US_STATES } from './western-plan-lib.js';
 import { drawCharts, monthsCard, splitCard, strip, stripAxis, tagRange, tagsCard } from './finder-charts.js';
@@ -139,6 +140,12 @@ async function init(root) {
           ${numberField('maxTags', 'At most this many tags')}
           ${numberField('minNRTags', 'At least this many nonresident tags')}
         </div>
+      <div class="hf-adv-grid">
+          ${select('land', 'Private land', LAND_OPTIONS, 'Any hunt')}
+          ${select('wait', 'Waiting period after a hunt', WAIT_OPTIONS, 'Any wait')}
+          ${numberField('minDays', 'Season open at least this many days', { max: 366 })}
+          <label>Agency hunt type<select name="cat"><option value="">Any type</option></select></label>
+        </div>
       ${checks('months', MONTH_LABELS.map((m, i) => [String(i + 1), m]), 'Season months', 'Hunts with a season day in any month you pick.')}
       <fieldset class="hf-group hf-pro" data-group="pro">
         <legend>Pro filters <span class="hf-hint">Agency figures only. A worked-out percent is labelled.</span></legend>
@@ -147,6 +154,7 @@ async function init(root) {
           ${numberField('minHarvest', 'Harvest success, at least %', { max: 100 })}
           ${numberField('minPublic', 'Public land, at least %', { max: 100 })}
           ${select('trophy', 'Trophy indicators', TROPHY_OPTIONS, 'Any hunt')}
+          <label>Agency rating<select name="grade"><option value="">Any rating</option></select></label>
         </div>
       </fieldset>
       <fieldset class="hf-group" data-group="pressure"><legend>Pressure and dates</legend><div class="hp-checks">
@@ -154,8 +162,13 @@ async function init(root) {
         <label class="hp-check"><input type="checkbox" name="apart"> Skip hunts that overlap my saved hunts</label></div>
         <p class="hf-hint">“No overlapping hunts” hides a hunt that shares a unit and dates with another drawn hunt for the same animal.</p>
       </fieldset>
-      <label class="hp-check hf-unpublished"><input type="checkbox" name="unpublished"> Also show hunts where a filtered figure isn’t published (marked “Not published by …”)</label>
       </details>
+      <details class="hf-group hf-adv hf-rep">
+        <summary>Harvest, herd and land reports <span class="hf-rep-n"></span></summary>
+        <p class="hf-hint">Every figure the states you picked report about a hunt. Fill in either box. The numbers inside are the lowest and highest in your hunts.</p>
+        <div class="hf-rep-body"></div>
+      </details>
+      <label class="hp-check hf-unpublished"><input type="checkbox" name="unpublished"> Also show hunts where a filtered figure isn’t published (marked “Not published by …”)</label>
     </form>
     <div class="hf-head"><p class="hf-count" id="hf-results" tabindex="-1" role="status" aria-live="polite"></p><div class="hf-chips"></div></div>
     <div class="hf-fits" role="group" aria-label="Show hunts by draw chance" hidden></div>
@@ -192,7 +205,7 @@ async function init(root) {
   const more = root.querySelector('.hf-more');
   const proLock = root.querySelector('.hf-pro-lock');
   const el = (n) => form.elements.namedItem(n);
-  const SCALARS = ['home', 'species', 'bag', 'strategy', 'code', 'res', 'unit', 'kind', 'youth', 'deadline', 'minTags', 'maxTags', 'minNRTags', 'pts', 'minChance', 'maxPtsNeeded', 'minHarvest', 'minPublic', 'trophy'];
+  const SCALARS = ['home', 'species', 'bag', 'strategy', 'code', 'res', 'unit', 'kind', 'youth', 'deadline', 'minTags', 'maxTags', 'minNRTags', 'pts', 'minChance', 'maxPtsNeeded', 'minHarvest', 'minPublic', 'trophy', 'cat', 'land', 'wait', 'minDays', 'grade'];
   const FLAGS = ['unpublished', 'alone', 'apart'];
   const LISTS = ['states', 'weapons', 'months'];
 
@@ -207,11 +220,15 @@ async function init(root) {
     for (const k of SCALARS) setField(k);
     for (const k of LISTS) for (const cb of form.querySelectorAll(`input[name="${k}"]`)) cb.checked = f[k].map(String).includes(cb.value);
     for (const k of FLAGS) el(k).checked = !!f[k];
+    for (const i of form.querySelectorAll('[data-rep-end]')) i.value = (f.rep[i.closest('[data-rep]').dataset.rep] || ['', ''])[Number(i.dataset.repEnd)];
   }
   writeForm();
   /** Filters set inside "More filters" (the points box alone filters nothing). */
-  const advanced = () => ['unit', 'kind', 'res', 'deadline', 'minNRTags', 'maxPtsNeeded', 'minHarvest', 'minPublic', 'trophy'].filter((k) => f[k] !== '').length + (f.minTags !== '' || f.maxTags !== '' ? 1 : 0) + (f.months.length ? 1 : 0) + FLAGS.filter((k) => f[k]).length;
+  const advanced = () => ['unit', 'kind', 'res', 'deadline', 'minNRTags', 'maxPtsNeeded', 'minHarvest', 'minPublic', 'trophy', 'cat', 'land', 'wait', 'minDays', 'grade'].filter((k) => f[k] !== '').length + (f.minTags !== '' || f.maxTags !== '' ? 1 : 0) + (f.months.length ? 1 : 0) + FLAGS.filter((k) => k !== 'unpublished' && f[k]).length;
   adv.open = advanced() > (f.months.length ? 1 : 0); // months show in the chart, so they alone don't open it
+  const repBox = root.querySelector('.hf-rep');
+  const repBody = root.querySelector('.hf-rep-body');
+  repBox.open = Object.keys(f.rep).length > 0;
 
   /* ---------------------------------------------------------- loading -- */
 
@@ -366,7 +383,10 @@ async function init(root) {
         return p && isNum(p.min) ? { value: p.min, year: h.year } : { skip: `${agency} prints no lowest point level drawn for this hunt` };
       },
       harvest: isNum(h.harvestSuccess) ? { value: Math.round(h.harvestSuccess * 1000) / 10, year: null } : { skip: notPublishedBy(agency) },
-      publicLand: isNum(D.publicLandPercent) ? { value: D.publicLandPercent, label: D.publicLandText || null } : { skip: notPublishedBy(agency) },
+      publicLand: isNum(D.publicLandPercent) ? { value: D.publicLandPercent, label: D.publicLandText || null }
+        : h.publicShare ? { value: h.publicShare.value, label: h.publicShare.label } : { skip: notPublishedBy(agency) },
+      report: (key, res) => (key === 'applicants' ? h.applicants && h.applicants[res] : (h.reports || {})[key]),
+      grades: [],
       trophy: [D.bullCowRatio, D.buckDoeRatio].some((v) => v !== null && v !== undefined && v !== '' && v !== 'N/A')
         ? { designation: null, figures: [['Bull:cow ratio', D.bullCowRatio], ['Buck:doe ratio', D.buckDoeRatio]].filter(([, v]) => v !== null && v !== undefined && v !== '' && v !== 'N/A').map(([kind, value]) => ({ kind, value })) }
         : { skip: notPublishedBy(agency) },
@@ -380,8 +400,72 @@ async function init(root) {
     sp.innerHTML = '<option value="">All species</option>' + vals.map((o) => `<option value="${esc(o.value)}">${esc(titleCase(o.value))}</option>`).join('');
     sp.value = f.species;
     root.querySelector('#hf-units').innerHTML = uniq(flat.flatMap((F) => F.units)).slice(0, 2000).map((u) => `<option value="${esc(u)}">`).join('');
+    fillKinds('cat', 'Any type', (F) => (F.category ? [F.category] : []));
+    fillKinds('grade', 'Any rating', (F) => { const P = entitledFor(F.slug) ? paidFor(F) : null; return P ? P.grades : []; });
+    drawReports();
     renderSortOptions();
     renderProLock();
+  }
+
+  /** A list of the agencies' own words, by state, with how many hunts carry each: value "utah|CWMU". */
+  function fillKinds(name, any, wordsOf) {
+    const by = new Map();
+    for (const F of flat) for (const w of wordsOf(F)) { const m = by.get(F.slug) || by.set(F.slug, new Map()).get(F.slug); m.set(w, (m.get(w) || 0) + 1); }
+    if (f[name] && ready && !(by.get(f[name].split('|')[0]) || new Map()).has(f[name].slice(f[name].indexOf('|') + 1))) f[name] = ''; // its state isn't picked any more
+    const x = el(name);
+    x.innerHTML = `<option value="">${any}</option>` + [...by].map(([slug, m]) => `<optgroup label="${esc(stateName(slug))}">${[...m].sort((a, b) => b[1] - a[1]).map(([w, n]) => `<option value="${esc(`${slug}|${w}`)}">${esc(w)} (${fmtNum(n)})</option>`).join('')}</optgroup>`).join('');
+    x.closest('label').hidden = !by.size;
+    x.value = f[name];
+  }
+
+  /** The reports the picked states print, each with two boxes and the lowest and highest figure in these hunts. */
+  let repKey = null;
+  function drawReports() {
+    const open = f.states.filter(entitledFor);
+    const pool = f.species ? flat.filter((F) => F.group === f.species) : flat;
+    const key = `${f.states.join()}|${open.join()}|${f.species}|${f.home}|${f.res}|${loadSeq}`;
+    if (key === repKey) return;
+    repKey = key;
+    const seen = {};
+    for (const F of pool) {
+      const P = open.includes(F.slug) ? paidFor(F) : null;
+      if (!P) continue;
+      for (const k of Object.keys(REPORTS)) {
+        const v = figures(P.report(k, resOf(F)));
+        if (!v.length) continue;
+        const s = (seen[k] ||= { n: 0, lo: Infinity, hi: -Infinity, states: new Set() });
+        s.n++;
+        s.lo = Math.min(s.lo, ...v);
+        s.hi = Math.max(s.hi, ...v);
+        s.states.add(F.slug);
+      }
+    }
+    const back = repBody.contains(document.activeElement) && document.activeElement.id;
+    const shows = (k) => seen[k] || f.rep[k] || (!open.length && REPORTS[k].in.some((x) => f.states.includes(x)));
+    const box = (k, i, s) => {
+      const end = i ? 'most' : 'least';
+      return `<label>At ${end}<input id="hf-rep-${k}-${i}" data-rep-end="${i}" type="number" min="0" step="any" inputmode="decimal" aria-label="${esc(`${REPORTS[k].label}, at ${end}`)}" placeholder="${s ? esc(fmtNum(i ? s.hi : s.lo)) : ''}" value="${esc((f.rep[k] || ['', ''])[i])}"${open.length ? '' : ' disabled'}></label>`;
+    };
+    repBody.innerHTML = Object.entries(REPORT_GROUPS).map(([g, title]) => {
+      const items = Object.keys(REPORTS).filter((k) => REPORTS[k].group === g && shows(k));
+      return items.length ? `<fieldset class="hf-group"><legend>${title}</legend><div class="hf-rep-grid">${items.map((k) => {
+        const s = seen[k];
+        const where = s ? `${[...s.states].map(stateName).join(', ')} · ${fmtNum(s.n)} ${s.n === 1 ? 'hunt' : 'hunts'}` : REPORTS[k].in.filter((x) => f.states.includes(x)).map(stateName).join(', ') || 'Not reported by the states picked';
+        return `<div class="hf-rep-one" data-rep="${k}"><p><strong>${esc(REPORTS[k].label)}</strong><span class="hf-hint">${esc(where)}${REPORTS[k].hint ? `. ${esc(REPORTS[k].hint)}` : ''}</span></p>
+          <div class="hf-rep-ends">${box(k, 0, s)}${box(k, 1, s)}${s ? `<button type="button" class="hp-link-btn" data-sort="rep:${k}" aria-label="Sort hunts by ${esc(REPORTS[k].label)}">Sort</button>` : ''}</div></div>`;
+      }).join('')}</div></fieldset>` : '';
+    }).join('') || '<p class="hf-hint">The states you picked report none of these for this animal.</p>';
+    if (!open.length) repBody.insertAdjacentHTML('afterbegin', '<p class="hf-hint">These filters are part of Pro.</p>');
+    if (back) { const x = document.getElementById(back); if (x) x.focus({ preventScroll: true }); }
+  }
+  function setReport(input) {
+    if (!input.validity.valid) { input.reportValidity(); return; }
+    const k = input.closest('[data-rep]').dataset.rep;
+    const r = [...(f.rep[k] || ['', ''])];
+    r[Number(input.dataset.repEnd)] = input.value;
+    if (r.some((x) => x !== '')) f.rep[k] = r; else delete f.rep[k];
+    shown = PAGE;
+    render();
   }
 
   const pointStates = () => f.states.filter((x) => bySlug[x] && bySlug[x].hasPoints);
@@ -390,7 +474,7 @@ async function init(root) {
     const anyDeadline = flat.some((F) => F.deadlines.length);
     const anyPaid = f.states.some(entitledFor);
     sortKeys = Object.keys(SORTS).filter((k) => (k !== 'deadline' || anyDeadline) && (!PRO_SORTS.includes(k) || anyPaid) && (k !== 'points' || pointStates().length) && (k !== 'nrtags' || flat.some((F) => F.tags.NR !== null)));
-    if (!sortKeys.includes(f.sort)) { f.sort = 'code'; f.dir = ''; }
+    if (!sortKeys.includes(f.sort) && !(anyPaid && reportSort(f.sort))) { f.sort = 'code'; f.dir = ''; }
   }
 
   /** Pro filters: usable when this user's access loads Pro figures for at least one picked state. */
@@ -404,8 +488,8 @@ async function init(root) {
     const fields = root.querySelectorAll('.hf-pro-fields input, .hf-pro-fields select');
     fields.forEach((x) => { x.disabled = !open.length; });
     if (!open.length) {
-      for (const k of PAID_FILTERS) { f[k] = ''; setField(k); }
-      proLock.innerHTML = lockHTML('', { compact: true }).replace('<strong>Subscription required</strong>', '<strong>Finding hunts by your points is part of Pro</strong><span>Your state and points are kept, and closed hunts are hidden for you. Pro adds your draw chance on every hunt, the years to draw it, harvest success and public land.</span>');
+      for (const k of PAID_FILTERS) { f[k] = k === 'rep' ? {} : ''; setField(k); }
+      proLock.innerHTML = lockHTML('', { compact: true }).replace('<strong>Subscription required</strong>', '<strong>Finding hunts by your points is part of Pro</strong><span>Your state and points are kept, and closed hunts are hidden for you. Pro adds your draw chance on every hunt, the years to draw it, and filters for harvest, herd and land reports.</span>');
     } else {
       const locked = f.states.filter((s) => !entitledFor(s));
       proLock.innerHTML = locked.length ? `<p class="hf-hint">Pro filters read ${esc(open.map(stateName).join(', '))}. ${esc(locked.map(stateName).join(', '))} ${locked.length === 1 ? 'is' : 'are'} not in your plan, so ${locked.length === 1 ? 'its' : 'their'} hunts are left out while a Pro filter is on.</p>` : '';
@@ -450,6 +534,7 @@ async function init(root) {
     if (!ready) return; // load() draws once the states are in
     renderProLock();
     renderMe();
+    drawReports();
     inCompare = new Set(getCompare().map((x) => x.id));
     rows = results();
     renderNotices();
@@ -559,6 +644,16 @@ async function init(root) {
 
   /** Who may use the tag beyond residency, from the agency's own words. */
   const limitsHTML = (F) => (F.limits || []).map((t) => `<span class="pill hf-limit">${esc(t)}</span>`).join('');
+  /** The reported figures a filter or the sort is reading, on the hunt itself. */
+  const reportsHTML = (F) => activeReportWords(F, f, { res: resOf, paid: paidFor }).map((t) => `<span class="hf-sub hf-figure">${esc(t)}</span>`).join('');
+  /** "Last season: 134 hunters, 47 animals taken, 5.2 days per hunter" on a card. */
+  function seasonReportHTML(F) {
+    const P = entitledFor(F.slug) ? paidFor(F) : null;
+    if (!P) return '';
+    const on = new Set([...Object.keys(f.rep), reportSort(f.sort)]);
+    const list = ['hunters', 'sold', 'taken', 'days', 'happy'].filter((k) => !on.has(k)).map((k) => reportWords(k, P.report(k, resOf(F)))).filter(Boolean);
+    return `${reportsHTML(F)}${list.length ? `<p class="hf-meta">Last season: ${esc(list.join(', '))}</p>` : ''}`;
+  }
   const none = (text) => `<span class="hp-locked-cell">${text}</span>`;
   function rowFor({ F, notes }) {
     const western = F.source === 'western';
@@ -576,7 +671,7 @@ async function init(root) {
     };
     return `<tr class="hf-row${F.id === selectedId ? ' is-selected' : ''}" data-id="${esc(F.id)}">
       <td><span class="hp-code${F.code.length > 12 ? ' is-long' : ''}">${esc(F.code)}</span></td>
-      <th scope="row">${name}${units ? `<span class="hf-sub">${esc(units)}</span>` : ''}${F.youth ? '<span class="pill">Youth only</span>' : ''}${limitsHTML(F)}${notesHTML(notes)}</th>
+      <th scope="row">${name}${units ? `<span class="hf-sub">${esc(units)}</span>` : ''}${F.youth ? '<span class="pill">Youth only</span>' : ''}${limitsHTML(F)}${reportsHTML(F)}${notesHTML(notes)}</th>
       ${sortKeys.includes('chance') ? `<td class="hf-c-chance">${chance()}</td>` : ''}
       ${f.states.length > 1 ? `<td>${esc(stateName(F.slug))}</td>` : ''}
       <td class="hf-opt">${esc(titleCase(F.species))}<span class="hf-sub">${F.weaponText ? esc(brief(titleCase(F.weaponText), 60)) : 'Weapon not published'}</span></td>
@@ -600,6 +695,10 @@ async function init(root) {
     sorts.innerHTML = SORT_PILLS.filter((k) => sortKeys.includes(k) && (!table || ['points', 'harvest', 'public'].includes(k) || k === 'chance')).map((k) => {
         const on = f.sort === k;
         return `<button type="button" class="hf-pill" data-sort="${k}" aria-pressed="${on}">${esc(on && f.dir === 'rev' ? SORT_TURNED[k] : SORTS[k])}${on ? ' <span aria-hidden="true">⇅</span>' : ''}</button>`;
+      }).join('') + [...new Set([...Object.keys(f.rep), reportSort(f.sort)].filter(Boolean))].map((k) => {
+        const on = reportSort(f.sort) === k;
+        const lowFirst = !!REPORTS[k].low !== (on && f.dir === 'rev');
+        return `<button type="button" class="hf-pill" data-sort="rep:${k}" aria-pressed="${on}">${esc(REPORTS[k].label)}, ${lowFirst ? 'lowest' : 'highest'} first${on ? ' <span aria-hidden="true">⇅</span>' : ''}</button>`;
       }).join('');
     if (back) { const b = sorts.querySelector(`[data-sort="${back}"]`); if (b) b.focus({ preventScroll: true }); }
     root.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.view === 'table') === table)));
@@ -613,10 +712,14 @@ async function init(root) {
       tagWords && chip('tags', tagWords), f.minNRTags !== '' && chip('minNRTags', `${f.minNRTags} or more nonresident tags`),
       f.minChance !== '' && chip('minChance', `Draw chance ${f.minChance}% or better`), f.maxPtsNeeded !== '' && chip('maxPtsNeeded', `${f.maxPtsNeeded} points or fewer needed`),
       f.minHarvest !== '' && chip('minHarvest', `Harvest success ${f.minHarvest}% or better`), f.minPublic !== '' && chip('minPublic', `Public land ${f.minPublic}% or more`), f.trophy && chip('trophy', TROPHY_OPTIONS[f.trophy]),
+      f.cat && chip('cat', f.cat.split('|')[1]), f.land && chip('land', LAND_OPTIONS[f.land]), f.wait && chip('wait', `Waiting period: ${WAIT_OPTIONS[f.wait].toLowerCase()}`), f.minDays !== '' && chip('minDays', `Season of ${f.minDays} days or more`), f.grade && chip('grade', f.grade.split('|')[1]),
+      ...Object.entries(f.rep).map(([k, r]) => chip('rep', rangeWords(k, r), k)),
     ].filter(Boolean);
     chips.innerHTML = items.length ? `${items.join('')}<button type="button" class="hp-link-btn" data-clear-filters>Clear filters</button>` : '';
     const n = advanced();
     root.querySelector('.hf-adv-n').textContent = n ? `(${n} on)` : '';
+    const reps = Object.keys(f.rep).length;
+    root.querySelector('.hf-rep-n').textContent = reps ? `(${reps} on)` : '';
     const locked = f.states.filter((x) => !entitledFor(x));
     proStrip.innerHTML = rows.length && locked.length ? `<p>Every figure shown here is free. ${locked.length === f.states.length ? 'Draw odds, applicants and draw history' : `${esc(locked.map(stateName).join(', '))} draw odds, applicants and draw history`} come with Pro. <a href="/pricing/">See plans</a></p>` : '';
   }
@@ -761,7 +864,7 @@ async function init(root) {
         <div><dt>Nonresident tags</dt><dd>${nrClosed ? (F.closedNR === true ? 'Closed to nonresidents' : 'Not open to nonresidents') : tagCell(F.tags.NR, F, 2)}</dd></div>
         <div><dt>Next deadline</dt><dd>${deadlineText(F)}</dd></div>
       </dl>
-      ${westernPaidHTML(F)}
+      ${westernPaidHTML(F)}${seasonReportHTML(F)}
       ${notesHTML(notes)}
       <p class="hp-prov">Data year ${esc(F.year || '—')} · Source: ${esc(F.agency)} · <a href="${esc(F.href)}">Hunt page with the agency’s lines</a></p>
       <div class="hf-actions">${compareBox(F.id, F.slug, F.name)}${saveButton({ id: F.id })}</div>
@@ -791,7 +894,7 @@ async function init(root) {
       <h3 class="hf-name"><button type="button" class="hf-open" data-open="${esc(h.id)}">${esc(h.name || h.huntCode)}</button></h3>
       <p class="hf-meta">${[titleCase(h.species), titleCase(h.weapon), fmtResidency(h.residency), unitsText(h)].filter(Boolean).map(esc).join(' · ')}</p>
       ${strip(F.ranges)}<p class="hf-season">${esc(seasonText(h))}</p>
-      ${fitCardHTML(F)}
+      ${fitCardHTML(F)}${seasonReportHTML(F)}
       ${paid ? `<dl class="hf-stats">
           <div><dt>Tags</dt><dd>${tagsText(h)}</dd></div>
           ${s.hasPoints ? `<div><dt>Target points</dt><dd>${tp === null ? esc((h.appOdds && h.appOdds.targetLabel) || '—') : tp}</dd></div>` : `<div><dt>Applicants${resKey() ? ` (${fmtResidency(resKey()).toLowerCase()})` : ''}</dt><dd>${fmtNum(h.applicants && h.applicants[resKey() || 'total'])}</dd></div>`}
@@ -1099,7 +1202,8 @@ async function init(root) {
   };
   const debounced = debounce(onFilter, 180);
   const heldSoon = debounce(setHeld, 180);
-  form.addEventListener('input', (e) => (e.target.matches('[data-held-input]') ? heldSoon(e.target) : e.target.matches('input[type=search], input[name=unit], input[type=number]') ? debounced(e) : null));
+  const reportSoon = debounce(setReport, 180);
+  form.addEventListener('input', (e) => (e.target.matches('[data-held-input]') ? heldSoon(e.target) : e.target.matches('[data-rep-end]') ? reportSoon(e.target) : e.target.matches('input[type=search], input[name=unit], input[type=number]') ? debounced(e) : null));
   form.addEventListener('change', (e) => (e.target.tagName === 'SELECT' || ['checkbox', 'radio'].includes(e.target.type) ? onFilter(e) : null));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -1190,7 +1294,8 @@ async function init(root) {
     const off = e.target.closest('[data-unset]');
     if (off) {
       const k = off.dataset.unset;
-      if (k === 'tags') Object.assign(f, { minTags: '', maxTags: '' });
+      if (k === 'rep') delete f.rep[off.dataset.value];
+      else if (k === 'tags') Object.assign(f, { minTags: '', maxTags: '' });
       else if (Array.isArray(f[k])) f[k] = f[k].filter((x) => String(x) !== off.dataset.value);
       else f[k] = FLAGS.includes(k) ? false : '';
       changed();

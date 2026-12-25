@@ -233,3 +233,19 @@
 .hf-tools .hf-sorts { flex: 1 1 auto; min-width: 0; }
 @media (min-width: 1024px) { .hf-tools { flex-wrap: wrap; } }
 @media (min-width: 1024px) { .hf-table th, .hf-table td { padding-inline: 9px; } }
+
+/* Harvest, herd and land reports */
+.hf-rep-body { clear: both; }
+.hf-rep-n { color: var(--accent-dk); }
+.hf-rep-grid { clear: both; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 4px 28px; }
+.hf-rep-one { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 10px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.hf-rep-one p { margin: 0; }
+.hf-rep-one strong { display: block; font-size: .95rem; }
+.hf-rep-ends { display: flex; align-items: flex-end; gap: 10px; }
+.hf-filters .hf-rep-ends label { flex: 1 1 0; min-width: 0; font-size: .85rem; }
+.hf-filters .hf-rep-ends input { width: 100%; }
+.hf-rep-ends .hp-link-btn { min-height: 44px; }
+.hf-filters label[hidden] { display: none; }
+.hf-figure { color: var(--forest); font-weight: 600; }
+@media (max-width: 640px) { .hf-rep-grid { grid-template-columns: minmax(0, 1fr); } }
+.hf-table .hf-opt .hp-locked-cell { white-space: normal; } /* "Closed Jun 23, 2026" may take two lines, so Compare stays in view */

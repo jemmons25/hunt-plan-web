@@ -19,7 +19,11 @@
 
 // Paid pools also hold: n (the drawing's printed name), sp (a higher-priced "special" licence), yo (the youth table),
 // c2 ([applicants, drawn] at second choice, where the agency prints them), lt (the agency printed "<1" percent).
+// rp: the reported figures ({ <key>: number | [numbers] }) and gr: the agency's rating words (src/finder-reports.mjs).
 // Who may hunt it, how the tag is had and which points count: src/finder-rules.mjs.
+
+import { measuredPublicShare, westernGrades, westernReports } from './finder-reports.mjs';
+import { agencyName } from './western-agency.mjs';
 
 const RES = { R: 'R', NR: 'NR' };
 
@@ -216,7 +220,7 @@ function lowestLevel(r) {
 }
 
 /** One compact paid row (see the header). `pub` is the public hunt (its features hold some null reasons). */
-export function finderPaidRow(paid, pub = {}) {
+export function finderPaidRow(paid, pub = {}, slug = '') {
   const f = (paid && paid.features) || null;
   const pf = (pub && pub.features) || null;
   const youthOnly = finderYouth(pub) === true;
@@ -247,12 +251,20 @@ export function finderPaidRow(paid, pub = {}) {
     row.pl = num(f.public_land_pct_published);
     row.plm = num(f.public_land_pct_measured);
     if (row.plm !== null) row.plml = f.public_land_pct_measured_label || null;
+    else if (row.pl === null) { // most states: the planner's own sum over the units' ownership map
+      const m = measuredPublicShare(f, agencyName(slug));
+      if (m) { row.plm = m.value; row.plml = m.label; }
+    }
     if (row.pl === null && row.plm === null) row.plw = siteWords(reasonOf('public_land_pct_published', f, pf));
     row.tq = typeof f.trophy_or_quality === 'string' && f.trophy_or_quality ? f.trophy_or_quality : null;
     row.ti = (Array.isArray(f.trophy_indicators) ? f.trophy_indicators : [])
       .filter((t) => t && typeof t === 'object')
       .map((t) => ({ kind: t.kind || t.name || null, year: t.year ?? null, value: num(t.value) }));
     if (!row.tq && !row.ti.length) row.tw = siteWords(reasonOf('trophy_or_quality', f, pf));
+    const rp = westernReports(paid, slug, pub.species);
+    if (Object.keys(rp).length) row.rp = rp;
+    const gr = westernGrades(paid, slug);
+    if (gr.length) row.gr = gr;
   }
   return row;
 }
