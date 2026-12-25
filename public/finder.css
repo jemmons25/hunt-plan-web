@@ -79,7 +79,7 @@
 .hf-table thead .hf-axis { color: #4d4f45; }
 .hf-arrow { margin-left: 5px; color: #6b5d3f; }
 .hf-table [aria-sort] .hf-arrow { color: var(--accent-dk); font-weight: 700; }
-.hf-table tbody th { font: 600 1rem var(--font-head); min-width: 150px; overflow-wrap: anywhere; }
+.hf-table tbody th { font: 600 1rem var(--font-head); min-width: 138px; overflow-wrap: anywhere; }
 .hf-table th, .hf-table td { overflow-wrap: normal; }
 .hf-table .hp-code, .hf-table thead th:last-child { white-space: nowrap; }
 .hf-table tbody tr:hover { background: #faf4e8; }
@@ -90,7 +90,7 @@
 .hf-table td.hf-num { font-weight: 600; }
 .hf-table .hp-locked-cell { white-space: nowrap; }
 .hf-table .hp-locked-cell { font-weight: 400; font-size: .85rem; }
-.hf-table .hf-c-season { width: 210px; min-width: 180px; }
+.hf-table .hf-c-season { width: 210px; min-width: 168px; }
 .hf-table .hf-cmp { min-width: 24px; min-height: 24px; justify-content: center; }
 .hf-table .pill { font-family: var(--font-body); }
 @media (min-width: 1024px) {
