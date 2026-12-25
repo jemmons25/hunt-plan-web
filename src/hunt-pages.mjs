@@ -329,7 +329,7 @@ function huntBody(ctx, entry, full) {
   const unitName = !isBlank(d.unitName) ? d.unitName : h.units && h.units.join(', ');
   const subName = !isBlank(d.huntArea) && d.huntArea !== unitName ? d.huntArea : null;
   const privateOnly = privateLandWords(d, s.agencyShort);
-  const who = d.closedToNonresidents === true ? `${d.isYouth ? 'Youth only. ' : ''}${s.name} residents only. Not open to nonresidents${!isBlank(d.closedToNonresidentsNote) ? ` (${d.closedToNonresidentsNote})` : ''}` : d.isYouth ? 'Youth only (see the agency rules for ages)' : 'Residents and nonresidents';
+  const who = d.closedToNonresidents === true ? `${d.isYouth ? 'Youth only. ' : ''}${s.name} residents only. Not open to nonresidents${!isBlank(d.closedToNonresidentsNote) ? ` (${d.closedToNonresidentsNote})` : ''}` : d.isYouth ? 'Youth only (see the agency rules for ages)' : d.isOutfitterAllocated ? 'Only hunters with a written agreement with a licensed outfitter' : 'Residents and nonresidents';
 
   const season = seasonText(h);
   const weapon = weaponLabel(ctx, h);

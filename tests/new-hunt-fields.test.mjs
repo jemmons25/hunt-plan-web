@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { deadlineTile, huntDraws, nextOf, rank, spellMonths } from '../public/js/hunt-deadline.js';
-import { closedTo, huntNotes, obtainWay, seasonEnd, seasonRows, stillOpen } from '../public/js/hunt-terms.js';
+import { closedTo, groupWords, huntNotes, obtainWay, seasonEnd, seasonRows, stillOpen } from '../public/js/hunt-terms.js';
 import { FILTER_TESTS, deadlinesFor, fromAppHunt, fromWesternRow, laterWords, nextDeadline } from '../public/js/finder-core.js';
 import { oregonRanges } from '../public/js/calendar-core.js';
 import { seasonRanges } from '../public/js/compare-core.js';
@@ -14,8 +14,8 @@ import { costForHunt, sameAnimal, sourceTitle } from '../public/js/costs.js';
 import { huntFinderRow } from '../src/western-emit.mjs';
 import { huntSeasons, lastDay, linkYears } from '../src/hunt-season.mjs';
 import { birdHuntLacks } from '../src/costs-data.mjs';
-import { TAGS_IN_WORDS, cleanTitle, dropDecisions } from '../src/western-fields.mjs';
-import { earlierNote, renderHuntPage } from '../src/western-hunt-render.mjs';
+import { TAGS_IN_WORDS, cleanTitle, dropDecisions, splitDrawResults } from '../src/western-fields.mjs';
+import { earlierNote, renderHuntPage, seasonParts } from '../src/western-hunt-render.mjs';
 import { publicDetails } from '../src/data.mjs';
 import { publicDetails as apiDetails } from '../functions/_lib/public-fields.js';
 
@@ -234,4 +234,33 @@ test('public planner files hold no build note or question for the owner', { skip
     const gaps = JSON.stringify((JSON.parse(t).planner || {}).gaps || []);
     assert.doesNotMatch(gaps, /hunt_features|\.json\b|\.py\b/, slug);
   }
+});
+
+/* ------------------------------------------------ found by the second recheck -- */
+
+test('a hunt kept for one group says so, and not "residents and nonresidents" alone', () => {
+  assert.match(groupWords({ draws: [{ application_type: 'Deer - Disabled Hunters' }] }), /disability designation/);
+  assert.match(groupWords({ draws: [{ application_type: 'Deer Hunters - 65 and Over' }] }), /65 or older/);
+  assert.match(groupWords({ draws: [{ application_type: 'Elk - Master Hunters' }] }), /Master Hunters/);
+  assert.match(groupWords({ name: 'Unit 41: Any Legal - Mobility Impaired Only' }), /mobility-impaired/);
+  assert.match(groupWords({ name: 'McGregor Range: Any Legal – Military Only' }), /military/);
+  assert.equal(groupWords({ description: 'Only youth ages 12-15 and hunters with a PTHFV.Resident hunters 75 years old may also.' }), 'Only youth ages 12-15 and hunters with a Permit to Hunt From a Vehicle (PTHFV)');
+  // One corner of a zone kept for a group doesn't limit the hunt, and a plain hunt has no group.
+  assert.equal(groupWords({ name: 'AO', area_text: 'zones A, B, hunt G10 (military personnel only)' }), null);
+  assert.equal(groupWords({ area_text: '638 (except Master Hunters Only in Elk Area 6064)' }), null);
+  assert.equal(groupWords({ name: 'Elk', draws: [{ application_type: 'Bull Elk' }] }), null);
+});
+
+test('overlapping dates say which place, animal or hunter each is for', () => {
+  const w = (start, end, note) => ({ start, end, note });
+  const ak = { season_dates: [{ open: '2027-08-01', close: '2028-06-15' }], season_windows: [w('2027-08-01', '2028-06-15', 'Unit 22B'), w('2027-08-01', '2027-10-31', 'Unit 22C'), w('2028-04-01', '2028-06-15', 'Unit 22C')] };
+  assert.deepEqual(seasonParts(ak).map((t) => t.slice(0, 9)), ['Unit 22B:', 'Unit 22C:', 'Unit 22C:']);
+  const co = { season_dates: [{ open: '2026-10-01', close: '2026-10-23' }, { open: '2026-10-10', close: '2026-10-18' }] };
+  assert.match(seasonParts(co).at(-1), /overlap: check the agency/);
+  assert.equal(seasonParts({ season_dates: [{ open: '2026-10-01', close: '2026-10-05' }, { open: '2026-11-01', close: '2026-11-05' }] }).length, 2);
+});
+
+test('draw notes that quote applicant figures are not in the free draw records', () => {
+  const notes = ['WGFD’s report prints third choice applicants on two lines (001-1: 9).', 'One line has 9 first choice applicants.', 'Points count only for your first choice.'];
+  assert.deepEqual(splitDrawResults([{ draw_id: 'd', notes }]).draws[0].notes, [notes[2]]);
 });

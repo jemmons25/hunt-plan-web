@@ -9,7 +9,7 @@ import { finderStates } from './finder-states.mjs';
 import { textFilter, westernState } from './western-data.mjs';
 import { withholdPaidText } from './western-fields.mjs';
 import { codeSlug, WESTERN } from './western-slugs.mjs';
-import { cancelledOf, closedTo, legalAnimal, obtainOf, obtainWords, seasonRows, youthWords } from '../public/js/hunt-terms.js';
+import { cancelledOf, closedTo, legalAnimal, obtainOf, obtainWords, seasonRows, youthWords, groupWords } from '../public/js/hunt-terms.js';
 import { seasonParts } from './western-hunt-render.mjs';
 import { appHuntNumber, huntNumber } from './hunt-top.mjs';
 
@@ -34,7 +34,7 @@ function moreOf(h) {
   const legal = legalAnimal(h);
   const obtain = { R: obtainOf(h, 'R'), NR: obtainOf(h, 'NR') };
   const closed = closedTo(h);
-  const youth = youthWords(h);
+  const youth = youthWords(h) || groupWords(h);
   const out = {
     ...(cancelled ? { cancelled: cancelled.text } : {}),
     ...(parts.length > 1 || seasonRows(h).some((r) => r.note) ? { season: parts, ranges } : {}),

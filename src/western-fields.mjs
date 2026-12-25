@@ -90,7 +90,9 @@ export const SUCCESS_TEXT_RE =
   /\b\d{1,3}(?:\.\d+)?\s?(?:%|percent)\s+(?:hunter\s+|harvest\s+)?success|\bsuccess(?:\s+rates?)?\b[^.;%]{0,30}?\b\d{1,3}(?:\.\d+)?\s?(?:%|percent)/i;
 
 /** A "why no odds" note that is itself a drawing result: how many applied (none, or a number). The number is Pro. */
-const APPLICANT_NOTE_RE = /\bno (?:first-choice applicants|(?:non)?residents? applied)\b|\b\d[\d,]* first-choice applicants\b/i;
+const APPLICANT_NOTE_RE = /\bno (?:first[- ]choice applicants|(?:non)?residents? applied)\b|\b\d[\d,]* (?:first|second|third)[- ]choice applicants\b/i;
+/** A draw note that quotes applicant figures from a draw report. */
+const COUNT_NOTE_RE = /\b(?:first|second|third)[- ]choice applicants\b[^.]*\d|\d[^.]*\b(?:first|second|third)[- ]choice applicants\b/i;
 export const APPLICANT_NOTE = 'The agency prints no draw percent for this group. What its report does print is part of HuntPlan Pro.';
 /** The free copy of a hunt's odds records: Pro keeps the note as the agency's report gives it. */
 export function freeOddsNotes(h) {
@@ -106,7 +108,7 @@ const DRAW_RESULT_RE = /^drawing_statistics/i;
 export function splitDrawResults(draws) {
   const results = {};
   // A note that only points at the withheld field tells a reader nothing.
-  const pointer = (n) => typeof n === 'string' && /\(drawing_statistics\)/.test(n);
+  const pointer = (n) => typeof n === 'string' && (/\(drawing_statistics\)/.test(n) || COUNT_NOTE_RE.test(n));
   const free = (draws || []).map((x) => {
     if (!x || typeof x !== 'object') return x;
     const d = Array.isArray(x.notes) && x.notes.some(pointer) ? { ...x, notes: x.notes.filter((n) => !pointer(n)) } : x;

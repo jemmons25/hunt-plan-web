@@ -58,6 +58,9 @@ const sortW = (list) => list.filter(Boolean).sort((a, b) => a.start.localeCompar
 function splitRow(r, windows) {
   const printed = Array.isArray(r.printed_ranges) ? sortW(r.printed_ranges.map((x) => (Array.isArray(x) ? window(x[0], x[1]) : x && window(x.start, x.end, x.note)))) : [];
   const list = printed.length > 1 ? printed : windows;
+  // The row is one of the windows: it takes that window's own words ("Unit 22B").
+  const same = isBlank(r.label) && list.find((w) => w.note && w.start === r.open && w.end === r.close);
+  if (same) return [{ ...r, label: same.note }];
   if (!r.open || !r.close || list.some((w) => r.open >= w.start && r.close <= w.end)) return [r];
   const mine = list.filter((w) => w.start >= r.open && w.end <= r.close);
   return mine.length ? mine.map((w) => ({ ...r, printed_ranges: undefined, open: w.start, close: w.end, ...(w.note && isBlank(r.label) ? { label: w.note } : {}) })) : [r];
@@ -157,4 +160,34 @@ export function youthWords(h) {
   const { min_age: a, max_age: b } = h.youth;
   const n = (v) => v !== null && v !== undefined && v !== '';
   return `Youth only${n(a) && n(b) ? `, ages ${a} to ${b}` : n(b) ? `, age ${b} or younger` : ''}`;
+}
+
+const GROUPS = Object.freeze([
+  [/disabled hunters/i, 'Only hunters with a disability designation from the agency'],
+  [/\b65 and over\b/i, 'Only hunters 65 or older'],
+  [/master hunters?(?: only)?\b/i, 'Only certified Master Hunters'],
+  [/youth, veterans? (?:&|and) active military/i, 'Only youth, veterans and active military'],
+  [/qualified disabled veterans/i, 'Only qualified disabled veterans and disabled active duty military'],
+  [/mobility.impaired/i, 'Only mobility-impaired hunters'],
+  [/\bresident veterans only\b/i, 'Only resident veterans'],
+  [/\bmilitary only\b/i, 'Only military'],
+]);
+/**
+ * The group a hunt is kept for beyond youth and residency ("Only hunters 65 or older"), from the application type, the hunt's
+ * name, the start of its area line, or Montana's "Only youth … and hunters with a PTHFV". Null when the agency names none.
+ */
+export function groupWords(h) {
+  if (!h) return null;
+  const lines = linesOf(h);
+  const first = lines[0] || {};
+  const only = String(first.description || h.description || '').match(/\bonly youth\b[^.]*\bPTHFV\b/i);
+  if (only) return only[0].replace(/\bPTHFV\b/, 'Permit to Hunt From a Vehicle (PTHFV)');
+  const area = String(h.area_text || first.area_text || '');
+  const texts = [
+    ...(Array.isArray(h.draws) ? h.draws : []).map((d) => d && d.application_type),
+    h.name,
+    ...(/^(?:master hunters only|youth, veterans)|qualified disabled/i.test(area) ? [area] : []),
+  ].filter((t) => typeof t === 'string');
+  const hit = GROUPS.find(([re]) => texts.some((t) => re.test(t)));
+  return hit ? hit[1] : null;
 }

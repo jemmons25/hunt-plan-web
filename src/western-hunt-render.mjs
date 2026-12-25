@@ -27,7 +27,7 @@ import { focusTables } from '../public/js/huntpage-charts.js';
 import { TILE_LINES, agencyCard, deadlineTiles, glanceStrip, jumpLinks, tileText } from './charts-huntpage.mjs';
 import { unitMapSVG } from './western/unit-map.mjs';
 import { sourceTitle } from '../public/js/costs.js';
-import { cancelledOf, closedTo, hasArcheryWindow, huntNotes, legalAnimal, obtainOf, obtainWords, rowOnly, seasonEnd, seasonRows, stillOpen, youthWords } from '../public/js/hunt-terms.js';
+import { cancelledOf, closedTo, hasArcheryWindow, huntNotes, legalAnimal, obtainOf, obtainWords, groupWords, rowOnly, seasonEnd, seasonRows, stillOpen, youthWords } from '../public/js/hunt-terms.js';
 import { huntDraws } from '../public/js/hunt-deadline.js';
 import { HUNT_TOP_ASSETS, actionRow, cancelledBox, checkedLine, costSection, drawFor, huntNumber, numberLine } from './hunt-top.mjs';
 
@@ -139,12 +139,20 @@ export function seasonParts(h) {
   const rows = seasonRows(h);
   const zoned = new Set(rows.map(rowUnit).filter(Boolean)).size > 1;
   const mixed = new Set(rows.map(rowOnly)).size > 1;
+  // Dates that overlap without being the same are for different places, animals or hunters: say which, in the agency's words.
+  const dated = rows.filter((r) => r.open && r.close);
+  const overlap = (a, b) => a.open < b.close && b.open < a.close && (a.open !== b.open || a.close !== b.close) && rowOnly(a) === rowOnly(b);
+  const clash = !zoned && dated.some((a, i) => dated.some((b, j) => i < j && overlap(a, b)));
+  const forWhom = (r) => [r.label, r.applies_to, r.limitations, /^restricted/i.test(r.weapon || '') ? 'weapons restriction area' : null, r.season].find((x) => typeof x === 'string' && x.trim()) || null;
   const one = (r) => {
     const d = dateRange(r);
     const only = mixed && (r.open || r.close) ? ONLY[rowOnly(r)] : null;
-    return d && `${zoned && rowUnit(r) ? `${rowUnit(r)}: ` : ''}${d}${only ? ` (${only})` : ''}`;
+    const place = zoned ? rowUnit(r) : clash && !only ? forWhom(r) : null;
+    return d && `${place ? `${place}: ` : ''}${d}${only ? ` (${only})` : ''}`;
   };
-  return [...new Set(rows.map(one).filter(Boolean))];
+  const parts = [...new Set(rows.map(one).filter(Boolean))];
+  // The agency prints them together and doesn't say which is which.
+  return clash && dated.some((a, i) => dated.some((b, j) => i < j && overlap(a, b) && forWhom(a) === forWhom(b))) ? [...parts, 'Some of these dates overlap: check the agency’s own line before you go'] : parts;
 }
 
 /** Season text for lists: every window, "; "-joined. Past six ("+ n more"): the hunt page's table has them all. */
@@ -301,7 +309,8 @@ function whoCanApply(meta, h, draws) {
   const f = h.features || {};
   const youth = youthWords(h);
   const closed = closedTo(h);
-  const say = (who) => (youth ? [youth, who].filter(Boolean).join('. ') : who);
+  const group = groupWords(h);
+  const say = (who) => ([youth || group, who].filter(Boolean).join('. ') || who);
   if (!isBlank(f.who_may_apply_words) && typeof f.who_may_apply_words === 'string') {
     // Two printed lines run together (Alaska's hunt pages): the plain meaning.
     const both = /available to nonresidents\s+hunt available to alaska residents/i.test(f.who_may_apply_words);
