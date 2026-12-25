@@ -120,11 +120,11 @@ test('the catalog names exactly the states whose files hold each figure', { skip
       if (h.applicants && typeof h.applicants.resident === 'number') add('applicants', state);
     }
   }
-  // Every Washington figure in the catalog comes from harvest_2025.json, which app data synced before it was added lacks.
-  const waLoaded = !!lib.washingtonResults();
+  // These Washington figures come from harvest_2025.json, which app data synced before that file was added lacks.
+  const waPending = lib.washingtonResults() ? [] : ['hunters', 'taken', 'males', 'days', 'deer4'];
   for (const [k, r] of Object.entries(REPORTS)) {
     assert.ok(REPORT_GROUPS[r.group], k);
-    assert.deepEqual([...(has[k] || [])].sort(), r.in.filter((x) => x !== 'washington' || waLoaded).sort(), k);
+    assert.deepEqual([...(has[k] || [])].sort(), r.in.filter((x) => x !== 'washington' || !waPending.includes(k)).sort(), k);
   }
   assert.deepEqual(Object.keys(has).filter((k) => !REPORTS[k]), []);
 });
