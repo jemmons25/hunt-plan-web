@@ -392,6 +392,7 @@ ${band}
     ${main.length ? factList(main) : ''}
     ${others.length ? fold(sentence(others.map(([k]) => k)), factList(others)) : ''}
     ${s.residencyNote ? fold('Residents and nonresidents', `<p>${esc(s.residencyNote)}</p>`) : ''}
+    ${linkIf(`/draw-systems/${s.slug}/`, `<p><a href="/draw-systems/${s.slug}/">How the ${esc(s.name)} draw works, step by step →</a></p>`)}
     ${linkIf('/draw-systems/', `<p><a href="/draw-systems/#${s.slug}">${esc(s.name)} in the draw systems comparison, in ${esc(s.agencyShort)}’s own words →</a></p>`)}
     <h2 class="h-sub" id="strategy">Strategy notes</h2>
     <ul class="checks">${arr(s.strategyNotes).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -581,7 +582,7 @@ function drawSystemsPage() {
         ? `<p class="small">Oregon’s facts are the OR HuntPlan Guide’s summary of ODFW’s rules.${linkIf('/oregon/guide/draw-rules/', ' <a href="/oregon/guide/draw-rules/">Oregon draw rules, with ODFW’s own words →</a>')}</p>`
         : `<p class="small">${esc(s.agencyShort)}’s own words are not in this build.</p>`
   }
-  <p><a href="/${s.slug}/">${esc(s.name)} state page →</a></p>
+  <p>${linkIf(`/draw-systems/${s.slug}/`, `<a href="/draw-systems/${s.slug}/">How the ${esc(s.name)} draw works, step by step →</a> · `)}<a href="/${s.slug}/">${esc(s.name)} state page →</a></p>
 </section>`;
       }).join('\n');
       return `${crumbs([['/', 'Home'], ['/states/', 'States'], ['/draw-systems/', 'Draw systems']])}

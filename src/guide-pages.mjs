@@ -475,7 +475,7 @@ ${wrap(`/${base}weapons/`, weaponsBody(s, d))}`,
       description: `${s.name} controlled hunt draw rules as the ${appName} app applies them: ${s.hasPoints ? 'preference points, ' : 'no points, '}choices, party applications, nonresidents, fees and leftover tags.`,
       body: `${crumbs([...crumbBase, [`/${base}draw-rules/`, 'Draw rules']])}
 ${pageHead(`${esc(s.name)} guide`, `${esc(s.name)} draw rules`, `The rules the ${esc(appName)} app’s odds and plans follow, with links to the agency’s pages.`)}
-${wrap(`/${base}draw-rules/`, drawRulesBody(s, d))}`,
+${wrap(`/${base}draw-rules/`, `<p><a href="/draw-systems/${s.slug}/">How the ${esc(s.name)} draw works, step by step →</a></p>${drawRulesBody(s, d)}`)}`,
     });
 
     out.push({
