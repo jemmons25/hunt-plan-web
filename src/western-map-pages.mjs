@@ -80,7 +80,7 @@ export function drawnUnits(slug, data = mapData(slug), table = unitTable(slug)) 
 }
 
 const speciesText = (sp) => Object.entries(sp).map(([k, n]) => `${speciesLabel(k)} ${n}`).join(' · ');
-const unitName = (label, term = 'unit') => (/^\d/.test(label) ? `${cap(term)} ${label}` : label);
+const unitName = (label, term = 'unit') => (/^\d/.test(label) ? `${cap(term)} ${label}` : /^[a-z]+(-[a-z0-9]+)*$/.test(label) ? cap(label.replace(/-/g, ' ')) : label);
 
 /** One unit in the list. The figure is what its link opens: the hunts listed under this very name. */
 function listItem(slug, { id = '', label, own, species, groups = [], term }) {
