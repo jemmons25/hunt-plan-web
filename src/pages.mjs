@@ -1,6 +1,7 @@
 import { SITE, ACCESS } from '../site.config.mjs';
 import { STATES, LIVE_STATES, SOON_STATES, SOURCE_CATEGORIES, APPS_COVERED, APP_SCREENS } from './states.mjs';
 import { esc, pageHead, crumbs, disclaimerBlock, hasRoute, DISCLAIMER } from './layout.mjs';
+import { searchBox } from './nav.mjs';
 import { stateData, dataYearOf, changelogEntries } from './site-data.mjs';
 import { finderStates as finderStateList } from './finder-states.mjs';
 import { homeFacts } from './home-facts.mjs';
@@ -28,7 +29,7 @@ try {
 // Section modules written by other areas, each exporting pages() → [{path, ...}]. Each is optional: a module
 // that does not exist yet is skipped, so the build works while they are written. Any other error is real and
 // stops the build. Their pages are added after this file's own; a duplicate path is skipped (first one wins).
-const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs', './dashboard-pages.mjs', './calendar-pages.mjs', './data-quality-pages.mjs', './western-map-pages.mjs', './program-pages.mjs', './draw-system-pages.mjs', './compare-pages.mjs'];
+const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs', './dashboard-pages.mjs', './calendar-pages.mjs', './data-quality-pages.mjs', './western-map-pages.mjs', './program-pages.mjs', './compare-pages.mjs', './search-pages.mjs', './draw-system-pages.mjs'];
 const SECTIONS = [];
 const PROFILE = typeof process !== 'undefined' && process.env.HUNTPLAN_BUILD_PROFILE === '1'; // build.mjs profile output
 for (const spec of SECTION_MODULES) {
@@ -278,6 +279,7 @@ export function pages() {
     </div>
     ${westMap(map)}
     <div class="cta-row home-hero-cta">
+      ${has('/search/') ? searchBox('home') : ''}
       ${go('/plan/', 'Plan the next 20 years', 'btn btn-ghost')}
       ${go('/deadlines/', 'See draw deadlines', 'btn btn-ghost')}
     </div>

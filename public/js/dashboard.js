@@ -6,6 +6,7 @@ import { whenHTML } from './species-dates.js';
 import { ANIMALS, LOCAL_STATES, boxesFor, isSetUp, pointsHeld, statesToFollow } from './my-hunter.js';
 import { animalChips, boxesHtml, homeSelect, loadFacts, openStore, readJson, saveStates, savedWords, speciesMatches, todayIso, wireBoxes, words } from './my-hunter-ui.js';
 import { LOCAL_SETTINGS, US_STATES } from './western-plan-lib.js';
+import { countWords, readSearches } from './saved-searches.js';
 import { deadlineRows, lookRows, planLines, savedHunt } from './dashboard-lib.js';
 import { importOffer, loadSaved, localNote, localSaved, SAVED_EVENT } from './hunt-saves.js';
 import { initDashBudget } from './budget-view.js';
@@ -16,6 +17,11 @@ const body = (id) => { const s = $(id); s.hidden = false; return s.querySelector
 const today = todayIso();
 const animal = (k) => (ANIMALS.find(([x]) => x === k) || [k, words(k)])[1];
 const retry = (what) => `<p>${what} could not be loaded.</p><p><button type="button" class="btn btn-sm hp-btn-quiet" data-reload>Try again</button></p>`;
+
+const kept = readSearches();
+if (setup && kept.length) {
+  body('dash-searches').innerHTML = `<ul class="dash-list">${kept.slice(0, 6).map((s) => `<li><a href="${esc(s.url)}"><b>${esc(s.name)}</b></a> <span class="small">${esc(countWords(s))}</span></li>`).join('')}</ul>${kept.length > 6 ? `<p class="small"><a href="/search/#saved">All ${kept.length} saved searches</a></p>` : ''}`;
+}
 
 async function init() {
   const [facts, dates, opened] = await Promise.all([loadFacts('/data/w/dash.json'), loadFacts('/data/w/draw-dates.json'), openStore()]);
