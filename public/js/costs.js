@@ -104,6 +104,7 @@ export function feeLine(c, { files = null } = {}) {
   // The agency's own words say a youth doesn't need this one.
   if (/\b17 or under, no license required/i.test(note) && out.residency === 'R' && !/STATUTE/.test(out.cost_id)) out.youth_free = 'The agency says hunters 17 and under need no hunting license.';
   else if (/\bages 18\s*[–-]\s*64\b/.test(`${words} ${note}`)) out.youth_free = 'The agency requires this for ages 18 to 64 only.';
+  if (c.youth_same === true) out.youth_same = true; // the agency's list says youths pay the same price
   if (out.amount === null) out.why = text(c.amount_null_reason) || 'No price is printed for this line.';
   if (c.price_option) out.price_option = c.price_option;
   const year = c.season_year || c.license_year;
@@ -216,7 +217,7 @@ function youthOf(c, lines, residency, ageYears) {
   if (c.ages === 'youth') return { same: true };
   if (c.youth_free) return { free: c.youth_free };
   if (c.youth_same) return { same: true };
-  const kids = lines.filter((x) => x.ages === 'youth' && x.amount !== null && forWho(x, residency) && x.item === c.item && (x.price_option || '') === (c.price_option || '') && !/trapper/i.test(x.name));
+  const kids = lines.filter((x) => x.ages === 'youth' && !(x.optional && x.item === 'license') && x.amount !== null && forWho(x, residency) && x.item === c.item && (x.price_option || '') === (c.price_option || '') && !/trapper/i.test(x.name));
   let hits = kids.filter((x) => words(x.species) === words(c.species) && stem(x.name) === stem(c.name));
   if (!hits.length && isGeneralLicense(c)) hits = kids.filter((x) => isGeneralLicense(x));
   if (hits.length > 1 && isNum(ageYears)) {
@@ -274,7 +275,9 @@ export function huntCost({ costs, fees = null, pick = null, residency, age = 'ad
       else if (y.why) { amount = null; why = y.why; usedAdult.push(c0.cost_id); }
     }
     const row = (over) => {
-      const t = feeTiming(fees, over.of || c, drawIds);
+      let t = feeTiming(fees, over.of || c, drawIds);
+      // A general season has no drawing: a tag the drawing charges "only if drawn" is simply bought.
+      if (kind === 'general' && t.when === 'only if drawn') t = { ...t, when: 'at purchase', refundable: null };
       const o = has(c0) || has(c);
       return { cost_id: c.cost_id, item: c.item, species: c.species, name: c.name, amount, when: t.when, refundable: t.refundable, timing: t.source, required, optional: !required, once_per_year: c.once_per_year, owned: o, year: c.year || null, source: c.source, ...(amount === null ? { why } : {}), ...over, of: undefined };
     };

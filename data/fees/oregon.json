@@ -127,7 +127,8 @@
         "page": 10,
         "quote": "Combination License - Angling and Hunting $86.00 N/A",
         "date_read": "2026-12-25"
-      }
+      },
+      "optional": true
     },
     {
       "cost_id": "OR-2027-SPORTS-PAC-RES",
@@ -149,7 +150,8 @@
         "page": 10,
         "quote": "Waterfowl Validations, plus a General or $253.00 N/A",
         "date_read": "2026-12-25"
-      }
+      },
+      "optional": true
     },
     {
       "cost_id": "OR-2027-YOUTH-COMBINATION",
@@ -193,7 +195,8 @@
         "page": 10,
         "quote": "plus a General or Controlled Deer, General $75.00 N/A",
         "date_read": "2026-12-25"
-      }
+      },
+      "optional": true
     },
     {
       "cost_id": "OR-2027-SENIOR-HUNTING-RES",
@@ -256,7 +259,8 @@
         "page": 10,
         "quote": "Pioneer Combination - Hunting, Angling, and Columbia Rvr Basin Endorsement $10.00 N/A",
         "date_read": "2026-12-25"
-      }
+      },
+      "optional": true
     },
     {
       "cost_id": "OR-2027-APPLICATION",
@@ -300,7 +304,8 @@
         "page": 10,
         "quote": "Controlled Hunt Application - Big Game $10.00",
         "date_read": "2026-12-25"
-      }
+      },
+      "optional": true
     },
     {
       "cost_id": "OR-2027-DEER-TAG-RES",
@@ -321,7 +326,8 @@
         "page": 10,
         "quote": "Deer $33.00 $500.00",
         "date_read": "2026-12-25"
-      }
+      },
+      "youth_same": true
     },
     {
       "cost_id": "OR-2027-DEER-TAG-NR",
@@ -342,7 +348,8 @@
         "page": 10,
         "quote": "Deer $33.00 $500.00",
         "date_read": "2026-12-25"
-      }
+      },
+      "youth_same": true
     },
     {
       "cost_id": "OR-2027-ELK-TAG-RES",
@@ -363,7 +370,8 @@
         "page": 10,
         "quote": "Elk $56.00 $660.00",
         "date_read": "2026-12-25"
-      }
+      },
+      "youth_same": true
     },
     {
       "cost_id": "OR-2027-ELK-TAG-NR",
@@ -384,7 +392,8 @@
         "page": 10,
         "quote": "Elk $56.00 $660.00",
         "date_read": "2026-12-25"
-      }
+      },
+      "youth_same": true
     },
     {
       "cost_id": "OR-2027-PRONGHORN-TAG-RES",
@@ -405,7 +414,8 @@
         "page": 10,
         "quote": "Pronghorn Antelope $58.00 $443.00",
         "date_read": "2026-12-25"
-      }
+      },
+      "youth_same": true
     },
     {
       "cost_id": "OR-2027-PRONGHORN-TAG-NR",
@@ -426,7 +436,8 @@
         "page": 10,
         "quote": "Pronghorn Antelope $58.00 $443.00",
         "date_read": "2026-12-25"
-      }
+      },
+      "youth_same": true
     },
     {
       "cost_id": "OR-2027-BIGHORN-TAG-RES",
@@ -447,7 +458,8 @@
         "page": 10,
         "quote": "Bighorn Sheep $159.00 $1,695.00",
         "date_read": "2026-12-25"
-      }
+      },
+      "youth_same": true
     },
     {
       "cost_id": "OR-2027-BIGHORN-TAG-NR",
@@ -468,7 +480,8 @@
         "page": 10,
         "quote": "Bighorn Sheep $159.00 $1,695.00",
         "date_read": "2026-12-25"
-      }
+      },
+      "youth_same": true
     },
     {
       "cost_id": "OR-2027-GOAT-TAG-RES",
@@ -489,7 +502,8 @@
         "page": 10,
         "quote": "Rocky Mountain Goat $159.00 $1,695.00",
         "date_read": "2026-12-25"
-      }
+      },
+      "youth_same": true
     },
     {
       "cost_id": "OR-2027-GOAT-TAG-NR",
@@ -510,7 +524,8 @@
         "page": 10,
         "quote": "Rocky Mountain Goat $159.00 $1,695.00",
         "date_read": "2026-12-25"
-      }
+      },
+      "youth_same": true
     },
     {
       "cost_id": "OR-2027-BEAR-TAG",
@@ -531,7 +546,8 @@
         "page": 10,
         "quote": "Black Bear $16.50",
         "date_read": "2026-12-25"
-      }
+      },
+      "youth_same": true
     },
     {
       "cost_id": "OR-2027-ADD-BEAR-TAG",
@@ -552,7 +568,8 @@
         "page": 10,
         "quote": "Additional Bear $16.50",
         "date_read": "2026-12-25"
-      }
+      },
+      "optional": true
     },
     {
       "cost_id": "OR-2027-COUGAR-TAG",
@@ -573,7 +590,8 @@
         "page": 10,
         "quote": "Cougar $16.50",
         "date_read": "2026-12-25"
-      }
+      },
+      "youth_same": true
     },
     {
       "cost_id": "OR-2027-ADD-COUGAR-TAG",
@@ -594,7 +612,8 @@
         "page": 10,
         "quote": "Additional Cougar $16.50",
         "date_read": "2026-12-25"
-      }
+      },
+      "optional": true
     },
     {
       "cost_id": "OR-2027-PIONEER-ELK-TAG-RES",
@@ -615,7 +634,8 @@
         "page": 10,
         "quote": "Pioneer Elk $29.00 N/A",
         "date_read": "2026-12-25"
-      }
+      },
+      "optional": true
     },
     {
       "cost_id": "OR-2027-MIL-LICENSE-RES",
@@ -636,7 +656,8 @@
         "page": 11,
         "quote": "Uniformed Services Hunting $19.00 $39.00",
         "date_read": "2026-12-25"
-      }
+      },
+      "optional": true
     },
     {
       "cost_id": "OR-2027-MIL-LICENSE-NR",
@@ -657,7 +678,8 @@
         "page": 11,
         "quote": "Uniformed Services Hunting $19.00 $39.00",
         "date_read": "2026-12-25"
-      }
+      },
+      "optional": true
     },
     {
       "cost_id": "OR-2027-DV-ELK-TAG-RES",
@@ -678,7 +700,8 @@
         "page": 11,
         "quote": "Disabled Veteran Elk $29.00 N/A",
         "date_read": "2026-12-25"
-      }
+      },
+      "optional": true
     },
     {
       "cost_id": "OR-2027-MIL-DEER-GENERAL-RES",
@@ -699,7 +722,8 @@
         "page": 11,
         "quote": "General Season $33.00 $33.00",
         "date_read": "2026-12-25"
-      }
+      },
+      "optional": true
     },
     {
       "cost_id": "OR-2027-MIL-DEER-GENERAL-NR",
@@ -720,7 +744,8 @@
         "page": 11,
         "quote": "General Season $33.00 $33.00",
         "date_read": "2026-12-25"
-      }
+      },
+      "optional": true
     },
     {
       "cost_id": "OR-2027-MIL-ELK-GENERAL-RES",
@@ -741,7 +766,8 @@
         "page": 11,
         "quote": "General Season $56.00 $56.00",
         "date_read": "2026-12-25"
-      }
+      },
+      "optional": true
     },
     {
       "cost_id": "OR-2027-MIL-ELK-GENERAL-NR",
@@ -762,7 +788,8 @@
         "page": 11,
         "quote": "General Season $56.00 $56.00",
         "date_read": "2026-12-25"
-      }
+      },
+      "optional": true
     },
     {
       "cost_id": "OR-2027-DUPLICATE-TAG",
@@ -783,7 +810,8 @@
         "page": 10,
         "quote": "Duplicate Tag* $2.00",
         "date_read": "2026-12-25"
-      }
+      },
+      "optional": true
     },
     {
       "cost_id": "OR-2027-LATE-TAG",
@@ -804,7 +832,8 @@
         "page": 11,
         "quote": "Tags may be purchased or obtained after the deadline date, with a $25.50 fee and completed attestation",
         "date_read": "2026-12-25"
-      }
+      },
+      "optional": true
     },
     {
       "cost_id": "OR-2027-PARKING-DAILY",
@@ -825,7 +854,8 @@
         "page": 10,
         "quote": "Wildlife Area Parking Permit - Daily $10.00",
         "date_read": "2026-12-25"
-      }
+      },
+      "optional": true
     },
     {
       "cost_id": "OR-2027-PARKING-ANNUAL",
@@ -846,7 +876,8 @@
         "page": 10,
         "quote": "Wildlife Area Parking Permit - Annual $30.00",
         "date_read": "2026-12-25"
-      }
+      },
+      "optional": true
     }
   ]
 }
