@@ -41,6 +41,14 @@ checks this on the app's fixtures, and on all 11 real states when `HUNTPLAN_APP_
   chances, years until points reach a hunt, and the apply list that depends on them behind the Pro lock.
 - Pro: everything the engine returns. Years until are always marked "Not a forecast".
 
+## Deadlines and prices for the animal picked
+The plan opens with one table per species: every drawing's next date, soonest first, with the full price (licenses, fees
+and tag). `public/js/species-dates.js` picks the dates; `pricesByDraw` in `public/js/western-plan-lib.js` adds up the
+engine's costs. A date that is not out is never moved to next year. Antlerless-only hunts carry their own price and a
+label, so a cow tag never stands for a bull hunt. The Hunt Finder shows the same dates for the species picked, from
+`/data/w/draw-dates.json` (`src/draw-dates.mjs`). `readyBundle` names Montana's licenses from the printed line and drops
+the second tag from hunts sold both by drawing and over the counter; the engine copy stays untouched.
+
 ## Pictures
 `public/js/planner-charts.js` draws what the engine returned and works nothing out: the 20-year timeline
 (`timelineRows` reads only over-the-counter lines for a locked state), this year's cost by state (`cost.by_state`),

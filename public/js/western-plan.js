@@ -19,6 +19,8 @@ import {
   stateAccess, partUrls, mergeParts, huntHref, reasonsShown, splitLong, pointInputs, withPoint, readPointValue,
 } from './western-plan-lib.js';
 import { drawCalendar, drawWindows, huntCostChart, planPreview, pointFeeChart, stateCostChart, timelineChart, timelineRows } from './planner-charts.js';
+import { compactDraw, nextDates, seriesOf, whenHTML } from './species-dates.js';
+import { antlerlessOnly, hasTagPrice, insteadOf, mixSuggestions, pricesByDraw, readyBundle } from './western-plan-lib.js';
 
 const readLocal = (k, fb) => { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } };
 const writeLocal = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ } };
@@ -299,7 +301,7 @@ async function init(root) {
       }
       if (lockedNow) access[m.st] = 'locked';
       if (!parts.length) continue;
-      bundles[m.st] = joinBundle(m, parts);
+      bundles[m.st] = readyBundle(joinBundle(m, parts));
       if (!bundles[m.st].paid) access[m.st] = 'locked';
     }
     if (!Object.keys(bundles).length) {
@@ -315,7 +317,11 @@ async function init(root) {
     let suggestions;
     try {
       plan = E.buildPlan(bundles, profile, { today });
-      suggestions = profile.hunters.map((h) => E.suggestHunts(bundles, profile, { hunterId: h.id, today, limit: 12, perGroup: 3 }));
+      const cow = (x) => antlerlessOnly(bundles[x.state].huntsById.get(x.record_id));
+      suggestions = profile.hunters.map((h) => {
+        const all = E.suggestHunts(bundles, profile, { hunterId: h.id, today, limit: Infinity, perGroup: Infinity });
+        return { ...all, suggestions: mixSuggestions(all.suggestions, cow, { groupOf: E.speciesGroup }) };
+      });
     } catch (err) {
       console.error(err);
       out.removeAttribute('aria-busy');
@@ -378,10 +384,15 @@ async function init(root) {
       <span class="wp-forecast">Not a forecast. ${esc(y.not_a_forecast || '')}</span>${y.computed_label ? ` <span class="wp-label">${esc(y.computed_label)}</span>` : ''}${y.note ? ` <span class="small">${esc(y.note)}</span>` : ''}</p>`;
   }
 
-  function costHTML(cost) {
+  const huntOf = (l) => last.bundles[l.state] && last.bundles[l.state].huntsById.get(l.record_id);
+  const isCow = (l) => { const h = huntOf(l); return !!h && antlerlessOnly(h); };
+
+  function costHTML({ cost, species }) {
     if (!cost) return '';
     if (!cost.known) return `<p class="small"><strong>Cost:</strong> not recorded${cost.reason ? ` (${esc(cost.reason)})` : ''}.</p>`;
-    return `<p class="wp-cost"><strong>To apply:</strong> ${esc(cost.to_apply.words)} · <strong>Tag if drawn:</strong> ${esc(cost.if_drawn.words)} <span class="wp-label">${esc(cost.computed_label)}</span></p>`;
+    const tag = cost.if_drawn.total ? `${esc(cost.if_drawn.words)}` : (hasTagPrice(cost, species) ? 'included' : 'price not recorded');
+    const instead = insteadOf(cost).map((x) => `<span class="small">Or with ${esc(x.name)} (${esc(money(x.amount))}): ${esc(money(x.total))} in all.</span>`).join(' ');
+    return `<p class="wp-cost"><strong>To apply:</strong> ${esc(cost.to_apply.words)} · <strong>Tag:</strong> ${tag} ${instead} <span class="wp-label">${esc(cost.computed_label)}</span></p>`;
   }
 
   function earlierHTML(rows, locked) {
@@ -404,13 +415,14 @@ async function init(root) {
       <span class="pl-choice">${esc(stName(l.state))} · ${esc(l.action || '')}${l.choice ? ` · ${esc(l.choice)} choice` : ''}</span>
       <span>${huntLink(l)} <span class="small">${esc(l.species || '')} · ${esc(RES_WORDS[l.residency] || l.residency || '')}</span></span>
       ${placeHTML(l)}
+      ${isCow(l) ? '<span class="wp-cow">Antlerless only</span>' : ''}
       ${l.weapon && l.weapon.flag ? `<span class="wp-flag">${esc(l.weapon.flag)}</span>` : (l.weapon && l.weapon.words ? `<span class="small">${esc(l.weapon.words)}</span>` : '')}
       ${l.why_chosen ? `<span class="wp-why"><strong>Why:</strong> ${esc(l.why_chosen)}</span>` : ''}
       ${extra}
       ${otc && locked ? '' : chanceHTML(l, locked)}
       ${otc && locked ? '' : yearsHTML(l.years_until, locked, planYear)}
-      ${l.season && l.season.length ? `<span class="small"><strong>Season:</strong> ${esc(l.season.join('; '))}</span>` : ''}
-      ${costHTML(l.cost)}
+      ${l.season && l.season.length ? `<span class="small"><strong>Season:</strong> ${esc([...new Set(l.season)].join('; '))}</span>` : ''}
+      ${costHTML(l)}
       ${(l.deadlines || []).length ? `<span class="small"><strong>Deadline:</strong> ${esc(l.deadlines.map(deadlineText).join(' | '))}</span>` : ''}
       ${(l.steps || []).length ? `<details><summary>Steps first (${l.steps.length})</summary>${list(l.steps)}${l.steps_note ? `<p class="small">${esc(l.steps_note)}</p>` : ''}</details>` : (l.steps_note ? `<span class="small">${esc(l.steps_note)}</span>` : '')}
       ${(l.step_draws || []).length ? `<div class="small">${l.step_draws.map((d) => `<p><strong>Drawn first: ${esc(d.name || d.draw_id)}.</strong> ${locked ? lockInline('Chance') : esc(typeof d.chance === 'string' ? d.chance : (d.chance && d.chance.words) || '')} ${d.deadline ? esc(deadlineText(d.deadline)) : ''} ${esc(d.not_combined || '')}</p>`).join('')}</div>` : ''}
@@ -490,6 +502,7 @@ async function init(root) {
     return `<section class="pl-hunter wp-hunter-plan" aria-labelledby="wp-h-${esc(H.hunter_id)}">
       <h3 id="wp-h-${esc(H.hunter_id)}">${esc(H.hunter_name)}</h3>
       <p class="small">${esc(H.strategy.title)}: ${esc(H.strategy.text)} Certainty: ${esc(H.threshold_pct)}%.</p>
+      ${last.species.map((g) => datesHTML(H, g)).join('')}
       ${glanceHTML(H, s, plan)}
       ${calendar}
       <h4 class="wp-detail-h">The details</h4>
@@ -498,6 +511,59 @@ async function init(root) {
       <details class="wp-term"><summary><h5 class="wp-term-h">6 years and longer (${esc(H.long_term.from_year)} to ${esc(py + LONG_YEARS - 1)})</h5></summary>${longBody}</details>
       <details class="wp-term"><summary><h5 class="wp-term-h">Other hunts that fit you</h5></summary>${anyLocked ? '<p class="small">Ranked from your weapons, months, species and costs only: draw chances are not used where they are locked.</p>' : ''}${sugBody}</details>
       ${H.notes.length ? `<details class="pl-why"><summary>Notes</summary>${list(H.notes, 'small')}</details>` : ''}
+    </section>`;
+  }
+
+  /* What the hunter came for: the dates and full price of the animal picked, before anything else. */
+  const money = (n) => `$${n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
+  const MALE_WORDS = { elk: 'Bull or either-sex', moose: 'Bull or either-sex', deer: 'Buck or either-sex', pronghorn: 'Buck or either-sex' };
+
+  function priceHTML(p, species, both) {
+    const who = p.antlerless ? 'Antlerless only' : (both ? MALE_WORDS[species] || 'Other hunts' : '');
+    const label = who ? `<span class="${p.antlerless ? 'wp-cow' : 'wp-sex'}">${esc(who)}</span> ` : '';
+    const range = p.high > p.low ? `${money(p.low)} to ${money(p.high)}` : money(p.low);
+    if (!p.complete) return `<div class="sd-price">${label}<strong>Tag price not recorded</strong><span>${esc(range)} in licenses and fees, plus the tag.</span></div>`;
+    const small = p.items.slice(3).reduce((n, x) => n + x.amount, 0);
+    const items = [...p.items.slice(0, 3), ...(small ? [{ name: 'other fees', amount: small }] : [])].map((x) => `${esc(x.name.length > 70 ? `${x.name.slice(0, 67)}…` : x.name)} ${esc(money(x.amount))}`).join(' + ');
+    return `<div class="sd-price">${label}<strong>${esc(range)}</strong><span>${p.high > p.low ? 'Lowest: ' : ''}${items}</span>${p.instead.map((x) => `<span>Or <b>${esc(money(x.total))}</b> with the ${esc(x.name)} at ${esc(money(x.amount))}</span>`).join('')}</div>`;
+  }
+
+  function pointPriceHTML(m, row, res) {
+    const fees = ((m.planner && m.planner.point_systems) || []).map((x) => x.buy_without_applying).filter((b) => b && b.allowed && b.draw_id && seriesOf(b.draw_id) === row.key)
+      .map((b) => E.toNumber(res === 'R' ? b.fee_resident : b.fee_nonresident)).filter((n) => n !== null);
+    return fees.length ? `<div class="sd-price"><strong>${esc(money(Math.min(...fees)))}</strong><span>For a point. No hunt this year.</span></div>` : '<div class="sd-price"><span>A point only, no hunt this year.</span></div>';
+  }
+
+  function datesHTML(H, species) {
+    const hunter = hunterOf(H.hunter_id);
+    if (!hunter) return '';
+    const rows = [];
+    for (const b of Object.values(last.bundles)) {
+      const m = metas.get(bySt[b.state].slug);
+      const res = E.residencyFor(hunter, b.state) || 'NR';
+      const prices = pricesByDraw(b, hunter, species, last.today, { evaluateHunt: E.evaluateHunt, speciesMatches: E.speciesMatches, seriesOf });
+      for (const row of nextDates(m.draws.map((d) => compactDraw(d, E.speciesGroup)), { species, res, today: last.today })) {
+        // A second application period is for the same tags as the first (Idaho), so it has the first one's prices.
+        const price = prices.get(row.key) || (row.kind === 'second draw' && prices.get(row.key.replace(/-2$/, '-1'))) || null;
+        const sold = row.special === 1 && /over the counter|first-come/.test(row.kind) && price && price.prices.some((p) => p.complete);
+        rows.push({ ...row, st: b.state, res, m, price, main: !row.special || sold });
+      }
+    }
+    if (!rows.length) return '';
+    rows.sort((a, b) => a.sort.localeCompare(b.sort) || stName(a.st).localeCompare(stName(b.st)) || (b.price ? b.price.hunts : 0) - (a.price ? a.price.hunts : 0));
+    const cell = (x) => (x.kind === 'points only' ? pointPriceHTML(x.m, x, x.res)
+      : x.price && x.price.prices.length ? x.price.prices.map((p) => priceHTML(p, species, x.price.prices.length > 1)).join('') : '<div class="sd-price"><span>No price recorded for this one.</span></div>');
+    // Montana's fee page adds an application fee its combination line does not include.
+    const extra = (x) => (x.key === 'MT-NR-COMBO' ? '<span class="sd-note">Nonresidents get a general elk or deer license only with this. The agency also lists a $5 application fee.</span>' : '');
+    const tr = (x) => `<tr><td class="sd-when">${whenHTML(x, last.today)}</td><th scope="row"><span class="sd-state">${esc(stName(x.st))}</span> <a href="/${esc(bySt[x.st].slug)}/draws/">${esc(x.name)}</a>${x.price ? `<span class="small">${x.price.hunts.toLocaleString('en-US')} hunt${x.price.hunts === 1 ? '' : 's'} for ${esc(RES_WORDS[x.res].toLowerCase())}s</span>` : ''}${extra(x)}</th><td>${cell(x)}</td></tr>`;
+    const table = (list, caption) => `<table class="table sd-table"><caption class="visually-hidden">${esc(caption)}</caption><thead><tr><th scope="col">Apply by</th><th scope="col">Where</th><th scope="col">Full price</th></tr></thead><tbody>${list.map(tr).join('')}</tbody></table>`;
+    const main = rows.filter((x) => x.main);
+    const rest = rows.filter((x) => !x.main);
+    const cap = species.charAt(0).toUpperCase() + species.slice(1);
+    return `<section class="sd" aria-label="${esc(cap)} deadlines and prices"><h4>${esc(cap)}: deadlines and prices</h4>
+      <p class="small">Soonest first. Prices add the licenses, fees and tag from each agency’s latest printed fees.</p>
+      ${main.length ? table(main, `${cap} deadlines and prices`) : '<p class="pl-na">No main drawing for this animal in your states.</p>'}
+      ${rest.length ? `<details class="wp-more"><summary>Raffles, landowner, leftover and other special ${esc(species)} tags (${rest.length})</summary>${table(rest, `Special ${species} tags`)}</details>` : ''}
     </section>`;
   }
 
@@ -516,7 +582,7 @@ async function init(root) {
       rows.some((r) => r.buy.length) ? `Point years follow your plan style, which looks ${esc(E.strategyFor(H.strategy.key).horizon_years)} years ahead.` : '',
     ].filter(Boolean).join(' ');
     const costs = [stateCostChart(cost, { py, nameOf: stName }), pointFeeChart(H.long_term.yearly_cost, { py })].filter(Boolean);
-    if (!costs.length) costs.push(huntCostChart([...H.short_term.over_the_counter, ...suggested], { nameOf: stName, resWords: RES_WORDS, labelOf: E.costLabel }));
+    if (!costs.length) costs.push(huntCostChart([...H.short_term.over_the_counter, ...suggested].map((l) => (isCow(l) ? { ...l, species: `${l.species}, antlerless only` } : l)), { nameOf: stName, resWords: RES_WORDS, labelOf: E.costLabel }));
     return `${timelineChart(rows, { py, note: notes })}${costs.filter(Boolean).length > 1 ? `<div class="chart-grid">${costs.join('')}</div>` : costs.join('')}`;
   }
 
@@ -557,7 +623,7 @@ async function init(root) {
     const locked = Object.keys(last.bundles).filter(isLocked).map(stName);
     const calendar = drawCalendar(Object.values(last.bundles).map((b) => ({ name: stName(b.state), windows: drawWindows(drawsOf(b), last.today) })), { species: last.species.join(', '), level: 'h4' });
     out.innerHTML = `<h2 class="pl-h" id="wp-out-h" tabindex="-1">Your plan</h2>
-      <p>Planning the <strong>${esc(plan.plan_year)}</strong> season <span class="small">(${esc(plan.plan_year_basis)})</span>.</p>
+      <p>Planning the <strong>${esc(plan.plan_year)}</strong> season.</p>
       ${locked.length ? `<div class="callout" role="note"><span class="pill pill-pro">Pro</span> Draw chances, years until your points reach a hunt and earlier years are locked for ${esc(locked.join(', '))}. Deadlines, costs, point systems and rules are free. <a href="/pricing/">See plans</a></div>` : ''}
       ${Object.values(plan.hunts_year_notes || {}).length ? list(Object.values(plan.hunts_year_notes), 'small') : ''}
       ${empty.length ? `<p class="small">No ${esc(last.species.join(', '))} hunts in ${esc(empty.join(', '))}.</p>` : ''}
