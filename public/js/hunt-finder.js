@@ -34,6 +34,7 @@ import { nextDates, sortDay, whenHTML } from './species-dates.js';
 import { todayIn } from './deadlines-core.js';
 import { PERCENT_STOPS, placeOf, sliderHTML, sliderWords, spread, stopsFrom, valueAt } from './finder-sliders.js';
 import { drawCharts, monthsCard, splitCard, strip, stripAxis, tagRange, tagsCard } from './finder-charts.js';
+import { saveSearch } from './saved-searches.js';
 import { getAdapter } from '/engine/index.js';
 import { appFormatPercent } from '/engine/common.js';
 
@@ -81,7 +82,9 @@ async function init(root) {
   // Home state and points come from the link, else from what this hunter entered before (here or in the planner).
   const store = createHunterStore();
   const linked = !!(f.home || f.pts !== '' || Object.keys(f.held).length);
-  if (!linked) Object.assign(f, store.read());
+  // A link that names a residency and no home (from /search/) keeps it: the saved home state would override it.
+  const mine = (who) => (params.has('res') ? { ...who, home: '' } : who);
+  if (!linked) Object.assign(f, mine(store.read()));
   let shown = pageCount(params.get('show'));
   let view = ['table', 'cards'].includes(params.get('view')) ? params.get('view') : ''; // '' = by screen width
   const isTable = () => (view || (mq.matches ? 'table' : 'cards')) === 'table';
@@ -196,6 +199,7 @@ async function init(root) {
     <div class="hf-tools" hidden>
       <div class="hf-sorts" role="group" aria-label="Sort hunts"></div>
       <div class="hf-switch hf-views" role="group" aria-label="Show hunts as"><button type="button" data-view="table">Table</button><button type="button" data-view="cards">Cards</button></div>
+      <button type="button" class="hf-pill" data-save-search>Save this search</button>
     </div>
     <div class="hf-prostrip"></div>
     <div class="hf-layout">
@@ -1495,6 +1499,12 @@ async function init(root) {
     if (e.target.closest('[data-more]')) { showMore(); return; }
     if (e.target.closest('[data-close]')) { closeDetail(); return; }
     if (e.target.closest('[data-retry]')) { load(); return; }
+    if (e.target.closest('[data-save-search]')) {
+      const name = [...chips.querySelectorAll('.hf-chip')].map((c) => c.childNodes[1].textContent.trim()).join(', ') || 'All hunts';
+      const r = saveSearch({ name: f.states.length < slugs.length && f.states.length < 4 ? `${name}, ${f.states.map(stateName).join(', ')}` : name, url: location.pathname + location.search, n: rows.length, today });
+      toast(r.ok ? 'Search saved in this browser. Find it on Search and your dashboard.' : r.error, r.ok ? 'success' : 'error');
+      return;
+    }
     if (e.target.closest('[data-clear-compare]')) {
       setCompare([]);
       root.querySelectorAll('[data-compare]').forEach((cb) => { cb.checked = false; });
@@ -1580,7 +1590,7 @@ async function init(root) {
   if (me) {
     user = me.user;
     const kept = await store.account(); // the planner profile in the account, when there is one
-    if (kept && !linked) { Object.assign(f, kept); writeForm(); render(); }
+    if (kept && !linked) { Object.assign(f, mine(kept)); writeForm(); render(); }
     const r = await api('/api/saved-hunts');
     if (r.ok) for (const s of listFrom(r.data, 'savedHunts', 'saved', 'items', 'hunts')) if (s && (s.huntId || s.id)) saved.add(s.huntId || s.id);
     savedChanged();
