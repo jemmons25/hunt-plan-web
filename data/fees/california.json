@@ -23,6 +23,20 @@
     },
     {
       "cost_ids": [
+        "CA-2026-DEER-APP-RES",
+        "CA-2026-DEER-APP-NR",
+        "CA-2026-DEER-2ND-RES",
+        "CA-2026-DEER-2ND-NR"
+      ],
+      "charged": "at purchase",
+      "refundable_if_not_drawn": false,
+      "quote": "Deer tag fees are nonrefundable.",
+      "source_url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=200602&inline",
+      "page": 16,
+      "note": "When a general-zone deer tag is bought without entering the drawing."
+    },
+    {
+      "cost_ids": [
         "CA-2026-ELK-APP-ALL",
         "CA-2026-PRONGHORN-APP-ALL",
         "CA-2026-BIGHORN-SHEEP-APP-ALL"

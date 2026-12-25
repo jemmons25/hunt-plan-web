@@ -121,6 +121,32 @@
     },
     {
       "cost_ids": [
+        "NM-R-otc-game-hunting-license",
+        "NM-NR-otc-game-hunting-license",
+        "NM-R-otc-game-hunting-fishing-license",
+        "NM-NR-otc-game-hunting-fishing-license",
+        "NM-R-otc-junior-game-hunting-license",
+        "NM-NR-otc-junior-game-hunting-license",
+        "NM-R-otc-habitat-management-and-access-validation",
+        "NM-NR-otc-habitat-management-and-access-validation",
+        "NM-R-otc-disabled-veteran-game-hunting-fishing-license",
+        "NM-NR-otc-disabled-veteran-game-hunting-fishing-license",
+        "NM-R-otc-senior-or-disabled-game-hunting-fishing-license",
+        "NM-NR-otc-senior-or-disabled-game-hunting-fishing-license",
+        "NM-R-otc-junior-game-hunting-fishing-license",
+        "NM-NR-otc-junior-game-hunting-fishing-license",
+        "NM-R-otc-senior-or-disabled-game-hunting-license",
+        "NM-NR-otc-senior-or-disabled-game-hunting-license"
+      ],
+      "charged": "at purchase",
+      "refundable_if_not_drawn": false,
+      "quote": "Game-Hunting License and stamp purchases will not be refunded.",
+      "source_url": "https://wildlife.dgf.nm.gov/download/2027-2028-new-mexico-hunting-rules-and-info/?wpdmdl=57416",
+      "page": 8,
+      "note": "When the hunt is not a draw (youth encouragement elk, private-land and over-the-counter licenses): bought with the license."
+    },
+    {
+      "cost_ids": [
         "NM-R-otc-habitat-stamp",
         "NM-NR-otc-habitat-stamp",
         "NM-R-otc-private-land-only-deer-license-standard",
