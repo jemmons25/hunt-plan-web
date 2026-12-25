@@ -12,7 +12,7 @@ for (const form of document.querySelectorAll('[data-rules-filter]')) {
   const recs = [...document.querySelectorAll('.rules-rec[data-res]')];
   const note = form.querySelector('.rules-filter-note');
   form.hidden = false;
-  form.addEventListener('change', () => {
+  const apply = () => {
     const want = (form.querySelector('input:checked') || {}).value || 'any';
     let hidden = 0;
     for (const r of recs) {
@@ -25,6 +25,17 @@ for (const form of document.querySelectorAll('[data-rules-filter]')) {
       want === 'any'
         ? ''
         : `Showing ${recs.length - hidden} of ${recs.length} sections on this page: the ones for everyone plus the ones HuntPlan labelled ${want === 'R' ? 'residents' : 'nonresidents'} only.`;
+  };
+  form.addEventListener('change', apply);
+  // The browser puts the choice back after Back or a reload. A link to a hidden section shows every section.
+  addEventListener('pageshow', apply);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    const to = a && document.getElementById(a.hash.slice(1));
+    const any = form.querySelector('input[value="any"]');
+    if (!to || !to.closest('.rules-rec[hidden]') || !any) return;
+    any.checked = true;
+    apply();
   });
 }
 
@@ -81,17 +92,19 @@ function initSearch(form) {
     }
     const start = Math.max(0, at - 80);
     const raw = (start ? '…' : '') + text.slice(start, start + 260) + (text.length > start + 260 ? '…' : '');
-    let html = esc(raw);
-    for (const w of words) {
-      const re = new RegExp(esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
-      html = html.replace(re, (m) => `<mark>${m}</mark>`);
-    }
-    return html;
+    if (!words.length) return esc(raw);
+    // One pass over the plain text, so a word is never marked inside a mark or an "&amp;".
+    const re = new RegExp(`(${[...words].sort((a, b) => b.length - a.length).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
+    return raw.split(re).map((part, i) => (i % 2 ? `<mark>${esc(part)}</mark>` : esc(part))).join('');
   };
 
   async function run() {
     const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
     const want = res.value;
+    // The search stays in the address, so Back from a section returns to it.
+    const url = new URL(location.href);
+    for (const el of [q, res, topic]) el.value && el.value !== 'any' ? url.searchParams.set(el.name, el.value) : url.searchParams.delete(el.name);
+    if (url.href !== location.href) history.replaceState(null, '', url);
     if (!words.length && topic.value === '' && want === 'any') {
       list.innerHTML = '';
       status.textContent = '';
@@ -127,4 +140,8 @@ ${r[6] ? `<p class="small">${snippet(r[6], words)}</p>` : ''}</li>`
   q.addEventListener('focus', load, { once: true });
   res.addEventListener('change', run);
   topic.addEventListener('change', run);
+  const params = new URLSearchParams(location.search);
+  if (params.get('q')) q.value = params.get('q');
+  for (const el of [res, topic]) if ([...el.options].some((o) => o.value === params.get(el.name))) el.value = params.get(el.name);
+  if (q.value || topic.value || res.value !== 'any') run();
 }

@@ -54,11 +54,25 @@ function defaultError(status) {
   return 'Request failed. Please try again.';
 }
 
+// "This browser signed in here": lets pages with no account features ask for the session only when there may be
+// one (public/js/header.js). It is a hint for the header label, never a check of access.
+const SESSION_HINT = 'hp_signed_in';
+function rememberSession(on) {
+  try { if (on) localStorage.setItem(SESSION_HINT, '1'); else localStorage.removeItem(SESSION_HINT); } catch { /* storage blocked */ }
+}
+export function maybeSignedIn() {
+  try { return localStorage.getItem(SESSION_HINT) === '1'; } catch { return false; }
+}
+
 let mePromise = null;
 /** Current session: resolves to { user, access } or null when signed out / unavailable. */
 export function getMe({ force = false } = {}) {
   if (force || !mePromise) {
-    mePromise = api('/api/me').then((r) => (r.ok && r.data && r.data.user ? r.data : null));
+    mePromise = api('/api/me').then((r) => {
+      const me = r.ok && r.data && r.data.user ? r.data : null;
+      if (me || r.unauthorized) rememberSession(!!me);
+      return me;
+    });
   }
   return mePromise;
 }
@@ -103,7 +117,7 @@ export function fmtSeason(start, end) {
   return fmtDate(start || end);
 }
 export const titleCase = (s) =>
-  String(s ?? '').replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+  String(s ?? '').replace(/[-_]+/g, ' ').replace(/(^|[^\p{L}\p{N}'’])(\p{L})/gu, (m, a, c) => a + c.toUpperCase());
 
 export const RESIDENCY_LABEL = { resident: 'Resident', nonresident: 'Nonresident', both: 'Resident & nonresident' };
 export const fmtResidency = (r) => RESIDENCY_LABEL[r] || (r ? titleCase(r) : '—');
@@ -144,7 +158,7 @@ export function pointsFor(profile, state) {
 // hunt as paid.
 const PAID_KEYS = ['applicants', 'successful', 'drawType', 'pointsDrawn', 'harvestSuccess', 'appOdds'];
 /** True when the API sent paid fields for this hunt (never inferred from UI state). */
-export const hasPaid = (h) => !!h && PAID_KEYS.some((k) => Object.prototype.hasOwnProperty.call(h, k));
+export const hasPaid = (h) => !!h && PAID_KEYS.some((k) => Object.prototype.hasOwnProperty.call(h, k) && h[k] !== undefined);
 
 /** Normalize a GET /api/hunts body → { hunts, year, status, sources, entitled }. */
 export function normalizeHunts(data) {
@@ -226,7 +240,7 @@ export function trapFocus(root) {
     if (!items.length) return;
     const first = items[0];
     const last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    if (e.shiftKey && (document.activeElement === first || !items.includes(document.activeElement))) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   };
   root.addEventListener('keydown', onKey);
@@ -243,7 +257,9 @@ export function debounce(fn, ms = 200) {
 /** A same-site path from ?next= (rejects absolute and protocol-relative URLs). */
 export function safeNext(value, fallback = '/account/') {
   const v = String(value || '');
-  return v.startsWith('/') && !v.startsWith('//') && !v.startsWith('/\\') ? v : fallback;
+  // Browsers drop tabs and line breaks from an address, so "/<tab>/other.site" would leave this site.
+  if (!/^\/(?![/\\])[^\u0000-\u001f\u007f]*$/.test(v)) return fallback;
+  try { return new URL(v, location.origin).origin === location.origin ? v : fallback; } catch { return fallback; }
 }
 
 /** Sign-in link that returns to the current page. */

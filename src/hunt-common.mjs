@@ -9,7 +9,7 @@ import { LIVE_STATES } from './states.mjs';
 import { esc, NOT_PUBLISHED, isBlank, shown, num, fmtInt, fmtPct, plural, fmtDate, factsList, extLink, HUNTS_CSS, proLock } from './hunt-html.mjs';
 import { stateData, publicFields } from './site-data.mjs';
 import { landChart } from './chart-data.mjs';
-import { appFacts, listHead, seasonAttr, tagAttr } from './charts-huntlists.mjs';
+import { appFacts, listHead, seasonAttr, seasonWeaponAttr, unitAttr, tagAttr } from './charts-huntlists.mjs';
 
 export { NOT_PUBLISHED, isBlank, shown, num, fmtInt, fmtPct, plural, fmtDate, factsList, extLink, HUNTS_CSS, proLock };
 
@@ -389,7 +389,7 @@ export function huntRowsTable(ctx, codes, { showSpecies = true, sortFor = '' } =
       .map(({ hunt: h, path }) => {
         const tags = shown(tagCountText(h));
         const f = huntFacts(ctx, h);
-        return `<tr><td><a href="/${path}">${esc(h.huntCode)}</a></td><td>${esc(h.name)}</td><td>${esc(shown(weaponLabel(ctx, h)))}</td><td${seasonAttr(f)}>${esc(seasonText(h))}</td><td${tagAttr(f, tags)}>${esc(tags)}</td></tr>`;
+        return `<tr><td><a href="/${path}">${esc(h.huntCode)}</a></td><td${unitAttr(h.units)}>${esc(h.name)}</td><td>${esc(shown(weaponLabel(ctx, h)))}</td><td${seasonAttr(f)}${seasonWeaponAttr(f)}>${esc(seasonText(h))}</td><td${tagAttr(f, tags)}>${esc(tags)}</td></tr>`;
       })
       .join('')}</tbody></table></div>`;
   return `<div class="table-scroll"><table class="table table-compact hunt-list"><thead><tr><th>Hunt</th><th>Name</th>${showSpecies ? '<th>Species</th>' : ''}<th>Weapon</th><th>Season</th><th>${esc(ctx.year || '')} tags</th></tr></thead><tbody>${rows

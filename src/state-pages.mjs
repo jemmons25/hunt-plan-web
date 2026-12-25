@@ -309,7 +309,7 @@ export function deadlineRows(draws) {
     const close = own.find((d) => d.path === 'apply_close');
     const first = close || [...own].sort((a, b) => a.date.localeCompare(b.date))[0];
     const open = own.find((d) => d.path === 'apply_open');
-    out.push({ date: first.date, label: first.label, apply: first === close && /draw|points/i.test(rec.kind || ''), time: timeWords(first), open: open && open !== first ? open.date : null, rec, anchor: anchors[i] });
+    out.push({ date: first.date, label: first.label, apply: first === close && /draw|points/i.test(rec.kind || '') && !/harvest report|incentive/i.test(rec.name || ''), time: timeWords(first), open: open && open !== first ? open.date : null, rec, anchor: anchors[i] });
   });
   return out.sort((a, b) => a.date.localeCompare(b.date) || String(a.rec.name || '').localeCompare(String(b.rec.name || '')));
 }

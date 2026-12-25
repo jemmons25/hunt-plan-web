@@ -118,6 +118,20 @@ export function appFacts(h, s, { weapon, tagText }) {
 
 /** Attribute for a season cell: its spans ("63-91,100-110"), with "~" when some of the season is in words only. */
 export const seasonAttr = (f) => (f.spans.length ? ` data-s="${f.spans.map((x) => x.join('-')).join()}${f.partial ? '~' : ''}"` : '');
+/**
+ * Attribute for a season cell whose seasons are for different weapons ("0:63-91,1:100-110", weapon number in WEAPONS):
+ * a hunt with an archery season in September and a rifle season in October is no rifle hunt in September.
+ */
+export const seasonWeaponAttr = (f) => {
+  const own = words(f.weapon).sort().join();
+  if (!f.seasons.some((s) => s.weapons.length && [...s.weapons].sort().join() !== own)) return '';
+  return ` data-sw="${[...new Set(f.seasons.flatMap((s) => s.weapons.map((w) => `${WEAPONS.indexOf(w)}:${s.span.join('-')}`)))].join()}"`;
+};
+/** Attribute for a name cell: the hunt's units, so "unit 61" finds it whatever its name says. */
+export const unitAttr = (units) => {
+  const list = (Array.isArray(units) ? units : []).filter((u) => !isBlank(u));
+  return list.length ? ` data-u="${esc(list.join('|'))}"` : '';
+};
 /** Attribute for a tags cell, only where the printed text isn't itself the number to sort by. */
 export const tagAttr = (f, text) => (f.tagKey === null || String(f.tagKey) === String(text).replace(/,/g, '') ? '' : ` data-t="${f.tagKey}"`);
 
@@ -130,7 +144,7 @@ export const listHead = (cols, labels = {}) =>
 export function weaponOptions(texts) {
   const distinct = [...new Set(texts.map((t) => (isBlank(t) ? NOT_PUBLISHED : String(t))))];
   const of = new Map(distinct.map((t) => [t, words(t)]));
-  const classes = WEAPONS.map((c) => ({ label: cap(WEAPON_WORDS[c]), texts: distinct.filter((t) => of.get(t).includes(c)) })).filter((x) => x.texts.length);
+  const classes = WEAPONS.map((c) => ({ label: cap(WEAPON_WORDS[c]), id: WEAPONS.indexOf(c), texts: distinct.filter((t) => of.get(t).includes(c)) })).filter((x) => x.texts.length);
   const rest = distinct.filter((t) => !of.get(t).length && t !== NOT_PUBLISHED).sort((a, b) => a.localeCompare(b)).map((t) => ({ label: cap(t), texts: [t] }));
   return [...classes, ...rest, ...(distinct.includes(NOT_PUBLISHED) ? [{ label: 'Weapon not published', texts: [NOT_PUBLISHED] }] : [])];
 }
@@ -143,7 +157,7 @@ export function listTools(recs) {
   if (n < TOOLS_MIN) return '';
   return `<form class="hl-tools" id="hl-tools" role="search" aria-label="Filter and sort these hunts">
 ${field('q', 'Find a hunt', '<input id="hl-q" type="search" placeholder="Number, name or unit" autocomplete="off" spellcheck="false">')}
-${field('w', 'Weapon', `<select id="hl-w"><option value="">Any</option>${w.map((o, i) => `<option value="${i + 1}" data-w="${esc(o.texts.join('|'))}">${esc(o.label)}</option>`).join('')}</select>`)}
+${field('w', 'Weapon', `<select id="hl-w"><option value="">Any</option>${w.map((o, i) => `<option value="${i + 1}" data-w="${esc(o.texts.join('|'))}"${o.id === undefined ? '' : ` data-c="${o.id}"`}>${esc(o.label)}</option>`).join('')}</select>`)}
 ${field('m', 'Open in', `<select id="hl-m"><option value="">Any month</option>${HUNT_YEAR.map((m, i) => `<option value="${i + 1}">${MONTH_NAMES[m - 1]}</option>`).join('')}</select>`)}
 ${field('o', 'Sort by', '<select id="hl-o"><option value="h1">Hunt number</option><option value="s1">Season start (from July)</option><option value="t-1">Most tags</option><option value="t1">Fewest tags</option><option value="w1">Weapon</option><option value="n1">Name</option><option value="h-1" hidden>Hunt number, last first</option><option value="s-1" hidden>Season start, latest first</option><option value="w-1" hidden>Weapon, Z to A</option><option value="n-1" hidden>Name, Z to A</option></select>')}
 <div class="hl-foot"><p class="hl-status" id="hl-status" role="status">${esc(plural(n, 'hunt'))}</p><button type="reset" class="hl-clear" hidden>Clear</button></div>

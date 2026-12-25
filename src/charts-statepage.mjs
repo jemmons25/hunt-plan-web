@@ -14,8 +14,8 @@ const cap = (s) => s[0].toUpperCase() + s.slice(1);
 /** Stylesheets of a state page, linked in <head> so nothing moves while it loads. */
 export const STATE_PAGE_STYLES = ['/hunts.css', '/deadlines.css', '/states.css', '/charts.css', '/statepage.css'];
 
-/** The Hunt Finder with this state and the given filters picked. */
-export const finderHref = (slug, filters) => `/hunts/?${new URLSearchParams({ states: slug, ...filters })}`;
+/** The Hunt Finder with this state and the given filters picked. The charts count youth hunts, so the link shows them. */
+export const finderHref = (slug, filters) => `/hunts/?${new URLSearchParams({ states: slug, ...filters, youth: 'all' })}`;
 
 /**
  * The dark band under the page title. figures: [{ label, value (text), href?, link? }]; next: { title, date, text?,

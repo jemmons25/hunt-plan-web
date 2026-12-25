@@ -34,9 +34,17 @@ const table = (head, rows) =>
     : '';
 const section = (title, inner) => (inner ? `<section class="paid-block"><h3>${esc(title)}</h3>${inner}</section>` : '');
 const small = (t) => (blank(t) ? '' : `<p class="small">${esc(t)}</p>`);
+// Alaska prints some odds as words, not a number ("<1"): shown as printed.
+const oddsWords = (o) => (blank(o.odds_pct_published_text) || /^[\d.]+%?$/.test(o.odds_pct_published_text) ? null : `${o.odds_pct_published_text}`.replace(/(\d)$/, '$1%'));
+const odds = (o, drawn) => (oddsWords(o) ? esc(oddsWords(o)) : pct(o.odds_pct_published, drawn));
+const hasOdds = (o) => isNum(o.odds_pct_published) || !!oddsWords(o);
+// A few reasons carry a working note for the people who load the data: a file field, an empty quote, "Joe to …".
+const cleanReason = (t) => String(t).replace(/;\s*Joe to\b[^.;]*/g, '').replace(/\s*\([^()]*\bextra\.[^()]*\)/g, '').replace(/^(over the counter): \1/i, '$1').replace(/\s*ADF&G: ''\./, '');
+/** The file name an agency's document has, without the folders it is kept in here. */
+const fileName = (f) => String(f).split('/').pop();
 const srcLine = (s) => {
   if (!s || typeof s !== 'object') return '';
-  const where = [s.file, s.page != null ? `page ${s.page}` : null].filter(Boolean).join(', ');
+  const where = [s.file && fileName(s.file), s.page != null ? `page ${s.page}` : null].filter(Boolean).join(', ');
   const line = s.line || s.total_line || s.quote;
   return `<p class="small">Source: ${esc(where)}${line ? `<code class="agency-line">${esc(line)}</code>` : ''}</p>`;
 };
@@ -54,7 +62,7 @@ function pointLevels(o) {
   const rows = pools.flatMap(([pool, list]) =>
     [...list]
       .sort((a, b) => levelOrder(b) - levelOrder(a))
-      .map((r) => [...(pooled ? [txt(pool)] : []), esc(levelLabel(r)), ...(weighted ? [int(r.extra && r.extra.weighted_points)] : []), int(r.applicants), int(r.drawn), pct(r.odds_pct_published, r.drawn), ...(anyComputed ? [pct(r.drawn_pct_computed, r.drawn)] : [])])
+      .map((r) => [...(pooled ? [txt(pool)] : []), esc(levelLabel(r)), ...(weighted ? [int(r.extra && r.extra.weighted_points)] : []), int(r.applicants), int(r.drawn), odds(r, r.drawn), ...(anyComputed ? [pct(r.drawn_pct_computed, r.drawn)] : [])])
   );
   return `${pools.map(([pool, list]) => levelChart(list, { pool })).join('')}<details><summary>By point level (${bpl.length} ${bpl.length === 1 ? 'row' : 'rows'})</summary>${table(h, rows)}${anyComputed ? small(o.computed_label) : ''}</details>`;
 }
@@ -74,14 +82,15 @@ function oddsRecord(o) {
   const counts = [o.applicants_first_choice, o.tags_available, o.tags_drawn_first_choice].some(isNum);
   const computed = isNum(o.drawn_pct_computed) && !reason;
   const out = [`<h4>${head}</h4>`];
-  // A few reasons end in a working note for the people who load the data ("; Joe to download by hand"): not for readers.
-  if (reason) out.push(`<p>${esc(String(o.no_odds_reason).replace(/;\s*Joe to\b[^.;]*/g, ''))}</p>`);
+  if (reason) out.push(`<p>${esc(cleanReason(o.no_odds_reason))}</p>`);
   if (!reason || counts) {
     const drew = o.tags_drawn_first_choice;
-    const tiles = [['Applied (1st choice)', int(o.applicants_first_choice)], ['Tags', int(o.tags_available)]];
+    const tiles = [['Applied (1st choice)', int(o.applicants_first_choice)]];
+    const total = o.extra && o.extra.total_quota; // Colorado prints the hunt's quota, not the tags in the draw
+    tiles.push(isNum(o.tags_available) || !isNum(total) ? ['Tags', int(o.tags_available)] : ['Total quota', int(total)]);
     if (!reason || isNum(drew)) tiles.push(['Drew (1st choice)', int(drew)]);
-    if (!reason) tiles.push(['Odds (agency)', pct(o.odds_pct_published, drew), isNum(o.odds_pct_published)]);
-    if (computed) tiles.push(['Worked out by HuntPlan', pct(o.drawn_pct_computed, drew), !isNum(o.odds_pct_published)]);
+    if (!reason) tiles.push(['Odds (agency)', odds(o, drew), hasOdds(o)]);
+    if (computed) tiles.push(['Worked out by HuntPlan', pct(o.drawn_pct_computed, drew), !hasOdds(o)]);
     if (!blank(o.lowest_point_level_drawn)) tiles.push(['Lowest point level drawn', int(o.lowest_point_level_drawn)]);
     out.push(statTiles(tiles));
   }
@@ -127,8 +136,9 @@ function historyBlock(history) {
       ['Draw', (y) => txt(y.draw), years.some((y) => !blank(y.draw))],
       ['Applicants', (y) => int(y.applicants), true],
       ['Tags', (y) => int(y.tags), true],
+      ['Tags are for', (y) => txt(typeof y.tags_scope === 'string' ? y.tags_scope.replace(/_/g, ' ') : null), years.some((y) => !blank(y.tags_scope))],
       ['Drew', (y) => int(y.drawn), true],
-      ['Odds (agency)', (y) => pct(y.odds_pct_published, y.drawn), years.some((y) => isNum(y.odds_pct_published))],
+      ['Odds (agency)', (y) => odds(y, y.drawn), years.some(hasOdds)],
       ['Lowest point level drawn', (y) => int(blank(y.lowest_point_level_drawn) ? y.lowest_point_level_drawn_printed : y.lowest_point_level_drawn), years.some((y) => !blank(y.lowest_point_level_drawn) || !blank(y.lowest_point_level_drawn_printed))],
       ['As printed', (y) => txt(y.drawn_out_at_printed), years.some((y) => !blank(y.drawn_out_at_printed))],
     ].filter((c) => c[2]);
@@ -155,6 +165,7 @@ function harvestBlock(f) {
   const keys = Object.keys(f).filter((k) => /^harvest/.test(k));
   if (!keys.length) return '';
   const out = [];
+  const year = f.harvest_success_year ?? f.harvest_year;
   const h = f.harvest;
   if (h && typeof h === 'object' && !Array.isArray(h)) {
     const rows = [
@@ -168,11 +179,12 @@ function harvestBlock(f) {
     ];
     out.push(`<dl class="facts facts-tight">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>${small(h.match ? `Matched: ${h.match}` : '')}${srcLine(h.source)}`);
   }
-  if (!blank(f.harvest_success_published)) out.push(`<p><strong>Success rate (as published):</strong> ${isNum(f.harvest_success_published) ? pct(f.harvest_success_published) : txt(f.harvest_success_published)}</p>`);
+  if (!blank(f.harvest_success_published)) out.push(`<p><strong>Success rate (as published${year ? `, ${esc(year)}` : ''}):</strong> ${isNum(f.harvest_success_published) ? pct(f.harvest_success_published) : txt(f.harvest_success_published)}</p>`);
   for (const k of keys) {
     if (k === 'harvest' || k === 'harvest_success_published') continue;
     const v = f[k];
-    if (blank(v)) continue;
+    // The year is on the success line; the other two are notes about our copy of the file.
+    if (blank(v) || (/_year$/.test(k) && !blank(f.harvest_success_published)) || /_as_stored_by_|_found_in_/.test(k)) continue;
     if (/source$/.test(k) && typeof v === 'object') out.push(srcLine(v));
     else if (/reason$|note$/.test(k) && typeof v === 'string') out.push(small(v));
     else if (typeof v !== 'object') out.push(`<p class="small"><strong>${esc(label(k))}:</strong> ${esc(v)}</p>`);
@@ -185,7 +197,7 @@ function harvestBlock(f) {
 // Agency text left off the free page because it prints a paid figure (src/western-fields.mjs withholdPaidText),
 // kept verbatim on the paid record's `withheld` list with its source: a quoted line, a sentence of the agency's
 // prose, or a whole field (California's quota-filled date and the agency-texts-disagree note).
-const where = (s) => (s && typeof s === 'object' ? [s.file, s.page != null ? `page ${s.page}` : null, s.sheet, s.table].filter((x) => !blank(x)).join(', ') : '');
+const where = (s) => (s && typeof s === 'object' ? [s.file && fileName(s.file), s.page != null ? `page ${s.page}` : null, s.sheet, s.table].filter((x) => !blank(x)).join(', ') : '');
 
 function fieldValue(v, key) {
   if (blank(v)) return '';

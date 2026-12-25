@@ -1,15 +1,15 @@
-// State pages (/<slug>/). The dates are in the HTML exactly as the agency publishes them; "today" is the visitor's own
-// date, so the static page never carries a date of its own. This file greys out the published dates already past, marks
+// State pages (/<slug>/). The dates are in the HTML exactly as the agency publishes them; "today" is the agency's own
+// day (deadlines-core.js), so the static page never carries a date of its own. This file greys out the published dates already past, marks
 // the next one, folds the long table and fills the next-deadline tile from it. Without JS every date is listed.
 // It also plays the featured unit tour in place (without JS the poster links to the unit's page).
+import { todayIn } from './deadlines-core.js';
+
 const SHOW = 8; // coming dates shown before "Show all"
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 const table = document.getElementById('sp-deadlines');
 if (table) {
-  const d = new Date();
-  const p = (n) => String(n).padStart(2, '0');
-  const today = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  const today = todayIn(location.pathname.split('/')[1], new Date());
   const rows = [...table.querySelectorAll('tr.dl-row[data-date]')];
   const past = rows.filter((r) => r.dataset.date < today);
   const coming = rows.filter((r) => r.dataset.date >= today);

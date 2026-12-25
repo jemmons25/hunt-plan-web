@@ -16,7 +16,7 @@ const ptsWord = (n) => `${n} point${Number(n) === 1 ? '' : 's'}`;
 export const FIT_GROUPS = [
   { key: 'general', label: 'No drawing' },
   { key: 'likely', label: 'Good chance', hint: '50% or better' },
-  { key: 'possible', label: 'Possible', hint: '25% to 49%' },
+  { key: 'possible', label: 'Possible', hint: '25% to 49%, or too few applied to tell' },
   { key: 'longshot', label: 'Long shot', hint: 'under 25%' },
   { key: 'ask', label: 'Points needed' },
   { key: 'unknown', label: 'No draw figures' },
@@ -36,6 +36,16 @@ export const POINT_KINDS = ['preference', 'bonus', 'bonus_squared', 'weighted', 
 export function residencyIn(f, abbr) {
   if (f.home) return f.home === abbr ? 'resident' : 'nonresident';
   return f.res === 'nonresident' || f.res === 'closed-nr' ? 'nonresident' : 'resident';
+}
+
+/** The hunter's own part of a filter link ("&home=OR&pts=4&held=…"), for the compare page. */
+export function whoQuery(f) {
+  const q = new URLSearchParams();
+  if (f.home) q.set('home', f.home);
+  else if (f.res === 'nonresident' || f.res === 'closed-nr') q.set('res', 'nonresident');
+  if (f.pts !== '' && f.pts !== null && f.pts !== undefined) q.set('pts', f.pts);
+  for (const [k, n] of Object.entries(f.held || {})) if (n !== '' && n !== null) q.append('held', `${k}~${n}`);
+  return String(q) ? `&${q}` : '';
 }
 
 /** The key a hunter's points are kept under: "<ST>~<system id>~<species>" (species '' = the whole system). */

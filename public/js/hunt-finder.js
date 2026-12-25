@@ -25,7 +25,7 @@ import {
   westernPaidView, activeReportWords, reportSort, nextDeadline, notPublishedBy, normCode, facetRows, monthTally, tally, tagFigures,
 } from './finder-core.js';
 import {
-  FIT_GROUPS, STRATEGIES, closedTo, BAG_OPTIONS, fitApp, fitWestern, matchesStrategy, needWords, overlapCounter, pointsFor, rangesMeet, residencyIn, systemsIn,
+  FIT_GROUPS, STRATEGIES, closedTo, BAG_OPTIONS, fitApp, fitWestern, matchesStrategy, needWords, overlapCounter, pointsFor, rangesMeet, residencyIn, systemsIn, whoQuery,
 } from './finder-fit.js';
 import { LAND_OPTIONS, REPORTS, REPORT_GROUPS, WAIT_OPTIONS, figures, rangeWords, reportWords } from './finder-reports.js';
 import { createHunterStore } from './finder-hunter.js';
@@ -638,7 +638,7 @@ async function init(root) {
       const down = DOWN.includes(k) !== (f.dir === 'rev');
       return `<th scope="col" class="${cls}"${active ? ` aria-sort="${down ? 'descending' : 'ascending'}"` : ''}><button type="button" data-sort="${k}">${label}<span class="hf-arrow" aria-hidden="true">${active ? (down ? '↓' : '↑') : '↕'}</span></button>${k === 'season' ? stripAxis(true) : ''}</th>`;
     };
-    tableWrap.innerHTML = `<table class="hf-table"><caption class="visually-hidden">Hunts that match your filters. The column buttons sort.</caption><thead><tr>${cols.map(th).join('')}<th scope="col">Compare</th></tr></thead><tbody>${rows.slice(0, shown).map(rowFor).join('')}</tbody></table>`;
+    tableWrap.innerHTML = `<table class="hf-table"><caption class="visually-hidden">Hunts that match your filters. The column buttons sort.</caption><thead><tr>${cols.map(th).join('')}<th scope="col">${user ? 'Compare, save' : 'Compare'}</th></tr></thead><tbody>${rows.slice(0, shown).map(rowFor).join('')}</tbody></table>`;
     if (back) { const b = tableWrap.querySelector(`[data-sort="${back}"]`); if (b) b.focus({ preventScroll: true }); }
   }
 
@@ -679,7 +679,7 @@ async function init(root) {
       <td class="hf-num">${tags}</td>
       ${sortKeys.includes('nrtags') ? `<td class="hf-num hf-opt">${nr}</td>` : ''}
       ${sortKeys.includes('deadline') ? `<td class="hf-opt">${western ? deadlineText(F, true) : '<a href="/deadlines/">See calendar</a>'}</td>` : ''}
-      <td>${compareBox(F.id, F.slug, F.name, true)}</td>
+      <td>${compareBox(F.id, F.slug, F.name, true)}<span class="hp-save-slot" data-save-slot="${esc(F.id)}">${user ? saveInner({ id: F.id }) : ''}</span></td>
     </tr>`;
   }
 
@@ -769,7 +769,7 @@ async function init(root) {
   function countText() {
     const n = rows.length;
     const where = f.states.length === 1 ? ` in ${stateName(f.states[0])}` : ` in ${f.states.length} states`;
-    const base = `${n.toLocaleString('en-US')} ${n === 1 ? 'hunt' : 'hunts'}${where}${f.code ? ` for “${f.code.trim()}”` : ''}`;
+    const base = `${n.toLocaleString('en-US')} ${n === 1 ? 'hunt' : 'hunts'}${where}${f.code.trim() ? ` for “${f.code.trim()}”` : ''}`;
     return n > shown ? `${base} · showing ${Math.min(shown, n).toLocaleString('en-US')}` : base;
   }
 
@@ -796,7 +796,7 @@ async function init(root) {
 
   const notPublished = (agency) => notPublishedBy(agency).replace(/^N/, 'n');
   const brief = (t, n) => (t.length > n ? `${t.slice(0, n).replace(/[\s;,/]+\S*$/, '')}…` : t);
-  const shortWords = (t) => { const x = String(t).split(/(?<=[.:])\s/)[0]; return x.length > 90 ? `${x.slice(0, 87).replace(/\s+\S*$/, '')}…` : x; };
+  const shortWords = (t) => { const x = String(t).split(/(?<=\.)\s/)[0]; return x.length > 90 ? `${x.slice(0, 87).replace(/\s+\S*$/, '')}…` : x; };
   const resKey = () => (f.res === 'closed-nr' ? 'nonresident' : f.res);
   const itemFor = ({ F, notes }) => (F.source === 'western' ? westernItemHTML(F, notes) : itemHTML(F, notes));
 
@@ -1136,7 +1136,7 @@ async function init(root) {
     bar.hidden = !c.length;
     if (!c.length) { bar.innerHTML = ''; return; }
     bar.innerHTML = `<div class="wrap hf-bar-inner"><span>${c.length} of ${COMPARE_MAX} hunts selected</span>
-      <a class="btn btn-sm btn-accent" href="${compareHref(c)}${f.pts ? `&pts=${encodeURIComponent(f.pts)}` : ''}${resKey() === 'nonresident' ? '&res=nonresident' : ''}"${c.length < 2 ? ' aria-disabled="true"' : ''}>Compare${c.length < 2 ? ' (pick 2+)' : ''}</a>
+      <a class="btn btn-sm btn-accent" href="${esc(`${compareHref(c)}${whoQuery(f)}`)}"${c.length < 2 ? ' aria-disabled="true"' : ''}>Compare${c.length < 2 ? ' (pick 2+)' : ''}</a>
       <button type="button" class="btn btn-sm hp-btn-quiet hp-on-dark" data-clear-compare>Clear</button></div>`;
   }
 

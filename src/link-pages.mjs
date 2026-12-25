@@ -26,7 +26,7 @@ export function pages() {
   </div>
   <h2 class="h-sub">How it works</h2>
   <ul class="checks">
-    <li>In the app, tap <strong>Use my Pro on the website</strong>. This page opens with a one-time code that identifies your app purchase.</li>
+    <li>In the app, tap <strong>Use my Pro on the website</strong> (needs an app version with that button). This page opens with a one-time code that identifies your app purchase.</li>
     <li>Sign in to your HuntPlan website account, or create one. The app itself still doesn’t need an account.</li>
     <li>HuntPlan checks with our subscription provider that the purchase is active, then unlocks that state on your account. Renewals carry over automatically.</li>
   </ul>

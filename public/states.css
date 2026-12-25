@@ -18,3 +18,4 @@
 .sp-deadlines .dl-next .dl-when::after { content: " · next"; color: var(--accent-dk); font-weight: 700; }
 /* The state page's short deadline list fits its column; only the all-states table on /deadlines/ needs the wide layout. */
 .table.sp-deadlines { min-width: 0; table-layout: auto; }
+.sp-deadlines .dl-when .small { white-space: normal; }
