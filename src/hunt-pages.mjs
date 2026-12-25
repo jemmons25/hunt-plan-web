@@ -22,6 +22,8 @@ import { idfgLandChart, tagBinsBySpecies } from './chart-data.mjs';
 import { LIST_SCRIPTS, LIST_STYLES, listTools, speciesCharts, speciesIndex } from './charts-huntlists.mjs';
 import { inWords } from './western-hunt-render.mjs';
 import { fromAppHunt } from '../public/js/finder-core.js';
+import { seasonRanges } from '../public/js/compare-core.js';
+import { privateLandWords } from '../public/js/hunt-terms.js';
 import { startsOver } from './past-draw.mjs';
 import { CHART_ASSETS, chartCard, seasonStrip, tagCompare } from '../public/js/charts.js';
 import { focusTables } from '../public/js/huntpage-charts.js';
@@ -314,7 +316,8 @@ function huntBody(ctx, entry, full) {
   for (const r of tmaRows) for (const m of r.mapUrls || []) addMap(m.url, `TMA ${r.areaNo || ''} ${m.label || 'map'}`.replace(/\s+/g, ' '));
   const unitName = !isBlank(d.unitName) ? d.unitName : h.units && h.units.join(', ');
   const subName = !isBlank(d.huntArea) && d.huntArea !== unitName ? d.huntArea : null;
-  const who = d.closedToNonresidents === true ? `${s.name} residents only${!isBlank(d.closedToNonresidentsNote) ? ` (${d.closedToNonresidentsNote})` : ''}` : d.isYouth ? 'Youth hunters (see the agency rules for ages)' : 'Residents and nonresidents';
+  const privateOnly = privateLandWords(d, s.agencyShort);
+  const who = d.closedToNonresidents === true ? `${d.isYouth ? 'Youth only. ' : ''}${s.name} residents only. Not open to nonresidents${!isBlank(d.closedToNonresidentsNote) ? ` (${d.closedToNonresidentsNote})` : ''}` : d.isYouth ? 'Youth only (see the agency rules for ages)' : 'Residents and nonresidents';
 
   const season = seasonText(h);
   const weapon = weaponLabel(ctx, h);
@@ -375,7 +378,7 @@ ${glance}
     ${checkedLine(checked ? fmtDate(checked) : null, a && a.url ? [{ url: a.url, title: a.file || 'Agency file', page: a.printedPage ?? null, year }] : [], { url: s.agencyUrl, name: s.agency })}
     ${jumpLinks([['details', 'Details'], ['hunt-paid', 'Draw odds'], video && ['video', 'Video tour'], ['access', 'Land and access'], ['sources', 'Sources']])}
     ${chips.length ? `<div class="hunt-chips">${chips.map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</div>` : ''}
-    ${chartCard({ title: 'Season', body: seasonStrip(fromAppHunt(h, s).ranges) })}
+    ${chartCard({ title: 'Season', body: seasonStrip(seasonRanges(fromAppHunt(h, s))) })}
     ${tagCompare({ bins: tagBinsBySpecies(state)[h.species], tags: h.tags, species: h.species, state: s.name })}
     ${source}
     <h2 class="h-sub" id="details">Hunt details</h2>
@@ -408,7 +411,7 @@ ${glance}
       ...(!isBlank(d.accessNotes) && d.accessNotes !== d.travelManagementArea ? [['Access notes', d.accessNotes]] : []),
       ...(!isBlank(d.conditionalAccessText) ? [['Conditional access', d.conditionalAccessText]] : []),
     ])}
-    ${state === 'idaho' ? idfgLandBlock(d) : land ? landPanel(land.row, { heading: 'Land ownership', viaLink: land.via ? `<p class="small">From the <a href="/${land.via.path}">${esc(land.via.label)}</a> land dataset.</p>` : '' }) : `<h2 class="h-sub">Land ownership</h2><p>${NOT_PUBLISHED} for this hunt's area.</p>`}
+    ${state === 'idaho' ? idfgLandBlock(d) : land ? landPanel(land.row, { heading: privateOnly ? 'Land in the whole hunt area' : 'Land ownership', viaLink: `${privateOnly ? `<p class="callout">${esc(privateOnly)} The figures below are for the whole area.</p>` : ''}${land.via ? `<p class="small">From the <a href="/${land.via.path}">${esc(land.via.label)}</a> land dataset.</p>` : ''}` }) : `<h2 class="h-sub">Land ownership</h2><p>${NOT_PUBLISHED} for this hunt's area.</p>${privateOnly ? `<p>${esc(privateOnly)}</p>` : ''}`}
     ${tmaRows.length ? `<h2 class="h-sub">Travel Management Areas</h2>${tmaList(tmaRows)}` : ''}
 
     <h2 class="h-sub">Wilderness areas / rules</h2>

@@ -188,6 +188,13 @@ function harvestBlock(d, year) {
   );
 }
 
+/** Oregon's deer hunts of 2025 that this area replaced, with the points each took then (Pro: src/data.mjs publicDetails). */
+export function oldPointsBlock(d) {
+  const rows = (Array.isArray(d.legacyHunts) ? d.legacyHunts : []).filter((r) => r && (!blank(r.oldPointLabel) || !blank(r.oldFullDrawPointLabel)));
+  if (!rows.length) return '';
+  return section('Points the 2025 hunts took', table(['2025 hunt', 'Name', 'Overlap', 'Points', 'Points for a sure tag'], rows.map((r) => [txt(r.oldHuntNumber), txt(r.oldHuntName), blank(r.percentOverlap) ? NP : `${esc(r.percentOverlap)}%`, txt(r.oldPointLabel), txt(r.oldFullDrawPointLabel)])), 'From the 2025 hunts whose land this area overlaps. Not this hunt’s own result.');
+}
+
 /** successRateRows in the shape of odds-model.js harvestRows. */
 export function harvestTable(d) {
   const rows = (Array.isArray(d.successRateRows) ? d.successRateRows : []).filter((r) => isNum(r.hunters) || isNum(r.harvest) || isNum(r.successPct));
@@ -221,6 +228,7 @@ export function renderHunt(el, data) {
   parts.push(secondChoiceBlock(d));
   parts.push(nrGeneralBlock(d));
   parts.push(historyBlock(d));
+  parts.push(oldPointsBlock(d));
   parts.push(harvestBlock(d, h.harvestYear));
   parts.push(agencyLineBlock(d));
   const line = d.drawOddsAgencyLine && d.drawOddsAgencyLine.line ? { file: d.drawOddsAgencyLine.file || null, page: null, line: d.drawOddsAgencyLine.line, url: d.drawOddsAgencyLine.url || null } : null;

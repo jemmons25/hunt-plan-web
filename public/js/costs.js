@@ -104,6 +104,14 @@ export function feeLine(c, { files = null } = {}) {
   // The agency's own words say a youth doesn't need this one.
   if (/\b17 or under, no license required/i.test(note) && out.residency === 'R' && !/STATUTE/.test(out.cost_id)) out.youth_free = 'The agency says hunters 17 and under need no hunting license.';
   else if (/\bages 18\s*[–-]\s*64\b/.test(`${words} ${note}`)) out.youth_free = 'The agency requires this for ages 18 to 64 only.';
+  else if (/\bage 18 (?:and|or) older\b/i.test(words)) out.youth_free = 'The agency requires this from age 18.';
+  else if (out.residency !== 'NR' && /\bnot needed by [a-z ]*residents under 18\b/i.test(note)) out.youth_free_R = 'The agency says residents under 18 don’t need it.';
+  else if (/\b(?:not required for junior license holders|except with a junior hunting license)\b/i.test(`${words} ${note}`)) out.youth_free = 'The agency doesn’t require it with a junior hunting license.';
+  const from = /\bage (1[0-7]) (?:and|or) older\b/i.exec(words);
+  if (from) out.from_age = Number(from[1]);
+  // A youth price the agency prints beside the adult one ("Youth under 16 pay $4.55", "Ages 12-17: $5").
+  const kid = !youth && /\b(?:youth(?: under 1\d)?(?: pay)?|ages 1\d\s*[–-]\s*1\d):?\s*\$(\d+(?:\.\d+)?)/i.exec(note);
+  if (kid) out.youth_amount = Number(kid[1]);
   if (c.youth_same === true) out.youth_same = true; // the agency's list says youths pay the same price
   if (out.amount === null) out.why = text(c.amount_null_reason) || 'No price is printed for this line.';
   if (c.price_option) out.price_option = c.price_option;
@@ -120,7 +128,11 @@ export function feeLine(c, { files = null } = {}) {
 export function feeLines(costs, { st = null, files = null } = {}) {
   if (!Array.isArray(costs)) return [];
   if (costs[0] && costs[0].fee === true) return costs;
-  return readyBundle({ state: st, planner: { costs }, hunts: [] }).planner.costs.map((c) => feeLine(c, { files }));
+  const out = readyBundle({ state: st, planner: { costs }, hunts: [] }).planner.costs.map((c) => feeLine(c, { files }));
+  // One stamp listed for two years is one stamp: the ages the agency prints on either line hold for both.
+  const plain = (c) => `${c.residency}|${c.item}|${c.name.replace(/\b20\d\d\b/g, '').trim().toLowerCase()}`;
+  for (const c of out) if (/stamp/i.test(c.name) && !c.youth_free) { const twin = out.find((x) => x.youth_free && plain(x) === plain(c)); if (twin) c.youth_free = twin.youth_free; }
+  return out;
 }
 
 /* ----------------------------------------------------------- fee timing -- */
@@ -209,27 +221,46 @@ export function pickCosts(lines, { species, residency, drawIds = [], kind = 'dra
 const stem = (n) => words(n).split(' ').filter((w) => !['youth', 'junior', 'adult', 'resident', 'nonresident', 'under', 'price', 'ages', 'and', 'yrs', 'to', 'day', 'full'].includes(w)).join(' ');
 const isGeneralLicense = (c) => c.item === 'license' && !c.species && !/stamp|conservation|base hunting|bow and arrow|qualifying|trapper|nongame|shed/i.test(c.name);
 
+/** The ages a fee line is for, from its own words: "(14–17)" → [14, 17], "13 and under" → [0, 13], "under 16" → [0, 15]. */
+export function ageBand(c) {
+  const n = String(c.name || '');
+  let m;
+  if ((m = /\b(\d{1,2})\s*(?:[–-]|to)\s*(\d{1,2})\b/.exec(n)) && Number(m[1]) < Number(m[2])) return [Number(m[1]), Number(m[2])];
+  if ((m = /\b(\d{1,2}) (?:and|or) (?:under|younger)\b/i.exec(n))) return [0, Number(m[1])];
+  if ((m = /\bunder (\d{1,2})\b/i.exec(n))) return [0, Number(m[1]) - 1];
+  return null;
+}
+const inAge = (b, age) => age >= b[0] && age <= b[1];
+
 /**
  * The youth price of one line: { line } the agency's youth line; { free } it isn't needed; { same } the same price
  * (the state's youth-only hunts name it); { why } not known. A price that differs between youth ages needs ageYears.
  */
-function youthOf(c, lines, residency, ageYears) {
+function youthOf(c, lines, residency, ageYears, depends = () => {}) {
   if (c.ages === 'youth') return { same: true };
-  if (c.youth_free) return { free: c.youth_free };
+  if (c.youth_free || (residency === 'R' && c.youth_free_R)) return { free: c.youth_free || c.youth_free_R };
+  if (c.from_age) {
+    depends([c.from_age, 17]);
+    if (isNum(ageYears) && ageYears < c.from_age) return { free: `The agency requires this from age ${c.from_age}.` };
+    return { same: true };
+  }
   if (c.youth_same) return { same: true };
   const kids = lines.filter((x) => x.ages === 'youth' && !(x.optional && x.item === 'license') && x.amount !== null && forWho(x, residency) && x.item === c.item && (x.price_option || '') === (c.price_option || '') && !/trapper/i.test(x.name));
   let hits = kids.filter((x) => words(x.species) === words(c.species) && stem(x.name) === stem(c.name));
   if (!hits.length && isGeneralLicense(c)) hits = kids.filter((x) => isGeneralLicense(x));
-  if (hits.length > 1 && isNum(ageYears)) {
-    const inBand = hits.filter((x) => { const b = /(\d+)\s*(?:[–-]|to)\s*(\d+)/.exec(x.name); const u = /(\d+) and under/.exec(x.name); return b ? ageYears >= +b[1] && ageYears <= +b[2] : u ? ageYears <= +u[1] : false; });
+  const bands = hits.map(ageBand);
+  if (isNum(ageYears) && hits.length && bands.every(Boolean)) {
+    const inBand = hits.filter((x, i) => inAge(bands[i], ageYears));
     if (inBand.length) hits = inBand;
-  }
+    else if (ageYears > Math.max(...bands.map((x) => x[1]))) return { same: true }; // too old for the youth price
+  } else if (hits.length > 1 && bands.every(Boolean)) bands.forEach(depends);
   if (hits.length) {
     const prices = [...new Set(hits.map((x) => x.amount))];
     if (prices.length === 1) return { line: hits[0] };
     // A cheaper line of the same kind that covers less (New Mexico: with or without fishing) is the one needed.
     return { why: `The youth price depends on age: ${hits.map((x) => `${x.name} ${dollars(x.amount)}`).join('; ')}.` };
   }
+  if (isNum(c.youth_amount)) return { line: { ...c, amount: c.youth_amount } };
   if (c.item === 'application fee' && c.ages !== 'adult') return { same: true };
   if (!c.species && c.ages !== 'adult' && c.item !== 'tag' && !isGeneralLicense(c)) return { same: true };
   return { why: `The agency's list in HuntPlan has no youth price for this. The price it lists is ${dollars(c.amount) || 'not printed'}.` };
@@ -238,9 +269,11 @@ function youthOf(c, lines, residency, ageYears) {
 /* ------------------------------------------------------------ one hunt -- */
 
 const WHY = {
+  cancelled: () => 'This hunt is cancelled.',
   closed: (r) => `This hunt isn’t open to ${r === 'R' ? 'residents' : 'nonresidents'}.`,
   several: () => 'The agency’s list has more than one tag price for this animal and doesn’t say which one this hunt uses.',
   none: () => 'HuntPlan has no tag price from the agency tied to this hunt.',
+  obtain: () => 'This permit isn’t drawn, and HuntPlan has no price for it from the agency.',
   empty: () => 'HuntPlan has no fees from the agency tied to this hunt.',
   other: (r) => `The agency’s fees tied to this hunt are for ${r === 'R' ? 'nonresidents' : 'residents'} only.`,
 };
@@ -255,7 +288,28 @@ const WHY = {
  *   choose     a cost id from `choice` to use in place of the cheapest
  * Every total is null unless each figure behind it is known; `listed` is the sum of the lines that have a price.
  */
-export function huntCost({ costs, fees = null, pick = null, residency, age = 'adult', ageYears = null, species = null, drawIds = [], kind = 'draw', owned = [], choose = null, st = null }) {
+export function huntCost(opts) {
+  if (opts.age !== 'youth' || isNum(opts.ageYears)) return oneCost(opts, () => {});
+  // A youth whose age isn't given: when a price depends on it, each age group's own total is worked out.
+  const cuts = new Set();
+  const plain = oneCost(opts, ([a, b]) => { cuts.add(a); cuts.add(b + 1); });
+  const [low, high] = [opts.ages && isNum(opts.ages[0]) ? opts.ages[0] : 0, opts.ages && isNum(opts.ages[1]) ? Math.min(17, opts.ages[1]) : 17];
+  const starts = [low, ...[...cuts].filter((x) => x > low && x <= high).sort((a, b) => a - b)];
+  if (!cuts.size) return plain;
+  const each = starts.map((from, i) => ({ from, to: i + 1 < starts.length ? starts[i + 1] - 1 : high })).map((g) => ({ ...g, c: oneCost({ ...opts, ageYears: g.to }, () => {}) }));
+  const groups = [];
+  for (const g of each) { const last = groups.at(-1); if (last && last.c.total === g.c.total && last.c.listed === g.c.listed) { last.to = g.to; last.c = g.c; } else groups.push(g); }
+  const open = groups.filter((g) => g.c.total === null);
+  // With a price missing, the smallest known sum stands ("$21 or more" is then true at every age), and the ages it is for are named.
+  const top = open.length ? open.reduce((a, g) => ((g.c.listed || 0) < (a.c.listed || 0) ? g : a)) : groups.reduce((a, g) => (g.c.total > a.c.total ? g : a));
+  if (groups.length < 2) return top.c;
+  const label = (g, i) => (i === 0 ? `${g.to} or younger` : g.from === g.to ? `${g.from}` : `${g.from} to ${g.to}`);
+  if (top.c.total === null) return { ...top.c, age_shown: label(top, groups.indexOf(top)) };
+  // The larger total stands where one figure is needed; `by_age` holds them all.
+  return { ...top.c, by_age: groups.map((g, i) => ({ label: label(g, i), total: g.c.total })), age_shown: label(top, groups.indexOf(top)) };
+}
+
+function oneCost({ costs, fees = null, pick = null, residency, age = 'adult', ageYears = null, species = null, drawIds = [], kind = 'draw', owned = [], choose = null, st = null }, depends) {
   const lines = feeLines(costs, { st });
   const byId = new Map(lines.map((c) => [c.cost_id, c]));
   const p = pick || pickCosts(lines, { species, residency, drawIds, kind });
@@ -269,7 +323,7 @@ export function huntCost({ costs, fees = null, pick = null, residency, age = 'ad
     let amount = c.amount;
     let why = c.why || null;
     if (age === 'youth') {
-      const y = youthOf(c, lines, residency, ageYears);
+      const y = youthOf(c, lines, residency, ageYears, depends);
       if (y.free) { skipped.push({ name: c.name, why: y.free }); return []; }
       if (y.line) c = y.line, amount = y.line.amount;
       else if (y.why) { amount = null; why = y.why; usedAdult.push(c0.cost_id); }
@@ -294,7 +348,14 @@ export function huntCost({ costs, fees = null, pick = null, residency, age = 'ad
 
   const options = (age === 'youth' ? (p.choice || []).slice(0, 1) : p.choice || []).map((id) => byId.get(id)).filter(Boolean);
   const chosen = options.find((c) => c.cost_id === choose) || options.find((c) => Array.isArray(owned) && owned.includes(c.cost_id)) || options[0] || null;
-  const need = [...(p.ids || []).map((id) => byId.get(id)).filter(Boolean), ...(chosen ? [chosen] : [])];
+  let need = [...(p.ids || []).map((id) => byId.get(id)).filter(Boolean), ...(chosen ? [chosen] : [])];
+  if (age === 'youth') {
+    // The hunt names the same youth license for two age groups (Utah: 13 and under, 14–17): one hunter buys one of them.
+    const twins = (c) => need.filter((x) => x.ages === 'youth' && x.item === c.item && words(x.species) === words(c.species) && stem(x.name) === stem(c.name) && ageBand(x));
+    const split = new Set(need.filter((c) => c.ages === 'youth' && ageBand(c) && twins(c).length > 1));
+    for (const c of split) depends(ageBand(c));
+    if (isNum(ageYears)) need = need.filter((c) => !split.has(c) || inAge(ageBand(c), ageYears));
+  }
   // A license only for hunters under 16 and a stamp only for hunters 16 and older are never one hunter's.
   const under16 = need.some((c) => c.item === 'license' && /\bunder 16\b/i.test(c.name));
   const over = under16 ? need.filter((c) => /\bage 16 (?:and|or) older\b/i.test(c.name)) : [];
@@ -308,8 +369,8 @@ export function huntCost({ costs, fees = null, pick = null, residency, age = 'ad
   const priced = pay.filter((x) => x.amount !== null);
   const listed = rows.length || skipped.length ? sum(priced) : null;
   let gap = null;
-  if (p.closed) gap = WHY.closed(residency);
-  else if (!rows.length && !skipped.length) gap = (WHY[p.why === 'other' ? 'other' : 'empty'])(residency);
+  if (p.closed) gap = (WHY[p.why === 'cancelled' ? 'cancelled' : 'closed'])(residency);
+  else if (!rows.length && !skipped.length) gap = (WHY[p.obtain ? 'obtain' : p.why === 'other' ? 'other' : 'empty'])(residency);
   else if (!p.tag) gap = (WHY[p.why] || WHY.none)(residency);
   if (gap) unknown.unshift({ what: 'total', reason: gap });
   const total = !gap && priced.length === pay.length ? listed : null;
@@ -338,8 +399,10 @@ export function huntCost({ costs, fees = null, pick = null, residency, age = 'ad
   const asOption = (c) => ({ cost_id: c.cost_id, name: c.name, amount: build(c).reduce((a, x) => (a === null || x.amount === null ? null : cents(a + x.amount)), 0), species: c.species });
   const alts = options.map(asOption);
   const at = chosen ? alts.find((x) => x.cost_id === chosen.cost_id) : null;
+  // Bought only by some hunters of this hunt (an archery license for its archery season): shown, never in the total.
+  const extras = p.closed ? [] : (p.extras || []).map((id) => byId.get(id)).filter((c) => c && c.amount !== null).map((c) => ({ cost_id: c.cost_id, name: c.name, amount: c.amount, for_what: c.extra_for || null, source: c.source }));
   return {
-    residency, age, drawn, closed: !!p.closed, lines: rows, skipped, applyCost, upfront, lostIfNotDrawn, ifDrawn, total, listed,
+    residency, age, drawn, extras, obtain: !!p.obtain, closed: !!p.closed, lines: rows, skipped, applyCost, upfront, lostIfNotDrawn, ifDrawn, total, listed,
     choice: chosen && !p.closed ? { chosen: chosen.cost_id, options: alts } : null,
     instead: total === null || !at || at.amount === null || rows.some((x) => x.cost_id === at.cost_id && x.owned) ? [] : alts.filter((x) => x !== at && x.amount !== null).map((x) => ({ cost_id: x.cost_id, name: x.name, amount: x.amount, total: cents(total - at.amount + x.amount) })),
     possible: p.closed || p.tag ? [] : (p.possible || []).map((id) => byId.get(id)).filter(Boolean).map((c) => ({ cost_id: c.cost_id, name: c.name, amount: c.amount, year: c.year || null, source: c.source })),
@@ -354,7 +417,7 @@ export function costForHunt(doc, code, opts = {}) {
   if (!set) return null;
   const residency = opts.residency === 'R' ? 'R' : 'NR';
   const pick = set[residency];
-  return huntCost({ ...opts, residency, costs: doc.costs, fees: doc.fees, pick, species: set.species, drawIds: pick.draws, kind: pick.kind, age: set.youth ? 'youth' : opts.age || 'adult' });
+  return huntCost({ ...opts, residency, costs: doc.costs, fees: doc.fees, pick, species: set.species, drawIds: pick.draws, kind: pick.kind, ages: set.ages || null, age: set.youth ? 'youth' : opts.age || 'adult' });
 }
 
 /** Whether the recorded lines include the animal's own tag or license (western-plan-lib hasTagPrice, plus one-price tags). */

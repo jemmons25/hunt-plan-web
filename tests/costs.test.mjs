@@ -90,7 +90,8 @@ test('youth: the agency’s youth price, or null with the reason', { skip }, () 
   assert.equal(az.applyCost, 18);
   // Utah prints two youth prices for residents, one for nonresidents.
   const lic = (r, more) => cost('utah', 'db1501', r, { ...y, ...more }).lines.find((l) => l.item === 'license').amount;
-  assert.equal(lic('R'), null);
+  assert.equal(lic('R'), 11, 'the lower price until an age is given');
+  assert.equal(cost('utah', 'db1501', 'R', y).age_shown, '13 or younger', 'and the card names the ages it is for');
   assert.equal(lic('R', { ageYears: 15 }), 16);
   assert.equal(lic('R', { ageYears: 12 }), 11);
   assert.equal(lic('NR'), 44);

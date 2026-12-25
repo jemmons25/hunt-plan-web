@@ -145,7 +145,10 @@ test('named comparisons: replaced by name, broken storage is empty', () => {
 test('the public files hold no Pro figures, and both pages exist', { skip }, () => {
   const doc = factsDoc('wyoming', westernRows('wyoming'));
   assert.ok(Object.keys(doc.hunts).length > 500);
-  for (const v of Object.values(doc.hunts)) assert.equal(v.length, 7);
+  for (const v of Object.values(doc.hunts)) {
+    assert.ok(v.length === 7 || v.length === 8);
+    if (v[7]) assert.ok(!/applicants|odds|success|points|harvest/i.test(Object.keys(v[7]).join(' ')), 'the extra facts are dates, words and permits only');
+  }
   assert.ok(!/applicants|"odds|success|harvest rate|%/i.test(JSON.stringify([doc.bags, doc.species])));
   const list = pages();
   assert.deepEqual(list.map((p) => p.path), ['compare/', 'budget/']);

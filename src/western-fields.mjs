@@ -89,6 +89,32 @@ export const PAID_TEXT_RE = Object.freeze({
 export const SUCCESS_TEXT_RE =
   /\b\d{1,3}(?:\.\d+)?\s?(?:%|percent)\s+(?:hunter\s+|harvest\s+)?success|\bsuccess(?:\s+rates?)?\b[^.;%]{0,30}?\b\d{1,3}(?:\.\d+)?\s?(?:%|percent)/i;
 
+/** A "why no odds" note that is itself a drawing result: how many applied (none, or a number). The number is Pro. */
+const APPLICANT_NOTE_RE = /\bno (?:first-choice applicants|(?:non)?residents? applied)\b|\b\d[\d,]* first-choice applicants\b/i;
+export const APPLICANT_NOTE = 'The agency prints no draw percent for this group. What its report does print is part of HuntPlan Pro.';
+/** The free copy of a hunt's odds records: Pro keeps the note as the agency's report gives it. */
+export function freeOddsNotes(h) {
+  const free = (list) => list.map((o) => (o && APPLICANT_NOTE_RE.test(String(o.no_odds_reason || '')) ? { ...o, no_odds_reason: APPLICANT_NOTE } : o));
+  const out = { ...h };
+  if (Array.isArray(h.odds)) out.odds = free(h.odds);
+  if (h.wholeHunt && Array.isArray(h.wholeHunt.odds)) out.wholeHunt = { ...h.wholeHunt, odds: free(h.wholeHunt.odds) };
+  return out;
+}
+
+const DRAW_RESULT_RE = /^drawing_statistics/i;
+/** Draw records without their results (Idaho Super Hunt `drawing_statistics`: entries and tags drawn), and those results. */
+export function splitDrawResults(draws) {
+  const results = {};
+  const free = (draws || []).map((d) => {
+    if (!d || typeof d !== 'object') return d;
+    const keep = Object.entries(d).filter(([k]) => !DRAW_RESULT_RE.test(k));
+    if (keep.length === Object.keys(d).length) return d;
+    results[d.draw_id] = Object.fromEntries(Object.entries(d).filter(([k]) => DRAW_RESULT_RE.test(k)));
+    return Object.fromEntries(keep);
+  });
+  return { draws: free, results };
+}
+
 /** Working notes for the people building the data (never for readers): who has to decide or download what,
  * the work session, refused hosts, scripts and internal files. */
 export const INTERNAL_NOTE_RE = new RegExp(

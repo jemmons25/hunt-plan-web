@@ -24,8 +24,10 @@ import { PAID_TEXT_RE, lineHasPaidText } from './western-fields.mjs';
 import { isoRanges } from '../public/js/finder-core.js';
 import { CHART_ASSETS, chartCard, seasonStrip, tagCompare } from '../public/js/charts.js';
 import { focusTables } from '../public/js/huntpage-charts.js';
-import { agencyCard, deadlineTiles, glanceStrip, jumpLinks, tileText } from './charts-huntpage.mjs';
-import { HUNT_TOP_ASSETS, actionRow, checkedLine, costSection, drawFor, huntNumber, numberLine } from './hunt-top.mjs';
+import { TILE_LINES, agencyCard, deadlineTiles, glanceStrip, jumpLinks, tileText } from './charts-huntpage.mjs';
+import { unitMapSVG } from './western/unit-map.mjs';
+import { cancelledOf, closedTo, hasArcheryWindow, legalAnimal, obtainOf, obtainWords, rowOnly, seasonEnd, seasonRows, youthWords } from '../public/js/hunt-terms.js';
+import { HUNT_TOP_ASSETS, actionRow, cancelledBox, checkedLine, costSection, drawFor, huntNumber, numberLine } from './hunt-top.mjs';
 
 export const TOKENS = Object.freeze({ title: '@@HP_TITLE@@', description: '@@HP_DESC@@', path: '@@HP_PATH@@', body: '@@HP_BODY@@' });
 
@@ -121,18 +123,34 @@ const unitWord = (meta) => (meta && meta.unitTerm) || 'Unit';
 /** Zone / unit of a season row, when the agency gives each zone its own dates (California C1–C4). */
 const rowUnit = (r) => (r && !isBlank(r.unit) && typeof r.unit !== 'object' ? String(r.unit) : null);
 
-/** Short season text for lists: each season's dates, "; "-joined (first 3, then "+ n more"). Zone first when
- *  the zones have their own dates, so zones with the same dates are not merged. */
-export function seasonSummary(h) {
-  const rows = Array.isArray(h.season_dates) ? h.season_dates : [];
+/** "Sep 1, 2026 – Sep 30, 2026" with the year said once. */
+const sameYear = (t) => t.replace(/, (\d{4}) – ([A-Z][a-z]+ \d+), \1/g, ' – $2, $1');
+
+const ONLY = { archery: 'archery only', muzzleloader: 'muzzleloader only', youth: 'youth' };
+
+/**
+ * Every open window of a hunt, one short text each: "Sep 1 – Sep 30, 2026 (archery only)". The zone comes first when the
+ * zones have their own dates, so zones with the same dates are not merged. A season only for some weapon says so when the
+ * hunt has other dates too. The agency's own words when it prints no dates.
+ */
+export function seasonParts(h) {
+  const rows = seasonRows(h);
   const zoned = new Set(rows.map(rowUnit).filter(Boolean)).size > 1;
+  const mixed = new Set(rows.map(rowOnly)).size > 1;
   const one = (r) => {
     const d = dateRange(r);
-    return d && zoned && rowUnit(r) ? `${rowUnit(r)}: ${d}` : d;
+    const only = mixed && (r.open || r.close) ? ONLY[rowOnly(r)] : null;
+    return d && `${zoned && rowUnit(r) ? `${rowUnit(r)}: ` : ''}${d}${only ? ` (${only})` : ''}`;
   };
-  const parts = [...new Set(rows.map(one).filter(Boolean))];
+  return [...new Set(rows.map(one).filter(Boolean))];
+}
+
+/** Season text for lists: every window, "; "-joined. Past six ("+ n more"): the hunt page's table has them all. */
+export function seasonSummary(h) {
+  if (cancelledOf(h)) return 'Cancelled';
+  const parts = seasonParts(h);
   if (!parts.length) return NOT_PUBLISHED;
-  return parts.length > 3 ? `${parts.slice(0, 3).join('; ')}; + ${parts.length - 3} more` : parts.join('; ');
+  return parts.length > 6 ? `${parts.slice(0, 5).join('; ')}; + ${parts.length - 5} more` : parts.join('; ');
 }
 
 /** The agency's word for an unlimited hunt ("Unlimited"; Montana prints "UNL"). */
@@ -212,8 +230,15 @@ function sourceCard(meta, h) {
   });
 }
 
+/** A row's weapon: its own words, "archery" for an archery season, and the hunt's weapon for its other dates. */
+function rowWeapon(h, r) {
+  if (!isBlank(scalar(r.weapon))) return r.weapon;
+  if (rowOnly(r) === 'archery') return 'archery only';
+  return rowOnly(r) !== 'muzzleloader' && hasArcheryWindow(h) ? scalar(h.weapon) : null;
+}
+
 function seasonsTable(meta, h) {
-  const all = Array.isArray(h.season_dates) ? h.season_dates.filter((r) => r && typeof r === 'object') : [];
+  const all = seasonRows(h).filter((r) => r && typeof r === 'object' && !r.note);
   // The zone is part of a row: two zones with the same dates are two rows (California C2 and C3).
   const key = (r) => JSON.stringify([r.season, r.label, r.kind, r.season_part, r.open, r.close, r.text, r.weapon, r.limitations, r.who, r.applies_to, rowUnit(r)]);
   const rows = all.filter((r, i) => all.findIndex((x) => key(x) === key(r)) === i);
@@ -225,23 +250,33 @@ function seasonsTable(meta, h) {
     .map((r) => {
       const name = [r.season || r.label || r.kind, r.season_part].filter((x) => !isBlank(x) && typeof x !== 'object').join(' · ');
       const notes = [r.limitations, r.who, r.applies_to].filter((x) => !isBlank(x) && typeof x !== 'object');
-      return `<tr>${zoned ? `<td>${esc(shown(rowUnit(r), '—'))}</td>` : ''}<td>${esc(shown(name, '—'))}</td><td>${esc(shown(dateRange(r, { table: true })))}</td><td>${esc(shown(scalar(r.weapon), '—'))}</td><td>${esc(shown(scalar(r.text), '—'))}${notes.length ? `<br><span class="small">${esc(notes.join(' · '))}</span>` : ''}</td></tr>`;
+      return `<tr>${zoned ? `<td>${esc(shown(rowUnit(r), '—'))}</td>` : ''}<td>${esc(shown(name, '—'))}</td><td>${esc(shown(dateRange(r, { table: true })))}</td><td>${esc(shown(rowWeapon(h, r), '—'))}</td><td>${esc(shown(scalar(r.text), '—'))}${notes.length ? `<br><span class="small">${esc(notes.join(' · '))}</span>` : ''}</td></tr>`;
     })
     .join('')}</tbody></table></div>`;
 }
 
 function whoCanApply(meta, h, draws) {
+  if (h.kind === 'closed') return 'No one: the agency lists this season as closed';
   const f = h.features || {};
-  if (!isBlank(f.who_may_apply_words) && typeof f.who_may_apply_words === 'string') return f.who_may_apply_words;
-  if (f.residency === 'nonresident') return 'Nonresidents only';
-  if (h.closed_to_nonresidents === true) return `${meta.name} residents only`;
-  if (h.closed_to_nonresidents === false) return 'Residents and nonresidents';
+  const youth = youthWords(h);
+  const closed = closedTo(h);
+  const say = (who) => (youth ? [youth, who].filter(Boolean).join('. ') : who);
+  if (!isBlank(f.who_may_apply_words) && typeof f.who_may_apply_words === 'string') {
+    // Two printed lines run together (Alaska's hunt pages): the plain meaning.
+    const both = /available to nonresidents\s+hunt available to alaska residents/i.test(f.who_may_apply_words);
+    const words = both ? 'Residents and nonresidents' : f.who_may_apply_words;
+    return youth && /youth|\bages?\b/i.test(words) ? words : say(words);
+  }
+  if (closed.R || f.residency === 'nonresident') return say('Nonresidents only. Not open to residents');
+  if (closed.NR && obtainOf(h, 'NR')) return say(`${meta.name} residents in the drawing. Nonresidents: ${obtainWords(obtainOf(h, 'NR')).replace(/^./, (c) => c.toLowerCase())}`);
+  if (closed.NR) return say(`${meta.name} residents only. Not open to nonresidents`);
+  if (h.closed_to_nonresidents === false) return say('Residents and nonresidents');
   // The hunt's own field is blank (not stated, which is not "closed"). When every draw it is applied for in is a
   // residents-only draw in the agency's draws file (Alaska's Community Subsistence Harvest), say so, and why.
   const byId = new Map((draws || []).map((d) => [d.draw_id, d]));
   const res = (Array.isArray(h.draws) ? h.draws : []).map((a) => String(a.residency || (byId.get(a.draw_id) || {}).residency || '').toLowerCase());
-  if (res.length && res.every((r) => r === 'r' || r === 'resident')) return `${meta.name} residents only (the agency lists this hunt's draw for residents)`;
-  return null;
+  if (res.length && res.every((r) => r === 'r' || r === 'resident')) return say(`${meta.name} residents only (the agency lists this hunt's draw for residents)`);
+  return say(null) || null;
 }
 
 function nullReasons(meta, h) {
@@ -421,6 +456,22 @@ const when = (w) => {
 const codeReason = (a) => [a.code_null_reason, a.application_code_reason, a.null_reason].find((x) => typeof x === 'string' && !isBlank(x)) || null;
 
 function drawsBlock(site, meta, h, draws) {
+  if (cancelledOf(h)) return '';
+  const obtain = obtainOf(h);
+  const some = obtain || obtainOf(h, 'NR') || obtainOf(h, 'R');
+  if (some) {
+    const words = obtainBlock(meta, some, obtain ? null : obtainOf(h, 'NR') ? 'Nonresidents' : 'Residents');
+    return obtain ? words : `${words}\n${drawCards(site, meta, h, draws)}`;
+  }
+  return drawCards(site, meta, h, draws);
+}
+
+function obtainBlock(meta, obtain, who) {
+  const src = obtain.source && typeof obtain.source === 'object' ? obtain.source : null;
+  return `<h2 class="h-sub" ${who ? '' : ' id="apply"'}>How to get it${who ? ` (${who.toLowerCase()})` : ''}</h2><p><strong>${esc(obtainWords(obtain))}.</strong> ${who ? `${who} have no drawing to enter for this hunt.` : 'There is no drawing to enter for this hunt.'} ${esc(meta.agencyShort)}: “${esc(obtain.text)}”</p>${src ? `<ul class="source-list">${src.file ? sourceItem(meta, src, { quote: false }) : src.url ? `<li>${extLink(src.url, src.title || 'Where it is printed')}</li>` : ''}</ul>` : ''}`;
+}
+
+function drawCards(site, meta, h, draws) {
   const list = Array.isArray(h.draws) ? h.draws : [];
   if (!list.length) return h.kind === 'draw' ? `<h2 class="h-sub" id="apply">How to apply</h2><p>${esc(meta.agencyShort)} lists no application code for this hunt in the HuntPlan data. Check the agency's draw booklet.</p>` : '';
   const byId = new Map((draws || []).map((d) => [d.draw_id, d]));
@@ -579,13 +630,13 @@ function hasRoute(site, href) {
 // Pages
 
 /** Title, description, body for one hunt (no layout). */
-function topBlock(meta, h, { costs, draw }) {
+function topBlock(meta, h, { costs, draw, apply }) {
   const src = shownSource(h);
   const rec = (src && meta.sources && meta.sources[src.file]) || null;
   const at = costs && costs.hunts && costs.hunts[h.code];
-  return `${costSection(costs, h.code, { slug: meta.slug, agency: meta.agencyShort })}
+  return `${cancelledOf(h) ? '' : costSection(costs, h.code, { slug: meta.slug, agency: meta.agencyShort })}
 ${actionRow({
-    slug: meta.slug, st: meta.st, huntId: `w:${meta.slug}:${h.code}`, record: at ? at[1] : null, draw, agency: meta.agencyShort,
+    slug: meta.slug, st: meta.st, huntId: `w:${meta.slug}:${h.code}`, record: at ? at[1] : null, draw, apply, agency: meta.agencyShort,
     regs: rec && rec.url ? { url: rec.url, page: src.page } : null,
   })}
 ${checkedLine(rec && rec.retrieved ? fmtDate(rec.retrieved) : null, rec && rec.url ? [{ url: rec.url, title: rec.title || src.file, page: src.page ?? null, year: h.year }] : [], { url: meta.agencyUrl, name: meta.agency })}`;
@@ -622,7 +673,12 @@ export function huntPageParts({ site, meta, hunt: h, draws, costs = null, today 
   const speciesHref = site && site.speciesPages && site.speciesPages[meta.slug] && site.speciesPages[meta.slug][codeSlug(h.species)];
   const agencySrc = (h.lines || []).map((l) => l.source && meta.sources && meta.sources[l.source.file]).find(Boolean);
 
+  const cancelled = cancelledOf(h);
+  const obtain = obtainOf(h);
+  const closed = closedTo(h);
+  const legal = legalAnimal(h);
   const season = seasonSummary(h);
+  const parts = cancelled ? [] : seasonParts(h);
   const weapon = weapons.length > 1 ? weapons.join('; ') : h.weapon;
   const split = !isBlank(h.tags_resident) || !isBlank(h.tags_nonresident);
   const cut = (v) => !isBlank(v) && tileText(v).cut;
@@ -632,12 +688,21 @@ export function huntPageParts({ site, meta, hunt: h, draws, costs = null, today 
   const set = costs && costs.hunts && costs.hunts[h.code] ? costs.sets[costs.hunts[h.code][0]] : null;
   // Each residency's own drawings, with a drawing that comes first (Montana's nonresident combination license).
   const drawsOf = (r) => [...new Set([...(h.draws || []).map((x) => x.draw_id), ...(set ? set[r].draws : [])])].map((x) => byId.get(x)).filter((d) => d && drawFor(d, r));
-  const due = deadlineTiles((r) => drawsOf(set && set[r].closed ? (r === 'R' ? 'NR' : 'R') : r), today, noDate);
+  const agencyWords = 'No drawing. The agency’s words are below';
+  const shut = { R: (closed.R && !obtainOf(h, 'R')) || !!(set && set.R.closed), NR: (closed.NR && !obtainOf(h, 'NR')) || !!(set && set.NR.closed) };
+  // The hunt's own drawings come first; one that comes before them counts only when the hunt has none of its own.
+  const ownDraws = (r) => { const all = drawsOf(r); const own = all.filter((d) => (h.draws || []).some((x) => x.draw_id === d.draw_id)); return own.length ? own : all; };
+  const instead = (r) => { const o = obtainOf(h, r); return o && { label: 'How to get it', value: obtainWords(o), sub: agencyWords }; };
+  const due = cancelled ? [] : deadlineTiles((r) => ownDraws(shut[r] && !shut[r === 'R' ? 'NR' : 'R'] ? (r === 'R' ? 'NR' : 'R') : r), today, noDate, { all: draws, kind: h.kind, year: h.year, seasonEnd: seasonEnd(h), instead });
   const num = huntNumber(h);
+  const splitCell = (v, r) => (shut[r] ? `not open to ${r === 'R' ? 'residents' : 'nonresidents'}` : `${r === 'R' ? 'resident' : 'nonresident'} ${tagsCell(v)}`);
+  const splitText = split ? [splitCell(h.tags_resident, 'R'), splitCell(h.tags_nonresident, 'NR')].join(', ').replace(/^./, (c) => c.toUpperCase()) : '';
+  const archery = parts.length && hasArcheryWindow(h) && !/arch|\bbow/i.test(String(weapon || ''));
   const glance = glanceStrip([
-    { label: 'Season', value: season },
-    { label: `${h.year} tags`, value: tagsFact(), sub: split ? `Resident ${tagsCell(h.tags_resident)}, nonresident ${tagsCell(h.tags_nonresident)}` : '' },
-    { label: weapons.length > 1 ? 'Weapons' : 'Weapon', value: weapon },
+    { label: 'Season', value: season, lines: parts.map(sameYear) },
+    { label: `${h.year} tags`, value: tagsFact(), sub: splitText },
+    { label: weapons.length > 1 ? 'Weapons' : 'Weapon', value: weapon, sub: archery && !isBlank(weapon) ? 'Archery only in the archery season' : '' },
+    ...(isBlank(legal) ? [] : [{ label: 'Legal animal', value: legal }]),
     { label: 'Who can apply', value: who },
     ...(h.current === false ? [] : due),
   ]);
@@ -646,8 +711,8 @@ export function huntPageParts({ site, meta, hunt: h, draws, costs = null, today 
   // What the strip shows in full is not repeated here.
   const facts = [
     ['Hunt type', kind],
-    ...(cut(season) ? [['Season', season]] : []),
-    ['What you can take', h.bag_limit],
+    ...(parts.length > TILE_LINES || (parts.length < 2 && cut(season)) ? [['Season', parts.join('; ')]] : []),
+    ['What you can take', [legal, h.bag_limit].filter((x, i, l) => !isBlank(x) && l.indexOf(x) === i).map((x, i, l) => (i < l.length - 1 ? String(x).replace(/\.$/, '') : x)).join('. ') || null],
     ...(cut(weapon) ? [[weapons.length > 1 ? 'Weapons' : 'Weapon', weapon]] : []),
     ...(cut(tagsFact()) ? [[`${h.year} tags`, tagsFact()]] : []),
     ...(cut(who) ? [['Who can apply', who]] : []),
@@ -657,26 +722,29 @@ export function huntPageParts({ site, meta, hunt: h, draws, costs = null, today 
   ];
   const steps = stepsBlock(meta, h);
   const apply = drawsBlock(site, meta, h, draws);
-  const flags = [youthOnly ? 'Youth only' : null, h.closed_to_nonresidents === true && !/residents? only/i.test(String(who || '')) ? 'Residents only' : null, h.current === false ? `${h.year} hunt number` : null].filter(Boolean);
+  const flags = [cancelled ? 'Cancelled' : null, youthOnly ? 'Youth only' : null, h.closed_to_nonresidents === true && !/residents? only/i.test(String(who || '')) ? 'Residents only' : null, h.current === false ? `${h.year} hunt number` : null].filter(Boolean);
 
   // Under the strip: what to do with this hunt, and what it costs. An earlier year's hunt number has neither.
-  const top = h.current === false ? '' : topBlock(meta, h, { costs, draw: set ? ['R', 'NR'].some((r) => !set[r].closed && set[r].kind === 'draw') : h.kind === 'draw' });
+  const top = h.current === false ? '' : topBlock(meta, h, { costs, draw: set ? ['R', 'NR'].some((r) => !set[r].closed && set[r].kind === 'draw') : h.kind === 'draw', apply: cancelled || h.kind === 'closed' || (shut.R && shut.NR) ? null : obtain || h.kind === 'registration' || (h.kind === 'general' && seasonEnd(h) && seasonEnd(h) < today) ? 'visit' : 'apply' });
   const unitWords = unitsText && unitsText.length <= 32 ? `${/^\d/.test(unitsText) ? `${unitWord(meta).replace(/ \/ .*/, '')}${h.units.length > 1 ? 's' : ''} ` : ''}${unitsText}` : null;
+  const unitMap = unitMapSVG(meta.slug, h.units, { code: h.code });
   const body = `${crumbsFor(crumbItems, site.url)}
 ${pageHead([meta.name, sp, unitWords, `${h.year} data`].filter(Boolean).map(esc).join(' · '), esc(num.none && !isBlank(h.name) ? String(h.name) : h1), `${numberLine(num)}${h.current === false ? `<br>Always confirm with the ${extLink(meta.agencyUrl, meta.agency)} before applying.` : ''}`)}
 ${HUNTS_CSS}
 ${CHART_ASSETS}
-${HUNT_TOP_ASSETS}
+${HUNT_TOP_ASSETS}${unitMap ? '\n<link rel="stylesheet" href="/western-map.css">' : ''}
 ${glance}
 <section class="section section-tight hunt-body"><div class="wrap state-layout">
   <div class="hunt-main">
+    ${h.current === false ? '' : cancelledBox(cancelled, meta.agencyShort)}
     ${top}
     ${jumpLinks([['details', 'Details'], ['hunt-paid', 'Draw odds'], apply && ['apply', 'How to apply'], steps && ['before', 'What you need first'], ['sources', 'Sources']])}
     ${flags.length ? `<div class="hunt-chips">${flags.map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</div>` : ''}
     ${h.current === false ? `<p class="callout">This is ${esc(meta.name)}'s ${esc(h.year)} hunt number. ${esc(meta.agencyShort)} uses new hunt numbers for the current season, so this page is kept for its draw history. Find the current hunt in the <a href="/${meta.slug}/hunts/">${esc(meta.name)} hunt list</a>.</p>` : ''}
-    ${chartCard({ title: 'Season', body: seasonStrip(isoRanges(h.season_dates)) })}
+    ${chartCard({ title: 'Season', body: cancelled ? '' : seasonStrip(isoRanges(seasonRows(h))) })}
     ${h.current === false ? '' : tagCompare({ bins: meta.tagBins && meta.tagBins[h.species], tags: h.tags_total, species: h.species, state: meta.name })}
     ${sourceCard(meta, h)}
+    ${unitMap}
     <h2 class="h-sub" id="details">Hunt details</h2>
     ${factsList(facts)}
     ${nullReasons(meta, h)}

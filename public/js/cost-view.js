@@ -12,6 +12,7 @@ const day = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return 
 export function shortTotal(c) {
   if (!c) return 'Not listed';
   if (c.closed) return 'Not open';
+  if (c.by_age) { const t = c.by_age.map((x) => x.total); return `${dollars(Math.min(...t))} to ${dollars(Math.max(...t))}`; }
   if (c.total !== null) return c.total === 0 && !c.lines.length ? 'No fee' : dollars(c.total);
   return c.listed ? `${dollars(c.listed)} + more` : 'Not listed';
 }
@@ -40,7 +41,7 @@ function sources(c, fees) {
     if (!seen.has(k)) seen.set(k, { ...s, quotes: [] });
     if (s.quote && !seen.get(k).quotes.includes(s.quote)) seen.get(k).quotes.push(s.quote);
   };
-  [...c.lines, ...c.possible].forEach((l) => add(l.source));
+  [...c.lines, ...c.possible, ...(c.extras || [])].forEach((l) => add(l.source));
   c.lines.forEach((l) => l.timing && add({ title: 'The agency on when fees are charged', ...l.timing }));
   if (!seen.size) return '';
   return `<details class="cost-src"><summary>Where these prices are printed</summary><ul class="source-list">${[...seen.values()].map((s) => `<li>${link(s.url, s.title || s.url, s.page)}${s.page != null ? ` · page ${esc(s.page)}` : ''}${s.date ? ` · ${esc(day(s.date))}` : ''}${s.quotes.length ? `<br><span class="small">${s.quotes.slice(0, 8).map((q) => `“${esc(q)}”`).join(' ')}</span>` : ''}</li>`).join('')}</ul>${fees && fees.checked ? `<p class="small">When each fee is charged was last checked ${esc(day(fees.checked))}.</p>` : ''}</details>`;
@@ -53,7 +54,9 @@ export function costPanel(c, { agency = 'the agency', fees = null, open = false 
   if (c.closed) return `<p class="cost-line">${esc(c.unknown[0].reason)}</p>`;
   const why = c.total === null ? c.unknown[0] : null;
   const known = c.total !== null;
-  const lead = known
+  const lead = known && c.by_age
+    ? `<p class="cost-line"><strong class="cost-big">${esc(shortTotal(c))}</strong> <span>in all for a ${esc(who)}${c.drawn ? ' who draws this hunt' : ''}, by age: ${c.by_age.map((x) => `${esc(dollars(x.total))} at ${esc(x.label)}`).join(', ')}</span></p>`
+    : known
     ? `<p class="cost-line"><strong class="cost-big">${c.total === 0 && !c.lines.length ? 'No license or tag fee' : esc(dollars(c.total))}</strong> <span>in all for a ${esc(who)}${c.drawn && c.lines.length ? ' who draws this hunt' : ''}</span></p>`
     : `<p class="cost-line"><strong class="cost-big is-none">${c.listed ? `${esc(dollars(c.listed))} so far` : 'Full price not known'}</strong> <span>${esc(why.reason)}</span></p>`;
   const before = c.lines.filter((l) => l.item !== 'tag');
@@ -68,7 +71,9 @@ export function costPanel(c, { agency = 'the agency', fees = null, open = false 
   const silent = c.lines.length && !pay.length && c.lines.some((l) => l.when === 'not stated');
   return `${lead}
 ${pay.length ? `<dl class="cost-pay">${pay.map(([k, n]) => `<div><dt>${k}</dt><dd>${esc(dollars(n))}</dd></div>`).join('')}</dl>` : ''}
+${(c.extras || []).map((x) => `<p class="small cost-extra"><strong>${esc(x.name)}, ${esc(dollars(x.amount))}:</strong> an extra, not in the total. You need it only if you hunt ${esc(x.for_what || 'the archery season')}.</p>`).join('')}
 <details class="cost-more"${open ? ' open' : ''}><summary>See every fee</summary>
+${c.age_shown ? `<p class="small">The fees below are for a hunter ${esc(c.age_shown)}.</p>` : ''}
 ${rows ? `<table class="cost-table"><tbody>${rows}</tbody></table>` : ''}
 ${c.skipped.map((x) => `<p class="small"><strong>${esc(x.name)}:</strong> not needed. ${esc(x.why)}</p>`).join('')}
 ${c.instead.length ? `<p class="small">${c.instead.map((x) => `Or with the ${esc(x.name)} (${esc(dollars(x.amount))}) instead: ${esc(dollars(x.total))} in all.`).join(' ')}</p>` : ''}

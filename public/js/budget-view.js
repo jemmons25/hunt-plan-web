@@ -137,7 +137,7 @@ function huntsBox(B, Y) {
       if (r.role === 'out') return null;
       if (r.role === 'home') return `${name}needs a home state before it can be priced`;
       if (r.role === 'nodata') return `${name}HuntPlan has no fees for this hunt number this year`;
-      if (r.role === 'closed') return `${name}not open to ${WHO[r.residency]}s, so not counted`;
+      if (r.role === 'closed') return r.cost.unknown.some((u) => /cancelled/.test(u.reason)) ? `${name}this hunt is cancelled, so not counted` : `${name}not open to ${WHO[r.residency]}s, so not counted`;
       if (r.role === 'choice') return `${name}another choice on the same application, so not added again`;
       return `${name}${r.cost.total === null ? (r.cost.listed ? `${dollars(r.cost.listed)} or more on its own` : 'price not known') : `${dollars(r.cost.total)} on its own`}${r.youthHunt ? ', at youth prices because this is a youth hunt' : ''}`;
     }).filter(Boolean).map((t) => t[0].toUpperCase() + t.slice(1));

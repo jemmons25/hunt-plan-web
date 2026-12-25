@@ -16,6 +16,8 @@ import { COSTS_FORMAT, feeLines, pickCosts, possibleTags, tagCovered, validateFe
 import { CROSS_STATE, codeSlug } from './western-slugs.mjs';
 import { agencyName } from './western-agency.mjs';
 import { withholdPaidText } from './western-fields.mjs';
+import { westernState } from './western-data.mjs';
+import { cancelledOf, closedTo, hasArcheryWindow, obtainOf, rowOnly, seasonRows } from '../public/js/hunt-terms.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = join(ROOT, '.cache', 'western-planner');
@@ -40,7 +42,38 @@ const isDraw = (ev, hunt, bundle) => {
   return kinds.length ? kinds.some((k) => k === 'draw' || k === 'second draw') : hunt.season_type === 'controlled';
 };
 
-function pickFor(bundle, hunt, residency, lines, byId, today) {
+// A yearly license that covers a whole group of animals (Montana's Upland Game Bird License, Washington's small game
+// license) is the hunt's own license: nothing more is needed to hunt one of them. Cranes and swans need their own permit.
+const UPLAND = /grouse|pheasant|partridge|chukar|quail|ptarmigan|upland/i;
+const MIGRATORY = /duck|goose|geese|coot|dove|snipe|rail\b|rails\b|merganser|waterfowl|brant|pigeon|gallinule|moorhen|migratory/i;
+const COVERS = [[/upland/i, UPLAND], [/migratory/i, MIGRATORY], [/small game|game bird/i, new RegExp(`${UPLAND.source}|${MIGRATORY.source}|rabbit|hare|squirrel|small game`, 'i')]];
+export function groupLicense(items, species) {
+  const sp = String(species || '');
+  if (!sp || /crane|swan|turkey/i.test(sp)) return false;
+  return items.some((c) => c.item === 'license' && COVERS.some(([of, animals]) => of.test(`${c.species || ''} ${c.name}`) && animals.test(sp)));
+}
+
+/** An archery license the agency asks for in archery seasons, by residency: shown beside the total, never in it. */
+function archeryExtras(lines, hunt, page, residency, ids) {
+  if (!page || !(hasArcheryWindow(page) || seasonRows(page).some((r) => rowOnly(r) === 'archery'))) return [];
+  if (/-9(?:-|$)/.test(String(hunt.hunt_id)) && hunt.state === 'WY') return []; // "not needed with a Type 9 license"
+  return lines.filter((c) => c.residency !== (residency === 'R' ? 'NR' : 'R') && c.item === 'license' && !c.species && c.amount !== null && !ids.includes(c.cost_id)
+    && c.extra_for).map((c) => c.cost_id);
+}
+
+/** The hunt's cost record for one residency, with what the hunt page knows: closed, cancelled, had without a drawing. */
+function pickFor(bundle, hunt, residency, lines, byId, today, page = null) {
+  const p = pickLines(bundle, hunt, residency, lines, byId, today);
+  if (page && cancelledOf(page)) return { draws: p.draws, kind: p.kind, closed: true, why: 'cancelled', ids: [], tag: false };
+  const obtain = page && obtainOf(page, residency);
+  if (p.closed || (page && page.kind === 'closed') || (page && !obtain && closedTo(page)[residency])) return { draws: p.draws, kind: p.kind, closed: true, ids: [], tag: false };
+  const extras = archeryExtras(lines, hunt, page, residency, [...p.ids, ...(p.choice || [])]);
+  const out = { ...p, ...(extras.length ? { extras } : {}) };
+  // A permit from a landowner, an operator or a sale: there is no application to pay for.
+  return obtain ? { ...out, kind: 'general', obtain: true, ids: p.ids.filter((id) => byId.get(id).item !== 'application fee') } : out;
+}
+
+function pickLines(bundle, hunt, residency, lines, byId, today) {
   const ev = evaluateHunt(bundle, hunt, { residency, today });
   const draws = [...new Set([...ev.main_draws, ...(ev.step_draws || [])].map((d) => d.draw_id))];
   const kind = isDraw(ev, hunt, bundle) ? 'draw' : 'general';
@@ -69,7 +102,7 @@ function pickFor(bundle, hunt, residency, lines, byId, today) {
   const all = [...items, ...choice.map((id) => byId.get(id))];
   // ADF&G's fee table has a resident locking tag for some animals only; the others need none.
   const noTag = bundle.state === 'AK' && residency === 'R' && !possibleTags(lines, { species: hunt.species, residency }).length && items.some((c) => c.item === 'license');
-  const tag = noTag || tagCovered(all, hunt.species);
+  const tag = noTag || tagCovered(all, hunt.species) || groupLicense(all, hunt.species);
   return { draws, kind, ids: items.filter((c) => !choice.includes(c.cost_id)).map((c) => c.cost_id), ...(choice.length ? { choice } : {}), tag, ...(tag ? {} : { why: 'none', possible: possibleTags(lines, { species: hunt.species, residency }) }) };
 }
 
@@ -84,18 +117,22 @@ function westernDoc(slug) {
   const parts = Object.values(meta.groups).map((g) => ({ pub: readJson(join(dir, `pub-${g.file}.json`)), paid: null }));
   const bundle = readyBundle(joinBundle(meta, parts));
   const today = String(meta.planner.built_utc || '2026-12-24').slice(0, 10);
+  for (const c of lines) if (/archery season/i.test(c.name)) { c.extra_for = 'the archery season'; c.name = 'Archery license'; }
+  for (const c of lines) if (/^bow and arrow license$/i.test(c.name)) c.extra_for = 'the archery-only season';
+  const pages = new Map(((westernState(slug) || {}).hunts || []).map((h) => [h.code, h]));
   const sets = [];
   const at = new Map();
   const hunts = {};
   for (const h of bundle.hunts) {
     const code = meta.codes && meta.codes[h.record_id];
     if (!code || h.stub) continue;
-    const R = pickFor(bundle, h, 'R', lines, byId, today);
-    const NR = pickFor(bundle, h, 'NR', lines, byId, today);
+    const R = pickFor(bundle, h, 'R', lines, byId, today, pages.get(code));
+    const NR = pickFor(bundle, h, 'NR', lines, byId, today, pages.get(code));
     const youth = !!(h.youth && h.youth.youth_only === true);
     // A youth-only hunt that names a youth license names its other lines for youths too (California, Washington).
     if (youth) for (const p of [R, NR]) { const l = p.ids.map((id) => byId.get(id)); if (l.some((c) => c.ages === 'youth')) for (const c of l) if (!c.ages) c.youth_same = true; }
-    const set = { species: h.species || null, ...(youth ? { youth: true } : {}), R, NR };
+    const ages = youth && (h.youth.min_age != null || h.youth.max_age != null) ? [h.youth.min_age ?? null, h.youth.max_age ?? null] : null;
+    const set = { species: h.species || null, ...(youth ? { youth: true, ...(ages ? { ages } : {}) } : {}), R, NR };
     const k = JSON.stringify(set);
     if (!at.has(k)) { at.set(k, sets.length); sets.push(set); }
     hunts[code] = [at.get(k), h.record_id];

@@ -11,7 +11,7 @@ import {
   compareHref, COMPARE_MAX, focusEl, isNum,
 } from './lib.js';
 import { loadStateHunts, seasonText, appOddsFor, loadWesternIndex, loadWesternFinderPaid } from './hunt-data.js';
-import { deadlinesFor, fromAppHunt, fromWesternRow, levelOf, lineTags, nextDeadline, parseFilters, poolsFor, westernPaidView } from './finder-core.js';
+import { fromAppHunt, fromWesternRow, isoRanges, levelOf, lineTags, parseFilters, poolsFor, westernPaidView } from './finder-core.js';
 import { closedTo, fitApp, fitWestern, needWords, pointsFor, residencyIn, systemOf } from './finder-fit.js';
 import { createHunterStore } from './finder-hunter.js';
 import { compareBadge, compareBars } from './finder-charts.js';
@@ -22,6 +22,8 @@ import { costPanel } from './cost-view.js';
 import { huntPicker, publicFile } from './hunt-picker.js';
 import { loadSaved, toggleSaved } from './hunt-saves.js';
 import { costParts, heldIn, levelRows, NAMED_KEY, picksFrom, pointBoxes, readNamed, refOf, seasonRanges, timeline, withNamed, codeKey } from './compare-core.js';
+import { deadlineTile } from './hunt-deadline.js';
+import { privateLandWords } from './hunt-terms.js';
 import { costChart, levelCharts, seasonChart } from './compare-view.js';
 
 const WHO_KEY = 'hp_compare_who';
@@ -124,6 +126,13 @@ async function init(root) {
     const r = await loadWesternIndex(p.state);
     const row = r.index && r.index.hunts.find((x) => x.code === p.code);
     const F = row ? fromWesternRow(row, r.index, s) : null;
+    extra.more = (fact && fact[7]) || {};
+    if (F) {
+      // The hunt page's own reading of the season and of who may hunt it (src/compare-pages.mjs moreOf).
+      if (extra.more.cancelled) F.ranges = [];
+      else if (extra.more.ranges) F.ranges = isoRanges(extra.more.ranges.map(([open, close]) => ({ open, close })));
+      if (extra.more.closedR) F.open = { ...F.open, R: false };
+    }
     let paid = null;
     if (F && r.access === 'included') {
       const x = await loadWesternFinderPaid(p.state);
@@ -140,6 +149,8 @@ async function init(root) {
   const short = (c) => `${c.s.name} ${number(c).text}`;
   const season = (c) => {
     if (c.h) return seasonText(c.h);
+    if (c.more.cancelled) return 'Cancelled';
+    if (c.more.season) return c.more.season.join('; ');
     const dated = (c.F.raw.season || []).filter((x) => x.open || x.close);
     return dated.length ? dated.map((x) => [x.open, x.close].filter(Boolean).map((d) => fmtDate(d)).join(' – ')).join('; ') : c.F.seasonWords || '';
   };
@@ -170,16 +181,19 @@ async function init(root) {
     }
     const parts = idahoLand(c.h.details && c.h.details.idfgLandByManager);
     if (parts.length) return `<div class="cmp-land">${splitBar(parts, { label: 'Percent of the hunt area' })}</div>`;
+    const only = privateLandWords(c.h.details, c.s.agency || 'the agency');
+    if (only) return esc(only);
     const text = c.h.details && c.h.details.publicLandText;
     return text && text !== 'N/A' ? esc(text) : muted(NOT(c.F));
   }
-  /** The agency lists it closed to everyone. */
-  const shut = (c) => c.F.open.R === false && c.F.open.NR === false;
+  /** The agency lists it closed to everyone, or called it off. */
+  const shut = (c) => !!(c.more && c.more.cancelled) || (c.F.open.R === false && c.F.open.NR === false);
   function eligible(c) {
     const { R, NR } = c.F.open;
+    if (c.more && c.more.cancelled) return `<strong class="cmp-no">Cancelled</strong> ${esc(c.more.cancelled)}`;
     if (shut(c)) return '<strong class="cmp-no">Closed this year</strong> to everyone, as the agency lists it';
-    const out = [R === false ? 'Nonresidents only' : NR === false ? 'Residents only' : NR === true ? 'Residents and nonresidents' : 'Residents. The agency’s files do not say whether nonresidents may hunt it.'];
-    if (c.F.youth === true) out.push('Youth hunt');
+    const out = [R === false ? 'Nonresidents only. Not open to residents' : NR === false ? 'Residents only. Not open to nonresidents' : NR === true ? 'Residents and nonresidents' : 'Residents. The agency’s files do not say whether nonresidents may hunt it.'];
+    if (c.F.youth === true) out.push((c.more && c.more.youth) || 'Youth only');
     for (const x of c.F.limits) out.push(x);
     if (c.F.privateOnly === true && !c.F.limits.some((x) => /private/i.test(x))) out.push('Private land only');
     if (c.F.wait === 999) out.push('Once in a lifetime');
@@ -192,16 +206,17 @@ async function init(root) {
     if (c.h) return `<a href="/deadlines/">${esc(c.s.name)} deadlines</a>`;
     const d = new Date();
     const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    const n = nextDeadline(c.F, resFor(c), today);
-    if (n) return `<strong>${esc(fmtDate(n.close))}</strong>${n.closeTime ? ` <span class="small">${esc(n.closeTime)}</span>` : ''}${n.name ? `<br><span class="small">${esc(n.name)}</span>` : ''}`;
+    if (c.more.obtain && c.more.obtain[code(c)]) return `<strong>${esc(c.more.obtain[code(c)])}</strong><br><span class="small">No drawing</span>`;
+    // The same reading as the hunt page: the drawing this hunt belongs to, named, with a passed date marked as passed.
+    const all = (c.facts && c.facts.draws) || [];
+    const mine = (c.F.raw.draws || []).map((id) => all.find((x) => x.draw_id === id)).filter((x) => x && (!['R', 'NR'].includes(x.residency) || x.residency === code(c)));
+    const last = c.F.ranges.length ? new Date(Math.max(...c.F.ranges.map((r) => r.end)) * 86400000).toISOString().slice(0, 10) : null;
+    const t = deadlineTile(mine, today, { all, kind: c.F.kind, year: c.F.year, seasonEnd: last });
+    if (t) return `${t.date || t.value ? `${t.date ? '<strong>' : ''}${esc(t.value)}${t.date ? '</strong>' : ''}` : muted('Not published yet')}${t.sub ? `<br><span class="small">${esc(t.sub)}</span>` : ''}`;
     if (c.F.how[code(c)] === 'otc') return 'No application: the tag is bought';
-    // Only this residency's own drawings: Montana's nonresident combinations are drawn, the resident ones are sold.
-    const past = deadlinesFor(c.F, resFor(c)).map((x) => x.close).pop();
-    if (past) return muted(`Last one closed ${fmtDate(past)}. Next date not released yet.`);
-    if (c.cost && c.cost.drawn) return `<a href="/deadlines/">${esc(c.s.name)} deadlines</a>`;
-    return muted(c.F.deadlines.length ? NOT(c.F) : 'No application');
+    return muted('No application');
   }
-  const bag = (c) => { const t = c.fact && c.facts.bags[c.fact[4]]; return t ? esc(t) : muted(NOT(c.F)); };
+  const bag = (c) => { const t = [...new Set([c.more && c.more.legal, c.fact && c.facts.bags[c.fact[4]]].filter(Boolean))].join('. '); return t ? esc(t) : muted(NOT(c.F)); };
   function rules(c) {
     const src = c.fact && c.facts.sources[c.fact[5]];
     const page = c.fact && c.fact[6];
