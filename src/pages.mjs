@@ -479,7 +479,7 @@ ${tourFeature(s)}
     'hunts/',
     `Hunt Finder: search hunts in ${finderStates.length} western states`,
     `Search ${fmtNum(T.hunts)} western hunts in ${finderStates.length} states at once by species, weapon, residency, season month, tags, deadline or official hunt code, from each wildlife agency’s own records.`,
-    `${pageHead('Hunt Finder', 'Find hunts in every western state', 'Search by the hunt code printed in the regulations, or filter and watch the charts redraw. Tap a month, a tag size or a species to narrow it down.')}
+    `${pageHead('Hunt Finder', 'Find hunts in every western state', 'Pick an animal, then slide draw chance, harvest success, trophy figures and public land until only the hunts you want are left. You can also search by hunt code.')}
 <section class="section hf-page"><div class="wrap">
   <div id="hunt-finder" data-states='${esc(JSON.stringify(finderStates))}'>
     ${

@@ -290,12 +290,25 @@ export async function listAppLinks(env, userId) {
 }
 
 /**
- * Access for a signed-in user. Uses the D1 cache when younger than CACHE_TTL_MS
+ * The site owner's own accounts: OWNER_EMAILS (a Cloudflare secret, comma separated) get every state without a
+ * purchase. Kept out of the repository. Sign-up does not check that an email belongs to the person, so the owner
+ * creates the account first and only then sets the secret (docs/INSTALL.md §5).
+ */
+export async function isOwner(env, userId) {
+  const emails = String((env && env.OWNER_EMAILS) || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+  if (!emails.length || !userId) return false;
+  const row = await getDb(env).prepare('SELECT email FROM users WHERE id = ?').bind(userId).first();
+  return !!row && emails.includes(String(row.email).toLowerCase());
+}
+
+/**
+ * Access for a signed-in user. An owner account (isOwner) has every state. Otherwise uses the D1 cache when younger than CACHE_TTL_MS
  * (expiry dates are always re-checked against the current time), otherwise
  * asks RevenueCat. If RevenueCat is unreachable, a cached copy is used; with
  * no cache everything is locked. With no RevenueCat key: all locked, source "none".
  */
 export async function getAccess(env, userId, { fresh = false } = {}) {
+  if (await isOwner(env, userId)) return buildAccess(['all_states'], { plan: 'owner', source: 'owner' });
   if (!isRevenueCatConfigured(env) || !userId) return buildAccess([], { source: 'none' });
   const db = getDb(env);
   const row = await db.prepare('SELECT entitlements, plan, updated_at FROM entitlement_cache WHERE user_id = ?').bind(userId).first();
