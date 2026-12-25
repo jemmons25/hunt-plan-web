@@ -1,15 +1,15 @@
 {
   "format": "huntplan-western-planner-source/1",
   "repo": "jemmons25/ORHUNTPLAN",
-  "commit": "090d04fc35c1686bea7a85be5b3a9560bdf6624e",
+  "commit": "e5042e0983062a9e9309e6dc553feb8d02398418",
   "copiedBy": "scripts/sync-western-planner.mjs",
   "note": "planner/*.js and planner/models/*.js copied unchanged with a header line; load.js node imports replaced by ./node-shim.js; tests in tests/western-planner/ with their \"../\" imports pointed at engine/western/.",
   "engine": {
     "planner/evaluate.js": {
-      "sha256": "7026462fc20d804e68f86c91bd089466b3bff59491eb6593fb06fc7e5f885959"
+      "sha256": "c12254d201c12b236d1b033d1a3abd8bd263bb0086004104d694c6a77a67c505"
     },
     "planner/filters.js": {
-      "sha256": "7ffb948c0ccf573b050931b882ea489bb216342ae3a6b1d05cf8d46eba19eabb"
+      "sha256": "b4e0c91342a6abffb9acf790b599cbc0d84acc23ba36269b5af25547505857c3"
     },
     "planner/index.js": {
       "sha256": "2ff67e0e5b6a55192818c23df53d3b1483f399f5372963b7a506099d860fecbf"
@@ -18,44 +18,44 @@
       "sha256": "8eff508a15cb30ed8792a27b7e43fde548e22e587e270cf0eb9c8d538ef1559c"
     },
     "planner/load.js": {
-      "sha256": "a23513c036b8afc54bb99101116285abc77b36811d72e84cdb4ceb0d559d1efc",
+      "sha256": "6744ef444bbb25e3a15a4a0074d94174c9c3ecaf51124d89f163afc2d1f971c5",
       "patched": "node imports → ./node-shim.js"
     },
     "planner/models/bonus.js": {
-      "sha256": "f3553e92540a49e9bf40f96b0d7a329a3ff6a5e5a66cc00cacc018c00be8b68c"
+      "sha256": "7430b1474aa660dd0862edb5f6ef38642612b0d8d285efce8f44cb032a7ab140"
     },
     "planner/models/bonus_squared.js": {
       "sha256": "7511b5d441dee09acbc396a92b948c571e7849fdf5471d3cd5a048c4d4184988"
     },
     "planner/models/common.js": {
-      "sha256": "dcd0ed4557ae8709929c0941fb81476ed19b18d9b282be65b7d806e005b1f2e7"
+      "sha256": "6988fdb439d1cafcdbbfdfc546f6656b6d0fb82f75d49b58ff757c92ee96a65a"
     },
     "planner/models/hybrid.js": {
-      "sha256": "d4b6480070ef4351dc12a7bbffbbd4388d8065b8c1bd27d35f9d38f50d7d6b1c"
+      "sha256": "e66a88f8e023d91434590e0f61cb6c4c781c3362feffa60832bced6fae895f77"
     },
     "planner/models/index.js": {
       "sha256": "aa4c0fb1c0accda7882851a1e5dfd289020ce3be4dcb5e1066e6196aa1bf1934"
     },
     "planner/models/loyalty.js": {
-      "sha256": "1e3aec7553781739baf8f3c7272ba52cb99f81ca0798d52544f7a42eb64f26c5"
+      "sha256": "884eb1aa8adecb41fcdf08aa520f78a8a4913eff1158d5d3555865285ca4b586"
     },
     "planner/models/none.js": {
       "sha256": "d86969f9f00b161db0a3c4df4b72473de46d0bab1bd6903467f35801a74cc3a2"
     },
     "planner/models/other.js": {
-      "sha256": "d41d3ad1a90deb43b23a10af9dce1938fdbe39b94bb7db0ef30e7ed1b21208a9"
+      "sha256": "e0e0f5a09ffd6dcc274dfd80b4765d5b35ce4bb714325b771a577e461a8177cc"
     },
     "planner/models/preference.js": {
-      "sha256": "312b2a734a2de2fc568adfa761b626f06d0af131fabec3358f8761742f89b0f8"
+      "sha256": "102c10863383c771ae0654cd4f42c1bcc361a28b9abe423025a5325f5afd1eea"
     },
     "planner/models/weighted.js": {
-      "sha256": "4acf6b7a36e76a8b71f1682ba8e6f008ec216e3e7cf97d9202cc19f98934a9ab"
+      "sha256": "82d72ac3867f49d9f85e38902c63d452c68b535b6a9b319867f7c209cc92badc"
     },
     "planner/normalize.js": {
       "sha256": "b015ae621df8d263c4a425f037b82416bdc9647f67ce064fafddb4b530c840b4"
     },
     "planner/plan.js": {
-      "sha256": "215de81ce07395dd00bfb94f51e61cdfe3a1c16be4a1c4b44df350b566defc75"
+      "sha256": "4ab040c9e44ffd20239551900d86cd9aa218ff66fa09b8368d52652bbf84c3c6"
     },
     "planner/planner_shapes.js": {
       "sha256": "edf41881101709cc324cc1625437e42b81faa8ad1f4e33047d742809482346a9"
@@ -64,7 +64,7 @@
       "sha256": "a8b182c45a87efb723daafc76b473ac18dcbcf4ebb963d3ac561b0a28b4f7c58"
     },
     "planner/score.js": {
-      "sha256": "d08f209912cc64a551a51dfe5675ee477fd56b1e07e7f4fd0c3ce2b1a5c96551"
+      "sha256": "087b600c3e2d65b8c0a10e1f5c514f6a2191c3bebc588d3b07349346015e7e5f"
     },
     "planner/strategies.js": {
       "sha256": "5ac833a403c12ccb1191dd0ffa1370b180cd86a971442645ec43449f7ead879a"
@@ -83,7 +83,7 @@
       "patched": "imports \"../\" → \"../../engine/western/\""
     },
     "planner/test/filters.test.js": {
-      "sha256": "beb55f6840bba17b5196b7296bc63109a14c4fe022fecbd0e4795afd6b6856b6",
+      "sha256": "6112038a15d59380c4956ba0361b8014c036fac1a94ff4504c7f3b6139582533",
       "patched": "imports \"../\" → \"../../engine/western/\""
     },
     "planner/test/fixtures/SOURCES.json": {
@@ -93,7 +93,7 @@
       "sha256": "03cab043d040add2698a964ab03d057d49282288e1b3ae9014a8de5c965ef325"
     },
     "planner/test/fixtures/_planner/MT/planner.json": {
-      "sha256": "5a29f3ec66e38b3d79471ff97909c199dfc02b621ab984de3f5236068c0f6e2e"
+      "sha256": "f7d740720d856aa129be3360a62bf401af2dde9e00b11bce2e9eb07a39effa59"
     },
     "planner/test/fixtures/_planner/NM/planner.json": {
       "sha256": "31635de2dd8f88c719803c458bd2f5d887183a7b26c77f1e4c77c6009d8d60a9"
@@ -120,7 +120,7 @@
       "sha256": "b849c2bca27273421b233f5c1a582406ed02b0be7e437f87a5090674f8330bbe"
     },
     "planner/test/fixtures/_planner_real/MT/planner.json": {
-      "sha256": "3b95dc49c426294781f6110c46d44810a3eb8dc2052c0588b17bd23aca3d4af7"
+      "sha256": "809b85f6f1c44853f44457338acd3580c5b4d9e11bbd017803403034f4db3cbe"
     },
     "planner/test/fixtures/_planner_real/NV/planner.json": {
       "sha256": "85b94d31938ca512f7defb6ef3137fea37f5b0aa93eb55da86b7bb52b6b80d06"
@@ -301,6 +301,10 @@
       "sha256": "1a45735682810730b872e4d669a0cd8c22ba82c299a1bed1845d6d0469b0f780",
       "patched": "imports \"../\" → \"../../engine/western/\""
     },
+    "planner/test/plain_words.test.js": {
+      "sha256": "8d5bcb99c122fc4acfe16fda1e1116ded165b8c2608dabc7c77ec913bd38e30b",
+      "patched": "imports \"../\" → \"../../engine/western/\""
+    },
     "planner/test/plan.test.js": {
       "sha256": "d0f37704aaaeb6f33af92611f820f7eca75ef9a1caf6da65bc95151f573eeab1",
       "patched": "imports \"../\" → \"../../engine/western/\""
@@ -310,11 +314,11 @@
       "patched": "imports \"../\" → \"../../engine/western/\""
     },
     "planner/test/prototype_fixes.test.js": {
-      "sha256": "25d64f44681b552dfb1ea643a5c2bfff5ce948c712b3569732a0cf22bf49a1f7",
+      "sha256": "63cfa5a6b5c9b68bb7fc9135f49297fff56c543ef67c3d087de2537deac3b5bb",
       "patched": "imports \"../\" → \"../../engine/western/\""
     },
     "planner/test/reshoot.test.js": {
-      "sha256": "6937556d112924074521c5ca79b460346079742cebca4d7849d5560b160ae2fa",
+      "sha256": "8b8538fe3c9206ef4bcdfddad54a38c86bec8b80f96e47eabdbd88812ffc618b",
       "patched": "imports \"../\" → \"../../engine/western/\""
     },
     "planner/test/states.test.js": {

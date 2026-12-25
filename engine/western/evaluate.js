@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/evaluate.js at 090d04fc35c1686bea7a85be5b3a9560bdf6624e by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/evaluate.js at e5042e0983062a9e9309e6dc553feb8d02398418 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // One hunt, one hunter: everything the filters, suggestions and plans need, each with the records it came
 // from. Rules come from the state's own files only (draws.json, planner.json); none is carried between states.
 import { computedLabel, costLabel, money, RESIDENCY_WORDS } from './labels.js';
@@ -105,9 +105,9 @@ export function stepsFor(bundle, hunt, residency) {
   const notRecorded = [];
   for (const d of mainDraws(bundle, hunt, residency)) {
     const rec = bundle.drawsById.get(d.draw_id);
-    if (!rec) { notRecorded.push(`${d.draw_id}: not in draws.json`); continue; }
+    if (!rec) { notRecorded.push(`${d.draw_id}: no record of this drawing in HuntPlan`); continue; }
     if (!Array.isArray(rec.requires)) {
-      if (!rec.requires_none_reason) notRecorded.push(`${d.draw_id}: draws.json has no "requires" steps yet`);
+      if (!rec.requires_none_reason) notRecorded.push(`${d.draw_id}: HuntPlan has no steps recorded for this drawing yet`);
       continue;
     }
     for (const s of rec.requires) {
@@ -164,8 +164,8 @@ function systemApplies(ps, residency) {
 /** The state's point system for this hunt (planner.json point_systems), or null with the reason. */
 export function pointSystemFor(bundle, hunt, residency, drawIds = null, opts = {}) {
   const systems = (bundle.planner && bundle.planner.point_systems) || [];
-  if (!bundle.planner) return { system: null, why: 'no_planner', reason: `no planner.json is loaded for ${bundle.state}` };
-  if (!systems.length) return { system: null, why: 'no_systems_loaded', reason: `${bundle.state}'s planner.json has no point systems loaded` };
+  if (!bundle.planner) return { system: null, why: 'no_planner', reason: `HuntPlan has no point rules loaded for ${bundle.state}` };
+  if (!systems.length) return { system: null, why: 'no_systems_loaded', reason: `HuntPlan has no point systems loaded for ${bundle.state}` };
   // hunt_features.point_system_id names the hunt's system where one drawing runs several (Utah's big game
   // drawing: limited-entry, once-in-a-lifetime, general buck deer, youth elk). It is used for the hunt's own
   // draw, not for a step that is a drawing of its own.
@@ -176,7 +176,7 @@ export function pointSystemFor(bundle, hunt, residency, drawIds = null, opts = {
     if (named) {
       const sys = systems.find((ps) => ps.system_id === named);
       if (sys && systemApplies(sys, residency)) return { system: sys, matched_by: 'hunt_features.point_system_id', basis };
-      if (sys) return { system: null, why: 'none_covers_hunt', reason: `${named} is for ${sys.applies_to.residency}s only (planner.json point_systems)`, basis };
+      if (sys) return { system: null, why: 'none_covers_hunt', reason: `${named} is for ${sys.applies_to.residency}s only`, basis };
       return { system: null, why: 'none_covers_hunt', reason: `hunt_features.point_system_id ${named} is not in planner.json point_systems`, basis };
     }
     if (f.point_system_id === null && (f.point_system_id_null_reason || f.point_system_null_reason)) {
@@ -191,7 +191,7 @@ export function pointSystemFor(bundle, hunt, residency, drawIds = null, opts = {
   if (s1) return { system: s1, matched_by: 'draw_id' };
   const bySpecies = fits.filter((ps) => !(ps.applies_to.draw_ids || []).length && (ps.applies_to.species || []).some((s) => speciesMatches(hunt.species, s)));
   if (bySpecies[0]) return { system: bySpecies[0], matched_by: 'species' };
-  return { system: null, why: 'none_covers_hunt', reason: `none of the ${systems.length} point systems in ${bundle.state}'s planner.json covers this hunt's drawing (${ids.join(', ') || 'no draw recorded'}, ${RES_WORD[residency]}s)` };
+  return { system: null, why: 'none_covers_hunt', reason: `none of the ${systems.length} point systems HuntPlan has for ${bundle.state} covers this hunt's drawing (${ids.join(', ') || 'no draw recorded'}, ${RES_WORD[residency]}s)` };
 }
 
 /** A hunter's points in one system for one species, or null if not entered. */
@@ -319,20 +319,21 @@ export function openTo(bundle, hunt, residency) {
     if (hunt.closed_to_nonresidents === false) return { open: true };
     return { open: mine.length ? true : null, reason: mine.length ? null : 'the agency files do not say whether nonresidents may hunt it' };
   }
+  if (hunt.closed_to_residents === true) return { open: false, reason: 'a nonresident license (agency)' };
   if (all.length && !mine.length) return { open: false, reason: 'no resident draw or sale listed for this hunt' };
   return { open: true };
 }
 
 export function otcFor(bundle, hunt, residency) {
-  if (hunt.features && typeof hunt.features.otc === 'boolean') return { otc: hunt.features.otc, basis: 'planner.json hunt_features.otc' };
+  if (hunt.features && typeof hunt.features.otc === 'boolean') return { otc: hunt.features.otc, basis: 'from the agency\'s hunt lists' };
   const g = huntDraws(bundle, hunt, residency);
   const kindsOf = (arr) => [...new Set(arr.map((d) => (bundle.drawsById.get(d.draw_id) || {}).kind).filter(Boolean))].join(', ');
-  if (g.apply.length) return { otc: false, basis: `draws.json: ${g.apply.map((d) => d.draw_id).join(', ')} (${kindsOf(g.apply)})` };
-  if (g.otc.length) return { otc: true, basis: `draws.json: ${g.otc.map((d) => d.draw_id).join(', ')} (${kindsOf(g.otc)})` };
+  if (g.apply.length) return { otc: false, basis: `the agency lists it as: ${kindsOf(g.apply)}` };
+  if (g.otc.length) return { otc: true, basis: `the agency lists it as: ${kindsOf(g.otc)}` };
   const kinds = g.all.map((d) => (bundle.drawsById.get(d.draw_id) || {}).kind).filter(Boolean);
-  if (kinds.some((k) => /raffle|auction|landowner|draw/.test(k))) return { otc: false, basis: `draws.json kind: ${[...new Set(kinds)].join(', ')}` };
-  if (String(hunt.season_type).toLowerCase() === 'otc') return { otc: true, basis: 'hunts.json season_type "otc"' };
-  return { otc: null, basis: kinds.length ? `draws.json kind: ${kinds.join(', ')}` : 'no draws.json record for this hunt\'s draw' };
+  if (kinds.some((k) => /raffle|auction|landowner|draw/.test(k))) return { otc: false, basis: `the agency lists it as: ${[...new Set(kinds)].join(', ')}` };
+  if (String(hunt.season_type).toLowerCase() === 'otc') return { otc: true, basis: 'the agency sells it over the counter' };
+  return { otc: null, basis: kinds.length ? `the agency lists it as: ${kinds.join(', ')}` : 'HuntPlan has no record of how this hunt is sold or drawn' };
 }
 
 export function weaponCheck(hunt, hunterWeapons) {
@@ -426,6 +427,7 @@ export function costFor(bundle, hunt, residency, drawIds, stepDrawIds, opts = {}
   const allDrawIds = [...new Set([...drawIds, ...stepDrawIds])];
   let items = [];
   const eachFurther = [];
+  const conditional = [];
   const feesAsPrinted = allDrawIds.map((id) => bundle.drawsById.get(id)).filter(Boolean).map((d) => ({ draw_id: d.draw_id, fees: d.fees ?? null }));
   // A hunt_features line may name its costs (cost_ids / cost_keys, per residency); those are used as named.
   const f = hunt.features || {};
@@ -450,6 +452,11 @@ export function costFor(bundle, hunt, residency, drawIds, stepDrawIds, opts = {}
       if (!req.some((r) => ids.some((x) => x === r || sameSeries(x, r)))) return;
       if (c.species && !speciesMatches(hunt.species, c.species)) return;
     }
+    // Named for this hunt but needed only in one case (Wyoming's archery license): listed apart, never added in.
+    if (c.optional === true && namedIds && c.conditional) {
+      conditional.push({ key: c.cost_id || null, item: c.item, name: c.name || c.agency_name || (c.required_for || [])[0] || c.item, amount: toNumber(c.amount), words: c.conditional, source: c.source || null });
+      return;
+    }
     if (c.optional === true) return; // an optional point fee is shown with the point purchases, not added here
     const row = { nonresident_alien_only: c.nonresident_alien_only === true, item: c.item, name: c.name || c.agency_name || c.label || (c.required_for || []).find((r) => /\s/.test(String(r)) && /[a-z]/.test(String(r))) || (c.item ? `${c.item}${c.species ? ` (${c.species})` : ''}` : null) || c.note || (c.required_for || [])[0], note: c.note || null, required_for: c.required_for || [], species: c.species || null, amount: toNumber(c.amount), once_per_year: oncePerYear(c), key: c.cost_id || `${bundle.state}:${c.name || c.item}:${c.species || ''}:${resWord}`, source: c.source || null, record_id: `${bundle.state}/planner.json#costs[${i}]` };
     // Read here, kept off the row's own fields: how the record describes itself.
@@ -467,7 +474,7 @@ export function costFor(bundle, hunt, residency, drawIds, stepDrawIds, opts = {}
     const alienKinds = new Set(items.filter((x) => x.nonresident_alien_only).map((x) => `${x.item}|${x.species || ''}`));
     items = items.filter((x) => x.nonresident_alien_only || !alienKinds.has(`${x.item}|${x.species || ''}`));
   }
-  if (!items.length) return { known: false, reason: bundle.planner ? `planner.json has no ${resWord} costs for this hunt's draws` : 'no planner.json costs for this state', fees_as_printed: feesAsPrinted };
+  if (!items.length) return { known: false, reason: bundle.planner ? `HuntPlan has no ${resWord} fees recorded for this hunt's drawing` : 'HuntPlan has no fees recorded for this state', fees_as_printed: feesAsPrinted };
   // Several licenses named for one hunt are choices, not all needed (Montana: Big Game Combination or Elk
   // Combination). The lowest is counted and the others are listed as "or". Where no hunt names its licenses, only
   // those whose record says "either this or" are choices (Arizona's General or Combination license).
@@ -479,7 +486,7 @@ export function costFor(bundle, hunt, residency, drawIds, stepDrawIds, opts = {}
   const total = (list) => { const n = cents(list.reduce((a, x) => a + (x.amount || 0), 0)); return { total: n, words: money(n), items: list }; };
   const base = {
     known: true, items: counted, or_instead: alternatives.length ? alternatives.map((x) => ({ ...x, words: `or ${x.name} (${money(x.amount)})` })) : [], fees_as_printed: feesAsPrinted,
-    ...(eachFurther.length ? { each_further: eachFurther } : {}), computed_label: costLabel(bundle.agency),
+    ...(eachFurther.length ? { each_further: eachFurther } : {}), ...(conditional.length ? { conditional } : {}), computed_label: costLabel(bundle.agency),
   };
   const timing = bundle.planner.fee_timing;
   const kinds = allDrawIds.map((id) => String((bundle.drawsById.get(id) || {}).kind || '').toLowerCase()).filter(Boolean);

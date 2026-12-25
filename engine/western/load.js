@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/load.js at 090d04fc35c1686bea7a85be5b3a9560bdf6624e by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/load.js at e5042e0983062a9e9309e6dc553feb8d02398418 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Reads each state's app files (state-data/<st>/app/*.json) and its planner.json, checks planner.json against
 // _shared/PLANNER_FORMAT.md, and reports what is missing per state instead of failing.
 import { fs, path, fileURLToPath, process } from './node-shim.js'; // website: was the three node imports (scripts/sync-western-planner.mjs)
@@ -282,6 +282,7 @@ function makeHunt(st, lines, oddsItems, recordId, note, opts = {}) {
     tags_resident: toNumber(first.tags_resident),
     tags_nonresident: toNumber(first.tags_nonresident),
     closed_to_nonresidents: first.closed_to_nonresidents ?? null,
+    closed_to_residents: first.closed_to_residents === true,
     youth: first.youth ?? (first.extra && first.extra.youth_only !== undefined ? { youth_only: !!first.extra.youth_only, from: 'extra.youth_only' } : null),
     draws,
     steps_note: first.steps_note || null,

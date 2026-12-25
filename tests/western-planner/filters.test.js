@@ -39,7 +39,7 @@ test('public land: hunts without a figure are skipped with the reason, not count
   assert.ok(r.hunts.some((e) => e.record_id === 'MT:410-21:elk')); // 48.1% measured
   const pf = r.per_filter.minPublicLandPct;
   assert.ok(pf.skipped > 0);
-  assert.ok(Object.keys(pf.reasons).some((k) => /no hunt_features/.test(k)));
+  assert.ok(Object.keys(pf.reasons).some((k) => /no record of this for this hunt/.test(k)));
   assert.match(r.skipped_note, /not counted as zero/);
   // The figure is HuntPlan's measurement, labelled, never shown as FWP's.
   assert.match(r.hunts[0].features.public_land_pct_measured_label, /Not published by Montana Fish, Wildlife & Parks/);

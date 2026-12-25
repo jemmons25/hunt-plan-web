@@ -6,7 +6,10 @@
       "cost_ids": [
         "MT-COST-018",
         "MT-COST-019",
-        "MT-COST-020"
+        "MT-COST-020",
+        "MT-YOUTH-NR-BIG-GAME-COMBO",
+        "MT-YOUTH-NR-ELK-COMBO",
+        "MT-YOUTH-NR-DEER-COMBO"
       ],
       "draw_ids": [
         "MT-NR-COMBO-2026",
@@ -24,7 +27,8 @@
         "MT-COST-001",
         "MT-COST-002",
         "MT-COST-003",
-        "MT-COST-004"
+        "MT-COST-004",
+        "MT-YOUTH-R-CONSERVATION"
       ],
       "charged": "with application",
       "refundable_if_not_drawn": false,
@@ -179,7 +183,13 @@
         "MT-COST-060",
         "MT-COST-061",
         "MT-COST-062",
-        "MT-COST-063"
+        "MT-COST-063",
+        "MT-YOUTH-R-DEER",
+        "MT-YOUTH-R-ELK",
+        "MT-YOUTH-NR-DEER-B-OTC",
+        "MT-YOUTH-NR-ELK-B-OTC",
+        "MT-YOUTH-R-UPLAND",
+        "MT-YOUTH-NR-UPLAND"
       ],
       "charged": "at purchase",
       "refundable_if_not_drawn": null,

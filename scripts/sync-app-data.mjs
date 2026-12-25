@@ -703,7 +703,7 @@ export function buildPack(pack, appDir, vol, warnings = []) {
       huntCode,
       name: strOrNull(h.huntName) ?? huntCode,
       species: strOrNull(h.species) ?? 'Unknown',
-      weapon: strOrNull(h.weaponType),
+      weapon: strOrNull(h.agencyWeapon ?? h.weaponType),
       residency: h.closedToNonresidents === true ? 'resident' : 'both',
       units,
       seasonStart,

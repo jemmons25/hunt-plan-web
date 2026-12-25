@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/score.js at 090d04fc35c1686bea7a85be5b3a9560bdf6624e by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/score.js at e5042e0983062a9e9309e6dc553feb8d02398418 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Ranking by the hunter's preferences (a HuntPlan ranking, labelled as worked out), and the plain-words
 // reasons, every one from a record. Built after Oregon's scoreAiHunt: chance, points fit, success, saved
 // (target) hunts first, the strategy's own boost; without Oregon's land/terrain guesses or point creep.
@@ -45,7 +45,7 @@ function featureSource(f) {
 /** Plain-words reasons, each from a record (odds, draws, hunt_features, costs). */
 export function reasonsFor(ev, prefs = {}) {
   const r = [];
-  if (ev.otc.otc === true) r.push(`Over the counter for ${ev.residency_words}s (${ev.otc.basis}).`);
+  if (ev.otc.otc === true) r.push(`Over the counter for ${ev.residency_words}s.`);
   else if (ev.chance) {
     r.push(ev.chance.words);
     if (ev.chance.all_applicants_drew || ev.chance.not_a_draw_chance) { /* the counts are in the words; no percent is offered as a chance */ }

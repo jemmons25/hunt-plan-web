@@ -74,7 +74,7 @@
     "state": "oregon",
     "title": "OR HuntPlan hunt list (states/or/data/hunts.json, data 2027.01-odfw-2027-regulations)",
     "publisher": "Oregon Department of Fish and Wildlife",
-    "url": "https://github.com/jemmons25/ORHUNTPLAN/blob/090d04fc35c1686bea7a85be5b3a9560bdf6624e/states/or/data/hunts.json",
+    "url": "https://github.com/jemmons25/ORHUNTPLAN/blob/9dbbb1dcc8edde42a5e1075644d8ef2742918a65/states/or/data/hunts.json",
     "category": "hunt-codes",
     "year": 2027,
     "retrievedAt": "2026-12-25"
@@ -94,7 +94,7 @@
     "state": "oregon",
     "title": "Oregon Department of Fish and Wildlife 2027 draw results as loaded in OR HuntPlan (or_2026_antlerless_deer_draw_odds_update.json, or_2026_bighorn_sheep_draw_odds_update.json, or_2026_premium_hunts_draw_odds_update.json, or_2026_pronghorn_antelope_draw_odds_update.json, or_2026_rocky_mountain_goat_draw_odds_update.json, or_2026_spring_bear_draw_odds_update.json, oregon_deer_2026_draw_odds_update.json, oregon_elk_2026_draw_odds_app_ready.json)",
     "publisher": "Oregon Department of Fish and Wildlife",
-    "url": "https://github.com/jemmons25/ORHUNTPLAN/blob/090d04fc35c1686bea7a85be5b3a9560bdf6624e/states/or/data",
+    "url": "https://github.com/jemmons25/ORHUNTPLAN/blob/9dbbb1dcc8edde42a5e1075644d8ef2742918a65/states/or/data",
     "category": "draw-results",
     "year": 2027,
     "retrievedAt": "2026-12-25"

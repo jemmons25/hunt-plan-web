@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/plan.js at 090d04fc35c1686bea7a85be5b3a9560bdf6624e by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/plan.js at e5042e0983062a9e9309e6dc553feb8d02398418 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Short, medium and long-term plans per hunter and party, across every loaded state (Oregon's My Plan, run
 // across states). Every line carries the record ids it came from; every figure HuntPlan works out carries
 // computed_label; a year count is never a forecast.
@@ -23,7 +23,7 @@ export function planYearFor(bundles, today) {
   }
   if (best) return { year: best.year, basis: `season year of the next drawing that closes after ${today} (${best.state} ${best.draw_id}, ${best.close})` };
   const y = Number(String(today).slice(0, 4));
-  return { year: y + 1, basis: `no drawing in the loaded draws.json closes after ${today}; the next calendar year is used` };
+  return { year: y + 1, basis: `no drawing HuntPlan has closes after ${today}; the next calendar year is used` };
 }
 
 function chanceSummary(c) {
@@ -285,10 +285,10 @@ function applyApplicationLimits(bundle, lines, residency, { hunter = null } = {}
     if (!resOk || !near.length) continue;
     const row = { state: bundle.state, limit_id: lim.limit_id || null, kind: 'max_applications', max, per: lim.per === 'limit' ? 'limit' : 'species',
       applies_to: scope.words, words: quote ? `${bundle.agency}: "${quote}"` : null, source: lim.source || null, record_ids: [ref] };
-    if (max === null || max < 0) { shown.push({ ...row, applied: false, why_not_applied: 'planner.json gives no number for max, so the cap is shown as words only.', for: near.map((l) => l.record_id) }); continue; }
+    if (max === null || max < 0) { shown.push({ ...row, applied: false, why_not_applied: 'The agency prints no number for this, so the cap is shown as words only.', for: near.map((l) => l.record_id) }); continue; }
     if (!scope.structured) {
       shown.push({ ...row, applied: false, for: near.map((l) => l.record_id),
-        why_not_applied: `planner.json names this limit's hunts only in words (${scope.words || 'no applies_to'}), so HuntPlan shows the agency's rule and does not count your lines against it. Check your list against it before you apply.` });
+        why_not_applied: `This limit names its hunts only in words (${scope.words || 'no applies_to'}), so HuntPlan shows the agency's rule and does not count your lines against it. Check your list against it before you apply.` });
       continue;
     }
     const scoped = kept.filter(inScope).sort((a, b) => (b.ranking ? b.ranking.score : 0) - (a.ranking ? a.ranking.score : 0));
@@ -354,7 +354,7 @@ function sameYearNotes(bundle, lines) {
     const rid = (s.record_ids && s.record_ids[0]) || `${l.state}:${l.hunt_id}:same-year`;
     notes.push({ state: l.state, rule_id: rid, limit_id: li >= 0 ? limits[li].limit_id || null : null, kind: 'draw_step_same_year',
       applied: li >= 0, applied_as: li >= 0 ? { limit_id: limits[li].limit_id || null, record_id: `${l.state}/planner.json#same_year_limits[${li}]${limits[li].limit_id ? `:${limits[li].limit_id}` : ''}` } : null,
-      shown_because: li >= 0 ? 'The agency\'s rule as printed in draws.json; HuntPlan applies it through planner.json same_year_limits.' : 'The agency\'s rule as printed in draws.json; HuntPlan does not apply it to the list.',
+      shown_because: li >= 0 ? 'The agency\'s printed rule. HuntPlan applies it to your list.' : 'The agency\'s printed rule. HuntPlan does not apply it to the list.',
       hunt_id: l.hunt_id, for: [l.record_id], words: s.what, source: s.source, record_ids: s.record_ids || [] });
   }
   const seen = new Map();
@@ -528,7 +528,7 @@ export function partyPoints(system, memberPoints, opts = {}) {
     if (rule.same_residency_only === true && res.length > 1) return { points: null, refused: true, reason: 'the agency does not let residents and nonresidents share a party in this drawing', source };
   }
   if (system.kind === 'none') return { points: 0, reason: null };
-  if (!rule || !rule.method) return { points: null, reason: `planner.json gives no party rule for ${system.system_id}; points are shown per hunter` };
+  if (!rule || !rule.method) return { points: null, reason: `HuntPlan has no party rule from the agency for these points; points are shown per hunter` };
   if (rule.method === 'not allowed') return { points: null, not_allowed: true, reason: 'the agency does not allow party applications in this drawing', source };
   if (memberPoints.some((p) => p === null || p === undefined)) return { points: null, reason: 'a member\'s points are not entered' };
   const avg = memberPoints.reduce((a, b) => a + b, 0) / size;
@@ -549,7 +549,7 @@ export function partyPoints(system, memberPoints, opts = {}) {
   } else if (rule.method === 'average_truncated') pts = Math.trunc(avg * f) / f;
   else if (rule.method === 'average') pts = Math.round(avg * 1e6) / 1e6;
   else if (rule.method === 'lowest') pts = Math.min(...memberPoints);
-  else return { points: null, reason: `party rule "${rule.method}" is not one the engine reads` };
+  else return { points: null, reason: 'HuntPlan cannot work out this agency\'s party points; points are shown per hunter' };
   return { points: pts, rule: rule.method, decimals: d, source, computed_label: null };
 }
 
@@ -654,7 +654,7 @@ function planForHunter(bundles, profile, hunter, ctx) {
       seenSys.add(key);
       const sys = bundle.planner.point_systems.find((p) => p.system_id === t.point_system.system_id);
       const b = sys.buy_without_applying;
-      if (!b || !b.allowed) { notes.push(`${bundle.state} ${sys.system_id}: planner.json does not record a way to buy a point without applying${b && b.words ? ` (${b.words})` : ''}.`); continue; }
+      if (!b || !b.allowed) { notes.push(`${bundle.state} ${sys.agency_name || sys.system_id}: HuntPlan has no record of a way to buy a point without applying${b && b.words ? ` (${b.words})` : ''}.`); continue; }
       const fee = pointFee(bundle, sys, residency);
       const dl = fee.draw_id ? nextDraw(bundle, fee.draw_id, ctx.today) : null;
       pointsOnly.push({ hunter_id: hunter.id, hunter_name: hunter.name, state: bundle.state, agency: bundle.agency, action: 'buy a point only', system_id: sys.system_id, species: t.species,
@@ -716,7 +716,7 @@ function pointSchedule(hunterPlan, bundles, planYear, horizon) {
     const until = t.year_reached ? Math.min(t.year_reached - 1, planYear + horizon - 1) : planYear + horizon - 1;
     for (let y = planYear; y <= until; y += 1) {
       rows.push({ year: y, state: t.state, agency: t.agency, system_id: sys.system_id, species: t.species, towards: t.record_id, fee: fee.amount, fee_words: money(fee.amount),
-        how: sys.buy_without_applying && sys.buy_without_applying.allowed ? (sys.buy_without_applying.words || 'buy a point without applying') : 'apply (planner.json records no point-only purchase)',
+        how: sys.buy_without_applying && sys.buy_without_applying.allowed ? (sys.buy_without_applying.words || 'buy a point without applying') : 'apply (HuntPlan has no record of a point-only purchase)',
         record_ids: { planner: [`${t.state}/planner.json:point_systems:${sys.system_id}`, fee.record_id].filter(Boolean), hunts: t.record_ids.hunts, odds: t.record_ids.odds } });
     }
   }
@@ -811,7 +811,7 @@ export function buildPlan(bundles, profile, opts = {}) {
   const huntYears = {};
   for (const b of Object.values(bundles)) {
     const ys = [...new Set(b.hunts.filter((h) => h.plan_for !== false).map((h) => h.year).filter(Boolean))];
-    if (b.planner && b.planner.season_year && b.hunts.some((h) => h.plan_for === true)) huntYears[b.state] = `${b.agency}: planning the ${b.planner.season_year} hunts (planner.json season_year); earlier hunts are kept for their history only.`;
+    if (b.planner && b.planner.season_year && b.hunts.some((h) => h.plan_for === true)) huntYears[b.state] = `${b.agency}: planning the ${b.planner.season_year} hunts; earlier hunts are kept for their history only.`;
     else if (ys.length && Math.max(...ys) < py.year) huntYears[b.state] = `${b.agency}'s ${py.year} hunts are not out yet; these are the ${Math.max(...ys)} hunts and numbers.`;
   }
   return {
