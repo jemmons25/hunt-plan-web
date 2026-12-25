@@ -1,0 +1,385 @@
+{
+ "slug": "oregon",
+ "state": "Oregon",
+ "st": "OR",
+ "generatedBy": "scripts/build-registry.mjs",
+ "filesRead": 16,
+ "sources": [
+  {
+   "id": "2026-oregon-big-game-hunting-regulations",
+   "title": "2026 Oregon Big Game Hunting Regulations",
+   "url": "https://www.eregulations.com/assets/docs/resources/OR/26ORHD_LR3.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "deadlines",
+    "fees",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "oregon-hunting-regulations-eregulations-the-agency-s-web-copy",
+   "title": "Oregon hunting regulations (eRegulations, the agency's web copy)",
+   "url": "https://www.eregulations.com/oregon/hunting",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "odfw-harvest-statistics",
+   "title": "ODFW harvest statistics",
+   "url": "https://myodfw.com/articles/big-game-hunting-harvest-statistics",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "odfw-big-game-statistics",
+   "title": "ODFW big game statistics",
+   "url": "https://myodfw.com/articles/big-game-hunting-statistics",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "odfw-controlled-hunt-navigation",
+   "title": "ODFW controlled hunt navigation",
+   "url": "https://myodfw.com/articles/controlled-hunt-navigation",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "odfw-how-to-check-and-earn-preference-points",
+   "title": "ODFW how to check and earn preference points",
+   "url": "https://myodfw.com/articles/how-check-and-earn-preference-points",
+   "type": "html",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "odfw-hunting-access-map",
+   "title": "ODFW hunting access map",
+   "url": "https://myodfw.com/articles/hunting-access-map",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "odfw-legal-hunting-methods-and-weapon-restrictions",
+   "title": "ODFW legal hunting methods and weapon restrictions",
+   "url": "https://myodfw.com/articles/legal-hunting-methods-and-weapon-restrictions",
+   "type": "html",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "odfw-fishing-and-hunting-regulations-every-booklet",
+   "title": "ODFW fishing and hunting regulations (every booklet)",
+   "url": "https://myodfw.com/articles/oregon-fishing-hunting-regulations-and-updates",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "deadlines",
+    "fees",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "odfw-point-reports",
+   "title": "ODFW point reports",
+   "url": "https://myodfw.com/articles/point-summary-reports",
+   "type": "html",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "odfw-big-game-hunting",
+   "title": "ODFW big game hunting",
+   "url": "https://myodfw.com/big-game-hunting",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "odfw-hunt-planning",
+   "title": "ODFW Hunt Planning",
+   "url": "https://myodfw.com/hunt-planning-resources",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "odfw-2025-any-legal-weapon-elk-harvest",
+   "title": "ODFW 2025 any legal weapon elk harvest",
+   "url": "https://myodfw.com/sites/default/files/2026-04/Elk_Any_Legal_Weapon_Harvest_Summary.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "2027-oregon-big-game-hunting-regulations",
+   "title": "2027 Oregon Big Game Hunting Regulations",
+   "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "deadlines",
+    "fees",
+    "rules"
+   ],
+   "regulation_year": "2027",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "odfw-wildlife-management-units-layer",
+   "title": "ODFW Wildlife Management Units layer",
+   "url": "https://nrimp.dfw.state.or.us/arcgis/rest/services/ODFW_Admin/WildlifeManagementUnits/FeatureServer/0",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "odfw-eastern-oregon-deer-hunt-areas-layer",
+   "title": "ODFW Eastern Oregon Deer Hunt Areas layer",
+   "url": "https://nrimp.dfw.state.or.us/arcgis/rest/services/ORHAM/ODFW_Eastern_Oregon_Deer_Hunt_Areas/FeatureServer/0",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  }
+ ],
+ "filesNamedByTheApp": [
+  "2026 Antlerless Deer Applicants by Hunt Choice.xlsx",
+  "2026 Antlerless Deer Controlled Hunt Draw Report Public Version.xlsx",
+  "2026 Antlerless Deer Point Summary Report.xlsx",
+  "2026 Bighorn Sheep Applicants by Hunt Choice.xlsx",
+  "2026 Bighorn Sheep Controlled Hunt Draw Report Public Version.xlsx",
+  "2026 Premium Buck Deer Applicants by Hunt Choice.xlsx",
+  "2026 Premium Elk Applicants by Hunt Choice.xlsx",
+  "2026 Premium Pronghorn Antelope Applicants by Hunt Choice.xlsx",
+  "2026 Premium Pronghorn Antelope Controlled Hunt Draw Report Public Version.xlsx",
+  "2026 Pronghorn Antelope Applicants by Hunt Choice.xlsx",
+  "2026 Pronghorn Antelope Controlled Hunt Draw Report Public Version.xlsx",
+  "2026 Pronghorn Antelope Point Summary Report.xlsx",
+  "2026 Rocky Mountain Goat Applicants by Hunt Choice.xlsx",
+  "2026 Rocky Mountain Goat Controlled Hunt Draw Report Public Version.xlsx",
+  "2026 Spring Bear Applicants by Hunt Choice.xlsx",
+  "2026 Spring Bear Preference Point Draw Report.xlsx"
+ ]
+}

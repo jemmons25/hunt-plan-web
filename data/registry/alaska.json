@@ -1,0 +1,3785 @@
+{
+ "slug": "alaska",
+ "state": "Alaska",
+ "st": "AK",
+ "generatedBy": "scripts/build-registry.mjs",
+ "filesRead": 2357,
+ "sources": [
+  {
+   "id": "adfg-access-fh-access",
+   "title": "ADF&G Fishing & Hunting Access",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=access.fh_access",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:51:04Z",
+   "sha256": "02a34d40d09f5378bd63b8953453a790790aaa23e1208a68d805fe38f430ab31",
+   "bytes": 59512,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "adfg_access_fh_access.html"
+  },
+  {
+   "id": "adfg-access-hunter",
+   "title": "ADF&G Hunter Access",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=access.hunter",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:51:15Z",
+   "sha256": "b99ad903ea28d1ba90adc951c16a78506af031dcf559d22cefd0cdab8acf844a",
+   "bytes": 72143,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "adfg_access_hunter.html"
+  },
+  {
+   "id": "ak-web-harvest-bison-ry2025-d",
+   "title": "ADF&G bison hunting, Harvest Statistics page: 2025 Drawing hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=bisonhunting.harvest&year=2025&hunttype=d&species=I",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:41:27Z",
+   "sha256": "54100b9f8be9a71f50467b3b24b7babde7f8bbd14c63060f36e510d4bd1935fb",
+   "bytes": 65278,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_bison_RY2025_d.html"
+  },
+  {
+   "id": "ak-web-harvest-bison-ry2025-g",
+   "title": "ADF&G bison hunting, Harvest Statistics page: 2025 General Season hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=bisonhunting.harvest&year=2025&hunttype=g&species=I",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:41:39Z",
+   "sha256": "3271978b391f5251bc5bc96f8fd765ab11604277ccfebe3d951dbe71a7cbfe9e",
+   "bytes": 63861,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_bison_RY2025_g.html"
+  },
+  {
+   "id": "ak-web-harvest-bison-ry2025-r",
+   "title": "ADF&G bison hunting, Harvest Statistics page: 2025 Registration hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=bisonhunting.harvest&year=2025&hunttype=r&species=I",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:41:31Z",
+   "sha256": "a30ffc3156b46d0ac4d7757b573a01bf99ea70f1b433fc7abc0321f21de467b4",
+   "bytes": 63857,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_bison_RY2025_r.html"
+  },
+  {
+   "id": "ak-web-harvest-bison-ry2025-t",
+   "title": "ADF&G bison hunting, Harvest Statistics page: 2025 Tier II hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=bisonhunting.harvest&year=2025&hunttype=t&species=I",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:41:35Z",
+   "sha256": "29de6a6cb4404822f4fa2478a077f0b8fc1cb3f477286f989ee97678bb8e14b0",
+   "bytes": 63847,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_bison_RY2025_t.html"
+  },
+  {
+   "id": "ak-web-harvest-blackbear-ry2025-d",
+   "title": "ADF&G blackbear hunting, Harvest Statistics page: 2025 Drawing hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=blackbearhunting.harvest&year=2025&hunttype=d&species=L",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:42:13Z",
+   "sha256": "a45eacf74564f64a72ecd2eaab948b57063410d86a0d7a56a05a5c86c5869b3c",
+   "bytes": 66597,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_blackbear_RY2025_d.html"
+  },
+  {
+   "id": "ak-web-harvest-blackbear-ry2025-g",
+   "title": "ADF&G blackbear hunting, Harvest Statistics page: 2025 General Season hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=blackbearhunting.harvest&year=2025&hunttype=g&species=L",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:42:41Z",
+   "sha256": "aeb0137728d7ba7836485d05cece58ab4e33254be4ef22ea4698f86b0ebb5f8f",
+   "bytes": 64107,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_blackbear_RY2025_g.html"
+  },
+  {
+   "id": "ak-web-harvest-blackbear-ry2025-r",
+   "title": "ADF&G blackbear hunting, Harvest Statistics page: 2025 Registration hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=blackbearhunting.harvest&year=2025&hunttype=r&species=L",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:42:17Z",
+   "sha256": "111d5a041e095a2e315cb25dfc48559e66be585f4b5d01e1434240ac8e6522c7",
+   "bytes": 64933,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_blackbear_RY2025_r.html"
+  },
+  {
+   "id": "ak-web-harvest-blackbear-ry2025-t",
+   "title": "ADF&G blackbear hunting, Harvest Statistics page: 2025 Tier II hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=blackbearhunting.harvest&year=2025&hunttype=t&species=L",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:42:37Z",
+   "sha256": "70bab1549ba396dafe01588e0aaf9f8ffa97bca1e57219a9d000fe30202daaaa",
+   "bytes": 63911,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_blackbear_RY2025_t.html"
+  },
+  {
+   "id": "ak-web-harvest-brownbear-ry2025-d",
+   "title": "ADF&G brownbear hunting, Harvest Statistics page: 2025 Drawing hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=brownbearhunting.harvest&year=2025&hunttype=d&species=B",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:41:58Z",
+   "sha256": "57f7ee00c52e0ac345cae8de9e3d89101df864a8a82c5f21f7de4410d3cf00ae",
+   "bytes": 119116,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_brownbear_RY2025_d.html"
+  },
+  {
+   "id": "ak-web-harvest-brownbear-ry2025-g",
+   "title": "ADF&G brownbear hunting, Harvest Statistics page: 2025 General Season hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=brownbearhunting.harvest&year=2025&hunttype=g&species=B",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:42:10Z",
+   "sha256": "80d5cdca0c5eb135158d493285a0c81fc2033d8d4697dd05c3682f7950615868",
+   "bytes": 63975,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_brownbear_RY2025_g.html"
+  },
+  {
+   "id": "ak-web-harvest-brownbear-ry2025-r",
+   "title": "ADF&G brownbear hunting, Harvest Statistics page: 2025 Registration hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=brownbearhunting.harvest&year=2025&hunttype=r&species=B",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:42:02Z",
+   "sha256": "2d97aa28c713d1df2d79096ff5f767cdc1a8d45615b162a1fa9fe56226b785ff",
+   "bytes": 75481,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_brownbear_RY2025_r.html"
+  },
+  {
+   "id": "ak-web-harvest-brownbear-ry2025-t",
+   "title": "ADF&G brownbear hunting, Harvest Statistics page: 2025 Tier II hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=brownbearhunting.harvest&year=2025&hunttype=t&species=B",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:42:06Z",
+   "sha256": "dff8fe3cf1b98a93cfd31b9f888ae89a8272f187fd22def6a082dde5f8aafd98",
+   "bytes": 63961,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_brownbear_RY2025_t.html"
+  },
+  {
+   "id": "ak-web-harvest-caribou-ry2025-d",
+   "title": "ADF&G caribou hunting, Harvest Statistics page: 2025 Drawing hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=caribouhunting.harvest&year=2025&hunttype=d&species=C",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:40:09Z",
+   "sha256": "152b9bc72087a56494a75bfd2800e630db9da69c9713df26f09972e0e3cf30d8",
+   "bytes": 67407,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_caribou_RY2025_d.html"
+  },
+  {
+   "id": "ak-web-harvest-caribou-ry2025-g",
+   "title": "ADF&G caribou hunting, Harvest Statistics page: 2025 General Season hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=caribouhunting.harvest&year=2025&hunttype=g&species=C",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:40:21Z",
+   "sha256": "23ab4ebf961fcea4069cd39aee6c5fcad20180fab7f275254ec5fecd90e33790",
+   "bytes": 64078,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_caribou_RY2025_g.html"
+  },
+  {
+   "id": "ak-web-harvest-caribou-ry2025-r",
+   "title": "ADF&G caribou hunting, Harvest Statistics page: 2025 Registration hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=caribouhunting.harvest&year=2025&hunttype=r&species=C",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:40:13Z",
+   "sha256": "d59b2d17a666c01eff15bb478fb03b23af69bd514181fc66a7db8daca27d8ec2",
+   "bytes": 67023,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_caribou_RY2025_r.html"
+  },
+  {
+   "id": "ak-web-harvest-caribou-ry2025-t",
+   "title": "ADF&G caribou hunting, Harvest Statistics page: 2025 Tier II hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=caribouhunting.harvest&year=2025&hunttype=t&species=C",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:40:16Z",
+   "sha256": "e63500e069b5d4ce7d637ae3ad562ca582e3f5313cf3b78bb2f976a021887ec1",
+   "bytes": 64062,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_caribou_RY2025_t.html"
+  },
+  {
+   "id": "ak-web-harvest-deer-ry2025",
+   "title": "ADF&G Sitka black-tailed deer hunting, Harvest Statistics page: 2025 deer hunting statistics by unit",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=deerhunting.deerharvest&selected_regyear=2025",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:42:45Z",
+   "sha256": "453c04ce100aa951654f272829d455ae5384dc27f59ea329fa6bb3b3a7f0fd6f",
+   "bytes": 63819,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_deer_RY2025.html"
+  },
+  {
+   "id": "ak-web-harvest-elk-ry2025-d",
+   "title": "ADF&G elk hunting, Harvest Statistics page: 2025 Drawing hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=elkhunting.harvest&year=2025&hunttype=d&species=e",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:41:12Z",
+   "sha256": "4a5c37973e4e4eb08024c25c177b980c60429a93aaef0d1fd3bce0bad6d95854",
+   "bytes": 69010,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_elk_RY2025_d.html"
+  },
+  {
+   "id": "ak-web-harvest-elk-ry2025-g",
+   "title": "ADF&G elk hunting, Harvest Statistics page: 2025 General Season hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=elkhunting.harvest&year=2025&hunttype=g&species=e",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:41:23Z",
+   "sha256": "f81af0dd37fe106cf7bb8850f5495f42046503cbee24359fa53d26b1f98d6f15",
+   "bytes": 63832,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_elk_RY2025_g.html"
+  },
+  {
+   "id": "ak-web-harvest-elk-ry2025-r",
+   "title": "ADF&G elk hunting, Harvest Statistics page: 2025 Registration hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=elkhunting.harvest&year=2025&hunttype=r&species=e",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:41:15Z",
+   "sha256": "aba06893cbfaa8f1b9b2c33c5372a01c99f9cf5669db8dd2a985b739a1a01346",
+   "bytes": 65675,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_elk_RY2025_r.html"
+  },
+  {
+   "id": "ak-web-harvest-elk-ry2025-t",
+   "title": "ADF&G elk hunting, Harvest Statistics page: 2025 Tier II hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=elkhunting.harvest&year=2025&hunttype=t&species=e",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:41:20Z",
+   "sha256": "64af8870712ab491f79b6442f58d37fae6dd7b83a445d729521b490696f7c973",
+   "bytes": 63818,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_elk_RY2025_t.html"
+  },
+  {
+   "id": "adfg-gameboard-findings",
+   "title": "ADF&G web page: Board of Game findings and policies (gameboard.findings)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=gameboard.findings",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:35:26Z",
+   "sha256": "f8969f4792c70a2c69ec026fe9a352e27f88b669c6a44528acc7c422537e4d07",
+   "bytes": 102349,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "adfg_gameboard_findings.html"
+  },
+  {
+   "id": "ak-web-harvest-goat-ry2025-d",
+   "title": "ADF&G goat hunting, Harvest Statistics page: 2025 Drawing hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=goathunting.harvest&year=2025&hunttype=d&species=g",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:40:56Z",
+   "sha256": "048a9548ae81b4c9dda9824daae78c850ed3bbd5692beff13baefdbba2dbd022",
+   "bytes": 80305,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_goat_RY2025_d.html"
+  },
+  {
+   "id": "ak-web-harvest-goat-ry2025-g",
+   "title": "ADF&G goat hunting, Harvest Statistics page: 2025 General Season hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=goathunting.harvest&year=2025&hunttype=g&species=g",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:41:08Z",
+   "sha256": "ca17a482032e977c2f401cb2250402caf1669a03ba1a435990a621446e2f655a",
+   "bytes": 63860,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_goat_RY2025_g.html"
+  },
+  {
+   "id": "ak-web-harvest-goat-ry2025-r",
+   "title": "ADF&G goat hunting, Harvest Statistics page: 2025 Registration hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=goathunting.harvest&year=2025&hunttype=r&species=g",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:41:00Z",
+   "sha256": "c1d9ba8dda137bec13e8cb74f9a4a4eebc6fa8dcc42d85deae1e75fb9611e458",
+   "bytes": 84109,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_goat_RY2025_r.html"
+  },
+  {
+   "id": "ak-web-harvest-goat-ry2025-t",
+   "title": "ADF&G goat hunting, Harvest Statistics page: 2025 Tier II hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=goathunting.harvest&year=2025&hunttype=t&species=g",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:41:04Z",
+   "sha256": "f613a01eec910adb9a1a598dff9a4bd3a19a815496f1d6a9520dbf01b6cefdc5",
+   "bytes": 63846,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_goat_RY2025_t.html"
+  },
+  {
+   "id": "adfg-alaska-gov-index-cfm-adfg-hunting-main",
+   "title": "adfg.alaska.gov/index.cfm?adfg=hunting.main",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=hunting.main",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "adfg.alaska.gov/index.cfm?adfg=hunting.main"
+  },
+  {
+   "id": "adfg-alaska-gov-index-cfm-adfg-hunting-regulations",
+   "title": "adfg.alaska.gov/index.cfm?adfg=hunting.regulations",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=hunting.regulations",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "adfg.alaska.gov/index.cfm?adfg=hunting.regulations"
+  },
+  {
+   "id": "adfg-alaska-gov-index-cfm-adfg-huntingmaps-alaskamaps",
+   "title": "adfg.alaska.gov/index.cfm?adfg=huntingmaps.alaskamaps",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntingmaps.alaskamaps",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "adfg.alaska.gov/index.cfm?adfg=huntingmaps.alaskamaps"
+  },
+  {
+   "id": "ak-web-huntingmaps-byspecies-all-hunts",
+   "title": "ADF&G web page: Hunting Maps By Species, all species, all hunt types, all units (list of every hunt number with units, hunt description and map links)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntingmaps.byspecies&species=All&hunttype=All&gmu=All",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-04T13:54:28Z",
+   "sha256": "bb4cb8c4188e4c7b9be9fa82e6d0b0b8de6d3bdbf7baa9ccdaab6b56f6ef2175",
+   "bytes": 1316697,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_huntingmaps_byspecies_all_hunts.html"
+  },
+  {
+   "id": "ak-web-hunt-details-ac999-latest",
+   "title": "ADF&G Permit Hunt Information page for hunt AC999, regulatory year 2026 (the year the site shows by default) (one of 522 pages of this kind)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntingmaps.find_hunt&huntnum=AC999",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T05:46:58Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 522
+  },
+  {
+   "id": "ak-web-gmuinfo-unit-01",
+   "title": "ADF&G web page: Game Management Unit Information, Unit 1 (boundary descriptions of the unit and its subunits, map and regulation links) (one of 26 pages of this kind)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntingmaps.gmuinfo&gmu=01",
+   "type": "html",
+   "feeds": [
+    "rules",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T14:06:22Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 26
+  },
+  {
+   "id": "ak-web-hunt-details-cm300-ry2026",
+   "title": "ADF&G Permit Hunt Information page for hunt CM300, regulatory year 2026 (one of 336 pages of this kind)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntingmaps.hunt_details&huntfile_id=26862",
+   "type": "html",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T05:47:02Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 336
+  },
+  {
+   "id": "adfg-hunting-maps",
+   "title": "ADFG hunting maps",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntingmaps.main",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T14:13:41Z",
+   "sha256": "b7dd0fc987a699ee67b3e7848630aad958ca8f4a2d9c48b7c0ba606e7305a561",
+   "bytes": 59184,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record",
+    "hand list"
+   ],
+   "file": "adfg_huntingmaps_main.html"
+  },
+  {
+   "id": "adfg-alaska-gov-index-cfm-adfg-huntingmaps-restrictionsbygmu-gmu",
+   "title": "adfg.alaska.gov/index.cfm?adfg=huntingmaps.restrictionsbygmu&gmu=13",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntingmaps.restrictionsbygmu&gmu=13",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "adfg.alaska.gov/index.cfm?adfg=huntingmaps.restrictionsbygmu&gmu="
+  },
+  {
+   "id": "adfg-huntlicense-draw",
+   "title": "ADF&G web page: Drawing Permits (huntlicense.draw)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.draw",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:30:16Z",
+   "sha256": "bb6e96f6344797181a01b6d0dbe7d3fa3cfbfc3a826d8f62c90b9ccb0e59c6bb",
+   "bytes": 61864,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "adfg_huntlicense_draw.html"
+  },
+  {
+   "id": "adfg-huntlicense-drawfaqs",
+   "title": "ADF&G web page: Drawing Hunt FAQs (huntlicense.drawfaqs)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.drawfaqs",
+   "type": "html",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-04T13:30:39Z",
+   "sha256": "5f10f66e0e691b1684ef0810743c2da15074bd05b0e30810c8aa4f9560cc6171",
+   "bytes": 95075,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "adfg_huntlicense_drawfaqs.html"
+  },
+  {
+   "id": "adfg-drawing-permits",
+   "title": "ADFG drawing permits",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.drawmoreinfo",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:30:43Z",
+   "sha256": "3abd43b769a4dac5661a9d0db28d22751a3c60fc8d7dcd0f91df343296bc7f9e",
+   "bytes": 61421,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record",
+    "hand list"
+   ],
+   "file": "adfg_huntlicense_drawmoreinfo.html"
+  },
+  {
+   "id": "adfg-huntlicense-drawresults",
+   "title": "ADF&G web page: Draw Results (huntlicense.drawresults)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.drawresults",
+   "type": "html",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:30:57Z",
+   "sha256": "e6d3a9a4e19b45691b2dd76e609cb01ee7dd97974be26183927289d8df1e5df7",
+   "bytes": 60837,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "adfg_huntlicense_drawresults.html"
+  },
+  {
+   "id": "adfg-huntlicense-drawsupplements",
+   "title": "ADF&G web page: Draw Supplements and Application Materials (huntlicense.drawsupplements)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.drawsupplements",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:31:51Z",
+   "sha256": "a8110105bcb7c9765283bf0e8990cf72b827749333fff4069ded0e1fe5cedbf8",
+   "bytes": 59988,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "adfg_huntlicense_drawsupplements.html"
+  },
+  {
+   "id": "adfg-huntlicense-general",
+   "title": "ADF&G web page: General Season Permit Information (huntlicense.general)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.general",
+   "type": "html",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:31:55Z",
+   "sha256": "3affa5e8a82c2dcd8b811541a9573ed87a21cc9fbed51cfceeebf99b58580129",
+   "bytes": 59151,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "adfg_huntlicense_general.html"
+  },
+  {
+   "id": "adfg-huntlicense-guiding",
+   "title": "ADF&G web page: Guiding Requirements (huntlicense.guiding)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.guiding",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:32:02Z",
+   "sha256": "3479fc7f12ab39ec967f2ee19fc5c70e18a77450fa680950b51d9e60be03493f",
+   "bytes": 58536,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "adfg_huntlicense_guiding.html"
+  },
+  {
+   "id": "adfg-huntlicense-main",
+   "title": "ADF&G web page: Permits and hunt information main (huntlicense.main)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.main",
+   "type": "html",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:30:19Z",
+   "sha256": "6e5ad52909650a2c97b792289778791c71e68024d30c934664704accc9a6d110",
+   "bytes": 72422,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "adfg_huntlicense_main.html"
+  },
+  {
+   "id": "adfg-huntlicense-military-permits",
+   "title": "ADF&G web page: Transfer or Reissue Hunting Permits (deployed military) (huntlicense.military_permits)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.military_permits",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:33:12Z",
+   "sha256": "de02b843bcf0df18b4267f749804efe3c9c665662d50a053f053f26e5dba65ac",
+   "bytes": 60754,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "adfg_huntlicense_military_permits.html"
+  },
+  {
+   "id": "adfg-huntlicense-prices",
+   "title": "ADF&G web page: License and Tag Prices (huntlicense.prices)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.prices",
+   "type": "html",
+   "feeds": [
+    "fees"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:31:00Z",
+   "sha256": "fb8ee4126dd92da36a9fe767766391eb99bdab1cdb33c1703a00c9c59852592e",
+   "bytes": 82305,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "adfg_huntlicense_prices.html"
+  },
+  {
+   "id": "adfg-huntlicense-registration",
+   "title": "ADF&G web page: Registration Permit Information (huntlicense.registration)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.registration",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:31:59Z",
+   "sha256": "8e1a4c4a22f21c1889c2fe74787dd46bc103fa4584ae031f3cd02b86a7505ccd",
+   "bytes": 59708,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "adfg_huntlicense_registration.html"
+  },
+  {
+   "id": "adfg-huntlicense-residency",
+   "title": "ADF&G web page: Residency Definitions (huntlicense.residency)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.residency",
+   "type": "html",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:31:37Z",
+   "sha256": "7761e75d1b6c6e9b029f591ae8964081cd9b952ca7c6d6b0f0e2f14e403f7696",
+   "bytes": 60042,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "adfg_huntlicense_residency.html"
+  },
+  {
+   "id": "adfg-huntlicense-tier",
+   "title": "ADF&G web page: Tier I and II Permit Information (huntlicense.tier)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.tier",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:33:08Z",
+   "sha256": "ea3c89bec3f25a7d6837b01392c87f3662e92cb248749f16ac8deaab4584a8b2",
+   "bytes": 67700,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "adfg_huntlicense_tier.html"
+  },
+  {
+   "id": "adfg-alaska-gov-index-cfm-adfg-huntlicense-tierresults",
+   "title": "adfg.alaska.gov/index.cfm?adfg=huntlicense.tierresults",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.tierresults",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "adfg.alaska.gov/index.cfm?adfg=huntlicense.tierresults"
+  },
+  {
+   "id": "adfg-huntlicense-tiersupplements",
+   "title": "ADF&G web page: Tier I & II Supplements and Application Material (huntlicense.tiersupplements)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.tiersupplements",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T14:13:50Z",
+   "sha256": "b39f3d830b4593d4be3d8d2cc3f5abc2bb2bb17d769c528893e4c9aa2595be83",
+   "bytes": 59612,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "adfg_huntlicense_tiersupplements.html"
+  },
+  {
+   "id": "adfg-huntlicense-undersubscribed",
+   "title": "ADF&G web page: Undersubscribed Draw Hunts (huntlicense.undersubscribed)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.undersubscribed",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:33:04Z",
+   "sha256": "59f4bda56cb2fed31f855a4ecb38a137d1763590edacc404f11a44eb666d478c",
+   "bytes": 64579,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "adfg_huntlicense_undersubscribed.html"
+  },
+  {
+   "id": "adfg-alaska-gov-index-cfm-adfg-librarypublications-wildlifemanage",
+   "title": "adfg.alaska.gov/index.cfm?adfg=librarypublications.wildlifemanagement",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=librarypublications.wildlifemanagement",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "adfg.alaska.gov/index.cfm?adfg=librarypublications.wildlifemanage"
+  },
+  {
+   "id": "adfg-maps-hunting-gis",
+   "title": "ADF&G web page: Hunting & Trapping - GIS Data Downloads (maps.hunting_gis)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=maps.hunting_gis",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T14:13:38Z",
+   "sha256": "c7fe63dd759bbdea7cb1d4f64c615e143456a139212264150666a738fe9bfcc4",
+   "bytes": 57502,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "adfg_maps_hunting_gis.html"
+  },
+  {
+   "id": "ak-web-harvest-moose-ry2025-d",
+   "title": "ADF&G moose hunting, Harvest Statistics page: 2025 Drawing hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=moosehunting.harvest&year=2025&hunttype=d&species=m",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:39:52Z",
+   "sha256": "774c67d35a4927219dd843e0631846ebc53665499b8ee02e5b0233351b8bc309",
+   "bytes": 107077,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_moose_RY2025_d.html"
+  },
+  {
+   "id": "ak-web-harvest-moose-ry2025-g",
+   "title": "ADF&G moose hunting, Harvest Statistics page: 2025 General Season hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=moosehunting.harvest&year=2025&hunttype=g&species=m",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:40:05Z",
+   "sha256": "cfef60e9f78ec486f657eeb98b124c5bc1b9d1f4fcab1eae1958ed7faecf3d7e",
+   "bytes": 64048,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_moose_RY2025_g.html"
+  },
+  {
+   "id": "ak-web-harvest-moose-ry2025-r",
+   "title": "ADF&G moose hunting, Harvest Statistics page: 2025 Registration hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=moosehunting.harvest&year=2025&hunttype=r&species=m",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:39:57Z",
+   "sha256": "a8abdba39d65cfdbe434cf45519f8d7d5d8c67f8cf48069129f2b133a4a1738b",
+   "bytes": 84229,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_moose_RY2025_r.html"
+  },
+  {
+   "id": "ak-web-harvest-moose-ry2025-t",
+   "title": "ADF&G moose hunting, Harvest Statistics page: 2025 Tier II hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=moosehunting.harvest&year=2025&hunttype=t&species=m",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:40:01Z",
+   "sha256": "7ca11a8d2075687c34316d7007cec05df54247b15397e4abf7f0876ac7460859",
+   "bytes": 66967,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_moose_RY2025_t.html"
+  },
+  {
+   "id": "ak-web-harvest-muskox-ry2025-d",
+   "title": "ADF&G muskox hunting, Harvest Statistics page: 2025 Drawing hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=muskoxhunting.harvest&year=2025&hunttype=d&species=X",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:41:43Z",
+   "sha256": "d6483245605bcf1174f44d841d9a17a803d6cf6382e374be8751b91a3cbe819c",
+   "bytes": 65301,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_muskox_RY2025_d.html"
+  },
+  {
+   "id": "ak-web-harvest-muskox-ry2025-g",
+   "title": "ADF&G muskox hunting, Harvest Statistics page: 2025 General Season hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=muskoxhunting.harvest&year=2025&hunttype=g&species=X",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:41:54Z",
+   "sha256": "df0ec7bc5b4e47d4636127489d61be242b0fbb11bab12da7e165cb95ac9dd4c2",
+   "bytes": 63877,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_muskox_RY2025_g.html"
+  },
+  {
+   "id": "ak-web-harvest-muskox-ry2025-r",
+   "title": "ADF&G muskox hunting, Harvest Statistics page: 2025 Registration hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=muskoxhunting.harvest&year=2025&hunttype=r&species=X",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:41:47Z",
+   "sha256": "7f8940760092e7458ee0def214a0b791a85212f272ae2063f9a349c583ce7d48",
+   "bytes": 65724,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_muskox_RY2025_r.html"
+  },
+  {
+   "id": "ak-web-harvest-muskox-ry2025-t",
+   "title": "ADF&G muskox hunting, Harvest Statistics page: 2025 Tier II hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=muskoxhunting.harvest&year=2025&hunttype=t&species=X",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:41:51Z",
+   "sha256": "8379051e59a981ac630c028449b04e3302dd93d00211691c9c42c0b1de298d52",
+   "bytes": 68629,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_muskox_RY2025_t.html"
+  },
+  {
+   "id": "ak-web-harvest-sheep-ry2025-d",
+   "title": "ADF&G sheep hunting, Harvest Statistics page: 2025 Drawing hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=sheephunting.harvest&year=2025&hunttype=d&species=S",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:40:25Z",
+   "sha256": "1cb6affb52110bf983a31f0b374c9aed68e7448eafc247b7a1d726f90a199f00",
+   "bytes": 81973,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_sheep_RY2025_d.html"
+  },
+  {
+   "id": "ak-web-harvest-sheep-ry2025-g",
+   "title": "ADF&G sheep hunting, Harvest Statistics page: 2025 General Season hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=sheephunting.harvest&year=2025&hunttype=g&species=S",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:40:53Z",
+   "sha256": "34126808d7fde26e39941e794df0bb6b517ef8b652adc883dc7a49da94016a2f",
+   "bytes": 64064,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_sheep_RY2025_g.html"
+  },
+  {
+   "id": "ak-web-harvest-sheep-ry2025-r",
+   "title": "ADF&G sheep hunting, Harvest Statistics page: 2025 Registration hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=sheephunting.harvest&year=2025&hunttype=r&species=S",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:40:28Z",
+   "sha256": "d312aa595115428e253772a30f74e01cb132317a3d319486b48bd06a5f88e8ca",
+   "bytes": 64476,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_sheep_RY2025_r.html"
+  },
+  {
+   "id": "ak-web-harvest-sheep-ry2025-t",
+   "title": "ADF&G sheep hunting, Harvest Statistics page: 2025 Tier II hunt statistics (reported harvest)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=sheephunting.harvest&year=2025&hunttype=t&species=S",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:40:32Z",
+   "sha256": "c44115c560b0eb0065155f56004220895597aad6292e0790bf4690194fde6b8f",
+   "bytes": 63873,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "AK_web_harvest_sheep_RY2025_t.html"
+  },
+  {
+   "id": "adfg-alaska-gov-index-cfm-adfg-wcnews-main",
+   "title": "adfg.alaska.gov/index.cfm?adfg=wcnews.main",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=wcnews.main",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "adfg.alaska.gov/index.cfm?adfg=wcnews.main"
+  },
+  {
+   "id": "adfg-wildliferegulations-hunting",
+   "title": "ADF&G web page: Hunting Regulations (wildliferegulations.hunting)",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=wildliferegulations.hunting",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:31:40Z",
+   "sha256": "5e48c7a693ede1173cd4e56863f6b13c2cf45f1428c333435e4a976f5cc9b528",
+   "bytes": 77574,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "adfg_wildliferegulations_hunting.html"
+  },
+  {
+   "id": "adfg-alaska-gov-index-cfm-adfg-wildliferegulations-trapping",
+   "title": "adfg.alaska.gov/index.cfm?adfg=wildliferegulations.trapping",
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=wildliferegulations.trapping",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "adfg.alaska.gov/index.cfm?adfg=wildliferegulations.trapping"
+  },
+  {
+   "id": "adfg-eo-r5-3-26",
+   "title": "ADF&G Emergency Order 05-03-26 (caribou, Units 22B and 22D)",
+   "url": "https://www.adfg.alaska.gov/static/applications/publicnotification/2026/orders/R5-3-26.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T07:52:26Z",
+   "sha256": "542cae4589cc90a7ed87dd7c97bc104f812ac42171879c3b3a6a8f67bd502507",
+   "bytes": 181748,
+   "last_modified": "Wed, 01 Jul 2026 18:35:45 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "adfg_eo_R5-3-26.pdf"
+  },
+  {
+   "id": "2027-2028-subsistence-supplement",
+   "title": "2027-2028 Alaska Subsistence Permit Hunt Supplement (Tier I, Tier II, Community Harvest)",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/license/huntlicense/pdfs/2027-2028-subsistence-supplement.pdf359F3A3B0DB7D8CD13881BC0478CF175D845293AE782FCF239536C1113502F9D/2027-2028-subsistence-supplement.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "harvest"
+   ],
+   "regulation_year": "2027-2028",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-10-26",
+   "last_fetched": "2026-12-04T13:54:30Z",
+   "sha256": "c7ad8522cc4124f3a78fdc6227dfa5d7ca35795e8b0e72f6c0149669ed841c50",
+   "bytes": 373195,
+   "last_modified": "Wed, 28 Oct 2026 23:23:11 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2027-2028-subsistence-supplement.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-bear",
+   "title": "ADF&G hunting regulations page link: bear.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/bear.pdfFA02B5AB8222C0EF2A60EA551DB5F3300D28FB033CB0CB049DC0683C0C95C4F4/bear.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:44:10Z",
+   "sha256": "20ecf5ffb1c385da0addd8e0b96d45fc70516eaec6d724f128aaf8274ded8c1f",
+   "bytes": 539085,
+   "last_modified": "Mon, 29 Jun 2026 21:51:37 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_bear.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-caribouid",
+   "title": "ADF&G hunting regulations page link: caribouid.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/caribouid.pdf606838FA591B617D3136A3EE7290C736D90C3E63618D29E5DDE4EEC9FF0CC143/caribouid.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:44:28Z",
+   "sha256": "ee277dac3c62cf840045d71f99c83f67abab715c208fc9a76ce2ac867c5ece47",
+   "bytes": 429649,
+   "last_modified": "Mon, 29 Jun 2026 21:53:35 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_caribouid.pdf"
+  },
+  {
+   "id": "2026-2027-hunting-regulations-general-information",
+   "title": "2026-2027 Alaska Hunting Regulations: General Information section (pages 1-23, 34-36)",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/general.pdf1865335390E920621AC0AFF744E5E352F074AB5EC5B18DFB35A22FEC3BC4946C/general.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-06-29",
+   "last_fetched": "2026-12-04T13:32:21Z",
+   "sha256": "3b8f083a79d005e3e52da68f594c1b710ac766f6c64419b5346b9b2005cc2345",
+   "bytes": 1394107,
+   "last_modified": "Mon, 29 Jun 2026 21:49:58 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_hunting_regulations_general_information.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu-overview",
+   "title": "ADF&G hunting regulations page link: gmu_overview.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu_overview.pdf3C63B7385BD65753302622958853BA0EEB3A1FF82F8639E4F480B92DEF386E51/gmu_overview.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:44:21Z",
+   "sha256": "2473dfc558eaae31d9e9babbede7a9308a57202b5f946e1318ee6a91d26da15d",
+   "bytes": 1029427,
+   "last_modified": "Mon, 29 Jun 2026 21:56:09 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu_overview.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu1",
+   "title": "ADF&G hunting regulations page link: gmu1.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu1.pdfC2E76642747EAFFF913BD2C78C5E83BAD5ABFF2601E3B30E40F51585E7641E86/gmu1.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:44:57Z",
+   "sha256": "5170a5cd8c2b8f1b72d56b5a6efdb198b5173607b88254bbe8c922630588b1f7",
+   "bytes": 689550,
+   "last_modified": "Mon, 29 Jun 2026 21:59:50 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu1.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu10",
+   "title": "ADF&G hunting regulations page link: gmu10.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu10.pdf01C79754E9BFF81E0BA52461D40FFB45D11396F4F5412086F6C239787E84A157/gmu10.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:45:31Z",
+   "sha256": "38b6d6e4784735610e11fcf464b1652832ac48f1a5ab49024bb34740c4b23e04",
+   "bytes": 429973,
+   "last_modified": "Mon, 29 Jun 2026 22:01:37 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu10.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu11",
+   "title": "ADF&G hunting regulations page link: gmu11.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu11.pdfEE758FEF1320453FD1E4D0A37C2548B0AC2009AD32AC8E9457315F6B776CE2F2/gmu11.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:45:33Z",
+   "sha256": "80abcc22d0c3045c7a6783553bea888ae7ed06174375e257ac4d89e0c42acdcc",
+   "bytes": 586720,
+   "last_modified": "Mon, 29 Jun 2026 22:01:47 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu11.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu12",
+   "title": "ADF&G hunting regulations page link: gmu12.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu12.pdf5346905FEA8690C81C95BA913752ADAEAE120AEA87E6BC412AD4D4196D79C14D/gmu12.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:45:35Z",
+   "sha256": "c29aed98bf6699ad2e54f50f844e97c3e6e25eb67f027381391b448700206d3c",
+   "bytes": 539315,
+   "last_modified": "Mon, 29 Jun 2026 22:01:53 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu12.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu13",
+   "title": "ADF&G hunting regulations page link: gmu13.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu13.pdf3EB501BFFE4257D77BAB98E9DA6A2CD92CC0FFD2B71EAF40C3B06A93FCAA0CCB/gmu13.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:45:38Z",
+   "sha256": "508eaf30f00c226ad9d5f63befb6683006253d4bf5a49b8d61b85e2b52e623ad",
+   "bytes": 656838,
+   "last_modified": "Mon, 29 Jun 2026 22:02:01 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu13.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu14",
+   "title": "ADF&G hunting regulations page link: gmu14.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu14.pdf056A07662F2B54E1337751D32FDCC9E7782786D8D0A8E767F68B1F15B24DC60B/gmu14.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:45:41Z",
+   "sha256": "f52759b7a8650a18dfc07df4b189473af02baf0d4aba250dc9ff3b7f4a6836f3",
+   "bytes": 1229907,
+   "last_modified": "Mon, 29 Jun 2026 22:02:06 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu14.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu15",
+   "title": "ADF&G hunting regulations page link: gmu15.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu15.pdfB4A6E48128CD83E0A7D23389779B91FD48A7F21136D99C426812B4C16F3DF39F/gmu15.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:45:43Z",
+   "sha256": "47f18c4f79a6534040c5616043ed047b003a824fc5d71e5046571f768232096f",
+   "bytes": 534931,
+   "last_modified": "Fri, 10 Jul 2026 17:26:52 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu15.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu16",
+   "title": "ADF&G hunting regulations page link: gmu16.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu16.pdfD8CDB795EE2AFFBE77F2B3748F515CEBB212CC5058FCB8E3F598F71B3BD7022E/gmu16.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:45:46Z",
+   "sha256": "094a98f4b2b80dfe3860289554f6f32b08bed6a0b1d6b7cb4a53115e774ec2d1",
+   "bytes": 586664,
+   "last_modified": "Mon, 29 Jun 2026 22:02:17 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu16.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu17",
+   "title": "ADF&G hunting regulations page link: gmu17.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu17.pdf001A894CA7A0081AF102A4A99EBF9ED049EEDF7262C59A12E3B5EB3B2AACF74D/gmu17.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:45:48Z",
+   "sha256": "7f7ae02cb9da0bf36c33b829bf8872e9ad88d712f5c2bde6455a722705056015",
+   "bytes": 572640,
+   "last_modified": "Mon, 29 Jun 2026 22:04:40 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu17.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu18",
+   "title": "ADF&G hunting regulations page link: gmu18.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu18.pdfE252CC8A735DC00CB342B5EB3B434A9EC513BF653674174EF4388C9377C1473E/gmu18.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:45:51Z",
+   "sha256": "3d9f1d6a6c697cca32aefe7b3ffa266dcb5c4ff1bd1f1b2c4cb95e871dbdeffc",
+   "bytes": 517541,
+   "last_modified": "Mon, 29 Jun 2026 22:05:00 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu18.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu19",
+   "title": "ADF&G hunting regulations page link: gmu19.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu19.pdf99B30B3E227A3127C7D7B84B2F47DCF1C704AD6AB549D161B93342AE13D7049B/gmu19.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:45:53Z",
+   "sha256": "3f7e47a24868bc6af8247d5fbec90c09e63506c26bed4941835f37887d33b8ad",
+   "bytes": 619165,
+   "last_modified": "Mon, 29 Jun 2026 22:05:07 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu19.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu2",
+   "title": "ADF&G hunting regulations page link: gmu2.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu2.pdf4522C6F679DA1BADDFFA12D6B6B37CCE6916C48D5F92FB576B4DF022452B9372/gmu2.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:45:00Z",
+   "sha256": "0d3f393e5f9f2da174acb7c0e581b3ed3c402c4fdd796f1ab3f367919b1a12f2",
+   "bytes": 541117,
+   "last_modified": "Mon, 29 Jun 2026 22:00:30 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu2.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu20",
+   "title": "ADF&G hunting regulations page link: gmu20.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu20.pdfCDCD3D2A6384E8B85E36F8C705987E326A201127DD66DAB30C8A01B86B3918C9/gmu20.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:46:24Z",
+   "sha256": "0e802201fdf3d30013a672f6aa0b8544a7e2b1b516310c9c8488e2383a3425b5",
+   "bytes": 884951,
+   "last_modified": "Mon, 29 Jun 2026 22:05:43 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu20.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu21",
+   "title": "ADF&G hunting regulations page link: gmu21.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu21.pdf140F5DE4E707A4EA87C2B8EB77BFC3D289595E03D5F9A95D51FDE0528323696F/gmu21.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:46:00Z",
+   "sha256": "1313697cc91c1e79d56af9a8554efe74c0e62269faf36960c5f038afaed43dbc",
+   "bytes": 553731,
+   "last_modified": "Mon, 29 Jun 2026 22:05:53 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu21.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu22",
+   "title": "ADF&G hunting regulations page link: gmu22.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu22.pdfAD1E1A07E5F2467CDC0F14136BC21D7AA80FBAACF80DF3F91BD6F7EC74C8C76E/gmu22.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:46:03Z",
+   "sha256": "1d33fa018158ca23bce6419cc8d6515220bd492c0b43a5592cd8e3a8c09b9fdf",
+   "bytes": 706022,
+   "last_modified": "Mon, 29 Jun 2026 22:05:59 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu22.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu23",
+   "title": "ADF&G hunting regulations page link: gmu23.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu23.pdf8FF8CD56D22B8D97FE4C5C2FFF78657C305EBE32933D2471AA4213972F187304/gmu23.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:46:05Z",
+   "sha256": "19cecb09f9905842ee4014b71d7c0032d3b195e1ade1d4fdab705f85c06dbb1f",
+   "bytes": 537533,
+   "last_modified": "Mon, 29 Jun 2026 22:06:39 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu23.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu24",
+   "title": "ADF&G hunting regulations page link: gmu24.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu24.pdfC67967E94B801FB1FAC18720D9EA3DA585E273A3368566AD6BF163F2A15F45F4/gmu24.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:46:08Z",
+   "sha256": "268cb15b51222cd6e337ddd90551016dc9fd2774f2f506a835fb7afd23ca9355",
+   "bytes": 685489,
+   "last_modified": "Mon, 29 Jun 2026 22:07:05 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu24.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu25",
+   "title": "ADF&G hunting regulations page link: gmu25.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu25.pdf15D2D7391ED7724AEC77BD5F95AF142FDF15E5452D44F9C83055CCE1FF7BBA86/gmu25.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:46:10Z",
+   "sha256": "a98008a4e261d1a4a5faa139f7f4434619e82cb3d064dde97f0722d4bdf42384",
+   "bytes": 605346,
+   "last_modified": "Mon, 29 Jun 2026 22:07:17 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu25.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu26",
+   "title": "ADF&G hunting regulations page link: gmu26.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu26.pdf15D43B4C1D6C286800414D01B6D5F44EF5D70913DE98C4BA1685134F14C9A219/gmu26.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:46:12Z",
+   "sha256": "0621e62e6bcf3e6a011b522875a38d88c9b7800a38ff89fad6a2231230b29a60",
+   "bytes": 526592,
+   "last_modified": "Mon, 29 Jun 2026 21:49:59 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu26.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu3",
+   "title": "ADF&G hunting regulations page link: gmu3.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu3.pdf1FFA28C20D057333A76331F1F3C24885E62BBBB9111623760434D5DB498A3DFE/gmu3.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:45:02Z",
+   "sha256": "1b67e716e72fbe6eea1a54dbae88d1987fbeb12c30bc4f396c1f5d0946881ce4",
+   "bytes": 488103,
+   "last_modified": "Fri, 10 Jul 2026 17:26:39 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu3.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu4",
+   "title": "ADF&G hunting regulations page link: gmu4.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu4.pdf67C48E1D6D0CFF00D3E074804C60D3F0C146E6A264E63856D9DF77E5F0C003F5/gmu4.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:45:05Z",
+   "sha256": "a126aec90634120c13f64acda6100afa4291a9830e933c9c9d44f380aa6d716a",
+   "bytes": 611562,
+   "last_modified": "Mon, 29 Jun 2026 22:00:48 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu4.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu5",
+   "title": "ADF&G hunting regulations page link: gmu5.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu5.pdfD7854E3154B1D62D4F608F441664074E82A45670B13C809CBD7151A377A5D78D/gmu5.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:46:21Z",
+   "sha256": "72e16b0d27f94b7a843a7e0021e18cdf52b07d14c69de06c415e8a6eee6f08c3",
+   "bytes": 632266,
+   "last_modified": "Mon, 29 Jun 2026 22:00:59 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu5.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu6",
+   "title": "ADF&G hunting regulations page link: gmu6.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu6.pdfB76A8B47AAB721F8938258B7210EAB917B24A60352870C25B0AC7858DD0F86C3/gmu6.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:45:20Z",
+   "sha256": "2477cb7418b7f4ffefcea7b07533d6a8c9dac0c0fd3c10d0eb52d5e5d024f6f5",
+   "bytes": 541449,
+   "last_modified": "Mon, 29 Jun 2026 22:01:09 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu6.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu7",
+   "title": "ADF&G hunting regulations page link: gmu7.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu7.pdf7ED9947577D29A665FF615DB2BCCEE719B593800E56F9EB778E20C981B23564B/gmu7.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:45:23Z",
+   "sha256": "6dece8990e8959f9a93c14511d3c1395ee95f5b80202ee373ded78b230419090",
+   "bytes": 626517,
+   "last_modified": "Mon, 29 Jun 2026 22:01:17 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu7.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu8",
+   "title": "ADF&G hunting regulations page link: gmu8.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu8.pdfF24190684CC02A298C0EE20E1AC4E94F052B07BBE20F51503D7ADCDFE8392E59/gmu8.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:45:26Z",
+   "sha256": "4169fc7ba8be732a2daff2fdf7daa869af65ba665356b69d9bccf929d7fd96da",
+   "bytes": 506637,
+   "last_modified": "Mon, 29 Jun 2026 22:01:25 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu8.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-gmu9",
+   "title": "ADF&G hunting regulations page link: gmu9.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/gmu9.pdf02862F184253C6D769039B5A4AED4003DF2848F5A7E088B6BA52A141064BC97D/gmu9.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:45:28Z",
+   "sha256": "e911a5614cf4cbbce3cb72cdba3bb8a7fa9800af0999a69d88c8e9c720acb89b",
+   "bytes": 623752,
+   "last_modified": "Mon, 29 Jun 2026 22:01:32 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_gmu9.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-mooseid",
+   "title": "ADF&G hunting regulations page link: mooseid.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/mooseid.pdfB87D3D5715D1651DA5C141874834499D1A5BAD9D929D4D3668DC9121920A5BB5/mooseid.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:44:23Z",
+   "sha256": "d3b73623ec290877e104c28e03235c142aa09468700aa9d55f07088268ff72da",
+   "bytes": 634158,
+   "last_modified": "Mon, 29 Jun 2026 21:54:49 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_mooseid.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-muskoxid",
+   "title": "ADF&G hunting regulations page link: muskoxid.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/muskoxid.pdf4FA25EB5BD1A06B0928052682FECED7A61CF719BB0B8AEE3157062953C589CDE/muskoxid.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:44:30Z",
+   "sha256": "03b546bb455b897860de025224f7c6ae636bdd58d2c95a8de853dea85830b750",
+   "bytes": 372725,
+   "last_modified": "Mon, 29 Jun 2026 21:54:58 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_muskoxid.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-ramid",
+   "title": "ADF&G hunting regulations page link: ramid.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/ramid.pdfE3FC17F85E882E45812C86A3E807992A7277A34D45E2AF1459BC2809BF53B216/ramid.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:44:26Z",
+   "sha256": "0346a5179dbe2061afa250834dc34e89a8ae29381d521fe880fb4afbcdb771a1",
+   "bytes": 485865,
+   "last_modified": "Mon, 29 Jun 2026 21:55:06 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_ramid.pdf"
+  },
+  {
+   "id": "2026-2027-alaska-hunting-regulations-complete",
+   "title": "2026-2027 Alaska Hunting Regulations No. 67 (entire booklet, 144 pages)",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/regulations_complete.pdfF4FABFEA04F84DC3012883459CAC68B5536D84B54ADFAC1BE626F863AC94BC83/regulations_complete.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-07-09",
+   "last_fetched": "2026-12-04T13:34:02Z",
+   "sha256": "776b20a5e302f05d69f1ad4ce6adb7ed6aae8801fcb4f4070f027eb5645d7875",
+   "bytes": 7217033,
+   "last_modified": "Fri, 10 Jul 2026 17:27:53 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_alaska_hunting_regulations_complete.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-safeguard",
+   "title": "ADF&G hunting regulations page link: safeguard.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/safeguard.pdfB14CDA08D2C61B436806061363685F54B71933990CAA1842D7036AF1AC2337BC/safeguard.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:44:45Z",
+   "sha256": "3e04b42688651e30c8150dc0f6ff4d8dc9b6b6b5f9e080686589fbc7c461382a",
+   "bytes": 288538,
+   "last_modified": "Mon, 29 Jun 2026 21:57:53 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_safeguard.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-smgame",
+   "title": "ADF&G hunting regulations page link: smgame.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/smgame.pdf23FF411AB228D6550E71992CF3B076F65986260E8A9DD33B1CC3DB98D1F97F21/smgame.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:44:07Z",
+   "sha256": "508c48ad350e0f1fdc2854744742c40b96b521fef08d286cf47b5b30ff6a42d1",
+   "bytes": 614736,
+   "last_modified": "Mon, 29 Jun 2026 21:57:07 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_smgame.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-transfer",
+   "title": "ADF&G hunting regulations page link: transfer.pdf",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/transfer.pdfC5FBC55FF597BAC3BAE99E2B51A5BB0F5617DFF889B87365ACD838D734DDA1CC/transfer.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:44:13Z",
+   "sha256": "6535dc3a1a2bb5a4ba63ddccfb3bdb996b0145f8790f646fe64043b0acc7f756",
+   "bytes": 189421,
+   "last_modified": "Mon, 29 Jun 2026 21:57:27 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_transfer.pdf"
+  },
+  {
+   "id": "unit14c-small-game-summary",
+   "title": "Unit 14C Small Game Summary (ADF&G, linked from the Hunting Regulations page)",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/unit14c_small_game_summary.pdfB844EC4082CF0E992619F6D58DCC9B29DE1419826408FADA0C295EEF6D9E96C9/unit14c_small_game_summary.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2024-08-07",
+   "last_fetched": "2026-12-23T21:24:46Z",
+   "sha256": "1b97d5d7b71273cfcc8b722f6cc61eecd0e1a2175ca279bdbf794a2d2bae12b2",
+   "bytes": 275302,
+   "last_modified": "Wed, 07 Aug 2024 17:49:15 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "unit14c_small_game_summary.pdf"
+  },
+  {
+   "id": "2026-2027-alaska-waterfowl-migratory-bird-hunting-regulations",
+   "title": "Waterfowl/Migratory Bird Hunting Regulations (ADF&G, linked from the Hunting Regulations page)",
+   "url": "https://www.adfg.alaska.gov/static/applications/web/nocache/regulations/wildliferegulations/pdfs/waterfowl.pdfD77F74C300466BB4351620EC22A444400D33A06F5838137808E472C0EB1BF96D/waterfowl.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-06-03",
+   "last_fetched": "2026-12-23T21:24:40Z",
+   "sha256": "461f17bd2e271f2811d578df0eefeed205820e43e52fd8b4aa582ce53b799d0b",
+   "bytes": 761932,
+   "last_modified": "Mon, 29 Jun 2026 20:55:10 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_alaska_waterfowl_migratory_bird_hunting_regulations.pdf"
+  },
+  {
+   "id": "adfg-alaska-gov-static-hunting-deerhunting-pdfs-deer-survey-r2",
+   "title": "adfg.alaska.gov/static/hunting/deerhunting/pdfs/deer_survey_r2.pdf",
+   "url": "https://www.adfg.alaska.gov/static/hunting/deerhunting/pdfs/deer_survey_r2.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "adfg.alaska.gov/static/hunting/deerhunting/pdfs/deer_survey_r2.pdf"
+  },
+  {
+   "id": "adfg-alaska-gov-static-hunting-deerhunting-pdfs-deer-survey-se",
+   "title": "adfg.alaska.gov/static/hunting/deerhunting/pdfs/deer_survey_se.pdf",
+   "url": "https://www.adfg.alaska.gov/static/hunting/deerhunting/pdfs/deer_survey_se.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "adfg.alaska.gov/static/hunting/deerhunting/pdfs/deer_survey_se.pdf"
+  },
+  {
+   "id": "adfg-alaska-gov-static-hunting-maps-gmumaps-pdfs-13",
+   "title": "adfg.alaska.gov/static/hunting/maps/gmumaps/pdfs/13.pdf",
+   "url": "https://www.adfg.alaska.gov/static/hunting/maps/gmumaps/pdfs/13.pdf",
+   "type": "pdf",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "adfg.alaska.gov/static/hunting/maps/gmumaps/pdfs/13.pdf"
+  },
+  {
+   "id": "adfg-alaska-gov-static-hunting-maps-huntmaps-pdf-di351",
+   "title": "adfg.alaska.gov/static/hunting/maps/huntmaps/pdf/di351.pdf",
+   "url": "https://www.adfg.alaska.gov/static/hunting/maps/huntmaps/pdf/di351.pdf",
+   "type": "pdf",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "adfg.alaska.gov/static/hunting/maps/huntmaps/pdf/di351.pdf"
+  },
+  {
+   "id": "2022-2023-draw-supplement",
+   "title": "2022-2023 Alaska Drawing Permit Hunt Supplement",
+   "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2022-2023_draw_supplement.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2022-2023",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:31:46Z",
+   "sha256": "23a2598e7f6957afb204593605dd38a8d7b9ba8cc28d21844d14eb6efa22176a",
+   "bytes": 3425203,
+   "last_modified": "Fri, 22 Oct 2021 21:58:46 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2022-2023_draw_supplement.pdf"
+  },
+  {
+   "id": "2022-2023-subsistence-supplement",
+   "title": "2022-2023 Alaska Subsistence Permit Hunt Supplement",
+   "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2022-2023_subsistence_supplement.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2022-2023",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T01:19:49Z",
+   "sha256": "8245271e5f72abe03265e7a9d46eda7c262e216e9268334ee811af4575bc19c7",
+   "bytes": 1209687,
+   "last_modified": "Fri, 22 Oct 2021 21:59:27 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2022-2023_subsistence_supplement.pdf"
+  },
+  {
+   "id": "2023-2024-draw-supplement",
+   "title": "2023-2024 Alaska Drawing Permit Hunt Supplement",
+   "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2023-2024_draw_supplement.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2023-2024",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:31:41Z",
+   "sha256": "1cb0019ba5b0230590fd0ca6ff1601439c522d484b33ab4a3860624612a6563e",
+   "bytes": 2560286,
+   "last_modified": "Mon, 14 Nov 2022 22:28:04 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2023-2024_draw_supplement.pdf"
+  },
+  {
+   "id": "2023-2024-subsistence-supplement",
+   "title": "2023-2024 Alaska Subsistence Permit Hunt Supplement",
+   "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2023-2024_subsistence_supplement.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2023-2024",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T01:04:17Z",
+   "sha256": "20491bb9638f2d073c5bf99b2b8623a04d9a26b6d551910117453a3e6218c05f",
+   "bytes": 1251567,
+   "last_modified": "Mon, 17 Oct 2022 21:38:15 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2023-2024_subsistence_supplement.pdf"
+  },
+  {
+   "id": "2024-2025-draw-supplement",
+   "title": "2024-2025 Alaska Drawing Permit Hunt Supplement",
+   "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2024-2025_draw_supplement.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2024-2025",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:31:37Z",
+   "sha256": "c3c6a19cf50e86d662b85a9718e616b55c3944c864e76a5c9495a33ede337b7c",
+   "bytes": 2592842,
+   "last_modified": "Fri, 27 Oct 2023 23:24:26 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-2025_draw_supplement.pdf"
+  },
+  {
+   "id": "2024-2025-subsistence-supplement",
+   "title": "2024-2025 Alaska Subsistence Permit Hunt Supplement",
+   "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2024-2025_subsistence_supplement.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2024-2025",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T01:04:12Z",
+   "sha256": "78ab2f2664742176217061b926d0be82149278dedc16529f77f76f1e5bc7e9e1",
+   "bytes": 1239570,
+   "last_modified": "Fri, 27 Oct 2023 23:23:07 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-2025_subsistence_supplement.pdf"
+  },
+  {
+   "id": "2025-2026-draw-supplement",
+   "title": "2025-2026 Alaska Drawing Permit Hunt Supplement",
+   "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2025-2026_draw_supplement.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2025-2026",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:31:33Z",
+   "sha256": "78a8cffe6efcd6bacb2a7c109108817b3bcee0169b4b34fe5079dd58fb19bb3c",
+   "bytes": 3102570,
+   "last_modified": "Fri, 22 Nov 2024 22:59:02 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-2026_draw_supplement.pdf"
+  },
+  {
+   "id": "2025-2026-subsistence-supplement",
+   "title": "2025-2026 Alaska Subsistence Permit Hunt Supplement",
+   "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2025-2026_subsistence_supplement.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2025-2026",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T01:04:09Z",
+   "sha256": "3bc67c9881f3e9acbdb346eaf7953fbc283944d60ba508b035619f6c18d7dd13",
+   "bytes": 1202971,
+   "last_modified": "Mon, 28 Oct 2024 20:51:48 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-2026_subsistence_supplement.pdf"
+  },
+  {
+   "id": "2026-2027-draw-supplement",
+   "title": "2026-2027 Alaska Drawing Permit Hunt Supplement",
+   "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2026-2027-draw-supplement.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-04-01",
+   "last_fetched": "2026-12-04T13:30:27Z",
+   "sha256": "33a9756c22ce3529eaa2ddda216a8ae5d1211c51a023e5304d04c316a6d29cb4",
+   "bytes": 17516795,
+   "last_modified": "Fri, 03 Apr 2026 00:39:41 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027-draw-supplement.pdf"
+  },
+  {
+   "id": "2026-2027-subsistence-supplement",
+   "title": "2026-2027 Subsistence Permit Hunt Supplement (Tier I, Tier II, Community Harvest)",
+   "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2026-2027-subsistence-supplement.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "harvest"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2025-10-28",
+   "last_fetched": "2026-12-24T01:40:19Z",
+   "sha256": "1606f4fea221c03d634dc3a1fb29e1f7faaf8fe4feef36241f8afd6bcef2a66a",
+   "bytes": 1969699,
+   "last_modified": "Tue, 28 Oct 2025 00:06:22 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027-subsistence-supplement.pdf"
+  },
+  {
+   "id": "2027-2028-alaska-drawing-permit-hunt-supplement",
+   "title": "2027-2028 Alaska Drawing Permit Hunt Supplement",
+   "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2027-2028-draw-supplement.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "deadlines",
+    "fees",
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2027-2028",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-12-03",
+   "last_fetched": "2026-12-04T13:29:01Z",
+   "sha256": "95e39b256697aae9f3260f19f5121cb42b0b46607af67b99d96b351a6f2836ae",
+   "bytes": 20814827,
+   "last_modified": "Thu, 03 Dec 2026 22:00:27 GMT",
+   "release_window": {
+    "text": "Drawing results will be announced on the third Friday of February.",
+    "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2027-2028-draw-supplement.pdf"
+   },
+   "from": [
+    "source record",
+    "hand list"
+   ],
+   "file": "2027-2028-draw-supplement.pdf"
+  },
+  {
+   "id": "undersubscribed-2026-unit-22",
+   "title": "Undersubscribed 2026 Unit 22 hunts application (DB685, DB690, DM845)",
+   "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/undersubscribed-2026-unit-22.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-24T07:53:05Z",
+   "sha256": "c6b1bdac8db4912354e788b6ced0033b717ed6f8784d31dc2f097c55075eed56",
+   "bytes": 215359,
+   "last_modified": "Thu, 05 Mar 2026 23:33:33 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "undersubscribed-2026-unit-22.pdf"
+  },
+  {
+   "id": "adfg-alaska-gov-static-license-huntlicense-pdfs-winter2024results-wint",
+   "title": "adfg.alaska.gov/static/license/huntlicense/pdfs/winter2024results/winter-2024-draw-winners.pdf",
+   "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/winter2024results/winter-2024-draw-winners.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "adfg.alaska.gov/static/license/huntlicense/pdfs/winter2024results/winter-2024-draw-winners.pdf"
+  },
+  {
+   "id": "bog-soa-2026-12-02-acr",
+   "title": "Board of Game Dec 2, 2026 Agenda Change Requests Summary of Actions",
+   "url": "https://www.adfg.alaska.gov/static/regulations/regprocess/gameboard/pdfs/2026-2027/acr/soa-12.2.2026.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-24T07:53:02Z",
+   "sha256": "51adef9519b63664e716edcfdb510a1ed8ecb550cce7746b22cf5a658111426d",
+   "bytes": 315992,
+   "last_modified": "Thu, 03 Dec 2026 01:05:03 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "bog_soa_2026-12-02_acr.pdf"
+  },
+  {
+   "id": "bog-2026-2027-proposal-book",
+   "title": "2026-2027 Board of Game Proposal Book",
+   "url": "https://www.adfg.alaska.gov/static/regulations/regprocess/gameboard/pdfs/2026-2027/proposals/book-full.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T07:53:26Z",
+   "sha256": "70c726f2ddc1e20fa2cbff0403a75741bced69809349bfbc77bcaa0e3793264f",
+   "bytes": 10249254,
+   "last_modified": "Thu, 29 Oct 2026 18:53:30 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "bog_2026-2027_proposal_book.pdf"
+  },
+  {
+   "id": "bog-soa-2026-11-20-special",
+   "title": "Board of Game Nov 20, 2026 Special Meeting (Ambler Road) Summary of Actions",
+   "url": "https://www.adfg.alaska.gov/static/regulations/regprocess/gameboard/pdfs/2026-2027/special_11-20-26/soa-11.23.2026.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T07:53:00Z",
+   "sha256": "c4b35cdcbd1937313f7728a17af5bd3f6b989b6a697deca2773b80c16f7d1449",
+   "bytes": 150574,
+   "last_modified": "Mon, 23 Nov 2026 18:47:56 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "bog_soa_2026-11-20_special.pdf"
+  },
+  {
+   "id": "bog-soa-2026-07-22-special",
+   "title": "Alaska Board of Game, July 22-23, 2026 Special Meeting (Muskox, Archery, Ambler Road), Summary of Actions",
+   "url": "https://www.adfg.alaska.gov/static/regulations/regprocess/gameboard/pdfs/2026-2027/special_7-22-26/soa-final.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T14:47:34Z",
+   "sha256": "efb0884263879c013d2ec58695a82280d4792c98e2119802548e8a40a4e8b504",
+   "bytes": 228587,
+   "last_modified": "Mon, 28 Sep 2026 19:26:19 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "bog_soa_2026-07-22_special.pdf"
+  },
+  {
+   "id": "bog-2007-173-nonresident-drawing-permit-allocation-policy",
+   "title": "Alaska Board of Game finding 2007-173-BOG: Nonresident Drawing Permit Allocation Policy (162 Revised)",
+   "url": "https://www.adfg.alaska.gov/static/regulations/regprocess/gameboard/pdfs/findings/07173bog.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2007-03-12",
+   "last_fetched": "2026-12-04T13:35:39Z",
+   "sha256": "472a05c1f52ec56dbeea04f1bf77b38b6d4e1b5028b50f7d90fdbc54c2baea57",
+   "bytes": 39748,
+   "last_modified": "Sat, 25 Jun 2011 01:34:51 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "bog_2007-173_nonresident_drawing_permit_allocation_policy.pdf"
+  },
+  {
+   "id": "bog-2017-222-nonresident-hunter-allocation-policy",
+   "title": "Alaska Board of Game finding 2017-222-BOG: Nonresident Hunter Allocation Policy",
+   "url": "https://www.adfg.alaska.gov/static/regulations/regprocess/gameboard/pdfs/findings/17222.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2017",
+   "year": 2017,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2017-11-17",
+   "last_fetched": "2026-12-04T13:35:43Z",
+   "sha256": "8890d2c9383f52547fa19a039057a2831bdcbe0ce8e74ea2625d26362464c3cf",
+   "bytes": 106038,
+   "last_modified": "Mon, 04 Dec 2017 19:16:13 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "bog_2017-222_nonresident_hunter_allocation_policy.pdf"
+  },
+  {
+   "id": "2024-2025-bear-baiting-seasons-and-requirements",
+   "title": "Bear Baiting Seasons and Requirements (ADF&G, linked from the Hunting Regulations page)",
+   "url": "https://www.adfg.alaska.gov/static/regulations/wildliferegulations/pdfs/2024_2025_bear_baiting_seasons_and_requirements.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-06-27",
+   "last_fetched": "2026-12-23T21:24:43Z",
+   "sha256": "fcc79261dd2a63d4f49d998b1829131836a63d4fd17350d7268238d46e49a635",
+   "bytes": 366895,
+   "last_modified": "Thu, 27 Jun 2024 00:49:16 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024_2025_bear_baiting_seasons_and_requirements.pdf"
+  },
+  {
+   "id": "2026-2027-regpiece-deerid",
+   "title": "ADF&G hunting regulations page link: deerid.pdf",
+   "url": "https://www.adfg.alaska.gov/static/regulations/wildliferegulations/pdfs/deerid.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:44:33Z",
+   "sha256": "36143f49c8b24fa0c5835891f73ed0b787cf00f61c918f9f7ccb318ad1440c58",
+   "bytes": 343794,
+   "last_modified": "Mon, 29 Jun 2026 21:53:56 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027_regpiece_deerid.pdf"
+  },
+  {
+   "id": "adfg-alaska-gov-static-research-wildlife-speciesmanagementreports-pdfs",
+   "title": "adfg.alaska.gov/static/research/wildlife/speciesmanagementreports/pdfs/deer_2016_2026_smr_gmu_2.pdf",
+   "url": "https://www.adfg.alaska.gov/static/research/wildlife/speciesmanagementreports/pdfs/deer_2016_2026_smr_gmu_2.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "adfg.alaska.gov/static/research/wildlife/speciesmanagementreports/pdfs/deer_2016_2026_smr_gmu_2.pdf"
+  },
+  {
+   "id": "akleg-gov-basis-aac-asp-5-92-050",
+   "title": "akleg.gov/basis/aac.asp#5.92.050",
+   "url": "https://www.akleg.gov/basis/aac.asp#5.92.050",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "akleg.gov/basis/aac.asp#5.92.050"
+  },
+  {
+   "id": "akleg-5-aac-92-statewide-provisions",
+   "title": "Alaska Administrative Code 5 AAC 92 (Statewide Provisions), sections 5 AAC 92.001 - 92.990, print view from the Alaska Legislature's site",
+   "url": "https://www.akleg.gov/basis/aac.asp?media=print&secStart=5.92.001&secEnd=5.92.990",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T21:24:48Z",
+   "sha256": "9b2048f582b2f87952e739f995793cd16b37985c7a97ece23b5ddb9a4f5a3afb",
+   "bytes": 513046,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "akleg_5_AAC_92_statewide_provisions.html"
+  },
+  {
+   "id": "akleg-5-aac-92-050-required-permit-hunt-conditions",
+   "title": "Alaska Administrative Code 5 AAC 92.050, Required permit hunt conditions and procedures (print view from the Alaska Legislature's site)",
+   "url": "https://www.akleg.gov/basis/aac.asp?media=print&secStart=5.92.050&secEnd=5.92.050",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T14:10:50Z",
+   "sha256": "13656b5fbe9283a38769c7d2d2f2c93ceddca581550468042818983bb5efb5eb",
+   "bytes": 13497,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "akleg_5_AAC_92.050_required_permit_hunt_conditions.html"
+  },
+  {
+   "id": "akleg-as-16-05-330-430-licenses-fees-residency",
+   "title": "Alaska Statutes AS 16.05.330 - 16.05.430 (licenses, tags, fees, residency, hunting by nonresidents), print view from the Alaska Legislature's site",
+   "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=16.05.330&secEnd=16.05.430",
+   "type": "html",
+   "feeds": [
+    "fees",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T21:24:51Z",
+   "sha256": "9c1c5e17368a26fea24c4a9df072b5f6003aaccd1bc3381ce5079edd8fa4ef4b",
+   "bytes": 80491,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "akleg_AS_16.05.330-430_licenses_fees_residency.html"
+  },
+  {
+   "id": "akleg-as-16-05-407-408-nonresident-guide-requirement",
+   "title": "Alaska Statutes AS 16.05.407 and AS 16.05.408 (nonresident hunting with relative; guide requirement), print view from the Alaska Legislature's site",
+   "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=16.05.407&secEnd=16.05.408",
+   "type": "html",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T05:42:27Z",
+   "sha256": "7931ef132b690928c0d933e845cf662dbad0c9628ed17d62b706fcc485a004c4",
+   "bytes": 4677,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "akleg_AS_16.05.407-408_nonresident_guide_requirement.html"
+  },
+  {
+   "id": "gis-usfs-recreation-ak",
+   "title": "USFS EDW Recreation Opportunities, Alaska: campgrounds, trailheads, dispersed camping and cabin rentals",
+   "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0/query?where=markeractivity%20IN%20%28%27Campground%20Camping%27,%27Trailhead%27,%27Dispersed%20Camping%27,%27Horse%20Camping%27,%27Group%20Camping%27,%27Cabin%20Rentals%27%29&geometry=-180,51,-129,72&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=recareaname,forestname,markeractivity,open_season_start,open_season_end,recareaurl,openstatus&outSR=3338&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:38:41Z",
+   "sha256": "6f4ce91ede049a2431d0662ce81ac2db90b0998a58e1d2dcd8347c3eee0312d7",
+   "bytes": 122861,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_usfs_recreation_ak.geojson"
+  },
+  {
+   "id": "gis-usfs-wilderness-ak",
+   "title": "USFS EDW National Wilderness Areas (Forest Service wilderness), Alaska",
+   "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_Wilderness_01/MapServer/0/query?where=1%3D1&geometry=-180,51,-129,72&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=wildernessname,gis_acres,boundarystatus,wid&outSR=3338&geometryPrecision=1&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:38:26Z",
+   "sha256": "06aeb92ae15abba8d7e4023e638a5afa3dbf11f2fd6330c321307d86ea460106",
+   "bytes": 16680688,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_usfs_wilderness_ak.geojson"
+  },
+  {
+   "id": "arcgis-item-adfg-special-areas",
+   "title": "ArcGIS item record: Alaska wildlife Special Areas (eff 7/1/2026), owner alaskafishandgame",
+   "url": "https://www.arcgis.com/sharing/rest/content/items/67fd162568ed4e3aba27ca504353d878?f=json",
+   "type": "json",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-08",
+   "last_fetched": "2026-12-23T13:18:13Z",
+   "sha256": "db74dec7191ab9665e8f2d4e5618e7cc0f46916b953cc5ba0f70a2be12d51aa4",
+   "bytes": 8731,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "arcgis_item_adfg_special_areas.json"
+  },
+  {
+   "id": "adfg-special-areas-eff-2026-07-01",
+   "title": "Alaska wildlife Special Areas (eff 7/1/2026): Closed to Hunting, Closed to Trapping, Controlled Use and Management Areas (5 AAC 92.550), ADF&G",
+   "url": "https://www.arcgis.com/sharing/rest/content/items/67fd162568ed4e3aba27ca504353d878/data",
+   "type": "gis",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-08",
+   "last_fetched": "2026-12-23T13:18:15Z",
+   "sha256": "41fb69789675faad3500511d9fb6a4d4787860908e805358e2971646341e64d6",
+   "bytes": 4268838,
+   "last_modified": "Wed, 08 Jul 2026 23:11:09 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "adfg_special_areas_eff_2026-07-01.zip"
+  },
+  {
+   "id": "arcgis-item-adfg-gmu-subunits",
+   "title": "ArcGIS item record: AK Game Mgmt Units (eff 7/1/2025), owner alaskafishandgame (ADF&G Division of Wildlife Conservation)",
+   "url": "https://www.arcgis.com/sharing/rest/content/items/f1019b8731aa4ec4921501d035c7ba5e?f=json",
+   "type": "json",
+   "feeds": [],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-07-10",
+   "last_fetched": "2026-12-23T13:18:10Z",
+   "sha256": "98962a7c12fbbbeae7fbdf0944b8615110bec37eda4b19882d2f1f30787b5825",
+   "bytes": 16614,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "arcgis_item_adfg_gmu_subunits.json"
+  },
+  {
+   "id": "adfg-gmu-subunits-eff-2025-07-01",
+   "title": "AK Game Mgmt Units (eff 7/1/2025): Alaska Game Management Units and Subunits (shapefile), ADF&G",
+   "url": "https://www.arcgis.com/sharing/rest/content/items/f1019b8731aa4ec4921501d035c7ba5e/data",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-07-10",
+   "last_fetched": "2026-12-23T13:18:12Z",
+   "sha256": "483b0ee04069d4e2e5eac95c71972dcaa71c093873da90003ac07e6df3f180ff",
+   "bytes": 6598644,
+   "last_modified": "Thu, 10 Jul 2025 23:02:08 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "adfg_gmu_subunits_eff_2025-07-01.zip"
+  },
+  {
+   "id": "usgs-3dep-elev-stats-unit-1",
+   "title": "USGS 3DEP elevation statistics inside ADF&G Unit 1 (pixel 140 Web Mercator m) (one of 28 pages of this kind)",
+   "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/computeStatisticsHistograms",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:36:40Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 28
+  },
+  {
+   "id": "gis-blm-ak-sma-part-0",
+   "title": "BLM Alaska Administered Lands (SMA), OBJECTID 0-2000 (one of 155 pages of this kind)",
+   "url": "https://gis.blm.gov/akarcgis/rest/services/lands/BLM_AK_Administered_Lands_SMA/FeatureServer/0/query?where=OBJECTID%3E0%20AND%20OBJECTID%3C%3D2000&outFields=OBJECTID,AGENCY_NAME,ADMIN_AGENCY_CODE,ADMIN_UNIT_TYPE,ADMIN_UNIT_NAME,Date_Processed&outSR=3338&geometryPrecision=1&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:49:42Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 155
+  },
+  {
+   "id": "mapper-dnr-alaska-gov",
+   "title": "mapper.dnr.alaska.gov/",
+   "url": "https://mapper.dnr.alaska.gov/",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "mapper.dnr.alaska.gov/"
+  },
+  {
+   "id": "adfg-harvest-information",
+   "title": "ADFG Harvest Information",
+   "url": "https://secure.wildlife.alaska.gov/DWC/HarvestInformation",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T14:13:44Z",
+   "sha256": "551b1e1a773dd7375677ca75dc21af44f6cb1c856f59e2ff0ea46694244fc6fd",
+   "bytes": 75442,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record",
+    "hand list"
+   ],
+   "file": "AK_dwc_harvestinformation_landing.html"
+  },
+  {
+   "id": "ak-dwc-generalreport-bison-ry2025-110",
+   "title": "ADF&G Harvest General Reports: Harvest by Residency and by Residence Community, bison, regulatory year 2025, all units and hunts (one of 1111 pages of this kind)",
+   "url": "https://secure.wildlife.alaska.gov/DWC/HarvestInformation/GeneralReports/",
+   "type": "html",
+   "feeds": [
+    "harvest",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T05:48:18Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 1111
+  },
+  {
+   "id": "ak-dwc-generalreports-options-bison-ry2025",
+   "title": "ADF&G Harvest General Reports: list of summary reports, units and hunts offered for bison, regulatory year 2025 (one of 7 pages of this kind)",
+   "url": "https://secure.wildlife.alaska.gov/DWC/HarvestInformation/GeneralReports/Search",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:36:07Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 7
+  },
+  {
+   "id": "adfg-harvest-lookup",
+   "title": "ADFG Harvest Lookup",
+   "url": "https://secure.wildlife.alaska.gov/DWC/HarvestInformation/HarvestLookup",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T14:13:47Z",
+   "sha256": "7cdd108fcfe29b261eae4a1369e1ef27b2b9ccddb86f6e02be90cd09cca7f120",
+   "bytes": 85572,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record",
+    "hand list"
+   ],
+   "file": "AK_dwc_harvestlookup_form.html"
+  },
+  {
+   "id": "gis-fws-r7-nwr-names",
+   "title": "USFWS Alaska Region Realty, Conservation System Units, layer 0: FWS - National Wildlife Refuge (names only, no shapes)",
+   "url": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/FWS_R7_Realty_Conservation_System_Units_feature_layer/FeatureServer/0/query?where=1%3D1&outFields=NWRNAME,UNIT,SUB_UNIT,SUM_ACREAGE&returnGeometry=false&f=json",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:39:10Z",
+   "sha256": "044252805f4e4080d2d7917bc8152784bf0139c8916957f639eccbe12dc81188",
+   "bytes": 6385,
+   "last_modified": "Wed, 23 Dec 2026 01:11:59 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_fws_r7_nwr_names.json"
+  },
+  {
+   "id": "gis-fws-r7-nwr-wilderness",
+   "title": "USFWS Alaska Region Realty, Conservation System Units, layer 1: FWS - National Wildlife Refuge Wilderness",
+   "url": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/FWS_R7_Realty_Conservation_System_Units_feature_layer/FeatureServer/1/query?where=1%3D1&outFields=*&outSR=3338&geometryPrecision=1&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:38:20Z",
+   "sha256": "077df17e39e2f177f7960e514d7ead3876c2f72d54ebe2c39fb6ed56d36382ae",
+   "bytes": 15634785,
+   "last_modified": "Wed, 23 Dec 2026 01:11:34 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_fws_r7_nwr_wilderness.geojson"
+  },
+  {
+   "id": "gis-nps-akr-wilderness",
+   "title": "NPS Alaska Region AKR_WILDERNESS_PUBLIC, layer 1: AKR_BND_WILDERNESS_PY_PUBLIC (Congressionally-designated wilderness)",
+   "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/AKR_WILDERNESS_PUBLIC/FeatureServer/1/query?where=1%3D1&outFields=Name,Feat_Type,Year,Acre_Legis,Public_Law,Unit,Unit_Type,UnitCode,EditDate&outSR=3338&geometryPrecision=1&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T16:07:45Z",
+   "sha256": "28287bfce58d496dfd47b85095529ae08f4570fd43f87a7297e8657a0ce8d114",
+   "bytes": 5449090,
+   "last_modified": "Wed, 19 Nov 2025 18:36:21 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_nps_akr_wilderness.geojson"
+  },
+  {
+   "id": "gis-nifc-fires-2016on-1000ac-ak",
+   "title": "NIFC InterAgency Fire Perimeter History, Alaska (ak), fire year 2016 or later, 1,000 acres or more",
+   "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/InterAgencyFirePerimeterHistory_All_Years_View/FeatureServer/0/query?where=FIRE_YEAR_INT%3E%3D2016%20AND%20GIS_ACRES%3E%3D1000&geometry=-180,51,-129,72&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=INCIDENT,FIRE_YEAR_INT,GIS_ACRES,UNQE_FIRE_ID,AGENCY,SOURCE,MAP_METHOD&outSR=3338&geometryPrecision=1&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": "2016",
+   "year": 2016,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:38:29Z",
+   "sha256": "70307604d0eb34e9762f6bd3c5e4eed6f16c2cb79997a5195d918bed279ea487",
+   "bytes": 5906832,
+   "last_modified": "Wed, 22 Jul 2026 22:14:19 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_nifc_fires_2016on_1000ac_ak.geojson"
+  },
+  {
+   "id": "gis-nifc-fires-2016on-1000ac-ak-west-of-180",
+   "title": "NIFC InterAgency Fire Perimeter History, Alaska (ak_west_of_180), fire year 2016 or later, 1,000 acres or more",
+   "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/InterAgencyFirePerimeterHistory_All_Years_View/FeatureServer/0/query?where=FIRE_YEAR_INT%3E%3D2016%20AND%20GIS_ACRES%3E%3D1000&geometry=172,51,180,56&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=INCIDENT,FIRE_YEAR_INT,GIS_ACRES,UNQE_FIRE_ID,AGENCY,SOURCE,MAP_METHOD&outSR=3338&geometryPrecision=1&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": "2016",
+   "year": 2016,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:38:35Z",
+   "sha256": "40b10f59c070320b1ba439a3ef09af55d94856ef6a19bff2d7480e0deb688523",
+   "bytes": 98,
+   "last_modified": "Wed, 22 Jul 2026 22:14:19 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_nifc_fires_2016on_1000ac_ak_west_of_180.geojson"
+  },
+  {
+   "id": "gis-nifc-wfigs-fires-1000ac-ak",
+   "title": "NIFC WFIGS Interagency Fire Perimeters, Alaska (ak), 1,000 acres or more",
+   "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Interagency_Perimeters/FeatureServer/0/query?where=poly_GISAcres%3E%3D1000&geometry=-180,51,-129,72&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=poly_IncidentName,poly_GISAcres,attr_FireDiscoveryDateTime,poly_FeatureCategory,poly_IRWINID,attr_POOState,attr_IncidentTypeCategory&outSR=3338&geometryPrecision=1&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:38:34Z",
+   "sha256": "e20fb99179af734141a7f30468262c5e05260017d9b426a0e925b268476f7b07",
+   "bytes": 16018897,
+   "last_modified": "Wed, 23 Dec 2026 13:05:36 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_nifc_wfigs_fires_1000ac_ak.geojson"
+  },
+  {
+   "id": "gis-nifc-wfigs-fires-1000ac-ak-west-of-180",
+   "title": "NIFC WFIGS Interagency Fire Perimeters, Alaska (ak_west_of_180), 1,000 acres or more",
+   "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Interagency_Perimeters/FeatureServer/0/query?where=poly_GISAcres%3E%3D1000&geometry=172,51,180,56&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=poly_IncidentName,poly_GISAcres,attr_FireDiscoveryDateTime,poly_FeatureCategory,poly_IRWINID,attr_POOState,attr_IncidentTypeCategory&outSR=3338&geometryPrecision=1&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:38:37Z",
+   "sha256": "40b10f59c070320b1ba439a3ef09af55d94856ef6a19bff2d7480e0deb688523",
+   "bytes": 98,
+   "last_modified": "Wed, 23 Dec 2026 13:05:36 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_nifc_wfigs_fires_1000ac_ak_west_of_180.geojson"
+  },
+  {
+   "id": "census-cb-2024-us-state-500k",
+   "title": "US Census cartographic boundary file 2024, states, 1:500,000 (clipped to the shoreline)",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_500k.zip",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T16:24:57Z",
+   "sha256": "3e81cbb6cf5f60d9b01ef3e730afa14d61ce5f784252a0b33a696135e71447bc",
+   "bytes": 3242450,
+   "last_modified": "Thu, 10 Apr 2025 16:25:58 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "census_cb_2024_us_state_500k.zip"
+  },
+  {
+   "id": "census-tl-2024-02-place",
+   "title": "US Census TIGER/Line 2024 Alaska place (one of 32 pages of this kind)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/PLACE/tl_2024_02_place.zip",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T16:24:56Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": "Fri, 27 Jun 2025 20:04:01 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 32
+  }
+ ]
+}
