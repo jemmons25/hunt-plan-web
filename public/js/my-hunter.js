@@ -1,0 +1,169 @@
+// The hunter's home state, animals and points for /dashboard/ and /points/. They live where the Western planner and the
+// Hunt Explorer keep them: the first hunter and the species of the planner's profile (hp_western_profile, format
+// WHP-PROFILE) in this browser and, when signed in, in the account (PUT /api/profile { western }).
+//
+// Reading never changes anything. A change is made on a copy of the stored profile and touches only that field, so
+// other hunters, parties, saved hunts and settings stay. A profile this version can't read is never overwritten without
+// a copy of it being kept first (BACKUP); one written by a newer version is not written at all.
+import { LOCAL_PROFILE, pointInputs, sameNames, withPoint } from './western-plan-lib.js';
+
+export const BACKUP = 'hp_western_profile_backup';
+export const LOCAL_STATES = 'hp_dash_states';
+const FORMAT = 'WHP-PROFILE';
+const VERSION = 1;
+const copy = (x) => JSON.parse(JSON.stringify(x));
+const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
+
+/** The animals offered first, in the planner's own group words. */
+export const ANIMALS = [['deer', 'Deer'], ['elk', 'Elk'], ['pronghorn', 'Pronghorn'], ['moose', 'Moose'], ['bighorn sheep', 'Bighorn sheep'], ['mountain goat', 'Mountain goat'], ['bear', 'Bear'], ['turkey', 'Turkey'], ['bison', 'Bison'], ['mountain lion', 'Mountain lion'], ['javelina', 'Javelina']];
+
+/**
+ * What a stored text holds: { status, profile }. 'empty' (nothing stored), 'ok', 'newer' (made by a newer version: shown
+ * but never written) or 'broken' (not a profile: a copy is kept before anything is written).
+ */
+export function readStored(text) {
+  if (text === null || text === undefined || text === '' || text === 'null') return { status: 'empty', profile: null };
+  let v;
+  try { v = typeof text === 'string' ? JSON.parse(text) : text; } catch { return { status: 'broken', profile: null }; }
+  if (!isObj(v) || (v.format && v.format !== FORMAT)) return { status: 'broken', profile: null };
+  if (Number(v.version) > VERSION) return { status: 'newer', profile: v };
+  if (v.hunters !== undefined && !Array.isArray(v.hunters)) return { status: 'broken', profile: null };
+  return { status: 'ok', profile: v };
+}
+
+/** { home, species, points } of the first hunter; every missing part reads as "not entered". */
+export function choicesOf(profile) {
+  const h = profile && Array.isArray(profile.hunters) && isObj(profile.hunters[0]) ? profile.hunters[0] : {};
+  const prefs = (profile && isObj(profile.preferences) && profile.preferences) || {};
+  return {
+    home: /^[A-Z]{2}$/.test(h.home_state || '') ? h.home_state : '',
+    species: Array.isArray(prefs.species) ? prefs.species.filter((s) => typeof s === 'string') : [],
+    points: isObj(h.points) ? h.points : {},
+    nra: h.nonresident_alien === true,
+  };
+}
+
+/** True once a hunter has told us enough for a useful dashboard. */
+export const isSetUp = (c) => !!c.home && c.species.length > 0;
+
+/**
+ * The profile with a change made: { home, species, point: { st, system, species, value } }. `species` replaces the
+ * animals offered on this page and keeps any other the planner holds (doves, ducks). `blank` makes a new planner profile.
+ */
+export function withChoices(profile, change, blank) {
+  const next = profile ? copy(profile) : blank();
+  if (!Array.isArray(next.hunters)) next.hunters = [];
+  if (!isObj(next.hunters[0])) next.hunters[0] = blank().hunters[0];
+  const h = next.hunters[0];
+  if (change.home !== undefined) h.home_state = change.home || null;
+  if (change.species) {
+    if (!isObj(next.preferences)) next.preferences = blank().preferences;
+    const offered = new Set(ANIMALS.map(([k]) => k));
+    const kept = (Array.isArray(next.preferences.species) ? next.preferences.species : []).filter((s) => !offered.has(s));
+    next.preferences.species = [...new Set([...change.species, ...kept])];
+  }
+  if (change.point) { const p = change.point; h.points = withPoint(h.points, p.st, p.system, p.species || null, p.value); }
+  next.updated_utc = new Date().toISOString();
+  return next;
+}
+
+/** 'R', 'NR', or '' while the home state is not entered. */
+export const residencyIn = (c, st) => (c.nra ? 'NR' : !c.home ? '' : c.home === st ? 'R' : 'NR');
+
+/** The states to follow: the ones picked, else home, the planner's states and every state with points; else all. */
+export function statesToFollow(c, all, picked, planner) {
+  const known = (list) => (Array.isArray(list) ? list.filter((s) => all.some((x) => x.slug === s)) : []);
+  if (known(picked).length) return known(picked);
+  const own = all.filter((s) => s.st === c.home || c.points[s.st] || known(planner).includes(s.slug)).map((s) => s.slug);
+  return own.length ? own : all.map((s) => s.slug);
+}
+
+/** The point boxes for one state: [{ system, species, value, sameName? }]. With no home state, every system is shown. */
+export function boxesFor(state, c, wanted, matches, today) {
+  const covers = (sys) => !sys.only || !wanted.length || sys.only.some((s) => wanted.some((w) => matches(s, w)));
+  const meta = { st: state.st, planner: { point_systems: state.systems.filter(covers) } };
+  const res = residencyIn(c, state.st);
+  const lists = (res ? [res] : ['R', 'NR']).map((r) => pointInputs(meta, { points: c.points }, r, wanted, matches, today));
+  const seen = new Set();
+  const all = lists.flat().filter((x) => { const k = `${x.system.system_id}|${x.species}`; return !seen.has(k) && seen.add(k); });
+  // One balance for the whole system, but the planner may hold it once per animal: show it when they agree.
+  for (const x of all) {
+    const v = (c.points[state.st] || {})[x.system.system_id];
+    if (x.species === null && x.value === null && isObj(v)) { const n = [...new Set(Object.values(v))]; if (n.length === 1 && typeof n[0] === 'number') x.value = n[0]; }
+  }
+  return sameNames(all);
+}
+
+/** The separate balances of a state that keeps points per category (Nevada, Washington, Montana, Utah bear). */
+export function balanceBoxes(state, c, wanted, matches) {
+  const res = residencyIn(c, state.st);
+  const held = c.points[state.st] || {};
+  return (state.balances || []).filter((b) => (!res || !b.res || b.res === res) && (!wanted.length || wanted.some((w) => matches(b.group, w))))
+    .map((b) => { const v = (held[b.id] || {})[b.name]; return { system: { system_id: b.id, agency_name: '', kind: '' }, species: b.name, value: typeof v === 'number' ? v : null }; });
+}
+
+/** Points held, by state: [{ slug, name, items: [{ label, value }] }], only what was entered. */
+export function pointsHeld(states, c) {
+  return states.map((s) => {
+    const mine = isObj(c.points[s.st]) ? c.points[s.st] : {};
+    const items = Object.entries(mine).flatMap(([id, v]) => {
+      const sys = s.systems.find((x) => x.system_id === id);
+      const kind = sys ? sys.label || sys.agency_name : '';
+      const twice = (sp) => s.systems.filter((x) => (x.applies_to.species || []).includes(sp)).length > 1;
+      return isObj(v) ? Object.entries(v).map(([sp, n]) => ({ label: twice(sp) && kind ? `${sp}, ${kind.toLowerCase()}` : sp, value: n })) : [{ label: kind || id, value: v }];
+    }).filter((x) => typeof x.value === 'number');
+    return { slug: s.slug, name: s.name, items };
+  }).filter((s) => s.items.length);
+}
+
+/* ------------------------------------------------------------------ store -- */
+
+/**
+ * The one place that reads and writes. `io` = { get, set (localStorage), account: { load, save } | null, blank }.
+ * account.load() → { ok, western }; a failed load means nothing is ever written to the account.
+ */
+export function createStore(io) {
+  let stored = readStored(io.get(LOCAL_PROFILE));
+  let account = false;
+  let timer = null;
+  let waiting = null;
+  const push = (quick) => {
+    if (!waiting) return Promise.resolve({ ok: true });
+    const body = waiting;
+    waiting = null;
+    clearTimeout(timer);
+    return io.account.save(body, quick);
+  };
+  return {
+    status: () => stored.status,
+    choices: () => choicesOf(stored.profile),
+    profile: () => stored.profile,
+    signedIn: () => account,
+    /** The account's profile is the newer truth on every device; without one there, this browser's is used. */
+    async connect() {
+      if (!io.account) return { ok: true };
+      const r = await io.account.load();
+      if (!r.ok) return r;
+      account = true;
+      if (r.western) stored = readStored(r.western);
+      return { ok: true };
+    },
+    /** Saves here at once, and in the account soon after. onSaved({ where, ok, error }) hears about both. */
+    change(change, onSaved = () => {}) {
+      if (!account) stored = readStored(io.get(LOCAL_PROFILE)); // another tab may have changed it
+      if (stored.status === 'newer') { onSaved({ where: 'browser', ok: false, error: 'Your saved profile was made by a newer version of HuntPlan. Reload the page and try again.' }); return false; }
+      if (stored.status === 'broken') io.set(BACKUP, String(io.get(LOCAL_PROFILE)));
+      const next = withChoices(stored.profile, change, io.blank);
+      stored = { status: 'ok', profile: next };
+      const ok = io.set(LOCAL_PROFILE, JSON.stringify(next));
+      onSaved({ where: 'browser', ok, error: ok ? null : 'This browser blocks saving, so your entries last only until you leave this page.' });
+      if (account) {
+        waiting = next;
+        clearTimeout(timer);
+        timer = setTimeout(() => push(false).then((r) => onSaved({ where: 'account', ok: r.ok, error: r.error })), 500);
+      }
+      return true;
+    },
+    flush: () => push(true),
+  };
+}

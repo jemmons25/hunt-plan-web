@@ -28,7 +28,7 @@ try {
 // Section modules written by other areas, each exporting pages() → [{path, ...}]. Each is optional: a module
 // that does not exist yet is skipped, so the build works while they are written. Any other error is real and
 // stops the build. Their pages are added after this file's own; a duplicate path is skipped (first one wins).
-const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs'];
+const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs', './dashboard-pages.mjs'];
 const SECTIONS = [];
 const PROFILE = typeof process !== 'undefined' && process.env.HUNTPLAN_BUILD_PROFILE === '1'; // build.mjs profile output
 for (const spec of SECTION_MODULES) {
@@ -479,7 +479,7 @@ ${tourFeature(s)}
     'hunts/',
     `Hunt Finder: search hunts in ${finderStates.length} western states`,
     `Search ${fmtNum(T.hunts)} western hunts in ${finderStates.length} states at once by species, weapon, residency, season month, tags, deadline or official hunt code, from each wildlife agency’s own records.`,
-    `${pageHead('Hunt Finder', 'Find hunts in every western state', 'Search by the hunt code printed in the regulations, or filter and watch the charts redraw. Tap a month, a tag size or a species to narrow it down.')}
+    `${pageHead('Hunt Explorer', 'Find hunts in every western state', 'Search by the hunt code printed in the regulations, or filter and watch the charts redraw. Tap a month, a tag size or a species to narrow it down.')}
 <section class="section hf-page"><div class="wrap">
   <div id="hunt-finder" data-states='${esc(JSON.stringify(finderStates))}'>
     ${
@@ -508,7 +508,7 @@ ${CHART_ASSETS}`
     'Compare Hunts',
     'Compare up to four western hunts side by side: seasons on one calendar, tag numbers, land, residency, weapon and units, with draw odds for subscribers.',
     `${crumbs([['/', 'Home'], ['/hunts/', 'Hunt Finder'], ['/hunts/compare/', 'Compare']])}
-${pageHead('Hunt Finder', 'Compare hunts', 'Put up to four hunts side by side: seasons on one calendar, tags on one scale, and only the differences if you like.')}
+${pageHead('Hunt Explorer', 'Compare hunts', 'Put up to four hunts side by side: seasons on one calendar, tags on one scale, and only the differences if you like.')}
 <section class="section hf-page"><div class="wrap">
   <div id="compare" data-states='${esc(JSON.stringify(finderStates.map(({ slug, name, abbr, hasPoints, source, agency }) => ({ slug, name, abbr, hasPoints, source, agency }))))}'>
     <div class="empty-state">
