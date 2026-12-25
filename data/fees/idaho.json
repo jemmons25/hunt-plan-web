@@ -60,7 +60,18 @@
         "ID-NR-elk",
         "ID-NR-bear",
         "ID-NR-deer-dav",
-        "ID-NR-elk-dav"
+        "ID-NR-elk-dav",
+        "ID-R-bear-without-price-lock",
+        "ID-R-bear-with-price-lock",
+        "ID-R-junior-deer-without-price-lock",
+        "ID-R-junior-deer-with-price-lock",
+        "ID-R-junior-elk-without-price-lock",
+        "ID-R-junior-elk-with-price-lock",
+        "ID-R-junior-bear-without-price-lock",
+        "ID-R-junior-bear-with-price-lock",
+        "ID-NR-junior-deer",
+        "ID-NR-junior-elk",
+        "ID-NR-junior-bear"
       ],
       "draw_ids": [
         "ID-CH-1-2026",
@@ -100,7 +111,8 @@
         "ID-R-junior-hunting-10-17-yrs-without-price-lock",
         "ID-NR-combination-hunting-fishing",
         "ID-NR-hunting-includes-three-day-fishing",
-        "ID-NR-hunting-dav"
+        "ID-NR-hunting-dav",
+        "ID-NR-junior-mentored-hunting"
       ],
       "charged": "with application",
       "refundable_if_not_drawn": false,
@@ -134,7 +146,10 @@
         "ID-R-migratory-bird-hip-permit-with-price-lock",
         "ID-R-migratory-bird-hip-permit-without-price-lock",
         "ID-NR-migratory-bird-hip-permit",
-        "ID-NR-access-depredation-fee-for-jr-dav"
+        "ID-NR-access-depredation-fee-for-jr-dav",
+        "ID-R-access-depredation-fee-junior-without-price-lock",
+        "ID-R-access-depredation-fee-junior-with-price-lock",
+        "ID-NR-access-depredation-fee-junior"
       ],
       "charged": "not stated",
       "refundable_if_not_drawn": null,
@@ -161,7 +176,10 @@
         "ID-R-sage-grouse-without-price-lock",
         "ID-NR-sage-grouse",
         "ID-R-turkey-special-unit",
-        "ID-NR-turkey-special-unit"
+        "ID-NR-turkey-special-unit",
+        "ID-R-junior-turkey-without-price-lock",
+        "ID-R-junior-turkey-with-price-lock",
+        "ID-NR-junior-turkey"
       ],
       "charged": "not stated",
       "refundable_if_not_drawn": null,

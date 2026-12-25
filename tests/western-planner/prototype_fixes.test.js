@@ -73,11 +73,11 @@ test('(5) "no point systems loaded" and "no point system covers this hunt (reaso
   const empty = { ...bundles.MT, planner: { ...bundles.MT.planner, point_systems: [] } };
   const a = evaluateHunt(empty, hunt, { hunter: h, today: TODAY });
   assert.equal(a.point_system_why, 'no_systems_loaded');
-  assert.match(a.point_system_reason, /^MT's planner\.json has no point systems loaded$/);
+  assert.match(a.point_system_reason, /^HuntPlan has no point systems loaded for MT$/);
   const other = { ...bundles.MT, planner: { ...bundles.MT.planner, point_systems: bundles.MT.planner.point_systems.map((s) => ({ ...s, applies_to: { ...s.applies_to, draw_ids: ['MT-NOT-THIS-DRAW'], species: ['bison'] } })) } };
   const b = evaluateHunt(other, hunt, { hunter: h, today: TODAY });
   assert.equal(b.point_system_why, 'none_covers_hunt');
-  assert.match(b.point_system_reason, /^none of the \d+ point systems in MT's planner\.json covers this hunt's drawing/);
+  assert.match(b.point_system_reason, /^none of the \d+ point systems HuntPlan has for MT covers this hunt's drawing/);
   assert.ok(b.pools.some((r) => /no point system covers this hunt \(reason: none of the/.test(r.words || '')));
   assert.ok(!b.pools.some((r) => /records no point system for MT yet/.test(r.words || '')));
   assert.match(b.years_until.reason, /^No point system covers this hunt \(reason:/);

@@ -1,10 +1,10 @@
 {
   "repo": "jemmons25/ORHUNTPLAN",
   "repoUrl": "https://github.com/jemmons25/ORHUNTPLAN",
-  "ref": "claude/project-thread-6mtw2m",
-  "commit": "090d04fc35c1686bea7a85be5b3a9560bdf6624e",
-  "syncedAt": "2026-12-25T18:48:21.833Z",
-  "contentHash": "3689cd682df3220d14c8ee84b8127c9a58092e01eb63f356287f86d6881aeb14",
+  "ref": "wip/d2",
+  "commit": "9dbbb1dcc8edde42a5e1075644d8ef2742918a65",
+  "syncedAt": "2026-12-25T19:59:48.259Z",
+  "contentHash": "fc486a9fe86db82ad8d162dcfd8ca3386cee3719f6bce5fcdc4041e2dc449ee6",
   "states": [
     {
       "slug": "idaho",
@@ -17,7 +17,7 @@
       "appVersion": "1.0.0",
       "build": "1",
       "dataVersion": "id-2026.1-step5",
-      "verifiedAt": "2026-12-24",
+      "verifiedAt": "2026-12-25",
       "huntCount": 850,
       "huntsShownInApp": 813,
       "years": [
@@ -57,13 +57,13 @@
         "sources/idaho.json",
         "states/idaho/2026.json"
       ],
-      "contentHash": "8ae3d69ffb6954b7a7ae59d3f7057aee8cc60974c1123e5eca8060152563390e",
+      "contentHash": "466cc1325caf7e67fd02ae8e8eb6ccb4a7d08eeea5ef47200dadebb00ca44b3a",
       "origin": {
         "repo": "jemmons25/ORHUNTPLAN",
         "repoUrl": "https://github.com/jemmons25/ORHUNTPLAN",
-        "ref": "multi-state",
-        "commit": "b246335290f9444cbc4357bdd4eca1b1beee21bd",
-        "syncedAt": "2026-12-25T05:26:50.320Z"
+        "ref": "wip/d2",
+        "commit": "9dbbb1dcc8edde42a5e1075644d8ef2742918a65",
+        "syncedAt": "2026-12-25T19:59:48.259Z"
       }
     },
     {
@@ -115,13 +115,13 @@
         "sources/oregon.json",
         "states/oregon/2027.json"
       ],
-      "contentHash": "9d79a81b02348964e0862b411994e2aff6653fb05ebb16e1385b6ec443fbcbde",
+      "contentHash": "69524eef04be0295f18b1f4271b1f3f4ba10cbb70d6760fa6487563d909b1a3f",
       "origin": {
         "repo": "jemmons25/ORHUNTPLAN",
         "repoUrl": "https://github.com/jemmons25/ORHUNTPLAN",
-        "ref": "claude/project-thread-6mtw2m",
-        "commit": "090d04fc35c1686bea7a85be5b3a9560bdf6624e",
-        "syncedAt": "2026-12-25T18:48:21.833Z"
+        "ref": "wip/d2",
+        "commit": "9dbbb1dcc8edde42a5e1075644d8ef2742918a65",
+        "syncedAt": "2026-12-25T19:59:48.259Z"
       }
     }
   ]

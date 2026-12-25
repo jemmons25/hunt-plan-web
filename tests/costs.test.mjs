@@ -81,9 +81,8 @@ test('youth: the agency’s youth price, or null with the reason', { skip }, () 
   assert.equal(cost('washington', '1000', 'R', y).total, 34.87);
   assert.equal(cost('california', 'c', 'R', y).total, 59.4);
   const co = cost('colorado', 'ef011w4r', 'R', y);
-  assert.equal(co.total, null);
+  assert.equal(co.total, 31.76); // CPW's youth page: elk $20.30, small game $2.53, and the $8.93 application
   assert.ok(co.skipped.some((x) => /Habitat Stamp/.test(x.name)), 'the stamp is for ages 18 to 64');
-  assert.ok(co.unknown.some((u) => /no youth price/.test(u.reason)));
   const az = cost('arizona', '2001', 'R', y);
   assert.equal(az.lines.find((l) => l.item === 'license').amount, 5);
   assert.equal(az.lines.find((l) => l.item === 'tag').amount, null);

@@ -54,7 +54,11 @@
         "CO-QUAL-SPRINGTURKEY-R",
         "CO-QUAL-SPRINGTURKEY-NR",
         "CO-QUAL-FALLTURKEY-R",
-        "CO-QUAL-FALLTURKEY-NR"
+        "CO-QUAL-FALLTURKEY-NR",
+        "CO-QUAL-SMALLGAME-YOUTH-R",
+        "CO-QUAL-SPRINGTURKEY-YOUTH-R",
+        "CO-QUAL-SMALLGAME-YOUTH-NR",
+        "CO-QUAL-SPRINGTURKEY-YOUTH-NR"
       ],
       "charged": "with application",
       "refundable_if_not_drawn": false,
@@ -92,7 +96,15 @@
         "CO-TAG-DBS-R",
         "CO-TAG-DBS-NR",
         "CO-TAG-GOAT-R",
-        "CO-TAG-GOAT-NR"
+        "CO-TAG-GOAT-NR",
+        "CO-TAG-BEAR-YOUTH-R",
+        "CO-TAG-BEAR-YOUTH-NR",
+        "CO-TAG-DEER-YOUTH-R",
+        "CO-TAG-DEER-YOUTH-NR",
+        "CO-TAG-ELK-YOUTH-R",
+        "CO-TAG-ELK-YOUTH-NR",
+        "CO-TAG-PRONGHORN-YOUTH-R",
+        "CO-TAG-PRONGHORN-YOUTH-NR"
       ],
       "charged": "only if drawn",
       "refundable_if_not_drawn": null,
@@ -105,7 +117,12 @@
       "cost_ids": [
         "CO-2027-TURKEY-SPRING-R",
         "CO-2027-TURKEY-FALL-R",
-        "CO-2027-TURKEY-SPRING-FALL-NR"
+        "CO-2027-TURKEY-SPRING-FALL-NR",
+        "CO-2027-TURKEY-YOUTH-SPRING-R",
+        "CO-2027-TURKEY-YOUTH-FALL-R",
+        "CO-2026-TURKEY-YOUTH-R",
+        "CO-2027-TURKEY-YOUTH-SPRING-FALL-NR",
+        "CO-2026-TURKEY-YOUTH-NR"
       ],
       "charged": "only if drawn",
       "refundable_if_not_drawn": null,
