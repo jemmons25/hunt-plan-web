@@ -14,7 +14,7 @@ export const NAV = [
       [['/draw-odds/', '/tools/draw-odds/'], 'Draw Odds', 'Past draw results at your points'],
       [['/maps/', '/oregon/map/'], 'Maps', 'Units, land and hunts on a map'],
       ['/search/', 'Search', 'Ask for a hunt in plain words'],
-      [['/compare/', '/hunts/compare/'], 'Compare', 'Up to four hunts side by side'],
+      ['/compare/', 'Compare', 'Up to four hunts side by side'],
       ['/youth/', 'Youth hunting', 'Hunts and programs for young hunters'],
       ['/access/', 'Hunting access', 'Programs that open private land'],
       ['/states/', 'States', 'All 12 western states'],
@@ -24,6 +24,7 @@ export const NAV = [
     id: 'plan', label: 'Plan', items: [
       ['/plan/', 'Application Planner', 'What to apply for, when, and what it costs'],
       ['/points/', 'My Points', 'Your points in every state'],
+      ['/budget/', 'Budget', 'What a year of applications costs'],
       ['/calendar/', 'Calendar', 'Draws and seasons, month by month'],
       ['/five-year-plan/', 'Five-Year Plan', 'Oregon and Idaho, year by year'],
       ['/tools/', 'Tools', 'Second choice, target hunts and more'],
@@ -71,7 +72,7 @@ export function navFor(has) {
   }).filter(Boolean);
 }
 
-/** The link the page belongs to: the longest href the path starts with (/hunts/compare/ is Compare, not the Explorer). */
+/** The link the page belongs to: the longest href the path starts with (/oregon/map/ is Maps, not Oregon). */
 export function currentHref(groups, path) {
   const all = groups.flatMap((g) => (g.items ? g.items.map((x) => x.href) : [g.href]));
   return all.filter((h) => path.startsWith(h)).sort((a, b) => b.length - a.length)[0] || null;

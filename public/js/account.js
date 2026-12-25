@@ -7,6 +7,7 @@ import {
   safeNext, residencyFor, stateFromId, emptyHTML, fmtDate,
 } from './lib.js';
 import { parseWesternSavedId, fromWesternRow, nextDeadline, deadlinesFor } from './finder-core.js';
+import { importOffer, loadSaved, localSaved } from './hunt-saves.js';
 import { initStatePicks } from './state-picks.js';
 
 const accountRoot = document.getElementById('account-app');
@@ -34,7 +35,9 @@ async function initAccount(root) {
 
 function renderSignedOut(root, states, tab = 'in') {
   const next = safeNext(new URLSearchParams(location.search).get('next'), '');
+  const here = localSaved().length;
   root.innerHTML = `
+  ${here ? `<p class="callout"><strong>${here} saved ${here === 1 ? 'hunt is' : 'hunts are'} in this browser.</strong> Sign in or create an account and you can add ${here === 1 ? 'it' : 'them'} to it. <a href="/dashboard/">See ${here === 1 ? 'it' : 'them'} on your dashboard</a></p>` : ''}
   <div class="acct-auth">
     <div class="acct-tabs" role="tablist" aria-label="Sign in or create an account">
       <button type="button" role="tab" id="acct-tab-in" aria-controls="acct-panel-in">Sign in</button>
@@ -185,6 +188,7 @@ function renderSignedIn(root, me, states) {
     </section>
     <section id="saved" class="acct-section" aria-labelledby="saved-h">
       <h2 id="saved-h" class="acct-h2">Saved hunts</h2>
+      <div class="acct-import" hidden></div>
       <div class="acct-saved" aria-live="polite"><p class="small">Loading saved hunts…</p></div>
     </section>
     <section id="delete" class="acct-section acct-danger" aria-labelledby="delete-h">
@@ -210,6 +214,12 @@ function renderSignedIn(root, me, states) {
   }
   initHunters(root.querySelector('.acct-hunters'), states);
   initSaved(root.querySelector('.acct-saved'), states);
+  loadSaved().then((s) => importOffer(root.querySelector('.acct-import'), s, () => {
+    const old = root.querySelector('.acct-saved');
+    const box = old.cloneNode(false); // a fresh box, so the list's own listeners are not added twice
+    old.replaceWith(box);
+    initSaved(box, states);
+  }));
   initDelete(root.querySelector('#delete'));
   if (location.hash) focusEl(root.querySelector(location.hash.replace(/[^#\w-]/g, '')), { preventScroll: false });
 }

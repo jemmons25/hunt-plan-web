@@ -38,7 +38,7 @@ export function actionRow({ slug, st, huntId, record = null, planHref = null, re
   return `<div class="hunt-actions" role="group" aria-label="What you can do with this hunt" data-hunt-id="${esc(huntId)}" data-state="${esc(slug)}" data-st="${esc(st)}"${record ? ` data-record="${esc(record)}"` : ''}>
 ${APPLY_LINKS[slug] ? `<a class="btn btn-sm btn-accent" href="${esc(APPLY_LINKS[slug])}" rel="noopener">${draw ? 'Apply' : 'Buy'} on ${esc(agency)}’s site</a>` : ''}
 ${btn('save', 'Save')}${btn('compare', 'Compare')}${planHref ? a(planHref, 'Add to plan') : record ? btn('plan', 'Add to plan') : ''}${regs && regs.url ? a(pdfPage(regs.url, regs.page), 'Regulations') : ''}
-<p class="hunt-go small"><a data-go="compare" href="/hunts/compare/" hidden>See the hunts you’re comparing</a> <a data-go="plan" href="/plan/" hidden>Open the planner</a></p>
+<p class="hunt-go small"><a data-go="compare" href="/compare/" hidden>See the hunts you’re comparing</a> <a data-go="plan" href="/plan/" hidden>Open the planner</a></p>
 </div>`;
 }
 

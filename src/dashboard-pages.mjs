@@ -11,6 +11,8 @@ import { westernState } from './western-data.mjs';
 import { comingRules, dashData, pointStates } from './points-data.mjs';
 
 const STYLES = ['/app.css', '/hunts.css', '/dashboard.css'];
+// The dashboard's budget card draws the same bars as /budget/ (compare.css).
+const DASH_STYLES = ['/app.css', '/hunts.css', '/finder.css', '/charts.css', '/hunt-top.css', '/dashboard.css', '/compare.css'];
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const day = (iso) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const nameOf = (slug) => (STATES.find((s) => s.slug === slug) || {}).name || slug;
@@ -71,7 +73,8 @@ function dashboardBody(today) {
     </div>
   </div>
 </div></section>
-<script type="module" src="/js/dashboard.js"></script>`;
+<script type="module" src="/js/dashboard.js"></script>
+<script type="module" src="/js/charts-ui.js"></script>`;
 }
 
 /** One state on /points/: its system, its rule and where the official balance is. points.js adds the boxes. */
@@ -106,7 +109,7 @@ function pointsBody() {
 export function pages() {
   const today = new Date().toISOString().slice(0, 10);
   return [
-    { path: 'dashboard/', title: 'Your dashboard', description: 'Your next draw deadlines, points, saved hunts and plans across 12 western states, on one page. Works without an account.', body: dashboardBody(today), bodyClass: 'dash-page', styles: STYLES },
+    { path: 'dashboard/', title: 'Your dashboard', description: 'Your next draw deadlines, points, saved hunts and plans across 12 western states, on one page. Works without an account.', body: dashboardBody(today), bodyClass: 'dash-page', styles: DASH_STYLES },
     { path: 'points/', title: 'My Points: your preference and bonus points in every western state', description: 'Keep your preference and bonus points for 12 western states in one place, with one line on how each state’s points work and where the official balance is.', body: pointsBody(), bodyClass: 'points-page', styles: STYLES },
     { path: 'menu/', title: 'All pages', description: 'Every part of HuntPlan in one list: hunts, draw odds, maps, planner, points, deadlines and regulations.', body: (paths) => menuBody((h) => paths.has(h.replace(/^\//, ''))) },
   ];

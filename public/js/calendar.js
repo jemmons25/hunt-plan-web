@@ -6,6 +6,7 @@ import {
   FAMILIES, KIND_WORDS, RES_WORDS, coversSpecies, isFamily,
 } from './calendar-core.js';
 import { api, esc, getMe, listFrom, maybeSignedIn } from './lib.js';
+import { localSaved } from './hunt-saves.js';
 
 const $ = (id) => document.getElementById(id);
 const NOW = new Date();
@@ -208,15 +209,17 @@ function laterView() {
 async function loadMine() {
   let profile = readLocal('hp_western_profile');
   const settings = readLocal('hp_western_settings') || {};
-  let saved = [];
+  const ids = [];
   let note = '';
   const me = maybeSignedIn() ? await getMe() : null;
   if (me) {
     const [p, h] = await Promise.all([api('/api/profile'), api('/api/saved-hunts')]);
     if (p.ok && p.data && p.data.western) profile = p.data.western;
-    if (h.ok) saved = await savedHunts(listFrom(h.data, 'savedHunts').map((x) => x.huntId));
-    else note = 'Your saved hunts could not be read. Try again later.';
+    if (h.ok) ids.push(...listFrom(h.data, 'savedHunts').map((x) => x.huntId));
+    else note = 'The hunts saved in your account could not be read. Try again later.';
   }
+  // The hunts saved in this browser are part of the calendar too, signed in or not; each hunt once.
+  const saved = await savedHunts([...new Set([...ids, ...localSaved()])]);
   const abbr = Object.fromEntries(Object.entries(D.states).map(([s, x]) => [x.abbr, s]));
   const m = mineOf(profile, (Array.isArray(settings.states) ? settings.states : []).filter((s) => D.states[s]), abbr, saved);
   mine = { m, saved, note, me, events: saved.flatMap(savedEvents) };
@@ -250,7 +253,7 @@ function mineBox() {
   if (!S.mine || !mine) { box.innerHTML = S.mine ? '<p class="cal-none">Reading your states and hunts…</p>' : ''; return; }
   const st = Object.entries(mine.m.states).map(([s, r]) => `${D.states[s].name}${r ? ` (${r === 'R' ? 'resident' : 'nonresident'})` : ''}`);
   const undated = mine.saved.filter((h) => !h.seasons.some(([a, b]) => a && b)).length;
-  box.innerHTML = `<div class="callout cal-mybox"><p><strong>My calendar</strong> shows ${st.length ? `${esc(st.join(', '))}, ${mine.m.species.length ? esc(mine.m.species.join(', ')) : 'every species'}` : 'no states yet'}${mine.saved.length ? `, and the dates of ${plural(mine.saved.length, 'saved hunt')}` : ''}. <a href="/plan/">Change states and species</a></p>${undated ? `<p class="small">${plural(undated, 'saved hunt has', 'saved hunts have')} no full season dates printed.</p>` : ''}${mine.me ? (mine.note ? `<p class="small">${esc(mine.note)}</p>` : '') : '<p class="small"><a href="/account/?next=/calendar/%3Fmine%3D1">Sign in</a> to add the hunts you saved.</p>'}</div>`;
+  box.innerHTML = `<div class="callout cal-mybox"><p><strong>My calendar</strong> shows ${st.length ? `${esc(st.join(', '))}, ${mine.m.species.length ? esc(mine.m.species.join(', ')) : 'every species'}` : 'no states yet'}${mine.saved.length ? `, and the dates of ${plural(mine.saved.length, 'saved hunt')}` : ''}. <a href="/plan/">Change states and species</a></p>${undated ? `<p class="small">${plural(undated, 'saved hunt has', 'saved hunts have')} no full season dates printed.</p>` : ''}${mine.me ? (mine.note ? `<p class="small">${esc(mine.note)}</p>` : '') : `<p class="small">${mine.saved.length ? 'Your saved hunts are in this browser only.' : 'Save a hunt on its page to see its dates here.'} <a href="/account/?next=/calendar/%3Fmine%3D1">Sign in</a> to ${mine.saved.length ? 'keep them on every device' : 'add the hunts in your account'}.</p>`}</div>`;
 }
 
 /* --------------------------------------------------------------- drawing -- */

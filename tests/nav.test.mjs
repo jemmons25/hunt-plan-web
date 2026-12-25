@@ -14,23 +14,24 @@ test('the owner’s nine choices are all in the header', () => {
 });
 
 test('a page that is not in the build is left out, or its older page is used', () => {
-  const routes = new Set(['/hunts/', '/hunts/compare/', '/tools/draw-odds/', '/deadlines/', '/menu/']);
+  const routes = new Set(['/hunts/', '/compare/', '/tools/draw-odds/', '/deadlines/', '/menu/']);
   const has = (h) => routes.has(h);
   const g = navFor(has);
   const hunts = g.find((x) => x.id === 'hunts').items.map((x) => x.href);
-  assert.deepEqual(hunts, ['/hunts/', '/tools/draw-odds/', '/hunts/compare/']);
+  assert.deepEqual(hunts, ['/hunts/', '/tools/draw-odds/', '/compare/']);
   assert.ok(!g.some((x) => x.id === 'more'), 'a group with no page goes');
   const n = headerNav('/hunts/', has);
   for (const h of hrefs(n.main + n.quick + n.menuButton + n.search + menuBody(has))) assert.ok(has(h.replace(/#.*/, '')), h);
   assert.equal(n.search, '');
-  routes.add('/compare/'); routes.add('/search/');
+  routes.add('/search/');
   assert.ok(headerNav('/', has).main.includes('href="/compare/"'));
   assert.ok(headerNav('/', has).search.includes('aria-label="Search"'));
 });
 
 test('one current link: the longest match', () => {
-  const g = navFor((h) => h !== '/compare/');
-  assert.equal(currentHref(g, '/hunts/compare/'), '/hunts/compare/');
+  const g = navFor((h) => h !== '/maps/');
+  assert.equal(currentHref(g, '/compare/'), '/compare/');
+  assert.equal(currentHref(g, '/oregon/map/'), '/oregon/map/');
   assert.equal(currentHref(g, '/hunts/'), '/hunts/');
   assert.equal(currentHref(g, '/privacy/'), null);
   const n = headerNav('/deadlines/', every);
