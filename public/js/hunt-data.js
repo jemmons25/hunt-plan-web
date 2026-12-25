@@ -9,6 +9,7 @@
 import { api, getMe, isNum, fmtSeason, listFrom } from './lib.js';
 import { getAdapter } from '/engine/index.js';
 import { appOddsLabelFromTable, appResidency, hasAppRecord } from '/engine/common.js';
+import { unpackRows } from './pack.js';
 
 const cache = new Map();
 
@@ -41,14 +42,31 @@ export function loadStateHunts(slug) {
   return cache.get(slug);
 }
 
-async function load(slug) {
+/**
+ * The same for a list of hunts (Hunt Explorer, Search, Draw Odds): /data/w/<slug>/list.json, a small packed file without
+ * the long texts one hunt's own details show (src/list-emit.mjs). An older build without the file gives the full list.
+ */
+export function loadStateList(slug) {
+  const key = `list|${slug}`;
+  if (!cache.has(key)) cache.set(key, load(slug, { list: true }));
+  return cache.get(key);
+}
+const listFile = (slug) => getJSON(`/data/w/${encodeURIComponent(slug)}/list.json`);
+async function appListFile(slug) {
+  const d = await listFile(slug);
+  if (!d || !d.hunts || !d.details || !d.hunts.k) return null;
+  const details = unpackRows(d.details);
+  return { ...d, details: undefined, hunts: unpackRows(d.hunts).map((h, i) => ({ ...h, details: details[i] })) };
+}
+
+async function load(slug, { list = false } = {}) {
   const base = { state: slug, hunts: [], year: null, sources: {}, verifiedAt: null, entitled: false, access: null, error: null };
   const idx = await dataIndex();
   const years = idx && Array.isArray(idx[slug]) ? idx[slug] : null;
   if (idx && (!years || !years.length)) return { ...base, kind: 'coming-soon' };
   const year = years ? Math.max(...years) : null;
   const [pub, sources, access] = await Promise.all([
-    year ? getJSON(`/data/${slug}/${year}.json`) : null,
+    year ? (list ? appListFile(slug).then((d) => (d && d.year === year ? d : getJSON(`/data/${slug}/${year}.json`))) : getJSON(`/data/${slug}/${year}.json`)) : null,
     getJSON(`/data/sources/${slug}.json`),
     accessFor(slug),
   ]);
@@ -148,8 +166,8 @@ export function targetPointsFor(h, residency) {
 }
 
 /* ------------------------------------------------------------ western states -- */
-// The 10 western states (docs/WESTERN-DATA.md): the public Hunt Finder list is /data/w/<slug>/index.json (static,
-// loaded only when the state is picked); the Pro filter figures come from GET /api/w/finder?state=<slug>, asked
+// The 10 western states (docs/WESTERN-DATA.md): the public Hunt Finder list is /data/w/<slug>/list.json (static,
+// loaded only when the state is picked; the packed form of index.json, src/list-emit.mjs); the Pro filter figures come from GET /api/w/finder?state=<slug>, asked
 // for only when /api/me says the state is included (Access.western), never put in a public file.
 
 const westernCache = new Map();
@@ -163,12 +181,13 @@ export async function westernAccessFor(slug) {
 
 /**
  * One western state's Hunt Finder list. Resolves to { state, kind: 'ok' | 'coming-soon' | 'unavailable', index,
- * access, error }. `index` = { slug, st, agency, count, hunts: rows, deadlines: { <draw_id>: … } }.
+ * access, error }. `index` = { slug, st, agency, count, hunts: rows, earlier: rows, deadlines: { <draw_id>: … } }.
  */
 export function loadWesternIndex(slug) {
   if (!westernCache.has(slug)) {
     westernCache.set(slug, (async () => {
-      const [index, access] = await Promise.all([getJSON(`/data/w/${encodeURIComponent(slug)}/index.json`), westernAccessFor(slug)]);
+      const read = listFile(slug).then((d) => (d && d.hunts && d.hunts.k ? { ...d, hunts: unpackRows(d.hunts), earlier: unpackRows(d.earlier) } : getJSON(`/data/w/${encodeURIComponent(slug)}/index.json`)));
+      const [index, access] = await Promise.all([read, westernAccessFor(slug)]);
       if (!index || !Array.isArray(index.hunts)) {
         westernCache.delete(slug); // allow a retry
         return { state: slug, kind: 'unavailable', index: null, access, error: 'Data unavailable' };

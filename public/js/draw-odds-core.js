@@ -48,11 +48,10 @@ export function readQuery(params, slugs) {
   return { ...f, species: p.species, states: p.states, res: p.res === 'nonresident' ? 'nonresident' : '', home: p.home, pts: p.pts, held: p.held };
 }
 export const pageQuery = (f) => String(filtersToParams({ ...f, sort: 'code' }));
-/** The Hunt Explorer with the same choices, best chance first; the top bands also set its lowest-chance slider. */
-export function explorerHref(f, bandKey = null) {
-  const min = { all: '100', over50: '50', mid: '10' }[bandKey] || '';
-  return `/hunts/?${filtersToParams({ ...f, kind: 'draw', sort: 'chance', minChance: min })}`;
-}
+/** The Hunt Explorer with the same choices, best chance first, showing exactly the hunts of one bar (its `drew` filter). */
+export const explorerHref = (f, bandKey) => `/hunts/?${filtersToParams({ ...f, sort: 'chance', drew: bandKey })}`;
+/** A hunt's name for a list: Colorado names a hunt by its number, so the unit is said instead of the number twice. */
+export const namePlus = (F) => (F.name !== F.code ? `${F.name} · ${F.code}` : F.units && F.units.length ? `${F.code}, Unit${F.units.length > 1 ? 's' : ''} ${F.units.slice(0, 3).join(', ')}${F.units.length > 3 ? ' and more' : ''}` : F.code);
 
 /** The drawn hunts of one state this hunter may enter: [{ F, fit, band, few, tags, applicants }]. `st` = one loaded state. */
 export function rowsFor(st, f, { oddsFor = () => null, applicantsOf = () => null } = {}) {

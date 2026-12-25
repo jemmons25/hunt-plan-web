@@ -1,14 +1,13 @@
 // /draw-odds/ in the browser. Free: tags by hunt for the picked states. Pro (decided by the API, state by state): how
 // many hunts drew at the hunter's points, and tags against applicants. Loads the same files as the Hunt Explorer.
-import { api, esc, getMe } from './lib.js';
-import { appOddsFor, loadStateHunts, loadWesternFinderPaid, loadWesternIndex } from './hunt-data.js';
-import { fromAppHunt, fromWesternRow } from './finder-core.js';
+import { esc, getMe } from './lib.js';
+import { loadStateList, loadWesternFinderPaid, loadWesternIndex } from './hunt-data.js';
+import { fromAppHunt, fromWesternRow, pointsProblem } from './finder-core.js';
 import { createHunterStore } from './finder-hunter.js';
-import { appModel } from './odds-model.js';
-import { ownYearResult } from './hunt-detail.js';
+import { appApplicants, drawRows } from './draw-odds-app.js';
 import { pctText } from './huntpage-charts.js';
 import { barList, chartCard } from './charts.js';
-import { BANDS, byResult, countBands, explorerHref, pageQuery, readQuery, rowsFor, scatterOf, seasonRows, ticks } from './draw-odds-core.js';
+import { BANDS, byResult, countBands, explorerHref, namePlus, pageQuery, readQuery, rowsFor, scatterOf, seasonRows, ticks } from './draw-odds-core.js';
 
 const root = document.getElementById('draw-odds');
 const form = document.getElementById('do-form');
@@ -29,6 +28,7 @@ let rows = [];
 let loaded = [];
 let points = [];
 let seq = 0;
+let bad = pointsProblem(new URLSearchParams(location.search).get('pts')); // typed points that can't be used are said, never dropped
 
 /* ------------------------------------------------------------- loading -- */
 
@@ -43,7 +43,7 @@ async function load(slug) {
     const { list, last } = seasonRows(w.index.hunts, paid && paid.ok ? paid.hunts : null);
     return { ...s, info, last, records: list.map((r) => fromWesternRow(r, w.index, info)), entitled: !!(paid && paid.ok), missed: !!(paid && !paid.ok), paid: paid && paid.ok ? paid.hunts : null };
   }
-  const r = await loadStateHunts(slug);
+  const r = await loadStateList(slug);
   if (r.kind !== 'ok') return { ...s, failed: true, records: [] };
   const info = { slug, name: s.name, agency: s.agency, hasPoints: s.hasPoints };
   return { ...s, info, year: r.hunts[0] && r.hunts[0].year, records: r.hunts.map((h) => fromAppHunt(h, info)), entitled: !!r.entitled, paid: null };
@@ -54,39 +54,12 @@ async function get(slug) {
   if (v.failed || v.missed) cache.delete(slug);
   return v;
 }
-/** Oregon's list leaves out who applied: the same figures the Draw Odds tool reads, asked for after the first chart. */
-async function appApplicants(st) {
-  if (st.counts) return false;
-  st.counts = {};
-  const r = await api(`/api/hunts?${new URLSearchParams({ state: st.slug, year: st.year, view: 'tools' })}`);
-  if (!r.ok || !r.data || !r.data.paid || !Array.isArray(r.data.hunts)) return false;
-  for (const h of r.data.hunts) {
-    const m = appModel(ownYearResult({ ...h, year: st.year }), { st: st.abbr });
-    st.counts[h.huntCode] = Object.fromEntries(m.groups.map((g) => [g.res, g.years[0]]));
-  }
-  return true;
-}
-const applicantsOf = (st) => (F, res) => {
-  const c = st.counts && st.counts[F.raw && F.raw.huntCode];
-  const y = c && (c[res === 'nonresident' ? 'NR' : 'R'] || c.both);
-  if (y) return y.applicants;
-  const a = F.raw && F.raw.applicants;
-  return a && isNum(a[res]) ? a[res] : null;
-};
-/** The app's label rounds a level into "0%" now and then where somebody drew: the level's own row settles it. */
-function settle(st, r) {
-  if (r.band !== 'nobody' || !st.counts) return r;
-  const y = (st.counts[r.F.raw.huntCode] || {})[r.res === 'nonresident' ? 'NR' : 'R'];
-  const l = y && y.levels.find((x) => x.at === r.fit.points);
-  return l && l.drawn > 0 ? { ...r, band: 'under10', settled: `${n(l.drawn)} of ${n(l.applicants)} drew at this level` } : r;
-}
-
 /* ------------------------------------------------------------- drawing -- */
 
 const result = (r) => (r.settled ? r.settled : r.fit && r.fit.under ? 'Under 1% (printed “<1”)' : r.fit && isNum(r.fit.pct) && r.band !== 'none' ? `${pctText(r.fit.pct, r.fit.drawn, 1)} drew` : 'No figure');
 function line(r) {
   const s = bySlug[r.F.slug];
-  return `<li><a href="${esc(r.F.href || `/${r.F.slug}/hunts/${encodeURIComponent(r.F.urlCode || r.F.code)}/`)}"><strong>${esc(r.F.name)}</strong><span class="small">${esc(s.name)} · ${esc(r.F.code)}${r.F.weaponText ? ` · ${esc(r.F.weaponText)}` : ''}</span></a><p><b>${esc(result(r))}</b>${r.few ? ' <span class="chip chip-sm">Few applicants</span>' : ''}<span class="small">${esc((r.fit && r.fit.words) || '')}</span></p></li>`;
+  return `<li><a href="${esc(r.F.href || `/${r.F.slug}/hunts/${encodeURIComponent(r.F.urlCode || r.F.code)}/`)}"><strong>${esc(r.F.name === r.F.code ? namePlus(r.F) : r.F.name)}</strong><span class="small">${esc(s.name)}${r.F.name === r.F.code ? '' : ` · ${esc(r.F.code)}`}${r.F.weaponText ? ` · ${esc(r.F.weaponText)}` : ''}</span></a><p><b>${esc(result(r))}</b>${r.few ? ' <span class="chip chip-sm">Few applicants</span>' : ''}<span class="small">${esc((r.fit && r.fit.words) || '')}</span></p></li>`;
 }
 
 function bandsHtml(c) {
@@ -139,7 +112,7 @@ function freeHtml(locked, me) {
   const names = locked.map((s) => s.name).join(', ');
   const bars = all.length ? chartCard({
     title: 'Free: hunts with the most tags', sub: `${names}. ${hunts(all.length)} with a printed tag number.`, level: 'h2',
-    body: barList(all.slice(0, 15).map((r) => ({ label: `${r.F.name} · ${r.F.code} (${bySlug[r.F.slug].name})`, value: r.tags, href: r.F.href || `/${r.F.slug}/hunts/${encodeURIComponent(r.F.urlCode || r.F.code)}/`, tip: `${r.F.name}: ${n(r.tags)} ${r.tagsFor}` }))),
+    body: barList(all.slice(0, 15).map((r) => ({ label: `${namePlus(r.F)} (${bySlug[r.F.slug].name})`, value: r.tags, href: r.F.href || `/${r.F.slug}/hunts/${encodeURIComponent(r.F.urlCode || r.F.code)}/`, tip: `${r.F.name}: ${n(r.tags)} ${r.tagsFor}` }))),
     note: 'Tags alone don’t say how hard a hunt is to draw.',
   }) : '<p class="ox-one">No printed tag numbers for these choices.</p>';
   return `<section class="pro-lock" aria-labelledby="do-lock"><div class="pro-lock-head"><span class="pill pill-pro">Pro</span><h2 id="do-lock">See what drew in ${esc(names)}</h2></div><ul class="checks"><li>How many hunts everyone drew, half drew or nobody drew at your points</li><li>The list behind every bar, with the agency’s own counts</li><li>Tags against applicants for every hunt, to find the ones fewer people want</li></ul><p class="pro-lock-cta"><a class="btn btn-accent" href="/pricing/">See plans</a>${me ? '' : '<a class="btn btn-ghost" href="/account/">Sign in</a>'}<span>${me ? 'Your account does not include these states yet.' : 'Already have Pro in the app? Sign in to use it here.'}</span></p></section>${bars}`;
@@ -150,11 +123,11 @@ function draw() {
   const open = loaded.filter((s) => s.entitled);
   const locked = loaded.filter((s) => !s.entitled && !s.failed && !s.missed);
   const failed = loaded.filter((s) => s.failed || s.missed);
-  rows = open.flatMap((st) => rowsFor(st, f, { oddsFor: (F, res, pts) => appOddsFor(F.slug, F.raw, res, pts || 0), applicantsOf: applicantsOf(st) }).map((r) => settle(st, r)));
+  rows = open.flatMap((st) => drawRows(st, f));
   const html = [];
   if (!f.states.length) html.push('<p class="callout">Pick one or more states to start.</p>');
   if (failed.length) html.push(`<p class="callout">${esc(failed.map((s) => s.name).join(', '))} could not be loaded. <button type="button" class="btn btn-ghost btn-sm" data-do="again">Try again</button></p>`);
-  for (const s of open.filter((x) => x.last.has(f.species))) html.push(`<p class="callout">${esc(s.name)} gave this season’s hunts new numbers. The results here are for its ${esc(s.last.get(f.species))} hunts, which the Hunt Explorer does not list.</p>`);
+  for (const s of open.filter((x) => x.last.has(f.species))) html.push(`<p class="callout">${esc(s.name)} gave this season’s hunts new numbers. The results here are for its ${esc(s.last.get(f.species))} hunts.</p>`);
   if (open.length) html.push(rows.length ? `${bandsHtml(countBands(rows))}${listHtml()}${scatterHtml()}` : `<p class="callout">No drawn ${esc(f.species)} hunts in ${esc(open.map((s) => s.name).join(', '))} for ${f.res === 'nonresident' ? 'a nonresident' : 'this residency'}.</p>`);
   if (locked.length) html.push(freeHtml(locked, draw.me));
   root.innerHTML = html.join('');
@@ -181,16 +154,24 @@ function writeForm() {
   form.elements.who.value = f.home || (f.res === 'nonresident' ? 'NR' : 'R');
   form.elements.pts.value = f.pts;
   for (const c of form.querySelectorAll('[name="states"]')) c.checked = f.states.includes(c.value);
+  sayBad();
   const held = Object.keys(f.held).length;
   const note = form.querySelector('.do-held');
   note.hidden = !held;
   note.innerHTML = held ? 'Points you saved for a state in <a href="/points/">My Points</a> are used there instead. <button type="button" class="btn btn-ghost btn-sm" data-do="drop">Use this number everywhere</button>' : '';
 }
+function sayBad() {
+  const p = form.querySelector('.do-bad');
+  p.hidden = !bad;
+  p.firstElementChild.textContent = bad;
+}
 function readForm() {
   const E = form.elements;
   const who2 = E.who.value;
   const t = E.pts.value.trim();
-  f = { ...f, species: E.species.value, home: /^[A-Z]{2}$/.test(who2) && who2 !== 'NR' ? who2 : '', res: who2 === 'NR' ? 'nonresident' : '', pts: /^\d{1,2}(\.\d{1,2})?$/.test(t) ? t : '', states: [...form.querySelectorAll('[name="states"]:checked')].map((c) => c.value) };
+  bad = pointsProblem(t);
+  sayBad();
+  f = { ...f, species: E.species.value, home: /^[A-Z]{2}$/.test(who2) && who2 !== 'NR' ? who2 : '', res: who2 === 'NR' ? 'nonresident' : '', pts: bad ? '' : t && String(Number(t)), states: [...form.querySelectorAll('[name="states"]:checked')].map((c) => c.value) };
   band = null; shown = PAGE; pick = null;
 }
 

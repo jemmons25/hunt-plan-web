@@ -7,7 +7,7 @@
 // tested by EXTRA_TESTS under the same rule: a figure the agency doesn't publish is counted and offered, never dropped.
 
 import {
-  BIG_GAME_GROUPS, MONTH_LABELS, PAID_FILTERS, WEAPONS, WEAPON_WORDS, addDays, applyFilters, bareUnit, deadlinesFor, emptyFilters, filtersToParams, normCode, searchRows,
+  BIG_GAME_GROUPS, MONTH_LABELS, PAID_FILTERS, POINTS_MAX, WEAPONS, WEAPON_WORDS, addDays, applyFilters, bareUnit, deadlinesFor, emptyFilters, filtersToParams, normCode, notListed, searchRows,
 } from './finder-core.js';
 import { closedTo, noDrawing } from './finder-fit.js';
 import { US_STATES } from './western-plan-lib.js';
@@ -32,6 +32,9 @@ const STATE_NAMES = Object.keys(ABBR_OF_NAME).sort((a, b) => b.length - a.length
 const ABBRS = US_STATES.map(([st]) => st.toLowerCase()).join('|');
 const stateOf = (word) => { const w = word.toLowerCase().replace(/\s+/g, ' ').trim(); return ABBR_OF_NAME[w] || US_STATES.find(([, n]) => n.toLowerCase().replace(/ /g, '') === w.replace(/ /g, ''))?.[0] || (NAME_OF_ABBR[w.toUpperCase()] ? w.toUpperCase() : null); };
 // Short words that are also state abbreviations ("elk or deer", "in October", "show me", "hi", "ok", "id").
+// Letters nobody means as a word: "elk tx" names a state HuntPlan doesn't cover.
+const PLAIN_ST = new Set(['tx', 'fl', 'ny', 'nj', 'nh', 'nc', 'sc', 'nd', 'sd', 'ks', 'ky', 'tn', 'vt', 'wv', 'ct', 'mn']);
+const PLACES = '(alberta|british\\s+columbia|saskatchewan|manitoba|ontario|quebec|yukon|newfoundland|nova\\s+scotia|new\\s+brunswick|canada|mexico|africa|new\\s+zealand|europe)';
 const EVERYDAY = new Set(['or', 'in', 'me', 'hi', 'ok', 'id', 'co', 'la', 'de', 'oh', 'pa', 'al', 'ma', 'mo', 'ms', 'md', 'mi', 'ga', 'ar', 'va', 'ct', 'sc', 'nc', 'sd', 'nd', 'ne', 'nj', 'nh', 'ny', 'ri', 'tn', 'tx', 'vt', 'wi', 'wv', 'il', 'ia', 'ks', 'ky', 'fl', 'mn', 'dc']);
 
 const NUM_WORDS = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, sixty: 60, ninety: 90 };
@@ -150,6 +153,7 @@ alaska arizona california colorado idaho montana nevada oregon utah washington w
 export function buildLex(records, { complete = true } = {}) {
   const codes = new Map(); // normCode → Set of slugs
   const units = new Map(); // bareUnit → Set of slugs
+  const printed = new Set(); // unit numbers with their zeros in front as the agency prints them ("061")
   const cats = new Map();
   const phrases = new Set();
   const put = (m, k, v) => { if (k) (m.get(k) || m.set(k, new Set()).get(k)).add(v); };
@@ -159,6 +163,7 @@ export function buildLex(records, { complete = true } = {}) {
     for (const c of F.codes) put(codes, c, F.slug);
     for (const u of F.units) {
       put(units, bareUnit(u), F.slug);
+      printed.add(u.toLowerCase().replace(/^(gmu|unit|hd|zone|area)s?\s+/, ''));
       if (/[a-z]{3}/i.test(u) && /\s/.test(u)) phrases.add(u.toLowerCase());
     }
     if (F.category) put(cats, words(F.category), `${F.slug}|${F.category}`);
@@ -170,7 +175,7 @@ export function buildLex(records, { complete = true } = {}) {
   const plain = /^(?:elk|deer|mule|white|tailed|black|antelope|pronghorn|bear|moose|sheep|goat|wolf|lion|bison|turkey|wild|mountain|bighorn|desert|rocky|california|either|sex|any|antlered|antlerless|bull|buck|ram|ewe|cow|doe|fall|spring|general|season|seasons|statewide|hunt|controlled|youth|junior|only|archery|muzzleloader|rifle|early|late|and|or|the|hunters|resident|nonresident|geese|goose|ducks|swan|grouse|legal|weapon|area|region|unit|zone|deer|\d+)$/;
   const traps = [...phrases].filter((p) => / /.test(p) && trap.test(p) && p.split(/[^a-z0-9]+/).some((w) => w && !plain.test(w)) && !/[:;(]/.test(p)).sort((a, b) => b.length - a.length);
   for (const p of phrases) if (/^(?:elk|deer|goat|sheep) area \d+$/.test(p)) traps.unshift(p);
-  return { codes, named, units, cats, traps, records, complete };
+  return { codes, named, units, printed, cats, traps, records, complete };
 }
 const words = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
@@ -238,7 +243,8 @@ function flatten(q) {
 
 /**
  * Read a search. opts: { today: 'YYYY-MM-DD', lex: buildLex() or null, dates: { from, to } from the page's date boxes }.
- * → { q, f, x, chips: [{ id, label, spans, pro }], unknown: [words], notes: [text], sort, fixed: corrected text | null }
+ * → { q, f, x, chips: [{ id, label, spans, pro }], unknown: [words], notes: [text or { text, href, link }], sort, fixed: corrected text | null,
+ *     nothing: true when no word narrows the hunts, outside: [places HuntPlan doesn't cover, when no covered state is named], inside: the text without them }
  */
 export function parseQuery(text, { today = '2026-01-01', lex = null, dates = null } = {}) {
   const whole = String(text ?? '').normalize('NFC').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, ' ');
@@ -266,8 +272,18 @@ export function parseQuery(text, { today = '2026-01-01', lex = null, dates = nul
       if (fn(m, span) !== false) hide(...span);
     }
   };
-  const done = () => ({ q, f, x, chips: chips.filter((c) => c.label), unknown, notes: [...new Set(notes)], sort, fixed: null });
+  const done = () => ({ nothing: false, outside: [], inside: q, q, f, x, chips: chips.filter((c) => c.label), unknown, notes: [...new Set(notes)], sort, fixed: null });
   const unknown = [];
+  const outside = new Set(); // places named that HuntPlan doesn't cover
+  const outsideAt = [];
+  /** "0100" where every agency prints "100": not the same number, so it is offered, never swapped in. */
+  const padded = (t) => /^0\d/.test(t) && lex && !lex.printed.has(t.toLowerCase()) && lex.units.has(bareUnit(t));
+
+  /* Page code pasted into the box says nothing about hunts: none of it is read, least of all its numbers. */
+  for (const m of q.matchAll(/<script\b[\s\S]*?(?:<\/script\s*>|$)|<\/?[a-z!][^>]*>?|\b(?!units?\b|gmu\b)[a-z_.]+\((?:[\d'"`][^)]*)?\)/gi)) {
+    hide(m.index, m.index + m[0].length);
+    unknown.push({ t: m[0].slice(0, 40), at: [m.index, m.index + m[0].length] });
+  }
 
   /* A hunt number by itself. */
   const setCode = (code, span) => {
@@ -282,7 +298,8 @@ export function parseQuery(text, { today = '2026-01-01', lex = null, dates = nul
     const close = [...new Set(lex.records.filter((F) => F.codes.some((c) => c !== n && zeros(c) === zeros(n))).map((F) => F.code))].slice(0, 4);
     if (!hit && ![...lex.codes.keys()].some((c) => c.startsWith(n))) notes.push(`No hunt number ${f.code.toUpperCase()} in the hunts searched.${close.length ? '' : ' Check the number in the agency’s regulations.'}`);
     if (close.length) notes.push(`Different hunt, same number apart from zeros in front: ${close.join(', ')}.`);
-    if (/^\d+[a-z]?$/i.test(f.code) && lex.units.has(bareUnit(f.code))) notes.push(`${f.code.toUpperCase()} is also a unit. For the unit, search “unit ${f.code.toUpperCase()}”.`);
+    if (padded(f.code)) notes.push(`No agency prints a unit ${f.code}. Did you mean unit ${bareUnit(f.code)}? Search “unit ${bareUnit(f.code)}”.`);
+    else if (/^\d+[a-z]?$/i.test(f.code) && lex.units.has(bareUnit(f.code))) notes.push(`${f.code.toUpperCase()} is also a unit. For the unit, search “unit ${f.code.toUpperCase()}”.`);
   };
   const all = normCode(q);
   if (lex && lex.codes.has(all) && (/\d/.test(all) || lex.named.has(q.trim().toLowerCase())) && !(all.length === 2 && NAME_OF_ABBR[all])) { setCode(q.trim(), [0, q.length]); return done(); }
@@ -351,7 +368,7 @@ export function parseQuery(text, { today = '2026-01-01', lex = null, dates = nul
   });
   take(`${DL}\\s+(?:coming\\s+up\\s+)?soon|clos(?:es|ing)\\s+soon|(?:up\\s*coming|approaching)\\s+deadlines?`, (m, s) => { f.deadline = '30'; chip('dl', 'Deadline in the next 30 days', s); });
   take('(?:(?:the\\s+)?(?:next|soonest|earliest|closest)\\s+deadlines?(?:\\s+first)?|deadlines?\\s+first|(?:sort(?:ed)?\\s+)?by\\s+deadline)', (m, s) => { sort = 'deadline'; chip('sort', 'Next deadline first', s); });
-  take("(?:(?:that\\s+(?:is|are)\\s+|which\\s+are\\s+)?still\\s+open(?:\\s+(?:to\\s+apply|for\\s+applications?))?|(?:i\\s+)?can\\s+still\\s+apply(?:\\s+for)?|still\\s+(?:taking|accepting)\\s+applications?|open\\s+(?:to\\s+apply|for\\s+applications?|applications?)|applications?\\s+(?:(?:is|are)\\s+)?(?:still\\s+)?open|apply\\s+(?:for\\s+)?(?:right\\s+)?now|not\\s+(?:yet\\s+)?closed|(?:deadline\\s+)?(?:has\\s*n'?t|not)\\s+passed|(?<!seasons?\\s+)open\\s+(?:right\\s+)?now)", (m, s) => setDl(today, null, s, 'Applications still open'));
+  take("(?:(?:that\\s+(?:is|are)\\s+|which\\s+are\\s+)?still\\s+open(?:\\s+(?:to\\s+apply|for\\s+applications?))?|(?:i\\s+)?can\\s+still\\s+apply(?:\\s+for)?|still\\s+(?:taking|accepting)\\s+applications?|(?:draws?|drawings?)\\s+(?:(?:that\\s+)?(?:is|are)\\s+)?(?:still\\s+)?open(?:\\s+(?:right\\s+)?now)?|open\\s+(?:to\\s+apply|for\\s+applications?|applications?)|applications?\\s+(?:(?:is|are)\\s+)?(?:still\\s+)?open(?:\\s+(?:right\\s+)?now)?|apply\\s+(?:for\\s+)?(?:right\\s+)?now|not\\s+(?:yet\\s+)?closed|(?:deadline\\s+)?(?:has\\s*n'?t|not)\\s+passed)", (m, s) => { setDl(today, null, s, 'Applications still open'); notes.push('This list is about applying. For hunts in season today, search “open now”.'); });
 
   /* ---- percents ---- */
   const setPct = (key, n, span) => {
@@ -369,13 +386,15 @@ export function parseQuery(text, { today = '2026-01-01', lex = null, dates = nul
     take(`${WITH}(?:${MIN}\\s*)?${PCT}${PCT_END}\\s+(?:of\\s+|in\\s+)?${noun}${PCT_END}`, (m, s) => setPct(key, Number(m[1]), s));
     take(`${WITH}${noun}\\s*(?:is\\s+|are\\s+|of\\s+|at\\s+|:\\s*|that\\s+(?:is|are)\\s+)*(?:${MIN}\\s*)?${PCT}${PCT_END}`, (m, s) => setPct(key, Number(m[1]), s), { bound: false });
   }
-  take(`(?:${MIN}\\s*)?100\\s*(?:%|percent)(?:\\s+(?:draw|odds|chance|sure))*`, (m, s) => { x.guaranteed = true; return setPct('minChance', 100, s); }, { bound: false });
+  take(`(?:${MIN}\\s*)?100\\s*(?:%|percent)(?:\\s+(?:draw|odds|chance|sure))*`, (m, s) => { x.guaranteed = true; f.nodraw = true; return setPct('minChance', 100, s); }, { bound: false });
   take(`(?:${MIN}\\s*)?${PCT}${PCT_END}(?:\\s+(?:or\\s+)?draw)?`, (m, s) => setPct('minChance', Number(m[1]), s), { bound: false });
-  take("(?:a\\s+)?(?:guaranteed?|for\\s+sure|sure\\s+(?:thing|bet)s?|for\\s+certain|can'?t\\s+(?:miss|lose|fail)|certain\\s+to\\s+draw|100\\s+percent)(?:\\s+(?:to\\s+)?(?:draw|get|tags?))*", (m, s) => { x.guaranteed = true; f.minChance = '100'; chip('minChance', 'No drawing, or everyone drew last year', s, { pro: true }); });
+  take("(?:a\\s+)?(?:guaranteed?|for\\s+sure|sure\\s+(?:thing|bet)s?|for\\s+certain|can'?t\\s+(?:miss|lose|fail)|certain\\s+to\\s+draw|100\\s+percent)(?:\\s+(?:to\\s+)?(?:draw|get|tags?))*", (m, s) => { x.guaranteed = true; f.nodraw = true; f.minChance = '100'; chip('minChance', 'No drawing, or everyone drew last year', s, { pro: true }); });
 
   /* ---- points ---- */
   take('\\b\\d{1,2}\\s*-?\\s*(?:points?|pts?)\\s+(?:or\\s+better|(?=bulls?|bucks?))|\\b\\d\\s*(?:x|by)\\s*\\d\\b', (m, s) => { chip('antlers', '', s); notes.push('Antler points are not searched here. The Hunt Explorer has sliders for the antler figures some states publish.'); }, { bound: false });
+  const tooMany = (m, s) => { chip('badpts', '', s); notes.push(`${m[1] || m[2] || m[3]} is more points than any state gives, so it was not used. Points go from 0 to ${POINTS_MAX}.`); };
   const PTS = '(?:(?:preference|bonus|loyalty|draw|pref)\\s*)?(?:points?|pts?)';
+  take(`(?:(?:i\\s+have|with|at)\\s+)?(?<![\\d\\w-])(-\\d+)\\s*${PTS}`, (m, s) => { chip('badpts', '', s); notes.push(`Points can’t be below 0, so ${m[1]} was not used. Points go from 0 to ${POINTS_MAX}.`); }, { bound: false });
   take(`(?:i\\s+(?:have|hold|got)|i'?ve\\s+got|with|having)\\s+(?:no|zero|0)\\s+${PTS}(?!\\s+(?:needed|required|necessary))`, (m, s) => { f.pts = '0'; chip('pts', 'You hold 0 points', s); });
   take(`(?:(?:that|which)\\s+)?(?:(?:do|does)\\s*(?:n'?o?t)\\s+|don'?t\\s+|doesn'?t\\s+|not\\s+|without\\s+|no\\s+|zero\\s+|0\\s+|never\\s+)(?:(?:need(?:ing)?|requir(?:e|es|ing)|us(?:e|es|ing)|tak(?:e|es|ing)|hav(?:e|ing)|any|a|to|build(?:ing)?|cost)\\s+)*(?:${PTS})(?:\\s+(?:needed|required|necessary|to\\s+draw|systems?))*`, (m, s) => {
     x.noPoints = true;
@@ -384,11 +403,11 @@ export function parseQuery(text, { today = '2026-01-01', lex = null, dates = nul
   });
   const need = `(?:\\s+(?:needed|required|necessary|to\\s+draw|last\\s+year))`;
   const setNeed = (n, span) => { f.maxPtsNeeded = String(Math.max(0, n)); chip('maxPtsNeeded', `Took ${Math.max(0, n)} points or fewer last year`, span, { pro: true }); };
-  take(`(?:(?:that\\s+)?(?:need|needs|needing|take|takes|taking|requir(?:e|es|ing))\\s+)?(${MAX})\\s*${NUM}\\s*${PTS}${need}*`, (m, s) => (num(m[2]) > 60 ? false : setNeed(num(m[2]) - (strictMax(m[1]) ? 1 : 0), s)));
-  take(`(?:that\\s+)?(?:need|needs|needing|take|takes|taking|requir(?:e|es|ing))\\s+${NUM}\\s*(?:${PTS})?\\s*(?:${PTS}|or\\s+(?:less|fewer))(?:\\s+or\\s+(?:less|fewer))?|${NUM}\\s*${PTS}(?:\\s+or\\s+(?:less|fewer))${need}*|${NUM}\\s*${PTS}${need}`, (m, s) => { const n = num(m[1] || m[2] || m[3]); return n > 60 ? false : setNeed(n, s); });
+  take(`(?:(?:that\\s+)?(?:need|needs|needing|take|takes|taking|requir(?:e|es|ing))\\s+)?(${MAX})\\s*${NUM}\\s*${PTS}${need}*`, (m, s) => (num(m[2]) > POINTS_MAX ? tooMany([0, m[2]], s) : setNeed(num(m[2]) - (strictMax(m[1]) ? 1 : 0), s)));
+  take(`(?:that\\s+)?(?:need|needs|needing|take|takes|taking|requir(?:e|es|ing))\\s+${NUM}\\s*(?:${PTS})?\\s*(?:${PTS}|or\\s+(?:less|fewer))(?:\\s+or\\s+(?:less|fewer))?|${NUM}\\s*${PTS}(?:\\s+or\\s+(?:less|fewer))${need}*|${NUM}\\s*${PTS}${need}`, (m, s) => { const n = num(m[1] || m[2] || m[3]); return n > POINTS_MAX ? tooMany(m, s) : setNeed(n, s); });
   take(`(?:(?:if\\s+)?(?:i|we)(?:\\s+(?:have|hold|got|am\\s+at)|'ve(?:\\s+got)?|'m\\s+at)\\s+|(?:with|at|using|my|having)\\s+(?:my\\s+)?)*${NUM}\\s*-?\\s*${PTS}(?!\\s*(?:or\\s+better|bulls?|bucks?|min|antler|elk|deer))`, (m, s) => {
     const n = num(m[1]);
-    if (n > 60) return false;
+    if (n > POINTS_MAX) return tooMany(m, s);
     f.pts = String(n);
     chip('pts', `You hold ${n} ${n === 1 ? 'point' : 'points'}`, s);
     return true;
@@ -462,6 +481,10 @@ export function parseQuery(text, { today = '2026-01-01', lex = null, dates = nul
   };
   const first = (d) => [d.m, d.d || 1];
   const last = (d) => [d.m, d.d || LAST[d.m - 1]];
+  // "opens", "opening", "starts", "that open": the first day. "open on" and "open between": a day of the season.
+  const first1 = (t) => /opens|opening|opener|start|begin|\b(?:that|which)\s+open$/.test(t || '');
+  let openSaid = false;
+  const modeOf = (t) => { if (t && !first1(t)) openSaid = true; return first1(t) ? 'opens' : 'overlap'; };
   const OPENS = '(?:(?:that|which|with|a|season|seasons)\\s+)*(?:open(?:s|ing|er)?|start(?:s|ing)?|begin(?:s|ning)?)(?:\\s+(?:dates?|day))?';
   const IN = '(?:in|on|during|for|from|between|over|around)';
   // "may" is a month only where a month makes sense.
@@ -476,7 +499,7 @@ export function parseQuery(text, { today = '2026-01-01', lex = null, dates = nul
       const size = /half/.test(m[3]) ? 15 : /two/.test(m[3]) ? 14 : /10/.test(m[3]) ? 10 : 7;
       r = n === 0 ? [L - size + 1, L] : [(n - 1) * size + 1, Math.min(n * size, L)];
     } else r = /early|beginning|start/.test(m[4]) ? [1, 10] : /mid/.test(m[4]) ? [11, 20] : [21, L];
-    return setDates([mo, r[0]], [mo, r[1]], m[1] ? 'opens' : 'overlap', s, m[6] ? Number(m[6]) : null);
+    return setDates([mo, r[0]], [mo, r[1]], modeOf(m[1]), s, m[6] ? Number(m[6]) : null);
   });
   take(`(?:(${OPENS})\\s+)?(?:${IN}\\s+)?${DATE}\\s*(?:to|-|through|thru|until|till|and)\\s*(?:${DATE}|(\\d{1,2})${TH}(?![\\d/%]))`, (m, s) => {
     const a = readDate(m, 2);
@@ -484,23 +507,28 @@ export function parseQuery(text, { today = '2026-01-01', lex = null, dates = nul
     const dayOnly = m[2 + DATE_GROUPS * 2];
     if (dayOnly) b = a && a.d && Number(dayOnly) >= 1 && Number(dayOnly) <= LAST[a.m - 1] ? { m: a.m, d: Number(dayOnly), y: a.y } : null;
     if (!a || !b) return false;
-    if (!m[1] && !a.d && !b.d && !a.y && !b.y) {
+    if (!first1(m[1]) && !a.d && !b.d && !a.y && !b.y) {
       if (/\s(?:and)\s/.test(m[0]) && !/between/.test(m[0])) return setMonths([a.m, b.m], s);
       const list = [];
       for (let k = a.m; list.length < 12; k = (k % 12) + 1) { list.push(k); if (k === b.m) break; }
       return setMonths(list, s);
     }
-    return setDates(first(a), last(b), m[1] ? 'opens' : 'overlap', s, a.y || (b.y ? b.y - (b.m < a.m ? 1 : 0) : null));
+    return setDates(first(a), last(b), modeOf(m[1]), s, a.y || (b.y ? b.y - (b.m < a.m ? 1 : 0) : null));
   });
   take(`(?:(${OPENS})\\s+)?(before|until|by|after|since|starting|no\\s+later\\s+than)\\s+(?:the\\s+end\\s+of\\s+)?${DATE}`, (m, s) => {
     const d = readDate(m, 3);
     if (!d || !isMay(m, s, 3 + 12)) return false;
     const early = /before|until|by|no/.test(m[2]);
     // One hunting year runs July to June, so "after November 1" goes on into winter.
-    if (early) return setDates(d.m > 6 ? [7, 1] : [1, 1], /before/.test(m[2]) && !/end of/.test(m[0]) ? dayBefore(first(d)) : last(d), m[1] ? 'opens' : 'overlap', s, d.y);
-    return setDates(d.d ? first(d) : /start|since/.test(m[2]) ? [d.m, 1] : [(d.m % 12) + 1, 1], d.m > 6 || (d.m === 6 && !d.d) ? [6, 30] : [6, 30], m[1] ? 'opens' : 'overlap', s, d.y);
+    if (early) return setDates(d.m > 6 ? [7, 1] : [1, 1], /before/.test(m[2]) && !/end of/.test(m[0]) ? dayBefore(first(d)) : last(d), modeOf(m[1]), s, d.y);
+    return setDates(d.d ? first(d) : /start|since/.test(m[2]) ? [d.m, 1] : [(d.m % 12) + 1, 1], d.m > 6 || (d.m === 6 && !d.d) ? [6, 30] : [6, 30], modeOf(m[1]), s, d.y);
   });
-  take(`(${OPENS})\\s+(?:${IN}\\s+)?${DATE}`, (m, s) => { const d = readDate(m, 2); return d ? setDates(first(d), last(d), 'opens', s, d.y) : false; });
+  take(`(${OPENS})\\s+(?:${IN}\\s+)?${DATE}`, (m, s) => {
+    const d = readDate(m, 2);
+    if (!d) return false;
+    if (!first1(m[1]) && !d.d && !d.y) return setMonths([d.m], s);
+    return setDates(first(d), last(d), modeOf(m[1]), s, d.y);
+  });
   take(`(?:${IN}\\s+)?${DATE}`, (m, s) => {
     const d = readDate(m, 1);
     if (!d || !isMay(m, s, 13)) return false;
@@ -512,13 +540,17 @@ export function parseQuery(text, { today = '2026-01-01', lex = null, dates = nul
     if (/late|early/.test(m[0])) return setDates([list[/late/.test(m[0]) ? 2 : 0], 1], [list[/late/.test(m[0]) ? 2 : 0], LAST[list[/late/.test(m[0]) ? 2 : 0] - 1]], 'overlap', s);
     return setMonths(list, s);
   });
+  let nowSaid = false;
   const md = (iso) => [Number(iso.slice(5, 7)), Number(iso.slice(8, 10))];
-  take(`(?:${IN}\\s+)?(?:(this|next)\\s+(month|week|weekend)|(today|tomorrow|right\\s+now)|(?:in|open)\\s+season(?:\\s+(?:right\\s+)?now)?|seasons?\\s+(?:is\\s+|are\\s+)?open\\s+(?:right\\s+)?now)`, (m, s) => {
+  take(`(?:${IN}\\s+)?(?:(this|next)\\s+(month|week|weekend)|(today|tomorrow|right\\s+now)|(?:in|open)\\s+season(?:\\s+(?:(?:right\\s+)?now|today))?|(?:(?:that|which)\\s+)?(?:(?:is|are)\\s+)?(?:(?:currently|now)\\s+open|open\\s+(?:(?:right\\s+)?now|today|currently))|seasons?\\s+(?:is\\s+|are\\s+)?open\\s+(?:right\\s+)?now)`, (m, s) => {
+    if (/\bnow\b|open|season|today|current/.test(m[0]) && !m[2]) nowSaid = true;
     if (m[2] === 'month') return setMonths([((Number(today.slice(5, 7)) - 1 + (m[1] === 'next' ? 1 : 0)) % 12) + 1], s);
     const wd = new Date(`${today}T00:00:00Z`).getUTCDay();
     const a = m[2] ? (m[2] === 'weekend' ? addDays(today, (6 - wd + 7) % 7 + (m[1] === 'next' ? 7 : 0)) : addDays(today, m[1] === 'next' ? 7 : 0)) : addDays(today, m[3] === 'tomorrow' ? 1 : 0);
     return setDates(md(a), md(m[2] ? addDays(a, m[2] === 'weekend' ? 1 : 6) : a), 'overlap', s, Number(a.slice(0, 4)));
   });
+  if (nowSaid) notes.push('These hunts are in season today. For drawings you can still enter, search “open to apply”.');
+  else if (openSaid && x.dates) notes.push('These hunts are open on at least one of those days. For hunts whose season starts then, search “opens” with the same dates.');
   take("(?:within|in|during|on|for|inside)?\\s*(?:my|the|these|those|our)\\s+(?:(?:selected|chosen|picked)\\s+)?(?:dates?(?:\\s+range)?|vacation|trip|time\\s+off|days\\s+off|range)(?:\\s+(?:i\\s+)?(?:selected|picked|chose|set))?|(?:selected|chosen)\\s+date(?:s|\\s+range)", (m, s) => { x.needDates = true; chip('dates', 'Your dates', s); }, { bound: true });
   if (dates && dates.from && dates.to && !x.dates && !f.months.length) {
     const spans = (chips.find((c) => c.id === 'dates') || { spans: [] }).spans;
@@ -534,6 +566,7 @@ export function parseQuery(text, { today = '2026-01-01', lex = null, dates = nul
     const list = m[2] ? [m[2]] : m[1].split(/\s*(?:,|\band\b|\bor\b|&|\+)\s*/).filter(Boolean);
     if (list.length === 1) f.unit = list[0]; else x.units = list;
     chip('unit', `Unit${list.length > 1 ? 's' : ''} ${list.map((u) => u.toUpperCase()).join(', ')}`, s);
+    for (const u of list) if (padded(u)) notes.push(`No agency prints a unit ${u}, so it is read as unit ${bareUnit(u)}.`);
   });
 
   /* ---- kind of hunt and land ---- */
@@ -625,12 +658,11 @@ export function parseQuery(text, { today = '2026-01-01', lex = null, dates = nul
   /* ---- states ---- */
   const states = new Set();
   const not = new Set();
-  const outside = new Set();
   const pick = (word, neg, span) => {
     const st = stateOf(word);
     if (!st) return false;
     const slug = SLUG_OF[st];
-    if (!slug) { outside.add(NAME_OF_ABBR[st]); hide(...span); return true; }
+    if (!slug) { outside.add(NAME_OF_ABBR[st]); outsideAt.push(span); hide(...span); return true; }
     (neg ? not : states).add(slug);
     chip(neg ? 'notStates' : 'states', '', span);
     hide(...span);
@@ -662,16 +694,18 @@ export function parseQuery(text, { today = '2026-01-01', lex = null, dates = nul
     else ok = ((isPrep || neg) && ends && !(k.t === 'me' || k.t === 'in')) || (listed && ends && k.t !== 'me' && k.t !== 'in') || (k.t === 'co' && (isPrep || !before))
       // "elk co", "elk or": a covered state's letters at the very end, after something else was read.
       || (/^[,/&]\s*[a-z]{2}(?![a-z])/.test(after) && SLUG_OF[k.t.toUpperCase()] && NAME_OF_ABBR[(toks[i + 1] || { t: '' }).t.toUpperCase()] && k.t !== 'or')
-      || (!after && SLUG_OF[k.t.toUpperCase()] && /\u0000$/.test(before));
+      || (!after && (SLUG_OF[k.t.toUpperCase()] || PLAIN_ST.has(k.t)) && /\u0000$/.test(before));
     if (ok) pick(k.t, neg, [isPrep ? prev.a : k.a, k.b]);
   });
+  take(`(?:in|from|near|for|around)\\s+${PLACES}`, (m, s) => { outside.add(cap(m[1].replace(/\s+/g, ' ').replace(/ [a-z]/g, (c) => c.toUpperCase()))); outsideAt.push(s); });
   if (states.size) { f.states = [...states]; chip('states', f.states.map((s) => COVERED[s][0]).join(' or '), null); }
   if (not.size) {
     f.states = (states.size ? [...states] : Object.keys(COVERED)).filter((s) => !not.has(s));
     chip('notStates', `Not ${[...not].map((s) => COVERED[s][0]).join(' or ')}`, null);
     for (const m of w.matchAll(/(?:not|except|excluding|without|minus|exclude)\s+(?=\u0000)/g)) hide(m.index, m.index + m[0].length);
   }
-  if (outside.size) notes.push(`HuntPlan covers 12 western states. ${[...outside].join(' and ')} ${outside.size === 1 ? 'is' : 'are'} not one of them.`);
+  if (outside.size) notes.push(`HuntPlan covers 12 western states. It doesn’t cover ${[...outside].join(' or ')}${states.size ? ', so only the other places you named are searched' : ''}.`);
+  for (const n of notListed(groups, f.states)) notes.push(n);
   if (x.noDraw && f.states.includes('idaho') && f.states.length === 1 && f.res === 'nonresident') notes.push('Idaho draws its nonresident general deer and elk tags, so those are not listed here.');
 
   /* ---- hunt numbers, a data year, and names in the data ---- */
@@ -688,6 +722,11 @@ export function parseQuery(text, { today = '2026-01-01', lex = null, dates = nul
     const isUnit = lex.units.has(bareUnit(t));
     if (isCode && (n.length >= 3 || !isUnit)) {
       setCode(q.slice(...s), s);
+      return true;
+    }
+    if (padded(t)) {
+      notes.push(`No agency prints a hunt or a unit ${t}. Did you mean unit ${bareUnit(t)}? Search “unit ${bareUnit(t)}”.`);
+      unknown.push({ t: q.slice(...s), at: s });
       return true;
     }
     if (isUnit && !f.unit) { f.unit = t; chip('unit', `Unit ${t.toUpperCase()}`, s); return true; }
@@ -742,6 +781,11 @@ export function parseQuery(text, { today = '2026-01-01', lex = null, dates = nul
   if (x.guaranteed) notes.unshift('No drawn tag is ever guaranteed. This shows hunts with no drawing, and (with Pro) hunts where every applicant like you drew last year. More people may apply this year.');
   const out = done();
   out.unknown = unknown.map((u) => u.t);
+  // Nothing here narrows the hunts: listing every one of them would look like an answer.
+  out.nothing = !out.chips.length && (unknown.length > 0 || chips.length > 0 || outside.size > 0);
+  // Only a place HuntPlan doesn't cover was named: no list, and the same words without it are offered.
+  out.outside = states.size || not.size ? [] : [...outside];
+  out.inside = outsideAt.length ? without(q, outsideAt) : q;
   return out;
 }
 
@@ -749,8 +793,13 @@ export function parseQuery(text, { today = '2026-01-01', lex = null, dates = nul
 export function withoutChip(p, id) {
   const c = p.chips.find((k) => k.id === id);
   if (!c) return p.q;
-  let t = p.fixed || p.q;
-  for (const [a, b] of [...c.spans, ...(c.also || [])].sort((m, n) => n[0] - m[0])) t = `${t.slice(0, a)} ${t.slice(b)}`;
+  const t = p.fixed || p.q;
+  return without(t, [...c.spans, ...(c.also || [])]);
+}
+/** The text with some spans cut out. */
+function without(text, spans) {
+  let t = text;
+  for (const [a, b] of [...spans].sort((m, n) => n[0] - m[0])) t = `${t.slice(0, a)} ${t.slice(b)}`;
   return t.replace(/\s+/g, ' ').replace(/\s+([,.?!])/g, '$1').replace(/^[\s,]+|[\s,]+$/g, '');
 }
 
@@ -845,7 +894,7 @@ export function setAsidePro(p, anyPro) {
   const on = PAID_FILTERS.filter((k) => (k === 'rep' ? Object.keys(p.f.rep).length : p.f[k] !== ''));
   const pro = p.chips.filter((c) => c.pro);
   if (!on.length && !pro.length) return { p, locked: [] };
-  const f = { ...p.f };
+  const f = { ...p.f, nodraw: false };
   for (const k of on) f[k] = none[k];
   const x = { ...p.x };
   if (x.guaranteed) { f.kind = f.kind || 'general'; x.noDraw = true; }

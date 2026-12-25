@@ -301,17 +301,17 @@ export function oregonRanges(text, year) {
 
 /* ----------------------------------------------------------- Hunt Finder -- */
 
-/** The Hunt Finder with the filters of a season line. The finder's month filter has no year. */
-export function finderHref({ s, g, k, r, month }) {
+/** The Hunt Finder with the filters of a season line. `ym` (YYYY-MM) is the finder's filter for one month of one year. */
+export function finderHref({ s, g, k, r, ym }) {
   const q = new URLSearchParams();
   if (g) q.set('species', g);
   if (s) q.set('states', s);
   if (r === 'R' || r === 'NR') q.set('res', r === 'R' ? 'resident' : 'nonresident');
-  if (month) q.set('months', String(month));
+  if (ym) { q.set('ym', ym); q.set('youth', 'all'); } // the count holds youth-only hunts, so the list does too
   if (k) q.set('kind', k);
   return `/hunts/?${q}`;
 }
-export const eventFinder = (e) => (e.se ? finderHref({ s: e.s, g: e.se.g, k: e.se.k, r: e.r, month: Number(e.d.slice(5, 7)) }) : null);
+export const eventFinder = (e) => (e.se ? finderHref({ s: e.s, g: e.se.g, k: e.se.k, r: e.r, ym: e.d.slice(0, 7) }) : null);
 
 /**
  * Why nothing is shown: 'none-held' (no agency record HuntPlan holds has such a date in the picked states),

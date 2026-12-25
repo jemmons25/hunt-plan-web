@@ -18,6 +18,7 @@ import { huntDraws, pointSystemFor } from '../engine/western/evaluate.js';
 import { speciesGroup, speciesMatches } from '../engine/western/normalize.js';
 import { bagClass } from '../public/js/finder-core.js';
 import { finderOpen, finderStated, finderYouth } from './finder-emit.mjs';
+import { OBTAIN, cancelledOf, obtainOf } from './hunt-season.mjs';
 
 const RES = ['R', 'NR'];
 const WITH_POINTS = /^(preference|bonus|bonus_squared|weighted|hybrid|loyalty)$/;
@@ -133,6 +134,8 @@ function howFor(st, hunt, residency, bundle) {
 
 /** Closed to everyone for the hunt's newest year: cancelled, not held, or printed "no open season". */
 function closedWords(hunt) {
+  const off = cancelledOf(hunt);
+  if (off) return off.text || 'Cancelled by the agency.';
   const now = (hunt.draws || []).filter((d) => !/^AK-/.test(d.draw_id || '') || String(d.draw_id).includes(`-${hunt.year}-`));
   if (now.length && now.every((d) => d.open_for_applications === false)) return now.map((d) => d.why_not).find(Boolean) || 'Not open for applications.';
   const seasons = (hunt.season_dates || []).map((s) => String(s.text || '').trim());
@@ -183,7 +186,8 @@ function limitsOf(st, hunt) {
 function bagOf(hunt) {
   const x = extraOf(hunt);
   const limits = uniq((hunt.season_dates || []).map((s) => s.limitations).filter(Boolean)).join(' ; ');
-  for (const text of [x.legal_animal, x.class, hunt.bag_limit, limits, x.legal_wildlife, x.sex_meaning, hunt.name]) {
+  const legal = ((hunt.lines || [])[0] || {}).legal_animal;
+  for (const text of [legal, x.legal_animal, x.class, hunt.bag_limit, limits, x.legal_wildlife, x.sex_meaning, hunt.name]) {
     const c = bagClass(text);
     if (c) return c;
   }
@@ -198,6 +202,8 @@ export function finderHunter(hunt, { st, planner, drawsById = new Map() } = {}) 
   const open = finderOpen(hunt, drawsById);
   const stated = finderStated(hunt);
   const shut = closedWords(hunt);
+  const obtain = obtainOf(hunt);
+  const own = obtain && OBTAIN[obtain.how];
   const ps = [];
   const how = [];
   const say = [];
@@ -214,10 +220,12 @@ export function finderHunter(hunt, { st, planner, drawsById = new Map() } = {}) 
       ref = null;
     } else if (t.is === 'otc' && h !== 'special') h = 'otc';
     else if (t.is === 'special') { h = 'special'; s = t.why; }
+    // The data says the tag is had another way than the draw it names (landowner permit, first come, registration).
+    if (own && open[r] !== false) { h = own[1]; s = obtain.text || s; }
     if (h === 'special' || h === 'otc') ref = null;
     ps.push(ref);
     how.push(h);
     say.push(s || null);
   }
-  return { ps, how, open, say, lim: limitsOf(state, hunt), bag: bagOf(hunt) };
+  return { ps, how, open, say, lim: uniq([...(cancelledOf(hunt) ? ['Cancelled by the agency'] : []), ...(own ? [own[2]] : []), ...limitsOf(state, hunt)]), bag: bagOf(hunt) };
 }

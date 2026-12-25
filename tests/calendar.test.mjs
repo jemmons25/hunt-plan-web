@@ -4,7 +4,9 @@ import {
   BIG_GAME, TYPE_KEYS, ZONES, alarmTrigger, clockNote, emptyReason, finderHref, groupEvents, huntingYear, icsCalendar, icsFold, isMine, matches,
   mineOf, monthWeeks, oregonRanges, parseClock, printedTime, savedEvents, seasonWords, timeWords, unreleased, wallToUtc, zoneFor,
 } from '../public/js/calendar-core.js';
-import { BIG_GAME_GROUPS, parseFilters } from '../public/js/finder-core.js';
+import { existsSync, readFileSync } from 'node:fs';
+import { WESTERN_SLUGS as WESTERN } from '../functions/_lib/states.js';
+import { BIG_GAME_GROUPS, applyFilters, parseFilters, statePool } from '../public/js/finder-core.js';
 import { NOT_EVENTS, calendarData, drawEvents, fieldOf, seasonEvents, statusOf, stretches } from '../src/calendar-data.mjs';
 import { drawDates, drawStates } from '../src/deadlines-pages.mjs';
 import { pages } from '../src/calendar-pages.mjs';
@@ -138,9 +140,28 @@ test('My calendar: saved hunts, and the profile’s states, species and residenc
   assert.deepEqual(s.map((e) => [e.t, e.d]), [['season-open', '2026-12-01'], ['season-close', '2027-01-05']]);
 });
 
-test('season links open the Hunt Finder with filters it understands', () => {
-  const f = parseFilters(new URLSearchParams(finderHref({ s: 'utah', g: 'bighorn sheep', k: 'general', r: 'NR', month: 9 }).split('?')[1]), ['utah']);
-  assert.deepEqual([f.states, f.species, f.kind, f.res, f.months], [['utah'], 'bighorn sheep', 'general', 'nonresident', [9]]);
+test('season links open the Hunt Finder with filters it understands: that month of that year, youth hunts too', () => {
+  const f = parseFilters(new URLSearchParams(finderHref({ s: 'utah', g: 'bighorn sheep', k: 'general', r: 'NR', ym: '2027-09' }).split('?')[1]), ['utah']);
+  assert.deepEqual([f.states, f.species, f.kind, f.res, f.ym, f.youth], [['utah'], 'bighorn sheep', 'general', 'nonresident', '2027-09', 'all']);
+});
+
+test('every month cell opens exactly the hunts it counts', { skip: D && existsSync('dist/data/w/index.json') ? false : 'needs a build' }, () => {
+  const wrong = [];
+  let cells = 0;
+  const today = D.months.flatMap((m) => Object.keys(m.m)).sort()[0] + '-01'; // the cells of months gone by hold hunts now over
+  for (const slug of new Set(D.months.map((m) => m.s))) {
+    if (!WESTERN.includes(slug)) continue; // Idaho and Oregon are read from the app's own file
+    const { records } = statePool(JSON.parse(readFileSync(`dist/data/w/${slug}/index.json`)), { slug, name: slug }, { today });
+    const all = records.filter((F) => F.raw.season_type !== 'closed');
+    for (const row of D.months.filter((m) => m.s === slug)) for (const [ym, counts] of Object.entries(row.m)) {
+      const f = parseFilters(new URL(finderHref({ s: slug, g: row.g, k: row.k, ym }), 'https://x.y').searchParams, [slug]);
+      const n = applyFilters(all, f, { today }).rows.length;
+      cells++;
+      if (n !== counts[0]) wrong.push(`${slug} ${row.g} ${row.k} ${ym}: cell ${counts[0]}, Explorer ${n}`);
+    }
+  }
+  assert.ok(cells > 500, `${cells} cells`);
+  assert.deepEqual(wrong, []);
 });
 
 test('how sure a date is comes from the record’s words', () => {

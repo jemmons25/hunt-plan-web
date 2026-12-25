@@ -53,7 +53,7 @@ const PHRASES = [
   // who
   ['nonresident', { res: 'nonresident' }], ['out of state elk', { species: 'elk', res: 'nonresident' }], ['I live in Idaho', { home: 'ID' }], ['resident of Montana elk', { species: 'elk', home: 'MT' }], ['my 12 year old deer', { species: 'deer', youth: 'only', age: 12 }], ['junior hunts', { youth: 'only' }],
   // points and chances
-  ['with 4 points', { pts: '4' }], ['elk with 0 points', { species: 'elk', pts: '0' }], ['no points needed elk', { species: 'elk', noPoints: true }], ['over 50% draw odds elk', { species: 'elk', minChance: '50' }], ['at least 25% chance of drawing', { minChance: '25' }], ['guaranteed elk', { species: 'elk', minChance: '100', guaranteed: true }],
+  ['with 4 points', { pts: '4' }], ['elk with 0 points', { species: 'elk', pts: '0' }], ['no points needed elk', { species: 'elk', noPoints: true }], ['over 50% draw odds elk', { species: 'elk', minChance: '50' }], ['at least 25% chance of drawing', { minChance: '25' }], ['guaranteed elk', { species: 'elk', nodraw: true, minChance: '100', guaranteed: true }],
   ['harvest success over 30%', { minHarvest: '30' }], ['at least 60% public land', { minPublic: '60' }],
   // cost
   ['elk under 800', { species: 'elk', ...under(800) }], ['between $500 and $1500 elk', { species: 'elk', cost: { min: 500, max: 1500 } }], ['cost less than $300', under(300)], ['cheap elk', { species: 'elk' }],

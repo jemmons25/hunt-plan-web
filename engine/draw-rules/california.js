@@ -29,7 +29,7 @@ export function split(tags, kind = 'deer') {
 export function eligibility(list, { species = 'deer', tagsLeft = null } = {}) {
   const m = membersOf(list);
   if (m.length > 1 && species === 'sheep') return no('No parties for bighorn sheep.', 'Applicants shall not apply as a party for bighorn sheep license tags.');
-  if (m.length > RULES.maxParty[species]) return no(`A ${species} party is ${RULES.maxParty[species]} people at most.`, 'The maximum number of party members for deer is six (6). For elk and pronghorn, only residents may apply as a party of two.');
+  if (m.length > RULES.maxParty[species]) return no(`${/^[aeiou]/.test(species) ? 'An' : 'A'} ${species} party is ${RULES.maxParty[species]} people at most.`, 'The maximum number of party members for deer is six (6). For elk and pronghorn, only residents may apply as a party of two.');
   if (m.length > 1 && species !== 'deer' && m.some((x) => x.residency === 'NR')) return no('Only residents may be in an elk or pronghorn party.', 'For elk and pronghorn, only residents may apply as a party of two.');
   if (species === 'deer' && tagsLeft !== null && m.length > tagsLeft) return no('A deer party isn’t split. The computer skips it and goes to the next one that fits.', 'the computer bypasses that application and moves on to the next application');
   return yes(isMixed(m) ? 'Residents and nonresidents may share a deer party.' : null);

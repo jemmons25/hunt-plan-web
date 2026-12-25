@@ -1,6 +1,6 @@
 // Hunt Finder — mounts on #hunt-finder (data-states='[{slug,name,abbr,hasPoints,species,source,agency,count}]').
 // Searches every state at once: Oregon and Idaho from their app packs (/data/<state>/<year>.json, paid rows merged
-// from /api/hunts when entitled) and the western states from /data/w/<slug>/index.json, each loaded only when that
+// from /api/hunts when entitled) and the western states from /data/w/<slug>/list.json, each loaded only when that
 // state is picked. Filter logic is public/js/finder-core.js (tested under node in tests/finder.test.mjs).
 // Free filters read public fields only. Pro filters (draw chance at my points, points needed last year, harvest
 // success, public land, trophy indicators) read paid figures that come only from the API for entitled users
@@ -18,10 +18,10 @@ import {
   fmtResidency, fmtDate, fmtSeason, titleCase, debounce, setStatus, toast, focusEl, trapFocus,
   getCompare, setCompare, compareHref, COMPARE_MAX, sourceHTML, lockHTML, emptyHTML, signInHref, listFrom, isNum,
 } from './lib.js';
-import { loadStateHunts, loadHuntDetail, seasonText, appOddsFor, hasPaidDetail, targetPointsFor, loadWesternIndex, loadWesternFinderPaid } from './hunt-data.js';
+import { loadStateList, loadHuntDetail, seasonText, appOddsFor, hasPaidDetail, targetPointsFor, loadWesternIndex, loadWesternFinderPaid } from './hunt-data.js';
 import {
-  MONTH_LABELS, POINTS_MAX, WEAPONS, WEAPON_WORDS, RES_OPTIONS, KIND_OPTIONS, KIND_WORDS, YOUTH_OPTIONS, DEADLINE_OPTIONS, TROPHY_OPTIONS, SORTS, PAID_FILTERS,
-  BIG_GAME_GROUPS, bareUnit, emptyFilters, parseWesternSavedId, parseFilters, filtersToParams, applyFilters, searchRows, sorterFor, speciesOptions, fromAppHunt, fromWesternRow,
+  DREW_OPTIONS, MONTH_LABELS, POINTS_MAX, WEAPONS, WEAPON_WORDS, RES_OPTIONS, KIND_OPTIONS, KIND_WORDS, YOUTH_OPTIONS, DEADLINE_OPTIONS, TROPHY_OPTIONS, SORTS, PAID_FILTERS,
+  BIG_GAME_GROUPS, bareUnit, emptyFilters, parseWesternSavedId, parseFilters, filtersToParams, applyFilters, searchRows, sorterFor, speciesOptions, fromAppHunt, fromWesternRow, pointsProblem, statePool, notListed, ymWords,
   westernPaidView, activeReportWords, reportSort, nextDeadline, notPublishedBy, normCode, facetRows, monthTally, tally, tagFigures,
 } from './finder-core.js';
 import {
@@ -35,10 +35,13 @@ import { todayIn } from './deadlines-core.js';
 import { PERCENT_STOPS, placeOf, sliderHTML, sliderWords, spread, stopsFrom, valueAt } from './finder-sliders.js';
 import { drawCharts, monthsCard, splitCard, strip, stripAxis, tagRange, tagsCard } from './finder-charts.js';
 import { saveSearch } from './saved-searches.js';
+import { seasonRows } from './draw-odds-core.js';
 import { getAdapter } from '/engine/index.js';
 import { appFormatPercent } from '/engine/common.js';
 
 const PAGE = 50;
+const AT_ONCE = 4; // states loading side by side, so the first ones finish early on a slow line
+const REDRAW = 1200; // ms between redraws while more states are still coming
 // The sort buttons, and what each reads as when it is turned around by a second press.
 const SORT_PILLS = ['chance', 'points', 'code', 'name', 'season', 'tags', 'nrtags', 'deadline', 'harvest', 'public'];
 const SORT_TURNED = { code: 'Hunt code, last first', name: 'Hunt name, Z to A', season: 'Latest season start', tags: 'Fewest tags', nrtags: 'Fewest nonresident tags', deadline: 'Latest deadline', chance: 'Lowest draw chance', points: 'Fewest points first', harvest: 'Lowest harvest success', public: 'Least public land' };
@@ -81,7 +84,9 @@ async function init(root) {
   const pageCount = (v) => Math.max(PAGE, Math.ceil((Number(v) || 0) / PAGE) * PAGE);
   // Home state and points come from the link, else from what this hunter entered before (here or in the planner).
   const store = createHunterStore();
-  const linked = !!(f.home || f.pts !== '' || Object.keys(f.held).length);
+  // A link from the calendar (`ym`) or a draw-odds bar (`drew`) shows exactly the hunts counted there, so what is saved here stays out of it.
+  const linked = !!(f.home || f.pts !== '' || Object.keys(f.held).length || f.ym || f.drew);
+  let ptsBad = pointsProblem(params.get('pts')); // points in the link that can't be used are said, never dropped
   // A link that names a residency and no home (from /search/) keeps it: the saved home state would override it.
   const mine = (who) => (params.has('res') ? { ...who, home: '' } : who);
   if (!linked) Object.assign(f, mine(store.read()));
@@ -126,6 +131,7 @@ async function init(root) {
           <label>Where do you live?<select name="home"><option value="">Pick your state</option>${US_STATES.map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join('')}</select></label>
           <div class="hf-me-pts"><span class="hf-lab" aria-hidden="true">Your points</span>${stepper('name="pts"', 'Your points', '')}</div>
         </div>
+        <p class="hf-notice hf-notice-error hf-pts-bad" role="alert" hidden></p>
         <p class="hf-hint hf-me-note"></p>
         <details class="hf-held" hidden><summary>Different points in each state? Set them here <span class="hf-held-n"></span></summary><div class="hf-held-grid"></div></details>
       </section>
@@ -190,7 +196,7 @@ async function init(root) {
         <div class="hf-rep-body"></div>
       </details>
       <label class="hp-check hf-unpublished"><input type="checkbox" name="unpublished"> Also show hunts where a filtered figure isn’t published (marked “Not published by …”)</label>
-      <div class="hf-go"><button type="button" class="btn hp-btn-forest" data-go></button></div>
+      <div class="hf-go"><button type="button" class="btn hp-btn-forest" data-go>Loading hunts…</button></div>
     </form>
     <div class="hf-head"><p class="hf-count" id="hf-results" tabindex="-1" role="status" aria-live="polite"></p><div class="hf-chips"></div></div>
     <section class="hf-dates" aria-labelledby="hf-dates-h" hidden></section>
@@ -231,6 +237,7 @@ async function init(root) {
   const el = (n) => form.elements.namedItem(n);
   const SCALARS = ['home', 'species', 'bag', 'strategy', 'code', 'res', 'unit', 'kind', 'youth', 'deadline', 'minTags', 'maxTags', 'minNRTags', 'pts', 'trophy', 'cat', 'land', 'wait', 'minDays', 'grade'];
   const FLAGS = ['unpublished', 'alone', 'apart'];
+  const HIDDEN_FLAGS = ['nodraw']; // carried by a link from Search, shown as a chip
   const LISTS = ['states', 'weapons', 'months'];
 
   function setField(k) {
@@ -268,17 +275,15 @@ async function init(root) {
         const w = await loadWesternIndex(slug);
         if (w.kind !== 'ok') return { kind: w.kind, records: [], error: w.error };
         const info = { slug, name: s.name, agency: w.index.agency || s.agency, hasPoints: s.hasPoints };
-        const records = w.index.hunts.filter((row) => row.current !== false).map((row) => fromWesternRow(row, w.index, info));
-        const older = w.index.hunts.length - records.length;
         let paid = null;
         if (w.access === 'included') {
           let pr = await loadWesternFinderPaid(slug);
           if (!pr.ok) pr = await loadWesternFinderPaid(slug); // one state of twelve can miss on a weak signal
           if (pr.ok) paid = pr.hunts;
         }
-        return { kind: 'ok', records, index: w.index, info, entitled: !!paid, paid, older, paidMissed: w.access === 'included' && !paid };
+        return { kind: 'ok', index: w.index, info, entitled: !!paid, paid, paidMissed: w.access === 'included' && !paid };
       }
-      const r = await loadStateHunts(slug);
+      const r = await loadStateList(slug);
       if (r.kind !== 'ok') return { kind: r.kind, records: [], error: r.error, r };
       const info = { slug, name: s.name, agency: s.agency, hasPoints: s.hasPoints };
       return { kind: 'ok', records: r.hunts.map((h) => Object.assign(fromAppHunt(h, info), { r })), r, info, entitled: !!r.entitled };
@@ -289,41 +294,107 @@ async function init(root) {
     return v;
   }
 
+  /** A loaded state's hunts for these filters: this season's list, or for a calendar month or a draw result the hunts counted there. */
+  function withRecords(st) {
+    if (st.kind !== 'ok' || !st.index) return { ...st, older: 0 };
+    const mode = f.drew ? 'drew' : f.ym ? 'past' : 'now';
+    st.pools ||= {};
+    if (!st.pools[mode]) {
+      st.pools[mode] = f.drew
+        ? { records: seasonRows(st.index.hunts, st.paid).list.map((row) => fromWesternRow(row, st.index, st.info)), older: 0 }
+        : statePool(st.index, st.info, { today, past: !!f.ym });
+    }
+    return { ...st, ...st.pools[mode] };
+  }
+  let poolMode = '';
+  const modeNow = () => (f.drew ? 'drew' : f.ym ? 'past' : 'now');
+  /** The hunts of the states that are in. */
+  function gather(results) {
+    poolMode = modeNow();
+    picked = f.states.map((slug, i) => ({ slug, abbr: abbrOf(slug), ...(results[i] ? withRecords(results[i]) : { kind: 'loading', records: [] }) }));
+    paidViews.clear();
+    bars.clear();
+    if (f.drew) fits.clear(); // last season's rows share their keys with the ones the plain list marks as over
+    flat = picked.flatMap((r) => r.records);
+    byId = new Map(flat.filter((F) => F.source === 'app').map((F) => [F.id, { F, h: F.raw, r: F.r }]));
+    units = new Set(flat.flatMap((F) => F.units.map(bareUnit)));
+    loadedN++;
+  }
+
+  let arrived = []; // results of the states picked, in order; a hole is a state still on its way
+  let settled = false; // every picked state is in
+  let loadedN = 0; // goes up each time hunts are added, for the parts that redraw only when the hunts change
+  let lastDraw = 0;
+  let drawTimer = 0;
+
+  let drawApp = null; // draw-odds-app.js, loaded only for a link from a draw-odds bar
   async function load() {
     const seq = ++loadSeq;
-    ready = false; // until these states are in, their Pro access isn't known
+    clearTimeout(drawTimer);
+    drawTimer = 0;
+    ready = false; // until the first state is in there is nothing to draw
+    settled = false;
+    arrived = f.states.map(() => null);
     if (!f.states.length) {
-      flat = [];
-      picked = [];
-      byId = new Map();
+      gather([]);
       ready = true;
+      settled = true;
       refreshOptions();
       render();
       return;
     }
     root.setAttribute('aria-busy', 'true');
+    root.querySelector('[data-go]').textContent = 'Loading hunts…';
     setStatus(count, `Loading ${f.states.length === 1 ? stateName(f.states[0]) : `${f.states.length} states’`} hunts…`);
-    const results = await Promise.all(f.states.map((s) => loadState(s)));
-    if (seq !== loadSeq) return; // a newer pick is loading
-    picked = results.map((r, i) => ({ slug: f.states[i], ...r }));
-    paidViews.clear();
-    flat = results.flatMap((r) => r.records);
-    byId = new Map(flat.filter((F) => F.source === 'app').map((F) => [F.id, { F, h: F.raw, r: F.r }]));
+    // The hunter's own state first, then the short lists, so there is something to look at early.
+    const size = (slug) => (abbrOf(slug) === f.home ? 0 : (bySlug[slug] && bySlug[slug].count) || 1e6);
+    if (f.drew && !drawApp) drawApp = await import('./draw-odds-app.js');
+    if (seq !== loadSeq) return;
+    const queue = [...f.states].sort((a, b) => size(a) - size(b));
+    const next = async () => {
+      while (queue.length && seq === loadSeq) {
+        const slug = queue.shift();
+        const r = await loadState(slug);
+        if (f.drew && r.kind === 'ok' && r.r && r.entitled && r.info.hasPoints) await drawApp.appApplicants(r); // its bars need who applied
+        if (seq !== loadSeq) return; // a newer pick is loading
+        arrived[f.states.indexOf(slug)] = r;
+        drawPart(seq);
+      }
+    };
+    await Promise.all(Array.from({ length: AT_ONCE }, next));
+    if (seq !== loadSeq) return;
+    clearTimeout(drawTimer);
+    drawTimer = 0;
+    gather(arrived);
     root.removeAttribute('aria-busy');
-    units = new Set(flat.flatMap((F) => F.units.map(bareUnit)));
     ready = true;
+    settled = true;
     await readSaved();
     if (seq !== loadSeq) return;
     refreshOptions();
     if (f.home || f.pts !== '' || Object.keys(f.held).length) bestFirst();
     render();
   }
+  /** Draw what is in so far: at once for the first state, then now and then, so a slow phone is not redrawing all the time. */
+  function drawPart(seq) {
+    if (drawTimer || !arrived.some((r) => r && r.kind === 'ok') || arrived.every(Boolean)) return;
+    drawTimer = setTimeout(() => {
+      drawTimer = 0;
+      if (seq !== loadSeq || settled || arrived.every(Boolean)) return;
+      gather(arrived);
+      ready = true;
+      refreshOptions();
+      if (f.home || f.pts !== '' || Object.keys(f.held).length) bestFirst();
+      render();
+      lastDraw = performance.now();
+    }, lastDraw ? Math.max(0, REDRAW - (performance.now() - lastDraw)) : 0);
+  }
 
   // The hunts that crowd this hunter: drawn, open to them, and not a youth-only one they can't enter.
   let overlapKey = null;
   let overlapOf = () => null;
   function overlaps(F) {
-    const key = `${loadSeq}|${f.home}|${f.res}|${f.youth}`;
+    const key = `${loadedN}|${f.home}|${f.res}|${f.youth}`;
     if (key !== overlapKey) {
       overlapKey = key;
       overlapOf = overlapCounter(flat, (G) => {
@@ -342,6 +413,7 @@ async function init(root) {
   const abbrOf = (slug) => (bySlug[slug] && bySlug[slug].abbr) || '';
   const resOf = (F) => residencyIn(f, abbrOf(F.slug));
   const ptsOf = (F) => pointsFor(F, f, resOf(F));
+  const bars = new Map(); // F.key → the /draw-odds/ bar the hunt stands in, with the filters below
   const fits = new Map(); // F.key|residency|points → fit (finder-fit.js)
   /** How a hunt fits this hunter, or null while its state's Pro figures are locked. */
   function fitOf(F) {
@@ -357,9 +429,20 @@ async function init(root) {
     }
     return fits.get(key);
   }
+  /** The bar a hunt stands in on /draw-odds/, by that page's own code; null when it isn't a drawn hunt open to this hunter. */
+  function barOf(F) {
+    const who = JSON.stringify([f.home, f.res, f.pts, f.held]);
+    if (bars.get('who') !== who) { bars.clear(); bars.set('who', who); }
+    if (!bars.has(F.key)) {
+      const st = picked.find((x) => x.slug === F.slug);
+      const [row] = drawApp.drawRows({ ...st, records: [F] }, { ...f, species: '' });
+      bars.set(F.key, row ? row.band : null);
+    }
+    return bars.get(F.key);
+  }
   function filterCtx() {
     return {
-      today, isUnit: (u) => units.has(u), entitled: entitledFor, paid: paidFor, fit: fitOf, res: resOf, overlaps,
+      today, isUnit: (u) => units.has(u), entitled: entitledFor, paid: paidFor, fit: fitOf, res: resOf, overlaps, drew: barOf,
       strategy: (F, v) => matchesStrategy(v, fitOf(F)),
       savedClash: savedRanges.length ? (F) => savedRanges.some((s) => s.key !== F.key && rangesMeet(F.ranges, s.ranges)) : null,
     };
@@ -376,7 +459,7 @@ async function init(root) {
     if (paidViews.has(F.key)) return paidViews.get(F.key);
     let view = null;
     const st = picked.find((x) => x.slug === F.slug);
-    if (st && st.entitled) {
+    if (st && st.entitled && !F.twin) { // the figures under a number used again are for its later season
       if (F.source === 'western') {
         const row = st.paid && st.paid[F.urlCode];
         view = row ? westernPaidView(row, st.info) : null;
@@ -436,7 +519,7 @@ async function init(root) {
   function fillKinds(name, any, wordsOf) {
     const by = new Map();
     for (const F of flat) for (const w of wordsOf(F)) { const m = by.get(F.slug) || by.set(F.slug, new Map()).get(F.slug); m.set(w, (m.get(w) || 0) + 1); }
-    if (f[name] && ready && !(by.get(f[name].split('|')[0]) || new Map()).has(f[name].slice(f[name].indexOf('|') + 1))) f[name] = ''; // its state isn't picked any more
+    if (f[name] && settled && !(by.get(f[name].split('|')[0]) || new Map()).has(f[name].slice(f[name].indexOf('|') + 1))) f[name] = ''; // its state isn't picked any more
     const x = el(name);
     x.innerHTML = `<option value="">${any}</option>` + [...by].map(([slug, m]) => `<optgroup label="${esc(stateName(slug))}">${[...m].sort((a, b) => b[1] - a[1]).map(([w, n]) => `<option value="${esc(`${slug}|${w}`)}">${esc(w)} (${fmtNum(n)})</option>`).join('')}</optgroup>`).join('');
     x.closest('label').hidden = !by.size;
@@ -448,7 +531,7 @@ async function init(root) {
   function drawReports() {
     const open = f.states.filter(entitledFor);
     const pool = f.species ? flat.filter((F) => F.group === f.species) : flat;
-    const key = `${f.states.join()}|${open.join()}|${f.species}|${f.home}|${f.res}|${loadSeq}`;
+    const key = `${f.states.join()}|${open.join()}|${f.species}|${f.home}|${f.res}|${loadedN}`;
     if (key === repKey) return;
     repKey = key;
     const seen = {};
@@ -503,7 +586,7 @@ async function init(root) {
   /** Every slider these hunts can use. Built again only when the hunts under them change, never while one moves. */
   function drawSliders() {
     const open = f.states.filter(entitledFor);
-    const key = `${f.states.join()}|${open.join()}|${f.species}|${f.home}|${f.res}|${f.youth}|${loadSeq}`;
+    const key = `${f.states.join()}|${open.join()}|${f.species}|${f.home}|${f.res}|${f.youth}|${loadedN}`;
     if (key !== slideKey) {
       slideKey = key;
       const pool = (f.species ? flat.filter((F) => F.group === f.species) : flat).filter((F) => !(f.home && closedTo(F, resOf(F))) && (f.youth || F.youth !== true));
@@ -611,7 +694,7 @@ async function init(root) {
     const anyDeadline = flat.some((F) => F.deadlines.length);
     const anyPaid = f.states.some(entitledFor);
     sortKeys = Object.keys(SORTS).filter((k) => (k !== 'deadline' || anyDeadline) && (!PRO_SORTS.includes(k) || anyPaid) && (k !== 'points' || pointStates().length) && (k !== 'nrtags' || flat.some((F) => F.tags.NR !== null)));
-    if (!sortKeys.includes(f.sort) && !(anyPaid && reportSort(f.sort))) { f.sort = 'code'; f.dir = ''; }
+    if (settled && !sortKeys.includes(f.sort) && !(anyPaid && reportSort(f.sort))) { f.sort = 'code'; f.dir = ''; }
   }
 
   /** Pro filters: usable when this user's access loads Pro figures for at least one picked state. */
@@ -619,16 +702,18 @@ async function init(root) {
   function renderProLock() {
     if (!f.states.length) { lockKey = null; proLock.innerHTML = ''; return; } // nothing picked says nothing about the plan
     const open = f.states.filter(entitledFor);
-    const key = `${f.states.join()}|${open.join()}`;
+    if (!settled && !open.length) return; // a state still loading may be in the plan
+    const key = `${f.states.join()}|${open.join()}|${settled}`;
     if (key === lockKey) return;
     lockKey = key;
     const fields = root.querySelectorAll('.hf-pro-fields input, .hf-pro-fields select');
     fields.forEach((x) => { x.disabled = !open.length && x.type !== 'radio'; }); // a locked chip answers with "part of Pro" (onFilter)
     if (!open.length) {
       for (const k of PAID_FILTERS) { f[k] = k === 'rep' ? {} : ''; setField(k); }
+      f.nodraw = false;
       proLock.innerHTML = lockHTML('', { compact: true }).replace('<strong>Subscription required</strong>', '<strong>These sliders are part of Pro</strong><span>You can pick the animal, states, weapon, dates and tags for free. Pro turns on draw chance, harvest success, trophy figures, public land and every other report.</span>');
     } else {
-      const locked = f.states.filter((s) => !entitledFor(s));
+      const locked = settled ? f.states.filter((s) => !entitledFor(s)) : [];
       proLock.innerHTML = locked.length ? `<p class="hf-hint">Pro filters read ${esc(open.map(stateName).join(', '))}. ${esc(locked.map(stateName).join(', '))} ${locked.length === 1 ? 'is' : 'are'} not in your plan, so ${locked.length === 1 ? 'its' : 'their'} hunts are left out while a Pro filter is on.</p>` : '';
     }
   }
@@ -668,7 +753,8 @@ async function init(root) {
   /* ---------------------------------------------------------- render -- */
 
   function render() {
-    if (!ready) return; // load() draws once the states are in
+    if (!ready) return; // load() draws once a state is in
+    if (poolMode !== modeNow()) { load(); return; } // a calendar month or a draw result reads another list
     renderProLock();
     renderMe();
     drawReports();
@@ -679,13 +765,16 @@ async function init(root) {
     renderDates();
     renderNotices();
     const total = flat.length;
-    if (selectedId && !byId.has(selectedId)) selectedId = '';
+    if (settled && selectedId && !byId.has(selectedId)) selectedId = '';
     if (!f.states.length) {
       list.innerHTML = `<li class="hf-none">${emptyHTML('Pick a state', 'Tick one or more states above to search their hunts.')}</li>`;
       setStatus(count, 'No states picked');
     } else if (!total) {
       list.innerHTML = '';
       setStatus(count, picked.every((r) => r.kind === 'unavailable') ? 'Data unavailable' : 'Data Coming Soon');
+    } else if (!rows.length && !settled) {
+      list.innerHTML = '';
+      setStatus(count, countText());
     } else if (!rows.length) {
       const others = states.filter((s) => !f.states.includes(s.slug));
       const hint = others.length && f.code ? ` <button type="button" class="hp-link-btn" data-states-all>Search all ${states.length} states</button>` : '';
@@ -695,7 +784,7 @@ async function init(root) {
       list.innerHTML = isTable() ? '' : rows.slice(0, shown).map(itemFor).join('');
       setStatus(count, countText());
     }
-    root.querySelector('[data-go]').textContent = rows.length ? `See ${fmtNum(rows.length)} ${rows.length === 1 ? 'hunt' : 'hunts'}` : 'No hunts match';
+    root.querySelector('[data-go]').textContent = rows.length ? `See ${fmtNum(rows.length)} ${rows.length === 1 ? 'hunt' : 'hunts'}` : settled ? 'No hunts match' : 'Loading hunts…';
     renderFits();
     renderTable();
     renderTools();
@@ -719,6 +808,9 @@ async function init(root) {
     }
     if (noPts.length) parts.push(`${noPts.join(', ')} ${noPts.length === 1 ? 'draws' : 'draw'} without points.`);
     note.textContent = parts.join(' ');
+    const bad = root.querySelector('.hf-pts-bad');
+    bad.hidden = !ptsBad;
+    bad.textContent = ptsBad;
 
     const box = root.querySelector('.hf-held');
     const systems = systemsIn(f.species ? flat.filter((F) => F.group === f.species) : flat, f, abbrOf);
@@ -784,7 +876,7 @@ async function init(root) {
   }
 
   /** Who may use the tag beyond residency, from the agency's own words. */
-  const limitsHTML = (F) => (F.limits || []).map((t) => `<span class="pill hf-limit">${esc(t)}</span>`).join('');
+  const limitsHTML = (F) => (F.seasonYear ? `<span class="pill">${esc(F.seasonYear)}</span>` : '') + (F.limits || []).map((t) => `<span class="pill hf-limit">${esc(t)}</span>`).join('');
   /** The reported figures a filter or the sort is reading, on the hunt itself. */
   const reportsHTML = (F) => activeReportWords(F, f, { res: resOf, paid: paidFor }).map((t) => `<span class="hf-sub hf-figure">${esc(t)}</span>`).join('');
   /** "Last season: 134 hunters, 47 animals taken, 5.2 days per hunter" on a card. */
@@ -820,7 +912,7 @@ async function init(root) {
       <td class="hf-num">${tags}</td>
       ${sortKeys.includes('nrtags') ? `<td class="hf-num hf-opt">${nr}</td>` : ''}
       ${sortKeys.includes('deadline') ? `<td class="hf-opt">${western ? deadlineText(F, true) : '<a href="/deadlines/">See calendar</a>'}</td>` : ''}
-      <td>${compareBox(F.id, F.slug, F.name, true)}<span class="hp-save-slot" data-save-slot="${esc(F.id)}">${user ? saveInner({ id: F.id }) : ''}</span></td>
+      <td>${F.twin ? '' : `${compareBox(F.id, F.slug, F.name, true)}<span class="hp-save-slot" data-save-slot="${esc(F.id)}">${user ? saveInner({ id: F.id }) : ''}</span>`}</td>
     </tr>`;
   }
 
@@ -849,7 +941,7 @@ async function init(root) {
     const items = [
       f.code.trim() && chip('code', `“${f.code.trim()}”`), f.species && chip('species', cap(f.species)), f.strategy && chip('strategy', STRATEGIES[f.strategy]), f.bag && chip('bag', BAG_OPTIONS[f.bag]), f.alone && chip('alone', 'No overlapping hunts'), f.apart && chip('apart', 'Clear of my saved hunts'), f.res && chip('res', RES_OPTIONS[f.res]),
       ...f.weapons.map((w) => chip('weapons', titleCase(WEAPON_WORDS[w]), w)), ...f.months.map((m) => chip('months', MONTH_LABELS[m - 1], String(m))),
-      f.unit.trim() && chip('unit', `Unit ${f.unit.trim()}`), f.kind && chip('kind', KIND_OPTIONS[f.kind]), f.youth && chip('youth', YOUTH_OPTIONS[f.youth]), f.deadline && chip('deadline', DEADLINE_OPTIONS[f.deadline]),
+      f.unit.trim() && chip('unit', `Unit ${f.unit.trim()}`), f.kind && chip('kind', KIND_OPTIONS[f.kind]), f.youth && chip('youth', YOUTH_OPTIONS[f.youth]), f.deadline && chip('deadline', DEADLINE_OPTIONS[f.deadline]), f.ym && chip('ym', `Open in ${ymWords(f.ym)}`), f.drew && chip('drew', DREW_OPTIONS[f.drew]), f.nodraw && chip('nodraw', 'With hunts that need no drawing'),
       tagWords && chip('tags', tagWords), f.minNRTags !== '' && chip('minNRTags', `${f.minNRTags} or more nonresident tags`),
       f.minChance !== '' && chip('minChance', `Draw chance ${f.minChance}% or better`), f.maxPtsNeeded !== '' && chip('maxPtsNeeded', `${f.maxPtsNeeded} points or fewer needed`),
       f.minHarvest !== '' && chip('minHarvest', `Harvest success ${f.minHarvest}% or better`), f.minPublic !== '' && chip('minPublic', `Public land ${f.minPublic}% or more`), f.trophy && chip('trophy', TROPHY_OPTIONS[f.trophy]),
@@ -861,7 +953,7 @@ async function init(root) {
     root.querySelector('.hf-adv-n').textContent = n ? `(${n} on)` : '';
     const reps = Object.keys(f.rep).length;
     root.querySelector('.hf-rep-n').textContent = reps ? `(${reps} on)` : '';
-    const locked = f.states.filter((x) => !entitledFor(x));
+    const locked = settled ? f.states.filter((x) => !entitledFor(x)) : [];
     proStrip.innerHTML = rows.length && locked.length ? `<p>Every figure shown here is free. ${locked.length === f.states.length ? 'Draw odds, applicants and draw history' : `${esc(locked.map(stateName).join(', '))} draw odds, applicants and draw history`} come with Pro. <a href="/pricing/">See plans</a></p>` : '';
   }
 
@@ -912,10 +1004,12 @@ async function init(root) {
       else if (r.kind === 'unavailable') parts.push(`<div class="hf-notice hf-notice-error"><strong>${esc(s.name)}: Data unavailable.</strong> <span>${esc(r.error || '')}</span> <button type="button" class="btn btn-sm hp-btn-quiet" data-retry>Try again</button></div>`);
       else if (f.states.length === 1 && !s.hasPoints) parts.push(`<div class="hf-notice"><span class="pill pill-random">No Preference Point System</span> <span>${esc(s.name)} hunts are drawn at random. HuntPlan never shows points for ${esc(s.name)}.</span></div>`);
       if (r.kind === 'ok' && r.paid && !hasFigures(r.paid)) parts.push(`<div class="hf-notice"><strong>${esc(s.name)}</strong> <span>Draw results are not loaded in HuntPlan yet, so no ${esc(s.name)} hunt has a chance at your points. Seasons, permits and deadlines are here.</span></div>`);
-      if (r.older) parts.push(`<div class="hf-notice"><strong>${esc(s.name)}</strong> <span>${fmtNum(r.older)} older ${esc(s.name)} hunt numbers (kept for their draw history) are not searched here. They are on the ${esc(s.name)} hunt list.</span></div>`);
+      if (r.kept && !f.ym) parts.push(`<div class="hf-notice"><strong>${esc(s.name)}</strong> <span>Two seasons are listed: the newest one, and ${fmtNum(r.kept)} ${r.kept === 1 ? 'hunt' : 'hunts'} from the season before that ${r.kept === 1 ? 'is' : 'are'} not over yet. Each hunt says its season.</span></div>`);
+      if (r.older) parts.push(`<div class="hf-notice"><strong>${esc(s.name)}</strong> <span>${fmtNum(r.older)} ${esc(s.name)} hunts whose season is over (kept for their draw history) are not searched here. They are on the ${esc(s.name)} hunt list.</span></div>`);
     }
-    const hidden = !f.youth && !f.code.trim() ? flat.filter((F) => F.youth === true && (!f.species || F.group === f.species)).length : 0;
+    const hidden = !f.youth && !f.code.trim() && !f.drew ? flat.filter((F) => F.youth === true && (!f.species || F.group === f.species)).length : 0;
     if (hidden) parts.push(`<div class="hf-notice"><span>${fmtNum(hidden)} youth-only ${hidden === 1 ? 'hunt is' : 'hunts are'} hidden.</span> <button type="button" class="btn btn-sm hp-btn-quiet" data-youth-all>Show them</button></div>`);
+    for (const x of f.species ? notListed([f.species], f.states) : []) parts.push(`<div class="hf-notice"><span>${esc(x.text)} <a href="${esc(x.href)}" rel="noopener">${esc(x.link)}</a></span></div>`);
     if (f.apart && !savedRanges.length) parts.push('<div class="hf-notice"><span>None of your saved hunts has season dates, so nothing is skipped. Save a hunt first.</span></div>');
     const missed = picked.filter((r) => r.paidMissed).map((r) => r.slug);
     if (missed.length) parts.push(`<div class="hf-notice hf-notice-error"><strong>Pro figures didn’t load for ${esc(missed.map(stateName).join(', '))}.</strong> <span>You have access. Until they load, Pro filters leave these hunts out.</span> <button type="button" class="btn btn-sm hp-btn-quiet" data-retry>Try again</button></div>`);
@@ -946,11 +1040,18 @@ async function init(root) {
 
   function countText() {
     const n = rows.length;
-    const where = f.states.length === 1 ? ` in ${stateName(f.states[0])}` : ` · ${f.states.length} states searched`;
-    const base = `${n.toLocaleString('en-US')} ${n === 1 ? 'hunt' : 'hunts'}${where}${f.code.trim() ? ` for “${f.code.trim()}”` : ''}`;
+    const inN = arrived.filter(Boolean).length;
+    if (!settled && !n) return `Loading hunts… ${inN} of ${f.states.length} states searched`;
+    const where = f.states.length === 1 ? ` in ${stateName(f.states[0])}` : settled ? ` · ${f.states.length} states searched` : ` so far · ${inN} of ${f.states.length} states searched, more loading`;
+    // The count and the youth-only hunts left out of it add up to the number on the home page.
+    const kids = onlyYouthHidden() ? flat.filter((F) => F.youth === true).length : 0;
+    const old = kids ? flat.filter((F) => F.drawOver).length : 0;
+    const base = `${n.toLocaleString('en-US')} ${n === 1 ? 'hunt' : 'hunts'}${where}${f.code.trim() ? ` for “${f.code.trim()}”` : ''}${kids && settled ? ` · ${fmtNum(kids)} youth-only ${kids === 1 ? 'hunt' : 'hunts'} hidden (${fmtNum(flat.length - old)} ${old ? `in the newest lists and ${fmtNum(old)} still open from the season before` : 'in all'})` : ''}`;
     return n > shown ? `${base} · showing ${Math.min(shown, n).toLocaleString('en-US')}` : base;
   }
 
+  /** True when nothing narrows the list but the youth-only rule: then shown + hidden is every hunt. */
+  const onlyYouthHidden = () => { const q = filtersToParams(applied()); for (const k of ['states', 'sort', 'dir', 'pts', 'held', 'youth']) q.delete(k); return !f.youth && !String(q) && !f.fit; };
   function renderMore() {
     const left = rows.length - Math.min(shown, rows.length);
     more.hidden = left <= 0;
@@ -1010,6 +1111,7 @@ async function init(root) {
   function westernPaidHTML(F) {
     const s = bySlug[F.slug] || {};
     if (!entitledFor(F.slug)) return '';
+    if (F.twin) return fitCardHTML(F);
     const P = paidFor(F);
     if (!P) return `<p class="small">${esc(notPublishedBy(F.agency))}</p>`;
     const low = P.low(resOf(F));
@@ -1045,7 +1147,7 @@ async function init(root) {
       ${westernPaidHTML(F)}${seasonReportHTML(F)}
       ${notesHTML(notes)}
       <p class="hp-prov">Data year ${esc(F.year || '—')} · Source: ${esc(F.agency)} · <a href="${esc(F.href)}">Hunt page with the agency’s lines</a></p>
-      <div class="hf-actions">${compareBox(F.id, F.slug, F.name)}${saveButton({ id: F.id })}</div>
+      ${F.twin ? '<p class="hf-hint">This hunt number is used again for the next season, so the hunt page starts with that one. This season is under “Other years”.</p>' : `<div class="hf-actions">${compareBox(F.id, F.slug, F.name)}${saveButton({ id: F.id })}</div>`}
     </li>`;
   }
 
@@ -1341,7 +1443,8 @@ async function init(root) {
     if (!sortPicked && f.sort === 'code' && !f.dir && f.states.some(entitledFor)) f.sort = 'chance';
   }
   function setHeld(input) {
-    if (!input.validity.valid) return;
+    ptsBad = input.validity.badInput ? pointsProblem('x').replace('“x”', 'That') : pointsProblem(input.value);
+    if (ptsBad) { renderMe(); return; }
     const key = input.closest('[data-held]').dataset.held;
     if (input.value === '') delete f.held[key]; else f.held[key] = input.value;
     store.save({ held: { [key]: input.value } });
@@ -1372,6 +1475,7 @@ async function init(root) {
     if (FLAGS.includes(t.name)) { f[t.name] = t.checked; render(); return; }
     if (!(t.name in f)) return;
     if (t.name === 'strategy' && t.value && !f.states.some(entitledFor)) { setField('strategy'); sayLocked('Draw strategy'); return; }
+    if (t.name === 'pts') { ptsBad = t.validity.badInput ? pointsProblem('x').replace('“x”', 'That') : pointsProblem(t.value); if (ptsBad) { renderMe(); return; } }
     if (t.type === 'number' && !t.validity.valid) { t.reportValidity(); return; } // the browser says what fits
     f[t.name] = t.value;
     if (['strategy', 'minChance', 'pts', 'home', 'res', 'species'].includes(t.name)) f.fit = ''; // the group picked belongs to the old answer
@@ -1478,7 +1582,7 @@ async function init(root) {
       if (k === 'rep') delete f.rep[off.dataset.value];
       else if (k === 'tags') Object.assign(f, { minTags: '', maxTags: '' });
       else if (Array.isArray(f[k])) f[k] = f[k].filter((x) => String(x) !== off.dataset.value);
-      else f[k] = FLAGS.includes(k) ? false : '';
+      else f[k] = FLAGS.includes(k) || HIDDEN_FLAGS.includes(k) ? false : '';
       changed();
       focusEl(count, { preventScroll: true });
       return;
