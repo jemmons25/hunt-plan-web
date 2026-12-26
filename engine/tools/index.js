@@ -29,6 +29,8 @@
 import { createCore } from './core.js';
 import { createOregonPack } from './oregon-pack.js';
 import { createIdahoPack } from './idaho-pack.js';
+import { isRandomDrawHunt, withPublished2026 } from '../oregon.js';
+import { latestSeasonYear, overlapDays, seasonDays, seasonWindows } from './seasons.js';
 
 /** Tools the website offers (keys are URL slugs under /tools/). `app` names the app screen it is ported from. */
 export const TOOLS = Object.freeze([
@@ -93,7 +95,9 @@ export function createTools(slug, records) {
   if (!make) return null;
   // The pack builds the app's HUNTS from the records with the app's own data.js line (Idaho: shown species only,
   // the core's weapon words and land text), so the tools see exactly the list the app sees.
-  const pack = make({ hunts: Array.isArray(records) ? records.filter((r) => r && typeof r === 'object') : [] });
+  // Oregon records carry ODFW's published 2026 results in place of the app's 2025 model (engine/oregon.js).
+  const list = Array.isArray(records) ? records.filter((r) => r && typeof r === 'object') : [];
+  const pack = make({ hunts: slug === 'oregon' ? list.map(withPublished2026) : list });
   const HUNTS = pack.HUNTS;
   const core = createCore(pack, HUNTS);
   const hasPoints = slug !== 'idaho';
@@ -164,8 +168,30 @@ export function createTools(slug, records) {
   /** renderSeedCalculator. Inputs are the app's text fields (strings). */
   function seed({ code, pointsAppliedWith = '', seedNumber = '', applicationNumber = '', distanceAbove = '' } = {}) {
     const seedHunt = pack.findHuntForSeedCalculator(code);
-    const result = pack.calculateSeedResult(seedHunt, { pointsAppliedWith, seedNumber, applicationNumber, distanceAbove });
-    return { found: !!seedHunt, hunt: seedHunt, result, available: hasPoints };
+    const options = { pointsAppliedWith, seedNumber, applicationNumber, distanceAbove };
+    if (!seedHunt || !hasPoints) return { found: !!seedHunt, hunt: seedHunt, result: pack.calculateSeedResult(seedHunt, options), available: hasPoints };
+    // Same year for every figure: the published 2026 point rows. The two pools share the hunt's tags, never more: a
+    // modeled random pool that does not fit is dropped and the app's own rule (tags left after the point pool) applies.
+    const rows = Object.values(seedHunt.modeledDrawOddsByPoint || {}).filter((r) => r.residentApplicants > 0 && r.source);
+    const input = rows.length ? { ...seedHunt, pointDrawRows: rows.map((r) => ({ points: r.points, residentApplicants: r.residentApplicants, residentDrawn: r.preferenceDrawn })) } : { ...seedHunt };
+    if (rows.length && Number.isFinite(seedHunt.firstChoiceApplicants2026)) { delete input.firstChoiceApplicants2025; delete input.modeledRandomPoolApplicants; }
+    const first = pack.calculateSeedResult(input, options);
+    if (first.pointTags + first.randomTags > first.totalTags) { delete input.modeledRandomTags; delete input.modeledPreferenceTags; }
+    const result = pack.calculateSeedResult(input, options);
+    result.hunt = seedHunt;
+    // Bighorn sheep and Rocky Mountain goat: every tag is drawn at random, so there is no point pool.
+    if (isRandomDrawHunt(seedHunt)) {
+      result.allRandom = true;
+      result.pointTags = 0;
+      result.randomTags = result.totalTags;
+      result.incomplete = !result.totalTags || !result.applicants;
+      result.preference = null;
+      if (!result.incomplete) {
+        result.randomPool = result.allFirstChoiceDraw ? null : pack.seedPoolStats(result.totalTags, result.applicants, result.distanceAbove);
+        result.simplePool = pack.seedPoolStats(result.totalTags, result.applicants, result.distanceAbove);
+      }
+    }
+    return { found: true, hunt: seedHunt, result, available: hasPoints };
   }
 
   /** renderTargetHunts for one target: { huntNumber, selectedHunters } (a target as markAsTargetHunt saves it). */
@@ -185,11 +211,35 @@ export function createTools(slug, records) {
     };
   }
 
+  /**
+   * The app's area and unit matching (core.getOverlapPressureHunts) with real calendar days. The app counts every month as
+   * 31 days and reads a season with gaps as one long season. The matching runs on hunts that all share one date; the days come from
+   * engine/tools/seasons.js.
+   */
+  let matcher = null;
+  const byNumber = new Map(HUNTS.map((h) => [String(h.huntNumber), h]));
+  const seasonYear = latestSeasonYear(HUNTS.map((h) => h.seasonDatesText));
+  function overlappingHunts(hunt) {
+    const sameDate = (h) => ({ ...h, seasonDatesText: 'Aug. 1 - Aug. 2' });
+    matcher ||= createCore(pack, HUNTS.map(sameDate));
+    const mine = seasonWindows(hunt.seasonDatesText, seasonYear);
+    const start = (h) => seasonWindows(h.seasonDatesText, seasonYear)[0]?.[0] ?? Infinity;
+    const tags = (h) => core.tagsValue(core.currentTags(h));
+    return matcher.getOverlapPressureHunts(sameDate(hunt))
+      .map((row) => {
+        const other = byNumber.get(String(row.hunt.huntNumber));
+        return { ...row, hunt: other, overlapDays: overlapDays(mine, seasonWindows(other.seasonDatesText, seasonYear)), overlapOfThisHunt: seasonDays(mine) };
+      })
+      .filter((row) => row.overlapDays > 0)
+      .sort((a, b) => b.overlapDays - a.overlapDays || tags(b.hunt) - tags(a.hunt) || start(a.hunt) - start(b.hunt)
+        || String(a.hunt.huntNumber).localeCompare(String(b.hunt.huntNumber), undefined, { numeric: true }));
+  }
+
   /** RelatedHuntsList: overlapping hunt pressure for one hunt. Preview fields use the residency's own tables. */
   function overlapPressure({ code, residency = 'Resident' } = {}) {
     const hunt = pack.findHuntForSeedCalculator(code);
     if (!hunt) return { found: false };
-    const related = core.getOverlapPressureHunts(hunt);
+    const related = overlappingHunts(hunt);
     const res = R(residency);
     const visibleRows = related.slice(0, 12);
     return {
