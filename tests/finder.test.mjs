@@ -154,7 +154,30 @@ test('code search: exact first, then prefix, then names; both the agency code an
   const s = (q) => F.searchRows(list, q, F.sorterFor(F.emptyFilters(), ctx())).map((x) => x.F.code);
   assert.deepEqual(s('ea-001'), ['EA001', 'EA001X']);
   assert.deepEqual(s('EA001X'), ['EA001X']);
-  assert.deepEqual(s('elk arch'), ['ZZ']);
+  // The hunt named for it first, then the archery elk hunts whose names don't say so.
+  assert.deepEqual(s('elk arch'), ['ZZ', 'EA001', 'EA001X']);
+});
+
+test('typed words find hunts by animal, weapon, state and unit; every word has to fit', () => {
+  const list = [w({ code: '2128', hunt_id: '2128', name: 'Hunt 2128', species: 'elk', weapon: 'Muzzleloader', units: ['10A'] }), w({ code: '2001', hunt_id: '2001', name: 'Hunt 2001', species: 'elk', weapon: 'Any Weapon', units: ['10'] })].map((x) => ({ F: x, notes: [] }));
+  const s = (q) => F.searchRows(list, q).map((x) => x.F.code);
+  const state = list[0].F.slug.replace('-', ' ');
+  assert.deepEqual(s('elk muzzleloader'), ['2128']);
+  assert.deepEqual(s(`Muzzleloader elk hunts in ${state}`), ['2128']);
+  assert.deepEqual(s('elk unit 10a'), ['2128']);
+  assert.deepEqual(s('elk unit 1'), []);
+  assert.deepEqual(s('moose muzzleloader'), []);
+  assert.deepEqual(s('elk'), ['2128', '2001']);
+});
+
+test('weapon picks: a hunt is under every weapon its agency names, and words that name no single weapon have their own pick', () => {
+  assert.deepEqual(F.huntWeapons('Archery, Any Weapon, Muzzleloader'), ['archery', 'muzzleloader', 'rifle']);
+  assert.deepEqual(F.huntWeapons('Short Range Weapons, Any Weapon, Archery'), ['archery', 'rifle', 'shortrange']);
+  assert.deepEqual(F.huntWeapons('season choice'), ['seasons']);
+  assert.deepEqual(F.huntWeapons('dedicated hunter'), ['seasons']);
+  assert.deepEqual(F.huntWeapons('Weapon not printed by IDFG'), []);
+  assert.deepEqual(F.huntWeapons(null), []);
+  assert.deepEqual(F.parseFilters(new URLSearchParams('weapons=muzzleloader,shortrange,nope'), ['idaho']).weapons, ['muzzleloader', 'shortrange']);
 });
 
 test('URL keeps every filter (shareable) and old links still work', () => {
