@@ -11,6 +11,7 @@
 import { api, esc } from './lib.js';
 import { accessFor, loadStateHunts } from './hunt-data.js';
 import { overlapChart } from './tools-charts.js';
+import { getYours } from './points-links.js';
 import { createTools, toolByKey, toolAppliesTo } from '/engine/tools/index.js';
 
 const mount = document.getElementById('tool-app');
@@ -224,7 +225,7 @@ function partyEditor(view, { weapons = false } = {}) {
     ${weapons ? `<div class="tool-weapons" role="group" aria-label="${esc(h.name)} weapons">${['Rifle', 'Archery', 'Muzzleloader'].map((w) => `<label class="tool-inline"><input type="checkbox" data-w="${w}"${(h.weaponPreferences || []).includes(w) ? ' checked' : ''}> ${w}</label>`).join('')}</div>` : ''}
   </fieldset>`).join('');
   return `<details class="tool-party" open><summary>Hunter party (${view.hunters.filter((h) => h.selected).length} applying)</summary>
-    ${pts ? '<p class="small">Points you hold today for each species. Party points are the average, rounded the way the agency rounds (.5 rounds down).</p>' : `<p class="small">${esc(st.name)} has no points; choose who applies.</p>`}
+    ${pts ? `<p class="small">Points you hold today for each species. Party points are the average, rounded the way the agency rounds (.5 rounds down). ${getYours(st.slug)}</p>` : `<p class="small">${esc(st.name)} has no points; choose who applies.</p>`}
     ${rows}
     <button type="button" class="btn btn-ghost btn-sm" data-add-hunter>Add hunter</button>
   </details>`;

@@ -108,6 +108,7 @@ test('one year: the point chart is drawn, no line is, and the page says why', ()
   const m = westernModel({ odds: [odds({})], history: [] });
   const s = newState(m, { res: 'R', points: 1 });
   const html = renderBody(m, s);
+  assert.match(html, /id="ox-pts".*>Get Yours</s, 'the points box links to the agency’s own lookup');
   assert.match(html, /1 point in 2026: 10 applicants, 2 drew, 20%/);
   assert.match(html, /<b class="ox-me">You<\/b>/);
   assert.match(html, /one year of figures for this group \(2026\)/);

@@ -74,10 +74,10 @@
     "state": "idaho",
     "title": "ID HuntPlan hunt list (data version id-2026.1-step5)",
     "publisher": "Idaho Department of Fish and Game",
-    "url": "https://github.com/jemmons25/ORHUNTPLAN/blob/e67507237b2a2e7a8077b928b2f594c02482904f/states/id/data/hunts.json",
+    "url": "https://github.com/jemmons25/ORHUNTPLAN/blob/9ec5bffd29747c4b8f117c3b0fc59b3177e784be/states/id/data/hunts.json",
     "category": "hunt-codes",
     "year": 2026,
-    "retrievedAt": "2026-12-25"
+    "retrievedAt": "2026-12-26"
   },
   {
     "id": "idaho-app-regulations",
@@ -87,17 +87,17 @@
     "url": "https://idfg.idaho.gov/rules/big-game",
     "category": "regulations",
     "year": 2026,
-    "retrievedAt": "2026-12-25"
+    "retrievedAt": "2026-12-26"
   },
   {
     "id": "idaho-app-draw-results",
     "state": "idaho",
     "title": "Idaho Department of Fish and Game 2026 draw results as loaded in ID HuntPlan",
     "publisher": "Idaho Department of Fish and Game",
-    "url": "https://github.com/jemmons25/ORHUNTPLAN/blob/e67507237b2a2e7a8077b928b2f594c02482904f/states/id/data",
+    "url": "https://github.com/jemmons25/ORHUNTPLAN/blob/9ec5bffd29747c4b8f117c3b0fc59b3177e784be/states/id/data",
     "category": "draw-results",
     "year": 2026,
-    "retrievedAt": "2026-12-25"
+    "retrievedAt": "2026-12-26"
   },
   {
     "id": "idaho-app-harvest",
@@ -107,6 +107,6 @@
     "url": "https://idfg.idaho.gov/ifwis/huntplanner/stats/",
     "category": "harvest",
     "year": 2026,
-    "retrievedAt": "2026-12-25"
+    "retrievedAt": "2026-12-26"
   }
 ]

@@ -23,6 +23,7 @@ import { drawCalendar, drawWindows, huntCostChart, planPreview, pointFeeChart, s
 import { compactDraw, nextDates, seriesOf, whenHTML } from './species-dates.js';
 import { shortDate } from './deadlines-core.js';
 import { plainGaps, plainText } from './plain-text.js';
+import { getYours } from './points-links.js';
 import { antlerlessOnly, hasTagPrice, insteadOf, mixSuggestions, pricesByDraw, readyBundle } from './western-plan-lib.js';
 
 const readLocal = (k, fb) => { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } };
@@ -189,7 +190,7 @@ async function init(root) {
       const inputs = sameNames(pointInputs(m, h, res, wanted, E.speciesMatches, todayIso()));
       const kinds = [...new Set(((m.planner && m.planner.point_systems) || []).map((s) => s.kind))];
       const none = kinds.every((k) => k === 'none');
-      return `<fieldset class="acct-points wp-points"><legend>${esc(bySlug[slug].name)} <span class="small">(${esc(RES_WORDS[res] || res)})</span></legend>
+      return `<fieldset class="acct-points wp-points"><legend>${esc(bySlug[slug].name)} <span class="small">(${esc(RES_WORDS[res] || res)})</span>${inputs.length ? ` ${getYours(slug)}` : ''}</legend>
         ${inputs.length ? `<div class="hp-grid hp-grid-points">${inputs.map((x) => `<label>${esc(x.system.agency_name || x.system.system_id)}${x.sameName ? ` (${esc(x.sameName)})` : ''}${x.species ? `: ${esc(x.species)}` : ''}
           <span class="hf-hint">${esc(KIND_WORDS[x.system.kind] || x.system.kind)}</span>
           <input type="text" inputmode="decimal" autocomplete="off" value="${x.value ?? ''}" placeholder="Not entered" data-points data-hunter="${id}" data-st="${esc(m.st)}" data-sys="${esc(x.system.system_id)}" data-sp="${esc(x.species || '')}"></label>`).join('')}</div>`

@@ -1,10 +1,10 @@
 {
   "repo": "jemmons25/ORHUNTPLAN",
   "repoUrl": "https://github.com/jemmons25/ORHUNTPLAN",
-  "ref": "claude/project-thread-6mtw2m",
-  "commit": "e67507237b2a2e7a8077b928b2f594c02482904f",
-  "syncedAt": "2026-12-25T20:32:20.990Z",
-  "contentHash": "45037f84e9c01fb91076143aae167895a1c25d5646020c27de8cd1bc4d9e453b",
+  "ref": "multi-state",
+  "commit": "9ec5bffd29747c4b8f117c3b0fc59b3177e784be",
+  "syncedAt": "2026-12-26T15:27:42.544Z",
+  "contentHash": "acc82c8cd7f9ce960f6966ab4fc90868e7ae321e26be9ba881bb24f6f8575577",
   "states": [
     {
       "slug": "idaho",
@@ -17,7 +17,7 @@
       "appVersion": "1.0.0",
       "build": "1",
       "dataVersion": "id-2026.1-step5",
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-26",
       "huntCount": 850,
       "huntsShownInApp": 813,
       "years": [
@@ -57,13 +57,13 @@
         "sources/idaho.json",
         "states/idaho/2026.json"
       ],
-      "contentHash": "3089a52ae54159b69e134cdff8b715f8cac7e6d10ebfc7a68bda39cac27261a0",
+      "contentHash": "f3b311b7d0287b915e4c6e35465f7737e1129a7f5abd5ba42fea35e79d430294",
       "origin": {
         "repo": "jemmons25/ORHUNTPLAN",
         "repoUrl": "https://github.com/jemmons25/ORHUNTPLAN",
-        "ref": "claude/project-thread-6mtw2m",
-        "commit": "e67507237b2a2e7a8077b928b2f594c02482904f",
-        "syncedAt": "2026-12-25T20:32:20.990Z"
+        "ref": "multi-state",
+        "commit": "9ec5bffd29747c4b8f117c3b0fc59b3177e784be",
+        "syncedAt": "2026-12-26T15:27:42.544Z"
       }
     },
     {
@@ -77,7 +77,7 @@
       "appVersion": "2.1.5",
       "build": "159",
       "dataVersion": "2027.01-odfw-2027-regulations",
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-26",
       "huntCount": 652,
       "huntsShownInApp": 652,
       "years": [
@@ -115,13 +115,13 @@
         "sources/oregon.json",
         "states/oregon/2027.json"
       ],
-      "contentHash": "f0fc0537c7b5a7f68f4d8b5cbf8cf2838eeeee78a22496f39f7017f8f41f32a7",
+      "contentHash": "55a11bd6fdbdc0c553006246eaa71a530fb26c9abf84912b87384caf04c196c5",
       "origin": {
         "repo": "jemmons25/ORHUNTPLAN",
         "repoUrl": "https://github.com/jemmons25/ORHUNTPLAN",
-        "ref": "claude/project-thread-6mtw2m",
-        "commit": "e67507237b2a2e7a8077b928b2f594c02482904f",
-        "syncedAt": "2026-12-25T20:32:20.990Z"
+        "ref": "multi-state",
+        "commit": "9ec5bffd29747c4b8f117c3b0fc59b3177e784be",
+        "syncedAt": "2026-12-26T15:27:42.544Z"
       }
     }
   ]

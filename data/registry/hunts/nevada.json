@@ -1,4 +1,4 @@
-{"slug":"nevada","commit":"090d04fc35c1686bea7a85be5b3a9560bdf6624e","years":["2026"],"count":1098,
+{"slug":"nevada","commit":"9ec5bffd29747c4b8f117c3b0fc59b3177e784be","years":["2026"],"count":1098,
 "fees": {
 "NV-LIC-HUNT-R": {"n":"Resident adult hunting licence","r":"resident","a":38,"y":null},
 "NV-LIC-COMBO-R": {"n":"Resident adult combination (hunt and fish) licence","r":"resident","a":75,"y":null},
@@ -26,13 +26,14 @@
 "NV-TAG-ELK-ANTLERED-NR": {"n":"Nonresident antlered elk tag","r":"nonresident","a":1200,"y":null},
 "NV-TAG-ELK-ANTLERLESS-NR": {"n":"Nonresident antlerless elk tag","r":"nonresident","a":500,"y":null},
 "NV-TAG-MOOSE-R": {"n":"Resident moose tag","r":"resident","a":120,"y":null},
-"NV-TAG-LION-R": {"n":"Resident mountain lion tag (over the counter)","r":"resident","a":28,"y":null},
-"NV-TAG-LION-NR": {"n":"Nonresident mountain lion tag (over the counter)","r":"nonresident","a":100,"y":null},
+"NV-TAG-LION-R": {"n":"Resident mountain lion tag (over the counter)","r":"resident","a":29,"y":null},
+"NV-TAG-LION-NR": {"n":"Nonresident mountain lion tag (over the counter)","r":"nonresident","a":104,"y":null},
 "NV-TAG-GUIDED-DEER-NR": {"n":"Restricted nonresident guided deer tag","r":"nonresident","a":300,"y":null},
 "NV-TAG-TURKEY-R": {"n":"Resident turkey tag","r":"resident","a":20,"y":null},
 "NV-TAG-TURKEY-NR": {"n":"Nonresident turkey tag","r":"nonresident","a":50,"y":null},
 "NV-APP-TURKEY": {"n":"Turkey tag application","r":"both","a":10,"y":null},
-"NV-APP-TURKEY-GAME-TAG": {"n":"Game tag fee, per turkey application","r":"both","a":3,"y":null}
+"NV-APP-TURKEY-GAME-TAG": {"n":"Game tag fee, per turkey application","r":"both","a":3,"y":null},
+"NV-APP-TURKEY-PROCESSING": {"n":"Processing fee, per turkey application","r":"both","a":1,"y":null}
 },
 "draws": {
 "NV-BG-NR-GUIDED-2026": {"n":"Restricted Non-Resident Guided Mule Deer Hunt draw","y":2026,"o":"2026-02-09","c":"2026-03-09","r":"2026-03-20"},
@@ -1020,8 +1021,8 @@
 {"c":"4651-222-223-late","id":"4651","sp":"elk","u":["222","223"],"n":"Resident Elk - Spike, Any Legal Weapon Hunt 4651","y":2026,"k":"draw","w":"any legal weapon","b":"The harvest limit is one (Spike)","s":[["2026-12-05","2027-01-01"]],"t":[15,15,null]},
 {"c":"4651-231","id":"4651","sp":"elk","u":["231"],"n":"Resident Elk - Spike, Any Legal Weapon Hunt 4651","y":2026,"k":"draw","w":"any legal weapon","b":"The harvest limit is one (Spike)","s":[["2026-09-27","2026-10-04"]],"t":[6,6,null]},
 {"c":"4651-231-late","id":"4651","sp":"elk","u":["231"],"n":"Resident Elk - Spike, Any Legal Weapon Hunt 4651","y":2026,"k":"draw","w":"any legal weapon","b":"The harvest limit is one (Spike)","s":[["2026-12-05","2027-01-01"]],"t":[8,8,null]},
-{"c":"6151","id":"6151","sp":"black bear","u":["192","194","195","196","201","202","204","206","291","203"],"n":"Resident and Nonresident Black Bear - Either Sex, Any Legal Weapon Hunt 6151 and 6251","y":2026,"k":"draw","w":"any legal weapon","b":"The limit is one animal per tag.","s":[["2026-09-15","2026-12-01"]],"t":[38,38,null]},
-{"c":"6251","id":"6251","sp":"black bear","u":["192","194","195","196","201","202","204","206","291","203"],"n":"Resident and Nonresident Black Bear - Either Sex, Any Legal Weapon Hunt 6151 and 6251","y":2026,"k":"draw","w":"any legal weapon","b":"The limit is one animal per tag.","s":[["2026-09-15","2026-12-01"]],"t":[4,null,4]},
+{"c":"6151","id":"6151","sp":"black bear","u":["192","194","195","196","201","202","204","206","291","203"],"n":"Resident Black Bear - Either Sex, Any Legal Weapon Hunt 6151","y":2026,"k":"draw","w":"any legal weapon","b":"The limit is one animal per tag.","s":[["2026-09-15","2026-12-01"]],"t":[38,38,null]},
+{"c":"6251","id":"6251","sp":"black bear","u":["192","194","195","196","201","202","204","206","291","203"],"n":"Nonresident Black Bear - Either Sex, Any Legal Weapon Hunt 6251","y":2026,"k":"draw","w":"any legal weapon","b":"The limit is one animal per tag.","s":[["2026-09-15","2026-12-01"]],"t":[4,null,4]},
 {"c":"7151-101","id":"7151","sp":"mountain goat","u":["101"],"n":"Resident Mountain Goat, Any Goat - Any Legal Weapon Hunt 7151","y":2026,"k":"draw","w":"any legal weapon","b":"The harvest limit is one (Any Goat)","s":[["2026-09-01","2026-10-31"]],"t":[2,2,null]},
 {"c":"7151-102","id":"7151","sp":"mountain goat","u":["102"],"n":"Resident Mountain Goat, Any Goat - Any Legal Weapon Hunt 7151","y":2026,"k":"draw","w":"any legal weapon","b":"The harvest limit is one (Any Goat)","s":[["2026-09-01","2026-10-31"]],"t":[16,16,null]},
 {"c":"7151-103","id":"7151","sp":"mountain goat","u":["103"],"n":"Resident Mountain Goat, Any Goat - Any Legal Weapon Hunt 7151","y":2026,"k":"draw","w":"any legal weapon","b":"The harvest limit is one (Any Goat)","s":[["2026-09-01","2026-10-31"]],"t":[1,1,null]},

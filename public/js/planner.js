@@ -10,6 +10,7 @@ import {
 import { loadStateHunts, seasonText } from './hunt-data.js';
 import { pointsHeldChart } from './planner-charts.js';
 import { LOCAL_PROFILE } from './western-plan-lib.js';
+import { getYours } from './points-links.js';
 import { hunterFromMyPoints, readStored, readWholePoints } from './my-hunter.js';
 
 const LOCAL_HUNTERS = 'hp_local_hunters';
@@ -159,7 +160,7 @@ async function init(root) {
         <label>Name<input data-new="name" autocomplete="off" value="${esc(mine ? mine.name : '')}"></label>
         <label>Home state<select data-new="homeState"><option value="">Choose…</option>${states.map((s) => `<option value="${esc(s.slug)}"${homeIs(s.slug)}>${esc(s.name)}</option>`).join('')}<option value="other"${homeIs('other')}>Another state</option></select></label>
       </div>
-      ${pointStates.map((s) => `<fieldset class="acct-points"><legend>${esc(s.name)} preference points</legend><div class="hp-grid hp-grid-points">
+      ${pointStates.map((s) => `<fieldset class="acct-points"><legend>${esc(s.name)} preference points ${getYours(s.slug)}</legend><div class="hp-grid hp-grid-points">
         ${(s.species || []).map((sp) => `<label>${esc(sp)}<input type="number" min="0" max="99" step="1" inputmode="numeric" data-new-points="${esc(s.slug)}" data-species="${esc(sp)}" value="${esc(has(s, sp))}"></label>`).join('')}</div></fieldset>`).join('')}
       <div class="hp-row"><button type="button" class="btn btn-sm hp-btn-forest" data-add-local>Add hunter</button>
       ${profiles.length ? '<button type="button" class="hp-link-btn hp-danger-link" data-clear-local>Remove all local hunters</button>' : ''}</div>

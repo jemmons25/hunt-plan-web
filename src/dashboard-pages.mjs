@@ -9,6 +9,7 @@ import { changelogEntries } from './site-data.mjs';
 import { slugify } from './data.mjs';
 import { westernState } from './western-data.mjs';
 import { comingRules, dashData, pointStates } from './points-data.mjs';
+import { getYours } from '../public/js/points-links.js';
 
 const STYLES = ['/app.css', '/hunts.css', '/dashboard.css'];
 // The dashboard's budget card draws the same bars as /budget/ (compare.css).
@@ -82,7 +83,7 @@ function dashboardBody(today) {
 /** One state on /points/: its system, its rule and where the official balance is. points.js adds the boxes. */
 export function pointCard(s) {
   return `<article class="pts-card${s.hasPoints ? '' : ' is-none'}" id="${esc(s.slug)}" data-slug="${esc(s.slug)}">
-    <div class="pts-head"><h2>${esc(s.name)}</h2><span class="pill ${s.hasPoints ? 'pill-points' : 'pill-random'}">${s.hasPoints ? 'Uses points' : 'No points'}</span></div>
+    <div class="pts-head"><h2>${esc(s.name)}</h2>${getYours(s.slug)}<span class="pill ${s.hasPoints ? 'pill-points' : 'pill-random'}">${s.hasPoints ? 'Uses points' : 'No points'}</span></div>
     <p class="pts-rule">${esc(s.rule)}</p>
     ${s.hasPoints ? '<div data-boxes></div>' : `<p class="small">Nothing to enter: ${esc(s.name)} does not save points from year to year.</p>`}
     <p class="small">${s.hasPoints ? 'Your official balance is in your account with ' : 'Official rules: '}<a href="${esc(s.url)}" rel="noopener">${esc(s.agency)}</a>.</p>

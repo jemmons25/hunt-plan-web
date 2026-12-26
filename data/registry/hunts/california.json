@@ -1,4 +1,4 @@
-{"slug":"california","commit":"090d04fc35c1686bea7a85be5b3a9560bdf6624e","years":["2026"],"count":414,
+{"slug":"california","commit":"9ec5bffd29747c4b8f117c3b0fc59b3177e784be","years":["2026"],"count":414,
 "fees": {
 "CA-2026-LICENSE-RES": {"n":"Resident Hunting License","r":"resident","a":64.54,"y":"July 1, 2026 to June 30, 2027"},
 "CA-2026-LICENSE-NR": {"n":"Nonresident Hunting License","r":"nonresident","a":225.46,"y":"July 1, 2026 to June 30, 2027"},
