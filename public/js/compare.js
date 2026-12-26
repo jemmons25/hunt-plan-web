@@ -24,6 +24,7 @@ import { loadSaved, toggleSaved } from './hunt-saves.js';
 import { costParts, heldIn, levelRows, NAMED_KEY, picksFrom, pointBoxes, readNamed, refOf, seasonRanges, timeline, withNamed, codeKey } from './compare-core.js';
 import { deadlineTile, huntDraws } from './hunt-deadline.js';
 import { privateLandWords } from './hunt-terms.js';
+import { getYours } from './points-links.js';
 import { costChart, levelCharts, seasonChart } from './compare-view.js';
 
 const WHO_KEY = 'hp_compare_who';
@@ -307,7 +308,7 @@ async function init(root) {
     const keys = boxes.map((b) => b.key).join();
     if (keys !== boxKeys) {
       boxKeys = keys;
-      at('.cmp-points').innerHTML = boxes.length ? `<p class="cmp-points-h">Your points <span class="small">(each state keeps its own)</span></p><div class="cmp-points-row">${boxes.map((b, i) => `<div class="cmp-pt"><label for="cp-${i}">${esc(b.state)}${b.species ? ` ${esc(b.species)}` : ''}<span class="small">${esc(b.name)}</span></label><div class="pts-step"><button type="button" data-step="-1" aria-label="One less, ${esc(b.state)} ${esc(b.species)}">−</button><input id="cp-${i}" data-key="${esc(b.key)}" type="text" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="–"><button type="button" data-step="1" aria-label="One more, ${esc(b.state)} ${esc(b.species)}">+</button></div></div>`).join('')}</div>` : '';
+      at('.cmp-points').innerHTML = boxes.length ? `<p class="cmp-points-h">Your points <span class="small">(each state keeps its own)</span></p><div class="cmp-points-row">${boxes.map((b, i) => `<div class="cmp-pt"><label for="cp-${i}">${esc(b.state)}${b.species ? ` ${esc(b.species)}` : ''}<span class="small">${esc(b.name)}</span></label><div class="pts-step"><button type="button" data-step="-1" aria-label="One less, ${esc(b.state)} ${esc(b.species)}">−</button><input id="cp-${i}" data-key="${esc(b.key)}" type="text" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="–"><button type="button" data-step="1" aria-label="One more, ${esc(b.state)} ${esc(b.species)}">+</button></div>${getYours(b.slug)}</div>`).join('')}</div>` : '';
     }
     for (const input of root.querySelectorAll('[data-key]')) if (input !== document.activeElement) input.value = heldIn(who.held, sys[input.dataset.key], F[input.dataset.key]) || who.pts || '';
     const res = [...new Set(cols.filter((c) => c.F).map((c) => `${c.s.name}: ${resFor(c)}`))];

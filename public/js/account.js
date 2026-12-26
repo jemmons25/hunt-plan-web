@@ -11,6 +11,7 @@ import { importOffer, loadSaved, localSaved } from './hunt-saves.js';
 import { initStatePicks } from './state-picks.js';
 import { hunterFromMyPoints, readWholePoints } from './my-hunter.js';
 import { readAge } from './western-plan-lib.js';
+import { getYours } from './points-links.js';
 
 const accountRoot = document.getElementById('account-app');
 const resetRoot = document.getElementById('reset-app');
@@ -349,7 +350,7 @@ async function initHunters(box, states) {
         <label>Age (optional)<input name="age" type="number" min="0" max="120" inputmode="numeric" value="${esc(p.age ?? '')}"></label>
       </div>
       <p class="hf-hint" id="${id}-res">${home ? `Residency used for planning — ${resText}.` : 'Choose a home state so HuntPlan applies resident or nonresident rules in each state.'} Confirm residency rules with each agency.</p>
-      ${pointStates.map((s) => `<fieldset class="acct-points"><legend>${esc(s.name)} preference points</legend>
+      ${pointStates.map((s) => `<fieldset class="acct-points"><legend>${esc(s.name)} preference points ${getYours(s.slug)}</legend>
         <div class="hp-grid hp-grid-points">${(s.species || []).map((sp) => {
           const key = `${s.slug}:${sp}`;
           const v = (p.points[s.slug] && typeof p.points[s.slug] === 'object' ? p.points[s.slug][sp] : undefined) ?? '';
