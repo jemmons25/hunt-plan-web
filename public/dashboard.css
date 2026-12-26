@@ -51,6 +51,7 @@
 .pts-card:target { border-color: var(--accent); }
 .pts-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px; }
 .pts-head h2 { margin: 0; font-size: 1.25rem; }
+.pts-head .get-yours { margin-right: auto; }
 .pts-head .pill { align-self: center; white-space: nowrap; }
 .pts-rule { font-size: .94rem; margin-bottom: 10px; }
 .pts-card p:last-child { margin: 10px 0 0; }

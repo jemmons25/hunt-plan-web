@@ -146,6 +146,8 @@
 .hf-held-one { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .hf-held-one > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .hf-held-one strong { display: block; font-size: .92rem; }
+.hf-held-one .get-yours { display: block; width: fit-content; }
+.hf-me-pts .get-yours { margin-left: 10px; }
 .hf-filters .hf-held-one .hf-step { flex: none; }
 .hf-filters .hf-held-one .hf-step button { width: 38px; min-height: 40px; }
 .hf-filters .hf-held-one .hf-step input { width: 48px; min-height: 40px; font-size: 1rem; }

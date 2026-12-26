@@ -12,6 +12,7 @@ import { loadSaved, toggleSaved } from './hunt-saves.js';
 import { dollars } from './costs.js';
 import { todayIso } from './my-hunter-ui.js';
 import { US_STATES } from './western-plan-lib.js';
+import { getYoursFor } from './points-links.js';
 import { COVERED, EXAMPLES, MAX_QUERY, buildLex, explorerLink, parseQuery, relaxations, runSearch, setAsidePro, withWho, withoutChip } from './search-core.js';
 import { answerFor, maybeQuestion } from './search-answers.js';
 import { hrefOf, loadCosts, loadState, searchCtx } from './search-data.js';
@@ -50,7 +51,7 @@ function init() {
           <label>Hunt from<input name="from" type="date"></label>
           <label>Hunt until<input name="to" type="date"></label>
         </div>
-        <p class="small">Points can differ by state and animal: set them on <a href="/points/">My Points</a>. Everything here stays in this browser unless you sign in.</p>
+        <p class="small">Your points: ${getYoursFor()}. Points can differ by state and animal: set them on <a href="/points/">My Points</a>. Everything here stays in this browser unless you sign in.</p>
         <p class="sr-bad" role="alert" hidden></p>
       </details>
     </form>

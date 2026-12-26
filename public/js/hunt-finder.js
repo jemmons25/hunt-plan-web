@@ -29,6 +29,7 @@ import {
 } from './finder-fit.js';
 import { LAND_OPTIONS, REPORTS, REPORT_GROUPS, WAIT_OPTIONS, figures, rangeWords, reportWords } from './finder-reports.js';
 import { createHunterStore } from './finder-hunter.js';
+import { getYours, getYoursFor } from './points-links.js';
 import { US_STATES } from './western-plan-lib.js';
 import { nextDates, sortDay, whenHTML } from './species-dates.js';
 import { todayIn } from './deadlines-core.js';
@@ -129,7 +130,7 @@ async function init(root) {
         <div class="hf-me-top">
           <label>Or pick from every animal<select name="species"><option value="">Any animal</option></select></label>
           <label>Where do you live?<select name="home"><option value="">Pick your state</option>${US_STATES.map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join('')}</select></label>
-          <div class="hf-me-pts"><span class="hf-lab" aria-hidden="true">Your points</span>${stepper('name="pts"', 'Your points', '')}</div>
+          <div class="hf-me-pts"><span class="hf-lab" aria-hidden="true">Your points</span>${stepper('name="pts"', 'Your points', '')}<span data-get-yours></span></div>
         </div>
         <p class="hf-notice hf-notice-error hf-pts-bad" role="alert" hidden></p>
         <p class="hf-hint hf-me-note"></p>
@@ -808,6 +809,9 @@ async function init(root) {
     }
     if (noPts.length) parts.push(`${noPts.join(', ')} ${noPts.length === 1 ? 'draws' : 'draw'} without points.`);
     note.textContent = parts.join(' ');
+    const yours = root.querySelector('[data-get-yours]');
+    const link = getYoursFor(f.states);
+    if (yours.dataset.getYours !== link) { yours.dataset.getYours = link; yours.innerHTML = link; }
     const bad = root.querySelector('.hf-pts-bad');
     bad.hidden = !ptsBad;
     bad.textContent = ptsBad;
@@ -822,9 +826,10 @@ async function init(root) {
     const grid = root.querySelector('.hf-held-grid');
     if (key !== heldKey) {
       heldKey = key;
-      grid.innerHTML = systems.map((x) => {
+      grid.innerHTML = systems.map((x, i) => {
+        const link = i && systems[i - 1].slug === x.slug ? '' : getYours(x.slug); // once per state: its boxes are listed together
         const label = `${stateName(x.slug)}: ${x.species || (x.id === 'MT-NR-COMBO-PREF' ? 'deer and elk combination license' : f.species || 'all animals')}`;
-        return `<div class="hf-held-one" data-held="${esc(x.key)}"><span><strong>${esc(label)}</strong><span class="hf-hint">${esc(x.kind === 'weighted' && x.slug === 'colorado' ? 'preference plus weighted points together (3 + 4 = 7)' : x.hunts || x.name)} · ${fmtNum(x.count)} ${x.count === 1 ? 'hunt' : 'hunts'}</span></span>${stepper('data-held-input', `${label}, ${x.hunts || x.name}`, f.held[x.key] ?? '')}</div>`;
+        return `<div class="hf-held-one" data-held="${esc(x.key)}"><span><strong>${esc(label)}</strong><span class="hf-hint">${esc(x.kind === 'weighted' && x.slug === 'colorado' ? 'preference plus weighted points together (3 + 4 = 7)' : x.hunts || x.name)} · ${fmtNum(x.count)} ${x.count === 1 ? 'hunt' : 'hunts'}</span>${link}</span>${stepper('data-held-input', `${label}, ${x.hunts || x.name}`, f.held[x.key] ?? '')}</div>`;
       }).join('');
     }
     grid.querySelectorAll('[data-held-input]').forEach((i) => {

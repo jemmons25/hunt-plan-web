@@ -5,6 +5,7 @@
 
 import { firstGroup, harvestRows, hasLine, isFew, levelAt, yearSeries } from './odds-model.js';
 import { pctText } from './huntpage-charts.js';
+import { getYours } from './points-links.js';
 
 const escMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => escMap[c]);
@@ -273,7 +274,7 @@ export function renderBody(model, state, extra = {}) {
   else ctl.push('<p class="small ox-both">The agency prints residents and nonresidents together for this hunt.</p>');
   if (pools.length > 1) ctl.push(`<div class="ox-ctl"><span class="ox-lab">Drawing</span><div class="ox-chips" role="group" aria-label="Drawing">${pools.map((x) => btn('gid', x.id, esc(poolLabel(x)), x.id === g.id)).join('')}</div></div>`);
   ctl.push(`<div class="ox-ctl"><span class="ox-lab">Draw year</span><div class="ox-chips" role="group" aria-label="Draw year">${g.years.map((x) => btn('year', x.year, x.year, x.year === y.year)).join('')}</div></div>`);
-  if (usesPoints) ctl.push(`<div class="ox-ctl"><label class="ox-lab" for="ox-pts">Your points</label><div class="ox-step"><button type="button" data-ox="less" data-key="less" aria-label="One point less">−</button><input id="ox-pts" data-key="pts" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="–" value="${isNum(state.points) ? state.points : ''}"><button type="button" data-ox="more" data-key="more" aria-label="One point more">+</button></div><span class="small">${extra.pointsFrom || 'Only for this page. <a href="/points/">Save them in My Points</a>'}</span></div>`);
+  if (usesPoints) ctl.push(`<div class="ox-ctl"><label class="ox-lab" for="ox-pts">Your points</label><div class="ox-step"><button type="button" data-ox="less" data-key="less" aria-label="One point less">−</button><input id="ox-pts" data-key="pts" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="–" value="${isNum(state.points) ? state.points : ''}"><button type="button" data-ox="more" data-key="more" aria-label="One point more">+</button></div>${getYours(model.st)}<span class="small">${extra.pointsFrom || 'Only for this page. <a href="/points/">Save them in My Points</a>'}</span></div>`);
   const other = resHas.length && !model.groups.some((x) => x.res === state.res && x.years.length) ? `<p class="small">HuntPlan has no figures for ${RES[state.res].toLowerCase()} here. ${esc((model.groups.find((x) => x.res === state.res && x.reason) || {}).reason || '')}</p>` : '';
   const low = y.lowPrinted || y.lowAgency || (isNum(y.low) ? String(y.low) : '');
   const facts = [[cap(g.countWord), n(y.applicants)], [y.tagsFor ? `Tags (${y.tagsFor})` : 'Tags', n(y.tags)], ['Drew', n(y.drawn)], [y.source === 'computed' ? 'Percent (drew ÷ applied)' : 'Percent (agency)', pctWords(y)], ...(low ? [['Lowest points drawn', low]] : []), ...(isNum(y.target) && !low ? [['Target points', n(y.target)]] : [])];

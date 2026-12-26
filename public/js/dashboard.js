@@ -6,6 +6,7 @@ import { whenHTML } from './species-dates.js';
 import { ANIMALS, LOCAL_STATES, boxesFor, isSetUp, pointsHeld, statesToFollow } from './my-hunter.js';
 import { animalChips, boxesHtml, homeSelect, loadFacts, openStore, readJson, saveStates, savedWords, speciesMatches, todayIso, wireBoxes, words } from './my-hunter-ui.js';
 import { LOCAL_SETTINGS, US_STATES } from './western-plan-lib.js';
+import { getYours } from './points-links.js';
 import { countWords, readSearches } from './saved-searches.js';
 import { deadlineRows, lookRows, planLines, savedHunt } from './dashboard-lib.js';
 import { importOffer, loadSaved, localNote, localSaved, SAVED_EVENT } from './hunt-saves.js';
@@ -45,7 +46,7 @@ async function init() {
     const home = states.find((s) => s.st === c.home);
     if (home && home.hasPoints) {
       const boxes = boxesFor(home, c, c.species, speciesMatches, today);
-      return `${boxes.length ? `<p class="small">${esc(home.name)}:</p>${boxesHtml(home, boxes)}` : `<p class="small">${esc(home.name)} keeps no points for these animals.</p>`}<p class="small">Points in other states? Add them on <a href="/points/">My Points</a>.</p>`;
+      return `${boxes.length ? `<p class="small">${esc(home.name)}: ${getYours(home.slug)}</p>${boxesHtml(home, boxes)}` : `<p class="small">${esc(home.name)} keeps no points for these animals.</p>`}<p class="small">Points in other states? Add them on <a href="/points/">My Points</a>.</p>`;
     }
     if (home) return `<p class="small">${esc(home.name)} has no points. Points in other states? Add them on <a href="/points/">My Points</a>.</p>`;
     return `<p class="small">${c.home ? 'Have points in a western state?' : 'Choose your home state first. You can also add points for any state on'} ${c.home ? 'Add them on ' : ''}<a href="/points/">My Points</a>. No points is fine too.</p>`;

@@ -4,6 +4,7 @@ import { esc, getMe } from './lib.js';
 import { loadStateList, loadWesternFinderPaid, loadWesternIndex } from './hunt-data.js';
 import { fromAppHunt, fromWesternRow, pointsProblem } from './finder-core.js';
 import { createHunterStore } from './finder-hunter.js';
+import { getYoursFor } from './points-links.js';
 import { appApplicants, drawRows } from './draw-odds-app.js';
 import { pctText } from './huntpage-charts.js';
 import { barList, chartCard } from './charts.js';
@@ -154,12 +155,14 @@ function writeForm() {
   form.elements.who.value = f.home || (f.res === 'nonresident' ? 'NR' : 'R');
   form.elements.pts.value = f.pts;
   for (const c of form.querySelectorAll('[name="states"]')) c.checked = f.states.includes(c.value);
+  sayYours();
   sayBad();
   const held = Object.keys(f.held).length;
   const note = form.querySelector('.do-held');
   note.hidden = !held;
   note.innerHTML = held ? 'Points you saved for a state in <a href="/points/">My Points</a> are used there instead. <button type="button" class="btn btn-ghost btn-sm" data-do="drop">Use this number everywhere</button>' : '';
 }
+function sayYours() { form.querySelector('.do-yours').innerHTML = `Need your points? ${getYoursFor(f.states)}`; }
 function sayBad() {
   const p = form.querySelector('.do-bad');
   p.hidden = !bad;
@@ -172,6 +175,7 @@ function readForm() {
   bad = pointsProblem(t);
   sayBad();
   f = { ...f, species: E.species.value, home: /^[A-Z]{2}$/.test(who2) && who2 !== 'NR' ? who2 : '', res: who2 === 'NR' ? 'nonresident' : '', pts: bad ? '' : t && String(Number(t)), states: [...form.querySelectorAll('[name="states"]:checked')].map((c) => c.value) };
+  sayYours();
   band = null; shown = PAGE; pick = null;
 }
 
