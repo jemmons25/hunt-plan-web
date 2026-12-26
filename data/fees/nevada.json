@@ -1,11 +1,12 @@
 {
   "state": "nevada",
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "items": [
     {
       "cost_ids": [
         "NV-APP-TURKEY",
-        "NV-APP-TURKEY-GAME-TAG"
+        "NV-APP-TURKEY-GAME-TAG",
+        "NV-APP-TURKEY-PROCESSING"
       ],
       "charged": "with application",
       "refundable_if_not_drawn": false,

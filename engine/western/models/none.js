@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/models/none.js at b405226a0036b1a194c247287c24d98556d3fe91 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/models/none.js at 56d4291846b42e09af8e4c1958fc69150f2ed410 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // No points, random drawing (for example Idaho and New Mexico). Reads the agency's overall drawn figures;
 // there is no point level to read and no year count.
 import { makeModel, systemQuote } from './common.js';

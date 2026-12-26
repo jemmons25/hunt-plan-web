@@ -3,7 +3,7 @@
   "generatedBy": "scripts/sync-western-data.mjs",
   "app": {
     "repo": "jemmons25/ORHUNTPLAN",
-    "commit": "b405226a0036b1a194c247287c24d98556d3fe91"
+    "commit": "56d4291846b42e09af8e4c1958fc69150f2ed410"
   },
   "generated": "2026-12-25T18:24:45Z",
   "shared": {
@@ -491,7 +491,7 @@
           "bytes": 144
         },
         "state-data/nv/app/hunts.json": {
-          "sha256": "7301a943c5377abe5efac3636b70608226aa7b14f89301471b4026f688dc8314",
+          "sha256": "30572fe05f695c019080ffcdd67e739637336f557b4e4c43c79ba67768f1d42d",
           "bytes": 8463817,
           "records": 1145
         },
@@ -501,8 +501,8 @@
           "records": 2290
         },
         "state-data/nv/app/draws.json": {
-          "sha256": "ab36cd8c06fbb762c3a167d1ed64b20bded0d4d48a5f6d5e6409aecb75188089",
-          "bytes": 406642,
+          "sha256": "0413ccb60999d1e3b81635cfb514805246e5da27b41d5850bf26a6fc5adc56d6",
+          "bytes": 406658,
           "records": 41
         },
         "state-data/nv/app/regulations.json": {
@@ -516,12 +516,12 @@
           "records": 133
         },
         "planner-data/nv/planner.json": {
-          "sha256": "98b37da2294aa5001f815decf6e94023635c1cf431e4bc01425922c5507d57ec",
-          "bytes": 21160354,
+          "sha256": "7166be1d9c73b05e39611937faa19d0d753331bc0b55b20cd52ae261467058ba",
+          "bytes": 21162142,
           "records": {
             "point_systems": 8,
             "history": 2144,
-            "costs": 33,
+            "costs": 34,
             "hunt_features": 1098
           }
         }

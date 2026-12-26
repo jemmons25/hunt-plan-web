@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/models/preference.js at b405226a0036b1a194c247287c24d98556d3fe91 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/models/preference.js at 56d4291846b42e09af8e4c1958fc69150f2ed410 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Preference points: tags go in order of points, with any share the state sets aside at random
 // (how_tags_are_split in planner.json, for example Montana's nonresident combination 75% / 25%, Wyoming's
 // nonresident 75% / 25%). The split, first-choice rule and cap are read from planner.json, never assumed.
