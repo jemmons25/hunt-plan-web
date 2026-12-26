@@ -9,6 +9,7 @@ import {
 import { parseWesternSavedId, fromWesternRow, nextDeadline, deadlinesFor } from './finder-core.js';
 import { importOffer, loadSaved, localSaved } from './hunt-saves.js';
 import { initStatePicks } from './state-picks.js';
+import { initPromo, initPromoOwner, promoFromUrl, promoLine } from './promo.js';
 import { hunterFromMyPoints, readWholePoints } from './my-hunter.js';
 import { readAge } from './western-plan-lib.js';
 
@@ -32,13 +33,15 @@ async function initAccount(root) {
   const me = await getMe();
   root.removeAttribute('aria-busy');
   if (me) renderSignedIn(root, me, states);
-  else renderSignedOut(root, states, params.get('tab') === 'signup' ? 'up' : 'in');
+  else renderSignedOut(root, states, params.get('tab') === 'signup' || promoFromUrl() ? 'up' : 'in');
 }
 
 function renderSignedOut(root, states, tab = 'in') {
   const next = safeNext(new URLSearchParams(location.search).get('next'), '');
   const here = localSaved().length;
+  const promo = promoFromUrl();
   root.innerHTML = `
+  ${promo ? `<p class="callout"><strong>You have promo code ${esc(promo)}.</strong> Create a free account or sign in, then select “Use code” to open every state.</p>` : ''}
   ${here ? `<p class="callout"><strong>${here} saved ${here === 1 ? 'hunt is' : 'hunts are'} in this browser.</strong> Sign in or create an account and you can add ${here === 1 ? 'it' : 'them'} to it. <a href="/dashboard/">See ${here === 1 ? 'it' : 'them'} on your dashboard</a></p>` : ''}
   <div class="acct-auth">
     <div class="acct-tabs" role="tablist" aria-label="Sign in or create an account">
@@ -161,6 +164,7 @@ function fail(status, message, field) {
 
 function renderSignedIn(root, me, states) {
   const { user, access = {} } = me;
+  const owner = access.source === 'owner';
   root.innerHTML = `
   <div class="acct">
     <div class="acct-top">
@@ -169,7 +173,7 @@ function renderSignedIn(root, me, states) {
       <button type="button" class="btn btn-sm hp-btn-quiet" data-signout>Sign out</button>
     </div>
     <nav class="acct-nav" aria-label="Account sections">
-      <a href="#my-access">My Access</a><a href="#apps">Apps linked</a><a href="#hunters">Hunters</a><a href="#saved">Saved hunts</a><a href="/five-year-plan/">Five-Year Plan</a><a href="#delete">Delete account</a>
+      <a href="#my-access">My Access</a><a href="#promo">${owner ? 'Promo codes' : 'Promo code'}</a><a href="#apps">Apps linked</a><a href="#hunters">Hunters</a><a href="#saved">Saved hunts</a><a href="/five-year-plan/">Five-Year Plan</a><a href="#delete">Delete account</a>
     </nav>
     <section id="my-access" class="acct-section" aria-labelledby="my-access-h">
       <h2 id="my-access-h" class="acct-h2">My Access</h2>
@@ -178,6 +182,10 @@ function renderSignedIn(root, me, states) {
     <section id="my-states" class="acct-section" aria-labelledby="my-states-h"${access.picks ? '' : ' hidden'}>
       <h2 id="my-states-h" class="acct-h2">Choose your states</h2>
       <div class="acct-picks-box" aria-live="polite"></div>
+    </section>
+    <section id="promo" class="acct-section" aria-labelledby="promo-h">
+      <h2 id="promo-h" class="acct-h2">${owner ? 'Promo codes for testers' : 'Promo code'}</h2>
+      <div class="acct-promo"></div>
     </section>
     <section id="apps" class="acct-section" aria-labelledby="apps-h">
       <h2 id="apps-h" class="acct-h2">Apps linked</h2>
@@ -208,6 +216,12 @@ function renderSignedIn(root, me, states) {
   });
 
   initApps(root.querySelector('.acct-apps'), root.querySelector('.acct-access-box'), states, me.appLinks);
+  const promoBox = root.querySelector('.acct-promo');
+  if (owner) initPromoOwner(promoBox);
+  else {
+    initPromo(promoBox, access, (a) => { root.querySelector('.acct-access-box').innerHTML = accessHTML(a, states); });
+    if (promoFromUrl()) focusEl(promoBox.querySelector('input'));
+  }
   if (access.picks) {
     initStatePicks(root.querySelector('.acct-picks-box'), (a) => {
       const box = root.querySelector('.acct-access-box');
@@ -237,6 +251,7 @@ function accessHTML(access, states) {
   const name = (slug) => (states.find((s) => s.slug === slug) || {}).name || titleCase(slug);
   const order = { included: 0, locked: 1, 'coming-soon': 2 };
   const rows = Object.entries(map).sort((a, b) => (order[a[1]] ?? 3) - (order[b[1]] ?? 3) || name(a[0]).localeCompare(name(b[0])));
+  const unpaid = access.source === 'owner' || access.source === 'promo'; // nothing to manage in a store
   const anyLocked = rows.some(([, v]) => v === 'locked');
   return `<table class="table acct-access">
     <caption class="visually-hidden">State access for your account</caption>
@@ -244,9 +259,9 @@ function accessHTML(access, states) {
     <tbody>${rows.map(([slug, v]) => `<tr>
       <th scope="row">${esc(name(slug))}</th>
       <td><span class="hp-access hp-access-${esc(v)}">${v === 'included' ? '✓ ' : v === 'locked' ? '🔒︎ ' : ''}${esc(ACCESS_LABEL[v] || titleCase(v))}</span></td>
-      <td>${v === 'included' ? '<a href="/billing-help/">Manage subscription</a>' : v === 'locked' && slug in western ? '<a href="/pricing/">See plans</a>' : v === 'locked' ? `<a class="btn btn-sm btn-accent" href="/pricing/?state=${encodeURIComponent(slug)}">Unlock ${esc(name(slug))}</a>` : '<span class="small">Not yet available</span>'}</td>
+      <td>${v === 'included' ? (unpaid ? `<span class="small">${access.promo ? 'Promo code' : 'Owner access'}</span>` : '<a href="/billing-help/">Manage subscription</a>') : v === 'locked' && slug in western ? '<a href="/pricing/">See plans</a>' : v === 'locked' ? `<a class="btn btn-sm btn-accent" href="/pricing/?state=${encodeURIComponent(slug)}">Unlock ${esc(name(slug))}</a>` : '<span class="small">Not yet available</span>'}</td>
     </tr>`).join('')}</tbody></table>
-    <p class="small">${access.plan ? `Current plan: <strong>${esc(access.plan)}</strong>. ` : 'No active subscription. '}${anyLocked ? 'Locked states can be unlocked from <a href="/pricing/">Pricing &amp; plans</a>. Already subscribed in the app? <a href="#apps">Link your app subscription</a>. ' : ''}Subscriptions bought in the App Store or Google Play are managed there; see <a href="/billing-help/">Subscription &amp; billing help</a>. Access can take a minute to update after a purchase.</p>`;
+    <p class="small">${access.source === 'owner' ? 'This is a site owner account: every state is open without a subscription. ' : `${promoLine(access)} ${access.plan ? `Current plan: <strong>${esc(access.plan)}</strong>. ` : 'No active subscription. '}`}${anyLocked ? 'Locked states can be unlocked from <a href="/pricing/">Pricing &amp; plans</a>. Already subscribed in the app? <a href="#apps">Link your app subscription</a>. ' : ''}Subscriptions bought in the App Store or Google Play are managed there; see <a href="/billing-help/">Subscription &amp; billing help</a>. Access can take a minute to update after a purchase.</p>`;
 }
 
 /* --------------------------------------------------------- apps linked -- */

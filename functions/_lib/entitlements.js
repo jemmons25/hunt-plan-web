@@ -18,6 +18,7 @@
 import { STATES as REGISTRY } from '../../src/states.mjs';
 import { sha256Hex } from './crypto.js';
 import { getDb, iso, now, parseJsonColumn } from './db.js';
+import { activePromo } from './promo.js';
 import { fetchSubscriber, isRevenueCatConfigured, storePlatform } from './revenuecat.js';
 import { STATES, STATE_SLUGS, WESTERN_SLUGS } from './states.js';
 
@@ -376,13 +377,29 @@ export async function isOwner(env, userId) {
 }
 
 /**
- * Access for a signed-in user. An owner account (isOwner) has every state. Otherwise uses the D1 cache when younger than CACHE_TTL_MS
+ * Adds a promo code's access (functions/_lib/promo.js) to what the account bought: every live state is included and
+ * access.promo = { until: ISO | null }. The plan, its source and its picks stay as they are.
+ */
+export function withPromo(access, promo) {
+  if (!promo) return access;
+  const { states, western } = buildAccess(['all_states']);
+  return { ...access, states, western, source: access.source === 'none' ? 'promo' : access.source, promo: { until: iso(promo.until) } };
+}
+
+/** Access for a signed-in user: the owner's, or what the account bought plus any promo code it used. */
+export async function getAccess(env, userId, options = {}) {
+  if (await isOwner(env, userId)) return buildAccess(['all_states'], { plan: 'owner', source: 'owner' });
+  const [access, promo] = await Promise.all([purchasedAccess(env, userId, options), userId ? activePromo(env, userId) : null]);
+  return withPromo(access, promo);
+}
+
+/**
+ * What the account bought. Uses the D1 cache when younger than CACHE_TTL_MS
  * (expiry dates are always re-checked against the current time), otherwise
  * asks RevenueCat. If RevenueCat is unreachable, a cached copy is used; with
  * no cache everything is locked. With no RevenueCat key: all locked, source "none".
  */
-export async function getAccess(env, userId, { fresh = false } = {}) {
-  if (await isOwner(env, userId)) return buildAccess(['all_states'], { plan: 'owner', source: 'owner' });
+async function purchasedAccess(env, userId, { fresh = false } = {}) {
   if (!isRevenueCatConfigured(env) || !userId) return buildAccess([], { source: 'none' });
   const db = getDb(env);
   const row = await db.prepare('SELECT entitlements, plan, updated_at FROM entitlement_cache WHERE user_id = ?').bind(userId).first();

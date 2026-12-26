@@ -14,6 +14,7 @@ A zero-dependency static site generator (Node 18+). Every route is a real `index
 | [docs/APP-DATA.md](docs/APP-DATA.md) | What the app-data sync reads and writes, field by field, public vs paid |
 | [docs/DATA.md](docs/DATA.md) | Importing verified hunt data from CSV |
 | [docs/REVENUECAT.md](docs/REVENUECAT.md) | Subscriptions and entitlements |
+| [docs/PROMO-CODES.md](docs/PROMO-CODES.md) | Free access for you and your testers |
 | [docs/ADD-A-STATE.md](docs/ADD-A-STATE.md) | Adding a new state |
 | [docs/compliance/](docs/compliance/) | Play Data Safety, Apple privacy, release readiness, reviewer access |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the parts fit together |
