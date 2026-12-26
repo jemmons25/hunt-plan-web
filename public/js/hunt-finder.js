@@ -20,7 +20,7 @@ import {
 } from './lib.js';
 import { loadStateList, loadHuntDetail, seasonText, appOddsFor, hasPaidDetail, targetPointsFor, loadWesternIndex, loadWesternFinderPaid } from './hunt-data.js';
 import {
-  DREW_OPTIONS, MONTH_LABELS, POINTS_MAX, WEAPONS, WEAPON_WORDS, RES_OPTIONS, KIND_OPTIONS, KIND_WORDS, YOUTH_OPTIONS, DEADLINE_OPTIONS, TROPHY_OPTIONS, SORTS, PAID_FILTERS,
+  DREW_OPTIONS, MONTH_LABELS, POINTS_MAX, HUNT_WEAPONS, HUNT_WEAPON_WORDS, RES_OPTIONS, KIND_OPTIONS, KIND_WORDS, YOUTH_OPTIONS, DEADLINE_OPTIONS, TROPHY_OPTIONS, SORTS, PAID_FILTERS,
   BIG_GAME_GROUPS, bareUnit, emptyFilters, parseWesternSavedId, parseFilters, filtersToParams, applyFilters, searchRows, sorterFor, speciesOptions, fromAppHunt, fromWesternRow, pointsProblem, statePool, notListed, ymWords,
   westernPaidView, activeReportWords, reportSort, deadlinesFor, laterWords, nextDeadline, notPublishedBy, normCode, facetRows, monthTally, tally, tagFigures,
 } from './finder-core.js';
@@ -126,8 +126,17 @@ async function init(root) {
       <section class="hf-me" aria-labelledby="hf-me-h">
         <h2 id="hf-me-h">What do you want to hunt?</h2>
         <div class="hf-animals" role="group" aria-label="Animal"></div>
+        <label class="hf-every">Or pick from every animal<select name="species"><option value="">Any animal</option></select></label>
+        <fieldset class="hf-group" data-group="weapons">
+          <legend>With what weapon? <span class="hf-hint">Pick one or more. Matched from each agency’s own words, so a hunt open to several weapons is under each.</span></legend>
+          <div class="hp-checks">${HUNT_WEAPONS.map((w) => `<label class="hp-check"><input type="checkbox" name="weapons" value="${w}"> ${esc(cap(HUNT_WEAPON_WORDS[w]))} <span class="hf-hint" data-weapon-n="${w}"></span></label>`).join('')}</div>
+        </fieldset>
+      <fieldset class="hf-group" data-group="states">
+        <legend>In which states? <span class="hf-hint">All ${states.length} are searched unless you untick some.</span></legend>
+        <div class="hp-checks">${states.map((s) => `<label class="hp-check"><input type="checkbox" name="states" value="${esc(s.slug)}"> ${esc(s.name)}${s.count ? ` <span class="hf-hint">(${fmtNum(s.count)})</span>` : ''}</label>`).join('')}</div>
+        <div class="hf-group-actions"><button type="button" class="hp-link-btn" data-states-all>Pick all ${states.length} states</button><button type="button" class="hp-link-btn" data-states-none>Untick all</button></div>
+      </fieldset>
         <div class="hf-me-top">
-          <label>Or pick from every animal<select name="species"><option value="">Any animal</option></select></label>
           <label>Where do you live?<select name="home"><option value="">Pick your state</option>${US_STATES.map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join('')}</select></label>
           <div class="hf-me-pts"><span class="hf-lab" aria-hidden="true">Your points</span>${stepper('name="pts"', 'Your points', '')}</div>
         </div>
@@ -147,18 +156,12 @@ async function init(root) {
           ${chipset('strategy', 'Draw strategy', [['', 'Any'], ...Object.entries(STRATEGIES)], 'Counted from last year’s draw. The points a hunt takes can go up.')}
         </div>
       </section>
-      <label class="hf-code-field">Hunt code or name
-        <input type="search" name="code" autocomplete="off" spellcheck="false" placeholder="e.g. a hunt code from the regulations" aria-describedby="hf-code-hint">
-        <span id="hf-code-hint" class="hf-hint">Exact codes match first, then codes that start with what you type. Spaces and dashes are ignored.</span>
+      <label class="hf-code-field">Hunt code, name or words
+        <input type="search" name="code" autocomplete="off" spellcheck="false" placeholder="e.g. 2128 or elk muzzleloader" aria-describedby="hf-code-hint">
+        <span id="hf-code-hint" class="hf-hint">Exact codes match first, then codes that start with what you type, then names, then hunts whose animal, weapon, state or unit fits every word.</span>
       </label>
       ${select('bag', 'What do you want to take?', BAG_OPTIONS, 'Anything')}
       ${select('youth', 'Youth-only hunts', YOUTH_OPTIONS, 'Hidden')}
-      <fieldset class="hf-group" data-group="states">
-        <legend>States <span class="hf-hint">All ${states.length} are searched. Untick any you don’t want.</span></legend>
-        <div class="hp-checks">${states.map((s) => `<label class="hp-check"><input type="checkbox" name="states" value="${esc(s.slug)}"> ${esc(s.name)}${s.count ? ` <span class="hf-hint">(${fmtNum(s.count)})</span>` : ''}</label>`).join('')}</div>
-        <div class="hf-group-actions"><button type="button" class="hp-link-btn" data-states-all>Pick all ${states.length} states</button><button type="button" class="hp-link-btn" data-states-none>Untick all</button></div>
-      </fieldset>
-      ${checks('weapons', WEAPONS.map((w) => [w, titleCase(WEAPON_WORDS[w])]), 'Weapons', 'Pick every weapon you hunt with; you see hunts for any of them. Matched from each agency’s own weapon words.')}
       <details class="hf-group hf-adv">
         <summary>More filters <span class="hf-adv-n"></span></summary>
         <div class="hf-adv-grid">
@@ -727,7 +730,7 @@ async function init(root) {
     for (const { F } of searchRows(all.rows, f.code)) { const x = fitOf(F); if (x) groupCounts[x.group] = (groupCounts[x.group] || 0) + 1; }
     const out = f.fit ? { ...all, rows: all.rows.filter(({ F }) => { const x = fitOf(F); return x && x.group === f.fit; }) } : all;
     outcome = out;
-    if (!moving) drawGlance(ctx, out.rows);
+    if (!moving) { drawWeapons(ctx, out.rows); drawGlance(ctx, out.rows); }
     return searchRows(out.rows, f.code, sorterFor(f, ctx));
   }
 
@@ -736,6 +739,18 @@ async function init(root) {
     const rows = facetRows(flat, applied(), ctx, keys, kept);
     return f.fit ? rows.filter(({ F }) => { const x = fitOf(F); return x && x.group === f.fit; }) : rows;
   };
+
+  /** How many hunts each weapon would show, with every other filter as it is. A weapon this animal has no hunts for is hidden. */
+  function drawWeapons(ctx, kept) {
+    const all = new Set((f.species ? flat.filter((F) => F.group === f.species) : flat).flatMap((F) => F.weapons));
+    const n = {};
+    for (const { F } of chartRows(['weapons'], ctx, kept)) for (const w of F.weapons) n[w] = (n[w] || 0) + 1;
+    for (const x of root.querySelectorAll('[data-weapon-n]')) {
+      const w = x.dataset.weaponN;
+      x.textContent = settled || n[w] ? `(${fmtNum(n[w] || 0)})` : '';
+      x.closest('label').hidden = !all.has(w) && !f.weapons.includes(w) && settled;
+    }
+  }
 
   /** The live charts: redrawn from the same rows on every change. */
   function drawGlance(ctx, kept) {
@@ -940,7 +955,7 @@ async function init(root) {
     const tagWords = f.minTags !== '' && f.maxTags !== '' ? `${f.minTags} to ${f.maxTags} tags` : f.minTags !== '' ? `${f.minTags} or more tags` : f.maxTags !== '' ? `${f.maxTags} or fewer tags` : '';
     const items = [
       f.code.trim() && chip('code', `“${f.code.trim()}”`), f.species && chip('species', cap(f.species)), f.strategy && chip('strategy', STRATEGIES[f.strategy]), f.bag && chip('bag', BAG_OPTIONS[f.bag]), f.alone && chip('alone', 'No overlapping hunts'), f.apart && chip('apart', 'Clear of my saved hunts'), f.res && chip('res', RES_OPTIONS[f.res]),
-      ...f.weapons.map((w) => chip('weapons', titleCase(WEAPON_WORDS[w]), w)), ...f.months.map((m) => chip('months', MONTH_LABELS[m - 1], String(m))),
+      ...f.weapons.map((w) => chip('weapons', cap(HUNT_WEAPON_WORDS[w]), w)), ...f.months.map((m) => chip('months', MONTH_LABELS[m - 1], String(m))),
       f.unit.trim() && chip('unit', `Unit ${f.unit.trim()}`), f.kind && chip('kind', KIND_OPTIONS[f.kind]), f.youth && chip('youth', YOUTH_OPTIONS[f.youth]), f.deadline && chip('deadline', DEADLINE_OPTIONS[f.deadline]), f.ym && chip('ym', `Open in ${ymWords(f.ym)}`), f.drew && chip('drew', DREW_OPTIONS[f.drew]), f.nodraw && chip('nodraw', 'With hunts that need no drawing'),
       tagWords && chip('tags', tagWords), f.minNRTags !== '' && chip('minNRTags', `${f.minNRTags} or more nonresident tags`),
       f.minChance !== '' && chip('minChance', `Draw chance ${f.minChance}% or better`), f.maxPtsNeeded !== '' && chip('maxPtsNeeded', `${f.maxPtsNeeded} points or fewer needed`),
@@ -1472,7 +1487,7 @@ async function init(root) {
         load();
         return;
       }
-      f[t.name] = t.name === 'months' ? vals.map(Number) : WEAPONS.filter((w) => vals.includes(w));
+      f[t.name] = t.name === 'months' ? vals.map(Number) : HUNT_WEAPONS.filter((w) => vals.includes(w));
       render();
       return;
     }
@@ -1707,7 +1722,7 @@ async function init(root) {
   }
 }
 
-const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
+function cap(s) { return s ? s[0].toUpperCase() + s.slice(1) : ''; }
 
 function uniq(arr) {
   const seen = new Map();
