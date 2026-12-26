@@ -41,7 +41,7 @@ export const PAID_PLANNER_KEYS = Object.freeze([
 ]);
 
 /** Hunt Finder fields left out of a row when there is nothing to say (src/finder-rules.mjs). */
-export const HUNT_FINDER_OPTIONAL = Object.freeze(['say', 'lim', 'stext', 'cat', 'prv', 'wait']);
+export const HUNT_FINDER_OPTIONAL = Object.freeze(['say', 'lim', 'stext', 'cat', 'prv', 'wait', 'due', 'nd']);
 /** The only keys of a Hunt Finder row (dist/data/w/<slug>/index.json hunts[]), all public. `youthOnly` and `open`
  * ({ R, NR }: true | false | null) follow the planner's youthCheck / openTo rules (src/finder-emit.mjs). */
 export const HUNT_FINDER_FIELDS = Object.freeze([
@@ -89,6 +89,37 @@ export const PAID_TEXT_RE = Object.freeze({
 export const SUCCESS_TEXT_RE =
   /\b\d{1,3}(?:\.\d+)?\s?(?:%|percent)\s+(?:hunter\s+|harvest\s+)?success|\bsuccess(?:\s+rates?)?\b[^.;%]{0,30}?\b\d{1,3}(?:\.\d+)?\s?(?:%|percent)/i;
 
+/** A "why no odds" note that is itself a drawing result: how many applied (none, or a number). The number is Pro. */
+const APPLICANT_NOTE_RE = /\bno (?:first[- ]choice applicants|(?:non)?residents? applied)\b|\b\d[\d,]* (?:first|second|third)[- ]choice applicants\b/i;
+/** A draw note that quotes applicant figures from a draw report. */
+const COUNT_NOTE_RE = /\b(?:first|second|third)[- ]choice applicants\b[^.]*\d|\d[^.]*\b(?:first|second|third)[- ]choice applicants\b/i;
+export const APPLICANT_NOTE = 'The agency prints no draw percent for this group. What its report does print is part of HuntPlan Pro.';
+/** The free copy of a hunt's odds records: Pro keeps the note as the agency's report gives it. */
+export function freeOddsNotes(h) {
+  const free = (list) => list.map((o) => (o && APPLICANT_NOTE_RE.test(String(o.no_odds_reason || '')) ? { ...o, no_odds_reason: APPLICANT_NOTE } : o));
+  const out = { ...h };
+  if (Array.isArray(h.odds)) out.odds = free(h.odds);
+  if (h.wholeHunt && Array.isArray(h.wholeHunt.odds)) out.wholeHunt = { ...h.wholeHunt, odds: free(h.wholeHunt.odds) };
+  return out;
+}
+
+const DRAW_RESULT_RE = /^drawing_statistics/i;
+/** Draw records without their results (Idaho Super Hunt `drawing_statistics`: entries and tags drawn), and those results. */
+export function splitDrawResults(draws) {
+  const results = {};
+  // A note that only points at the withheld field tells a reader nothing.
+  const pointer = (n) => typeof n === 'string' && (/\(drawing_statistics\)/.test(n) || COUNT_NOTE_RE.test(n));
+  const free = (draws || []).map((x) => {
+    if (!x || typeof x !== 'object') return x;
+    const d = Array.isArray(x.notes) && x.notes.some(pointer) ? { ...x, notes: x.notes.filter((n) => !pointer(n)) } : x;
+    const keep = Object.entries(d).filter(([k]) => !DRAW_RESULT_RE.test(k));
+    if (keep.length === Object.keys(d).length) return d;
+    results[d.draw_id] = Object.fromEntries(Object.entries(d).filter(([k]) => DRAW_RESULT_RE.test(k)));
+    return Object.fromEntries(keep);
+  });
+  return { draws: free, results };
+}
+
 /** Working notes for the people building the data (never for readers): who has to decide or download what,
  * the work session, refused hosts, scripts and internal files. */
 export const INTERNAL_NOTE_RE = new RegExp(
@@ -108,11 +139,19 @@ export const INTERNAL_NOTE_RE = new RegExp(
 );
 
 /** Keys that hold only the project's own record of a decision or an audit, never the agency's data. */
-const INTERNAL_KEY_RE = /^(?:joe_decision\w*|audit_item|decision_file|decided_by)$/;
+const INTERNAL_KEY_RE = /^(?:joe_decision\w*|audit_item|decision_file|decided_by|review_flags|price_basis|\w*_differ_decision)$/;
+/** The agency's words for a tag count that isn't one number: "Unlimited", "UNL", "up to 25". Other quota text (Montana's lion harvest limits) isn't a tag count. */
+export const TAGS_IN_WORDS = /^\s*(?:unlimited|unl|up to \d[\d,]*)\.?\s*$/i;
+/** Our own decision marks inside a sentence that stays: "…, as Joe decided (J-13)", "(Joe J-11, 2026-12-24)". */
+const DECISION_MARKS = [[/,? as Joe decided(?: \(J-\d+\))?/g, ''], [/\s*\((?:J-\d+ \()?Joe(?:'s|’s)?(?: rule)? ?J?-?\d*[^()]*\)?\)/g, ''], [/,? read live (\d{4}-\d{2}-\d{2}) for decision J-\d+ \([^()]*\)/g, ', read $1'], [/\s*\bfor decision J-\d+(?: \([^()]*\))?/g, '']];
+export const dropDecisions = (s) => (/\bJoe\b|decision J-\d/.test(s) ? DECISION_MARKS.reduce((t, [re, to]) => t.replace(re, to), s) : s);
 
 /** A source title without a working note in its last clause ("License Fee List (WGFD web page), read again … for
  * Joe's decision …" → "License Fee List (WGFD web page)"). */
-export const cleanTitle = (t) => (typeof t === 'string' && INTERNAL_NOTE_RE.test(t) ? splitTop(t, /^[,;]\s+/).filter((_, i) => i % 2 === 0).filter((c) => !INTERNAL_NOTE_RE.test(c)).join(', ') || null : t);
+export const cleanTitle = (raw) => {
+  const t = typeof raw === 'string' ? dropDecisions(raw) : raw;
+  return typeof t === 'string' && INTERNAL_NOTE_RE.test(t) ? splitTop(t, /^[,;]\s+/).filter((_, i) => i % 2 === 0).filter((c) => !INTERNAL_NOTE_RE.test(c)).join(', ') || null : t;
+};
 
 /** Data field names in reader-facing text ("see point_systems", "(closed_to_nonresidents; extra.null_reason …)"):
  * the parenthesis or "see …" clause that names one is taken out; a sentence that needs it to make sense stays. */
@@ -414,7 +453,8 @@ export function withholdPaidText(slug, value, opts = {}) {
   const lineIsPaid = (s) => (re && re.test(s)) || holdsPaidLine(index, s) || holdsTuple(tuples, s);
   const segIsPaid = (s) => (re && re.test(s)) || holdsPaidLine(index, s) || (success && SUCCESS_TEXT_RE.test(s));
   // → { text, paid } (text null when nothing is left)
-  const cleanText = (s, at, sink = null) => {
+  const cleanText = (raw, at, sink = null) => {
+    const s = dropDecisions(raw);
     if (!((re && re.test(s)) || SUCCESS_TEXT_RE.test(s) || NOTE_OR_FIELD_RE.test(s) || (index && index.size && numberTokens(s).length >= 2))) return { text: s, paid: false };
     const parts = s.split(SEGMENT_SPLIT);
     let paid = false;
@@ -481,7 +521,7 @@ export function withholdPaidText(slug, value, opts = {}) {
     const mine = []; // the texts withheld from this object's own string keys
     for (const [k, x] of Object.entries(v)) {
       const p = path ? `${path}.${k}` : k;
-      if (INTERNAL_KEY_RE.test(k)) { count('notes', JSON.stringify(x), where(p, a)()); continue; }
+      if (INTERNAL_KEY_RE.test(k) || (k === 'decision' && /^Joe\b/.test(String(x)))) { count('notes', JSON.stringify(x), where(p, a)()); continue; }
       if (re && PAID_TEXT_KEY_RE.test(k)) { count('fields', x, where(p, a)()); continue; }
       if (re && PAID_TEXT_OBJECT_KEYS.has(k) && x && typeof x === 'object' && (re.test(JSON.stringify(x)) || /♦/.test(JSON.stringify(x)))) { count('fields', x, where(p, [...a, x])()); continue; }
       if (typeof x === 'string') {
@@ -572,4 +612,12 @@ export function withheldForPro(items, paidHunt) {
     if (outer) { for (const p of w.paths) if (!outer.paths.includes(p)) outer.paths.push(p); return false; }
     return true;
   });
+}
+
+/** Addresses the records print beside the file name, for pages kept outside the source record: { file: { url, read } }. */
+export function citedUrls(value, out = {}) {
+  if (!value || typeof value !== 'object') return out;
+  if (!Array.isArray(value) && typeof value.file === 'string' && /^https?:\/\/\S+$/.test(String(value.url || ''))) out[value.file] ||= { url: value.url, read: value.date_read || null };
+  for (const v of Object.values(value)) citedUrls(v, out);
+  return out;
 }

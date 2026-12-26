@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/strategies.js at b246335290f9444cbc4357bdd4eca1b1beee21bd by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/strategies.js at 56d4291846b42e09af8e4c1958fc69150f2ed410 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Strategy presets: Oregon's plan cards (oregon/App.js PLAN_STRATEGY_CARDS), with the same keys, titles and
 // words, and the settings the engine uses for each. Certainty follows Oregon's aiDrawThreshold: the hunter's
 // certainty choice wins; the strategy's own threshold is used when none is chosen.

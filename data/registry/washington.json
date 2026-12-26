@@ -1,0 +1,4853 @@
+{
+ "slug": "washington",
+ "state": "Washington",
+ "st": "WA",
+ "generatedBy": "scripts/build-registry.mjs",
+ "filesRead": 365,
+ "sources": [
+  {
+   "id": "app-leg-wa-gov",
+   "title": "app.leg.wa.gov",
+   "url": "https://app.leg.wa.gov",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "app.leg.wa.gov"
+  },
+  {
+   "id": "rcw-77-08-010",
+   "title": "RCW 77.08.010 Definitions",
+   "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=77.08.010",
+   "type": "html",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T05:43:37Z",
+   "sha256": "17c68e75bf11299806025e792408d8dbd24f5d5e954f4fa9b1f3727ae96e95aa",
+   "bytes": 138085,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "rcw_77.08.010.html"
+  },
+  {
+   "id": "rcw-77-08-075",
+   "title": "RCW 77.08.075 Resident defined",
+   "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=77.08.075",
+   "type": "html",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T05:44:19Z",
+   "sha256": "42836e37f61d796a9bffb5284ec52c339b693263e08d6debf9a6d91bf856b332",
+   "bytes": 110237,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "rcw_77.08.075.html"
+  },
+  {
+   "id": "rcw-77-32-370",
+   "title": "RCW 77.32.370 Special hunting season permits - Fees (Revised Code of Washington, Washington State Legislature)",
+   "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=77.32.370",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "fees",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:49:46Z",
+   "sha256": "0e64fb4f63752a28c44eb857254e1cf1326f1ff114f9023721f6bf16a47e73cd",
+   "bytes": 110845,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "rcw_77.32.370.html"
+  },
+  {
+   "id": "rcw-77-32-full-chapter",
+   "title": "Chapter 77.32 RCW Licenses (full chapter)",
+   "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=77.32&full=true",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T05:43:33Z",
+   "sha256": "da78412de64a5f29023586c8d0d3c3b1168597e11c2b715330e18db0ed5a76f9",
+   "bytes": 347723,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "rcw_77.32_full_chapter.html"
+  },
+  {
+   "id": "rcw-9-41-250",
+   "title": "RCW 9.41.250 Dangerous weapons - Penalty (Revised Code of Washington, chapter 9.41 Firearms and dangerous weapons)",
+   "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=9.41.250",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T07:51:30Z",
+   "sha256": "dde8bf9f55a4870e9e5ae33b25552e405e58bab602f404e002e2f34e008b04d1",
+   "bytes": 110250,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "rcw_9.41.250.html"
+  },
+  {
+   "id": "wac-220-200-160",
+   "title": "WAC 220-200-160 Disability designation (Washington Administrative Code, Washington State Legislature) (one of 10 pages of this kind)",
+   "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-200-160",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2023-05-12",
+   "last_fetched": "2026-12-23T14:53:13Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 10
+  },
+  {
+   "id": "wac-220-220-full-chapter",
+   "title": "Chapter 220-220 WAC General recreational licensing rules (full chapter) (one of 11 pages of this kind)",
+   "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=220-220&full=true",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-06-23",
+   "last_fetched": "2026-12-23T21:27:42Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 11
+  },
+  {
+   "id": "gis-usfs-recreation-camp-trailhead",
+   "title": "USFS EDW Recreation Opportunities: campgrounds, dispersed camping and trailheads, Washington envelope",
+   "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0/query?where=markeractivity%20IN%20%28%27Campground%20Camping%27%2C%27Trailhead%27%2C%27Dispersed%20Camping%27%2C%27Horse%20Camping%27%2C%27Group%20Camping%27%29&geometry=-124.9,45.5,-116.9,49.05&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=recareaname,forestname,markeractivity,open_season_start,open_season_end,recareaurl,openstatus,feedescription&outSR=4326&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:25:32Z",
+   "sha256": "aaa495b4fb2554899add80587a829325994f41ddf36b229fea43b0f97b10309c",
+   "bytes": 398037,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_usfs_recreation_camp_trailhead.geojson"
+  },
+  {
+   "id": "gis-usfs-wilderness",
+   "title": "USFS EDW National Wilderness Areas (Forest Service land), Washington envelope",
+   "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_Wilderness_01/MapServer/0/query?where=1%3D1&geometry=-124.9,45.5,-116.9,49.05&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=wildernessname,gis_acres,wid,boundarystatus&outSR=4326&geometryPrecision=6&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:25:13Z",
+   "sha256": "3f7ce4c8b560a6571496f0a18e714f93bd4d45dd7286b756cd8429b08b5aa90b",
+   "bytes": 3152263,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_usfs_wilderness.geojson"
+  },
+  {
+   "id": "dnr-wa-gov",
+   "title": "Land ownership (state): www.dnr.wa",
+   "url": "https://www.dnr.wa.gov/",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "dnr.wa.gov/"
+  },
+  {
+   "id": "usgs-3dep-elev-stats-unit-101",
+   "title": "USGS 3DEP elevation statistics inside WDFW game management unit 101 (one of 152 pages of this kind)",
+   "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/computeStatisticsHistograms",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:46:09Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 152
+  },
+  {
+   "id": "eregulations-com-assets-docs-guides-26wahd-lr2",
+   "title": "2026 Big Game Hunting Regulations, whole booklet",
+   "url": "https://www.eregulations.com/assets/docs/guides/26WAHD_LR2.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "eregulations.com/assets/docs/guides/26WAHD_LR2.pdf"
+  },
+  {
+   "id": "eregulations-com-assets-docs-resources-wa-2025-spring-wild-turkey",
+   "title": "Spanish booklet; game bird and small game regulations; 2025 spring turkey sheet: 2025 Spring Wild Turkey",
+   "url": "https://www.eregulations.com/assets/docs/resources/WA/2025-Spring-Wild-Turkey.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "eregulations.com/assets/docs/resources/WA/2025-Spring-Wild-Turkey.pdf"
+  },
+  {
+   "id": "2026-big-game-errata-5-21-26",
+   "title": "2026 Corrections to Regulations (Big Game errata dated 5.21.26, hosted by eRegulations)",
+   "url": "https://www.eregulations.com/assets/docs/resources/WA/2026-Big-Game-Errata_5.21.26.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-05-21",
+   "last_fetched": "2026-12-04T13:30:57Z",
+   "sha256": "caa08b4d784fb8a1dfe0616968bdfb2531c31fc44aa60b0ddf0f83260694aac5",
+   "bytes": 239469,
+   "last_modified": "Fri, 22 May 2026 17:44:11 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-Big-Game-Errata_5.21.26.pdf"
+  },
+  {
+   "id": "22wahd-lr3",
+   "title": "Washington Big Game Hunting Regulations 2022 (WDFW pamphlet as republished by eRegulations)",
+   "url": "https://www.eregulations.com/assets/docs/resources/WA/22WAHD_LR3.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:32:38Z",
+   "sha256": "94d086e107587094ddbea69855c023442d1da9b8a884969d67347cc2a2ef26e2",
+   "bytes": 18182460,
+   "last_modified": "Thu, 23 Oct 2025 12:50:52 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "22WAHD_LR3.pdf"
+  },
+  {
+   "id": "23wahd-lr3",
+   "title": "Washington Big Game Hunting Regulations 2023 (WDFW pamphlet as republished by eRegulations)",
+   "url": "https://www.eregulations.com/assets/docs/resources/WA/23WAHD_LR3.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:32:36Z",
+   "sha256": "7fe63ac28f5d1e3144ee0160dec13cde87ce34a7ef4cc0054d40132dcc5b2894",
+   "bytes": 14434619,
+   "last_modified": "Thu, 23 Oct 2025 12:50:53 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "23WAHD_LR3.pdf"
+  },
+  {
+   "id": "24wahd-lr3",
+   "title": "Washington Big Game Hunting Regulations 2024 (WDFW pamphlet as republished by eRegulations)",
+   "url": "https://www.eregulations.com/assets/docs/resources/WA/24WAHD_LR3.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:32:35Z",
+   "sha256": "a6ed37276c0e9e0332d3de0bb9e8c3738d4cd333f0afd4aaa7086670bc682e95",
+   "bytes": 14044220,
+   "last_modified": "Thu, 23 Oct 2025 12:50:53 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "24WAHD_LR3.pdf"
+  },
+  {
+   "id": "25wahd-lr5",
+   "title": "Washington Big Game Hunting Regulations 2025 (WDFW pamphlet as republished by eRegulations)",
+   "url": "https://www.eregulations.com/assets/docs/resources/WA/25WAHD_LR5.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:32:33Z",
+   "sha256": "b7d6df8402e855ad0bfe0d6edb6a5fa2320bb3ff1a791e21724a5d5f4594d796",
+   "bytes": 16638284,
+   "last_modified": "Thu, 23 Oct 2025 12:50:54 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "25WAHD_LR5.pdf"
+  },
+  {
+   "id": "26wagb-lr2",
+   "title": "2026-2027 Washington Game Bird Hunting Regulations (WDFW Game Bird and Small Game pamphlet, PDF hosted by eRegulations)",
+   "url": "https://www.eregulations.com/assets/docs/resources/WA/26WAGB-LR2_2026-09-09-205915_glxw.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-09-09",
+   "last_fetched": "2026-12-23T21:32:04Z",
+   "sha256": "258485be52114b4fc773e85dbbe55e2c3f1af58c7aafbd42de7705e4d3dbe616",
+   "bytes": 16991981,
+   "last_modified": "Wed, 09 Sep 2026 20:59:15 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "26WAGB-LR2.pdf"
+  },
+  {
+   "id": "wa-2026-big-game-hunting-regulations",
+   "title": "Washington 2026 Big Game Hunting Regulations (WDFW pamphlet, as republished on eRegulations)",
+   "url": "https://www.eregulations.com/assets/docs/resources/WA/26WAHD_LR2_2026-05-22-174243_nlji.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-21",
+   "last_fetched": "2026-12-04T13:29:25Z",
+   "sha256": "9e724cc40a2ce5ebaafd2d382bb949f18f6355aea9f5f9370e5d3ab0b526b74b",
+   "bytes": 16764792,
+   "last_modified": "Fri, 22 May 2026 17:42:43 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "WA_2026_big_game_hunting_regulations.pdf"
+  },
+  {
+   "id": "2026-washington-big-game-hunting-regulations",
+   "title": "2026 Washington Big Game Hunting Regulations",
+   "url": "https://www.eregulations.com/assets/docs/resources/WA/26WAHD_LR2.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "deadlines",
+    "fees",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-05-21",
+   "last_fetched": "2026-12-04T13:29:22Z",
+   "sha256": "9e724cc40a2ce5ebaafd2d382bb949f18f6355aea9f5f9370e5d3ab0b526b74b",
+   "bytes": 16764792,
+   "last_modified": "Fri, 22 May 2026 17:38:22 GMT",
+   "release_window": {
+    "text": "Results for deer, elk, mountain goat, bighorn sheep, moose, and turkey will be available by the end of June.",
+    "url": "https://www.eregulations.com/assets/docs/resources/WA/26WAHD_LR2.pdf"
+   },
+   "from": [
+    "source record",
+    "hand list"
+   ],
+   "file": "26WAHD_LR2.pdf"
+  },
+  {
+   "id": "eregulations-com-assets-docs-resources-wa-26wahd-sp-lr",
+   "title": "Spanish booklet; game bird and small game regulations; 2025 spring turkey sheet: 26WAHD SP LR",
+   "url": "https://www.eregulations.com/assets/docs/resources/WA/26WAHD-SP-LR.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "eregulations.com/assets/docs/resources/WA/26WAHD-SP-LR.pdf"
+  },
+  {
+   "id": "wa-private-lands-access-program",
+   "title": "Private Lands Access Program (WDFW page from the Game Bird pamphlet, PDF hosted by eRegulations)",
+   "url": "https://www.eregulations.com/assets/docs/resources/WA/Private-Lands-Access-Program_2026-07-23-162725_ympg.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-17",
+   "last_fetched": "2026-12-23T21:32:07Z",
+   "sha256": "94eaacaa33e6852dd72ec0946a4c6b7f6dddb40a033af3cbea584bc38f1a33a5",
+   "bytes": 1474797,
+   "last_modified": "Thu, 23 Jul 2026 16:27:25 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "WA-Private-Lands-Access-Program.pdf"
+  },
+  {
+   "id": "wa-win-your-dream-hunt",
+   "title": "Washington Win Your Dream Hunt (WDFW raffle hunts page, hosted by eRegulations)",
+   "url": "https://www.eregulations.com/assets/docs/resources/WA/WA-Win-Your-Dream-Hunt.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-04-16",
+   "last_fetched": "2026-12-04T13:31:01Z",
+   "sha256": "cc39552858221375040fb08350896aa1d99a5e9f0d50ad11fb4830174c574b06",
+   "bytes": 2994565,
+   "last_modified": "Thu, 23 Apr 2026 20:34:11 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "WA-Win-Your-Dream-Hunt.pdf"
+  },
+  {
+   "id": "washington-2026-2027-multi-season-permits",
+   "title": "Washington 2026-2027 Multi-Season Permits (page from WDFW big game pamphlet, hosted by eRegulations)",
+   "url": "https://www.eregulations.com/assets/docs/resources/WA/Washington-2026-2027-Multi-Season-Permits.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-04-16",
+   "last_fetched": "2026-12-04T13:30:59Z",
+   "sha256": "d7dd37ad72ba338e4cc46ef1e29de138316497a7f9b43142a356e96875f877ee",
+   "bytes": 283384,
+   "last_modified": "Thu, 23 Apr 2026 20:50:32 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "Washington-2026-2027-Multi-Season-Permits.pdf"
+  },
+  {
+   "id": "eregulations-com-assets-docs-resources-wa-washington-game-management-u",
+   "title": "Unit, deer area, elk area, goat, sheep and moose area maps from the booklet",
+   "url": "https://www.eregulations.com/assets/docs/resources/WA/Washington-Game-Management-Unit-Maps.pdf",
+   "type": "pdf",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "eregulations.com/assets/docs/resources/WA/Washington-Game-Management-Unit-Maps.pdf"
+  },
+  {
+   "id": "ereg-wa-hunting-index",
+   "title": "Washington Hunting Seasons & Rules (eRegulations landing page for WDFW Big Game Hunting Regulations)",
+   "url": "https://www.eregulations.com/washington/hunting",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-11-03",
+   "last_fetched": "2026-12-04T13:28:18Z",
+   "sha256": "b6ffde85348613e63c328f5c30c0846422bd3fcef1a1029c977f0f1641f04350",
+   "bytes": 110228,
+   "last_modified": "Wed, 02 Dec 2026 16:19:10 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_index.html"
+  },
+  {
+   "id": "ereg-wa-hunting-antler-point-diagrams",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: antler-point-diagrams",
+   "url": "https://www.eregulations.com/washington/hunting/antler-point-diagrams",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-19",
+   "last_fetched": "2026-12-04T13:31:08Z",
+   "sha256": "07dd14347571b3a6210910b6d67e5c39a3416b4002fa9aa780cd942ce5597578",
+   "bytes": 104188,
+   "last_modified": "Wed, 02 Dec 2026 16:45:27 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_antler-point-diagrams.html"
+  },
+  {
+   "id": "ereg-wa-hunting-baiting-for-the-purposes-of-hunting-deer-or-elk",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: baiting-for-the-purposes-of-hunting-deer-or-elk",
+   "url": "https://www.eregulations.com/washington/hunting/baiting-for-the-purposes-of-hunting-deer-or-elk",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:31:09Z",
+   "sha256": "c99fca8328ba994cca5ef777e15d0b093b59a36e0c90c2e2c2739918b2743ead",
+   "bytes": 105485,
+   "last_modified": "Wed, 02 Dec 2026 16:45:27 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_baiting-for-the-purposes-of-hunting-deer-or-elk.html"
+  },
+  {
+   "id": "ereg-wa-hunting-bighorn-sheep-special-permits",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: bighorn-sheep-special-permits",
+   "url": "https://www.eregulations.com/washington/hunting/bighorn-sheep-special-permits",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-09-28",
+   "last_fetched": "2026-12-04T13:28:46Z",
+   "sha256": "cd9185f2af1e3f270346f7e3743e2f62906dc3a266ac4ed0427d41b63bf15ab2",
+   "bytes": 116841,
+   "last_modified": "Wed, 02 Dec 2026 16:45:29 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_bighorn-sheep-special-permits.html"
+  },
+  {
+   "id": "ereg-wa-hunting-bighorn-sheep-units",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: bighorn-sheep-units",
+   "url": "https://www.eregulations.com/washington/hunting/bighorn-sheep-units",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-09-28",
+   "last_fetched": "2026-12-04T13:30:46Z",
+   "sha256": "2b0a6c68d5e7274db347d6166a2aeaf502e08835afdeab41d05903b2fffde749",
+   "bytes": 113897,
+   "last_modified": "Wed, 02 Dec 2026 16:45:30 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_bighorn-sheep-units.html"
+  },
+  {
+   "id": "ereg-wa-hunting-black-bear",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: black-bear",
+   "url": "https://www.eregulations.com/washington/hunting/black-bear",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:28:56Z",
+   "sha256": "09ee2d60d649ab55add75d93c8c956ee6a4b9305937db137f103c0cfea2ef19c",
+   "bytes": 115319,
+   "last_modified": "Wed, 02 Dec 2026 16:45:30 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_black-bear.html"
+  },
+  {
+   "id": "ereg-wa-hunting-chronic-wasting-disease-cwd",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: chronic-wasting-disease-cwd",
+   "url": "https://www.eregulations.com/washington/hunting/chronic-wasting-disease-cwd",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-09-28",
+   "last_fetched": "2026-12-04T13:31:10Z",
+   "sha256": "504db66e26671b0e34137d669a1e32a316a6e706e3fa0d16611b9fe8f7840905",
+   "bytes": 112408,
+   "last_modified": "Wed, 02 Dec 2026 16:45:32 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_chronic-wasting-disease-cwd.html"
+  },
+  {
+   "id": "ereg-wa-hunting-cooperative-road-management-areas",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: cooperative-road-management-areas",
+   "url": "https://www.eregulations.com/washington/hunting/cooperative-road-management-areas",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:30:49Z",
+   "sha256": "b1550002a695e96dad930421b0fc071f4b3386000cbcf3f9a7d7411543c1ed82",
+   "bytes": 114299,
+   "last_modified": "Wed, 02 Dec 2026 16:45:32 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_cooperative-road-management-areas.html"
+  },
+  {
+   "id": "ereg-wa-hunting-cougar-general-seasons",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: cougar-general-seasons",
+   "url": "https://www.eregulations.com/washington/hunting/cougar-general-seasons",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:28:58Z",
+   "sha256": "493ab9c710a8d898d38dcb7a587511dd9cc469052bf6ca88b965d8a361f2438c",
+   "bytes": 115630,
+   "last_modified": "Wed, 02 Dec 2026 16:45:33 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_cougar-general-seasons.html"
+  },
+  {
+   "id": "ereg-wa-hunting-deer-areas",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: deer-areas",
+   "url": "https://www.eregulations.com/washington/hunting/deer-areas",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:30:43Z",
+   "sha256": "fcf6a8ee4af33297d171ad5bb5c6ddaee51a1a72b05fc5c233e50a68172817c2",
+   "bytes": 116871,
+   "last_modified": "Wed, 02 Dec 2026 16:45:34 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_deer-areas.html"
+  },
+  {
+   "id": "ereg-wa-hunting-deer-general-information",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: deer-general-information",
+   "url": "https://www.eregulations.com/washington/hunting/deer-general-information",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:28:30Z",
+   "sha256": "4afbb20a2f6b0ed45c1442911a23d2a557c2b5584e0f9a5fd2e9574d1d908adf",
+   "bytes": 108447,
+   "last_modified": "Wed, 02 Dec 2026 16:45:35 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_deer-general-information.html"
+  },
+  {
+   "id": "ereg-wa-hunting-deer-general-seasons",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: deer-general-seasons",
+   "url": "https://www.eregulations.com/washington/hunting/deer-general-seasons",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-09-28",
+   "last_fetched": "2026-12-04T13:28:35Z",
+   "sha256": "be8df463aa0f65c1966077bfe1f28fcf3123a27993d5e3d8295a2640d367181a",
+   "bytes": 136985,
+   "last_modified": "Wed, 02 Dec 2026 16:45:35 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_deer-general-seasons.html"
+  },
+  {
+   "id": "ereg-wa-hunting-deer-special-permits",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: deer-special-permits",
+   "url": "https://www.eregulations.com/washington/hunting/deer-special-permits",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:28:40Z",
+   "sha256": "e01429ab223d3f5945d46d76fb48f16a638edd21033472c2c5f0a7bfbde9b4f2",
+   "bytes": 279115,
+   "last_modified": "Wed, 02 Dec 2026 16:45:37 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_deer-special-permits.html"
+  },
+  {
+   "id": "ereg-wa-hunting-definitions",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: definitions",
+   "url": "https://www.eregulations.com/washington/hunting/definitions",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:29:00Z",
+   "sha256": "fee2b27208a87e3977e7bfde43a9f3182074c5dc32ca4c4fae3fd55c32e7027e",
+   "bytes": 111913,
+   "last_modified": "Wed, 02 Dec 2026 16:45:37 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_definitions.html"
+  },
+  {
+   "id": "ereg-wa-hunting-dnr-lands",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: dnr-lands",
+   "url": "https://www.eregulations.com/washington/hunting/dnr-lands",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:30:59Z",
+   "sha256": "3a754887a2564d22db3cc2fd616c29432bfa661a6e96be5c9582cfe2c962650c",
+   "bytes": 107715,
+   "last_modified": "Wed, 02 Dec 2026 16:45:37 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_dnr-lands.html"
+  },
+  {
+   "id": "ereg-wa-hunting-elk-areas",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: elk-areas",
+   "url": "https://www.eregulations.com/washington/hunting/elk-areas",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:30:44Z",
+   "sha256": "b660396edf09c54ee173ab27540f47d7fc775299a2edcd6c965ab8a753568cb4",
+   "bytes": 133071,
+   "last_modified": "Wed, 02 Dec 2026 16:45:40 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_elk-areas.html"
+  },
+  {
+   "id": "ereg-wa-hunting-elk-general-information",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: elk-general-information",
+   "url": "https://www.eregulations.com/washington/hunting/elk-general-information",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:28:33Z",
+   "sha256": "541bb0b085a2827b852e06f47eb0994338d0c3125acfceb5917c5c1d095ea291",
+   "bytes": 111557,
+   "last_modified": "Wed, 02 Dec 2026 16:45:40 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_elk-general-information.html"
+  },
+  {
+   "id": "ereg-wa-hunting-elk-general-seasons",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: elk-general-seasons",
+   "url": "https://www.eregulations.com/washington/hunting/elk-general-seasons",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-05",
+   "last_fetched": "2026-12-04T13:28:38Z",
+   "sha256": "24b48f082df9ea82b961033cd3823759ee1838fa30ae23a485f333e14fc66dc8",
+   "bytes": 129858,
+   "last_modified": "Wed, 02 Dec 2026 16:45:40 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_elk-general-seasons.html"
+  },
+  {
+   "id": "ereg-wa-hunting-elk-special-permits",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: elk-special-permits",
+   "url": "https://www.eregulations.com/washington/hunting/elk-special-permits",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-22",
+   "last_fetched": "2026-12-04T13:28:43Z",
+   "sha256": "6f1b22b1f9eeea7ae91c893269b55257632c1e45e0a8ea90844fb16f0cb7a3b0",
+   "bytes": 253397,
+   "last_modified": "Wed, 02 Dec 2026 16:45:42 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_elk-special-permits.html"
+  },
+  {
+   "id": "ereg-wa-hunting-equipment-hunting-methods",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: equipment-hunting-methods",
+   "url": "https://www.eregulations.com/washington/hunting/equipment-hunting-methods",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:30:51Z",
+   "sha256": "c03429784c3e7fd615321ca50264cf51fab6ccb9108c9faa8f1cb06f416facda",
+   "bytes": 111340,
+   "last_modified": "Wed, 02 Dec 2026 16:45:42 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_equipment-hunting-methods.html"
+  },
+  {
+   "id": "ereg-wa-hunting-firearm-restriction-areas",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: firearm-restriction-areas",
+   "url": "https://www.eregulations.com/washington/hunting/firearm-restriction-areas",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-09-28",
+   "last_fetched": "2026-12-04T13:30:50Z",
+   "sha256": "e7cf2cdaaef4728f19b40f36f2874a1e5e20872e6567a205469142396a5e1738",
+   "bytes": 112299,
+   "last_modified": "Wed, 02 Dec 2026 16:45:42 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_firearm-restriction-areas.html"
+  },
+  {
+   "id": "ereg-wa-hunting-first-turkey-program",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: first-turkey-program",
+   "url": "https://www.eregulations.com/washington/hunting/first-turkey-program",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-19",
+   "last_fetched": "2026-12-04T13:54:52Z",
+   "sha256": "9b2b17a177d78557b27cf4bdbc9a2433503e7c1388d67a19667196f60473592f",
+   "bytes": 105357,
+   "last_modified": "Wed, 02 Dec 2026 16:45:45 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_first-turkey-program.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-index",
+   "title": "ereg_wa_gamebird_index.html",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-11-03",
+   "last_fetched": "2026-12-23T21:23:29Z",
+   "sha256": "312f1b51d9a62f46c8b261069cf9363cb935e575c866d6b34356c06f25d0c426",
+   "bytes": 82049,
+   "last_modified": "Tue, 22 Dec 2026 12:16:25 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_index.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-aquatic-invasive-species",
+   "title": "Aquatic Invasive Species (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/aquatic-invasive-species",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:27:26Z",
+   "sha256": "271b3019f220dc68475dc64ec655cdb0c66458bad4edc8c441e7a159f014dcf8",
+   "bytes": 81248,
+   "last_modified": "Tue, 22 Dec 2026 14:04:18 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_aquatic-invasive-species.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-avian-influenza-facts",
+   "title": "Avian Influenza Facts (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/avian-influenza-facts",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:28:37Z",
+   "sha256": "c3e926051181aabc67a603d0b047f25647d7220158ac003a3b298fc9a16046dc",
+   "bytes": 82235,
+   "last_modified": "Tue, 22 Dec 2026 14:23:14 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_avian-influenza-facts.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-bird-dog-training-season",
+   "title": "Bird Dog Training Season (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/bird-dog-training-season",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:28:40Z",
+   "sha256": "6dd0c7e4669f7caa677dc602ae7095474d4e6171f9887eef6cf56034268d9351",
+   "bytes": 81378,
+   "last_modified": "Tue, 22 Dec 2026 14:23:14 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_bird-dog-training-season.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-contact-information",
+   "title": "Contact Information (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/contact-information",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-16",
+   "last_fetched": "2026-12-23T21:28:05Z",
+   "sha256": "dd85ab46428d784824d7ca5499993f5c3f9db12ae6e01a98c0a254df584928aa",
+   "bytes": 84888,
+   "last_modified": "Tue, 22 Dec 2026 13:33:55 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_contact-information.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-duck-species-identification",
+   "title": "Duck Species Identification (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/duck-species-identification",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:30:21Z",
+   "sha256": "1a0d988c5322c3db6fc12272e354ff10152f075e3c841edebeb8c2ef5da56e1c",
+   "bytes": 95241,
+   "last_modified": "Tue, 22 Dec 2026 13:38:36 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_duck-species-identification.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-eastern-washington-goose-management-areas",
+   "title": "Eastern Washington Goose Management Areas (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/eastern-washington-goose-management-areas",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:26:04Z",
+   "sha256": "42c60a8576158922202a6efd4b9bb08929865fd5542de50db9bbe0d76f54f39a",
+   "bytes": 85663,
+   "last_modified": "Tue, 22 Dec 2026 14:23:19 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_eastern-washington-goose-management-areas.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-falconry",
+   "title": "Falconry (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/falconry",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:29:45Z",
+   "sha256": "c9530bce4d36578ea6d432efe338cf4046b5fccc2f66bc806d3e31b90fd3fdfd",
+   "bytes": 84868,
+   "last_modified": "Tue, 22 Dec 2026 14:23:19 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_falconry.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-first-turkey-program-washington-slam",
+   "title": "First Turkey Program & Washington Slam (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/first-turkey-program-washington-slam",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:28:42Z",
+   "sha256": "45a7a54f6b80c198be0b0327f118538774ae31b6b1abee59b1597fe6cbf7d34d",
+   "bytes": 87306,
+   "last_modified": "Tue, 22 Dec 2026 14:23:23 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_first-turkey-program-washington-slam.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-game-bird-baiting-regulations",
+   "title": "Game Bird Baiting Regulations (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/game-bird-baiting-regulations",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:29:36Z",
+   "sha256": "3cb296855c4f68cd16bd07af35758cd33d26ffd48b629223d681ab85f215d181",
+   "bytes": 84275,
+   "last_modified": "Tue, 22 Dec 2026 12:30:48 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_game-bird-baiting-regulations.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-game-bird-identification",
+   "title": "Game Bird Identification (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/game-bird-identification",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:30:19Z",
+   "sha256": "84ee9d163b0fe5d2d0951088fc9484a2267a2d89be6a0a5461e5d442dcc1a096",
+   "bytes": 86388,
+   "last_modified": "Tue, 22 Dec 2026 13:21:12 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_game-bird-identification.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-game-reserves-closed-to-all-hunting",
+   "title": "Game Reserves - Closed to All Hunting (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/game-reserves-closed-to-all-hunting",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:30:00Z",
+   "sha256": "e9c30205d4eb5ecb3950e1385d56aa55a18c0b5b20fa2a04535dd21f78ddab46",
+   "bytes": 94573,
+   "last_modified": "Tue, 22 Dec 2026 14:23:25 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_game-reserves-closed-to-all-hunting.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-goose-management-area-2-coast-inland",
+   "title": "Goose Management Area 2 - Coast & Inland (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/goose-management-area-2-coast-inland",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:29:53Z",
+   "sha256": "e6ec0c845c21fa5f3f808fb85ae1cfe6ed8433106fa813cdaef89c43f0bb0f95",
+   "bytes": 84347,
+   "last_modified": "Tue, 22 Dec 2026 12:39:15 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_goose-management-area-2-coast-inland.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-goose-swan-identification",
+   "title": "Goose & Swan Identification (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/goose-swan-identification",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:30:26Z",
+   "sha256": "31ae2ecdeaa9e6fdd7ab140a7f6f941b1079ecc267a9f3243e91b42029e3be32",
+   "bytes": 85348,
+   "last_modified": "Tue, 22 Dec 2026 12:20:39 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_goose-swan-identification.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-hunter-education",
+   "title": "Hunter Education (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/hunter-education",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:30:59Z",
+   "sha256": "554e344f28088df53385cc9ab673f6b637c566d25502bcfdbcf21ce310a290a1",
+   "bytes": 85428,
+   "last_modified": "Tue, 22 Dec 2026 14:22:42 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_hunter-education.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-hunting-area-information",
+   "title": "Hunting Area Information (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/hunting-area-information",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:29:48Z",
+   "sha256": "67fff0ed83e6f77aa2bb4c5d15063b4eb41a7f00aadcf92e4110f47906e76d87",
+   "bytes": 87873,
+   "last_modified": "Tue, 22 Dec 2026 14:23:28 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_hunting-area-information.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-license-fees-information",
+   "title": "License Fees & Information (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/license-fees-information",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "fees",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-10-16",
+   "last_fetched": "2026-12-23T21:28:54Z",
+   "sha256": "4ce74456d81f782911a55f002034520470deec6d67da610dd96117e1153320e3",
+   "bytes": 106017,
+   "last_modified": "Tue, 22 Dec 2026 13:51:34 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_license-fees-information.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-message-from-the-director",
+   "title": "Message From the Director (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/message-from-the-director",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:27:36Z",
+   "sha256": "01f6cb659c135403f40e55326d06609ae82c122b346f031613ed6302d4e66e76",
+   "bytes": 82901,
+   "last_modified": "Tue, 22 Dec 2026 14:23:31 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_message-from-the-director.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-migratory-bird-stamp-artwork",
+   "title": "Migratory Bird Stamp & Artwork (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/migratory-bird-stamp-artwork",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-16",
+   "last_fetched": "2026-12-23T21:27:09Z",
+   "sha256": "375e214e94389dc22d872d0fbae43f47da4b29eba5f42ad8fc88f2ad9c977d79",
+   "bytes": 82704,
+   "last_modified": "Tue, 22 Dec 2026 14:23:32 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_migratory-bird-stamp-artwork.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-migratory-game-bird-season-summary",
+   "title": "Migratory Game Bird Season Summary (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/migratory-game-bird-season-summary",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-26",
+   "last_fetched": "2026-12-23T21:30:14Z",
+   "sha256": "807ce28beacdbbbb4fd7def537b4e6186ac1ac2063ef0f6eefa4dc6035be3182",
+   "bytes": 83052,
+   "last_modified": "Tue, 22 Dec 2026 14:08:58 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_migratory-game-bird-season-summary.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-migratory-game-bird-seasons",
+   "title": "Migratory Game Bird Seasons (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/migratory-game-bird-seasons",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:25:36Z",
+   "sha256": "11b798bee21c11e0ee264ae3f46e5e0e6cb0885cfef856127c0ff90bde5aae5f",
+   "bytes": 89696,
+   "last_modified": "Tue, 22 Dec 2026 12:40:34 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_migratory-game-bird-seasons.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-nontoxic-shot-requirements",
+   "title": "Nontoxic Shot Requirements (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/nontoxic-shot-requirements",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:30:02Z",
+   "sha256": "f85c0bbf70bc775f3b3f08a36f91f77537311c2993726070b426c91546afc9ee",
+   "bytes": 88553,
+   "last_modified": "Tue, 22 Dec 2026 14:23:36 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_nontoxic-shot-requirements.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-official-hunting-hours",
+   "title": "Official Hunting Hours (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/official-hunting-hours",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:25:19Z",
+   "sha256": "5a72d5441b1b773b7355daee4d941d461bbc8e59986b07430850656da4c50e54",
+   "bytes": 89921,
+   "last_modified": "Tue, 22 Dec 2026 12:27:47 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_official-hunting-hours.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-other-migratory-game-bird-species-identification",
+   "title": "Other Migratory Game Bird Species Identification (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/other-migratory-game-bird-species-identification",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:30:24Z",
+   "sha256": "cfa171e6d073086ace4abef64e94913847f7e88b7df5c7193dbd4323dce6bcb7",
+   "bytes": 83953,
+   "last_modified": "Tue, 22 Dec 2026 13:49:04 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_other-migratory-game-bird-species-identification.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-other-species-identification",
+   "title": "Other Species Identification (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/other-species-identification",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:30:29Z",
+   "sha256": "c16dac346b115280650fab423a4bbd0dac568af09684cd5e13518d21552912e7",
+   "bytes": 83232,
+   "last_modified": "Tue, 22 Dec 2026 12:45:14 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_other-species-identification.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-persons-with-disabilities-programs",
+   "title": "Persons with Disabilities Programs (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/persons-with-disabilities-programs",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:27:45Z",
+   "sha256": "f59987307acba2da7c97509931c943be5ed12d635a5e90605b25352f6f07d475",
+   "bytes": 85290,
+   "last_modified": "Tue, 22 Dec 2026 14:23:40 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_persons-with-disabilities-programs.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-regulated-access-programs",
+   "title": "Regulated Access Programs (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/regulated-access-programs",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:31:12Z",
+   "sha256": "76bdb6207a4fc21d67cc17438b48c9679a359aa00d94272aaf42c7737523faa0",
+   "bytes": 87510,
+   "last_modified": "Tue, 22 Dec 2026 14:23:44 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_regulated-access-programs.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-resident-game-bird-seasons",
+   "title": "Resident Game Bird Seasons (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/resident-game-bird-seasons",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:25:38Z",
+   "sha256": "fcfe06abefd2ffe20a7d757a86b784e1e87ffe209ade4405662be65c144cb6b9",
+   "bytes": 89440,
+   "last_modified": "Tue, 22 Dec 2026 12:36:04 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_resident-game-bird-seasons.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-shot-size-diagram",
+   "title": "Shot Size Diagram (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/shot-size-diagram",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:27:55Z",
+   "sha256": "58399c3b2a754764bad6f69125f19849eadc362a175f2baf69bd93b2c06919f1",
+   "bytes": 79127,
+   "last_modified": "Tue, 22 Dec 2026 13:22:31 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_shot-size-diagram.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-small-game-seasons",
+   "title": "Small Game Seasons (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/small-game-seasons",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:30:17Z",
+   "sha256": "876631b17010d05534c353a27d63ee2a3168177886adc80e66056e65df5510d7",
+   "bytes": 91338,
+   "last_modified": "Tue, 22 Dec 2026 14:23:46 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_small-game-seasons.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-special-area-restrictions",
+   "title": "Special Area Restrictions (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/special-area-restrictions",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:29:55Z",
+   "sha256": "0ec676b8c325c2f089d6115a53dd7a967576b419218267f8abc699364863578b",
+   "bytes": 85373,
+   "last_modified": "Tue, 22 Dec 2026 14:23:46 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_special-area-restrictions.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-special-migratory-bird-closures",
+   "title": "Special Migratory Bird Closures (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/special-migratory-bird-closures",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:29:58Z",
+   "sha256": "bc0239e081a1369a84e0e9c27479c4c5ad3baf947eba7babca5594f7b6fb478e",
+   "bytes": 82699,
+   "last_modified": "Tue, 22 Dec 2026 14:23:49 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_special-migratory-bird-closures.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-state-recreation-lands",
+   "title": "State Recreation Lands (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/state-recreation-lands",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:31:25Z",
+   "sha256": "9605f5e2390bfc30d2d597584dedb79ef8065d965149625b4bd775077237af76",
+   "bytes": 82028,
+   "last_modified": "Tue, 22 Dec 2026 14:04:13 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_state-recreation-lands.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-summary-of-federal-regulations",
+   "title": "Summary of Federal Regulations (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/summary-of-federal-regulations",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:31:39Z",
+   "sha256": "04eb08e5924319c7b5be43b82a13000d09413fcb29d4da3518c0d298dc2617c1",
+   "bytes": 90077,
+   "last_modified": "Tue, 22 Dec 2026 13:22:01 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_summary-of-federal-regulations.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-summary-of-state-regulations",
+   "title": "Summary of State Regulations (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/summary-of-state-regulations",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:28:56Z",
+   "sha256": "105d996824265877f7db8c3aa6e34833ac90466e4e41f2278c891beaf29d3c2e",
+   "bytes": 92300,
+   "last_modified": "Tue, 22 Dec 2026 13:21:14 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_summary-of-state-regulations.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-western-washington-goose-management-areas",
+   "title": "Western Washington Goose Management Areas (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/western-washington-goose-management-areas",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:29:51Z",
+   "sha256": "85330ffd250ad7f4cc32767344a14edd611bd8eee952148c3f66b23aed0b0baf",
+   "bytes": 92981,
+   "last_modified": "Tue, 22 Dec 2026 12:20:41 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_western-washington-goose-management-areas.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-where-to-get-maps",
+   "title": "Where to Get Maps (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/where-to-get-maps",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules",
+    "maps"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:28:44Z",
+   "sha256": "61fb3786fab211b2e16e7eecc2d107bfe01c960909028c055a81735be8e5d70d",
+   "bytes": 85486,
+   "last_modified": "Tue, 22 Dec 2026 14:23:54 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_where-to-get-maps.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-wild-turkey-seasons",
+   "title": "Wild Turkey Seasons (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/wild-turkey-seasons",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-09-09",
+   "last_fetched": "2026-12-23T21:31:52Z",
+   "sha256": "e993d8fc900aabdae180eb14f3c1b065d9bb9a441c0d6b0e6c61ddbcfa70b705",
+   "bytes": 85533,
+   "last_modified": "Tue, 22 Dec 2026 12:20:36 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_wild-turkey-seasons.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-wild-turkey-special-permit-hunts",
+   "title": "Wild Turkey Special Permit Hunts (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/wild-turkey-special-permit-hunts",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:30:12Z",
+   "sha256": "382c9e550f8c3a38e20bfc5083af051752726629b832a35131b1c068daac9e90",
+   "bytes": 81370,
+   "last_modified": "Tue, 22 Dec 2026 13:03:33 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_wild-turkey-special-permit-hunts.html"
+  },
+  {
+   "id": "ereg-wa-gamebird-youth-veterans-active-military-personnel-hunt-informa",
+   "title": "Youth, Veterans & Active Military Personnel Hunt Information (WDFW 2026-2027 Game Bird and Small Game Hunting Regulations, eRegulations web copy)",
+   "url": "https://www.eregulations.com/washington/hunting/game-bird/youth-veterans-active-military-personnel-hunt-information",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-23",
+   "last_fetched": "2026-12-23T21:26:21Z",
+   "sha256": "400dc5a7d40c351e79972d45ae9a427426e947791bd6f07e52eaf7d56132d70a",
+   "bytes": 86481,
+   "last_modified": "Tue, 22 Dec 2026 14:21:10 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_gamebird_youth-veterans-active-military-personnel-hunt-information.html"
+  },
+  {
+   "id": "ereg-wa-hunting-game-management-units",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: game-management-units",
+   "url": "https://www.eregulations.com/washington/hunting/game-management-units",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:30:41Z",
+   "sha256": "8091ed1ab17f5b897105da259bbcf22fe91f08e570bba9961e97ae15decd9648",
+   "bytes": 244355,
+   "last_modified": "Wed, 02 Dec 2026 16:46:10 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_game-management-units.html"
+  },
+  {
+   "id": "ereg-wa-hunting-hunter-trapper-education",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: hunter-trapper-education",
+   "url": "https://www.eregulations.com/washington/hunting/hunter-trapper-education",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:31:20Z",
+   "sha256": "1b829269d5f38171676ca7c75e3c7d7dc525e1a27583bb46b46913ae0b241b95",
+   "bytes": 109613,
+   "last_modified": "Wed, 02 Dec 2026 16:46:12 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_hunter-trapper-education.html"
+  },
+  {
+   "id": "ereg-wa-hunting-hunters-code-of-conduct",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: hunters-code-of-conduct",
+   "url": "https://www.eregulations.com/washington/hunting/hunters-code-of-conduct",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:54:50Z",
+   "sha256": "67eadf28d3f3460db863064192f34faad30bba932d3ce1cda68d1d3e2b5009b6",
+   "bytes": 107152,
+   "last_modified": "Wed, 02 Dec 2026 16:46:12 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_hunters-code-of-conduct.html"
+  },
+  {
+   "id": "ereg-wa-hunting-hunting-access-closures",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: hunting-access-closures",
+   "url": "https://www.eregulations.com/washington/hunting/hunting-access-closures",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:30:54Z",
+   "sha256": "f122f7b9a3d078d00a792af92c872c6051bfa9311f4736881017006a029ea2c2",
+   "bytes": 111718,
+   "last_modified": "Wed, 02 Dec 2026 16:46:14 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_hunting-access-closures.html"
+  },
+  {
+   "id": "ereg-wa-hunting-hunting-access-on-private-lands",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: hunting-access-on-private-lands",
+   "url": "https://www.eregulations.com/washington/hunting/hunting-access-on-private-lands",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:30:55Z",
+   "sha256": "e18016c3445a7e861b049589693ff1d2e42cbbac76caf0d78635389cbd272db8",
+   "bytes": 109231,
+   "last_modified": "Wed, 02 Dec 2026 16:46:15 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_hunting-access-on-private-lands.html"
+  },
+  {
+   "id": "ereg-wa-hunting-hunting-access-private-land-program",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: hunting-access-private-land-program",
+   "url": "https://www.eregulations.com/washington/hunting/hunting-access-private-land-program",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-19",
+   "last_fetched": "2026-12-04T13:30:57Z",
+   "sha256": "f0df5052cf3a18dc5ccfb54ac5d0c47279e7c59ed01b9566cbb313479503030a",
+   "bytes": 107600,
+   "last_modified": "Wed, 02 Dec 2026 16:46:17 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_hunting-access-private-land-program.html"
+  },
+  {
+   "id": "ereg-wa-hunting-hunting-hours",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: hunting-hours",
+   "url": "https://www.eregulations.com/washington/hunting/hunting-hours",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:30:53Z",
+   "sha256": "9d04cd86470ba2d68b1ea9cbb4158b0a889d11e47f3f5b3ef4f09d2cb9e5d1fe",
+   "bytes": 109147,
+   "last_modified": "Wed, 02 Dec 2026 16:46:17 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_hunting-hours.html"
+  },
+  {
+   "id": "ereg-wa-hunting-license-information-requirements",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: license-information-requirements",
+   "url": "https://www.eregulations.com/washington/hunting/license-information-requirements",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-09-28",
+   "last_fetched": "2026-12-04T13:28:26Z",
+   "sha256": "2db0fa5029cc54aca181aa30143edb4856711f0f15ea38bf6972a78d0db52c27",
+   "bytes": 114522,
+   "last_modified": "Wed, 02 Dec 2026 16:46:17 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_license-information-requirements.html"
+  },
+  {
+   "id": "ereg-wa-hunting-license-tags-permit-fees",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: license-tags-permit-fees",
+   "url": "https://www.eregulations.com/washington/hunting/license-tags-permit-fees",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "fees",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-09-28",
+   "last_fetched": "2026-12-04T13:28:23Z",
+   "sha256": "e4b9106dbbd13b07b4e535155b99885019ac601901abdc924b4893cfdd1f8d28",
+   "bytes": 120741,
+   "last_modified": "Wed, 02 Dec 2026 16:46:19 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_license-tags-permit-fees.html"
+  },
+  {
+   "id": "ereg-wa-hunting-mandatory-hunter-reporting",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: mandatory-hunter-reporting",
+   "url": "https://www.eregulations.com/washington/hunting/mandatory-hunter-reporting",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-09-28",
+   "last_fetched": "2026-12-04T13:31:02Z",
+   "sha256": "f2c1deb9e2e83e1c9413f68f3bd6f445cb801346100166014597901f7418bf98",
+   "bytes": 110628,
+   "last_modified": "Wed, 02 Dec 2026 16:46:23 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_mandatory-hunter-reporting.html"
+  },
+  {
+   "id": "ereg-wa-hunting-mandatory-reporting",
+   "title": "WDFW hunting regulations as republished on eRegulations: mandatory-reporting (turkey hunting activity reports)",
+   "url": "https://www.eregulations.com/washington/hunting/mandatory-reporting",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-19",
+   "last_fetched": "2026-12-04T13:54:43Z",
+   "sha256": "bc1b25d3f6c8d098691299b6e36d635592fd66126ae4adaf5a90d87e9e33553f",
+   "bytes": 110924,
+   "last_modified": "Wed, 02 Dec 2026 16:46:22 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_mandatory-reporting.html"
+  },
+  {
+   "id": "ereg-wa-hunting-moose-areas",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: moose-areas",
+   "url": "https://www.eregulations.com/washington/hunting/moose-areas",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:30:48Z",
+   "sha256": "26ca09cf2475926b7767c149b33539af9f092b2e0aa10eaf06b0834bfd39684b",
+   "bytes": 113983,
+   "last_modified": "Wed, 02 Dec 2026 16:46:22 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_moose-areas.html"
+  },
+  {
+   "id": "ereg-wa-hunting-moose-special-permits",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: moose-special-permits",
+   "url": "https://www.eregulations.com/washington/hunting/moose-special-permits",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:28:51Z",
+   "sha256": "bd8ed86d535d7fab93a9668976f28e2a9a2fde49e5432d092236687e9db845ff",
+   "bytes": 116411,
+   "last_modified": "Wed, 02 Dec 2026 16:46:24 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_moose-special-permits.html"
+  },
+  {
+   "id": "ereg-wa-hunting-mountain-goat-hunt-areas",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: mountain-goat-hunt-areas",
+   "url": "https://www.eregulations.com/washington/hunting/mountain-goat-hunt-areas",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-19",
+   "last_fetched": "2026-12-04T13:30:45Z",
+   "sha256": "8b88c7765214b5e7cd5a2732308f8d20c4621b7a1861dc55ad7ce9ff9e7f59a1",
+   "bytes": 112998,
+   "last_modified": "Wed, 02 Dec 2026 16:46:25 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_mountain-goat-hunt-areas.html"
+  },
+  {
+   "id": "ereg-wa-hunting-mountain-goat-special-permits",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: mountain-goat-special-permits",
+   "url": "https://www.eregulations.com/washington/hunting/mountain-goat-special-permits",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:28:48Z",
+   "sha256": "eb793c74e801f5569a50031863d52577181d1754c1d71fd864477a0b142f80e7",
+   "bytes": 110572,
+   "last_modified": "Wed, 02 Dec 2026 16:46:25 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_mountain-goat-special-permits.html"
+  },
+  {
+   "id": "ereg-wa-hunting-persons-with-disabilities",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: persons-with-disabilities",
+   "url": "https://www.eregulations.com/washington/hunting/persons-with-disabilities",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-09-28",
+   "last_fetched": "2026-12-04T13:31:04Z",
+   "sha256": "9ca2e06ede790d3a943c61dd9ad9b443a0ef86c2d819dd6795bcc4a33412d672",
+   "bytes": 110530,
+   "last_modified": "Wed, 02 Dec 2026 16:46:27 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_persons-with-disabilities.html"
+  },
+  {
+   "id": "ereg-wa-hunting-population-management-units",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: population-management-units",
+   "url": "https://www.eregulations.com/washington/hunting/population-management-units",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-19",
+   "last_fetched": "2026-12-04T13:31:22Z",
+   "sha256": "e61272d89a55f8e5d3bfe0497bd2f87b45374589f410e5936ec5ba8a22d3f471",
+   "bytes": 107912,
+   "last_modified": "Wed, 02 Dec 2026 16:46:27 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_population-management-units.html"
+  },
+  {
+   "id": "ereg-wa-hunting-prohibited-hunting-methods",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: prohibited-hunting-methods",
+   "url": "https://www.eregulations.com/washington/hunting/prohibited-hunting-methods",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:31:05Z",
+   "sha256": "256fe6f71a5cdffe963938504edb83594f944137b052c974fbdbcd7f0d79ab3e",
+   "bytes": 112199,
+   "last_modified": "Wed, 02 Dec 2026 16:46:28 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_prohibited-hunting-methods.html"
+  },
+  {
+   "id": "ereg-wa-hunting-public-conduct-rules-on-wdfw-lands",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: public-conduct-rules-on-wdfw-lands",
+   "url": "https://www.eregulations.com/washington/hunting/public-conduct-rules-on-wdfw-lands",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:31:17Z",
+   "sha256": "e7e44f3df9be96bd4cafab29a2a8d4841307182c1b0c5e5eef148fc56a2ef579",
+   "bytes": 106624,
+   "last_modified": "Wed, 02 Dec 2026 16:46:29 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_public-conduct-rules-on-wdfw-lands.html"
+  },
+  {
+   "id": "ereg-wa-hunting-raffle-permit-hunts",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: raffle-permit-hunts",
+   "url": "https://www.eregulations.com/washington/hunting/raffle-permit-hunts",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:28:28Z",
+   "sha256": "0b02495bc192c3a9589b925d7aadf1767688fc9809eaf4f90145d696b2939523",
+   "bytes": 115668,
+   "last_modified": "Wed, 02 Dec 2026 16:46:30 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_raffle-permit-hunts.html"
+  },
+  {
+   "id": "ereg-wa-hunting-special-permit-application-instructions",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: special-permit-application-instructions",
+   "url": "https://www.eregulations.com/washington/hunting/special-permit-application-instructions",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-09-28",
+   "last_fetched": "2026-12-04T13:28:21Z",
+   "sha256": "45c673db898c74e689017ccf76f6ce99a9afc5bb67fb96aef59b4833a32b452a",
+   "bytes": 124170,
+   "last_modified": "Wed, 02 Dec 2026 16:46:33 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_special-permit-application-instructions.html"
+  },
+  {
+   "id": "ereg-wa-hunting-species-identification",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: species-identification",
+   "url": "https://www.eregulations.com/washington/hunting/species-identification",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:31:13Z",
+   "sha256": "3850e9ac7543eaf36e0ee544e0f3c4bdfe4476e65cf5a7a04d77997bfb20c084",
+   "bytes": 106776,
+   "last_modified": "Wed, 02 Dec 2026 16:46:34 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_species-identification.html"
+  },
+  {
+   "id": "ereg-wa-hunting-state-recreation-lands-water-access-sites",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: state-recreation-lands-water-access-sites",
+   "url": "https://www.eregulations.com/washington/hunting/state-recreation-lands-water-access-sites",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:31:00Z",
+   "sha256": "a78a73fd5b821705bf9cebfac6609b089a1a101a316db1975622c98e788ef41f",
+   "bytes": 106668,
+   "last_modified": "Wed, 02 Dec 2026 16:46:34 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_state-recreation-lands-water-access-sites.html"
+  },
+  {
+   "id": "ereg-wa-hunting-tagging-transporting-game",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: tagging-transporting-game",
+   "url": "https://www.eregulations.com/washington/hunting/tagging-transporting-game",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-09-28",
+   "last_fetched": "2026-12-04T13:31:03Z",
+   "sha256": "61599bccb21f37d94b6c5ba43b80fafa29375705e2114c5920d304b82cc50ab1",
+   "bytes": 113123,
+   "last_modified": "Wed, 02 Dec 2026 16:46:35 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_tagging-transporting-game.html"
+  },
+  {
+   "id": "ereg-wa-hunting-treponeme-associated-hoof-disease-tahd-in-elk",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: treponeme-associated-hoof-disease-tahd-in-elk",
+   "url": "https://www.eregulations.com/washington/hunting/treponeme-associated-hoof-disease-tahd-in-elk",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-09-28",
+   "last_fetched": "2026-12-04T13:31:12Z",
+   "sha256": "552c8b4458cbdfc874a5e831780dac2ed5ebdc908df2882548ebb653d1c68a60",
+   "bytes": 110501,
+   "last_modified": "Wed, 02 Dec 2026 16:46:36 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_treponeme-associated-hoof-disease-tahd-in-elk.html"
+  },
+  {
+   "id": "ereg-wa-hunting-tribal-hunting",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: tribal-hunting",
+   "url": "https://www.eregulations.com/washington/hunting/tribal-hunting",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:31:16Z",
+   "sha256": "2cd984a544bc799860302acce9d099b260ca09d1cd247a7cdaf405666ab409b9",
+   "bytes": 107615,
+   "last_modified": "Wed, 02 Dec 2026 16:46:36 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_tribal-hunting.html"
+  },
+  {
+   "id": "ereg-wa-hunting-turkey-special-permits",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: turkey-special-permits",
+   "url": "https://www.eregulations.com/washington/hunting/turkey-special-permits",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:28:53Z",
+   "sha256": "6f11668e1187b559c9d8ac83abc1ce0de72513c152a264bf5ea9dc4c41fed6e6",
+   "bytes": 107178,
+   "last_modified": "Wed, 02 Dec 2026 16:46:38 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_turkey-special-permits.html"
+  },
+  {
+   "id": "ereg-wa-hunting-turn-in-a-poacher-tip-program",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: turn-in-a-poacher-tip-program",
+   "url": "https://www.eregulations.com/washington/hunting/turn-in-a-poacher-tip-program",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:54:45Z",
+   "sha256": "4885df9f038759c314dec5454c8421bd577f6c8007c05e6384540218e0dd017c",
+   "bytes": 113975,
+   "last_modified": "Wed, 02 Dec 2026 16:46:39 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_turn-in-a-poacher-tip-program.html"
+  },
+  {
+   "id": "ereg-wa-hunting-violations-penalties",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: violations-penalties",
+   "url": "https://www.eregulations.com/washington/hunting/violations-penalties",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:31:07Z",
+   "sha256": "45e21ab84d728acec68fa8beb92efa065d752084f91e77bcfe27ac72c2125fce",
+   "bytes": 110993,
+   "last_modified": "Wed, 02 Dec 2026 16:46:39 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_violations-penalties.html"
+  },
+  {
+   "id": "ereg-wa-hunting-washington-department-of-fish-wildlife",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: washington-department-of-fish-wildlife",
+   "url": "https://www.eregulations.com/washington/hunting/washington-department-of-fish-wildlife",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:31:18Z",
+   "sha256": "9bb45d9f69f93342dbe3b70042e07395617d611337e63beb4a07c1b074046a3b",
+   "bytes": 111064,
+   "last_modified": "Wed, 02 Dec 2026 16:46:41 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_washington-department-of-fish-wildlife.html"
+  },
+  {
+   "id": "eregulations-com-washington-hunting-washington-hunt-guide-pdf",
+   "title": "eregulations.com/washington/hunting/washington-hunt-guide-pdf",
+   "url": "https://www.eregulations.com/washington/hunting/washington-hunt-guide-pdf",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "eregulations.com/washington/hunting/washington-hunt-guide-pdf"
+  },
+  {
+   "id": "ereg-wa-hunting-washington-slam",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: washington-slam",
+   "url": "https://www.eregulations.com/washington/hunting/washington-slam",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-19",
+   "last_fetched": "2026-12-04T13:54:48Z",
+   "sha256": "e89d9cbcc849792659b06f6732cecf933c5f91ecba43e9a7b05b316c6d63f988",
+   "bytes": 108131,
+   "last_modified": "Wed, 02 Dec 2026 16:46:42 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_washington-slam.html"
+  },
+  {
+   "id": "ereg-wa-hunting-wdfw-check-stations",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: wdfw-check-stations",
+   "url": "https://www.eregulations.com/washington/hunting/wdfw-check-stations",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-19",
+   "last_fetched": "2026-12-04T13:31:14Z",
+   "sha256": "317fd854d5d5cba27669ae240cc0697b797965f4425db111affa0af839ba08a9",
+   "bytes": 104415,
+   "last_modified": "Wed, 02 Dec 2026 16:46:43 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_wdfw-check-stations.html"
+  },
+  {
+   "id": "ereg-wa-hunting-where-to-get-maps",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: where-to-get-maps",
+   "url": "https://www.eregulations.com/washington/hunting/where-to-get-maps",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:30:58Z",
+   "sha256": "ac6970bab4eb0833ea3629946e136d467a87157b0f002d993d01f6498b550c92",
+   "bytes": 112466,
+   "last_modified": "Wed, 02 Dec 2026 16:46:44 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_where-to-get-maps.html"
+  },
+  {
+   "id": "ereg-wa-hunting-wild-turkey-spring-season",
+   "title": "WDFW Big Game Hunting Regulations as republished on eRegulations: wild-turkey-spring-season",
+   "url": "https://www.eregulations.com/washington/hunting/wild-turkey-spring-season",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-19",
+   "last_fetched": "2026-12-04T13:31:21Z",
+   "sha256": "869e4b6bb6cb3317c404d300ae67589fb052da4a3bd4e662e472506103159da5",
+   "bytes": 114893,
+   "last_modified": "Wed, 02 Dec 2026 16:46:45 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ereg_wa_hunting_wild-turkey-spring-season.html"
+  },
+  {
+   "id": "geo-wa-gov",
+   "title": "State open data portal",
+   "url": "https://geo.wa.gov/",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "geo.wa.gov/"
+  },
+  {
+   "id": "gis-wdfw-hunting-access-polygon-info",
+   "title": "WDFW HOPubMapService1 MapServer layer 2: Hunting Access Polygon (layer description and fields)",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/HOPubMapService1/MapServer/2?f=pjson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:19:58Z",
+   "sha256": "af5a94cea0c4e70c3ba56d44face7af9fc5a701fe6c70376d8edaa08fedd49f9",
+   "bytes": 10874,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_wdfw_hunting_access_polygon_info.json"
+  },
+  {
+   "id": "gis-wdfw-hunting-access-polygon",
+   "title": "WDFW HOPubMapService1 MapServer layer 2: Hunting Access Polygon",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/HOPubMapService1/MapServer/2/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:20:01Z",
+   "sha256": "efee47839c7c341d51039efaf04ecee8ade879181fc3e70568b0dab4aa11c1e1",
+   "bytes": 908443,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_wdfw_hunting_access_polygon.geojson"
+  },
+  {
+   "id": "geodataservices-wdfw-wa-gov-arcgis-rest-services-mapservices-horeferen",
+   "title": "WDFW map data services: MapServer",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/HOReferenceService/MapServer",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/HOReferenceService/MapServer"
+  },
+  {
+   "id": "gis-wdfw-managed-lands-info",
+   "title": "WDFW HOReferenceService MapServer layer 6: WDFW Managed Lands (layer description and fields)",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/HOReferenceService/MapServer/6?f=pjson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:20:04Z",
+   "sha256": "42675338b37b010a150090640c65d5bd810c247288a7119590b9ede1870a5233",
+   "bytes": 7215,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_wdfw_managed_lands_info.json"
+  },
+  {
+   "id": "gis-wdfw-managed-lands",
+   "title": "WDFW HOReferenceService MapServer layer 6: WDFW Managed Lands",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/HOReferenceService/MapServer/6/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:20:47Z",
+   "sha256": "484d707ea57385804c561ce600ee5df4b09fbb68bfef48af7b3e19e35f8e04f7",
+   "bytes": 3215628,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_wdfw_managed_lands.geojson"
+  },
+  {
+   "id": "gis-wdfw-county",
+   "title": "WDFW LocatorsWM MapServer layer 2: County",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/2/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:51:51Z",
+   "sha256": "756b4c3b524ff4b67ba311d3de194fdd85a350d503ee2d5064e3356eb60cd92d",
+   "bytes": 3923316,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_wdfw_county.geojson"
+  },
+  {
+   "id": "gis-wdfw-locatorswm-layer5-gmu-info",
+   "title": "WDFW LocatorsWM MapServer layer 5: Game Management Units (layer description and fields)",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/5?f=pjson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:17:52Z",
+   "sha256": "5cee26507778725bc1202ef22f7b429b62a5b2d6abc88d3f1073432b8885d5ed",
+   "bytes": 6619,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_wdfw_locatorswm_layer5_gmu_info.json"
+  },
+  {
+   "id": "gis-wdfw-locatorswm-layer5-gmu-metadata-xml",
+   "title": "WDFW LocatorsWM MapServer layer 5: Game Management Units (layer metadata)",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/5/metadata",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:18:08Z",
+   "sha256": "dda0e52e55e010495f78d2f9dd18ec177111f289fa1ea70074abb45d149a95fe",
+   "bytes": 139595,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_wdfw_locatorswm_layer5_gmu_metadata.xml"
+  },
+  {
+   "id": "gis-wdfw-gmu",
+   "title": "WDFW LocatorsWM MapServer layer 5: Game Management Units",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/MapServices/LocatorsWM/MapServer/5/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:18:03Z",
+   "sha256": "8a9a60238a2762568819437ca69a30f30ffa6d8d6de18b15027ac8afb41cc5df",
+   "bytes": 21680360,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_wdfw_gmu.geojson"
+  },
+  {
+   "id": "geodataservices-wdfw-wa-gov-arcgis-rest-services-wp-huntplanner-harves",
+   "title": "Hunt Planner harvest layer: MapServer",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Harvest/MapServer",
+   "type": "gis",
+   "feeds": [
+    "hunts",
+    "harvest",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Harvest/MapServer"
+  },
+  {
+   "id": "geodataservices-wdfw-wa-gov-arcgis-rest-services-wp-huntplanner-harves-2",
+   "title": "geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Harvest/MapServer?f=pjson",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Harvest/MapServer?f=pjson",
+   "type": "gis",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Harvest/MapServer?f=pjson"
+  },
+  {
+   "id": "wdfw-huntplanner-harvest-biggame-layer",
+   "title": "WDFW Hunt Planner Harvest - BigGame table: layer description (fields)",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Harvest/MapServer/1?f=pjson",
+   "type": "gis",
+   "feeds": [
+    "hunts",
+    "harvest",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T08:13:48Z",
+   "sha256": "552b98a07f6e0c65f7393141bdf57eb0897823c10f70050b79e5dacd570e7bb2",
+   "bytes": 5889,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "wdfw_huntplanner_harvest_biggame_layer.json"
+  },
+  {
+   "id": "wdfw-huntplanner-harvest-biggame-2025-part1",
+   "title": "WDFW Hunt Planner Harvest - BigGame table, LicenseYear 2025, ID up to 76164 (part 1 of 2)",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Harvest/MapServer/1/query?where=LicenseYear%3D2025+AND+ID%3C%3D76164&outFields=*&orderByFields=ID&f=json",
+   "type": "gis",
+   "feeds": [
+    "hunts",
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T08:14:00Z",
+   "sha256": "77220e229bbc25bd34ce57d2bcf75f5d99c977195eb2b7fa31fa499266b7f61c",
+   "bytes": 1051538,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "wdfw_huntplanner_harvest_biggame_2025_part1.json"
+  },
+  {
+   "id": "wdfw-huntplanner-harvest-biggame-2025-part2",
+   "title": "WDFW Hunt Planner Harvest - BigGame table, LicenseYear 2025, ID above 76164 (part 2 of 2)",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Harvest/MapServer/1/query?where=LicenseYear%3D2025+AND+ID%3E76164&outFields=*&orderByFields=ID&f=json",
+   "type": "gis",
+   "feeds": [
+    "hunts",
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T08:14:04Z",
+   "sha256": "9b68efc15a1e8052df57fd84f190b7812832cbaa38d2359a5e48f263355d28eb",
+   "bytes": 1034876,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "wdfw_huntplanner_harvest_biggame_2025_part2.json"
+  },
+  {
+   "id": "wdfw-huntplanner-harvest-cougar-layer",
+   "title": "WDFW Hunt Planner Harvest - Cougar table: layer description (fields)",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Harvest/MapServer/2?f=pjson",
+   "type": "gis",
+   "feeds": [
+    "hunts",
+    "harvest",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T08:14:05Z",
+   "sha256": "c26a71202873fe37225c9fad4ae4ead8f7ee72dacbcac3e778880cf800fe7177",
+   "bytes": 3065,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "wdfw_huntplanner_harvest_cougar_layer.json"
+  },
+  {
+   "id": "wdfw-huntplanner-harvest-cougar-2025",
+   "title": "WDFW Hunt Planner Harvest - Cougar table, LicenseYear 2025",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Harvest/MapServer/2/query?where=LicenseYear%3D2025&outFields=*&f=json",
+   "type": "gis",
+   "feeds": [
+    "hunts",
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T08:14:08Z",
+   "sha256": "d824d2d176597089ecdd46028c8bfb1c6506816dd2d557ef48d60f57383785c2",
+   "bytes": 211702,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "wdfw_huntplanner_harvest_cougar_2025.json"
+  },
+  {
+   "id": "wdfw-huntplanner-harvest-smallgame-v2-layer",
+   "title": "WDFW Hunt Planner Harvest - SmallGame_v2 table: layer description (fields)",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Harvest/MapServer/6?f=pjson",
+   "type": "gis",
+   "feeds": [
+    "hunts",
+    "harvest",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T08:14:09Z",
+   "sha256": "5edfc7e6ee07ad01e148bf0f0749ed178f46b60588db6ab02ba3bf0c2127bc60",
+   "bytes": 3285,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "wdfw_huntplanner_harvest_smallgame_v2_layer.json"
+  },
+  {
+   "id": "wdfw-huntplanner-harvest-smallgame-v2-2025",
+   "title": "WDFW Hunt Planner Harvest - SmallGame_v2 table, LicenseYear 2025",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Harvest/MapServer/6/query?where=LicenseYear%3D2025&outFields=*&f=json",
+   "type": "gis",
+   "feeds": [
+    "hunts",
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T08:14:13Z",
+   "sha256": "ab92fe412c40d8c3919af5b5976f3c4694f928a8a2c73f7bc2aef2639d4e40ae",
+   "bytes": 194422,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "wdfw_huntplanner_harvest_smallgame_v2_2025.json"
+  },
+  {
+   "id": "geodataservices-wdfw-wa-gov-arcgis-rest-services-wp-huntplanner-harves-3",
+   "title": "geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Harvest/MapServer/layers?f=pjson",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Harvest/MapServer/layers?f=pjson",
+   "type": "gis",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Harvest/MapServer/layers?f=pjson"
+  },
+  {
+   "id": "geodataservices-wdfw-wa-gov-arcgis-rest-services-wp-huntplanner-regula",
+   "title": "WDFW map data services: MapServer",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Regulation/MapServer",
+   "type": "gis",
+   "feeds": [
+    "rules",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Regulation/MapServer"
+  },
+  {
+   "id": "wdfw-huntplanner-regulation-layer",
+   "title": "WDFW Hunt Planner Regulation table: layer description (fields)",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Regulation/MapServer/1?f=pjson",
+   "type": "gis",
+   "feeds": [
+    "hunts",
+    "rules",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T08:13:23Z",
+   "sha256": "5067c59c4fde4f897fa4f802a7bc2a7ad3a0482fcf0cd45aab46b467920a8f61",
+   "bytes": 6185,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "wdfw_huntplanner_regulation_layer.json"
+  },
+  {
+   "id": "wdfw-huntplanner-regulation-2026-part1",
+   "title": "WDFW Hunt Planner Regulation table, LicenseYear 2026, RegulationUnitID up to 30783 (part 1 of 2)",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Regulation/MapServer/1/query?where=LicenseYear%3D2026+AND+RegulationUnitID%3C%3D30783&outFields=*&orderByFields=RegulationUnitID&f=json",
+   "type": "gis",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T08:13:27Z",
+   "sha256": "3ab3a2d42f5c3083ef265f05efab3168bd57307a0b92678d0aa21682622f4383",
+   "bytes": 1260394,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "wdfw_huntplanner_regulation_2026_part1.json"
+  },
+  {
+   "id": "wdfw-huntplanner-regulation-2026-part2",
+   "title": "WDFW Hunt Planner Regulation table, LicenseYear 2026, RegulationUnitID above 30783 (part 2 of 2)",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Regulation/MapServer/1/query?where=LicenseYear%3D2026+AND+RegulationUnitID%3E30783&outFields=*&orderByFields=RegulationUnitID&f=json",
+   "type": "gis",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T08:13:46Z",
+   "sha256": "6414c73341483d2681d6d0a326938cee6a6225fd0e2a8e09fca4cc43524d51a5",
+   "bytes": 1483222,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "wdfw_huntplanner_regulation_2026_part2.json"
+  },
+  {
+   "id": "geodataservices-wdfw-wa-gov-arcgis-rest-services-wp-huntplanner-regula-2",
+   "title": "geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Regulation/MapServer/layers?f=pjson",
+   "url": "https://geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Regulation/MapServer/layers?f=pjson",
+   "type": "gis",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "geodataservices.wdfw.wa.gov/arcgis/rest/services/WP_HuntPlanner/Regulation/MapServer/layers?f=pjson"
+  },
+  {
+   "id": "wdfw-hunt-planner",
+   "title": "WDFW Hunt Planner",
+   "url": "https://geodataservices.wdfw.wa.gov/hunt-planner/",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "harvest",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory",
+    "hand list"
+   ],
+   "file": "geodataservices.wdfw.wa.gov/hunt-planner/"
+  },
+  {
+   "id": "gis-blm-wilderness",
+   "title": "BLM National NLCS Wilderness Areas, Washington envelope",
+   "url": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_NLCS_WLD_WSA/MapServer/0/query?where=1%3D1&geometry=-124.9,45.5,-116.9,49.05&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=NLCS_NAME,NLCS_ID,ADMIN_ST,DESIG_DATE&outSR=4326&geometryPrecision=6&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:25:16Z",
+   "sha256": "b28e64f422d063d434f52ac238e61dca73c0e59a662d9a8568e57a3ae4a7adf9",
+   "bytes": 2807,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_blm_wilderness.geojson"
+  },
+  {
+   "id": "gis-blm-orwa-ownership-info",
+   "title": "BLM Oregon/Washington Ownership - Dissolved (surface jurisdiction), layer description and code list (one of 17 pages of this kind)",
+   "url": "https://gis.blm.gov/orarcgis/rest/services/Land_Status/BLM_OR_Management_Ownership_Dissolve/MapServer/0?f=pjson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:24:59Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 17
+  },
+  {
+   "id": "gis-dnr-wa-gov-site3-rest-services",
+   "title": "Land ownership (state): services",
+   "url": "https://gis.dnr.wa.gov/site3/rest/services",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "gis.dnr.wa.gov/site3/rest/services"
+  },
+  {
+   "id": "privatelands-wdfw-wa-gov-private-lands",
+   "title": "Private land hunting access: private lands",
+   "url": "https://privatelands.wdfw.wa.gov/private_lands/",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "privatelands.wdfw.wa.gov/private_lands/"
+  },
+  {
+   "id": "wdfw-private-access",
+   "title": "WDFW private access",
+   "url": "https://privatelands.wdfw.wa.gov/private_lands/search.php",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "gis-nifc-fires-2016on-1000ac",
+   "title": "NIFC InterAgency Fire Perimeter History, Washington area, fire year 2016 or later, 1,000 acres or more",
+   "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/InterAgencyFirePerimeterHistory_All_Years_View/FeatureServer/0/query?where=FIRE_YEAR_INT%3E%3D2016%20AND%20GIS_ACRES%3E%3D1000&geometry=-124.9,45.5,-116.9,49.05&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=INCIDENT,FIRE_YEAR_INT,GIS_ACRES,UNQE_FIRE_ID,AGENCY,SOURCE,MAP_METHOD&outSR=4326&geometryPrecision=5&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": "2016",
+   "year": 2016,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:25:19Z",
+   "sha256": "b4cf90ee3e7625b3b8444e86cff6c49e8aa61bdaa5ed974da6db1b7667151fb7",
+   "bytes": 3301489,
+   "last_modified": "Wed, 22 Jul 2026 22:14:19 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_nifc_fires_2016on_1000ac.geojson"
+  },
+  {
+   "id": "gis-nifc-wfigs-fires-1000ac",
+   "title": "NIFC WFIGS Interagency Fire Perimeters, Washington area, 1,000 acres or more",
+   "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Interagency_Perimeters/FeatureServer/0/query?where=poly_GISAcres%3E%3D1000&geometry=-124.9,45.5,-116.9,49.05&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=poly_IncidentName,poly_GISAcres,attr_FireDiscoveryDateTime,poly_FeatureCategory,poly_IRWINID,attr_POOState&outSR=4326&geometryPrecision=5&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:25:29Z",
+   "sha256": "2440a17b5bd7daf2c0ff038f82fe236526c55702c6bf693f479fea0909655d0d",
+   "bytes": 21915266,
+   "last_modified": "Wed, 23 Dec 2026 13:05:36 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_nifc_wfigs_fires_1000ac.geojson"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-gmu",
+   "title": "WDFW unit pages and printable unit maps: gmu",
+   "url": "https://wdfw.wa.gov/hunting/gmu",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/gmu"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-locations",
+   "title": "Private land hunting access: locations",
+   "url": "https://wdfw.wa.gov/hunting/locations",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/locations"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-locations-gmu",
+   "title": "WDFW unit pages and printable unit maps: gmu",
+   "url": "https://wdfw.wa.gov/hunting/locations/gmu",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/locations/gmu"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-locations-private-lands",
+   "title": "Private land hunting access: private lands",
+   "url": "https://wdfw.wa.gov/hunting/locations/private-lands",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/locations/private-lands"
+  },
+  {
+   "id": "wdfw-harvest-reports",
+   "title": "WDFW harvest reports",
+   "url": "https://wdfw.wa.gov/hunting/management/game-harvest",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory",
+    "hand list"
+   ],
+   "file": "wdfw.wa.gov/hunting/management/game-harvest"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-management-game-harvest-2024-deer-individual",
+   "title": "Deer, individual hunts",
+   "url": "https://wdfw.wa.gov/hunting/management/game-harvest/2024/deer-individual",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/management/game-harvest/2024/deer-individual"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-management-game-harvest-2025-bighorn-sheep",
+   "title": "Bighorn sheep, special permits, 2025",
+   "url": "https://wdfw.wa.gov/hunting/management/game-harvest/2025/bighorn-sheep",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/management/game-harvest/2025/bighorn-sheep"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-management-game-harvest-2025-black-bear-general",
+   "title": "Black bear, general season, 2025",
+   "url": "https://wdfw.wa.gov/hunting/management/game-harvest/2025/black-bear-general",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/management/game-harvest/2025/black-bear-general"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-management-game-harvest-2025-deer-general",
+   "title": "Deer, general season, 2025",
+   "url": "https://wdfw.wa.gov/hunting/management/game-harvest/2025/deer-general",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/management/game-harvest/2025/deer-general"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-management-game-harvest-2025-deer-individual",
+   "title": "wdfw_harvest_2025_deer-individual.html",
+   "url": "https://wdfw.wa.gov/hunting/management/game-harvest/2025/deer-individual",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/management/game-harvest/2025/deer-individual"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-management-game-harvest-2025-deer-special",
+   "title": "Deer, special permits by unit, 2025",
+   "url": "https://wdfw.wa.gov/hunting/management/game-harvest/2025/deer-special",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/management/game-harvest/2025/deer-special"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-management-game-harvest-2025-deer-statewide",
+   "title": "Deer, statewide totals, 2025",
+   "url": "https://wdfw.wa.gov/hunting/management/game-harvest/2025/deer-statewide",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/management/game-harvest/2025/deer-statewide"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-management-game-harvest-2025-elk-general",
+   "title": "Elk, general season, 2025",
+   "url": "https://wdfw.wa.gov/hunting/management/game-harvest/2025/elk-general",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/management/game-harvest/2025/elk-general"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-management-game-harvest-2025-elk-individual",
+   "title": "Elk, individual hunts, 2025",
+   "url": "https://wdfw.wa.gov/hunting/management/game-harvest/2025/elk-individual",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/management/game-harvest/2025/elk-individual"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-management-game-harvest-2025-elk-special",
+   "title": "Elk, special permits by unit, 2025",
+   "url": "https://wdfw.wa.gov/hunting/management/game-harvest/2025/elk-special",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/management/game-harvest/2025/elk-special"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-management-game-harvest-2025-elk-statewide",
+   "title": "Elk, statewide totals, 2025",
+   "url": "https://wdfw.wa.gov/hunting/management/game-harvest/2025/elk-statewide",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/management/game-harvest/2025/elk-statewide"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-management-game-harvest-2025-moose",
+   "title": "Moose, special permits, 2025",
+   "url": "https://wdfw.wa.gov/hunting/management/game-harvest/2025/moose",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/management/game-harvest/2025/moose"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-management-game-harvest-2025-mountain-goat",
+   "title": "Mountain goat, special permits, 2025",
+   "url": "https://wdfw.wa.gov/hunting/management/game-harvest/2025/mountain-goat",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/management/game-harvest/2025/mountain-goat"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-permits",
+   "title": "Special hunt permits main page, and the older \"permits\" page: permits",
+   "url": "https://wdfw.wa.gov/hunting/permits/",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/permits/"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-prospects",
+   "title": "Hunting Prospects, one per district: prospects",
+   "url": "https://wdfw.wa.gov/hunting/prospects",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/prospects"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-regulations-big-game",
+   "title": "WDFW's own copy of the 2026 booklet and corrections: big game",
+   "url": "https://wdfw.wa.gov/hunting/regulations/big-game",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/regulations/big-game"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-requirements-harvest-reporting",
+   "title": "Harvest reporting rules",
+   "url": "https://wdfw.wa.gov/hunting/requirements/harvest-reporting",
+   "type": "html",
+   "feeds": [
+    "harvest",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/requirements/harvest-reporting"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-special-hunts",
+   "title": "Special hunt permits main page, and the older \"permits\" page: special hunts",
+   "url": "https://wdfw.wa.gov/hunting/special-hunts",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/special-hunts"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-special-hunts-2024-draw-updates",
+   "title": "2024 Special Hunt Permit Draw Updates",
+   "url": "https://wdfw.wa.gov/hunting/special-hunts/2024-draw-updates",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/special-hunts/2024-draw-updates"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-special-hunts-deer-elk-areas",
+   "title": "WDFW unit pages and printable unit maps: deer elk areas",
+   "url": "https://wdfw.wa.gov/hunting/special-hunts/deer-elk-areas",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/special-hunts/deer-elk-areas"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-special-hunts-moose-area",
+   "title": "WDFW unit pages and printable unit maps: moose area",
+   "url": "https://wdfw.wa.gov/hunting/special-hunts/moose-area",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/special-hunts/moose-area"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-special-hunts-multi-season",
+   "title": "Multi-season deer and elk tag drawing",
+   "url": "https://wdfw.wa.gov/hunting/special-hunts/multi-season",
+   "type": "html",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/special-hunts/multi-season"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-special-hunts-results",
+   "title": "Special hunt permit drawing result summaries",
+   "url": "https://wdfw.wa.gov/hunting/special-hunts/results",
+   "type": "html",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/special-hunts/results"
+  },
+  {
+   "id": "wdfw-wa-gov-hunting-special-hunts-scotch-creek",
+   "title": "Limited-access deer hunts drawn outside the special permit drawing (found by the check): scotch creek",
+   "url": "https://wdfw.wa.gov/hunting/special-hunts/scotch-creek",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/hunting/special-hunts/scotch-creek"
+  },
+  {
+   "id": "wdfw-wa-gov-newsroom-news-release-applications-limited-entry-deer-hunt",
+   "title": "Limited-access deer hunts drawn outside the special permit drawing (found by the check): applications limited entry deer hunt okanogan county opening july 15",
+   "url": "https://wdfw.wa.gov/newsroom/news-release/applications-limited-entry-deer-hunt-okanogan-county-opening-july-15",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/newsroom/news-release/applications-limited-entry-deer-hunt-okanogan-county-opening-july-15"
+  },
+  {
+   "id": "wdfw-wa-gov-publications-02608",
+   "title": "WDFW's own copy of the 2026 booklet and corrections: 02608",
+   "url": "https://wdfw.wa.gov/publications/02608",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/publications/02608"
+  },
+  {
+   "id": "wdfw-wa-gov-publications-02694",
+   "title": "Game Status and Trend Report",
+   "url": "https://wdfw.wa.gov/publications/02694",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/publications/02694"
+  },
+  {
+   "id": "wdfw-wa-gov-publications-02706",
+   "title": "WDFW's own copy of the 2026 booklet and corrections: 02706",
+   "url": "https://wdfw.wa.gov/publications/02706",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/publications/02706"
+  },
+  {
+   "id": "wdfw-wa-gov-sites-default-files-2019-09-2019-20antlerless-20drawing-20",
+   "title": "2018, 2019 and 2020 drawing results by hunt number (one PDF per permit category): 2019 Antlerless drawing results by hunt number",
+   "url": "https://wdfw.wa.gov/sites/default/files/2019-09/2019%20Antlerless%20drawing%20results%20by%20hunt%20number.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "draw results"
+   ],
+   "regulation_year": "2020",
+   "year": 2020,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/sites/default/files/2019-09/2019%20Antlerless%20drawing%20results%20by%20hunt%20number.pdf"
+  },
+  {
+   "id": "wdfw-wa-gov-sites-default-files-2019-09-2019-20buck-20deer-20drawing-2",
+   "title": "2018, 2019 and 2020 drawing results by hunt number (one PDF per permit category): 2019 Buck deer drawing results by hunt number",
+   "url": "https://wdfw.wa.gov/sites/default/files/2019-09/2019%20Buck%20deer%20drawing%20results%20by%20hunt%20number.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "draw results"
+   ],
+   "regulation_year": "2020",
+   "year": 2020,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/sites/default/files/2019-09/2019%20Buck%20deer%20drawing%20results%20by%20hunt%20number.pdf"
+  },
+  {
+   "id": "wdfw-wa-gov-sites-default-files-2021-03-2020-antlerless-deer-drawing-r",
+   "title": "2018, 2019 and 2020 drawing results by hunt number (one PDF per permit category): 2020 antlerless deer drawing results by hunt number",
+   "url": "https://wdfw.wa.gov/sites/default/files/2021-03/2020_antlerless_deer_drawing_results_by_hunt_number.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "draw results"
+   ],
+   "regulation_year": "2020",
+   "year": 2020,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/sites/default/files/2021-03/2020_antlerless_deer_drawing_results_by_hunt_number.pdf"
+  },
+  {
+   "id": "wdfw-historical-special-hunt-draw-example",
+   "title": "WDFW historical special hunt draw example",
+   "url": "https://wdfw.wa.gov/sites/default/files/2021-03/2020_ms_elk_general_drawing_results_by_hunt_choice.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "wdfw-wa-gov-sites-default-files-2021-03-2020-second-deer-drawing-resul",
+   "title": "2018, 2019 and 2020 drawing results by hunt number (one PDF per permit category): 2020 second deer drawing results by hunt choice",
+   "url": "https://wdfw.wa.gov/sites/default/files/2021-03/2020_second_deer_drawing_results_by_hunt_choice.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "draw results"
+   ],
+   "regulation_year": "2020",
+   "year": 2020,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/sites/default/files/2021-03/2020_second_deer_drawing_results_by_hunt_choice.pdf"
+  },
+  {
+   "id": "wdfw-wa-gov-sites-default-files-2021-03-2020-sheep-ewe-drawing-results",
+   "title": "2018, 2019 and 2020 drawing results by hunt number (one PDF per permit category): 2020 sheep ewe drawing results by hunt choice",
+   "url": "https://wdfw.wa.gov/sites/default/files/2021-03/2020_sheep_ewe_drawing_results_by_hunt_choice.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "draw results"
+   ],
+   "regulation_year": "2020",
+   "year": 2020,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/sites/default/files/2021-03/2020_sheep_ewe_drawing_results_by_hunt_choice.pdf"
+  },
+  {
+   "id": "wdfw-wa-gov-sites-default-files-2021-06-1-ada-points-issue-paper",
+   "title": "wdfw_points_issue_paper_2021.pdf",
+   "url": "https://wdfw.wa.gov/sites/default/files/2021-06/1_ada_points_issue_paper.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2021",
+   "year": 2021,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/sites/default/files/2021-06/1_ada_points_issue_paper.pdf"
+  },
+  {
+   "id": "wdfw-wa-gov-sites-default-files-about-advisory-gmac-handouts-120515-gm",
+   "title": "wdfw_gmac_handout_2015-12-05.pdf",
+   "url": "https://wdfw.wa.gov/sites/default/files/about/advisory/gmac/handouts_120515_GMAC.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2015",
+   "year": 2015,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/sites/default/files/about/advisory/gmac/handouts_120515_GMAC.pdf"
+  },
+  {
+   "id": "wdfw-wa-gov-sites-default-files-hunting-permits-2018-elk-disabled-draw",
+   "title": "2018, 2019 and 2020 drawing results by hunt number (one PDF per permit category): 2018 elk disabled drawing results by hunt number",
+   "url": "https://wdfw.wa.gov/sites/default/files/hunting/permits/2018_elk_disabled_drawing_results_by_hunt_number.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "draw results"
+   ],
+   "regulation_year": "2020",
+   "year": 2020,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/sites/default/files/hunting/permits/2018_elk_disabled_drawing_results_by_hunt_number.pdf"
+  },
+  {
+   "id": "wdfw-wa-gov-sites-default-files-hunting-permits-2018-second-deer-drawi",
+   "title": "2018, 2019 and 2020 drawing results by hunt number (one PDF per permit category): 2018 second deer drawing results by hunt number",
+   "url": "https://wdfw.wa.gov/sites/default/files/hunting/permits/2018_second_deer_drawing_results_by_hunt_number.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "draw results"
+   ],
+   "regulation_year": "2020",
+   "year": 2020,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/sites/default/files/hunting/permits/2018_second_deer_drawing_results_by_hunt_number.pdf"
+  },
+  {
+   "id": "wdfw-wa-gov-sites-default-files-publications-02706-2026-20big-20game-2",
+   "title": "WDFW's own copy of the 2026 booklet and corrections: 2026 Big Game Pamphlet Corrections 4.22.26 web",
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02706/2026%20Big%20Game%20Pamphlet%20Corrections_4.22.26_web.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/sites/default/files/publications/02706/2026%20Big%20Game%20Pamphlet%20Corrections_4.22.26_web.pdf"
+  },
+  {
+   "id": "wdfw-2026-regulations-example",
+   "title": "WDFW 2026 regulations example",
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "wdfw-wa-gov-sites-default-files-publications-02737-prospects-2026-regi",
+   "title": "Hunting Prospects, one per district: Prospects 2026 Region 1 District 1",
+   "url": "https://wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%201_District%201.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/sites/default/files/publications/02737/Prospects_2026_Region%201_District%201.pdf"
+  },
+  {
+   "id": "wdfw-wa-gov-sites-default-files-webmaps-gmu-gmu-364",
+   "title": "WDFW unit pages and printable unit maps: GMU 364",
+   "url": "https://wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_364.pdf",
+   "type": "pdf",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/sites/default/files/webmaps/gmu/GMU_364.pdf"
+  },
+  {
+   "id": "wdfw-wa-gov-sites-default-files-webmaps-gmu-wa-gmu-17x11-statewidecolo",
+   "title": "WDFW unit pages and printable unit maps: WA GMU 17x11 StatewideColorRegions 2019",
+   "url": "https://wdfw.wa.gov/sites/default/files/webmaps/gmu/WA_GMU_17x11_StatewideColorRegions_2019.pdf",
+   "type": "pdf",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": "2019",
+   "year": 2019,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wdfw.wa.gov/sites/default/files/webmaps/gmu/WA_GMU_17x11_StatewideColorRegions_2019.pdf"
+  },
+  {
+   "id": "census-tl-2024-53-place",
+   "title": "US Census TIGER/Line 2024 Washington place (one of 40 pages of this kind)",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/PLACE/tl_2024_53_place.zip",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:49:29Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": "Fri, 27 Jun 2025 20:04:02 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 40
+  }
+ ]
+}

@@ -26,7 +26,7 @@
 .wm-opt > span { display: grid; place-items: center; white-space: nowrap; border-radius: 999px; background: rgb(255 255 255 / .08); color: var(--cream); }
 .wm-species .wm-opt > span { min-height: 38px; padding: 0 14px; }
 .wm-opt:hover > span { background: rgb(255 255 255 / .16); }
-.wm-opt input:checked + span { background: var(--cream); color: var(--ink); }
+.wm-opt input:checked + span { background: var(--cream); color: var(--on-light); }
 .wm-opt input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
 .wm-svg { display: block; width: 100%; max-width: 430px; height: auto; aspect-ratio: 600 / 650; margin: 12px auto 4px; }
 .wm-state path { stroke: #192e21; stroke-width: 3; stroke-linejoin: round; transition: fill .35s; }
@@ -70,8 +70,8 @@
 .tr-doc, .tr-card { margin: 0; min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; box-shadow: var(--shadow); }
 .tr-doc figcaption strong, .tr-kicker { display: block; margin: 0 0 4px; font: 600 .9rem var(--font-body); color: var(--olive); }
 .tr-doc figcaption span { color: var(--muted); font-size: .9rem; }
-.tr-line { margin: 18px 0; padding: 20px 18px; background: #fff; border-left: 4px solid var(--sand); font: 500 1rem/2.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
-.trace mark { color: var(--ink); padding: 5px 6px; border-radius: 5px; white-space: nowrap; }
+.tr-line { margin: 18px 0; padding: 20px 18px; background: var(--field); border-left: 4px solid var(--sand); font: 500 1rem/2.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.trace mark { color: var(--on-light); padding: 5px 6px; border-radius: 5px; white-space: nowrap; }
 .trace mark.tr-season { background: #dce8d0; } .trace mark.tr-bag { background: #e4e1d8; } .trace mark.tr-tags { background: #f2c489; }
 .tr-n { display: inline-grid; place-items: center; width: 19px; height: 19px; margin: 0 6px; border-radius: 50%; background: var(--forest); color: var(--cream); font: 600 .72rem/1 var(--font-body); vertical-align: 2px; }
 mark .tr-n { margin-right: 0; } dt .tr-n { margin-left: 0; }
@@ -82,7 +82,7 @@ mark .tr-n { margin-right: 0; } dt .tr-n { margin-left: 0; }
 .tr-card dl { margin: 0 0 14px; }
 .tr-card dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
 .tr-card dd { margin: 0; font-weight: 600; text-align: right; }
-.tr-card .tr-tags dd { font: 700 2.2rem/1 var(--font-head); color: var(--forest); }
+.tr-card .tr-tags dd { font: 700 2.2rem/1 var(--font-head); color: var(--forest-ink); }
 .home-under { max-width: 82ch; color: var(--muted); margin: 0; }
 @media (max-width: 860px) {
   .trace { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 18px; }
@@ -98,7 +98,7 @@ mark .tr-n { margin-right: 0; } dt .tr-n { margin-left: 0; }
 .pt thead th { color: var(--muted); font-size: .78rem; font-weight: 600; vertical-align: bottom; }
 .pt th:first-child { width: 28%; text-align: left; }
 .pt tbody tr:last-child > * { border-bottom: 0; }
-.pt tbody tr:hover { background: #f4eee0; }
+.pt tbody tr:hover { background: var(--soft); }
 .pt-dot { display: block; width: 16px; height: 16px; margin: 0 auto; border-radius: 50%; }
 .pt-0 { background: #2f7d4a; } .pt-1 { background: #c07a24; } .pt-2 { background: #2f74b8; } .pt-3 { background: none; border: 2.5px solid #77736a; }
 .pt-word { font-size: .72rem; color: var(--muted); }
@@ -108,9 +108,9 @@ mark .tr-n { margin-right: 0; } dt .tr-n { margin-left: 0; }
 .home-more { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
 .home-side { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-width: 0; }
 .home-side .chart { margin: 0; }
-.home-more a { display: block; height: 100%; padding: 14px 0; border-top: 2px solid var(--forest); text-decoration: none; }
+.home-more a { display: block; height: 100%; padding: 14px 0; border-top: 2px solid var(--forest-ink); text-decoration: none; }
 .home-more strong { display: block; font-family: var(--font-head); font-size: 1.08rem; }
-.home-more span { color: #565a50; font-size: .9rem; }
+.home-more span { color: var(--muted); font-size: .9rem; }
 .home-more a:hover strong { text-decoration: underline; }
 
 /* The 20-year road */

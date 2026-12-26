@@ -393,6 +393,8 @@ import { fileURLToPath } from 'node:url';
 import * as orEngine from '../engine/oregon.js';
 import * as idEngine from '../engine/idaho.js';
 import { findAppCheckout } from './app-checkout.mjs';
+import { applyWebsiteChanges } from './helpers/app-changes.mjs';
+import { dataYear } from '../src/data.mjs';
 
 const HERE = pathDirname(fileURLToPath(import.meta.url));
 const APP = findAppCheckout(HERE, ['states/or/src/pack/rules.js']);
@@ -418,7 +420,8 @@ function loadAppRules(pack) {
     vm.runInContext(`(function(module, exports){${read(pluginPath)}\n})`, ctx)(m, m.exports);
     Object.assign(plugin, m.exports);
   }
-  const rules = esmToScript(read(`states/${pack}/src/pack/rules.js`));
+  const source = read(`states/${pack}/src/pack/rules.js`);
+  const rules = esmToScript(pack === 'or' ? applyWebsiteChanges(source) : source);
   const factory = vm.runInContext(
     `(function(require, formatChance, formatPercent, getSelectedHunterObjects, pointValue, POINT_KEYS, HUNTS){${rules.body}\nreturn {${rules.names.join(',')}};})`,
     ctx,
@@ -430,11 +433,13 @@ function loadAppRules(pack) {
 function parity(pack, slug, engine) {
   const app = loadAppRules(pack);
   const appHunts = JSON.parse(readFileSync(pathJoin(APP_DIR, `states/${pack}/data/hunts.json`), 'utf8')).hunts;
-  const web = JSON.parse(readFileSync(new URL(`../data/states/${slug}/2026.json`, import.meta.url), 'utf8')).hunts;
+  const web = JSON.parse(readFileSync(new URL(`../data/states/${slug}/${dataYear(slug)}.json`, import.meta.url), 'utf8')).hunts;
   const byNumber = new Map(web.map((h) => [String(h.details.huntNumber), h]));
   let checks = 0;
   const mismatches = [];
-  for (const appHunt of appHunts) {
+  for (const raw of appHunts) {
+    // Both sides read ODFW's published 2026 results where the record holds them (engine/oregon.js withPublished2026).
+    const appHunt = engine === orEngine ? orEngine.withPublished2026(raw) : raw;
     const h = byNumber.get(String(appHunt.huntNumber));
     if (!h) { mismatches.push({ hunt: appHunt.huntNumber, why: 'missing on website' }); continue; }
     const table = engine.oddsTable(h);
@@ -469,7 +474,7 @@ describe('parity with the mobile apps (app rules run in a sandbox)', { skip: APP
   test('Oregon: every hunt × residency × points gives the app\'s label and detail', () => {
     const r = parity('or', 'oregon', orEngine);
     console.log(`# parity oregon: ${r.hunts} hunts, ${r.checks} checks, ${r.mismatches.length} mismatches`);
-    assert.equal(r.hunts, 654);
+    assert.equal(r.hunts, 652);
     assert.deepEqual(r.mismatches.slice(0, 5), []);
   });
   test('Idaho: every hunt × residency gives the app\'s label and detail (no points)', () => {

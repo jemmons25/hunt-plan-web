@@ -9,8 +9,9 @@
 // Nothing is estimated or filled in: a missing value reads "Not published".
 
 import { api, esc, getMe } from './lib.js';
-import { chartCard, yearLines } from './charts.js';
-import { focusTables, levelChart, levelLabel, levelOrder, levelPools, pctText, statTiles } from './huntpage-charts.js';
+import { mountCharts, panelBody } from './odds-mount.js';
+import { harvestRows, hunterWords, westernModel } from './odds-model.js';
+import { focusTables, levelLabel, levelOrder, levelPools, pctText, statTiles } from './huntpage-charts.js';
 
 const NP = 'Not published';
 const blank = (v) => v === null || v === undefined || (typeof v === 'string' && (v.trim() === '' || /^n\/?a$/i.test(v.trim())));
@@ -29,17 +30,17 @@ const RES_WORD = { resident: 'Residents', nonresident: 'Nonresidents', combined:
 const table = (head, rows) =>
   rows.length
     ? `<div class="table-scroll"><table class="table table-compact"><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows
-        .map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`)
+        .map((r) => `<tr${r.yr ? ` data-yr="${esc(r.yr)}"` : ''}>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`)
         .join('')}</tbody></table></div>`
     : '';
 const section = (title, inner) => (inner ? `<section class="paid-block"><h3>${esc(title)}</h3>${inner}</section>` : '');
 const small = (t) => (blank(t) ? '' : `<p class="small">${esc(t)}</p>`);
 // Alaska prints some odds as words, not a number ("<1"): shown as printed.
 const oddsWords = (o) => (blank(o.odds_pct_published_text) || /^[\d.]+%?$/.test(o.odds_pct_published_text) ? null : `${o.odds_pct_published_text}`.replace(/(\d)$/, '$1%'));
-const odds = (o, drawn) => (oddsWords(o) ? esc(oddsWords(o)) : pct(o.odds_pct_published, drawn));
+const nobody = (o) => o.applicants === 0 || o.applicants_first_choice === 0;
+// Some agencies print 100% or 0% on a line nobody applied for: that is no result.
+const odds = (o, drawn) => (nobody(o) ? 'No one applied' : oddsWords(o) ? esc(oddsWords(o)) : pct(o.odds_pct_published, drawn));
 const hasOdds = (o) => isNum(o.odds_pct_published) || !!oddsWords(o);
-// A few reasons carry a working note for the people who load the data: a file field, an empty quote, "Joe to …".
-const cleanReason = (t) => String(t).replace(/;\s*Joe to\b[^.;]*/g, '').replace(/\s*\([^()]*\bextra\.[^()]*\)/g, '').replace(/^(over the counter): \1/i, '$1').replace(/\s*ADF&G: ''\./, '');
 /** The file name an agency's document has, without the folders it is kept in here. */
 const fileName = (f) => String(f).split('/').pop();
 const srcLine = (s) => {
@@ -64,7 +65,7 @@ function pointLevels(o) {
       .sort((a, b) => levelOrder(b) - levelOrder(a))
       .map((r) => [...(pooled ? [txt(pool)] : []), esc(levelLabel(r)), ...(weighted ? [int(r.extra && r.extra.weighted_points)] : []), int(r.applicants), int(r.drawn), odds(r, r.drawn), ...(anyComputed ? [pct(r.drawn_pct_computed, r.drawn)] : [])])
   );
-  return `${pools.map(([pool, list]) => levelChart(list, { pool })).join('')}<details><summary>By point level (${bpl.length} ${bpl.length === 1 ? 'row' : 'rows'})</summary>${table(h, rows)}${anyComputed ? small(o.computed_label) : ''}</details>`;
+  return `<details><summary>By point level (${bpl.length} ${bpl.length === 1 ? 'row' : 'rows'})</summary>${table(h, rows)}${anyComputed ? small(o.computed_label) : ''}</details>`;
 }
 
 /** Which draw a record is, when an agency runs several for one group (Wyoming's random and special price draws). */
@@ -82,7 +83,7 @@ function oddsRecord(o) {
   const counts = [o.applicants_first_choice, o.tags_available, o.tags_drawn_first_choice].some(isNum);
   const computed = isNum(o.drawn_pct_computed) && !reason;
   const out = [`<h4>${head}</h4>`];
-  if (reason) out.push(`<p>${esc(cleanReason(o.no_odds_reason))}</p>`);
+  if (reason) out.push(`<p>${esc(hunterWords(o.no_odds_reason))}</p>`);
   if (!reason || counts) {
     const drew = o.tags_drawn_first_choice;
     const tiles = [['Applied (1st choice)', int(o.applicants_first_choice)]];
@@ -142,16 +143,10 @@ function historyBlock(history) {
       ['Lowest point level drawn', (y) => int(blank(y.lowest_point_level_drawn) ? y.lowest_point_level_drawn_printed : y.lowest_point_level_drawn), years.some((y) => !blank(y.lowest_point_level_drawn) || !blank(y.lowest_point_level_drawn_printed))],
       ['As printed', (y) => txt(y.drawn_out_at_printed), years.some((y) => !blank(y.drawn_out_at_printed))],
     ].filter((c) => c[2]);
-    const rows = years.map((y) => cols.map((c) => c[1](y)));
-    // One figure a year only: an agency with several draws in a year keeps the table alone.
-    const single = new Set(years.map((y) => y.year)).size === years.length;
-    const line = (name, cls, key) => ({ name, cls, points: years.map((y) => ({ year: Number(y.year), value: y[key] })) });
-    const chart = single
-      ? chartCard({ title: 'Applicants and tags by year', level: 'h5', body: yearLines([line('Applicants', 'c-nr', 'applicants'), line('Tags', 'c-r', 'tags')], { label: 'Applicants and tags by year. The table below has every figure.' }) })
-      : '';
+    const rows = years.map((y) => Object.assign(cols.map((c) => c[1](y)), { yr: y.year }));
     const first = years[0] || {};
     const meaning = [first.applicants_meaning && `Applicants: ${first.applicants_meaning}.`, first.tags_meaning && `Tags: ${first.tags_meaning}.`, first.drawn_meaning && `Drew: ${first.drawn_meaning}.`].filter(Boolean).join(' ');
-    return `<h4>${headOf(RES_WORD[h.residency] || h.residency || 'All applicants', h)}</h4>${chart}${table(cols.map((c) => c[0]), rows)}${small(meaning)}${small([].concat(h.match_basis || []).join('; '))}`;
+    return `<h4>${headOf(RES_WORD[h.residency] || h.residency || 'All applicants', h)}</h4>${table(cols.map((c) => c[0]), rows)}${small(meaning)}${small([].concat(h.match_basis || []).join('; '))}`;
   });
   return section('Draw history', parts.join(''));
 }
@@ -246,9 +241,13 @@ export function render(el, data) {
   const history = Array.isArray(h.history) ? h.history : [];
   const agency = el.dataset.agency || 'the agency';
   const inner = [oddsBlocks(odds), historyBlock(history), harvestBlock(h.features), withheldBlock(h.withheld)].filter(Boolean).join('');
+  const model = westernModel(h);
+  const harvest = harvestRows(h.features);
+  const body = panelBody(harvest || model.groups.some((g) => g.years.length), inner);
   el.innerHTML = focusTables(`<section class="paid-panel" aria-labelledby="paid-h"><div class="pro-lock-head"><span class="pill pill-pro">Pro</span><h2 id="paid-h">Draw odds, history and harvest</h2></div>
-${inner || `<p>${NP} by ${esc(agency)}: no draw or harvest figures for this hunt in HuntPlan's data.</p>`}
+${body || `<p>${NP} by ${esc(agency)}: no draw or harvest figures for this hunt in HuntPlan's data.</p>`}
 <p class="small">Odds are ${esc(agency)}'s own figures from past draws, not a promise of a tag. Confirm with the agency before applying.</p></section>`, 'Pro table');
+  mountCharts(el, model, { harvest });
 }
 
 async function lock(el, r) {
@@ -269,6 +268,9 @@ async function lock(el, r) {
 async function init(el) {
   const { state, huntCode } = el.dataset;
   if (!state || !huntCode) return;
+  // The Pro panel is asked for only when this account has the state, so a free visit makes no refused request.
+  const me = await getMe();
+  if (!me || !me.access || (me.access.western || {})[state] !== 'included') return lock(el, null);
   const r = await api(`/api/w/hunt?${new URLSearchParams({ state, code: huntCode })}`);
   if (r.ok && r.data && r.data.paid && r.data.access === 'included' && r.data.hunt) return render(el, r.data);
   return lock(el, r);

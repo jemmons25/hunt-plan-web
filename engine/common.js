@@ -114,6 +114,21 @@ export function isOpenTo(hunt, residency) {
   return r === residency;
 }
 
+/** True for a hunt only youth hunters may apply for. */
+export const isYouthHunt = (hunt) => (hunt?.isYouth ?? hunt?.details?.isYouth) === true;
+
+/** Whether the hunter's age fits the hunt. A youth-only hunt needs a known age inside the state's youth ages { min, max }. */
+export function isAgeEligible(hunt, hunter, ages) {
+  if (!isYouthHunt(hunt)) return true;
+  return isNum(hunter?.age) && hunter.age >= ages.min && hunter.age <= ages.max;
+}
+
+/** The note that says youth-only hunts were left out because no age is set. [] when it does not apply. */
+export function youthNote(hunts, hunter, ages) {
+  if (isNum(hunter?.age) || !(hunts ?? []).some(isYouthHunt)) return [];
+  return [`Youth-only hunts are left out. Add an age of ${ages.min} to ${ages.max} to the hunter to include them.`];
+}
+
 // ---------------------------------------------------------------------------
 // Odds
 // ---------------------------------------------------------------------------
@@ -155,7 +170,9 @@ export function oddsFromCounts(drawn, applicants) {
  */
 export function computeOdds(hunt, residency) {
   if (!hunt) return insufficient('No hunt record supplied.');
-  const yr = hunt.year ?? 'unknown year';
+  // The counts are last year's on a hunt whose new season is out (hunt.drawYear): the new tags are not set against them.
+  const yr = hunt.drawYear ?? hunt.year ?? 'unknown year';
+  const quota = hunt.drawYear && hunt.drawYear !== hunt.year ? null : hunt.tags;
   if (!residency) return insufficient('Hunter residency is not set.');
   if (!isOpenTo(hunt, residency)) {
     return insufficient(`Hunt is not open to ${residency} applicants per the ${yr} record.`);
@@ -172,7 +189,7 @@ export function computeOdds(hunt, residency) {
     };
   }
   if (hunt.residency === residency) {
-    o = oddsFromCounts(hunt.tags, apps[residency]);
+    o = oddsFromCounts(quota, apps[residency]);
     if (o !== null) {
       return {
         odds: o,
@@ -189,7 +206,7 @@ export function computeOdds(hunt, residency) {
       confidence: CONFIDENCE.HISTORICAL,
     };
   }
-  o = oddsFromCounts(hunt.tags, apps.total);
+  o = oddsFromCounts(quota, apps.total);
   if (o !== null) {
     return {
       odds: o,

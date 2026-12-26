@@ -48,7 +48,7 @@ export function appHuntCoverage(h) {
   const d = h.details || {};
   const any = (o) => !!o && Object.values(o).some(isNum);
   const draw = any(h.applicants) && any(h.successful) ? 'full' : any(h.applicants) || any(h.successful) ? 'part' : null;
-  const years = new Set(draw ? [h.year] : []);
+  const years = new Set(draw ? [h.drawYear ?? h.year] : []);
   if (isNum(d.firstChoiceApplicants2025)) years.add(2025);
   for (const y of d.historicDrawTrend || []) if (isNum(y.year) && [y.totalApps, y.residentApps, y.totalDrawn].some(isNum)) years.add(y.year);
   return { draw, years: years.size > 1, harvest: isNum(h.harvestSuccess) || /\d/.test(String(d.successRateLabel ?? '')) };
@@ -107,7 +107,7 @@ export function coverageChart(all, { soldIn = [] } = {}) {
     body: `${KEY}<table class="cv-table"><thead><tr><th scope="col">State</th><th scope="col">Hunts, free</th><th scope="col">Latest draw results</th><th scope="col">Two or more years</th><th scope="col">Harvest success</th></tr></thead><tbody>${rows
       .map((r) => `<tr><th scope="row"><a href="/${esc(r.slug)}/">${esc(r.name)}</a><span class="cv-sale${soldIn.includes(r.slug) ? ' is-on' : ''}">${soldIn.includes(r.slug) ? 'Pro in the app now' : 'Pro has no price yet'}</span></th><td data-label="Hunts, free"><strong>${int(r.hunts)}</strong></td>${cell(r, 'Latest draw results', [[r.full, 'c-usfs'], [r.part, 'c-blm']])}${cell(r, 'Two or more years', [[r.years, 'c-usfs']])}${cell(r, 'Harvest success', [[r.harvest, 'c-usfs']])}</tr>`)
       .join('')}</tbody></table>`,
-    note: `Many hunts have no draw results because their tags are sold without a draw, or the hunt is new. A 0 means HuntPlan holds none for that state: the agency doesn’t publish it for each hunt, or it isn’t loaded yet.${earlier.map((r) => ` ${esc(r.name)}’s count includes ${int(r.earlier)} earlier hunt numbers kept for their draw history.`).join('')}`,
+    note: `Many hunts have no draw results because their tags are sold without a draw, or the hunt is new. A 0 means HuntPlan holds none for that state: the agency doesn’t publish it for each hunt, or it isn’t loaded yet.${earlier.map((r) => ` ${esc(r.name)}’s count includes ${int(r.earlier)} earlier hunt numbers kept for their draw history.`).join('')} These counts take in every hunt with any draw figure. <a href="/draw-odds/">Draw odds</a> counts only this season’s hunts where we can show how many people drew, so some of its numbers are a little lower.`,
   });
 }
 

@@ -604,7 +604,7 @@ export function buildPack(pack, appDir, vol, warnings = []) {
     return id;
   };
   const appLabel = identity.appName || `${slug} app`;
-  const idHunts = reg('hunts', 'hunt-codes', `${appLabel} hunt list (${rel('data/hunts.json')}, data ${identity.dataVersion ?? 'version not recorded'})`, repoBlob(rel('data/hunts.json')));
+  const idHunts = reg('hunts', 'hunt-codes', `${appLabel} hunt list (data version ${identity.dataVersion ?? 'not recorded'})`, repoBlob(rel('data/hunts.json')));
   const regsUrl = typeof officialLinks.regs === 'string' && /^https:\/\//.test(officialLinks.regs) ? officialLinks.regs : null;
   const idRegs = regsUrl ? reg('regulations', 'regulations', `${agencyName} regulations (official link in ${appLabel})`, regsUrl) : null;
   const oddsStems = Object.keys(oddsOut.drawOdds);
@@ -613,7 +613,7 @@ export function buildPack(pack, appDir, vol, warnings = []) {
     ? reg(
         'draw-results',
         'draw-results',
-        `${agencyName} ${year} draw results as loaded in ${appLabel} (${oddsStems.map((s) => `${s}.json`).join(', ')})`,
+        `${agencyName} ${year} draw results as loaded in ${appLabel}`,
         oddsUrls.length === 1 ? oddsUrls[0] : repoBlob(rel('data'))
       )
     : null;
@@ -703,7 +703,7 @@ export function buildPack(pack, appDir, vol, warnings = []) {
       huntCode,
       name: strOrNull(h.huntName) ?? huntCode,
       species: strOrNull(h.species) ?? 'Unknown',
-      weapon: strOrNull(h.weaponType),
+      weapon: strOrNull(h.agencyWeapon ?? h.weaponType),
       residency: h.closedToNonresidents === true ? 'resident' : 'both',
       units,
       seasonStart,

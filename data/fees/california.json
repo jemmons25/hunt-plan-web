@@ -1,0 +1,168 @@
+{
+  "state": "california",
+  "checked": "2026-12-25",
+  "items": [
+    {
+      "cost_ids": [
+        "CA-2026-DEER-APP-RES",
+        "CA-2026-DEER-APP-NR",
+        "CA-2026-DEER-2ND-RES",
+        "CA-2026-DEER-2ND-NR"
+      ],
+      "draw_ids": [
+        "CA-BGD-DEER-2026",
+        "CA-BGD-DEER-JUNIOR2-2026",
+        "CA-BGD-DEER-2027"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "Deer tag fees are nonrefundable.",
+      "source_url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=200602&inline",
+      "page": 16,
+      "note": "Tag and application are one price paid up front. A nonresident who gets no tag may ask by March 1 for the difference between the nonresident and resident fee (T14 708.2)."
+    },
+    {
+      "cost_ids": [
+        "CA-2026-DEER-APP-RES",
+        "CA-2026-DEER-APP-NR",
+        "CA-2026-DEER-2ND-RES",
+        "CA-2026-DEER-2ND-NR"
+      ],
+      "charged": "at purchase",
+      "refundable_if_not_drawn": false,
+      "quote": "Deer tag fees are nonrefundable.",
+      "source_url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=200602&inline",
+      "page": 16,
+      "note": "When a general-zone deer tag is bought without entering the drawing."
+    },
+    {
+      "cost_ids": [
+        "CA-2026-ELK-APP-ALL",
+        "CA-2026-PRONGHORN-APP-ALL",
+        "CA-2026-BIGHORN-SHEEP-APP-ALL"
+      ],
+      "draw_ids": [
+        "CA-BGD-ELK-2026",
+        "CA-BGD-PRONGHORN-2026",
+        "CA-BGD-SHEEP-2026"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "All applicants must submit the $8.13 nonrefundable processing fee for their application.",
+      "source_url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=200602&inline",
+      "page": 42,
+      "note": "The fee table prints $8.38; this sentence prints $8.13."
+    },
+    {
+      "cost_ids": [
+        "CA-2026-ELK-TAG-RES",
+        "CA-2026-ELK-TAG-NR",
+        "CA-2026-PRONGHORN-TAG-RES",
+        "CA-2026-PRONGHORN-TAG-NR",
+        "CA-2026-BIGHORN-SHEEP-TAG-RES",
+        "CA-2026-BIGHORN-SHEEP-TAG-NR"
+      ],
+      "draw_ids": [
+        "CA-BGD-ELK-2026",
+        "CA-BGD-PRONGHORN-2026",
+        "CA-BGD-SHEEP-2026",
+        "CA-SHARE-ELK-2026"
+      ],
+      "charged": "only if drawn",
+      "refundable_if_not_drawn": null,
+      "quote": "Branch in Sacramento by 5:00 p.m. on July 15, 2026.",
+      "source_url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=200602&inline",
+      "page": 43,
+      "note": "Paid by 5 p.m. July 15, 2026 after being drawn (SHARE elk: within one week; none at Stover or Wiggins Ranch). A paid tag returned before the season is refunded less $39.40."
+    },
+    {
+      "cost_ids": [
+        "CA-2026-LICENSE-RES",
+        "CA-2026-LICENSE-NR",
+        "CA-2026-LICENSE-JUNIOR",
+        "CA-2026-LICENSE-NR-2DAY"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "Hunting license fees are nonrefundable.",
+      "source_url": "https://wildlife.ca.gov/Licensing/Hunting",
+      "page": null,
+      "note": "A license must be held to apply; kept if not drawn."
+    },
+    {
+      "cost_ids": [
+        "CA-2026-SHARE-APP-ALL"
+      ],
+      "draw_ids": [
+        "CA-SHARE-ELK-2026",
+        "CA-SHARE-OTHER-2026"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "A non-refundable $15.12 application fee will be charged for each hunt choice.",
+      "source_url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=100240&inline",
+      "page": 1
+    },
+    {
+      "cost_ids": [
+        "CA-2026-SPECIAL-HUNT-APP"
+      ],
+      "draw_ids": [
+        "CA-SPECIAL-HUNTS-2026"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "A non-refundable $2.98 application fee will be charged for each application.",
+      "source_url": "https://wildlife.ca.gov/Hunting/Special-Hunts",
+      "page": null
+    },
+    {
+      "cost_ids": [
+        "CA-2026-WATERFOWL-RESERVATION"
+      ],
+      "draw_ids": [
+        "CA-WATERFOWL-RESERVATIONS-2026"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": null,
+      "quote": "$1.34 per hunt choice.",
+      "source_url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=203137&inline",
+      "page": null,
+      "note": "Refund not stated."
+    },
+    {
+      "cost_ids": [
+        "CA-2026-BLACK-BEAR-TAG-RES",
+        "CA-2026-BLACK-BEAR-TAG-NR",
+        "CA-2026-WILD-PIG-TAG-RES",
+        "CA-2026-WILD-PIG-TAG-NR",
+        "CA-2026-UPLAND-VALIDATION",
+        "CA-2026-DUCK-VALIDATION",
+        "CA-2026-FEDERAL-DUCK-STAMP",
+        "CA-2026-PASS-A-SEASON",
+        "CA-2026-PASS-B-SEASON",
+        "CA-2026-PASS-A-1DAY",
+        "CA-2026-PASS-A-2DAY"
+      ],
+      "charged": "at purchase",
+      "refundable_if_not_drawn": false,
+      "quote": "Hunting tags and validations must be purchased at full price.",
+      "source_url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=200602&inline",
+      "page": 11,
+      "note": "Not a draw, so nothing is refunded for not being drawn."
+    },
+    {
+      "cost_ids": [
+        "CA-2026-DEER-EXCHANGE",
+        "CA-2026-DEER-NONREPORTING",
+        "CA-2026-POINT-FEE"
+      ],
+      "charged": "not stated",
+      "refundable_if_not_drawn": null,
+      "quote": "Deer Tag Non-Reporting Fee",
+      "source_url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=200602&inline",
+      "page": 7,
+      "note": "Exchange: when exchanged. Non-reporting: charged the next year. Point fee: CDFW prints none."
+    }
+  ]
+}

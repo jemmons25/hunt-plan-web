@@ -1,0 +1,47 @@
+[
+ {
+  "at": "2026-12-25T16:35:03.523Z",
+  "kind": "hunt data update",
+  "states": 12,
+  "hunts": 17231,
+  "first": true
+ },
+ {
+  "at": "2026-12-25T16:53:47.277Z",
+  "kind": "source check",
+  "states": 13,
+  "checked": 993,
+  "not_checked": 822,
+  "counts": {
+   "first": 464,
+   "moved": 16,
+   "skipped": 7,
+   "unchanged": 488,
+   "new-year": 13,
+   "changed": 1,
+   "unreachable": 4
+  }
+ },
+ {
+  "at": "2026-12-25T17:07:26.610Z",
+  "kind": "source check",
+  "states": 13,
+  "checked": 993,
+  "not_checked": 822,
+  "counts": {
+   "unchanged": 983,
+   "skipped": 7,
+   "unreachable": 3
+  }
+ },
+ {
+  "at": "2026-12-25T18:14:55.687Z",
+  "kind": "hunt data update",
+  "states": 10,
+  "hunts": 17229,
+  "added": 8,
+  "removed": 10,
+  "changed": 644,
+  "reused": 1
+ }
+]

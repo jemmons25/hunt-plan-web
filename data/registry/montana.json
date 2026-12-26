@@ -1,0 +1,6176 @@
+{
+ "slug": "montana",
+ "state": "Montana",
+ "st": "MT",
+ "generatedBy": "scripts/build-registry.mjs",
+ "filesRead": 785,
+ "sources": [
+  {
+   "id": "gis-usfs-recreation-camp-trailhead",
+   "title": "USFS EDW Recreation Opportunities: campgrounds and trailheads, Montana box",
+   "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0/query?where=markeractivity%20IN%20%28%27Campground%20Camping%27%2C%27Trailhead%27%2C%27Dispersed%20Camping%27%2C%27Horse%20Camping%27%2C%27Group%20Camping%27%29&geometry=-116.1,44.35,-104.0,49.01&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=recareaname,forestname,markeractivity,open_season_start,open_season_end,recareaurl,openstatus,feedescription&outSR=4326&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:30:52Z",
+   "sha256": "d90738667383fdd4f80d935be4122f302956447d9a8fe363fb0d819c184df428",
+   "bytes": 360682,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_usfs_recreation_camp_trailhead.geojson"
+  },
+  {
+   "id": "gis-usfs-wilderness",
+   "title": "USFS EDW Wilderness MapServer layer 0: National Wilderness Areas (Forest Service), Montana box",
+   "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_Wilderness_01/MapServer/0/query?where=1%3D1&geometry=-116.1,44.35,-104.0,49.01&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=wildernessname,gis_acres,boundarystatus,wid&outSR=4326&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:30:29Z",
+   "sha256": "47aa361c4464983ab001f440e128a6dc14c87f73d182804889940c2a54deea75",
+   "bytes": 6539989,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_usfs_wilderness.geojson"
+  },
+  {
+   "id": "usgs-3dep-elev-stats-antelope-215",
+   "title": "USGS 3DEP elevation statistics inside FWP antelope hunting district 215 (one of 342 pages of this kind)",
+   "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/computeStatisticsHistograms",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:55:39Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 342
+  },
+  {
+   "id": "fwp-gis-mt-gov-arcgis-rest-services",
+   "title": "FWP map server",
+   "url": "https://fwp-gis.mt.gov/arcgis/rest/services",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "fwp-gis.mt.gov/arcgis/rest/services"
+  },
+  {
+   "id": "gis-fwp-districts-antelope",
+   "title": "FWP Hunting Districts MapServer layer 3: Antelope Hunting Districts (one of 6 pages of this kind)",
+   "url": "https://fwp-gis.mt.gov/arcgis/rest/services/admbnd/huntingDistricts/MapServer/3/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:24:02Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 6
+  },
+  {
+   "id": "gis-fwp-block-management",
+   "title": "FWP hpNewBMA_MIL MapServer layer 5: Block Management Boundary",
+   "url": "https://fwp-gis.mt.gov/arcgis/rest/services/wild/hpNewBMA_MIL/MapServer/5/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:24:08Z",
+   "sha256": "fc8a1ba40365721f9452587fee7e3c4082b2ab561a5166770f29eb41a4c049cf",
+   "bytes": 6079439,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_fwp_block_management.geojson"
+  },
+  {
+   "id": "fwp-page-commission-december-2026-meeting",
+   "title": "Fish and Wildlife Commission December 2026 meeting (FWP web page with the meeting packet; holds the proposed 2027 regulation changes)",
+   "url": "https://fwp.mt.gov/aboutfwp/commission/december-2026-meeting",
+   "type": "html",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2027",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:58:52Z",
+   "sha256": "fdb47f8979bf3194012021377602005681c176157a738e7a6ca8f47e4ec77b94",
+   "bytes": 44653,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_commission-december-2026-meeting.html"
+  },
+  {
+   "id": "fwp-mt-gov-aboutfwp-regions-region1",
+   "title": "Regional wildlife reports (Region 1 and Region 2): region1",
+   "url": "https://fwp.mt.gov/aboutfwp/regions/region1",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "fwp.mt.gov/aboutfwp/regions/region1"
+  },
+  {
+   "id": "fwp-mt-gov-aboutfwp-regions-region2-wildlife-annual-reports",
+   "title": "Regional wildlife reports (Region 1 and Region 2): wildlife annual reports",
+   "url": "https://fwp.mt.gov/aboutfwp/regions/region2/wildlife-annual-reports",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "fwp.mt.gov/aboutfwp/regions/region2/wildlife-annual-reports"
+  },
+  {
+   "id": "elk-r1-2025-annual-report-final3",
+   "title": "Region 1 Regional Elk Report, 2025",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/aboutfwp/regions/r1/reports/elk_r1_2025_annual_report_final3.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2026-07-28",
+   "last_fetched": "2026-12-04T13:37:22Z",
+   "sha256": "76fafb477e9ffd378114a1655b1e2a2f714b82d92e74900e6aeb2913ed1c9582",
+   "bytes": 8623477,
+   "last_modified": "Wed, 29 Jul 2026 16:20:45 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "elk_r1_2025_annual_report_final3.pdf"
+  },
+  {
+   "id": "bonus-points-faq-final-updated",
+   "title": "Bonus Points FAQ",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/bonus-points-faq--final-updated.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2024-03-06",
+   "last_fetched": "2026-12-04T13:29:36Z",
+   "sha256": "ee9dfe9f20828e2123a89c93e35e2c9f614ac8c43f9a83b546421112ef7b9f35",
+   "bytes": 2283834,
+   "last_modified": "Wed, 06 Mar 2024 21:45:55 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "bonus-points-faq--final-updated.pdf"
+  },
+  {
+   "id": "bonus-points-drawing-statistics",
+   "title": "Bonus Points Drawing Statistics (how to read the report)",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/misc/bonus-points-drawing-statistics.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2024-04-12",
+   "last_fetched": "2026-12-04T13:29:38Z",
+   "sha256": "4e18540349896ff7ee3add869aaf7522ceaa8fc7631015d6f7be4c656e878945",
+   "bytes": 1101073,
+   "last_modified": "Fri, 12 Apr 2024 17:14:20 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "bonus-points-drawing-statistics.pdf"
+  },
+  {
+   "id": "drawing-statistics-reports",
+   "title": "Drawing Statistics Reports (how to read the report)",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/misc/drawing-statistics-reports.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2024-04-12",
+   "last_fetched": "2026-12-04T13:29:41Z",
+   "sha256": "492ee08432f490d980424f096a9f1a9363f523e9c60eb5d14b1171507ce0e17a",
+   "bytes": 1309558,
+   "last_modified": "Fri, 12 Apr 2024 17:14:21 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "drawing-statistics-reports.pdf"
+  },
+  {
+   "id": "nonresident-combination-license-preference-points-statistics",
+   "title": "Nonresident Combination Preference Point Statistics Reports (how to read the report)",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/misc/nonresident-combination-license-preference-points-statistics.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2024-04-12",
+   "last_fetched": "2026-12-04T13:29:43Z",
+   "sha256": "e86b2651fe0f9fca3cd92254aa279b30f6d6fa92095bd2d670a12a06d790c94c",
+   "bytes": 825146,
+   "last_modified": "Fri, 12 Apr 2024 17:14:22 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "nonresident-combination-license-preference-points-statistics.pdf"
+  },
+  {
+   "id": "questions-after-the-nr-combo-ec-v2",
+   "title": "Questions after the Nonresident Combo & Deer/Elk Permits (FAQ)",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/buyandapply/hunting/misc/questions-after-the-nr-combo-ec-v2.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2024-04-11",
+   "last_fetched": "2026-12-04T13:29:44Z",
+   "sha256": "ff0c953ee102e95d184515c782211d55b1b15a89d9496d0eeba17569acd0957f",
+   "bytes": 55903,
+   "last_modified": "Fri, 12 Apr 2024 17:29:05 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "questions-after-the-nr-combo-ec-v2.pdf"
+  },
+  {
+   "id": "10year-als-applications2025",
+   "title": "ALS 10-Year Application Comparison Report (10-Year Drawing Applications Comparison, 2016 to 2025)",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/buyandapply/license-reports/10year-als-applications2025.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-11-06",
+   "last_fetched": "2026-12-04T13:58:42Z",
+   "sha256": "94b43eceaebcbe7fc6abe1c7109e0bc72b6f8fcd52842aca27caf20c7cefb3b1",
+   "bytes": 94307,
+   "last_modified": "Fri, 07 Nov 2025 18:05:38 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "10year-als-applications2025.pdf"
+  },
+  {
+   "id": "1-3-license-arm-licensing-rules-commission-authority",
+   "title": "Licensing Rules - ARM licensing rules under commission authority (Fish and Wildlife Commission meeting material, January 2022)",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2022/jan/licensing/1.3-license-arm-licensing-rules-commission-authority.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2022-01-19",
+   "last_fetched": "2026-12-04T13:33:00Z",
+   "sha256": "9319177477058ad83e2bb606f6f493b58f13c97cc23325aff66258797b60a987",
+   "bytes": 194804,
+   "last_modified": "Fri, 28 Jan 2022 22:56:53 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "1.3-license-arm-licensing-rules-commission-authority.pdf"
+  },
+  {
+   "id": "mt-commission-2026dec-1-updated-process-schedule-for-biennial-season-s",
+   "title": "Updated process schedule for biennial season setting (2028-2029, 2029-2030), Commission informational item, Dec 2026",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/informational-only/1.-updated-process-schedule-for-biennial-season-setting.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2028-2029",
+   "year": 2028,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-11-03",
+   "last_fetched": "2026-12-24T07:49:38Z",
+   "sha256": "a2b9a2bf63881a90a1d7ebe4b724fbb3051add6f518be74c5d258404326439a9",
+   "bytes": 389732,
+   "last_modified": "Tue, 03 Nov 2026 17:11:19 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_commission_2026dec_1.-updated-process-schedule-for-biennial-season-setting.pdf"
+  },
+  {
+   "id": "mt-commission-2026dec-2-1-r3-339-wtd-archery-season-correction",
+   "title": "Commission exhibit 2.1: HD 339 WTD archery season correction (2027 proposal)",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/2.1-r3-339-wtd-archery-season-correction.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2027",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-29",
+   "last_fetched": "2026-12-24T07:49:26Z",
+   "sha256": "e848204b33926c2430d73f3ad28645d436f2aea62cb1132674130bfb139a92d0",
+   "bytes": 294277,
+   "last_modified": "Thu, 29 Oct 2026 19:32:25 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_commission_2026dec_2.1-r3-339-wtd-archery-season-correction.pdf"
+  },
+  {
+   "id": "2027-dea-regulations-proposals",
+   "title": "Exhibit 7, 2027 Deer, Elk, Antelope regulations proposals (Fish and Wildlife Commission December 2026 meeting packet). PROPOSAL ONLY, not adopted when saved; not a regulation",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/2027-dea-regulations-proposals.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2027",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-11-02",
+   "last_fetched": "2026-12-04T13:58:41Z",
+   "sha256": "a5c08ffd434616e2b948bc2b6a4a610affbdf2764d6e45d91611d83d221a11b1",
+   "bytes": 123089,
+   "last_modified": "Tue, 03 Nov 2026 18:01:23 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2027-dea-regulations-proposals.pdf"
+  },
+  {
+   "id": "mt-commission-2026dec-2027-upgbrd-turkey-proposal",
+   "title": "2027 upland game bird and turkey proposal (Commission, Dec 2026)",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/2027-upgbrd-turkey-proposal.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2027",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-11-03",
+   "last_fetched": "2026-12-24T07:49:32Z",
+   "sha256": "c0797d6dc15d3fb74a6328bd32014c88a5cca6746775c8346860be6ff943f34c",
+   "bytes": 33316,
+   "last_modified": "Tue, 03 Nov 2026 18:01:23 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_commission_2026dec_2027-upgbrd-turkey-proposal.pdf"
+  },
+  {
+   "id": "mt-commission-2026dec-3-1-r3-380-elk",
+   "title": "Commission exhibit 3.1: 380-20 elk permit reduction (2027 proposal)",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/3.1-r3-380-elk.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2027",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-29",
+   "last_fetched": "2026-12-24T07:49:28Z",
+   "sha256": "0202bd28196726f76b139d4e97b306a69688dbd206ee97104e893747a08ca013",
+   "bytes": 1086427,
+   "last_modified": "Thu, 29 Oct 2026 19:32:30 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_commission_2026dec_3.1-r3-380-elk.pdf"
+  },
+  {
+   "id": "mt-commission-2026dec-4-1-new-4-r4-417-elk-proposal",
+   "title": "Commission exhibit 4.1: HD 417 elk proposal (2027)",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/4.1-new-4-r4-417-elk-proposal.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2027",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-29",
+   "last_fetched": "2026-12-24T07:49:31Z",
+   "sha256": "6e8ed77ee807a0779f05f10b430f475153282535a2ce6e6ebe4f7a8c5a212264",
+   "bytes": 866441,
+   "last_modified": "Thu, 29 Oct 2026 19:32:35 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_commission_2026dec_4.1-new-4-r4-417-elk-proposal.pdf"
+  },
+  {
+   "id": "mt-commission-2026dec-5-1-r4-regulation-fixes-2027-regulations",
+   "title": "Commission exhibit 5.1: 2027 regulation fixes, FWP Region 4 (proposal)",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/5.1-r4--regulation-fixes-2027-regulations.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2027",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-29",
+   "last_fetched": "2026-12-24T07:49:24Z",
+   "sha256": "5914615a171c5551a686249b77e19592ef8b4c2e5a674e23dbd917ca24d55428",
+   "bytes": 186644,
+   "last_modified": "Thu, 29 Oct 2026 19:32:36 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_commission_2026dec_5.1-r4--regulation-fixes-2027-regulations.pdf"
+  },
+  {
+   "id": "mt-commission-2026dec-7-1-r6-620s-elk-quota-reduction",
+   "title": "Commission exhibit 7.1: R6 620s elk quota reduction (2027 proposal)",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/7.1-r6--620s-elk-quota-reduction.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2027",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-29",
+   "last_fetched": "2026-12-24T07:49:22Z",
+   "sha256": "3324a1b88f167cce92364388f2eba7195432e84fb9e02cfebaa4bdca2ff843d1",
+   "bytes": 211989,
+   "last_modified": "Thu, 29 Oct 2026 19:39:24 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_commission_2026dec_7.1-r6--620s-elk-quota-reduction.pdf"
+  },
+  {
+   "id": "mt-commission-2026dec-kirby-brooke-amendment-4-with-dept-response",
+   "title": "Commissioner Kirby Brooke Amendment #4 with department response (380-00 Elk B wording)",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/kirby-brooke-amendment-4-with-dept-response.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-11-30",
+   "last_fetched": "2026-12-24T07:49:34Z",
+   "sha256": "a4ce9e96b71d21fe8af4deff18a75e7ad57ae1a285cc5d89c0ad68c335a3d2b1",
+   "bytes": 533340,
+   "last_modified": "Mon, 30 Nov 2026 20:56:30 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_commission_2026dec_kirby-brooke-amendment-4-with-dept-response.pdf"
+  },
+  {
+   "id": "mt-commission-2026dec-wargo-amendment-1-with-department-response",
+   "title": "Commissioner Wargo Amendment #1 with department response (900-20 quota; failed)",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/commission/2026/dec/wildlife/classification-of-exotic-species--false-water-cobra--n.-bobwhite-quail/wargo-amendment-1-with-department-response.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-11-13",
+   "last_fetched": "2026-12-24T07:49:36Z",
+   "sha256": "4a98bae2f238e2e7d9924105c71b9646ab776f6da242b62adfc73a253f72e216",
+   "bytes": 369361,
+   "last_modified": "Fri, 13 Nov 2026 20:05:58 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_commission_2026dec_wargo-amendment-1-with-department-response.pdf"
+  },
+  {
+   "id": "2025-elk-count",
+   "title": "Montana 2025 Elk Counts (elk count, population goal range and status by hunting district)",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/counts/2025-elk-count.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-09-19",
+   "last_fetched": "2026-12-04T13:58:39Z",
+   "sha256": "90d488004ca6d945ca39440664c09cb21ea007b0bff720177ac2a14040e6bae3",
+   "bytes": 152782,
+   "last_modified": "Tue, 30 Sep 2025 19:14:15 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-elk-count.pdf"
+  },
+  {
+   "id": "2026-elk-counts",
+   "title": "Montana 2026 Elk Counts (chart)",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/counts/2026-elk-counts.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-12-07",
+   "last_fetched": "2026-12-24T07:49:48Z",
+   "sha256": "9ba77d60e6c700dc7624aaac34d7ebc03ebadee4b1e0e86a8e13293ae1b00169",
+   "bytes": 421756,
+   "last_modified": "Mon, 07 Dec 2026 16:52:26 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-elk-counts.pdf"
+  },
+  {
+   "id": "elk-2026-distribution-map",
+   "title": "Elk 2026 distribution map",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/distribution-map/elk-2026-distribution-map.pdf",
+   "type": "pdf",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-12-23",
+   "last_fetched": "2026-12-24T07:49:51Z",
+   "sha256": "99b36b705520e986f35664b2ad829663d2e20a1c0f789cec6c2732a4f1d6047f",
+   "bytes": 1794574,
+   "last_modified": "Wed, 23 Dec 2026 16:35:01 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "elk-2026-distribution-map.pdf"
+  },
+  {
+   "id": "fwp-elk-management-report",
+   "title": "FWP elk management report",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/elk-management-plan/elk-management-report-intro.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "2026-elk-population-status-map",
+   "title": "2026 elk population status map",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/conservation/elk/pop-status/2026-elk-population-status-map.pdf",
+   "type": "pdf",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-12-23",
+   "last_fetched": "2026-12-24T07:50:02Z",
+   "sha256": "6dc9e686cc3ede82f33cc81f48eb6b94a21796a078600b80272145df39a3c62c",
+   "bytes": 17844159,
+   "last_modified": "Wed, 23 Dec 2026 16:21:59 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-elk-population-status-map.pdf"
+  },
+  {
+   "id": "privateaccessmaps",
+   "title": "Private Land Hunting Opportunities - Maps & Rules",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/otheraccessinformation/privateaccessmaps.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-06",
+   "last_fetched": "2026-12-04T13:58:49Z",
+   "sha256": "a8779bd0a879e2003d822521221eb0998f6a7cf16ef23974515197a13c62bbb9",
+   "bytes": 122362,
+   "last_modified": "Tue, 06 Oct 2026 17:08:28 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "privateaccessmaps.pdf"
+  },
+  {
+   "id": "publicaccessmaps",
+   "title": "Public Land Hunting Opportunities - Maps & Rules",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/gisresources/otheraccessinformation/publicaccessmaps.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-07-02",
+   "last_fetched": "2026-12-04T13:58:47Z",
+   "sha256": "a70d683f2753e49b1f59d0756eabba8d20ba58132dfb1c76f75bcc8cfb355038",
+   "bytes": 142825,
+   "last_modified": "Tue, 29 Sep 2026 16:28:34 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "publicaccessmaps.pdf"
+  },
+  {
+   "id": "faqs-from-montana-hunters-2023",
+   "title": "FAQs from Montana Hunters (2023)",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/faqs-from-montana-hunters-2023.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-08-29",
+   "last_fetched": "2026-12-04T13:32:58Z",
+   "sha256": "808f38f91c9ef3819cfd9a86a11cea3dd962a8444afa909fc4d230fe2b6951b5",
+   "bytes": 7643181,
+   "last_modified": "Tue, 29 Aug 2023 20:58:44 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "faqs-from-montana-hunters-2023.pdf"
+  },
+  {
+   "id": "10year-lic-als-sales-2025-1",
+   "title": "ALS 10-Year License Sales Report (10-Year Issued License Sales Comparison, 2016 to 2025)",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/10year-lic-als-sales-2025-1.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2026-03-05",
+   "last_fetched": "2026-12-04T13:58:44Z",
+   "sha256": "1bd90bc8432727ab92eb79ddf43bda07963cd493da647b4c7a2972ca3c4e8f67",
+   "bytes": 168400,
+   "last_modified": "Tue, 10 Mar 2026 14:47:29 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "10year-lic-als-sales-2025-1.pdf"
+  },
+  {
+   "id": "2025-hb-593-report-1",
+   "title": "HB 593: Nonresident License Sales Report (2021 to 2025)",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/forms/2025-hb-593-report-1.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2026-03-10",
+   "last_fetched": "2026-12-04T13:58:46Z",
+   "sha256": "f7e83b92f3a2076221d29f6c287912877b615d92613b3a4c11a92cc7a80e6cdf",
+   "bytes": 571705,
+   "last_modified": "Tue, 10 Mar 2026 14:47:29 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-hb-593-report-1.pdf"
+  },
+  {
+   "id": "2026-2027-legal-descriptions-finalfor-web",
+   "title": "2026/2027 Hunting District Legal Descriptions",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-2027-legal-descriptions-finalfor-web.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2026-2027",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-06-18",
+   "last_fetched": "2026-12-04T13:33:22Z",
+   "sha256": "48e618f521be0c207af6d530a7e43251c839a97d1675347170a6f74538acae91",
+   "bytes": 2381706,
+   "last_modified": "Thu, 18 Jun 2026 18:43:07 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-2027-legal-descriptions-finalfor-web.pdf"
+  },
+  {
+   "id": "2026-black-bear-final-for-web",
+   "title": "2026 Montana Black Bear Hunting Regulations",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-black-bear-final-for-web.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-04-27",
+   "last_fetched": "2026-12-04T13:30:25Z",
+   "sha256": "8d83cafe3f623749f74e937a58fa8a7527086e7108caa9e1d9a73e838b070289",
+   "bytes": 9559318,
+   "last_modified": "Mon, 27 Apr 2026 17:23:42 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-black-bear-final-for-web.pdf"
+  },
+  {
+   "id": "2026-dea-regulations-final-with-low-resolution-maps-for-web",
+   "title": "2026 Montana Deer, Elk, Antelope Hunting Regulations",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules",
+    "maps"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-08-25",
+   "last_fetched": "2026-12-04T13:30:00Z",
+   "sha256": "8b24ddd13f2d4fb3fda0d3695ca4766618315e741cd36784dcca1795e018a7b7",
+   "bytes": 26148528,
+   "last_modified": "Tue, 25 Aug 2026 14:29:50 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-dea-regulations-final-with-low-resolution-maps-for-web.pdf"
+  },
+  {
+   "id": "2026-light-goose-regulations-final-for-web",
+   "title": "2026 Light Goose Hunting Regulations",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-light-goose-regulations-final-for-web.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T21:23:00Z",
+   "sha256": "aeff3ba4ee73dccb3eb3fe4a6899245f074cf1f8d174bbca98abe1cd2f321140",
+   "bytes": 720207,
+   "last_modified": "Mon, 02 Feb 2026 23:09:21 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-light-goose-regulations-final-for-web.pdf"
+  },
+  {
+   "id": "2026-lion-final-for-web",
+   "title": "2026 Montana Mountain Lion Hunting Regulations",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-lion-final-for-web.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-06-26",
+   "last_fetched": "2026-12-04T13:30:28Z",
+   "sha256": "9e12bd5858c7d0515402eff16e1fe5a24c9b134d0e5077e9408b45413b0662e6",
+   "bytes": 1411560,
+   "last_modified": "Fri, 26 Jun 2026 17:01:18 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-lion-final-for-web.pdf"
+  },
+  {
+   "id": "2026-mig-bird-webless-final-for-web",
+   "title": "2026 Migratory Bird Hunting Regulations",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-mig-bird--webless-final-for-web.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T21:22:57Z",
+   "sha256": "32abfbde3846ad9f9569a5c10cc2fa9e897e8305735a94a288e20b490057fda0",
+   "bytes": 2951747,
+   "last_modified": "Tue, 28 Apr 2026 16:06:38 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-mig-bird--webless-final-for-web.pdf"
+  },
+  {
+   "id": "2026-msgb-final-for-web",
+   "title": "2026 Montana Moose, Sheep, Goat, Bison Hunting Regulations",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-msgb-final-for-web.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-03-23",
+   "last_fetched": "2026-12-04T13:30:19Z",
+   "sha256": "5e8c71692a3685b18043e5e9136afed1a4cec22430426b028a8abee8f69d6e0d",
+   "bytes": 29198370,
+   "last_modified": "Mon, 23 Mar 2026 17:56:34 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-msgb-final-for-web.pdf"
+  },
+  {
+   "id": "2026-upgbrd-final-for-web",
+   "title": "2026 Upland Game Bird Hunting Regulations",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-upgbrd-final-for-web.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T21:22:52Z",
+   "sha256": "8786f83ecbe6de5f55176cc40b213a68fc08bd6e70a64a29911210bbbc82be0e",
+   "bytes": 977268,
+   "last_modified": "Mon, 02 Feb 2026 23:01:23 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-upgbrd-final-for-web.pdf"
+  },
+  {
+   "id": "2026-wolf-and-furbearer-final-for-web",
+   "title": "2026 Furbearer, Wolf, and Trapping Regulations",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-wolf-and-furbearer-final-for-web.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-09-08",
+   "last_fetched": "2026-12-04T13:33:29Z",
+   "sha256": "83bb3cffd40259ee6ad4091896f54a422a6c37abf9f5d463c17dc3a52992772e",
+   "bytes": 7064863,
+   "last_modified": "Tue, 08 Sep 2026 20:23:56 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-wolf-and-furbearer-final-for-web.pdf"
+  },
+  {
+   "id": "fwp-mt-gov-binaries-content-assets-fwp-hunt-regulations-2026-bear-2026",
+   "title": "Black Bear Management Units map",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/bear_2026.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules",
+    "maps"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/bear_2026.pdf"
+  },
+  {
+   "id": "corrections-to-the-2026-printed-black-bear-regulations",
+   "title": "Corrections to the Printed 2026 Black Bear Regulations",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/corrections-to-the-2026-printed-black-bear-regulations.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-03-18",
+   "last_fetched": "2026-12-04T13:33:23Z",
+   "sha256": "46e46cb70f453d60b45284ea2e96e785193499ba8e91b85bcfb9a8e2c739c01c",
+   "bytes": 89534,
+   "last_modified": "Wed, 18 Mar 2026 17:36:33 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "corrections-to-the-2026-printed-black-bear-regulations.pdf"
+  },
+  {
+   "id": "corrections-to-the-2026-printed-dea-regulations-and-legal-descriptions",
+   "title": "Corrections to the 2026 Deer, Elk, Antelope Hunting Regulations",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/corrections-to-the-2026-printed-dea-regulations-and-legal-descriptions.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-08-24",
+   "last_fetched": "2026-12-04T13:30:29Z",
+   "sha256": "106a8381c22c7f06692807ed20a885af5af65f5fbcf8f2fa0dfc21fcf125a62a",
+   "bytes": 93211,
+   "last_modified": "Mon, 24 Aug 2026 17:01:43 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "corrections-to-the-2026-printed-dea-regulations-and-legal-descriptions.pdf"
+  },
+  {
+   "id": "corrections-to-the-2026-printed-msgb-regulations",
+   "title": "Corrections to the 2026 Printed Moose, Sheep, Goat, and Bison Regulations",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/corrections-to-the-2026-printed-msgb-regulations.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-03-23",
+   "last_fetched": "2026-12-04T13:30:31Z",
+   "sha256": "29519ccae5907245839613acff9eb64eb49e2f5caafef1fb4b94b9dddb26f15d",
+   "bytes": 92797,
+   "last_modified": "Mon, 23 Mar 2026 17:57:25 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "corrections-to-the-2026-printed-msgb-regulations.pdf"
+  },
+  {
+   "id": "wolfagoldashboardharvesttable",
+   "title": "Wolf harvest dashboard data table (one line per wolf: sex, harvest date, method, region, management area, license year), linked as 'Download data' on FWP's wolf page",
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/species/wolf/wolfagoldashboardharvesttable.csv",
+   "type": "csv",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:58:50Z",
+   "sha256": "79707c251edd54a3cd1f1d605f3a5a7e6621f85ee043bc8727642cb0507709c5",
+   "bytes": 53174,
+   "last_modified": "Tue, 16 Sep 2025 16:28:29 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "wolfagoldashboardharvesttable.csv"
+  },
+  {
+   "id": "fwp-page-hunting-licenses",
+   "title": "Hunting Licenses (FWP web page)",
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:28:46Z",
+   "sha256": "d959065e59eae76fac9605e8b76f1bb535fab11c88100d9361b46657bec2e136",
+   "bytes": 28989,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_hunting-licenses.html"
+  },
+  {
+   "id": "fwp-page-application-drawing-dates",
+   "title": "Applications & Drawing Dates (FWP web page)",
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/application-drawing-dates",
+   "type": "html",
+   "feeds": [
+    "deadlines"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-04T13:28:34Z",
+   "sha256": "e36914316966356bb11be8d90270174dfd289ef711bbc7592ca133a3258862f3",
+   "bytes": 35595,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_application-drawing-dates.html"
+  },
+  {
+   "id": "fwp-page-base-requirements",
+   "title": "Hunting Requirements / Base Requirements (FWP web page)",
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/base-requirements",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:29:15Z",
+   "sha256": "0bc4d06bbaa88ac983bd949d2bfc5f9c71ffc4bdf9b45ec562c4eea6abac2436",
+   "bytes": 23013,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_base-requirements.html"
+  },
+  {
+   "id": "fwp-page-hunting-license-basics",
+   "title": "Hunting License Basics (FWP web page)",
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/basics",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:28:40Z",
+   "sha256": "b31047680660849655005458c538aaf3865dbac9faaf070baaa2cdfc2c2a2944",
+   "bytes": 22354,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_hunting-license-basics.html"
+  },
+  {
+   "id": "fwp-page-bonus-points",
+   "title": "Bonus and Preference Points (FWP web page)",
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/bonus-points",
+   "type": "html",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-04T13:28:32Z",
+   "sha256": "991257a375c3765ba9cbd5b0a3f4f6ad73fbe7fcdb5ebba1d9b50dca91d2b8de",
+   "bytes": 27675,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_bonus-points.html"
+  },
+  {
+   "id": "fwp-page-disabled-licenses",
+   "title": "Disabled Licenses (FWP web page)",
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/disabled-licenses",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:29:28Z",
+   "sha256": "020390ccd4a56079d68e91e56bda7219527d9da2c5851bf9ce150941d922ac2e",
+   "bytes": 27360,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_disabled-licenses.html"
+  },
+  {
+   "id": "fwp-page-donation-programs",
+   "title": "License Donation Programs (FWP web page)",
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/donation-programs",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:29:27Z",
+   "sha256": "e67cf90aebe75e16c0f8c2749e8d9344a9b9ae8ad3ab0991d6524b1df9e03ecf",
+   "bytes": 22937,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_donation-programs.html"
+  },
+  {
+   "id": "fwp-drawing-statistics",
+   "title": "FWP drawing statistics",
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/drawing-statistics",
+   "type": "html",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:28:36Z",
+   "sha256": "781ae5f27d7c5d2a5d61fd57fba2439033b433f42f334bdb652ce7cf70c1f681",
+   "bytes": 26006,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record",
+    "hand list"
+   ],
+   "file": "fwp_page_drawing-statistics.html"
+  },
+  {
+   "id": "fwp-page-hunt-roster",
+   "title": "Hunt Roster (FWP web page)",
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/hunt-roster",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-04T13:29:19Z",
+   "sha256": "690e8c2eb62f37afbc019242efc29ced8ff4c97efa6eeb1f3de5a3da59917095",
+   "bytes": 26334,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_hunt-roster.html"
+  },
+  {
+   "id": "fwp-page-landowner-preference-sponsor",
+   "title": "Landowner Preference & Sponsors (FWP web page)",
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/landowner-preference-sponsor",
+   "type": "html",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-04T13:28:42Z",
+   "sha256": "8f29e2d71893b2890846e88db88072dc1f025307f4c00489aabe2903d0a92d32",
+   "bytes": 23348,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_landowner-preference-sponsor.html"
+  },
+  {
+   "id": "fwp-page-military-licenses",
+   "title": "Military Licenses (FWP web page)",
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/military-licenses",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:29:30Z",
+   "sha256": "cef032197f1dc647619b2b09574d6ea317af9bb18489f326885be17898d9529e",
+   "bytes": 21694,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_military-licenses.html"
+  },
+  {
+   "id": "fwp-page-nonresident-licenses",
+   "title": "Nonresident Licenses (FWP web page)",
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:28:37Z",
+   "sha256": "0ebb32780bfcfad7c390dd1e450ec842bcb27d6ecbdb8eba31f75a4da48b40b2",
+   "bytes": 23084,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_nonresident-licenses.html"
+  },
+  {
+   "id": "fwp-page-alternates-list",
+   "title": "Alternate's List (FWP web page)",
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/alternatesList.html",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-04T13:29:21Z",
+   "sha256": "f36293b582739e781955e9fcea941720209db331b663c59966a93c2cec2adc17",
+   "bytes": 21555,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_alternates-list.html"
+  },
+  {
+   "id": "fwp-page-combination-license-priority-pool",
+   "title": "Nonresident Combination License Priority Pool for Montana Landowners (FWP web page)",
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/combination-license-priority-pool",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-04T13:29:22Z",
+   "sha256": "f4cd1d6e3efef0d5aa620cf80e2cff490177212fbc39bb3c06f6034d1e559408",
+   "bytes": 22016,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_combination-license-priority-pool.html"
+  },
+  {
+   "id": "fwp-page-nonresident-fees-2026-12-24",
+   "title": "Nonresident License Fees (FWP web page), read 2026-12-24",
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/fees",
+   "type": "html",
+   "feeds": [
+    "fees"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-24T14:49:00Z",
+   "sha256": "18756bf7e8d2f3cd5df19f3fef6265506382b8fecde7e6795da61cfc0c892c4d",
+   "bytes": 30074,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "prior": [
+    {
+     "last_fetched": "2026-12-04T13:29:12Z",
+     "sha256": "18756bf7e8d2f3cd5df19f3fef6265506382b8fecde7e6795da61cfc0c892c4d",
+     "published": null
+    }
+   ],
+   "file": "fwp_page_nonresident-fees_2026-12-24.html"
+  },
+  {
+   "id": "fwp-page-native-come-home-to-hunt",
+   "title": "Nonresident Native and Come Home to Hunt (FWP web page)",
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/native-come-home-to-hunt-licenses",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-04T13:29:24Z",
+   "sha256": "4f660ab8642add09770af6fd13e15b99bfa048fc4b1dc82c4c477bc2d4505d13",
+   "bytes": 22837,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_native-come-home-to-hunt.html"
+  },
+  {
+   "id": "fwp-page-nonresident-student-license",
+   "title": "Nonresident College Student (FWP web page)",
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/nonresident-licenses/student-license",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-04T13:29:25Z",
+   "sha256": "dcbe4310dfcf239323402a3577cb78a787242742c0904a0c7a3b9f4b7c505a01",
+   "bytes": 23983,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_nonresident-student-license.html"
+  },
+  {
+   "id": "fwp-page-refunds",
+   "title": "License Refunds (FWP web page)",
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/refunds",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-04T13:29:16Z",
+   "sha256": "22c824875ad71b299cb4288de95edcdece73d6645f02dc58f32d3a102c12987f",
+   "bytes": 22026,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_refunds.html"
+  },
+  {
+   "id": "fwp-page-resident-licenses",
+   "title": "Resident Licenses (FWP web page)",
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/resident-licenses",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:28:39Z",
+   "sha256": "6c287d92eddc8504d2d0eeda78636bde3d36431d40dd2ebefcc64f8252b13b1b",
+   "bytes": 21085,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_resident-licenses.html"
+  },
+  {
+   "id": "fwp-page-resident-fees-2026-12-24",
+   "title": "Resident License Fees (FWP web page), read 2026-12-24",
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/resident-licenses/fees",
+   "type": "html",
+   "feeds": [
+    "fees"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-24T14:48:58Z",
+   "sha256": "ac6edf81f7c643b939ff4dcb3b382f0e3fc8479c2d799d243502c897a60eaa44",
+   "bytes": 25824,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "prior": [
+    {
+     "last_fetched": "2026-12-04T13:29:13Z",
+     "sha256": "ac6edf81f7c643b939ff4dcb3b382f0e3fc8479c2d799d243502c897a60eaa44",
+     "published": null
+    }
+   ],
+   "file": "fwp_page_resident-fees_2026-12-24.html"
+  },
+  {
+   "id": "fwp-page-supertag",
+   "title": "SuperTag Lottery (FWP web page)",
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/supertag",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-04T13:28:43Z",
+   "sha256": "b0b6601c39ed5402589a6eddb3354632b29eebb48d887d9427747830c22d749c",
+   "bytes": 22685,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_supertag.html"
+  },
+  {
+   "id": "fwp-page-surplus-licenses",
+   "title": "Surplus Licenses (FWP web page)",
+   "url": "https://fwp.mt.gov/buyandapply/hunting-licenses/surplus-licenses",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-04T13:29:18Z",
+   "sha256": "cb89b6cad4afa291723f6357f1a776833ec33e1a04df6435076dc67f21af918d",
+   "bytes": 22968,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_surplus-licenses.html"
+  },
+  {
+   "id": "fwp-page-licenseandpermitfaq",
+   "title": "Licenses & Permits FAQ (FWP web page)",
+   "url": "https://fwp.mt.gov/buyandapply/licenseandpermitfaq",
+   "type": "html",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-04T13:32:52Z",
+   "sha256": "189c1f8de869b24ed4edd5245cbeb6c28323b6f3979fc63a127203b85f4dbb43",
+   "bytes": 37128,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_licenseandpermitfaq.html"
+  },
+  {
+   "id": "fwp-page-residencyinfo",
+   "title": "Residency Requirements (FWP web page)",
+   "url": "https://fwp.mt.gov/buyandapply/residencyinfo",
+   "type": "html",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:29:33Z",
+   "sha256": "8de19211ee21de6654735cbbd6c05f9002d8d8824c1bf32599fa9dd424ea77e1",
+   "bytes": 25244,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_residencyinfo.html"
+  },
+  {
+   "id": "fwp-page-sales-reports",
+   "title": "License Sales Reports (FWP web page)",
+   "url": "https://fwp.mt.gov/buyandapply/sales-reports",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:58:53Z",
+   "sha256": "362a13a163ad34c2be897cc4072825b67335a02aaaff9854edbd6d8f24aff981",
+   "bytes": 20177,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_sales-reports.html"
+  },
+  {
+   "id": "fwp-mt-gov-conservation-wildlife-management-areas",
+   "title": "Wildlife Management Areas",
+   "url": "https://fwp.mt.gov/conservation/wildlife-management-areas",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "fwp.mt.gov/conservation/wildlife-management-areas"
+  },
+  {
+   "id": "fwp-mt-gov-conservation-wildlife-management-antelope",
+   "title": "Mule deer, white-tailed deer and antelope population charts and maps: antelope",
+   "url": "https://fwp.mt.gov/conservation/wildlife-management/antelope",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "fwp.mt.gov/conservation/wildlife-management/antelope"
+  },
+  {
+   "id": "fwp-mt-gov-conservation-wildlife-management-deer",
+   "title": "Mule deer, white-tailed deer and antelope population charts and maps: deer",
+   "url": "https://fwp.mt.gov/conservation/wildlife-management/deer",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "fwp.mt.gov/conservation/wildlife-management/deer"
+  },
+  {
+   "id": "fwp-page-elk-population-and-distribution",
+   "title": "Elk Population and Distribution (FWP web page listing yearly elk count charts and maps)",
+   "url": "https://fwp.mt.gov/conservation/wildlife-management/elk/population-and-distribution",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:58:55Z",
+   "sha256": "ebf2aff3b1b461f3e19a36eb9d97f91469dab86751fc2e2a9ea77942257eb019",
+   "bytes": 27926,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_elk-population-and-distribution.html"
+  },
+  {
+   "id": "hunt-planner-map-page",
+   "title": "MT FWP Hunt Planner map (start page: user agreement and release notes; the map data itself comes from fwp-gis.mt.gov)",
+   "url": "https://fwp.mt.gov/gis/maps/huntPlanner/",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:37:28Z",
+   "sha256": "cbd209b0bd34cfc6b6fa5aec3b85071826d5c672606510ebac9b461059a64b3e",
+   "bytes": 51259,
+   "last_modified": "Tue, 27 Oct 2026 03:20:50 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hunt_planner_map_page.html"
+  },
+  {
+   "id": "fwp-mt-gov-gis-maps-huntplanner-index-js",
+   "title": "Hunt Planner map",
+   "url": "https://fwp.mt.gov/gis/maps/huntPlanner/index.js",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "fwp.mt.gov/gis/maps/huntPlanner/index.js"
+  },
+  {
+   "id": "fwp-news-2026-12-20-lmu-413-pending-closure-to-male-lions",
+   "title": "FWP news: LMU 413 pending closure to male lions (Dec 2026)",
+   "url": "https://fwp.mt.gov/homepage/news/2026/dec/1220-lmu-413-pending-closure-to-male-lions",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-12-20",
+   "last_fetched": "2026-12-24T07:49:11Z",
+   "sha256": "0370993ebd99e171392041217ccba35b0b0fabd864cf9681a3f70e846b535e67",
+   "bytes": 15833,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_news_2026-12-20_lmu-413-pending-closure-to-male-lions.html"
+  },
+  {
+   "id": "fwp-news-2026-12-22-commission-meeting",
+   "title": "FWP news: Commission approve small changes to hunting regulations, conservation easement in NW Montana (Dec 22, 2026)",
+   "url": "https://fwp.mt.gov/homepage/news/2026/dec/1222-commission-meeting",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-12-22",
+   "last_fetched": "2026-12-24T07:49:09Z",
+   "sha256": "d1552be201b48968adc5f547335689b37eed2d85f90175a94cabd26fc8952104",
+   "bytes": 17071,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_news_2026-12-22_commission-meeting.html"
+  },
+  {
+   "id": "fwp-mt-gov-hunt-access-blockmanagement",
+   "title": "Block Management (private land open to hunters)",
+   "url": "https://fwp.mt.gov/hunt/access/blockmanagement",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "fwp.mt.gov/hunt/access/blockmanagement"
+  },
+  {
+   "id": "fwp-block-management-maps",
+   "title": "FWP block management maps",
+   "url": "https://fwp.mt.gov/hunt/access/blockmanagement/guide-maps",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "fwp-mt-gov-hunt-access-blockmanagement-restrictions",
+   "title": "Closures and fire restrictions: restrictions",
+   "url": "https://fwp.mt.gov/hunt/access/blockmanagement/restrictions",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "fwp.mt.gov/hunt/access/blockmanagement/restrictions"
+  },
+  {
+   "id": "fwp-mt-gov-hunt-access-private-lands",
+   "title": "\"Private Land Hunting Opportunities - Maps & Rules\"",
+   "url": "https://fwp.mt.gov/hunt/access/private-lands",
+   "type": "html",
+   "feeds": [
+    "rules",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "fwp.mt.gov/hunt/access/private-lands"
+  },
+  {
+   "id": "fwp-mt-gov-hunt-access-public-lands",
+   "title": "\"Public Land Hunting Opportunities - Maps & Rules\"",
+   "url": "https://fwp.mt.gov/hunt/access/public-lands",
+   "type": "html",
+   "feeds": [
+    "rules",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "fwp.mt.gov/hunt/access/public-lands"
+  },
+  {
+   "id": "fwp-hunt-by-species",
+   "title": "FWP hunt by species",
+   "url": "https://fwp.mt.gov/hunt/by-species/",
+   "type": "html",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory",
+    "hand list"
+   ],
+   "file": "fwp.mt.gov/hunt/by-species"
+  },
+  {
+   "id": "fwp-regulations",
+   "title": "FWP regulations",
+   "url": "https://fwp.mt.gov/hunt/regulations",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T21:23:03Z",
+   "sha256": "2677405c74bbbfdf10e5f5967f5a63abf3879a4c8815b15a24db994678119301",
+   "bytes": 34520,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record",
+    "hand list"
+   ],
+   "prior": [
+    {
+     "last_fetched": "2026-12-04T13:33:30Z",
+     "sha256": "2677405c74bbbfdf10e5f5967f5a63abf3879a4c8815b15a24db994678119301",
+     "published": null
+    }
+   ],
+   "file": "fwp_page_hunt-regulations_2026-12-23.html"
+  },
+  {
+   "id": "fwp-antelope-regulations-page",
+   "title": "FWP antelope regulations page",
+   "url": "https://fwp.mt.gov/hunt/regulations/antelope",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "fees",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:59:00Z",
+   "sha256": "b8954c3be75e3a879fa2635cea1a0ef08223b5fd2e251fe8fc29a0adbb42ed4c",
+   "bytes": 29667,
+   "last_modified": null,
+   "release_window": {
+    "text": "Antelope regulations are typically posted late February.",
+    "url": "https://fwp.mt.gov/hunt/regulations/antelope"
+   },
+   "from": [
+    "source record",
+    "hand list"
+   ],
+   "file": "fwp_page_hunt-regulations-antelope.html"
+  },
+  {
+   "id": "fwp-page-hunt-regulations-archive",
+   "title": "Regulations Archive (FWP web page)",
+   "url": "https://fwp.mt.gov/hunt/regulations/archive",
+   "type": "html",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:33:32Z",
+   "sha256": "857523ca691f3b776eb909b91f00c8ba267e7a954ecebdfe973a723b0a14da6e",
+   "bytes": 35019,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_hunt-regulations-archive.html"
+  },
+  {
+   "id": "fwp-bighorn-sheep-regulations-page",
+   "title": "FWP bighorn sheep regulations page",
+   "url": "https://fwp.mt.gov/hunt/regulations/bighorn-sheep",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "fees",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:59:03Z",
+   "sha256": "fc13e0fcdba4c937ff37c1d26dae442221d47faec99ac7214d79c0dd1e66925f",
+   "bytes": 46386,
+   "last_modified": null,
+   "release_window": {
+    "text": "Bighorn Sheep regulations are typically posted late February.",
+    "url": "https://fwp.mt.gov/hunt/regulations/bighorn-sheep"
+   },
+   "from": [
+    "source record",
+    "hand list"
+   ],
+   "file": "fwp_page_hunt-regulations-bighorn-sheep.html"
+  },
+  {
+   "id": "fwp-bison-regulations-page",
+   "title": "FWP bison regulations page",
+   "url": "https://fwp.mt.gov/hunt/regulations/bison",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "fees",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:59:06Z",
+   "sha256": "43d5ecb1994b9801143960bfb133f2eb749d62d3f811996122f392700f3894e7",
+   "bytes": 41602,
+   "last_modified": null,
+   "release_window": {
+    "text": "Bison regulations are typically posted early March.",
+    "url": "https://fwp.mt.gov/hunt/regulations/bison"
+   },
+   "from": [
+    "source record",
+    "hand list"
+   ],
+   "file": "fwp_page_hunt-regulations-bison.html"
+  },
+  {
+   "id": "fwp-black-bear-regulations-page",
+   "title": "FWP black bear regulations page",
+   "url": "https://fwp.mt.gov/hunt/regulations/black-bear",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "fees",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:59:07Z",
+   "sha256": "16ade9ff0a5699e53e5eb3cb6855cb2941952138b52a3aebd3aec875de4f3b32",
+   "bytes": 42008,
+   "last_modified": null,
+   "release_window": {
+    "text": "Black Bear regulations are typically posted late February.",
+    "url": "https://fwp.mt.gov/hunt/regulations/black-bear"
+   },
+   "from": [
+    "source record",
+    "hand list"
+   ],
+   "file": "fwp_page_hunt-regulations-black-bear.html"
+  },
+  {
+   "id": "fwp-deer-regulations-page",
+   "title": "FWP deer regulations page",
+   "url": "https://fwp.mt.gov/hunt/regulations/deer",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "fees",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:58:57Z",
+   "sha256": "8f7b07c4ad20f7502a82d8314771cbbaf00a601098aed8fa2f6c1c2f72730e0d",
+   "bytes": 43420,
+   "last_modified": null,
+   "release_window": {
+    "text": "Deer, elk and antelope regulations are typically posted late February.",
+    "url": "https://fwp.mt.gov/hunt/regulations/deer"
+   },
+   "from": [
+    "source record",
+    "hand list"
+   ],
+   "file": "fwp_page_hunt-regulations-deer.html"
+  },
+  {
+   "id": "fwp-elk-regulations-page",
+   "title": "FWP elk regulations page",
+   "url": "https://fwp.mt.gov/hunt/regulations/elk",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "fees",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:58:58Z",
+   "sha256": "e5831757a3c3ee82658f806fd92776a2c22c9a3d5154fa7888c19b047a95cb81",
+   "bytes": 50246,
+   "last_modified": null,
+   "release_window": {
+    "text": "Elk regulations are typically posted late February.",
+    "url": "https://fwp.mt.gov/hunt/regulations/elk"
+   },
+   "from": [
+    "source record",
+    "hand list"
+   ],
+   "file": "fwp_page_hunt-regulations-elk.html"
+  },
+  {
+   "id": "fwp-moose-regulations-page",
+   "title": "FWP moose regulations page",
+   "url": "https://fwp.mt.gov/hunt/regulations/moose",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "fees",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:59:01Z",
+   "sha256": "f5e1341305514f1888eba623ce1f90d75ec0d3f420f05aa48972a62974ede22c",
+   "bytes": 29532,
+   "last_modified": null,
+   "release_window": {
+    "text": "Moose, Bighorn Sheep and Mountain Goat regulations are typically posted late February.",
+    "url": "https://fwp.mt.gov/hunt/regulations/moose"
+   },
+   "from": [
+    "source record",
+    "hand list"
+   ],
+   "file": "fwp_page_hunt-regulations-moose.html"
+  },
+  {
+   "id": "fwp-mountain-goat-regulations-page",
+   "title": "FWP mountain goat regulations page",
+   "url": "https://fwp.mt.gov/hunt/regulations/mountain-goat",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "fees",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:59:04Z",
+   "sha256": "e0bddc6b31fc2ab2361b8415a19e196ab1e45271888a3f3c4bea055e21f72735",
+   "bytes": 44189,
+   "last_modified": null,
+   "release_window": {
+    "text": "Moose, Bighorn Sheep and Mountain Goat regulations are typically posted late February.",
+    "url": "https://fwp.mt.gov/hunt/regulations/mountain-goat"
+   },
+   "from": [
+    "source record",
+    "hand list"
+   ],
+   "file": "fwp_page_hunt-regulations-mountain-goat.html"
+  },
+  {
+   "id": "fwp-mountain-lion-regulations-page",
+   "title": "FWP mountain lion regulations page",
+   "url": "https://fwp.mt.gov/hunt/regulations/mountain-lion",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "fees",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:59:09Z",
+   "sha256": "9cfbcdb80b080733dd04f77ebcac9680a2a3dde599d11b537a670feb1c5a7fa8",
+   "bytes": 34650,
+   "last_modified": null,
+   "release_window": {
+    "text": "Mountain Lion regulations are typically posted late February.",
+    "url": "https://fwp.mt.gov/hunt/regulations/mountain-lion"
+   },
+   "from": [
+    "source record",
+    "hand list"
+   ],
+   "file": "fwp_page_hunt-regulations-mountain-lion.html"
+  },
+  {
+   "id": "fwp-turkey-regulations-page",
+   "title": "FWP turkey regulations page",
+   "url": "https://fwp.mt.gov/hunt/regulations/turkey",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "fees",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": {
+    "text": "Turkey regulations are typically posted early March.",
+    "url": "https://fwp.mt.gov/hunt/regulations/turkey"
+   },
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "fwp-mt-gov-hunt-regulations-wolf",
+   "title": "Wolf harvest data table",
+   "url": "https://fwp.mt.gov/hunt/regulations/wolf",
+   "type": "html",
+   "feeds": [
+    "harvest",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "fwp.mt.gov/hunt/regulations/wolf"
+  },
+  {
+   "id": "fwp-page-hunt-seasons-2026-12-24",
+   "title": "Hunting Seasons (FWP web page), copy of 2026-12-24 with the 2027 SEASON column",
+   "url": "https://fwp.mt.gov/hunt/seasons",
+   "type": "html",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2027",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-24T07:49:08Z",
+   "sha256": "f99901a67fa9bffe760edcf7358eedd44c904bed39de5573e157c0358e8c0260",
+   "bytes": 38148,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "prior": [
+    {
+     "last_fetched": "2026-12-04T13:29:31Z",
+     "sha256": "8794994342b2e4cc7704ff0e3b48906b067800fad57078ad79841fe8d1740de1",
+     "published": null
+    }
+   ],
+   "file": "fwp_page_hunt-seasons_2026-12-24.html"
+  },
+  {
+   "id": "fwp-page-hunt-youth",
+   "title": "Youth Hunting (FWP web page)",
+   "url": "https://fwp.mt.gov/hunt/youth",
+   "type": "html",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:28:45Z",
+   "sha256": "bfee6efa2768a090682c13c0f8ee2d46f7c3a12d23fd80aca275a1fed09d4457",
+   "bytes": 27717,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_hunt-youth.html"
+  },
+  {
+   "id": "fwp-mt-gov-news-current-closures-restrictions",
+   "title": "Closures and fire restrictions: current closures restrictions",
+   "url": "https://fwp.mt.gov/news/current-closures-restrictions",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "fwp.mt.gov/news/current-closures-restrictions"
+  },
+  {
+   "id": "gis-blm-sma-natl-15",
+   "title": "BLM National Surface Management Agency, feature OBJECTID 15 (one of 47 pages of this kind)",
+   "url": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_Cached_with_PriUnk/MapServer/1/query?where=OBJECTID%3D15&outFields=OBJECTID,ADMIN_ST,ADMIN_AGENCY_CODE,ADMIN_UNIT_NAME,ADMIN_DEPT_CODE&outSR=4326&geometryPrecision=6&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:30:32Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 47
+  },
+  {
+   "id": "gisservice-mt-gov-arcgis-rest-services",
+   "title": "Montana State Library map services",
+   "url": "https://gisservice.mt.gov/arcgis/rest/services",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "gisservice.mt.gov/arcgis/rest/services"
+  },
+  {
+   "id": "mt-2004-2025-antelope-harvest-estimates-all-districts",
+   "title": "FWP Harvest Estimates Search, antelope harvest estimates, license years 2004 to 2025, all districts (Generate CSV). Saved by the checking agent only to see which years carry district hunter numbers; not for loading",
+   "url": "https://myfwp.mt.gov/fwpPub/downloadHarvReports.action",
+   "type": "csv",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:57:54Z",
+   "sha256": "3259b4c4858ef9a47aa61936f7cbd0f052ddcfac9f923aa2a9243ec3719609ba",
+   "bytes": 161505,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "prior": [
+    {
+     "last_fetched": "2026-12-04T13:57:53Z",
+     "sha256": "bc9449092fff9f8601bca52947a01ebd713be915a5ac631cf65088a68d7f5d01",
+     "published": null
+    },
+    {
+     "last_fetched": "2026-12-04T13:57:48Z",
+     "sha256": "0a400744a59293e8e22c9e0ad07dc5a72397c9c5ad68f349577e372e1a7e1591",
+     "published": null
+    },
+    {
+     "last_fetched": "2026-12-04T13:33:01Z",
+     "sha256": "37fc6e5ec483e6be3b9a36794b1a3945b7db280055fbbe03f4eceeabb90c5caf",
+     "published": null
+    },
+    {
+     "last_fetched": "2026-12-04T13:32:57Z",
+     "sha256": "ed7d2c9e6d285ed49f3de3b668c1f4fdb6649dce7c5cb8cd5042315f3510f95e",
+     "published": null
+    },
+    {
+     "last_fetched": "2026-12-04T13:32:55Z",
+     "sha256": "47b959e4d783f2e9f30f3f23d9b8fda722cf4332614caff851bdb5707db1f304",
+     "published": null
+    },
+    {
+     "last_fetched": "2026-12-04T13:32:52Z",
+     "sha256": "4ac2e142013d5228eb6c53a09732a3456e25d78c374c448f77d7f5664b474289",
+     "published": null
+    },
+    {
+     "last_fetched": "2026-12-04T13:32:49Z",
+     "sha256": "9fd8b5c28bf045897310bbe6f827688985b4f280cf565503cf182170e9a446de",
+     "published": null
+    },
+    {
+     "last_fetched": "2026-12-04T13:32:46Z",
+     "sha256": "5292228cbb68866731f4d22269900754546adae1914ca4e13be44a69d86d9c3f",
+     "published": null
+    },
+    {
+     "last_fetched": "2026-12-04T13:32:43Z",
+     "sha256": "7b9efabd8c277ea41eb617a4e960fdee72c2f9802e7e6ccacc720defd1b0ebf3",
+     "published": null
+    },
+    {
+     "last_fetched": "2026-12-04T13:32:40Z",
+     "sha256": "f080d6ac190a0c2409a803f887836bce6341362c06b18a18a870c89b04f86f7f",
+     "published": null
+    },
+    {
+     "last_fetched": "2026-12-04T13:32:37Z",
+     "sha256": "18d3c7b6e5b53c8726e1f77aaa186b8194213f3e89b45f1bb8b65bd4443ef931",
+     "published": null
+    },
+    {
+     "last_fetched": "2026-12-04T13:32:33Z",
+     "sha256": "530cf0bed754b6c6e7086541a947f9e97b59525f0ad1e5de3f63939cc5673c18",
+     "published": null
+    },
+    {
+     "last_fetched": "2026-12-04T13:32:28Z",
+     "sha256": "75ec8e24fa4e433624aa8fa78c0e811cbee6f559f9d33976c49ac1cc443af182",
+     "published": null
+    },
+    {
+     "last_fetched": "2026-12-04T13:32:25Z",
+     "sha256": "3db55e01389683cb16c7703afb20782e86b50bc8424303e598b3c15dad40a6c6",
+     "published": null
+    },
+    {
+     "last_fetched": "2026-12-04T13:32:22Z",
+     "sha256": "7c4375b86d9526519bd98f54b54f8d9bd469568bb71ba6223f9032c66b2c0897",
+     "published": null
+    }
+   ],
+   "file": "mt_2004_2025_antelope_harvest_estimates_all_districts.csv"
+  },
+  {
+   "id": "drawstats-search-page",
+   "title": "FWP Drawing Statistics Search page (the form the report lists come from)",
+   "url": "https://myfwp.mt.gov/fwpPub/drawingStatistics",
+   "type": "html",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:37:25Z",
+   "sha256": "545b9279add3f1601e9a7dc07e18905acd3a8c78fcad4121851602813f32af3a",
+   "bytes": 16895,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "drawstats_search_page.html"
+  },
+  {
+   "id": "harvest-reports-page",
+   "title": "FWP Harvest Estimates page (list of bear, lion, wolf, turkey, bird, furbearer report files; holds the Harvest Estimates Search tool)",
+   "url": "https://myfwp.mt.gov/fwpPub/harvestReports",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:32:13Z",
+   "sha256": "17a5162814b4cf8ddc7df89deaae04ba1a0c940239ba89851650dec15f04bf17",
+   "bytes": 110471,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "harvest_reports_page.html"
+  },
+  {
+   "id": "harvest-search-form",
+   "title": "FWP Harvest Estimates Search form (species, start year, end year, district; shows the request addresses the tool calls)",
+   "url": "https://myfwp.mt.gov/fwpPub/harvestReportsDiv",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:32:15Z",
+   "sha256": "e7e890076d34a83cc9520fdc592a5b803d8440831a1ec5223d7914ba16e858c5",
+   "bytes": 6930,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "harvest_search_form.html"
+  },
+  {
+   "id": "myfwp-planahunt-page",
+   "title": "Montana Hunt Planner page on MyFWP (as served tonight: 'Data is currently unavailable')",
+   "url": "https://myfwp.mt.gov/fwpPub/planahunt",
+   "type": "html",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:37:24Z",
+   "sha256": "8993acf7d892733b92a566492e42abf65f4dc9ede453b4e57c5d8d5d3e1f6e1f",
+   "bytes": 16542,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "myfwp_planahunt_page.html"
+  },
+  {
+   "id": "harvest-tool-districts-elk-2025",
+   "title": "Harvest Estimates Search: list of districts offered for elk 2025",
+   "url": "https://myfwp.mt.gov/fwpPub/portalJsonData/harvestDistrictSelectList.action",
+   "type": "json",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:32:20Z",
+   "sha256": "b3d73a435b411de9324dd951f16338acb988e078f91131eaa3e40da8ae4e7071",
+   "bytes": 5866,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "harvest_tool_districts_elk_2025.json"
+  },
+  {
+   "id": "harvest-tool-endyears-elk-from2025",
+   "title": "Harvest Estimates Search: end years offered for elk when the start year is 2025",
+   "url": "https://myfwp.mt.gov/fwpPub/portalJsonData/licYearEndSelectList.action",
+   "type": "json",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:32:19Z",
+   "sha256": "352f958c538c9bdb8f706bf8416c6e8fdf05ebf7e79199a1337a7919230ca37b",
+   "bytes": 164,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "harvest_tool_endyears_elk_from2025.json"
+  },
+  {
+   "id": "harvest-tool-years-antelope",
+   "title": "Harvest Estimates Search: list of years available for antelope (species code PA) (one of 6 pages of this kind)",
+   "url": "https://myfwp.mt.gov/fwpPub/portalJsonData/licYearStartSelectList.action",
+   "type": "json",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:57:33Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 6
+  },
+  {
+   "id": "mt-2024-antelope-harvest-estimates-all-districts-view",
+   "title": "FWP Harvest Estimates Search, Antelope harvest estimates, license year 2024, all districts (View Report, on-screen table with legend) (one of 12 pages of this kind)",
+   "url": "https://myfwp.mt.gov/fwpPub/reportResultsDiv_input.action",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:32:59Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 12
+  },
+  {
+   "id": "harvest-search-script-js",
+   "title": "FWP Harvest Estimates Search script (shows how the View, PDF and CSV buttons build their requests)",
+   "url": "https://myfwp.mt.gov/fwpPub/reports/scripts/harvestReports.js",
+   "type": "other",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:32:16Z",
+   "sha256": "7b00161f54cc6f4848b6517573b9488e931a6fafb24f02cebdb5e641be0b04da",
+   "bytes": 2887,
+   "last_modified": "Fri, 12 Jan 2024 00:56:36 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "harvest_search_script.js"
+  },
+  {
+   "id": "myfwp-mt-gov-fwppub-reports-trophyrecordssearch",
+   "title": "myfwp.mt.gov/fwpPub/reports/trophyRecordsSearch",
+   "url": "https://myfwp.mt.gov/fwpPub/reports/trophyRecordsSearch",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "myfwp.mt.gov/fwpPub/reports/trophyRecordsSearch"
+  },
+  {
+   "id": "drawstats-list-antelope",
+   "title": "FWP Drawing Statistics search: list of report files for animal 'Antelope' (repositoryObjectId=28561) (one of 8 pages of this kind)",
+   "url": "https://myfwp.mt.gov/fwpPub/repositoryList_input.action",
+   "type": "html",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:28:46Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 8
+  },
+  {
+   "id": "myfwp-mt-gov-fwppub-specieshuntingguide-wmrspeciescd-bs",
+   "title": "Harvest Quota Status tool",
+   "url": "https://myfwp.mt.gov/fwpPub/speciesHuntingGuide?wmrSpeciesCd=BS",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "harvest"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "myfwp.mt.gov/fwpPub/speciesHuntingGuide?wmrSpeciesCd=BS"
+  },
+  {
+   "id": "fwp-page-species-hunting-guide-ml-2026-12-24",
+   "title": "FWP Species Hunting Guide, mountain lion (live quota status by LMU), copy of 2026-12-24",
+   "url": "https://myfwp.mt.gov/fwpPub/speciesHuntingGuide?wmrSpeciesCd=ML",
+   "type": "html",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T07:50:04Z",
+   "sha256": "36972e89f01cf9b9680bd81032b040a0740db9cb3c5569eb2732b9f73a56439c",
+   "bytes": 18609,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "fwp_page_species_hunting_guide_ML_2026-12-24.html"
+  },
+  {
+   "id": "quota-status-bighorn-sheep",
+   "title": "Bighorn Sheep Harvest Quota Status (in-season quota and harvest by district, response of the Quotas tool)",
+   "url": "https://myfwp.mt.gov/fwpPub/speciesQuotaDiv",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "harvest"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:37:27Z",
+   "sha256": "746a5bda43a8b3cf76643284cc98543ca40829a495ea8d03e16b00aade9cf924",
+   "bytes": 7944,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "quota_status_bighorn_sheep.html"
+  },
+  {
+   "id": "mt-2022-big-game-combo-elk-combo-drawing-statistics-o106434",
+   "title": "2022 Big Game Combo / Elk Combo Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=106434",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2022-06-15",
+   "last_fetched": "2026-12-24T00:34:11Z",
+   "sha256": "c215a06bb2a0d49d5cd06666817c428f6df0fba6be3545c84404437b8732ab37",
+   "bytes": 409719,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2022_big_game_combo_elk_combo_drawing_statistics_o106434.pdf"
+  },
+  {
+   "id": "mt-2022-deer-combination-license-preference-point-drawing-statistics-o",
+   "title": "2022 Deer Combination License Preference Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=106435",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2022-05-20",
+   "last_fetched": "2026-12-24T00:34:14Z",
+   "sha256": "66881eb2a044f89ef67902d4fa070e6cac1e9dae1b4946807e32fd1afa1d1ed1",
+   "bytes": 408832,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2022_deer_combination_license_preference_point_drawing_statistics_o106435.pdf"
+  },
+  {
+   "id": "mt-2022-deer-permit-bonus-point-drawing-statistics-report-o106436",
+   "title": "2022 Deer Permit Bonus Point Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=106436",
+   "type": "xlsx",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:32:45Z",
+   "sha256": "acaa057060d777d48a6ed482e0306d9ddeb48deeaf1f57911a16d758a75361a0",
+   "bytes": 118272,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2022_deer_permit_bonus_point_drawing_statistics_report_o106436.xls"
+  },
+  {
+   "id": "mt-2022-deer-permit-drawing-statistics-report-o106437",
+   "title": "2022 Deer Permit Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=106437",
+   "type": "xlsx",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:32:46Z",
+   "sha256": "13be97da8ffce68f285fe46206cea2daa18b8d5ffb32bb7dbd050ba76c8ea0cc",
+   "bytes": 29696,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2022_deer_permit_drawing_statistics_report_o106437.xls"
+  },
+  {
+   "id": "mt-2022-elk-permit-bonus-point-drawing-statistics-report-original-draw",
+   "title": "2022 Elk Permit Bonus Point Drawing Statistics Report (Original Drawing)",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=106438",
+   "type": "xlsx",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:33:13Z",
+   "sha256": "f56e747c19405bceab800b48fd156c09d235729d9736b1190ac48bec19d3cd30",
+   "bytes": 174080,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2022_elk_permit_bonus_point_drawing_statistics_report_original_drawing_o106438.xls"
+  },
+  {
+   "id": "mt-2022-elk-permit-drawing-statistics-report-original-drawing-o106439",
+   "title": "2022 Elk Permit Drawing Statistics Report (Original Drawing)",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=106439",
+   "type": "xlsx",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:33:14Z",
+   "sha256": "f43ec11f5e920fc44bc0524230f5fef1cd1d980e91266729aeefbb3d8a440650",
+   "bytes": 31232,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2022_elk_permit_drawing_statistics_report_original_drawing_o106439.xls"
+  },
+  {
+   "id": "mt-2022-moose-sheep-and-goat-detailed-bonus-point-drawing-statistics-o",
+   "title": "2022 Moose, Sheep, and Goat Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=106453",
+   "type": "xlsx",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:33:42Z",
+   "sha256": "23d96be1eb0acf5fdd79d8a65d35e9e22a8792ffe0573711b542a176c933f887",
+   "bytes": 634368,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2022_moose_sheep_and_goat_detailed_bonus_point_drawing_statistics_o106453.xls"
+  },
+  {
+   "id": "mt-2022-moose-drawing-statistics-report-o106454",
+   "title": "2022 Moose Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=106454",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2022-05-26",
+   "last_fetched": "2026-12-24T00:33:56Z",
+   "sha256": "d411ad35edb9e0511be88ca2b7b5a5db6a824f4b1edadfcbde145113a18eb945",
+   "bytes": 44745,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2022_moose_drawing_statistics_report_o106454.pdf"
+  },
+  {
+   "id": "mt-2022-sheep-drawing-statistics-report-o106455",
+   "title": "2022 Sheep Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=106455",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2022-05-26",
+   "last_fetched": "2026-12-24T00:34:26Z",
+   "sha256": "520bb319ac299d105825fce73b30c09ccdcbfc097fc1634e8250034d34328af0",
+   "bytes": 40802,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2022_sheep_drawing_statistics_report_o106455.pdf"
+  },
+  {
+   "id": "mt-2022-goat-drawing-drawing-statistics-report-o106456",
+   "title": "2022 Goat Drawing Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=106456",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2022-05-26",
+   "last_fetched": "2026-12-24T00:33:44Z",
+   "sha256": "4ffd1d21ed4f3c40fce382fd99889cfe2f89f04da760bc1d83ebd588189dbefd",
+   "bytes": 39610,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2022_goat_drawing_drawing_statistics_report_o106456.pdf"
+  },
+  {
+   "id": "mt-2022-antelope-900-drawing-statistics-report-o106983",
+   "title": "2022 Antelope 900 Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=106983",
+   "type": "xlsx",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:32:06Z",
+   "sha256": "0c6d942893ad0ec4a56cd07995ca305a31caea78e59fe25cd773d10d207a2cc6",
+   "bytes": 23552,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2022_antelope_900_drawing_statistics_report_o106983.xls"
+  },
+  {
+   "id": "mt-2022-antelope-b-drawing-statistics-report-o106984",
+   "title": "2022 Antelope B Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=106984",
+   "type": "xlsx",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:32:07Z",
+   "sha256": "2c42cb247ff6dd979ae61cc579295dc32d360570273fe6c2c97c1f1bc07c0f6e",
+   "bytes": 30208,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2022_antelope_b_drawing_statistics_report_o106984.xls"
+  },
+  {
+   "id": "mt-2022-antelope-drawing-statistics-report-o106986",
+   "title": "2022 Antelope Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=106986",
+   "type": "xlsx",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:32:09Z",
+   "sha256": "0231d371401c19472f3e74ea69093af9abbb07f12c052a610fa0b02f00582b5b",
+   "bytes": 34304,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2022_antelope_drawing_statistics_report_o106986.xls"
+  },
+  {
+   "id": "mt-2022-elk-b-drawing-statistics-report-o106987",
+   "title": "2022 Elk B Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=106987",
+   "type": "xlsx",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:33:16Z",
+   "sha256": "d67e03ffbcd4c5d610897e278080323adafb518db0732438311c1926c7c5d075",
+   "bytes": 40448,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2022_elk_b_drawing_statistics_report_o106987.xls"
+  },
+  {
+   "id": "mt-2022-deer-b-drawing-statistics-report-o106988",
+   "title": "2022 Deer B Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=106988",
+   "type": "xlsx",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:32:47Z",
+   "sha256": "e1bfaaf2ed2cbe30546d1e247c7343167f21a2fada134202c4f1bbdc4b9cd431",
+   "bytes": 41472,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2022_deer_b_drawing_statistics_report_o106988.xls"
+  },
+  {
+   "id": "mt-2022-antelope-and-antelope-b-bonus-point-drawing-statistics-o107104",
+   "title": "2022 Antelope and Antelope B Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=107104",
+   "type": "xlsx",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:32:10Z",
+   "sha256": "36602c1fe50bbfb86366e29fb8a1281dae062a81f4407d55c79b8df2fcaa807e",
+   "bytes": 184832,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2022_antelope_and_antelope_b_bonus_point_drawing_statistics_o107104.xls"
+  },
+  {
+   "id": "mt-2022-deer-b-bonus-point-drawing-statistics-o107105",
+   "title": "2022 Deer B Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=107105",
+   "type": "xlsx",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:32:49Z",
+   "sha256": "f7e35fbfdaa97be195a311cfddafe2b718f7701ce9942e04282ea45d35d8ca5c",
+   "bytes": 134144,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2022_deer_b_bonus_point_drawing_statistics_o107105.xls"
+  },
+  {
+   "id": "mt-2022-elk-b-bonus-points-drawing-statistics-report-o107106",
+   "title": "2022 Elk B Bonus Points Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=107106",
+   "type": "xlsx",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:33:18Z",
+   "sha256": "3bc732e10381ff993c7e9b8231a381aa3d0967cda74a2232de1d965f10ddccda",
+   "bytes": 150528,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2022_elk_b_bonus_points_drawing_statistics_report_o107106.xls"
+  },
+  {
+   "id": "mt-2022-bison-drawing-statistics-report-o107570",
+   "title": "2022 Bison Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=107570",
+   "type": "xlsx",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:34:19Z",
+   "sha256": "da25f1a93670af2f6f68aeb478e2f2fb6bc2b8df21e827f588b3eb16e5ad84af",
+   "bytes": 24064,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2022_bison_drawing_statistics_report_o107570.xls"
+  },
+  {
+   "id": "mt-2023-nr-combo-pp-stats-o108844",
+   "title": "2023 NR Combo PP Stats",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=108844",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-04-24",
+   "last_fetched": "2026-12-24T00:34:15Z",
+   "sha256": "093c06bbe8b69a5a93101b30e3c4d28aaee32c35483f28c32c834dee7d99800a",
+   "bytes": 96991,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2023_nr_combo_pp_stats_o108844.pdf"
+  },
+  {
+   "id": "mt-2023-deer-permit-bonus-point-drawing-statistics-report-o108845",
+   "title": "2023 Deer Permit Bonus Point Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=108845",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-04-24",
+   "last_fetched": "2026-12-24T00:32:51Z",
+   "sha256": "c2f913924d703308053d67f1d1f337460a1fa4eafc64910982e097e5fdcdc817",
+   "bytes": 546706,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2023_deer_permit_bonus_point_drawing_statistics_report_o108845.pdf"
+  },
+  {
+   "id": "mt-2023-deer-permit-drawing-statistics-report-o108846",
+   "title": "2023 Deer Permit Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=108846",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-04-24",
+   "last_fetched": "2026-12-24T00:32:53Z",
+   "sha256": "f6bb3bdca00012e014813ffffb4a90599d425044dd570eb14f5b7784ff89b900",
+   "bytes": 169178,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2023_deer_permit_drawing_statistics_report_o108846.pdf"
+  },
+  {
+   "id": "mt-2023-elk-permit-bonus-point-drawing-statistics-report-o108847",
+   "title": "2023 Elk Permit Bonus Point Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=108847",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-04-24",
+   "last_fetched": "2026-12-24T00:33:20Z",
+   "sha256": "c2a65c4eb775f2bf49ccbfc9737f7ed690ad2819e2d39541b5c36bea86e0ed75",
+   "bytes": 878552,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2023_elk_permit_bonus_point_drawing_statistics_report_o108847.pdf"
+  },
+  {
+   "id": "mt-2023-goat-drawing-statistics-report-o109076",
+   "title": "2023 Goat Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=109076",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-05-24",
+   "last_fetched": "2026-12-24T00:33:46Z",
+   "sha256": "36a395c015ea0bc357af6e4d438f67782800ecef646883ed4ccf1cf23e138f77",
+   "bytes": 169603,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2023_goat_drawing_statistics_report_o109076.pdf"
+  },
+  {
+   "id": "mt-2023-goat-detailed-bonus-point-drawing-statistics-report-o109077",
+   "title": "2023 Goat Detailed Bonus Point Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=109077",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-05-24",
+   "last_fetched": "2026-12-24T00:33:47Z",
+   "sha256": "19ef96f549525e01fd662e24d73336c5e3badbf9d36822e5b1fbbc7af693145a",
+   "bytes": 729855,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2023_goat_detailed_bonus_point_drawing_statistics_report_o109077.pdf"
+  },
+  {
+   "id": "mt-2023-moose-drawing-statistics-report-o109078",
+   "title": "2023 Moose Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=109078",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-05-24",
+   "last_fetched": "2026-12-24T00:33:58Z",
+   "sha256": "83b1e2be503ecc45073f0336f071798b9b314c6fb932ccf53099652455d8a6a6",
+   "bytes": 273423,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2023_moose_drawing_statistics_report_o109078.pdf"
+  },
+  {
+   "id": "mt-2023-moose-detailed-bonus-point-drawing-statistics-report-o109079",
+   "title": "2023 Moose Detailed Bonus Point Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=109079",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-05-24",
+   "last_fetched": "2026-12-24T00:34:00Z",
+   "sha256": "66022caffb4729f9ea4ff4789f540dbc76f742344bc176d98bf3e7b43eb2a7e9",
+   "bytes": 1567868,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2023_moose_detailed_bonus_point_drawing_statistics_report_o109079.pdf"
+  },
+  {
+   "id": "mt-2023-sheep-drawing-statistics-report-o109080",
+   "title": "2023 Sheep Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=109080",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-05-24",
+   "last_fetched": "2026-12-24T00:34:28Z",
+   "sha256": "3c3cfc8def1ef7715820e641fea28ee851e42330e9acf3aaa3f361875088e5a1",
+   "bytes": 182457,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2023_sheep_drawing_statistics_report_o109080.pdf"
+  },
+  {
+   "id": "mt-2023-sheep-detailed-bonus-point-drawing-statistics-report-o109081",
+   "title": "2023 Sheep Detailed Bonus Point Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=109081",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-05-24",
+   "last_fetched": "2026-12-24T00:34:30Z",
+   "sha256": "8fdf54974425f8469463a41e893d83da2955bc3bbc34a67c94412ac6fba52e70",
+   "bytes": 733756,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2023_sheep_detailed_bonus_point_drawing_statistics_report_o109081.pdf"
+  },
+  {
+   "id": "mt-2023-bison-drawing-statistics-report-o109082",
+   "title": "2023 Bison Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=109082",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-05-24",
+   "last_fetched": "2026-12-24T00:34:21Z",
+   "sha256": "c1a22cae4fee82782e9a2ca4c51fffb41c3bb545125bc3924cdb6aa796635320",
+   "bytes": 122339,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2023_bison_drawing_statistics_report_o109082.pdf"
+  },
+  {
+   "id": "mt-2023-antelope-900-archery-drawing-statistics-report-o109339",
+   "title": "2023 Antelope 900 Archery Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=109339",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-06-19",
+   "last_fetched": "2026-12-24T00:32:12Z",
+   "sha256": "ca3fbcdc63a80f07f63617ca282e0600933f54c4342642335f07d4a70d6a8c23",
+   "bytes": 104907,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2023_antelope_900_archery_drawing_statistics_report_o109339.pdf"
+  },
+  {
+   "id": "mt-2023-deer-b-detailed-bonus-point-drawing-statistics-o109340",
+   "title": "2023 Deer B Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=109340",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-06-21",
+   "last_fetched": "2026-12-24T00:32:55Z",
+   "sha256": "698d47ea08a68799acef82269b7915106d7ec91c5e27247e8f29b2e4a64540fe",
+   "bytes": 622083,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2023_deer_b_detailed_bonus_point_drawing_statistics_o109340.pdf"
+  },
+  {
+   "id": "mt-2023-deer-b-drawing-statistics-report-o109341",
+   "title": "2023 Deer B Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=109341",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-06-21",
+   "last_fetched": "2026-12-24T00:32:56Z",
+   "sha256": "b83aa08735342e4ea5025b733f0235876cf7cc03fbd45f1e9ee3cb72998bdf0e",
+   "bytes": 285629,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2023_deer_b_drawing_statistics_report_o109341.pdf"
+  },
+  {
+   "id": "mt-2023-elk-b-detailed-bonus-point-drawing-statistics-o109342",
+   "title": "2023 Elk B Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=109342",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-06-21",
+   "last_fetched": "2026-12-24T00:33:22Z",
+   "sha256": "187964b4c5ffab45771aded9e6043603af6e4da495e83c96f456cf17e4679c17",
+   "bytes": 716886,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2023_elk_b_detailed_bonus_point_drawing_statistics_o109342.pdf"
+  },
+  {
+   "id": "mt-2023-elk-b-drawing-statistics-report-o109343",
+   "title": "2023 Elk B Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=109343",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-06-19",
+   "last_fetched": "2026-12-24T00:33:24Z",
+   "sha256": "251d9cea218ce09c33534b401607db7689fba0db783cf0a6a1aba0a8cff3a8b0",
+   "bytes": 264309,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2023_elk_b_drawing_statistics_report_o109343.pdf"
+  },
+  {
+   "id": "mt-2023-elk-permit-drawing-statistics-report-o109344",
+   "title": "2023 Elk Permit Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=109344",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-06-21",
+   "last_fetched": "2026-12-24T00:33:25Z",
+   "sha256": "77eb2171c46a64e27d46959293dd0e424cb846128fa9fb00e59a07768c05879a",
+   "bytes": 192112,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2023_elk_permit_drawing_statistics_report_o109344.pdf"
+  },
+  {
+   "id": "mt-2023-antelope-b-detailed-bonus-point-drawing-statistics-o109599",
+   "title": "2023 Antelope B Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=109599",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-08-09",
+   "last_fetched": "2026-12-24T00:32:14Z",
+   "sha256": "5aa3078fb91e9fe4060b443d653aa5d7d29755c4f2516f368b1058b9a53c79f8",
+   "bytes": 368690,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2023_antelope_b_detailed_bonus_point_drawing_statistics_o109599.pdf"
+  },
+  {
+   "id": "mt-2023-antelope-b-drawing-statistics-report-o109600",
+   "title": "2023 Antelope B Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=109600",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-08-09",
+   "last_fetched": "2026-12-24T00:32:16Z",
+   "sha256": "5e6d49a0a2212d773a15f8025696c61751a5f7e560d4f6964c01b5c77e51d11c",
+   "bytes": 102798,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2023_antelope_b_drawing_statistics_report_o109600.pdf"
+  },
+  {
+   "id": "mt-2023-antelope-detailed-bonus-point-drawing-statistics-o109601",
+   "title": "2023 Antelope Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=109601",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-08-09",
+   "last_fetched": "2026-12-24T00:32:18Z",
+   "sha256": "bd3b50c1ec1eed1acef5c63f41655d85e422d41b08ac66535e7b2317442524ba",
+   "bytes": 635495,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2023_antelope_detailed_bonus_point_drawing_statistics_o109601.pdf"
+  },
+  {
+   "id": "mt-2023-antelope-drawing-statistics-report-o109602",
+   "title": "2023 Antelope Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=109602",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-08-09",
+   "last_fetched": "2026-12-24T00:32:20Z",
+   "sha256": "b4a1759fef2d3015ef09c1991f2b0f590da9da415dc3dc29addd8af85b78df08",
+   "bytes": 150540,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2023_antelope_drawing_statistics_report_o109602.pdf"
+  },
+  {
+   "id": "mt-2023-antelope-900-20-archery-detailed-bonus-point-drawing-statistic",
+   "title": "2023 Antelope 900-20 Archery Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=109807",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-09-13",
+   "last_fetched": "2026-12-24T00:32:22Z",
+   "sha256": "9017380ca87610ad2a4cbd501b928380e5c346cffa7caff229b3ecb40fca3d76",
+   "bytes": 92550,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2023_antelope_900_20_archery_detailed_bonus_point_drawing_statistics_o109807.pdf"
+  },
+  {
+   "id": "mt-2024-deer-permit-detailed-bonus-point-drawing-statistics-o110883",
+   "title": "2024 Deer Permit Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=110883",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-04-18",
+   "last_fetched": "2026-12-24T00:32:58Z",
+   "sha256": "9534983cd3d53eeb90d7ad76aba48e35b528930622ed65d3a84465935e449b33",
+   "bytes": 323159,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2024_deer_permit_detailed_bonus_point_drawing_statistics_o110883.pdf"
+  },
+  {
+   "id": "mt-2024-deer-permit-drawing-statistics-report-o110884",
+   "title": "2024 Deer Permit Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=110884",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-04-18",
+   "last_fetched": "2026-12-24T00:33:00Z",
+   "sha256": "59ef6bbfbc73bfda89fcab26306d003d0478e23aa2e4278aefb2b313d9f0d4b4",
+   "bytes": 96380,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2024_deer_permit_drawing_statistics_report_o110884.pdf"
+  },
+  {
+   "id": "mt-2024-elk-permit-detailed-bonus-point-drawing-statistics-o110885",
+   "title": "2024 Elk Permit Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=110885",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-04-18",
+   "last_fetched": "2026-12-24T00:33:27Z",
+   "sha256": "637411951be8552311dd7f5f35f4348efa24ac7cbcccfb4e4121bcf4f3de9991",
+   "bytes": 445281,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2024_elk_permit_detailed_bonus_point_drawing_statistics_o110885.pdf"
+  },
+  {
+   "id": "mt-2024-elk-permit-drawing-statistics-report-o110886",
+   "title": "2024 Elk Permit Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=110886",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-04-18",
+   "last_fetched": "2026-12-24T00:33:29Z",
+   "sha256": "8f1e30cab0ad5af14236c20b929789541d6fdf965d453e6d4065b7602a219817",
+   "bytes": 104083,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2024_elk_permit_drawing_statistics_report_o110886.pdf"
+  },
+  {
+   "id": "mt-2024-nr-combination-preference-point-statistics-o110887",
+   "title": "2024 NR Combination Preference Point Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=110887",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-04-18",
+   "last_fetched": "2026-12-24T00:34:17Z",
+   "sha256": "cd3fbcff5c73cb1d23cb1d2e961ba52abcad54c24a4e244f2f9b22966fa1cca7",
+   "bytes": 73714,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2024_nr_combination_preference_point_statistics_o110887.pdf"
+  },
+  {
+   "id": "mt-2024-bison-drawing-statistics-report-o110963",
+   "title": "2024 Bison Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=110963",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-05-09",
+   "last_fetched": "2026-12-24T00:34:23Z",
+   "sha256": "f2eea20d8fa0a09ffa11e68d7c404289bf5dfb773c4730ba87d26f6a412644d7",
+   "bytes": 121118,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2024_bison_drawing_statistics_report_o110963.pdf"
+  },
+  {
+   "id": "mt-2024-goat-detailed-bonus-point-drawing-statistics-o110964",
+   "title": "2024 Goat Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=110964",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-05-09",
+   "last_fetched": "2026-12-24T00:33:49Z",
+   "sha256": "74a0d411c654a1b7242aa525b7f4fbcffc5ba7e9eacdc4410b6d2b32cd112554",
+   "bytes": 752649,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2024_goat_detailed_bonus_point_drawing_statistics_o110964.pdf"
+  },
+  {
+   "id": "mt-2024-goat-drawing-statistics-report-o110965",
+   "title": "2024 Goat Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=110965",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-05-09",
+   "last_fetched": "2026-12-24T00:33:51Z",
+   "sha256": "a220392502b69d5d9e952c12b1d2c74ca97f1ac0b31abb7530c6730131288378",
+   "bytes": 165266,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2024_goat_drawing_statistics_report_o110965.pdf"
+  },
+  {
+   "id": "mt-2024-moose-detailed-bonus-point-drawing-statistics-o110966",
+   "title": "2024 Moose Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=110966",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-05-09",
+   "last_fetched": "2026-12-24T00:34:03Z",
+   "sha256": "4bf76ff4ed7a5ec00b127cadea5edf53cabf932adb6f394a13b0ec1ae00d86c7",
+   "bytes": 1660198,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2024_moose_detailed_bonus_point_drawing_statistics_o110966.pdf"
+  },
+  {
+   "id": "mt-2024-moose-drawing-statistics-report-o110967",
+   "title": "2024 Moose Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=110967",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-05-09",
+   "last_fetched": "2026-12-24T00:34:05Z",
+   "sha256": "4ab16ec65c459282d255f04305895657d394580831aee5d331a83725462a70c3",
+   "bytes": 266557,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2024_moose_drawing_statistics_report_o110967.pdf"
+  },
+  {
+   "id": "mt-2024-sheep-detailed-bonus-point-drawing-statistics-o110968",
+   "title": "2024 Sheep Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=110968",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-05-09",
+   "last_fetched": "2026-12-24T00:34:33Z",
+   "sha256": "f480ef60a7efb89d6d65f717a6da968909a5aee4dc16d73fb2f8759146a6249b",
+   "bytes": 788042,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2024_sheep_detailed_bonus_point_drawing_statistics_o110968.pdf"
+  },
+  {
+   "id": "mt-2024-sheep-drawing-statistics-report-o110969",
+   "title": "2024 Sheep Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=110969",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-05-09",
+   "last_fetched": "2026-12-24T00:34:35Z",
+   "sha256": "06fab125c27f8f80eb2edd313812c39eef522ac2a2aa9f5e4769a4ee732dc515",
+   "bytes": 182997,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2024_sheep_drawing_statistics_report_o110969.pdf"
+  },
+  {
+   "id": "mt-2024-antelope-900-20-archery-detailed-bonus-point-drawing-statistic",
+   "title": "2024 Antelope 900-20 Archery Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=111141",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-06-18",
+   "last_fetched": "2026-12-24T00:32:23Z",
+   "sha256": "f84e5980acf553057ddf1cab865314d04231bb8e8e883ccc96a933b3dac6512a",
+   "bytes": 88402,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2024_antelope_900_20_archery_detailed_bonus_point_drawing_statistics_o111141.pdf"
+  },
+  {
+   "id": "mt-2024-antelope-900-20-archery-drawing-statistics-report-o111142",
+   "title": "2024 Antelope 900-20 Archery Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=111142",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-06-18",
+   "last_fetched": "2026-12-24T00:32:25Z",
+   "sha256": "5751ce12a120b3a7caa89d1e5bfb35875d17c98e06abcffe4a0196c59da93043",
+   "bytes": 106841,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2024_antelope_900_20_archery_drawing_statistics_report_o111142.pdf"
+  },
+  {
+   "id": "mt-2024-deer-b-detailed-bonus-point-drawing-statistics-o111143",
+   "title": "2024 Deer B Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=111143",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-06-18",
+   "last_fetched": "2026-12-24T00:33:02Z",
+   "sha256": "f56a4d5b68e90c39f1997c295c272ab7bca9bd3dbde320b050a5a180441f92a1",
+   "bytes": 382662,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2024_deer_b_detailed_bonus_point_drawing_statistics_o111143.pdf"
+  },
+  {
+   "id": "mt-2024-deer-b-drawing-statistics-report-o111144",
+   "title": "2024 Deer B Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=111144",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-06-18",
+   "last_fetched": "2026-12-24T00:33:04Z",
+   "sha256": "788f28aa7aef5130d85d7fc414d45c7019aa92fd17dbfdc552077ddab745c921",
+   "bytes": 177991,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2024_deer_b_drawing_statistics_report_o111144.pdf"
+  },
+  {
+   "id": "mt-2024-elk-b-detailed-bonus-point-drawing-statistics-o111145",
+   "title": "2024 Elk B Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=111145",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-06-18",
+   "last_fetched": "2026-12-24T00:33:31Z",
+   "sha256": "46c74c49ad566504ab972d89332df7e636c882a2d3d6f2b03c5f5edf0b90aa19",
+   "bytes": 442101,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2024_elk_b_detailed_bonus_point_drawing_statistics_o111145.pdf"
+  },
+  {
+   "id": "mt-2024-elk-b-drawing-statistics-report-o111146",
+   "title": "2024 Elk B Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=111146",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-06-18",
+   "last_fetched": "2026-12-24T00:33:33Z",
+   "sha256": "df49c648cbff216186d24e99f448cebb734e872ebaa094771e71fba94b737bff",
+   "bytes": 169862,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2024_elk_b_drawing_statistics_report_o111146.pdf"
+  },
+  {
+   "id": "mt-2024-antelope-drawing-statistics-report-o111316",
+   "title": "2024 Antelope Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=111316",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-08-07",
+   "last_fetched": "2026-12-24T00:32:27Z",
+   "sha256": "86f2e19f49d47b9f2be95e4d138d61acbdd25bcd8a9dd2783f9c34b70c068f60",
+   "bytes": 210571,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2024_antelope_drawing_statistics_report_o111316.pdf"
+  },
+  {
+   "id": "mt-2024-antelope-detailed-bonus-point-drawing-statistics-o111317",
+   "title": "2024 Antelope Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=111317",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-08-07",
+   "last_fetched": "2026-12-24T00:32:29Z",
+   "sha256": "d3e0c1d3e76b4ed6a05ee8122f4adf82a988ececef101019933c08e9de86ce47",
+   "bytes": 672328,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2024_antelope_detailed_bonus_point_drawing_statistics_o111317.pdf"
+  },
+  {
+   "id": "mt-2024-antelope-b-drawing-statistics-report-o111318",
+   "title": "2024 Antelope B Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=111318",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-08-07",
+   "last_fetched": "2026-12-24T00:32:31Z",
+   "sha256": "3135fea818949f397ca8e8fb5c71c40cb326f045c84f74973e4d6f9f4e0d37e5",
+   "bytes": 175971,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2024_antelope_b_drawing_statistics_report_o111318.pdf"
+  },
+  {
+   "id": "mt-2024-antelope-b-detailed-bonus-point-drawing-statistics-o111319",
+   "title": "2024 Antelope B Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=111319",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-08-07",
+   "last_fetched": "2026-12-24T00:32:32Z",
+   "sha256": "6f6b43d963c8c2c7b7e0802e907bcbe6b56c8f15b681300231254e1cbe09155a",
+   "bytes": 390006,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2024_antelope_b_detailed_bonus_point_drawing_statistics_o111319.pdf"
+  },
+  {
+   "id": "mt-2025-nr-combination-preference-point-statistics-o112967",
+   "title": "2025 NR Combination Preference Point Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=112967",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-04-17",
+   "last_fetched": "2026-12-24T00:34:18Z",
+   "sha256": "2a848f0c28270be17fdc21f214fac989560d802856f023e79bd1b7515185d036",
+   "bytes": 101102,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_nr_combination_preference_point_statistics_o112967.pdf"
+  },
+  {
+   "id": "mt-2025-deer-permit-detailed-bonus-point-drawing-statistics-o112968",
+   "title": "2025 Deer Permit Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=112968",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-04-16",
+   "last_fetched": "2026-12-24T00:33:06Z",
+   "sha256": "8cea466fdd50c2ecf84e74946cd090777872087a35e0aa2ce7186b041c4e6362",
+   "bytes": 589991,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_deer_permit_detailed_bonus_point_drawing_statistics_o112968.pdf"
+  },
+  {
+   "id": "mt-2025-deer-permit-drawing-statistics-report-o112969",
+   "title": "2025 Deer Permit Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=112969",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-04-17",
+   "last_fetched": "2026-12-24T00:33:07Z",
+   "sha256": "ab144fc323d62e89f60bab8d44e55abd5f52dd4e1fb0f0ef9230dedf4e58a2bf",
+   "bytes": 58601,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_deer_permit_drawing_statistics_report_o112969.pdf"
+  },
+  {
+   "id": "mt-2025-elk-permit-detailed-bonus-point-drawing-statistics-o112970",
+   "title": "2025 Elk Permit Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=112970",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-04-17",
+   "last_fetched": "2026-12-24T00:33:35Z",
+   "sha256": "677ac625994dd5646b2da7d14acd9530bd3c2350028658bdad6248dba2fbad19",
+   "bytes": 832816,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_elk_permit_detailed_bonus_point_drawing_statistics_o112970.pdf"
+  },
+  {
+   "id": "mt-2025-elk-permit-drawing-statistics-report-o112971",
+   "title": "2025 Elk Permit Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=112971",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-04-17",
+   "last_fetched": "2026-12-24T00:33:36Z",
+   "sha256": "227866d6e079cd19edc8f5cb5b42b3e12551a2c7cae43f9d915167b616a5f802",
+   "bytes": 66075,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_elk_permit_drawing_statistics_report_o112971.pdf"
+  },
+  {
+   "id": "mt-2025-bighorn-sheep-detailed-bonus-point-drawing-statistics-o113048",
+   "title": "2025 Bighorn Sheep Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=113048",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-05-07",
+   "last_fetched": "2026-12-24T00:34:37Z",
+   "sha256": "fa7445ae78c04311a5893c03ea3989eb30b8bcc5eeab499fe6f2b42d5cf4f160",
+   "bytes": 712121,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_bighorn_sheep_detailed_bonus_point_drawing_statistics_o113048.pdf"
+  },
+  {
+   "id": "mt-2025-bighorn-sheep-drawing-statistics-report-o113049",
+   "title": "2025 Bighorn Sheep Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=113049",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-05-07",
+   "last_fetched": "2026-12-24T00:34:38Z",
+   "sha256": "78b5aff26f4b7a0a2e160850f9f0d0469cf9e03ca9d8f854179ca027e0b279c5",
+   "bytes": 153440,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_bighorn_sheep_drawing_statistics_report_o113049.pdf"
+  },
+  {
+   "id": "mt-2025-bison-drawing-statistics-report-o113050",
+   "title": "2025 Bison Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=113050",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-05-07",
+   "last_fetched": "2026-12-24T00:34:24Z",
+   "sha256": "d57c19040ea341b1489f9ea50efc9b27cfd380a3f99da5cf188e016d5ece89c1",
+   "bytes": 90722,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_bison_drawing_statistics_report_o113050.pdf"
+  },
+  {
+   "id": "mt-2025-moose-detailed-bonus-point-drawing-statistics-o113051",
+   "title": "2025 Moose Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=113051",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-05-07",
+   "last_fetched": "2026-12-24T00:34:07Z",
+   "sha256": "4fec7a5ec478484847e0bd51709787c9f81c4d1d33f6fe47e6702212065153c5",
+   "bytes": 1509863,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_moose_detailed_bonus_point_drawing_statistics_o113051.pdf"
+  },
+  {
+   "id": "mt-2025-moose-drawing-statistics-report-o113052",
+   "title": "2025 Moose Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=113052",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-05-07",
+   "last_fetched": "2026-12-24T00:34:09Z",
+   "sha256": "34609a055513f8b24909955012870e2b0f97c06114797374af629ac61c38831e",
+   "bytes": 239075,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_moose_drawing_statistics_report_o113052.pdf"
+  },
+  {
+   "id": "mt-2025-mountain-goat-detailed-bonus-point-drawing-statistics-o113053",
+   "title": "2025 Mountain Goat Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=113053",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-05-07",
+   "last_fetched": "2026-12-24T00:33:53Z",
+   "sha256": "cceb723335e87a30a3ffa4bf75f9d5ac12edc88e42ec4a93ffbfa294d78ae9f1",
+   "bytes": 688779,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_mountain_goat_detailed_bonus_point_drawing_statistics_o113053.pdf"
+  },
+  {
+   "id": "mt-2025-mountain-goat-drawing-statistics-report-o113054",
+   "title": "2025 Mountain Goat Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=113054",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-05-07",
+   "last_fetched": "2026-12-24T00:33:54Z",
+   "sha256": "145bd899782bb3f261d351a975e642e1254f583936379039640c9061e8056266",
+   "bytes": 136796,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_mountain_goat_drawing_statistics_report_o113054.pdf"
+  },
+  {
+   "id": "mt-2025-antelope-900-20-archery-detailed-bonus-point-drawing-statistic",
+   "title": "2025 Antelope 900-20 Archery Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=113232",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-06-16",
+   "last_fetched": "2026-12-24T00:32:34Z",
+   "sha256": "3fd09a0c77152b9536a726c85198d59a06aa527876a5a16deba2d23c5f30bbcd",
+   "bytes": 70977,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_antelope_900_20_archery_detailed_bonus_point_drawing_statistics_o113232.pdf"
+  },
+  {
+   "id": "mt-2025-antelope-900-20-archery-drawing-statistics-report-o113233",
+   "title": "2025 Antelope 900-20 Archery Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=113233",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-06-16",
+   "last_fetched": "2026-12-24T00:32:35Z",
+   "sha256": "f8a3d2a53141daa6c05db1c1a58ccf231fbad7661785927199c0d134898104c2",
+   "bytes": 78716,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_antelope_900_20_archery_drawing_statistics_report_o113233.pdf"
+  },
+  {
+   "id": "mt-2025-deer-b-detailed-bonus-point-drawing-statistics-o113234",
+   "title": "2025 Deer B Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=113234",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-06-16",
+   "last_fetched": "2026-12-24T00:33:10Z",
+   "sha256": "dc6f47169adb59faa3c121853416946b87cdd72c2d54d8ed3d2f0e90ba149c25",
+   "bytes": 623294,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_deer_b_detailed_bonus_point_drawing_statistics_o113234.pdf"
+  },
+  {
+   "id": "mt-2025-deer-b-drawing-statistics-report-o113235",
+   "title": "2025 Deer B Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=113235",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-06-16",
+   "last_fetched": "2026-12-24T00:33:11Z",
+   "sha256": "be8990b74d0bfdb3db4c26a1d5e60169f2c309780d2094e1f3925a57720393b8",
+   "bytes": 249617,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_deer_b_drawing_statistics_report_o113235.pdf"
+  },
+  {
+   "id": "mt-2025-elk-b-detailed-bonus-point-drawing-statistics-o113236",
+   "title": "2025 Elk B Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=113236",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-06-16",
+   "last_fetched": "2026-12-24T00:33:39Z",
+   "sha256": "bc9998b732bed9c015d09bcbeefe734ae7223d9347044f8e1d62d0ad05e71b57",
+   "bytes": 722031,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_elk_b_detailed_bonus_point_drawing_statistics_o113236.pdf"
+  },
+  {
+   "id": "mt-2025-elk-b-drawing-statistics-report-o113237",
+   "title": "2025 Elk B Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=113237",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-06-16",
+   "last_fetched": "2026-12-24T00:33:40Z",
+   "sha256": "d8b7bbbcd324c69172398b8109cbf83f3e926842d9fb14a7501f2721d9007a8c",
+   "bytes": 228530,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_elk_b_drawing_statistics_report_o113237.pdf"
+  },
+  {
+   "id": "mt-2025-antelope-b-detailed-bonus-point-drawing-statistics-o113583",
+   "title": "2025 Antelope B Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=113583",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-08-06",
+   "last_fetched": "2026-12-24T00:32:37Z",
+   "sha256": "18cc03c697ccc0065bcfa59431383ddb068c6ceb190f970570fa93f5daff6919",
+   "bytes": 355743,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_antelope_b_detailed_bonus_point_drawing_statistics_o113583.pdf"
+  },
+  {
+   "id": "mt-2025-antelope-b-drawing-statistics-report-o113584",
+   "title": "2025 Antelope B Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=113584",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-08-06",
+   "last_fetched": "2026-12-24T00:32:39Z",
+   "sha256": "43bc51c3149b71ebd08a7030dc5ca75829d3c81838b6fb31c35f7ae3a864610b",
+   "bytes": 144695,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_antelope_b_drawing_statistics_report_o113584.pdf"
+  },
+  {
+   "id": "mt-2025-antelope-detailed-bonus-point-drawing-statistics-o113585",
+   "title": "2025 Antelope Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=113585",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-08-06",
+   "last_fetched": "2026-12-24T00:32:41Z",
+   "sha256": "658c499bd34461d589c6b74fea6341712a66437106dbaa96e0bc9b2266690e5b",
+   "bytes": 636501,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_antelope_detailed_bonus_point_drawing_statistics_o113585.pdf"
+  },
+  {
+   "id": "mt-2025-antelope-drawing-statistics-report-o113586",
+   "title": "2025 Antelope Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=113586",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-08-06",
+   "last_fetched": "2026-12-24T00:32:43Z",
+   "sha256": "b51bf7126503ac9bf38eaf0368e60ecd1a57e0df659bb4eb4a0c3eae4e037680",
+   "bytes": 181288,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_antelope_drawing_statistics_report_o113586.pdf"
+  },
+  {
+   "id": "mt-2025-limited-mountain-lion-detailed-bonus-point-drawing-statistics",
+   "title": "2025 Limited Mountain Lion Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=113587",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-08-06",
+   "last_fetched": "2026-12-04T13:30:03Z",
+   "sha256": "7b45070fbe95d01a541c883be8ebfb7a9d779964dfb84122a7f9693f7ea805e1",
+   "bytes": 139596,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_limited_mountain_lion_detailed_bonus_point_drawing_statistics.pdf"
+  },
+  {
+   "id": "mt-2025-limited-mountain-lion-drawing-statistics-report",
+   "title": "2025 Limited Mountain Lion Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=113588",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-08-06",
+   "last_fetched": "2026-12-04T13:30:05Z",
+   "sha256": "c87cb4532b6c1de1cde5cfdc9ed28b69eef6cc653d943ac1d73ae9ffbbf71e6d",
+   "bytes": 146844,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_limited_mountain_lion_drawing_statistics_report.pdf"
+  },
+  {
+   "id": "mt-2025-hb175-report",
+   "title": "2025 HB 175 Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=114083",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-04-24",
+   "last_fetched": "2026-12-04T13:33:19Z",
+   "sha256": "909fed2120aae63efcc7cf7616cc18003dd30addb16273ea68b9f12648cc0b92",
+   "bytes": 865055,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_hb175_report.pdf"
+  },
+  {
+   "id": "mt-2025-mountain-goat-horn-measurements",
+   "title": "2025 Mountain Goat Horn Measurements (Montana Fish, Wildlife & Parks)",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=114625",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-12-10",
+   "last_fetched": "2026-12-04T13:58:34Z",
+   "sha256": "f4410dd8aa5e6cc0f859f991914e91c1a1cc9e8a0ad5d4f10b5ad5ca95996177",
+   "bytes": 69258,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_mountain_goat_horn_measurements.pdf"
+  },
+  {
+   "id": "mt-2025-bighorn-sheep-horn-measurements",
+   "title": "2025 Bighorn Sheep Horn Measurements (Montana Fish, Wildlife & Parks, 2025 Bighorn Sheep Measurements)",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=114626",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-12-09",
+   "last_fetched": "2026-12-04T13:58:32Z",
+   "sha256": "3dd1f0f4ec317db3ebbb863c5bd222866d43027e24c9174e8590545ad4df2e42",
+   "bytes": 69568,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_bighorn_sheep_horn_measurements.pdf"
+  },
+  {
+   "id": "mt-2026-black-bear-permit-detailed-bonus-point-drawing-statistics",
+   "title": "2026 Black Bear Permit Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116049",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-04-03",
+   "last_fetched": "2026-12-04T13:29:56Z",
+   "sha256": "a1e9fda82b1f7c53393fc17ddb46ff7150005ed9439185d70819ad4fa0c41e18",
+   "bytes": 61495,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_black_bear_permit_detailed_bonus_point_drawing_statistics.pdf"
+  },
+  {
+   "id": "mt-2026-black-bear-permit-drawing-statistics-report",
+   "title": "2026 Black Bear Permit Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116050",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-04-03",
+   "last_fetched": "2026-12-04T13:29:58Z",
+   "sha256": "197aeeb17ef4bae757b33ba14f65a975f7c45d44099503cc490f34f2d8a45452",
+   "bytes": 71878,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_black_bear_permit_drawing_statistics_report.pdf"
+  },
+  {
+   "id": "mt-2026-nonresident-spring-hound-drawing-statistics-report",
+   "title": "2026 Nonresident Spring Hound Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116051",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-04-03",
+   "last_fetched": "2026-12-04T13:30:00Z",
+   "sha256": "8170c19a5f17b8da9376d175dce0c99022596e52af0a1ade9ecbfbbdbc38ede0",
+   "bytes": 81161,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_nonresident_spring_hound_drawing_statistics_report.pdf"
+  },
+  {
+   "id": "mt-2026-deer-permit-detailed-bonus-point-drawing-statistics",
+   "title": "2026 Deer Permit Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116128",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-04-17",
+   "last_fetched": "2026-12-04T13:29:24Z",
+   "sha256": "e3b06d619682990f34f1a15ea55d50c7e4bd88ee72021ba1251f1cc0b946ecaf",
+   "bytes": 328286,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_deer_permit_detailed_bonus_point_drawing_statistics.pdf"
+  },
+  {
+   "id": "mt-2026-deer-permit-drawing-statistics-report",
+   "title": "2026 Deer Permit Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116129",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-04-17",
+   "last_fetched": "2026-12-04T13:29:26Z",
+   "sha256": "f8fd0db07f64d1d72388f656712ef6914418aff8c51e4cfb4903ca7d8bd97b6a",
+   "bytes": 106294,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_deer_permit_drawing_statistics_report.pdf"
+  },
+  {
+   "id": "mt-2026-elk-permit-detailed-bonus-point-drawing-statistics",
+   "title": "2026 Elk Permit Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116130",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-04-17",
+   "last_fetched": "2026-12-04T13:29:18Z",
+   "sha256": "5ac2b4227d1516fadeb91aabade8526ddee40f5f9ee8015c41f2f9b95f54f3f3",
+   "bytes": 452017,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_elk_permit_detailed_bonus_point_drawing_statistics.pdf"
+  },
+  {
+   "id": "mt-2026-elk-permit-drawing-statistics-report",
+   "title": "2026 Elk Permit Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116131",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-04-17",
+   "last_fetched": "2026-12-04T13:29:00Z",
+   "sha256": "48f144093ca139c154f31da73161e68273859b1d01a938f3481b81d3e1e1a2bb",
+   "bytes": 67563,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_elk_permit_drawing_statistics_report.pdf"
+  },
+  {
+   "id": "mt-2026-nr-combination-preference-point-statistics",
+   "title": "2026 NR Combination Preference Point Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116132",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-04-17",
+   "last_fetched": "2026-12-04T13:29:53Z",
+   "sha256": "201fed84651a9787bfcdde01e570ef362c90d9795e8ff81ca54f41b476fbbb4f",
+   "bytes": 101044,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_nr_combination_preference_point_statistics.pdf"
+  },
+  {
+   "id": "mt-2026-bighorn-sheep-detailed-bonus-point-drawing-statistics",
+   "title": "2026 Bighorn Sheep Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116345",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-11",
+   "last_fetched": "2026-12-04T13:29:50Z",
+   "sha256": "a97fe4d3494a3e63a7d08486fa054eb1eb3f7ad7d9ccce9b1de120ccd4fbcf7d",
+   "bytes": 339058,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_bighorn_sheep_detailed_bonus_point_drawing_statistics.pdf"
+  },
+  {
+   "id": "mt-2026-bighorn-sheep-drawing-statistics-report",
+   "title": "2026 Bighorn Sheep Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116346",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-11",
+   "last_fetched": "2026-12-04T13:29:52Z",
+   "sha256": "2613fa7dcbe27424c03b29404dc215a19dd8389293be35dfd4d7a4952f2cd438",
+   "bytes": 103626,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_bighorn_sheep_drawing_statistics_report.pdf"
+  },
+  {
+   "id": "mt-2026-bison-drawing-statistics-report",
+   "title": "2026 Bison Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116347",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-11",
+   "last_fetched": "2026-12-04T13:29:55Z",
+   "sha256": "d4817ff6e57d07feb660bd352908adddd7381186e7e500bc71f7e49d9bf60e57",
+   "bytes": 76607,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_bison_drawing_statistics_report.pdf"
+  },
+  {
+   "id": "mt-2026-moose-drawing-statistics-report",
+   "title": "2026 Moose Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116351",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-11",
+   "last_fetched": "2026-12-04T13:29:46Z",
+   "sha256": "5f7c8e1f8bffe40a25903cc5dff74c86cc213f8bc427f022bab82172cf032f6e",
+   "bytes": 145722,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_moose_drawing_statistics_report.pdf"
+  },
+  {
+   "id": "mt-2026-mountain-goat-detailed-bonus-point-drawing-statistics",
+   "title": "2026 Mountain Goat Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116352",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-11",
+   "last_fetched": "2026-12-04T13:29:42Z",
+   "sha256": "1757e3c04b1727250aa5008887517ad8aa54922b3ce774a4b232e60c8a995b1c",
+   "bytes": 358252,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_mountain_goat_detailed_bonus_point_drawing_statistics.pdf"
+  },
+  {
+   "id": "mt-2026-mountain-goat-drawing-statistics-report",
+   "title": "2026 Mountain Goat Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116353",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-11",
+   "last_fetched": "2026-12-04T13:29:44Z",
+   "sha256": "6e6c4fbd90d5d0496b680b3599788cdecbc2209ee039b816f25799b3a86ef0c8",
+   "bytes": 94763,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_mountain_goat_drawing_statistics_report.pdf"
+  },
+  {
+   "id": "mt-2026-moose-detailed-bonus-point-drawing-statistics",
+   "title": "2026 Moose Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116359",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-11",
+   "last_fetched": "2026-12-04T13:29:48Z",
+   "sha256": "7b533aba167264c11e907a905ec02d6cbca935d6d088b99c060a5e73943fbfd8",
+   "bytes": 774051,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_moose_detailed_bonus_point_drawing_statistics.pdf"
+  },
+  {
+   "id": "mt-2026-swan-detailed-bonus-point-drawing-statistics",
+   "title": "2026 Swan Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116765",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-06-15",
+   "last_fetched": "2026-12-04T13:59:24Z",
+   "sha256": "e1aaa3f571064a092b62d91a49ecd926a54799b1133a0127e52d96ae221a60a2",
+   "bytes": 43254,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_swan_detailed_bonus_point_drawing_statistics.pdf"
+  },
+  {
+   "id": "mt-2026-deer-b-drawing-statistics-report",
+   "title": "2026 Deer B Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116766",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-06-12",
+   "last_fetched": "2026-12-04T13:29:28Z",
+   "sha256": "d364bf6ac303bb38f2bacc45642bbf277219b9c97f341f35d591c763644f16dd",
+   "bytes": 240903,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_deer_b_drawing_statistics_report.pdf"
+  },
+  {
+   "id": "mt-2026-elk-b-drawing-statistics-report",
+   "title": "2026 Elk B Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116767",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-06-15",
+   "last_fetched": "2026-12-04T13:29:20Z",
+   "sha256": "263ceb23e4a973a42ff72c6ba046e03ced561e61aa7b8d9c48825c1f3376b4e9",
+   "bytes": 210361,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_elk_b_drawing_statistics_report.pdf"
+  },
+  {
+   "id": "mt-2026-sandhill-crane-drawing-statistics-report",
+   "title": "2026 Sandhill Crane Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116770",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-06-16",
+   "last_fetched": "2026-12-04T13:59:21Z",
+   "sha256": "62155ab9cd76cda0e4a5946fcd74c5639b152db0cda1bda567ab6350e0a91021",
+   "bytes": 63637,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_sandhill_crane_drawing_statistics_report.pdf"
+  },
+  {
+   "id": "mt-2026-antelope-archery-only-drawing-statistics-report",
+   "title": "2026 Antelope Archery Only Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116771",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-06-16",
+   "last_fetched": "2026-12-04T13:29:32Z",
+   "sha256": "3bb0568a7c8df5e3d38c40e1b849d0059c1f4858ec45e147952df8cbc92c3cdc",
+   "bytes": 51388,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_antelope_archery_only_drawing_statistics_report.pdf"
+  },
+  {
+   "id": "mt-2026-swan-drawing-statistics-report",
+   "title": "2026 Swan Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116772",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-06-16",
+   "last_fetched": "2026-12-04T13:59:22Z",
+   "sha256": "5c551d28ca0ce382341dbcb7c38d102928ad21d3b12122c3daa47829b247f1dc",
+   "bytes": 51994,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_swan_drawing_statistics_report.pdf"
+  },
+  {
+   "id": "mt-2026-antelope-archery-only-detailed-bonus-point-drawing-statistics",
+   "title": "2026 Antelope Archery Only Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116773",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-06-16",
+   "last_fetched": "2026-12-04T13:29:33Z",
+   "sha256": "7af4ee7f19f0c9f33b5cae4f55c18436f9f275665e6cb50b203e4c88450825fd",
+   "bytes": 50099,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_antelope_archery_only_detailed_bonus_point_drawing_statistics.pdf"
+  },
+  {
+   "id": "mt-2026-deer-b-detailed-bonus-point-drawing-statistics",
+   "title": "2026 Deer B Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116774",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-06-16",
+   "last_fetched": "2026-12-04T13:29:30Z",
+   "sha256": "88489f3db2040d8b982afa10b6e1742cb4bd2b6fab2c291e5157c28ca8e193be",
+   "bytes": 712660,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_deer_b_detailed_bonus_point_drawing_statistics.pdf"
+  },
+  {
+   "id": "mt-2026-elk-b-detailed-bonus-point-drawing-statistics",
+   "title": "2026 Elk B Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=116776",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-06-16",
+   "last_fetched": "2026-12-04T13:29:22Z",
+   "sha256": "5b5ac3b4566fa3964e7dcc2b861a7a4e52b089c0eca54b2f033918bbbbf2eae0",
+   "bytes": 805383,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_elk_b_detailed_bonus_point_drawing_statistics.pdf"
+  },
+  {
+   "id": "mt-2026-antelope-b-detailed-bonus-point-drawing-statistics",
+   "title": "2026 Antelope B Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=117232",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-08-05",
+   "last_fetched": "2026-12-04T13:29:35Z",
+   "sha256": "40c0104ed2810029c234b127ba77bc803075ef8a438d3f6cfaa7af517d25731b",
+   "bytes": 209195,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_antelope_b_detailed_bonus_point_drawing_statistics.pdf"
+  },
+  {
+   "id": "mt-2026-antelope-b-drawing-statistics-report",
+   "title": "2026 Antelope B Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=117233",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-08-05",
+   "last_fetched": "2026-12-04T13:29:37Z",
+   "sha256": "22420c1c95dfa480b9265a4afce83ce8d770927e95f9c3618faa0e8c0341f169",
+   "bytes": 104360,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_antelope_b_drawing_statistics_report.pdf"
+  },
+  {
+   "id": "mt-2026-antelope-detailed-bonus-point-drawing-statistics",
+   "title": "2026 Antelope Detailed Bonus Point Drawing Statistics",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=117234",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-08-05",
+   "last_fetched": "2026-12-04T13:29:39Z",
+   "sha256": "d78d033bc9689c29a4c65697517cfba5c82eb539ac1349796c062ebb23d6170e",
+   "bytes": 356592,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_antelope_detailed_bonus_point_drawing_statistics.pdf"
+  },
+  {
+   "id": "mt-2026-antelope-drawing-statistics-report",
+   "title": "2026 Antelope Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=117235",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-08-05",
+   "last_fetched": "2026-12-04T13:29:40Z",
+   "sha256": "11b5507e9526f963423e4105d74b28536caea9c04d39c9282e85db8d5b01485b",
+   "bytes": 121044,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_antelope_drawing_statistics_report.pdf"
+  },
+  {
+   "id": "mt-2026-nonresident-winter-hound-drawing-statistics-report",
+   "title": "2026 Nonresident Winter Hound Drawing Statistics Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=117236",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-08-05",
+   "last_fetched": "2026-12-04T13:30:01Z",
+   "sha256": "cec40a2074899286df9dca386d00d591a08f9f38a84db21e02602c4d9f5c936b",
+   "bytes": 83964,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_nonresident_winter_hound_drawing_statistics_report.pdf"
+  },
+  {
+   "id": "mt-2025-black-bear-harvest-report",
+   "title": "2025 Black Bear Harvest Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=117272",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2026-07-27",
+   "last_fetched": "2026-12-04T13:33:13Z",
+   "sha256": "9b7ceeff08c700840efa3303e07885846ac75cb57f84fdf0bc4aff06b186108e",
+   "bytes": 171433,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_black_bear_harvest_report.pdf"
+  },
+  {
+   "id": "mt-2025-mountain-lion-harvest-report",
+   "title": "2025 Mountain Lion Harvest Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=117273",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2026-07-06",
+   "last_fetched": "2026-12-04T13:33:15Z",
+   "sha256": "6f435731b6bde1945af8db9fa56468eb2f723e2337af35b9dc052b85bf96dd7a",
+   "bytes": 143278,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_mountain_lion_harvest_report.pdf"
+  },
+  {
+   "id": "mt-2025-wolf-harvest-report",
+   "title": "2025 Wolf harvest Report",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=117274",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2026-07-21",
+   "last_fetched": "2026-12-04T13:33:17Z",
+   "sha256": "018199dba25d32241c5e590fe8d12f735c5e0177f57d8a866b58d8760c7c48d4",
+   "bytes": 89993,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2025_wolf_harvest_report.pdf"
+  },
+  {
+   "id": "mt-2026-hb175-report",
+   "title": "HB 175 Report Fall 2026 (license year 2025 hunters and hunter days by hunting district)",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=117870",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-12-15",
+   "last_fetched": "2026-12-24T07:49:46Z",
+   "sha256": "451b997708be15a620dd5d1754e45e5c347c473368dcd54c38f338eed8d056f0",
+   "bytes": 405196,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_2026_hb175_report.pdf"
+  },
+  {
+   "id": "myfwp-mt-gov-getrepositoryfile-objectid-60625",
+   "title": "Bison hunting area maps",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=60625",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "myfwp.mt.gov/getRepositoryFile?objectID=60625"
+  },
+  {
+   "id": "mt-bison-drawing-application-history-2004-2015",
+   "title": "Historical Bison Hunt Application Data (Bison Drawing Application History; FWP file name 'bison drawing application history 2004-2015')",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=60628",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2015",
+   "year": 2015,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2016-01-19",
+   "last_fetched": "2026-12-04T13:58:38Z",
+   "sha256": "a4fabdf597933ebf89ad6ba8f472790c855a49a24ae8f477501d6ed34c8df13f",
+   "bytes": 6303,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_bison_drawing_application_history_2004_2015.pdf"
+  },
+  {
+   "id": "mt-bison-harvest-by-state-licensed-hunters-2005-2023",
+   "title": "Bison Hunt Harvest Data (Bison harvest by state-licensed hunters, Southwestern Montana; FWP file name 'Historical bison harvest 2005-2023')",
+   "url": "https://myfwp.mt.gov/getRepositoryFile?objectID=60630",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2024-12-18",
+   "last_fetched": "2026-12-04T13:58:36Z",
+   "sha256": "0c0884aade41adebba545a14d2ba55ca663cbc8d4444d39bdfd0d1b3ff394a52",
+   "bytes": 441057,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "mt_bison_harvest_by_state_licensed_hunters_2005_2023.pdf"
+  },
+  {
+   "id": "arm-12-3-104-record",
+   "title": "ARM 12.3.104: rule record from rules.mt.gov (versions and effective dates) (one of 61 pages of this kind)",
+   "url": "https://rules.mt.gov/api/policy-library-public/collections/aec52c46-128e-4279-9068-8af5d5432d74/policies/70e02e86-a292-4b8f-a4e9-c507ad50e3b1",
+   "type": "json",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T21:35:42Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 61
+  },
+  {
+   "id": "arm-12-3-104",
+   "title": "ARM 12.3.104 ESTABLISHMENT OF PRIORITY FOR LANDOWNERS IN ISSUANCE OF ANTELOPE OR DEER HUNTING LICENSES (REPEALED) (official text, version REP 2025-297, in effect from 2025-12-06) (one of 45 pages of this kind)",
+   "url": "https://rules.mt.gov/api/policy-library-public/collections/aec52c46-128e-4279-9068-8af5d5432d74/policies/70e02e86-a292-4b8f-a4e9-c507ad50e3b1/document/31e1bb0a-4251-4d3e-998e-04cd0f384b19",
+   "type": "html",
+   "feeds": [
+    "deadlines",
+    "harvest",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T21:35:45Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": "Thu, 09 Jul 2026 19:24:18 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 45
+  },
+  {
+   "id": "arm-12-3-186-record",
+   "title": "ARM 12.3.186: rule record from rules.mt.gov (versions and effective dates)",
+   "url": "https://rules.mt.gov/api/policy-library-public/collections/aec52c46-128e-4279-9068-8af5d5432d74/policies/edcaca3f-d3bf-4c20-98bd-422e1c9f3664",
+   "type": "json",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T21:32:16Z",
+   "sha256": "6c19ddd045780683002e61e519937b47555bf9f33d66c9770d09516d572c0a4c",
+   "bytes": 1374,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "arm_12_3_186_record.json"
+  },
+  {
+   "id": "arm-12-3-105-record",
+   "title": "ARM 12.3.105: rule record from rules.mt.gov (versions and effective dates)",
+   "url": "https://rules.mt.gov/api/policy-library-public/collections/aec52c46-128e-4279-9068-8af5d5432d74/policies/fbdeea72-c7a9-42e1-b20d-ad4478d4f01e",
+   "type": "json",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T21:31:30Z",
+   "sha256": "defba730d8e6bec792e9dae47158c97ee883eacda436330e277352b9be951696",
+   "bytes": 1449,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "arm_12_3_105_record.json"
+  },
+  {
+   "id": "arm-12-3-110-record",
+   "title": "ARM 12.3.110: rule record from rules.mt.gov (versions and effective dates)",
+   "url": "https://rules.mt.gov/api/policy-library-public/collections/aec52c46-128e-4279-9068-8af5d5432d74/policies/fcaf5439-4861-4170-9051-438428e17ac6",
+   "type": "json",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T21:31:37Z",
+   "sha256": "006d1361742afac2221f735c1cf0b963cc9d67a82652ab997a61815c0768be3e",
+   "bytes": 1362,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "arm_12_3_110_record.json"
+  },
+  {
+   "id": "arm-subchapter-12-3-1",
+   "title": "ARM subchapter 12.3.1: list of rules from rules.mt.gov (one of 10 pages of this kind)",
+   "url": "https://rules.mt.gov/api/policy-library-public/collections/aec52c46-128e-4279-9068-8af5d5432d74/sections/51cdf951-489c-471c-a517-4ca1c1b5a3fe",
+   "type": "json",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T21:33:48Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 10
+  },
+  {
+   "id": "gis-fws-wilderness",
+   "title": "US Fish and Wildlife Service National Wilderness Boundaries (FWSWilderness), Montana box",
+   "url": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/FWSWilderness/FeatureServer/0/query?where=1%3D1&geometry=-116.1,44.35,-104.0,49.01&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=DESNAME,DESTYPE,ORGNAME,GISACRES&outSR=4326&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:30:34Z",
+   "sha256": "ce12e5b350a62e5741f8a90c5d806964ef7a6c357af5c299210e4c54036d28ac",
+   "bytes": 1491291,
+   "last_modified": "Sat, 04 Jul 2026 05:05:24 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_fws_wilderness.geojson"
+  },
+  {
+   "id": "gis-nifc-fires-2016on-1000ac",
+   "title": "NIFC InterAgency Fire Perimeter History, Montana box, fire year 2016 or later, 1,000 acres or more",
+   "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/InterAgencyFirePerimeterHistory_All_Years_View/FeatureServer/0/query?where=FIRE_YEAR_INT%3E%3D2016%20AND%20GIS_ACRES%3E%3D1000&geometry=-116.1,44.35,-104.0,49.01&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=INCIDENT,FIRE_YEAR_INT,GIS_ACRES,UNQE_FIRE_ID,AGENCY,SOURCE,MAP_METHOD&outSR=4326&geometryPrecision=5&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": "2016",
+   "year": 2016,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:30:39Z",
+   "sha256": "89c2a7283299af976eef80312d22094615ac3d1343a728091ca76a2f42597bd8",
+   "bytes": 13025784,
+   "last_modified": "Wed, 22 Jul 2026 22:14:19 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_nifc_fires_2016on_1000ac.geojson"
+  },
+  {
+   "id": "gis-nifc-wfigs-fires-1000ac",
+   "title": "NIFC WFIGS Interagency Fire Perimeters, Montana box, 1,000 acres or more",
+   "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Interagency_Perimeters/FeatureServer/0/query?where=poly_GISAcres%3E%3D1000&geometry=-116.1,44.35,-104.0,49.01&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=poly_IncidentName,poly_GISAcres,attr_FireDiscoveryDateTime,poly_FeatureCategory,poly_IRWINID,attr_POOState&outSR=4326&geometryPrecision=5&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:30:44Z",
+   "sha256": "d8dc0b2dfd86535402cc0019967c27c6d90b6bdc656f26c13eb35296fe84f339",
+   "bytes": 24668329,
+   "last_modified": "Wed, 23 Dec 2026 13:05:36 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_nifc_wfigs_fires_1000ac.geojson"
+  },
+  {
+   "id": "svc-mt-gov-msl-cadastral",
+   "title": "Montana Cadastral (Montana State Library)",
+   "url": "https://svc.mt.gov/msl/cadastral",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "svc.mt.gov/msl/cadastral"
+  },
+  {
+   "id": "census-tl-2024-30-place",
+   "title": "US Census TIGER/Line 2024 Montana place",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/PLACE/tl_2024_30_place.zip",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:30:47Z",
+   "sha256": "0c8c2a84b309f390cf59ee71cf70470eec921ec029162245e6ffd68d72bb416f",
+   "bytes": 2260157,
+   "last_modified": "Fri, 27 Jun 2025 20:04:02 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "census_tl_2024_30_place.zip"
+  },
+  {
+   "id": "census-tl-2024-30-prisecroads",
+   "title": "US Census TIGER/Line 2024 Montana prisecroads",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/PRISECROADS/tl_2024_30_prisecroads.zip",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:30:49Z",
+   "sha256": "89f5570abfe4d7f8a02fb754fa8c740163e2dd3f664627b2b6b9e811634e85ed",
+   "bytes": 2614769,
+   "last_modified": "Fri, 27 Jun 2025 20:04:04 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "census_tl_2024_30_prisecroads.zip"
+  }
+ ]
+}

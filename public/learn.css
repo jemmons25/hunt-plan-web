@@ -15,7 +15,7 @@
 
 /* Unit / species chips */
 .learn-chips { list-style: none; padding: 0; margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 8px; }
-.learn-chips a { display: inline-flex; gap: 6px; align-items: baseline; padding: 6px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: .9rem; color: var(--forest); }
+.learn-chips a { display: inline-flex; gap: 6px; align-items: baseline; padding: 6px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: .9rem; color: var(--forest-ink); }
 .learn-chips a:hover, .learn-chips a:focus-visible { border-color: var(--olive); }
 .learn-chips a span { color: var(--muted); font-weight: 500; }
 

@@ -1,0 +1,895 @@
+{
+  "state": "oregon",
+  "checked": "2026-12-25",
+  "items": [
+    {
+      "cost_ids": [
+        "OR-2027-APPLICATION",
+        "OR-2027-POINT-SAVER"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "All fees are non-refundable.",
+      "source_url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+      "page": 10
+    },
+    {
+      "cost_ids": [
+        "OR-2027-HUNTING-LICENSE-RES",
+        "OR-2027-HUNTING-LICENSE-NR",
+        "OR-2027-COMBINATION-RES",
+        "OR-2027-SPORTS-PAC-RES",
+        "OR-2027-YOUTH-COMBINATION",
+        "OR-2027-YOUTH-SPORTS-PAC-RES",
+        "OR-2027-SENIOR-HUNTING-RES",
+        "OR-2027-SENIOR-COMBINATION-RES",
+        "OR-2027-PIONEER-COMBINATION-RES",
+        "OR-2027-MIL-LICENSE-RES",
+        "OR-2027-MIL-LICENSE-NR"
+      ],
+      "charged": "at purchase",
+      "refundable_if_not_drawn": false,
+      "quote": "To apply, you must first purchase an annual hunting license. You can purchase the hunting license at the same time you apply",
+      "source_url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+      "page": 14,
+      "note": "Spent even if not drawn: 'All fees are non-refundable.' (p.10)"
+    },
+    {
+      "cost_ids": [
+        "OR-2027-DEER-TAG-RES",
+        "OR-2027-DEER-TAG-NR",
+        "OR-2027-ELK-TAG-RES",
+        "OR-2027-ELK-TAG-NR",
+        "OR-2027-PRONGHORN-TAG-RES",
+        "OR-2027-PRONGHORN-TAG-NR",
+        "OR-2027-BIGHORN-TAG-RES",
+        "OR-2027-BIGHORN-TAG-NR",
+        "OR-2027-GOAT-TAG-RES",
+        "OR-2027-GOAT-TAG-NR",
+        "OR-2027-BEAR-TAG",
+        "OR-2027-ADD-BEAR-TAG",
+        "OR-2027-COUGAR-TAG",
+        "OR-2027-ADD-COUGAR-TAG",
+        "OR-2027-PIONEER-ELK-TAG-RES",
+        "OR-2027-DV-ELK-TAG-RES",
+        "OR-2027-MIL-DEER-GENERAL-RES",
+        "OR-2027-MIL-DEER-GENERAL-NR",
+        "OR-2027-MIL-ELK-GENERAL-RES",
+        "OR-2027-MIL-ELK-GENERAL-NR"
+      ],
+      "charged": "only if drawn",
+      "refundable_if_not_drawn": false,
+      "quote": "Hunters have the option of deciding whether or not they want to purchase the tag for the hunt choice drawn",
+      "source_url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+      "page": 16,
+      "note": "Controlled hunt tags are bought after the draw, by the day before the hunt opens. Nothing is charged for a tag if not drawn. Sports Pac holders redeem their voucher. General season tags are bought before the season."
+    }
+  ],
+  "costs": [
+    {
+      "cost_id": "OR-2027-HUNTING-LICENSE-RES",
+      "residency": "resident",
+      "item": "license",
+      "species": null,
+      "name": "Hunting license",
+      "amount": 39,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Hunting license"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Hunting $39.00 $193.00",
+        "date_read": "2026-12-25"
+      }
+    },
+    {
+      "cost_id": "OR-2027-HUNTING-LICENSE-NR",
+      "residency": "nonresident",
+      "item": "license",
+      "species": null,
+      "name": "Hunting license",
+      "amount": 193,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Hunting license"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Hunting $39.00 $193.00",
+        "date_read": "2026-12-25"
+      }
+    },
+    {
+      "cost_id": "OR-2027-COMBINATION-RES",
+      "residency": "resident",
+      "item": "license",
+      "species": null,
+      "name": "Combination License - Angling and Hunting",
+      "amount": 86,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Combination License - Angling and Hunting"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Combination License - Angling and Hunting $86.00 N/A",
+        "date_read": "2026-12-25"
+      },
+      "optional": true,
+      "optional_why": "Bought instead of the hunting license: adds angling."
+    },
+    {
+      "cost_id": "OR-2027-SPORTS-PAC-RES",
+      "residency": "resident",
+      "item": "license",
+      "species": null,
+      "name": "Sports Pac",
+      "amount": 253,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Sports Pac"
+      ],
+      "draw_ids": [],
+      "note": "Includes hunting, angling and shellfish licenses, bird validations and deer, elk, cougar, bear and turkey tags. Residents only.",
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Waterfowl Validations, plus a General or $253.00 N/A",
+        "date_read": "2026-12-25"
+      },
+      "optional": true
+    },
+    {
+      "cost_id": "OR-2027-YOUTH-COMBINATION",
+      "residency": "both",
+      "item": "license",
+      "species": null,
+      "name": "Youth Combination License (12-17 years old)",
+      "amount": 10,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Youth Combination License (12-17 years old)"
+      ],
+      "draw_ids": [],
+      "note": "Same price for residents and nonresidents. Youth pay the regular tag prices unless they hold a Youth Sports Pac; no separate youth tag price is printed.",
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Combination License (12-17 years old) - Includes Hunting, Angling, Shellfish and $10.00",
+        "date_read": "2026-12-25"
+      }
+    },
+    {
+      "cost_id": "OR-2027-YOUTH-SPORTS-PAC-RES",
+      "residency": "resident",
+      "item": "license",
+      "species": null,
+      "name": "Youth Sports Pac",
+      "amount": 75,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Youth Sports Pac"
+      ],
+      "draw_ids": [],
+      "note": "Residents only.",
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "plus a General or Controlled Deer, General $75.00 N/A",
+        "date_read": "2026-12-25"
+      },
+      "optional": true,
+      "optional_why": "Bought instead of the youth license: adds tags and validations."
+    },
+    {
+      "cost_id": "OR-2027-SENIOR-HUNTING-RES",
+      "residency": "resident",
+      "item": "license",
+      "species": null,
+      "name": "Senior Hunting (age 70 and 5 years Oregon residency)",
+      "amount": 25,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Senior Hunting (age 70 and 5 years Oregon residency)"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Senior Hunting (age 70 and 5 years Oregon residency) $25.00 N/A",
+        "date_read": "2026-12-25"
+      }
+    },
+    {
+      "cost_id": "OR-2027-SENIOR-COMBINATION-RES",
+      "residency": "resident",
+      "item": "license",
+      "species": null,
+      "name": "Senior Combination Hunting and Angling (age 70 and 5 years Oregon residency)",
+      "amount": 56,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Senior Combination Hunting and Angling (age 70 and 5 years Oregon residency)"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Senior Combination Hunting and Angling (age 70 and 5 years Oregon residency) $56.00 N/A",
+        "date_read": "2026-12-25"
+      }
+    },
+    {
+      "cost_id": "OR-2027-PIONEER-COMBINATION-RES",
+      "residency": "resident",
+      "item": "license",
+      "species": null,
+      "name": "Pioneer Combination (age 65 and 50 years Oregon residency)",
+      "amount": 10,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Pioneer Combination (age 65 and 50 years Oregon residency)"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Pioneer Combination - Hunting, Angling, and Columbia Rvr Basin Endorsement $10.00 N/A",
+        "date_read": "2026-12-25"
+      },
+      "optional": true,
+      "optional_why": "Only for the people its name says."
+    },
+    {
+      "cost_id": "OR-2027-APPLICATION",
+      "residency": "both",
+      "item": "application fee",
+      "species": null,
+      "name": "Controlled Hunt Application - Big Game",
+      "amount": 10,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Controlled Hunt Application - Big Game"
+      ],
+      "draw_ids": [],
+      "note": "Charged for each species application.",
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Controlled Hunt Application - Big Game $10.00",
+        "date_read": "2026-12-25"
+      }
+    },
+    {
+      "cost_id": "OR-2027-POINT-SAVER",
+      "residency": "both",
+      "item": "point fee",
+      "species": null,
+      "name": "Point saver",
+      "amount": 10,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Point saver"
+      ],
+      "draw_ids": [],
+      "note": "A point saver is a controlled hunt application, so it costs the application fee; the 2027 fee table has no separate point saver line.",
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Controlled Hunt Application - Big Game $10.00",
+        "date_read": "2026-12-25"
+      }
+    },
+    {
+      "cost_id": "OR-2027-DEER-TAG-RES",
+      "residency": "resident",
+      "item": "tag",
+      "species": "deer",
+      "name": "Deer tag",
+      "amount": 33,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Deer tag"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Deer $33.00 $500.00",
+        "date_read": "2026-12-25"
+      },
+      "youth_same": true
+    },
+    {
+      "cost_id": "OR-2027-DEER-TAG-NR",
+      "residency": "nonresident",
+      "item": "tag",
+      "species": "deer",
+      "name": "Deer tag",
+      "amount": 500,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Deer tag"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Deer $33.00 $500.00",
+        "date_read": "2026-12-25"
+      },
+      "youth_same": true
+    },
+    {
+      "cost_id": "OR-2027-ELK-TAG-RES",
+      "residency": "resident",
+      "item": "tag",
+      "species": "elk",
+      "name": "Elk tag",
+      "amount": 56,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Elk tag"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Elk $56.00 $660.00",
+        "date_read": "2026-12-25"
+      },
+      "youth_same": true
+    },
+    {
+      "cost_id": "OR-2027-ELK-TAG-NR",
+      "residency": "nonresident",
+      "item": "tag",
+      "species": "elk",
+      "name": "Elk tag",
+      "amount": 660,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Elk tag"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Elk $56.00 $660.00",
+        "date_read": "2026-12-25"
+      },
+      "youth_same": true
+    },
+    {
+      "cost_id": "OR-2027-PRONGHORN-TAG-RES",
+      "residency": "resident",
+      "item": "tag",
+      "species": "pronghorn",
+      "name": "Pronghorn Antelope tag",
+      "amount": 58,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Pronghorn Antelope tag"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Pronghorn Antelope $58.00 $443.00",
+        "date_read": "2026-12-25"
+      },
+      "youth_same": true
+    },
+    {
+      "cost_id": "OR-2027-PRONGHORN-TAG-NR",
+      "residency": "nonresident",
+      "item": "tag",
+      "species": "pronghorn",
+      "name": "Pronghorn Antelope tag",
+      "amount": 443,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Pronghorn Antelope tag"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Pronghorn Antelope $58.00 $443.00",
+        "date_read": "2026-12-25"
+      },
+      "youth_same": true
+    },
+    {
+      "cost_id": "OR-2027-BIGHORN-TAG-RES",
+      "residency": "resident",
+      "item": "tag",
+      "species": "bighorn sheep",
+      "name": "Bighorn Sheep tag",
+      "amount": 159,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Bighorn Sheep tag"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Bighorn Sheep $159.00 $1,695.00",
+        "date_read": "2026-12-25"
+      },
+      "youth_same": true
+    },
+    {
+      "cost_id": "OR-2027-BIGHORN-TAG-NR",
+      "residency": "nonresident",
+      "item": "tag",
+      "species": "bighorn sheep",
+      "name": "Bighorn Sheep tag",
+      "amount": 1695,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Bighorn Sheep tag"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Bighorn Sheep $159.00 $1,695.00",
+        "date_read": "2026-12-25"
+      },
+      "youth_same": true
+    },
+    {
+      "cost_id": "OR-2027-GOAT-TAG-RES",
+      "residency": "resident",
+      "item": "tag",
+      "species": "mountain goat",
+      "name": "Rocky Mountain Goat tag",
+      "amount": 159,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Rocky Mountain Goat tag"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Rocky Mountain Goat $159.00 $1,695.00",
+        "date_read": "2026-12-25"
+      },
+      "youth_same": true
+    },
+    {
+      "cost_id": "OR-2027-GOAT-TAG-NR",
+      "residency": "nonresident",
+      "item": "tag",
+      "species": "mountain goat",
+      "name": "Rocky Mountain Goat tag",
+      "amount": 1695,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Rocky Mountain Goat tag"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Rocky Mountain Goat $159.00 $1,695.00",
+        "date_read": "2026-12-25"
+      },
+      "youth_same": true
+    },
+    {
+      "cost_id": "OR-2027-BEAR-TAG",
+      "residency": "both",
+      "item": "tag",
+      "species": "black bear",
+      "name": "Black Bear tag",
+      "amount": 16.5,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Black Bear tag"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Black Bear $16.50",
+        "date_read": "2026-12-25"
+      },
+      "youth_same": true
+    },
+    {
+      "cost_id": "OR-2027-ADD-BEAR-TAG",
+      "residency": "both",
+      "item": "tag",
+      "species": "black bear",
+      "name": "Additional Bear tag",
+      "amount": 16.5,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Additional Bear tag"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Additional Bear $16.50",
+        "date_read": "2026-12-25"
+      },
+      "optional": true,
+      "optional_why": "A second tag, not needed for the first."
+    },
+    {
+      "cost_id": "OR-2027-COUGAR-TAG",
+      "residency": "both",
+      "item": "tag",
+      "species": "cougar",
+      "name": "Cougar tag",
+      "amount": 16.5,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Cougar tag"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Cougar $16.50",
+        "date_read": "2026-12-25"
+      },
+      "youth_same": true
+    },
+    {
+      "cost_id": "OR-2027-ADD-COUGAR-TAG",
+      "residency": "both",
+      "item": "tag",
+      "species": "cougar",
+      "name": "Additional Cougar tag",
+      "amount": 16.5,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Additional Cougar tag"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Additional Cougar $16.50",
+        "date_read": "2026-12-25"
+      },
+      "optional": true,
+      "optional_why": "A second tag, not needed for the first."
+    },
+    {
+      "cost_id": "OR-2027-PIONEER-ELK-TAG-RES",
+      "residency": "resident",
+      "item": "tag",
+      "species": "elk",
+      "name": "Pioneer Elk tag",
+      "amount": 29,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Pioneer Elk tag"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Pioneer Elk $29.00 N/A",
+        "date_read": "2026-12-25"
+      },
+      "optional": true,
+      "optional_why": "Only for the people its name says."
+    },
+    {
+      "cost_id": "OR-2027-MIL-LICENSE-RES",
+      "residency": "resident",
+      "item": "license",
+      "species": null,
+      "name": "Uniformed Services Hunting",
+      "amount": 19,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Uniformed Services Hunting"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 11,
+        "quote": "Uniformed Services Hunting $19.00 $39.00",
+        "date_read": "2026-12-25"
+      },
+      "optional": true,
+      "optional_why": "Only for uniformed service members."
+    },
+    {
+      "cost_id": "OR-2027-MIL-LICENSE-NR",
+      "residency": "nonresident",
+      "item": "license",
+      "species": null,
+      "name": "Uniformed Services Hunting",
+      "amount": 39,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Uniformed Services Hunting"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 11,
+        "quote": "Uniformed Services Hunting $19.00 $39.00",
+        "date_read": "2026-12-25"
+      },
+      "optional": true,
+      "optional_why": "Only for uniformed service members."
+    },
+    {
+      "cost_id": "OR-2027-DV-ELK-TAG-RES",
+      "residency": "resident",
+      "item": "tag",
+      "species": "elk",
+      "name": "Disabled Veteran Elk tag",
+      "amount": 29,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Disabled Veteran Elk tag"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 11,
+        "quote": "Disabled Veteran Elk $29.00 N/A",
+        "date_read": "2026-12-25"
+      },
+      "optional": true,
+      "optional_why": "Only for disabled veterans."
+    },
+    {
+      "cost_id": "OR-2027-MIL-DEER-GENERAL-RES",
+      "residency": "resident",
+      "item": "tag",
+      "species": "deer",
+      "name": "Uniformed Service deer tag, general season",
+      "amount": 33,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Uniformed Service deer tag, general season"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 11,
+        "quote": "General Season $33.00 $33.00",
+        "date_read": "2026-12-25"
+      },
+      "optional": true,
+      "optional_why": "Only for uniformed service members, general season."
+    },
+    {
+      "cost_id": "OR-2027-MIL-DEER-GENERAL-NR",
+      "residency": "nonresident",
+      "item": "tag",
+      "species": "deer",
+      "name": "Uniformed Service deer tag, general season",
+      "amount": 33,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Uniformed Service deer tag, general season"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 11,
+        "quote": "General Season $33.00 $33.00",
+        "date_read": "2026-12-25"
+      },
+      "optional": true,
+      "optional_why": "Only for uniformed service members, general season."
+    },
+    {
+      "cost_id": "OR-2027-MIL-ELK-GENERAL-RES",
+      "residency": "resident",
+      "item": "tag",
+      "species": "elk",
+      "name": "Uniformed Service elk tag, general season",
+      "amount": 56,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Uniformed Service elk tag, general season"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 11,
+        "quote": "General Season $56.00 $56.00",
+        "date_read": "2026-12-25"
+      },
+      "optional": true,
+      "optional_why": "Only for uniformed service members, general season."
+    },
+    {
+      "cost_id": "OR-2027-MIL-ELK-GENERAL-NR",
+      "residency": "nonresident",
+      "item": "tag",
+      "species": "elk",
+      "name": "Uniformed Service elk tag, general season",
+      "amount": 56,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Uniformed Service elk tag, general season"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 11,
+        "quote": "General Season $56.00 $56.00",
+        "date_read": "2026-12-25"
+      },
+      "optional": true,
+      "optional_why": "Only for uniformed service members, general season."
+    },
+    {
+      "cost_id": "OR-2027-DUPLICATE-TAG",
+      "residency": "both",
+      "item": "fee",
+      "species": null,
+      "name": "Duplicate Tag",
+      "amount": 2,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Duplicate Tag"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Duplicate Tag* $2.00",
+        "date_read": "2026-12-25"
+      },
+      "optional": true,
+      "optional_why": "Only to replace a lost tag."
+    },
+    {
+      "cost_id": "OR-2027-LATE-TAG",
+      "residency": "both",
+      "item": "fee",
+      "species": null,
+      "name": "Tag bought after the tag sale deadline",
+      "amount": 25.5,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Tag bought after the tag sale deadline"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 11,
+        "quote": "Tags may be purchased or obtained after the deadline date, with a $25.50 fee and completed attestation",
+        "date_read": "2026-12-25"
+      },
+      "optional": true,
+      "optional_why": "Only for a tag bought after the deadline."
+    },
+    {
+      "cost_id": "OR-2027-PARKING-DAILY",
+      "residency": "both",
+      "item": "permit",
+      "species": null,
+      "name": "Wildlife Area Parking Permit - Daily",
+      "amount": 10,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Wildlife Area Parking Permit - Daily"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Wildlife Area Parking Permit - Daily $10.00",
+        "date_read": "2026-12-25"
+      }
+    },
+    {
+      "cost_id": "OR-2027-PARKING-ANNUAL",
+      "residency": "both",
+      "item": "permit",
+      "species": null,
+      "name": "Wildlife Area Parking Permit - Annual",
+      "amount": 30,
+      "currency": "USD",
+      "license_year": "2027",
+      "required_for": [
+        "Wildlife Area Parking Permit - Annual"
+      ],
+      "draw_ids": [],
+      "source": {
+        "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf",
+        "page": 10,
+        "quote": "Wildlife Area Parking Permit - Annual $30.00",
+        "date_read": "2026-12-25"
+      }
+    }
+  ]
+}

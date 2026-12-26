@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/models/hybrid.js at b246335290f9444cbc4357bdd4eca1b1beee21bd by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/models/hybrid.js at 56d4291846b42e09af8e4c1958fc69150f2ed410 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Hybrid: part of the tags to the most points, part in a points-weighted or plain random drawing (for
 // example Utah's limited-entry 50% / 50%). The shares come from planner.json how_tags_are_split.
 import { makeModel, splitWords, systemQuote } from './common.js';
@@ -8,7 +8,7 @@ export default makeModel('hybrid', {
   describe(system, agency) {
     const split = splitWords(system);
     const q = systemQuote(system);
-    return [`Hybrid drawing (${system.agency_name || 'points'}): ${split ? `tags go ${split}` : 'the split is not recorded in planner.json'}.`,
+    return [`Hybrid drawing (${system.agency_name || 'points'}): ${split ? `tags go ${split}` : 'the split is not recorded in HuntPlan'}.`,
       system.first_choice_only === true ? 'Points count only for your first choice.' : null, q ? `${agency}: "${q.quote}"` : null].filter(Boolean).join(' ');
   },
   entries: (system, points) => entriesFrom(system, points, false),

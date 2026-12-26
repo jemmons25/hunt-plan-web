@@ -88,8 +88,8 @@ Every `data/app/<slug>/*.json` file is an object `{ state, pack, from, ...payloa
 origin = { repo, ref, commit, pack, dataVersion, appVersion, build, syncedAt }
 ```
 
-- `year`: the year in the app's `tagsAuthorized<year>` field (2026 for both apps). Only that year gets a file; the
-  app's history (2021–2025 trends, 2025 harvest, 2027 projection) is inside `details` and `data/app/`.
+- `year`: the year in the app's `tagsAuthorized<year>` field (Oregon 2027, Idaho 2026). Only that year gets a file; the
+  app's history (2021–2025 trends, 2026 draw, 2025 harvest, 2027 projection) is inside `details` and `data/app/`.
 - `status` is `"verified"` because the app data passed the app's own validators and Joe's sign-off.
   `verifiedAt` = date of the last app-repo commit that touched the pack's `data/` folder (fallback: newest
   `generatedAt` in `hunts.json`; if neither exists the file is written `"unverified"`).
@@ -146,6 +146,18 @@ counts. Not published by IDFG."), `drawOddsAgencyLine`, `secondDrawing2026`, `no
 Pages must show the app's own labels with model/estimate fields (the app marks every 2027 figure as a projection,
 not a published number, and every "worked out" percent as HuntPlan's).
 
+### Last year's results on this year's hunts
+
+The files under `data/states/` are never edited. As hunts are loaded (`src/data.mjs` `loadHunts`, `build.mjs`), two layers
+are laid over them:
+
+- `src/past-draw.mjs`: a 2027 hunt has no 2027 draw yet, so `applicants` / `successful` hold the 2026 draw's counts and
+  `drawYear` says 2026 (no `drawYear`: the hunt's own year). `harvestYear` is the season of `harvestSuccess`. A hunt that is
+  `isNew`, or has `areaChangedFor<its year>`, starts over: no counts, and the page shows the app's `drawNotes`.
+- `src/agency-updates.mjs`: `data/agency-updates/<state>.json` holds corrections for one drawing (`year`). They reach the
+  same codes that year and the next, as that year's results. Its tag counts never replace a newer year's. A code that no
+  hunt takes must be listed in `notCarried` with the reason, or `tests/agency-updates.test.mjs` fails.
+
 ### Public vs paid inside `details`
 
 **Tag counts are free** (Joe, 2026-12: "I want the tag counts to be free if you're just talking about how many
@@ -165,7 +177,7 @@ nonresident tag limits by unit; `/oregon/premium-hunts/` shows each premium hunt
 huntNumber, huntName, huntNameNote, species, speciesAgency, series, pointKey, state, unitNumber, unitName,
 unitCodes, huntArea, huntAreaCode, elkZone, elkTag, weaponType, weaponTypePrinted, bagLimit, seasonStart,
 seasonEnd, seasonDatesText, seasonDates, seasonType, `tagsAuthorized<year>`, tagsIssued2026(+Label, Source),
-tagsPrintedText, residentTags2026, nonResidentTags2026, nonResidentTagLimitsByUnit, zoneTagLimits2026, isGeneral,
+tagsPrintedText, `residentTags<year>`, `nonResidentTags<year>`, `areaChangedFor<year>`, nonResidentTagLimitsByUnit, zoneTagLimits2026, isGeneral,
 isNew, isYouth, isControlled, isExtraTagHunt, isOutfitterAllocated, isPrivateLandOnly, closedToNonresidents(+Note),
 huntIdIsAgencyNumber, regulationPage, sourcePage, sourceFile, agencySource, restrictionNotes, boundaryDescription,
 specialRequirement(+Source), cwdTestingRequired, officialDescription*, hasOfficialMap, mapSourceUrl, tmaMapUrl,
@@ -305,7 +317,7 @@ the app's totals are one more than resident + nonresident; kept as the app has t
 
 - Dropped from hunt `details` only: `searchBlob` and `legacySearchText` (lowercase search strings the app builds
   from the other fields; ~0.5 MB for Oregon). Nothing else is dropped.
-- Generated JSON is minified. Sizes at this sync: `data/states/oregon/2026.json` 12 MB, `data/states/idaho/2026.json`
+- Generated JSON is minified. Sizes at this sync: `data/states/oregon/<year>.json` 12 MB, `data/states/idaho/2026.json`
   8.6 MB, `data/app/oregon` 1.4 MB, `data/app/idaho` 3.4 MB. The public JSON the build writes is ~2.1 MB (OR) and
   ~3.7 MB (ID). The biggest paid parts are `drawOddsFiles` (3.0 MB OR), `projected2027ByResidency` (3.0 MB OR,
   1.0 MB ID), `modeledDrawOddsByPoint` and `pointDrawRows`.

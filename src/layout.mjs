@@ -2,23 +2,10 @@ import { SITE } from '../site.config.mjs';
 import { LIVE_STATES } from './states.mjs';
 import { CROSS_STATE } from './western-slugs.mjs';
 import { esc, DISCLAIMER, disclaimerBlock, jsonLd, breadcrumbJsonLdFor, crumbsFor, pageHead } from './hunt-html.mjs';
+import { headerNav, themePick } from './nav.mjs';
 
 // Pure helpers live in src/hunt-html.mjs (also used by the western hunt-page Function); re-exported here.
 export { esc, DISCLAIMER, disclaimerBlock, jsonLd, pageHead };
-
-// Header nav. `wide` items are hidden on phones (they stay in the footer) so the phone row stays short.
-// Strategy stays in the footer (Plan & hunt) so the header holds the cross-state hubs.
-const NAV = [
-  ['/states/', 'States'],
-  ['/hunts/', 'Hunt Finder'],
-  ['/deadlines/', 'Deadlines'],
-  ['/plan/', 'Plan'],
-  ['/rules/', 'Rules'],
-  ['/tools/', 'Tools', 'wide'],
-  ['/learn/', 'Learn', 'wide'],
-  ['/pricing/', 'Pricing'],
-  ['/support/', 'Support', 'wide'],
-];
 
 // Routes that exist in this build (build.mjs calls setRoutes before rendering). Links to sections that other
 // page modules add (/tools/, /learn/, /faq/, /<state>/map/) are only shown once their page exists, so the nav
@@ -36,7 +23,7 @@ const FOOTER_STATES = [...LIVE_STATES.map((s) => ({ slug: s.slug, name: s.name }
   .filter((s, i, a) => a.findIndex((x) => x.slug === s.slug) === i)
   .sort((a, b) => (a.slug === 'oregon' ? -1 : b.slug === 'oregon' ? 1 : a.name.localeCompare(b.name)));
 
-export const LOGO = `<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26 12 9l5 9 3-5 9 13z" fill="currentColor"/><circle cx="23" cy="8" r="2.6" fill="var(--accent)"/></svg>`;
+export const LOGO = `<img class="logo-mark" src="/logo-120.webp" width="40" height="40" alt="">`;
 
 // BreadcrumbList for [[href, label], ...] (same shape as crumbs()).
 export const breadcrumbJsonLd = (items) => breadcrumbJsonLdFor(items, SITE.url);
@@ -50,7 +37,7 @@ const homeJsonLd = (desc) =>
         '@id': `${SITE.url}/#organization`,
         name: SITE.name,
         url: `${SITE.url}/`,
-        logo: `${SITE.url}/apple-touch-icon.png`,
+        logo: `${SITE.url}/icon-512.png`,
         email: SITE.supportEmail,
         contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: SITE.supportEmail, url: `${SITE.url}/support/` },
       },
@@ -77,11 +64,9 @@ export function layout({ path, title, description, body, bodyClass = '', noindex
   const indexMeta = noindex
     ? '<meta name="robots" content="noindex">'
     : `<link rel="canonical" href="${esc(canonical)}">`;
-  const navLinks = NAV.filter(([href]) => has(href))
-    .map(([href, label, wide]) => `<a href="${href}"${wide ? ' class="nav-wide"' : ''}${('/' + path).startsWith(href) ? ' aria-current="page"' : ''}>${label}</a>`)
-    .join('');
+  const nav = headerNav('/' + path, has);
   const extraCss = [...new Set(styles)]
-    .filter((h) => typeof h === 'string' && /^\/[\w./-]+\.css$/.test(h) && h !== '/styles.css')
+    .filter((h) => typeof h === 'string' && /^\/[\w./-]+\.css$/.test(h) && h !== '/styles.css' && h !== '/theme.css')
     .map((h) => `<link rel="stylesheet" href="${esc(h)}">`)
     .join('\n');
   return `<!doctype html>
@@ -104,12 +89,15 @@ ${indexMeta}
 <meta name="twitter:title" content="${esc(fullTitle)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="theme-color" content="#1f2a22">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/js/theme.js"></script>
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/theme.css">
 ${extraCss}
 ${path === '' ? homeJsonLd(desc) : ''}
 <script type="module" src="/js/header.js"></script>
@@ -119,14 +107,17 @@ ${path === '' ? homeJsonLd(desc) : ''}
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/">${LOGO}<span>HuntPlan</span></a>
-    <nav class="main-nav" aria-label="Main">${navLinks}</nav>
+    ${nav.main}
+    ${nav.search}
     <a class="btn btn-sm btn-accent header-cta" href="/account/">Sign in</a>
+    ${nav.menuButton}
+    ${nav.quick}
   </div>
 </header>
 <main id="main">
 ${body}
 </main>
-<footer class="site-footer">
+<footer class="site-footer" id="footer">
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
@@ -134,11 +125,12 @@ ${body}
         <p>${esc(SITE.tagline)}</p>
         <p class="footer-sub">Western HuntPlan: hunts, deadlines, point systems and rules for ${FOOTER_STATES.length} western states, from each wildlife agency’s own records.</p>
       </div>
-      <div class="footer-states"><h2>States</h2><div class="footer-state-list">${FOOTER_STATES.map((s) => { const h = stateHref(s.slug); return h ? `<a href="${h}">${esc(s.name)}</a>` : ''; }).join('')}</div><a href="/states/">All states</a>${LIVE_STATES.map((s) => link(`/${s.slug}/map/`, `${s.name} maps`)).join('')}</div>
-      <div><h2>Plan &amp; hunt</h2><a href="/hunts/">Hunt Finder</a>${link('/deadlines/', 'Draw deadlines')}${link('/plan/', 'Western planner')}<a href="/five-year-plan/">Five-Year Plan</a><a href="/strategy/">Strategy</a>${link('/tools/', 'Tools')}${link('/access/', 'Hunting access')}${link('/youth/', 'Youth hunting')}${link('/rules/', 'Rules by state')}${link('/glossary/', 'Glossary')}${link('/learn/', 'Learn')}<a href="/pricing/">Pricing</a><a href="/apps/">Apps</a></div>
-      <div><h2>Data</h2><a href="/sources/">Official sources</a><a href="/methodology/">Data methodology</a><a href="/data-status/">Data status</a><a href="/report-data/">Report incorrect data</a><a href="/disclaimer/">Government disclaimer</a></div>
-      <div><h2>Help &amp; legal</h2>${link('/faq/', 'FAQ')}<a href="/support/">Support center</a>${link('/link/', 'Link your app')}<a href="/privacy/">Privacy Policy</a><a href="/privacy-choices/">Privacy choices</a><a href="/terms/">Terms of Use</a><a href="/delete-account/">Delete account</a><a href="/compliance/">Compliance center</a></div>
+      <div class="footer-states"><h2>States</h2><div class="footer-state-list">${FOOTER_STATES.map((s) => { const h = stateHref(s.slug); return h ? `<a href="${h}">${esc(s.name)}</a>` : ''; }).join('')}</div><a href="/states/">All states</a></div>
+      <div><h2>Plan &amp; hunt</h2>${link('/dashboard/', 'Dashboard')}<a href="/hunts/">Hunt Explorer</a>${link('/compare/', 'Compare hunts')}${link('/maps/', 'Maps')}${link('/deadlines/', 'Draw deadlines')}${link('/calendar/', 'Calendar')}${link('/plan/', 'Application Planner')}${link('/points/', 'My Points')}${link('/budget/', 'Budget')}<a href="/five-year-plan/">Five-Year Plan</a><a href="/strategy/">Strategy</a>${link('/tools/', 'Tools')}${link('/access/', 'Hunting access')}${link('/youth/', 'Youth hunting')}${link('/rules/', 'Rules by state')}${link('/glossary/', 'Glossary')}${link('/learn/', 'Learn')}<a href="/pricing/">Pricing</a><a href="/apps/">Apps</a></div>
+      <div><h2>Data</h2><a href="/sources/">Official sources</a><a href="/methodology/">Data methodology</a><a href="/data-status/">Data status</a>${link('/data-quality/', 'Data quality')}<a href="/report-data/">Report incorrect data</a><a href="/disclaimer/">Government disclaimer</a></div>
+      <div><h2>Help &amp; legal</h2>${link('/menu/', 'All pages')}${link('/search/', 'Search')}${link('/faq/', 'FAQ')}<a href="/support/">Support center</a>${link('/link/', 'Link your app')}<a href="/privacy/">Privacy Policy</a><a href="/privacy-choices/">Privacy choices</a><a href="/terms/">Terms of Use</a><a href="/delete-account/">Delete account</a><a href="/compliance/">Compliance center</a></div>
     </div>
+    ${themePick()}
     <p class="footer-disclaimer">${esc(DISCLAIMER)}</p>
     <p class="footer-meta">&copy; ${new Date().getFullYear()} ${esc(SITE.legalEntity)} · Build ${esc(SITE.version)}</p>
   </div>

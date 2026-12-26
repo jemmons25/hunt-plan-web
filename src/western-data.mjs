@@ -33,21 +33,27 @@
 // + "-<species>" when two species share it, + "-<units>" for lines drawn separately (Nevada unit groups),
 // long codes cut to 48 characters + 8 hex of the record id's sha256, "-2"… for any leftover clash. Multi-year
 // records under one key (Alaska 2026 + 2027) are one hunt: the newest year is the current record and the older
-// years are kept on `otherYears`. New Mexico's 2026-27 hunts have their own codes and `current: false`.
+// years are kept on `otherYears`. New Mexico's 2026-27 hunts have their own codes and `current: false`. A hunt of an
+// earlier year than the state's list whose season is over is `current: false, over: true` (src/hunt-season.mjs).
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CROSS_STATE, CROSS_STATE_SLUGS, WESTERN_SLUGS } from './western-slugs.mjs';
+import { CROSS_STATE, CROSS_STATE_SLUGS, WESTERN_SLUGS, codeSlug } from './western-slugs.mjs';
 import { washingtonHarvest, washingtonIndex } from './washington-harvest.mjs';
 import { wyomingHarvest } from './wyoming-harvest.mjs';
+import { linkYears, markEnded } from './hunt-season.mjs';
 import {
   holdsPaidLine, huntListingRows, huntRefs, normText, numberTokens, paidTextIndex, proShownTexts, withheldCollector, withheldTexts, withholdPaidText,
+  TAGS_IN_WORDS, freeOddsNotes, splitDrawResults,
 } from './western-fields.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 export const WESTERN_CACHE_DIR = () => resolve(process.env.HUNTPLAN_WESTERN_CACHE || join(ROOT, '.cache', 'western'));
 export const WESTERN_MANIFEST = join(ROOT, 'data', 'western', 'manifest.json');
+
+/** The day of this build (YYYY-MM-DD): a hunt of an earlier year that ended before it is not a current hunt. */
+export const buildDay = () => process.env.HUNTPLAN_BUILD_DAY || new Date().toISOString().slice(0, 10);
 
 const cache = new Map();
 let warned = false;
@@ -120,19 +126,18 @@ export function westernState(slug, { includeIdahoHunts = false } = {}) {
         const hunts = doc.hunts.map((h) => {
           const before = { ...f.stats };
           const c = withheldCollector();
-          const out = withholdPaidText(slug, h, { ...f, success: true, onWithhold: c.onWithhold });
+          const out = freeOddsNotes(withholdPaidText(slug, h, { ...f, success: true, onWithhold: c.onWithhold }));
           if (f.stats.lines !== before.lines || f.stats.texts !== before.texts) f.stats.hunts = (f.stats.hunts || 0) + 1;
           if (c.items.length) f.withheld.hunts.set(h.code, c.items);
-          // tags_as_printed is only the agency's word for an unlimited tag count ("Unlimited", "UNL"), as
-          // scripts/sync-western-data.mjs mergeLines writes it now; an older cache also carried other quota text
-          // there (Montana's lion harvest quota "Male Quota - | … | Overall Quota UNL"), which the Quota box shows.
-          if (out.tags_as_printed != null && !/^\s*(unlimited|unl)\.?\s*$/i.test(String(out.tags_as_printed))) out.tags_as_printed = null;
+          // tags_as_printed is only the agency's words for a tag count ("Unlimited", "UNL", "up to 25"). Other quota
+          // text (Montana's lion harvest quota "Male Quota - | … | Overall Quota UNL") is shown in the Quota box.
+          if (out.tags_as_printed != null && !TAGS_IN_WORDS.test(String(out.tags_as_printed))) out.tags_as_printed = null;
           return out;
         });
         const c = withheldCollector({ file: 'hunts.json' });
         const unattachedLines = withholdPaidText(slug, doc.unattachedLines || [], { ...f, success: true, onWithhold: c.onWithhold });
         f.withheld.state.push(...c.items);
-        return { ...doc, hunts, unattachedLines };
+        return { ...doc, hunts: linkYears(markEnded(hunts, buildDay()), codeSlug), unattachedLines };
       });
     // Regulations, glossary, draws, planner notes: a withheld text that no hunt's Pro section shows is marked
     // paid_not_in_pro, so its page says it is left out because it prints draw figures, not "part of Pro".
@@ -151,7 +156,7 @@ export function westernState(slug, { includeIdahoHunts = false } = {}) {
       lazy(o, 'hunts', () => pub().hunts);
       lazy(o, 'unattachedLines', () => pub().unattachedLines || []);
     }
-    lazy(o, 'draws', () => records('draws.json'));
+    lazy(o, 'draws', () => splitDrawResults(records('draws.json')).draws);
     lazy(o, 'regulations', () => records('regulations.json'));
     lazy(o, 'glossary', () => records('glossary.json'));
     lazy(o, 'drawSystemsText', () => load(slug, 'drawSystemsText', () => readCache(slug, 'draw-systems.md', false) || null));

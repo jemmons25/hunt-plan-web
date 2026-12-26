@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/load.js at b246335290f9444cbc4357bdd4eca1b1beee21bd by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/load.js at 56d4291846b42e09af8e4c1958fc69150f2ed410 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Reads each state's app files (state-data/<st>/app/*.json) and its planner.json, checks planner.json against
 // _shared/PLANNER_FORMAT.md, and reports what is missing per state instead of failing.
 import { fs, path, fileURLToPath, process } from './node-shim.js'; // website: was the three node imports (scripts/sync-western-planner.mjs)
@@ -19,6 +19,8 @@ const HISTORY_MATCH = ['same code and description', 'same code, description rewo
 const COST_ITEMS = ['license', 'application fee', 'point fee', 'tag', 'fee', 'permit', 'stamp', 'validation', 'other'];
 // party_rule.method words the engine reads (plan.js partyPoints); a party_rule with kind "all_or_none" and no
 // method (Idaho, New Mexico: no points, the party is drawn together) needs none.
+// When a fee is charged (planner.json fee_timing[].charged); evaluate.js feeTimingFor reads the same words.
+const FEE_CHARGED = ['with application', 'only if drawn', 'at purchase', 'not stated'];
 const PARTY_METHODS = ['average', 'average_rounded', 'average_truncated', 'lowest', 'not allowed'];
 const ENTRY_KEYS = ['square', 'per_point', 'plus', 'add_points_before', 'per_ticket'];
 const LIMIT_KINDS = ['bars', 'if_then', 'one_of', 'one_of_classes', 'one_weapon_per_species', 'words_only', 'max_applications'];
@@ -140,6 +142,22 @@ export function validatePlanner(planner, huntIds = null, opts = {}) {
       if (!(k in ps)) warnings.push(`${w}: no ${k}`);
     }
   });
+  // fee_timing (optional): when each cost is charged and whether it comes back, each claim with the agency's quote.
+  if (planner.fee_timing !== undefined) {
+    if (!Array.isArray(planner.fee_timing)) problems.push('planner.json "fee_timing" is not a list');
+    else {
+      const costIds = new Set((Array.isArray(planner.costs) ? planner.costs : []).map((c) => c && c.cost_id));
+      planner.fee_timing.forEach((x, i) => {
+        const w = `fee_timing[${i}]`;
+        if (!x || typeof x !== 'object') { problems.push(`${w}: not an object`); return; }
+        if (!FEE_CHARGED.includes(x.charged)) problems.push(`${w}: charged "${x.charged}" is not one of ${FEE_CHARGED.join(', ')}`);
+        if (![true, false, null].includes(x.refundable_if_not_drawn)) problems.push(`${w}: refundable_if_not_drawn must be true, false or null`);
+        if (!(x.cost_ids || []).length && !(x.draw_ids || []).length) problems.push(`${w}: names no cost_ids or draw_ids`);
+        if (x.charged !== 'not stated' && !x.quote) warnings.push(`${w}: no quote from the agency`);
+        for (const id of x.cost_ids || []) if (!costIds.has(id)) warnings.push(`${w}: no cost "${id}"`);
+      });
+    }
+  }
   (planner.history || []).forEach((h, i) => {
     const w = `history[${i}] ${h && (h.hunt_id || h.draw_id) || ''}`.trim();
     if (h && !h.hunt_id && h.match === 'not matched' && !h.draw_id) return; // kept by the state job as a record; not shown
@@ -264,6 +282,7 @@ function makeHunt(st, lines, oddsItems, recordId, note, opts = {}) {
     tags_resident: toNumber(first.tags_resident),
     tags_nonresident: toNumber(first.tags_nonresident),
     closed_to_nonresidents: first.closed_to_nonresidents ?? null,
+    closed_to_residents: first.closed_to_residents === true,
     youth: first.youth ?? (first.extra && first.extra.youth_only !== undefined ? { youth_only: !!first.extra.youth_only, from: 'extra.youth_only' } : null),
     draws,
     steps_note: first.steps_note || null,

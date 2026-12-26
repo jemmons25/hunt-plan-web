@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/score.js at b246335290f9444cbc4357bdd4eca1b1beee21bd by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/score.js at 56d4291846b42e09af8e4c1958fc69150f2ed410 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Ranking by the hunter's preferences (a HuntPlan ranking, labelled as worked out), and the plain-words
 // reasons, every one from a record. Built after Oregon's scoreAiHunt: chance, points fit, success, saved
 // (target) hunts first, the strategy's own boost; without Oregon's land/terrain guesses or point creep.
@@ -6,6 +6,13 @@ import { computedLabel, money, RANK_LABEL } from './labels.js';
 import { printedText } from './planner_shapes.js';
 import { MONTH_LABELS, speciesMatches, toNumber } from './normalize.js';
 import { drawThreshold, strategyFor } from './strategies.js';
+import { refundWords } from './evaluate.js';
+
+/** What is still to pay after drawing, in words (the tag may already be in the money paid to apply, as the agency charges it). */
+function tagWords(cost) {
+  if (!cost.if_drawn.total && cost.to_apply.items.some((x) => x.item === 'tag')) return 'the tag price is in that, nothing more is recorded if drawn';
+  return `tag if drawn: ${cost.if_drawn.words}`;
+}
 
 export function trophyWords(ev) {
   const f = ev.features;
@@ -38,7 +45,7 @@ function featureSource(f) {
 /** Plain-words reasons, each from a record (odds, draws, hunt_features, costs). */
 export function reasonsFor(ev, prefs = {}) {
   const r = [];
-  if (ev.otc.otc === true) r.push(`Over the counter for ${ev.residency_words}s (${ev.otc.basis}).`);
+  if (ev.otc.otc === true) r.push(`Over the counter for ${ev.residency_words}s.`);
   else if (ev.chance) {
     r.push(ev.chance.words);
     if (ev.chance.all_applicants_drew || ev.chance.not_a_draw_chance) { /* the counts are in the words; no percent is offered as a chance */ }
@@ -62,7 +69,7 @@ export function reasonsFor(ev, prefs = {}) {
   if (f && f.wilderness) r.push(`Wilderness or roadless: ${f.wilderness}.`);
   const tw = trophyWords(ev);
   if (tw) r.push(`${ev.agency}: ${tw}.`);
-  if (ev.cost.known) r.push(`To apply: ${ev.cost.to_apply.words}; tag if drawn: ${ev.cost.if_drawn.words}. ${ev.cost.computed_label}`);
+  if (ev.cost.known) r.push(`To apply: ${ev.cost.to_apply.words}${refundWords(ev.cost) ? ` (${refundWords(ev.cost)})` : ''}; ${tagWords(ev.cost)}. ${ev.cost.computed_label}`);
   const next = ev.deadlines.find((d) => d.apply_close);
   if (next) r.push(`Deadline: ${next.apply_close} (${next.name || next.draw_id}${next.status === 'dates not out yet' ? `; ${next.season_year} dates not out yet` : ''}).`);
   else if (ev.deadlines[0] && ev.deadlines[0].status === 'dates not out yet' && ev.deadlines[0].last_published) r.push(`Deadline: ${ev.deadlines[0].season_year} dates not out yet; last published ${ev.deadlines[0].last_published.apply_close}.`);
@@ -115,7 +122,11 @@ export function stepWords(ev) {
 }
 
 export function costWords(ev) {
-  return ev.cost.known ? `${money(ev.cost.to_apply.total)} to apply, ${money(ev.cost.if_drawn.total)} tag if drawn` : ev.cost.reason;
+  if (!ev.cost.known) return ev.cost.reason;
+  const c = ev.cost;
+  const back = refundWords(c);
+  const tagPaid = !c.if_drawn.total && c.to_apply.items.some((x) => x.item === 'tag');
+  return `${money(c.to_apply.total)} to apply${back ? ` (${back})` : ''}${tagPaid ? ', tag included' : `, ${money(c.if_drawn.total)} tag if drawn`}`;
 }
 
 

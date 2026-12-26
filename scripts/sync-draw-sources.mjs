@@ -13,7 +13,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
-import { cleanTitle } from '../src/western-fields.mjs';
+import { citedUrls, cleanTitle } from '../src/western-fields.mjs';
 import { CROSS_STATE } from '../src/western-slugs.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -49,11 +49,16 @@ function build(appDir) {
     }
     const draws = JSON.parse(readFileSync(drawsFile, 'utf8')).records || [];
     const files = existsSync(recordFile) ? JSON.parse(readFileSync(recordFile, 'utf8')).files || {} : {};
+    const own = citedUrls(draws);
     const out = {};
     for (const f of [...citedFiles(draws)].sort()) {
       const r = files[f];
       // `url` first: some `final_url` values carry a stray content-type prefix ("charset=utf-8 https://…").
       const url = r && [r.url, r.final_url].find((u) => /^https?:\/\/\S+$/.test(String(u || '')));
+      if (!r && own[f]) {
+        out[f] = { url: own[f].url, title: null, published: null, retrieved_utc: own[f].read };
+        continue;
+      }
       if (!r || !url) {
         problems.push(`${s.slug}: cited file ${f} has no web address in ${recordFile}`);
         continue;

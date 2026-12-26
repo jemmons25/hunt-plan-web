@@ -62,7 +62,7 @@
 @media (max-width: 860px) { .app-row { grid-template-columns: 1fr; gap: 24px; } }
 @media (max-width: 540px) { .app-row .phone-gallery.fit { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .app-row .phone figcaption { display: none; } }
 
-.status-pill { display: inline-block; font: 600 .78rem var(--font-body); letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--sand); color: var(--forest); }
+.status-pill { display: inline-block; font: 600 .78rem var(--font-body); letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--sand); color: var(--forest-ink); }
 .status-pill.live { background: var(--forest); color: var(--cream); }
 
 .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 0 0 1.5em; padding: 0; list-style: none; }

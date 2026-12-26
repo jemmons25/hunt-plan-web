@@ -3,7 +3,7 @@
 .ds-compare td { min-width: 180px; vertical-align: top; }
 .ds-state { margin-top: 26px; padding-top: 6px; border-top: 1px solid var(--line); }
 .ds-state h2 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.ds-words summary { cursor: pointer; font-weight: 600; color: var(--forest); margin: 6px 0 10px; }
+.ds-words summary { cursor: pointer; font-weight: 600; color: var(--forest-ink); margin: 6px 0 10px; }
 .ds-text { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; }
 .ds-quote { margin: 0 0 10px; padding: 2px 0 2px 14px; border-left: 3px solid var(--sand); color: var(--muted); }
 .ds-quote p { margin: 0; }

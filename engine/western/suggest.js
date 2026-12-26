@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/suggest.js at b246335290f9444cbc4357bdd4eca1b1beee21bd by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/suggest.js at 56d4291846b42e09af8e4c1958fc69150f2ed410 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Suggestions: hunts the hunter didn't search for, across states, ranked by their preferences. Each one says
 // why, in plain words from the records. A hunt needing a weapon the hunter doesn't use is still shown, flagged
 // "Not one of your weapons: <weapon>". A hunt with a step first (draws.json `requires`) shows the step.

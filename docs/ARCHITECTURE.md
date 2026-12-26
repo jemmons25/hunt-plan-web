@@ -128,6 +128,7 @@ Idaho and New Mexico adapters must never produce points.
 | GET /api/w/planner?state=&group=&part= | session + the state included (western: `all_states` or `western`; Idaho: `state_idaho` or `all_states`) | one paid part of a state's Western planner inputs (odds records, paid hunt features, planner history lines) from `/_data/w/<slug>/planner/` (docs/WESTERN-PLANNER.md); 403 `subscription_required`, 404 `not-found`/`no-data`, 400 bad input; `cache-control: private, no-store` |
 | GET /api/w/finder?state= | session + `all_states` or `western` | Hunt Finder Pro filter figures for one western state; 403 otherwise |
 | GET/POST/DELETE /api/saved-hunts | session | `{huntId,note}`; western hunts `w:<slug>:<code>` (answers add `state`, `code`) |
+| GET/PUT /api/picks | session | the states chosen for a 3-state plan: `{states:[slug]}` (1–3 states; changeable 7 days after the first choice and after each renewal); answers `{allowed, chosen, pickable, canChange, changeUntil, access}` |
 | GET/PUT /api/plans | session | Five-Year plan JSON per hunter profile |
 | GET/PUT /api/profile | session | hunter profiles `[{id,name,residency,points}]`; also `western` (the Western planner's WHP-PROFILE, D1 `western_profiles`, strict validation in `functions/_lib/western-profile.js`, `null` deletes it; a PUT without `profiles` leaves the hunter profiles alone) and `westernUpdatedAt` |
 | POST /api/report-data | – | `{state,huntCode,year,issue,explanation,source,email?}` → `{ok:true,id}` |
@@ -152,7 +153,8 @@ Static pages render a mount element; `public/js/<name>.js` enhances it. Without 
 | Route | Mount | Script |
 |---|---|---|
 | /hunts/ | `<div id="hunt-finder" data-states='[...]'>` | `/js/hunt-finder.js` |
-| /hunts/compare/ | `<div id="compare">` | `/js/compare.js` |
+| /compare/ | `<div id="compare">` | `/js/compare.js` (`/hunts/compare/` redirects here) |
+| /budget/ | `<div id="budget">` | `/js/budget.js` |
 | /account/ | `<div id="account-app">` | `/js/account.js` (sign in/up, My Access, profiles, saved hunts, delete account) |
 | /account/reset/ | `<div id="reset-app">` | `/js/account.js` |
 | /five-year-plan/ | `<div id="planner">` | `/js/planner.js` |

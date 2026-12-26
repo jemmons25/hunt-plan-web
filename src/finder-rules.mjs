@@ -18,6 +18,7 @@ import { huntDraws, pointSystemFor } from '../engine/western/evaluate.js';
 import { speciesGroup, speciesMatches } from '../engine/western/normalize.js';
 import { bagClass } from '../public/js/finder-core.js';
 import { finderOpen, finderStated, finderYouth } from './finder-emit.mjs';
+import { cancelledOf, closedTo, obtainOf, obtainWay } from '../public/js/hunt-terms.js';
 
 const RES = ['R', 'NR'];
 const WITH_POINTS = /^(preference|bonus|bonus_squared|weighted|hybrid|loyalty)$/;
@@ -131,8 +132,13 @@ function howFor(st, hunt, residency, bundle) {
   return { how: null, say: null };
 }
 
+/** The agency's own words for why a hunt is not for residents ("A nonresident license. Residents hunt …"), or ''. */
+const closedWhy = (hunt, r) => { const n = r === 'R' && ((hunt.lines || []).map((l) => l.closed_to_residents_note).find(Boolean) || (hunt.features || {}).closed_to_residents_note); return (n && (n.text || n)) || ''; };
+
 /** Closed to everyone for the hunt's newest year: cancelled, not held, or printed "no open season". */
 function closedWords(hunt) {
+  const off = cancelledOf(hunt);
+  if (off) return off.text || 'Cancelled by the agency.';
   const now = (hunt.draws || []).filter((d) => !/^AK-/.test(d.draw_id || '') || String(d.draw_id).includes(`-${hunt.year}-`));
   if (now.length && now.every((d) => d.open_for_applications === false)) return now.map((d) => d.why_not).find(Boolean) || 'Not open for applications.';
   const seasons = (hunt.season_dates || []).map((s) => String(s.text || '').trim());
@@ -183,7 +189,8 @@ function limitsOf(st, hunt) {
 function bagOf(hunt) {
   const x = extraOf(hunt);
   const limits = uniq((hunt.season_dates || []).map((s) => s.limitations).filter(Boolean)).join(' ; ');
-  for (const text of [x.legal_animal, x.class, hunt.bag_limit, limits, x.legal_wildlife, x.sex_meaning, hunt.name]) {
+  const legal = ((hunt.lines || [])[0] || {}).legal_animal;
+  for (const text of [legal, x.legal_animal, x.class, hunt.bag_limit, limits, x.legal_wildlife, x.sex_meaning, hunt.name]) {
     const c = bagClass(text);
     if (c) return c;
   }
@@ -198,6 +205,8 @@ export function finderHunter(hunt, { st, planner, drawsById = new Map() } = {}) 
   const open = finderOpen(hunt, drawsById);
   const stated = finderStated(hunt);
   const shut = closedWords(hunt);
+  const own = obtainWay(obtainOf(hunt));
+  const notFor = closedTo(hunt);
   const ps = [];
   const how = [];
   const say = [];
@@ -207,17 +216,21 @@ export function finderHunter(hunt, { st, planner, drawsById = new Map() } = {}) 
     // The agency's own words win over the draw list: "Not offered to residents", "over the counter".
     const t = stated[r];
     const note = String((((hunt.lines || [])[0] || {}).steps_note || {})[r === 'R' ? 'resident' : 'nonresident'] || '');
-    if (shut || t.is === 'closed' || /^(non)?residents do not apply for this code/i.test(note)) {
+    const obtain = obtainOf(hunt, r);
+    const way = obtainWay(obtain);
+    if (shut || (!way && (notFor[r] || t.is === 'closed')) || /^(non)?residents do not apply for this code/i.test(note)) {
       open[r] = false;
-      s = shut || t.why || note;
+      s = shut || t.why || closedWhy(hunt, r) || note;
       h = null;
       ref = null;
     } else if (t.is === 'otc' && h !== 'special') h = 'otc';
     else if (t.is === 'special') { h = 'special'; s = t.why; }
+    // The data says the tag is had another way than the draw it names (landowner permit, first come, a CWMU operator).
+    if (way && !shut) { if (obtain.applies_to) open[r] = true; if (open[r] !== false) { h = way.how; s = obtain.text || s; } }
     if (h === 'special' || h === 'otc') ref = null;
     ps.push(ref);
     how.push(h);
     say.push(s || null);
   }
-  return { ps, how, open, say, lim: limitsOf(state, hunt), bag: bagOf(hunt) };
+  return { ps, how, open, say, lim: uniq([...(cancelledOf(hunt) ? ['Cancelled by the agency'] : []), ...(own ? [own.pill] : []), ...limitsOf(state, hunt)]), bag: bagOf(hunt) };
 }

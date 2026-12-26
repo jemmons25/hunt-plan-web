@@ -18,6 +18,7 @@ import {
   strategyCategory,
   isNum,
   CONFIDENCE,
+  isYouthHunt,
 } from './common.js';
 
 /** Version of the plan JSON shape (bump when the shape changes). */
@@ -173,17 +174,22 @@ export function buildMultiStatePlan(hunterProfiles, huntsByState, goals = {}, st
         const rows = yearRows.get(p.year);
         if (!rows) return;
         const profileRef = { ...profile, id };
+        // A youth-only hunt stays in the plan after the hunter ages out only with a warning.
+        const agedOut = (h) => {
+          const max = adapter.rules?.youthAges?.max;
+          return isYouthHunt(h) && isNum(profile.age) && isNum(max) && profile.age + (p.year - y0) > max ? ` Youth-only hunt: may be too old by ${p.year}.` : '';
+        };
         // Preference-point state: the projected first-choice action, then a
         // second choice and Premium/long-shot applications as separate lines.
         if (adapter.hasPoints) {
           if (p.huntId && byId.get(p.huntId)) {
-            rows.push(applicationRow({ state, profile: profileRef, hunt: byId.get(p.huntId), adapter, hunter, choice: 'first', action: p.action, points: p.points, note: p.note }));
-          } else {
+            rows.push(applicationRow({ state, profile: profileRef, hunt: byId.get(p.huntId), adapter, hunter, choice: 'first', action: p.action, points: p.points, note: `${p.note}${agedOut(byId.get(p.huntId))}` }));
+          } else if (rec.pointsApply !== false) {
             rows.push({ state, hunterId: id, hunterName: profile.name ?? null, species: null, huntId: null, huntCode: null, choice: 'point', action: p.action, points: p.points, odds: null, confidence: CONFIDENCE.INSUFFICIENT, classification: 'unknown', category: 'build-points', note: p.note });
           }
-          pick('second').forEach((h) => rows.push(applicationRow({ state, profile: profileRef, hunt: h, adapter, hunter, choice: 'second', action: 'apply', note: 'Second choice — drawn without points.' })));
+          pick('second').forEach((h) => rows.push(applicationRow({ state, profile: profileRef, hunt: h, adapter, hunter, choice: 'second', action: 'apply', note: `Second choice — drawn without points.${agedOut(h)}` })));
         } else {
-          ordered.forEach((h, i) => rows.push(applicationRow({ state, profile: profileRef, hunt: h, adapter, hunter, choice: ['first', 'second', 'third'][i] ?? 'first', action: 'random', note: i === 0 ? p.note : 'Random draw; no preference points.' })));
+          ordered.forEach((h, i) => rows.push(applicationRow({ state, profile: profileRef, hunt: h, adapter, hunter, choice: ['first', 'second', 'third'][i] ?? 'first', action: 'random', note: `${i === 0 ? p.note : 'Random draw; no preference points.'}${agedOut(h)}` })));
         }
         longShots.forEach((h) => rows.push(applicationRow({ state, profile: profileRef, hunt: h, adapter, hunter, choice: 'long-shot', action: 'random', note: 'Long-shot random application.' })));
       });

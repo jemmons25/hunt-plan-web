@@ -404,10 +404,12 @@ function seedView(view) {
       out.innerHTML = html;
       return;
     }
-    html += facts([field('Estimated 75% Point-Pool Tags', n(result.pointTags)), field('Estimated 25% Random Tags', n(result.randomTags))]);
+    html += result.allRandom
+      ? `<p>${esc(hunt.species)} tags are all drawn at random. Points are not used, so there is no point pool.</p>${facts([field('Random Tags', n(result.randomTags))])}`
+      : facts([field('Estimated 75% Point-Pool Tags', n(result.pointTags)), field('Estimated 25% Random Tags', n(result.randomTags))]);
     if (result.allFirstChoiceDraw) html += '<p class="tool-good">First-choice applicants are fewer than total tags. First choice is estimated at 100%, and leftover tags may move to second choice.</p>';
     html += '</div>';
-    if (nr) {
+    if (result.allRandom) { /* no point pool to show */ } else if (nr) {
       html += '<div class="callout"><p><strong>Preference point pool: resident point rows.</strong> The app’s seed model reads the agency’s resident point-level applicant rows, so the point-pool cutoff and your point-pool chance are not shown for nonresidents. The random pool and second-choice pool below use all first-choice applicants.</p></div>';
     } else {
       const p = result.preference;
@@ -419,7 +421,9 @@ function seedView(view) {
       ])}<p class="small">All unsuccessful first-choice applicants move into the 25% random pool, including applicants below the cutoff and cutoff-group applicants who did not draw in the point pool.</p></div>`;
       html += pool('Cutoff Point Group Seed Estimate', p.pointPoolStats, 'This only applies if your point level is the partial cutoff group in the 75% point-pool allocation.', showD);
     }
-    html += pool('25% Random Pool', result.randomPool, 'This is the random pool for all first-choice applicants who did not already draw in the preference-point section.', showD);
+    html += result.allRandom
+      ? pool('Random Draw', result.randomPool, 'Every first-choice applicant has the same chance at every tag.', showD)
+      : pool('25% Random Pool', result.randomPool, 'This is the random pool for all first-choice applicants who did not already draw in the preference-point section.', showD);
     html += pool('Second-Choice Leftover Pool', result.secondChoicePool, 'This only applies when all first-choice applicants draw and tags are still left for second-choice applicants. Preference points do not apply to second through fifth choices.', showD);
     if (result.allFirstChoiceDraw && !result.secondChoicePool) html += '<p class="small">Leftover tags appear possible, but second-choice applicant data is not loaded for this hunt yet.</p>';
     html += showD !== null
@@ -530,13 +534,13 @@ function overlapView(view) {
       <div class="tool-chips">${r.visibleRows.map((row) => {
         const item = row.hunt;
         const on = sel && sel.hunt.huntNumber === item.huntNumber;
-        return `<button type="button" class="tool-chip${on ? ' is-on' : ''}" aria-pressed="${!!on}" data-ov="${esc(item.huntNumber)}"><strong>${esc(item.huntNumber)}</strong><span>${esc(item.species || 'Species')} · ${esc(item.bagLimit || 'Bag N/A')}</span><span>${esc(core.displayWeaponType(item.weaponType))} · ${esc(item.tagsAuthorized2026 || NA)} tags · ${esc(row.overlapDays ? `${row.overlapDays}d` : 'date match')}</span></button>`;
+        return `<button type="button" class="tool-chip${on ? ' is-on' : ''}" aria-pressed="${!!on}" data-ov="${esc(item.huntNumber)}"><strong>${esc(item.huntNumber)}</strong><span>${esc(item.species || 'Species')} · ${esc(item.bagLimit || 'Bag N/A')}</span><span>${esc(core.displayWeaponType(item.weaponType))} · ${esc(core.currentTags(item) || NA)} tags · ${esc(row.overlapDays ? `${row.overlapDays}d` : 'date match')}</span></button>`;
       }).join('')}</div>
       ${r.hiddenCount ? `<p class="small">+${r.hiddenCount} more lower-priority overlaps hidden to keep this section clean.</p>` : ''}
       ${sel ? `<div class="paid-panel tool-preview"><p class="tool-hunt">${huntTitle(view, sel.hunt)}</p>${facts([
         field('Why it shows', sel.matchType || 'Season / area overlap'),
         field('Season overlap', sel.overlapDays ? `${sel.overlapDays} day${sel.overlapDays === 1 ? '' : 's'}` : NA),
-        field('2026 tags', sel.hunt.tagsAuthorized2026 || NA),
+        field(`${core.currentTagsYear(sel.hunt)} tags`, core.currentTags(sel.hunt) || NA),
         field('Bag limit', sel.hunt.bagLimit || NA),
         field('Weapon', core.displayWeaponType(sel.hunt.weaponType)),
         field('Season', sel.hunt.seasonDatesText || NA),

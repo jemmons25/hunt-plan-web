@@ -1,0 +1,252 @@
+{
+  "state": "utah",
+  "checked": "2026-12-25",
+  "items": [
+    {
+      "cost_ids": [
+        "UT-APP-BIGGAME-R",
+        "UT-APP-ANTLERLESS-R",
+        "UT-POINT-R",
+        "UT-APP-BIGGAME-NR",
+        "UT-APP-ANTLERLESS-NR",
+        "UT-POINT-NR"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "you will also be charged a nonrefundable application fee (plus 2.2% transaction fee) for each species or bonus point you apply for",
+      "source_url": "https://wildlife.utah.gov/guidebooks/biggameapp.pdf",
+      "page": 15,
+      "note": "The antlerless guidebook (p.18) lists the same per-species fee but does not itself print \"nonrefundable\"."
+    },
+    {
+      "cost_ids": [
+        "UT-APP-SPORTSMAN-R"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "There's a non-refundable $10 application fee to apply for each species.",
+      "source_url": "https://wildlife.utah.gov/news/2026/10/13/apply-for-sportsman-hunting-permits-starting-october-20",
+      "page": null
+    },
+    {
+      "cost_ids": [
+        "UT-APP-BEAR-R",
+        "UT-APP-BEAR-NR"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "Please remember that the application fee is not refundable.",
+      "source_url": "https://wildlife.utah.gov/guidebooks/black-bear-cougar-furbearer-guidebook.pdf",
+      "page": 26
+    },
+    {
+      "cost_ids": [
+        "UT-APP-CGS-R",
+        "UT-APP-TURKEY-LE-R",
+        "UT-APP-CGS-NR",
+        "UT-APP-TURKEY-LE-NR"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "There is a nonrefundable application fee if you apply for this permit through the hunt drawing.",
+      "source_url": "https://wildlife.utah.gov/guidebooks/waterfowl-upland-game-turkey-guidebook.pdf",
+      "page": 8,
+      "note": "Not charged if you buy a permit left after the drawing."
+    },
+    {
+      "cost_ids": [
+        "UT-LIC-HUNT-18-64-R",
+        "UT-LIC-HUNT-18-64-NR",
+        "UT-LIC-COMBO-18-64-R",
+        "UT-LIC-COMBO-18-64-NR",
+        "UT-LIC-HUNT-14-17-R",
+        "UT-LIC-HUNT-14-17-NR",
+        "UT-LIC-HUNT-13-UNDER-R",
+        "UT-LIC-HUNT-13-UNDER-NR",
+        "UT-LIC-HUNT-65-R",
+        "UT-LIC-HUNT-65-NR"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": false,
+      "quote": "If you purchase your hunting or combination license during the application process, you’ll also be charged a license fee.",
+      "source_url": "https://wildlife.utah.gov/guidebooks/black-bear-cougar-furbearer-guidebook.pdf",
+      "page": 25,
+      "note": "A valid license must be held or bought when applying. Refunds page: \"The DWR does not usually issue refunds for permits, licenses or certificates of registration (CORs).\" A license is still valid for other hunting if you do not draw."
+    },
+    {
+      "cost_ids": [
+        "DEER-GENERAL-R",
+        "DEER-GENERAL-NR",
+        "DEER-YOUTH-GENERAL-R",
+        "DEER-YOUTH-GENERAL-NR",
+        "DEER-LE-R",
+        "DEER-LE-NR",
+        "DEER-LE-MULTI-R",
+        "DEER-LE-MULTI-NR",
+        "DEER-PREMIUM-R",
+        "DEER-PREMIUM-NR",
+        "DEER-PREMIUM-MULTI-R",
+        "DEER-PREMIUM-MULTI-NR",
+        "DEER-MANAGEMENT-R",
+        "DEER-MANAGEMENT-NR",
+        "DEER-CWMU-R",
+        "DEER-CWMU-NR",
+        "DEER-CWMU-PREMIUM-R",
+        "DEER-CWMU-PREMIUM-NR",
+        "ELK-GENERAL-BULL-R",
+        "ELK-GENERAL-BULL-NR",
+        "ELK-GENERAL-SPIKE-MULTI-R",
+        "ELK-GENERAL-SPIKE-MULTI-NR",
+        "ELK-YOUTH-DRAW-ONLY-R",
+        "ELK-YOUTH-DRAW-ONLY-NR",
+        "ELK-YOUTH-GENERAL-R",
+        "ELK-YOUTH-GENERAL-NR",
+        "ELK-LE-R",
+        "ELK-LE-NR",
+        "ELK-LE-MULTI-R",
+        "ELK-LE-MULTI-NR",
+        "ELK-CWMU-R",
+        "ELK-CWMU-NR",
+        "PRONGHORN-LE-R",
+        "PRONGHORN-LE-NR",
+        "PRONGHORN-CWMU-R",
+        "PRONGHORN-CWMU-NR",
+        "MOOSE-BULL-R",
+        "MOOSE-BULL-NR",
+        "MOOSE-CWMU-R",
+        "MOOSE-CWMU-NR",
+        "BISON-R",
+        "BISON-NR",
+        "BISON-ANTELOPE-ISLAND-R",
+        "DESERT-BIGHORN-R",
+        "DESERT-BIGHORN-NR",
+        "RM-BIGHORN-R",
+        "RM-BIGHORN-NR",
+        "GOAT-R",
+        "GOAT-NR",
+        "DEER-ANTLERLESS-R",
+        "DEER-ANTLERLESS-NR",
+        "DEER-ANTLERLESS-CWMU-R",
+        "DEER-ANTLERLESS-CWMU-NR",
+        "ELK-ANTLERLESS-R",
+        "ELK-ANTLERLESS-NR",
+        "ELK-ANTLERLESS-CONTROL-R",
+        "ELK-ANTLERLESS-CONTROL-NR",
+        "ELK-ANTLERLESS-PLO-R",
+        "ELK-ANTLERLESS-PLO-NR",
+        "ELK-ANTLERLESS-CWMU-R",
+        "ELK-ANTLERLESS-CWMU-NR",
+        "MOOSE-ANTLERLESS-R",
+        "MOOSE-ANTLERLESS-NR",
+        "PRONGHORN-DOE-R",
+        "PRONGHORN-DOE-NR",
+        "PRONGHORN-DOE-CWMU-R",
+        "PRONGHORN-DOE-CWMU-NR",
+        "SHEEP-EWE-R",
+        "SHEEP-EWE-NR"
+      ],
+      "charged": "only if drawn",
+      "refundable_if_not_drawn": null,
+      "quote": "You will not be charged a permit fee unless you draw a permit.",
+      "source_url": "https://wildlife.utah.gov/guidebooks/biggameapp.pdf",
+      "page": 15,
+      "note": "Permits sold after the drawing or over the counter are paid at purchase."
+    },
+    {
+      "cost_ids": [
+        "BEAR-LE-R",
+        "BEAR-LE-NR",
+        "BEAR-LE-MULTI-R",
+        "BEAR-LE-MULTI-NR",
+        "BEAR-RESTRICTED-PURSUIT-R",
+        "BEAR-RESTRICTED-PURSUIT-NR"
+      ],
+      "charged": "only if drawn",
+      "refundable_if_not_drawn": null,
+      "quote": "Permit fees will be charged after the drawing, if you obtain a permit.",
+      "source_url": "https://wildlife.utah.gov/guidebooks/black-bear-cougar-furbearer-guidebook.pdf",
+      "page": 25
+    },
+    {
+      "cost_ids": [
+        "BEAR-HO-R",
+        "BEAR-HO-NR",
+        "BEAR-PURSUIT-R",
+        "BEAR-PURSUIT-NR"
+      ],
+      "charged": "at purchase",
+      "refundable_if_not_drawn": null,
+      "quote": "The DWR does not usually issue refunds for permits, licenses or certificates of registration (CORs).",
+      "source_url": "https://wildlife.utah.gov/refunds",
+      "page": null,
+      "note": "Sold directly, no drawing."
+    },
+    {
+      "cost_ids": [
+        "TURKEY-LE-R",
+        "TURKEY-LE-NR",
+        "TURKEY-CWMU-R",
+        "TURKEY-CWMU-NR",
+        "CRANE-R",
+        "CRANE-NR",
+        "SWAN-R",
+        "SWAN-NR",
+        "SAGE-GROUSE-R",
+        "SAGE-GROUSE-NR",
+        "SHARPTAIL-R",
+        "SHARPTAIL-NR"
+      ],
+      "charged": "only if drawn",
+      "refundable_if_not_drawn": null,
+      "quote": "If you obtain a permit that remains available after the drawing, the application fee does not apply.",
+      "source_url": "https://wildlife.utah.gov/guidebooks/waterfowl-upland-game-turkey-guidebook.pdf",
+      "page": 8,
+      "note": "This guidebook does not print \"charged only if drawn\" in so many words; the rule is stated in the big game and bear guidebooks."
+    },
+    {
+      "cost_ids": [
+        "TURKEY-GENERAL-R",
+        "TURKEY-GENERAL-NR",
+        "TURKEY-GENERAL-YOUTH-R"
+      ],
+      "charged": "at purchase",
+      "refundable_if_not_drawn": null,
+      "quote": "general-season permits (spring) are available beginning March 11, 2027 at 8 a.m. MDT.",
+      "source_url": "https://wildlife.utah.gov/guidebooks/waterfowl-upland-game-turkey-guidebook.pdf",
+      "page": 24
+    },
+    {
+      "cost_ids": [
+        "UT-SPORTSMAN-BLACK-BEAR-R",
+        "UT-SPORTSMAN-DEER-R",
+        "UT-SPORTSMAN-PRONGHORN-R",
+        "UT-SPORTSMAN-ELK-R",
+        "UT-SPORTSMAN-MOOSE-R",
+        "UT-SPORTSMAN-DESERT-BIGHORN-SHEEP-R",
+        "UT-SPORTSMAN-BISON-R",
+        "UT-SPORTSMAN-MOUNTAIN-GOAT-R",
+        "UT-SPORTSMAN-ROCKY-MOUNTAIN-BIGHORN-SHEEP-R",
+        "UT-SPORTSMAN-TURKEY-R"
+      ],
+      "charged": "only if drawn",
+      "refundable_if_not_drawn": false,
+      "quote": "If you successfully draw a permit, the permit fees range from $40 to $564, depending on the species.",
+      "source_url": "https://wildlife.utah.gov/news/2026/10/13/apply-for-sportsman-hunting-permits-starting-october-20",
+      "page": null
+    },
+    {
+      "cost_ids": [
+        "UT-DEDICATED-HUNTER-ADULT-R",
+        "UT-DEDICATED-HUNTER-ADULT-NR",
+        "UT-DEDICATED-HUNTER-YOUTH-R",
+        "UT-DEDICATED-HUNTER-YOUTH-NR",
+        "UT-DEDICATED-HUNTER-LIFETIME-R"
+      ],
+      "charged": "only if drawn",
+      "refundable_if_not_drawn": null,
+      "quote": "If your application is drawn, you will be charged the appropriate program fee.",
+      "source_url": "https://wildlife.utah.gov/guidebooks/biggameapp.pdf",
+      "page": 37
+    }
+  ]
+}

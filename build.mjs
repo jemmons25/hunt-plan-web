@@ -99,7 +99,8 @@ const write = (file, html, path) => {
   writeFileSync(out, relative ? relativize(html, path) : html);
 };
 
-for (const p of all) write(join(p.path, 'index.html'), layout(p), p.path);
+const { withPreload } = await import(pathToFileURL('src/preload.mjs').href);
+for (const p of all) write(join(p.path, 'index.html'), withPreload(layout(p), p.path), p.path);
 phase('write pages');
 // Non-page files from section modules (src/pages.mjs sectionFiles), e.g. dist/deadlines/<slug>.ics. Written as is.
 for (const f of sectionFiles()) {
@@ -148,6 +149,10 @@ const { emitWesternHuntAssets } = await import(pathToFileURL('src/western-hunt-p
 const westernHuntPaths = emitWesternHuntAssets(OUT, all);
 const { emitPlanner } = await import(pathToFileURL('src/plan-emit.mjs').href);
 const plannerIndex = emitPlanner(OUT);
+const { emitCosts } = await import(pathToFileURL('src/costs-data.mjs').href);
+emitCosts(OUT); // dist/data/w/<slug>/costs.json, each state's fees and which a hunt needs (docs/COSTS.md)
+const { emitLists } = await import(pathToFileURL('src/list-emit.mjs').href);
+emitLists(OUT); // dist/data/w/<slug>/list.json, the hunt lists the browser loads, packed
 const { emitDrawDates } = await import(pathToFileURL('src/draw-dates.mjs').href);
 emitDrawDates(OUT); // dist/data/w/draw-dates.json, the Hunt Finder's deadlines for the species picked
 {
@@ -280,7 +285,7 @@ async function emitData(out) {
         (dataIndex.states[state] ||= []).push(year);
         if (doc.verifiedAt && (!dataVersion || doc.verifiedAt > dataVersion)) dataVersion = doc.verifiedAt;
         const { hunts: appHunts = [], ...meta } = doc;
-        const hunts = applyAgencyUpdates(appHunts, lib.loadAgencyUpdates(state), year); // the agency's own figures over the app's
+        const hunts = applyAgencyUpdates(appHunts, lib.loadAgencyUpdates(state)); // last drawing's counts, and the agency's own figures over the app's
         const seen = new Map();
         const rows = [];
         const toolRows = [];

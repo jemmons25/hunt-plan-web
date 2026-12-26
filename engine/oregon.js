@@ -15,6 +15,8 @@ import {
   classifyByOdds,
   isNum,
   isOpenTo,
+  isAgeEligible,
+  youthNote,
   residencyOf,
   speciesKey,
   huntIdOf,
@@ -53,6 +55,8 @@ export const OREGON_RULES = Object.freeze({
   resetOnFirstChoiceDraw: true,
   /** Only first choices are drawn by points; second+ choices are considered after, without points. Verify with ODFW. */
   pointsApplyToFirstChoiceOnly: true,
+  /** Youth controlled hunts are for hunters 12 to 17 at the time of the hunt (ODFW Big Game Regulations, youth hunts). */
+  youthAges: Object.freeze({ min: 12, max: 17 }),
   /** Premium Hunts are a separate random draw that does not use or consume points. Verify with ODFW. */
   premiumIsRandom: true,
 });
@@ -74,6 +78,11 @@ export const OREGON_STRATEGY = Object.freeze({
 /** Premium Hunts are identified by drawType "premium-random". */
 export function isPremium(hunt) {
   return hunt?.drawType === 'premium-random';
+}
+
+/** Controlled hunts drawn fully at random without points (bighorn sheep, Rocky Mountain goat). Premium Hunts are separate. */
+export function isRandomHunt(hunt) {
+  return hunt?.drawType === 'random';
 }
 
 /** Controlled hunts drawn by preference points. */
@@ -169,7 +178,11 @@ export function classify(hunt, hunter) {
   if (app) {
     // App hunts: the app's odds for the hunter's own points decide. A point hunt the hunter cannot draw yet but
     // whose app target point level is at most BUILD_GAP_MAX points away is "build".
-    if (app.odds === null) return 'unknown';
+    if (app.odds === null) {
+      // No one applied at exactly these points last year, but the hunter is at or past the level that drew.
+      const t = app.label === 'NO APPS' && isPointHunt(hunt) ? appTargetPoints(hunt, residency) : null;
+      return t && pointsFor(hunter, hunt.species, hunt) >= t.points ? 'realistic' : 'unknown';
+    }
     if (isPointHunt(hunt) && app.odds < ODDS_THRESHOLDS.STRETCH) {
       const t = appTargetPoints(hunt, residency);
       const pts = pointsFor(hunter, hunt.species, hunt);
@@ -217,9 +230,10 @@ export function recommend(hunts, hunter, goals = {}) {
   ];
   if (!residency) return { choices: [], notes: [...notes, 'Set hunter residency to get recommendations.'] };
 
-  const pool = filterByGoals(hunts, goals).filter((h) => isOpenTo(h, residency));
-  const ranked = rankHunts(pool, hunter, adapter);
   const targets = targetIdsFor(goals, STATE);
+  const pool = filterByGoals(hunts, goals).filter((h) => isOpenTo(h, residency) && (targets.has(huntIdOf(h)) || isAgeEligible(h, hunter, OREGON_RULES.youthAges)));
+  notes.push(...youthNote(hunts, hunter, OREGON_RULES.youthAges));
+  const ranked = rankHunts(pool, hunter, adapter);
   const choices = [];
   const used = new Set();
 
@@ -245,11 +259,21 @@ export function recommend(hunts, hunter, goals = {}) {
             : `First choice to build: ${t.year} ${residency}s needed ${t.min}–${t.max} points; you have ${pts}. An unsuccessful first choice earns a point.`;
     choices.push({ huntId: first.huntId, role: 'first', reason });
     used.add(first.huntId);
-  } else {
+  } else if (pointRows.length || !ranked.some((r) => isRandomHunt(r.hunt))) {
     notes.push('No preference-point hunt with usable data matched your goals.');
   }
 
-  const second = ranked.find((r) => !used.has(r.huntId) && !isPremium(r.hunt) && r.classification === 'realistic');
+  // Bighorn sheep and Rocky Mountain goat: every tag is drawn at random, no points. Suggested when picked by species or as a goal.
+  const randomRows = ranked.filter((r) => isRandomHunt(r.hunt));
+  const wantsRandom = Array.isArray(goals?.species) && goals.species.length > 0;
+  const nRandom = isNum(goals.longShots) ? Math.max(1, goals.longShots) : 1;
+  const randomPicks = [...randomRows.filter((r) => targets.has(r.huntId)), ...(wantsRandom ? randomRows.filter((r) => !targets.has(r.huntId)).slice(0, nRandom) : [])];
+  randomPicks.forEach((r) => {
+    choices.push({ huntId: r.huntId, role: 'long-shot', reason: `${r.hunt.species} tags are drawn at random; points are not used. ${r.odds === null ? 'Historical odds unavailable.' : r.basis}` });
+    used.add(r.huntId);
+  });
+
+  const second = ranked.find((r) => !used.has(r.huntId) && !isPremium(r.hunt) && !isRandomHunt(r.hunt) && r.classification === 'realistic');
   if (second) {
     choices.push({
       huntId: second.huntId,
@@ -271,7 +295,8 @@ export function recommend(hunts, hunter, goals = {}) {
       });
     });
 
-  return { choices, notes };
+  // pointsApply false: only sheep or goat hunts match, so there are no points to build.
+  return { choices, notes, pointsApply: pointRows.length > 0 || !randomRows.length };
 }
 
 /**
@@ -357,9 +382,38 @@ export function projectYears(hunter, plan = {}, years = 5) {
 // ---------------------------------------------------------------------------
 // Website side of the app rules (below): turn the app's { label, detail } into engine odds.
 
-/** The app's planning odds for an app hunt record: states/or/src/pack/rules.js planningOddsForResidency. */
+const PUBLISHED_2026 = new WeakMap();
+
+/**
+ * The app record with ODFW's published 2026 resident results in place of the app's 2025 model rows, so the tools, the
+ * planner and the finder show the odds the hunt page shows. The app keeps a model for elk even where the 2026 results
+ * are loaded (projected2027ByResidency.Resident.oddsByPoint2026). Records without those results come back unchanged.
+ */
+export function withPublished2026(record) {
+  const by = record?.projected2027ByResidency;
+  const rows = Array.isArray(by?.Resident?.oddsByPoint2026) ? by.Resident.oddsByPoint2026.filter((r) => Number(r.applicants) > 0 && isNum(r.oddsPct)) : [];
+  if (!rows.length || by.Resident.pointBased === false) return record;
+  if (PUBLISHED_2026.has(record)) return PUBLISHED_2026.get(record);
+  const byPoint = {};
+  const top = Math.max(...rows.map((r) => Number(r.points)));
+  for (let p = 0; p < top; p++) byPoint[p] = { points: p, residentApplicants: 0, status: 'NO_APPS' };
+  for (const r of rows) {
+    byPoint[r.points] = { points: Number(r.points), residentApplicants: r.applicants, preferenceDrawn: r.drawn, modeledDrawPct: r.oddsPct, source: '2026 exact first-choice draw report', projected2027Range: r.projected2027Range };
+  }
+  const out = { ...record, modeledDrawOddsByPoint: byPoint };
+  const nonres = by.Nonresident?.oddsByPoint2026;
+  // The first-choice count decides "every first-choice applicant drew": use 2026's, not 2025's, when both sides are published.
+  if (!isNum(record.firstChoiceApplicants2026) && Array.isArray(nonres) && !by.Nonresident.dataUnavailable) {
+    out.firstChoiceApplicants2026 = [...rows, ...nonres].reduce((n, r) => n + (Number(r.applicants) || 0), 0);
+  }
+  if (rows.some((r) => Number(r.drawn) < Number(r.applicants))) out.notAllDrew2026 = true;
+  PUBLISHED_2026.set(record, out);
+  return out;
+}
+
+/** The app's planning odds for an app hunt record (states/or/src/pack/rules.js planningOddsForResidency), on the published 2026 results. */
 export function appOdds(record, points, residency) {
-  return planningOddsForResidency(record, Math.max(0, Number(points) || 0), appResidency(residency));
+  return planningOddsForResidency(withPublished2026(record), Math.max(0, Number(points) || 0), appResidency(residency));
 }
 
 /**
@@ -423,7 +477,7 @@ export function oddsTable(hunt) {
   const maxPoints = Math.max(20, Math.floor(maxPointRow(record)) + 1);
   const out = { maxPoints, Resident: [], Nonresident: [], target: {}, poolStart: {} };
   for (const R of ['Resident', 'Nonresident']) {
-    for (let p = 0; p <= maxPoints; p++) out[R].push(planningOddsForResidency(record, p, R).label);
+    for (let p = 0; p <= maxPoints; p++) out[R].push(appOdds(record, p, R).label);
     const t = targetPointDisplayFromProjection(record, R);
     out.target[R] = t && isNum(t.points) ? t.points : null;
     const ps = preferencePoolStartPointsForHunt(record, R);
@@ -614,11 +668,13 @@ export function drawOddsForPoint(hunt, points) {
     const pct = row ? row.oddsPct : Number(exact.modeledDrawPct);
     return {
       label: formatPercent(pct),
-      detail: `${formatPercent(pct)} resident odds at ${p} point${p === 1 ? '' : 's'} from the loaded 2026 point row. Use the Random Chance row when below the point-pool cutoff.`
+      // Website change (tests/helpers/app-changes.mjs): rows without a source are the app's 2025 model, not a 2026 result.
+      detail: `${formatPercent(pct)} resident odds at ${p} point${p === 1 ? '' : 's'} ${exact.source ? 'from the loaded 2026 point row' : 'worked out from 2025 applicants and 2026 tags'}. Use the Random Chance row when below the point-pool cutoff.`
     };
   }
   const actual2026 = actual2026OddsForPoint(hunt, p, 'Resident');
   if (actual2026) return actual2026;
+  if (hunt.areaChangedFor2027) return { label: 'N/A', detail: hunt.drawNotes };
   if (hunt.isNew) {
     const target = Number(hunt.modelTargetPoints || hunt.targetPoints || hunt.pointValueLabel);
     if (Number.isFinite(target)) {
@@ -626,7 +682,7 @@ export function drawOddsForPoint(hunt, points) {
       const pct = Math.max(2, Math.min(95, 95 - diff * 22));
       return { label: formatPercent(pct), detail: `New hunt estimate using the 2026 deer model. Estimated target ${target} point${target === 1 ? '' : 's'}; hunter/party has ${p}.` };
     }
-    return { label: 'N/A', detail: 'New hunt. No direct 2025 draw history and no model estimate loaded.' };
+    return { label: 'N/A', detail: 'New hunt. ODFW has no draw results for it yet, so there is no chance to show.' };
   }
   const maxApplicantPoint = Number(hunt.modeledMaxApplicantPoint);
   if (Number.isFinite(maxApplicantPoint) && p > maxApplicantPoint) {
@@ -651,7 +707,8 @@ export function residentModeledPointRowsForDisplay(hunt) {
     .filter((row) => Number.isFinite(row.points) && Number.isFinite(row.oddsPct))
     .sort((a, b) => a.points - b.points)
     .map((row) => {
-      runningOdds = Math.max(runningOdds, row.oddsPct);
+      // Website change (tests/helpers/app-changes.mjs): each level keeps its own result; the app raises it to the best lower one.
+      runningOdds = row.oddsPct;
       return { ...row, oddsPct: runningOdds };
     });
 }
@@ -703,7 +760,8 @@ export function tagsAuthorizedForHunt(hunt) {
 }
 
 export function allFirstChoiceApplicantsDraw(hunt) {
-  if (!hunt || hunt.isGeneral) return false;
+  // Website change (tests/helpers/app-changes.mjs): never "everyone drew" when the 2026 results show some did not.
+  if (!hunt || hunt.isGeneral || hunt.notAllDrew2026) return false;
   const tags = tagsAuthorizedForHunt(hunt);
   const firstChoiceApps = firstChoiceApplicantsForHunt(hunt);
   return Number.isFinite(tags) && Number.isFinite(firstChoiceApps) && firstChoiceApps > 0 && tags >= firstChoiceApps;
@@ -727,7 +785,9 @@ export function randomOddsSummaryForHunt(hunt, residency = 'Resident') {
     return { label: '100%', detail: firstChoiceAllDrawDetail(hunt) };
   }
   const exact = lower.includes('non') ? hunt.nonresidentRandomOddsPctApprox : hunt.modeledRandomOddsPct;
-  if (exact !== undefined && exact !== null && exact !== '' && Number.isFinite(Number(exact))) {
+  // 0% only because no one was left in the random pool is not a real 0% chance: use the 2026 result instead.
+  const emptyPool = Number(exact) === 0 && Number(hunt.modeledRandomPoolApplicants) === 0;
+  if (exact !== undefined && exact !== null && exact !== '' && Number.isFinite(Number(exact)) && !emptyPool) {
     const pool = hunt.modeledRandomPoolApplicants ? `${Number(hunt.modeledRandomPoolApplicants).toLocaleString()} pool apps` : '';
     const tags = hunt.modeledRandomTags ? `${hunt.modeledRandomTags} random tags` : '';
     return { label: formatPercent(exact), detail: [tags, pool].filter(Boolean).join(' / ') };
@@ -744,11 +804,17 @@ export function isPremiumHuntRecord(hunt) {
   return !!hunt?._isPremiumHunt || species.includes('premium') || weapon === 'premium' || code.includes('premium');
 }
 
+// First-choice applicants of a past drawing. Spring bear, sheep and goat hunts carry the 2026 count, all others 2025.
+function pastFirstChoiceCount(hunt) {
+  const only2026 = ['Spring Bear', 'Bighorn Sheep', 'Rocky Mountain Goat'].includes(hunt?.species);
+  return Number(only2026 ? hunt?.firstChoiceApplicants2026 : hunt?.firstChoiceApplicants2025);
+}
+
 export function isSecondChoiceViable(hunt) {
   const status = String(hunt?.secondChoiceStatus || '').toLowerCase();
   if (status.includes('likely')) return true;
   const tags = Number(hunt?.tagsAuthorized2026);
-  const first = Number(hunt?.firstChoiceApplicants2025);
+  const first = pastFirstChoiceCount(hunt);
   return Number.isFinite(tags) && Number.isFinite(first) && tags > first;
 }
 
@@ -756,7 +822,7 @@ export function secondChoiceChanceNumber(hunt) {
   if (!hunt) return null;
   if (!isSecondChoiceViable(hunt)) return 0;
   const tags = Number(hunt.tagsAuthorized2026);
-  const first = Number(hunt.firstChoiceApplicants2025);
+  const first = pastFirstChoiceCount(hunt);
   const second = Number(hunt.secondChoiceApplicants2025);
   if (Number.isFinite(tags) && Number.isFinite(first) && Number.isFinite(second) && second > 0) {
     return Math.max(1, Math.min(100, Math.round(((tags - first) / second) * 100)));
@@ -773,9 +839,9 @@ function nonResidentCapPercentForHunt(hunt) {
 }
 
 function estimateNonResidentTagCap(hunt) {
-  const explicit = Number(hunt?.nonResidentTags2026 ?? hunt?.nonresidentTags2026 ?? hunt?.nonResidentTagsAuthorized2026);
+  const explicit = Number(hunt?.nonResidentTags2027 ?? hunt?.nonResidentTags2026 ?? hunt?.nonresidentTags2026 ?? hunt?.nonResidentTagsAuthorized2026);
   if (Number.isFinite(explicit) && explicit >= 0) return explicit;
-  const total = Number(hunt?.tagsAuthorized2026 ?? hunt?.totalTags ?? hunt?.tags);
+  const total = Number(hunt?.tagsAuthorized2027 ?? hunt?.tagsAuthorized2026 ?? hunt?.totalTags ?? hunt?.tags);
   if (!Number.isFinite(total) || total <= 0) return null;
   const cap = nonResidentCapPercentForHunt(hunt) / 100;
   return Math.max(0, Math.floor(total * cap));
@@ -807,6 +873,7 @@ function nonResidentProjectedRowForPoint(hunt, points) {
 function nonResidentOddsForPoint(hunt, points) {
   if (!hunt) return { label: 'N/A', detail: 'No hunt selected.' };
   if (hunt.isGeneral) return { label: 'GEN', detail: 'General tag. No controlled-draw odds needed.' };
+  if (hunt.areaChangedFor2027 || (hunt.isNew && !hunt.projected2027ByResidency)) return { label: 'Unavailable', detail: hunt.drawNotes || 'New hunt. ODFW has no draw results for it yet.' };
   const p = Math.max(0, Number(points) || 0);
   const nrRecord = hunt?.projected2027ByResidency?.Nonresident;
   const projectedOverall = Array.isArray(nrRecord?.projected2027DrawOdds)
@@ -870,7 +937,7 @@ export const adapter = Object.freeze({
   appOdds,
   oddsTable,
   // The ported app functions the pages use directly (each takes the app record, HuntYear.details).
-  appRules: Object.freeze({ planningOddsForResidency, pointRowsForDrawTable, targetPointsDisplay, labelFor, randomOddsSummaryForHunt, secondChoiceChanceNumber, isSecondChoiceViable, nonResidentTargetPointsLabel, projectedRangeForPoint }),
+  appRules: Object.freeze({ planningOddsForResidency: (h, p, r) => planningOddsForResidency(withPublished2026(h), p, r), pointRowsForDrawTable: (h, r) => pointRowsForDrawTable(withPublished2026(h), r), targetPointsDisplay, labelFor, randomOddsSummaryForHunt, secondChoiceChanceNumber, isSecondChoiceViable, nonResidentTargetPointsLabel, projectedRangeForPoint }),
 });
 
 export default adapter;

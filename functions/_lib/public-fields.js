@@ -10,9 +10,9 @@ export const PUBLIC_FIELDS = [
 export const PUBLIC_DETAIL_FIELDS = new Set([
   'huntNumber', 'huntName', 'huntNameNote', 'species', 'speciesAgency', 'series', 'pointKey', 'state',
   'unitNumber', 'unitName', 'unitCodes', 'huntArea', 'huntAreaCode', 'elkZone', 'elkTag',
-  'weaponType', 'weaponTypePrinted', 'bagLimit', 'seasonStart', 'seasonEnd', 'seasonDatesText', 'seasonDates', 'seasonType',
-  'tagsIssued2026', 'tagsIssued2026Label', 'tagsIssued2026Source', 'tagsPrintedText', 'residentTags2026', 'nonResidentTags2026',
-  'nonResidentTagLimitsByUnit', 'zoneTagLimits2026',
+  'weaponType', 'weaponTypePrinted', 'agencyWeapon', 'agencyWeaponSource', 'bagLimit', 'seasonStart', 'seasonEnd', 'seasonDatesText', 'seasonDates', 'seasonType', 'season_windows', 'seasonWindows', 'huntYear', 'huntYearNote',
+  'tagsIssued2026', 'tagsIssued2026Label', 'tagsIssued2026Source', 'tagsPrintedText',
+  'nonResidentTagLimitsByUnit', 'zoneTagLimits2026', 'zoneTagLimits2027',
   'isGeneral', 'isNew', 'isYouth', 'isControlled', 'isExtraTagHunt', 'isOutfitterAllocated', 'isPrivateLandOnly',
   'closedToNonresidents', 'closedToNonresidentsNote', 'huntIdIsAgencyNumber',
   'regulationPage', 'sourcePage', 'sourceFile', 'agencySource', 'restrictionNotes', 'boundaryDescription',
@@ -26,13 +26,22 @@ export const PUBLIC_DETAIL_FIELDS = new Set([
   'bullCowRatio', 'buckDoeRatio', 'herdObjectiveStatus', 'estimatedElkPopulation', 'elkSurveyUnit', 'elkDataSource',
   'recapVideoKey', 'shownInApp',
 ]);
-export const PUBLIC_DETAIL_PATTERNS = [/^tagsAuthorized\d{4}$/];
+export const PUBLIC_DETAIL_PATTERNS = [/^(?:tagsAuthorized|residentTags|nonResidentTags|privateLandWarning|areaChangedFor)\d{4}$/];
 export const isPublicDetail = (k) => PUBLIC_DETAIL_FIELDS.has(k) || PUBLIC_DETAIL_PATTERNS.some((re) => re.test(k));
+
+/** Last year's point figures in Oregon's old-hunt notes ("old pts 5", oldPointLabel) are Pro: they are taken out here. */
+const POINT_KEY = /point/i;
+const freeOf = (v) => (Array.isArray(v) ? v.map(freeOf) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([k]) => !POINT_KEY.test(k)).map(([k, x]) => [k, freeOf(x)])) : v);
+function freeLegacy(k, v) {
+  if (k === 'legacyHunts') return freeOf(v);
+  const text = String(v ?? '').replace(/,?\s*old pts?\s+[^,;)]*/gi, '').replace(/\s*\(\s*\)/g, '');
+  return /\bp(?:oin)?ts?\b/i.test(text) ? null : text;
+}
 
 export function publicDetails(details) {
   const out = {};
   if (!details || typeof details !== 'object') return out;
-  for (const [k, v] of Object.entries(details)) if (isPublicDetail(k)) out[k] = v;
+  for (const [k, v] of Object.entries(details)) if (isPublicDetail(k)) out[k] = k === 'legacyHunts' || k === 'legacySummary' ? freeLegacy(k, v) : v;
   return out;
 }
 

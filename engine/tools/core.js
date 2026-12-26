@@ -327,6 +327,14 @@ function tagsValue(value) {
   return n === null ? 0 : n;
 }
 
+function currentTags(hunt) {
+  return hunt?.tagsAuthorized2027 ?? hunt?.tagsAuthorized2026;
+}
+
+function currentTagsYear(hunt) {
+  return hunt?.tagsAuthorized2027 === undefined || hunt?.tagsAuthorized2027 === null ? 2026 : 2027;
+}
+
 function getAreaKey(hunt) {
   return String(hunt?.huntArea || hunt?.unitName || '').trim().toLowerCase();
 }
@@ -347,19 +355,16 @@ function sameSeasonDates(a, b) {
 function parseSeasonRange(value) {
   const text = String(value || '');
   const monthMap = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
-  const matches = [...text.matchAll(/(Jan\.|Feb\.|Mar\.|Apr\.|May|Jun\.|Jul\.|Aug\.|Sep\.|Sept\.|Oct\.|Nov\.|Dec\.)\s*(\d{1,2})(?:,\s*(2027))?/gi)];
+  const matches = [...text.matchAll(/(Jan\.|Feb\.|Mar\.|Apr\.|May|Jun\.|Jul\.|Aug\.|Sep\.|Sept\.|Oct\.|Nov\.|Dec\.)\s*(\d{1,2})(?:,\s*(20\d\d))?/gi)];
   if (!matches.length) return null;
-  const toDay = (match, fallbackYearOffset = 0) => {
-    const key = match[1].replace('.', '').toLowerCase();
-    const month = monthMap[key] || 1;
-    const day = Number(match[2]) || 1;
-    const explicitOffset = match[3] === '2027' ? 365 : 0;
-    return explicitOffset || fallbackYearOffset ? explicitOffset + month * 31 + day : month * 31 + day;
-  };
-  const start = toDay(matches[0], 0);
+  const toDay = (match) => (monthMap[match[1].replace('.', '').toLowerCase()] || 1) * 31 + (Number(match[2]) || 1);
   const endMatch = matches[matches.length - 1];
-  let end = toDay(endMatch, 0);
-  if (end < start) end += 365;
+  let start = toDay(matches[0]);
+  let end = toDay(endMatch);
+  // A year is printed only on dates after New Year ("Jan. 1 - Mar. 31, 2028"): both dates are in it unless the season
+  // starts the fall before ("Dec. 1 - Mar. 31, 2028"). A year is 12 months of 31 days here, so days stay in order.
+  if (end < start) end += 372;
+  else if (endMatch[3]) { start += 372; end += 372; }
   return { start, end };
 }
 
@@ -394,7 +399,7 @@ function getRelatedHunts(hunt) {
 }
 
 function totalTagsFor(hunts) {
-  return hunts.reduce((sum, hunt) => sum + tagsValue(hunt.tagsAuthorized2026), 0);
+  return hunts.reduce((sum, hunt) => sum + tagsValue(currentTags(hunt)), 0);
 }
 
 function getLegacyUnitMatchesForHunt(hunt) {
@@ -436,7 +441,7 @@ function getOverlapPressureHunts(hunt) {
     .filter((item) => String(item.huntNumber) !== String(hunt.huntNumber))
     .map((item) => {
       const overlapDays = seasonOverlapDays(item, hunt);
-      const tagCount = tagsValue(item.tagsAuthorized2026);
+      const tagCount = tagsValue(currentTags(item));
       if (!overlapDays || !tagCount) return null;
       const itemKey = getAreaKey(item);
       const overlapOfThisHunt = seasonLengthDays(hunt);
@@ -474,8 +479,8 @@ function getOverlapPressureHunts(hunt) {
     })
     .filter(Boolean)
     .sort((a, b) => {
-      const aTags = tagsValue(a.hunt.tagsAuthorized2026);
-      const bTags = tagsValue(b.hunt.tagsAuthorized2026);
+      const aTags = tagsValue(currentTags(a.hunt));
+      const bTags = tagsValue(currentTags(b.hunt));
       if ((b.overlapDays || 0) !== (a.overlapDays || 0)) return (b.overlapDays || 0) - (a.overlapDays || 0);
       if (bTags !== aTags) return bTags - aTags;
       const dateDiff = parseSeasonStart(a.hunt.seasonDatesText) - parseSeasonStart(b.hunt.seasonDatesText);
@@ -1266,10 +1271,10 @@ function premiumConflictText(rows) {
   return conflicts.length ? `Premium deer/elk conflict: ${conflicts.join('; ')}.` : 'No premium deer/elk conflict flagged';
 }
 
-return { YEARS, PLAN_YEARS, AI_STRATEGIES, AI_POINT_STRATEGIES, AI_GROUP_STYLES, AI_HUNT_STYLES, AI_LOCATION_STYLES, AI_SEASON_STYLES, AI_HUNTER_TYPES, displayWeaponType, hunterShortName, bagFiltersForSpecies, asWeaponList, oneWeaponMatches, weaponMatches, toggleWeaponSelection, weaponSelectionLabel, hunterWeaponPreferences, hunterCanUseWeaponForHunt, selectedHuntersCanUseWeaponForHunt, asBagList, toggleBagSelection, normalizeBagText, oneBagMatches, bagMatches, normalizeSearchCode, SEARCH_SHORT_FORMS, SEARCH_LONG_WORDS, searchWords, searchWordCache, huntSearchWords, shortFormIncludes, huntMatchesSearch, searchRank, targetSortValue, assignedTargetSortValue, elkBullThenOneRank, isAntlerlessHunt, bagSelectionTargetsAntlerless, shouldSortAntlerlessToBottom, filterHunts, numericValue, tagsValue, getAreaKey, parseSeasonStart, sameSeasonDates, parseSeasonRange, seasonOverlapDays, seasonLengthDays, getRelatedHunts, totalTagsFor, getLegacyUnitMatchesForHunt, getHuntOverlapUnitNumbers, isDeerPressureSpecies, getOverlapPressureHunts, parsePercentValue, getPublicLandPercentForHunt, isTraditionalBowOnlyHunt, isAiExcludedHunt, huntRejectionKey, isRejectedHuntForPlanner, getDrawHistoryText, formatHunterPointsLine, plainEnglishDrawNote, youthMentorStrategyNote, getSuccessNumber, findBetterPathOptions, makeEmptyPlanEntry, collectLockedDrawApplications, getPlanEntry, lookupHuntByCode, safePlanCodeValue, drawChanceTextForPlanChoice, drawChanceTextForPlanChoiceWithMentorFlag, secondChoiceChanceTextForPlanChoice, combinedDrawChanceText, cloneHuntersForPlan, wantsSecondChoiceWhileBuilding, shouldCoordinateSpecies, maxMajorControlledHuntsPerYear, planSpeciesList, huntRepeatPenalty, recommendedForLabel, aiDrawThreshold, prefIncludes, prefIsAll, bestPreferenceScore, huntStylePreferenceScore, seasonPreferenceScore, scoreAiHunt, hunterNameCombos, bestHunterComboForHunt, normalizedSuccessPercent, targetLevelForStrategy, isTrophyStrategy, isDrawAsapStrategy, isBalancedStrategy, desiredBalancedIntervalYears, pointBandScore, findAutoBuildTargetForYear, chooseFirstChoiceForYear, chooseSecondChoiceForYear, buildTopApplicationChoicesForYear, buildAiPlanRows, pointWasteText, premiumConflictText };
+return { YEARS, PLAN_YEARS, AI_STRATEGIES, AI_POINT_STRATEGIES, AI_GROUP_STYLES, AI_HUNT_STYLES, AI_LOCATION_STYLES, AI_SEASON_STYLES, AI_HUNTER_TYPES, displayWeaponType, hunterShortName, bagFiltersForSpecies, asWeaponList, oneWeaponMatches, weaponMatches, toggleWeaponSelection, weaponSelectionLabel, hunterWeaponPreferences, hunterCanUseWeaponForHunt, selectedHuntersCanUseWeaponForHunt, asBagList, toggleBagSelection, normalizeBagText, oneBagMatches, bagMatches, normalizeSearchCode, SEARCH_SHORT_FORMS, SEARCH_LONG_WORDS, searchWords, searchWordCache, huntSearchWords, shortFormIncludes, huntMatchesSearch, searchRank, targetSortValue, assignedTargetSortValue, elkBullThenOneRank, isAntlerlessHunt, bagSelectionTargetsAntlerless, shouldSortAntlerlessToBottom, filterHunts, numericValue, tagsValue, currentTags, currentTagsYear, getAreaKey, parseSeasonStart, sameSeasonDates, parseSeasonRange, seasonOverlapDays, seasonLengthDays, getRelatedHunts, totalTagsFor, getLegacyUnitMatchesForHunt, getHuntOverlapUnitNumbers, isDeerPressureSpecies, getOverlapPressureHunts, parsePercentValue, getPublicLandPercentForHunt, isTraditionalBowOnlyHunt, isAiExcludedHunt, huntRejectionKey, isRejectedHuntForPlanner, getDrawHistoryText, formatHunterPointsLine, plainEnglishDrawNote, youthMentorStrategyNote, getSuccessNumber, findBetterPathOptions, makeEmptyPlanEntry, collectLockedDrawApplications, getPlanEntry, lookupHuntByCode, safePlanCodeValue, drawChanceTextForPlanChoice, drawChanceTextForPlanChoiceWithMentorFlag, secondChoiceChanceTextForPlanChoice, combinedDrawChanceText, cloneHuntersForPlan, wantsSecondChoiceWhileBuilding, shouldCoordinateSpecies, maxMajorControlledHuntsPerYear, planSpeciesList, huntRepeatPenalty, recommendedForLabel, aiDrawThreshold, prefIncludes, prefIsAll, bestPreferenceScore, huntStylePreferenceScore, seasonPreferenceScore, scoreAiHunt, hunterNameCombos, bestHunterComboForHunt, normalizedSuccessPercent, targetLevelForStrategy, isTrophyStrategy, isDrawAsapStrategy, isBalancedStrategy, desiredBalancedIntervalYears, pointBandScore, findAutoBuildTargetForYear, chooseFirstChoiceForYear, chooseSecondChoiceForYear, buildTopApplicationChoicesForYear, buildAiPlanRows, pointWasteText, premiumConflictText };
 }
 
 /** Names copied from app/App.js (in source order). */
-export const CORE_NAMES = ["YEARS","PLAN_YEARS","AI_STRATEGIES","AI_POINT_STRATEGIES","AI_GROUP_STYLES","AI_HUNT_STYLES","AI_LOCATION_STYLES","AI_SEASON_STYLES","AI_HUNTER_TYPES","displayWeaponType","hunterShortName","bagFiltersForSpecies","asWeaponList","oneWeaponMatches","weaponMatches","toggleWeaponSelection","weaponSelectionLabel","hunterWeaponPreferences","hunterCanUseWeaponForHunt","selectedHuntersCanUseWeaponForHunt","asBagList","toggleBagSelection","normalizeBagText","oneBagMatches","bagMatches","normalizeSearchCode","SEARCH_SHORT_FORMS","SEARCH_LONG_WORDS","searchWords","searchWordCache","huntSearchWords","shortFormIncludes","huntMatchesSearch","searchRank","targetSortValue","assignedTargetSortValue","elkBullThenOneRank","isAntlerlessHunt","bagSelectionTargetsAntlerless","shouldSortAntlerlessToBottom","filterHunts","numericValue","tagsValue","getAreaKey","parseSeasonStart","sameSeasonDates","parseSeasonRange","seasonOverlapDays","seasonLengthDays","getRelatedHunts","totalTagsFor","getLegacyUnitMatchesForHunt","getHuntOverlapUnitNumbers","isDeerPressureSpecies","getOverlapPressureHunts","parsePercentValue","getPublicLandPercentForHunt","isTraditionalBowOnlyHunt","isAiExcludedHunt","huntRejectionKey","isRejectedHuntForPlanner","getDrawHistoryText","formatHunterPointsLine","plainEnglishDrawNote","youthMentorStrategyNote","getSuccessNumber","findBetterPathOptions","makeEmptyPlanEntry","collectLockedDrawApplications","getPlanEntry","lookupHuntByCode","safePlanCodeValue","drawChanceTextForPlanChoice","drawChanceTextForPlanChoiceWithMentorFlag","secondChoiceChanceTextForPlanChoice","combinedDrawChanceText","cloneHuntersForPlan","wantsSecondChoiceWhileBuilding","shouldCoordinateSpecies","maxMajorControlledHuntsPerYear","planSpeciesList","huntRepeatPenalty","recommendedForLabel","aiDrawThreshold","prefIncludes","prefIsAll","bestPreferenceScore","huntStylePreferenceScore","seasonPreferenceScore","scoreAiHunt","hunterNameCombos","bestHunterComboForHunt","normalizedSuccessPercent","targetLevelForStrategy","isTrophyStrategy","isDrawAsapStrategy","isBalancedStrategy","desiredBalancedIntervalYears","pointBandScore","findAutoBuildTargetForYear","chooseFirstChoiceForYear","chooseSecondChoiceForYear","buildTopApplicationChoicesForYear","buildAiPlanRows","pointWasteText","premiumConflictText"];
+export const CORE_NAMES = ["YEARS","PLAN_YEARS","AI_STRATEGIES","AI_POINT_STRATEGIES","AI_GROUP_STYLES","AI_HUNT_STYLES","AI_LOCATION_STYLES","AI_SEASON_STYLES","AI_HUNTER_TYPES","displayWeaponType","hunterShortName","bagFiltersForSpecies","asWeaponList","oneWeaponMatches","weaponMatches","toggleWeaponSelection","weaponSelectionLabel","hunterWeaponPreferences","hunterCanUseWeaponForHunt","selectedHuntersCanUseWeaponForHunt","asBagList","toggleBagSelection","normalizeBagText","oneBagMatches","bagMatches","normalizeSearchCode","SEARCH_SHORT_FORMS","SEARCH_LONG_WORDS","searchWords","searchWordCache","huntSearchWords","shortFormIncludes","huntMatchesSearch","searchRank","targetSortValue","assignedTargetSortValue","elkBullThenOneRank","isAntlerlessHunt","bagSelectionTargetsAntlerless","shouldSortAntlerlessToBottom","filterHunts","numericValue","tagsValue","currentTags","currentTagsYear","getAreaKey","parseSeasonStart","sameSeasonDates","parseSeasonRange","seasonOverlapDays","seasonLengthDays","getRelatedHunts","totalTagsFor","getLegacyUnitMatchesForHunt","getHuntOverlapUnitNumbers","isDeerPressureSpecies","getOverlapPressureHunts","parsePercentValue","getPublicLandPercentForHunt","isTraditionalBowOnlyHunt","isAiExcludedHunt","huntRejectionKey","isRejectedHuntForPlanner","getDrawHistoryText","formatHunterPointsLine","plainEnglishDrawNote","youthMentorStrategyNote","getSuccessNumber","findBetterPathOptions","makeEmptyPlanEntry","collectLockedDrawApplications","getPlanEntry","lookupHuntByCode","safePlanCodeValue","drawChanceTextForPlanChoice","drawChanceTextForPlanChoiceWithMentorFlag","secondChoiceChanceTextForPlanChoice","combinedDrawChanceText","cloneHuntersForPlan","wantsSecondChoiceWhileBuilding","shouldCoordinateSpecies","maxMajorControlledHuntsPerYear","planSpeciesList","huntRepeatPenalty","recommendedForLabel","aiDrawThreshold","prefIncludes","prefIsAll","bestPreferenceScore","huntStylePreferenceScore","seasonPreferenceScore","scoreAiHunt","hunterNameCombos","bestHunterComboForHunt","normalizedSuccessPercent","targetLevelForStrategy","isTrophyStrategy","isDrawAsapStrategy","isBalancedStrategy","desiredBalancedIntervalYears","pointBandScore","findAutoBuildTargetForYear","chooseFirstChoiceForYear","chooseSecondChoiceForYear","buildTopApplicationChoicesForYear","buildAiPlanRows","pointWasteText","premiumConflictText"];
 /** Pack names the core reads. */
 export const CORE_PACK_NAMES = ["APP_NAME","BAG_FILTERS_BY_SPECIES","POINT_KEYS","SECOND_CHOICE_MIN_DRAW_CHANCE","SPECIES","STRATEGY_FIRST_CHOICE_DRAW_THRESHOLD","advancePlanYear","calculateTargetDrawYear","drawChanceNumber","effectivePointsForHunt","effectivePointsForHuntWithMentorFlag","estimateDrawForHuntWithPoints","formatChance","getCanonicalHunt","getCurrentDrawLevel","getPointCreepValue","isBigThreeElkHunt","isRandomDrawHunt","isSecondChoiceViable","mentorUseDecisionForDraw","partyAverage","planningOddsForResidency","pointValue","randomOddsSummaryForHunt","secondChoiceChanceNumber","strategyMilestoneForHunt","strategyRandomChanceNumber","targetPointDisplayFromProjection","unitNumberFromLegacyHuntNumber","usablePointsForHunterSpecies","youthPreferencePointTagNotes"];

@@ -1,0 +1,4248 @@
+{
+ "slug": "utah",
+ "state": "Utah",
+ "st": "UT",
+ "generatedBy": "scripts/build-registry.mjs",
+ "filesRead": 2029,
+ "sources": [
+  {
+   "id": "gis-usfs-recreation-camp-trailhead-ut",
+   "title": "USFS Recreation Opportunities: campgrounds and trailheads, Utah and edges",
+   "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RecreationOpportunities_01/MapServer/0/query?where=markeractivity%20IN%20%28%27Campground%20Camping%27%2C%27Trailhead%27%2C%27Dispersed%20Camping%27%2C%27Horse%20Camping%27%2C%27Group%20Camping%27%29&geometry=-114.1,36.95,-109.0,42.05&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=recareaname,forestname,markeractivity,open_season_start,open_season_end,recareaurl,openstatus,feedescription&outSR=4326&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:29:50Z",
+   "sha256": "969ac349d6f7ef55bb6d5a273c860d39728b0455cc4bd3e7c45390ebdc82a438",
+   "bytes": 165775,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_usfs_recreation_camp_trailhead_ut.geojson"
+  },
+  {
+   "id": "gis-usfs-wilderness-ut",
+   "title": "USFS National Wilderness Areas, Utah and edges",
+   "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_Wilderness_01/MapServer/0/query?where=1%3D1&geometry=-114.1,36.95,-109.0,42.05&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=wildernessname,gis_acres,boundarystatus,wid&outSR=4326&geometryPrecision=6&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:29:40Z",
+   "sha256": "91305f7035459ff901225929646c8b147b7b9e17d9931a28907f59da9f25a074",
+   "bytes": 1591227,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_usfs_wilderness_ut.geojson"
+  },
+  {
+   "id": "gis-udwr-wia-20251217-item",
+   "title": "ArcGIS Online item record of WIA_20251217 (owner, organization, sharing)",
+   "url": "https://www.arcgis.com/sharing/rest/content/items/f3880332e2dc4c85b0569ed063c109e2?f=json",
+   "type": "json",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:29:56Z",
+   "sha256": "764aee6c3ac1149af58c32c1d80455e12fc34566bba8cf71ca99f1d12bb3a10d",
+   "bytes": 1297,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_udwr_wia_20251217_item.json"
+  },
+  {
+   "id": "dwrapps-utah-gov-huntboundary",
+   "title": "Utah Hunt Planner: hunt tables",
+   "url": "https://dwrapps.utah.gov/huntboundary/",
+   "type": "html",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "dwrapps.utah.gov/huntboundary/"
+  },
+  {
+   "id": "hp-hunt-bi1000",
+   "title": "Utah Hunt Planner hunt detail: BI1000 Bison - Statewide Permit (Bison, Hunters Choice, Statewide, Any Legal Weapon) (one of 1445 pages of this kind)",
+   "url": "https://dwrapps.utah.gov/huntboundary/HaNumber?hn=BI1000",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "fees",
+    "harvest",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-24T08:39:34Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 1445
+  },
+  {
+   "id": "hp-hasetup",
+   "title": "Utah Hunt Planner: setup list (all species, sex types, hunt numbers, hunt names and boundary names)",
+   "url": "https://dwrapps.utah.gov/huntboundary/HaSetup",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:51:46Z",
+   "sha256": "2a5e75849bae2ec6a1c019cbc3a2b0b6960909b11f0487001781e6cc108b1fb3",
+   "bytes": 53857,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HaSetup.json"
+  },
+  {
+   "id": "dwr-hunt-planner",
+   "title": "DWR Hunt Planner",
+   "url": "https://dwrapps.utah.gov/huntboundary/hbstart?HN=EA1240",
+   "type": "html",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "dwrapps-utah-gov-huntboundary-hbstart-sp-deer-se-buck-tb-true",
+   "title": "Official hunt descriptions and boundary text",
+   "url": "https://dwrapps.utah.gov/huntboundary/hbstart?SP=Deer&SE=Buck&TB=true",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "dwrapps.utah.gov/huntboundary/hbstart?SP=Deer&SE=Buck&TB=true"
+  },
+  {
+   "id": "hp-huntmapdata",
+   "title": "Utah Hunt Planner map setup (layer addresses the Hunt Planner uses)",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntMapData",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:28:42Z",
+   "sha256": "4d298115dea37ffbe25dd1555bda92abea39cfc0eeecd3d6bfacd9cb37e954de",
+   "bytes": 11155,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntMapData.json"
+  },
+  {
+   "id": "hp-hunttabledata-bison-cow-only",
+   "title": "Utah Hunt Planner hunt table: Bison, Cow Only (hunt name, hunt number, weapon, hunt type, season dates, resident / nonresident / total permits)",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Bison&gender=Cow%20Only",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:52:01Z",
+   "sha256": "8ff7c71636f793bcf290d79aceb7e73632b5728d33fafe328200736cc1900df5",
+   "bytes": 1557,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Bison_Cow-Only.json"
+  },
+  {
+   "id": "hp-hunttabledata-bison-hunters-choice",
+   "title": "Utah Hunt Planner hunt table: Bison, Hunters Choice (hunt name, hunt number, weapon, hunt type, season dates, resident / nonresident / total permits)",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Bison&gender=Hunters%20Choice",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:52:00Z",
+   "sha256": "814c7d5e257cf2c3e613367caf44b2e72d644c1735a179327e7b99a87d315800",
+   "bytes": 4551,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Bison_Hunters-Choice.json"
+  },
+  {
+   "id": "hp-hunttabledata-black-bear-either-sex",
+   "title": "Utah Hunt Planner hunt table: Black Bear, Either Sex (hunt name, hunt number, weapon, hunt type, season dates, resident / nonresident / total permits)",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Black%20Bear&gender=Either%20Sex",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:52:08Z",
+   "sha256": "ea38c00378e63d7b39751832a2f1ab81c349f8129500f3e7586d0ce82ec27729",
+   "bytes": 29699,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Black-Bear_Either-Sex.json"
+  },
+  {
+   "id": "hp-hunttabledata-cougar-either-sex",
+   "title": "Utah Hunt Planner hunt table: Cougar, Either Sex (hunt name, hunt number, weapon, hunt type, season dates, resident / nonresident / total permits)",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Cougar&gender=Either%20Sex",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:52:09Z",
+   "sha256": "7accd276a40f0b55bdfcc0d8944ef5d564bbcf233822a1d38161de3fdd1149a4",
+   "bytes": 212,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Cougar_Either-Sex.json"
+  },
+  {
+   "id": "hp-hunttabledata-deer-antlerless",
+   "title": "Utah Hunt Planner hunt table: Deer, Antlerless (hunt name, hunt number, weapon, hunt type, season dates, resident / nonresident / total permits)",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Deer&gender=Antlerless",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:51:49Z",
+   "sha256": "d96535e0c3fc6f8fbf98dd0f6eb95f76bbd3e1296c07b48c1694c1629e6ebb19",
+   "bytes": 6653,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Deer_Antlerless.json"
+  },
+  {
+   "id": "hp-hunttabledata-deer-buck",
+   "title": "Utah Hunt Planner hunt table: Deer, Buck (hunt name, hunt number, weapon, hunt type, season dates, resident / nonresident / total permits)",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Deer&gender=Buck",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:51:47Z",
+   "sha256": "c42fd2a310a32a0df1f261750c8497ffc2c455b3b1b49eeb9f2b730c843f0186",
+   "bytes": 145214,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Deer_Buck.json"
+  },
+  {
+   "id": "hp-hunttabledata-deer-hunters-choice",
+   "title": "Utah Hunt Planner hunt table: Deer, Hunters Choice (hunt name, hunt number, weapon, hunt type, season dates, resident / nonresident / total permits)",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Deer&gender=Hunters%20Choice",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:51:50Z",
+   "sha256": "51720538d017980986a4dcc202ba00ac27ffabd8804c2ad4d6ac51a6eac0b77e",
+   "bytes": 372,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Deer_Hunters-Choice.json"
+  },
+  {
+   "id": "hp-hunttabledata-desert-bighorn-sheep-male-only",
+   "title": "Utah Hunt Planner hunt table: Desert Bighorn Sheep, Male Only (hunt name, hunt number, weapon, hunt type, season dates, resident / nonresident / total permits)",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Desert%20Bighorn%20Sheep&gender=Male%20Only",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:52:04Z",
+   "sha256": "de413c19f72e2f49805aea0a6813a95ffecd3160188d31ab2c1da804f4c784cf",
+   "bytes": 6595,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Desert-Bighorn-Sheep_Male-Only.json"
+  },
+  {
+   "id": "hp-hunttabledata-elk-antlerless",
+   "title": "Utah Hunt Planner hunt table: Elk, Antlerless (hunt name, hunt number, weapon, hunt type, season dates, resident / nonresident / total permits)",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Elk&gender=Antlerless",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:51:53Z",
+   "sha256": "e0b4ba4a4b2d59ea81bb1419362be10dfc7ee48f34a01bd42cd4999cf59109ea",
+   "bytes": 65182,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Elk_Antlerless.json"
+  },
+  {
+   "id": "hp-hunttabledata-elk-bull",
+   "title": "Utah Hunt Planner hunt table: Elk, Bull (hunt name, hunt number, weapon, hunt type, season dates, resident / nonresident / total permits)",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Elk&gender=Bull",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:51:51Z",
+   "sha256": "adea671c70361ace927c7da9ef733cdac7114df82e2bd2ed5f81ca86debc582b",
+   "bytes": 114258,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Elk_Bull.json"
+  },
+  {
+   "id": "hp-hunttabledata-elk-hunters-choice",
+   "title": "Utah Hunt Planner hunt table: Elk, Hunters Choice (hunt name, hunt number, weapon, hunt type, season dates, resident / nonresident / total permits)",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Elk&gender=Hunters%20Choice",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:51:54Z",
+   "sha256": "a656887783e70a72282cfddb9d25164b07036822ac71ffa51e85cdcd6a6ba38f",
+   "bytes": 275,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Elk_Hunters-Choice.json"
+  },
+  {
+   "id": "hp-hunttabledata-goose-dark-either-sex",
+   "title": "Utah Hunt Planner species table: Goose, Dark, Either Sex",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Goose%2C%20Dark&gender=Either%20Sex",
+   "type": "json",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:15:53Z",
+   "sha256": "dc0db7b720ac717aa9eb2bbd710306593ddb5f682db32b834c19a64d5cb10d63",
+   "bytes": 1090,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Goose-Dark_Either-Sex.json"
+  },
+  {
+   "id": "hp-hunttabledata-goose-light-either-sex",
+   "title": "Utah Hunt Planner species table: Goose, Light, Either Sex",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Goose%2C%20Light&gender=Either%20Sex",
+   "type": "json",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:15:54Z",
+   "sha256": "1ccf2f18a9379133fcb0c7b45435166fe3020d50510aa38ec99bc1789163d62e",
+   "bytes": 635,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Goose-Light_Either-Sex.json"
+  },
+  {
+   "id": "hp-hunttabledata-goose-white-fronted-either-sex",
+   "title": "Utah Hunt Planner species table: Goose, White-fronted, Either Sex",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Goose%2C%20White-fronted&gender=Either%20Sex",
+   "type": "json",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:15:56Z",
+   "sha256": "e5ca3a0da40792204f0ff742d9f5a1cfd30350a04e3435e96dbc870f4e21bf71",
+   "bytes": 1162,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Goose-White-fronted_Either-Sex.json"
+  },
+  {
+   "id": "hp-hunttabledata-greater-sage-grouse-either-sex",
+   "title": "Utah Hunt Planner species table: Greater Sage-Grouse, Either Sex",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Greater%20Sage-Grouse&gender=Either%20Sex",
+   "type": "json",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:15:58Z",
+   "sha256": "3c0e3f37279c36f73ccfca046db7257f53e085c24049adc42d49005241425223",
+   "bytes": 886,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Greater-Sage-Grouse_Either-Sex.json"
+  },
+  {
+   "id": "hp-hunttabledata-moose-antlerless",
+   "title": "Utah Hunt Planner hunt table: Moose, Antlerless (hunt name, hunt number, weapon, hunt type, season dates, resident / nonresident / total permits)",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Moose&gender=Antlerless",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:51:59Z",
+   "sha256": "0db0a61ba70cec9c3a61502a38c60aeb7d1864a551c6eecc488b2bc1d80d59d8",
+   "bytes": 1562,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Moose_Antlerless.json"
+  },
+  {
+   "id": "hp-hunttabledata-moose-bull",
+   "title": "Utah Hunt Planner hunt table: Moose, Bull (hunt name, hunt number, weapon, hunt type, season dates, resident / nonresident / total permits)",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Moose&gender=Bull",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:51:58Z",
+   "sha256": "8c74c0f850703ed42df99caca58680384a12ff63329e9905e1ac5f307d934800",
+   "bytes": 11706,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Moose_Bull.json"
+  },
+  {
+   "id": "hp-hunttabledata-mountain-goat-hunters-choice",
+   "title": "Utah Hunt Planner hunt table: Mountain Goat, Hunters Choice (hunt name, hunt number, weapon, hunt type, season dates, resident / nonresident / total permits)",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Mountain%20Goat&gender=Hunters%20Choice",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:52:03Z",
+   "sha256": "fd968db066485518d318cda1f36d5214fc0ed37c9118c2f47900d1b077bc0aa4",
+   "bytes": 5830,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Mountain-Goat_Hunters-Choice.json"
+  },
+  {
+   "id": "hp-hunttabledata-pronghorn-buck",
+   "title": "Utah Hunt Planner hunt table: Pronghorn, Buck (hunt name, hunt number, weapon, hunt type, season dates, resident / nonresident / total permits)",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Pronghorn&gender=Buck",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:51:55Z",
+   "sha256": "af91878cf6f80f63b316670eb9a3a1299092502bfc252836982effe7f94d0868",
+   "bytes": 30898,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Pronghorn_Buck.json"
+  },
+  {
+   "id": "hp-hunttabledata-pronghorn-doe",
+   "title": "Utah Hunt Planner hunt table: Pronghorn, Doe (hunt name, hunt number, weapon, hunt type, season dates, resident / nonresident / total permits)",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Pronghorn&gender=Doe",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:51:56Z",
+   "sha256": "4e7fc313d3c0572a2ad9fcb14cef7cb62942ff140f719ebc79b61913411ca0ed",
+   "bytes": 7764,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Pronghorn_Doe.json"
+  },
+  {
+   "id": "hp-hunttabledata-rocky-mountain-bighorn-sheep-ewe",
+   "title": "Utah Hunt Planner hunt table: Rocky Mountain Bighorn Sheep, Ewe (hunt name, hunt number, weapon, hunt type, season dates, resident / nonresident / total permits)",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Rocky%20Mountain%20Bighorn%20Sheep&gender=Ewe",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:52:07Z",
+   "sha256": "c2f1f3c5b94871a0cf19cbfbb886f96d754e86ce46f1de26f0e75bb226ea1a9e",
+   "bytes": 340,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Rocky-Mountain-Bighorn-Sheep_Ewe.json"
+  },
+  {
+   "id": "hp-hunttabledata-rocky-mountain-bighorn-sheep-male-only",
+   "title": "Utah Hunt Planner hunt table: Rocky Mountain Bighorn Sheep, Male Only (hunt name, hunt number, weapon, hunt type, season dates, resident / nonresident / total permits)",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Rocky%20Mountain%20Bighorn%20Sheep&gender=Male%20Only",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:52:05Z",
+   "sha256": "1a4d2b9d6985a53f2f89b595d0c2f4a99c5dfd29f8fbd2b6f106729e735a822d",
+   "bytes": 6772,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Rocky-Mountain-Bighorn-Sheep_Male-Only.json"
+  },
+  {
+   "id": "hp-hunttabledata-sandhill-crane-either-sex",
+   "title": "Utah Hunt Planner species table: Sandhill Crane, Either Sex",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Sandhill%20Crane&gender=Either%20Sex",
+   "type": "json",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:15:51Z",
+   "sha256": "fc58e967a189a1698b191fee616129a23e9b42bdcd08e424324b64fe9c0ea3b6",
+   "bytes": 1463,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Sandhill-Crane_Either-Sex.json"
+  },
+  {
+   "id": "hp-hunttabledata-sharp-tailed-grouse-either-sex",
+   "title": "Utah Hunt Planner species table: Sharp-tailed Grouse, Either Sex",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Sharp-tailed%20Grouse&gender=Either%20Sex",
+   "type": "json",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:16:00Z",
+   "sha256": "48a94c5a5b5c4eb8dfd360f4b7000d61053b0380a3ac2ef44cdf39fc5b5efebb",
+   "bytes": 446,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Sharp-tailed-Grouse_Either-Sex.json"
+  },
+  {
+   "id": "hp-hunttabledata-tundra-swan-either-sex",
+   "title": "Utah Hunt Planner species table: Tundra Swan, Either Sex",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Tundra%20Swan&gender=Either%20Sex",
+   "type": "json",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:16:01Z",
+   "sha256": "8bb18edda995e0a417a3287841fefd21f5ac8bebe55a9c82e9747d69a0caac16",
+   "bytes": 325,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Tundra-Swan_Either-Sex.json"
+  },
+  {
+   "id": "hp-hunttabledata-turkey-bearded",
+   "title": "Utah Hunt Planner species table: Turkey, Bearded",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Turkey&gender=Bearded",
+   "type": "json",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:15:47Z",
+   "sha256": "a3c2806f0e9be2b8d671780feb61d9bfa934a583948134c05f4aa9c4e22a689b",
+   "bytes": 4851,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Turkey_Bearded.json"
+  },
+  {
+   "id": "hp-hunttabledata-turkey-either-sex",
+   "title": "Utah Hunt Planner species table: Turkey, Either Sex",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Turkey&gender=Either%20Sex",
+   "type": "json",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:15:49Z",
+   "sha256": "45129a7b430b2c4353928b18a030c7df45e3461f582f869c340a55c2bbacf0bc",
+   "bytes": 2973,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Turkey_Either-Sex.json"
+  },
+  {
+   "id": "hp-hunttabledata-upland-game-either-sex",
+   "title": "Utah Hunt Planner species table: Upland Game, Either Sex",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Upland%20Game&gender=Either%20Sex",
+   "type": "json",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:16:05Z",
+   "sha256": "b250d5d812f9e3e5c542bb256436254853ea5b6773ecad527125e70ce410748a",
+   "bytes": 239,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Upland-Game_Either-Sex.json"
+  },
+  {
+   "id": "hp-hunttabledata-waterfowl-either-sex",
+   "title": "Utah Hunt Planner species table: Waterfowl, Either Sex",
+   "url": "https://dwrapps.utah.gov/huntboundary/HuntTableData?species=Waterfowl&gender=Either%20Sex",
+   "type": "json",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T22:16:03Z",
+   "sha256": "e04993330ac9d4b922a11fd08a85ba46797fe8302d020470acc8c5ecf16d0678",
+   "bytes": 894,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_HuntTableData_Waterfowl_Either-Sex.json"
+  },
+  {
+   "id": "gis-udwr-hunt-boundaries-layer-info",
+   "title": "UDWR hunt boundary layer description (UDWR.DWRADMIN.DWR_Hunt_Boundaries_combined)",
+   "url": "https://dwrmapserv.utah.gov/dwrarcgis/rest/services/hunt/HUNT_BOUNDARY_KML/MapServer/0?f=json",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:28:44Z",
+   "sha256": "62ff3c487dbbbf190ce147f9750aa6fac92d5a1396e5bbd79ea68619439e10a6",
+   "bytes": 3738,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_udwr_hunt_boundaries_layer_info.json"
+  },
+  {
+   "id": "dwrmapserv-utah-gov-dwrarcgis-rest-services-hunt-hunt-boundary-kml-map",
+   "title": "The Division's map server: query",
+   "url": "https://dwrmapserv.utah.gov/dwrarcgis/rest/services/hunt/HUNT_BOUNDARY_KML/MapServer/0/query",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "dwrmapserv.utah.gov/dwrarcgis/rest/services/hunt/HUNT_BOUNDARY_KML/MapServer/0/query"
+  },
+  {
+   "id": "gis-udwr-hunt-boundaries-part-0",
+   "title": "UDWR hunt boundaries (Hunt Planner layer), OBJECTID 1 to 300 (one of 9 pages of this kind)",
+   "url": "https://dwrmapserv.utah.gov/dwrarcgis/rest/services/hunt/HUNT_BOUNDARY_KML/MapServer/0/query?where=OBJECTID%3E0%20AND%20OBJECTID%3C%3D300&outFields=OBJECTID,BoundaryID,Boundary_Name,Status,BTYPE,NOTES&outSR=4326&geometryPrecision=6&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "hunts",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:29:17Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 9
+  },
+  {
+   "id": "dwrmapserv-utah-gov-dwrarcgis-rest-services-huntboundary-hunt-boundary",
+   "title": "The Division's map server: HUNT BOUNDARY PROD",
+   "url": "https://dwrmapserv.utah.gov/dwrarcgis/rest/services/HuntBoundary/HUNT_BOUNDARY_PROD/",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "dwrmapserv.utah.gov/dwrarcgis/rest/services/HuntBoundary/HUNT_BOUNDARY_PROD/"
+  },
+  {
+   "id": "usgs-3dep-elev-stats-unit-5s-land-and-livestock-cwmu",
+   "title": "USGS 3DEP elevation statistics inside Utah hunt unit 5S Land and Livestock CWMU (UDWR boundary 878) (one of 337 pages of this kind)",
+   "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/computeStatisticsHistograms",
+   "type": "gis",
+   "feeds": [
+    "fees",
+    "rules",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T14:14:04Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 337
+  },
+  {
+   "id": "eregulations-com-utah",
+   "title": "eregulations.com/utah",
+   "url": "https://www.eregulations.com/utah",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "eregulations.com/utah"
+  },
+  {
+   "id": "gis-blm-sma-ut-bia",
+   "title": "BLM Surface Management Agency (national), Utah feature BIA (one of 11 pages of this kind)",
+   "url": "https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1/query?where=OBJECTID%3D158&outFields=OBJECTID,ADMIN_AGENCY_CODE,ADMIN_UNIT_NAME,ADMIN_ST&outSR=4326&geometryPrecision=6&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:29:38Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 11
+  },
+  {
+   "id": "gis-utah-gov",
+   "title": "Land ownership (statewide map layer): gis.utah",
+   "url": "https://gis.utah.gov/",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "gis.utah.gov/"
+  },
+  {
+   "id": "hp-start-page",
+   "title": "Utah Hunt Planner (start page; the address hunt.utah.gov forwards to dwrapps.utah.gov/huntboundary/)",
+   "url": "https://hunt.utah.gov/",
+   "type": "html",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:51:44Z",
+   "sha256": "ae69afa40d0631cdae1654528d91c87af9fcc92b797c6a6655c91dc30961db6b",
+   "bytes": 162537,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "hp_start_page.html"
+  },
+  {
+   "id": "opendata-gis-utah-gov",
+   "title": "Land ownership (statewide map layer): opendata.gis.utah",
+   "url": "https://opendata.gis.utah.gov/",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "opendata.gis.utah.gov/"
+  },
+  {
+   "id": "gis-udwr-wia-20251217-service",
+   "title": "UDWR Walk-in Access properties layer WIA_20251217: service description",
+   "url": "https://services.arcgis.com/ZzrwjTRez6FJiOq4/ArcGIS/rest/services/WIA_20251217/FeatureServer?f=json",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:29:54Z",
+   "sha256": "b9901248c7a8e4c71e1eeb2484856f8ff08bb7af96db213f495e65b610e1d967",
+   "bytes": 3226,
+   "last_modified": "Wed, 17 Dec 2025 18:19:47 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_udwr_wia_20251217_service.json"
+  },
+  {
+   "id": "gis-udwr-wia-20251217",
+   "title": "UDWR Walk-in Access properties (WIA_20251217, layer 3)",
+   "url": "https://services.arcgis.com/ZzrwjTRez6FJiOq4/ArcGIS/rest/services/WIA_20251217/FeatureServer/3/query?where=1%3D1&outFields=OBJECTID,PropName,Status,ActiveStartDate,ActiveEndDate,PrimaryPurpose,AssocProgram,County,Region,SeasonalClosure,SpecialRestrict&outSR=4326&geometryPrecision=6&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:29:57Z",
+   "sha256": "e091236f7abbb9e12d0501d2877221532217d9c154df5cfb5943635952694f24",
+   "bytes": 357341,
+   "last_modified": "Wed, 17 Dec 2025 18:19:47 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_udwr_wia_20251217.geojson"
+  },
+  {
+   "id": "gis-nifc-fires-2016on-1000ac-ut",
+   "title": "NIFC InterAgency Fire Perimeter History, 2016 on, 1,000 acres or more, Utah and edges",
+   "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/InterAgencyFirePerimeterHistory_All_Years_View/FeatureServer/0/query?where=FIRE_YEAR_INT%3E%3D2016%20AND%20GIS_ACRES%3E%3D1000&geometry=-114.1,36.95,-109.0,42.05&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=INCIDENT,FIRE_YEAR_INT,GIS_ACRES,UNQE_FIRE_ID,AGENCY,SOURCE,MAP_METHOD&outSR=4326&geometryPrecision=5&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": "2016",
+   "year": 2016,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:29:43Z",
+   "sha256": "19bf861166d973c30e127de28c73d61c2652be0edfd787fd82da21a117311e92",
+   "bytes": 4914557,
+   "last_modified": "Wed, 22 Jul 2026 22:14:19 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_nifc_fires_2016on_1000ac_ut.geojson"
+  },
+  {
+   "id": "gis-nifc-wfigs-fires-1000ac-ut",
+   "title": "NIFC WFIGS Interagency Fire Perimeters, 1,000 acres or more, Utah and edges",
+   "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Interagency_Perimeters/FeatureServer/0/query?where=poly_GISAcres%3E%3D1000&geometry=-114.1,36.95,-109.0,42.05&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=poly_IncidentName,poly_GISAcres,attr_FireDiscoveryDateTime,poly_FeatureCategory,poly_IRWINID,attr_POOState,attr_IncidentTypeCategory&outSR=4326&geometryPrecision=5&f=geojson",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:29:49Z",
+   "sha256": "60d65b20e6ac54a1693dd392141c667fec3c946d70019ac9680c2e8b223af08a",
+   "bytes": 9122547,
+   "last_modified": "Wed, 23 Dec 2026 13:05:36 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "gis_nifc_wfigs_fires_1000ac_ut.geojson"
+  },
+  {
+   "id": "ud2026-drawodds-page",
+   "title": "Utah Draw System, Draw Odds page (page shell)",
+   "url": "https://utahdraws.com/drawodds",
+   "type": "html",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:20:41Z",
+   "sha256": "d636f45d812c7fad74ac00be68d3c1c9292fb28a5e726d85a98103b029cf46f8",
+   "bytes": 86828,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ud2026_drawodds_page.html"
+  },
+  {
+   "id": "ud2026-drawodds-antlerless-mht17",
+   "title": "Utah Draw System draw odds, Antlerless drawing, license year 2026, Antlerless Deer (DrawOddsData) (one of 5 pages of this kind)",
+   "url": "https://www.utahdraws.com/internetsales/Home/DrawOddsData?drawName=Antlerless&licenseYear=2026&masterHuntTypeID=17",
+   "type": "json",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T13:24:42Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 5
+  },
+  {
+   "id": "ud2026-drawodds-biggame-mht5",
+   "title": "Utah Draw System draw odds, Big Game drawing, license year 2026, General-Season Buck Deer (DrawOddsData) (one of 11 pages of this kind)",
+   "url": "https://www.utahdraws.com/internetsales/Home/DrawOddsData?drawName=Big%20Game&licenseYear=2026&masterHuntTypeID=5",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T13:38:51Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 11
+  },
+  {
+   "id": "ud2026-drawodds-blackbear-mht1",
+   "title": "Utah Draw System draw odds, Black Bear drawing, license year 2026, Black Bear (DrawOddsData)",
+   "url": "https://www.utahdraws.com/internetsales/Home/DrawOddsData?drawName=Black%20Bear&licenseYear=2026&masterHuntTypeID=1",
+   "type": "json",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:36:29Z",
+   "sha256": "29f8a0c12eb1e3bdf360924f8092052ae96331eaf18920cfaf4a755e12f009e9",
+   "bytes": 867197,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ud2026_drawodds_blackbear_mht1.json"
+  },
+  {
+   "id": "ud2026-drawodds-blackbear-mht16",
+   "title": "Utah Draw System draw odds, Black Bear drawing, license year 2026, Black Bear Restricted Pursuit (DrawOddsData)",
+   "url": "https://www.utahdraws.com/internetsales/Home/DrawOddsData?drawName=Black%20Bear&licenseYear=2026&masterHuntTypeID=16",
+   "type": "json",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:37:19Z",
+   "sha256": "4fb426ef7dfa61360e8fef8914a51823d5cb13ac1a0fd7d367451112efe7e7a8",
+   "bytes": 57397,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ud2026_drawodds_blackbear_mht16.json"
+  },
+  {
+   "id": "ud2026-drawodds-cranegrouseswan-mht33",
+   "title": "Utah Draw System draw odds, Crane/Grouse/Swan drawing, license year 2026, Greater Sage-grouse (DrawOddsData)",
+   "url": "https://www.utahdraws.com/internetsales/Home/DrawOddsData?drawName=Crane%2FGrouse%2FSwan&licenseYear=2026&masterHuntTypeID=33",
+   "type": "json",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T23:02:27Z",
+   "sha256": "cd439797efbf331a71149f6106757017622c2f1634537e94c0dbe7d5c728e8dc",
+   "bytes": 50908,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ud2026_drawodds_cranegrouseswan_mht33.json"
+  },
+  {
+   "id": "ud2026-drawodds-cranegrouseswan-mht34",
+   "title": "Utah Draw System draw odds, Crane/Grouse/Swan drawing, license year 2026, Sharp-tailed Grouse (DrawOddsData)",
+   "url": "https://www.utahdraws.com/internetsales/Home/DrawOddsData?drawName=Crane%2FGrouse%2FSwan&licenseYear=2026&masterHuntTypeID=34",
+   "type": "json",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T23:01:46Z",
+   "sha256": "62785f030560a64045daa3467c7dce067ebd5cad54ce556285ce82e81c443bb8",
+   "bytes": 28358,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ud2026_drawodds_cranegrouseswan_mht34.json"
+  },
+  {
+   "id": "ud2026-drawodds-cranegrouseswan-mht35",
+   "title": "Utah Draw System draw odds, Crane/Grouse/Swan drawing, license year 2026, Sandhill Crane (DrawOddsData)",
+   "url": "https://www.utahdraws.com/internetsales/Home/DrawOddsData?drawName=Crane%2FGrouse%2FSwan&licenseYear=2026&masterHuntTypeID=35",
+   "type": "json",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T23:01:44Z",
+   "sha256": "ec09e8ff6d1b8ab2624053b12dcc62bbf0495fd6625fb9f71b48229c9db400af",
+   "bytes": 63551,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ud2026_drawodds_cranegrouseswan_mht35.json"
+  },
+  {
+   "id": "ud2026-drawodds-cranegrouseswan-mht36",
+   "title": "Utah Draw System draw odds, Crane/Grouse/Swan drawing, license year 2026, Tundra Swan (DrawOddsData)",
+   "url": "https://www.utahdraws.com/internetsales/Home/DrawOddsData?drawName=Crane%2FGrouse%2FSwan&licenseYear=2026&masterHuntTypeID=36",
+   "type": "json",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T23:02:29Z",
+   "sha256": "b31396719182a276c7e1a5777b47aa3344852d45855f0bbe6c94d6d365c9a331",
+   "bytes": 22068,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ud2026_drawodds_cranegrouseswan_mht36.json"
+  },
+  {
+   "id": "ud2026-drawodds-sportsman-mht22",
+   "title": "Utah Draw System draw odds, Sportsman drawing, license year 2026, Sportsman Deer (DrawOddsData) (one of 20 pages of this kind)",
+   "url": "https://www.utahdraws.com/internetsales/Home/DrawOddsData?drawName=Sportsman&licenseYear=2026&masterHuntTypeID=22",
+   "type": "json",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T23:21:21Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 20
+  },
+  {
+   "id": "ud2026-drawodds-turkey-mht3",
+   "title": "Utah Draw System draw odds, Turkey drawing, license year 2026, Turkey (DrawOddsData)",
+   "url": "https://www.utahdraws.com/internetsales/Home/DrawOddsData?drawName=Turkey&licenseYear=2026&masterHuntTypeID=3",
+   "type": "json",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T23:01:04Z",
+   "sha256": "9de8ec2a07096c005e2e90c0415faf12f09788ec66f878e857116341213aa700",
+   "bytes": 103568,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ud2026_drawodds_turkey_mht3.json"
+  },
+  {
+   "id": "ud2026-drawodds-supplement",
+   "title": "Utah Draw System draw odds page: list of drawings, license years and hunt types offered (DrawOddsSupplementData)",
+   "url": "https://www.utahdraws.com/internetsales/Home/DrawOddsSupplementData",
+   "type": "json",
+   "feeds": [
+    "hunts",
+    "draw results"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:20:39Z",
+   "sha256": "42c087f494d4f99413c9b71d9877331c5324cb876e55e6597e34c69a28786729",
+   "bytes": 10881,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ud2026_drawodds_supplement.json"
+  },
+  {
+   "id": "ud2026-drawodds-main-js",
+   "title": "Utah Draw System page script (version 2026.8.0.1867)",
+   "url": "https://www.utahdraws.com/internetsales/Scripts/react/main.js?v=2026.8.0.1867",
+   "type": "other",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:20:42Z",
+   "sha256": "f81299fe6a61cf6e6ed3272f9a8e415b3a0beafbbd63e23aee91524e823b948c",
+   "bytes": 2570678,
+   "last_modified": "Wed, 09 Dec 2026 06:20:20 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "ud2026_drawodds_main.js"
+  },
+  {
+   "id": "wildlife-utah-gov",
+   "title": "wildlife.utah.gov",
+   "url": "https://wildlife.utah.gov",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wildlife.utah.gov"
+  },
+  {
+   "id": "page-bear-2026-12-23",
+   "title": "Utah DWR: Black bear hunting page (wildlife.utah.gov/bear)",
+   "url": "https://wildlife.utah.gov/bear",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T23:09:49Z",
+   "sha256": "c6c5bcaabe7afaf64eb5255e4b86b8acfee0c8fe953309dcd7bb8a55139be0c4",
+   "bytes": 100730,
+   "last_modified": "Wed, 23 Dec 2026 23:09:49 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_bear_2026-12-23.html"
+  },
+  {
+   "id": "wildlife-utah-gov-bear-harvest",
+   "title": "Black bear harvest-objective page",
+   "url": "https://wildlife.utah.gov/bear/harvest",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wildlife.utah.gov/bear/harvest"
+  },
+  {
+   "id": "wildlife-utah-gov-bg-odds",
+   "title": "Index page of all big game odds PDFs",
+   "url": "https://wildlife.utah.gov/bg-odds.html",
+   "type": "html",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wildlife.utah.gov/bg-odds.html"
+  },
+  {
+   "id": "page-biggame-2026-12-23",
+   "title": "Utah DWR: Big game hunting page (wildlife.utah.gov/biggame)",
+   "url": "https://wildlife.utah.gov/biggame",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T23:09:47Z",
+   "sha256": "18b4e1a6c65c9cafd42f97f52893659b4a54b88f0021122cc39f26b126d25313",
+   "bytes": 117267,
+   "last_modified": "Wed, 23 Dec 2026 23:09:47 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "prior": [
+    {
+     "last_fetched": "2026-12-04T13:31:45Z",
+     "sha256": "41dce4c79720b9727c6990dc6f336a28153f65a3239e823b54253f1cdf292bd0",
+     "published": null
+    }
+   ],
+   "file": "page_biggame_2026-12-23.html"
+  },
+  {
+   "id": "dwr-draw-odds-archive",
+   "title": "DWR draw odds archive",
+   "url": "https://wildlife.utah.gov/biggame/odds",
+   "type": "html",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:30:22Z",
+   "sha256": "f5c4c4f0c298272d3ba8e8dc6dedf40e7ab84bf0eadf8e1a0f630174afd141f1",
+   "bytes": 118337,
+   "last_modified": "Fri, 04 Dec 2026 13:30:22 GMT",
+   "release_window": null,
+   "from": [
+    "source record",
+    "hand list"
+   ],
+   "file": "page_biggame_odds.html"
+  },
+  {
+   "id": "page-biggame-reports",
+   "title": "Big game harvest and survey data (web page)",
+   "url": "https://wildlife.utah.gov/biggame/reports",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:31:43Z",
+   "sha256": "8f0f5b1d7aed03a7d2cd0d82d386306c4681fefc216f7ea68f37bd196b646aff",
+   "bytes": 132633,
+   "last_modified": "Fri, 04 Dec 2026 13:31:43 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_biggame_reports.html"
+  },
+  {
+   "id": "blog-2023-03-24-all-about-the-draw",
+   "title": "All about 'the draw' and Utah's big game permit system (DWR Wildlife blog)",
+   "url": "https://wildlife.utah.gov/blog/2023/03/24/all-about-the-draw-and-utahs-big-game-permit-system",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-03-24",
+   "last_fetched": "2026-12-04T13:31:51Z",
+   "sha256": "ce45386ad002188a1bb22a4afa7565c1a1ea55dbd46ea10483ce6ec3fe03eb1d",
+   "bytes": 109519,
+   "last_modified": "Fri, 04 Dec 2026 13:31:50 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "blog_2023-03-24_all-about-the-draw.html"
+  },
+  {
+   "id": "blog-2023-04-07-bonus-and-preference-points",
+   "title": "Utah's big game bonus points and preference points system (DWR Wildlife blog)",
+   "url": "https://wildlife.utah.gov/blog/2023/04/07/utahs-big-game-bonus-points-and-preference-points-system",
+   "type": "html",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2023-04-07",
+   "last_fetched": "2026-12-04T13:32:21Z",
+   "sha256": "5833acc7c21e134a3e98046470ed96cc586b6f7dc0c26a93ab9caa7bed338685",
+   "bytes": 104034,
+   "last_modified": "Fri, 04 Dec 2026 13:32:20 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "blog_2023-04-07_bonus-and-preference-points.html"
+  },
+  {
+   "id": "page-calendar",
+   "title": "Wildlife calendar (DWR web page)",
+   "url": "https://wildlife.utah.gov/calendar",
+   "type": "html",
+   "feeds": [
+    "deadlines"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:30:13Z",
+   "sha256": "345be20c3170665a221347eb17f8e801ccfd2c021265c67dc9ad5ca99af49025",
+   "bytes": 88979,
+   "last_modified": "Fri, 04 Dec 2026 13:30:13 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_calendar.html"
+  },
+  {
+   "id": "wildlife-utah-gov-contact",
+   "title": "wildlife.utah.gov/contact",
+   "url": "https://wildlife.utah.gov/contact",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wildlife.utah.gov/contact"
+  },
+  {
+   "id": "page-cougar-2026-12-23",
+   "title": "Utah DWR: Cougar hunting page (wildlife.utah.gov/cougar)",
+   "url": "https://wildlife.utah.gov/cougar",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T23:09:51Z",
+   "sha256": "094cf5d14e3d1e98c19ac421d1e185fc3a19fcccaccb0b4c242cd493afb698dc",
+   "bytes": 101100,
+   "last_modified": "Wed, 23 Dec 2026 23:09:51 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_cougar_2026-12-23.html"
+  },
+  {
+   "id": "page-cwmu",
+   "title": "Cooperative Wildlife Management Units (DWR web page)",
+   "url": "https://wildlife.utah.gov/cwmu",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:33:54Z",
+   "sha256": "b4cfd8af2401120c6e02044867634d4ff3321c3dd8e04790cf4cced0eba7ef11",
+   "bytes": 100770,
+   "last_modified": "Fri, 04 Dec 2026 13:33:54 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_cwmu.html"
+  },
+  {
+   "id": "page-dates-2026-12-23",
+   "title": "Utah DWR: approved season dates for 2027 big game hunts (wildlife.utah.gov/dates)",
+   "url": "https://wildlife.utah.gov/dates",
+   "type": "html",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2027",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T23:10:21Z",
+   "sha256": "a25f1d41d834dc599317073277d46bc869e84e9f7aa07c553c9672b072fb0970",
+   "bytes": 93420,
+   "last_modified": "Wed, 23 Dec 2026 23:10:21 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_dates_2026-12-23.html"
+  },
+  {
+   "id": "page-dedicatedhunters",
+   "title": "Dedicated Hunter Program (DWR web page)",
+   "url": "https://wildlife.utah.gov/dedicatedhunters",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:32:26Z",
+   "sha256": "b0fce3a08effe7f127fa54c8dea713516925873b641df02ed44148f5fc9630cc",
+   "bytes": 100882,
+   "last_modified": "Fri, 04 Dec 2026 13:32:26 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_dedicatedhunters.html"
+  },
+  {
+   "id": "page-dedicatedhunters-apply",
+   "title": "How to apply to the program - Dedicated Hunters (DWR web page)",
+   "url": "https://wildlife.utah.gov/dedicatedhunters/apply",
+   "type": "html",
+   "feeds": [
+    "deadlines"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-04-15",
+   "last_fetched": "2026-12-04T13:32:29Z",
+   "sha256": "38a3813fedd0ea28d142a86dbd8bcf17768b2d66927be740c595d1d54a4b7a22",
+   "bytes": 92874,
+   "last_modified": "Fri, 04 Dec 2026 13:32:28 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_dedicatedhunters_apply.html"
+  },
+  {
+   "id": "page-dedicatedhunters-deadlines",
+   "title": "Dates and reminders - Dedicated Hunters (DWR web page)",
+   "url": "https://wildlife.utah.gov/dedicatedhunters/deadlines",
+   "type": "html",
+   "feeds": [
+    "deadlines"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-04-15",
+   "last_fetched": "2026-12-04T13:33:48Z",
+   "sha256": "f4bd665b72f27fcdf7354f977f90f8132efe61d1853206a8e7ceb96613551bd7",
+   "bytes": 91191,
+   "last_modified": "Fri, 04 Dec 2026 13:33:48 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_dedicatedhunters_deadlines.html"
+  },
+  {
+   "id": "wildlife-utah-gov-deer-plans",
+   "title": "Unit management plans: plans",
+   "url": "https://wildlife.utah.gov/deer/plans",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wildlife.utah.gov/deer/plans"
+  },
+  {
+   "id": "page-draw-2026-12-23",
+   "title": "Utah DWR: Utah draw application system overview (wildlife.utah.gov/draw)",
+   "url": "https://wildlife.utah.gov/draw",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T23:09:53Z",
+   "sha256": "7208e0f2c110470af2dca4f2b901ad0184f10b85777a793cd30a5f454a35386d",
+   "bytes": 112317,
+   "last_modified": "Wed, 23 Dec 2026 23:09:53 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "prior": [
+    {
+     "last_fetched": "2026-12-04T13:30:08Z",
+     "sha256": "7a0bcdd50ab09a2ceb2e8938600dc551d566ccc52b5eafb4ec37b7d412dad809",
+     "published": "2026-03-12"
+    }
+   ],
+   "file": "page_draw_2026-12-23.html"
+  },
+  {
+   "id": "wildlife-utah-gov-elk-plans",
+   "title": "Unit management plans: plans",
+   "url": "https://wildlife.utah.gov/elk/plans",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wildlife.utah.gov/elk/plans"
+  },
+  {
+   "id": "page-fees",
+   "title": "Fees (DWR web page)",
+   "url": "https://wildlife.utah.gov/fees",
+   "type": "html",
+   "feeds": [
+    "fees"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-10-08",
+   "last_fetched": "2026-12-04T13:30:11Z",
+   "sha256": "c04546b838995553585f7713f33272116ff4e9f6a1ac0978968b4fcd9bc63757",
+   "bytes": 148796,
+   "last_modified": "Fri, 04 Dec 2026 13:30:11 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_fees.html"
+  },
+  {
+   "id": "wildlife-utah-gov-goat-plans",
+   "title": "Unit management plans: plans",
+   "url": "https://wildlife.utah.gov/goat/plans",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wildlife.utah.gov/goat/plans"
+  },
+  {
+   "id": "page-guidebooks-2026-12-23",
+   "title": "Guidebooks - Utah Division of Wildlife Resources (fetched 2026-12-23)",
+   "url": "https://wildlife.utah.gov/guidebooks",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T21:23:06Z",
+   "sha256": "fe26d5d1f0313f871bef3077f719db089a3d62550f4e04879ed8f399dac4903b",
+   "bytes": 141112,
+   "last_modified": "Wed, 23 Dec 2026 21:23:06 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "prior": [
+    {
+     "last_fetched": "2026-12-04T13:30:43Z",
+     "sha256": "d3e99143a6e0f4bc9284bb68626524cef28ee61001e05866f4f695b110271de1",
+     "published": null
+    }
+   ],
+   "file": "page_guidebooks_2026-12-23.html"
+  },
+  {
+   "id": "wildlife-utah-gov-guidebooks-2025-biggameapp",
+   "title": "Big Game Application Guidebook",
+   "url": "https://wildlife.utah.gov/guidebooks/2025_biggameapp.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wildlife.utah.gov/guidebooks/2025_biggameapp.pdf"
+  },
+  {
+   "id": "wildlife-utah-gov-guidebooks-2025-field-regs",
+   "title": "Big Game Field Regulations Guidebook",
+   "url": "https://wildlife.utah.gov/guidebooks/2025_field_regs.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wildlife.utah.gov/guidebooks/2025_field_regs.pdf"
+  },
+  {
+   "id": "2026-antlerless-guidebook",
+   "title": "2026 Utah Antlerless Application Guidebook",
+   "url": "https://wildlife.utah.gov/guidebooks/antlerless_guidebook.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-05-29",
+   "last_fetched": "2026-12-04T13:28:55Z",
+   "sha256": "fcfc868fb230f3004cf8903a9bcb61b41a16c954de49ceaec0dc88ad46d7bb01",
+   "bytes": 2935929,
+   "last_modified": "Wed, 03 Jun 2026 16:02:02 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026_antlerless_guidebook.pdf"
+  },
+  {
+   "id": "2026-biggameapp",
+   "title": "2026 Utah Big Game Application Guidebook",
+   "url": "https://wildlife.utah.gov/guidebooks/biggameapp.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-01-30",
+   "last_fetched": "2026-12-04T13:28:49Z",
+   "sha256": "84e2e3529b527291eb7a8dbe4ab814f6687d719e5c0116fc7dc318756ed9cd75",
+   "bytes": 3167332,
+   "last_modified": "Mon, 06 Apr 2026 16:08:01 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026_biggameapp.pdf"
+  },
+  {
+   "id": "black-bear-cougar-furbearer-guidebook",
+   "title": "Utah Black Bear, Cougar and Furbearer Guidebook",
+   "url": "https://wildlife.utah.gov/guidebooks/black-bear-cougar-furbearer-guidebook.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-01-15",
+   "last_fetched": "2026-12-04T13:28:58Z",
+   "sha256": "2fb72bce779b75e3bed627cd3407c830bebddddaf6dccf69091b60db6c6317f2",
+   "bytes": 3322370,
+   "last_modified": "Thu, 15 Oct 2026 16:20:52 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "black-bear-cougar-furbearer-guidebook.pdf"
+  },
+  {
+   "id": "2026-field-regs",
+   "title": "2026 Utah Big Game Field Regulations Guidebook",
+   "url": "https://wildlife.utah.gov/guidebooks/field_regs.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-05-29",
+   "last_fetched": "2026-12-04T13:28:52Z",
+   "sha256": "a590b40a2e9f5399b92ae66bd272ba2dafe95574b6efcf273b620e810e0632e9",
+   "bytes": 4995726,
+   "last_modified": "Thu, 15 Oct 2026 16:15:00 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026_field_regs.pdf"
+  },
+  {
+   "id": "waterfowl-upland-game-turkey-guidebook",
+   "title": "Utah Waterfowl, Upland Game and Turkey Guidebook",
+   "url": "https://wildlife.utah.gov/guidebooks/waterfowl-upland-game-turkey-guidebook.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T21:23:03Z",
+   "sha256": "9c33397d0699e5f86f3a80e342ac62cb1abe76c91588a7fe6967a45967a6f9a6",
+   "bytes": 6775139,
+   "last_modified": "Thu, 10 Sep 2026 21:09:14 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "waterfowl-upland-game-turkey-guidebook.pdf"
+  },
+  {
+   "id": "page-hunting-reports",
+   "title": "Big game, black bear, cougar and furbearer annual reports (web page)",
+   "url": "https://wildlife.utah.gov/hunting/reports",
+   "type": "html",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:31:51Z",
+   "sha256": "0e5ce97c90cbca93d34a10ec246309b82b24f0d442df1d9af779ec0c8aaadd2a",
+   "bytes": 102962,
+   "last_modified": "Fri, 04 Dec 2026 13:31:50 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_hunting_reports.html"
+  },
+  {
+   "id": "page-licenses-faq",
+   "title": "Licenses and permits FAQ (DWR web page)",
+   "url": "https://wildlife.utah.gov/licenses/faq",
+   "type": "html",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-03-13",
+   "last_fetched": "2026-12-04T13:30:25Z",
+   "sha256": "d117731ac962449de02c7e15c490453c51d3e29b0f2b3efeea81e2138b1dc9f0",
+   "bytes": 95099,
+   "last_modified": "Fri, 04 Dec 2026 13:30:25 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_licenses_faq.html"
+  },
+  {
+   "id": "page-licenses-groups",
+   "title": "Group applications (DWR web page)",
+   "url": "https://wildlife.utah.gov/licenses/groups",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-03-13",
+   "last_fetched": "2026-12-04T13:30:06Z",
+   "sha256": "5d681a4e9732d79c61277f4571214e7e00db134391bb52ac88093d00971d8a2f",
+   "bytes": 94397,
+   "last_modified": "Fri, 04 Dec 2026 13:30:06 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_licenses_groups.html"
+  },
+  {
+   "id": "page-licenses-permits",
+   "title": "Utah's hunting permit drawings: What they are and how they work (DWR web page)",
+   "url": "https://wildlife.utah.gov/licenses/permits",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-09-24",
+   "last_fetched": "2026-12-04T13:30:01Z",
+   "sha256": "3ac8374a3976618d06890b032a0c8715f0c9915c44b98463cc942e93151ea063",
+   "bytes": 106699,
+   "last_modified": "Fri, 04 Dec 2026 13:30:00 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_licenses_permits.html"
+  },
+  {
+   "id": "page-licenses-points",
+   "title": "Bonus points and preference points (DWR web page)",
+   "url": "https://wildlife.utah.gov/licenses/points",
+   "type": "html",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-04-13",
+   "last_fetched": "2026-12-04T13:30:03Z",
+   "sha256": "f8ad9eb1d4b46f03e8d4acaf5ebc09a230ee1e760e07a6acfec8caa97a1761fb",
+   "bytes": 93523,
+   "last_modified": "Fri, 04 Dec 2026 13:30:03 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_licenses_points.html"
+  },
+  {
+   "id": "dwr-maps-and-tables",
+   "title": "DWR maps and tables",
+   "url": "https://wildlife.utah.gov/maps",
+   "type": "html",
+   "feeds": [
+    "hunts",
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:31:48Z",
+   "sha256": "3539c1b52aa8cae823df1cec8bb357f3510892ecc3e3d4256f1cf3fc6389b434",
+   "bytes": 99826,
+   "last_modified": "Fri, 04 Dec 2026 13:31:48 GMT",
+   "release_window": null,
+   "from": [
+    "source record",
+    "hand list"
+   ],
+   "file": "page_maps.html"
+  },
+  {
+   "id": "page-meetings",
+   "title": "Public meetings (DWR web page)",
+   "url": "https://wildlife.utah.gov/meetings",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:36:43Z",
+   "sha256": "e2d35c23b52e07f14532be5a9804fb953b7a63f1d6445492c4d9a1e0492f1479",
+   "bytes": 113945,
+   "last_modified": "Fri, 04 Dec 2026 13:36:42 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_meetings.html"
+  },
+  {
+   "id": "page-board-meeting-2026-04-30",
+   "title": "Utah Wildlife Board Meeting, Thursday, April 30, 2026 (web page)",
+   "url": "https://wildlife.utah.gov/meetings/2026/04/30/wildlife-board-meeting",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:33:36Z",
+   "sha256": "34c0652b1759a6af339e1710b7424e3234e5cc8bdb09e4333403c90971ece489",
+   "bytes": 103272,
+   "last_modified": "Fri, 04 Dec 2026 13:33:36 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_board_meeting_2026-04-30.html"
+  },
+  {
+   "id": "page-board-meeting-2026-12-03",
+   "title": "Utah Wildlife Board Meeting, Thursday, Dec. 3, 2026 (web page)",
+   "url": "https://wildlife.utah.gov/meetings/2026/12/03/wildlife-board-meeting",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:36:45Z",
+   "sha256": "17288a2cdfdffcc1c7605c67593b023cf9b46f8b9d15314f5a581a4920a8f05a",
+   "bytes": 96413,
+   "last_modified": "Fri, 04 Dec 2026 13:36:45 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_board_meeting_2026-12-03.html"
+  },
+  {
+   "id": "page-military",
+   "title": "Military options (DWR web page)",
+   "url": "https://wildlife.utah.gov/military",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:32:23Z",
+   "sha256": "a8fecd9f6ecf904c9cac4567b02cabbb5b680e598702e4cdb9eab5ad0c705f3d",
+   "bytes": 91112,
+   "last_modified": "Fri, 04 Dec 2026 13:32:23 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_military.html"
+  },
+  {
+   "id": "news-2026-05-01-board-approves-2026-permits",
+   "title": "Utah Wildlife Board approves 2026 big game hunting permits (DWR news release)",
+   "url": "https://wildlife.utah.gov/news/2026/05/01/utah-wildlife-board-approves-2026-big-game-hunting-permits",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-05-01",
+   "last_fetched": "2026-12-04T13:31:53Z",
+   "sha256": "474e772f3151e38517c58748dc9e4989a888024d24620880213f1cdc4165a056",
+   "bytes": 103341,
+   "last_modified": "Fri, 04 Dec 2026 13:31:53 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "news_2026-05-01_board-approves-2026-permits.html"
+  },
+  {
+   "id": "news-2026-10-13-sportsman-permits",
+   "title": "Apply for Utah's most prized hunting permits, starting Oct. 20 (DWR news release)",
+   "url": "https://wildlife.utah.gov/news/2026/10/13/apply-for-sportsman-hunting-permits-starting-october-20",
+   "type": "html",
+   "feeds": [
+    "deadlines"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-13",
+   "last_fetched": "2026-12-04T13:33:46Z",
+   "sha256": "5dbd279e820e74aed6fdfc854df630b9d1b3b7923731bd5bec7f3a9c5e83b5ad",
+   "bytes": 89941,
+   "last_modified": "Fri, 04 Dec 2026 13:33:46 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "news_2026-10-13_sportsman-permits.html"
+  },
+  {
+   "id": "page-odds",
+   "title": "Drawing odds and point results for past hunt applications (web page)",
+   "url": "https://wildlife.utah.gov/odds",
+   "type": "html",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:31:53Z",
+   "sha256": "08c63251f38f54fc5bdc4f4568e300e029c05c978838605f486da5dc112d7406",
+   "bytes": 117839,
+   "last_modified": "Fri, 04 Dec 2026 13:31:53 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_odds.html"
+  },
+  {
+   "id": "25-black-bear-report",
+   "title": "Utah Black Bear Annual Report 2025",
+   "url": "https://wildlife.utah.gov/pdf/annual-reports/bear/25_black_bear_report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2026-09-21",
+   "last_fetched": "2026-12-04T13:31:37Z",
+   "sha256": "6bcd71fcaeecba9c33378f78fe40be3494fd7591d462783c20788d9007461548",
+   "bytes": 9787617,
+   "last_modified": "Mon, 21 Sep 2026 21:14:32 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "25_black_bear_report.pdf"
+  },
+  {
+   "id": "dwr-annual-big-game-report-2024",
+   "title": "DWR annual big game report 2024",
+   "url": "https://wildlife.utah.gov/pdf/annual-reports/big-game/24_bg_report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-02-12",
+   "last_fetched": "2026-12-04T13:31:35Z",
+   "sha256": "e93e9472c9abfad2659fb4d3c3d62e28c9bf9b75c403839107fba89711e9d5df",
+   "bytes": 14037480,
+   "last_modified": "Wed, 25 Feb 2026 23:07:26 GMT",
+   "release_window": null,
+   "from": [
+    "source record",
+    "hand list"
+   ],
+   "file": "24_bg_report.pdf"
+  },
+  {
+   "id": "dwr-annual-big-game-report-2025-26",
+   "title": "DWR annual big game report 2025-26",
+   "url": "https://wildlife.utah.gov/pdf/annual-reports/big-game/25_bg_report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025-26",
+   "year": 2025,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T09:05:47Z",
+   "sha256": "fd68d2198a665146f7dfa2216250475e42be2ecd79fad5ef9d860af3fef57155",
+   "bytes": 3511153,
+   "last_modified": "Sat, 19 Dec 2026 00:45:20 GMT",
+   "release_window": null,
+   "from": [
+    "source record",
+    "hand list"
+   ],
+   "file": "25_bg_report.pdf"
+  },
+  {
+   "id": "25-cougar-annual-report",
+   "title": "Utah Cougar Annual Report 2025",
+   "url": "https://wildlife.utah.gov/pdf/annual-reports/cougar/25_cougar_annual_report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2026-09-21",
+   "last_fetched": "2026-12-04T13:31:40Z",
+   "sha256": "7320827fd252fd1bc9e35ee61bc7ebe01a5a8cb7941ddbb951e5b1da9a24eeb8",
+   "bytes": 1049547,
+   "last_modified": "Mon, 21 Sep 2026 21:04:26 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "25_cougar_annual_report.pdf"
+  },
+  {
+   "id": "22-bear-drawing-odds",
+   "title": "2022 Black bear drawing odds",
+   "url": "https://wildlife.utah.gov/pdf/bear/22_drawing_odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:32:49Z",
+   "sha256": "4d8c0ae1ee5bc644eb8433000fd5804c0acf6d24bae7a12eab3d093e5c1f7b6b",
+   "bytes": 409277,
+   "last_modified": "Thu, 09 Jun 2022 22:38:00 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "22_bear_drawing_odds.pdf"
+  },
+  {
+   "id": "23-bear-drawing-odds",
+   "title": "2023 Black bear drawing odds",
+   "url": "https://wildlife.utah.gov/pdf/bear/23_drawing_odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:32:55Z",
+   "sha256": "9726e78747de7634cb3d4038c3daf3665e142285ef7ecbdd342d0ac929cb0de3",
+   "bytes": 444780,
+   "last_modified": "Fri, 07 Apr 2023 23:04:04 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "23_bear_drawing_odds.pdf"
+  },
+  {
+   "id": "24-bear-drawing-odds",
+   "title": "2024 Black bear drawing odds",
+   "url": "https://wildlife.utah.gov/pdf/bear/24_drawing_odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:33:01Z",
+   "sha256": "7285646f7a11b529256c3040278a345f6b3df0613950570c0a9901e42e1ec8ea",
+   "bytes": 434608,
+   "last_modified": "Fri, 08 Mar 2024 19:04:06 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "24_bear_drawing_odds.pdf"
+  },
+  {
+   "id": "25-bear-drawing-odds",
+   "title": "2025 Black bear drawing odds",
+   "url": "https://wildlife.utah.gov/pdf/bear/25_drawing_odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-03-05",
+   "last_fetched": "2026-12-04T13:31:07Z",
+   "sha256": "d18cf6df54d9e649ae945f43fe305bcad52410751bf2649f54713892483099e8",
+   "bytes": 1641231,
+   "last_modified": "Thu, 06 Mar 2025 16:25:02 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "25_bear_drawing_odds.pdf"
+  },
+  {
+   "id": "22-antlerless-drawing-odds-report",
+   "title": "2022 Antlerless big game draw results",
+   "url": "https://wildlife.utah.gov/pdf/bg/2022/22_antlerless_drawing_odds_report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:32:47Z",
+   "sha256": "090ba19e450f95fcb01e6a00d0d24ba75dcced764065a80b23a01d8b0e8b4195",
+   "bytes": 2903402,
+   "last_modified": "Thu, 30 Jan 2025 18:58:38 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "22_antlerless_drawing_odds_report.pdf"
+  },
+  {
+   "id": "22-bg-odds",
+   "title": "2022 Big game limited-entry & once-in-a-lifetime draw results",
+   "url": "https://wildlife.utah.gov/pdf/bg/2022/22_bg-odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:32:44Z",
+   "sha256": "c968a1effccb63a71d04e3bd507273a413b8dcea938fa6184798fd0a60ae3de7",
+   "bytes": 2858441,
+   "last_modified": "Fri, 28 Jun 2024 23:33:36 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "22_bg-odds.pdf"
+  },
+  {
+   "id": "22-deer-odds",
+   "title": "2022 General-season buck deer draw results",
+   "url": "https://wildlife.utah.gov/pdf/bg/2022/22_deer_odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "draw results"
+   ],
+   "regulation_year": "2022",
+   "year": 2022,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:32:45Z",
+   "sha256": "cfdb6bed1a28fc84d3ab5ae39f5160f08f6159f68c77a7c71e30b76cf9093f17",
+   "bytes": 1500660,
+   "last_modified": "Thu, 30 Jan 2025 18:22:52 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "22_deer_odds.pdf"
+  },
+  {
+   "id": "23-antlerless-drawing-odds-report",
+   "title": "2023 Antlerless big game draw results",
+   "url": "https://wildlife.utah.gov/pdf/bg/2023/23_antlerless_drawing_odds_report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:32:53Z",
+   "sha256": "bf701616eee76380516e6a86d56517657740ab61b38c86860044d31712ce139f",
+   "bytes": 770790,
+   "last_modified": "Wed, 19 Jun 2024 15:34:46 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "23_antlerless_drawing_odds_report.pdf"
+  },
+  {
+   "id": "23-bg-odds",
+   "title": "2023 Big game limited-entry & once-in-a-lifetime draw results",
+   "url": "https://wildlife.utah.gov/pdf/bg/2023/23_bg-odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:32:50Z",
+   "sha256": "37a416f119c6cc24abbfd8ffc5c0bb65a9245212928033eaadf5b2dab93c3f51",
+   "bytes": 3041049,
+   "last_modified": "Thu, 13 Jun 2024 17:47:38 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "23_bg-odds.pdf"
+  },
+  {
+   "id": "23-deer-odds",
+   "title": "2023 General-season buck deer draw results",
+   "url": "https://wildlife.utah.gov/pdf/bg/2023/23_deer_odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "draw results"
+   ],
+   "regulation_year": "2023",
+   "year": 2023,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:32:52Z",
+   "sha256": "3ef46bf75fb105f6deeb76f70ebfe9b911a868fec81dec0ad7947f4fab905896",
+   "bytes": 463470,
+   "last_modified": "Thu, 13 Jun 2024 17:56:42 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "23_deer_odds.pdf"
+  },
+  {
+   "id": "2024-antlerless-hr",
+   "title": "2024 Antlerless harvest report",
+   "url": "https://wildlife.utah.gov/pdf/bg/2024/2024_antlerless_hr.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-05-13",
+   "last_fetched": "2026-12-04T13:31:29Z",
+   "sha256": "2ef5b20c0f7badc4bac9f9863be78e65900d832c1847e1bc64aaefa47f7c0444",
+   "bytes": 186872,
+   "last_modified": "Tue, 13 May 2025 20:02:16 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024_antlerless_hr.pdf"
+  },
+  {
+   "id": "2024-gs-buck-deer-hr",
+   "title": "2024 General-season buck deer harvest report",
+   "url": "https://wildlife.utah.gov/pdf/bg/2024/2024_gs_buck_deer_hr.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "harvest"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-03-05",
+   "last_fetched": "2026-12-04T13:31:24Z",
+   "sha256": "f7a4ed6454c2f9b9c4cdb9a9cf0c6da2064f7493f83cde6482712ab968c79bf9",
+   "bytes": 134013,
+   "last_modified": "Wed, 05 Mar 2025 22:25:38 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024_gs_buck_deer_hr.pdf"
+  },
+  {
+   "id": "2024-le-oial-all",
+   "title": "2024 Limited-entry and once-in-a-lifetime harvest report",
+   "url": "https://wildlife.utah.gov/pdf/bg/2024/2024_le_oial_all.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-03-03",
+   "last_fetched": "2026-12-04T13:31:27Z",
+   "sha256": "3c52865bba4e7b749cc83f3cb0ab52bf91932900d16747cb9c232c689f5ac7e9",
+   "bytes": 384486,
+   "last_modified": "Wed, 05 Mar 2025 22:23:08 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024_le_oial_all.pdf"
+  },
+  {
+   "id": "24-antlerless-drawing-odds-report",
+   "title": "2024 Antlerless big game draw results",
+   "url": "https://wildlife.utah.gov/pdf/bg/2024/24_antlerless_drawing_odds_report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:33:00Z",
+   "sha256": "2b1b19782089732b9cacc2fd9ce00e60e1093acda6f3ed70d29e8d6e3ae83b08",
+   "bytes": 774859,
+   "last_modified": "Tue, 30 Jul 2024 15:22:58 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "24_antlerless_drawing_odds_report.pdf"
+  },
+  {
+   "id": "24-bg-odds",
+   "title": "2024 Big game limited-entry & once-in-a-lifetime draw results",
+   "url": "https://wildlife.utah.gov/pdf/bg/2024/24_bg-odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:32:57Z",
+   "sha256": "6c5f49d5c323d6ba65216b90ca49a4d98fc0b6d0d4153b20a25eea55183e14e4",
+   "bytes": 3110486,
+   "last_modified": "Thu, 06 Jun 2024 17:17:06 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "24_bg-odds.pdf"
+  },
+  {
+   "id": "24-deer-odds",
+   "title": "2024 General-season buck deer draw results",
+   "url": "https://wildlife.utah.gov/pdf/bg/2024/24_deer_odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "draw results"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T00:32:58Z",
+   "sha256": "6a994a6e4d6b2d3ea1eb5b49d29936433efe5a2903af4278def8b5418cc0d945",
+   "bytes": 459740,
+   "last_modified": "Thu, 06 Jun 2024 17:27:04 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "24_deer_odds.pdf"
+  },
+  {
+   "id": "wildlife-utah-gov-pdf-bg-2024-24-landowner-general-season-buck-deer-od",
+   "title": "Landowner draw odds",
+   "url": "https://wildlife.utah.gov/pdf/bg/2024/24_landowner_general-season_buck_deer_odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wildlife.utah.gov/pdf/bg/2024/24_landowner_general-season_buck_deer_odds.pdf"
+  },
+  {
+   "id": "24-25-sportsman-odds",
+   "title": "2025 Sportsman Draw Odds Report (heading printed on the page; the Division's file name is 24-25_sportsman_odds.pdf and the odds index lists it under 2024)",
+   "url": "https://wildlife.utah.gov/pdf/bg/2024/24-25_sportsman_odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-01-09",
+   "last_fetched": "2026-12-04T13:31:04Z",
+   "sha256": "ba990d6d25d4a43267b36676db83600be0cbd8ab18b9be162ec340abc8263f80",
+   "bytes": 113472,
+   "last_modified": "Thu, 09 Jan 2025 16:52:44 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "24-25_sportsman_odds.pdf"
+  },
+  {
+   "id": "2025-gs-buck-deer-hr-preliminary",
+   "title": "2025 Utah Big Game Harvest (heading printed on each page; PDF title: '2025 harvest data for big game and once-in-a-lifetime hunts'; the Division's file name ends in 'preliminary')",
+   "url": "https://wildlife.utah.gov/pdf/bg/2025/2025_gs_buck_deer_hr-preliminary.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2026-03-05",
+   "last_fetched": "2026-12-04T13:31:19Z",
+   "sha256": "cbcade8db21d6eb7f2b0fac3ab92aebb4fec366757c6842fba8dd5bd204f1c40",
+   "bytes": 662361,
+   "last_modified": "Fri, 06 Mar 2026 15:08:42 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025_gs_buck_deer_hr-preliminary.pdf"
+  },
+  {
+   "id": "wildlife-utah-gov-pdf-bg-2025-2026-03-06-2025-preliminary-bg-harvest",
+   "title": "wildlife.utah.gov/pdf/bg/2025/2026-03-06-2025-preliminary-bg-harvest.pdf",
+   "url": "https://wildlife.utah.gov/pdf/bg/2025/2026-03-06-2025-preliminary-bg-harvest.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wildlife.utah.gov/pdf/bg/2025/2026-03-06-2025-preliminary-bg-harvest.pdf"
+  },
+  {
+   "id": "25-antlerless-drawing-odds-report",
+   "title": "2025 Antlerless big game draw results",
+   "url": "https://wildlife.utah.gov/pdf/bg/2025/25_antlerless_drawing_odds_report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-07-15",
+   "last_fetched": "2026-12-04T13:30:49Z",
+   "sha256": "c212777c5326dc1145d3941765b92dbda75a830a73a771c42c13ccd78c760cfd",
+   "bytes": 3534025,
+   "last_modified": "Tue, 15 Jul 2025 22:18:38 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "25_antlerless_drawing_odds_report.pdf"
+  },
+  {
+   "id": "25-bg-odds",
+   "title": "2025 Big game limited-entry & once-in-a-lifetime draw results",
+   "url": "https://wildlife.utah.gov/pdf/bg/2025/25_bg-odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-06-04",
+   "last_fetched": "2026-12-04T13:30:36Z",
+   "sha256": "65af3f1861d258fe272013db929a8a661f3059372c0bb259e1b5f90545538ef9",
+   "bytes": 12732089,
+   "last_modified": "Thu, 12 Jun 2025 12:51:16 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "25_bg-odds.pdf"
+  },
+  {
+   "id": "25-deer-odds",
+   "title": "2025 General-season buck deer draw results",
+   "url": "https://wildlife.utah.gov/pdf/bg/2025/25_deer_odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-06-04",
+   "last_fetched": "2026-12-04T13:30:39Z",
+   "sha256": "2fa7bcb01458b7f86c4beb801d3d866aded4f9fc841ab19c1fce180ae57f35cd",
+   "bytes": 1685706,
+   "last_modified": "Thu, 12 Jun 2025 12:39:20 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "25_deer_odds.pdf"
+  },
+  {
+   "id": "25-dh-odds",
+   "title": "2025 Dedicated Hunter deer draw results",
+   "url": "https://wildlife.utah.gov/pdf/bg/2025/25_dh_odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-06-04",
+   "last_fetched": "2026-12-04T13:30:57Z",
+   "sha256": "c3de7e642912a30e795c26746d6541ed537204d5d8ac0fa789eadca3383ca762",
+   "bytes": 550654,
+   "last_modified": "Thu, 12 Jun 2025 12:26:18 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "25_dh_odds.pdf"
+  },
+  {
+   "id": "25-landowner-general-season-buck-deer-odds",
+   "title": "Landowner Draw Odds for 2025 (heading printed on each page; covers elk, limited-entry pronghorn, general-season deer and limited-entry deer landowner vouchers; PDF title: 'Drawing odds | Landowner general-season buck deer draw results | 2025')",
+   "url": "https://wildlife.utah.gov/pdf/bg/2025/25_landowner_general-season_buck_deer_odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2025-07-09",
+   "last_fetched": "2026-12-04T13:31:02Z",
+   "sha256": "5907e7cc4a451a2e356c8a9881a2b2f35d8355d11b066421f592fe7a2683a512",
+   "bytes": 157654,
+   "last_modified": "Wed, 09 Jul 2025 21:26:12 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "25_landowner_general-season_buck_deer_odds.pdf"
+  },
+  {
+   "id": "25-lifetime-deer",
+   "title": "2025 Lifetime general-season deer draw results",
+   "url": "https://wildlife.utah.gov/pdf/bg/2025/25_lifetime_deer.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "draw results"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-06-04",
+   "last_fetched": "2026-12-04T13:30:42Z",
+   "sha256": "c9b7637159809cb52aafc06504a50fedccd1d6bec1f203f4c65af6ec737f70b6",
+   "bytes": 1461319,
+   "last_modified": "Thu, 12 Jun 2025 12:32:24 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "25_lifetime_deer.pdf"
+  },
+  {
+   "id": "25-point-only-purchases-for-big-game-and-antlerless",
+   "title": "2025 Big game and antlerless bonus and preference point purchase results",
+   "url": "https://wildlife.utah.gov/pdf/bg/2025/25_point-only_purchases_for_big_game_and_antlerless.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-07-14",
+   "last_fetched": "2026-12-04T13:30:55Z",
+   "sha256": "bc7e23e696d3ffbed2be3bb7b952e35a3c543373b475851a75185a69e8e4bd04",
+   "bytes": 213323,
+   "last_modified": "Tue, 15 Jul 2025 22:27:42 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "25_point-only_purchases_for_big_game_and_antlerless.pdf"
+  },
+  {
+   "id": "25-youth-antlerless-drawing-odds-report",
+   "title": "2025 Youth antlerless big game draw results",
+   "url": "https://wildlife.utah.gov/pdf/bg/2025/25_youth_antlerless_drawing_odds_report.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-07-14",
+   "last_fetched": "2026-12-04T13:30:52Z",
+   "sha256": "9c5a3883330a44d36dc1c151473f2028292c027b9834af835b2b74a8049da8f9",
+   "bytes": 2780967,
+   "last_modified": "Tue, 15 Jul 2025 22:23:40 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "25_youth_antlerless_drawing_odds_report.pdf"
+  },
+  {
+   "id": "25-youth-deer",
+   "title": "2025 Youth general-season deer draw results",
+   "url": "https://wildlife.utah.gov/pdf/bg/2025/25_youth_deer.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts",
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-06-04",
+   "last_fetched": "2026-12-04T13:30:44Z",
+   "sha256": "e85076f9c7b1bf86dad4f74ea8038e89d05004b075aeba2a3f53eef329c6bb72",
+   "bytes": 1658599,
+   "last_modified": "Thu, 12 Jun 2025 12:43:14 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "25_youth_deer.pdf"
+  },
+  {
+   "id": "25-youth-dh-odds",
+   "title": "2025 Youth Dedicated Hunter deer draw results",
+   "url": "https://wildlife.utah.gov/pdf/bg/2025/25_youth_dh_odds.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-06-04",
+   "last_fetched": "2026-12-04T13:31:00Z",
+   "sha256": "a6c2421da6c32e7edacbbc551c9f4ca3c411fa772b980a5ba8fecfedc73147de",
+   "bytes": 436482,
+   "last_modified": "Thu, 12 Jun 2025 12:36:10 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "25_youth_dh_odds.pdf"
+  },
+  {
+   "id": "25-youth-elk",
+   "title": "2025 Youth draw-only elk draw results",
+   "url": "https://wildlife.utah.gov/pdf/bg/2025/25_youth_elk.pdf",
+   "type": "pdf",
+   "feeds": [
+    "draw results",
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-06-11",
+   "last_fetched": "2026-12-04T13:30:47Z",
+   "sha256": "1eba782b446b20eb5d3a53ad32f940c8638bc1a005a11248dbf255388ea64228",
+   "bytes": 93296,
+   "last_modified": "Thu, 12 Jun 2025 21:29:38 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "25_youth_elk.pdf"
+  },
+  {
+   "id": "wildlife-utah-gov-pdf-bg-plans-elk-03",
+   "title": "Unit management plans: elk 03",
+   "url": "https://wildlife.utah.gov/pdf/bg/plans/elk_03.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wildlife.utah.gov/pdf/bg/plans/elk_03.pdf"
+  },
+  {
+   "id": "dwr-herd-management-example",
+   "title": "DWR herd management example",
+   "url": "https://wildlife.utah.gov/pdf/bg/plans/elk_23_24_25.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "hand list"
+   ]
+  },
+  {
+   "id": "dates-general-season-buck-deer-2027",
+   "title": "Utah DWR: general-season-buck-deer-2027 (2027 hunt dates approved by the Wildlife Board, wildlife.utah.gov/dates)",
+   "url": "https://wildlife.utah.gov/pdf/dates/general-season-buck-deer-2027.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2027",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T23:10:49Z",
+   "sha256": "f31f9a97dc4c3b11476a9cc6d6f76f68f3c71df8ff54aab883efdb8ee94d80df",
+   "bytes": 93238,
+   "last_modified": "Fri, 11 Dec 2026 21:47:04 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "dates_general-season-buck-deer-2027.pdf"
+  },
+  {
+   "id": "dates-general-season-hunt-dates-2027",
+   "title": "Utah DWR: general-season-hunt-dates-2027 (2027 hunt dates approved by the Wildlife Board, wildlife.utah.gov/dates)",
+   "url": "https://wildlife.utah.gov/pdf/dates/general-season-hunt-dates-2027.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2027",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T23:10:47Z",
+   "sha256": "a2ab1e6ec6538034592322d1581dc356385c09fa4ad838110606c55d65acda17",
+   "bytes": 77677,
+   "last_modified": "Fri, 11 Dec 2026 20:59:10 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "dates_general-season-hunt-dates-2027.pdf"
+  },
+  {
+   "id": "dates-limited-entry-buck-deer-2027",
+   "title": "Utah DWR: limited-entry-buck-deer-2027 (2027 hunt dates approved by the Wildlife Board, wildlife.utah.gov/dates)",
+   "url": "https://wildlife.utah.gov/pdf/dates/limited-entry-buck-deer-2027.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2027",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T23:10:46Z",
+   "sha256": "595aa6f116812c2fc74cd94a35b3432a489e5555aded6074f7567a3beefa0a05",
+   "bytes": 101289,
+   "last_modified": "Fri, 11 Dec 2026 21:54:18 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "dates_limited-entry-buck-deer-2027.pdf"
+  },
+  {
+   "id": "dates-limited-entry-bull-elk-2027",
+   "title": "Utah DWR: limited-entry-bull-elk-2027 (2027 hunt dates approved by the Wildlife Board, wildlife.utah.gov/dates)",
+   "url": "https://wildlife.utah.gov/pdf/dates/limited-entry-bull-elk-2027.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2027",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T23:10:44Z",
+   "sha256": "15c9cf9a84909723e37b2e5fe5d772e37d0bb41bbbb3c9a1cb8e51969ec26865",
+   "bytes": 115919,
+   "last_modified": "Fri, 11 Dec 2026 21:58:54 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "dates_limited-entry-bull-elk-2027.pdf"
+  },
+  {
+   "id": "dates-limited-entry-pronghorn-2027",
+   "title": "Utah DWR: limited-entry-pronghorn-2027 (2027 hunt dates approved by the Wildlife Board, wildlife.utah.gov/dates)",
+   "url": "https://wildlife.utah.gov/pdf/dates/limited-entry-pronghorn-2027.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2027",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T23:10:43Z",
+   "sha256": "39baea33029df0b42003a25c549c1b3aae8129f7afb4b88b7d72d574d78982ae",
+   "bytes": 76764,
+   "last_modified": "Fri, 11 Dec 2026 22:01:44 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "dates_limited-entry-pronghorn-2027.pdf"
+  },
+  {
+   "id": "dates-once-in-a-lifetime-hunts-2027",
+   "title": "Utah DWR: once-in-a-lifetime-hunts-2027 (2027 hunt dates approved by the Wildlife Board, wildlife.utah.gov/dates)",
+   "url": "https://wildlife.utah.gov/pdf/dates/once-in-a-lifetime-hunts-2027.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2027",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T23:10:41Z",
+   "sha256": "2fd6ac6afc28a39d137d04a197733d1ffab5f8cc1cda60817d9b7cb11521d4f3",
+   "bytes": 95589,
+   "last_modified": "Fri, 11 Dec 2026 22:21:52 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "dates_once-in-a-lifetime-hunts-2027.pdf"
+  },
+  {
+   "id": "wildlife-utah-gov-pdf-meetings-2026-schedule",
+   "title": "2027 material posted so far",
+   "url": "https://wildlife.utah.gov/pdf/meetings/2026_schedule.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2027",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wildlife.utah.gov/pdf/meetings/2026_schedule.pdf"
+  },
+  {
+   "id": "2026-06-11-board-packet",
+   "title": "Utah Wildlife Board Meeting packet, June 11, 2026 (holds the minutes of the April 30, 2026 meeting where the 2026 big game permit numbers were voted)",
+   "url": "https://wildlife.utah.gov/pdf/meetings/board/2026-06-11-board-packet.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-06-02",
+   "last_fetched": "2026-12-04T13:57:56Z",
+   "sha256": "8c900d9bf3e88f70b0f5a11a1fea763fe03522e8875c18d72dc72b2443e27701",
+   "bytes": 1018061,
+   "last_modified": "Mon, 08 Jun 2026 15:52:42 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-06-11-board-packet.pdf"
+  },
+  {
+   "id": "2026-12-03-board-agenda",
+   "title": "Utah Wildlife Board Meeting agenda, December 3, 2026",
+   "url": "https://wildlife.utah.gov/pdf/meetings/board/2026-12-03-board-agenda.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-11-26",
+   "last_fetched": "2026-12-04T13:57:05Z",
+   "sha256": "547ccb3510aac1c25d6f108f3d83a18a06797dd5142ab25d112cea1051591975",
+   "bytes": 153155,
+   "last_modified": "Thu, 26 Nov 2026 20:13:58 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-12-03-board-agenda.pdf"
+  },
+  {
+   "id": "2026-12-03-board-packet",
+   "title": "Utah Wildlife Board Meeting packet, December 3, 2026",
+   "url": "https://wildlife.utah.gov/pdf/meetings/board/2026-12-03-board-packet.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-11-25",
+   "last_fetched": "2026-12-04T13:57:06Z",
+   "sha256": "2b9bec574d7be43bb3ff61f30d26705861865e4a78456017e69d7d0b27549952",
+   "bytes": 1131995,
+   "last_modified": "Thu, 26 Nov 2026 20:19:46 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-12-03-board-packet.pdf"
+  },
+  {
+   "id": "2025-07-recommended-changes-r657-62",
+   "title": "R657-62 Drawing Application Procedures: recommended rule changes presented to the Regional Advisory Councils, July 2025",
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/2025-07-recommended-changes-r657-62.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-07-08",
+   "last_fetched": "2026-12-04T13:31:48Z",
+   "sha256": "22d05d5526cb8cfc80017f657301a5b908eba13763b683eccc27e7ed00c1c3cd",
+   "bytes": 141792,
+   "last_modified": "Tue, 15 Jul 2025 17:40:40 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-07-recommended-changes-r657-62.pdf"
+  },
+  {
+   "id": "2026-08-recommended-changes-r657-62",
+   "title": "R657-62 Drawing Application Procedures: recommended rule changes presented to the Regional Advisory Councils, August 2026",
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/2026-08-recommended-changes-r657-62.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-08-10",
+   "last_fetched": "2026-12-04T13:31:45Z",
+   "sha256": "e158326e3ebe7fc4ad145afca3d0c61135292a3e2ed757e25b83bfcee66e8e4d",
+   "bytes": 205514,
+   "last_modified": "Tue, 11 Aug 2026 22:44:32 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-08-recommended-changes-r657-62.pdf"
+  },
+  {
+   "id": "2026-11-cwmu-recommended-permits-summary",
+   "title": "CWMU permit recommendations (Regional Advisory Councils, November 2026; Wildlife Board, December 3, 2026)",
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/2026-11-cwmu-recommended-permits-summary.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-15",
+   "last_fetched": "2026-12-04T13:57:09Z",
+   "sha256": "88eaaaa4f881b48ddcd389be3bb431ca6fac98d8e9aa7479764baa6c2aafbc27",
+   "bytes": 235167,
+   "last_modified": "Tue, 20 Oct 2026 22:26:36 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-11-cwmu-recommended-permits-summary.pdf"
+  },
+  {
+   "id": "2026-11-rac-agenda",
+   "title": "Regional Advisory Council Meeting agenda, November 2026",
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/2026-11-rac-agenda.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-15",
+   "last_fetched": "2026-12-04T13:57:08Z",
+   "sha256": "ccb22d9320b07a7c9cd0a1a6209052a0e74805c7534a6cc6871a4ab8e352f4a4",
+   "bytes": 164122,
+   "last_modified": "Mon, 19 Oct 2026 18:24:28 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-11-rac-agenda.pdf"
+  },
+  {
+   "id": "2026-12-rac-agenda",
+   "title": "Regional Advisory Council Meeting agenda, December 2026",
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/2026-12-rac-agenda.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-11-23",
+   "last_fetched": "2026-12-04T13:36:40Z",
+   "sha256": "e882fa594524363c8bed2415964d162b30088ad88ee7e00fd482a200c1d8d8c3",
+   "bytes": 168153,
+   "last_modified": "Wed, 25 Nov 2026 16:45:12 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2026-12-rac-agenda.pdf"
+  },
+  {
+   "id": "memorandum-2026-04-01-big-game-informational",
+   "title": "Memorandum: Big game permit draw numbers for 2026 (informational)",
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/memorandum-2026-04-01-big-game-informational.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-03-26",
+   "last_fetched": "2026-12-04T13:33:34Z",
+   "sha256": "4f8b93b61016def5de2986c4ccac998654eaaf6b3b341f09da5f3920a0565699",
+   "bytes": 233522,
+   "last_modified": "Wed, 01 Apr 2026 15:33:52 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "memorandum-2026-04-01-big-game-informational.pdf"
+  },
+  {
+   "id": "memorandum-2026-10-14-cwmu-and-loa-permit-recommendations",
+   "title": "Memorandum: CWMU and landowner association (LOA) permit recommendations for 2027-29",
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/memorandum-2026-10-14-cwmu-and-loa-permit-recommendations.pdf",
+   "type": "pdf",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2027-29",
+   "year": 2027,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-14",
+   "last_fetched": "2026-12-04T13:57:12Z",
+   "sha256": "9e1573cacb4b75ca8f48b17cb515f2f7f930299a3d1d93af3b44b39e336f6eeb",
+   "bytes": 253906,
+   "last_modified": "Tue, 20 Oct 2026 22:35:58 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "memorandum-2026-10-14-cwmu-and-loa-permit-recommendations.pdf"
+  },
+  {
+   "id": "memorandum-2026-10-16-oial-hunt-structure-and-dates",
+   "title": "Memorandum: recommended changes to Utah's bighorn sheep hunting season structure (once-in-a-lifetime hunt structure and dates)",
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/memorandum-2026-10-16-oial-hunt-structure-and-dates.pdf",
+   "type": "pdf",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-10-16",
+   "last_fetched": "2026-12-04T13:57:11Z",
+   "sha256": "1e9d8c608f9300dcb67a3c382ca3d92987a5676530054217ef4cb4d03c0a45e3",
+   "bytes": 175028,
+   "last_modified": "Tue, 20 Oct 2026 22:38:52 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "memorandum-2026-10-16-oial-hunt-structure-and-dates.pdf"
+  },
+  {
+   "id": "table-2026-04-01-antlerless-tables",
+   "title": "2026 antlerless permit recommendations (RAC and Wildlife Board, April 2026)",
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/table-2026-04-01-antlerless-tables.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-03-30",
+   "last_fetched": "2026-12-04T13:33:31Z",
+   "sha256": "9c749af5d919b300c2515f6c561c80ab3753ba1143d718f86f8a5a0d7568d3fc",
+   "bytes": 216822,
+   "last_modified": "Tue, 31 Mar 2026 23:44:27 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "table-2026-04-01-antlerless-tables.pdf"
+  },
+  {
+   "id": "table-2026-04-01-buck-deer-tables",
+   "title": "2026 buck deer permit recommendations (RAC and Wildlife Board, April 2026)",
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/table-2026-04-01-buck-deer-tables.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-03-30",
+   "last_fetched": "2026-12-04T13:33:21Z",
+   "sha256": "cb6867d2aa73e3a1b87d4e0c79c05d3d136fbcde4c96bffc38883e9cee453de8",
+   "bytes": 238121,
+   "last_modified": "Tue, 31 Mar 2026 23:44:28 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "table-2026-04-01-buck-deer-tables.pdf"
+  },
+  {
+   "id": "table-2026-04-01-bull-elk-tables",
+   "title": "2026 bull elk permit recommendations (RAC and Wildlife Board, April 2026)",
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/table-2026-04-01-bull-elk-tables.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-03-30",
+   "last_fetched": "2026-12-04T13:33:24Z",
+   "sha256": "3d50bc0a24b51f30263df4e1d157cff773d09cb9724f20fec86bf7d3d0bfc02b",
+   "bytes": 256954,
+   "last_modified": "Tue, 31 Mar 2026 23:44:29 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "table-2026-04-01-bull-elk-tables.pdf"
+  },
+  {
+   "id": "table-2026-04-01-oilt-tables",
+   "title": "2026 once-in-a-lifetime permit recommendations (RAC and Wildlife Board, April 2026)",
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/table-2026-04-01-oilt-tables.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-03-30",
+   "last_fetched": "2026-12-04T13:33:29Z",
+   "sha256": "d95cca26dcf34c3cd62d0a076816566f22e08b9738a84396f61828a287f50c08",
+   "bytes": 170272,
+   "last_modified": "Tue, 31 Mar 2026 23:44:29 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "table-2026-04-01-oilt-tables.pdf"
+  },
+  {
+   "id": "table-2026-04-01-pronghorn-tables",
+   "title": "2026 buck pronghorn permit recommendations (RAC and Wildlife Board, April 2026)",
+   "url": "https://wildlife.utah.gov/pdf/meetings/rac/table-2026-04-01-pronghorn-tables.pdf",
+   "type": "pdf",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-03-30",
+   "last_fetched": "2026-12-04T13:33:26Z",
+   "sha256": "661c9b99feed062c96474a2f31e9d2a921dd730eee547fd1a2242ad408e477f5",
+   "bytes": 191008,
+   "last_modified": "Tue, 31 Mar 2026 23:44:30 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "table-2026-04-01-pronghorn-tables.pdf"
+  },
+  {
+   "id": "2024-harvest-data",
+   "title": "2024 Bighorn sheep harvest data",
+   "url": "https://wildlife.utah.gov/pdf/sheep/2024_sheep/2024-harvest-data.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2025-05-27",
+   "last_fetched": "2026-12-04T13:31:32Z",
+   "sha256": "892bbcea7bc25df5d511c684cedc5201cc444ce93c65d5c7fe283240da0cc6e9",
+   "bytes": 145135,
+   "last_modified": "Fri, 19 Jun 2026 19:51:38 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2024-harvest-data.pdf"
+  },
+  {
+   "id": "2025-harvest-data",
+   "title": "2025 Bighorn sheep harvest data",
+   "url": "https://wildlife.utah.gov/pdf/sheep/2025_sheep/2025-harvest-data.pdf",
+   "type": "pdf",
+   "feeds": [
+    "harvest"
+   ],
+   "regulation_year": "2025",
+   "year": 2025,
+   "cadence": "archive",
+   "cited": false,
+   "published": "2026-05-26",
+   "last_fetched": "2026-12-04T13:31:22Z",
+   "sha256": "0385313249b7b0e5b55a4b2d0791a3f0e03a730092ec99d206bf4753b83f360a",
+   "bytes": 337165,
+   "last_modified": "Fri, 19 Jun 2026 20:13:56 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "2025-harvest-data.pdf"
+  },
+  {
+   "id": "page-refunds",
+   "title": "Surrendered permits and refunds (DWR web page)",
+   "url": "https://wildlife.utah.gov/refunds",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": "2026-06-24",
+   "last_fetched": "2026-12-04T13:30:19Z",
+   "sha256": "05d53380555e5b778e0c0f4c2ff5dda525ab8b22c118f0c73a0f788897b688ca",
+   "bytes": 99843,
+   "last_modified": "Fri, 04 Dec 2026 13:30:19 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_refunds.html"
+  },
+  {
+   "id": "page-remainingpermits-2026-12-23",
+   "title": "Utah DWR: Remaining and over-the-counter permits (wildlife.utah.gov/remainingpermits)",
+   "url": "https://wildlife.utah.gov/remainingpermits",
+   "type": "html",
+   "feeds": [
+    "hunts"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T23:09:55Z",
+   "sha256": "83fb48177dd149f7ed766859b9428ad777ddb11f01efb55832c0b0a495ceeb0e",
+   "bytes": 139700,
+   "last_modified": "Wed, 23 Dec 2026 23:09:55 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "prior": [
+    {
+     "last_fetched": "2026-12-04T13:30:16Z",
+     "sha256": "46c3439335372032087454836c289cbc57bab82c636e116841a4f2b516f7681d",
+     "published": "2026-07-07"
+    }
+   ],
+   "file": "page_remainingpermits_2026-12-23.html"
+  },
+  {
+   "id": "page-resident",
+   "title": "Definition of resident (DWR web page)",
+   "url": "https://wildlife.utah.gov/resident",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-04T13:33:52Z",
+   "sha256": "8cee81cb9ea0ec200e7b7cfd012d2555aa040ffe14fe15d05b5c6bff4b87dc7e",
+   "bytes": 86504,
+   "last_modified": "Fri, 04 Dec 2026 13:33:52 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_resident.html"
+  },
+  {
+   "id": "page-rules-index-2026-12-24",
+   "title": "DWR administrative rules index page",
+   "url": "https://wildlife.utah.gov/rules",
+   "type": "html",
+   "feeds": [
+    "rules"
+   ],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-24T08:54:17Z",
+   "sha256": "9afce0d068cbdafa6a0eb935a875db0df891f9d8a07564aecb8633ec4b1015bf",
+   "bytes": 183523,
+   "last_modified": "Thu, 24 Dec 2026 08:54:16 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "prior": [
+    {
+     "last_fetched": "2026-12-23T21:23:09Z",
+     "sha256": "95d4a32279394fd755c6187b990cb88b679d5c79e0671a9735ffa500df49e83e",
+     "published": null
+    }
+   ],
+   "file": "page_rules_index_2026-12-24.html"
+  },
+  {
+   "id": "rule-r657-04",
+   "title": "Utah Administrative Rule R657-04 (Division of Wildlife Resources web page) (one of 37 pages of this kind)",
+   "url": "https://wildlife.utah.gov/rules/r657-04",
+   "type": "html",
+   "feeds": [
+    "fees",
+    "rules"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": true,
+   "published": "2026-08-22",
+   "last_fetched": "2026-12-24T08:54:05Z",
+   "sha256": null,
+   "bytes": null,
+   "last_modified": "Wed, 23 Dec 2026 21:32:59 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "members": 37
+  },
+  {
+   "id": "wildlife-utah-gov-sheep-plans",
+   "title": "Unit management plans: plans",
+   "url": "https://wildlife.utah.gov/sheep/plans",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wildlife.utah.gov/sheep/plans"
+  },
+  {
+   "id": "page-sportsmanpermits-2026-12-23",
+   "title": "Utah DWR: Sportsman permits (wildlife.utah.gov/sportsmanpermits)",
+   "url": "https://wildlife.utah.gov/sportsmanpermits",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": true,
+   "published": null,
+   "last_fetched": "2026-12-23T23:09:57Z",
+   "sha256": "a0e9c6fa00a116fdfb51e15f04301a819cb08b8ee22a77b823775489f7a2accc",
+   "bytes": 100488,
+   "last_modified": "Wed, 23 Dec 2026 23:09:57 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "prior": [
+    {
+     "last_fetched": "2026-12-04T13:33:43Z",
+     "sha256": "151de951abe8e1e708f4c445a7390d65677f1a0cd5be2a363a37342eeb697e80",
+     "published": "2026-10-13"
+    }
+   ],
+   "file": "page_sportsmanpermits_2026-12-23.html"
+  },
+  {
+   "id": "wildlife-utah-gov-turkey",
+   "title": "wildlife.utah.gov/turkey",
+   "url": "https://wildlife.utah.gov/turkey",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wildlife.utah.gov/turkey"
+  },
+  {
+   "id": "wildlife-utah-gov-upland",
+   "title": "wildlife.utah.gov/upland",
+   "url": "https://wildlife.utah.gov/upland",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wildlife.utah.gov/upland"
+  },
+  {
+   "id": "dwr-walk-in-access",
+   "title": "DWR walk-in access",
+   "url": "https://wildlife.utah.gov/walkinaccess",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory",
+    "hand list"
+   ],
+   "file": "wildlife.utah.gov/walkinaccess"
+  },
+  {
+   "id": "page-waterfowl-2026-12-23",
+   "title": "Utah DWR: Waterfowl page (wildlife.utah.gov/waterfowl)",
+   "url": "https://wildlife.utah.gov/waterfowl",
+   "type": "html",
+   "feeds": [],
+   "regulation_year": "2026",
+   "year": 2026,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T23:10:00Z",
+   "sha256": "f7f6ed44f574522b95bef965ae9b91763529107d183a7ea64c19ffd8087ff4d6",
+   "bytes": 112264,
+   "last_modified": "Wed, 23 Dec 2026 23:09:59 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "page_waterfowl_2026-12-23.html"
+  },
+  {
+   "id": "wildlife-utah-gov-wmas",
+   "title": "Wildlife and Waterfowl Management Areas; Walk-in Access: wmas",
+   "url": "https://wildlife.utah.gov/wmas",
+   "type": "html",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": null,
+   "year": null,
+   "cadence": "weekly",
+   "cited": false,
+   "published": null,
+   "last_fetched": null,
+   "sha256": null,
+   "bytes": null,
+   "last_modified": null,
+   "release_window": null,
+   "from": [
+    "source inventory"
+   ],
+   "file": "wildlife.utah.gov/wmas"
+  },
+  {
+   "id": "census-tl-2024-49-place",
+   "title": "US Census TIGER/Line 2024 places, Utah",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/PLACE/tl_2024_49_place.zip",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:29:52Z",
+   "sha256": "b1404bfbd5e80d505b270f3e20aa79b4cead51168c0d944e465e60585ddc8de6",
+   "bytes": 1640516,
+   "last_modified": "Fri, 27 Jun 2025 20:04:02 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "census_tl_2024_49_place.zip"
+  },
+  {
+   "id": "census-tl-2024-49-prisecroads",
+   "title": "US Census TIGER/Line 2024 primary and secondary roads, Utah",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/PRISECROADS/tl_2024_49_prisecroads.zip",
+   "type": "gis",
+   "feeds": [
+    "maps"
+   ],
+   "regulation_year": "2024",
+   "year": 2024,
+   "cadence": "archive",
+   "cited": false,
+   "published": null,
+   "last_fetched": "2026-12-23T13:29:53Z",
+   "sha256": "fc4bcb582b0de4d2d20b27e467c58720c06d80edb3ce27f2165131b13049b42a",
+   "bytes": 2676272,
+   "last_modified": "Fri, 27 Jun 2025 20:04:05 GMT",
+   "release_window": null,
+   "from": [
+    "source record"
+   ],
+   "file": "census_tl_2024_49_prisecroads.zip"
+  }
+ ]
+}

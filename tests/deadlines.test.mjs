@@ -12,7 +12,7 @@ import { WESTERN_CACHE_DIR } from '../src/western-data.mjs';
 import { CROSS_STATE } from '../src/western-slugs.mjs';
 import { PAID_ODDS_FIELDS } from '../src/western-fields.mjs';
 import { citedFiles } from '../scripts/sync-draw-sources.mjs';
-import { drawAnchors, drawDates, drawStates, files, icsCalendar, icsFold, icsText, oregonRows, pages, stateEvents, windows } from '../src/deadlines-pages.mjs';
+import { drawAnchors, drawDates, drawStates, files, icsCalendar, icsFold, icsText, oregonRows, pages, sourceFiles, stateEvents, windows } from '../src/deadlines-pages.mjs';
 import * as D from '../public/js/deadlines-core.js';
 
 const haveCache = CROSS_STATE.every((s) => existsSync(join(WESTERN_CACHE_DIR(), s.slug, 'draws.json')));
@@ -126,10 +126,9 @@ test('static HTML is date-neutral and holds no paid fields', { skip: skipData },
   }
 });
 
-test('every draw cite has an agency web address (data/western/draw-sources.json)', { skip: skipData }, () => {
-  const doc = JSON.parse(readFileSync(new URL('../data/western/draw-sources.json', import.meta.url), 'utf8'));
+test('every draw cite has an agency web address (data/western/draw-sources.json, or printed in the cite itself)', { skip: skipData }, () => {
   for (const st of drawStates()) {
-    const filesOf = doc.states[st.slug].files;
+    const filesOf = sourceFiles(st.slug);
     for (const f of citedFiles(st.draws)) assert.match(String(filesOf[f] && filesOf[f].url), /^https?:\/\/\S+$/, `${st.slug}: ${f}`);
   }
 });
@@ -150,7 +149,10 @@ test('ICS files validate, every event has a published date and an agency source'
     // placement of a month-only date, not a published date).
     const isoIn = (rec) => {
       const { calendar_position, ...rest } = rec;
-      return new Set(JSON.stringify(rest).match(/\d{4}-\d{2}-\d{2}(?=")/g) || []);
+      // Not dates for a hunter: the day a page was read, how a date was worked out, and season tables.
+      for (const k of Object.keys(rest)) if (/^season_\d+_statewide$/.test(k)) delete rest[k];
+      const kept = JSON.stringify(rest, (k, v) => (k === 'date_read' || k === 'worked_out' ? undefined : v));
+      return new Set(kept.match(/(?<=")\d{4}-\d{2}-\d{2}(?=")/g) || []);
     };
     const covered = new Map();
     for (const e of ev) {
@@ -295,4 +297,18 @@ test('month chart links only to months the list has', { skip: skipData }, () => 
   const links = [...html.matchAll(/href="#(m-\d{4}-\d{2})"/g)].map((m) => m[1]);
   assert.ok(links.length);
   for (const id of links) assert.ok(html.includes(`id="${id}"`), id);
+});
+
+test('the day a price was read and the season tables are never calendar events', { skip: skipData }, () => {
+  const states = drawStates();
+  const mt = states.find((s) => s.slug === 'montana');
+  assert.match(JSON.stringify(mt.draws), /"date_read":"\d{4}-/, 'the records still hold such days');
+  for (const st of states) for (const e of stateEvents(st)) assert.ok(!/date_read|_statewide|worked_out/.test(e.path), `${st.slug} ${e.path}`);
+  const rec = { draw_id: 'X', apply_close: { date: '2027-06-01' }, fees: { a: { price_source: [{ file: 'f', date_read: '2026-12-24' }] } }, season_1_statewide: [{ open: '2026-10-01', close: '2026-11-30' }] };
+  assert.deepEqual(drawDates(rec).map((d) => d.path), ['apply_close']);
+});
+
+test('the deadlines page links to the calendar', { skip: skipData }, () => {
+  const page = pages().find((p) => p.path === 'deadlines/');
+  assert.ok(page.body.includes('<a class="btn btn-sm btn-ghost btn-ghost-dark" href="/calendar/">See these dates on a calendar</a>'));
 });

@@ -25,12 +25,32 @@ export const ALL = 'all';
 
 /**
  * Western HuntPlan (docs/WESTERN-PLAN.md): the 10 western states imported from the app repo are included only
- * through an entitlement mapped to "all" (all_states) or to WESTERN ("western" by default). A state_<slug>
- * entitlement never unlocks them, and they never change Access.states (Oregon, Idaho and the registry keep their
- * meaning); their access is Access.western = { <slug>: "included" | "locked" }. No app sells them yet.
+ * through an entitlement mapped to "all" (all_states) or to WESTERN ("western" by default), their own
+ * state_<slug> entitlement (state_alaska, …), or a pick plan whose chosen states include them. They never change
+ * Access.states (Oregon, Idaho and the registry keep their meaning); their access is
+ * Access.western = { <slug>: "included" | "locked" }.
  */
 export const WESTERN = 'western';
 export const WESTERN_ENTITLEMENT = 'western';
+
+/**
+ * "Pick your states" plans (Joe, 2026-12-25: any 3 states for one yearly price). An entitlement mapped to
+ * { pick: n } unlocks the n states the account chose on its Account page (table state_picks, /api/picks).
+ * The choice is the account's, so the same states open in every app and on the website.
+ */
+export const PICK_ENTITLEMENT = 'three_states';
+export const PICK_COUNT = 3;
+/** Days after the first choice (and after each renewal) in which the picks can be changed freely. */
+export const PICK_CHANGE_DAYS = 7;
+
+/** Every state a pick plan can choose: the registry's live states and the western states. */
+export function pickableSlugs() {
+  const out = STATES.filter((s) => s.status === 'available').map((s) => s.slug);
+  for (const s of WESTERN_SLUGS) if (!out.includes(s)) out.push(s);
+  return out;
+}
+
+const isPick = (v) => Boolean(v && typeof v === 'object' && !Array.isArray(v) && Number.isInteger(v.pick) && v.pick > 0);
 
 export function entitlementIdForState(slug) {
   return `state_${slug.replace(/-/g, '_')}`;
@@ -52,8 +72,10 @@ export const APP_ENTITLEMENTS = Object.freeze({
 });
 
 export function defaultEntitlementMap(states = STATES) {
-  const map = { all_states: ALL, [WESTERN_ENTITLEMENT]: WESTERN };
+  const map = { all_states: ALL, [WESTERN_ENTITLEMENT]: WESTERN, [PICK_ENTITLEMENT]: { pick: PICK_COUNT } };
   for (const s of states) map[entitlementIdForState(s.slug)] = [s.slug];
+  // One western state on its own (state_alaska, …): Access.western only, never Access.states.
+  for (const slug of WESTERN_SLUGS) map[entitlementIdForState(slug)] = [slug];
   const live = new Set(states.map((s) => s.slug));
   for (const [id, slugs] of Object.entries(APP_ENTITLEMENTS)) map[id] = slugs.filter((x) => live.has(x));
   return map;
@@ -67,7 +89,8 @@ export function entitlementMap(env = {}) {
       for (const [id, value] of Object.entries(extra || {})) {
         if (value === ALL) map[id] = ALL;
         else if (value === WESTERN) map[id] = WESTERN;
-        else if (Array.isArray(value)) map[id] = value.filter((v) => STATE_SLUGS.includes(v));
+        else if (isPick(value)) map[id] = { pick: value.pick };
+        else if (Array.isArray(value)) map[id] = value.filter((v) => STATE_SLUGS.includes(v) || WESTERN_SLUGS.includes(v));
       }
     } catch {
       console.error('[entitlements] REVENUECAT_ENTITLEMENT_MAP is not valid JSON; using defaults');
@@ -80,9 +103,10 @@ export function entitlementMap(env = {}) {
  * States unlocked by a list of active entitlement IDs: Set of slugs, or ALL. With `entitlements` (the cached
  * shape), the product each entitlement was bought with is looked up in the map too.
  */
-export function statesForEntitlements(ids, map, entitlements = {}) {
+export function statesForEntitlements(ids, map, entitlements = {}, picks = []) {
   const out = new Set();
   const own = (k) => Object.prototype.hasOwnProperty.call(map, k);
+  let pickN = 0;
   for (const id of ids) {
     const product = entitlements && entitlements[id] && entitlements[id].productId;
     for (const key of [id, product]) {
@@ -90,9 +114,25 @@ export function statesForEntitlements(ids, map, entitlements = {}) {
       const v = map[key];
       if (v === ALL) return ALL;
       if (Array.isArray(v)) v.forEach((s) => out.add(s));
+      else if (isPick(v)) pickN = Math.max(pickN, v.pick);
     }
   }
+  if (pickN) {
+    const ok = pickableSlugs();
+    (Array.isArray(picks) ? picks : []).filter((s) => ok.includes(s)).slice(0, pickN).forEach((s) => out.add(s));
+  }
   return out;
+}
+
+/** The largest { pick: n } among the active entitlements (0 when none). */
+export function pickAllowance(ids, map, entitlements = {}) {
+  const own = (k) => Object.prototype.hasOwnProperty.call(map, k);
+  let n = 0;
+  for (const id of ids) {
+    const product = entitlements && entitlements[id] && entitlements[id].productId;
+    for (const key of [id, product]) if (key && own(key) && isPick(map[key])) n = Math.max(n, map[key].pick);
+  }
+  return n;
 }
 
 /** True when the active entitlements include the western states (an "all" or a "western" mapping). */
@@ -115,6 +155,7 @@ export function normalizeEntitlements(rcEntitlements) {
       expiresDate: e && e.expires_date ? e.expires_date : null,
       graceExpiresDate: e && e.grace_period_expires_date ? e.grace_period_expires_date : null,
       productId: e && e.product_identifier ? e.product_identifier : null,
+      purchaseDate: e && e.purchase_date ? e.purchase_date : null,
     };
   }
   return out;
@@ -151,8 +192,8 @@ export function pickPlan(entitlements, activeIds, map) {
 }
 
 /** Build the contract `Access` object. */
-export function buildAccess(activeIds = [], { plan = null, source = 'none', map = defaultEntitlementMap(), entitlements = {} } = {}) {
-  const unlocked = statesForEntitlements(activeIds, map, entitlements);
+export function buildAccess(activeIds = [], { plan = null, source = 'none', map = defaultEntitlementMap(), entitlements = {}, picks = [] } = {}) {
+  const unlocked = statesForEntitlements(activeIds, map, entitlements, picks);
   const states = {};
   for (const s of STATES) {
     if (s.status !== 'available') states[s.slug] = 'coming-soon';
@@ -160,16 +201,49 @@ export function buildAccess(activeIds = [], { plan = null, source = 'none', map 
   }
   const westernOn = westernIncluded(activeIds, map, entitlements);
   const western = {};
-  for (const slug of WESTERN_SLUGS) western[slug] = westernOn ? 'included' : 'locked';
-  return { states, western, plan: activeIds.length ? plan : null, source };
+  for (const slug of WESTERN_SLUGS) western[slug] = westernOn || unlocked === ALL || unlocked.has(slug) ? 'included' : 'locked';
+  const access = { states, western, plan: activeIds.length ? plan : null, source };
+  const n = pickAllowance(activeIds, map, entitlements);
+  if (n) {
+    const ok = pickableSlugs();
+    access.picks = { allowed: n, chosen: (Array.isArray(picks) ? picks : []).filter((s) => ok.includes(s)).slice(0, n) };
+  }
+  return access;
 }
 
 export const CACHE_TTL_MS = 5 * 60 * 1000;
 
-function accessFromCache(env, entitlements, plan) {
+function accessFromCache(env, entitlements, plan, picks = []) {
   const map = entitlementMap(env);
   const ids = activeEntitlementIds(entitlements);
-  return buildAccess(ids, { plan: plan || pickPlan(entitlements, ids, map), source: 'revenuecat', map, entitlements });
+  return buildAccess(ids, { plan: plan || pickPlan(entitlements, ids, map), source: 'revenuecat', map, entitlements, picks });
+}
+
+/** The account's chosen states (state_picks row) or null. */
+export async function readPicks(env, userId) {
+  const row = await getDb(env).prepare('SELECT slugs, first_picked_at, updated_at FROM state_picks WHERE user_id = ?').bind(userId).first();
+  if (!row) return null;
+  return { slugs: parseJsonColumn(row.slugs, []), firstPickedAt: row.first_picked_at, updatedAt: row.updated_at };
+}
+
+/**
+ * When the picks may be changed: before the first choice, within PICK_CHANGE_DAYS of it, and within
+ * PICK_CHANGE_DAYS of the latest purchase or renewal of the pick plan. → { canChange, changeUntil (ms|null) }
+ */
+export function pickWindow(entitlements, activeIds, map, picked, at = Date.now()) {
+  if (!picked) return { canChange: true, changeUntil: null };
+  const own = (k) => Object.prototype.hasOwnProperty.call(map, k);
+  const day = 24 * 3600 * 1000;
+  let latestPurchase = -Infinity;
+  for (const id of activeIds) {
+    const e = entitlements[id];
+    if (!e) continue;
+    if (![id, e.productId].some((k) => k && own(k) && isPick(map[k]))) continue;
+    const p = e.purchaseDate ? Date.parse(e.purchaseDate) : NaN;
+    if (!Number.isNaN(p)) latestPurchase = Math.max(latestPurchase, p);
+  }
+  const until = Math.max(picked.firstPickedAt + PICK_CHANGE_DAYS * day, latestPurchase + PICK_CHANGE_DAYS * day);
+  return at < until ? { canChange: true, changeUntil: until } : { canChange: false, changeUntil: null };
 }
 
 /** The moment an entitlement stops counting (ms): Infinity when it never expires. */
@@ -199,7 +273,7 @@ export function mergeEntitlements(list) {
 export function unlocksAnyState(entitlements, map, at = Date.now()) {
   const ids = activeEntitlementIds(entitlements, at);
   const states = statesForEntitlements(ids, map, entitlements);
-  return states === ALL || states.size > 0 || westernIncluded(ids, map, entitlements);
+  return states === ALL || states.size > 0 || westernIncluded(ids, map, entitlements) || pickAllowance(ids, map, entitlements) > 0;
 }
 
 /** RevenueCat IDs of the app purchases linked to an account. */
@@ -312,15 +386,17 @@ export async function getAccess(env, userId, { fresh = false } = {}) {
   if (!isRevenueCatConfigured(env) || !userId) return buildAccess([], { source: 'none' });
   const db = getDb(env);
   const row = await db.prepare('SELECT entitlements, plan, updated_at FROM entitlement_cache WHERE user_id = ?').bind(userId).first();
+  const picked = await readPicks(env, userId);
+  const picks = picked ? picked.slugs : [];
   if (row && !fresh && now() - row.updated_at < CACHE_TTL_MS) {
-    return accessFromCache(env, parseJsonColumn(row.entitlements, {}), row.plan);
+    return accessFromCache(env, parseJsonColumn(row.entitlements, {}), row.plan, picks);
   }
   try {
     const { entitlements, plan } = await refreshEntitlements(env, userId);
-    return accessFromCache(env, entitlements, plan);
+    return accessFromCache(env, entitlements, plan, picks);
   } catch (err) {
     console.error('[entitlements] RevenueCat lookup failed:', err && err.message);
-    if (row) return accessFromCache(env, parseJsonColumn(row.entitlements, {}), row.plan);
+    if (row) return accessFromCache(env, parseJsonColumn(row.entitlements, {}), row.plan, picks);
     return buildAccess([], { source: 'none' });
   }
 }

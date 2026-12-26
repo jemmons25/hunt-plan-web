@@ -1,0 +1,143 @@
+{
+  "state": "washington",
+  "checked": "2026-12-25",
+  "items": [
+    {
+      "cost_ids": [
+        "WA-2026-APP-RES",
+        "WA-2026-APP-NR",
+        "WA-2026-APP-YOUTH",
+        "WA-2026-APP-QUALITY-RES",
+        "WA-2026-APP-QUALITY-NR",
+        "WA-2026-APP-QUALITY-YOUTH",
+        "WA-2026-APP-MULTI-SEASON-RES",
+        "WA-2026-APP-MULTI-SEASON-NR",
+        "WA-2026-APP-MULTI-SEASON-YOUTH",
+        "WA-2026-APP-TURKEY-RES",
+        "WA-2026-APP-TURKEY-NR",
+        "WA-2026-APP-TURKEY-YOUTH",
+        "WA-2026-POINT-FEE"
+      ],
+      "charged": "with application",
+      "refundable_if_not_drawn": null,
+      "quote": "The department will not refund any recreational license or permit purchase for which a season or hunt has been scheduled, and the licensee could have participated",
+      "source_url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+      "page": 9,
+      "note": "The application itself is what you buy. WDFW does not separately say what happens to the application price if you are not drawn; this is its general no-refund rule. Show \"WDFW prints no refund for undrawn applications\"."
+    },
+    {
+      "cost_ids": [
+        "WA-2026-DEER-LICENSE-RES",
+        "WA-2026-DEER-LICENSE-NR",
+        "WA-2026-DEER-LICENSE-YOUTH",
+        "WA-2026-ELK-LICENSE-RES",
+        "WA-2026-ELK-LICENSE-NR",
+        "WA-2026-ELK-LICENSE-YOUTH",
+        "WA-2026-DEER-ELK-LICENSE-RES",
+        "WA-2026-DEER-ELK-LICENSE-NR",
+        "WA-2026-DEER-ELK-LICENSE-YOUTH"
+      ],
+      "charged": "at purchase",
+      "refundable_if_not_drawn": false,
+      "quote": "You must select your transport tag, including hunt method and location, before you can purchase a special permit application.",
+      "source_url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+      "page": 17,
+      "note": "Deer and elk license with tag must be bought BEFORE applying, so it is spent even if not drawn (no-refund rule, p.9)."
+    },
+    {
+      "cost_ids": [
+        "WA-2026-SMALL-GAME-LICENSE-RES",
+        "WA-2026-SMALL-GAME-LICENSE-NR",
+        "WA-2026-SMALL-GAME-LICENSE-YOUTH"
+      ],
+      "charged": "at purchase",
+      "refundable_if_not_drawn": false,
+      "quote": "Applicants for turkey special permits must have a valid small game hunting license before an application can be purchased.",
+      "source_url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+      "page": 17
+    },
+    {
+      "cost_ids": [
+        "WA-2026-MOOSE-TAG-RES",
+        "WA-2026-MOOSE-TAG-NR",
+        "WA-2026-MOOSE-TAG-YOUTH",
+        "WA-2026-GOAT-TAG-RES",
+        "WA-2026-GOAT-TAG-NR",
+        "WA-2026-GOAT-TAG-YOUTH",
+        "WA-2026-SHEEP-TAG-RES",
+        "WA-2026-SHEEP-TAG-NR",
+        "WA-2026-SHEEP-TAG-YOUTH"
+      ],
+      "charged": "only if drawn",
+      "refundable_if_not_drawn": false,
+      "quote": "Hunting licenses for mountain goat, moose, or bighorn sheep do not have to be purchased unless you are selected for a special hunt permit.",
+      "source_url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+      "page": 17,
+      "note": "Once bought: 'No refunds or exchanges will be made for those purchasing a hunting license for mountain goat, moose, or bighorn sheep.' Nothing is charged if not drawn."
+    },
+    {
+      "cost_ids": [
+        "WA-2026-MULTI-DEER-TAG-RES",
+        "WA-2026-MULTI-DEER-TAG-NR",
+        "WA-2026-MULTI-DEER-TAG-YOUTH",
+        "WA-2026-MULTI-ELK-TAG-RES",
+        "WA-2026-MULTI-ELK-TAG-NR",
+        "WA-2026-MULTI-ELK-TAG-YOUTH"
+      ],
+      "charged": "only if drawn",
+      "refundable_if_not_drawn": false,
+      "quote": "If your name was drawn, you can purchase your deer or elk multi-season tag.",
+      "source_url": "https://wdfw.wa.gov/hunting/special-hunts/multi-season",
+      "page": null,
+      "note": "Multi-season tags; nothing charged for the tag if not drawn."
+    },
+    {
+      "cost_ids": [
+        "WA-2026-SECOND-DEER-TAG-RES",
+        "WA-2026-SECOND-DEER-TAG-NR",
+        "WA-2026-SECOND-DEER-TAG-YOUTH"
+      ],
+      "charged": "only if drawn",
+      "refundable_if_not_drawn": null,
+      "quote": "Only available by special permit through a random drawing.",
+      "source_url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+      "page": 8
+    },
+    {
+      "cost_ids": [
+        "WA-2026-BEAR-LICENSE-RES",
+        "WA-2026-BEAR-LICENSE-NR",
+        "WA-2026-BEAR-LICENSE-YOUTH",
+        "WA-2026-COUGAR-LICENSE-RES",
+        "WA-2026-COUGAR-LICENSE-NR",
+        "WA-2026-COUGAR-LICENSE-YOUTH",
+        "WA-2026-TURKEY-TAG-RES",
+        "WA-2026-TURKEY-TAG-NR",
+        "WA-2026-TURKEY-TAG-YOUTH",
+        "WA-2026-WEST-PHEASANT-LICENSE-RES",
+        "WA-2026-WEST-PHEASANT-LICENSE-NR",
+        "WA-2026-WEST-PHEASANT-LICENSE-YOUTH",
+        "WA-2026-MIGRATORY-BIRD-PERMIT",
+        "WA-2026-MIGRATORY-BIRD-AUTHORIZATION"
+      ],
+      "charged": "at purchase",
+      "refundable_if_not_drawn": false,
+      "quote": "The department will not refund any recreational license or permit purchase for which a season or hunt has been scheduled, and the licensee could have participated",
+      "source_url": "https://wdfw.wa.gov/sites/default/files/publications/02706/wdfw02706.pdf",
+      "page": 9
+    },
+    {
+      "cost_ids": [
+        "WA-2026-RAFFLE-TICKET-SINGLE",
+        "WA-2026-RAFFLE-TICKET-SHEEP",
+        "WA-2026-RAFFLE-TICKET-MULTI-3",
+        "WA-2026-RAFFLE-TICKET-MULTI-4"
+      ],
+      "charged": "at purchase",
+      "refundable_if_not_drawn": false,
+      "quote": "Refunds are not available on raffle ticket purchases.",
+      "source_url": "https://wdfw.wa.gov/hunting/special-hunts/raffles",
+      "page": null
+    }
+  ]
+}

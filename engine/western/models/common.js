@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/models/common.js at b246335290f9444cbc4357bdd4eca1b1beee21bd by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/models/common.js at 56d4291846b42e09af8e4c1958fc69150f2ed410 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // What every draw model shares: reading the agency's published drawing table at a hunter's point level.
 // No model simulates a drawing. A chance is the agency's printed percent, or drawn / applicants at that
 // level worked out by HuntPlan (labelled); otherwise the model says what is missing.
@@ -8,22 +8,56 @@ import { toNumber } from '../normalize.js';
 export const SPLIT_WORDS = {
   points_rank: 'in order of points (most points first)',
   random: 'at random',
-  random_no_points: 'at random to applicants with no points',
+  random_no_points: 'at random (points are not used)',
   random_all: 'at random to all applicants, whatever their points',
   random_regardless_of_points: 'at random to all applicants, whatever their points',
+  random_all_unsuccessful: 'at random to everyone not drawn yet, whatever their points',
+  random_min_5_points: 'at random to applicants with 5 or more points',
   random_weighted: 'at random, with more entries for more points',
+  weighted_random: 'at random, with a better chance for more points',
   bonus_random: 'at random, with more entries for more points',
+  bonus_draw: 'at random, with more entries for more points',
+  random_weighted_by_points: 'at random, with one entry plus one more for each point',
+  random_weighted_by_squared_points: 'at random, with your points squared to give more entries',
   max_points: 'to the applicants with the most points',
+  score_rank: 'to the highest scores on the application',
+  everyone_who_applies: 'to everyone who applies',
+  first_come_or_unlimited: 'to anyone who asks, or first come, first served where the number is limited',
+  first_come_first_served: 'first come, first served',
+  lottery_order: 'in an order set by a random lottery',
+  over_the_counter: 'to anyone who asks (no drawing)',
+  youth_first_then_not_stated: 'to youth hunters first',
+  youth_reserved: 'set aside for youth hunters',
+  next_applicant_in_line: 'to the next applicant in line',
+  lifetime_license_holders_first: 'to lifetime license holders first',
 };
+
+const isShare = (v) => v !== null && v !== undefined && v !== '' && Number.isFinite(Number(v));
+/** A split's words. A code this file doesn't know is left out, never shown as a code; words pass through. */
+const byWords = (by, own) => own || SPLIT_WORDS[by] || (/^random draw number/i.test(String(by || '')) ? 'at random: every application gets draw numbers, and the lowest numbers are picked first' : null) || (/\s/.test(String(by || '')) ? String(by) : null);
 
 export function splitWords(system) {
   const split = system && Array.isArray(system.how_tags_are_split) ? system.how_tags_are_split : null;
   if (!split || !split.length) return null;
-  const parts = split.map((s) => `${s.share_is_maximum ? 'up to ' : ''}${s.share_pct}% ${SPLIT_WORDS[s.by] || s.by}`);
+  const parts = split.map((s) => {
+    // California elk, pronghorn and sheep: the split is printed by the number of tags, not as a percent.
+    if (isShare(s.quota) && isShare(s.by_points) && isShare(s.random)) {
+      const how = [Number(s.by_points) > 0 ? `${s.by_points} in order of points` : null, Number(s.random) > 0 ? `${s.random} at random` : null].filter(Boolean).join(' and ');
+      return `with ${s.quota} tag${Number(s.quota) === 1 ? '' : 's'}: ${how}`;
+    }
+    const words = byWords(s.by, s.by_words); // by_words: who the share goes to, where the agency narrows it (Montana)
+    if (!words) return null;
+    const when = s.when ? ` (${s.when})` : '';
+    if (!isShare(s.share_pct)) return `${words}${when}`;
+    const from = s.quota ? `with ${s.quota} tags: ` : '';
+    const left = s.rest && typeof s.rest === 'string' ? `, the rest ${byWords(s.rest) || s.rest}` : '';
+    return `${from}${s.share_is_maximum || s.share_qualifier === 'up to' ? 'up to ' : ''}${s.share_pct}% ${words}${left}${when}`;
+  }).filter(Boolean);
   // Arizona: only "a maximum of 20%" is a printed share; the rest is stated in words (rest_of_tags).
   const rest = system.rest_of_tags;
-  if (rest && (rest.words || rest.by)) parts.push(`the rest ${rest.share_pct !== null && rest.share_pct !== undefined ? `(${rest.share_pct}%) ` : ''}${rest.words ? rest.words.replace(/^the rest\s*/i, '') : (SPLIT_WORDS[rest.by] || rest.by)}`);
-  return parts.join('; ');
+  const restWords = rest && (rest.words ? rest.words.replace(/^the rest\s*/i, '') : byWords(rest.by));
+  if (restWords) parts.push(`the rest ${isShare(rest.share_pct) ? `(${rest.share_pct}%) ` : ''}${restWords}`);
+  return parts.length ? parts.join('; ') : null;
 }
 
 export function systemQuote(system) {
@@ -263,7 +297,7 @@ export function yearsUntil(system, points, lowest, agency, year, opts = {}) {
   if (lowest === null || lowest === undefined) return { years: null, reason: `${agency} prints no lowest point level drawn for this hunt.` };
   if (points === null || points === undefined) return { years: null, reason: 'Your points in this system are not entered.' };
   const gain = toNumber(system.points_per_year_max);
-  if (!gain) return { years: null, reason: 'planner.json does not say how many points a year can be earned, so years are not counted.' };
+  if (!gain) return { years: null, reason: 'HuntPlan has no record of how many points a year can be earned, so years are not counted.' };
   const cap = toNumber(system.points_max_held);
   if (cap !== null && lowest > cap) return { years: null, reason: `${agency}: no one may hold more than ${cap} points; the lowest level drawn was ${lowest}.` };
   const years = Math.max(0, Math.ceil((Number(lowest) - Number(points)) / gain));

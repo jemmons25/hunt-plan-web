@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/planner_shapes.js at b246335290f9444cbc4357bdd4eca1b1beee21bd by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/planner_shapes.js at 56d4291846b42e09af8e4c1958fc69150f2ed410 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // The per-state planner.json files are written by different jobs and name some fields differently
 // (points_held_max / points_max_held, wilderness_reason / wilderness_null_reason, month names / numbers,
 // ownership measured per unit). This reads them into one shape for the engine without changing any figure.

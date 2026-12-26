@@ -92,7 +92,10 @@ test('API registry: western states stay out of the app-pack API and Access.state
   assert.equal(API_STATES.length, STATES.length);
   const a = buildAccess(['state_wyoming']);
   assert.equal(a.states.wyoming, 'coming-soon');
-  assert.equal(a.western.wyoming, 'locked', 'a state_<slug> entitlement never unlocks a western state');
+  // A western state's own plan opens it in Access.western only (Joe 2026-12-25: any state can be sold on its own
+  // or picked in a 3-state plan); Access.states still says coming-soon.
+  assert.equal(a.western.wyoming, 'included');
+  assert.equal(a.western.utah, 'locked');
   const all = buildAccess(['all_states']);
   for (const slug of WESTERN_SLUGS) assert.equal(all.western[slug], 'included');
 });

@@ -74,13 +74,18 @@ test('Hunt Finder rows carry only HUNT_FINDER_FIELDS', () => {
 
 // ------------------------------------------------------------------ entitlements
 
-test('western states are included only through all_states or western; Oregon and Idaho unchanged', () => {
+test('western states are included through all_states, western, or their own state plan; Oregon and Idaho unchanged', () => {
   const map = defaultEntitlementMap();
   assert.equal(map.western, 'western');
   assert.equal(map.all_states, 'all');
-  for (const ids of [['state_oregon'], ['pro'], ['state_wyoming'], ['state_new_mexico'], ['state_idaho'], []]) {
+  for (const ids of [['state_oregon'], ['pro'], ['state_idaho'], []]) {
     const a = buildAccess(ids);
     for (const slug of WESTERN_SLUGS) assert.equal(a.western[slug], 'locked', `${ids} must not unlock ${slug}`);
+  }
+  // A western state's own plan opens that state only.
+  for (const own of ['wyoming', 'new-mexico'].filter((s) => WESTERN_SLUGS.includes(s))) {
+    const a = buildAccess([`state_${own.replace(/-/g, '_')}`]);
+    for (const slug of WESTERN_SLUGS) assert.equal(a.western[slug], slug === own ? 'included' : 'locked', `${own} → ${slug}`);
   }
   for (const ids of [['all_states'], ['western']]) {
     const a = buildAccess(ids);
@@ -435,7 +440,7 @@ test('GET /api/w/hunt: 403 subscription_required unless all_states or western; 2
     assert.equal(s.status, 201);
     const cookie = s.cookie;
     env.REVENUECAT_SECRET_KEY = 'sk_test';
-    for (const ids of [['pro'], ['state_nevada'], ['state_oregon', 'state_idaho']]) {
+    for (const ids of [['pro'], ['state_utah'], ['state_oregon', 'state_idaho']]) {
       entitlements = Object.fromEntries(ids.map((id) => [id, { expires_date: FUTURE, product_identifier: `p_${id}` }]));
       // Access is cached for 5 minutes per user; force a fresh read for each case.
       env.DB.db.exec('DELETE FROM entitlement_cache');
@@ -443,7 +448,7 @@ test('GET /api/w/hunt: 403 subscription_required unless all_states or western; 2
       assert.equal(r.status, 403, `${ids} must not unlock nevada`);
       assert.equal(r.body.code, 'subscription_required');
     }
-    for (const id of ['all_states', 'western']) {
+    for (const id of ['all_states', 'western', 'state_nevada']) {
       entitlements = { [id]: { expires_date: FUTURE, product_identifier: `p_${id}` } };
       env.DB.db.exec('DELETE FROM entitlement_cache');
       r = await call(env, westernHunt, 'GET', '/api/w/hunt?state=nevada&code=fx-1', { cookie });

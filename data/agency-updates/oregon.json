@@ -2,6 +2,11 @@
  "state": "oregon",
  "year": 2026,
  "retrievedAt": "2026-12-25",
+ "notCarried": {
+  "477R": "not in the 2027 regulations",
+  "543D2": "not in the 2027 regulations",
+  "543D1": "a different area for 2027: ODFW prints it as new"
+ },
  "sources": [{"id": "oregon-odfw-2026-spring-bear-draw", "title": "2026 Preference Point Draw Report, Spring Bear", "url": "https://myodfw.com/sites/default/files/2026-07/2026%20Spring%20Bear%20Preference%20Point%20Draw%20Report.pdf", "year": 2026, "publisher": "Oregon Department of Fish and Wildlife", "state": "oregon", "category": "draw-results", "retrievedAt": "2026-12-25"}, {"id": "oregon-odfw-2025-pronghorn-harvest", "title": "2025 Estimated Pronghorn Harvest by Wildlife Management Unit and Hunt", "url": "https://myodfw.com/sites/default/files/2026-04/Pronghorn_Harvest_Summary.pdf", "year": 2025, "publisher": "Oregon Department of Fish and Wildlife", "state": "oregon", "category": "harvest", "retrievedAt": "2026-12-25"}, {"id": "oregon-odfw-2025-black-bear-harvest", "title": "2025 Estimated Black Bear Harvest by Hunt and Wildlife Management Unit", "url": "https://myodfw.com/sites/default/files/2026-01/Black_Bear_Harvest_Summary.pdf", "year": 2025, "publisher": "Oregon Department of Fish and Wildlife", "state": "oregon", "category": "harvest", "retrievedAt": "2026-12-25"}, {"id": "oregon-odfw-2025-bighorn-harvest", "title": "2025 Oregon Reported Bighorn Sheep Harvest", "url": "https://myodfw.com/sites/default/files/2026-02/Bighorn_Sheep_Harvest_Summary_2025.pdf", "year": 2025, "publisher": "Oregon Department of Fish and Wildlife", "state": "oregon", "category": "harvest", "retrievedAt": "2026-12-25"}, {"id": "oregon-odfw-2025-goat-harvest", "title": "2025 Oregon Reported Rocky Mountain Goat Harvest", "url": "https://myodfw.com/sites/default/files/2026-02/Rocky_Mountain_Goat_Harvest_Summary_2025.pdf", "year": 2025, "publisher": "Oregon Department of Fish and Wildlife", "state": "oregon", "category": "harvest", "retrievedAt": "2026-12-25"}],
  "hunts": {
   "438": {"harvest": [{"unit": "Grizzly", "name": "Grizzly Unit", "hunters": 4, "bucks": 3, "does": 0, "days": 5, "harvest": 3, "pct": 75, "line": "Grizzly 438 Grizzly Unit 4 3 0 5 3 75%"}]},

@@ -322,17 +322,31 @@ export function loadHunts(state, year) {
 
 const COMPARE_KEY = 'hp_compare';
 export const COMPARE_MAX = 4;
-/** Hunts picked for comparison: [{ id, state }] in sessionStorage. */
+const compareList = (text) => {
+  try { const v = JSON.parse(text || '[]'); return Array.isArray(v) ? v.filter((x) => x && typeof x.id === 'string' && x.id).slice(0, COMPARE_MAX) : []; } catch { return []; }
+};
+/** Hunts picked for comparison: [{ id, state }], kept in localStorage. A list from before (sessionStorage) is moved once. */
 export function getCompare() {
   try {
-    const v = JSON.parse(sessionStorage.getItem(COMPARE_KEY) || '[]');
-    return Array.isArray(v) ? v.filter((x) => x && x.id).slice(0, COMPARE_MAX) : [];
+    const old = sessionStorage.getItem(COMPARE_KEY);
+    if (old !== null) {
+      if (localStorage.getItem(COMPARE_KEY) === null) localStorage.setItem(COMPARE_KEY, JSON.stringify(compareList(old)));
+      sessionStorage.removeItem(COMPARE_KEY);
+    }
+    return compareList(localStorage.getItem(COMPARE_KEY));
   } catch { return []; }
 }
 export function setCompare(list) {
-  try { sessionStorage.setItem(COMPARE_KEY, JSON.stringify(list.slice(0, COMPARE_MAX))); } catch { /* storage blocked */ }
+  try { localStorage.setItem(COMPARE_KEY, JSON.stringify(list.slice(0, COMPARE_MAX))); sessionStorage.removeItem(COMPARE_KEY); } catch { /* storage blocked */ }
+  if (typeof window !== 'undefined' && window.dispatchEvent && typeof CustomEvent === 'function') window.dispatchEvent(new CustomEvent('hp:compare'));
 }
-export const compareHref = (list) => `/hunts/compare/?ids=${list.map((x) => encodeURIComponent(x.id)).join(',')}`;
+/** "slug/code" of a hunt in a link: { id: "w:montana:410-21" } or { id: "idaho-2026-1001" } → "montana/410-21", "idaho/1001". */
+export function compareRef({ id, state }) {
+  const s = String(id);
+  const m = /^w:([a-z-]+):(.+)$/.exec(s) || /^([a-z-]+?)-\d{4}-(.+)$/.exec(s);
+  return m ? `${m[1]}/${m[2]}` : `${state || ''}/${s}`;
+}
+export const compareHref = (list) => (list.length ? `/compare/?h=${list.map((x) => compareRef(x).split('/').map(encodeURIComponent).join('/')).join(',')}` : '/compare/');
 
 /** Source label + link for a hunt, from the API's source registry when provided. */
 export function sourceHTML(h, sources = {}) {

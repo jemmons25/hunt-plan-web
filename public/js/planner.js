@@ -9,6 +9,8 @@ import {
 } from './lib.js';
 import { loadStateHunts, seasonText } from './hunt-data.js';
 import { pointsHeldChart } from './planner-charts.js';
+import { LOCAL_PROFILE } from './western-plan-lib.js';
+import { hunterFromMyPoints, readStored, readWholePoints } from './my-hunter.js';
 
 const LOCAL_HUNTERS = 'hp_local_hunters';
 const LOCAL_PLAN = 'hp_local_plan';
@@ -144,14 +146,21 @@ async function init(root) {
 
   function localEditorHTML() {
     const pointStates = states.filter((s) => s.hasPoints);
+    // The first hunter starts with the home state and points already kept on My Points; nothing is saved until "Add hunter".
+    let stored = null;
+    try { stored = readStored(localStorage.getItem(LOCAL_PROFILE)).profile; } catch { /* storage blocked */ }
+    const mine = profiles.length ? null : hunterFromMyPoints(stored, states);
+    const homeIs = (v) => (mine && mine.homeState === v ? ' selected' : '');
+    const has = (s, sp) => (mine && mine.points[s.slug] && mine.points[s.slug][sp] !== undefined ? mine.points[s.slug][sp] : '');
     return `<details class="pl-local-editor"${profiles.length ? '' : ' open'}>
       <summary>${profiles.length ? 'Add another hunter' : 'Add a hunter to start'}</summary>
+      ${mine ? '<p class="hf-hint">Filled in from <a href="/points/">My Points</a>. Check it, then select “Add hunter”. Changes here do not change My Points.</p>' : ''}
       <div class="hp-grid">
-        <label>Name<input data-new="name" autocomplete="off"></label>
-        <label>Home state<select data-new="homeState"><option value="">Choose…</option>${states.map((s) => `<option value="${esc(s.slug)}">${esc(s.name)}</option>`).join('')}<option value="other">Another state</option></select></label>
+        <label>Name<input data-new="name" autocomplete="off" value="${esc(mine ? mine.name : '')}"></label>
+        <label>Home state<select data-new="homeState"><option value="">Choose…</option>${states.map((s) => `<option value="${esc(s.slug)}"${homeIs(s.slug)}>${esc(s.name)}</option>`).join('')}<option value="other"${homeIs('other')}>Another state</option></select></label>
       </div>
       ${pointStates.map((s) => `<fieldset class="acct-points"><legend>${esc(s.name)} preference points</legend><div class="hp-grid hp-grid-points">
-        ${(s.species || []).map((sp) => `<label>${esc(sp)}<input type="number" min="0" max="40" inputmode="numeric" data-new-points="${esc(s.slug)}" data-species="${esc(sp)}"></label>`).join('')}</div></fieldset>`).join('')}
+        ${(s.species || []).map((sp) => `<label>${esc(sp)}<input type="number" min="0" max="99" step="1" inputmode="numeric" data-new-points="${esc(s.slug)}" data-species="${esc(sp)}" value="${esc(has(s, sp))}"></label>`).join('')}</div></fieldset>`).join('')}
       <div class="hp-row"><button type="button" class="btn btn-sm hp-btn-forest" data-add-local>Add hunter</button>
       ${profiles.length ? '<button type="button" class="hp-link-btn hp-danger-link" data-clear-local>Remove all local hunters</button>' : ''}</div>
     </details>`;
@@ -400,10 +409,12 @@ async function init(root) {
       if (!name) { toast('Give the hunter a name.', 'error'); box.querySelector('[data-new=name]').focus(); return; }
       if (!homeState) { toast('Choose a home state so residency is correct.', 'error'); box.querySelector('[data-new=homeState]').focus(); return; }
       const points = {};
-      box.querySelectorAll('[data-new-points]').forEach((inp) => {
-        if (inp.value === '') return;
-        (points[inp.dataset.newPoints] ||= {})[inp.dataset.species] = Math.min(40, Math.max(0, Math.floor(Number(inp.value) || 0)));
-      });
+      for (const inp of box.querySelectorAll('[data-new-points]')) {
+        const v = readWholePoints(inp.value, inp.validity.badInput);
+        if (!v.ok) { const st = root.querySelector('.pl-status'); setStatus(st, `${inp.dataset.species}: ${v.error}`, 'error'); toast(`${inp.dataset.species}: ${v.error}`, 'error'); inp.setAttribute('aria-invalid', 'true'); inp.focus(); return; }
+        inp.removeAttribute('aria-invalid');
+        if (v.value !== null) (points[inp.dataset.newPoints] ||= {})[inp.dataset.species] = v.value;
+      }
       const p = { id: uid(), name, homeState, residency: homeState !== 'other' ? 'resident' : 'nonresident', points };
       profiles.push(p);
       settings.hunterIds.push(p.id);
