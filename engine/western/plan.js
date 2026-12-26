@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/plan.js at 56d4291846b42e09af8e4c1958fc69150f2ed410 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/plan.js at 9ec5bffd29747c4b8f117c3b0fc59b3177e784be by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Short, medium and long-term plans per hunter and party, across every loaded state (Oregon's My Plan, run
 // across states). Every line carries the record ids it came from; every figure HuntPlan works out carries
 // computed_label; a year count is never a forecast.

@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/models/index.js at 56d4291846b42e09af8e4c1958fc69150f2ed410 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/models/index.js at 9ec5bffd29747c4b8f117c3b0fc59b3177e784be by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // One draw model per point-system kind. Each reads its rules from the state's planner.json point_systems.
 import none from './none.js';
 import preference from './preference.js';

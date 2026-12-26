@@ -43,5 +43,15 @@
   "removed": 10,
   "changed": 644,
   "reused": 1
+ },
+ {
+  "at": "2026-12-26T15:28:45.143Z",
+  "kind": "hunt data update",
+  "states": 8,
+  "hunts": 17235,
+  "added": 6,
+  "removed": 0,
+  "changed": 630,
+  "reused": 0
  }
 ]

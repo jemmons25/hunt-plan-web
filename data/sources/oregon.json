@@ -74,10 +74,10 @@
     "state": "oregon",
     "title": "OR HuntPlan hunt list (data version 2027.01-odfw-2027-regulations)",
     "publisher": "Oregon Department of Fish and Wildlife",
-    "url": "https://github.com/jemmons25/ORHUNTPLAN/blob/e67507237b2a2e7a8077b928b2f594c02482904f/states/or/data/hunts.json",
+    "url": "https://github.com/jemmons25/ORHUNTPLAN/blob/9ec5bffd29747c4b8f117c3b0fc59b3177e784be/states/or/data/hunts.json",
     "category": "hunt-codes",
     "year": 2027,
-    "retrievedAt": "2026-12-25"
+    "retrievedAt": "2026-12-26"
   },
   {
     "id": "oregon-app-regulations",
@@ -87,17 +87,17 @@
     "url": "https://www.eregulations.com/oregon/hunting",
     "category": "regulations",
     "year": 2027,
-    "retrievedAt": "2026-12-25"
+    "retrievedAt": "2026-12-26"
   },
   {
     "id": "oregon-app-draw-results",
     "state": "oregon",
     "title": "Oregon Department of Fish and Wildlife 2027 draw results as loaded in OR HuntPlan",
     "publisher": "Oregon Department of Fish and Wildlife",
-    "url": "https://github.com/jemmons25/ORHUNTPLAN/blob/e67507237b2a2e7a8077b928b2f594c02482904f/states/or/data",
+    "url": "https://github.com/jemmons25/ORHUNTPLAN/blob/9ec5bffd29747c4b8f117c3b0fc59b3177e784be/states/or/data",
     "category": "draw-results",
     "year": 2027,
-    "retrievedAt": "2026-12-25"
+    "retrievedAt": "2026-12-26"
   },
   {
     "id": "oregon-app-harvest",
@@ -107,6 +107,6 @@
     "url": "https://myodfw.com/articles/big-game-hunting-harvest-statistics",
     "category": "harvest",
     "year": 2027,
-    "retrievedAt": "2026-12-25"
+    "retrievedAt": "2026-12-26"
   }
 ]
