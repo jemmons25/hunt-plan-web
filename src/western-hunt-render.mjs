@@ -779,7 +779,7 @@ export function huntPageParts({ site, meta, hunt: h, draws, costs = null, today 
   // Under the strip: what to do with this hunt, and what it costs. An earlier year's hunt number has neither.
   const top = h.current === false ? '' : topBlock(meta, h, { costs, draw: set ? ['R', 'NR'].some((r) => !set[r].closed && set[r].kind === 'draw') : h.kind === 'draw', apply: cancelled || h.kind === 'closed' || (shut.R && shut.NR) ? null : obtain || h.kind === 'registration' || (h.kind === 'general' && seasonEnd(h) && seasonEnd(h) < today) ? 'visit' : 'apply' });
   const unitWords = unitsText && unitsText.length <= 32 ? `${/^\d/.test(unitsText) ? `${unitWord(meta).replace(/ \/ .*/, '')}${h.units.length > 1 ? 's' : ''} ` : ''}${unitsText}` : null;
-  const unitMap = unitMapSVG(meta.slug, h.units, { code: h.code });
+  const unitMap = unitMapSVG(meta.slug, h.units, { code: h.code, species: h.species });
   const body = `${crumbsFor(crumbItems, site.url)}
 ${pageHead([meta.name, sp, unitWords, `${h.year} data`].filter(Boolean).map(esc).join(' · '), esc(num.none && !isBlank(h.name) ? String(h.name) : h1), `${numberLine(num)}${h.current === false ? `<br>Always confirm with the ${extLink(meta.agencyUrl, meta.agency)} before applying.` : ''}`)}
 ${HUNTS_CSS}

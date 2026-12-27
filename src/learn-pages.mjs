@@ -10,7 +10,6 @@
 // Nothing here adds a fact. Every sentence about a state's rules is the app's text, quoted, with where it comes from;
 // every number is a count of the app's records or a value read verbatim (tag counts are free/public).
 // Paid data (draw odds, point tables, projections, history, harvest, premium history) is never read here.
-// Hunts the app hides (details.shownInApp === false) are left out, as on the hunt pages.
 
 import { LIVE_STATES } from './states.mjs';
 import { esc, pageHead, crumbs, disclaimerBlock, jsonLd, DISCLAIMER } from './layout.mjs';
@@ -263,7 +262,7 @@ function speciesPage(ctx, species) {
   const nCtl = [...info.groups.controlled.values()].reduce((t, l) => t + l.length, 0);
   const nGen = n - nCtl;
   const weaponsTxt = [...info.weapons.entries()].sort((a, b) => b[1] - a[1]).map(([w, c]) => `${w} (${c})`).join(', ');
-  const drawLine = s.hasPoints ? (randomSpecies(s).includes(species) ? 'Random draw, points not used' : 'Preference points') : 'Random draw, no preference points';
+  const drawLine = !nCtl ? 'No drawing: buy a general season tag' : s.hasPoints ? (randomSpecies(s).includes(species) ? 'Random draw, points not used' : 'Preference points') : 'Random draw, no preference points';
 
   const groupHtml = (kind, title) => {
     const g = info.groups[kind];

@@ -4,8 +4,8 @@
 // Paid fields (point-level odds, applicants, projections, history, harvest) are never written into static HTML.
 // The page mounts <section id="hunt-paid" data-state data-hunt-code> and /js/hunt-detail.js fills it from the API
 // for entitled users; everyone else keeps the locked "Pro" panel.
-// Hunts the app hides (details.shownInApp === false: Idaho mountain lion and gray wolf lines) get no page,
-// exactly as the app does not show them.
+// Idaho's mountain lion and gray wolf seasons are listed too, though the app itself leaves them out
+// (details.shownInApp === false): Joe asked on 2026-12-27 for every state's lion seasons to show.
 
 import { LIVE_STATES } from './states.mjs';
 import { esc, pageHead, crumbs, disclaimerBlock } from './layout.mjs';
@@ -503,7 +503,6 @@ ${LIST_SCRIPTS}
   ${ctx.videos.size ? `<p class="hl-video"><a class="btn btn-ghost btn-ghost-dark btn-sm" href="/${state}/videos/">Watch the unit video tours</a></p>` : ''}
   ${listTools([...recs.values()])}
   ${groups.map((g) => `<section class="hl-species"><h2 class="h-sub" id="${esc(g.id)}">${esc(g.label)} <span class="count">${esc(plural(g.codes.length, 'hunt'))}</span></h2>${speciesCharts({ recs: g.recs, label: inWords(g.label), level: 'h3' })}${huntRowsTable(ctx, g.codes, { sortFor: g.id })}</section>`).join('\n')}
-  ${ctx.hidden ? `<p class="small">${esc(plural(ctx.hidden, 'hunt line'))} the ${esc(s.name)} app does not show yet (over-the-counter only species) are left out here too.</p>` : ''}
   <p class="small">Seasons, weapons and tag counts are free. Draw odds, applicants, history and harvest are part of a <a href="/pricing/">${esc(s.name)} subscription</a>.</p>
   ${disclaimerBlock()}
 </div></section>`,

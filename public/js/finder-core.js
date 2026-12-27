@@ -620,7 +620,8 @@ export function westernPaidView(paid, state) {
 
 /** Animals an agency has seasons for that HuntPlan's list leaves out, with the agency's own page of them. */
 export const NOT_LISTED = {
-  idaho: { groups: ['wolf', 'mountain lion'], text: 'Idaho’s wolf and mountain lion seasons aren’t in HuntPlan’s list yet, so none show here. That doesn’t mean there is no season.', href: 'https://idfg.idaho.gov/sites/default/files/seasons-rules-big-game-2026.pdf', link: 'See them in Idaho Fish and Game’s big game rules (PDF)' },
+  // Read on 2026-12-27 under the page's heading "2027 Big Game Seasons".
+  oregon: { groups: ['mountain lion'], text: 'Oregon’s cougar season isn’t in HuntPlan’s hunt list. ODFW’s 2027 dates: open statewide January 1 to December 31 with a general season cougar tag, on sale until October 1.', href: 'https://myodfw.com/big-game-hunting/seasons', link: 'See Oregon’s season dates at ODFW' },
 };
 /** The notes to show for the animals and states searched ([] states = all). */
 export const notListed = (groups, states) => Object.entries(NOT_LISTED).filter(([slug, x]) => (!states.length || states.includes(slug)) && x.groups.some((g) => groups.includes(g))).map(([, x]) => x);

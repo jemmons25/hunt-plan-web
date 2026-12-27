@@ -166,7 +166,6 @@ export function seasonHunts() {
   for (const slug of ['idaho', 'oregon']) {
     const file = readJson('data', 'states', slug, `${dataYear(slug)}.json`);
     for (const h of arr(file && file.hunts)) {
-      if (h.details && h.details.shownInApp === false) continue;
       add(fromAppHunt(h, { slug, name: slug }), slug === 'oregon' ? 'yearly' : 'confirmed');
     }
   }

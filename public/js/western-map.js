@@ -8,19 +8,21 @@ if (root) init(root);
 
 function init(root) {
   const slug = root.dataset.wmap;
+  const file = root.dataset.file || slug;
   const $ = (q) => root.querySelector(q);
   const svg = $('.wm-svg');
   const status = $('#wm-status');
   const search = $('#wm-q');
   const species = $('#wm-species');
   const panel = $('#wm-panel');
+  const oneAnimal = species.hidden ? species.value : ''; // a map of one animal's units
   const items = [...root.querySelectorAll('.wm-list li')].map((li) => ({ li, link: li.querySelector('a'), count: li.querySelector('.wm-count'), label: li.dataset.u, n: readCounts(li.dataset.s), all: readCounts(li.dataset.all ?? li.dataset.s) }));
-  const units = svg ? [...svg.querySelectorAll('.r')].map((el) => ({ el, id: el.dataset.k, n: readCounts(el.dataset.s) })) : [];
+  const units = svg ? [...svg.querySelectorAll('.r')].map((el) => ({ el, id: el.dataset.k, name: el.dataset.n, n: readCounts(el.dataset.s) })) : [];
   const byId = new Map(units.map((u) => [u.id.toUpperCase(), u]));
-  const texts = svg ? [...svg.querySelectorAll('.lbl text')].map((el) => ({ el, id: el.dataset.k, room: Number(el.dataset.room) })) : [];
+  const texts = svg ? [...svg.querySelectorAll('.lbl text')].map((el) => ({ el, id: el.dataset.k, text: el.textContent, room: Number(el.dataset.room) })) : [];
   const rows = [...root.querySelectorAll('.lg-row')];
   const params = new URLSearchParams(location.search);
-  let details = null; // /data/maps/<slug>.json
+  let details = null; // /data/maps/<file>.json
   let picked = null; // a unit id
   $('.wm-controls').hidden = false;
 
@@ -29,6 +31,8 @@ function init(root) {
   const hunts = (n) => `${n.toLocaleString('en-US')} ${n === 1 ? 'hunt' : 'hunts'}`;
   const total = (n) => (species.value ? n[species.value] || 0 : Object.values(n).reduce((a, b) => a + b, 0));
   const norm = (t) => String(t || '').toLowerCase().replace(/^\s*(gmu|unit|hd|area|zone)s?\s+/, '').replace(/\s+/g, ' ').trim().replace(/^0+(?=\d)/, '');
+
+  const find = (t) => units.find((u) => norm(u.id) === norm(t));
 
   function remember(set) {
     for (const [k, v] of Object.entries(set)) { if (v) params.set(k, v); else params.delete(k); }
@@ -47,7 +51,7 @@ function init(root) {
         const b = binOf(bins, n);
         per[b] += 1;
         u.el.dataset.bh = b;
-        const t = `Unit ${u.id}, ${n ? hunts(n).replace(/hunts?$/, (w) => (sp ? `${sp} ${w}` : w)) : sp ? `no ${sp} hunts listed` : 'no hunts listed'}`;
+        const t = `${u.name}, ${n ? hunts(n).replace(/hunts?$/, (w) => (sp ? `${sp} ${w}` : w)) : sp ? `no ${sp} hunts listed` : 'no hunts listed'}`;
         u.el.setAttribute('aria-label', t);
         u.el.querySelector('title').textContent = t;
       }
@@ -83,7 +87,7 @@ function init(root) {
       }
     }
     for (const u of units) u.el.classList.toggle('is-hit', !!text && (exact ? norm(u.id) === text : norm(u.id).startsWith(text)));
-    status.textContent = !text && !sp ? '' : !shown ? 'No unit matches that.' : `${shown} ${shown === 1 ? 'match' : 'matches'} in the list${svg && text && byId.has(text.toUpperCase()) ? '. Press Enter to open it.' : '.'}`;
+    status.textContent = !text && (!sp || oneAnimal) ? '' : !shown ? 'No unit matches that.' : `${shown} ${shown === 1 ? 'match' : 'matches'} in the list${svg && text && find(text) ? '. Press Enter to open it.' : '.'}`;
   }
 
   const pickNote = $('.wm-pick');
@@ -127,7 +131,7 @@ function init(root) {
     const u = byId.get(picked.toUpperCase());
     const d = details && details.units[u.id];
     const sp = species.value;
-    const out = [make('h2', `Unit ${u.id}`)];
+    const out = [make('h2', u.name)];
     if (!d) out.push(make('p', details === false ? 'The hunt counts didn’t load. Reload the page to try again.' : 'Loading…'));
     else {
       const own = Object.entries(d.own);
@@ -142,9 +146,8 @@ function init(root) {
         ul.append(li);
       };
       for (const [k, v] of own.sort((a, b) => (b[0] === sp) - (a[0] === sp))) add(finderHref(slug, u.id, k), cap(k), hunts(v));
-      for (const [label, v] of d.groups || []) add(finderHref(slug, label), `Also part of ${/[-–/]/.test(label) ? 'units' : 'Unit'} ${label}`, hunts(v));
+      for (const [label, v] of d.groups || []) add(finderHref(slug, label, oneAnimal), `Also part of ${/[-–/]/.test(label) ? 'units' : 'Unit'} ${label}`, hunts(v));
       if (ul.children.length) out.push(ul);
-      if (d.newer) out.push(make('p', `The agency’s newer online map shows this unit about ${Math.abs(d.newer)}% ${d.newer < 0 ? 'smaller' : 'larger'} than it is drawn here.`, { className: 'small' }));
       if (d.rule) {
         const box = make('details');
         const src = make('p');
@@ -169,7 +172,7 @@ function init(root) {
     if (!h) { panel.replaceChildren(make('h2', 'Hunt not found'), make('p', details ? 'That hunt isn’t in this year’s list. Pick a unit on the map instead.' : 'The hunt’s units didn’t load. Reload the page to try again.')); return; }
     const [name, ids] = h;
     mark(ids);
-    const out = [make('h2', name), make('p', ids.length ? `${ids.length === 1 ? 'Unit' : 'Units'} ${ids.join(', ')}. A hunt can be open in only part of a unit, so read the hunt’s own description.` : 'This hunt names no unit, so it can’t be shown on the map.')];
+    const out = [make('h2', name), make('p', ids.length ? `${ids.map((id) => byId.get(id.toUpperCase()).name).join('; ')}. A hunt can be open in only part of a unit, so read the hunt’s own description.` : 'This hunt names no unit, so it can’t be shown on the map.')];
     const p = make('p');
     p.append(make('a', 'Open this hunt', { href: `/${slug}/hunts/${encodeURIComponent(code)}/` }));
     out.push(p);
@@ -178,7 +181,7 @@ function init(root) {
   }
   let loading = null;
   function load() {
-    loading ||= fetch(`/data/maps/${slug}.json`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))).then((d) => { details = d; }, () => { details = false; });
+    loading ||= fetch(`/data/maps/${file}.json`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))).then((d) => { details = d; }, () => { details = false; });
     return loading;
   }
 
@@ -196,7 +199,7 @@ function init(root) {
     const labels = () => {
       const p = per();
       for (const t of texts) {
-        const size = labelSize(t.room, t.id, p);
+        const size = labelSize(t.room, t.text, p);
         t.el.setAttribute('visibility', size ? 'visible' : 'hidden');
         if (size) t.el.setAttribute('font-size', size.toFixed(1));
       }
@@ -293,15 +296,15 @@ function init(root) {
     if (e.key === 'Escape') { search.value = ''; list(); }
     if (e.key !== 'Enter') return;
     e.preventDefault();
-    const u = byId.get(norm(search.value).toUpperCase());
+    const u = find(search.value);
     if (u) { openUnit(u.id); panel.focus({ preventScroll: true }); return; }
     const first = items.find((x) => !x.li.hidden && x.link);
     if (search.value.trim() && first) first.link.focus();
   });
-  if ([...species.options].some((o) => o.value === params.get('species'))) species.value = params.get('species') || '';
+  if (!oneAnimal && [...species.options].some((o) => o.value === params.get('species'))) species.value = params.get('species') || '';
   shade();
   const unit = params.get('unit');
   if (svg && params.get('hunt')) load().then(() => openHunt(params.get('hunt')));
-  else if (unit && byId.has(norm(unit).toUpperCase())) openUnit(norm(unit), { move: false });
+  else if (unit && find(unit)) openUnit(find(unit).id, { move: false });
   else if (unit) { search.value = unit; list(); }
 }

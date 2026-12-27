@@ -128,7 +128,7 @@ Every field of the app's hunt record under the app's own name and value, plus fo
 | `drawOddsFiles` | `{ <odds file stem>: { <collection>: [records] } }` — every record of every odds/projection file whose hunt key (`huntNumber`/`hunt_number`/`huntCode`/`hunt_id`/`officialCode`) equals this hunt's number exactly. Collections are the file's arrays (`summary`, `point_odds`, `choice_applicants`, `records`, `results`), `rows` for a top-level array, or the map's name (`hunts`) for keyed objects. A projection record identical to `projected2027ByResidency[residency]` is not repeated. |
 | `countsFrom` | `{ file, fields: { applicants: [res, nonres, total], successful: [...] }, collection? }` — where the HuntYear counts came from; absent when there are none |
 | `recapVideoKey` | the pack's `recapKeyForHunt(hunt)` (run in the sandbox) when that key exists in `recapVideos.json`, else `null` |
-| `shownInApp` | `false` for hunts the app's `data.js` hides (Idaho mountain lion and gray wolf lines: 37 hunts), else `true` |
+| `shownInApp` | `false` for hunts the app's `data.js` hides (Idaho mountain lion and gray wolf lines: 37 hunts), else `true`. The website shows them all (owner's decision, 2026-12-27); the flag only records what the app does |
 
 Key app fields (all states unless marked): `seasonDatesText`, `seasonDates` (ID), `officialDescriptionFull/Preview/
 Title/Source`, `boundaryDescription`, `restrictionNotes`, `regulationPage`, `sourceFile`, `agencySource` (ID),

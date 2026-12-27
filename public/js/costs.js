@@ -75,7 +75,8 @@ function feeSource(src, files) {
   const s = src && typeof src === 'object' ? src : {};
   const base = text(s.file).split('/').pop();
   const f = (files && base && files[base]) || null;
-  const first = Array.isArray(s.items) && s.items[0] ? s.items[0].line : null;
+  // One price can stand for several of the agency's lines (Idaho's bear tag and lion tag): each is quoted.
+  const first = Array.isArray(s.items) ? s.items.map((x) => x && x.line).filter(Boolean).join('; ') : null;
   const quote = first || (s.row_as_printed && s.amount_as_printed ? `${s.row_as_printed}: ${s.amount_as_printed}` : null)
     || (s.quote && s.amount_as_printed && !String(s.quote).includes(s.amount_as_printed) ? `${s.quote}: ${s.amount_as_printed}` : null) || s.line || (/^no published wording/i.test(text(s.quote)) ? null : s.quote) || null;
   const date = String((f && f.published) || s.read_utc || (f && f.retrieved) || '').slice(0, 10);
