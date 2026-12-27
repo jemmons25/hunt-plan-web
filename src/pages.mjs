@@ -700,6 +700,7 @@ ${
       <div class="plan plan-featured"><h3>All states (Western access)</h3><p>Pro for every western state on HuntPlan, on this website.</p><p class="price">No price yet</p></div>
     </div>
   </div>
+  <p>Have a promo code for this website? <a href="/account/#promo">Enter it on your Account page</a>.</p>
   <div class="callout">
     <strong>Before you subscribe.</strong> Every plan shows its exact price, billing period, included states and renewal terms before purchase. Subscriptions renew automatically until cancelled; you can cancel any time through the store or account you subscribed with. See <a href="/billing-help/">Subscription &amp; billing help</a>, the <a href="/terms/">Terms of Use</a>${orId.urls && orId.urls.appleEula ? `, Apple’s <a href="${esc(orId.urls.appleEula)}" rel="noopener">standard EULA</a> for App Store purchases` : ''} and the <a href="/privacy/">Privacy Policy</a>.
   </div>
@@ -1341,6 +1342,7 @@ ${appsCovered}
 <li><strong>Hunter profiles and plans:</strong> information you choose to enter on the website, such as profile names, residency, the points you report holding, saved hunts with notes, and Five-Year Plans. Points are what you tell us; HuntPlan does not connect to agency accounts.</li>
 <li><strong>Subscription information:</strong> which plan and states your website account can use, from RevenueCat.</li>
 <li id="app-links"><strong>Linked app subscriptions:</strong> if you choose to link an app subscription to your website account (the app opens the website’s <a href="/link/">Link your app</a> page and you sign in), we store, with your account: the app’s RevenueCat app user ID — an anonymous ID RevenueCat gave that app installation, not your name, email or Apple or Google account — the date you linked it, which state’s app it came from, the store it was bought through (Apple or Google, as RevenueCat reports it), when we last checked it with RevenueCat, and whether it had an active Pro subscription and which plan at that check. We use this only to unlock the same states on the website while that app subscription is active, and to re-check it when it renews, lapses or is restored on a new device. The ID travels in the part of the link after “#”, which browsers do not send to servers or logs, and the website never shows the full ID back to a browser. One app ID can be linked to only one website account; linking it from another account moves it there. Linking does not send your hunters, points, saved hunts or plans from the app, and it does not change or cancel the subscription, which stays with Apple or Google.</li>
+<li id="promo-codes"><strong>Promo codes:</strong> if you use a HuntPlan promo code on the website, we store with your account which code you used, when you used it and when its access ends.</li>
 <li><strong>Data reports:</strong> when you use <a href="/report-data/">Report incorrect data</a>, we store the state, hunt code, year, issue, your explanation, any source link and — only if you provide it — your email address.</li>
 <li><strong>Cookies:</strong> when you sign in to the website we set one cookie, <code>hp_session</code>, that keeps you signed in. It is strictly necessary, HttpOnly and Secure, and is removed when you sign out or delete your account. The website uses no advertising cookies, analytics cookies or cross-site tracking, and no third-party analytics or crash-reporting tools.</li>
 </ul>
@@ -1351,6 +1353,7 @@ ${appsCovered}
 <li><strong>Subscription and transaction records:</strong> retained by Apple, Google, RevenueCat and/or HuntPlan as needed for subscription validation, accounting, fraud prevention, support and legal compliance.</li>
 <li><strong>Website account, profiles, saved hunts and plans:</strong> kept while your account is open and deleted when you delete it. Sessions and password-reset links expire automatically.</li>
 <li><strong>Linked app subscriptions:</strong> kept while your account is open, including after the app subscription lapses (so a renewal unlocks the website again without linking again). Deleted when you unlink the app or delete your account. Unlinking or deleting does not delete the app’s RevenueCat record or your purchase, which Apple, Google and RevenueCat keep as described above.</li>
+<li><strong>Promo codes you used:</strong> kept while your account is open. When you delete your account we keep only that the code was used and when, no longer connected to you, so its limit on uses still holds.</li>
 <li><strong>Data reports:</strong> kept while they help us maintain accurate data. A report sent while you are signed in is linked to your account and is deleted with it.</li>
 <li><strong>Support emails:</strong> retained as needed to respond to requests and keep support records.</li>
 <li><strong>Website/server logs and backups:</strong> retained by our hosting provider under its operational and security practices; database recovery copies expire within 30 days.</li>
@@ -1418,6 +1421,7 @@ ${legalWrap(`
 <h2>What may be kept, and why</h2>
 <ul>
 <li><strong>Purchase records:</strong> Apple, Google and RevenueCat keep transaction records under their policies. Records needed for tax and accounting may be kept as long as the law requires, then deleted.</li>
+<li><strong>Promo codes:</strong> that a code was used and when, no longer connected to you.</li>
 <li><strong>Recovery copies:</strong> our hosting provider’s database recovery copies expire within 30 days.</li>
 <li><strong>Data reports:</strong> reports of incorrect hunt data are kept to maintain accurate data. Reports you sent while signed in, or with your account’s email address, are deleted with the account. Email us to remove an email address you included in one.</li>
 <li><strong>Support emails</strong> you sent us; ask and we’ll delete them too.</li>

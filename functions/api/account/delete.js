@@ -22,6 +22,8 @@ export function deleteUserStatements(db, userId, email) {
     db.prepare('DELETE FROM entitlement_cache WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM app_links WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM state_picks WHERE user_id = ?').bind(userId),
+    // The use still counts toward the code's limit, but no longer points to this account.
+    db.prepare('UPDATE promo_redemptions SET user_id = NULL WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM password_resets WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM data_reports WHERE user_id = ? OR email = ?').bind(userId, email),
     db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(userId),

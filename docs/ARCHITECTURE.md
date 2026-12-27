@@ -129,12 +129,14 @@ Idaho and New Mexico adapters must never produce points.
 | GET /api/w/finder?state= | session + `all_states` or `western` | Hunt Finder Pro filter figures for one western state; 403 otherwise |
 | GET/POST/DELETE /api/saved-hunts | session | `{huntId,note}`; western hunts `w:<slug>:<code>` (answers add `state`, `code`) |
 | GET/PUT /api/picks | session | the states chosen for a 3-state plan: `{states:[slug]}` (1–3 states; changeable 7 days after the first choice and after each renewal); answers `{allowed, chosen, pickable, canChange, changeUntil, access}` |
+| POST /api/promo | session | `{code}` → `{ok, alreadyUsed, access}`: uses a tester promo code (docs/PROMO-CODES.md) |
+| GET/POST/PATCH /api/promo-codes | session of an `OWNER_EMAILS` account | list, make and turn off or on promo codes; 403 for everyone else |
 | GET/PUT /api/plans | session | Five-Year plan JSON per hunter profile |
 | GET/PUT /api/profile | session | hunter profiles `[{id,name,residency,points}]`; also `western` (the Western planner's WHP-PROFILE, D1 `western_profiles`, strict validation in `functions/_lib/western-profile.js`, `null` deletes it; a PUT without `profiles` leaves the hunter profiles alone) and `westernUpdatedAt` |
 | POST /api/report-data | – | `{state,huntCode,year,issue,explanation,source,email?}` → `{ok:true,id}` |
 | POST /api/account/delete | session + `{confirm:"DELETE"}` | hard-deletes user + all rows, clears cookie → `{ok:true}` |
 
-`Access` = `{ states: { [slug]: "included" | "locked" | "coming-soon" }, western: { [slug]: "included" | "locked" }, plan: string|null, source: "revenuecat"|"none" }` (`western`: the 10 western states, included only via `all_states` or `western`; docs/WESTERN-DATA.md).
+`Access` = `{ states: { [slug]: "included" | "locked" | "coming-soon" }, western: { [slug]: "included" | "locked" }, plan: string|null, source: "revenuecat"|"owner"|"promo"|"none", promo?: { until: ISO|null } }` (`western`: the 10 western states, included only via `all_states` or `western`; docs/WESTERN-DATA.md).
 Entitlement IDs are config, not hardcoded in logic: `state_<slug_with_underscores>`, `all_states`, and the apps' existing entitlements in `APP_ENTITLEMENTS` (see `functions/_lib/entitlements.js`): OR HuntPlan's RevenueCat entitlement `pro` (alias `OR Hunt Plan Pro`, products `orhuntplan_pro_monthly` / `orhuntplan_pro_yearly`, from `states/or/src/pack/identity.js`) → `["oregon"]`. A map key may be an entitlement ID or a product ID (an entitlement unlocks the states of its ID and of the product it was bought with). `REVENUECAT_ENTITLEMENT_MAP` (JSON) is merged over the defaults, e.g. `{"pro": []}` turns the app mapping off. Functions keep parsed `/_data` files per isolate (LRU, 300 files).
 RevenueCat app user ID = HuntPlan user id (one customer ID across web, iOS, Android).
 

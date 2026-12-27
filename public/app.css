@@ -205,6 +205,7 @@ fieldset legend { font: 700 1.05rem var(--font-head); padding: 0 6px; }
 .acct-saved-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
 .acct-saved-list li > div { min-width: 0; overflow-wrap: anywhere; }
 .acct-saved-list p { margin: 2px 0 0; }
+.acct-promo-list .btn { white-space: nowrap; }
 .acct-danger { border-top: 2px solid var(--bad-line); margin-top: 28px; }
 .acct-danger .acct-h2 { color: var(--bad-ink); }
 .acct-delete { max-width: 680px; }
