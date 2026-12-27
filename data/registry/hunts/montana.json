@@ -1,4 +1,4 @@
-{"slug":"montana","commit":"9ec5bffd29747c4b8f117c3b0fc59b3177e784be","years":["2026"],"count":1461,
+{"slug":"montana","commit":"cc841dabca1d1b10bd7c837065352476885f68ba","years":["2026"],"count":1461,
 "fees": {
 "MT-COST-001": {"n":"license","r":"resident","a":8,"y":null},
 "MT-COST-002": {"n":"license","r":"nonresident","a":10,"y":null},
