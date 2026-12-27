@@ -116,9 +116,9 @@
   .hf-adv-grid { grid-template-columns: minmax(0, 1fr); }
   .hf-filters { padding: 14px; }
   .hf-filters .hp-checks .hp-check, .hf-chip, .hf-pill, .hf-switch button, .hf-actions .hp-check, .hf-actions .hp-link-btn { min-height: 44px; }
-  /* States and weapons scroll sideways in one line each. */
-  .hf-filters > .hf-group > .hp-checks { flex-wrap: nowrap; overflow-x: auto; margin-inline: -14px; padding: 4px 14px 8px; }
-  .hf-filters > .hf-group > .hp-checks .hp-check { flex: none; }
+  /* States scroll sideways in one line. */
+  .hf-me > [data-group="states"] > .hp-checks { flex-wrap: nowrap; overflow-x: auto; margin-inline: -14px; padding: 4px 14px 8px; }
+  .hf-me > [data-group="states"] > .hp-checks .hp-check { flex: none; }
   .hf-tools { flex-wrap: wrap; }
   .hf-sorts { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 4px 16px; flex: 1 0 calc(100% + 32px); }
   .hf-sorts:has(p) { overflow: visible; margin: 0; padding: 0; flex-basis: 100%; }
@@ -130,7 +130,10 @@
 /* "What can you draw?": where you live, the animal and your points, then the app's chance groups. */
 .hf-me { grid-column: 1 / -1; padding: 16px 18px 18px; border: 1px solid var(--line-2); border-left: 5px solid var(--link); border-radius: 10px; background: var(--field); }
 .hf-me h2 { margin: 0 0 12px; font-size: 1.35rem; }
-.hf-me-top { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px 16px; align-items: end; }
+.hf-me-top { display: grid; grid-template-columns: minmax(0, 360px) auto; justify-content: start; gap: 12px 16px; align-items: end; }
+.hf-me > .hf-every { display: block; max-width: 360px; }
+.hf-me > .hf-group { margin: 18px 0; }
+.hp-checks .hp-check[hidden] { display: none; }
 .hf-lab { display: block; font-weight: 600; font-size: .92rem; margin-bottom: 6px; }
 .hf-step { display: inline-flex; align-items: stretch; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; background: var(--field); }
 .hf-step button { width: 46px; min-height: 46px; border: 0; background: var(--sand); color: var(--forest-ink); font: 700 1.3rem/1 var(--font-body); cursor: pointer; }
@@ -172,7 +175,6 @@
 .hf-fitline { margin: 10px 0 0; padding: 8px 12px; border-radius: 8px; border-left: 4px solid #8d8a7c; background: var(--page); }
 .hf-fitline.is-general { border-color: #2f74b8; } .hf-fitline.is-likely { border-color: #2f7d4a; } .hf-fitline.is-possible { border-color: #d39a1e; } .hf-fitline.is-longshot { border-color: #b5432e; }
 .hf-fitline p { margin: 0; } .hf-fitline strong { font-size: 1.1rem; } .hf-fitline .hf-need { font-weight: 600; font-size: .9rem; }
-@media (max-width: 900px) { .hf-me-top { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) {
   .hf-me { padding: 14px; }
   .hf-me-top { grid-template-columns: minmax(0, 1fr); }

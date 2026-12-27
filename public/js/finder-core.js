@@ -47,6 +47,21 @@ export function weaponClasses(text) {
   return { classes: [...classes], unclear: [...new Set(unclear)], text: String(text) };
 }
 
+/**
+ * The weapons a hunter can pick in the finder: the planner's classes, plus the agency's own words that name no single
+ * weapon (Idaho's short-range weapon hunts; Colorado's season choice, Utah's multiseason and dedicated hunter), so those
+ * hunts can be found too.
+ */
+export const HUNT_WEAPON_WORDS = { ...WEAPON_WORDS, shortrange: 'short-range weapons', seasons: 'season choice / multiseason' };
+export const HUNT_WEAPONS = Object.keys(HUNT_WEAPON_WORDS);
+/** HUNT_WEAPONS an agency's weapon text names. */
+export function huntWeapons(text) {
+  const { classes } = weaponClasses(text);
+  if (/short[- ]range/i.test(text ?? '')) classes.push('shortrange');
+  if (/multiseason|season choice|dedicated hunter/i.test(text ?? '')) classes.push('seasons');
+  return classes.sort();
+}
+
 // planner/normalize.js SPECIES_GROUPS + speciesGroup (copied unchanged).
 const SPECIES_GROUPS = [
   ['deer', /\bdeer\b|white-?tailed|whitetail|mule deer|blacktail/],
@@ -241,7 +256,6 @@ export function fromAppHunt(h, state) {
   const ranges = iso.length ? iso : yearRanges(d.seasonDatesText || '', h.year);
   const closedNR = typeof d.closedToNonresidents === 'boolean' ? d.closedToNonresidents : null;
   const weapon = h.weapon || d.weaponType || null;
-  const w = weaponClasses(weapon);
   const kind = d.isGeneral === true ? 'general' : d.isControlled === true ? 'draw' : null;
   return {
     key: `${state.slug}|${h.id}`,
@@ -255,7 +269,7 @@ export function fromAppHunt(h, state) {
     species: h.species || null,
     group: speciesGroup(h.species),
     weaponText: weapon,
-    weapons: w.classes.sort(),
+    weapons: huntWeapons(weapon),
     units: (h.units || []).map(String),
     ranges,
     months: monthsOf(ranges),
@@ -347,7 +361,6 @@ export function parseWesternSavedId(id) {
 export function fromWesternRow(row, index, state, { twin = false } = {}) {
   const dated = isoRanges(row.season);
   const ranges = dated.length ? dated : (state.slug === 'alaska' ? bookRanges : wordRanges)(row.stext, row.year);
-  const w = weaponClasses(row.weapon);
   // `due`: a closing date the agency prints for this hunt alone; it wins over the drawing's (src/western-emit.mjs).
   const deadlines = (row.draws || []).map((id) => ({ id, ...((index && index.deadlines && index.deadlines[id]) || {}), ...(row.due && row.due[id] ? { close: row.due[id], closeTime: null } : {}) }));
   const t = row.tags || {};
@@ -368,7 +381,7 @@ export function fromWesternRow(row, index, state, { twin = false } = {}) {
     species: row.species || null,
     group: speciesGroup(row.species),
     weaponText: row.weapon ?? null,
-    weapons: w.classes.sort(),
+    weapons: huntWeapons(row.weapon),
     units: (row.units || []).filter((u) => u !== null && u !== undefined).map(String),
     ranges,
     months: monthsOf(ranges),
@@ -664,7 +677,7 @@ const numStr = (v, max = 100000) => {
 
 /**
  * Filters from the URL (shareable). `states` = every slug the finder knows. Old links keep working: ?state=oregon,
- * ?weapon=Archery (an agency word, read through weaponClasses) and ?species=Deer (read as its species group).
+ * ?weapon=Archery (an agency word, read through huntWeapons) and ?species=Deer (read as its species group).
  */
 export function parseFilters(params, states = []) {
   const known = new Set(states);
@@ -673,9 +686,9 @@ export function parseFilters(params, states = []) {
   f.code = get('code');
   f.states = [...new Set([...list(get('states')), ...list(get('state'))])].filter((s) => known.has(s));
   f.species = get('species') ? speciesGroup(get('species')) : '';
-  const ws = new Set(list(get('weapons')).filter((w) => WEAPONS.includes(w)));
-  if (get('weapon')) for (const w of weaponClasses(get('weapon')).classes) ws.add(w);
-  f.weapons = WEAPONS.filter((w) => ws.has(w));
+  const ws = new Set(list(get('weapons')).filter((w) => HUNT_WEAPONS.includes(w)));
+  if (get('weapon')) for (const w of huntWeapons(get('weapon'))) ws.add(w);
+  f.weapons = HUNT_WEAPONS.filter((w) => ws.has(w));
   f.res = RES_OPTIONS[get('res')] ? get('res') : '';
   f.unit = get('unit');
   f.months = [...new Set(list(get('months')).map(Number).filter((m) => Number.isInteger(m) && m >= 1 && m <= 12))].sort((a, b) => a - b);
@@ -904,22 +917,28 @@ export function applyFilters(all, f, ctx) {
   return { rows, left: [...left.values()], locked, pending };
 }
 
-/** How a hunt matches the typed code or name: 0 exact code, 1 code starts with it, 2 name holds it, -1 no match. */
-function textRank(F, q, qText) {
+const FILLER = new Set(['a', 'and', 'for', 'hunt', 'hunts', 'in', 'only', 'tag', 'tags', 'the', 'unit', 'units', 'with']);
+/** How a hunt matches the typed text: 0 exact code, 1 code starts with it, 2 name holds it, 3 its name, animal, weapon, state and units hold every word, -1 no match. */
+function textRank(F, q, qText, words) {
   if (q && F.codes.includes(q)) return 0;
   if (q && F.codes.some((c) => c.startsWith(q))) return 1;
-  return qText.length >= 3 && F.nameLower.includes(qText) ? 2 : -1;
+  if (qText.length < 3) return -1;
+  if (F.nameLower.includes(qText)) return 2;
+  if (!words.length) return -1;
+  const hay = `${F.nameLower} ${F.species || ''} ${F.weaponText || ''} ${F.slug.replace('-', ' ')}`.toLowerCase();
+  return words.every((w) => (/\d/.test(w) ? F.units.some((u) => bareUnit(u) === w) : hay.includes(w))) ? 3 : -1;
 }
 
-/** Code / name search over filtered rows: exact codes first, then codes starting with the text, then names. No sorter: the matches as they come. */
+/** Code / name search over filtered rows: exact codes first, then codes starting with the text, then names, then hunts whose animal, weapon, state and units fit the words. No sorter: the matches as they come. */
 export function searchRows(rows, text, sorter) {
   const q = normCode(text);
   const qText = String(text || '').trim().toLowerCase();
-  const groups = [[], [], []];
+  const words = qText.split(/[\s,]+/).filter((w) => w && !FILLER.has(w));
+  const groups = [[], [], [], []];
   if (!q && !qText) groups[0] = [...rows];
   else {
     for (const x of rows) {
-      const n = textRank(x.F, q, qText);
+      const n = textRank(x.F, q, qText, words);
       if (n >= 0) groups[n].push(x);
     }
   }
