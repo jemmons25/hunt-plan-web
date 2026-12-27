@@ -2,5 +2,142 @@
  "state": "nevada",
  "checked": "2026-12-25",
  "access": [],
- "youth": []
+ "youth": [
+  {
+   "name": "Resident junior big game hunts",
+   "kind": "youth-hunt",
+   "what": "Mule deer and pronghorn (horns shorter than ears) hunts only junior hunters may apply for. A junior can draw one junior tag in the main draw, and may apply for junior hunts in no more than 5 years.",
+   "ages": "12 before opening day and still 17 through the last day of the season",
+   "who": "Residents",
+   "how": "Apply in the big game draw. Junior tags left for the second draw go to residents only.",
+   "species": [
+    "mule deer",
+    "pronghorn"
+   ],
+   "url": "https://www.eregulations.com/nevada/hunting/big-game",
+   "quote": "Junior hunters will be limited to one junior tag (junior antlered mule deer, junior horns shorter than ears antelope) from the main draw.",
+   "page_date": "2026-2027 regulations"
+  },
+  {
+   "name": "Bonus points from age 11",
+   "kind": "draw-advantage",
+   "what": "A child who is still 11 can buy a bonus point if they turn 12 before the last season for that animal begins.",
+   "ages": "11 and turning 12",
+   "how": "Apply for a bonus point only.",
+   "species": [
+    "big game"
+   ],
+   "url": "https://www.eregulations.com/nevada/hunting/big-game/application-process",
+   "quote": "An 11-year-old junior hunter who will turn 12 before the beginning of the last hunt season is eligible to purchase a bonus point.",
+   "page_date": "2026-2027 regulations"
+  },
+  {
+   "name": "Junior-only parties",
+   "kind": "draw-advantage",
+   "what": "Junior hunters can apply together as a party. Adults can’t join a junior hunt party, but a junior can join adults in the general draw.",
+   "species": [
+    "mule deer",
+    "pronghorn"
+   ],
+   "url": "https://www.eregulations.com/nevada/hunting/big-game/application-process",
+   "quote": "Adult hunters cannot join a junior hunt party; however, junior hunters may apply in the general draw and join a party containing adults.",
+   "page_date": "2026-2027 regulations"
+  },
+  {
+   "name": "Youth combination license",
+   "kind": "license",
+   "what": "One low-priced hunting and fishing license, the same price for residents and nonresidents. No lower youth tag price is printed.",
+   "ages": "12-17",
+   "who": "Residents and nonresidents",
+   "cost": "$15, plus a $1 processing fee",
+   "species": [
+    "all"
+   ],
+   "url": "https://www.eregulations.com/nevada/hunting/big-game/licenses-tag-fees",
+   "quote": "Youth Combination – 12–17 years of age | $15",
+   "page_date": "2026-2027 regulations"
+  },
+  {
+   "name": "Apprentice hunting license",
+   "kind": "mentored",
+   "what": "A license for new hunters 12 and older, sold only at NDOW offices.",
+   "ages": "12 and older",
+   "who": "Residents and nonresidents",
+   "cost": "$15",
+   "species": [
+    "all"
+   ],
+   "url": "https://www.eregulations.com/nevada/hunting/big-game/licenses-tag-fees",
+   "quote": "Apprentice Hunting License – 12 years of age and older (Available only at NDOW offices) | $15",
+   "page_date": "2026-2027 regulations"
+  },
+  {
+   "name": "Tag transfer through a nonprofit",
+   "kind": "draw-advantage",
+   "what": "A tag holder can give a tag to an approved nonprofit, which passes it to a person who meets the program’s rules. It isn’t limited to youth, and a parent can’t pass a tag straight to a child this way.",
+   "how": "Through the nonprofit and NDOW.",
+   "species": [
+    "big game"
+   ],
+   "url": "https://www.eregulations.com/nevada/hunting/big-game/big-game-tag-information",
+   "quote": "Tag holders may choose to transfer their tag to a qualified, non-profit organization who would facilitate the tag being awarded to another individual represented by the organization and who meets specific criteria for participation in the tag transfer program.",
+   "page_date": "2026-2027 regulations"
+  },
+  {
+   "name": "Resident 2027 Junior Spring Wild Turkey Hunt",
+   "kind": "youth-hunt",
+   "what": "Spring turkey tags for junior hunters in several counties and units. An adult 18 or older must go along.",
+   "who": "Residents; closed to nonresidents",
+   "dates": "March 20 - May 2, 2027",
+   "species": [
+    "turkey"
+   ],
+   "url": "https://www.eregulations.com/nevada/hunting/small-game/wild-turkey-seasons",
+   "quote": "Resident 2027 Junior Spring Wild Turkey Hunt – 0138",
+   "page_date": "2026-2027 regulations"
+  },
+  {
+   "name": "Special Youth Waterfowl Hunt",
+   "kind": "season",
+   "what": "Extra waterfowl days for young hunters, by zone. An adult 18 or older must go along.",
+   "ages": "17 or younger",
+   "dates": "Northeast Zone: Sept. 19 & 20, 2026. Other zones have their own days.",
+   "species": [
+    "ducks",
+    "geese",
+    "coots"
+   ],
+   "url": "https://www.eregulations.com/nevada/hunting/small-game/migratory-game-bird-seasons",
+   "quote": "Open to hunters 17 years of age or younger. Youth hunters 16 years of age and older must possess a Federal duck stamp.",
+   "page_date": "2026-2027 regulations"
+  },
+  {
+   "name": "Youth quail, partridge and rabbit seasons",
+   "kind": "season",
+   "what": "Early days for young hunters before the general seasons.",
+   "ages": "17 or younger, with an adult 18 or older",
+   "dates": "Quail: Sept. 26 - Oct. 4, 2026",
+   "species": [
+    "quail",
+    "chukar",
+    "Hungarian partridge",
+    "rabbit"
+   ],
+   "url": "https://www.eregulations.com/nevada/hunting/small-game/upland-game-bird-rabbit-dove-crow",
+   "quote": "Youth seasons include chukar and Hungarian partridge, California and Gambel’s quail, and cottontail, and white-tailed jackrabbits.",
+   "page_date": "2026-2027 regulations"
+  },
+  {
+   "name": "Youngest age for big game",
+   "kind": "other",
+   "what": "Nobody under 12 can hunt big game, but a younger child can go along with a licensed big game hunter.",
+   "ages": "12",
+   "species": [
+    "big game"
+   ],
+   "url": "https://www.eregulations.com/nevada/hunting/big-game/licenses-tag-fees",
+   "quote": "Any person under 12 years of age is not eligible to hunt big game in Nevada but may accompany other licensed big game hunters in the field.",
+   "page_date": "2026-2027 regulations"
+  }
+ ]
 }

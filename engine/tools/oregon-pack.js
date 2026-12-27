@@ -6,7 +6,7 @@
 // are built by createOregonPack(HUNTS). Everything else is a pure function of its arguments.
 // tests/tools.test.mjs compares every declaration here with the app source and runs the app's own files in a
 // node:vm sandbox against these copies. Do not edit by hand: re-copy from the app when its rules change
-// (and leave SEED_APPLICANT_ESTIMATES empty).
+// (and leave SEED_APPLICANT_ESTIMATES empty). Four youth lines differ on purpose, listed in tests/helpers/app-changes.mjs.
 /* eslint-disable */
 import { formatChance, formatPercent, getSelectedHunterObjects, pointValue } from './app-format.js';
 import { STRATEGY_FIRST_CHOICE_DRAW_THRESHOLD, drawOddsForPoint, firstChoiceApplicantsForHunt, isRandomDrawHunt, isSecondChoiceViable, planningOddsForResidency, pointRowsForDrawTable, preferencePoolStartPointsForHunt, randomOddsSummaryForHunt, secondChoiceChanceNumber, tagsAuthorizedForHunt, targetPointDisplayFromProjection, targetPointsDisplay } from '../oregon.js';
@@ -431,7 +431,7 @@ export function projectedMentorPoints(hunter, currentYear, planYear) {
     const ageThatYear = ageNow + (y - start);
     if (ageThatYear >= 9 && ageThatYear <= 15) futureEarned += 1;
   }
-  return Math.min(6, entered + futureEarned);
+  return Math.min(7, entered + futureEarned);
 }
 
 export function mentorPointsCanAccrueAtAge(age) {
@@ -452,17 +452,17 @@ export function mentorPointsForHunterHunt(hunter, hunt, currentYear, planYear) {
 
 export function canUseMentorPointsForHunt(hunt, hunter, currentYear, planYear) {
   const age = projectedYouthAge(hunter, currentYear, planYear);
-  return !!hunter?.youthHunter && isMentorPointSeries(hunt) && (age === null || age <= 17);
+  return !!hunter?.youthHunter && isMentorPointSeries(hunt) && (age === null || age >= 9);
 }
 
 export function isPreferencePointTagCandidate(hunt) {
   const series = String(hunt?.series || '').trim();
   const bag = String(hunt?.bagLimit || '').toLowerCase();
   const tags = Number(hunt?.tagsAuthorized2027 ?? hunt?.tagsAuthorized2026);
-  const hasEnoughTags = Number.isFinite(tags) && tags > 50;
+  const hasEnoughTags = Number.isFinite(tags) && tags >= (series.startsWith('100') ? 201 : 51);
   const eligibleSeries = series.startsWith('100') || series.startsWith('200') || series.startsWith('600');
   const isBullElk = hunt?.species === 'Elk' && bag.includes('bull');
-  const isAntlerlessElk = hunt?.species === 'Elk' && (bag.includes('antlerless') || bag.includes('cow'));
+  const isAntlerlessElk = hunt?.species === 'Elk' && /^one (antlerless|cow)/.test(bag);
   const isAntlerlessDeer = hunt?.species === 'Antlerless Deer' || series.startsWith('600') || bag.includes('antlerless');
   const isBuckDeer = hunt?.species === 'Buck Deer' || series.startsWith('100');
   if (!eligibleSeries || !hasEnoughTags || isBullElk) return false;

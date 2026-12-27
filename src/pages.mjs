@@ -4,6 +4,7 @@ import { esc, pageHead, crumbs, disclaimerBlock, hasRoute, DISCLAIMER } from './
 import { searchBox } from './nav.mjs';
 import { stateData, dataYearOf, changelogEntries } from './site-data.mjs';
 import { finderStates as finderStateList } from './finder-states.mjs';
+import { youthCounts, youthHuntsPage } from './youth-hunts.mjs';
 import { homeFacts } from './home-facts.mjs';
 import { appData, appManifest, guidePages, guideSummary, officialLinks, extLink, isPublicUrl, ODDS_LEVELS } from './guide-pages.mjs';
 // Western states (src/western/states profiles): their state pages, /states/ and /draw-systems/ are in src/state-pages.mjs.
@@ -454,7 +455,7 @@ ${tourFeature(s)}
   </div>
   <aside class="side">
     <div class="side-card"><h3>Species</h3>${speciesTags(s)}</div>
-    ${hasRoute(`/${s.slug}/access/`) ? `<div class="side-card"><h3>Access and youth</h3><a href="/${s.slug}/access/">Places to hunt →</a><a href="/${s.slug}/youth/">Youth hunting →</a></div>` : ''}
+    ${hasRoute(`/${s.slug}/access/`) ? `<div class="side-card"><h3>Access and youth</h3><a href="/${s.slug}/access/">Places to hunt →</a><a href="/${s.slug}/youth/">Youth programs →</a><a href="/youth/hunts/?states=${s.slug}">Youth hunts →</a></div>` : ''}
     <div class="side-card"><h3>Data year</h3><p>${dataYearLabel(s)}</p><a href="/data-status/">Data status</a></div>
     ${links.length ? `<div class="side-card"><h3>Official ${esc(s.agencyShort)} links</h3>${links.map(([l, u]) => extLink(u, l)).join('')}</div>` : ''}
     <div class="side-card"><h3>Official sources</h3><p>${esc(s.agency)}</p><a href="/sources/${s.slug}/">${esc(s.name)} sources →</a></div>
@@ -506,6 +507,16 @@ ${app('hunt-finder')}
 <link rel="stylesheet" href="/finder.css">
 ${CHART_ASSETS}`
   );
+
+  // Every youth hunt, in the same finder (src/youth-hunts.mjs).
+  if (finderStates.length) {
+    const appHunts = (slug) => huntIndex(slug).map((e) => e.hunt);
+    const p = youthHuntsPage(finderStates.map((s) => ({ ...s, youth: youthCounts(s, appHunts) })));
+    add('youth/hunts/', p.title, p.description, `${p.body}
+${app('hunt-finder')}
+<link rel="stylesheet" href="/finder.css">
+${CHART_ASSETS}`);
+  }
 
   add(
     'strategy/',

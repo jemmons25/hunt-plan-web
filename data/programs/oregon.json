@@ -777,7 +777,7 @@
   {
    "name": "Youth \"First Time\" Hunt Program",
    "kind": "draw-advantage",
-   "what": "A youth who applied and did not draw can get one back-up tag per series (buck deer, antlerless deer, antlerless elk), once per series, from listed hunts with enough tags.",
+   "what": "A youth who applied and did not draw can get one back-up tag per series (buck deer, antlerless deer, antlerless elk), once per series. The hunt needs at least 201 tags for buck deer (100 series), or 51 for antlerless elk (200 series) and antlerless deer (600 series).",
    "ages": "12-17 (an 11-year-old may apply if 12 by the hunt)",
    "who": "Residents only",
    "how": "Request the tag in the youth account from July 1, before the hunt starts.",
@@ -811,7 +811,7 @@
   {
    "name": "Mentored Youth Preference Points",
    "kind": "draw-advantage",
-   "what": "One banked preference point for each year registered; no expiry; must be used all at once on one hunt series.",
+   "what": "One banked preference point for each year registered. They don’t expire, and all of them must be used at once on one hunt series. A youth who spends them can start earning again through age 15.",
    "ages": "9 through 15 to earn; may redeem after 18",
    "who": "resident and nonresident youth in the program",
    "how": "Apply points from the Preference Points page in the account.",
@@ -830,7 +830,7 @@
    "what": "Children can buy preference points before they are old enough to hunt big game on their own tag.",
    "ages": "9 and older",
    "how": "Buy a youth license and apply for a point saver (Dec 1-May 15 or July 1-Nov 30).",
-   "cost": "$10 license plus $8 per species application (fee schedule lists controlled hunt application at $10.00 effective 2026)",
+   "cost": "2027: $10 youth license plus $10 for each point saver (27_BG_regs.pdf, page 10). ODFW’s July 2026 youth page still prints $8.",
    "dates": "Dec 1-May 15; July 1-Nov 30",
    "species": [
     "deer",

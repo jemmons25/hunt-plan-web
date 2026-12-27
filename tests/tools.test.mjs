@@ -143,7 +143,7 @@ describe('verbatim copies of the app code', { skip: APP_DIR ? false : 'app repo 
 
   for (const [slug, code] of Object.entries(STATES)) {
     test(`engine/tools/${slug}-pack.js: every declaration is the ${code} pack's text`, () => {
-      const files = ['rules.js', 'species.js', 'identity.js', 'units.js', 'maps.js', 'data.js'].map((f) => topLevelDecls(read(`states/${code}/src/pack/${f}`)));
+      const files = ['rules.js', 'species.js', 'identity.js', 'units.js', 'maps.js', 'data.js'].map((f) => topLevelDecls(code === 'or' && f === 'rules.js' ? applyWebsiteChanges(read(`states/${code}/src/pack/${f}`)) : read(`states/${code}/src/pack/${f}`)));
       const web = topLevelDecls(mine(`engine/tools/${slug}-pack.js`).replace(/^export function create\w+Pack\(huntsPayload\) \{$/m, ''));
       const diff = [];
       let n = 0;

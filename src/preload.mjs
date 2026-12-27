@@ -4,7 +4,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { posix } from 'node:path';
 
-export const PRELOAD_PAGES = { 'hunts/': '/js/hunt-finder.js', 'search/': '/js/search.js', 'draw-odds/': '/js/draw-odds.js' };
+export const PRELOAD_PAGES = { 'hunts/': '/js/hunt-finder.js', 'youth/hunts/': '/js/hunt-finder.js', 'search/': '/js/search.js', 'draw-odds/': '/js/draw-odds.js' };
 const IMPORT = /^\s*(?:import|export)\s[^'"`;]*?from\s+['"]([^'"]+)['"]|^\s*import\s+['"]([^'"]+)['"]/gm;
 const fileOf = (url) => (url.startsWith('/engine/') ? `.${url}` : `public${url}`);
 

@@ -20,7 +20,7 @@ import {
 } from './lib.js';
 import { loadStateList, loadHuntDetail, seasonText, appOddsFor, hasPaidDetail, targetPointsFor, loadWesternIndex, loadWesternFinderPaid } from './hunt-data.js';
 import {
-  DREW_OPTIONS, MONTH_LABELS, POINTS_MAX, HUNT_WEAPONS, HUNT_WEAPON_WORDS, RES_OPTIONS, KIND_OPTIONS, KIND_WORDS, YOUTH_OPTIONS, DEADLINE_OPTIONS, TROPHY_OPTIONS, SORTS, PAID_FILTERS,
+  DREW_OPTIONS, MONTH_LABELS, POINTS_MAX, HUNT_WEAPONS, HUNT_WEAPON_WORDS, RES_OPTIONS, KIND_OPTIONS, KIND_WORDS, YOUTH_OPTIONS, YOUTH_VIEWS, youthFits, DEADLINE_OPTIONS, TROPHY_OPTIONS, SORTS, PAID_FILTERS,
   BIG_GAME_GROUPS, bareUnit, emptyFilters, parseWesternSavedId, parseFilters, filtersToParams, applyFilters, searchRows, sorterFor, speciesOptions, fromAppHunt, fromWesternRow, pointsProblem, statePool, notListed, ymWords,
   westernPaidView, activeReportWords, reportSort, deadlinesFor, laterWords, nextDeadline, notPublishedBy, normCode, facetRows, monthTally, tally, tagFigures,
 } from './finder-core.js';
@@ -58,6 +58,12 @@ const MAIN_SLIDERS = [
 const TROPHY_ANIMALS = { deer4: 'deer', deer5: 'deer', muleBuck: 'deer', whitetailBuck: 'deer', elk6: 'elk', spike: 'elk', beam50: 'elk', elkPoints: 'elk', spread: 'moose', horn15: 'pronghorn', hornLength: 'bighorn sheep, mountain goat', hornBase: 'bighorn sheep, mountain goat', score: 'bighorn sheep', age: 'bighorn sheep', ratio: 'deer, elk, pronghorn' };
 const isTrophy = (k) => REPORTS[k].group === 'size' || k === 'ratio';
 const ANIMAL_BUTTONS = 8;
+/** "Youth only, ages 12 to 17", with only the ages the agency prints, or "Youth days". */
+function youthPill(F) {
+  const [a, b] = F.ages || [null, null];
+  const ages = a !== null && b !== null ? `, ages ${a} to ${b}` : b !== null ? `, ${b} or younger` : '';
+  return F.youthKind === 'only' ? `<span class="pill">Youth only${ages}</span>` : F.youthKind === 'days' ? '<span class="pill">Has youth days</span>' : '';
+}
 const root = document.getElementById('hunt-finder');
 if (root) init(root);
 
@@ -78,7 +84,11 @@ async function init(root) {
   const today = todayISO();
 
   const params = new URLSearchParams(location.search);
+  // /youth/hunts/ is this page with every youth hunt picked to start with, and only the choices that keep to youth hunts.
+  const youthPage = root.hasAttribute('data-youth');
+  const youthBase = youthPage ? 'any' : '';
   const f = parseFilters(params, slugs);
+  if (youthPage && !YOUTH_VIEWS.includes(f.youth)) f.youth = youthBase;
   if (!f.states.length) f.states = [...defaultStates];
   let sortPicked = params.has('sort'); // the hunter's own order is never changed for them
   let selectedId = params.get('hunt') || '';
@@ -120,12 +130,23 @@ async function init(root) {
   const stepper = (attrs, label, value) => `<span class="hf-step"><button type="button" data-step="-1" aria-label="One point fewer: ${esc(label)}">−</button><input ${attrs} type="number" min="0" max="${POINTS_MAX}" step="any" inputmode="decimal" placeholder="–" value="${esc(value)}" aria-label="${esc(label)}"><button type="button" data-step="1" aria-label="One point more: ${esc(label)}">+</button></span>`;
   const numberField = (name, label, { max = 100000, hint = '', unit = '' } = {}) => `<label>${label}<input name="${name}" type="number" min="0" max="${max}" inputmode="numeric"${hint ? ` aria-describedby="hf-${name}-hint"` : ''}>${hint ? `<span id="hf-${name}-hint" class="hf-hint">${hint}</span>` : ''}${unit ? `<span class="visually-hidden"> ${unit}</span>` : ''}</label>`;
 
+  // The youth choice and the young hunter’s age: first on the youth page, after the states on the Hunt Explorer.
+  const kidsHTML = `<div class="hf-kids">
+      ${youthPage
+        ? `<label>Which youth hunts?<select name="youth">${YOUTH_VIEWS.map((v) => `<option value="${v}">${esc(YOUTH_OPTIONS[v])}</option>`).join('')}</select></label>`
+        : select('youth', 'Youth hunts', YOUTH_OPTIONS, 'Youth-only hunts hidden')}
+      <label class="hf-age" hidden>Young hunter’s age<input name="age" type="number" min="0" max="17" inputmode="numeric" placeholder="Any age" aria-describedby="hf-age-hint"></label>
+      <p class="hf-hint" id="hf-age-hint" hidden>Leaves out youth hunts whose printed ages don’t fit. Hunter education and other rules still apply.</p>
+      ${youthPage ? '' : '<p class="hf-hint"><a href="/youth/hunts/">See only youth hunts, in every state</a></p>'}
+    </div>`;
+
   root.innerHTML = `
   <div class="hf">
     <a class="hf-skip" href="#hf-results">Skip the filters to the hunts</a>
     <form class="hf-filters" role="search" aria-label="Hunt search" novalidate>
       <section class="hf-me" aria-labelledby="hf-me-h">
         <h2 id="hf-me-h">What do you want to hunt?</h2>
+        ${youthPage ? kidsHTML : ''}
         <div class="hf-animals" role="group" aria-label="Animal"></div>
         <label class="hf-every">Or pick from every animal<select name="species"><option value="">Any animal</option></select></label>
         <fieldset class="hf-group" data-group="weapons">
@@ -137,6 +158,7 @@ async function init(root) {
         <div class="hp-checks">${states.map((s) => `<label class="hp-check"><input type="checkbox" name="states" value="${esc(s.slug)}"> ${esc(s.name)}${s.count ? ` <span class="hf-hint">(${fmtNum(s.count)})</span>` : ''}</label>`).join('')}</div>
         <div class="hf-group-actions"><button type="button" class="hp-link-btn" data-states-all>Pick all ${states.length} states</button><button type="button" class="hp-link-btn" data-states-none>Untick all</button></div>
       </fieldset>
+        ${youthPage ? '' : kidsHTML}
         <div class="hf-me-top">
           <label>Where do you live?<select name="home"><option value="">Pick your state</option>${US_STATES.map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join('')}</select></label>
           <div class="hf-me-pts"><span class="hf-lab" aria-hidden="true">Your points</span>${stepper('name="pts"', 'Your points', '')}<span data-get-yours></span></div>
@@ -162,7 +184,6 @@ async function init(root) {
         <span id="hf-code-hint" class="hf-hint">Exact codes match first, then codes that start with what you type, then names, then hunts whose animal, weapon, state or unit fits every word.</span>
       </label>
       ${select('bag', 'What do you want to take?', BAG_OPTIONS, 'Anything')}
-      ${select('youth', 'Youth-only hunts', YOUTH_OPTIONS, 'Hidden')}
       <details class="hf-group hf-adv">
         <summary>More filters <span class="hf-adv-n"></span></summary>
         <div class="hf-adv-grid">
@@ -239,7 +260,7 @@ async function init(root) {
   const more = root.querySelector('.hf-more');
   const proLock = root.querySelector('.hf-pro-lock');
   const el = (n) => form.elements.namedItem(n);
-  const SCALARS = ['home', 'species', 'bag', 'strategy', 'code', 'res', 'unit', 'kind', 'youth', 'deadline', 'minTags', 'maxTags', 'minNRTags', 'pts', 'trophy', 'cat', 'land', 'wait', 'minDays', 'grade'];
+  const SCALARS = ['home', 'species', 'bag', 'strategy', 'code', 'res', 'unit', 'kind', 'youth', 'age', 'deadline', 'minTags', 'maxTags', 'minNRTags', 'pts', 'trophy', 'cat', 'land', 'wait', 'minDays', 'grade'];
   const FLAGS = ['unpublished', 'alone', 'apart'];
   const HIDDEN_FLAGS = ['nodraw']; // carried by a link from Search, shown as a chip
   const LISTS = ['states', 'weapons', 'months'];
@@ -251,7 +272,14 @@ async function init(root) {
     if (x instanceof RadioNodeList) x.forEach((r) => { r.checked = r.value === f[k]; });
     else x.value = f[k];
   }
+  /** The age box shows beside a youth choice only: no other hunt here says its ages. */
+  function showAge() {
+    const on = YOUTH_VIEWS.includes(f.youth);
+    form.querySelector('.hf-age').hidden = !on;
+    form.querySelector('#hf-age-hint').hidden = !on;
+  }
   function writeForm() {
+    showAge();
     for (const k of SCALARS) setField(k);
     for (const k of LISTS) for (const cb of form.querySelectorAll(`input[name="${k}"]`)) cb.checked = f[k].map(String).includes(cb.value);
     for (const k of FLAGS) el(k).checked = !!f[k];
@@ -506,7 +534,7 @@ async function init(root) {
   }
 
   function refreshOptions() {
-    const opts = speciesOptions(flat);
+    const opts = speciesOptions(countable());
     const sp = el('species');
     const vals = f.species && !opts.some((o) => o.value === f.species) ? [...opts, { value: f.species, count: 0 }] : opts;
     sp.innerHTML = '<option value="">Any animal</option>' + vals.map((o) => `<option value="${esc(o.value)}">${esc(titleCase(o.value))}</option>`).join('');
@@ -573,10 +601,12 @@ async function init(root) {
   /* ---------------------------------------------------------- sliders -- */
 
   const animals = root.querySelector('.hf-animals');
+  /** The hunts the animals are counted from: on the youth page, the youth hunts picked. */
+  const countable = () => (youthPage ? flat.filter((F) => youthFits(F, f.youth)) : flat);
   /** The animals with the most hunts in the states picked, as buttons. */
   function drawAnimals() {
     const back = animals.contains(document.activeElement) && document.activeElement.dataset.animal;
-    const opts = speciesOptions(flat).sort((a, b) => b.count - a.count);
+    const opts = speciesOptions(countable()).sort((a, b) => b.count - a.count);
     const top = opts.slice(0, ANIMAL_BUTTONS);
     const own = f.species && !top.some((o) => o.value === f.species) ? opts.find((o) => o.value === f.species) || { value: f.species, count: 0 } : null;
     animals.innerHTML = [...top, ...(own ? [own] : [])].map((o) => `<button type="button" class="hf-animal" data-animal="${esc(o.value)}" aria-pressed="${o.value === f.species}"><strong>${esc(cap(o.value))}</strong><span>${fmtNum(o.count)} ${o.count === 1 ? 'hunt' : 'hunts'}</span></button>`).join('');
@@ -593,7 +623,7 @@ async function init(root) {
     const key = `${f.states.join()}|${open.join()}|${f.species}|${f.home}|${f.res}|${f.youth}|${loadedN}`;
     if (key !== slideKey) {
       slideKey = key;
-      const pool = (f.species ? flat.filter((F) => F.group === f.species) : flat).filter((F) => !(f.home && closedTo(F, resOf(F))) && (f.youth || F.youth !== true));
+      const pool = (f.species ? flat.filter((F) => F.group === f.species) : flat).filter((F) => !(f.home && closedTo(F, resOf(F))) && youthFits(F, f.youth || 'quiet') !== false);
       const had = new Map(); // key → { values, hunts, states }
       const add = (k, v, F) => {
         if (!v.length) return;
@@ -924,7 +954,7 @@ async function init(root) {
     };
     return `<tr class="hf-row${F.id === selectedId ? ' is-selected' : ''}" data-id="${esc(F.id)}">
       <td><span class="hp-code${F.code.length > 12 ? ' is-long' : ''}">${esc(F.code)}</span></td>
-      <th scope="row">${name}${units ? `<span class="hf-sub">${esc(units)}</span>` : ''}${F.youth ? '<span class="pill">Youth only</span>' : ''}${limitsHTML(F)}${reportsHTML(F)}${notesHTML(notes)}</th>
+      <th scope="row">${name}${units ? `<span class="hf-sub">${esc(units)}</span>` : ''}${youthPill(F)}${limitsHTML(F)}${reportsHTML(F)}${notesHTML(notes)}</th>
       ${sortKeys.includes('chance') ? `<td class="hf-c-chance">${chance()}</td>` : ''}
       ${f.states.length > 1 ? `<td>${esc(stateName(F.slug))}</td>` : ''}
       <td class="hf-opt">${esc(titleCase(F.species))}<span class="hf-sub">${F.weaponText ? esc(brief(titleCase(F.weaponText), 60)) : 'Weapon not published'}</span></td>
@@ -961,7 +991,7 @@ async function init(root) {
     const items = [
       f.code.trim() && chip('code', `“${f.code.trim()}”`), f.species && chip('species', cap(f.species)), f.strategy && chip('strategy', STRATEGIES[f.strategy]), f.bag && chip('bag', BAG_OPTIONS[f.bag]), f.alone && chip('alone', 'No overlapping hunts'), f.apart && chip('apart', 'Clear of my saved hunts'), f.res && chip('res', RES_OPTIONS[f.res]),
       ...f.weapons.map((w) => chip('weapons', cap(HUNT_WEAPON_WORDS[w]), w)), ...f.months.map((m) => chip('months', MONTH_LABELS[m - 1], String(m))),
-      f.unit.trim() && chip('unit', `Unit ${f.unit.trim()}`), f.kind && chip('kind', KIND_OPTIONS[f.kind]), f.youth && chip('youth', YOUTH_OPTIONS[f.youth]), f.deadline && chip('deadline', DEADLINE_OPTIONS[f.deadline]), f.ym && chip('ym', `Open in ${ymWords(f.ym)}`), f.drew && chip('drew', DREW_OPTIONS[f.drew]), f.nodraw && chip('nodraw', 'With hunts that need no drawing'),
+      f.unit.trim() && chip('unit', `Unit ${f.unit.trim()}`), f.kind && chip('kind', KIND_OPTIONS[f.kind]), f.youth !== youthBase && chip('youth', YOUTH_OPTIONS[f.youth]), f.age !== '' && YOUTH_VIEWS.includes(f.youth) && chip('age', `Age ${f.age}`), f.deadline && chip('deadline', DEADLINE_OPTIONS[f.deadline]), f.ym && chip('ym', `Open in ${ymWords(f.ym)}`), f.drew && chip('drew', DREW_OPTIONS[f.drew]), f.nodraw && chip('nodraw', 'With hunts that need no drawing'),
       tagWords && chip('tags', tagWords), f.minNRTags !== '' && chip('minNRTags', `${f.minNRTags} or more nonresident tags`),
       f.minChance !== '' && chip('minChance', `Draw chance ${f.minChance}% or better`), f.maxPtsNeeded !== '' && chip('maxPtsNeeded', `${f.maxPtsNeeded} points or fewer needed`),
       f.minHarvest !== '' && chip('minHarvest', `Harvest success ${f.minHarvest}% or better`), f.minPublic !== '' && chip('minPublic', `Public land ${f.minPublic}% or more`), f.trophy && chip('trophy', TROPHY_OPTIONS[f.trophy]),
@@ -1159,7 +1189,7 @@ async function init(root) {
         <span class="hf-state">${esc(stateName(F.slug))}</span>
         <span class="pill">${esc(kindLabel(F.kind))}</span>
         ${s.hasPoints === false ? '<span class="pill pill-random">No Preference Point System</span>' : ''}
-        ${F.youth ? '<span class="pill">Youth only</span>' : ''}${limitsHTML(F)}
+        ${youthPill(F)}${limitsHTML(F)}
       </div>
       <h3 class="hf-name"><a class="hf-open" href="${esc(F.href)}">${esc(F.name)}</a></h3>
       <p class="hf-meta">${[titleCase(F.species), F.weaponText ? titleCase(F.weaponText) : `Weapon ${notPublished(F.agency)}`, F.units.length ? `Unit${F.units.length > 1 ? 's' : ''} ${F.units.slice(0, 12).join(', ')}${F.units.length > 12 ? ` and ${F.units.length - 12} more` : ''}` : ''].filter(Boolean).map(esc).join(' · ')}</p>
@@ -1194,7 +1224,7 @@ async function init(root) {
       <div class="hf-item-top">
         <span class="hp-code">${esc(h.huntCode)}</span>
         <span class="hf-state">${esc(stateName(r.state))}</span>
-        ${s.hasPoints === false ? '<span class="pill pill-random">No Preference Point System</span>' : ''}${F.youth ? '<span class="pill">Youth only</span>' : ''}${limitsHTML(F)}
+        ${s.hasPoints === false ? '<span class="pill pill-random">No Preference Point System</span>' : ''}${youthPill(F)}${limitsHTML(F)}
       </div>
       <h3 class="hf-name"><button type="button" class="hf-open" data-open="${esc(h.id)}">${esc(h.name || h.huntCode)}</button></h3>
       <p class="hf-meta">${[titleCase(h.species), titleCase(h.weapon), fmtResidency(h.residency), unitsText(h)].filter(Boolean).map(esc).join(' · ')}</p>
@@ -1449,6 +1479,7 @@ async function init(root) {
     const q = filtersToParams(f);
     // The default pick (the app states) stays out of the link, so old links and the plain /hunts/ look the same.
     if (f.states.length === defaultStates.length && f.states.every((s) => defaultStates.includes(s))) q.delete('states');
+    if (f.youth === youthBase) q.delete('youth');
     if (sortPicked) q.set('sort', f.sort);
     if (selectedId) q.set('hunt', selectedId);
     if (view) q.set('view', view);
@@ -1503,6 +1534,7 @@ async function init(root) {
     if (t.name === 'pts') { ptsBad = t.validity.badInput ? pointsProblem('x').replace('“x”', 'That') : pointsProblem(t.value); if (ptsBad) { renderMe(); return; } }
     if (t.type === 'number' && !t.validity.valid) { t.reportValidity(); return; } // the browser says what fits
     f[t.name] = t.value;
+    if (t.name === 'youth') { if (!YOUTH_VIEWS.includes(f.youth)) { f.age = ''; setField('age'); } showAge(); if (youthPage) refreshOptions(); }
     if (['strategy', 'minChance', 'pts', 'home', 'res', 'species'].includes(t.name)) f.fit = ''; // the group picked belongs to the old answer
     if (t.name === 'pts') { store.save({ pts: f.pts }); bestFirst(); }
     if (t.name === 'home') { store.save({ home: f.home }); bestFirst(); }
@@ -1524,7 +1556,7 @@ async function init(root) {
   form.addEventListener('reset', () => {
     setTimeout(() => {
       const keep = f.states;
-      Object.assign(f, emptyFilters(), { states: keep, home: f.home, pts: f.pts, held: f.held, sort: f.sort, dir: f.dir }); // who you are and your order stay
+      Object.assign(f, emptyFilters(), { states: keep, youth: youthBase, home: f.home, pts: f.pts, held: f.held, sort: f.sort, dir: f.dir }); // who you are and your order stay
       selectedId = '';
       shown = PAGE;
       writeForm();
@@ -1607,7 +1639,7 @@ async function init(root) {
       if (k === 'rep') delete f.rep[off.dataset.value];
       else if (k === 'tags') Object.assign(f, { minTags: '', maxTags: '' });
       else if (Array.isArray(f[k])) f[k] = f[k].filter((x) => String(x) !== off.dataset.value);
-      else f[k] = FLAGS.includes(k) || HIDDEN_FLAGS.includes(k) ? false : '';
+      else f[k] = FLAGS.includes(k) || HIDDEN_FLAGS.includes(k) ? false : k === 'youth' ? youthBase : '';
       changed();
       focusEl(count, { preventScroll: true });
       return;
@@ -1629,7 +1661,7 @@ async function init(root) {
     if (e.target.closest('[data-close]')) { closeDetail(); return; }
     if (e.target.closest('[data-retry]')) { load(); return; }
     if (e.target.closest('[data-save-search]')) {
-      const name = [...chips.querySelectorAll('.hf-chip')].map((c) => c.childNodes[1].textContent.trim()).join(', ') || 'All hunts';
+      const name = [...chips.querySelectorAll('.hf-chip')].map((c) => c.childNodes[1].textContent.trim()).join(', ') || (youthPage ? 'Youth hunts' : 'All hunts');
       const r = saveSearch({ name: f.states.length < slugs.length && f.states.length < 4 ? `${name}, ${f.states.map(stateName).join(', ')}` : name, url: location.pathname + location.search, n: rows.length, today });
       toast(r.ok ? 'Search saved in this browser. Find it on Search and your dashboard.' : r.error, r.ok ? 'success' : 'error');
       return;
