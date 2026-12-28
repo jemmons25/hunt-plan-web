@@ -341,7 +341,7 @@ function oneCost({ costs, fees = null, pick = null, residency, age = 'adult', ag
   const byId = new Map(lines.map((c) => [c.cost_id, c]));
   const p = pick || pickCosts(lines, { species, residency, drawIds, kind });
   const unknown = [];
-  const has = (c) => owned === true ? c.once_per_year && !(c.item === 'license' && c.species) : owned.includes(c.cost_id);
+  const has = (c) => owned === true ? c.once_per_year && c.item !== 'application fee' && !(c.item === 'license' && c.species) : owned.includes(c.cost_id);
   const skipped = [];
   const usedAdult = [];
 

@@ -274,17 +274,28 @@ export const US_STATES = [
 /* ---------------------------------------------------- prices by drawing -- */
 
 /**
- * The joined bundle with two things put right before the engine reads its costs (the engine and its data are the app's):
+ * The joined bundle with three things put right before the engine reads its costs (the engine and its data are the app's):
  * - Montana's license lines carry no name, so the agency's own words from the printed line are used.
  * - A hunt sold both by drawing and over the counter names both tags; only one is ever bought, so the drawing's is left
  *   out where the same license is also sold over the counter.
+ * - Montana's $5 application fee is due on the nonresident combination license drawing too, and the app's data leaves it off.
+ *   FWP: "there is a $5 nonrefundable application fee for each license or permit you apply for" (2026 deer, elk and antelope
+ *   booklet, page 16). Youth combination licenses with a sponsor are sold without a drawing, so they don't get it.
  */
 export function readyBundle(bundle) {
-  const costs = ((bundle.planner && bundle.planner.costs) || []).map((c) => {
+  let costs = ((bundle.planner && bundle.planner.costs) || []).map((c) => {
     if (c.name || bundle.state !== 'MT' || c.item !== 'license') return c;
     const m = /^([A-Z][A-Za-z ]*[a-z])\s*(?:-|\$)/.exec((c.source && c.source.quote) || '');
     return m ? { ...c, name: m[1] } : c;
   });
+  const mt = bundle.state === 'MT';
+  const combos = new Set(costs.filter((c) => mt && c.item === 'license' && /Combination\b.*\bDrawing\b/.test((c.source && c.source.quote) || '')).map((c) => c.cost_id));
+  const comboDraws = [...new Set(costs.filter((c) => combos.has(c.cost_id)).flatMap((c) => c.draw_ids || []).filter((d) => /^MT-NR-COMBO-\d{4}$/.test(d)))];
+  const base = costs.find((c) => mt && c.item === 'application fee' && c.residency === 'nonresident' && (c.required_for || []).some((x) => /^each license or permit you apply for/.test(x)));
+  // One application a year covers a deer and an elk hunt on the same license, so this one has a line of its own.
+  const fee = base && combos.size ? { ...base, cost_id: `${base.cost_id}-COMBO`, name: 'Combination license application fee', species: 'deer and elk', once_per_year: true, required_for: ['nonresident combination license drawing'], draw_ids: comboDraws } : null;
+  if (fee && !costs.some((c) => c.cost_id === fee.cost_id)) costs = [...costs, fee];
+  const applied = (ids) => (fee && ids.some((id) => combos.has(id)) && !ids.includes(fee.cost_id) ? [...ids, fee.cost_id] : ids);
   const byId = new Map(costs.map((c) => [c.cost_id, c]));
   const way = (id, re) => { const c = byId.get(id); const r = c && c.item === 'tag' && (c.required_for || []).find((x) => re.test(x)); return r ? r.replace(re, '').trim() : null; };
   const once = (ids) => {
@@ -293,7 +304,7 @@ export function readyBundle(bundle) {
   };
   for (const h of bundle.hunts) {
     const ids = h.features && h.features.cost_ids;
-    if (ids && !Array.isArray(ids)) h.features = { ...h.features, cost_ids: Object.fromEntries(Object.entries(ids).map(([k, v]) => [k, Array.isArray(v) ? once(v) : v])) };
+    if (ids && !Array.isArray(ids)) h.features = { ...h.features, cost_ids: Object.fromEntries(Object.entries(ids).map(([k, v]) => [k, Array.isArray(v) ? applied(once(v)) : v])) };
   }
   if (bundle.planner) bundle.planner = { ...bundle.planner, costs };
   return bundle;

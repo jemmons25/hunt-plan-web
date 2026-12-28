@@ -18,7 +18,7 @@ const year = (saved, { hunters = [A], ...set } = {}) => yearBudget({ hunts: coll
 
 test('Montana elk and deer combinations: one Big Game Combination, one Conservation License', { skip }, () => {
   const y = year(['w:montana:100-general-elk-1', 'w:montana:100-general-deer-1']);
-  assert.equal(y.measures.all.value, 1372);
+  assert.equal(y.measures.all.value, 1377);
   assert.equal(y.swaps.length, 1);
   assert.equal(y.states[0].lines.filter((l) => l.name === 'Conservation License').length, 1);
   assert.equal(y.states.reduce((n, s) => n + s.all.value, 0), y.measures.all.value, 'states add up to the total');
@@ -46,8 +46,8 @@ test('two hunters pay for their own licenses, each with their own residency', { 
   const hunts = collectHunts({ planner: [{ record_id: Object.keys(Object.fromEntries(Object.values(docs.montana.hunts).map((v) => [v[1], 1])))[0], hunter_ids: [] }], records: { MT: { slug: 'montana', codes: Object.fromEntries(Object.entries(docs.montana.hunts).map(([c, v]) => [v[1], c])) } }, hunters });
   assert.deepEqual(hunts[0].hunters, ['a', 'b'], 'no hunters named means all of them');
   const y = yearBudget({ hunts: [{ key: 'montana/100-general-elk-1', state: 'montana', code: '100-general-elk-1', hunters: ['a', 'b'], from: ['saved'] }], hunters, docs, residency, settings: readSettings('') });
-  assert.deepEqual(y.hunters.map((h) => [h.name, h.all.value]), [['Ann', 1172], ['Bo', 38]]);
-  assert.equal(y.measures.all.value, 1210);
+  assert.deepEqual(y.hunters.map((h) => [h.name, h.all.value]), [['Ann', 1177], ['Bo', 38]]);
+  assert.equal(y.measures.all.value, 1215);
 });
 
 test('a hunt saved in three places is one hunt', () => {
@@ -112,7 +112,7 @@ test('points only: the state’s own price; no price in the list is not zero', {
   assert.equal(nv.withLicense, true);
   assert.ok(nv.lines.some((l) => l.name && l.amount === 1), 'the $1 processing fee');
   const wy = year(['w:montana:100-general-elk-1'], { points: [{ state: 'wyoming', cost_id: pointOffers(docs.wyoming, 'NR')[2].cost_id, species: 'elk', hunter: 'a' }] });
-  assert.equal(wy.measures.all.value, 1172 + 75);
+  assert.equal(wy.measures.all.value, 1177 + 75);
   const ca = year([], { points: [{ state: 'california', cost_id: 'CA-2026-POINT-FEE', species: 'deer', hunter: 'a' }] });
   assert.equal(ca.measures.all.sure, false);
 });
