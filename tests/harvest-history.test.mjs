@@ -11,17 +11,17 @@ const index = (state, records) => historyIndex({ state, sources: [{ url: 'https:
 const line = (year, extra) => ({ year, hunters: 10, harvest: 4, success_pct: 40, ...extra });
 const years = (f, i = 0) => f.harvest_by_year.groups[i].rows.map((r) => r.year);
 
-test('Wyoming: area and license type, never another type; regions take nonresident lines; a renamed area starts over', () => {
+test('Wyoming: area and license type, never another type; regions take the general license lines; a renamed area starts over', () => {
   const ix = index('WY', [
     line(2025, { species: 'elk', area: '7', hunt: '1', name: 'Peak' }), line(2024, { species: 'elk', area: '7', hunt: '1', name: 'Peak' }), line(2025, { species: 'elk', area: '7', hunt: '6', name: 'Peak' }),
-    line(2025, { species: 'deer', area: '7', hunt: 'GEN', season: 'mule', residency: 'R' }), line(2025, { species: 'deer', area: '7', hunt: 'GEN', season: 'mule', residency: 'NR', hunters: 3 }), line(2025, { species: 'deer', area: '7', season: 'mule' }),
+    line(2025, { species: 'deer', area: '7', hunt: 'GEN', season: 'mule', hunters: 3 }), line(2025, { species: 'deer', area: '7', season: 'mule' }),
     line(2025, { species: 'gray wolf', area: '2', name: 'New Name' }), line(2024, { species: 'gray wolf', area: '2', name: 'Old Name' }),
   ]);
   assert.deepEqual(years(withHarvestHistory({}, { species: 'elk', hunt_id: '007-1', units: ['7'] }, ix)), [2025, 2024]);
   const region = withHarvestHistory({}, { species: 'deer', hunt_id: 'A', units: ['7'] }, ix).harvest_by_year.groups[0].rows;
-  assert.deepEqual(region.map((r) => [r.residency, r.hunters]), [['NR', 3]]);
+  assert.deepEqual(region.map((r) => [r.residency, r.hunters]), [[undefined, 3]]);
   const youth = withHarvestHistory({}, { species: 'deer', hunt_id: '007-GEN-YOUTH', units: ['7'] }, ix).harvest_by_year;
-  assert.deepEqual(youth.groups[0].rows.map((r) => r.residency), ['R', 'NR']);
+  assert.deepEqual(youth.groups[0].rows.map((r) => r.hunters), [3]);
   assert.match(youth.note, /every age/);
   assert.deepEqual(years(withHarvestHistory({}, { species: 'gray wolf', hunt_id: '002', units: ['2'] }, ix)), [2025]);
   const f = {};

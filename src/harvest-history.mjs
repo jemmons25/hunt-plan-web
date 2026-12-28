@@ -62,7 +62,7 @@ const RULES = {
     if (type === undefined) return null;
     const out = [];
     for (const u of h.units || []) {
-      const area = (index.byArea.get(`${h.species}|${unit(u)}`) || []).filter((r) => (r.hunt || null) === type && (!region || r.residency === 'NR'));
+      const area = (index.byArea.get(`${h.species}|${unit(u)}`) || []).filter((r) => (r.hunt || null) === type);
       for (const season of [...new Set(area.map((r) => r.season || ''))]) {
         const lines = sameAsNewest(area.filter((r) => (r.season || '') === season), (r) => norm(r.name));
         if (!lines.length) continue;
@@ -70,7 +70,7 @@ const RULES = {
         out.push(group(`Hunt area ${unit(u)}${what}${KIND[season] ? `, ${KIND[season]}` : ''}`, lines, index));
       }
     }
-    return { note: region ? 'WGFD’s nonresident general license lines for each hunt area in the region.' : /YOUTH/.test(id) ? 'WGFD’s general license lines for this hunt area, hunters of every age.' : `WGFD’s harvest report lines for this hunt area${type ? ' and license type' : ''}.`, groups: out };
+    return { note: region ? 'WGFD’s general license lines for each hunt area in the region. It counts residents and nonresidents together on them.' : /YOUTH/.test(id) ? 'WGFD’s general license lines for this hunt area, hunters of every age.' : `WGFD’s harvest report lines for this hunt area${type ? ' and license type' : ''}.`, groups: out };
   },
   MT(h, index) {
     const out = [];
@@ -109,7 +109,7 @@ const RULES = {
         out.push(group(`Unit ${u}${k ? `, ${k.toLowerCase()}` : ''}`, all.filter((r) => (r.weapon || r.season || '') === k), index));
       }
     }
-    return { note: 'IDFG’s general season lines by unit. Unit lines count every general tag used in the unit.', groups: out };
+    return { note: /deer|elk/.test(sp) ? 'IDFG’s general season lines by unit. They count every general tag used in the unit.' : 'IDFG’s lines by unit. They count every animal reported in the unit.', groups: out };
   },
   NV(h, index, f) {
     const list = index.list.get(h.species) || [];
