@@ -162,3 +162,8 @@ test('signing in: people entered before are offered, and an empty account gets t
   assert.equal((await run(prof('x', 'Ana', 'OR'), null)).sent.length, 1);
   assert.match((await run(null, prof('y', 'Joe', 'ID'))).kept.hp_western_profile, /Joe/);
 });
+
+test('a note about our own reading of a rule never shows in a plan', async () => {
+  const { plainText } = await import('../public/js/plain-text.js');
+  assert.equal(plainText("None printed (over-the-counter sale). [none printed (HuntPlan's reading)] Utah's text: R657-62-8(2)(a)."), "None printed (over-the-counter sale). Utah's text: R657-62-8(2)(a).");
+});

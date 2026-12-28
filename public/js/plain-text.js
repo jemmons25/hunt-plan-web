@@ -18,6 +18,7 @@ const PHRASES = [
   [/\s*\(Joe['’]s decision J-\d+(?:, \d{4}-\d{2}-\d{2})?\)/g, ''],
   [/Joe['’]s decision J-\d+(?:, \d{4}-\d{2}-\d{2})?:\s*/g, ''],
   [/, as Joe decided(?: \([A-Z]-\d+\))?/g, ''],
+  [/\s*\[none printed \(HuntPlan['’]s reading\)\]/g, ''],
   [/\bnull\b(?=\s+[a-z]+(?:_[a-z0-9]+)+)/g, 'no'],
   [/ in extra\.prices_as_printed\b/g, ''],
   [/: extra\.prices(?= \()/g, ''],
