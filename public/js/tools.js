@@ -12,6 +12,8 @@ import { api, esc } from './lib.js';
 import { accessFor, loadStateHunts } from './hunt-data.js';
 import { overlapChart } from './tools-charts.js';
 import { getYours } from './points-links.js';
+import { hunterFromMyPoints, readStored } from './my-hunter.js';
+import { LOCAL_PROFILE } from './western-plan-lib.js';
 import { createTools, toolByKey, toolAppliesTo } from '/engine/tools/index.js';
 
 const mount = document.getElementById('tool-app');
@@ -191,13 +193,30 @@ function notApplicableText(tool, st) {
 }
 
 /* ------------------------------------------------------ shared pieces -- */
-function residencyOf(view) { return store.get(`residency.${view.st.slug}`, 'Resident') === 'Nonresident' ? 'Nonresident' : 'Resident'; }
+const POINT_SPECIES = ['Buck Deer', 'Elk', 'Pronghorn', 'Antlerless Deer', 'Spring Bear'];
+/** The person shown on My Points as a tools hunter ({ name, homeState, residency, points }), or null. */
+function myPoints(view) {
+  let text = null;
+  try { text = localStorage.getItem(LOCAL_PROFILE); } catch { /* blocked */ }
+  const { status, profile } = readStored(text);
+  return status === 'ok' ? hunterFromMyPoints(profile, [{ slug: view.st.slug, hasPoints: view.st.slug === 'oregon', species: POINT_SPECIES }]) : null;
+}
+function residencyOf(view) {
+  const picked = store.get(`residency.${view.st.slug}`, null);
+  if (picked) return picked === 'Nonresident' ? 'Nonresident' : 'Resident';
+  const mine = myPoints(view);
+  return mine && mine.homeState && mine.homeState !== view.st.slug ? 'Nonresident' : 'Resident';
+}
 
 function loadHunters(view) {
   const list = store.get(`hunters.${view.st.slug}`, null);
   if (Array.isArray(list) && list.length) return list.map((h) => ({ ...view.tools.makeHunter(1), ...h, points: { ...view.tools.makeHunter(1).points, ...(h.points || {}) } }));
   const h = view.tools.makeHunter(1);
-  return [{ ...h, id: 'h1', name: 'Hunter 1', selected: true }];
+  // Nothing typed here yet: start from the person shown on My Points.
+  const mine = myPoints(view);
+  const points = { ...h.points };
+  for (const [sp, n] of Object.entries((mine && mine.points[view.st.slug]) || {})) { const k = Object.keys(points).find((x) => x.toLowerCase() === sp.toLowerCase().replace(/[^a-z]/g, '')); if (k) points[k] = String(n); }
+  return [{ ...h, id: 'h1', name: mine && mine.name !== 'Me' ? mine.name : 'Hunter 1', selected: true, points }];
 }
 function saveHunters(view) { store.set(`hunters.${view.st.slug}`, view.hunters); }
 
@@ -669,6 +688,7 @@ function planView(view) {
   const build = async () => {
     if (residencyOf(view) === 'Nonresident') {
       out.innerHTML = '<div class="callout"><p><strong>My Hunt Plan uses the resident draw tables, as the app does.</strong> It is not shown for nonresidents, so no resident chance is presented as a nonresident’s. The First / Second / Combined Draw Odds tool reads the nonresident table.</p></div>';
+      out.scrollIntoView({ block: 'nearest' });
       return;
     }
     if (!view.hunters.some((h) => h.selected)) { out.innerHTML = '<p class="hp-warn">Choose at least one hunter to apply.</p>'; return; }
@@ -723,7 +743,7 @@ function planView(view) {
         const on = activeNames.includes(h.name);
         return `<button type="button" class="tool-opt${on ? ' is-on' : ''}" aria-pressed="${on}" data-yh="${esc(key)}" data-name="${esc(h.name)}"${locked ? ' disabled' : ''}>${esc(h.name)}${view.tools.hasPoints ? ` · ${esc(ptsText)}` : ''}</button>`;
       }).join('')}</div>` : ''}
-      ${Array.isArray(row.choices) && row.choices.length ? `<div class="tool-pool"><div class="tool-row-head"><h4>Five Application Options</h4><button type="button" class="btn btn-ghost btn-sm" data-more="${esc(key)}">Show 5 More</button></div>
+      ${Array.isArray(row.choices) && row.choices.length ? `<div class="tool-pool"><div class="tool-row-head"><h4>Five Application Options</h4><button type="button" class="btn btn-ghost btn-sm" data-more="${esc(key)}">Try the next hunt</button></div>
         <ol class="tool-options">${row.choices.map((c) => `<li class="${entry.firstChoice === c.hunt.huntNumber ? 'is-picked' : ''}">${huntTitle(view, c.hunt)}
           <span class="small">Chance to draw first choice: <strong>${esc(c.firstChance)}</strong> · Second choice: ${esc(c.secondChoice ? `${c.secondChoice.huntNumber} ${c.secondChance}` : NA)}</span>
           <span class="small">Description: ${esc(P.plannerHuntPlainDescription(c.hunt))}</span>

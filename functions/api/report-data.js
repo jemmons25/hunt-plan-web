@@ -16,7 +16,7 @@ export const onRequest = methods({
     const body = await readJson(context.request, 32 * 1024);
     const report = {
       state: v.stateSlug(body.state),
-      huntCode: v.string(body.huntCode, 'huntCode', { max: 60, required: false }),
+      huntCode: v.string(body.huntCode, 'huntCode', { max: 200, required: false }),
       year: v.integer(body.year, 'year', { min: 1990, max: 2100, required: false }),
       issue: v.string(body.issue, 'issue', { max: 200 }),
       explanation: v.string(body.explanation, 'explanation', { max: 5000, multiline: true }),

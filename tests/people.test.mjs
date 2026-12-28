@@ -162,7 +162,8 @@ test('states with no points: only the party’s size, and the tags in the hunt',
   assert.match(ask('idaho', n(5), a('elk')).reason, /at most 4/);
   assert.match(ask('idaho', n(3), a('moose')).reason, /at most 2/);
   assert.match(ask('idaho', n(3), a('elk', 2)).reason, /2 tags/);
-  assert.equal(ask('idaho', n(3), a('turkey')).ok, null, 'the rule prints no size for turkey');
+  assert.equal(ask('idaho', n(2), a('turkey')).ok, true);
+  assert.match(ask('idaho', n(3), a('turkey')).reason, /at most 2/, 'IDFG’s booklet: two for turkey');
   assert.match(ask('new-mexico', n(2, 'NM'), a('bighorn sheep')).reason, /one hunter/);
   assert.equal(ask('alaska', n(2, 'AK'), a('moose')).ok, true);
   assert.equal(ask('alaska', n(3, 'AK'), a('moose')).ok, false);

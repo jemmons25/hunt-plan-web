@@ -178,8 +178,8 @@ function harvestBlock(d, year) {
   const rows = Array.isArray(d.successRateRows) ? d.successRateRows : [];
   if (!rows.length && blank(d.successRateLabel) && blank(d.successRateNotes)) return '';
   const dated = rows.some((r) => !blank(r.year));
-  const head = [...(dated ? ['Year'] : []), 'Area / weapon', 'Hunters', 'Taken', 'Hunter days', 'Success'];
-  const body = rows.map((r) => [...(dated ? [txt(r.year)] : []), txt([r.area, r.weapon].filter((x) => !blank(x)).join(' · ') || r.huntCode), int(r.hunters), int(r.harvest), int(r.hunterDays ?? r.days), txt(r.successRateLabel ?? (isNum(r.successPct) ? `${r.successPct}%` : null))]);
+  const head = [...(dated ? ['Year'] : []), 'Area / weapon', rows.length && rows.every((r) => !isNum(r.hunters) && isNum(r.tags)) ? 'Tags' : 'Hunters', 'Taken', 'Hunter days', 'Success'];
+  const body = rows.map((r) => [...(dated ? [txt(r.year)] : []), txt([r.area, r.weapon].filter((x) => !blank(x)).join(' · ') || r.huntCode), int(r.hunters ?? r.tags), int(r.harvest), int(r.hunterDays ?? r.days), txt(r.successRateLabel ?? (isNum(r.successPct) ? `${r.successPct}%` : null))]);
   const extra = rows
     .map((r) => (r.antlerClasses && typeof r.antlerClasses === 'object' ? Object.entries(r.antlerClasses).map(([k, v]) => `${esc(k)} ${blank(v) ? NP : esc(v)}`).join(' · ') : ''))
     .filter(Boolean);
@@ -277,7 +277,8 @@ async function lockFor(el, result) {
   if (!lock) return;
   const me = await getMe();
   const cta = lock.querySelector('.pro-lock-cta span');
-  if (result && result.offline) {
+  // Only a refusal (401, 403) or an answer without the paid part means there is no plan; anything else is a fault here.
+  if (result && (result.offline || (result.ok === false && ![401, 403].includes(result.status)))) {
     if (cta) cta.textContent = 'Subscriber data could not be loaded right now. Please try again later.';
     return;
   }

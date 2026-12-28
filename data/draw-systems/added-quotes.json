@@ -1,0 +1,39 @@
+{
+ "_note": "Agency lines read for the draw pages that the app repository's rules sheets do not hold. Copied from the agency file named with each one; scripts/build-draw-quotes.mjs reads them.",
+ "montana": [
+  {
+   "text": "An applicant who receives a limited ram license is not eligible to apply for or receive another ram bighorn sheep license for the next succeeding seven years.",
+   "file": "2026-msgb-final-for-web.pdf",
+   "page": 32,
+   "url": "https://fwp.mt.gov/binaries/content/assets/fwp/hunt/regulations/2026/2026-msgb-final-for-web.pdf"
+  }
+ ],
+ "wyoming": [
+  {
+   "text": "Preference Point option for Non-Resident elk, deer, and antelope will be available on the customer’s initial draw application. Customers may elect to have the cost of a preference point withheld from their refund following an unsuccessful draw result, point will be valid for the following year’s draw application.",
+   "file": "wgfd_media_34444.pdf",
+   "page": 1,
+   "url": "https://wgfd.wyo.gov/media/34444/download"
+  }
+ ],
+ "oregon": [
+  {
+   "text": "A maximum of 3% of tags for pronghorn antelope and a maximum 5% of tags for controlled deer, elk and bear hunts can be issued to nonresidents. No less than 5% and no more than 10% of all bighorn sheep and Rocky Mtn goat tags will be issued to nonresidents.",
+   "file": "27_BG_regs.pdf",
+   "page": 16,
+   "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf"
+  },
+  {
+   "text": "A person may draw only one controlled bighorn sheep ram tag in a lifetime, excluding ewe hunts.",
+   "file": "27_BG_regs.pdf",
+   "page": 64,
+   "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf"
+  },
+  {
+   "text": "A person may draw only one controlled Rocky Mtn goat tag in a lifetime.",
+   "file": "27_BG_regs.pdf",
+   "page": 66,
+   "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf"
+  }
+ ]
+}

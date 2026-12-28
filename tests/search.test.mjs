@@ -221,7 +221,8 @@ function plainWestern(s, h, ix) {
   return {
     slug: s.slug, abbr: s.abbr, page: h.code, codes: [upper(h.hunt_id), upper(h.code)], animal: String(h.species || '').toLowerCase(), weapon: String(h.weapon || '').toLowerCase(), seasons: dated.length ? dated : spoken(h.stext, h.year),
     kinds: h.kinds || [h.kind], units: (h.units || []).map(String), nr: h.open ? h.open.NR : null, r: h.open ? h.open.R : null, youth: h.youthOnly === true, bag: h.bag, tags: h.tags && typeof h.tags.total === 'number' ? h.tags.total : null, how: h.how || [null, null], ps: h.ps,
-    closes: (h.draws || []).map((d) => ix.deadlines[d]).filter((d) => d && d.close && ['draw', 'second draw'].includes(d.kind) && (!d.draw_order || d.draw_order <= 3) && !/landowner|leftover/i.test(d.name || '')).map((d) => d.close), year: h.year, name: String(h.name || '').toLowerCase(),
+    // A later year's drawing of the same name counts too (California's 2026 hunts, 2027 deadline).
+    closes: [...new Set([...(h.draws || []), ...Object.keys(ix.deadlines).filter((k) => /20\d\d/.test(k) && (h.draws || []).some((d) => d !== k && d.replace(/20\d\d/, '') === k.replace(/20\d\d/, '') && ix.deadlines[k].seasonYear > (ix.deadlines[d] || {}).seasonYear))])].map((d) => ix.deadlines[d]).filter((d) => d && d.close && ['draw', 'second draw'].includes(d.kind) && (!d.draw_order || d.draw_order <= 3) && !/landowner|leftover/i.test(d.name || '')).map((d) => d.close), year: h.year, name: String(h.name || '').toLowerCase(),
   };
 }
 function plainApp(s, h) {

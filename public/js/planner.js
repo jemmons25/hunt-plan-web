@@ -211,6 +211,8 @@ async function init(root) {
       else if (!r.hunts.some(hasPaid)) stateStatus[r.state] = 'locked';
       else { stateStatus[r.state] = 'ok'; huntsByState[r.state] = r.hunts; }
     }
+    // The page's "needs a paid plan" box is for hunters without one.
+    if (Object.values(stateStatus).includes('ok')) { const box = document.querySelector('.fy-pro'); if (box) box.hidden = true; }
     const huntIndex = new Map(results.flatMap((r) => r.hunts.map((h) => [h.id, h])));
 
     const targets = [...(settings.useSaved ? savedHuntIds : []), ...(urlHunt ? [urlHunt] : [])];
@@ -243,7 +245,7 @@ async function init(root) {
     renderPlan(lastPlan, true);
     const saveBtn = root.querySelector('[data-save-plan]');
     if (saveBtn) saveBtn.hidden = !plan;
-    setStatus(status, plan ? `Plan built for ${hunters.length} ${hunters.length === 1 ? 'hunter' : 'hunters'}, ${settings.startYear}–${settings.startYear + 4}.` : 'No state in this plan has data you can use yet.', plan ? 'success' : 'info');
+    setStatus(status, plan ? `Plan built for ${hunters.length} ${hunters.length === 1 ? 'hunter' : 'hunters'}, ${settings.startYear}–${settings.startYear + 4}.` : Object.values(stateStatus).includes('locked') ? 'Your plan is ready to build, but the years are part of Pro.' : 'No state in this plan has data you can use yet.', plan ? 'success' : 'info');
   }
 
   /* ----------------------------------------------------------- render -- */

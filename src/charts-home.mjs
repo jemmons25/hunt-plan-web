@@ -89,8 +89,8 @@ export function westMap(m = mapCounts()) {
 <fieldset class="wm-species"><legend class="visually-hidden">Species</legend>${radio('species', '', 'All hunts', { on: true })}${m.species.map((x) => radio('species', x.key, esc(x.label))).join('')}</fieldset>
 <svg class="wm-svg" viewBox="0 0 600 650" role="group" aria-label="Map of the number of hunts in each state">${states}</svg>
 <div class="wm-when"><fieldset class="wm-months"><legend>Open in <span class="wm-month-name">any month</span></legend><div class="wm-strip">${radio('months', '', 'Any', { on: true })}${HUNT_YEAR.map((n) => radio('months', String(n), `<span aria-hidden="true">${MONTHS[n - 1][0]}</span><span class="visually-hidden">${MONTH_NAMES[n - 1]}</span>`, { title: MONTH_NAMES[n - 1] })).join('')}</div></fieldset></div>
-<div class="wm-go"><button class="btn btn-accent" type="submit">See <output class="wm-total">${fmt(m.total)}</output> hunts</button></div>
-<p class="wm-note">Hunts in each agency’s latest regulations.<span class="wm-undated"></span></p>
+<div class="wm-go"><button class="btn btn-accent" type="submit">See these hunts</button></div>
+<p class="wm-note"><output class="wm-total">${fmt(m.total)}</output> hunts in each agency’s latest regulations. The Hunt Explorer starts with the seasons that haven’t ended.<span class="wm-undated"></span></p>
 </form>`;
 }
 

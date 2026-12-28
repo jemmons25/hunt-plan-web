@@ -60,6 +60,7 @@ export default {
     ],
     wait: [
       { t: 'Moose or goat: win a license and you wait seven years.', q: ['An applicant who receives a moose license…', 'An applicant who receives a mountain goat license…'] },
+      { t: 'Limited ram license: win one and you wait seven years, whether or not you take a ram.', q: 'An applicant who receives a limited ram license…' },
       { t: 'Unlimited bighorn sheep: seven years after you take a ram.', q: 'An applicant who receives an unlimited bighorn sheep license…' },
     ],
     nr: [

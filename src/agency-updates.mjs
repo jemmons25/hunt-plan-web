@@ -123,7 +123,7 @@ function withHarvest(hunt, rows, source) {
       successRateSource: `ODFW, ${source.title}`,
       successRateNotes: notes,
       successRateRows: rows.map((r) => ({
-        year: source.year, huntCode: hunt.huntCode, area: r.unit || r.name, hunters: r.hunters ?? r.tags, harvest: r.harvest, hunterDays: r.days ?? null, successRateLabel: `${r.pct}%`,
+        year: source.year, huntCode: hunt.huntCode, area: r.unit || r.name, hunters: r.hunters ?? null, ...(r.hunters == null && r.tags != null ? { tags: r.tags } : {}), harvest: r.harvest, hunterDays: r.days ?? null, successRateLabel: `${r.pct}%`,
       })),
       ...(typeof d.description === 'string' ? { description: d.description.replace(/^Success Rate: .*$/m, `Success Rate: ${label}`) } : {}),
       agencyHarvest: surveyed && base ? { hunters: base, taken, days: sum(rows, 'days'), males } : { taken },

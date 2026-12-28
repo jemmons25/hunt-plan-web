@@ -39,9 +39,9 @@ let view = 'closing';
 function drawCards(list) {
   for (const b of glance.querySelectorAll('[data-view]')) {
     b.setAttribute('aria-pressed', String(b.dataset.view === view));
-    b.querySelector('.dl-n').textContent = num(pick(b.dataset.view, list, todayOf).length);
+    b.querySelector('.dl-n').textContent = num(pick(b.dataset.view, list, todayOf, NOW).length);
   }
-  $('dl-cards').innerHTML = cards(view, pick(view, list, todayOf), { todayOf, base });
+  $('dl-cards').innerHTML = cards(view, pick(view, list, todayOf, NOW), { todayOf, base });
 }
 function drawTop() {
   if (!glance) return;

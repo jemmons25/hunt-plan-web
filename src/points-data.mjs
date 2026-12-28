@@ -70,6 +70,11 @@ export function pointStates(metas = metaOf) {
 
 // ODFW: "the average of the party's preference points", .51 rounds up and .50 down (engine/draw-rules/oregon.js).
 const OREGON_PARTY = { method: 'average_rounded', decimals: 0, half_rule: 'down' };
+// ODFW's 2027 regulations p. 14: sheep, goat and premium hunts take no parties. CPW's Chapter W-2 p. 15 says it of desert bighorn.
+const OREGON_ALONE = { system_id: 'OR-NO-PARTY', kind: 'none', species: ['bighorn sheep', 'rocky mountain goat'], res: 'both', no_parties: true, rule: { method: 'not allowed' } };
+const NO_PARTIES = new Set(['CO-DESERT-BIGHORN-RANDOM']);
+// IDFG's booklet gives turkey a group of two (src/draw-systems/idaho.mjs, "Hunters may apply together as a group…"); the planner record leaves it out.
+const IDAHO_TURKEY = 'ID-CONTROLLED-RANDOM';
 const FOR_SITE = ['agency_words', 'source', 'words', 'how', 'also', 'note', 'rounding', 'points', 'last_permit_words'];
 
 /**
@@ -84,8 +89,12 @@ export function partyData(topics, metas = metaOf) {
     const meta = cross ? metas(s.slug) : null;
     const slimRule = (r) => (r && Object.keys(r).length ? Object.fromEntries(Object.entries(r).filter(([k]) => !FOR_SITE.includes(k) && !/_reason$/.test(k))) : null);
     const systems = s.slug === 'oregon'
-      ? [{ system_id: OREGON.system_id, kind: OREGON.kind, species: OREGON.applies_to.species, res: 'both', rule: OREGON_PARTY }]
+      ? [{ system_id: OREGON.system_id, kind: OREGON.kind, species: OREGON.applies_to.species, res: 'both', rule: OREGON_PARTY }, OREGON_ALONE]
       : ((meta && meta.planner && meta.planner.point_systems) || []).filter((p) => !p.effective_from || p.effective_from <= new Date().toISOString().slice(0, 10)).map((p) => ({ system_id: p.system_id, kind: p.kind, species: (p.applies_to && p.applies_to.species) || [], res: (p.applies_to && p.applies_to.residency) || 'both', rule: slimRule(p.party_rule) }));
+    for (const y of systems) {
+      if (NO_PARTIES.has(y.system_id)) y.no_parties = true;
+      if (y.system_id === IDAHO_TURKEY && y.rule && y.rule.max_group_size && !y.rule.max_group_size.turkey) y.rule = { ...y.rule, max_group_size: { ...y.rule.max_group_size, turkey: 2 } };
+    }
     states[s.slug] = { slug: s.slug, st: s.abbr, name: s.name, agency: s.agencyShort || s.agency, systems, lines: (topics[s.slug] || []).map((l) => ({ t: l.t, ...(l.gap ? { gap: true } : {}) })) };
   }
   return { states };

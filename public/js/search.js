@@ -3,7 +3,7 @@
 import {
   COMPARE_MAX, compareHref, debounce, esc, fmtDate, fmtNum, fmtSeason, getCompare, initHeader, isNum, lockHTML, readJSONAttr, setCompare, titleCase, toast,
 } from './lib.js';
-import { POINTS_MAX, deadlinesFor, laterWords, nextDeadline, pointsProblem, searchRows, sorterFor } from './finder-core.js';
+import { POINTS_MAX, deadlinesFor, laterWords, nextDeadline, pointsProblem, searchRows, sortFigure, sorterFor } from './finder-core.js';
 import { FIT_GROUPS, whoQuery } from './finder-fit.js';
 import { strip } from './finder-charts.js';
 import { activeParty, partyNote } from './people-ui.js';
@@ -402,7 +402,8 @@ function init() {
     const x = last.ctx.fit(F);
     if (!x) return quiet('Not in your plan');
     const label = FIT_GROUPS.find((g) => g.key === x.group).label;
-    return `<span class="hf-dot is-${x.group}" aria-hidden="true"></span><span>${x.under ? 'Under 1%' : isNum(x.pct) ? `${esc(x.pct)}% <span class="small">${esc(label.toLowerCase())}</span>` : esc(x.group === 'ask' ? 'Add your points' : label)}</span>${x.group !== 'general' && x.group !== 'ask' && x.words ? `<span class="hf-sub">${esc(String(x.words).split(/(?<=\.)\s/)[0])}</span>` : ''}`;
+    const sorted = last.ctx.paid ? sortFigure(last.ctx.paid(F), last.sort, last.ctx.res(F)) : '';
+    return `${sorted ? `<span class="hf-sub hf-figure">${esc(sorted)}</span>` : ''}<span class="hf-dot is-${x.group}" aria-hidden="true"></span><span>${x.under ? 'Under 1%' : isNum(x.pct) ? `${esc(x.pct)}% <span class="small">${esc(label.toLowerCase())}</span>` : esc(x.group === 'ask' ? 'Add your points' : label)}</span>${x.group !== 'general' && x.group !== 'ask' && x.words ? `<span class="hf-sub">${esc(String(x.words).split(/(?<=\.)\s/)[0])}</span>` : ''}`;
   }
   const flags = (F, notes) => `${F.seasonYear ? `<span class="pill">${esc(F.seasonYear)}</span>` : ''}${F.youth ? '<span class="pill">Youth only</span>' : ''}${(F.limits || []).map((t) => `<span class="pill hf-limit">${esc(t)}</span>`).join('')}${notes.length ? `<ul class="hf-flags">${notes.map((n) => `<li>${esc(n.reason)}</li>`).join('')}</ul>` : ''}`;
   const kindOf = (F) => (F.kind === 'general' ? 'General season' : F.kind === 'draw' ? 'Drawn' : F.kind ? titleCase(F.kind) : '');

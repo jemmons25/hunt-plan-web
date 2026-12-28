@@ -89,8 +89,12 @@ test('youth: the agency’s youth price, or null with the reason', { skip }, () 
   assert.equal(az.applyCost, 18);
   // Utah prints two youth prices for residents, one for nonresidents.
   const lic = (r, more) => cost('utah', 'db1501', r, { ...y, ...more }).lines.find((l) => l.item === 'license').amount;
-  assert.equal(lic('R'), 11, 'the lower price until an age is given');
-  assert.equal(cost('utah', 'db1501', 'R', y).age_shown, '13 or younger', 'and the card names the ages it is for');
+  assert.equal(lic('R'), 16, 'every price is known, so the larger total stands until an age is given');
+  assert.deepEqual(cost('utah', 'db1501', 'R', y).by_age.map((g) => g.label), ['13 or younger', '14 to 17'], 'and the card has both ages');
+  // Its 2026 guidebook p. 15: youth general deer $40 and $499, beside $46 and $599.
+  const tag = (code, r, more) => cost('utah', code, r, more).lines.find((l) => l.item === 'tag').amount;
+  assert.deepEqual([tag('db1501', 'R', y), tag('db1501', 'NR', y), tag('db1501', 'R', {}), tag('db1501', 'NR', {})], [40, 499, 46, 599]);
+  assert.equal(cost('utah', 'db1501', 'R', { ageYears: 66 }).lines.find((l) => l.item === 'license').amount, 31, 'the 65+ license');
   assert.equal(lic('R', { ageYears: 15 }), 16);
   assert.equal(lic('R', { ageYears: 12 }), 11);
   assert.equal(lic('NR'), 44);

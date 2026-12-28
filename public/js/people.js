@@ -144,6 +144,8 @@ function heldAt(h, st, id, species, matches) {
   const v = isObj(h.points) && isObj(h.points[st]) ? h.points[st][id] : undefined;
   if (!isObj(v)) return num(v);
   if (species && num(v[species]) !== null) return v[species];
+  // Oregon keeps points per hunt series: buck deer points are never antlerless deer points.
+  if (id === 'OR-PREF') { const k = species && Object.keys(v).find((x) => x.toLowerCase() === String(species).toLowerCase()); return k ? num(v[k]) : null; }
   const near = species ? Object.keys(v).filter((k) => matches(k, species) && num(v[k]) !== null) : Object.keys(v).filter((k) => num(v[k]) !== null);
   const vals = [...new Set(near.map((k) => v[k]))];
   return vals.length === 1 ? vals[0] : null; // two different balances: never guess which one is meant
@@ -179,6 +181,9 @@ export function partyResult(state, members, ask, E) {
   const lacking = members.filter((h, i) => !res[i]).map((h) => h.name);
   const sys = ask.system ? state.systems.find((s) => s.system_id === ask.system) : null;
   if (ask.system && !sys) return { ok: null, reason: `HuntPlan has no party rule from ${agency} for these points.` };
+  const never = members.length > 1 && !ask.system && state.systems.find((s) => s.no_parties && s.species.some((x) => x === String(ask.species || '').toLowerCase()));
+  if (never) return { ok: false, reason: `${agency} takes no party applications for ${never.species.join(' or ')}.` };
+  if (st === 'OR' && members.length > 1 && /\bpremium\b/i.test(ask.words || '')) return { ok: false, reason: `${agency} takes no party applications for premium hunts.` };
   if (!ask.system) {
     // No points: only the party's size and who is in it can keep it out.
     const mine = state.systems.filter((s) => s.kind === 'none' && s.rule && s.rule.method !== 'not allowed' && s.species.some((x) => E.speciesMatches(x, ask.species)));
@@ -202,6 +207,8 @@ export function partyResult(state, members, ask, E) {
   const each = members.map((h) => ({ name: h.name, points: memberPoints(h, st, ask.refs, E.speciesMatches) }));
   const r = E.partyPoints({ kind: sys.kind, party_rule: rule }, each.map((x) => x.points), { species: ask.species, tags: ask.tags ?? null, residencies: res.filter(Boolean) });
   if (r.refused) return { ok: false, reason: said(r.reason), each };
+  // Everyone draws or no one does. California pairs for elk and pronghorn may be split, so it is not in this list.
+  if ((rule.all_or_none || rule.never_more_than_permits || ['OR', 'UT', 'CO'].includes(st)) && num(ask.tags) !== null && ask.tags > 0 && members.length > ask.tags) return { ok: false, reason: `This hunt has ${ask.tags} ${ask.tags === 1 ? 'tag' : 'tags'}. ${agency} needs a tag for everyone in the party.`, each };
   if (lacking.length) return { ok: null, reason: `Choose a home state for ${andList(lacking)} first.`, each };
   if (sys.res !== 'both' && res.some((x) => (x === 'R') !== (sys.res === 'resident'))) return { ok: null, reason: `These points are for ${sys.res}s only, and ${agency}’s rule doesn’t say how a mixed party counts.`, each };
   const missing = each.filter((x) => x.points === null).map((x) => x.name);

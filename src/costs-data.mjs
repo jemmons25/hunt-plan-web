@@ -38,6 +38,8 @@ export function loadFees(slug, ids = {}) {
 const sourceFiles = (slug) => (readJson(join(ROOT, 'data', 'western', 'sources', `${slug}.json`)) || {}).files || {};
 /** A hunt goes through a drawing for this residency when one of its draws, or a step before it, is one. */
 const isDraw = (ev, hunt, bundle) => {
+  // Washington's general seasons need only the license sold over the counter; its special-permit drawing is a separate extra.
+  if (bundle.state === 'WA' && hunt.season_type === 'general' && ev.main_draws.some((d) => (bundle.drawsById.get(d.draw_id) || {}).kind === 'over the counter')) return false;
   const kinds = [...ev.main_draws.map((d) => (bundle.drawsById.get(d.draw_id) || {}).kind), ...(ev.step_draws || []).map((d) => d.kind)].filter(Boolean);
   return kinds.length ? kinds.some((k) => k === 'draw' || k === 'second draw') : hunt.season_type === 'controlled';
 };

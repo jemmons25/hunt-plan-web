@@ -207,12 +207,11 @@ export function binomialCdfAtMost(n, p, k) {
   if (p <= 0) return 1;
   if (p >= 1) return k >= n ? 1 : 0;
   const maxK = Math.min(Math.floor(k), Math.floor(n));
-  let term = Math.pow(1 - p, n);
-  let sum = term;
+  let logTerm = n * Math.log(1 - p);
+  let sum = Math.exp(logTerm);
   for (let i = 1; i <= maxK; i += 1) {
-    term *= ((n - i + 1) / i) * (p / (1 - p));
-    sum += term;
-    if (!Number.isFinite(sum)) return null;
+    logTerm += Math.log((n - i + 1) / i) + Math.log(p / (1 - p));
+    sum += Math.exp(logTerm);
   }
   return Math.max(0, Math.min(1, sum));
 }
@@ -383,11 +382,11 @@ export function getPointCreepValue(hunt) {
 export function getCurrentDrawLevel(hunt) {
   const projected = targetPointDisplayFromProjection(hunt, 'Resident');
   if (projected && Number.isFinite(Number(projected.points))) return Number(projected.points);
-  const direct = Number(hunt?.currentDrawLevel);
+  const direct = Number(hunt?.currentDrawLevel ?? NaN);
   if (Number.isFinite(direct)) return direct;
-  const modeled = Number(hunt?.modelTargetPoints);
+  const modeled = Number(hunt?.modelTargetPoints ?? NaN);
   if (Number.isFinite(modeled)) return modeled;
-  const target = Number(hunt?.targetPoints);
+  const target = Number(hunt?.targetPoints ?? NaN);
   if (Number.isFinite(target) && !hunt?.isGeneral && !hunt?.isNew && !hunt?.areaChangedFor2027) return target;
   return null;
 }

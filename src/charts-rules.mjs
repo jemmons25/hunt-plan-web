@@ -243,7 +243,7 @@ const SPLIT_LABELS = {
   'NV-BG-BONUS': 'Big game',
   'NM-BIG-GAME-RANDOM': 'Big game',
   'UT-BONUS-LE-DEER': 'Limited-entry and once-in-a-lifetime hunts',
-  'UT-PREF-ANTLERLESS': 'Antlerless deer, antlerless elk and doe pronghorn',
+  'UT-PREF-ANTLERLESS': 'Antlerless deer, antlerless elk and doe pronghorn. 20% of the permits are kept for hunters 17 or younger',
   'WY-PREF-MOOSE-SHEEP': 'Moose and bighorn sheep; nonresident elk, deer and pronghorn',
   'WY-RANDOM': 'Drawings that don’t use points',
 };

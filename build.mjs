@@ -35,6 +35,7 @@ import { execSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { SITE } from './site.config.mjs';
 import { layout, pageHead, setRoutes } from './src/layout.mjs';
+import { withoutOurNotes } from './public/js/plain-text.js';
 import { pages, emitSections, sectionFiles } from './src/pages.mjs';
 
 const relative = process.argv.includes('--relative');
@@ -100,7 +101,7 @@ const write = (file, html, path) => {
 };
 
 const { withPreload } = await import(pathToFileURL('src/preload.mjs').href);
-for (const p of all) write(join(p.path, 'index.html'), withPreload(layout(p), p.path), p.path);
+for (const p of all) write(join(p.path, 'index.html'), withPreload(withoutOurNotes(layout(p)), p.path), p.path);
 phase('write pages');
 // Non-page files from section modules (src/pages.mjs sectionFiles), e.g. dist/deadlines/<slug>.ics. Written as is.
 for (const f of sectionFiles()) {
