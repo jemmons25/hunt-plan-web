@@ -2,6 +2,7 @@
 // Residency: localStorage hp.residency ('R' | 'NR'), unless the hunter's home state is known from the planner
 // (hp_western_profile): then it is worked out for this state, because a resident of one state is a nonresident here.
 import { api, compareHref, COMPARE_MAX, getCompare, getMe, setCompare, toast } from './lib.js';
+import { activeHunter } from './people.js';
 import { LOCAL_PROFILE, LOCAL_SETTINGS } from './western-plan-lib.js';
 import { costCard } from './cost-view.js';
 import { loadSaved, toggleSaved } from './hunt-saves.js';
@@ -13,7 +14,9 @@ const write = (k, v) => { try { localStorage.setItem(k, v); return true; } catch
 
 /** 'R' | 'NR' for one state ("MT"), or null when the visitor hasn't said. */
 export function residencyHere(st, profile, choice) {
-  const home = profile && Array.isArray(profile.hunters) && profile.hunters[0] ? profile.hunters[0].home_state : null;
+  const h = activeHunter(profile);
+  if (h && h.nonresident_alien) return 'NR';
+  const home = h ? h.home_state : null;
   if (home && st) return home === st ? 'R' : 'NR';
   return choice === 'R' || choice === 'NR' ? choice : null;
 }

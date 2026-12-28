@@ -1,11 +1,12 @@
 // The hunter's home state, animals and points for /dashboard/ and /points/. They live where the Western planner and the
-// Hunt Explorer keep them: the first hunter and the species of the planner's profile (hp_western_profile, format
+// Hunt Explorer keep them: the person being shown (people.js, the first hunter until someone else is picked) and the species of the planner's profile (hp_western_profile, format
 // WHP-PROFILE) in this browser and, when signed in, in the account (PUT /api/profile { western }).
 //
 // Reading never changes anything. A change is made on a copy of the stored profile and touches only that field, so
 // other hunters, parties, saved hunts and settings stay. A profile this version can't read is never overwritten without
 // a copy of it being kept first (BACKUP); one written by a newer version is not written at all.
-import { LOCAL_PROFILE, SAME_POINTS, pointInputs, sameNames, withPoint } from './western-plan-lib.js';
+import { activeHunter, activeIndex } from './people.js';
+import { LOCAL_PROFILE, MAX_HUNTERS, SAME_POINTS, pointInputs, sameNames, withPoint } from './western-plan-lib.js';
 
 export const BACKUP = 'hp_western_profile_backup';
 export const LOCAL_STATES = 'hp_dash_states';
@@ -31,9 +32,9 @@ export function readStored(text) {
   return { status: 'ok', profile: v };
 }
 
-/** { home, species, points } of the first hunter; every missing part reads as "not entered". */
+/** { home, species, points } of the person shown; every missing part reads as "not entered". */
 export function choicesOf(profile) {
-  const h = profile && Array.isArray(profile.hunters) && isObj(profile.hunters[0]) ? profile.hunters[0] : {};
+  const h = activeHunter(profile) || {};
   const prefs = (profile && isObj(profile.preferences) && profile.preferences) || {};
   return {
     home: /^[A-Z]{2}$/.test(h.home_state || '') ? h.home_state : '',
@@ -49,12 +50,23 @@ export const isSetUp = (c) => !!c.home && c.species.length > 0;
 /**
  * The profile with a change made: { home, species, point: { st, system, species, value } }. `species` replaces the
  * animals offered on this page and keeps any other the planner holds (doves, ducks). `blank` makes a new planner profile.
+ * People: `name` renames the person shown, `add` { id, name } puts one more in, `remove` (an id) takes one out, with their
+ * place in the planner's parties and hunts. The last person is never removed.
  */
 export function withChoices(profile, change, blank) {
   const next = profile ? copy(profile) : blank();
   if (!Array.isArray(next.hunters)) next.hunters = [];
   if (!isObj(next.hunters[0])) next.hunters[0] = blank().hunters[0];
-  const h = next.hunters[0];
+  const h = next.hunters[activeIndex(next)];
+  if (change.name) h.name = change.name;
+  if (change.add && next.hunters.length < MAX_HUNTERS) next.hunters.push({ ...blank().hunters[0], ...change.add });
+  if (change.remove && next.hunters.length > 1) {
+    const stays = (id) => id !== change.remove;
+    next.hunters = next.hunters.filter((x) => stays(x.id));
+    if (Array.isArray(next.parties)) next.parties = next.parties.map((p) => ({ ...p, hunter_ids: (p.hunter_ids || []).filter(stays) })).filter((p) => p.hunter_ids.length > 1);
+    // A hunt planned for this person alone goes too: an empty list would mean everyone.
+    if (Array.isArray(next.saved_hunts)) next.saved_hunts = next.saved_hunts.filter((s) => !(s.hunter_ids || []).length || s.hunter_ids.some(stays)).map((s) => ({ ...s, hunter_ids: (s.hunter_ids || []).filter(stays) }));
+  }
   if (change.home !== undefined) h.home_state = change.home || null;
   if (change.species) {
     if (!isObj(next.preferences)) next.preferences = blank().preferences;
@@ -85,7 +97,7 @@ export function hunterFromMyPoints(profile, states) {
   }
   if (!c.home && !Object.keys(points).length) return null;
   const home = states.find((s) => codes[s.slug] === c.home);
-  const h = (profile.hunters && profile.hunters[0]) || {};
+  const h = activeHunter(profile) || {};
   const homeState = home ? home.slug : c.home ? 'other' : null;
   return { name: typeof h.name === 'string' && h.name.trim() ? h.name.trim() : 'Me', homeState, residency: home ? 'resident' : 'nonresident', points };
 }
@@ -178,7 +190,14 @@ export function createStore(io) {
       const r = await io.account.load();
       if (!r.ok) return r;
       account = true;
-      if (r.western) stored = readStored(r.western);
+      if (r.western) {
+        stored = readStored(r.western);
+        // The hunt pages and the header read this browser's copy. An older copy of the same people is brought up to date;
+        // people entered here before signing in are left alone.
+        const here = readStored(io.get(LOCAL_PROFILE));
+        const first = (p) => p && Array.isArray(p.hunters) && p.hunters[0] && p.hunters[0].id;
+        if (stored.status === 'ok' && (here.status === 'empty' || (here.status === 'ok' && first(here.profile) && first(here.profile) === first(stored.profile)))) io.set(LOCAL_PROFILE, JSON.stringify(stored.profile));
+      }
       return { ok: true };
     },
     /** Saves here at once, and in the account soon after. onSaved({ where, ok, error }) hears about both. */

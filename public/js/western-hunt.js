@@ -247,7 +247,7 @@ export function render(el, data) {
   el.innerHTML = focusTables(`<section class="paid-panel" aria-labelledby="paid-h"><div class="pro-lock-head"><span class="pill pill-pro">Pro</span><h2 id="paid-h">Draw odds, history and harvest</h2></div>
 ${body || `<p>${NP} by ${esc(agency)}: no draw or harvest figures for this hunt in HuntPlan's data.</p>`}
 <p class="small">Odds are ${esc(agency)}'s own figures from past draws, not a promise of a tag. Confirm with the agency before applying.</p></section>`, 'Pro table');
-  mountCharts(el, model, { harvest });
+  mountCharts(el, model, { harvest, name: h.name || '', tags: h.tags && typeof h.tags.total === 'number' ? h.tags.total : null });
 }
 
 async function lock(el, r) {

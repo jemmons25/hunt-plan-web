@@ -8,6 +8,7 @@
 //   src: [source index, page], a: anchor on /<state>/draws/, dr: draw id, lp: from last season's record,
 //   se: { g: species, k: draw | general | other, n: hunts, on: hunts on this very day, from, to } for season events }
 import { daysBetween, shortDate, todayIn } from './deadlines-core.js';
+import { activeHunter } from './people.js';
 import { spellMonths } from './hunt-deadline.js';
 
 export const TYPES = [
@@ -252,7 +253,7 @@ const nextYear = (y) => (/^\d{4}$/.test(y) ? String(Number(y) + 1) : /^(\d{4})-(
  * profile = WHP-PROFILE (or null), picked = the planner's states (slugs), abbr = { UT: 'utah' }.
  */
 export function mineOf(profile, picked = [], abbr = {}, saved = []) {
-  const h = profile && Array.isArray(profile.hunters) ? profile.hunters[0] : null;
+  const h = activeHunter(profile);
   const pref = (profile && profile.preferences) || {};
   const slugs = new Set(picked);
   if (!slugs.size) for (const st of [...((pref.travel && pref.travel.states) || []), ...Object.keys((h && h.points) || {}), h && h.home_state]) if (abbr[st]) slugs.add(abbr[st]);

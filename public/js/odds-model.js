@@ -14,6 +14,7 @@
 //           rest, few, projection }
 
 import { FEW_APPLICANTS, printedRange } from './finder-core.js';
+import { activeHunter } from './people.js';
 import { levelLabel, levelOrder } from './huntpage-charts.js';
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -346,7 +347,7 @@ export const hasLine = (points) => points.filter((p) => isNum(p.value)).length >
 
 /** The points a planner profile holds for a state and animal: a number only when it is the one possible answer. */
 export function heldPoints(profile, st, matches) {
-  const mine = profile && Array.isArray(profile.hunters) && profile.hunters[0] && profile.hunters[0].points ? profile.hunters[0].points[st] : null;
+  const mine = ((activeHunter(profile) || {}).points || {})[st];
   const found = new Set();
   for (const v of Object.values(mine || {})) {
     if (isNum(v)) found.add(v);

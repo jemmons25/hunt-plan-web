@@ -6,7 +6,8 @@ import { chartCard } from './charts.js';
 import { dollars } from './costs.js';
 import { savedHunt, planLines } from './dashboard-lib.js';
 import { importOffer, loadSaved, localNote, SAVED_EVENT, toggleSaved } from './hunt-saves.js';
-import { huntPicker, publicFile } from './hunt-picker.js';
+import { huntPicker, publicFile, savedIdOf } from './hunt-picker.js';
+import { localParty } from './people-ui.js';
 import { homeSelect, openStore, savedWords } from './my-hunter-ui.js';
 import { costBar, costKey } from './compare-view.js';
 import { BUDGET_KEY, collectHunts, figure, limitWords, needsLicenseNote, pointOffers, readLimit, readSettings, yearBudget } from './budget-core.js';
@@ -57,7 +58,7 @@ async function openBudget(states, opened) {
     const records = {};
     for (const [slug, d] of Object.entries(docs)) records[d.st] = { slug, codes: Object.fromEntries(Object.entries(d.hunts).filter(([, v]) => v[1]).map(([code, v]) => [v[1], code])) };
     const people = hunters();
-    const hunts = collectHunts({ saved: [...saves.ids], planner: planner(), plans, records, hunters: people });
+    const hunts = collectHunts({ saved: [...saves.ids], who: localParty().hunts, planner: planner(), plans, records, hunters: people });
     return { ...yearBudget({ hunts, hunters: people, docs, residency, settings }), hunts, people };
   }
   /** A hunt's number and name from the public list. */
@@ -160,17 +161,6 @@ const NOT_IN = `<section class="bud-box" aria-labelledby="bud-not"><h2 id="bud-n
 
 /* ------------------------------------------------------------ the page -- */
 
-const saveHuntId = (B, state, code) => {
-  if (state !== 'oregon' && state !== 'idaho') return `w:${state}:${code}`;
-  return null;
-};
-/** Oregon and Idaho saved ids hold the list's year. */
-async function appId(state, code) {
-  const idx = await publicFile('/data/index.json');
-  const years = idx && idx.states && idx.states[state];
-  return years && years.length ? `${state}-${Math.max(...years)}-${code}` : null;
-}
-
 export async function initBudgetPage(root) {
   const states = JSON.parse(root.dataset.states);
   const B = await openBudget(states);
@@ -184,7 +174,7 @@ export async function initBudgetPage(root) {
 
   huntPicker(at('.bud-picker'), { states, label: 'Hunt number', onPick: async ({ state, code }) => {
     if (Y.hunts.some((h) => h.key === `${state}/${code}`)) return 'That hunt is already in your budget.';
-    const id = saveHuntId(B, state, code) || await appId(state, code);
+    const id = await savedIdOf(state, code);
     const r = id ? await toggleSaved(B.saves(), id) : { ok: false, error: 'That hunt could not be saved. Try again.' };
     if (!r.ok) return r.error;
     await B.need([state]);

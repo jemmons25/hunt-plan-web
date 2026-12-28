@@ -12,7 +12,8 @@ import {
 } from './lib.js';
 import { loadStateHunts, seasonText, appOddsFor, loadWesternIndex, loadWesternFinderPaid } from './hunt-data.js';
 import { fromAppHunt, fromWesternRow, isoRanges, levelOf, lineTags, parseFilters, poolsFor, westernPaidView } from './finder-core.js';
-import { closedTo, fitApp, fitWestern, needWords, pointsFor, residencyIn, systemOf } from './finder-fit.js';
+import { closedTo, fitApp, fitWestern, needWords, pointsFor, residencyIn, systemOf, withParty } from './finder-fit.js';
+import { activeParty, partyNote } from './people-ui.js';
 import { createHunterStore } from './finder-hunter.js';
 import { compareBadge, compareBars } from './finder-charts.js';
 import { splitBar } from './charts.js';
@@ -64,8 +65,8 @@ async function init(root) {
   let picks = fromLink.length ? fromLink : getCompare().map((x) => refOf(x.id)).filter((x) => x && bySlug[x.state]);
   const q = new URLSearchParams(location.search);
   const said = parseFilters(q, slugs);
-  const linkWho = ['home', 'res', 'pts', 'held'].some((k) => q.has(k)) ? { home: said.home, res: said.res === 'nonresident' ? 'nonresident' : 'resident', pts: said.pts, held: said.held } : null;
   const hunter = createHunterStore();
+  const linkWho = ['home', 'res', 'pts', 'held'].some((k) => q.has(k)) && !hunter.isOurs(said) ? { home: said.home, res: said.res === 'nonresident' ? 'nonresident' : 'resident', pts: said.pts, held: said.held } : null;
   const own = hunter.read();
   const visit = session();
   const who = { home: own.home, res: store('hp.residency') === 'NR' ? 'nonresident' : 'resident', pts: own.pts, held: own.held, age: 'adult', years: '', ...(visit && typeof visit === 'object' ? visit : {}), ...(linkWho || {}) };
@@ -89,7 +90,7 @@ async function init(root) {
       <label data-res-box>Show prices for<select data-res><option value="resident">Residents</option><option value="nonresident">Nonresidents</option></select></label>
       <label>Hunter<select data-age><option value="adult">Adult</option><option value="youth">Youth</option></select></label>
       <label data-years-box>Age<input data-years type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="–"></label></div>
-      <div class="cmp-points"></div><p class="small" data-who-note></p></section>
+      <div class="cmp-points"></div><p class="small" data-who-note></p><div data-party-note></div></section>
     <div class="cmp-body"></div>
     <details class="cmp-saved"><summary></summary><form class="cmp-save-row"><label for="cmp-name">Name this comparison</label><div class="hpk-row"><input id="cmp-name" type="text" maxlength="60" autocomplete="off" placeholder="Fall elk ideas"><button type="submit" class="btn btn-sm hp-btn-quiet">Save</button></div><p class="small" role="status" data-name-msg>Saved in this browser, on this device only.</p></form><ul class="cmp-named"></ul></details>`;
   const at = (s) => root.querySelector(s);
@@ -256,8 +257,7 @@ async function init(root) {
   function fitOf(c) {
     if (!hasPro(c)) return null;
     const pts = ptsFor(c);
-    if (c.h) return fitApp(c.F, appOddsFor(c.p.state, c.h, resFor(c), c.s.hasPoints ? Math.floor(pts || 0) : 0), c.s, resFor(c), pts);
-    return fitWestern(c.F, c.paid, c.s, resFor(c), pts);
+    return withParty(c.h ? fitApp(c.F, appOddsFor(c.p.state, c.h, resFor(c), c.s.hasPoints ? Math.floor(pts || 0) : 0), c.s, resFor(c), pts) : fitWestern(c.F, c.paid, c.s, resFor(c), pts), c.F, who, resFor(c));
   }
   const pro = (fn) => (c) => (hasPro(c) ? fn(c) : PRO);
   const PAID = [
@@ -313,11 +313,14 @@ async function init(root) {
     for (const input of root.querySelectorAll('[data-key]')) if (input !== document.activeElement) input.value = heldIn(who.held, sys[input.dataset.key], F[input.dataset.key]) || who.pts || '';
     const res = [...new Set(cols.filter((c) => c.F).map((c) => `${c.s.name}: ${resFor(c)}`))];
     at('[data-who-note]').textContent = `${who.home ? `You are priced as: ${res.join(', ')}. ` : 'Choose your home state to get the right price in each state. '}Changes here are for this page only. Your saved profile stays as it is.`;
+    at('[data-party-note]').innerHTML = partyNote(who.party, cols.filter((c) => c.F).map((c) => c.p.state));
   }
   function changeWho(change) {
     Object.assign(who, change);
     touched = true;
-    session(who);
+    who.party = null; // tried out here: one hunter
+    const { party, ...keepWho } = who;
+    session(keepWho);
     render();
   }
   whoBox.addEventListener('change', (e) => {
@@ -491,11 +494,12 @@ async function init(root) {
   // Another tab added or removed a hunt.
   addEventListener('storage', (e) => { if (e.key === 'hp_compare') { picks = getCompare().map((x) => refOf(x.id)).filter((x) => x && bySlug[x.state]); render(); } });
 
+  if (!touched) who.party = await activeParty(hunter.profile());
   await render();
   const me = await getMe();
   saves = await loadSaved();
   if (heads.lastCols && picks.length) drawHeads(heads.lastCols);
-  if (me && !touched) { const mineToo = await hunter.account(); if (mineToo && !touched) { who.home = mineToo.home || who.home; who.held = mineToo.held; render(); } }
+  if (me && !touched) { const mineToo = await hunter.account(); if (mineToo && !touched) { who.home = mineToo.home || who.home; who.held = mineToo.held; who.party = await activeParty(hunter.profile()); render(); } }
 }
 
 function residencyLines(o) {

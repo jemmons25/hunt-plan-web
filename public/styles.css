@@ -264,3 +264,11 @@ input:disabled, select:disabled { background: var(--track); }
 
 /* "Get Yours": the small link beside a points box, to the agency's own page for looking points up (js/points-links.js). */
 .get-yours { display: inline-block; font: 600 .82rem/1.3 var(--font-body); letter-spacing: normal; text-transform: none; white-space: nowrap; padding: 4px 0; }
+
+/* Which person the site shows (js/people-ui.js): only with two or more people on My Points. */
+.who-bar { background: var(--sand); border-bottom: 1px solid var(--line); font-size: .94rem; }
+.who-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding-top: 5px; padding-bottom: 5px; }
+.who-bar label { margin: 0; font-weight: 600; }
+.who-bar select { width: auto; min-width: 0; max-width: 52vw; min-height: 40px; margin: 0; padding-top: 4px; padding-bottom: 4px; }
+.who-bar a { display: inline-flex; align-items: center; min-height: 40px; margin-left: auto; font-weight: 600; }
+@media print { .who-bar { display: none; } }

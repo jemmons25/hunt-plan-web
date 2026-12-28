@@ -32,12 +32,13 @@ export function readLimit(text) {
 /**
  * Every hunt once, from all the places a hunter keeps them.
  *   saved    saved-hunt ids (account and browser)
+ *   who      { saved-hunt id: [hunter id] } from /points/; a hunt with nobody named is the first hunter's
  *   planner  the planner's saved_hunts [{ record_id, hunter_ids }]; an empty hunter_ids means every hunter
  *   plans    dashboard-lib planLines(): Five-Year Plan applications by hunter name
  *   records  { MT: { slug, codes: { <planner record id>: code } } }
  * → [{ key: "montana/410-21", state, code, year, hunters: [id], from: ['saved' | 'planner' | 'five'] }]
  */
-export function collectHunts({ saved = [], planner = [], plans = [], records = {}, hunters }) {
+export function collectHunts({ saved = [], who = {}, planner = [], plans = [], records = {}, hunters }) {
   const out = new Map();
   const first = hunters[0].id;
   const put = (ref, ids, from) => {
@@ -60,7 +61,7 @@ export function collectHunts({ saved = [], planner = [], plans = [], records = {
     const h = hunters.find((x) => x.name.toLowerCase() === String(p.hunter || '').toLowerCase());
     for (const a of p.apps) put(refOf(a.id), [h ? h.id : first], 'five');
   }
-  for (const id of saved) { const r = refOf(id); const has = r && out.get(`${r.state}/${r.code}`); put(r, has ? [] : [first], 'saved'); }
+  for (const id of saved) { const r = refOf(id); const has = r && out.get(`${r.state}/${r.code}`); const mine = (who[id] || []).filter((x) => hunters.some((h) => h.id === x)); put(r, mine.length ? mine : has ? [] : [first], 'saved'); }
   return [...out.values()];
 }
 

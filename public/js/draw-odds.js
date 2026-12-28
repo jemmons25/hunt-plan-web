@@ -4,6 +4,7 @@ import { esc, getMe } from './lib.js';
 import { loadStateList, loadWesternFinderPaid, loadWesternIndex } from './hunt-data.js';
 import { fromAppHunt, fromWesternRow, pointsProblem } from './finder-core.js';
 import { createHunterStore } from './finder-hunter.js';
+import { activeParty, partyNote } from './people-ui.js';
 import { getYoursFor } from './points-links.js';
 import { appApplicants, drawRows } from './draw-odds-app.js';
 import { pctText } from './huntpage-charts.js';
@@ -66,7 +67,7 @@ function line(r) {
 function bandsHtml(c) {
   const total = BANDS.reduce((t, b) => t + c[b.key], 0);
   const max = Math.max(1, ...BANDS.map((b) => c[b.key]));
-  const side = [c.ask ? `${hunts(c.ask)} ${c.ask === 1 ? 'needs' : 'need'} your points: type them above.` : '', c.nodraw ? `${hunts(c.nodraw)} ${c.nodraw === 1 ? 'needs' : 'need'} no drawing.` : ''].filter(Boolean).join(' ');
+  const side = [c.ask ? `${hunts(c.ask)} ${c.ask === 1 ? 'needs' : 'need'} your points: type them above.` : '', c.party ? `${hunts(c.party)} ${c.party === 1 ? 'doesn’t' : 'don’t'} take your party as it is.` : '', c.nodraw ? `${hunts(c.nodraw)} ${c.nodraw === 1 ? 'needs' : 'need'} no drawing.` : ''].filter(Boolean).join(' ');
   return `<figure class="chart do-fig"><figcaption><h2 class="chart-title">Hunts by their last draw result${f.pts !== '' ? ` at ${esc(f.pts)} ${f.pts === '1' ? 'point' : 'points'}` : ''}</h2><p class="chart-sub">${hunts(total)}. Tap a bar to list them.</p></figcaption>
 <div class="do-bands">${BANDS.map((b) => `<button type="button" data-do="band" data-v="${b.key}" data-key="band:${b.key}" aria-pressed="${band === b.key}"${c[b.key] ? '' : ' disabled'}><span class="do-band-n">${esc(b.label)}${b.key === 'none' ? `<small>${esc(b.hint)}</small>` : ''}</span><span class="do-track"><i class="b-${b.key}" style="width:${Math.round((c[b.key] / max) * 1000) / 10}%"></i></span><span class="do-band-v">${c[b.key].toLocaleString('en-US')}</span></button>`).join('')}</div>
 ${side ? `<p class="chart-note">${esc(side)}</p>` : ''}<p class="chart-note">Results of the last drawing each agency published, for ${f.home ? 'your residency in each state' : f.res === 'nonresident' ? 'nonresidents' : 'residents'}. Oregon’s are HuntPlan app estimates worked out from ODFW’s results. States with no points show the whole hunt’s result. <strong>Past results are not a promise of a tag.</strong></p></figure>`;
@@ -88,7 +89,7 @@ function readout(p) {
   return `<strong>${esc(F.name)}</strong>, ${esc(bySlug[F.slug].name)}: ${n(applicants)} applied, ${n(tags)} ${esc(tags === 1 ? tagsFor.replace('tags', 'tag') : tagsFor)}${p.r.year ? ` (${esc(p.r.year)} drawing)` : ''}. <a href="${esc(F.href || `/${F.slug}/hunts/${encodeURIComponent(F.urlCode || F.code)}/`)}">Open hunt</a>`;
 }
 function scatterHtml() {
-  const open = rows.filter((r) => !['ask', 'nodraw'].includes(r.band) || r.applicants);
+  const open = rows.filter((r) => !['ask', 'party', 'nodraw'].includes(r.band) || r.applicants);
   const s = scatterOf(open);
   points = s.points;
   if (points.length < 2) return '<p class="ox-one">Not enough hunts with both tags and applicants published to draw this chart.</p>';
@@ -125,10 +126,10 @@ function draw() {
   const locked = loaded.filter((s) => !s.entitled && !s.failed && !s.missed);
   const failed = loaded.filter((s) => s.failed || s.missed);
   rows = open.flatMap((st) => drawRows(st, f));
-  const html = [];
+  const html = [partyNote(f.party, f.states)];
   if (!f.states.length) html.push('<p class="callout">Pick one or more states to start.</p>');
   if (failed.length) html.push(`<p class="callout">${esc(failed.map((s) => s.name).join(', '))} could not be loaded. <button type="button" class="btn btn-ghost btn-sm" data-do="again">Try again</button></p>`);
-  for (const s of open.filter((x) => x.last.has(f.species))) html.push(`<p class="callout">${esc(s.name)} gave this season’s hunts new numbers. The results here are for its ${esc(s.last.get(f.species))} hunts.</p>`);
+  for (const s of open.filter((x) => x.last && x.last.has(f.species))) html.push(`<p class="callout">${esc(s.name)} gave this season’s hunts new numbers. The results here are for its ${esc(s.last.get(f.species))} hunts.</p>`);
   if (open.length) html.push(rows.length ? `${bandsHtml(countBands(rows))}${listHtml()}${scatterHtml()}` : `<p class="callout">No drawn ${esc(f.species)} hunts in ${esc(open.map((s) => s.name).join(', '))} for ${f.res === 'nonresident' ? 'a nonresident' : 'this residency'}.</p>`);
   if (locked.length) html.push(freeHtml(locked, draw.me));
   root.innerHTML = html.join('');
@@ -174,7 +175,9 @@ function readForm() {
   const t = E.pts.value.trim();
   bad = pointsProblem(t);
   sayBad();
+  const was = f;
   f = { ...f, species: E.species.value, home: /^[A-Z]{2}$/.test(who2) && who2 !== 'NR' ? who2 : '', res: who2 === 'NR' ? 'nonresident' : '', pts: bad ? '' : t && String(Number(t)), states: [...form.querySelectorAll('[name="states"]:checked')].map((c) => c.value) };
+  if (f.home !== was.home || f.res !== was.res || f.pts !== was.pts) f.party = null; // another hunter tried out here is one hunter
   sayYours();
   band = null; shown = PAGE; pick = null;
 }
@@ -203,11 +206,16 @@ function near(plot, e) {
 async function init() {
   const url = new URLSearchParams(location.search);
   const saved = store.read();
-  if (!url.has('home') && !url.has('res') && saved.home) f.home = saved.home;
-  if (!url.has('pts') && !url.has('held')) { f.pts = saved.pts; f.held = saved.held; }
+  const named = (...keys) => keys.some((k) => url.has(k));
+  const ours = named('home', 'pts', 'held') && store.isOurs(f, states.map((s) => s.abbr));
+  if (ours) f.res = '';
+  if (ours || !named('home', 'res')) f.home = saved.home || f.home;
+  if (ours || !named('pts', 'held')) { f.pts = saved.pts; f.held = saved.held; }
   if (!f.species) f.species = 'elk';
   if (!f.states.length) { const h = states.find((s) => s.abbr === f.home); f.states = [h ? h.slug : 'oregon'].filter((x) => bySlug[x]); }
   if (f.home && !states.some((s) => s.abbr === f.home)) { f.home = ''; f.res = 'nonresident'; }
+  // A link with its own hunter in it stays that one hunter's.
+  if (ours || !named('home', 'res', 'pts', 'held')) f.party = await activeParty(store.profile());
   writeForm();
   form.hidden = false;
   form.addEventListener('submit', (e) => e.preventDefault());
@@ -215,7 +223,7 @@ async function init() {
   form.addEventListener('click', (e) => {
     const b = e.target.closest('[data-do]');
     if (!b) return;
-    if (b.dataset.do === 'drop') f.held = {};
+    if (b.dataset.do === 'drop') { f.held = {}; f.party = null; }
     else f.states = b.dataset.do === 'every' ? states.map((s) => s.slug) : [];
     band = null; writeForm(); refresh();
   });

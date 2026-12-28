@@ -66,6 +66,29 @@ export function pointStates(metas = metaOf) {
   }).sort((a, b) => a.name.localeCompare(b.name));
 }
 
+// ODFW: "the average of the party's preference points", .51 rounds up and .50 down (engine/draw-rules/oregon.js).
+const OREGON_PARTY = { method: 'average_rounded', decimals: 0, half_rule: 'down' };
+const FOR_SITE = ['agency_words', 'source', 'words', 'how', 'also', 'note', 'rounding', 'points', 'last_permit_words'];
+
+/**
+ * How each state takes a party, for the browser (dist/data/w/party.json, js/people.js): the planner record's own party
+ * rule for each kind of points and each drawing without points, and the plain lines of /draw-systems/<state>/.
+ * topics = { slug: [{ t, gap? }] }. A rule the agency doesn't print stays null: nothing is worked out for it.
+ */
+export function partyData(topics, metas = metaOf) {
+  const states = {};
+  for (const s of STATES) {
+    const cross = CROSS_STATE.find((c) => c.slug === s.slug);
+    const meta = cross ? metas(s.slug) : null;
+    const slimRule = (r) => (r && Object.keys(r).length ? Object.fromEntries(Object.entries(r).filter(([k]) => !FOR_SITE.includes(k) && !/_reason$/.test(k))) : null);
+    const systems = s.slug === 'oregon'
+      ? [{ system_id: OREGON.system_id, kind: OREGON.kind, species: OREGON.applies_to.species, res: 'both', rule: OREGON_PARTY }]
+      : ((meta && meta.planner && meta.planner.point_systems) || []).filter((p) => !p.effective_from || p.effective_from <= new Date().toISOString().slice(0, 10)).map((p) => ({ system_id: p.system_id, kind: p.kind, species: (p.applies_to && p.applies_to.species) || [], res: (p.applies_to && p.applies_to.residency) || 'both', rule: slimRule(p.party_rule) }));
+    states[s.slug] = { slug: s.slug, st: s.abbr, name: s.name, agency: s.agencyShort || s.agency, systems, lines: (topics[s.slug] || []).map((l) => ({ t: l.t, ...(l.gap ? { gap: true } : {}) })) };
+  }
+  return { states };
+}
+
 /** Point rules that an agency has announced but that are not in force yet (Colorado's 2028 draws). */
 export function comingRules(states, today) {
   return states.flatMap((s) => s.systems.filter((p) => p.effective_from && p.effective_from > today).map((p) => ({ slug: s.slug, name: s.name, from: p.effective_from, text: p.agency_name, species: p.applies_to.species })));

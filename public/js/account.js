@@ -13,6 +13,7 @@ import { initPromo, initPromoOwner, promoFromUrl, promoLine } from './promo.js';
 import { hunterFromMyPoints, readWholePoints } from './my-hunter.js';
 import { readAge } from './western-plan-lib.js';
 import { getYours } from './points-links.js';
+import { forgetAccountParty } from './people-ui.js';
 
 const accountRoot = document.getElementById('account-app');
 const resetRoot = document.getElementById('reset-app');
@@ -213,6 +214,7 @@ function renderSignedIn(root, me, states) {
     const r = await api('/api/auth/logout', { method: 'POST' });
     if (!r.ok && !r.unauthorized) { e.target.disabled = false; toast(r.error || 'Could not sign out. Try again.', 'error'); return; }
     clearMe();
+    forgetAccountParty();
     location.href = '/account/';
   });
 

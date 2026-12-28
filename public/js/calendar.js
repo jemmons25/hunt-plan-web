@@ -7,6 +7,8 @@ import {
 } from './calendar-core.js';
 import { api, esc, getMe, listFrom, maybeSignedIn } from './lib.js';
 import { localSaved } from './hunt-saves.js';
+import { activeHunter, isFor } from './people.js';
+import { localParty } from './people-ui.js';
 
 const $ = (id) => document.getElementById(id);
 const NOW = new Date();
@@ -220,7 +222,9 @@ async function loadMine() {
     else note = 'The hunts saved in your account could not be read. Try again later.';
   }
   // The hunts saved in this browser are part of the calendar too, signed in or not; each hunt once.
-  const saved = await savedHunts([...new Set([...ids, ...localSaved()])]);
+  const doc = localParty();
+  const person = activeHunter(profile);
+  const saved = await savedHunts([...new Set([...ids, ...localSaved()])].filter((id) => isFor(doc.hunts[id], person && person.id)));
   const abbr = Object.fromEntries(Object.entries(D.states).map(([s, x]) => [x.abbr, s]));
   const m = mineOf(profile, (Array.isArray(settings.states) ? settings.states : []).filter((s) => D.states[s]), abbr, saved);
   mine = { m, saved, note, me, events: saved.flatMap(savedEvents) };

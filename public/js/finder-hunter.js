@@ -4,16 +4,21 @@
 // (hp_finder_points); the planner has no such box. Only the box a hunter changed is written, the rest is left alone.
 
 import { api } from './lib.js';
+import { activeHunter, activeIndex, peopleOf } from './people.js';
 import { LOCAL_PROFILE, withPoint } from './western-plan-lib.js';
 import { parsePointsKey, pointsKey } from './finder-fit.js';
 
-const LOCAL_ALL = 'hp_finder_points';
+/** Where the one number for every state is kept: the first person's in the old place, anyone else's under their own id. */
+export function allPointsKey(profile, id) {
+  const i = activeIndex(profile, id);
+  return i > 0 ? `hp_finder_points.${profile.hunters[i].id}` : 'hp_finder_points';
+}
 const readLocal = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const writeLocal = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ } };
 
-/** { home, held } from a WHP-PROFILE's first hunter. */
-export function hunterFrom(profile) {
-  const h = profile && Array.isArray(profile.hunters) ? profile.hunters[0] : null;
+/** { home, held } of the person shown (people.js) in a WHP-PROFILE. */
+export function hunterFrom(profile, id) {
+  const h = activeHunter(profile, id);
   if (!h) return null;
   const held = {};
   for (const [st, systems] of Object.entries(h.points || {})) {
@@ -28,7 +33,7 @@ export function hunterFrom(profile) {
 /** The profile with one hunter's changes made: { home } and { held: { key: '5' | '' } } ('' clears, never zero). */
 export function withHunter(profile, change) {
   const next = JSON.parse(JSON.stringify(profile));
-  const h = next.hunters[0];
+  const h = next.hunters[activeIndex(next)];
   if (change.home !== undefined) h.home_state = change.home || null;
   for (const [key, v] of Object.entries(change.held || {})) {
     const k = parsePointsKey(key);
@@ -59,9 +64,21 @@ export function createHunterStore() {
   }
 
   return {
-    read() {
-      const all = readLocal(LOCAL_ALL);
-      return { home: '', held: {}, ...(hunterFrom(profile) || {}), pts: all && /^\d{1,2}(\.\d{1,3})?$/.test(String(all.pts)) ? String(all.pts) : '' };
+    profile: () => profile,
+    read(id) {
+      const all = readLocal(allPointsKey(profile, id));
+      return { home: '', held: {}, ...(hunterFrom(profile, id) || {}), pts: all && /^\d{1,2}(\.\d{1,3})?$/.test(String(all.pts)) ? String(all.pts) : '' };
+    },
+    /**
+     * True when the hunter in a page's address is one of the people entered here. Pages write who they are for into their
+     * own address, so on a reload or the Back button it is not someone else's link: the person shown now is used.
+     * `states` = the postal codes a page can name; a home elsewhere is written as "nonresident" there.
+     */
+    isOurs(link, states = null) {
+      const flat = (w) => JSON.stringify([w.pts === '' ? '' : Number(w.pts), Object.entries(w.held || {}).filter(([, v]) => v !== '' && v !== null).map(([k, v]) => [k, Number(v)]).sort()]);
+      const people = peopleOf(profile);
+      return (people.length ? people : [{ id: undefined }]).map((p) => this.read(p.id)).some((w) => flat(w) === flat(link)
+        && (w.home === link.home || (!!states && !link.home && link.res === 'nonresident' && !!w.home && !states.includes(w.home))));
     },
     /** Signed in: the account's profile, when it has one (it is the newer truth on every device). */
     async account() {
@@ -73,8 +90,9 @@ export function createHunterStore() {
       return hunterFrom(profile);
     },
     save(change) {
-      if (change.pts !== undefined) writeLocal(LOCAL_ALL, { pts: change.pts });
+      if (change.pts !== undefined) writeLocal(allPointsKey(profile), { pts: change.pts });
       if (change.home !== undefined || change.held) queue = queue.then(() => write(change)).catch(() => {});
+      return queue; // the party's own points are read again once these are kept
     },
   };
 }
