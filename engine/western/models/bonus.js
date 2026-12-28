@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/models/bonus.js at cc841dabca1d1b10bd7c837065352476885f68ba by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/models/bonus.js at 7627c92be597c125c49fa73dfc87353b21db9880 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Bonus points: each point adds entries in a random drawing. Applicants at any level can draw; the table
 // at your level is the agency's figure. Entries follow planner.json's entries_formula when given.
 import { makeModel, splitWords, systemQuote } from './common.js';

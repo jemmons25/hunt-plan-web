@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/models/bonus_squared.js at cc841dabca1d1b10bd7c837065352476885f68ba by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/models/bonus_squared.js at 7627c92be597c125c49fa73dfc87353b21db9880 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Bonus points squared (for example Nevada, and Montana's permit drawings). Same reading as bonus; the
 // entry count squares the points as planner.json's entries_formula says.
 import { makeModel, splitWords, systemQuote } from './common.js';

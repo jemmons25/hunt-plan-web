@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/labels.js at cc841dabca1d1b10bd7c837065352476885f68ba by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/labels.js at 7627c92be597c125c49fa73dfc87353b21db9880 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Labels and wording rules shared by every planner module (PLANNER_FORMAT.md, "The rules that never change").
 
 /**

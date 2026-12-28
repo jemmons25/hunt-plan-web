@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/models/hybrid.js at cc841dabca1d1b10bd7c837065352476885f68ba by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/models/hybrid.js at 7627c92be597c125c49fa73dfc87353b21db9880 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Hybrid: part of the tags to the most points, part in a points-weighted or plain random drawing (for
 // example Utah's limited-entry 50% / 50%). The shares come from planner.json how_tags_are_split.
 import { makeModel, splitWords, systemQuote } from './common.js';

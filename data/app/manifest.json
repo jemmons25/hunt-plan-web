@@ -2,9 +2,9 @@
   "repo": "jemmons25/ORHUNTPLAN",
   "repoUrl": "https://github.com/jemmons25/ORHUNTPLAN",
   "ref": "multi-state",
-  "commit": "cc841dabca1d1b10bd7c837065352476885f68ba",
-  "syncedAt": "2026-12-27T18:08:56.111Z",
-  "contentHash": "21127dce0ac598208d4e5f0ad330bfb006ed3161fe4f7568b81293d3c5678f57",
+  "commit": "7627c92be597c125c49fa73dfc87353b21db9880",
+  "syncedAt": "2026-12-28T22:43:32.371Z",
+  "contentHash": "e0a61812b52d5fa9f6f6dd1a1ecdebf36ee02a015acedf72728c16278a579bae",
   "states": [
     {
       "slug": "idaho",
@@ -17,7 +17,7 @@
       "appVersion": "1.0.0",
       "build": "1",
       "dataVersion": "id-2026.1-step5",
-      "verifiedAt": "2026-12-27",
+      "verifiedAt": "2026-12-28",
       "huntCount": 850,
       "huntsShownInApp": 813,
       "years": [
@@ -57,13 +57,13 @@
         "sources/idaho.json",
         "states/idaho/2026.json"
       ],
-      "contentHash": "6457f2ca8d4552076361aa4e98cd784270cf8feabbdebecc580f5f1ff8d1f345",
+      "contentHash": "c76774044918c974ce057fe06a7a622f64ddbca1323f88ab6353c2e27e0095c0",
       "origin": {
         "repo": "jemmons25/ORHUNTPLAN",
         "repoUrl": "https://github.com/jemmons25/ORHUNTPLAN",
         "ref": "multi-state",
-        "commit": "cc841dabca1d1b10bd7c837065352476885f68ba",
-        "syncedAt": "2026-12-27T18:08:56.111Z"
+        "commit": "7627c92be597c125c49fa73dfc87353b21db9880",
+        "syncedAt": "2026-12-28T22:43:32.371Z"
       }
     },
     {
@@ -77,7 +77,7 @@
       "appVersion": "2.1.5",
       "build": "159",
       "dataVersion": "2027.01-odfw-2027-regulations",
-      "verifiedAt": "2026-12-27",
+      "verifiedAt": "2026-12-28",
       "huntCount": 652,
       "huntsShownInApp": 652,
       "years": [
@@ -115,13 +115,13 @@
         "sources/oregon.json",
         "states/oregon/2027.json"
       ],
-      "contentHash": "06339958dd521aae6ad51df072bf5f27c6f1f8ed633aae585aa8a903f9cff1ae",
+      "contentHash": "bfd796ee0d9f7b3f0d34778a3b85a9563b100f9b6c3d692cefe067c9ab083717",
       "origin": {
         "repo": "jemmons25/ORHUNTPLAN",
         "repoUrl": "https://github.com/jemmons25/ORHUNTPLAN",
         "ref": "multi-state",
-        "commit": "cc841dabca1d1b10bd7c837065352476885f68ba",
-        "syncedAt": "2026-12-27T18:08:56.111Z"
+        "commit": "7627c92be597c125c49fa73dfc87353b21db9880",
+        "syncedAt": "2026-12-28T22:43:32.371Z"
       }
     }
   ]

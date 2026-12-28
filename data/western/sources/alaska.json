@@ -2,12 +2,10 @@
  "slug": "alaska",
  "st": "AK",
  "app": {
-  "commit": "cc841dabca1d1b10bd7c837065352476885f68ba"
+  "commit": "7627c92be597c125c49fa73dfc87353b21db9880"
  },
- "count": 866,
- "missing": [
-  "ADF&G undersubscribed hunts page"
- ],
+ "count": 868,
+ "missing": [],
  "files": {
   "2026-2027-draw-supplement.pdf": {
    "url": "https://www.adfg.alaska.gov/static/license/huntlicense/pdfs/2026-2027-draw-supplement.pdf",
@@ -5192,6 +5190,18 @@
    "title": "ADF&G web page: Drawing Hunt FAQs (huntlicense.drawfaqs)",
    "published": "not stated",
    "retrieved": "2026-12-04T13:30:39Z"
+  },
+  "adfg_huntlicense_tier_2026-12-27.html": {
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.tier",
+   "title": "ADF&G web page: huntlicense.tier, saved again 2026-12-27 (carries the lines quoted on 2026-12-25)",
+   "published": "not stated",
+   "retrieved": "2026-12-27T16:46:05Z"
+  },
+  "adfg_huntlicense_undersubscribed_2026-12-27.html": {
+   "url": "https://www.adfg.alaska.gov/index.cfm?adfg=huntlicense.undersubscribed",
+   "title": "ADF&G web page: huntlicense.undersubscribed, saved again 2026-12-27 (carries the lines quoted on 2026-12-25)",
+   "published": "not stated",
+   "retrieved": "2026-12-27T16:46:01Z"
   },
   "bog_2007-173_nonresident_drawing_permit_allocation_policy.pdf": {
    "url": "https://www.adfg.alaska.gov/static/regulations/regprocess/gameboard/pdfs/findings/07173bog.pdf",

@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/filters.js at cc841dabca1d1b10bd7c837065352476885f68ba by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/filters.js at 7627c92be597c125c49fa73dfc87353b21db9880 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Filters 2.0: Oregon's Find Hunts filters and more, across every state at once. Each filter reads only a
 // figure the agency publishes (or a measured share, labelled). A hunt whose field is null is not treated as
 // zero: it is skipped by that filter and counted, with the reason, in `skipped`.
