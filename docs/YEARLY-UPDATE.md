@@ -35,7 +35,9 @@ The agency’s own page says when a file comes out. We only write down a release
 - [ ] **Fees.** License, application, tag and point fees, for residents and nonresidents, each from the agency’s table.
 - [ ] **Tag numbers.** They often come out weeks after the regulations. Until then the site says “Not published”.
 - [ ] **Draw results**, after the drawing. Residents and nonresidents each from their own table.
-- [ ] **Harvest report**, when it comes out. It is about last season, so keep its own year.
+- [ ] **Harvest report**, when it comes out. It is about last season, so keep its own year. The five-year lines behind
+  "Harvest by year" are read in the app repo (`state-data/_harvest_history/README.md`: Wyoming, Montana, Idaho, Nevada,
+  Washington, Alaska, Utah, Oregon, California); after a state renumbers or redraws, check its rule in `src/harvest-history.mjs`.
 - [ ] **Rules.** Weapons, youth, residency, points, reporting.
 - [ ] **Maps.** Did any unit line change?
 - [ ] Every table read twice, by two separate reads.

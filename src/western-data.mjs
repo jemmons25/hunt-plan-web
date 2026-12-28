@@ -40,6 +40,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CROSS_STATE, CROSS_STATE_SLUGS, WESTERN_SLUGS, codeSlug } from './western-slugs.mjs';
+import { historyIndex, withHarvestHistory } from './harvest-history.mjs';
 import { washingtonHarvest, washingtonIndex } from './washington-harvest.mjs';
 import { wyomingHarvest } from './wyoming-harvest.mjs';
 import { linkYears, markEnded } from './hunt-season.mjs';
@@ -244,6 +245,12 @@ export const washingtonResults = () => load('washington', 'harvest', () => {
   return doc ? washingtonIndex(doc) : null;
 });
 
+/** One state's harvest reports of the last five seasons (src/harvest-history.mjs), or null where the app repo has none. */
+export const harvestHistory = (slug) => load(slug, 'harvestHistory', () => {
+  const doc = readCache(slug, 'harvest_history.json');
+  return doc ? historyIndex(doc) : null;
+});
+
 /** Paid data for one state: { hunts: { <code>: PaidHunt }, state: StatePaid }, or null. Build use only. */
 export function westernPaid(slug) {
   if (!CROSS_STATE_SLUGS.includes(slug)) return null;
@@ -253,6 +260,8 @@ export function westernPaid(slug) {
     if (slug === 'wyoming') for (const h of Object.values(paid.hunts)) if (h.features) h.features = wyomingHarvest(h.features);
     const wa = slug === 'washington' ? washingtonResults() : null;
     if (wa) for (const h of westernState(slug).hunts) { const p = paid.hunts[h.code]; if (p && p.features) p.features = washingtonHarvest(p.features, h, wa); }
+    const history = harvestHistory(slug);
+    if (history) for (const h of westernState(slug).hunts) { const p = paid.hunts[h.code]; if (p) p.features = withHarvestHistory(p.features, h, history); }
     return { hunts: paid.hunts, state: paid.state_paid };
   });
   return v || missing(slug);

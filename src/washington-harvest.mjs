@@ -8,13 +8,15 @@
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+/** A name as the report prints it, without the unit it adds to sheep and goat hunts ("Hill - Sheep Unit 20" → "Hill"). */
+export const reportName = (s) => String(s || '').replace(/ - (Mountain Goat|Sheep) Unit [\w-]+$/, '');
 const keyOf = (id, name, species) => `${id}|${norm(name)}|${norm(species)}`;
 
 /** harvest_2025.json → Map of its records by hunt number, name and species, plus the numbers it holds. */
 export function washingtonIndex(doc) {
   const map = new Map();
   const ids = new Set();
-  for (const r of (doc && doc.records) || []) { map.set(keyOf(r.hunt_id, r.name, r.species), r); ids.add(`${r.hunt_id}|${norm(r.species)}`); }
+  for (const r of (doc && doc.records) || []) { map.set(keyOf(r.hunt_id, reportName(r.name), r.species), r); ids.add(`${r.hunt_id}|${norm(r.species)}`); }
   return { map, ids };
 }
 

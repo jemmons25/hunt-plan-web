@@ -6,6 +6,7 @@
 // agency did not publish reads "Not published", never 0. HuntPlan's own projections and worked-out percents keep
 // the app's labels so they are never mistaken for agency numbers.
 
+import { harvestYearsBlock } from './harvest-years.js';
 import { api, esc, getMe } from './lib.js';
 import { mountCharts, panelBody } from './odds-mount.js';
 import { appModel } from './odds-model.js';
@@ -230,6 +231,7 @@ export function renderHunt(el, data) {
   parts.push(historyBlock(d));
   parts.push(oldPointsBlock(d));
   parts.push(harvestBlock(d, h.harvestYear));
+  parts.push(harvestYearsBlock(d.harvestByYear));
   parts.push(agencyLineBlock(d));
   const line = d.drawOddsAgencyLine && d.drawOddsAgencyLine.line ? { file: d.drawOddsAgencyLine.file || null, page: null, line: d.drawOddsAgencyLine.line, url: d.drawOddsAgencyLine.url || null } : null;
   const model = appModel(d, { st: state === 'idaho' ? 'ID' : 'OR', year: h.drawYear ?? h.year, source: line });
