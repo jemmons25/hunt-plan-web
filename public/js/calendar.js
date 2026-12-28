@@ -178,7 +178,7 @@ function seasonsView() {
 
 function emptyHTML(all, lead = '') {
   const f = filters();
-  if (S.mine && mine && !mine.m.any) return `<div class="cal-empty"><h3>My calendar is empty</h3><p>Choose your states and species in the <a href="/plan/">Western planner</a>, or save hunts in the <a href="/hunts/">Hunt Finder</a>. Their dates show up here.</p></div>`;
+  if (S.mine && mine && !mine.m.any) return `<div class="cal-empty"><h3>My calendar is empty</h3><p>Choose your states and species in the <a href="/plan/">Application Planner</a>, or save hunts in the <a href="/hunts/">Hunt Finder</a>. Their dates show up here.</p></div>`;
   const ahead = all.map((e) => e.d).filter((d) => d >= HERE && monthOf(d) !== S.month).sort();
   const jump = S.view === 'month' && ahead.length ? ` <button type="button" class="cal-link" data-goto="${monthOf(ahead[0])}">Go to the next date, ${esc(shortDate(ahead[0]))}</button>` : '';
   if (all.length) return `<div class="cal-empty"><p>${esc(lead)}${jump}</p></div>`;

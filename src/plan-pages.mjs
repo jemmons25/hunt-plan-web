@@ -42,13 +42,13 @@ function stateCard(entry, meta) {
 function body() {
   const metas = CROSS_STATE.map((e) => [e, metaOf(e.slug)]);
   const states = metas.map(([e, m]) => ({ slug: e.slug, st: e.st.toUpperCase(), name: e.name, ready: !!m }));
-  return `${crumbs([['/', 'Home'], ['/plan/', 'Western planner']])}
-${pageHead('Western planner', 'Plan your western hunts for the next 20 years', 'Pick your states and species. See every deadline and what each hunt costs, from each agency’s own records. With Pro, see what to apply for each year and when your points reach a hunt.')}
+  return `${crumbs([['/', 'Home'], ['/plan/', 'Application Planner']])}
+${pageHead('Application Planner', 'Plan your western hunts for the next 20 years', 'Pick your states and species. See every deadline and what each hunt costs, from each agency’s own records. With Pro, see what to apply for each year and when your points reach a hunt.')}
 <section class="section section-tight"><div class="wrap">
   <div id="western-plan" data-states='${esc(JSON.stringify(states))}'>
     <div class="empty-state">
       <h2>The planner needs JavaScript</h2>
-      <p>The Western planner runs in your browser. Turn on JavaScript to enter your hunters and points and build a plan. Your entries stay in this browser, and in your account when you <a href="/account/">sign in</a>.</p>
+      <p>The Application Planner runs in your browser. Turn on JavaScript to enter your hunters and points and build a plan. Your entries stay in this browser, and in your account when you <a href="/account/">sign in</a>.</p>
     </div>
     ${planPreview()}
   </div>
@@ -71,7 +71,7 @@ ${pageHead('Western planner', 'Plan your western hunts for the next 20 years', '
 export function pages() {
   return [{
     path: 'plan/',
-    title: 'Western planner: a 20-year hunt plan across the western states',
+    title: 'Application Planner: a 20-year hunt plan across the western states',
     description: 'Plan western hunting applications across Alaska, Arizona, California, Colorado, Idaho, Montana, Nevada, New Mexico, Utah, Washington and Wyoming: points in every state, deadlines, costs and same-year rules from each agency.',
     body: body(),
     bodyClass: 'western-plan',

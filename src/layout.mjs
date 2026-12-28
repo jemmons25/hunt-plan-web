@@ -2,7 +2,7 @@ import { SITE } from '../site.config.mjs';
 import { LIVE_STATES } from './states.mjs';
 import { CROSS_STATE } from './western-slugs.mjs';
 import { esc, DISCLAIMER, disclaimerBlock, jsonLd, breadcrumbJsonLdFor, crumbsFor, pageHead } from './hunt-html.mjs';
-import { headerNav, themePick } from './nav.mjs';
+import { headerNav, stepsFor, themePick } from './nav.mjs';
 
 // Pure helpers live in src/hunt-html.mjs (also used by the western hunt-page Function); re-exported here.
 export { esc, DISCLAIMER, disclaimerBlock, jsonLd, pageHead };
@@ -65,6 +65,7 @@ export function layout({ path, title, description, body, bodyClass = '', noindex
     ? '<meta name="robots" content="noindex">'
     : `<link rel="canonical" href="${esc(canonical)}">`;
   const nav = headerNav('/' + path, has);
+  const steps = stepsFor('/' + path, has);
   const extraCss = [...new Set(styles)]
     .filter((h) => typeof h === 'string' && /^\/[\w./-]+\.css$/.test(h) && h !== '/styles.css' && h !== '/theme.css')
     .map((h) => `<link rel="stylesheet" href="${esc(h)}">`)
@@ -115,7 +116,7 @@ ${path === '' ? homeJsonLd(desc) : ''}
   </div>
 </header>
 <main id="main">
-${body}
+${steps.top}${body}${steps.end}
 </main>
 <footer class="site-footer" id="footer">
   <div class="wrap">

@@ -514,9 +514,9 @@ export function faqItems() {
     );
     add(
       G,
-      'What is the Western planner?',
-      `<p>The <a href="/plan/">Western planner</a> plans your hunting applications across the western states. Enter the hunters in your party, where you live and your points in every state. It shows what to apply for this year, the hunts your points reach in 2 to 5 years, and what to keep building toward in years 6 to 20, with every deadline and what it costs.</p><p>Free: deadlines, costs, point systems, point-only purchases, same-year rules and hunts that fit your weapons, months and species. Pro: draw chances at your points, years until your points reach a hunt, earlier years’ results and a full plan that picks what to apply for each year. Your entries stay in your browser, and in your account when you sign in.</p>`,
-      'From the Western planner page.'
+      'What is the Application Planner?',
+      `<p>The <a href="/plan/">Application Planner</a> plans your hunting applications across the western states. Enter the hunters in your party, where you live and your points in every state. It shows what to apply for this year, the hunts your points reach in 2 to 5 years, and what to keep building toward in years 6 to 20, with every deadline and what it costs.</p><p>Free: deadlines, costs, point systems, point-only purchases, same-year rules and hunts that fit your weapons, months and species. Pro: draw chances at your points, years until your points reach a hunt, earlier years’ results and a full plan that picks what to apply for each year. Your entries stay in your browser, and in your account when you sign in.</p>`,
+      'From the Application Planner page.'
     );
     add(
       G,
@@ -618,7 +618,7 @@ function faqPage() {
   return {
     path: 'faq/',
     title: 'HuntPlan FAQ: Western States, Points, Deadlines and Draw Odds',
-    description: 'Answers about the western states on HuntPlan, the Western planner, draw deadlines, “Worked out by HuntPlan” and “Not published” odds, plus preference points, Oregon Premium Hunts, Idaho waiting periods, groups and nonresidents.',
+    description: 'Answers about the western states on HuntPlan, the Application Planner, draw deadlines, “Worked out by HuntPlan” and “Not published” odds, plus preference points, Oregon Premium Hunts, Idaho waiting periods, groups and nonresidents.',
     body: `${ld}
 ${crumbs([['/', 'Home'], ['/learn/', 'Learn'], ['/faq/', 'FAQ']])}
 ${pageHead('Learn', 'Frequently asked questions', 'State answers are the HuntPlan apps’ own text or a count of the records HuntPlan holds. Always confirm with the state wildlife agency before applying.')}

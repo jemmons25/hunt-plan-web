@@ -835,7 +835,7 @@ ${glance}
   <aside class="side">
     <div class="side-card"><h3>Actions</h3>
       ${h.current === false ? '' : `<a href="/hunts/?state=${esc(meta.slug)}&amp;code=${encodeURIComponent(h.code)}">Open in Hunt Finder</a>
-      `}<a href="/plan/">Open the Western planner</a>
+      `}<a href="/plan/">Open the Application Planner</a>
       ${agencySrc ? `<a href="${esc(agencySrc.url)}" rel="noopener">Open agency source</a>` : ''}
     </div>
     <div class="side-card"><h3>${esc(meta.name)}</h3>${speciesHref ? `<a href="${esc(speciesHref)}">${esc(meta.name)} ${esc(inWords(sp))} hunts</a>` : ''}<a href="/${esc(meta.slug)}/hunts/">All ${esc(meta.name)} hunts</a>${hasRoute(site, `/${meta.slug}/draws/`) ? `<a href="/${esc(meta.slug)}/draws/">${esc(meta.name)} draws</a>` : ''}${stateHref ? `<a href="${stateHref}">${esc(meta.name)} overview →</a>` : ''}<a href="/data-status/">Data status</a></div>

@@ -87,10 +87,12 @@ function dashboardBody(today) {
 export function pointCard(s) {
   return `<article class="pts-card${s.hasPoints ? '' : ' is-none'}" id="${esc(s.slug)}" data-slug="${esc(s.slug)}">
     <div class="pts-head"><h2>${esc(s.name)}</h2>${getYours(s.slug)}<span class="pill ${s.hasPoints ? 'pill-points' : 'pill-random'}">${s.hasPoints ? 'Uses points' : 'No points'}</span></div>
+    <div class="pts-body" id="pts-${esc(s.slug)}">
     <p class="pts-rule">${esc(s.rule)}</p>
     ${s.hasPoints ? '<div data-boxes></div>' : `<p class="small">${esc(s.name)} does not save points from year to year, so there are none to enter. Keep the hunts and units you like here.</p>`}
     <div class="keep" data-keep></div>
     <p class="small">${s.hasPoints ? 'Your official balance is in your account with ' : 'Official rules: '}<a href="${esc(s.url)}" rel="noopener">${esc(s.agency)}</a>.</p>
+    </div>
   </article>`;
 }
 
@@ -105,6 +107,7 @@ function pointsBody() {
     <div id="people" class="pts-anchor"></div>
     <div id="pts-form" class="dash-card pts-you" hidden></div>
     <p id="pts-status" class="pts-status small" role="status" aria-live="polite"></p>
+    <div class="pts-open" id="pts-open" hidden><h2>Your states</h2><p>Open each state where you have points.</p><button type="button" class="btn btn-sm btn-ghost btn-ghost-dark" id="pts-all" aria-pressed="false">Open every state</button></div>
     <div class="pts-grid">${withPoints.map(pointCard).join('')}</div>
     <h2 class="h-sub" id="no-points">States with no points</h2>
     <div class="pts-grid">${none.map(pointCard).join('')}</div>
