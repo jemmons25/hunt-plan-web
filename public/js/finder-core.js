@@ -279,6 +279,7 @@ export function fromAppHunt(h, state) {
     closedNR,
     open: { R: h.residency !== 'nonresident', NR: h.residency === 'resident' || closedNR === true || h.nrNote ? false : true },
     youth: typeof d.isYouth === 'boolean' ? d.isYouth : null,
+    ...appYouth(h, d, state.slug),
     how: { R: null, NR: null },
     say: { R: null, NR: null },
     limits: appLimits(d),
@@ -297,6 +298,26 @@ export function fromAppHunt(h, state) {
     href: null,
     raw: h,
   };
+}
+
+// The ages the agency prints for every youth-only big game hunt in its rules, for the two app packs (their records hold none):
+// 27_BG_regs.pdf page 22, "Youth Specific Regulations"; Idaho's 2026 big game rules, "Youth Only" hunts.
+const APP_YOUTH_AGES = { oregon: [12, 17], idaho: [10, 17] };
+/** What a youth finds in an app-pack hunt: { youthKind, ages, first } (see YOUTH_OPTIONS). */
+function appYouth(h, d, slug) {
+  const youthKind = d.isYouth === true ? 'only' : /\([^)]*youth[^)]*\)/i.test(String(d.seasonDatesText || '')) ? 'days' : null;
+  return { youthKind, ages: youthKind === 'only' ? APP_YOUTH_AGES[slug] || null : null, first: slug === 'oregon' && firstTimeYouth(h, d) };
+}
+/**
+ * Does the hunt meet ODFW's printed minimum for a "First Time" youth tag (27_BG_regs.pdf page 22)? "Buck Deer (100 series):
+ * at least 201 tags; Elk (200 series) antlerless only: at least 51 tags; Antlerless deer (600 series): at least 51 tags."
+ */
+export function firstTimeYouth(h, d = h.details || {}) {
+  const series = String(d.series || '');
+  if (d.isControlled !== true || !isNum(h.tags)) return false;
+  if (series === '100') return h.tags >= 201;
+  if (series === '200') return h.tags >= 51 && /^one antlerless elk/i.test(String(h.bagLimit || d.bagLimit || ''));
+  return series === '600' && h.tags >= 51;
 }
 
 /** Limits the app's own record prints on a hunt: "(Youth hunt only)" in the dates, or tags kept for outfitters. */
@@ -400,6 +421,9 @@ export function fromWesternRow(row, index, state, { twin = false } = {}) {
     closedNR,
     open: { R: open.R === undefined ? true : open.R, NR: open.NR === undefined ? null : open.NR },
     youth: typeof row.youthOnly === 'boolean' ? row.youthOnly : null,
+    youthKind: row.youthOnly === true ? 'only' : row.yd ? 'days' : null,
+    ages: Array.isArray(row.ya) ? row.ya : null,
+    first: false,
     how: { R: (row.how && row.how[0]) ?? null, NR: (row.how && row.how[1]) ?? null },
     say: { R: (row.say && row.say[0]) ?? null, NR: (row.say && row.say[1]) ?? null },
     limits: Array.isArray(row.lim) ? row.lim : [],
@@ -629,7 +653,21 @@ export const notListed = (groups, states) => Object.entries(NOT_LISTED).filter((
 
 export const RES_OPTIONS = { resident: 'Resident', nonresident: 'Open to nonresidents', 'closed-nr': 'Closed to nonresidents' };
 export const KIND_OPTIONS = { draw: 'Drawn hunts', general: 'General season / over the counter', other: 'Other permits (registration, Tier II, …)' };
-export const YOUTH_OPTIONS = { all: 'Show youth-only hunts too', only: 'Youth hunts only', exclude: 'Leave out youth-only hunts' };
+export const YOUTH_OPTIONS = { any: 'Every youth hunt', only: 'Youth-only hunts', days: 'Regular hunts with youth days', first: 'Oregon First Time Youth tag hunts', all: 'Adult and youth hunts together', exclude: 'Leave out youth-only hunts' };
+/** The choices that show a youth's hunts and nothing else: what /youth/hunts/ offers, and where a hunter's age is asked. */
+export const YOUTH_VIEWS = ['any', 'only', 'days', 'first'];
+/**
+ * Does a hunt belong under a youth choice? `youthKind`: "only" (youth-only hunt), "days" (a wider hunt that sets days or
+ * dates aside for youth, alone or with veterans and military) or null. True, false, or null when the agency files don't say.
+ */
+export function youthFits(F, v) {
+  if (v === 'all') return true;
+  if (v === 'quiet') return F.youth !== true;
+  if (v === 'any') return !!F.youthKind;
+  if (v === 'days') return F.youthKind === 'days';
+  if (v === 'first') return F.first === true;
+  return F.youth === null ? null : v === 'only' ? F.youth : !F.youth;
+}
 export const DEADLINE_OPTIONS = { 30: 'Deadline in the next 30 days', 60: 'Deadline in the next 60 days', 90: 'Deadline in the next 90 days' };
 export const TROPHY_OPTIONS = { any: 'Any agency trophy or quality figure', designation: 'Agency quality or trophy designation' };
 export const SORTS = { code: 'Hunt code', name: 'Hunt name', season: 'Season start', tags: 'Most tags', nrtags: 'Most nonresident tags', species: 'Species', state: 'State', deadline: 'Next deadline', chance: 'Best draw chance', points: 'Best use of my points', harvest: 'Highest harvest success', public: 'Most public land' };
@@ -642,7 +680,7 @@ export const PAID_FILTERS = ['strategy', 'fit', 'drew', 'minChance', 'maxPtsNeed
 /** Defaults; list filters are arrays. */
 export function emptyFilters() {
   return { cat: '', land: '', wait: '', minDays: '', grade: '', rep: {}, code: '', states: [], species: '', weapons: [], res: '', unit: '', months: [], kind: '', minTags: '', maxTags: '', minNRTags: '', youth: '', deadline: '', unpublished: false,
-    home: '', held: {}, bag: '', alone: false, apart: false, strategy: '', fit: '', drew: '', nodraw: false, ym: '', pts: '', minChance: '', maxPtsNeeded: '', minHarvest: '', minPublic: '', trophy: '', sort: 'code', dir: '' };
+    home: '', held: {}, bag: '', alone: false, apart: false, strategy: '', fit: '', drew: '', nodraw: false, ym: '', age: '', pts: '', minChance: '', maxPtsNeeded: '', minHarvest: '', minPublic: '', trophy: '', sort: 'code', dir: '' };
 }
 
 /** One limit for every points box on the site, the one My Points uses. No agency's table goes past it. */
@@ -697,6 +735,7 @@ export function parseFilters(params, states = []) {
   f.maxTags = numStr(get('maxTags'));
   f.minNRTags = numStr(get('minNRTags'));
   f.youth = YOUTH_OPTIONS[get('youth')] ? get('youth') : '';
+  f.age = numStr(get('age'), 17);
   f.deadline = DEADLINE_OPTIONS[get('deadline')] ? get('deadline') : '';
   f.unpublished = get('unpublished') === '1';
   f.home = /^[A-Z]{2}$/.test(get('home')) ? get('home') : '';
@@ -811,7 +850,14 @@ export const FILTER_TESTS = [
     const by = lineTags(F, 2);
     return by.length ? by.some((n) => n >= Number(v)) : SKIP('No nonresident tag number published');
   }],
-  ['youth', 'Youth', (F, v) => (v === 'all' ? true : v === 'quiet' ? F.youth !== true : F.youth === null ? SKIP('The agency files do not say whether it is youth-only') : v === 'only' ? F.youth : !F.youth)],
+  ['youth', 'Youth', (F, v) => youthFits(F, v) ?? SKIP('The agency files do not say whether it is youth-only')],
+  // Asked only beside a youth choice: the ages printed for youth hunts say nothing about the others.
+  ['age', 'Hunter’s age', (F, v, f) => {
+    if (!YOUTH_VIEWS.includes(f.youth)) return true;
+    const [min, max] = f.youth === 'first' ? [12, 17] : F.ages || [null, null];
+    if (min === null && max === null) return SKIP('No youth ages loaded for this hunt');
+    return (min === null || Number(v) >= min) && (max === null || Number(v) <= max);
+  }],
   ['deadline', 'Deadline', (F, v, f, ctx) => {
     const ds = deadlinesFor(F, ctx.res && f.home ? ctx.res(F) : f.res === 'resident' ? 'resident' : f.res ? 'nonresident' : '');
     if (!ds.length) return SKIP('No application deadline printed for this hunt');

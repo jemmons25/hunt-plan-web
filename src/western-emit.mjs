@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import * as lib from './western-data.mjs';
 import { WESTERN_SHARD_SIZE, shardName } from './western-slugs.mjs';
 import { HUNT_FINDER_FIELDS, withheldForPro } from './western-fields.mjs';
-import { finderDeadlines, finderPaidRow, finderYouth } from './finder-emit.mjs';
+import { finderDeadlines, finderPaidRow, finderYouth, finderYouthAges, finderYouthDays } from './finder-emit.mjs';
 import { finderHunter, finderSystems } from './finder-rules.mjs';
 import { cancelledOf, huntSeasons, obtainOf, seasonNote } from './hunt-season.mjs';
 import { obtainWay } from '../public/js/hunt-terms.js';
@@ -223,6 +223,8 @@ export function huntFinderRow(h, drawsById = new Map(), { st = h.st, planner = n
     year: h.year,
     current: h.current,
     youthOnly: finderYouth(h),
+    ...(finderYouthAges(h) ? { ya: finderYouthAges(h) } : {}),
+    ...(finderYouthDays(h) ? { yd: 1 } : {}),
     open,
     ...(dueOf(h) && !off && !own ? { due: dueOf(h) } : {}),
     ...(!own && !off && ['R', 'NR'].some((r) => obtainOf(h, r)) ? { nd: obtainOf(h, 'NR') ? 'NR' : 'R' } : {}), // no drawing for these hunters

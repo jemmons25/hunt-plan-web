@@ -4,8 +4,8 @@ export const SEARCHES = 'hp.searches';
 export const SEARCHES_MAX = 30;
 const NAME_MAX = 80;
 const isCount = (n) => Number.isInteger(n) && n >= 0;
-/** Only this site's two search pages: a changed entry in storage can never become another link. */
-const goodUrl = (u) => typeof u === 'string' && u.length <= 2000 && /^\/(?:search|hunts)\/(?:\?[^\s<>"']*)?$/.test(u);
+/** Only this site's own search pages: a changed entry in storage can never become another link. */
+const goodUrl = (u) => typeof u === 'string' && u.length <= 2000 && /^\/(?:search|hunts|youth\/hunts)\/(?:\?[^\s<>"']*)?$/.test(u);
 const clean = (s) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, NAME_MAX);
 
 /** [{ id, name, url, n, at, last }]: `n` hunts on the day it was saved (`at`), `last` when it was run again. */

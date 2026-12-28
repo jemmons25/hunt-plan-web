@@ -221,7 +221,7 @@ function partyEditor(view, { weapons = false } = {}) {
     ${pts ? `<div class="tool-points">${species.map((sp) => `<label><span>${esc(sp)}</span><input type="number" inputmode="numeric" min="0" max="40" step="1" data-p="${esc(keys[sp])}" value="${esc(h.points?.[keys[sp]] ?? '')}" aria-label="${esc(h.name)} ${esc(sp)} points"></label>`).join('')}</div>` : ''}
     ${pts ? `<div class="tool-youth"><label class="tool-inline"><input type="checkbox" data-h="youthHunter"${h.youthHunter ? ' checked' : ''}> Youth hunter</label>
       <label>Age <input type="number" min="0" max="99" data-h="age" value="${esc(h.age ?? '')}" aria-label="${esc(h.name)} age"></label>
-      <label>Mentor points <input type="number" min="0" max="6" data-h="mentorPoints" value="${esc(h.mentorPoints ?? '')}" aria-label="${esc(h.name)} mentor points"></label></div>` : ''}
+      <label>Mentor points <input type="number" min="0" max="7" data-h="mentorPoints" value="${esc(h.mentorPoints ?? '')}" aria-label="${esc(h.name)} mentor points"></label></div>` : ''}
     ${weapons ? `<div class="tool-weapons" role="group" aria-label="${esc(h.name)} weapons">${['Rifle', 'Archery', 'Muzzleloader'].map((w) => `<label class="tool-inline"><input type="checkbox" data-w="${w}"${(h.weaponPreferences || []).includes(w) ? ' checked' : ''}> ${w}</label>`).join('')}</div>` : ''}
   </fieldset>`).join('');
   return `<details class="tool-party" open><summary>Hunter party (${view.hunters.filter((h) => h.selected).length} applying)</summary>

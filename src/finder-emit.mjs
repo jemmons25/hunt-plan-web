@@ -24,6 +24,7 @@
 
 import { measuredPublicShare, westernGrades, westernReports } from './finder-reports.mjs';
 import { agencyName } from './western-agency.mjs';
+import { groupWords, rowOnly, seasonRows } from '../public/js/hunt-terms.js';
 
 const RES = { R: 'R', NR: 'NR' };
 
@@ -100,6 +101,23 @@ export function finderYouth(hunt) {
   const f = hunt.features;
   if ((y && y.youth_only === true) || (f && f.youth_only === true)) return true;
   return y || f ? false : null;
+}
+
+/**
+ * Is it a wider hunt that sets days or dates aside for youth: a season row the agency labels youth, or days it keeps for
+ * "youth, veterans and active military", or a party that must have a junior in it (California)? Reads the agency's own words. False for a youth-only hunt, which has its own mark.
+ */
+export function finderYouthDays(hunt) {
+  if (finderYouth(hunt) === true) return false;
+  // Wyoming's pheasant areas only point to the youth hunt ("Refer to Section 7"), which is a record of its own.
+  const youthRow = (r) => rowOnly(r) === 'youth' && !/refer to section/i.test(JSON.stringify(r));
+  return seasonRows(hunt).some(youthRow) || /youth/i.test(groupWords(hunt) || '') || /\byouths?\b|\bjunior req/i.test(String(hunt.name || ''));
+}
+/** [youngest, oldest] age the agency prints for a youth hunt (null where it prints none), or null. */
+export function finderYouthAges(hunt) {
+  const { min_age: a, max_age: b } = hunt.youth || {};
+  const n = (v) => (Number.isFinite(v) ? v : null);
+  return finderYouth(hunt) === true && (n(a) !== null || n(b) !== null) ? [n(a), n(b)] : null;
 }
 
 const dateOf = (x) => (x && typeof x === 'object' && typeof x.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.date) ? x.date : null);
