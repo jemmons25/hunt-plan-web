@@ -76,3 +76,4 @@
   .dash-dates li { grid-template-columns: minmax(0, 1fr) auto; }
   .dash-dates li > :first-child { grid-column: 1 / -1; }
 }
+.pts-kind { margin: 14px 0 8px; font-size: 1rem; }

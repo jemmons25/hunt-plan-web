@@ -1,5 +1,7 @@
 // Rules and glossary for the cross-state slugs (src/western-data.mjs crossStateSlugs(): the 10 new western states
-// and Idaho), built from each state's imported regulations.json and glossary.json (docs/WESTERN-DATA.md).
+// and Idaho), built from each state's imported regulations.json and glossary.json (docs/WESTERN-DATA.md), and rules
+// for Oregon, from its own booklet file (src/oregon-rules.mjs). Oregon has no /oregon/glossary/: its words are in its
+// guide (/oregon/guide/words/).
 //
 //   /<slug>/rules/                    the state's regulations grouped by HuntPlan topic, resident / nonresident
 //                                     lists, and a search box (public/js/rules-search.js, works without JS: the
@@ -8,7 +10,7 @@
 //                                     booklet, page and source. Long topics are split into pages of ≤ PAGE_TEXT
 //                                     characters of agency text (and ≤ PAGE_RECORDS sections).
 //   /<slug>/glossary/                 every glossary term: the agency's definition first, then HuntPlan's plain words
-//   /rules/                           hub: every state's rules and glossary (Oregon links to its guide pages)
+//   /rules/                           hub: every state's rules and glossary (Oregon's glossary link goes to its guide)
 //   /glossary/ and /glossary/<letter>/ every term across states, grouped by term; each state's own definition,
 //                                     never merged
 //   dist/data/w/<slug>/rules-index.json  public search index (emit(), called by build.mjs through src/pages.mjs)
@@ -25,6 +27,7 @@ import { dirname, join } from 'node:path';
 import { esc, pageHead, crumbs, disclaimerBlock, hasRoute } from './layout.mjs';
 import { crossStateSlugs, westernState } from './western-data.mjs';
 import { CROSS_STATE, codeSlug } from './western-slugs.mjs';
+import { oregonRegulations } from './oregon-rules.mjs';
 import { agencyName } from './western-agency.mjs';
 import { RULES_CHART_ASSETS, rulesMatrix, subjectBars, subjectsOf } from './charts-rules.mjs';
 
@@ -39,7 +42,19 @@ const arr = (v) => (Array.isArray(v) ? v : []);
 const str = (v) => (v == null ? '' : String(v));
 const plural = (n, w, many = `${w}s`) => `${Number(n).toLocaleString('en-US')} ${n === 1 ? w : many}`;
 const isPublicUrl = (u) => /^https?:\/\//i.test(str(u)) && !/github\.com|githubusercontent\.com/i.test(str(u));
-const nameOf = (slug) => (CROSS_STATE.find((s) => s.slug === slug) || {}).name || slug;
+const OREGON = 'oregon';
+const nameOf = (slug) => (slug === OREGON ? 'Oregon' : (CROSS_STATE.find((s) => s.slug === slug) || {}).name || slug);
+/** Every state with rules pages, Oregon first. */
+export const rulesSlugs = () => [...(oregonRegulations() ? [OREGON] : []), ...crossStateSlugs()];
+const glossaryHref = (slug) => (slug === OREGON ? '/oregon/guide/words/' : `/${slug}/glossary/`);
+const glossaryName = (slug) => (slug === OREGON ? 'Oregon: words you will see' : `${nameOf(slug)} glossary`);
+
+/** The records behind one state's rules pages: { st, name, manifest, regulations, glossary } or null. */
+function rulesSource(slug) {
+  if (slug !== OREGON) return westernState(slug);
+  const d = oregonRegulations();
+  return d && { st: 'or', name: 'Oregon', manifest: { agency: d.agency }, regulations: d.records, glossary: [] };
+}
 
 // ---------------------------------------------------------------------------
 // Model: one state's rules filed by topic and paginated. Pure (no HTML), shared by pages, emit and tests.
@@ -60,7 +75,7 @@ const models = new Map();
  *  byId: Map(id → { topic, page, anchor }) } or null when the cache is missing. */
 export function rulesModel(slug) {
   if (models.has(slug)) return models.get(slug);
-  const st = westernState(slug);
+  const st = rulesSource(slug);
   let m = null;
   if (st) {
     const topicSlug = uniqueSlugger();
@@ -158,7 +173,7 @@ export function rulesIndex(slug) {
 /** Writes dist/data/w/<slug>/rules-index.json for every state with data. Returns the number of files written. */
 export function emit(out) {
   let n = 0;
-  for (const slug of crossStateSlugs()) {
+  for (const slug of rulesSlugs()) {
     const idx = rulesIndex(slug);
     if (!idx) continue;
     const file = join(out, 'data', 'w', slug, 'rules-index.json');
@@ -263,7 +278,7 @@ function topicPages(m) {
         styles: [RULES_CSS, '/hunts.css'],
         body: `${crumbsFor([...base, [`/${t.pages[0].path}`, t.label], ...(many ? [[`/${p.path}`, `Page ${p.n}`]] : [])])}
 ${pageHead(`${esc(m.name)} rules · HuntPlan topic`, esc(t.label[0].toUpperCase() + t.label.slice(1)), `${plural(t.records.length, 'section')} from the ${esc(m.agency || 'agency')}’s ${esc(yearText(m))} regulations${many ? `, split over ${t.pages.length} pages` : ''}. Each section is the agency’s text, word for word.`)}
-${wrap(`<p class="small rules-note">${esc(LABELS_NOTE)} Each section is filed under the first topic HuntPlan gave it; its other topics are listed under it. <a href="/${m.slug}/rules/">All ${esc(m.name)} topics and search</a> · <a href="/${m.slug}/glossary/">${esc(m.name)} glossary</a></p>
+${wrap(`<p class="small rules-note">${esc(LABELS_NOTE)} Each section is filed under the first topic HuntPlan gave it; its other topics are listed under it. <a href="/${m.slug}/rules/">All ${esc(m.name)} topics and search</a> · <a href="${glossaryHref(m.slug)}">${esc(glossaryName(m.slug))}</a></p>
 ${resFilter(`res-${t.slug}-${p.n}`)}
 ${pager}
 ${many ? `<p class="small">This page: “${vb(first.section)}” to “${vb(last.section)}”.</p>` : ''}
@@ -331,7 +346,7 @@ function indexPage(slug) {
     description: `Every ${name} hunting regulation section HuntPlan holds (${plural(m.records.length, 'section')}), grouped by topic, with resident and nonresident lists and search. The ${m.agency || 'agency'}’s own words.`,
     styles: [RULES_CSS, '/hunts.css', '/learn.css'],
     body: `${crumbsFor(head)}
-${pageHead(`${esc(name)} · Rules`, `${esc(name)} hunting rules`, `${plural(m.records.length, 'section')} of the ${esc(m.agency || 'agency')}’s ${esc(yearText(m))} regulations, in the agency’s own words, grouped by topic.`)}
+${pageHead(`${esc(name)} · Rules`, `${esc(name)} hunting rules`, `${plural(m.records.length, 'section')} of the ${esc(m.agency || 'agency')}’s ${esc(yearText(m))} regulations, in the agency’s own words, grouped by topic.${slug === OREGON ? ` From ODFW’s big game booklet. The game bird and furbearer booklets aren’t loaded yet.` : ''}`)}
 ${RULES_CHART_ASSETS}
 ${wrap(`<form class="rules-search" id="rules-search" data-slug="${esc(slug)}" data-index="/data/w/${esc(slug)}/rules-index.json" role="search" hidden>
 <h2 class="h-sub">Search ${esc(name)} rules</h2>
@@ -351,7 +366,7 @@ ${subjectBars(m)}
 ${nrOnly.length ? sectionLinks(m, nrOnly) : '<p>HuntPlan labelled no section as nonresident only. Sections for everyone apply to nonresidents too.</p>'}
 <h2 class="h-sub" id="residents">Sections for residents only (${rOnly.length})</h2>
 ${rOnly.length ? sectionLinks(m, rOnly) : '<p>HuntPlan labelled no section as resident only. Sections for everyone apply to residents too.</p>'}
-<p>${hasRoute(`/draw-systems/${slug}/`) ? `<a href="/draw-systems/${slug}/">How the ${esc(name)} draw works →</a> · ` : ''}<a href="/${slug}/glossary/">${esc(name)} glossary →</a> · <a href="/rules/">Rules for other states</a></p>
+<p>${hasRoute(`/draw-systems/${slug}/`) ? `<a href="/draw-systems/${slug}/">How the ${esc(name)} draw works →</a> · ` : ''}<a href="${glossaryHref(slug)}">${esc(glossaryName(slug))} →</a> · ${slug === OREGON ? '<a href="/oregon/guide/regulations/">Short rule notes from the Oregon guide →</a> · ' : ''}<a href="/rules/">Rules for other states</a></p>
 <p class="small rules-note">${esc(LABELS_NOTE)} The subjects that gather the topics are HuntPlan’s too.</p>`)}
 <script type="module" src="/js/rules-search.js"></script>`,
   };
@@ -425,8 +440,6 @@ ${wrap(`<p class="small">${defined} of ${entries.length} terms have a definition
 
 // Cross-state hubs ------------------------------------------------------------
 
-const OREGON = { slug: 'oregon', name: 'Oregon' };
-
 function rulesHub(slugs) {
   const cards = slugs
     .map((slug) => {
@@ -439,7 +452,8 @@ function rulesHub(slugs) {
       }</div>`;
     })
     .join('');
-  const or = `<div class="learn-state"><h3>${OREGON.name}</h3><p class="small">From the OR HuntPlan app’s guide</p><ul class="learn-links"><li><a href="/oregon/guide/regulations/">Regulation notes</a></li><li><a href="/oregon/guide/words/">Words you will see</a></li><li><a href="/oregon/guide/">Oregon guide</a></li></ul></div>`;
+  const orRules = rulesModel(OREGON);
+  const or = `<div class="learn-state"><h3>Oregon</h3>${orRules ? `<p class="small">${esc(orRules.agency)} · ${esc(yearText(orRules))}</p>` : ''}<ul class="learn-links">${orRules ? `<li><a href="/oregon/rules/">Rules by topic</a><span class="small">${plural(orRules.records.length, 'section')} in ${plural(orRules.topics.length, 'topic')}</span></li>` : ''}<li><a href="/oregon/guide/words/">Words you will see</a></li><li><a href="/oregon/guide/regulations/">Rule notes</a><span class="small">Short notes from the Oregon app</span></li><li><a href="/oregon/guide/">Oregon guide</a></li></ul></div>`;
   return {
     path: 'rules/',
     title: 'Hunting Rules by State',
@@ -448,8 +462,8 @@ function rulesHub(slugs) {
     body: `${crumbsFor([['/rules/', 'Rules']])}
 ${pageHead('Rules', 'Hunting rules by state', 'Each state’s regulations in the agency’s own words, grouped by topic so you can find what you need before you hunt out of state.')}
 ${RULES_CHART_ASSETS}
-${wrap(`${rulesMatrix(slugs.map(rulesModel).filter(Boolean))}
-<p><a href="/oregon/guide/regulations/">Oregon’s rule notes</a> are in its guide, so Oregon isn’t in the chart. <a href="/glossary/">Look up a word across states</a>.</p>
+${wrap(`${rulesMatrix([OREGON, ...slugs].map(rulesModel).filter(Boolean))}
+<p>${orRules ? 'Oregon’s sections are from ODFW’s big game booklet. Its game bird and furbearer booklets aren’t loaded yet. ' : ''}<a href="/glossary/">Look up a word across states</a>.</p>
 <h2 class="h-sub">Rules and glossary for each state</h2>
 <div class="learn-states rules-hub">${or}${cards}</div>
 <p class="small rules-note">${esc(LABELS_NOTE)}</p>`, 'rules-wide')}`,
@@ -545,6 +559,7 @@ ${list
 export function pages() {
   const slugs = crossStateSlugs();
   const out = [rulesHub(slugs), ...glossaryHubs(slugs)];
+  if (oregonRegulations()) out.push(indexPage(OREGON), ...topicPages(rulesModel(OREGON)));
   for (const slug of slugs) {
     out.push(indexPage(slug));
     const m = rulesModel(slug);

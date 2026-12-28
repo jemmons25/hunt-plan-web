@@ -10,6 +10,7 @@ import { CROSS_STATE } from './western-slugs.mjs';
 import { PLANNER_CACHE } from './plan-emit.mjs';
 import { KIND_WORDS } from './plan-pages.mjs';
 import { agencyName } from './western-agency.mjs';
+import { oregonRegulations } from './oregon-rules.mjs';
 
 // Order the planner's point kinds from "points matter most" to "no points"; "other" only shows when it is all there is.
 const KIND_ORDER = ['preference', 'weighted', 'hybrid', 'bonus_squared', 'bonus', 'loyalty', 'none', 'other'];
@@ -40,6 +41,8 @@ export function pointKinds(slug) {
   return (shown.length ? shown : kinds).map((k) => KIND_WORDS[k] || k);
 }
 
+const oregonRules = () => (oregonRegulations() || {}).record_count ?? null;
+
 /**
  * One row per state the site covers, Oregon first, then alphabetical:
  * { slug, st, name, agency, hunts, draws, regulations, glossary, kinds, appPack }.
@@ -50,7 +53,7 @@ export function homeFacts(appStates = []) {
   const man = westernManifest();
   const ms = (man && man.states) || {};
   const rows = new Map();
-  for (const a of appStates) rows.set(a.slug, { draws: null, regulations: null, glossary: null, ...a, appPack: true });
+  for (const a of appStates) rows.set(a.slug, { draws: null, regulations: a.slug === 'oregon' ? oregonRules() : null, glossary: null, ...a, appPack: true });
   for (const e of CROSS_STATE) {
     const m = ms[e.slug];
     const c = (m && m.counts) || {};

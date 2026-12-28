@@ -6,6 +6,7 @@
 import { api } from './lib.js';
 import { LOCAL_PROFILE, withPoint } from './western-plan-lib.js';
 import { parsePointsKey, pointsKey } from './finder-fit.js';
+import { splitLicensePoints } from './point-types.js';
 
 const LOCAL_ALL = 'hp_finder_points';
 const readLocal = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
@@ -17,7 +18,7 @@ export function hunterFrom(profile) {
   if (!h) return null;
   const held = {};
   for (const [st, systems] of Object.entries(h.points || {})) {
-    for (const [id, v] of Object.entries(systems || {})) {
+    for (const [id, v] of Object.entries(splitLicensePoints(st, systems || {}))) {
       if (typeof v === 'number') held[pointsKey(st, id)] = String(v);
       else for (const [species, n] of Object.entries(v || {})) if (typeof n === 'number') held[pointsKey(st, id, species)] = String(n);
     }

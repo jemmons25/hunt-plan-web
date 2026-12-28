@@ -409,7 +409,7 @@ function learnHub() {
 ${fromGuide(s, `/${s.slug}/guide/`)}
 <h4>Guide topics</h4>
 <ul class="learn-links">${topics.map((t) => `<li><a href="/${s.slug}/guide/${t.key}/">${esc(t.title)}</a> <span class="small">${esc(t.summary)}</span></li>`).join('')}
-<li><a href="/${s.slug}/guide/weapons/">Weapon guide</a></li><li><a href="/${s.slug}/guide/draw-rules/">Draw rules</a></li><li><a href="/${s.slug}/guide/regulations/">Regulation notes</a></li></ul>
+<li><a href="/${s.slug}/guide/weapons/">Weapon guide</a></li><li><a href="/${s.slug}/guide/draw-rules/">Draw rules</a></li><li><a href="/${s.slug}/guide/regulations/">Regulation notes</a></li><li><a href="/${s.slug}/rules/">Every rule by topic</a></li></ul>
 ${order.length ? `<h4>Species</h4><ul class="learn-chips">${order.map((sp) => `<li><a href="/${speciesPath(s.slug, sp)}">${esc(speciesLabel(s, sp))} <span>${esc(ctx.huntEntries.filter((e) => e.hunt.species === sp).length)}</span></a></li>`).join('')}</ul>` : ''}
 <p class="small"><a href="/${s.slug}/hunts/">All hunts</a> · <a href="/${s.slug}/units/">Units</a>${ctx.videos.size ? ` · <a href="/${s.slug}/videos/">Video tours</a>` : ''}${hasPremium(ctx) ? ` · <a href="/${s.slug}/premium-hunts/">Premium Hunts</a>` : ''}</p>
 </article>`;

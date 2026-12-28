@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { STATES } from './states.mjs';
 import { CROSS_STATE } from './western-slugs.mjs';
 import { metaOf } from './charts-planner.mjs';
+import { sharedBalance } from '../public/js/point-types.js';
 import { speciesGroup, BIG_GAME_GROUPS } from '../engine/western/normalize.js';
 
 // Oregon has no planner record. Its points are kept under the planner engine's own Oregon id and animals
@@ -42,7 +43,7 @@ const ONE_BALANCE = 'MT-NR-COMBO-PREF';
 
 // Short names where the agency's name for the system does not say which points it means.
 const LABELS = {
-  'MT-NR-COMBO-PREF': 'Combination license', 'NV-BG-BONUS': 'Big game', 'NV-TURKEY-BONUS': 'Turkey',
+  'NV-BG-BONUS': 'Big game', 'NV-TURKEY-BONUS': 'Turkey',
   'CA-PREF-DEER-PREMIUM': 'Premium deer hunts', 'CA-PREF-DEER-APPRENTICE': 'Apprentice hunts (juniors)',
   'UT-BONUS-LE-DEER': 'Limited-entry (bonus)', 'UT-BONUS-LE-ELK': 'Limited-entry (bonus)', 'UT-BONUS-LE-PRONGHORN': 'Limited-entry (bonus)',
   'UT-BONUS-OIAL': 'Once-in-a-lifetime (bonus)', 'UT-BONUS-ANTLERLESS-MOOSE-EWE-SHEEP': 'Antlerless moose, ewe sheep (bonus)',
@@ -54,6 +55,7 @@ const slim = (p) => ({
   applies_to: { residency: (p.applies_to && p.applies_to.residency) || 'both', species: p.system_id === ONE_BALANCE ? [] : (p.applies_to && p.applies_to.species) || [] },
   ...(p.system_id === ONE_BALANCE ? { only: p.applies_to.species } : {}),
   ...(LABELS[p.system_id] ? { label: LABELS[p.system_id] } : {}),
+  ...(sharedBalance(p.system_id) || {}),
   ...(p.effective_from ? { effective_from: p.effective_from } : {}),
 });
 

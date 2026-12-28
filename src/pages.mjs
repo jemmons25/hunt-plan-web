@@ -394,6 +394,7 @@ ${
       hasPage(`${s.slug}/hunts/`) ? `<a class="btn btn-accent btn-sm" href="/${s.slug}/hunts/">All ${c ? esc(fmtNum(c.hunts)) + ' ' : ''}${esc(s.name)} hunts</a>` : '',
       hasPage(`${s.slug}/premium-hunts/`) ? `<a class="btn btn-ghost btn-sm" href="/${s.slug}/premium-hunts/">Premium Hunts</a>` : '',
       d && d.guide ? `<a class="btn btn-ghost btn-sm" href="/${s.slug}/guide/">Guide</a>` : '',
+      d && d.guide ? `<a class="btn btn-ghost btn-sm" href="/${s.slug}/rules/">Rules</a>` : '',
     ].filter(Boolean);
     // Idaho's draws are in the shared draw records, with dates; Oregon's only dates are the app's own lines (no year printed).
     const draws = (westernState(s.slug) || {}).draws || [];
