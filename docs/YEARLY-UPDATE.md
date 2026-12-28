@@ -103,22 +103,33 @@ layer is for another year than expected, and prints any unit whose size differs 
 script (Alaska, California, Colorado) must be read again from the agency's page, as must Colorado's file names.
 
 ## Oregon's rules
-`/oregon/rules/` and the OR column of "Find a rule in any state" come from `data/regulations/oregon.json`: ODFW's big
-game booklet, word for word. The other states' rules come from the app repo; Oregon's are kept here. ODFW posts the new
-booklet in November (link on https://myodfw.com/articles/oregon-fishing-hunting-regulations-and-updates).
+`/oregon/rules/` and the OR column of "Find a rule in any state" come from `data/regulations/oregon.json`: three ODFW
+booklets, word for word. The other states' rules come from the app repo; Oregon's are kept here. All three are linked on
+https://myodfw.com/articles/oregon-fishing-hunting-regulations-and-updates.
+
+| Booklet | Loaded | Next one | Reader |
+|---|---|---|---|
+| Big game | 2027 | November 2027 | `read_booklet.py` |
+| Game birds (www.eregulations.com) | 2026-27 | summer 2027 | `read_game_birds.py` |
+| Furbearers | July 2026 to June 2028 | summer 2028 | `read_furbearers.py` |
 
 ```
 pip install pymupdf        # and poppler's pdftotext
-python3 -I scripts/oregon-rules/read_booklet.py <booklet.pdf> /tmp/sections.json
-python3 -I scripts/oregon-rules/check_booklet.py <booklet.pdf> /tmp/sections.json
-python3 -I scripts/oregon-rules/build_regulations.py /tmp/sections.json data/regulations/oregon.json
-node --test tests/rules.test.mjs tests/charts-rules.test.mjs
+cd scripts/oregon-rules
+python3 -I read_booklet.py <big_game.pdf> /tmp/big.json      && python3 -I check_booklet.py <big_game.pdf> /tmp/big.json
+python3 -I read_game_birds.py <game_birds.pdf> /tmp/birds.json && python3 -I check_booklet.py <game_birds.pdf> /tmp/birds.json
+python3 -I read_furbearers.py <furbearers.pdf> /tmp/fur.json   && python3 -I check_booklet.py <furbearers.pdf> /tmp/fur.json
+python3 -I build_regulations.py /tmp/big.json /tmp/birds.json /tmp/fur.json ../../data/regulations/oregon.json
+cd ../.. && node --test tests/rules.test.mjs tests/charts-rules.test.mjs
 ```
 
-- `read_booklet.py` knows where each box and table sits in the 2027 booklet. For a new booklet, go through it page by
-  page, and correct the page numbers there and in `build_regulations.py` (also the year, web address and dates).
+- Keep all three PDFs: the build needs all three, even when only one is new.
+- Each reader knows where every box and table sits in this edition. For a new booklet, go through it page by page, and
+  correct the page numbers there and in `build_regulations.py` (also the year, web address and dates).
 - `check_booklet.py` reads the booklet a second time with another program. It must say `0 runs not as printed`. Look at
-  every `LOOK AT` page: in 2027 these were map labels, advertisements, sideways print and repeated boxes.
-- The controlled hunt tables are not loaded as rules, because each hunt has its own page. The coyote and wolf drawing's
-  labels, the tick notice, a federal weed-spraying notice, the director's page and the advertisements are left out too.
-- Not loaded yet: ODFW's game bird booklet (only on www.eregulations.com) and its furbearer booklet.
+  every `LOOK AT` page: these were map labels, advertisements, sideways print, page headings and repeated boxes. Read
+  `left_out` in the sections file too: the check passes over a line that the reader knows it left out.
+- Not loaded as rules: the controlled hunt tables (each hunt has its own page), map and picture labels, notices that
+  aren't ODFW rules, the sample harvest report and the advertisements.
+- Two places read oddly because ODFW printed them so: the furbearer booklet's harvest report dates are for 2025 and
+  2026, and its snare tip on page 16 stops in the middle of a sentence.

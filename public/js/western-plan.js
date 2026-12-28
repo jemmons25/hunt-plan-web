@@ -337,7 +337,7 @@ async function init(root) {
       }
       if (lockedNow) access[m.st] = 'locked';
       if (!parts.length) continue;
-      bundles[m.st] = licenseBundle(readyBundle(joinBundle(m, parts)));
+      bundles[m.st] = licenseBundle(readyBundle(joinBundle(m, parts)), E.pointSystemFor);
       if (!bundles[m.st].paid) access[m.st] = 'locked';
     }
     if (!Object.keys(bundles).length) {
@@ -352,7 +352,7 @@ async function init(root) {
     let plan;
     let suggestions;
     try {
-      const own = licenseProfile(profile); // Montana: each license's own points
+      const own = licenseProfile(profile); // each license's or category's own points
       plan = E.buildPlan(bundles, own, { today });
       // The engine names a point fee by the data's own id ("AZ-BONUS point"); the page says the agency's name for it.
       for (const H of plan.hunters) for (const x of [...(H.short_term.cost.items || []), ...(H.short_term.cost.to_apply_includes || [])]) {

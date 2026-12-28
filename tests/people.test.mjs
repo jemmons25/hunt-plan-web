@@ -128,6 +128,16 @@ test('Montana: a party uses the points of the hunt’s own license', () => {
   assert.equal(at(m({ 'MT-BONUS-SQUARED': { moose: 3 } }), ['MT-BONUS-SQUARED', 'moose']), 3);
 });
 
+test('Nevada and Washington: a party uses the points of the hunt’s own category', () => {
+  const at = (st, points, ...refs) => P.memberPoints({ points: { [st]: points } }, st, refs, speciesMatches);
+  const NV = { 'NV-BG-BONUS.TYPE': { 'elk - antlerless': 2, 'elk - antlered': 7 } };
+  assert.equal(at('NV', NV, ['NV-BG-BONUS.TYPE', 'elk - antlerless'], ['NV-BG-BONUS', null]), 2);
+  assert.equal(at('NV', NV, ['NV-BG-BONUS', 'elk'], ['NV-BG-BONUS', null]), null);
+  assert.equal(at('NV', { 'NV-BG-BONUS': 5 }, ['NV-BG-BONUS.TYPE', 'mule deer - antlered']), 5, 'one number for all big game stood for every category');
+  const WA = { 'WA-SPECIAL-PERMIT-ELK.TYPE': { 'quality elk': 9 } };
+  assert.equal(at('WA', WA, ['WA-SPECIAL-PERMIT-ELK.TYPE', 'bull elk'], ['WA-SPECIAL-PERMIT-ELK', 'elk'], ['WA-SPECIAL-PERMIT-ELK', null]), null);
+});
+
 test('each state’s own rule', { skip: !planner && 'no western planner records here' }, () => {
   const two = (home, st, sys, sp, a, b) => [person('ana', home[0], { [st]: { [sys]: { [sp]: a } } }), person('ben', home[1], { [st]: { [sys]: { [sp]: b } } })];
   const run = (slug, st, home, sys, sp, a, b, more = {}) => ask(slug, two(home, st, sys, sp, a, b), { system: sys, species: sp, words: sp, refs: [[sys, sp], [sys, null]], ...more });

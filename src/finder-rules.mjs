@@ -18,7 +18,7 @@ import { huntDraws, pointSystemFor } from '../engine/western/evaluate.js';
 import { speciesGroup, speciesMatches } from '../engine/western/normalize.js';
 import { bagClass } from '../public/js/finder-core.js';
 import { finderOpen, finderStated, finderYouth } from './finder-emit.mjs';
-import { licenseTypeOf } from '../public/js/point-types.js';
+import { isLicenseSystem, licenseTypeOf } from '../public/js/point-types.js';
 import { cancelledOf, closedTo, obtainOf, obtainWay } from '../public/js/hunt-terms.js';
 
 const RES = ['R', 'NR'];
@@ -30,8 +30,8 @@ const uniq = (list) => [...new Set(list)];
 
 // One planner system can hold several separate balances: the agency keeps points per licence type or per category.
 // Each balance is a system id of its own here ("<planner id>.TYPE"), with `of` naming the planner's, so a number
-// entered in the Western planner is still read, and one entered here never overwrites the planner's.
-const SPLIT = { MT: ['MT-BONUS-SQUARED'], NV: ['NV-BG-BONUS'], UT: ['UT-BONUS-BEAR'], WA: 'all' };
+// kept for the whole animal is still read, and one entered here never overwrites it.
+// The states and their categories are in public/js/point-types.js.
 // Colorado's turkey drawings use preference points (CPW's draw report prints them), but planner.json lists no system.
 const CO_TURKEY = { id: 'CO-PREF-TURKEY', name: 'preference point (turkey)', kind: 'preference', perYear: 1, cap: null };
 const CO_PREF = 'CO-PREF-DEER-ELK-PRONGHORN-BEAR';
@@ -46,30 +46,13 @@ export function finderSystems(planner, st = '') {
     const hunts = s.applies_to && s.applies_to.hunts;
     if (typeof hunts === 'string') facts.hunts = hunts;
     out[s.system_id] = facts;
-    const split = SPLIT[state];
-    if (split && (split === 'all' || split.includes(s.system_id))) out[`${s.system_id}.TYPE`] = { ...facts, hunts: undefined, of: s.system_id };
+    if (isLicenseSystem(state, s.system_id)) out[`${s.system_id}.TYPE`] = { ...facts, hunts: undefined, of: s.system_id };
   }
   if (state === 'CO') out[CO_TURKEY.id] = { name: CO_TURKEY.name, kind: CO_TURKEY.kind, perYear: CO_TURKEY.perYear, cap: null };
   return out;
 }
 
-const category = (text) => String(text || '').toLowerCase().replace(/[^a-z0-9 '()/-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
 const extraOf = (hunt) => ((hunt.lines || [])[0] || {}).extra || {};
-
-/** The category of a hunt whose agency keeps points per category or licence type, or null. */
-function splitCategory(st, hunt) {
-  const x = extraOf(hunt);
-  if (st === 'MT') return licenseTypeOf(st, hunt.draws);
-  if (st === 'WA') return category((hunt.draws || []).map((d) => d.application_type).find(Boolean)) || null;
-  if (st === 'UT') return /pursuit/i.test(x.hunt_type || '') ? 'black bear pursuit' : null;
-  if (st === 'NV') {
-    if (!x.class) return null;
-    const cls = String(x.class).replace(/\bonly\b|\bprimitive\b/gi, ' ');
-    const junior = x.junior_hunt === true || /\bjunior\b/i.test(hunt.name || '');
-    return category(`${hunt.species} - ${cls}${junior ? ' (junior)' : ''}`);
-  }
-  return null;
-}
 
 function pointsRef(st, hunt, residency, bundle) {
   const ids = (hunt.draws || []).map((d) => d.draw_id);
@@ -89,8 +72,7 @@ function pointsRef(st, hunt, residency, bundle) {
   if (!system || !WITH_POINTS.test(String(system.kind))) return null;
   // The hybrid draw ranks the same preference points as Colorado's primary draw.
   const id = system.system_id === 'CO-HYBRID-DRAW' ? CO_PREF : system.system_id;
-  const split = SPLIT[st];
-  const own = split && (split === 'all' || split.includes(id)) ? splitCategory(st, hunt) : null;
+  const own = isLicenseSystem(st, id) ? licenseTypeOf(st, hunt) : null;
   if (own) return `${id}.TYPE|${own}`;
   if (id === 'MT-NR-COMBO-PREF') return `${id}|`; // one balance for the combination licences
   const listed = ((system.applies_to && system.applies_to.species) || []).map((s) => String(s).toLowerCase());

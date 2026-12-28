@@ -29,7 +29,7 @@ export const RULES = {
   'new-mexico': 'Each application gets one random number.',
   oregon: 'Most tags (75%) go to the most points, and 25% are drawn at random. Only your first choice uses points.',
   utah: 'For bonus-point hunts, 50% of permits go to the most points and the rest are random with extra numbers for points. General-season buck deer and most antlerless hunts use preference points.',
-  washington: 'Points add weight to your application in the permit drawing. The agency does not print how much. You earn one per application, kept separately for each animal.',
+  washington: 'Points add weight to your application in the permit drawing. The agency does not print how much. You earn one per application, kept separately for each hunt category.',
   wyoming: 'In a point drawing, 75% go to the most points and 25% are random. Residents have points only for moose and bighorn sheep.',
 };
 export const ruleLine = (s) => RULES[s.slug] || s.pointSystem;
@@ -96,27 +96,6 @@ export function comingRules(states, today) {
   return states.flatMap((s) => s.systems.filter((p) => p.effective_from && p.effective_from > today).map((p) => ({ slug: s.slug, name: s.name, from: p.effective_from, text: p.agency_name, species: p.applies_to.species })));
 }
 
-/**
- * The separate balances a state keeps inside one system (Nevada's hunt categories, Washington's and Montana's application
- * types): the Hunt Explorer's own ids and words (its rows' `ps`), [{ id, of, name, group, res: 'R' | 'NR' | '' }].
- */
-export function balancesOf(index) {
-  const out = new Map();
-  for (const h of index.hunts || []) {
-    if (h.current === false) continue;
-    (h.ps || []).forEach((ref, i) => {
-      const [id, name] = String(ref || '').split('|');
-      const sys = (index.systems || {})[id];
-      if (!sys || !sys.of || !name) return;
-      const res = i === 0 ? 'R' : 'NR';
-      const cur = out.get(`${id}|${name}`);
-      if (!cur) out.set(`${id}|${name}`, { id, of: sys.of, name, group: speciesGroup(h.species), res });
-      else if (cur.res && cur.res !== res) cur.res = '';
-    });
-  }
-  return [...out.values()].sort((a, b) => a.group.localeCompare(b.group) || a.name.localeCompare(b.name));
-}
-
 const TOP = 3;
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 
@@ -174,8 +153,6 @@ export function dashData(out, slugify) {
     const app = !western && years[s.slug] ? read(join(out, 'data', s.slug, `${Math.max(...years[s.slug])}.json`)) : null;
     if (western) {
       look[s.slug] = lookWestern(western);
-      const balances = balancesOf(western);
-      if (balances.length) s.balances = balances;
     }
     else if (app) look[s.slug] = lookApp(app, slugify);
   }

@@ -8,7 +8,7 @@ import { speciesGroup } from './finder-core.js';
 import { heldPoints } from './odds-model.js';
 import { mountOdds } from './odds-panel.js';
 import { activeHunter, partyResult, residencyOf } from './people.js';
-import { LICENSE_POINTS } from './point-types.js';
+import { licenseSet } from './point-types.js';
 import { activeParty, partyNote } from './people-ui.js';
 
 const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -34,7 +34,8 @@ export function partyHere(party, st, { species, name = '', tags = null, license 
   const { state, members } = in_;
   const res = members.map((h) => residencyOf(h, st));
   const mine = state.systems.filter((s) => s.kind !== 'none' && (!s.species.length || s.species.some((x) => party.E.speciesMatches(x, species))) && (s.res === 'both' || res.includes(s.res === 'resident' ? 'R' : 'NR')));
-  const ask = (s) => partyResult(state, members, { system: s && s.system_id, species, tags, words: `${species} ${name}`, refs: s ? [...(license && (LICENSE_POINTS[st] || {}).system === s.system_id ? [[LICENSE_POINTS[st].id, license]] : [[s.system_id, species]]), [s.system_id, null]] : [] }, party.E);
+  const own = (s) => { const x = license && licenseSet(st, s.system_id); return x && x.types.some((t) => t.key === license) ? [x.id, license] : [s.system_id, species]; };
+  const ask = (s) => partyResult(state, members, { system: s && s.system_id, species, tags, words: `${species} ${name}`, refs: s ? [own(s), [s.system_id, null]] : [] }, party.E);
   const all = mine.length ? mine.map(ask) : [ask(null)];
   const [first] = all;
   if (all.some((r) => r.ok !== first.ok || r.points !== first.points)) return { words: 'This animal has more than one kind of points here, so the party’s points can’t be told from this page.', points: null };

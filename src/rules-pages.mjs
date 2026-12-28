@@ -218,7 +218,12 @@ const vb = (s) => `<span data-verbatim>${esc(s)}</span>`;
 const crumbsFor = (items) => crumbs([['/', 'Home'], ...items]);
 const wrap = (inner, cls = '') => `<section class="section section-tight"><div class="wrap rules-main${cls ? ` ${cls}` : ''}">${inner}${disclaimerBlock()}</div></section>`;
 const resChip = (r) => `<span class="chip chip-sm rules-res" data-res="${esc(r)}">${esc(RES_LABEL[r] || r || 'Not labelled')}</span>`;
-const yearText = (m) => (m.years.length ? m.years.join(', ') : '');
+const yearText = (m, records = m.records) => [...new Set(records.map((r) => r.year).filter(Boolean))].sort().join(', ');
+/** The booklets Oregon's sections are from: each linked, with the number of sections. */
+const oregonBooklets = () =>
+  `<p class="small">From these ODFW booklets:</p><ul class="link-list">${oregonRegulations()
+    .sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.booklet)}</a> <span class="small">${plural(s.sections, 'section')}</span></li>`)
+    .join('')}</ul>`;
 const comingSoon = (slug, what) => wrap(`<div class="empty-state"><h2>Data Coming Soon</h2><p>${esc(nameOf(slug))} ${esc(what)} are not loaded in this build yet.</p></div>`);
 
 // Sections and glossary lines that print draw or harvest figures lose those lines in the public data
@@ -277,7 +282,7 @@ function topicPages(m) {
         description: `${m.name} hunting regulations filed under “${t.label}”: ${plural(t.records.length, 'section')}, the ${m.agency || 'agency'}’s text word for word with booklet and page.`,
         styles: [RULES_CSS, '/hunts.css'],
         body: `${crumbsFor([...base, [`/${t.pages[0].path}`, t.label], ...(many ? [[`/${p.path}`, `Page ${p.n}`]] : [])])}
-${pageHead(`${esc(m.name)} rules · HuntPlan topic`, esc(t.label[0].toUpperCase() + t.label.slice(1)), `${plural(t.records.length, 'section')} from the ${esc(m.agency || 'agency')}’s ${esc(yearText(m))} regulations${many ? `, split over ${t.pages.length} pages` : ''}. Each section is the agency’s text, word for word.`)}
+${pageHead(`${esc(m.name)} rules · HuntPlan topic`, esc(t.label[0].toUpperCase() + t.label.slice(1)), `${plural(t.records.length, 'section')} from the ${esc(m.agency || 'agency')}’s ${esc(yearText(m, t.records))} regulations${many ? `, split over ${t.pages.length} pages` : ''}. Each section is the agency’s text, word for word.`)}
 ${wrap(`<p class="small rules-note">${esc(LABELS_NOTE)} Each section is filed under the first topic HuntPlan gave it; its other topics are listed under it. <a href="/${m.slug}/rules/">All ${esc(m.name)} topics and search</a> · <a href="${glossaryHref(m.slug)}">${esc(glossaryName(m.slug))}</a></p>
 ${resFilter(`res-${t.slug}-${p.n}`)}
 ${pager}
@@ -346,9 +351,9 @@ function indexPage(slug) {
     description: `Every ${name} hunting regulation section HuntPlan holds (${plural(m.records.length, 'section')}), grouped by topic, with resident and nonresident lists and search. The ${m.agency || 'agency'}’s own words.`,
     styles: [RULES_CSS, '/hunts.css', '/learn.css'],
     body: `${crumbsFor(head)}
-${pageHead(`${esc(name)} · Rules`, `${esc(name)} hunting rules`, `${plural(m.records.length, 'section')} of the ${esc(m.agency || 'agency')}’s ${esc(yearText(m))} regulations, in the agency’s own words, grouped by topic.${slug === OREGON ? ` From ODFW’s big game booklet. The game bird and furbearer booklets aren’t loaded yet.` : ''}`)}
+${pageHead(`${esc(name)} · Rules`, `${esc(name)} hunting rules`, `${plural(m.records.length, 'section')} of the ${esc(m.agency || 'agency')}’s ${esc(yearText(m))} regulations, in the agency’s own words, grouped by topic.`)}
 ${RULES_CHART_ASSETS}
-${wrap(`<form class="rules-search" id="rules-search" data-slug="${esc(slug)}" data-index="/data/w/${esc(slug)}/rules-index.json" role="search" hidden>
+${wrap(`${slug === OREGON ? oregonBooklets() : ''}<form class="rules-search" id="rules-search" data-slug="${esc(slug)}" data-index="/data/w/${esc(slug)}/rules-index.json" role="search" hidden>
 <h2 class="h-sub">Search ${esc(name)} rules</h2>
 <div class="rules-search-row">
 <label>Words to find<input type="search" name="q" autocomplete="off" placeholder="e.g. hunter orange, transport, bonus point"></label>
@@ -463,7 +468,7 @@ function rulesHub(slugs) {
 ${pageHead('Rules', 'Hunting rules by state', 'Each state’s regulations in the agency’s own words, grouped by topic so you can find what you need before you hunt out of state.')}
 ${RULES_CHART_ASSETS}
 ${wrap(`${rulesMatrix([OREGON, ...slugs].map(rulesModel).filter(Boolean))}
-<p>${orRules ? 'Oregon’s sections are from ODFW’s big game booklet. Its game bird and furbearer booklets aren’t loaded yet. ' : ''}<a href="/glossary/">Look up a word across states</a>.</p>
+<p><a href="/glossary/">Look up a word across states</a>.</p>
 <h2 class="h-sub">Rules and glossary for each state</h2>
 <div class="learn-states rules-hub">${or}${cards}</div>
 <p class="small rules-note">${esc(LABELS_NOTE)}</p>`, 'rules-wide')}`,

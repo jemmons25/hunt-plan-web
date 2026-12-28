@@ -1,13 +1,13 @@
 // /dashboard/ and /points/: the saved profile (nothing lost, nothing invented) and what the cards show.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BACKUP, balanceBoxes, boxesFor, choicesOf, createStore, hunterFromMyPoints, isSetUp, pointsHeld, readStored, readWholePoints, statesToFollow, withChoices } from '../public/js/my-hunter.js';
+import { BACKUP, boxesFor, choicesOf, createStore, hunterFromMyPoints, isSetUp, pointsHeld, readStored, readWholePoints, statesToFollow, withChoices } from '../public/js/my-hunter.js';
 import { deadlineRows, lookRows, planLines, savedHunt } from '../public/js/dashboard-lib.js';
 import { LOCAL_PROFILE } from '../public/js/western-plan-lib.js';
 import { addHunter, createProfile, validateProfile } from '../engine/western/profile.js';
 import { speciesMatches } from '../engine/western/normalize.js';
 import { cleanWesternProfile } from '../functions/_lib/western-profile.js';
-import { balancesOf, comingRules, lookApp, lookWestern, pointStates, RULES } from '../src/points-data.mjs';
+import { comingRules, lookApp, lookWestern, pointStates, RULES } from '../src/points-data.mjs';
 import { dataChanges, pointCard } from '../src/dashboard-pages.mjs';
 import { STATES } from '../src/states.mjs';
 import { existsSync } from 'node:fs';
@@ -27,7 +27,8 @@ test('a change touches only its own field', () => {
   const after = withChoices(before, { point: { st: 'NV', system: 'NV-BG-BONUS.TYPE', species: 'elk - antlered', value: 5 } }, blank);
   assert.deepEqual(before, full(), 'the stored object is not changed');
   assert.deepEqual(after.hunters[0].points.UT, full().hunters[0].points.UT);
-  assert.equal(after.hunters[0].points.NV['NV-BG-BONUS'], 3);
+  assert.equal(after.hunters[0].points.NV['NV-BG-BONUS.TYPE']['elk - antlerless'], 3, 'one number for all big game stood for every category');
+  assert.equal(after.hunters[0].points.NV['NV-BG-BONUS.TYPE']['elk - antlered'], 5);
   assert.deepEqual(after.hunters[1], full().hunters[1]);
   assert.deepEqual(after.parties, full().parties);
   assert.deepEqual(after.saved_hunts, full().saved_hunts);
@@ -97,7 +98,7 @@ test('store: the account’s profile wins, saves go to both, and a failed read n
 });
 
 const S = [
-  { slug: 'montana', st: 'MT', name: 'Montana', hasPoints: true, systems: [{ system_id: 'MT-NR-COMBO-PREF', agency_name: 'preference point', label: 'Combination license', kind: 'preference', only: ['deer', 'elk'], applies_to: { residency: 'nonresident', species: [] } }, { system_id: 'MT-BONUS-SQUARED', agency_name: 'bonus point', kind: 'bonus_squared', applies_to: { residency: 'both', species: ['elk', 'moose'] } }], balances: [{ id: 'MT-BONUS-SQUARED.TYPE', of: 'MT-BONUS-SQUARED', name: 'elk permit', group: 'elk', res: '' }] },
+  { slug: 'montana', st: 'MT', name: 'Montana', hasPoints: true, systems: [{ system_id: 'MT-NR-COMBO-PREF', agency_name: 'preference point', label: 'Combination license', kind: 'preference', only: ['deer', 'elk'], applies_to: { residency: 'nonresident', species: [] } }, { system_id: 'MT-BONUS-SQUARED', agency_name: 'bonus point', kind: 'bonus_squared', applies_to: { residency: 'both', species: ['elk', 'moose'] } }] },
   { slug: 'new-mexico', st: 'NM', name: 'New Mexico', hasPoints: false, systems: [] },
   { slug: 'oregon', st: 'OR', name: 'Oregon', hasPoints: true, systems: [{ system_id: 'OR-PREF', agency_name: 'preference points', kind: 'preference', applies_to: { residency: 'both', species: ['elk'] } }] },
 ];
@@ -108,9 +109,6 @@ test('point boxes follow residency and animals, and read a balance the planner k
   assert.deepEqual(ids(me('MT', []), ['elk']), ['MT-BONUS-SQUARED.TYPE:elk permit:null', 'MT-BONUS-SQUARED.TYPE:elk b license:null'], 'a resident has no combination license points');
   assert.deepEqual(ids(me('OR', []), ['moose']), ['MT-BONUS-SQUARED:moose:null']);
   assert.deepEqual(ids(me('OR', [], { MT: { 'MT-NR-COMBO-PREF': { deer: 2, elk: 2 } } }), ['elk']), ['MT-NR-COMBO-PREF:null:2', 'MT-BONUS-SQUARED.TYPE:elk permit:null', 'MT-BONUS-SQUARED.TYPE:elk b license:null']);
-  assert.deepEqual(balanceBoxes(S[0], me('OR', []), ['elk'], speciesMatches), [], 'Montana’s licenses are boxes of their own, not a second list');
-  const nv = { st: 'NV', balances: [{ id: 'NV-BG-BONUS.TYPE', of: 'NV-BG-BONUS', name: 'elk - antlered', group: 'elk', res: '' }] };
-  assert.equal(balanceBoxes(nv, me('OR', [], { NV: { 'NV-BG-BONUS.TYPE': { 'elk - antlered': 3 } } }), ['elk'], speciesMatches)[0].value, 3);
   assert.deepEqual(pointsHeld(S, me('OR', [], { OR: { 'OR-PREF': { elk: 0 } } })), [{ slug: 'oregon', name: 'Oregon', items: [{ label: 'elk', value: 0 }] }]);
 });
 
@@ -177,9 +175,7 @@ test('real point systems: no 2028 rule before 2028, no second Colorado balance',
   for (const s of states) if (s.hasPoints) assert.ok(boxesFor(s, me('', []), [], speciesMatches, '2026-12-25').length, s.slug);
 });
 
-test('balances and changes', () => {
-  const b = balancesOf({ systems: { 'X.TYPE': { of: 'X' }, X: {} }, hunts: [{ species: 'elk', ps: ['X.TYPE|elk - bull', 'X.TYPE|elk - bull'] }, { species: 'moose', ps: ['X.TYPE|moose a', null] }, { species: 'elk', ps: ['X|elk', null] }] });
-  assert.deepEqual(b.map((x) => [x.name, x.res]), [['elk - bull', ''], ['moose a', 'R']]);
+test('changes', () => {
   const c = dataChanges([{ date: '2026-12-25', state: 'idaho', year: 2026, summary: 'Synced: 850 hunts, app commit abc' }, { date: '2026-12-23', state: 'idaho', year: 2026, summary: 'x' }], [['utah', { generated: '2026-12-24T00:00:00Z' }]]);
   assert.deepEqual(c.map((x) => [x.slug, x.text]), [['idaho', '2026 hunt data updated: 850 hunts'], ['utah', 'Hunts, draws and rules updated']]);
 });

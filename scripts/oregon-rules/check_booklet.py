@@ -16,7 +16,7 @@ import subprocess
 import sys
 import unicodedata
 
-PLAIN = str.maketrans("¹²ᵃᵇ", "12ab")
+PLAIN = str.maketrans("¹²ᵃᵇᶜᵈ", "12abcd")
 
 
 def norm(t):
@@ -50,6 +50,10 @@ def main(pdf, path, report=None):
                 continue
             # A run that crosses a column, a page or a picture: every stretch of 5 words must be printed together,
             # except the few across the break.
+            # A web address can break there too: then its two ends are printed whole.
+            ends = lambda t: (max(i for i in range(len(k) + 1) if k[:i] in t), max(i for i in range(len(k) + 1) if k[len(k) - i:] in t))
+            if "/" in run and any(a + b >= len(k) and min(a, b) > 5 for n in pages for t in letters[n] for a, b in [ends(t)]):
+                continue
             ws = run.split()
             miss = [i for i in range(max(1, len(ws) - 4)) if not any(norm(" ".join(ws[i:i + 5])) in t for n in pages for t in letters[n])]
             groups = sum(1 for i, m in enumerate(miss) if i == 0 or m != miss[i - 1] + 1)
