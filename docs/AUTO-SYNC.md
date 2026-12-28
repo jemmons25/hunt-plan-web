@@ -180,16 +180,14 @@ comment on the pull request (one comment, updated on each push).
 3. To pause automatic updates while you sort it out: `hunt-plan-web` → **Actions** → *Sync app data and deploy*
    → **⋯** → **Disable workflow**. Turn it back on the same way.
 
-## A new state shows up automatically
+## States that come from an app pack
 
-1. In the app repo, a new state pack is a folder `states/<two letters>/` with `data/hunts.json` (for example
-   `states/wy/`). Push it to `multi-state`.
-2. The website sync finds every pack by itself — no code change — and makes its hunt pages, unit pages, sources
-   and data files from the pack.
-3. One check guards new states: the state must be listed in `src/states.mjs`. New Mexico is already listed; for a
-   state that is not, the run stops with `unknown state "wyoming" (add it to src/states.mjs)` and nothing goes
-   live. A developer adds the state there once (it can stay *coming soon*, see `docs/ADD-A-STATE.md`); from then
-   on it updates by itself.
+1. Oregon and Idaho are read from their app packs, `states/or/` and `states/id/`, by `scripts/sync-app-data.mjs`.
+2. The ten western states in `src/western-slugs.mjs` are read from `state-data/` by `scripts/sync-western-data.mjs`
+   instead. Their app packs (`states/ak/`, `states/nm/`, ...) are skipped on purpose: a pack holds fewer hunts than
+   `state-data/`, and it holds the Pro figures in plain text, which must not be saved in this public repository.
+3. A pack for any other state is picked up by itself. The state must be listed in `src/states.mjs`, or the run stops
+   with `unknown state "..." (add it to src/states.mjs)` and nothing goes live (see `docs/ADD-A-STATE.md`).
 
 ---
 
