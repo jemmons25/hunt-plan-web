@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Sections read from ODFW's booklet -> data/regulations/oregon.json, in the shape of the other states' regulations.json.
+"""Sections read from ODFW's three booklets -> data/regulations/oregon.json, in the shape of the other states' files.
 
-  python3 -I scripts/oregon-rules/build_regulations.py <sections.json> <out.json>
+  python3 -I scripts/oregon-rules/build_regulations.py <big_game.json> <game_birds.json> <furbearers.json> <out.json>
 
-`section` and `text` are ODFW's words as read_booklet.py found them. `topic`, `applies_to` and `residency` are
+`section` and `text` are ODFW's words as the read_*.py scripts found them. `topic`, `applies_to` and `residency` are
 HuntPlan's search labels, given here by chapter and heading, never by rewording the text. A section is filed under its
 first topic. Every section must match a rule below, or the run stops.
 """
@@ -11,14 +11,25 @@ import json
 import re
 import sys
 
-YEAR = 2027
-BOOKLET = "2027 Oregon Big Game Hunting Regulations"
-FILE = "27_BG_regs.pdf"
-URL = "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf"
-PUBLISHED = "2026-11"  # the month in ODFW's own web address for the file
-READ = "2026-12-28"
-PRINTED = -2  # printed page = PDF page - 2
+READ = "2026-12-28"  # the day the three files were downloaded and read
+# One entry per booklet, in the order of the arguments. `printed` is what to add to a PDF page for the printed page.
+# `published` is the date ODFW's own file or web address gives.
+BOOKLETS = {
+    "big game": {
+        "year": 2027, "booklet": "2027 Oregon Big Game Hunting Regulations", "file": "27_BG_regs.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-11/27_BG_regs.pdf", "published": "2026-11", "printed": -2,
+    },
+    "game birds": {
+        "year": "2026-27", "booklet": "2026-27 Oregon Game Bird Regulations", "file": "26ORGB_LR_2026-07-08-181026_easr.pdf",
+        "url": "https://www.eregulations.com/assets/docs/guides/26ORGB_LR_2026-07-08-181026_easr.pdf", "published": "2026-07-08", "printed": -2,
+    },
+    "furbearers": {
+        "year": "2026-28", "booklet": "Oregon Furbearer Trapping & Hunting Regulations, July 1, 2026 through June 30, 2028", "file": "2026_Furbearer-Regs_Final_web.pdf",
+        "url": "https://myodfw.com/sites/default/files/2026-09/2026_Furbearer-Regs_Final_web.pdf", "published": "2026-09", "printed": 0,
+    },
+}
 
+# ---- big game ----
 ALL_DEER_ELK = ["deer", "elk"]
 SERIES = [("100 Series", ["deer"]), ("600 Series", ["deer"]), ("200 Series", ["elk"]), ("400 Series", ["pronghorn"]), ("500 Series", ["bighorn sheep"]), ("900 Series", ["mountain goat"]), ("700 Series", ["black bear"])]
 CHAPTER_SPECIES = [
@@ -130,24 +141,115 @@ RESIDENCY = {
 }
 
 
-def topics(s):
+# ---- game birds: (pattern on "path > section", topics), first match wins ----
+BIRD_TOPICS = [
+    (r"^WHAT.S NEW", ["what is new", "migratory game birds", "upland birds and wild turkey"]),
+    (r"^Abbreviations", ["definitions"]),
+    (r"^LICENSE, TAG, AND PERMIT FEES > YOUTH", ["fees", "youth", "licenses and permits"]),
+    (r"^LICENSE, TAG, AND PERMIT FEES > DISABLED", ["fees", "veterans and military", "licenses and permits"]),
+    (r"^LICENSE, TAG, AND PERMIT FEES", ["fees", "licenses and permits"]),
+    (r"Residency Requirements", ["residency", "licenses and permits"]),
+    (r"^LICENSING REQUIREMENTS > Youth", ["youth", "licenses and permits"]),
+    (r"GROUSE WINGS", ["harvest reporting", "upland birds and wild turkey"]),
+    (r"^LICENSING REQUIREMENTS", ["licenses and permits"]),
+    (r"^SHOOTING HOURS|> Shooting Hours$", ["hunting hours"]),
+    (r"^(KNOW BEFORE|YOUR OREGON|PROTECT OREGON|SUPPORT WILDLIFE|NEW TO|NOTICE)", ["general information"]),
+    (r"> Definitions$", ["definitions"]),
+    (r"Hunter Orange", ["hunter orange", "youth"]),
+    (r"Decoys and Calls", ["decoys and calls"]),
+    (r"Legal Weapons", ["weapons and ammunition"]),
+    (r"^GENERAL HUNTING REGULATIONS > Trespass", ["trespass and private land"]),
+    (r"Aircraft, Boats", ["motor vehicles, aircraft and drones", "drones and electronics"]),
+    (r"Protected Birds", ["protected birds"]),
+    (r"> Baiting", ["baiting"]),
+    (r"Disguising Sex", ["evidence of sex"]),
+    (r"Retrieval/Waste", ["meat care and waste"]),
+    (r"> Tags and Permits", ["tagging", "licenses and permits"]),
+    (r"Possession and Transport", ["transport and possession"]),
+    (r"Hunting Prohibited|Other Restrictions", ["unlawful acts and penalties"]),
+    (r"EMERGENCY CLOSURES", ["closed areas and refuges", "upland birds and wild turkey"]),
+    (r"FIELD DRESSING", ["evidence of sex", "meat care and waste"]),
+    (r"^GENERAL HUNTING REGULATIONS$", ["general information"]),
+    (r"^MIGRATORY", ["migratory game birds", "season dates", "bag limits"]),
+    (r"^NORTHWEST PERMIT", ["migratory game birds", "season dates", "licenses and permits"]),
+    (r"^VETERANS", ["veterans and military", "migratory game birds", "season dates"]),
+    (r"^UPLAND|^WILD TURKEY SEASONS > 20|Beardless", ["upland birds and wild turkey", "season dates", "bag limits"]),
+    (r"^WILD TURKEY SEASONS > (Tagging|REPORTING TURKEY)", ["tagging", "upland birds and wild turkey"]),
+    (r"^WILD TURKEY SEASONS > Reporting", ["harvest reporting", "upland birds and wild turkey"]),
+    (r"^WILD TURKEY", ["upland birds and wild turkey"]),
+    (r"^FALCONRY", ["falconry", "season dates"]),
+    (r"^SMALL GAME", ["small game", "season dates", "bag limits"]),
+    (r"SAFETY EDUCATION", ["hunter education", "youth"]),
+    (r"^YOUTH", ["youth", "season dates"]),
+    (r"^Mentored", ["mentored hunting", "youth"]),
+    (r"Travel Management", ["motor vehicles and travel management areas", "access to private land"]),
+    (r"^ACCESS", ["access to private land"]),
+    (r"DOGS ON DEPT", ["dogs", "wildlife areas and refuges"]),
+    (r"^Protect Your Dog", ["dogs"]),
+    (r"PARKING PERMIT", ["wildlife areas and refuges", "licenses and permits"]),
+    (r"AVIAN INFLUENZA", ["avian influenza in wild birds"]),
+    (r"^STATE (WILDLIFE|AND FEDERAL)", ["wildlife areas and refuges"]),
+    (r"^DISABILITIES", ["hunters with disabilities", "licenses and permits"]),
+    (r"^RESERVATION", ["application and draw"]),
+    (r"^WILDLIFE AREA RESERVATION", ["reservation hunts and the draw", "wildlife areas and refuges"]),
+]
+BIRD_SPECIES = [
+    (r"Game Birds, including Wild Turkey, and Crows", ["game birds", "turkey", "crow"]), (r"^SMALL GAME HUNTING$", ["small game"]),
+    (r"TURKEY|Turkey", ["turkey"]), (r"^SMALL GAME HUNTING > Unprotected", ["unprotected mammals"]), (r"^SMALL GAME|> Western Gray Squirrel may", ["western gray squirrel"]),
+    (r"^NORTHWEST PERMIT|Goose Hunting Zones", ["goose"]), (r"Duck, Snipe", ["duck", "snipe", "mourning dove"]), (r"^VETERANS|Youth Waterfowl", ["waterfowl"]),
+    (r"^MIGRATORY", ["migratory game birds"]), (r"SAGE-GROUSE", ["sage-grouse"]), (r"MOUNTAIN QUAIL", ["mountain quail"]), (r"FEE PHEASANT|Fee Pheasant", ["pheasant"]),
+    (r"Grouse may only|GROUSE", ["grouse"]), (r"Chukar Hunt", ["chukar"]), (r"^UPLAND|Upland|UPLAND", ["upland game birds"]),
+]
+
+# ---- furbearers ----
+FUR_TOPICS = [
+    (r"FEES$", ["fees", "licenses and permits", "furbearers and trapping"]),
+    (r"^LICENSE", ["licenses and permits", "furbearers and trapping"]),
+    (r"^DEFINITIONS > RESIDENT$", ["residency", "definitions"]),
+    (r"^DEFINITIONS", ["definitions"]),
+    (r"Mandatory Reporting|^FURTAKER HARVEST", ["harvest reporting", "furbearers and trapping"]),
+    (r"Trapper Education", ["trapper and hunter education", "furbearers and trapping"]),
+    (r"Possession and Sale", ["transport and possession", "furbearers and trapping"]),
+    (r"^SPECIAL AREA|AREAS CLOSED|Closure Map", ["closed areas and refuges", "furbearers and trapping"]),
+    (r"SEASONS", ["furbearers and trapping", "season dates", "bag limits"]),
+    (r"^SPECIAL BOBCAT.*(Ownership Tag|OWNERSHIP TAGS|Record Card)", ["tagging", "furbearers and trapping"]),
+    (r"WOL(F|VES)", ["wolves and coyotes", "furbearers and trapping"]),
+    (r"", ["furbearers and trapping"]),
+]
+FUR_SPECIES = [
+    (r"BOBCAT|Bobcat", ["bobcat", "river otter"]), (r"BEAVER|Beaver", ["beaver"]), (r"RED FOX", ["red fox"]), (r"^FISHER", ["fisher"]),
+]
+BIRD_RESIDENCY = {(8, "Nonresidents"): "NR", (6, "RESIDENT SENIOR AND PIONEER"): "R"}
+
+
+def where(s):
+    return " > ".join(dict.fromkeys([*s["path"], s["section"]]))
+
+
+def first(rules, s):
+    for rx, v in rules:
+        if re.search(rx, where(s)):
+            return v
+    return None
+
+
+def big_game_topics(s):
     if (s["page"], s["section"]) in FIX:
         return FIX[(s["page"], s["section"])]
-    where = " > ".join(dict.fromkeys([*s["path"], s["section"]]))
     for (a, b), rx, t in TOPICS:
-        if a <= s["page"] <= b and re.search(rx, where):
+        if a <= s["page"] <= b and re.search(rx, where(s)):
             return t
-    raise SystemExit(f"no topic for page {s['page']}: {where}")
+    return None
 
 
-def species(s):
-    where = " > ".join(s["path"])
+def big_game_species(s):
+    path = " > ".join(s["path"])
     for k, v in SERIES:
-        if k in where:
+        if k in path:
             return v
     if s["path"][0] == "PREMIUM HUNTS" and len(s["path"]) > 2:
         return {"L": ["deer"], "N": ["pronghorn"], "M": ["elk"]}[re.match(r"HUNT ([LMN])", s["section"]).group(1)]
-    if re.search(r"DEER HUNT AREA", where):
+    if re.search(r"DEER HUNT AREA", path):
         return ["deer"]
     if re.search(r"WOLF|VIOLATORS", s["section"]):
         return ["all"]
@@ -160,28 +262,42 @@ def species(s):
     return ["all"]
 
 
-def main(src, out):
-    d = json.load(open(src))
-    used = set()
-    records = []
-    for n, s in enumerate(d["sections"], 1):
-        key = (s["page"], s["section"])
-        used.add(key)
-        path = s["path"]
-        pr = [s["page"] + PRINTED, s["page_end"] + PRINTED]
-        records.append({
-            "state": "OR", "year": YEAR, "id": f"OR-REG-{n:04d}", "section": s["section"], "topic": topics(s), "text": s["text"], "applies_to": species(s),
-            "residency": RESIDENCY.get(key, "all"),
-            "source": {"file": FILE, "page": s["page"], "page_end": s["page_end"], "printed_page": pr[0] if pr[0] == pr[1] else f"{pr[0]}–{pr[1]}", "booklet": BOOKLET, "url": f"{URL}#page={s['page']}", "published": PUBLISHED, "line": s["text"][:200]},
-            "extra": {"booklet": BOOKLET, "chapter": path[0], "section_path": path},
-        })
-    stale = [k for k in [*FIX, *RESIDENCY] if k not in used]
-    assert not stale, f"labels for sections that are gone: {stale}"
+LABELS = {
+    "big game": (big_game_topics, big_game_species, RESIDENCY),
+    "game birds": (lambda s: first(BIRD_TOPICS, s), lambda s: first(BIRD_SPECIES, s) or ["game birds"], BIRD_RESIDENCY),
+    "furbearers": (lambda s: first(FUR_TOPICS, s), lambda s: first(FUR_SPECIES, s) or ["furbearers"], {}),
+}
+
+
+def main(*args):
+    *inputs, out = args
+    assert len(inputs) == len(BOOKLETS), f"give one sections file for each of: {', '.join(BOOKLETS)}"
+    records, sources = [], []
+    for src, (name, b) in zip(inputs, BOOKLETS.items()):
+        d = json.load(open(src))
+        topics, species, residency = LABELS[name]
+        used = set()
+        for s in d["sections"]:
+            key = (s["page"], s["section"])
+            used.add(key)
+            topic = topics(s)
+            if not topic:
+                raise SystemExit(f"no topic for {name} page {s['page']}: {where(s)}")
+            path = s["path"]
+            pr = [s["page"] + b["printed"], s["page_end"] + b["printed"]]
+            records.append({
+                "state": "OR", "year": b["year"], "id": f"OR-REG-{len(records) + 1:04d}", "section": s["section"], "topic": topic, "text": s["text"], "applies_to": species(s),
+                "residency": residency.get(key, "all"),
+                "source": {"file": b["file"], "page": s["page"], "page_end": s["page_end"], "printed_page": pr[0] if pr[0] == pr[1] else f"{pr[0]}–{pr[1]}", "booklet": b["booklet"], "url": f"{b['url']}#page={s['page']}", "published": b["published"], "line": s["text"][:200]},
+                "extra": {"booklet": b["booklet"], "chapter": path[0], "section_path": path},
+            })
+        stale = [k for k in [*residency, *(FIX if name == "big game" else [])] if k not in used]
+        assert not stale, f"labels for {name} sections that are gone: {stale}"
+        sources.append({"booklet": b["booklet"], "file": b["file"], "url": b["url"], "published": b["published"], "read": READ, "pages": d["pages"], "sections": len(d["sections"]), "pages_without_rules": d["skip"], "pages_of_hunt_tables_only": d["hunt_tables"]})
     json.dump({
         "state": "OR", "file": "regulations", "agency": "Oregon Department of Fish and Wildlife",
-        "sources": [{"booklet": BOOKLET, "file": FILE, "url": URL, "published": PUBLISHED, "read": READ, "pages": d["pages"], "pages_without_rules": d["skip"], "pages_of_hunt_tables_only": d["hunt_tables"]}],
-        "not_loaded": ["Oregon Game Bird Regulations", "Oregon Furbearer Trapping and Hunting Regulations"],
-        "made_by": "scripts/oregon-rules/ (read_booklet.py, check_booklet.py, build_regulations.py)",
+        "sources": sources,
+        "made_by": "scripts/oregon-rules/ (read_booklet.py, read_game_birds.py, read_furbearers.py, check_booklet.py, build_regulations.py)",
         "record_count": len(records), "records": records,
     }, open(out, "w"), ensure_ascii=False, indent=1)
     open(out, "a").write("\n")

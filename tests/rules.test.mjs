@@ -138,8 +138,14 @@ test('Oregon: every section of the booklet file has its source and is on exactly
   const m = rulesModel('oregon');
   assert.equal(d.record_count, d.records.length);
   assert.equal(new Set(d.records.map((r) => r.id)).size, d.records.length, 'unique ids');
-  const src = d.sources[0];
+  assert.equal(d.sources.length, 3, 'big game, game bird and furbearer booklets');
+  for (const s of d.sources) {
+    assert.equal(d.records.filter((r) => r.source.file === s.file).length, s.sections, s.booklet);
+    assert.ok(byPath.get('oregon/rules/').body.includes(`href="${esc(s.url)}"`), `${s.booklet} is linked`);
+  }
   for (const r of d.records) {
+    const src = d.sources.find((s) => s.file === r.source.file);
+    assert.equal(r.source.booklet, src.booklet, r.id);
     assert.ok(r.section && r.text && r.topic.length && ['all', 'R', 'NR'].includes(r.residency), r.id);
     assert.ok(r.source.page >= 1 && r.source.page <= r.source.page_end && r.source.page_end <= src.pages, `${r.id} page`);
     assert.ok(!(r.source.page in src.pages_without_rules), `${r.id} is on a page without rules`);
@@ -155,11 +161,17 @@ test('Oregon: every section of the booklet file has its source and is on exactly
 });
 
 test('Oregon: lines a hunter relies on read as ODFW prints them', () => {
-  const text = (page, section) => oregonRegulations().records.find((r) => r.source.page === page && r.section === section).text;
+  const from = (booklet) => (page, section) => oregonRegulations().records.find((r) => booklet.test(r.source.booklet) && r.source.page === page && r.section === section).text;
+  const text = from(/Big Game/);
   assert.equal(text(18, 'Shooting Hours'), 'Game mammals may only be hunted from 1/2 hour before sunrise to 1/2 hour after sunset.');
   assert.match(text(26, 'LOP TAGS ALLOWED PER SERIES'), /^2 \| 160² \| All Hunts$/m, 'a footnote mark is not a digit');
   assert.match(text(11, 'ACTIVE DUTY UNIFORMED SERVICE MEMBERS AND DISABLED VETERAN'), /^Uniformed Service Elk \| Controlled Season \| \$56\.00 \| \$660\.00$/m);
   assert.match(text(10, 'BIG GAME LICENSES AND TAGS'), /^Black Bear \| \$16\.50 \| \$16\.50$/m, 'one price printed under both columns is for both');
   assert.match(text(35, 'ARCHERY SEASONS'), /^Aug\. 28 - Sept\. 26 & Nov\. 13 - Dec\. 5 \| General Archery Season Western Oregon Deer Tag \| One deer \| Unit 23$/m);
   assert.match(text(67, 'COUGAR ZONES AND QUOTAS'), /STATEWIDE TOTAL QUOTA: \| 970$/m);
+  const fur = from(/Furbearer/);
+  assert.match(fur(8, 'HARVEST SEASONS'), /^Bobcat \| Dec\. 1 - Feb\. 28 \| EASTERN OREGON: Bag Limit: Five \(5\) bobcats\./m, 'the two bobcat areas are separate rows');
+  assert.match(fur(4, 'LICENSE AND TAG FEES'), /^Nonresident Furtaker’s License \| \$456\.00$/m);
+  const card = fur(10, 'Bobcat-River Otter Record Card').split('\n').map((l) => Number(l.match(/^(\d+)\. /)?.[1]));
+  assert.deepEqual(card, Array.from({ length: 17 }, (_, i) => i + 1), 'no numbered rule is missing');
 });
