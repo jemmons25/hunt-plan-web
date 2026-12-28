@@ -277,7 +277,7 @@ export function pages() {
       <p class="eyebrow">${esc(SITE.tagline)}</p>
       <h1>${fmtNum(hunts)} hunts.<br>${T.states} western states.<br><span class="accent">One plan.</span></h1>
       <p class="lead">Find a hunt, see its season, tags and draw deadline, and plan your points across states. Every number comes from the state wildlife agency’s own records.</p>
-      ${has('/start/') ? '<a class="btn btn-accent home-start" href="/start/">Find my hunts: answer 5 questions</a>' : ''}
+      ${has('/start/') ? '<a class="btn btn-accent home-start" href="/start/">Find my hunts: answer a few questions</a>' : ''}
     </div>
     ${westMap(map)}
     <div class="cta-row home-hero-cta">

@@ -94,6 +94,8 @@ export function lifetime(waiting, final, years) {
 // Categories only some hunters may use (65 and over, disabled, master hunters): never offered as anyone's plan.
 const SPECIAL = new Set(Object.values(LICENSE_POINTS).flatMap((t) => t.sets.flatMap((s) => s.types.filter((x) => x.special).map((x) => `${s.id}|${x.key}`))));
 
+export const forAnyone = (sys) => !SPECIAL.has(`${sys.id}|${sys.species}`);
+
 /** How this residency gets the tag: 'open' (no drawing), 'random' (drawn, no points), 'points', 'other' or 'shut'. */
 export function wayOf(F, residency, hasPoints = true) {
   if (closedTo(F, residency)) return 'shut';
@@ -104,7 +106,7 @@ export function wayOf(F, residency, hasPoints = true) {
   if (how !== 'draw' && F.kind !== 'draw' && !(F.slug === 'idaho' && F.kind === 'general')) return 'other';
   if (hasPoints && F.pointsKnown === false) return 'other'; // the state's file doesn't say if points are used
   const sys = systemOf(F, residency);
-  if (sys && SPECIAL.has(`${sys.id}|${sys.species}`)) return 'other';
+  if (sys && !forAnyone(sys)) return 'other';
   return sys ? 'points' : 'random';
 }
 

@@ -75,7 +75,27 @@
 .st-notes { margin-top: 28px; max-width: 80ch; }
 .st-notes h3 { font-size: 1.15rem; }
 .st-notes li { margin-bottom: 8px; }
+.st-pts { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); margin-bottom: 10px; padding: 0 14px; }
+.st-pts summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+.st-pts[open] { padding-bottom: 14px; }
+.st-pt { display: flex; flex-direction: column; justify-content: space-between; margin: 0; font-weight: 600; font-size: .92rem; }
+.st-form .st-pt input { width: 100%; min-height: 46px; margin-top: 4px; }
+.st-picks { border: 2px solid var(--forest-mark); border-radius: 12px; background: var(--paper); padding: 18px 20px 20px; margin-top: 18px; }
+.st-picks h3, .st-plans-h { font-size: 1.35rem; margin-bottom: 6px; }
+.st-plans-h { margin: 30px 0 0; }
+.st-picks h4 { margin: 16px 0 4px; font: 700 1.1rem var(--font-head); scroll-margin-top: 90px; }
+.st-picks h4:focus { outline: none; }
+.st-picks .st-main .hp-code { display: inline-block; white-space: normal; padding: 4px 9px; margin: 0 6px 4px 0; text-decoration: underline; }
+.st-why { display: block; font-size: .92rem; }
+.st-figs { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: .9rem; color: var(--muted); }
+.st-figs b { color: var(--ink); }
+.st-ask { margin-top: 14px; }
+.st-ask > summary { padding: 10px 0; font-weight: 600; color: var(--link); cursor: pointer; }
+.st-want fieldset { border: 0; margin: 0 0 18px; padding: 0; min-width: 0; }
+.st-want legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
+.st-pick:has(:disabled) { background: var(--soft); border-style: dashed; cursor: default; color: var(--muted); }
 @media (max-width: 560px) {
+  .st-picks { padding: 16px 14px; }
   .st-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .st-wide { grid-template-columns: minmax(0, 1fr); }
   .st-pick { padding: 8px 10px; gap: 10px; }

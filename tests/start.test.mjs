@@ -10,6 +10,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 registerHooks({ resolve: (s, c, next) => next(s.startsWith('/engine/') ? pathToFileURL(`${ROOT}${s.slice(1)}`).href : s, c) });
 const { fromAppHunt, statePool } = await import('../public/js/finder-core.js');
 const S = await import('../public/js/start-core.js');
+const P = await import('../public/js/start-picks.js');
 const { YEARLY, checkYearly } = await import('../src/point-costs.mjs');
 
 const TODAY = '2026-12-28';
@@ -123,4 +124,58 @@ test('answers survive the address, and junk in it is dropped', () => {
   assert.deepEqual(S.readAnswers(S.answersQuery(a), known), a);
   assert.deepEqual(S.readAnswers(new URLSearchParams('states=texas,<b>&species=dragon&home=ZZ&budget=-5&when=never'), known), S.emptyAnswers());
   assert.ok(S.affords(null, 100) && S.affords(100, 100) && !S.affords(101, 100) && S.affords(9999, null));
+});
+
+/* ----------------------------------------------------------- suggestions -- */
+
+const F = (code, o = {}) => ({ slug: 'arizona', group: 'elk', code, bag: 'male', tags: { total: 10 }, ...o });
+const paid = (o) => ({ harvest: o.hs === undefined ? { skip: 'x' } : { value: o.hs }, publicLand: o.pl === undefined ? { skip: 'x' } : { value: o.pl }, trophy: { designation: o.name || null }, report: (k) => (o.rp || {})[k] });
+const row = (code, o = {}) => ({ F: F(code, o.F), res: 'nonresident', way: o.way || 'points', fit: { need: null, years: null, pct: null, group: 'unknown', ...o.fit }, P: paid(o), held: o.held ?? null, total: o.total ?? 500 });
+const codes = (r) => r.rows.map((x) => x.F.code);
+
+test('near my points: reached levels first, then the closest above; nothing is near when no points are entered', () => {
+  const at = (code, need, held = 6) => row(code, { held, fit: { need } });
+  const rows = [at('far', 12), at('over2', 8), at('over1', 7), at('same', 6), at('under1', 5), at('under9', 1)];
+  assert.deepEqual(codes(P.nearHunts(rows)), ['same', 'under1', 'over1', 'over2']);
+  assert.deepEqual(codes(P.nearHunts([at('a', 0, 0), at('b', 1, 0), at('c', 2, null)])), []);
+  assert.equal(P.nearHunts(rows, { budget: 100 }).over, 4);
+  assert.equal(P.levelWords({ need: 1, needKind: 'lowest' }, 6), '1 point was the lowest level drawn last time. You have 6');
+});
+
+test('what matters most: ranked by the agency’s figure, and a hunt without it is counted, not guessed', () => {
+  const rows = [row('a', { hs: 40, pl: 90 }), row('b', { hs: 70, pl: 20 }), row('c'), row('d', { hs: 100, rp: { hunters: 3 } }), row('cow', { hs: 95, F: { bag: 'female' } })];
+  const w = (o) => ({ ...P.emptyWants(), ...o });
+  const success = P.fittingHunts(rows, w({ want: 'success', bag: 'male' }));
+  assert.deepEqual(codes(success), ['b', 'a']);
+  assert.equal(success.blank, 2, 'no figure, and only 3 hunters');
+  assert.deepEqual(codes(P.fittingHunts(rows, w({ want: 'success', area: 'public' }))), ['a']);
+  assert.deepEqual(codes(P.fittingHunts(rows, w({ want: 'success', rate: '50', bag: 'male' }))), ['b']);
+  const big = [row('lo', { rp: { elk6: 20 } }), row('hi', { rp: { elk6: 80 } }), row('q', { F: { slug: 'new-mexico' }, name: 'Q: Quality hunt' }), row('le', { F: { slug: 'utah' }, name: 'Limited Entry' }), row('cow', { rp: { elk6: 99 }, F: { bag: 'female' } })];
+  const trophy = P.fittingHunts(big, w({ want: 'trophy' }));
+  assert.deepEqual(codes(trophy), ['hi', 'q', 'lo']);
+  assert.equal(trophy.blank, 2, '“Limited Entry” is not a trophy figure, and a cow tag has none');
+  const herd = P.fittingHunts([...big, row('herd', { rp: { ratio: 60 }, F: { slug: 'oregon' } }), row('herd0', { rp: { ratio: 5 }, F: { slug: 'oregon' } })], w({ want: 'trophy' }));
+  assert.deepEqual(codes(herd).slice(0, 3), ['hi', 'q', 'herd'], 'antler size and quality labels before herd counts');
+  const draw = [row('open', { way: 'open' }), row('r', { way: 'random', fit: { pct: 30 } }), row('few', { way: 'random', fit: { pct: 100, few: true } })];
+  assert.deepEqual(codes(P.fittingHunts(draw, w({ want: 'draw' }))), ['open', 'r']);
+});
+
+test('the years picked and the turn-taking between states', () => {
+  const rows = [row('now', { way: 'open', hs: 10 }), row('mid', { hs: 90, fit: { years: 7 } }), row('unknown', { hs: 99 })];
+  const w = { ...P.emptyWants(), want: 'success' };
+  assert.deepEqual(codes(P.fittingHunts(rows, w, { when: 'short', bandOf: S.bandOf })), ['now']);
+  assert.deepEqual(codes(P.fittingHunts(rows, w, { when: 'medium', bandOf: S.bandOf })), ['mid']);
+  const many = [...Array(5)].map((_, i) => row(`a${i}`)).concat(row('u', { F: { slug: 'utah' } }));
+  assert.deepEqual(P.mixed(many).map((r) => r.F.code), ['a0', 'a1', 'a2', 'u', 'a3', 'a4']);
+  assert.deepEqual(P.readWants(new URLSearchParams('want=__proto__&area=public&rate=25&bag=x')), { want: '', area: 'public', rate: '25', bag: '' });
+});
+
+test('every state suggests hunts with a code and a price from free data alone', { skip }, () => {
+  for (const slug of SLUGS) {
+    const m = sort([slug], []);
+    const rows = P.candidates(m, { fit: () => null, paid: () => null, held: () => null, cost: m.costOf });
+    const found = P.fittingHunts(rows, { ...P.emptyWants(), want: 'cost' });
+    assert.ok(found.rows.length > 5 && found.rows.every((r) => r.F.code && r.total > 0), slug);
+    assert.deepEqual(P.nearHunts(rows).rows, []);
+  }
 });

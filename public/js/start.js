@@ -2,14 +2,17 @@
 // hunts, prices and Pro figures load as on /search/ (search-data.js). The answers live in the address, so Back, a reload
 // and a shared link all work; only the home state is kept, with the planner's hunter.
 import { esc, fmtDate, fmtNum, initHeader, readJSONAttr } from './lib.js';
-import { BIG_GAME_GROUPS, emptyFilters, filtersToParams } from './finder-core.js';
+import { BIG_GAME_GROUPS, emptyFilters, filtersToParams, nextDeadline, pointsProblem } from './finder-core.js';
 import { createHunterStore } from './finder-hunter.js';
-import { licenseLabel } from './point-types.js';
 import { US_STATES } from './western-plan-lib.js';
 import { dollars } from './costs.js';
 import { todayIso } from './my-hunter-ui.js';
 import { hrefOf, loadCosts, loadState, searchCtx } from './search-data.js';
-import { SPANS, addOn, affords, answersQuery, emptyAnswers, lifetime, plansIn, readAnswers, sortHunts } from './start-core.js';
+import { AREAS, RATES, SEXES, WANTS, candidates, emptyWants, fittingHunts, levelWords, nearHunts, publicOf, readWants, successOf, trophyOf } from './start-picks.js';
+import { licenseLabel, sharedBalance } from './point-types.js';
+import { closedTo, pointsFor, systemOf } from './finder-fit.js';
+import { getYoursFor } from './points-links.js';
+import { SPANS, addOn, bandOf, forAnyone, affords, answersQuery, emptyAnswers, lifetime, plansIn, readAnswers, sortHunts } from './start-core.js';
 
 const root = document.getElementById('start');
 const plural = (n, one, many = `${one}s`) => `${fmtNum(n)} ${n === 1 ? one : many}`;
@@ -23,6 +26,7 @@ const HEAD = {
   long: ['Long plan: 11 years and up', 'The same sum over a long wait: every license, every point and the tag.'],
 };
 const TOP = 5;
+const PICKS = 8;
 
 if (root) init();
 
@@ -43,6 +47,9 @@ function init() {
   let years = {};
   let open = new Set(); // rows left open while a slider redraws them
   let price = {}; // the hunt price picked in a plan
+  let w = emptyWants(); // what matters most
+  let more = {}; // how many suggestions each list shows
+  let picks = null; // the hunts to suggest from
   let all = {}; // sections that show what is over the budget
 
   const pickedStates = () => (a.states.length ? a.states : known.states);
@@ -62,6 +69,21 @@ function init() {
     { title: 'Where do you live?', help: 'Prices and tags are different for residents and nonresidents.',
       html: () => `<label class="st-field" for="st-home">Home state</label><select id="st-home" name="home"><option value="">Outside these states, or not listed</option>${US_STATES.map(([c, n]) => `<option value="${c}"${c === a.home ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`,
       read: (f) => { a.home = f.get('home') || ''; if (a.home) store.save({ home: a.home }); } },
+    { title: 'How many points do you have?', help: 'Fill in what you have and leave the rest empty. No points yet? Press Next.', wait: true,
+      html: () => pointBoxes(),
+      read: (f) => {
+        const held = {};
+        const was = store.read().held;
+        for (const [k, v] of f.entries()) {
+          if (!k.includes('~')) continue;
+          const t = String(v).trim();
+          const bad = pointsProblem(t);
+          if (bad) return bad;
+          if (t !== (was[k] || '')) held[k] = t;
+        }
+        if (Object.keys(held).length) store.save({ held });
+        return '';
+      } },
     { title: 'What can you spend in a year?', help: 'Count licenses, applications and tags, not travel.',
       html: () => `<div class="st-grid">${BUDGETS.map((n) => dot('budget', n, `Up to ${dollars(n)}`, a.budget === n)).join('')}${dot('budget', 'own', 'Another amount', !!a.budget && !BUDGETS.includes(a.budget))}${dot('budget', '', 'No limit', !a.budget)}</div>
         <label class="st-field" for="st-own">Another amount, in dollars</label><input id="st-own" name="own" type="text" inputmode="numeric" maxlength="8" placeholder="1500" value="${a.budget && !BUDGETS.includes(a.budget) ? a.budget : ''}">`,
@@ -77,11 +99,44 @@ function init() {
       read: (f) => { a.when = f.get('when') || ''; } },
   ];
 
+  /** One box for each point system of the animals picked, in this hunter's states. */
+  function pointBoxes() {
+    const who = store.read();
+    const f = { held: who.held, pts: '' };
+    const by = new Map();
+    for (const slug of pickedStates()) {
+      const st = loaded.get(slug);
+      if (!st || st.kind !== 'ok') continue;
+      for (const F of st.records) {
+        const res = residency(slug);
+        const sys = systemOf(F, res);
+        if (!sys || F.drawOver || F.youth === true || closedTo(F, res) || !BIG_GAME_GROUPS.includes(F.group) || (a.species.length && !a.species.includes(F.group)) || !forAnyone(sys)) continue;
+        if (!by.has(slug)) by.set(slug, new Map());
+        const at = by.get(slug);
+        if (!at.has(sys.key)) at.set(sys.key, { sys, groups: new Set(), v: pointsFor(F, f, res) });
+        at.get(sys.key).groups.add(F.group);
+      }
+    }
+    if (!by.size) return '<p class="st-none">These states have no points for the animals you picked. Press Next.</p>';
+    const label = ({ sys, groups }) => (sharedBalance(sys.id) || {}).label || licenseLabel(sys.id, sys.species) || (sys.species ? cap(sys.species) : cap([...groups].join(', ')));
+    return `${[...by].map(([slug, at]) => {
+      const names = [...at.values()].map(label);
+      return `<details class="st-pts"${by.size < 4 || [...at.values()].some((x) => x.v !== null) ? ' open' : ''}><summary>${esc(bySlug[slug].name)}</summary><div class="st-grid">${[...at].map(([key, x], i) => `<label class="st-pt"><span>${esc(names.indexOf(names[i]) === names.lastIndexOf(names[i]) ? names[i] : `${names[i]}: ${x.sys.name}`)}</span><input type="text" inputmode="decimal" maxlength="5" name="${esc(key)}" value="${x.v ?? ''}" placeholder="0"></label>`).join('')}</div></details>`;
+    }).join('')}<p class="small">Not sure? ${getYoursFor()} These are kept with <a href="/points/">My Points</a>.</p>`;
+  }
+
   const query = (extra) => { const q = answersQuery(a); for (const [k, v] of Object.entries(extra)) q.set(k, v); return `?${q}`; };
+  const wants = () => Object.fromEntries(Object.entries(w).filter(([, v]) => v));
   const go = (extra, replace = false) => { history[replace ? 'replaceState' : 'pushState'](null, '', query(extra)); route(true); };
 
-  function drawStep(focus) {
+  async function drawStep(focus) {
     const s = STEPS[step];
+    if (s.wait) {
+      const mine = run;
+      root.innerHTML = '<p class="st-wait" role="status">Loading the point systems in your states…</p>';
+      await load(pickedStates());
+      if (mine !== run) return;
+    }
     root.innerHTML = `<form class="st-form" novalidate>
       <p class="st-count">Question ${step + 1} of ${STEPS.length}</p>
       <div class="st-bar" aria-hidden="true"><i style="width:${((step + 1) / STEPS.length) * 100}%"></i></div>
@@ -95,11 +150,11 @@ function init() {
       const say = form.querySelector('.st-bad');
       say.hidden = !bad;
       say.textContent = bad || '';
-      if (bad) form.elements.namedItem('own').focus();
+      if (bad) (form.elements.namedItem('own') || [...form.querySelectorAll('.st-pt input')].find((x) => pointsProblem(x.value.trim())) || form).focus();
       return !bad;
     };
     form.addEventListener('submit', (e) => { e.preventDefault(); if (read()) go(step === STEPS.length - 1 ? { show: '1' } : { step: String(step + 2) }); });
-    form.querySelector('[data-skip]').addEventListener('click', () => { if (read()) go({ show: '1' }); });
+    form.querySelector('[data-skip]').addEventListener('click', () => { if (read()) go({ show: '1', ...wants() }); });
     if (step) form.querySelector('[data-back]').addEventListener('click', () => go({ step: String(step) }));
     const own = form.elements.namedItem('own');
     if (own) own.addEventListener('input', () => { form.querySelector('[value="own"]').checked = true; });
@@ -113,8 +168,18 @@ function init() {
     [0, a.states.length ? a.states.map((s) => bySlug[s].name).join(', ') : `All ${states.length} states`],
     [1, a.species.length ? a.species.map(cap).join(', ') : 'All big game'],
     [2, a.home ? `Live in ${(US_STATES.find(([c]) => c === a.home) || [])[1]}` : 'Nonresident everywhere'],
-    [3, a.budget ? `Up to ${dollars(a.budget)} a year` : 'No spending limit'],
+    [3, pointsSaid()],
+    [4, a.budget ? `Up to ${dollars(a.budget)} a year` : 'No spending limit'],
   ];
+
+  const pointsSaid = () => { const who = store.read(); const n = Object.values(who.held).filter((v) => Number(v) > 0).length; return !n && Number(who.pts) > 0 ? `${plural(Number(who.pts), 'point')} in every state` : n ? `Points entered: ${n}` : 'No points entered'; };
+
+  /** The hunts and prices of these states, kept for the page's life. */
+  const load = (slugs) => Promise.all(slugs.map(async (s) => {
+    const at = loaded.get(s);
+    if (!at || at.kind !== 'ok') loaded.set(s, await loadState(bySlug[s], today).catch(() => ({ slug: s, kind: 'unavailable', records: [] })));
+    if (!docs.get(s)) docs.set(s, await loadCosts(s));
+  }));
 
   async function drawResults(focus) {
     const mine = ++run;
@@ -124,11 +189,7 @@ function init() {
     if (focus) { root.querySelector('h2').focus({ preventScroll: true }); root.scrollIntoView({ block: 'start' }); }
     const slugs = pickedStates();
     await Promise.all([
-      ...slugs.map(async (s) => {
-        const at = loaded.get(s);
-        if (!at || at.kind !== 'ok') loaded.set(s, await loadState(bySlug[s], today).catch(() => ({ slug: s, kind: 'unavailable', records: [] })));
-        if (!docs.get(s)) docs.set(s, await loadCosts(s));
-      }),
+      load(slugs),
       table ? null : fetch('/data/w/point-costs.json').then((r) => (r.ok ? r.json() : null)).catch(() => null).then((t) => { table = t; }),
     ]);
     if (mine !== run) return;
@@ -140,17 +201,22 @@ function init() {
     model.failed = slugs.filter((s) => loaded.get(s).kind !== 'ok' || !docs.get(s));
     model.pro = slugs.filter((s) => ctx.entitled(s));
     model.held = Object.keys(who.held).length > 0 || !!who.pts;
+    // Points are what was entered; an empty box is "not entered" here, though the plans below count it from 0.
+    picks = candidates(model, { fit: ctx.fit, paid: ctx.paid, held: (F) => pointsFor(F, { held: who.held, pts: who.pts }, residency(F.slug)), cost: model.costOf });
+    more = { near: PICKS, fit: PICKS };
     years = { medium: SPANS.medium.start, long: SPANS.long.start };
     open = new Set(); price = {}; all = {};
     root.querySelector('.st-out').innerHTML = `
       ${model.failed.length ? `<p class="hf-notice hf-notice-error">Could not load ${esc(model.failed.map((s) => bySlug[s].name).join(', '))}. <button type="button" class="hp-link-btn" data-again>Try again</button></p>` : ''}
       ${!table ? '<p class="hf-notice hf-notice-error">The yearly point prices could not be loaded, so points plans have no cost below. Reload the page to try again.</p>' : ''}
+      <section class="st-picks" aria-labelledby="st-picks-h"></section>
+      <h3 class="st-plans-h">Your short, medium and long plans</h3>
       ${['short', 'medium', 'long'].map((b) => `<details class="st-band" data-band="${b}"${!a.when || a.when === b ? ' open' : ''}><summary><h3>${esc(HEAD[b][0])}</h3><p>${esc(HEAD[b][1])}</p></summary><div class="st-body"></div></details>`).join('')}
       <div class="st-notes">${notes()}</div>`;
     const again = root.querySelector('[data-again]');
     if (again) again.addEventListener('click', () => drawResults(true));
+    drawPicks();
     for (const b of ['short', 'medium', 'long']) drawBand(b);
-    if (a.when) { const d = root.querySelector(`[data-band="${a.when}"]`); if (d && a.when !== 'short') d.scrollIntoView({ block: 'start' }); }
   }
 
   const notes = () => `<h3>How these are worked out</h3><ul>
@@ -181,9 +247,77 @@ function init() {
     return (body || '<p class="st-none">No hunts without points match your answers.</p>') + overNote('short', model.now.length - ok.length);
   }
 
+  /* ----------------------------------------------------- suggestions -- */
+
+  const units = (F) => (F.units.length ? (F.units.length < 5 ? `${/^\d/.test(F.units[0]) ? 'Unit ' : ''}${F.units.join(', ')}` : `${F.units.length} units`) : '');
+  /** What the last draw means for this hunter, in a few words. */
+  function drawWords(r) {
+    if (r.way === 'open') return 'No drawing';
+    if (r.way === 'random') return r.fit && r.fit.pct !== null ? `Random draw: ${r.fit.pct}% drew last time` : 'Random draw, no points';
+    if (!r.fit) return 'Drawn by points';
+    const said = levelWords(r.fit, r.held);
+    return said ? `${said}${r.fit.years ? `. ${plural(r.fit.years, 'more year')} of points` : ''}` : r.fit.pct !== null && r.held !== null ? `${r.fit.pct}% drew at ${plural(r.held, 'point')} last time` : 'HuntPlan has no draw result that shows the points this takes';
+  }
+  function pickRow(r) {
+    const { F } = r;
+    const t = r.trophy || trophyOf(F, r.P, r.res);
+    const next = nextDeadline(F, r.res, today);
+    const facts = [successOf(r.P) !== null ? `<b>${successOf(r.P)}%</b> success` : '', t ? esc(t.words) : '', publicOf(r.P) !== null ? `<b>${publicOf(r.P)}%</b> public land` : '', F.tags.total !== null ? plural(F.tags.total, 'tag') : '', next ? `Apply by ${esc(fmtDate(next.close))}` : ''].filter(Boolean);
+    return `<li><div class="st-main"><a class="hp-code" href="${esc(hrefOf(F))}">${esc(F.code)}</a> <b>${esc(bySlug[F.slug].name)} ${esc(F.group)}${F.name === F.code ? '' : `: ${esc(F.name)}`}</b><span class="st-sub">${esc([units(F), F.weaponText && cap(F.weaponText)].filter(Boolean).join('. '))}</span><span class="st-why">${esc(drawWords(r))}.</span><span class="st-figs">${facts.map((x) => `<span>${x}</span>`).join('')}</span></div><div class="st-cost"><b>${r.total === null ? 'Price not listed' : esc(dollars(r.total))}</b><span>${r.total === null ? '' : 'the year you hunt'}</span></div></li>`;
+  }
+  const pickList = (key, found) => `<ul class="st-rows">${found.rows.slice(0, more[key]).map(pickRow).join('')}</ul>${found.rows.length > more[key] ? `<p class="st-over"><button type="button" class="btn btn-sm hp-btn-quiet" data-more="${key}">Show ${Math.min(PICKS, found.rows.length - more[key])} more of ${fmtNum(found.rows.length)}</button></p>` : ''}${found.over ? `<p class="small">${plural(found.over, 'hunt is', 'hunts are')} left out because the year you hunt costs more than ${esc(dollars(a.budget))}.</p>` : ''}`;
+
+  /** The questions about what matters. A Pro answer is shown and marked, but can't be picked without it. */
+  function wantForm() {
+    const pro = model.pro.length > 0;
+    const opt = (name, v, [t, sub, needs], on) => { const off = needs && !pro; return dot(name, v, t, on && !off, off ? 'Pro' : sub).replace('<input ', off ? '<input disabled ' : '<input '); };
+    const ask = (name, title, list) => `<fieldset><legend>${title}</legend><div class="st-grid">${list}</div></fieldset>`;
+    return `<form class="st-want" novalidate>
+      ${ask('want', 'What matters most?', Object.entries(WANTS).map(([v, o]) => opt('want', v, o, (w.want || (pro ? 'success' : 'tags')) === v)).join(''))}
+      ${ask('area', 'What kind of area?', opt('area', '', ['Any area', '', false], !w.area) + Object.entries(AREAS).map(([v, o]) => opt('area', v, o, w.area === v)).join(''))}
+      ${ask('rate', 'Success rate at least?', opt('rate', '', ['Any', '', false], !w.rate) + Object.entries(RATES).map(([v, t]) => opt('rate', v, [t, 'of hunters filled their tag', true], w.rate === v)).join(''))}
+      ${ask('bag', 'What do you want to take?', opt('bag', '', ['Either', '', false], !w.bag) + Object.entries(SEXES).map(([v, t]) => opt('bag', v, [t, '', false], w.bag === v)).join(''))}
+      <button type="submit" class="btn btn-accent">Suggest hunts</button>
+      ${pro ? '' : lock('success rates, trophy figures, public land and draw chances')}</form>`;
+  }
+
+  function drawPicks(focus = false) {
+    const el = root.querySelector('.st-picks');
+    // An answer that needs Pro, in a link opened without it.
+    if (!model.pro.length) w = { want: w.want && !WANTS[w.want][2] ? w.want : '', bag: w.bag, area: '', rate: '' };
+    const near = nearHunts(picks, { budget: a.budget });
+    const some = near.rows.length > 0;
+    const entered = picks.some((r) => r.held > 0);
+    const locked = pickedStates().filter((s) => bySlug[s].hasPoints && !model.pro.includes(s) && picks.some((r) => r.F.slug === s && r.held > 0));
+    let out = '<h3 id="st-picks-h">Hunts for you</h3>';
+    if (some) out += `<h4>Near your points</h4><p class="small">These came down to within a few points of yours in the last draw. Press a hunt code to check it out. The next draw can take more.</p>${pickList('near', near)}`;
+    if (locked.length) out += lock(`which ${esc(locked.map((s) => bySlug[s].name).join(', '))} hunts are near your points`);
+    let found = null;
+    if (w.want) {
+      const opt = { budget: a.budget, when: a.when, bandOf };
+      found = fittingHunts(picks, w, opt);
+      if (!found.rows.length && a.when) { found = { ...fittingHunts(picks, w, { ...opt, when: '' }), wide: true }; }
+    }
+    const intro = some ? '' : `<p>${!entered ? 'You have no points entered for these hunts' : locked.length && !model.pro.length ? 'Tell us what matters to you' : near.over ? 'The hunts near your points are over your budget' : 'No hunt here came down close to your points in the last draw'}. Answer these and get hunts that fit.</p>`;
+    const head = found ? `<h4 tabindex="-1" data-fit>Hunts that fit: ${esc(WANTS[w.want][0].toLowerCase())}</h4>` : '';
+    const states2 = model.pro.length && model.pro.length < pickedStates().length && WANTS[w.want || 'success'][2] ? `<p class="small">Uses the states in your Pro plan: ${esc(model.pro.map((s) => bySlug[s].name).join(', '))}.</p>` : '';
+    const list = !found ? '' : found.rows.length ? `${found.wide ? '<p class="small">Nothing fits in the years you picked, so these are from every plan.</p>' : ''}${w.want === 'trophy' ? '<p class="small">Agencies report this in different ways: antler or horn size, males per 100 females, or a quality label. So each hunt is ranked inside its own state.</p>' : ''}${pickList('fit', found)}` : `<p class="st-none">${found.blank && !found.over ? 'No hunt here has the figures you asked for. Pick something else that matters, or more states.' : 'No hunts fit all of that. Try “Any area” or “Any” success rate.'}${found.over ? ` ${plural(found.over, 'hunt fits', 'hunts fit')} but cost more than ${esc(dollars(a.budget))}.` : ''}</p>`;
+    const blank = found && found.blank ? `<p class="small">${plural(found.blank, 'more hunt has', 'more hunts have')} no figure for this from the agency, or too few hunters to go by.</p>` : '';
+    out += `${intro}<details class="st-ask"${some || found ? '' : ' open'}><summary>${found ? 'Change what matters to you' : some ? 'Want something else? Tell us what matters to you' : 'What matters to you'}</summary>${wantForm()}</details>${head}${found ? states2 : ''}${list}${blank}`;
+    el.innerHTML = out;
+    el.querySelector('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      w = readWants(new URLSearchParams([...new FormData(e.target)]));
+      history.pushState(null, '', query({ show: '1', ...wants() }));
+      more.fit = PICKS;
+      drawPicks(true);
+    });
+    if (focus) { const h = el.querySelector('[data-fit]'); if (h) { h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'start' }); } }
+  }
+
   /** "Arizona elk", with the agency's category where the state keeps points by category. */
   function nameOf(p) {
-    const label = licenseLabel(p.sys.id, p.sys.species) || (model.plans.filter((x) => x.slug === p.slug && x.group === p.group).length > 1 ? cap(p.sys.species && p.sys.species !== p.group ? `${p.sys.species}, ${p.sys.name}` : p.sys.name) : '');
+    const label = (sharedBalance(p.sys.id) || {}).label || licenseLabel(p.sys.id, p.sys.species) || (model.plans.filter((x) => x.slug === p.slug && x.group === p.group).length > 1 ? cap(p.sys.species && p.sys.species !== p.group ? `${p.sys.species}, ${p.sys.name}` : p.sys.name) : '');
     return `${bySlug[p.slug].name} ${p.group}${label ? ` (${label})` : ''}`;
   }
   const reachWords = () => `Years until ${model.held ? 'your points on <a href="/points/">My Points</a>' : 'a hunter starting with no points'} would match the last draw. Next year’s draw can take more.`;
@@ -238,6 +372,17 @@ function init() {
   }
 
   root.addEventListener('toggle', (e) => { const k = e.target.dataset && e.target.dataset.row; if (k) open[e.target.open ? 'add' : 'delete'](k); }, true);
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-more]');
+    if (!b) return;
+    const key = b.dataset.more;
+    const at = more[key];
+    more[key] += PICKS;
+    drawPicks();
+    const lists = root.querySelectorAll('.st-picks .st-rows');
+    const link = (key === 'near' ? lists[0] : lists[lists.length - 1]).children[at];
+    if (link) link.querySelector('a').focus();
+  });
   root.addEventListener('click', (e) => { const b = e.target.closest('[data-all]'); if (b) { all[b.dataset.all] = true; drawBand(b.dataset.all); root.querySelector(`[data-band="${b.dataset.all}"] summary`).focus(); } });
   root.addEventListener('input', (e) => {
     const band = e.target.dataset && e.target.dataset.years;
@@ -264,6 +409,7 @@ function init() {
   function route(focus) {
     const q = new URLSearchParams(location.search);
     a = readAnswers(q, known);
+    w = readWants(q);
     if (!a.home && !q.get('step')) a.home = known.homes.includes(store.read().home) ? store.read().home : '';
     run += 1;
     if (q.get('show') === '1') { drawResults(focus); return; }
@@ -274,4 +420,6 @@ function init() {
   }
   window.addEventListener('popstate', () => route(false));
   route(false);
+  // Signed in: the account's home state and points are the newer ones.
+  store.account().then((who) => { if (who && new URLSearchParams(location.search).get('show') === '1') route(false); });
 }
