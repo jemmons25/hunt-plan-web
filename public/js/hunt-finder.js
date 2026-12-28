@@ -30,6 +30,7 @@ import {
 import { LAND_OPTIONS, REPORTS, REPORT_GROUPS, WAIT_OPTIONS, figures, rangeWords, reportWords } from './finder-reports.js';
 import { createHunterStore } from './finder-hunter.js';
 import { getYours, getYoursFor } from './points-links.js';
+import { licenseLabel, sharedBalance } from './point-types.js';
 import { US_STATES } from './western-plan-lib.js';
 import { nextDates, sortDay, whenHTML } from './species-dates.js';
 import { todayIn } from './deadlines-core.js';
@@ -873,7 +874,7 @@ async function init(root) {
       heldKey = key;
       grid.innerHTML = systems.map((x, i) => {
         const link = i && systems[i - 1].slug === x.slug ? '' : getYours(x.slug); // once per state: its boxes are listed together
-        const label = `${stateName(x.slug)}: ${x.species || (x.id === 'MT-NR-COMBO-PREF' ? 'deer and elk combination license' : f.species || 'all animals')}`;
+        const label = `${stateName(x.slug)}: ${licenseLabel(x.id, x.species) || x.species || ((sharedBalance(x.id) || {}).label || f.species || 'all animals')}`;
         return `<div class="hf-held-one" data-held="${esc(x.key)}"><span><strong>${esc(label)}</strong><span class="hf-hint">${esc(x.kind === 'weighted' && x.slug === 'colorado' ? 'preference plus weighted points together (3 + 4 = 7)' : x.hunts || x.name)} · ${fmtNum(x.count)} ${x.count === 1 ? 'hunt' : 'hunts'}</span>${link}</span>${stepper('data-held-input', `${label}, ${x.hunts || x.name}`, f.held[x.key] ?? '')}</div>`;
       }).join('');
     }
