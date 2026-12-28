@@ -157,6 +157,7 @@ Static pages render a mount element; `public/js/<name>.js` enhances it. Without 
 | /hunts/ | `<div id="hunt-finder" data-states='[...]'>` | `/js/hunt-finder.js` |
 | /compare/ | `<div id="compare">` | `/js/compare.js` (`/hunts/compare/` redirects here) |
 | /budget/ | `<div id="budget">` | `/js/budget.js` |
+| /start/ | `<div id="start">` | `/js/start.js` (docs/START.md) |
 | /account/ | `<div id="account-app">` | `/js/account.js` (sign in/up, My Access, profiles, saved hunts, delete account) |
 | /account/reset/ | `<div id="reset-app">` | `/js/account.js` |
 | /five-year-plan/ | `<div id="planner">` | `/js/planner.js` |

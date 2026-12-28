@@ -30,7 +30,7 @@ try {
 // Section modules written by other areas, each exporting pages() → [{path, ...}]. Each is optional: a module
 // that does not exist yet is skipped, so the build works while they are written. Any other error is real and
 // stops the build. Their pages are added after this file's own; a duplicate path is skipped (first one wins).
-const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs', './dashboard-pages.mjs', './calendar-pages.mjs', './data-quality-pages.mjs', './western-map-pages.mjs', './unit-view.mjs', './program-pages.mjs', './compare-pages.mjs', './search-pages.mjs', './draw-odds-pages.mjs', './draw-system-pages.mjs'];
+const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs', './dashboard-pages.mjs', './calendar-pages.mjs', './data-quality-pages.mjs', './western-map-pages.mjs', './unit-view.mjs', './program-pages.mjs', './compare-pages.mjs', './search-pages.mjs', './start-pages.mjs', './draw-odds-pages.mjs', './draw-system-pages.mjs'];
 const SECTIONS = [];
 const PROFILE = typeof process !== 'undefined' && process.env.HUNTPLAN_BUILD_PROFILE === '1'; // build.mjs profile output
 for (const spec of SECTION_MODULES) {
@@ -277,6 +277,7 @@ export function pages() {
       <p class="eyebrow">${esc(SITE.tagline)}</p>
       <h1>${fmtNum(hunts)} hunts.<br>${T.states} western states.<br><span class="accent">One plan.</span></h1>
       <p class="lead">Find a hunt, see its season, tags and draw deadline, and plan your points across states. Every number comes from the state wildlife agency’s own records.</p>
+      ${has('/start/') ? '<a class="btn btn-accent home-start" href="/start/">Find my hunts: answer 5 questions</a>' : ''}
     </div>
     ${westMap(map)}
     <div class="cta-row home-hero-cta">
@@ -315,9 +316,9 @@ ${trace ? `<section class="section" aria-labelledby="home-trace">
   <div class="wrap">
     <h2 class="h-section" id="home-how">Apply this year. Build points. Land the long hunt.</h2>
     <ol class="home-road">
-      <li><span class="hr-when">This year</span><h3>Apply where you can draw</h3><p>See which draws are open and which hunts are sold over the counter.</p>${go('/deadlines/', 'Open the deadlines')}</li>
-      <li><span class="hr-when">Years 2 to 5</span><h3>Hunt where your points reach</h3><p>Enter your points in every state and see what buying another one costs and gets you.</p>${go('/plan/', 'Open the planner')}</li>
-      <li><span class="hr-when">Years 6 to 20</span><h3>Hold for the big one</h3><p>Keep building toward a once-in-a-lifetime hunt while you hunt other states in between.</p>${go('/plan/', 'Plan the long hunt')}</li>
+      <li><span class="hr-when">Short: now to 4 years</span><h3>Hunt without points</h3><p>See the hunts sold over the counter and the draws where nobody has points.</p>${go('/start/?show=1&when=short', 'See hunts with no points')}</li>
+      <li><span class="hr-when">Medium: 5 to 10 years</span><h3>Hunt where your points reach</h3><p>See what each points plan costs a year, and all the way to the tag.</p>${go('/start/?show=1&when=medium', 'See medium plans')}</li>
+      <li><span class="hr-when">Long: 11 years and up</span><h3>Hold for the big one</h3><p>Add up 20 years of licenses, points and the tag before you start.</p>${go('/start/?show=1&when=long', 'See what a long plan costs')}</li>
     </ol>
     <p class="panel-note">The planner reads each state’s point rules and the agency’s latest draw results. It never forecasts next year’s numbers.</p>
   </div>

@@ -1,0 +1,87 @@
+/* /start/ (public/js/start.js). Tokens only (theme.css); the fee table is the hunt page's (hunt-top.css). */
+.section.st-page { padding-top: 28px; }
+.st-plain { padding-left: 1.2em; max-width: 75ch; }
+.st-plain li { margin-bottom: 10px; }
+.st-form { max-width: 860px; }
+.st-count { margin: 0 0 6px; font-weight: 600; color: var(--muted); }
+.st-bar { height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; margin-bottom: 24px; }
+.st-bar i { display: block; height: 100%; background: var(--accent); }
+.st-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.st-form legend { padding: 0; }
+.st-form h2 { font-size: 1.7rem; margin-bottom: 6px; }
+.st-page h2:focus { outline: none; }
+.st-help { color: var(--muted); margin-bottom: 18px; }
+.st-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.st-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.st-pick { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 14px; border: 1.5px solid var(--line-2); border-radius: 10px; background: var(--paper); cursor: pointer; margin: 0; }
+.st-pick:hover { border-color: var(--link); }
+.st-pick:has(:checked) { border-color: var(--link); background: var(--good-soft); }
+.st-pick:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.st-pick input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--link); }
+.st-pick span { display: grid; min-width: 0; line-height: 1.3; }
+.st-pick b { font-weight: 600; }
+.st-pick small { color: var(--muted); font-weight: 400; font-size: .85rem; }
+.st-field { display: block; margin: 18px 0 6px; font-weight: 600; }
+.st-form select, .st-form input[type="text"] { width: min(100%, 380px); min-height: 50px; }
+.st-bad { margin-top: 14px; }
+.st-go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 28px; }
+
+.st-said h2 { margin-bottom: 12px; }
+.st-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.st-chip { min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--line-3); border-radius: 999px; background: var(--paper); color: var(--ink); font: 600 .92rem var(--font-body); text-align: left; cursor: pointer; }
+.st-chip:hover { border-color: var(--link); background: var(--soft); }
+.st-wait { padding: 24px 0; }
+.st-band { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); margin-top: 18px; scroll-margin-top: 80px; }
+.st-band > summary { position: relative; padding: 18px 52px 18px 20px; cursor: pointer; list-style: none; }
+.st-band summary::-webkit-details-marker { display: none; }
+.st-band > summary::after, .st-plan > summary::after { content: ''; position: absolute; right: 22px; top: 27px; width: 10px; height: 10px; border: solid var(--link); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.st-band[open] > summary::after, .st-plan[open] > summary::after { transform: rotate(-135deg); }
+.st-band h3 { margin: 0 0 4px; font-size: 1.35rem; }
+.st-band > summary p { margin: 0; color: var(--muted); max-width: 75ch; }
+.st-body { padding: 0 20px 20px; }
+.st-body h4 { margin: 18px 0 4px; font: 700 1.05rem var(--font-head); }
+.st-body h4 + .small { margin-bottom: 8px; }
+.st-rows, .st-plans { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.st-rows > li, .st-plans > li { border-bottom: 1px solid var(--line); }
+.st-rows > li, .st-plan > summary { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px 24px; padding: 13px 0; }
+.st-plan > summary { position: relative; padding-right: 34px; cursor: pointer; list-style: none; }
+.st-plan > summary::after { right: 8px; top: 20px; width: 8px; height: 8px; }
+.st-flat { padding: 13px 0; }
+.st-main { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.st-main a { display: inline-block; padding: 2px 0; }
+.st-sub { display: block; font-size: .9rem; color: var(--muted); }
+.st-cost { flex: none; text-align: right; }
+.st-cost b { display: block; font: 700 1.15rem var(--font-head); font-variant-numeric: tabular-nums; }
+.st-cost span { font-size: .82rem; color: var(--muted); }
+.st-years { padding: 14px 16px; border-radius: 10px; background: var(--soft); margin-bottom: 12px; }
+.st-years label { display: block; font-weight: 600; margin: 0; }
+.st-years output { font: 700 1.3rem var(--font-head); }
+.st-years input { width: 100%; height: 44px; margin: 0; padding: 0; border: 0; background: none; accent-color: var(--link); }
+.st-sum { padding: 4px 0 20px; max-width: 760px; }
+.st-sum .cost-table { width: 100%; }
+.st-sum .cost-table :is(td, thead th):not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st-which { display: block; font-weight: 600; margin-bottom: 12px; }
+.st-which select { display: block; width: 100%; min-height: 44px; margin-top: 4px; }
+.st-steps { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.st-steps > span:first-child { font-weight: 600; }
+.st-reach { margin: 14px 0; }
+.st-hits { margin: 4px 0 6px; padding-left: 1.2em; font-size: .92rem; }
+.st-hits a { display: inline-block; padding: 3px 0; }
+.st-facts { margin: 14px 0; padding-left: 1.2em; font-size: .92rem; }
+.st-facts li { margin-bottom: 6px; }
+.st-lock { margin: 14px 0; padding: 10px 14px; border: 1.5px dashed var(--line-2); border-radius: 10px; background: var(--soft); font-size: .92rem; }
+.st-more { margin: 14px 0 0; }
+.st-over, .st-none { margin: 14px 0 0; }
+.st-notes { margin-top: 28px; max-width: 80ch; }
+.st-notes h3 { font-size: 1.15rem; }
+.st-notes li { margin-bottom: 8px; }
+@media (max-width: 560px) {
+  .st-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .st-wide { grid-template-columns: minmax(0, 1fr); }
+  .st-pick { padding: 8px 10px; gap: 10px; }
+  .st-body { padding: 0 14px 16px; }
+  .st-band > summary { padding: 16px 44px 16px 14px; }
+  .st-rows > li, .st-plan > summary { flex-direction: column; }
+  .st-cost { text-align: left; }
+  .st-cost b { display: inline; margin-right: 6px; }
+}

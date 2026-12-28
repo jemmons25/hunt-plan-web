@@ -23,6 +23,7 @@ export const NAV = [
   },
   {
     id: 'plan', label: 'Plan', items: [
+      ['/start/', 'Find my hunts', 'A few questions, then a short, medium and long plan'],
       ['/plan/', 'Application Planner', 'What to apply for, when, and what it costs'],
       ['/points/', 'My Points', 'Your points in every state'],
       ['/budget/', 'Budget', 'What a year of applications costs'],
