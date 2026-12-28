@@ -82,3 +82,22 @@ Missing is never 0 and never last year’s number.
 - GitHub pauses scheduled runs in a repo with no activity for 60 days. Press **Enable workflow** if that happens.
 - A page made by a script in the browser can look unchanged to the checker. Open each state’s regulations page yourself
   at the start of its application season.
+
+## Unit maps
+Read the agencies' boundary layers again when a state publishes new regulations, and at least once a year:
+
+```
+pip install pyogrio shapely pyproj
+python3 scripts/fetch-map-layers.py <work folder> <app repo folder>
+node --max-old-space-size=6000 scripts/build-map-data.mjs <work folder> <app repo folder>
+node --test tests/western-map.test.mjs tests/unit-view.test.mjs
+```
+
+The unit map that opens from a hunt (`js/unit-viewer.js`) is drawn from the same files, turned to web Mercator by
+`src/unit-view.mjs` so they lie on the USGS background. Idaho's and Oregon's files are only for that map. Oregon's agency server
+(nrimp.dfw.state.or.us) must be reachable to make `data/maps/oregon.json`; without it the app's 900 m lines are used, and
+the map says so.
+
+Use a new, empty work folder, because downloads in it are reused. The first script stops when Washington's or Montana's
+layer is for another year than expected, and prints any unit whose size differs from the agency's own table. Dates typed in the
+script (Alaska, California, Colorado) must be read again from the agency's page, as must Colorado's file names.

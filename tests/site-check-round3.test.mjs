@@ -3,18 +3,17 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIELDS, hiddenLine, stateQuality } from '../src/data-quality-pages.mjs';
+import { FIELDS, stateQuality } from '../src/data-quality-pages.mjs';
 import { publicHunts, qualityProblems } from '../scripts/lib/quality-rows.mjs';
 
 const read = (f) => readFileSync(join(import.meta.dirname, '..', f), 'utf8');
 const DIST = join(import.meta.dirname, '..', 'dist');
 const built = { skip: !existsSync(join(DIST, 'data-quality', 'index.html')) && 'no dist/' };
 
-test('Idaho seasons kept but not shown are not counted, and the page says so', () => {
-  const q = stateQuality('idaho');
-  assert.ok(q.hidden.length > 0);
-  assert.ok(q.hidden.every((h) => h.details.shownInApp === false));
-  assert.match(hiddenLine([q]), new RegExp(`${q.hidden.length} `));
+test('Idaho’s mountain lion and wolf seasons are counted like any other hunt', () => {
+  const n = (sp) => stateQuality('idaho').rows.filter((h) => h.species === sp).length;
+  assert.equal(n('Mountain Lion'), 32);
+  assert.equal(n('Gray Wolf'), 5);
 });
 
 test('data quality and the home page give the same number of hunts', built, () => {

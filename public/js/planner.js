@@ -4,7 +4,7 @@
 // (/engine/plan.js) and rendered as a year-by-year timeline. Nothing is estimated here.
 
 import {
-  api, esc, getMe, initHeader, statesFrom, listFrom, hasPaid, fmtPct, fmtDate,
+  api, esc, unitMapLink, getMe, initHeader, statesFrom, listFrom, hasPaid, fmtPct, fmtDate,
   titleCase, setStatus, toast, focusEl, emptyHTML, lockHTML, signInHref, isNum, residencyFor,
 } from './lib.js';
 import { loadStateHunts, seasonText } from './hunt-data.js';
@@ -345,7 +345,7 @@ async function init(root) {
         : '';
       return `<li class="pl-app pl-act-${esc(a.action)}">
         <span class="pl-choice">${esc(CHOICE[a.choice] || titleCase(a.choice))} · ${esc(ACTION[a.action] || titleCase(a.action))}</span>
-        ${a.huntId ? `<a class="hp-code" href="/hunts/?${new URLSearchParams({ state: a.state, hunt: a.huntId })}">${esc(a.huntCode || codeOf(a.huntId, huntIndex))}</a> <span class="pl-hunt-name">${esc(a.huntName || (h && h.name) || '')}</span>` : ''}
+        ${a.huntId ? `<a class="hp-code" href="/hunts/?${new URLSearchParams({ state: a.state, hunt: a.huntId })}">${esc(a.huntCode || codeOf(a.huntId, huntIndex))}</a> <span class="pl-hunt-name">${esc(a.huntName || (h && h.name) || '')}</span> ${unitMapLink(a.state, a.huntCode || codeOf(a.huntId, huntIndex), { name: a.huntName || '' })}` : ''}
         ${isNum(a.points) ? `<span class="pl-points">${a.points} point${a.points === 1 ? '' : 's'} held</span>` : ''}
         ${odds ? `<span class="pl-odds">${esc(odds)}</span>` : ''}
         <span class="pl-cat pl-cat-${esc(a.category)}">${esc(CATEGORY[a.category] || titleCase(a.category))}</span>

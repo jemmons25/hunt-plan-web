@@ -112,14 +112,14 @@ test('FAQ page has FAQPage JSON-LD matching the visible questions', () => {
 
 test('species pages list every hunt the app shows, with its tag count', () => {
   const file = JSON.parse(readFileSync(join(DEFAULT_DATA_DIR, 'states', 'oregon', `${dataYear('oregon')}.json`), 'utf8'));
-  const elk = file.hunts.filter((h) => h.species === 'Elk' && !(h.details && h.details.shownInApp === false));
+  const elk = file.hunts.filter((h) => h.species === 'Elk');
   const page = list.find((p) => p.path === 'oregon/elk/');
   for (const h of elk) assert.ok(page.body.includes(`<strong>${h.huntCode}</strong>`), `oregon/elk/ is missing hunt ${h.huntCode}`);
   const tagsOf = (h) => h.details[`tagsAuthorized${dataYear('oregon')}`];
   const sample = elk.find((h) => typeof tagsOf(h) === 'number');
   assert.ok(page.body.includes(`<td>${tagsOf(sample).toLocaleString('en-US')}</td>`), 'tag count shown');
-  // Idaho hunts the app hides get no species page.
-  assert.ok(!list.some((p) => /^idaho\/(mountain-lion|gray-wolf)\/$/.test(p.path)));
+  // Idaho's lion and wolf seasons have species pages too, though the app leaves them out.
+  assert.equal(list.filter((p) => /^idaho\/(mountain-lion|gray-wolf)\/$/.test(p.path)).length, 2);
 });
 
 test('hunt tables can be sorted by season: every dated season carries its start day', () => {

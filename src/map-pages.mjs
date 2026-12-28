@@ -553,7 +553,8 @@ function locatorBackground(g) {
  *   state    'oregon' | 'idaho'
  *   unitKey  a unit code ("46", "4A"), an Oregon deer hunt area ("NE-05" / "NE05"), a unit/area entry from
  *            stateCtx (anything with .kind and .code), or an array of those
- *   opts     { caption?: string (plain text), link?: boolean (default true: link to the statewide map) }
+ *   opts     { caption?: string (plain text), link?: boolean (default true: link to the statewide map),
+ *              hunt?: hunt code, so the map that opens shows all of the hunt's units }
  * Returns '' when the state has no app shapes or none of the keys is on the map (nothing is ever invented).
  */
 export function unitLocatorSvg(state, unitKey, opts = {}) {
@@ -581,9 +582,12 @@ export function unitLocatorSvg(state, unitKey, opts = {}) {
   const vbW = Math.ceil(g.width);
   const vbH = Math.ceil(g.height);
   const svg = `<svg class="loc-svg" viewBox="0 0 ${vbW} ${vbH}" role="img" aria-labelledby="${id}-t"><title id="${id}-t">Where ${esc(what)} is in ${esc(s ? s.name : state)}</title>${locatorBackground(g)}${hits.map((r) => `<path class="loc-hl" d="${ringsToPath(g, r.rings)}"/>`).join('')}</svg>`;
-  const link = opts.link === false ? '' : ` · <a href="/${esc(state)}/map/#m-${esc(hits[0].key)}">Statewide map</a>`;
-  return `${MAP_CSS}<figure class="map-locator">${svg}<figcaption>${esc(opts.caption || what)}<span class="small">Simplified ${esc(s ? s.agencyShort : '')} boundaries${link}</span></figcaption></figure>`;
+  const open = opts.link === false ? '' : unitMapLink(state, hits[0], opts.hunt);
+  return `${MAP_CSS}<figure class="map-locator">${open ? `<a ${open}>${svg}</a>` : svg}<figcaption>${esc(opts.caption || what)}<span class="small">Simplified ${esc(s ? s.agencyShort : '')} boundaries</span>${open ? `<a class="btn btn-sm btn-accent" ${open}>Open the unit map</a>` : ''}</figcaption></figure>`;
 }
+
+/** A link's attributes: opens the unit map over the page (js/unit-viewer.js), or the statewide page without scripts. */
+const unitMapLink = (state, r, hunt = '') => `href="/${esc(state)}/map/#m-${esc(r.key)}" data-unit-map="${esc(state)}" ${hunt ? `data-hunt="${esc(hunt)}"` : `data-layer="${r.role === 'deer-area' ? 'deer-areas' : 'units'}" data-unit="${esc(r.id)}"`}`;
 
 /** The region drawn for a unit or deer-area entry, or null. */
 export function regionFor(state, u) {
@@ -646,5 +650,5 @@ export function unitAreaMap(state, u) {
     return r.entry ? `<a href="/${esc(r.entry.path)}" aria-label="${esc(r.label)}"><title>${esc(r.label)}</title>${path}</a>` : `<g>${path}</g>`;
   };
   return `${MAP_CSS}<figure class="unit-area"><svg viewBox="${vx} ${vy} ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="${esc(me.label)} and the units around it"><g class="ua-near">${near.map(shape).join('')}</g><path class="ua-me" d="${ringsToPath(g, me.rings)}"/><g class="ua-lbl" aria-hidden="true">${near.map((r) => label(r, '')).join('')}${label(me, 'me')}</g></svg>
-<figcaption class="small">Pick a unit around it to open its page. Simplified ${esc(s.agencyShort)} boundaries, not a legal boundary. <a href="/${esc(state)}/map/#m-${esc(me.key)}">See it on the ${esc(s.name)} map</a></figcaption></figure>`;
+<figcaption class="small">Pick a unit around it to open its page. Simplified ${esc(s.agencyShort)} boundaries, not a legal boundary. <a ${unitMapLink(state, me)}>See it on the ${esc(s.name)} map</a> or open the <a ${unitMapLink(state, me)} data-step="detail">detailed map</a>.</figcaption></figure>`;
 }

@@ -63,10 +63,10 @@ test('points outside 0 to 99 get a message', () => {
   for (const q of ['elk with 120 points', 'elk with -5 points']) { const x = p(q); assert.equal(x.f.pts, '', q); assert.match(notes(x), /0 to 99/, q); }
 });
 
-test('Idaho’s wolf and mountain lion seasons are said to be missing, with the agency’s own rules', () => {
-  assert.equal(notListed(['wolf'], ['idaho']).length, 1);
+test('Oregon’s cougar season is said to be missing, with the agency’s dates; Idaho’s seasons are in the list', () => {
+  assert.equal(notListed(['mountain lion'], ['oregon']).length, 1);
   assert.equal(notListed(['mountain lion'], []).length, 1);
-  assert.match(notListed(['wolf'], [])[0].href, /^https:\/\/idfg\.idaho\.gov\//);
-  assert.equal(notListed(['wolf'], ['montana']).length, 0);
-  assert.equal(notListed(['elk'], ['idaho']).length, 0);
+  assert.match(notListed(['mountain lion'], [])[0].href, /^https:\/\/myodfw\.com\//);
+  assert.equal(notListed(['wolf', 'mountain lion'], ['idaho']).length, 0);
+  assert.equal(notListed(['elk'], ['oregon']).length, 0);
 });

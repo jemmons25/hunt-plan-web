@@ -11,7 +11,7 @@
 // the engine's WHP-PROFILE. It is kept in this browser (localStorage) for everyone, and in the account
 // (PUT /api/profile { western }) when signed in. Import and export as a WHP-PROFILE text code.
 
-import { api, esc, getMe, initHeader, setStatus, toast, focusEl, signInHref } from './lib.js';
+import { api, esc, unitMapLink, getMe, initHeader, setStatus, toast, focusEl, signInHref } from './lib.js';
 import * as E from '/engine/western/index.js';
 import { joinBundle, groupOf, groupsForProfile } from '/engine/western/adapter.js';
 import {
@@ -397,6 +397,15 @@ async function init(root) {
     return href ? `<a class="hp-code" href="${esc(href)}">${esc(code)}</a>` : `<span class="hp-code">${esc(code)}</span>`;
   }
 
+  /** The line's units on the state map. Idaho's hunts carry the agency's number there, the others the website's code. */
+  function mapLink(l) {
+    const st = bySt[l.state];
+    const meta = st && metas.get(st.slug);
+    const h = huntOf(l);
+    if (!meta || !h || !(h.units || []).length) return '';
+    return unitMapLink(st.slug, meta.huntPages === false ? l.hunt_id : (meta.codes || {})[l.record_id] || '', { name: l.name || '' });
+  }
+
   /** A drawing's name and dates in one line, passed dates said to be passed. */
   function deadlineText(d) {
     if (!d) return '';
@@ -461,6 +470,7 @@ async function init(root) {
       <span class="pl-choice">${esc(stName(l.state))} · ${esc(l.action || '')}${l.choice ? ` · ${esc(l.choice)} choice` : ''}</span>
       <span>${huntLink(l)} <span class="small">${esc(l.species || '')} · ${esc(RES_WORDS[l.residency] || l.residency || '')}</span></span>
       ${placeHTML(l)}
+      ${mapLink(l)}
       ${isCow(l) ? '<span class="wp-cow">Antlerless only</span>' : ''}
       ${l.weapon && l.weapon.flag ? `<span class="wp-flag">${esc(l.weapon.flag)}</span>` : (l.weapon && l.weapon.words ? `<span class="small">${esc(l.weapon.words)}</span>` : '')}
       ${l.why_chosen ? `<span class="wp-why"><strong>Why:</strong> ${esc(l.why_chosen)}</span>` : ''}

@@ -81,7 +81,7 @@ export const STATES = [
     pointSystem: 'No preference point system',
     hasPoints: false,
     // The app's species names (states/id/src/pack/species.js SPECIES).
-    species: ['Elk', 'Deer', 'White-tailed Deer', 'Pronghorn', 'Moose', 'Bighorn Sheep', 'Mountain Goat', 'Black Bear'],
+    species: ['Elk', 'Deer', 'White-tailed Deer', 'Pronghorn', 'Moose', 'Bighorn Sheep', 'Mountain Goat', 'Black Bear', 'Mountain Lion', 'Gray Wolf'],
     // ID HuntPlan 1.0.0 (1): built, not yet in a store (identity.json has no App Store id).
     app: { name: 'ID HuntPlan', platforms: ['iOS', 'Android'], released: false },
     summary:

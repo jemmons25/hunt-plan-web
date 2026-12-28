@@ -86,9 +86,7 @@ export function stateCtx(state) {
   const s = LIVE_STATES.find((x) => x.slug === state);
   const data = stateData(state);
   const year = data.dataYear;
-  const all = data.hunts.filter((h) => h && h.huntCode).map((h) => publicFields(h));
-  const hunts = all.filter((h) => !(h.details && h.details.shownInApp === false));
-  const hidden = all.length - hunts.length;
+  const hunts = data.hunts.filter((h) => h && h.huntCode).map((h) => publicFields(h));
 
   // Hunt pages (one per hunt code; latest year wins — only one year file exists per state today).
   const byCode = new Map();
@@ -201,7 +199,6 @@ export function stateCtx(state) {
     year,
     data,
     hunts,
-    hidden,
     huntEntries: [...byCode.values()],
     huntByCode: byCode,
     units,
