@@ -350,8 +350,14 @@ function init() {
       return `You would have ${plural(y.points, 'point')}. ${levelWords(x, null)}`;
     };
     const figs = (r) => [successOf(r.P) !== null ? `<b>${successOf(r.P)}%</b> success` : '', w.want === 'trophy' && r.trophyFig ? esc(r.trophyFig.words) : '', publicOf(r.P) !== null ? `<b>${publicOf(r.P)}%</b> public land` : ''].filter(Boolean);
-    const build = (ps) => (ps.length ? `<span class="st-sub">${every > 1 ? 'Buy' : 'Also buy'} points: ${esc(ps.map(nameOf).join(', '))}</span>` : '');
-    const shot = (r) => (r ? `<span class="st-sub">Long shot to add: <a href="${esc(hrefOf(r.F))}">${esc(r.F.code)}</a> ${esc(bySlug[r.F.slug].name)} ${esc(r.F.group)}. ${r.fit && isFinite(r.fit.pct ?? NaN) ? `${r.fit.pct}% drew last time` : 'Random draw'}. ${esc(dollars(r.lost))} if you don’t draw</span>` : '');
+    let before = '';
+    const build = (ps) => {
+      const names = ps.map(nameOf).join(', ');
+      const same = names && names === before;
+      before = names;
+      return names ? `<span class="st-sub">${same ? 'Buy the same points as the year before' : `Buy points: ${esc(names)}`}</span>` : '';
+    };
+    const shot = (r) => (r ? `<span class="st-sub">Long shot to add: <a href="${esc(hrefOf(r.F))}">${esc(r.F.code)}</a> ${esc(bySlug[r.F.slug].name)} ${esc(r.F.group)}. ${r.fit && isFinite(r.fit.pct ?? NaN) ? `${r.fit.pct}% drew last time` : 'Random draw, odds not available'}. ${esc(dollars(r.lost))} if you don’t draw</span>` : '');
     const row = (y) => {
       const r = y.hunt;
       const main = r ? `<a class="hp-code" href="${esc(hrefOf(r.F))}">${esc(r.F.code)}</a> <b>${esc(bySlug[r.F.slug].name)} ${esc(r.F.group)}${r.F.name === r.F.code ? '' : `: ${esc(r.F.name)}`}</b><span class="st-sub">${esc([units(r.F), r.F.weaponText && cap(r.F.weaponText)].filter(Boolean).join('. '))}</span><span class="st-why">${esc(why(y))}.</span><span class="st-figs">${figs(r).map((x) => `<span>${x}</span>`).join('')}</span>` : `<b>${y.build.length ? 'Build points' : every > 1 && y.t % every ? 'Year off' : 'Open year'}</b>${y.build.length || (every > 1 && y.t % every) ? '' : '<span class="st-sub">No other hunt here fits your answers this year.</span>'}`;
