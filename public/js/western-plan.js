@@ -24,6 +24,7 @@ import { compactDraw, nextDates, seriesOf, whenHTML } from './species-dates.js';
 import { shortDate } from './deadlines-core.js';
 import { plainGaps, plainText } from './plain-text.js';
 import { getYours } from './points-links.js';
+import { licenseBundle, licenseProfile } from './point-types.js';
 import { antlerlessOnly, hasTagPrice, insteadOf, mixSuggestions, pricesByDraw, readyBundle } from './western-plan-lib.js';
 
 const readLocal = (k, fb) => { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } };
@@ -191,7 +192,7 @@ async function init(root) {
       const kinds = [...new Set(((m.planner && m.planner.point_systems) || []).map((s) => s.kind))];
       const none = kinds.every((k) => k === 'none');
       return `<fieldset class="acct-points wp-points"><legend>${esc(bySlug[slug].name)} <span class="small">(${esc(RES_WORDS[res] || res)})</span>${inputs.length ? ` ${getYours(slug)}` : ''}</legend>
-        ${inputs.length ? `<div class="hp-grid hp-grid-points">${inputs.map((x) => `<label>${esc(x.system.agency_name || x.system.system_id)}${x.sameName ? ` (${esc(x.sameName)})` : ''}${x.species ? `: ${esc(x.species)}` : ''}
+        ${inputs.length ? `<div class="hp-grid hp-grid-points">${inputs.map((x) => `<label>${x.label ? esc(x.label) : `${esc(x.system.agency_name || x.system.system_id)}${x.sameName ? ` (${esc(x.sameName)})` : ''}${x.species ? `: ${esc(x.species)}` : ''}`}
           <span class="hf-hint">${esc(KIND_WORDS[x.system.kind] || x.system.kind)}</span>
           <input type="text" inputmode="decimal" autocomplete="off" value="${x.value ?? ''}" placeholder="Not entered" data-points data-hunter="${id}" data-st="${esc(m.st)}" data-sys="${esc(x.system.system_id)}" data-sp="${esc(x.species || '')}"></label>`).join('')}</div>`
           : `<p class="small">${none ? `${esc(m.agency)} draws without points.` : 'No point system here for the species you picked.'}</p>`}
@@ -336,7 +337,7 @@ async function init(root) {
       }
       if (lockedNow) access[m.st] = 'locked';
       if (!parts.length) continue;
-      bundles[m.st] = readyBundle(joinBundle(m, parts));
+      bundles[m.st] = licenseBundle(readyBundle(joinBundle(m, parts)));
       if (!bundles[m.st].paid) access[m.st] = 'locked';
     }
     if (!Object.keys(bundles).length) {
@@ -351,10 +352,16 @@ async function init(root) {
     let plan;
     let suggestions;
     try {
-      plan = E.buildPlan(bundles, profile, { today });
+      const own = licenseProfile(profile); // Montana: each license's own points
+      plan = E.buildPlan(bundles, own, { today });
+      // The engine names a point fee by the data's own id ("AZ-BONUS point"); the page says the agency's name for it.
+      for (const H of plan.hunters) for (const x of [...(H.short_term.cost.items || []), ...(H.short_term.cost.to_apply_includes || [])]) {
+        const sys = x.kind === 'point fee' && ((bundles[x.state].planner || {}).point_systems || []).find((p) => `${p.system_id} point` === x.name);
+        if (sys && sys.agency_name) x.name = sys.agency_name;
+      }
       const cow = (x) => antlerlessOnly(bundles[x.state].huntsById.get(x.record_id));
       suggestions = profile.hunters.map((h) => {
-        const all = E.suggestHunts(bundles, profile, { hunterId: h.id, today, limit: Infinity, perGroup: Infinity });
+        const all = E.suggestHunts(bundles, own, { hunterId: h.id, today, limit: Infinity, perGroup: Infinity });
         return { ...all, suggestions: mixSuggestions(all.suggestions, cow, { groupOf: E.speciesGroup }) };
       });
     } catch (err) {
@@ -383,6 +390,8 @@ async function init(root) {
   }
 
   const stName = (st) => (bySt[st] ? bySt[st].name : st);
+  /** The agency's name for the points a plan line buys, never the data's own id for them. */
+  const pointName = (p) => { const b = last.bundles[p.state]; const s = ((b && b.planner && b.planner.point_systems) || []).find((x) => x.system_id === p.system_id); return (s && s.agency_name) || p.system_id; };
   const isLocked = (st) => !last || last.access[st] !== 'included';
   const lockBox = (title, items, level = 'h6') => `<section class="pro-lock wp-lock"><div class="pro-lock-head"><span class="pill pill-pro">Pro</span><${level}>${esc(title)}</${level}></div>
     ${items && items.length ? `<ul class="checks">${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
@@ -527,7 +536,7 @@ async function init(root) {
       section('Apply for', lines(st.apply, { planYear: py })),
       anyLocked && !st.apply.length ? lockBox(`What to apply for in ${lockedStates.join(', ')}`, ['Your first choice per state and species, picked from the agency’s draw results at your points', 'Draw chances at your points and the lowest level drawn', 'Earlier years beside the latest']) : '',
       section('Over the counter', lines(st.over_the_counter, { planYear: py })),
-      section('Buy a point only', st.points_only.length ? `<ul class="pl-apps">${st.points_only.map((p) => `<li class="pl-app pl-act-build"><span class="pl-choice">${esc(stName(p.state))} · ${esc(p.action)}</span><span>${esc(p.system_id)} · ${esc(p.species || '')}</span><span>${esc(p.fee_words ?? 'Fee not recorded')}${p.deadline ? ` · ${esc(deadlineText(p.deadline))}` : ''}</span>${p.words ? `<span class="small">${esc(p.words)}</span>` : ''}${list(p.reason, 'small')}</li>`).join('')}</ul>` : ''),
+      section('Buy a point only', st.points_only.length ? `<ul class="pl-apps">${st.points_only.map((p) => `<li class="pl-app pl-act-build"><span class="pl-choice">${esc(stName(p.state))} · ${esc(p.action)}</span><span>${esc(pointName(p))} · ${esc(p.species || '')}</span><span>${esc(p.fee_words ?? 'Fee not recorded')}${p.deadline ? ` · ${esc(deadlineText(p.deadline))}` : ''}</span>${p.words ? `<span class="small">${esc(p.words)}</span>` : ''}${list(p.reason, 'small')}</li>`).join('')}</ul>` : ''),
       section('Enter your points', st.enter_points.length ? `<ul class="pl-apps">${st.enter_points.map((l) => `<li class="pl-app"><span>${huntLink(l)} ${esc(l.name || l.area_text || '')}</span><span class="small">${esc(l.points_prompt || '')}</span></li>`).join('')}</ul>` : ''),
       section('Left out by a same-year rule', st.blocked.length ? `<ul class="pl-apps">${st.blocked.map((b) => `<li class="pl-app"><span>${huntLink(b)} ${esc(b.name || b.area_text || '')}</span><span class="small">${esc(b.blocked_by.words || '')}</span></li>`).join('')}</ul>` : ''),
       section('Choices to make', st.choices.length ? list(st.choices.map((c) => c.words)) : ''),
@@ -547,7 +556,7 @@ async function init(root) {
       long.within.length ? section(`Reached within ${LONG_YEARS} years`, longLines(long.within, py)) : '',
       long.noYear.length ? section('Apply each year (no point level to count from)', longLines(long.noYear, py)) : '',
       long.later.length ? section(`More than ${LONG_YEARS} years out`, longLines(long.later, py)) : '',
-      ppRows.length ? section('Points to buy, year by year', `<div class="pl-grid-wrap"><table class="table"><thead><tr><th scope="col">Year</th><th scope="col">State</th><th scope="col">Point system</th><th scope="col">Species</th><th scope="col">Fee</th><th scope="col">How</th></tr></thead><tbody>${ppRows.filter((r) => r.year < py + LONG_YEARS).map((r) => `<tr><td>${esc(r.year)}</td><td>${esc(stName(r.state))}</td><td>${esc(r.system_id)}</td><td>${esc(r.species || '')}</td><td>${esc(r.fee_words ?? 'not recorded')}</td><td>${esc(r.how || '')}</td></tr>`).join('')}</tbody></table></div>`) : '',
+      ppRows.length ? section('Points to buy, year by year', `<div class="pl-grid-wrap"><table class="table"><thead><tr><th scope="col">Year</th><th scope="col">State</th><th scope="col">Point system</th><th scope="col">Species</th><th scope="col">Fee</th><th scope="col">How</th></tr></thead><tbody>${ppRows.filter((r) => r.year < py + LONG_YEARS).map((r) => `<tr><td>${esc(r.year)}</td><td>${esc(stName(r.state))}</td><td>${esc(pointName(r))}</td><td>${esc(r.species || '')}</td><td>${esc(r.fee_words ?? 'not recorded')}</td><td>${esc(r.how || '')}</td></tr>`).join('')}</tbody></table></div>`) : '',
       (H.long_term.yearly_cost || []).length ? section('Point fees by year', `<ul class="small">${H.long_term.yearly_cost.filter((y) => y.year < py + LONG_YEARS).map((y) => `<li><strong>${esc(y.year)}:</strong> ${esc(y.point_fees_words)} in point fees${y.unknown_fees ? ` (${esc(y.unknown_fees)} fee${y.unknown_fees === 1 ? '' : 's'} not recorded)` : ''}${y.plus_this_years_applications ? `, plus ${esc(y.plus_this_years_applications)} to apply this year` : ''}. ${esc(y.computed_label)}</li>`).join('')}</ul>`) : '',
       (H.long_term.waiting_periods || []).length ? section('Waiting periods and steps', list(H.long_term.waiting_periods.map((w) => [w.words, w.when, w.your_history].filter(Boolean).join(' · ')))) : '',
     ].join('') || '<p class="pl-na">No long-term hunts for your choices.</p>';

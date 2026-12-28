@@ -105,10 +105,12 @@ const me = (home, species, points = {}) => ({ home, species, points, nra: false 
 
 test('point boxes follow residency and animals, and read a balance the planner keeps per animal', () => {
   const ids = (c, w) => boxesFor(S[0], c, w, speciesMatches, '2026-12-25').map((b) => `${b.system.system_id}:${b.species}:${b.value}`);
-  assert.deepEqual(ids(me('MT', []), ['elk']), ['MT-BONUS-SQUARED:elk:null'], 'a resident has no combination license points');
+  assert.deepEqual(ids(me('MT', []), ['elk']), ['MT-BONUS-SQUARED.TYPE:elk permit:null', 'MT-BONUS-SQUARED.TYPE:elk b license:null'], 'a resident has no combination license points');
   assert.deepEqual(ids(me('OR', []), ['moose']), ['MT-BONUS-SQUARED:moose:null']);
-  assert.deepEqual(ids(me('OR', [], { MT: { 'MT-NR-COMBO-PREF': { deer: 2, elk: 2 } } }), ['elk']), ['MT-NR-COMBO-PREF:null:2', 'MT-BONUS-SQUARED:elk:null']);
-  assert.equal(balanceBoxes(S[0], me('OR', [], { MT: { 'MT-BONUS-SQUARED.TYPE': { 'elk permit': 3 } } }), ['elk'], speciesMatches)[0].value, 3);
+  assert.deepEqual(ids(me('OR', [], { MT: { 'MT-NR-COMBO-PREF': { deer: 2, elk: 2 } } }), ['elk']), ['MT-NR-COMBO-PREF:null:2', 'MT-BONUS-SQUARED.TYPE:elk permit:null', 'MT-BONUS-SQUARED.TYPE:elk b license:null']);
+  assert.deepEqual(balanceBoxes(S[0], me('OR', []), ['elk'], speciesMatches), [], 'Montana’s licenses are boxes of their own, not a second list');
+  const nv = { st: 'NV', balances: [{ id: 'NV-BG-BONUS.TYPE', of: 'NV-BG-BONUS', name: 'elk - antlered', group: 'elk', res: '' }] };
+  assert.equal(balanceBoxes(nv, me('OR', [], { NV: { 'NV-BG-BONUS.TYPE': { 'elk - antlered': 3 } } }), ['elk'], speciesMatches)[0].value, 3);
   assert.deepEqual(pointsHeld(S, me('OR', [], { OR: { 'OR-PREF': { elk: 0 } } })), [{ slug: 'oregon', name: 'Oregon', items: [{ label: 'elk', value: 0 }] }]);
 });
 

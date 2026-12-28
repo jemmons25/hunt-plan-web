@@ -1,6 +1,7 @@
 // Shared by /dashboard/ and /points/: the browser side of my-hunter.js (storage, account, form pieces).
 import { api, esc, getMe, initHeader } from './lib.js';
 import { ANIMALS, LOCAL_STATES, createStore } from './my-hunter.js';
+import { pointGroups } from './point-types.js';
 import { KIND_WORDS, US_STATES, readPointValue } from './western-plan-lib.js';
 import { addHunter, createProfile } from '/engine/western/profile.js';
 import { speciesMatches } from '/engine/western/normalize.js';
@@ -54,15 +55,16 @@ export const animalChips = (picked) => `<div class="hp-checks dash-chips" role="
 export function boxesHtml(state, boxes, key = '') {
   if (!boxes.length) return '';
   const twice = (b) => boxes.filter((x) => x.species === b.species).length > 1;
-  return `<div class="pts-boxes">${boxes.map((b, i) => {
+  const one = (b, i, grouped) => {
     const id = `p-${state.st}${key}-${i}`;
-    const label = b.species ? words(b.species) : b.system.label || words(b.system.agency_name);
+    const label = b.label || (b.species ? words(b.species) : b.system.label || words(b.system.agency_name));
     // Two boxes for one animal need the agency's name for each system; one box needs only the kind of point.
-    const sub = twice(b) ? b.system.label || `${words(b.system.agency_name)}${b.sameName ? `: ${b.sameName}` : ''}` : (b.species && KIND_WORDS[b.system.kind]) || '';
+    const sub = grouped ? b.system.about || '' : twice(b) ? b.system.label || `${words(b.system.agency_name)}${b.sameName ? `: ${b.sameName}` : ''}` : (b.species && KIND_WORDS[b.system.kind]) || '';
     return `<div class="pts-box"><label for="${id}">${esc(label)}${sub ? `<span>${esc(sub)}</span>` : ''}</label>
       <div class="pts-step"><button type="button" data-step="-1" aria-label="One less, ${esc(state.name)} ${esc(label)}">−</button><input id="${id}" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="–" value="${b.value ?? ''}" data-st="${esc(state.st)}" data-sys="${esc(b.system.system_id)}" data-sp="${esc(b.species || '')}"><button type="button" data-step="1" aria-label="One more, ${esc(state.name)} ${esc(label)}">+</button></div>
       <p class="pts-bad" hidden></p></div>`;
-  }).join('')}</div>`;
+  };
+  return pointGroups(state.st, boxes).map(({ title, list }) => `${title ? `<h3 class="pts-kind">${title}</h3>` : ''}<div class="pts-boxes">${list.map((b) => one(b, boxes.indexOf(b), !!title)).join('')}</div>`).join('');
 }
 
 /** Wires every point box inside `root`: typing, the − and + buttons, and the message under a value that isn't one. */

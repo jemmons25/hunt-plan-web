@@ -32,12 +32,13 @@ const pdfPage = (url, page) => (/\.pdf$/i.test(String(url || '')) && /^\d+$/.tes
 /**
  * slug, st ("MT"), huntId (saved-hunt id), record (planner record id, western states only), planHref (Oregon and Idaho: the
  * Five-Year Plan link), regs { url, page }, draw (does it have a drawing), agency (short name).
+ * license: the license type whose points the drawing uses, where the agency keeps them per license (Montana, point-types.js).
  * apply: 'apply' (the default), 'visit' for a permit had some other way, or null for no button (a cancelled or closed hunt).
  */
-export function actionRow({ slug, st, huntId, record = null, planHref = null, regs = null, draw = true, agency, apply = 'apply' }) {
+export function actionRow({ slug, st, huntId, record = null, planHref = null, regs = null, draw = true, agency, apply = 'apply', license = null }) {
   const btn = (what, label) => `<button type="button" class="btn btn-sm btn-ghost btn-ghost-dark" data-do="${what}" aria-pressed="false" hidden><span>${label}</span></button>`;
   const a = (href, label) => `<a class="btn btn-sm btn-ghost btn-ghost-dark" href="${esc(href)}"${/^https?:/.test(href) ? ' rel="noopener"' : ''}>${label}</a>`;
-  return `<div class="hunt-actions" role="group" aria-label="What you can do with this hunt" data-hunt-id="${esc(huntId)}" data-state="${esc(slug)}" data-st="${esc(st)}"${record ? ` data-record="${esc(record)}"` : ''}>
+  return `<div class="hunt-actions" role="group" aria-label="What you can do with this hunt" data-hunt-id="${esc(huntId)}" data-state="${esc(slug)}" data-st="${esc(st)}"${record ? ` data-record="${esc(record)}"` : ''}${license ? ` data-license="${esc(license)}"` : ''}>
 ${apply && APPLY_LINKS[slug] ? `<a class="btn btn-sm btn-accent" href="${esc(APPLY_LINKS[slug])}" rel="noopener">${apply === 'visit' ? 'Open' : draw ? 'Apply on' : 'Buy on'} ${esc(agency)}’s site</a>` : ''}
 ${btn('save', 'Save')}${btn('compare', 'Compare')}${planHref ? a(planHref, 'Add to plan') : record ? btn('plan', 'Add to plan') : ''}${regs && regs.url ? a(pdfPage(regs.url, regs.page), 'Regulations') : ''}
 <p class="hunt-go small"><a data-go="compare" href="/compare/" hidden>See the hunts you’re comparing</a> <a data-go="plan" href="/plan/" hidden>Open the planner</a></p>

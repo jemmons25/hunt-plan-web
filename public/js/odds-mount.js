@@ -11,9 +11,9 @@ const read = (k) => { try { return localStorage.getItem(k); } catch { return nul
 const json = (k) => { try { return JSON.parse(read(k)); } catch { return null; } };
 
 /** { points, pointsFrom } for this state and animal: My Points, else the one number set for every state. */
-function savedPoints(profile, st, species) {
+function savedPoints(profile, st, species, license) {
   const group = speciesGroup(species);
-  const own = heldPoints(profile, st, (s) => s === species || speciesGroup(s) === group);
+  const own = heldPoints(profile, st, (s) => s === species || speciesGroup(s) === group, license);
   if (own !== null) return { points: own, pointsFrom: 'From <a href="/points/">My Points</a>' };
   const all = json('hp_finder_points');
   if (all && /^\d{1,2}(\.\d{1,3})?$/.test(String(all.pts))) return { points: Number(all.pts), pointsFrom: 'From the Hunt Explorer, for every state' };
@@ -30,11 +30,12 @@ export function mountCharts(el, model, { harvest = null, species = model.species
   const root = el.querySelector ? el.querySelector('[data-odds]') : null;
   if (!root) return null;
   const profile = json(LOCAL_PROFILE);
-  const st = (document.querySelector('.hunt-actions[data-st]') || { dataset: {} }).dataset.st || model.st;
+  const actions = (document.querySelector('.hunt-actions[data-st]') || { dataset: {} }).dataset;
+  const st = actions.st || model.st;
   const card = document.querySelector('.cost-card');
   const panel = mountOdds(root, model, {
     res: residencyHere(st, profile, read(RESIDENCY)) || 'R',
-    ...savedPoints(profile, st, species), harvest,
+    ...savedPoints(profile, st, species, actions.license), harvest,
     onRes(res) {
       const b = card && card.querySelector(`[data-res="${esc(res)}"]`);
       if (b && b.getAttribute('aria-pressed') !== 'true') b.click();

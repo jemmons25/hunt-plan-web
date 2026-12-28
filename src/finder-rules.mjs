@@ -18,6 +18,7 @@ import { huntDraws, pointSystemFor } from '../engine/western/evaluate.js';
 import { speciesGroup, speciesMatches } from '../engine/western/normalize.js';
 import { bagClass } from '../public/js/finder-core.js';
 import { finderOpen, finderStated, finderYouth } from './finder-emit.mjs';
+import { licenseTypeOf } from '../public/js/point-types.js';
 import { cancelledOf, closedTo, obtainOf, obtainWay } from '../public/js/hunt-terms.js';
 
 const RES = ['R', 'NR'];
@@ -58,10 +59,7 @@ const extraOf = (hunt) => ((hunt.lines || [])[0] || {}).extra || {};
 /** The category of a hunt whose agency keeps points per category or licence type, or null. */
 function splitCategory(st, hunt) {
   const x = extraOf(hunt);
-  if (st === 'MT') {
-    const type = (hunt.draws || []).map((d) => d.license_type_on_application).find((t) => /^(Deer|Elk|Antelope)( Permit| B License| License)$/.test(t || ''));
-    return type ? category(type) : null;
-  }
+  if (st === 'MT') return licenseTypeOf(st, hunt.draws);
   if (st === 'WA') return category((hunt.draws || []).map((d) => d.application_type).find(Boolean)) || null;
   if (st === 'UT') return /pursuit/i.test(x.hunt_type || '') ? 'black bear pursuit' : null;
   if (st === 'NV') {

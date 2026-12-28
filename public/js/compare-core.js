@@ -3,6 +3,7 @@
 import { oregonRanges } from './calendar-core.js';
 import { isoRanges, parseWesternSavedId, windowRanges } from './finder-core.js';
 import { pointsKey } from './finder-fit.js';
+import { licenseLabel, sharedBalance } from './point-types.js';
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 const cents = (n) => Math.round(n * 100) / 100;
@@ -160,7 +161,7 @@ export function costParts(lines, drawnOf = (l) => l.drawn) {
 /** The point boxes the picked hunts need: each state's own system once. picks: [{ slug, state, sys }] (finder-fit systemOf). */
 export function pointBoxes(picks) {
   const out = new Map();
-  for (const p of picks) if (p.sys && !out.has(p.sys.key)) out.set(p.sys.key, { key: p.sys.key, slug: p.slug, state: p.state, name: p.sys.name || 'points', species: p.sys.species || '' });
+  for (const p of picks) if (p.sys && !out.has(p.sys.key)) out.set(p.sys.key, { key: p.sys.key, slug: p.slug, state: p.state, name: p.sys.name || 'points', species: licenseLabel(p.sys.id, p.sys.species) || p.sys.species || (sharedBalance(p.sys.id) || {}).label || '' });
   return [...out.values()];
 }
 /** What the hunter holds for a box: the box's own number, else the one kept for the whole system. */
