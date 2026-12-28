@@ -53,7 +53,7 @@ test('five kinds of drawing, each with the states that use it', { skip }, () => 
 
 test('every topic is in one subject, and every subject link on /rules/ lands on the state’s page', { skip }, () => {
   const byPath = new Map(rulesPages().map((p) => [p.path, p.body]));
-  for (const slug of crossStateSlugs()) {
+  for (const slug of ['oregon', ...crossStateSlugs()]) {
     const m = rulesModel(slug);
     const subj = R.subjectsOf(m);
     assert.equal(subj.reduce((n, g) => n + g.n, 0), m.records.length, slug);

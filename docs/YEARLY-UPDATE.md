@@ -101,3 +101,24 @@ the map says so.
 Use a new, empty work folder, because downloads in it are reused. The first script stops when Washington's or Montana's
 layer is for another year than expected, and prints any unit whose size differs from the agency's own table. Dates typed in the
 script (Alaska, California, Colorado) must be read again from the agency's page, as must Colorado's file names.
+
+## Oregon's rules
+`/oregon/rules/` and the OR column of "Find a rule in any state" come from `data/regulations/oregon.json`: ODFW's big
+game booklet, word for word. The other states' rules come from the app repo; Oregon's are kept here. ODFW posts the new
+booklet in November (link on https://myodfw.com/articles/oregon-fishing-hunting-regulations-and-updates).
+
+```
+pip install pymupdf        # and poppler's pdftotext
+python3 -I scripts/oregon-rules/read_booklet.py <booklet.pdf> /tmp/sections.json
+python3 -I scripts/oregon-rules/check_booklet.py <booklet.pdf> /tmp/sections.json
+python3 -I scripts/oregon-rules/build_regulations.py /tmp/sections.json data/regulations/oregon.json
+node --test tests/rules.test.mjs tests/charts-rules.test.mjs
+```
+
+- `read_booklet.py` knows where each box and table sits in the 2027 booklet. For a new booklet, go through it page by
+  page, and correct the page numbers there and in `build_regulations.py` (also the year, web address and dates).
+- `check_booklet.py` reads the booklet a second time with another program. It must say `0 runs not as printed`. Look at
+  every `LOOK AT` page: in 2027 these were map labels, advertisements, sideways print and repeated boxes.
+- The controlled hunt tables are not loaded as rules, because each hunt has its own page. The coyote and wolf drawing's
+  labels, the tick notice, a federal weed-spraying notice, the director's page and the advertisements are left out too.
+- Not loaded yet: ODFW's game bird booklet (only on www.eregulations.com) and its furbearer booklet.

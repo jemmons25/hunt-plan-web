@@ -106,7 +106,7 @@ export function emit(out) {
 /** Every state's name, points and agency for the page scripts. */
 function stateList() {
   const list = finderStates(STATES.filter((s) => APPS.includes(s.slug)), { huntCount: () => 1 });
-  return list.map(({ slug, name, abbr, hasPoints, source, agency }) => ({ slug, name, abbr, hasPoints, source, agency, rules: slug === 'oregon' ? '/oregon/guide/' : `/${slug}/rules/` }));
+  return list.map(({ slug, name, abbr, hasPoints, source, agency }) => ({ slug, name, abbr, hasPoints, source, agency, rules: `/${slug}/rules/` }));
 }
 
 export function pages() {
