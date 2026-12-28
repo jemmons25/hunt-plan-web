@@ -82,7 +82,7 @@ function appRows(out, slug) {
   if (!existsSync(dir)) return [];
   const year = readdirSync(dir).filter((f) => /^\d{4}\.json$/.test(f)).sort().pop();
   if (!year) return [];
-  return read(join(dir, year)).hunts.filter((h) => !(h.details && h.details.shownInApp === false)).map((h) => {
+  return read(join(dir, year)).hunts.map((h) => {
     const [number, kind] = numberOf(appHuntNumber(h.huntCode));
     const d = h.details || {};
     const a = d.agencySource && d.agencySource.url ? d.agencySource : null;

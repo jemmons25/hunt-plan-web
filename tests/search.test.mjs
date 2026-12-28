@@ -179,7 +179,7 @@ function site() {
       records = rows.map((h) => C.fromWesternRow(h, ix, info));
       for (const h of rows) raw.push(plainWestern(s, h, ix));
     } else {
-      const rows = json(`${s.slug}/${json('index.json').states[s.slug].at(-1)}.json`).hunts.filter((h) => !(h.details && h.details.shownInApp === false));
+      const rows = json(`${s.slug}/${json('index.json').states[s.slug].at(-1)}.json`).hunts;
       records = rows.map((h) => C.fromAppHunt(h, info));
       for (const h of rows) raw.push(plainApp(s, h));
     }

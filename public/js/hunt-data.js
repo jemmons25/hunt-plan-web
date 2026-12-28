@@ -94,8 +94,6 @@ async function load(slug, { list = false } = {}) {
       return { ...base, kind: r.status === 404 ? 'coming-soon' : 'unavailable', error: r.error };
     }
   }
-  // The apps hide some lines (Idaho mountain lion and gray wolf); hide them here too.
-  if (hunts) hunts = hunts.filter((h) => !(h.details && h.details.shownInApp === false));
   if (!hunts || !hunts.length) return { ...base, kind: 'coming-soon' };
   return {
     ...base,

@@ -71,7 +71,7 @@ export function coverage(slug) {
       earlier = st.hunts.filter((h) => h.current === false).length;
     }
   } else if (s) {
-    const hunts = loadHunts(slug).filter((h) => !(h.details && h.details.shownInApp === false));
+    const hunts = loadHunts(slug);
     if (hunts.length) list = hunts.map(appHuntCoverage);
   }
   const n = (f) => list.filter(f).length;
