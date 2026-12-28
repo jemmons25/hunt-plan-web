@@ -11,6 +11,9 @@ import { countWords, readSearches } from './saved-searches.js';
 import { deadlineRows, lookRows, planLines, savedHunt } from './dashboard-lib.js';
 import { importOffer, loadSaved, localNote, localSaved, SAVED_EVENT } from './hunt-saves.js';
 import { initDashBudget } from './budget-view.js';
+import { activeHunter, isFor, membersOf, partyOn, peopleOf } from './people.js';
+import { openParty } from './people-ui.js';
+import { publicFile } from './hunt-picker.js';
 
 const $ = (id) => document.getElementById(id);
 const setup = $('dash-setup');
@@ -26,6 +29,7 @@ if (setup && kept.length) {
 
 async function init() {
   const [facts, dates, opened] = await Promise.all([loadFacts('/data/w/dash.json'), loadFacts('/data/w/draw-dates.json'), openStore()]);
+  const party = await openParty({ ask: true });
   const { store, me, problem } = opened;
   if (!facts) {
     setup.innerHTML = `<div class="callout">${retry('Your dashboard')}<p>You can still open <a href="/deadlines/">every deadline</a> or <a href="/hunts/">the hunts</a>.</p></div>`;
@@ -40,6 +44,13 @@ async function init() {
   const note = (r) => { const el = setup.querySelector('[data-note]'); if (el) { el.textContent = savedWords(r, store.signedIn()); el.classList.toggle('is-bad', !r.ok); } };
 
   /* ---------------------------------------------------- who is hunting -- */
+
+  const people = () => peopleOf(store.profile());
+  const me1 = () => activeHunter(store.profile()) || { id: '', name: 'Me' };
+  const partyWords = () => {
+    const on = states.filter((s) => partyOn(store.profile(), party.doc(), s.slug));
+    return on.length ? `Party rules are on in ${esc(on.map((s) => `${s.name} (${membersOf(store.profile(), party.doc(), s.slug).map((h) => h.name).join(', ')})`).join('; '))}. ` : '';
+  };
 
   function homePoints() {
     const c = store.choices();
@@ -58,8 +69,9 @@ async function init() {
       const list = follow();
       const home = (US_STATES.find(([k]) => k === c.home) || [])[1];
       const names = states.filter((s) => list.includes(s.slug)).map((s) => s.name);
-      setup.innerHTML = `<div class="dash-you"><p><strong>${esc(home)} resident</strong> hunting ${esc(c.species.map((s) => animal(s).toLowerCase()).join(', '))} in ${names.length === states.length ? `all ${states.length} states` : esc(names.join(', '))}</p>
+      setup.innerHTML = `<div class="dash-you"><p>${people().length > 1 ? `<strong>${esc(me1().name)}</strong>, ` : ''}<strong>${esc(home)} resident</strong> hunting ${esc(c.species.map((s) => animal(s).toLowerCase()).join(', '))} in ${names.length === states.length ? `all ${states.length} states` : esc(names.join(', '))}</p>
         <button type="button" class="btn btn-sm hp-btn-quiet" data-edit>Change</button></div>
+        <p class="small">${people().length > 1 ? `${partyWords()}<a href="/points/#people">People and parties</a>` : '<a href="/points/#people">Add the people you hunt with</a>'}</p>
         ${problem ? `<p class="callout">${esc(problem)} Showing what is saved in this browser.</p>` : me ? '' : `<p class="small">Saved in this browser only. <a href="${esc(signInHref())}">Sign in</a> to see it on every device.</p>`}`;
       return;
     }
@@ -124,10 +136,21 @@ async function init() {
     if (saved === null) { box.innerHTML = '<p class="small">Loading…</p>'; return; }
     if (saved.error) { box.innerHTML = retry('Saved hunts'); return; }
     const local = ((store.profile() || {}).saved_hunts || []).map((s) => savedHunt(s && s.record_id, states)).filter(Boolean);
+    const forMe = (h) => isFor(party.doc().hunts[h.id], me1().id);
     // Saved hunts (account and this browser) first, then the planner's own list; a hunt on both shows once.
-    const list = [...saved.list, ...local].filter((h, i, all) => all.findIndex((x) => x.slug === h.slug && x.code.toLowerCase() === h.code.toLowerCase()) === i);
+    const list = [...saved.list.filter(forMe), ...local].filter((h, i, all) => all.findIndex((x) => x.slug === h.slug && x.code.toLowerCase() === h.code.toLowerCase()) === i);
     if (list.length) { box.innerHTML = `<ul class="dash-list">${list.slice(0, 6).map((h) => huntLi(h, h.note ? `: ${esc(h.note.slice(0, 60))}` : '')).join('')}</ul>${me ? `<p class="small"><a href="/account/#saved">${list.length > 6 ? `All ${list.length} saved hunts` : 'Notes and dates in your account'}</a></p>` : `${list.length > 6 ? `<p class="small">And ${list.length - 6} more in your <a href="/budget/">budget</a>.</p>` : ''}${localNote()}`}`; return; }
     box.innerHTML = '<p>No saved hunts yet. Open a hunt and press Save. You don’t need an account.</p>';
+  }
+
+  /** The preferred units of /points/, for the person shown. */
+  async function drawUnits() {
+    const mine = states.map((s) => ({ s, units: ((party.doc().states[s.slug] || {}).units || []).filter((u) => isFor(u.who, me1().id)) })).filter((x) => x.units.length);
+    const box = $('dash-saved').querySelector('[data-units]');
+    if (!mine.length) { box.innerHTML = ''; return; }
+    const names = await Promise.all(mine.map((x) => publicFile(`/data/maps/view/${x.s.slug}/names.json`)));
+    const label = (i, u) => { const l = names[i] && names[i].layers.find((x) => x.key === u.layer); const n = l && l.units.find(([id]) => id === u.unit); return n ? n[1] : `Unit ${u.unit}`; };
+    box.innerHTML = `<h3>Preferred units</h3><ul class="dash-list">${mine.map((x, i) => `<li><a href="/points/#${esc(x.s.slug)}"><b>${esc(x.s.name)}</b></a> <span class="small">${x.units.map((u) => `<a href="/${esc(x.s.slug)}/map/" data-unit-map="${esc(x.s.slug)}" data-layer="${esc(u.layer)}" data-unit="${esc(u.unit)}">${esc(label(i, u))}</a>`).join(', ')}</span></li>`).join('')}</ul>`;
   }
 
   function drawPlans() {
@@ -158,11 +181,11 @@ async function init() {
     const ready = !editing;
     for (const id of ['dash-dates', 'dash-points', 'dash-saved', 'dash-plan', 'dash-look']) $(id).hidden = !ready;
     if (!ready) { $('dash-budget').hidden = true; return; }
-    drawDates(); drawPoints(); drawSaved(); drawPlans(); drawLook();
+    drawDates(); drawPoints(); drawSaved(); drawUnits(); drawPlans(); drawLook();
     document.dispatchEvent(new CustomEvent('dash:ready', { detail: { choices: store.choices(), states: follow() } })); // for the budget slot
   }
 
-  const fromIds = (ids) => ids.map((id) => savedHunt(id, states)).filter(Boolean);
+  const fromIds = (ids) => ids.map((id) => { const h = savedHunt(id, states); return h && { ...h, id }; }).filter(Boolean);
   if (!me) {
     saved = { list: fromIds(localSaved()) };
     addEventListener('storage', (e) => { if (e.key === 'hp.saved') { saved = { list: fromIds(localSaved()) }; if (!editing) { drawSaved(); window.dispatchEvent(new CustomEvent(SAVED_EVENT)); } } });
@@ -177,7 +200,7 @@ async function init() {
   drawAll();
   if (me) {
     const [s, p] = await Promise.all([api('/api/saved-hunts'), api('/api/plans')]);
-    saved = s.ok ? { list: listFrom(s.data, 'savedHunts').map((x) => { const h = savedHunt(x.huntId, states); return h && { ...h, note: x.note || '' }; }).filter(Boolean) } : { error: s.error };
+    saved = s.ok ? { list: listFrom(s.data, 'savedHunts').map((x) => { const h = savedHunt(x.huntId, states); return h && { ...h, id: x.huntId, note: x.note || '' }; }).filter(Boolean) } : { error: s.error };
     if (s.ok) { const mine = await loadSaved(); saved.list.push(...fromIds(mine.local)); offer(mine); }
     plans = p.ok ? { list: listFrom(p.data, 'plans') } : { error: p.error };
     if (!editing) { drawSaved(); drawPlans(); }

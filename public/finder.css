@@ -171,7 +171,7 @@
 .hf-fit .hf-hint { margin: 0; }
 .hf-dot { flex: none; display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #8d8a7c; }
 .hf-dot.is-general { background: #2f74b8; } .hf-dot.is-likely { background: #2f7d4a; } .hf-dot.is-possible { background: #d39a1e; } .hf-dot.is-longshot { background: #b5432e; }
-.hf-dot.is-all { background: var(--forest-mark); } .hf-dot.is-ask, .hf-dot.is-unknown { background: transparent; border: 2px solid #8d8a7c; }
+.hf-dot.is-all { background: var(--forest-mark); } .hf-dot.is-ask, .hf-dot.is-party, .hf-dot.is-unknown { background: transparent; border: 2px solid #8d8a7c; }
 .hf-c-chance .hf-dot { margin-right: 6px; }
 .hf-c-chance { min-width: 150px; }
 .hf-word { font-weight: 600; font-size: .88rem; }

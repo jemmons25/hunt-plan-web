@@ -5,7 +5,7 @@
 import { hasPaid } from './lib.js';
 import { appOddsFor, loadStateList, loadWesternFinderPaid, loadWesternIndex } from './hunt-data.js';
 import { fromAppHunt, notPublishedBy, statePool, westernPaidView } from './finder-core.js';
-import { fitApp, fitWestern, matchesStrategy, pointsFor, residencyIn } from './finder-fit.js';
+import { fitApp, fitWestern, matchesStrategy, pointsFor, residencyIn, withParty } from './finder-fit.js';
 import { costForHunt } from './costs.js';
 
 const isNum = (n) => typeof n === 'number' && Number.isFinite(n);
@@ -94,9 +94,9 @@ export function searchCtx({ f, age = null, today, loaded, fees, units, abbrOf, m
     const s = st(F.slug);
     if (!s.entitled) return null;
     const [r, p] = [res(F), pts(F)];
-    return once(`f|${F.key}|${r}|${p}`, () => (F.source === 'western'
+    return withParty(once(`f|${F.key}|${r}|${p}`, () => (F.source === 'western'
       ? fitWestern(F, s.paid && s.paid[F.urlCode], s.info, r, p)
-      : fitApp(F, appOddsFor(F.slug, F.raw, r, p || 0), s.info, r, p)));
+      : fitApp(F, appOddsFor(F.slug, F.raw, r, p || 0), s.info, r, p))), F, f, r);
   };
   const cost = (F) => {
     const doc = fees && fees.get(F.slug);

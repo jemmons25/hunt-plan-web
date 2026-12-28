@@ -749,7 +749,7 @@ export function parseFilters(params, states = []) {
   f.alone = get('alone') === '1';
   f.apart = get('apart') === '1';
   f.strategy = ['now', 'soon', 'long', 'second'].includes(get('strategy')) ? get('strategy') : '';
-  f.fit = ['general', 'likely', 'possible', 'longshot', 'ask', 'unknown'].includes(get('fit')) ? get('fit') : '';
+  f.fit = ['general', 'likely', 'possible', 'longshot', 'ask', 'party', 'unknown'].includes(get('fit')) ? get('fit') : '';
   f.drew = DREW_OPTIONS[get('drew')] ? get('drew') : '';
   f.nodraw = get('nodraw') === '1';
   f.ym = /^20\d\d-(0[1-9]|1[0-2])$/.test(get('ym')) ? get('ym') : '';

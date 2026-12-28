@@ -165,6 +165,8 @@ export function files() {
   ];
   return states.filter(([, layers]) => layers.length).flatMap(([slug, layers, hunts]) => [
     ...layers.map((l) => ({ path: `data/maps/view/${slug}/${l.key}.json`, content: JSON.stringify({ ...l.json, harvestYear: harvestYear(slug) || undefined }) })),
+    // Names alone, for the lists of units to pick from (js/state-keeps.js): the outlines are many times larger.
+    { path: `data/maps/view/${slug}/names.json`, content: JSON.stringify({ layers: layers.map((l) => ({ key: l.key, term: l.json.term, units: Object.entries(l.json.units).map(([id, u]) => [id, u[0], u[1]]) })) }) },
     { path: `data/maps/view/${slug}/hunts.json`, content: JSON.stringify(hunts(slug)) },
   ]);
 }

@@ -25,10 +25,11 @@ import {
   westernPaidView, activeReportWords, reportSort, deadlinesFor, laterWords, nextDeadline, notPublishedBy, normCode, facetRows, monthTally, tally, tagFigures,
 } from './finder-core.js';
 import {
-  FIT_GROUPS, STRATEGIES, closedTo, BAG_OPTIONS, fitApp, fitWestern, matchesStrategy, needWords, overlapCounter, pointsFor, rangesMeet, residencyIn, systemsIn, whoQuery,
+  FIT_GROUPS, STRATEGIES, closedTo, BAG_OPTIONS, fitApp, fitWestern, matchesStrategy, needWords, overlapCounter, pointsFor, rangesMeet, residencyIn, systemsIn, whoQuery, withParty,
 } from './finder-fit.js';
 import { LAND_OPTIONS, REPORTS, REPORT_GROUPS, WAIT_OPTIONS, figures, rangeWords, reportWords } from './finder-reports.js';
 import { createHunterStore } from './finder-hunter.js';
+import { activeParty, partyNote } from './people-ui.js';
 import { getYours, getYoursFor } from './points-links.js';
 import { licenseLabel, sharedBalance } from './point-types.js';
 import { US_STATES } from './western-plan-lib.js';
@@ -97,7 +98,7 @@ async function init(root) {
   // Home state and points come from the link, else from what this hunter entered before (here or in the planner).
   const store = createHunterStore();
   // A link from the calendar (`ym`) or a draw-odds bar (`drew`) shows exactly the hunts counted there, so what is saved here stays out of it.
-  const linked = !!(f.home || f.pts !== '' || Object.keys(f.held).length || f.ym || f.drew);
+  const linked = !!(f.home || f.pts !== '' || Object.keys(f.held).length || f.ym || f.drew) && !((f.home || f.pts !== '' || Object.keys(f.held).length) && store.isOurs(f, slugs.map((s) => bySlug[s].abbr)));
   let ptsBad = pointsProblem(params.get('pts')); // points in the link that can't be used are said, never dropped
   // A link that names a residency and no home (from /search/) keeps it: the saved home state would override it.
   const mine = (who) => (params.has('res') ? { ...who, home: '' } : who);
@@ -388,7 +389,7 @@ async function init(root) {
       while (queue.length && seq === loadSeq) {
         const slug = queue.shift();
         const r = await loadState(slug);
-        if (f.drew && r.kind === 'ok' && r.r && r.entitled && r.info.hasPoints) await drawApp.appApplicants(r); // its bars need who applied
+        if (f.drew && r.kind === 'ok' && r.r && r.entitled && r.info.hasPoints) await drawApp.appApplicants(Object.assign(r, { slug, abbr: abbrOf(slug), year: r.records.length ? r.records[0].raw.year : null })); // its bars need who applied
         if (seq !== loadSeq) return; // a newer pick is loading
         arrived[f.states.indexOf(slug)] = r;
         drawPart(seq);
@@ -460,11 +461,11 @@ async function init(root) {
         ? fitWestern(F, st.paid && st.paid[F.urlCode], st.info, residency, pts)
         : fitApp(F, appOddsFor(F.slug, F.raw, residency, pts || 0), st.info, residency, pts));
     }
-    return fits.get(key);
+    return withParty(fits.get(key), F, f, residency);
   }
   /** The bar a hunt stands in on /draw-odds/, by that page's own code; null when it isn't a drawn hunt open to this hunter. */
   function barOf(F) {
-    const who = JSON.stringify([f.home, f.res, f.pts, f.held]);
+    const who = JSON.stringify([f.home, f.res, f.pts, f.held, f.party && f.party.key]);
     if (bars.get('who') !== who) { bars.clear(); bars.set('who', who); }
     if (!bars.has(F.key)) {
       const st = picked.find((x) => x.slug === F.slug);
@@ -1092,6 +1093,8 @@ async function init(root) {
       parts.push(`<div class="hf-notice"><details class="hf-left"><summary>${f.unpublished ? `${fmtNum(n)} hunts shown without a figure a filter reads` : `${fmtNum(n)} ${n === 1 ? 'hunt' : 'hunts'} left out: the figure a filter reads isn’t available`}</summary><ul>${items.join('')}</ul></details>
         <button type="button" class="btn btn-sm hp-btn-quiet" data-unpublished>${f.unpublished ? 'Hide them' : 'Show them too'}</button></div>`);
     }
+    const note = partyNote(f.party, f.states);
+    if (note) parts.unshift(note);
     notices.innerHTML = parts.join('');
   }
 
@@ -1506,7 +1509,7 @@ async function init(root) {
     if (ptsBad) { renderMe(); return; }
     const key = input.closest('[data-held]').dataset.held;
     if (input.value === '') delete f.held[key]; else f.held[key] = input.value;
-    store.save({ held: { [key]: input.value } });
+    readParty(store.save({ held: { [key]: input.value } }));
     shown = PAGE;
     f.fit = '';
     bestFirst();
@@ -1540,7 +1543,7 @@ async function init(root) {
     if (t.name === 'youth') { if (!YOUTH_VIEWS.includes(f.youth)) { f.age = ''; setField('age'); } showAge(); if (youthPage) refreshOptions(); }
     if (['strategy', 'minChance', 'pts', 'home', 'res', 'species'].includes(t.name)) f.fit = ''; // the group picked belongs to the old answer
     if (t.name === 'pts') { store.save({ pts: f.pts }); bestFirst(); }
-    if (t.name === 'home') { store.save({ home: f.home }); bestFirst(); }
+    if (t.name === 'home') { readParty(store.save({ home: f.home })); bestFirst(); }
     render();
   };
   const debounced = debounce(onFilter, 180);
@@ -1559,7 +1562,7 @@ async function init(root) {
   form.addEventListener('reset', () => {
     setTimeout(() => {
       const keep = f.states;
-      Object.assign(f, emptyFilters(), { states: keep, youth: youthBase, home: f.home, pts: f.pts, held: f.held, sort: f.sort, dir: f.dir }); // who you are and your order stay
+      Object.assign(f, emptyFilters(), { states: keep, youth: youthBase, home: f.home, pts: f.pts, held: f.held, party: f.party, sort: f.sort, dir: f.dir }); // who you are and your order stay
       selectedId = '';
       shown = PAGE;
       writeForm();
@@ -1749,12 +1752,25 @@ async function init(root) {
 
   /* ------------------------------------------------------------ start -- */
 
+  /** The party whose rules are on for the person shown. A link with its own hunter in it stays that one hunter's. */
+  async function readParty(after = null) {
+    if (linked) return;
+    await after;
+    const party = await activeParty(store.profile());
+    if ((party && party.key) === (f.party && f.party.key)) return;
+    f.party = party;
+    f.fit = '';
+    bestFirst();
+    if (ready) render();
+  }
+
   load();
+  readParty();
   const me = await getMe();
   if (me) {
     user = me.user;
     const kept = await store.account(); // the planner profile in the account, when there is one
-    if (kept && !linked) { Object.assign(f, mine(kept)); writeForm(); render(); }
+    if (kept && !linked) { Object.assign(f, mine(kept)); writeForm(); render(); readParty(); }
     const r = await api('/api/saved-hunts');
     if (r.ok) for (const s of listFrom(r.data, 'savedHunts', 'saved', 'items', 'hunts')) if (s && (s.huntId || s.id)) saved.add(s.huntId || s.id);
     savedChanged();

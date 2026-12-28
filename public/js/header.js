@@ -1,10 +1,12 @@
 // Every page: the header's menus, the color choice, and "Sign in" → "Account" when this browser has a session.
 // Pages without account features skip the session request when nobody has signed in on this browser.
 import { initHeader, maybeSignedIn } from './lib.js';
+import { drawPersonBar } from './people-ui.js';
 
 if (maybeSignedIn()) initHeader();
 
 const header = document.querySelector('.site-header');
+if (header) drawPersonBar(header);
 
 /** The menus are links to /menu/ in the page; with JavaScript each becomes a button that opens its panel. */
 function toButton(a, controls) {

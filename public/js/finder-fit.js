@@ -7,6 +7,7 @@
 // Where that line does not exist (nobody applied at that level, or the hunter holds more points than anyone who
 // applied) no percent is made up: the hunt is placed by the level where at least half drew, and says so.
 
+import { partyResult } from './people.js';
 import { FEW_APPLICANTS, own, readPool, poolsFor, levelOf, notPublishedBy } from './finder-core.js';
 
 const isNum = (n) => typeof n === 'number' && Number.isFinite(n);
@@ -19,6 +20,7 @@ export const FIT_GROUPS = [
   { key: 'possible', label: 'Possible', hint: '25% to 49%, or too few applied to tell' },
   { key: 'longshot', label: 'Long shot', hint: 'under 25%' },
   { key: 'ask', label: 'Points needed' },
+  { key: 'party', label: 'Not for your party' },
   { key: 'unknown', label: 'No draw figures' },
 ];
 export const LIKELY = 50;
@@ -61,8 +63,43 @@ export function systemOf(F, residency) {
   return ref || null;
 }
 
-/** The points a hunter holds for this hunt: the ones set for its point system, else the ones set for every state. */
+const partyKept = new WeakMap(); // f.party → the results already worked out for it
+/**
+ * What the party's rules say about a hunt (people.js partyResult), or null when this state's rules are not on.
+ * f.party = people-ui.js activeParty(): only there while the person shown is in a party with its rules on.
+ */
+export function partyFor(F, f, residency) {
+  if (!f.party) return null;
+  const sys = systemOf(F, residency);
+  const in_ = f.party.states[sys ? sys.key.slice(0, 2) : f.party.bySlug[F.slug]];
+  if (!in_) return null;
+  if (!partyKept.has(f.party)) partyKept.set(f.party, new Map());
+  const kept = partyKept.get(f.party);
+  const tags = F.tags ? F.tags.total ?? null : null;
+  const key = `${in_.state.st}|${sys ? sys.key : ''}|${F.species}|${F.name}|${tags}`;
+  if (!kept.has(key)) {
+    kept.set(key, partyResult(in_.state, in_.members, {
+      system: sys ? sys.of || sys.id : null, species: F.species || F.group, tags,
+      words: `${(sys && sys.species) || ''} ${F.species || ''} ${F.name || ''}`,
+      refs: sys ? [[sys.id, sys.species || null], ...(sys.of ? [[sys.of, F.species], [sys.of, F.group], [sys.of, null]] : [[sys.id, F.species], [sys.id, null]])] : [],
+    }, f.party.E));
+  }
+  return kept.get(key);
+}
+/** A fit as the party sees it: a drawing that doesn't take this party says so, and one whose rule can't be worked out says why. */
+export function withParty(fit, F, f, residency) {
+  const p = fit && fit.group !== 'general' && !closedTo(F, residency) ? partyFor(F, f, residency) : null;
+  if (!p || p.ok) return fit;
+  const none = { ...fit, pct: null, under: undefined, need: null, needKind: null, years: null, applicants: null, drawn: null, label: null, few: false };
+  if (p.ok === false) return { ...none, group: 'party', words: p.reason };
+  // A drawing without points reads the same for one hunter and a party, so its figure stays.
+  return systemOf(F, residency) ? { ...none, group: p.missing ? 'ask' : 'unknown', words: p.reason } : fit;
+}
+
+/** The points a hunter holds for this hunt: the party's when its rules are on, else the ones set for its point system, else the ones set for every state. */
 export function pointsFor(F, f, residency) {
+  const party = systemOf(F, residency) ? partyFor(F, f, residency) : null;
+  if (party) return party.ok ? party.points : null;
   const sys = systemOf(F, residency);
   const held = f.held || {};
   // One number may be kept for a whole system, one per animal, or (`of`) one per licence type or category. The last
@@ -316,6 +353,7 @@ export function matchesStrategy(strategy, fit) {
   if (!strategy) return true;
   if (strategy === 'second') return fit.second === null ? { skip: 'No second-choice results for this hunt' } : fit.second >= SECOND_CHOICE_MIN;
   if (fit.group === 'general') return strategy === 'now';
+  if (fit.group === 'party') return false;
   if (fit.group === 'ask') return { pending: 'Enter your points to see your level.' };
   if (strategy === 'now') return fit.group === 'unknown' ? { skip: 'No draw figure at your points' } : fit.group === 'likely';
   if (fit.random) return { skip: 'Drawn at random: points do not bring this tag closer' };

@@ -131,6 +131,10 @@ test('no Pro figure is in the map files', () => {
       for (const h of Object.values(d)) assert.ok(h.length === 2 || (h.length === 5 && /^\/[a-z-]+\/hunts\//.test(h[4])), f.path); // name, units, animal, tags, address
       continue;
     }
+    if (f.path.endsWith('names.json')) {
+      for (const l of d.layers) { assert.ok(l.units.length, f.path); for (const u of l.units) assert.ok(u.length === 3 && u.every((x) => typeof x === 'string' && x), `${f.path} ${u}`); } // id, name, short name
+      continue;
+    }
     const app = /\/(?:idaho|oregon)\//.test(f.path);
     for (const u of Object.values(d.units)) for (const k of Object.keys(u[7])) assert.ok(['acres', 'measured', ...(app ? ['pub', 'land'] : [])].includes(k), `${f.path}: ${k}`); // western land shares are Pro
   }

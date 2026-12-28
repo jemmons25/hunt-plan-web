@@ -8,10 +8,13 @@ import { STATES } from './states.mjs';
 import { changelogEntries } from './site-data.mjs';
 import { slugify } from './data.mjs';
 import { westernState } from './western-data.mjs';
-import { comingRules, dashData, pointStates } from './points-data.mjs';
+import { comingRules, dashData, partyData, pointStates } from './points-data.mjs';
 import { getYours } from '../public/js/points-links.js';
 
-const STYLES = ['/app.css', '/hunts.css', '/dashboard.css'];
+// Each state's party rules in plain lines, every one traced to the agency there (src/draw-systems/).
+const PARTY_LINES = Object.fromEntries(await Promise.all(STATES.map(async (s) => [s.slug, (await import(`./draw-systems/${s.slug}.mjs`)).default.topics.party || []])));
+
+const STYLES = ['/app.css', '/hunts.css', '/dashboard.css', '/compare.css'];
 // The dashboard's budget card draws the same bars as /budget/ (compare.css).
 const DASH_STYLES = ['/app.css', '/hunts.css', '/finder.css', '/charts.css', '/hunt-top.css', '/dashboard.css', '/compare.css'];
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -68,7 +71,7 @@ function dashboardBody(today) {
       <section id="dash-searches" class="dash-card dash-wide" aria-labelledby="dq-h" hidden><div class="dash-head"><h2 id="dq-h">Saved searches</h2><a href="/search/">Search hunts</a></div><div data-body></div></section>
       <section id="dash-dates" class="dash-card dash-wide" aria-labelledby="dd-h" hidden><div class="dash-head"><h2 id="dd-h">Next deadlines</h2><a href="/deadlines/">All deadlines</a></div><div data-body></div></section>
       <section id="dash-points" class="dash-card" aria-labelledby="dp-h" hidden><div class="dash-head"><h2 id="dp-h">My points</h2><a href="/points/">Edit points</a></div><div data-body></div></section>
-      <section id="dash-saved" class="dash-card" aria-labelledby="ds-h" hidden><div class="dash-head"><h2 id="ds-h">Saved hunts</h2><a href="/hunts/">Find hunts</a></div><div data-body></div></section>
+      <section id="dash-saved" class="dash-card" aria-labelledby="ds-h" hidden><div class="dash-head"><h2 id="ds-h">Saved hunts</h2><a href="/hunts/">Find hunts</a></div><div data-body></div><div data-units></div></section>
       <section id="dash-plan" class="dash-card" aria-labelledby="dl-h" hidden><div class="dash-head"><h2 id="dl-h">Planned hunts</h2><a href="/plan/">Open the planner</a></div><div data-body></div></section>
       <section id="dash-budget" hidden></section>
       <section id="dash-look" class="dash-card dash-wide" aria-labelledby="dk-h" hidden><div class="dash-head"><h2 id="dk-h">Drawings with the most tags</h2><a href="/hunts/" data-look-all>See all hunts</a></div><div data-body></div></section>
@@ -85,7 +88,8 @@ export function pointCard(s) {
   return `<article class="pts-card${s.hasPoints ? '' : ' is-none'}" id="${esc(s.slug)}" data-slug="${esc(s.slug)}">
     <div class="pts-head"><h2>${esc(s.name)}</h2>${getYours(s.slug)}<span class="pill ${s.hasPoints ? 'pill-points' : 'pill-random'}">${s.hasPoints ? 'Uses points' : 'No points'}</span></div>
     <p class="pts-rule">${esc(s.rule)}</p>
-    ${s.hasPoints ? '<div data-boxes></div>' : `<p class="small">Nothing to enter: ${esc(s.name)} does not save points from year to year.</p>`}
+    ${s.hasPoints ? '<div data-boxes></div>' : `<p class="small">${esc(s.name)} does not save points from year to year, so there are none to enter. Keep the hunts and units you like here.</p>`}
+    <div class="keep" data-keep></div>
     <p class="small">${s.hasPoints ? 'Your official balance is in your account with ' : 'Official rules: '}<a href="${esc(s.url)}" rel="noopener">${esc(s.agency)}</a>.</p>
   </article>`;
 }
@@ -94,10 +98,11 @@ function pointsBody() {
   const states = pointStates();
   const withPoints = states.filter((s) => s.hasPoints);
   const none = states.filter((s) => !s.hasPoints);
-  return `${pageHead('', 'My Points', 'Enter the points you hold. The planner, the Hunt Explorer and your dashboard use them.')}
+  return `${pageHead('', 'My Points', 'Your points, preferred hunts and units, and who applies with you, state by state.')}
 <section class="section"><div class="wrap">
   <noscript><p class="callout">Entering points needs JavaScript. The rules for each state are below.</p></noscript>
   <div id="points" class="pts">
+    <div id="people" class="pts-anchor"></div>
     <div id="pts-form" class="dash-card pts-you" hidden></div>
     <p id="pts-status" class="pts-status small" role="status" aria-live="polite"></p>
     <div class="pts-grid">${withPoints.map(pointCard).join('')}</div>
@@ -113,7 +118,7 @@ export function pages() {
   const today = new Date().toISOString().slice(0, 10);
   return [
     { path: 'dashboard/', title: 'Your dashboard', description: 'Your next draw deadlines, points, saved hunts and plans across 12 western states, on one page. Works without an account.', body: dashboardBody(today), bodyClass: 'dash-page', styles: DASH_STYLES },
-    { path: 'points/', title: 'My Points: your preference and bonus points in every western state', description: 'Keep your preference and bonus points for 12 western states in one place, with one line on how each state’s points work and where the official balance is.', body: pointsBody(), bodyClass: 'points-page', styles: STYLES },
+    { path: 'points/', title: 'My Points: your preference and bonus points in every western state', description: 'Keep your preference and bonus points for 12 western states in one place, with your preferred hunts and units, your party, and one line on how each state’s points work and where the official balance is.', body: pointsBody(), bodyClass: 'points-page', styles: STYLES },
     { path: 'menu/', title: 'All pages', description: 'Every part of HuntPlan in one list: hunts, draw odds, maps, planner, points, deadlines and regulations.', body: (paths) => menuBody((h) => paths.has(h.replace(/^\//, ''))) },
   ];
 }
@@ -121,5 +126,6 @@ export function pages() {
 export function emit(outDir) {
   const dir = join(outDir, 'data', 'w');
   mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'party.json'), JSON.stringify(partyData(PARTY_LINES)));
   writeFileSync(join(dir, 'dash.json'), JSON.stringify(dashData(outDir, slugify)));
 }

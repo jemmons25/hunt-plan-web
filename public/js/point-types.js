@@ -114,6 +114,9 @@ export function licenseTypeOf(st, hunt) {
 /** True for a system id that holds split points, whole or by category. */
 export const isLicenseSystem = (st, id) => setsOf(st).some((s) => s.id === id || s.system === id);
 
+/** The split a system id belongs to, whole or by category: { system, id, types }, or null. */
+export const licenseSet = (st, id) => setsOf(st).find((s) => s.id === id || s.system === id) || null;
+
 /** What a hunter holds in one category, or null. */
 export function licensePoints(st, points, key) {
   const s = setsOf(st).find((x) => x.types.some((y) => y.key === key));
