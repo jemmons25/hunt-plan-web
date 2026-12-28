@@ -194,3 +194,14 @@ the committed `data/western/draw-sources.json`, written from each state's `sourc
 `node scripts/sync-draw-sources.mjs --app-dir <checkout>` (`--check` fails when it is out of date). Re-run it after a
 western sync. Oregon has no draws.json: its two dated lines come from the OR HuntPlan app text and print no year, so
 they are listed without a calendar date and get no ICS event.
+
+## Harvest by year
+
+The app repo's `state-data/<st>/app/harvest_history.json` holds each state's harvest report lines for its last seasons.
+The sync copies it to `.cache/western/<slug>/harvest_history.json` when it is there; without it nothing changes.
+`src/harvest-history.mjs` joins the lines to hunts and adds the paid field `harvest_by_year` (Idaho's app-pack hunts get
+`details.harvestByYear` on the paid record). `public/js/harvest-years.js` shows it on both kinds of hunt page.
+
+A year shows only when the report itself names the same thing. The rules per state are at the top of
+`src/harvest-history.mjs`. Nothing is added up or worked out. A report that prints 0 hunters beside animals taken did not
+count hunters, so the page says "Not published".

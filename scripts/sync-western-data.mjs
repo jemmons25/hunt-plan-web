@@ -331,6 +331,15 @@ async function importState(appDir, entry, loadState, drawSystemsText) {
     if (doc.records.length !== doc.record_count) throw new Error(`${harvestRel}: record_count ${doc.record_count} but ${doc.records.length} records`);
     extraOutputs['harvest_2025.json'] = doc;
   }
+  // Earlier seasons' harvest reports (src/harvest-history.mjs), for the states the app repo has read so far.
+  const historyRel = `state-data/${st}/app/harvest_history.json`;
+  if (existsSync(join(appDir, historyRel))) {
+    const doc = JSON.parse(readSource(appDir, historyRel, files).toString('utf8'));
+    files[historyRel].records = doc.records.length;
+    if (doc.format !== 'harvest-history-1') throw new Error(`${historyRel}: unknown format ${doc.format}`);
+    if (doc.records.length !== doc.record_count) throw new Error(`${historyRel}: record_count ${doc.record_count} but ${doc.records.length} records`);
+    extraOutputs['harvest_history.json'] = doc;
+  }
   const plannerRel = `planner-data/${st}/planner.json`;
   const planner = JSON.parse(readSource(appDir, plannerRel, files).toString('utf8'));
   files[plannerRel].records = {

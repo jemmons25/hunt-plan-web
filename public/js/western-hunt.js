@@ -9,6 +9,7 @@
 // Nothing is estimated or filled in: a missing value reads "Not published".
 
 import { api, esc, getMe } from './lib.js';
+import { harvestYearsBlock } from './harvest-years.js';
 import { mountCharts, panelBody } from './odds-mount.js';
 import { harvestRows, hunterWords, westernModel } from './odds-model.js';
 import { focusTables, levelLabel, levelOrder, levelPools, pctText, statTiles } from './huntpage-charts.js';
@@ -240,7 +241,7 @@ export function render(el, data) {
   const odds = Array.isArray(h.odds) ? h.odds : [];
   const history = Array.isArray(h.history) ? h.history : [];
   const agency = el.dataset.agency || 'the agency';
-  const inner = [oddsBlocks(odds), historyBlock(history), harvestBlock(h.features), withheldBlock(h.withheld)].filter(Boolean).join('');
+  const inner = [oddsBlocks(odds), historyBlock(history), harvestBlock(h.features), harvestYearsBlock(h.features && h.features.harvest_by_year), withheldBlock(h.withheld)].filter(Boolean).join('');
   const model = westernModel(h);
   const harvest = harvestRows(h.features);
   const body = panelBody(harvest || model.groups.some((g) => g.years.length), inner);
