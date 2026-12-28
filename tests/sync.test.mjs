@@ -145,9 +145,9 @@ function writePack(repo, code, { stateName, agency, points }) {
 function makeRepo() {
   const repo = mkdtempSync(join(tmpdir(), 'huntplan-fake-app-'));
   writePack(repo, 'or', { stateName: 'Oregon', agency: 'FXOR' });
-  writePack(repo, 'wy', { stateName: 'Wyoming', agency: 'FXWY', points: false });
+  writePack(repo, 'id', { stateName: 'Idaho', agency: 'FXID', points: false });
   write(repo, 'states/zz/data/readme.txt', 'not a pack');
-  write(repo, 'states/id/README.md', 'no data folder yet');
+  write(repo, 'states/nv/README.md', 'no data folder yet');
   git(repo, 'init', '-q');
   git(repo, 'add', '-A');
   git(repo, 'commit', '-q', '-m', 'fixture');
@@ -186,10 +186,26 @@ const hunt = (state, code) => year(state).hunts.find((h) => h.huntCode === code)
 describe('discovery', () => {
   test('finds states/<code>/ packs with data/hunts.json and maps codes to website slugs', () => {
     const packs = discoverPacks(repo);
-    assert.deepEqual(packs.map((p) => [p.code, p.slug, p.layout]), [['or', 'oregon', 'pack'], ['wy', 'wyoming', 'pack']]);
+    assert.deepEqual(packs.map((p) => [p.code, p.slug, p.layout]), [['id', 'idaho', 'pack'], ['or', 'oregon', 'pack']]);
     assert.equal(slugForCode('nm'), 'new-mexico');
     assert.equal(slugForCode('ID'), 'idaho');
     assert.equal(slugForCode('xx'), null);
+  });
+
+  test('leaves the western states\' packs alone: state-data/ is their source, and a pack shows paid figures in plain text', () => {
+    const app = mkdtempSync(join(tmpdir(), 'huntplan-western-'));
+    const lines = [];
+    try {
+      cpSync(repo, app, { recursive: true });
+      writePack(app, 'wy', { stateName: 'Wyoming', agency: 'FXWY', points: false });
+      const out = join(app, 'out');
+      syncAppData({ appDir: app, dataDir: out, now: NOW, ref: 'multi-state', log: (l) => lines.push(l) });
+      assert.ok(existsSync(join(out, 'states', 'idaho', '2026.json')));
+      for (const dir of ['states', 'app']) assert.equal(existsSync(join(out, dir, 'wyoming')), false, `${dir}/wyoming`);
+      assert.ok(lines.some((l) => l.includes('states/wy')), 'the skipped pack is named in the log');
+    } finally {
+      rmSync(app, { recursive: true, force: true });
+    }
   });
 
   test('falls back to the main-branch oregon/ layout', () => {
@@ -261,8 +277,8 @@ describe('conversion to HuntYear', () => {
 
   test('random-draw species and non-point states never get preference-point', () => {
     assert.equal(hunt('oregon', 'FX200').drawType, 'random'); // RANDOM_DRAW_SPECIES
-    assert.equal(hunt('wyoming', 'FX100').drawType, 'other'); // wyoming is not a point state on the website
-    for (const h of year('wyoming').hunts) assert.equal(h.pointsDrawn, null);
+    assert.equal(hunt('idaho', 'FX100').drawType, 'other'); // idaho is not a point state on the website
+    for (const h of year('idaho').hunts) assert.equal(h.pointsDrawn, null);
   });
 
   test('drops only the search indexes, attaches matching odds records and keeps the rest', () => {
@@ -358,7 +374,7 @@ describe('manifest, registry, changelog and --check', () => {
     assert.equal(m.repo, 'jemmons25/ORHUNTPLAN');
     assert.equal(m.ref, 'multi-state');
     assert.equal(m.syncedAt, NOW.toISOString());
-    assert.deepEqual(m.states.map((s) => s.slug), ['oregon', 'wyoming']);
+    assert.deepEqual(m.states.map((s) => s.slug), ['idaho', 'oregon']);
     const or = appStateInfo('oregon', { dataDir: data });
     assert.equal(or.appName, 'OR HuntPlan');
     assert.equal(or.appVersion, '9.9.9');
@@ -398,7 +414,7 @@ describe('manifest, registry, changelog and --check', () => {
 
   test('is idempotent, logs a change once, and --check fails only when the app data changed', () => {
     const log1 = JSON.parse(readFileSync(join(data, 'CHANGELOG.json'), 'utf8'));
-    assert.deepEqual(log1.map((e) => e.state), ['oregon', 'wyoming']);
+    assert.deepEqual(log1.map((e) => e.state), ['idaho', 'oregon']);
     const before = new Map(allFiles(data).map((f) => [f, readFileSync(f, 'utf8')]));
     const again = syncAppData({ appDir: repo, dataDir: data, now: new Date('2026-12-02T00:00:00Z'), ref: 'multi-state' });
     assert.deepEqual(again.changed, []);
@@ -424,8 +440,8 @@ describe('manifest, registry, changelog and --check', () => {
     assert.equal(log3.length, 3);
     assert.equal(log3[2].state, 'oregon');
     assert.equal(log3[2].date, '2026-12-03');
-    // Wyoming did not change, so it keeps its first origin.
-    assert.equal(year('wyoming').origin.syncedAt, NOW.toISOString());
+    // Idaho did not change, so it keeps its first origin.
+    assert.equal(year('idaho').origin.syncedAt, NOW.toISOString());
     assert.equal(cli('--check').status, 0);
 
     // A file removed from the app disappears from the website copy.
