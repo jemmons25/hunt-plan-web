@@ -252,6 +252,7 @@ const guideNav = (s, current) => {
     [`/${s.slug}/guide/weapons/`, 'Weapon guide'],
     [`/${s.slug}/guide/draw-rules/`, 'Draw rules'],
     [`/${s.slug}/guide/regulations/`, 'Regulation notes'],
+    [`/${s.slug}/rules/`, 'Every rule by topic'],
   ];
   return `<div class="side-card"><h3>${esc(s.name)} guide</h3>${items
     .map(([href, label]) => (href === current ? `<span aria-current="page"><strong>${esc(label)}</strong></span>` : `<a href="${href}">${esc(label)}</a>`))
@@ -444,7 +445,7 @@ ${wrap(
   `/${base}`,
   `${steps.length ? `<h2 class="h-sub">The draw in ${steps.length} steps</h2><ol class="rc-steps">${steps.map((st) => `<li><h3>${esc(st.title)}</h3><p>${esc(st.text)}</p></li>`).join('')}</ol>${drawFigure(s, d)}` : ''}
 <h2 class="h-sub">Guide topics</h2>${guideSummary(s)}
-<p><a href="/${base}regulations/">Regulation notes →</a></p>
+<p><a href="/${base}regulations/">Regulation notes →</a> · <a href="/${s.slug}/rules/">Every ${esc(s.name)} rule by topic →</a></p>
 ${honesty.length ? `<h2 class="h-sub">Where the numbers come from</h2>${ul(honesty)}` : ''}`
 )}`,
     });
@@ -484,7 +485,7 @@ ${wrap(`/${base}draw-rules/`, `<p><a href="/draw-systems/${s.slug}/">How the ${e
       description: `${s.name} regulation notes from the ${appName} app: youth hunters, data gaps and the agency passages the app quotes.`,
       body: `${crumbs([...crumbBase, [`/${base}regulations/`, 'Regulation notes']])}
 ${pageHead(`${esc(s.name)} guide`, 'Regulation notes', 'Notes the app shows beside the hunts, with the agency’s wording where the app quotes it.')}
-${wrap(`/${base}regulations/`, regulationsBody(s, d))}`,
+${wrap(`/${base}regulations/`, `<p><a href="/${s.slug}/rules/">Every ${esc(s.name)} rule by topic, in the agency’s own words →</a></p>${regulationsBody(s, d)}`)}`,
     });
   }
   return out;
