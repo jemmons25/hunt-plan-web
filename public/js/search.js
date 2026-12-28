@@ -6,6 +6,7 @@ import {
 import { POINTS_MAX, deadlinesFor, laterWords, nextDeadline, pointsProblem, searchRows, sorterFor } from './finder-core.js';
 import { FIT_GROUPS, whoQuery } from './finder-fit.js';
 import { strip } from './finder-charts.js';
+import { activeParty, partyNote } from './people-ui.js';
 import { createHunterStore } from './finder-hunter.js';
 import { seasonText } from './hunt-data.js';
 import { loadSaved, toggleSaved } from './hunt-saves.js';
@@ -129,8 +130,10 @@ function init() {
     const p0 = parseQuery(q, { today, lex, dates });
     const p1 = withWho(p0, { ...who, home: st.nohome || skip === 'who' ? '' : who.home });
     if (p1.f.home && !p0.f.home) p1.chips = [...p1.chips, { id: 'who', label: `You live in ${(US_STATES.find(([c]) => c === p1.f.home) || [])[1]} (saved)`, spans: [], boxes: true }];
+    // Words about another hunter ("nonresident", "with 4 points") are about one hunter, so the party's rules wait.
+    const own = !p0.f.home && !p0.f.res && p0.f.pts === '' && !st.nohome && skip !== 'who';
     const { p, locked } = setAsidePro(p1, anyPro() || waiting(p1));
-    p.f = { ...p.f, youth: p.f.youth || (st.youth ? 'all' : ''), unpublished: st.unp };
+    p.f = { ...p.f, youth: p.f.youth || (st.youth ? 'all' : ''), unpublished: st.unp, party: own ? who.party : null };
     p.x = { ...p.x, strictKind: st.strict };
     return { p, locked };
   }
@@ -315,7 +318,7 @@ function init() {
   /* -------------------------------------------------- what is left out -- */
 
   function drawSay(p, locked, need, finished) {
-    const parts = [];
+    const parts = [partyNote(p.f.party, need)];
     const failed = need.filter((s) => loaded.has(s) && loaded.get(s).kind !== 'ok');
     if (failed.length) parts.push(`<div class="hf-notice hf-notice-error"><strong>${esc(failed.map(nameOf).join(', '))} could not load.</strong> <span>${failed.length === 1 ? 'Its' : 'Their'} hunts are not in this list.</span> <button type="button" class="btn btn-sm hp-btn-quiet" data-retry>Try again</button></div>`);
     const missed = need.filter((s) => (loaded.get(s) || {}).paidMissed);
@@ -480,6 +483,13 @@ function init() {
     if (!box.value.trim() && !(st.from && st.to)) { box.focus(); return; }
     ask(box.value, { focus: true });
   });
+  async function readParty(after = null) {
+    await after;
+    const party = await activeParty(store.profile());
+    if ((party && party.key) === (who.party && who.party.key)) return;
+    who = { ...who, party };
+    if (last) draw();
+  }
   const saveWho = debounce(() => {
     const [h, n] = [form.elements.namedItem('home').value, form.elements.namedItem('pts')];
     const wrong = n.validity.badInput ? pointsProblem('x').replace('“x”', 'That') : pointsProblem(n.value);
@@ -491,7 +501,7 @@ function init() {
     if (h !== who.home) change.home = h;
     if (n.value !== who.pts) change.pts = n.value;
     if (!Object.keys(change).length) return;
-    store.save(change);
+    readParty(store.save(change));
     who = { ...who, ...change };
     if (change.home !== undefined) st.nohome = false;
     mark(false);
@@ -593,11 +603,12 @@ function init() {
   });
   table.addEventListener('change', () => { if (last) draw(); });
   window.addEventListener('popstate', () => { read(); go(); });
-  window.addEventListener('pageshow', (e) => { if (e.persisted) { who = store.read(); drawBar(); if (last) draw(); } });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) { who = { ...store.read(), party: who.party }; drawBar(); if (last) draw(); readParty(); } });
 
   read();
   go();
   if (!asked() && !window.matchMedia('(pointer: coarse)').matches && !location.hash) box.focus({ preventScroll: true });
   loadSaved().then((s) => { saved = s; if (last && s.ids.size) draw(); });
-  store.account().then((k) => { if (k) { who = { ...who, ...k }; drawYou(); if (last) draw(); } });
+  readParty();
+  store.account().then((k) => { if (k) { who = { ...who, ...k }; drawYou(); if (last) draw(); readParty(); } });
 }

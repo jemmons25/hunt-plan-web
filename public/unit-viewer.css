@@ -62,3 +62,5 @@
   .uv { width: 100vw; height: 100dvh; margin: 0; border: 0; border-radius: 0; padding: 10px 12px; }
   .uv-steps button { font-size: .85rem; }
 }
+.uv-save { margin: 0 0 8px; }
+.uv-save .btn { min-height: 40px; }

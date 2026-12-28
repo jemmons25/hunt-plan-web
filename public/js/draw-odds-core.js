@@ -1,7 +1,7 @@
 // The arithmetic of /draw-odds/ (draw-odds.js), DOM-free so tests/draw-odds.test.mjs runs it in node. The result at a
 // hunter's points comes from finder-fit.js, so a hunt says the same thing here and in the Hunt Explorer.
 import { emptyFilters, filtersToParams, parseFilters, poolsFor, speciesGroup, FEW_APPLICANTS } from './finder-core.js';
-import { closedTo, fitApp, fitWestern, noDrawing, pointsFor, residencyIn } from './finder-fit.js';
+import { closedTo, fitApp, fitWestern, noDrawing, pointsFor, residencyIn, withParty } from './finder-fit.js';
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 
@@ -14,7 +14,7 @@ export const BANDS = [
   { key: 'nobody', label: 'Nobody drew', hint: '0%' },
   { key: 'none', label: 'No figure', hint: 'no one applied at those points, or not published' },
 ];
-export const SIDE = { ask: 'need your points first', nodraw: 'need no drawing' };
+export const SIDE = { ask: 'need your points first', party: 'not for your party', nodraw: 'need no drawing' };
 
 /**
  * The list rows to chart: this season's hunts; but for an animal whose hunts all got new numbers (New Mexico), last
@@ -34,6 +34,7 @@ export function bandOf(fit) {
   if (!fit || fit.group === 'unknown') return fit && isNum(fit.pct) ? band(fit.pct) : 'none';
   if (fit.group === 'general') return 'nodraw';
   if (fit.group === 'ask') return 'ask';
+  if (fit.group === 'party') return 'party';
   if (isNum(fit.applicants) && isNum(fit.drawn) && fit.drawn > fit.applicants) return 'none';
   if (!isNum(fit.pct)) return fit.under ? 'under10' : 'none';
   if (fit.pct === 0 && fit.drawn > 0) return 'under10';
@@ -61,7 +62,7 @@ export function rowsFor(st, f, { oddsFor = () => null, applicantsOf = () => null
     .map((F) => {
       const pts = pointsFor(F, f, res);
       const paid = st.paid && st.paid[F.urlCode];
-      const fit = !st.entitled ? null : F.source === 'western' ? fitWestern(F, paid, st.info, res, pts) : fitApp(F, oddsFor(F, res, pts), st.info, res, pts);
+      const fit = !st.entitled ? null : withParty(F.source === 'western' ? fitWestern(F, paid, st.info, res, pts) : fitApp(F, oddsFor(F, res, pts), st.info, res, pts), F, f, res);
       const pool = paid ? poolsFor(paid, res).find((p) => isNum(p.a)) : null;
       const t = F.tags || {};
       const own = res === 'nonresident' ? t.NR : t.R;
@@ -76,7 +77,7 @@ export function rowsFor(st, f, { oddsFor = () => null, applicantsOf = () => null
     });
 }
 export function countBands(rows) {
-  const out = { ask: 0, nodraw: 0 };
+  const out = { ask: 0, party: 0, nodraw: 0 };
   for (const b of BANDS) out[b.key] = 0;
   for (const r of rows) out[r.band]++;
   return out;

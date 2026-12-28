@@ -6,6 +6,8 @@
 //   <a href="…" data-unit-map="idaho" data-layer="units" data-unit="39">            one unit
 //   data-step="state" (default) | "unit" | "detail"
 import { huntsIn, overviewHTML, proFigures } from './unit-overview.js';
+import { MAX_UNITS, stateOf, withUnit } from './people.js';
+import { openParty } from './people-ui.js';
 import { clampView, labelSize, zoomView } from './western-map-geom.js';
 
 const WORLD = 2 ** 22; // src/western/projection.mjs
@@ -159,6 +161,7 @@ function show({ slug, hunt, hunts, name, layers, step: firstStep, opener }) {
   // ---- the overview: one part for each picked unit, filled in when it is opened
   let pro = null;
   let told = '';
+  let drawSaves = () => {};
   function tell() {
     const on = isOn();
     const key = on.map((u) => `${u.key} ${u.id}`).join('|');
@@ -167,13 +170,29 @@ function show({ slug, hunt, hunts, name, layers, step: firstStep, opener }) {
     about.scrollTop = 0;
     about.replaceChildren(...on.map((u, i) => {
       const body = el('div', { className: 'uv-over' });
-      const part = el('details', { className: 'uv-part', open: i === 0 }, el('summary', {}, el('h3', { textContent: u.label })), body);
+      const part = el('details', { className: 'uv-part', open: i === 0 }, el('summary', {}, el('h3', { textContent: u.label })), el('p', { className: 'uv-save' }, el('button', { type: 'button', className: 'btn btn-sm btn-ghost', hidden: true }), el('span', { className: 'small', role: 'status' })), body);
+      Object.assign(part.querySelector('.uv-save button').dataset, { saveUnit: u.id, layer: u.key });
       part.fill = () => { body.innerHTML = overviewHTML({ info: u.info, agency: u.agency, groups: huntsIn(hunts, u.key, u.id), pro, picked: hunt }); };
       part.addEventListener('toggle', () => { if (part.open && !body.childNodes.length) part.fill(); });
       if (!i) part.fill();
       return part;
     }));
+    drawSaves();
   }
+  // ---- "Save this unit": the preferred units of /points/
+  openParty().then((party) => {
+    const has = (b) => stateOf(party.doc(), slug).units.some((u) => u.layer === b.dataset.layer && u.unit === b.dataset.saveUnit);
+    drawSaves = () => about.querySelectorAll('[data-save-unit]').forEach((b) => { b.hidden = false; b.setAttribute('aria-pressed', String(has(b))); b.textContent = has(b) ? 'Saved to my units' : 'Save this unit'; });
+    about.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-save-unit]');
+      if (!b) return;
+      const on = !has(b);
+      party.change((doc) => withUnit(doc, slug, { layer: b.dataset.layer, unit: b.dataset.saveUnit }, on), (r) => { b.nextElementSibling.textContent = r.ok ? '' : r.error; });
+      drawSaves();
+      if (on && !has(b)) b.nextElementSibling.textContent = `You can keep up to ${MAX_UNITS} units for a state.`;
+    });
+    drawSaves();
+  });
   proFigures(slug, main.agency, main.harvestYear).catch(() => ({ state: 'failed' })).then((p) => {
     pro = p;
     for (const part of about.children) if (part.querySelector('.uv-over').childNodes.length) part.fill();

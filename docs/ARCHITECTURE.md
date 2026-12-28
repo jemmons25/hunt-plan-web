@@ -132,6 +132,7 @@ Idaho and New Mexico adapters must never produce points.
 | POST /api/promo | session | `{code}` → `{ok, alreadyUsed, access}`: uses a tester promo code (docs/PROMO-CODES.md) |
 | GET/POST/PATCH /api/promo-codes | session of an `OWNER_EMAILS` account | list, make and turn off or on promo codes; 403 for everyone else |
 | GET/PUT /api/plans | session | Five-Year plan JSON per hunter profile |
+| GET/PUT /api/party | session | what the account keeps for each state on /points/: `{party:{version:1, states:{<slug>:{members:[hunterId], on, units:[{layer,unit,who}]}}, hunts:{<saved id>:[hunterId]}}}` (D1 `party_prefs`; an empty `who` means everyone). The hunters themselves are in `/api/profile` `western`. Party figures: `public/js/people.js` with the public rules in `/data/w/party.json` |
 | GET/PUT /api/profile | session | hunter profiles `[{id,name,residency,points}]`; also `western` (the Western planner's WHP-PROFILE, D1 `western_profiles`, strict validation in `functions/_lib/western-profile.js`, `null` deletes it; a PUT without `profiles` leaves the hunter profiles alone) and `westernUpdatedAt` |
 | POST /api/report-data | – | `{state,huntCode,year,issue,explanation,source,email?}` → `{ok:true,id}` |
 | POST /api/account/delete | session + `{confirm:"DELETE"}` | hard-deletes user + all rows, clears cookie → `{ok:true}` |

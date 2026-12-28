@@ -14,12 +14,20 @@ export async function publicFile(path) {
 }
 
 let ids = 0;
-/** Draws into `box`. onPick({ state, code, number, name }) may return a message to show. */
-export function huntPicker(box, { states, onPick, label = 'Add a hunt by its number', button = 'Find' }) {
+/** A picked hunt's saved id. Oregon's and Idaho's hold the list's year. Null when the list can't be read. */
+export async function savedIdOf(state, code) {
+  if (state !== 'oregon' && state !== 'idaho') return `w:${state}:${code}`;
+  const idx = await publicFile('/data/index.json');
+  const years = idx && idx.states && idx.states[state];
+  return years && years.length ? `${state}-${Math.max(...years)}-${code}` : null;
+}
+
+/** `only` = one state's slug: other states' hunts are not looked at. Draws into `box`. onPick({ state, code, number, name }) may return a message to show. */
+export function huntPicker(box, { states, onPick, only = '', example = 'Like 410-21, 1001 or EF-001', label = 'Add a hunt by its number', button = 'Find' }) {
   const n = ids += 1;
   const nameOf = (slug) => (states.find((s) => s.slug === slug) || {}).name || titleCase(slug);
-  box.innerHTML = `<form class="hpk" role="search"><label for="hpk-${n}">${esc(label)}</label>
-    <div class="hpk-row"><input id="hpk-${n}" type="text" autocomplete="off" spellcheck="false" maxlength="60" placeholder="Like 410-21, 1001 or EF-001">
+  box.innerHTML = `<form class="hpk" role="search"${only ? ` aria-label="Find a hunt in ${esc(nameOf(only))}"` : ''}><label for="hpk-${n}">${esc(label)}</label>
+    <div class="hpk-row"><input id="hpk-${n}" type="text" autocomplete="off" spellcheck="false" maxlength="60" placeholder="${esc(example)}">
     <button type="submit" class="btn btn-sm hp-btn-quiet">${esc(button)}</button></div>
     <p class="small hpk-msg" role="status"></p><ul class="hpk-list" hidden></ul></form>`;
   const form = box.querySelector('form');
@@ -35,7 +43,7 @@ export function huntPicker(box, { states, onPick, label = 'Add a hunt by its num
     const codes = await publicFile('/data/compare/codes.json');
     if (text !== input.value) return;
     if (!codes) { clear(); msg.textContent = 'The list of hunt numbers could not be loaded. Try again.'; return; }
-    const r = findHunts(codes, text);
+    const r = findHunts(codes, text, { state: only });
     rows = r.rows;
     const inStates = new Set(rows.map((x) => x.state)).size;
     msg.textContent = !rows.length ? 'No hunt has that number this year. Check it against the agency’s list.'

@@ -375,7 +375,7 @@ export function mountOdds(root, model, opts = {}) {
     look(el, to, true);
   });
   draw();
-  return { setRes: (res) => { if (res !== state.res) set({ res }); }, state: () => state };
+  return { setRes: (res) => { if (res !== state.res) set({ res }); }, setPoints: (points, pointsFrom) => { extra = { ...extra, pointsFrom }; set({ points }); }, state: () => state };
 }
 
 export { harvestRows };

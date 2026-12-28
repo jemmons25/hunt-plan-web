@@ -14,6 +14,7 @@
 //           rest, few, projection }
 
 import { FEW_APPLICANTS, printedRange } from './finder-core.js';
+import { activeHunter } from './people.js';
 import { licensePoints, splitLicensePoints } from './point-types.js';
 import { levelLabel, levelOrder } from './huntpage-charts.js';
 
@@ -350,7 +351,7 @@ export const hasLine = (points) => points.filter((p) => isNum(p.value)).length >
  * agency keeps points per license or category (point-types.js), only those of the hunt's own `license` answer.
  */
 export function heldPoints(profile, st, matches, license = null) {
-  const mine = profile && Array.isArray(profile.hunters) && profile.hunters[0] && profile.hunters[0].points ? profile.hunters[0].points[st] : null;
+  const mine = ((activeHunter(profile) || {}).points || {})[st];
   const found = new Set();
   if (license) return licensePoints(st, mine, license);
   for (const [id, v] of Object.entries(splitLicensePoints(st, mine) || {})) {
