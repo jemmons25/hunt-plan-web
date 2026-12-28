@@ -6,7 +6,8 @@
 .home-hero-copy { grid-row: 2; }
 .home-hero h1 { font-size: clamp(2.1rem, 4.5vw, 3.5rem); margin-bottom: .35em; }
 .home-hero .lead { margin: 0; }
-.home-hero-cta { grid-row: 3; }
+.home-start { margin-top: 20px; }
+.home-hero-cta { grid-row: 3; margin-top: 20px; }
 .west-map { grid-column: 2; grid-row: 1 / -1; }
 @media (max-width: 900px) {
   .home .home-hero { padding: 22px 0 40px; }
@@ -14,7 +15,7 @@
   .home-hero-copy, .home-hero-cta, .west-map { grid-row: auto; grid-column: auto; }
   .home-hero .lead { font-size: 1.02rem; line-height: 1.5; }
   .home-hero-cta { margin: 0; gap: 10px; }
-  .home-hero-cta .btn { flex: 1 1 auto; padding: 13px 8px; font-size: .92rem; }
+  .home-hero-cta > .btn { flex: 1 1 auto; padding: 13px 8px; font-size: .92rem; }
 }
 
 /* The map. Shades run dark to light in one hue on the dark panel; every state also prints its figure. */
@@ -134,3 +135,22 @@ mark .tr-n { margin-right: 0; } dt .tr-n { margin-left: 0; }
 .home-tour figcaption { margin-top: 12px; font-size: .95rem; color: var(--muted); }
 .home-tour strong { color: var(--ink); }
 .home-video .btn { margin-top: 6px; }
+
+/* The four steps (src/nav.mjs STEPS) */
+.home-steps { list-style: none; counter-reset: s; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.home-steps li { counter-increment: s; display: flex; flex-direction: column; align-items: flex-start; padding: 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+.home-steps li::before { content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 12px; border-radius: 50%; background: var(--forest); color: var(--cream); font: 700 1.1rem/1 var(--font-head); }
+.home-steps h3 { margin: 0 0 6px; font-size: 1.2rem; }
+.home-steps p { margin: 0 0 16px; }
+.home-steps .btn { margin-top: auto; }
+.hs-also { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+@media (max-width: 1000px) { .home-steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) {
+  .home-steps { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .home-steps li { position: relative; padding: 16px 16px 8px 66px; }
+  .home-steps li::before { position: absolute; left: 16px; top: 14px; }
+  .home-steps p { margin-bottom: 10px; }
+}
+
+.home-fold { margin: 0 0 18px; }
+.home-fold > summary { min-height: 44px; padding: 10px 0; font-weight: 600; cursor: pointer; }

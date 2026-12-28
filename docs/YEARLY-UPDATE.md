@@ -135,3 +135,10 @@ cd ../.. && node --test tests/rules.test.mjs tests/charts-rules.test.mjs
   aren't ODFW rules, the sample harvest report and the advertisements.
 - Two places read oddly because ODFW printed them so: the furbearer booklet's harvest report dates are for 2025 and
   2026, and its snare tip on page 16 stops in the middle of a sentence.
+
+## Point climb and older results
+
+1. `node scripts/measure-point-climb.mjs` after the draw history is updated (it reads `.cache/western`), then commit
+   `data/point-climb.json`.
+2. When New Mexico publishes results for its new hunt numbers, those hunts stop using last season's by themselves
+   (`src/older-results.mjs` only fills hunts whose record says "new code").

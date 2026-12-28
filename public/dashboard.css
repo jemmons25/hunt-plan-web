@@ -53,6 +53,15 @@
 .pts-head h2 { margin: 0; font-size: 1.25rem; }
 .pts-head .get-yours { margin-right: auto; }
 .pts-head .pill { align-self: center; white-space: nowrap; }
+.pts-head { flex-wrap: wrap; }
+.pts-card:has(> .pts-body[hidden]) .pts-head { margin-bottom: 0; }
+.pts-head h2 + .pill { margin-left: auto; }
+.pts + .small { margin-top: 20px; }
+@media (max-width: 560px) { .pts-head .pill-points { display: none; } } /* the states with no points have their own heading */
+.pts-open { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 4px 0 14px; }
+.pts-open h2 { margin: 0; font-size: 1.35rem; }
+.pts-open p { margin: 0 auto 0 0; }
+.pts-open[hidden] { display: none; }
 .pts-rule { font-size: .94rem; margin-bottom: 10px; }
 .pts-card p:last-child { margin: 10px 0 0; }
 .pts-boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px 14px; }

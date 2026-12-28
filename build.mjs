@@ -151,6 +151,8 @@ const { emitPlanner } = await import(pathToFileURL('src/plan-emit.mjs').href);
 const plannerIndex = emitPlanner(OUT);
 const { emitCosts } = await import(pathToFileURL('src/costs-data.mjs').href);
 emitCosts(OUT); // dist/data/w/<slug>/costs.json, each state's fees and which a hunt needs (docs/COSTS.md)
+const { emitPointCosts } = await import(pathToFileURL('src/point-costs.mjs').href);
+emitPointCosts(OUT); // dist/data/w/point-costs.json, what a year of waiting costs in each point system (/start/)
 const { emitLists } = await import(pathToFileURL('src/list-emit.mjs').href);
 emitLists(OUT); // dist/data/w/<slug>/list.json, the hunt lists the browser loads, packed
 const { emitDrawDates } = await import(pathToFileURL('src/draw-dates.mjs').href);

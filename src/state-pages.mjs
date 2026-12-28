@@ -361,7 +361,7 @@ function westernStatePage(s) {
     get body() {
       const huntLinks = [
         linkIf(`/${s.slug}/hunts/`, `<a class="btn btn-accent btn-sm" href="/${s.slug}/hunts/">All ${c.hunts != null ? `${esc(num(c.hunts))} ` : ''}${esc(s.name)} hunts</a>`),
-        linkIf('/plan/', `<a class="btn btn-ghost btn-sm" href="/plan/">Western planner</a>`),
+        linkIf('/plan/', `<a class="btn btn-ghost btn-sm" href="/plan/">Application Planner</a>`),
         linkIf('/deadlines/', `<a class="btn btn-ghost btn-sm" href="/deadlines/?state=${encodeURIComponent(s.slug)}">All deadlines</a>`),
       ].filter(Boolean);
       const tile = (label, n, sec, link) => ({ label, value: num(n), href: hasRoute(`/${s.slug}/${sec}/`) ? `/${s.slug}/${sec}/` : '', link });
@@ -381,6 +381,7 @@ function westernStatePage(s) {
 ${pageHead(`${esc(s.agencyShort)} draw · ${s.dataYear ? `${esc(s.dataYear)} data` : 'Data Coming Soon'}`, `${esc(s.name)} hunt planning`, esc(s.summary))}
 ${band}
 <section class="section sp-main"><div class="wrap">
+  <nav class="jump" aria-label="On this page"><a href="#deadlines">Deadlines</a><a href="#draw">How the draw works</a><a href="#strategy">Strategy</a><a href="#points">Points</a><a href="#sources">Sources</a></nav>
   ${!s.hasPoints ? `<div class="callout"><strong>No Preference Point System.</strong> ${esc(s.name)} does not use preference or bonus points for its draw: ${esc(s.pointSystem)}.</div>` : ''}
   ${st ? stateCharts(s) : `<div class="empty-state"><span class="pill pill-soon">Data Coming Soon</span><h2>${esc(s.name)} data is not in this build</h2><p>Hunts, draws and rules appear here once ${esc(s.agencyShort)}’s data is imported. HuntPlan never shows estimated or placeholder hunts.</p></div>`}
   <h2 class="h-sub" id="deadlines">Next published deadlines</h2>
@@ -401,8 +402,8 @@ ${band}
     <h2 class="h-sub" id="points">${esc(s.name)} point systems</h2>
     ${
       systems.length
-        ? `<p>${esc(plural(systems.length, 'draw or point system'))}, named the way ${esc(s.agencyShort)} names them. ${linkIf('/plan/', `The <a href="/plan/">Western planner</a> tracks your points in each one.`)}</p>
-    <div class="ps-grid">${systems.map((p) => pointSystemHtml(p, s.agencyShort)).join('\n')}</div>`
+        ? `<p>${esc(plural(systems.length, 'draw or point system'))}, named the way ${esc(s.agencyShort)} names them. ${linkIf('/plan/', `The <a href="/plan/">Application Planner</a> tracks your points in each one.`)}</p>
+    ${fold(`Show ${systems.length === 1 ? 'it' : `all ${systems.length} point and draw systems`}`, `<div class="ps-grid">${systems.map((p) => pointSystemHtml(p, s.agencyShort)).join('\n')}</div>`)}`
         : `<p class="dl-none">Not in this build yet.</p>`
     }
     <h2 class="h-sub" id="gaps">What ${esc(s.agencyShort)} doesn’t publish</h2>

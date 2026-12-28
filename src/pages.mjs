@@ -1,7 +1,7 @@
 import { SITE, ACCESS } from '../site.config.mjs';
 import { STATES, LIVE_STATES, SOON_STATES, SOURCE_CATEGORIES, APPS_COVERED, APP_SCREENS } from './states.mjs';
 import { esc, pageHead, crumbs, disclaimerBlock, hasRoute, DISCLAIMER } from './layout.mjs';
-import { searchBox } from './nav.mjs';
+import { searchBox, STEPS } from './nav.mjs';
 import { stateData, dataYearOf, changelogEntries } from './site-data.mjs';
 import { finderStates as finderStateList } from './finder-states.mjs';
 import { youthCounts, youthHuntsPage } from './youth-hunts.mjs';
@@ -30,7 +30,7 @@ try {
 // Section modules written by other areas, each exporting pages() → [{path, ...}]. Each is optional: a module
 // that does not exist yet is skipped, so the build works while they are written. Any other error is real and
 // stops the build. Their pages are added after this file's own; a duplicate path is skipped (first one wins).
-const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs', './dashboard-pages.mjs', './calendar-pages.mjs', './data-quality-pages.mjs', './western-map-pages.mjs', './unit-view.mjs', './program-pages.mjs', './compare-pages.mjs', './search-pages.mjs', './draw-odds-pages.mjs', './draw-system-pages.mjs'];
+const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs', './dashboard-pages.mjs', './calendar-pages.mjs', './data-quality-pages.mjs', './western-map-pages.mjs', './unit-view.mjs', './program-pages.mjs', './compare-pages.mjs', './search-pages.mjs', './start-pages.mjs', './draw-odds-pages.mjs', './draw-system-pages.mjs'];
 const SECTIONS = [];
 const PROFILE = typeof process !== 'undefined' && process.env.HUNTPLAN_BUILD_PROFILE === '1'; // build.mjs profile output
 for (const spec of SECTION_MODULES) {
@@ -254,7 +254,7 @@ export function pages() {
     'Home',
     homeDescription,
     (paths) => {
-      const has = (href) => paths.has(String(href).replace(/^\/+/, ''));
+      const has = (href) => paths.has(String(href).replace(/^\/+|[?#].*$/g, ''));
       const go = (href, label, cls = 'link-more') => (has(href) ? `<a${cls ? ` class="${cls}"` : ''} href="${href}">${label}</a>` : cls ? '' : label);
       const stateHref = (slug) => [`/${slug}/`, `/${slug}/hunts/`, `/${slug}/rules/`].find(has) || '/states/';
       const compareHref = ['/draw-systems/', '/states/compare/', '/compare/', '/states/draw-systems/'].find(has) || null;
@@ -277,24 +277,32 @@ export function pages() {
       <p class="eyebrow">${esc(SITE.tagline)}</p>
       <h1>${fmtNum(hunts)} hunts.<br>${T.states} western states.<br><span class="accent">One plan.</span></h1>
       <p class="lead">Find a hunt, see its season, tags and draw deadline, and plan your points across states. Every number comes from the state wildlife agency’s own records.</p>
+      ${has('/start/') ? '<a class="btn btn-accent home-start" href="/start/">Find my hunts: answer a few questions</a>' : ''}
     </div>
+    ${has('/search/') ? `<div class="cta-row home-hero-cta">${searchBox('home')}</div>` : ''}
     ${westMap(map)}
-    <div class="cta-row home-hero-cta">
-      ${has('/search/') ? searchBox('home') : ''}
-      ${go('/plan/', 'Plan the next 20 years', 'btn btn-ghost')}
-      ${go('/deadlines/', 'See draw deadlines', 'btn btn-ghost')}
-    </div>
   </div>
 </section>
 <script type="module" src="/js/home-map.js"></script>
 
-${trace ? `<section class="section" aria-labelledby="home-trace">
+<section class="section" aria-labelledby="home-steps">
   <div class="wrap">
-    <h2 class="h-section" id="home-trace">Follow a number back to the agency’s own line</h2>
-    ${trace}
-    <p class="home-under">If the agency didn’t publish a number, the page says “Not published”. If HuntPlan works one out from the agency’s counts, it says so. Resident and nonresident figures stay separate, as the agency prints them.${asOf ? ` Records imported ${esc(asOf)}.` : ''} <a href="/sources/">Official sources</a> · <a href="/methodology/">How we check the data</a></p>
+    <h2 class="h-section" id="home-steps">Plan your hunt in four steps</h2>
+    <ol class="home-steps">${STEPS.filter((x) => has(x.href)).map((x) => `<li><h3>${esc(x.label)}</h3><p>${esc(x.about)}</p><a class="btn btn-accent btn-sm" href="${x.href}">${esc(x.go)}</a>${has(x.also[0]) ? `<a class="hs-also" href="${x.also[0]}">${esc(x.also[1])}</a>` : ''}</li>`).join('')}</ol>
   </div>
-</section>` : ''}
+</section>
+
+<section class="section-dark topo" aria-labelledby="home-how">
+  <div class="wrap">
+    <h2 class="h-section" id="home-how">Apply this year. Build points. Land the long hunt.</h2>
+    <ol class="home-road">
+      <li><span class="hr-when">Short: now to 4 years</span><h3>Hunt without points</h3><p>See the hunts sold over the counter and the draws where nobody has points.</p>${go('/start/?show=1&when=short', 'See hunts with no points')}</li>
+      <li><span class="hr-when">Medium: 5 to 10 years</span><h3>Hunt where your points reach</h3><p>See what each points plan costs a year, and all the way to the tag.</p>${go('/start/?show=1&when=medium', 'See medium plans')}</li>
+      <li><span class="hr-when">Long: 11 years and up</span><h3>Hold for the big one</h3><p>Add up 20 years of licenses, points and the tag before you start.</p>${go('/start/?show=1&when=long', 'See what a long plan costs')}</li>
+    </ol>
+    <p class="panel-note">The planner reads each state’s point rules and the agency’s latest draw results. It never forecasts next year’s numbers.</p>
+  </div>
+</section>
 
 <section class="section section-alt" aria-labelledby="home-charts">
   <div class="wrap">
@@ -308,18 +316,6 @@ ${trace ? `<section class="section" aria-labelledby="home-trace">
       <ul class="home-more">${more.map(([, href, h, p]) => `<li><a href="${href}"><strong>${esc(h)}</strong><span>${esc(p)}</span></a></li>`).join('')}</ul>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="section-dark topo" aria-labelledby="home-how">
-  <div class="wrap">
-    <h2 class="h-section" id="home-how">Apply this year. Build points. Land the long hunt.</h2>
-    <ol class="home-road">
-      <li><span class="hr-when">This year</span><h3>Apply where you can draw</h3><p>See which draws are open and which hunts are sold over the counter.</p>${go('/deadlines/', 'Open the deadlines')}</li>
-      <li><span class="hr-when">Years 2 to 5</span><h3>Hunt where your points reach</h3><p>Enter your points in every state and see what buying another one costs and gets you.</p>${go('/plan/', 'Open the planner')}</li>
-      <li><span class="hr-when">Years 6 to 20</span><h3>Hold for the big one</h3><p>Keep building toward a once-in-a-lifetime hunt while you hunt other states in between.</p>${go('/plan/', 'Plan the long hunt')}</li>
-    </ol>
-    <p class="panel-note">The planner reads each state’s point rules and the agency’s latest draw results. It never forecasts next year’s numbers.</p>
   </div>
 </section>
 
@@ -355,6 +351,16 @@ ${
 </section>`
     : ''
 }
+
+${trace ? `<section class="section" aria-labelledby="home-trace">
+  <div class="wrap">
+    <h2 class="h-section" id="home-trace">Every number comes from the state agency</h2>
+    <details class="home-fold"><summary>See one number traced back to the agency’s own line</summary>
+    ${trace}
+    </details>
+    <p class="home-under">If the agency didn’t publish a number, the page says “Not published”. If HuntPlan works one out from the agency’s counts, it says so. Resident and nonresident figures stay separate, as the agency prints them.${asOf ? ` Records imported ${esc(asOf)}.` : ''} <a href="/sources/">Official sources</a> · <a href="/methodology/">How we check the data</a></p>
+  </div>
+</section>` : ''}
 
 <section class="section cta-band topo" aria-labelledby="home-price">
   <div class="wrap split">
@@ -544,7 +550,7 @@ ${CHART_ASSETS}`);
   </ul>
   ${
     statesWithHunts.length
-      ? `<div class="callout"><strong>Strategy tools.</strong> Personalized recommendations use verified hunt data and are included with a state subscription. Build yours in the <a href="/plan/">Western planner</a> for 11 western states, or the <a href="/five-year-plan/">Five-Year Plan</a> for Oregon.</div>`
+      ? `<div class="callout"><strong>Strategy tools.</strong> Personalized recommendations use verified hunt data and are included with a state subscription. Build yours in the <a href="/plan/">Application Planner</a> for 11 western states, or the <a href="/five-year-plan/">Five-Year Plan</a> for Oregon.</div>`
       : comingSoon('Strategy tools open with the first verified data year', 'Personalized recommendations require verified hunt data. They’ll be available to subscribers as each state’s data is loaded.')
   }
   ${disclaimerBlock()}
@@ -566,7 +572,7 @@ ${CHART_ASSETS}`);
     <li><strong>No surprises</strong> Season overlaps flagged across states.</li>
   </ul>
   <div class="callout fy-pro"><p><span class="pill pill-pro">Pro</span> <strong>The finished plan needs a paid plan that covers ${esc(fiveNames.replace(' and ', ' or '))}.</strong> You can fill in the form for free, but the years stay locked until then. <a href="/pricing/">See plans</a></p>
-    <p>Free instead: the <a href="/plan/">Western planner</a> covers 11 other western states, with deadlines and costs. Your Oregon points stay on <a href="/points/">My Points</a>.</p></div>
+    <p>Free instead: the <a href="/plan/">Application Planner</a> covers 11 other western states, with deadlines and costs. Your Oregon points stay on <a href="/points/">My Points</a>.</p></div>
   <details class="fy-sample" open><summary>See what a plan looks like</summary>
     <p class="small">An example with a made-up hunter who has 3 Oregon elk points. Your own plan names each hunt and shows the agency’s draw results for it.</p>
     <div class="fy-wrap"><table class="table table-stack"><caption class="visually-hidden">Example five-year plan</caption><thead><tr><th scope="col">Year</th><th scope="col">Oregon elk</th><th scope="col">Idaho elk</th></tr></thead><tbody>
@@ -657,7 +663,7 @@ ${app('account')}`,
 <section class="section section-offers"><div class="wrap">
   <div class="offers">
     <article class="offer"><h2>HuntPlan website</h2><p class="offer-price">Free</p><p class="offer-sub">Every western state, on this website.</p>
-      <ul class="checks"><li><strong>${esc(fmtNum(T.hunts))} hunts</strong> in ${esc(T.huntStates)} states: seasons, weapons and tag counts as published</li><li>Draw deadlines, fees, point rules and regulations</li>${totalVideos ? `<li>${esc(fmtNum(totalVideos))} narrated Oregon map tours</li>` : ''}<li>The Western planner</li></ul>
+      <ul class="checks"><li><strong>${esc(fmtNum(T.hunts))} hunts</strong> in ${esc(T.huntStates)} states: seasons, weapons and tag counts as published</li><li>Draw deadlines, fees, point rules and regulations</li>${totalVideos ? `<li>${esc(fmtNum(totalVideos))} narrated Oregon map tours</li>` : ''}<li>The Application Planner</li></ul>
       <a class="btn btn-ghost btn-ghost-dark" href="/hunts/">Find a hunt</a></article>
     <article class="offer offer-main"><h2>${esc(orName)} Pro</h2><p class="offer-price">$1.99 <small>/ month</small></p><p class="offer-sub">or <strong>$12.99 / year</strong>. Oregon, in the app.</p>
       <ul class="checks">${orCover ? `<li><strong>Odds at your points.</strong> ${esc(fmtNum(orCover.full))} of ${esc(fmtNum(orCover.hunts))} Oregon hunts have draw results</li><li><strong>Harvest success</strong> for ${esc(fmtNum(orCover.harvest))} hunts</li>` : ''}<li><strong>My Hunt Plan.</strong> A 5- or 10-year plan with first and second choices</li><li>Party planning and saved hunts</li></ul>
@@ -945,7 +951,7 @@ ${disclaimerBlock()}</div></section>`,
         [`/${s.slug}/draws/`, 'Draws and deadlines'],
         [`/${s.slug}/rules/`, 'Rules'],
         [`/${s.slug}/glossary/`, 'Glossary'],
-        ['/plan/', 'Western planner'],
+        ['/plan/', 'Application Planner'],
       ].filter(([href]) => st || href === `/${s.slug}/`);
       add(
         `apps/${s.slug}/`,

@@ -621,6 +621,7 @@ ${pageHead('Deadlines', 'Draw deadlines in every state', `See what is open, what
   <div class="table-scroll" tabindex="0" role="region" aria-label="Dated deadlines"><table class="table table-compact table-stack dl-table" id="dl-dated">${TABLE_HEAD}<tbody>
 ${datedHtml}
 </tbody></table></div>
+  <button type="button" class="btn btn-ghost btn-ghost-dark dl-rest" id="dl-rest" hidden></button>
   <h2 class="h-sub" id="undated">No date published yet</h2>
   <p>The agency hasn’t printed a full date for these yet (often next season’s dates aren’t out), or it prints only a month or a rule, such as “seven days after the draw.” Each line shows what the agency did print, and last season’s dates where it gave them.</p>
   <details class="dl-fold" id="dl-later"><summary>Show the <span id="dl-later-n">${undated.length + orRows.length}</span> lines without a date</summary>

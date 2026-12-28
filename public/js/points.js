@@ -56,9 +56,42 @@ async function init() {
         : `<p class="small">${boxesFor(s, c, [], speciesMatches, today).length ? 'No points for the animals you picked.' : `${esc(s.name)} has no points for you as a ${c.home === s.st ? 'resident' : 'nonresident'}.`}</p>`;
     }
   }
+  // One state at a time: a card opens by itself when it holds something of this person's or is their home state.
+  // One the visitor opened or closed stays that way until they show someone else.
+  const cards = [...root.querySelectorAll('[data-slug]')].map((el) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-sm btn-ghost btn-ghost-dark pts-toggle';
+    btn.setAttribute('aria-controls', `pts-${el.dataset.slug}`);
+    el.querySelector('.pts-head').append(btn);
+    const card = { el, btn, body: el.querySelector('.pts-body'), name: el.querySelector('h2').textContent, chosen: null };
+    btn.addEventListener('click', () => { card.chosen = card.body.hidden; fold(card, card.chosen); });
+    return card;
+  });
+  const all = document.getElementById('pts-all');
+  function fold(card, open) {
+    card.body.hidden = !open;
+    card.btn.setAttribute('aria-expanded', String(open));
+    card.btn.innerHTML = `${open ? 'Close' : 'Open'}<span class="visually-hidden"> ${esc(card.name)}</span>`;
+    all.textContent = cards.every((x) => !x.body.hidden) ? 'Close every state' : 'Open every state';
+  }
+  function drawFolds() {
+    const { home } = store.choices();
+    for (const card of cards) {
+      const s = facts.states.find((x) => x.slug === card.el.dataset.slug);
+      const holds = [...card.el.querySelectorAll('[data-boxes] input')].some((x) => x.value !== '') || !!card.el.querySelector('[data-sum]')?.textContent.trim();
+      fold(card, card.chosen ?? (holds || !!(home && s && s.st === home)));
+    }
+  }
+  all.addEventListener('click', () => {
+    const open = cards.some((x) => x.body.hidden);
+    for (const card of cards) { card.chosen = open; fold(card, open); }
+  });
+  const openCard = (slug) => { const card = cards.find((x) => x.el.id === slug); if (card) { card.chosen = true; fold(card, true); } };
+
   const drawKeeps = () => keeps.forEach((k) => k.draw());
   const bar = () => { const h = document.querySelector('.site-header'); if (h) drawPersonBar(h, store.profile()); };
-  const drawAll = () => { drawForm(); drawPoints(); drawKeeps(); bar(); };
+  const drawAll = () => { cards.forEach((x) => { x.chosen = null; }); drawForm(); drawPoints(); drawKeeps(); drawFolds(); bar(); };
 
   form.hidden = false;
   form.addEventListener('change', (e) => {
@@ -69,7 +102,7 @@ async function init() {
       if (store.change({ name }, say)) { drawForm(); drawKeeps(); bar(); }
     } else if (t.matches('[data-home], [data-animal]')) {
       const species = [...form.querySelectorAll('[data-animal]:checked')].map((x) => x.value);
-      if (store.change({ home: form.querySelector('[data-home]').value, species }, say)) { drawPoints(); drawKeeps(); }
+      if (store.change({ home: form.querySelector('[data-home]').value, species }, say)) { drawPoints(); drawKeeps(); drawFolds(); }
     }
   });
   form.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-new-name]')) { e.preventDefault(); form.querySelector('[data-add]').click(); } });
@@ -114,9 +147,14 @@ async function init() {
   const trouble = problem || party.problem;
   if (trouble) setStatus(status, `${trouble} Your entries will be kept in this browser for now.`, 'error');
   else if (store.status() === 'newer') setStatus(status, 'Your saved profile was made by a newer version of HuntPlan. Reload the page to update.', 'error');
-  if (location.hash) {
+  drawFolds();
+  document.getElementById('pts-open').hidden = false;
+  const toHash = () => {
+    if (!location.hash) return;
     const el = document.getElementById(location.hash.slice(1));
-    if (el && root.contains(el)) { const k = keeps.find((x) => x.slug === el.id); if (k) k.open(); el.scrollIntoView(); }
-  }
+    if (el && root.contains(el)) { openCard(el.id); const k = keeps.find((x) => x.slug === el.id); if (k) k.open(); el.scrollIntoView(); }
+  };
+  toHash();
+  addEventListener('hashchange', toHash);
 }
 if (root) init();

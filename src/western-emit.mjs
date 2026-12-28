@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import * as lib from './western-data.mjs';
 import { WESTERN_SHARD_SIZE, shardName } from './western-slugs.mjs';
 import { HUNT_FINDER_FIELDS, withheldForPro } from './western-fields.mjs';
+import { renumbered, washingtonOverall, withOlderRow } from './older-results.mjs';
 import { finderDeadlines, finderPaidRow, finderYouth, finderYouthAges, finderYouthDays } from './finder-emit.mjs';
 import { finderHunter, finderSystems } from './finder-rules.mjs';
 import { cancelledOf, huntSeasons, obtainOf, seasonNote } from './hunt-season.mjs';
@@ -34,6 +35,14 @@ import { proKindsFor } from './pro-kinds.mjs';
 // env.ASSETS (functions/_lib/western.js). With HUNTPLAN_REQUIRE_WESTERN=1 (CI) a missing cache fails the build.
 const PART_BYTES = 4 * 1024 * 1024;
 // Cloudflare Pages serves files up to 25 MiB; stay well under it.
+/** The compact paid row, with last season's official figures where this season's aren't out. */
+export function finderRowOf(slug, paid, h, old = null) {
+  const row = finderPaidRow(paid.hunts[h.code], h, slug);
+  if (old) return withOlderRow(row, old, finderPaidRow(paid.hunts[old.code], old, slug));
+  const ov = slug === 'washington' ? washingtonOverall(paid.hunts[h.code]) : null;
+  return ov ? { ...row, ov } : row;
+}
+
 export const MAX_FILE_BYTES = 20 * 1024 * 1024;
 
 export function emitWestern(out, { slugs = lib.westernSlugs(), require = process.env.HUNTPLAN_REQUIRE_WESTERN === '1' } = {}) {
@@ -56,6 +65,8 @@ export function emitWestern(out, { slugs = lib.westernSlugs(), require = process
     const codes = {};
     const drawsById = new Map(state.draws.filter((d) => d && d.draw_id).map((d) => [d.draw_id, d]));
     const finderPaid = {};
+    // Last season's results, under the hunt's old number, until this season's are out (src/older-results.mjs).
+    const older = slug === 'new-mexico' ? renumbered(state.hunts) : new Map();
     const shards = Math.ceil(state.hunts.length / WESTERN_SHARD_SIZE);
     for (let n = 0; n < shards; n++) {
       const part = state.hunts.slice(n * WESTERN_SHARD_SIZE, (n + 1) * WESTERN_SHARD_SIZE);
@@ -63,13 +74,14 @@ export function emitWestern(out, { slugs = lib.westernSlugs(), require = process
       const pd = {};
       for (const h of part) {
         codes[h.code] = shardName(n);
-        pub[h.code] = h;
+        const old = older.get(h.code);
+        pub[h.code] = old ? { ...h, older_hunt: { code: old.code, hunt_id: old.hunt_id, year: old.year } } : h;
         if (!paid.hunts[h.code]) throw new Error(`emitWestern: ${slug} ${h.code} has no paid record`);
         // Agency text withheld from the public record (paid figures) and not shown by Pro already: kept here,
         // verbatim with its source, and shown in the hunt page's Pro section (public/js/western-hunt.js).
         const withheld = withheldForPro(lib.huntWithheld(slug, h.code), paid.hunts[h.code]);
         pd[h.code] = withheld.length ? { ...paid.hunts[h.code], withheld } : paid.hunts[h.code];
-        finderPaid[h.code] = finderPaidRow(paid.hunts[h.code], h, slug);
+        finderPaid[h.code] = finderRowOf(slug, paid, h, old);
       }
       writeJson(join(base, 'pub', `${shardName(n)}.json`), { slug, shard: shardName(n), hunts: pub });
       writeJson(join(base, 'paid', `${shardName(n)}.json`), { slug, shard: shardName(n), hunts: pd });

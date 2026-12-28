@@ -150,3 +150,5 @@
 }
 @media (max-width: 560px) { .dl-kv div { grid-template-columns: 1fr; gap: 0; } }
 .dl-empty.dl-now { margin: 0 0 20px; }
+
+.dl-rest { margin: 14px 0 6px; }

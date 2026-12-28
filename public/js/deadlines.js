@@ -75,6 +75,8 @@ if (glance) {
 
 let rows = [];
 let showEarlier = false;
+let showAll = false; // the list starts with the next FIRST lines; #dl-rest shows the others
+const FIRST = 25;
 const table = () => $('dl-dated');
 
 function setUpList() {
@@ -128,14 +130,28 @@ function setUpList() {
     const at = head && head.classList.contains('dl-month') && head.dataset.month > here.slice(0, 7) ? head : next.el;
     at.before(tr);
   } else t.tBodies[0].append(tr);
+  $('dl-rest').addEventListener('click', () => {
+    const first = rows.find((r) => r.date && !r.past && r.el.hidden && matches(r.w, { ...filters(), type: '' }) && (!filters().type || r.type === filters().type));
+    showAll = true;
+    drawList();
+    first?.el.querySelector('.dl-more')?.focus({ preventScroll: true }); // the button goes away
+  });
+  // A month's link from the chart opens the whole list, so its lines are there to land on.
+  const toHash = () => {
+    if (!/^#(m-|dated|undated|today)/.test(location.hash)) return;
+    if (location.hash.startsWith('#m-') && !showAll) { showAll = true; drawList(); }
+    $(location.hash.slice(1))?.scrollIntoView();
+  };
   drawList();
-  if (/^#(m-|dated|undated|today)/.test(location.hash)) $(location.hash.slice(1))?.scrollIntoView();
+  toHash();
+  addEventListener('hashchange', toHash);
 }
 
 function drawList() {
   if (!rows.length) return;
   const f = filters();
   let shown = 0;
+  let rest = 0;
   let folded = 0;
   let later = 0;
   const closes = [];
@@ -146,7 +162,7 @@ function drawList() {
     if (r.close >= todayOf(r.w.s)) closes.push(r.close);
     if (!r.date) later++;
     else if (r.past) folded++;
-    else shown++;
+    else if (++shown > FIRST && !showAll) { r.el.hidden = true; rest++; }
   }
   // A month heading with no line left under it goes too.
   for (const m of document.querySelectorAll('#dl-dated tr.dl-month')) {
@@ -160,6 +176,9 @@ function drawList() {
   b.hidden = !folded;
   b.setAttribute('aria-expanded', String(showEarlier));
   b.textContent = `${showEarlier ? 'Hide' : 'Show'} ${num(folded)} with only earlier dates`;
+  const more = $('dl-rest');
+  more.hidden = !rest;
+  more.textContent = `Show ${num(rest)} later ${rest === 1 ? 'line' : 'lines'}`;
   const months = $('dl-months');
   if (months) {
     const html = monthColumns(closes, here) || '<p class="dl-empty">No application deadline in the next 12 months is published for this yet.</p>';

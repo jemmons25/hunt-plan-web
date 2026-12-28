@@ -194,6 +194,14 @@ export function fitWestern(F, paid, state, residency, pts) {
   const out = { ...base, second: secondPct, random: !usesPoints };
   const figures = pools.some((p) => isNum(p.a) || isNum(p.pub)) || by.length > 0;
 
+  // Washington prints last year's applications and permits only: a share of all applications, never of these points.
+  if (!figures && paid.ov && !noDrawing(F, residency)) {
+    const { y, a, t, avg } = paid.ov;
+    const share = a > 0 ? Math.round((t / a) * 1000) / 10 : null;
+    return { ...out, older: { year: y, hunt: null }, overall: share === null ? null : { pct: Math.min(100, share), applications: a, permits: t, year: y },
+      words: `${own(agency)} pamphlet lists ${a.toLocaleString('en-US')} application${a === 1 ? '' : 's'} for ${t.toLocaleString('en-US')} permit${t === 1 ? '' : 's'} in ${y}${isNum(avg) ? `, with ${ptsWord(avg)} on average` : ''}. It doesn’t say who drew or at how many points. More points raise your chance.` };
+  }
+
   if (!figures) {
     const why = (pools.find((p) => p.why) || {}).why;
     if (noDrawing(F, residency)) return { ...out, group: 'general', words: why || 'No drawing: this one is not drawn for.' };
@@ -253,7 +261,8 @@ export function fitWestern(F, paid, state, residency, pts) {
     const name = `${pool}${zero ? ` ${zero.why}` : ''}${random}`;
     // The other way round: one or two who missed at a level above the one where most drew are no sign of a long shot.
     const odd = usesPoints && by.includes(p) && isNum(c.applicants) && c.applicants < FEW_APPLICANTS && c.pct < POSSIBLE && out.need !== null && pts >= out.need;
-    return { ...out, group: few || odd ? 'possible' : groupOf(c.pct), pct: c.pct, label: c.label, applicants: c.applicants ?? null, drawn: c.drawn ?? null, few, words: `${c.words}${name}${odd ? ` At ${ptsWord(out.need)} and up, at least half drew.` : ''}` };
+    const old = p.old ? ` This is the ${p.y} result of hunt ${p.old}, which matches this one: same unit, weapon, bag limit and days of the season. ${agency} gave its hunts new numbers, and this year’s draw isn’t held yet.` : '';
+    return { ...out, ...(p.old ? { older: { year: p.y, hunt: p.old } } : {}), group: few || odd ? 'possible' : groupOf(c.pct), pct: c.pct, label: c.label, applicants: c.applicants ?? null, drawn: c.drawn ?? null, few, words: `${c.words}${name}${odd ? ` At ${ptsWord(out.need)} and up, at least half drew.` : ''}${old}` };
   }
   if (table && out.need !== null && pts >= out.need) {
     return { ...out, group: 'likely', words: `${own(agency)} ${table.y ?? ''} table has no applicants at ${ptsWord(pts)}. At ${ptsWord(out.need)} and up, at least half drew.` };

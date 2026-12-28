@@ -1,0 +1,243 @@
+{
+ "note": "Worked out by HuntPlan from the agencies’ published draws. Not an agency figure. scripts/measure-point-climb.mjs",
+ "from": 2021,
+ "to": 2026,
+ "tiers": [
+  0,
+  7,
+  15
+ ],
+ "hunts": 4922,
+ "states": {
+  "arizona|R": {
+   "climb": [
+    0.22,
+    0.21,
+    0.46
+   ],
+   "hunts": [
+    138,
+    25,
+    1
+   ]
+  },
+  "arizona|NR": {
+   "climb": [
+    0.21,
+    0.26,
+    0.47
+   ],
+   "hunts": [
+    40,
+    10,
+    3
+   ]
+  },
+  "colorado|R": {
+   "climb": [
+    0.02,
+    0.15,
+    0.54
+   ],
+   "hunts": [
+    1814,
+    69,
+    31
+   ]
+  },
+  "colorado|NR": {
+   "climb": [
+    0.13,
+    0.51,
+    0.72
+   ],
+   "hunts": [
+    875,
+    39,
+    32
+   ]
+  },
+  "montana|R": {
+   "climb": [
+    0.17,
+    0.36,
+    0.39
+   ],
+   "hunts": [
+    279,
+    7,
+    3
+   ]
+  },
+  "montana|NR": {
+   "climb": [
+    0.11,
+    0.26,
+    0.45
+   ],
+   "hunts": [
+    130,
+    1,
+    0
+   ]
+  },
+  "nevada|R": {
+   "climb": [
+    0.06,
+    0.26,
+    0.45
+   ],
+   "hunts": [
+    63,
+    13,
+    0
+   ]
+  },
+  "nevada|NR": {
+   "climb": [
+    0.09,
+    0.22,
+    0.45
+   ],
+   "hunts": [
+    2,
+    1,
+    0
+   ]
+  },
+  "utah|R": {
+   "climb": [
+    0,
+    0,
+    0.26
+   ],
+   "hunts": [
+    311,
+    99,
+    76
+   ]
+  },
+  "utah|NR": {
+   "climb": [
+    0,
+    0.27,
+    0.48
+   ],
+   "hunts": [
+    121,
+    3,
+    9
+   ]
+  },
+  "wyoming|NR": {
+   "climb": [
+    0.19,
+    0.32,
+    0.47
+   ],
+   "hunts": [
+    288,
+    121,
+    13
+   ]
+  },
+  "wyoming|R": {
+   "climb": [
+    0.06,
+    0.17,
+    0.42
+   ],
+   "hunts": [
+    0,
+    4,
+    16
+   ]
+  },
+  "oregon|R": {
+   "climb": [
+    0,
+    0.11,
+    0.51
+   ],
+   "hunts": [
+    256,
+    22,
+    7
+   ]
+  }
+ },
+ "all": {
+  "climb": [
+   0.06,
+   0.21,
+   0.45
+  ],
+  "hunts": [
+   4317,
+   414,
+   191
+  ]
+ },
+ "test": {
+  "climb": [
+   {
+    "hunts": 3091,
+    "off": 0.56,
+    "low": -0.02,
+    "later": 6
+   },
+   {
+    "hunts": 324,
+    "off": 1.42,
+    "low": 0.63,
+    "later": 32
+   },
+   {
+    "hunts": 124,
+    "off": 1.04,
+    "low": 0.14,
+    "later": 21
+   }
+  ],
+  "none": [
+   {
+    "hunts": 3091,
+    "off": 0.5,
+    "low": 0.11,
+    "later": 6
+   },
+   {
+    "hunts": 324,
+    "off": 1.48,
+    "low": 0.81,
+    "later": 32
+   },
+   {
+    "hunts": 124,
+    "off": 1.35,
+    "low": 0.9,
+    "later": 31
+   }
+  ],
+  "app": [
+   {
+    "hunts": 3091,
+    "off": 0.55,
+    "low": 0.03,
+    "later": 6
+   },
+   {
+    "hunts": 324,
+    "off": 1.44,
+    "low": 0.64,
+    "later": 32
+   },
+   {
+    "hunts": 124,
+    "off": 1.26,
+    "low": 0.64,
+    "later": 31
+   }
+  ]
+ }
+}

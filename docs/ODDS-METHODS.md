@@ -75,12 +75,13 @@ success that HuntPlan has.
 reason. Worked out.
 
 **New Mexico** (NMDGF draw results). Resident, nonresident and outfitter pools. Licences are for the whole hunt. No points.
-The 2027 hunts have new numbers, so results are on the 2026 hunts; `/draw-odds/` says so.
+The 2027 hunts have new numbers. Where one 2026 hunt matches exactly, its result stands in, marked with the year and old
+number (`src/older-results.mjs`); the rest have no figure.
 
 **Utah** (DWR odds reports). Bonus and regular rounds, adult and youth apart. Permit quotas only for 2026.
 
-**Washington** (WDFW). Applications and average points only. WDFW's draw results are not loaded in HuntPlan, so there is no
-percent anywhere.
+**Washington** (WDFW). Applications and average points only. WDFW's results page is out of date (last updated June 2021, by its
+own note), so there is no percent anywhere: last year's permits and applications are shown instead.
 
 **Wyoming** (WGFD demand reports). Preference point drawings have issued licenses and a percent by level. Random drawings
 print the quota and applicants only. On some lines WGFD's percent is lower than issued ÷ applicants, because it counts the
