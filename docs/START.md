@@ -34,7 +34,8 @@ Each state and animal gets three places before any gets a fourth. Every row link
 Tags, price and male or antlerless are free. The rest is Pro, and the points match is Pro.
 
 Left out of every suggestion: private-land-only hunts, and hunts only some hunters may use (mobility impaired, military,
-disability permits, guided nonresidents). "Not for me" hides a hunt in this browser (`hp_start_passed`) until it is brought back.
+veterans, youth, Hopi hunts, outfitter tags, guided nonresidents), and pursuit-only permits. The agency's words are read in the
+hunt's name, limits, weapon and odds note (`someOnly`). "Not for me" hides a hunt in this browser (`hp_start_passed`) until it is brought back.
 
 ## Your next 20 years (`public/js/start-years.js`)
 
@@ -47,10 +48,12 @@ One schedule for this hunter, from their points, home state, animals, budget, ho
 3. Other hunting years take the best hunt reachable then. No hunt comes up twice, and the state and animal of the years just
    before count against it. A random draw is planned on only if half or more drew last time; others are "long shots".
 4. State waiting periods are kept. A second sheep, goat, moose or bison from one state is never planned. A Utah resident
-   gets one deer, elk or pronghorn plan and one once-in-a-lifetime plan (R657-62-18).
+   gets one deer, elk or pronghorn plan and one once-in-a-lifetime plan (R657-62-18). An Idaho hunter sits out a year after a drawn hunt for the same animal.
+5. A points plan that leads to no hunt is dropped and the schedule worked out again, and buying stops at the plan's last hunt.
+6. Nonresident Montana deer and elk permits are not placed: the combination license is drawn first, with its own points.
 
 **Point creep.** A level rises each year by `data/point-climb.json`: the average climb of 4,922 hunts between their first and
-last matched draws (2021 to 2026), by state and by level (0-6, 7-14, 15+), written by `scripts/measure-point-climb.mjs`. Run it
+last matched draws (2021 to 2026), by state, residency and level (0-6, 7-14, 15+), written by `scripts/measure-point-climb.mjs`. Run it
 after every data update. Its `test` block predicts each hunt's last level from the first half of its years, next to a level that
 stands still (`none`) and the Oregon app's rates of 0.04, 0.085 and 0.13 (`app`). At 15 points and up the measured climb is off
 by 1.0 points after two years; standing still is off by 1.4 and the app's rates by 1.3. Lower levels gain little. A hunt's own

@@ -96,10 +96,15 @@ const SPECIAL = new Set(Object.values(LICENSE_POINTS).flatMap((t) => t.sets.flat
 
 export const forAnyone = (sys) => !SPECIAL.has(`${sys.id}|${sys.species}`);
 
-// Tags only some hunters may hold (New Mexico's Mobility Impaired and Military hunts, Montana's for hunters with a
-// disability permit), or that need an outfitter whose price no agency prints (Nevada's guided draw).
-const SOME_ONLY = /mobility|military only|PTHFV|guided nonresidents|disab/i;
-export const someOnly = (F) => (F.limits || []).some((t) => SOME_ONLY.test(t));
+// Tags only some hunters may hold (mobility impaired, military, veterans, youth, the Hopi Tribe's own hunts), that need an
+// outfitter whose price no agency prints (Nevada's guided draw, Idaho's outfitter tags), or that take no animal
+// (pursuit-only permits, Montana's hound license). An agency says it in the name, the limits, the weapon or its odds note.
+const SOME_ONLY = /mobility|military|veteran|wounded warrior|\bhopi\b|PTHFV|guided nonresidents|outfitter allocation|outfitter agreement|disab|\byouth\b|pursuit|hound license/i;
+/** Every line an agency's words about who may hunt can stand in. */
+export const wordsOf = (F) => [F.name, F.weaponText, F.category, ...(F.limits || []), F.raw && F.raw.oddsNote, F.raw && F.raw.details && F.raw.details.noOddsAgencyDetail].filter(Boolean).join(' | ');
+export const someOnly = (F) => SOME_ONLY.test(wordsOf(F));
+/** A nonresident's Montana deer or elk permit: the combination license is drawn first, with points of its own. */
+export const needsCombination = (F, res, sys) => F.slug === 'montana' && res === 'nonresident' && !!sys && /^(deer|elk) permit$/i.test(sys.species || '');
 
 /** How this residency gets the tag: 'open' (no drawing), 'random' (drawn, no points), 'points', 'other' or 'shut'. */
 export function wayOf(F, residency, hasPoints = true) {

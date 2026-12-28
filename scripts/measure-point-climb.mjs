@@ -6,7 +6,7 @@
 //
 // The level of a draw is the finder's own (public/js/finder-fit.js halfLevel): the lowest points at which half drew.
 // Oregon uses the target points of its app record. A hunt counts when three or more years are matched to it. Averages go
-// by state and by level (0-6, 7-14, 15+); a state with few hunts leans on the average of all states (20 hunts' worth).
+// by state, residency and level (0-6, 7-14, 15+); a state with few hunts leans on the average of all states (20 hunts' worth).
 // `test` is the check on real draws: the first half of each hunt's years predicts its last year. docs/START.md.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -22,7 +22,7 @@ const PREFERENCE = new Set(['wyoming', 'colorado']);
 const round = (n) => Math.round(n * 100) / 100;
 const mean = (v) => v.reduce((a, b) => a + b, 0) / v.length;
 
-const hunts = []; // { slug, levels: Map(year → level) }
+const hunts = []; // { slug: 'utah|NR', levels: Map(year → level) }
 for (const slug of ['arizona', 'colorado', 'montana', 'nevada', 'utah', 'wyoming']) {
   for (const h of Object.values(westernPaid(slug).hunts)) {
     for (const line of h.history || []) {
@@ -33,14 +33,14 @@ for (const slug of ['arizona', 'colorado', 'montana', 'nevada', 'utah', 'wyoming
         const at = halfLevel(lv.map((x) => [x.point_level ?? null, x.point_level_min ?? null, x.point_level_max ?? null, x.point_level_printed ?? null, x.applicants ?? null, x.drawn ?? null, x.odds_pct_published ?? null]), PREFERENCE.has(slug));
         if (at !== null && !levels.has(y.year)) levels.set(y.year, at);
       }
-      if (levels.size >= 3) hunts.push({ slug, levels });
+      if (levels.size >= 3) hunts.push({ slug: `${slug}|${line.residency === 'nonresident' || line.residency === 'NR' ? 'NR' : 'R'}`, levels });
     }
   }
   releaseWesternPaid(slug);
 }
 for (const h of JSON.parse(readFileSync(`${ROOT}data/states/oregon/2027.json`, 'utf8')).hunts) {
   const levels = new Map(((h.details || {}).historicDrawTrend || []).filter((t) => isNum(t.targetPoints)).map((t) => [t.year, t.targetPoints]));
-  if (levels.size >= 3) hunts.push({ slug: 'oregon', levels });
+  if (levels.size >= 3) hunts.push({ slug: 'oregon|R', levels });
 }
 
 const years = (h) => [...h.levels.keys()].sort((a, b) => a - b);

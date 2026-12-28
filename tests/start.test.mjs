@@ -208,6 +208,11 @@ test('20 years: no hunt twice, never over the budget, points reached before a hu
       assert.ok(!budget || plan.rows.every((y) => y.cost <= budget), `over budget ${say}`);
       assert.ok(Math.abs(plan.rows.reduce((n, y) => n + y.cost, 0) - plan.total) < 0.01, say);
       const held = new Map();
+      const lastUse = new Map(plan.rows.filter((y) => y.points !== null).map((y) => [y.hunt.plan.key, y.t]));
+      assert.ok(plan.rows.every((y) => y.build.every((p) => y.t < lastUse.get(p.key))), `points bought that no hunt uses ${say}`);
+      assert.equal(new Set(hunts.map((y) => Y.sameTag(y.hunt.F))).size, hunts.length, `one license twice ${say}`);
+      assert.ok(hunts.every((y) => !(y.hunt.plan && S.needsCombination(y.hunt.F, y.hunt.res, y.hunt.plan.sys))), `a Montana permit without its combination license ${say}`);
+      hunts.forEach((y) => { if (y.hunt.F.slug === 'idaho' && y.hunt.way === 'random') assert.ok(!hunts.some((x) => x.t === y.t + 1 && x.hunt.F.slug === 'idaho' && x.hunt.way === 'random' && x.hunt.F.group === y.hunt.F.group), `Idaho's year off ${say}`); });
       for (const y of plan.rows) {
         const key = y.hunt && y.hunt.plan && y.hunt.plan.key;
         if (key) {
@@ -244,17 +249,22 @@ test('20 years: answers and passes change the plan, and the same hunter gets the
   assert.notDeepEqual(Y.planYears(near.rows, { w: P.emptyWants(), linesOf: near.linesOf, seed: 1 }).rows.map((y) => (y.hunt ? y.hunt.F.key : '')), one);
 });
 
-test('hunts only some hunters may use, and private-land-only hunts, are never suggested', { skip }, () => {
-  const { rows } = hunter();
-  const bad = rows.filter((r) => r.F.privateOnly === true || /mobility|military only|PTHFV|guided nonresidents/i.test((r.F.limits || []).join(' ')));
-  assert.deepEqual(bad.map((r) => r.F.code), []);
+test('hunts only some hunters may use, pursuit-only permits and private-land-only hunts are never suggested', { skip }, () => {
+  const never = /mobility|military|veteran|wounded|hopi hunt|PTHFV|guided nonresidents|outfitter allocation|outfitter agreement|pursuit|hound license|\byouth\b|private[- ]lands? only/i;
+  for (const home of ['', ...SLUGS]) {
+    const { rows } = hunter({ home });
+    assert.deepEqual(rows.filter((r) => r.F.privateOnly === true || never.test(S.wordsOf(r.F))).map((r) => `${r.F.slug} ${r.F.code}`), [], home);
+  }
+  const codes2 = (slug, home = '') => new Set(hunter({ slugs: [slug], home }).rows.map((r) => r.F.code));
+  assert.ok(!codes2('arizona', 'arizona').has('AZ-2026-27-084') && !codes2('california').has('G10') && !codes2('idaho').has('1148') && !codes2('oregon', 'oregon').has('623T3'));
+  assert.ok(codes2('idaho').size > 50 && codes2('oregon', 'oregon').size > 50 && codes2('arizona').has('AZ-2026-27-038'), '“except Camp Navajo” is open to everyone');
 });
 
 test('the climb: measured, never downward, and level by level', () => {
-  const t = { all: { climb: [0, 0.2, 0.5] }, states: { utah: { climb: [0.5, 1, 2] } } };
-  assert.equal(Y.climbed(t, 'utah', 6, 3), 8.0, '6 → 6.5 → 7 → 8');
-  assert.equal(Y.climbed(t, 'nowhere', 15, 2), 16);
-  assert.equal(Y.climbed(null, 'utah', 15, 9), 15);
+  const t = { all: { climb: [0, 0.2, 0.5] }, states: { 'utah|NR': { climb: [0.5, 1, 2] } } };
+  assert.equal(Y.climbed(t, 'utah', 'nonresident', 6, 3), 8.0, '6 → 6.5 → 7 → 8');
+  assert.equal(Y.climbed(t, 'nowhere', 'resident', 15, 2), 16);
+  assert.equal(Y.climbed(null, 'utah', 'resident', 15, 9), 15);
   assert.ok(Object.values(CLIMB.states).every((s) => s.climb.length === 3 && s.climb.every((n) => n >= 0 && n < 1)));
   assert.ok(CLIMB.test.climb[2].off < CLIMB.test.none[2].off, 'closer to what happened than a level that stands still');
 });

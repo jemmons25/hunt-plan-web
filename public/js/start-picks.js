@@ -3,6 +3,7 @@
 // (tests/start.test.mjs). Every figure is the agency's (the Pro views of finder-core.js); a hunt without the figure asked
 // for is counted and left out, never guessed.
 import { figures, reportWords } from './finder-reports.js';
+import { wordsOf } from './start-core.js';
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 const pts = (n) => `${n} ${n === 1 ? 'point' : 'points'}`;
@@ -99,7 +100,7 @@ export function mixed(rows, each = 3) {
 }
 
 /** Good on private land only: no use without a landowner's yes, so never suggested. */
-export const privateLand = (F) => F.privateOnly === true || (F.limits || []).some((t) => /private land/i.test(t));
+export const privateLand = (F) => F.privateOnly === true || /private[- ]lands?\b/i.test(wordsOf(F));
 
 /**
  * The hunts to choose from: the ones start-core.js sortHunts() kept, each once, without private-land-only hunts.

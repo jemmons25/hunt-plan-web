@@ -13,7 +13,7 @@ import { licenseLabel, sharedBalance } from './point-types.js';
 import { closedTo, pointsFor, systemOf } from './finder-fit.js';
 import { getYoursFor } from './points-links.js';
 import { planYears } from './start-years.js';
-import { SPANS, addOn, bandOf, forAnyone, affords, answersQuery, emptyAnswers, lifetime, plansIn, readAnswers, sortHunts } from './start-core.js';
+import { SPANS, addOn, bandOf, forAnyone, needsCombination, affords, answersQuery, emptyAnswers, lifetime, plansIn, readAnswers, sortHunts } from './start-core.js';
 
 const root = document.getElementById('start');
 const plural = (n, one, many = `${one}s`) => `${fmtNum(n)} ${n === 1 ? one : many}`;
@@ -39,6 +39,9 @@ function init() {
   initHeader();
   const states = readJSONAttr(root, 'data-states', []);
   const bySlug = Object.fromEntries(states.map((s) => [s.slug, s]));
+  // The home state answered on this page, an empty one included: the store writes it a moment later.
+  let homeSaid = null;
+  const savedHome = () => homeSaid ?? (store.read().home || '');
   const known = { states: states.map((s) => s.slug), homes: US_STATES.map(([c]) => c) };
   const store = createHunterStore();
   const today = todayIso();
@@ -81,7 +84,7 @@ function init() {
       read: (f) => { a.species = f.getAll('species'); } },
     { title: 'Where do you live?', help: 'Prices and tags are different for residents and nonresidents.',
       html: () => `<label class="st-field" for="st-home">Home state</label><select id="st-home" name="home"><option value="">Outside these states, or not listed</option>${US_STATES.map(([c, n]) => `<option value="${c}"${c === a.home ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`,
-      read: (f) => { a.home = f.get('home') || ''; if (a.home) store.save({ home: a.home }); } },
+      read: (f) => { a.home = f.get('home') || ''; if (a.home !== savedHome()) store.save({ home: a.home }); homeSaid = a.home; } },
     { title: 'How many points do you have?', help: 'Fill in what you have and leave the rest empty. No points yet? Press Next.', wait: true,
       html: () => pointBoxes(),
       read: (f) => {
@@ -139,7 +142,8 @@ function init() {
   }
 
   const query = (extra) => { const q = answersQuery(a); for (const [k, v] of Object.entries(extra)) q.set(k, v); return `?${q}`; };
-  const wants = () => Object.fromEntries(Object.entries(w).filter(([, v]) => v));
+  // What matters and how often stay in the address while an answer is changed.
+  const wants = () => Object.fromEntries(Object.entries({ ...w, every: every > 1 ? String(every) : '' }).filter(([, v]) => v));
   const go = (extra, replace = false) => { history[replace ? 'replaceState' : 'pushState'](null, '', query(extra)); route(true); };
 
   async function drawStep(focus) {
@@ -166,9 +170,9 @@ function init() {
       if (bad) (form.elements.namedItem('own') || [...form.querySelectorAll('.st-pt input')].find((x) => pointsProblem(x.value.trim())) || form).focus();
       return !bad;
     };
-    form.addEventListener('submit', (e) => { e.preventDefault(); if (read()) go(step === STEPS.length - 1 ? { show: '1' } : { step: String(step + 2) }); });
+    form.addEventListener('submit', (e) => { e.preventDefault(); if (read()) go({ ...wants(), ...(step === STEPS.length - 1 ? { show: '1' } : { step: String(step + 2) }) }); });
     form.querySelector('[data-skip]').addEventListener('click', () => { if (read()) go({ show: '1', ...wants() }); });
-    if (step) form.querySelector('[data-back]').addEventListener('click', () => go({ step: String(step) }));
+    if (step) form.querySelector('[data-back]').addEventListener('click', () => go({ ...wants(), step: String(step) }));
     const own = form.elements.namedItem('own');
     if (own) own.addEventListener('input', () => { form.querySelector('[value="own"]').checked = true; });
     if (focus) { root.querySelector('h2').focus({ preventScroll: true }); root.scrollIntoView({ block: 'start' }); }
@@ -198,7 +202,7 @@ function init() {
     const mine = ++run;
     root.innerHTML = `<div class="st-said"><h2 tabindex="-1">Your plans</h2><div class="st-chips">${said().map(([i, t]) => `<button type="button" class="st-chip" data-step="${i}"><span class="visually-hidden">Change: </span>${esc(t)}</button>`).join('')}</div><p class="small">Press an answer to change it.</p></div>
       <div class="st-out" aria-live="polite"><p class="st-wait">Loading ${plural(pickedStates().length, 'state')}…</p></div>`;
-    root.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => go({ step: String(Number(b.dataset.step) + 1) })));
+    root.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => go({ ...wants(), step: String(Number(b.dataset.step) + 1) })));
     if (focus) { root.querySelector('h2').focus({ preventScroll: true }); root.scrollIntoView({ block: 'start' }); }
     const slugs = pickedStates();
     await Promise.all([
@@ -276,7 +280,7 @@ function init() {
     if (r.way === 'random') return r.fit && r.fit.pct !== null ? `Random draw: ${r.fit.pct}% drew ${lastTime(r.fit)}` : 'Random draw, no points';
     if (!r.fit) return 'Drawn by points';
     if (r.fit.overall) return `Drawn by points: ${shotOdds(r.fit)}. WDFW doesn’t print the points it took`;
-    const said = levelWords(r.fit, r.held);
+    const said = levelWords(r.fit, r.held) + (needsCombination(r.F, r.res, r.plan && r.plan.sys) ? '. Nonresidents must draw the combination license first, in a drawing with its own points' : '');
     return said ? `${said}${r.fit.years ? `. ${plural(r.fit.years, 'more year')} of points` : ''}` : r.fit.pct !== null && r.held !== null ? `${r.fit.pct}% drew at ${plural(r.held, 'point')} last time` : 'HuntPlan has no draw result that shows the points this takes';
   }
   function pickRow(r) {
@@ -374,8 +378,10 @@ function init() {
       <div class="st-tools"><label for="st-every">How often do you want to hunt?</label><select id="st-every">${Object.entries(EVERY).map(([v, t]) => `<option value="${v}"${Number(v) === every ? ' selected' : ''}>${t}</option>`).join('')}</select><button type="button" class="btn btn-sm hp-btn-quiet" data-mix>Show me a different plan</button></div>`;
     const back = passed.size ? `<p class="small">You passed on ${plural(passed.size, 'hunt')}. <button type="button" class="hp-link-btn" data-restore>Bring ${passed.size === 1 ? 'it' : 'them'} back</button></p>` : '';
     const some = pro && model.pro.length < pickedStates().length ? `<p class="small">Points hunts come from the states in your Pro plan: ${esc(model.pro.map((s) => bySlug[s].name).join(', '))}.</p>` : '';
+    const montana = pro && a.home !== 'MT' && model.plans.some((p) => p.slug === 'montana' && needsCombination(p.hunts[0], p.res, p.sys)) ? '<p class="small">Montana’s deer and elk permits aren’t placed in a year for nonresidents: the combination license has to be drawn first, and that uses its own points.</p>' : '';
+    const colorado = Y.rows.some((y) => first + y.t >= 2028 && y.points !== null && y.hunt.F.slug === 'colorado') ? '<p class="small"><b>Colorado changes its draw in 2028:</b> part of the licenses will no longer go by preference points alone, so its years after that are the least certain here.</p>' : '';
     const none = pickedStates().includes('washington') && model.pro.includes('washington') ? '<p class="small">Washington prints last year’s permits and applications, not the points each hunt took. So its points hunts are only long shots here.</p>' : '';
-    el.innerHTML = `${head}${pro ? '' : lock('points hunts in your plan, placed in the year your points reach them')}${pro ? '' : '<p class="small">Without Pro, this plan uses hunts with no drawing.</p>'}${some}${none}
+    el.innerHTML = `${head}${pro ? '' : lock('points hunts in your plan, placed in the year your points reach them')}${pro ? '' : '<p class="small">Without Pro, this plan uses hunts with no drawing.</p>'}${some}${none}${montana}${colorado}
       ${Y.hunts ? `<p class="st-total"><b>${plural(Y.hunts, 'hunt')}</b> in <b>${plural(Y.states, 'state')}</b> for <b>${esc(dollars(Y.total))}</b> over ${PLAN_YEARS} years, long shots not counted.</p><ol class="st-rows st-year-list">${Y.rows.map(row).join('')}</ol>` : '<p class="st-none">No hunts here fit your answers. Try a higher budget, more states or “Any area”.</p>'}${back}
       <p class="small">This is a plan, not a promise. Prices are today’s. ${climb ? `<b>Points are an estimate:</b> each hunt starts at its last draw and rises by how fast that state’s levels climbed from ${climb.from} to ${climb.to}. When HuntPlan tested this on ${fmtNum(climb.test.climb[1].hunts + climb.test.climb[2].hunts)} past hunts that took 7 points or more, it was off by about ${((climb.test.climb[1].off * climb.test.climb[1].hunts + climb.test.climb[2].off * climb.test.climb[2].hunts) / (climb.test.climb[1].hunts + climb.test.climb[2].hunts)).toFixed(1)} points after two years, so a far-off year can move a lot.` : 'It uses the last draw, and many hunts take more points over time.'} Come back after each year’s draw, update your points and it is worked out again. Private-land-only hunts are left out. Check each year in the <a href="/plan/">Application Planner</a> before you apply.</p>`;
     if (focus) (el.querySelector(focus) || el.querySelector('h3')).focus({ preventScroll: focus !== 'h3' });
@@ -442,7 +448,7 @@ function init() {
     const none = (p) => p.bands && !p.bands[band].length && !p.bands.unknown.length;
     const sorted = [...ok].sort((x, y) => none(x) - none(y) || cost(x) - cost(y));
     const S = SPANS[band];
-    return `<div class="st-years"><label for="st-y-${band}">Years until you draw: <output>${n}</output></label><input id="st-y-${band}" data-years="${band}" type="range" min="${S.min}" max="${S.max}" step="1" value="${n}"></div>
+    return `<div class="st-years"><label for="st-y-${band}">Draw in year: <output>${n}</output></label><p class="small">Year 1 is the first year you apply, so a draw in year ${S.min} means ${S.min - 1} years of points first.</p><input id="st-y-${band}" data-years="${band}" type="range" min="${S.min}" max="${S.max}" step="1" value="${n}"></div>
       ${model.pro.length ? `<p class="small">${reachWords()}</p>` : ''}
       ${ok.length ? `<ul class="st-plans">${sorted.map((p) => planRow(p, band, n)).join('')}</ul>` : ''}${overNote(band, list.length - ok.length)}`;
   }
@@ -473,7 +479,7 @@ function init() {
     drawPicks();
     drawYears('h3');
   });
-  root.addEventListener('change', (e) => { if (e.target.id === 'st-every') { every = Number(e.target.value); drawYears('#st-every'); } });
+  root.addEventListener('change', (e) => { if (e.target.id === 'st-every') { every = Number(e.target.value); history.replaceState(null, '', query({ show: '1', ...wants() })); drawYears('#st-every'); } });
   root.addEventListener('click', (e) => { const b = e.target.closest('[data-all]'); if (b) { all[b.dataset.all] = true; drawBand(b.dataset.all); root.querySelector(`[data-band="${b.dataset.all}"] summary`).focus(); } });
   root.addEventListener('input', (e) => {
     const band = e.target.dataset && e.target.dataset.years;
@@ -501,12 +507,13 @@ function init() {
     const q = new URLSearchParams(location.search);
     a = readAnswers(q, known);
     w = readWants(q);
-    if (!a.home && !q.get('step')) a.home = known.homes.includes(store.read().home) ? store.read().home : '';
+    every = Object.hasOwn(EVERY, q.get('every') || '') ? Number(q.get('every')) : 1;
+    if (!a.home && !q.get('step')) a.home = known.homes.includes(savedHome()) ? savedHome() : '';
     run += 1;
     if (q.get('show') === '1') { drawResults(focus); return; }
     const n = Number(q.get('step'));
     step = Number.isInteger(n) && n >= 1 && n <= STEPS.length ? n - 1 : 0;
-    if (step === 2 && !a.home) a.home = store.read().home || '';
+    if (step === 2 && !a.home) a.home = savedHome();
     drawStep(focus);
   }
   window.addEventListener('popstate', () => route(false));
