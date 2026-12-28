@@ -1,6 +1,6 @@
 // /points/: the hunter's points in every state's own system (src/dashboard-pages.mjs). Saved to the planner's profile.
 import { esc, setStatus, signInHref } from './lib.js';
-import { balanceBoxes, boxesFor } from './my-hunter.js';
+import { boxesFor } from './my-hunter.js';
 import { LICENSE_POINTS } from './point-types.js';
 import { animalChips, boxesHtml, homeSelect, loadFacts, openStore, savedWords, speciesMatches, todayIso, wireBoxes } from './my-hunter-ui.js';
 
@@ -20,14 +20,6 @@ async function init() {
     ${me ? '' : `<p class="small">Saved in this browser only. <a href="${esc(signInHref())}">Sign in</a> to keep your points on every device.</p>`}
     <p class="small">Leave a box empty if you don’t know it. Empty means “not entered”, not zero.</p>`;
 
-  function balances(s, c) {
-    const list = balanceBoxes(s, c, c.species, speciesMatches);
-    if (!list.length) return '';
-    const held = list.filter((b) => b.value !== null).length;
-    return `<details class="dash-more"${held ? ' open' : ''}><summary>Different points in each category? (${list.length})</summary>
-      <p class="small">${esc(s.agency)} keeps separate points for these. Fill in only the ones that differ from the boxes above. The Hunt Explorer uses them; the planner uses the boxes above.</p>${boxesHtml(s, list, 'c')}</details>`;
-  }
-
   function draw() {
     const c = store.choices();
     for (const card of root.querySelectorAll('[data-slug]')) {
@@ -36,7 +28,7 @@ async function init() {
       if (!slot || !s) continue;
       const boxes = boxesFor(s, c, c.species, speciesMatches, today);
       const help = (LICENSE_POINTS[s.st] || {}).help;
-      slot.innerHTML = boxes.length ? (help ? `<p class="small">${esc(help)}</p>` : '') + boxesHtml(s, boxes) + balances(s, c)
+      slot.innerHTML = boxes.length ? (help ? `<p class="small">${esc(help)}</p>` : '') + boxesHtml(s, boxes)
         : `<p class="small">${boxesFor(s, c, [], speciesMatches, today).length ? 'No points for the animals you picked.' : `${esc(s.name)} has no points for you as a ${c.home === s.st ? 'resident' : 'nonresident'}.`}</p>`;
     }
   }

@@ -5,7 +5,7 @@
 // Reading never changes anything. A change is made on a copy of the stored profile and touches only that field, so
 // other hunters, parties, saved hunts and settings stay. A profile this version can't read is never overwritten without
 // a copy of it being kept first (BACKUP); one written by a newer version is not written at all.
-import { LICENSE_POINTS, inLicenseOrder, licenseLabel, splitLicensePoints } from './point-types.js';
+import { inLicenseOrder, licenseLabel, residentsOnly, splitLicensePoints } from './point-types.js';
 import { LOCAL_PROFILE, SAME_POINTS, pointInputs, sameNames, withPoint } from './western-plan-lib.js';
 
 export const BACKUP = 'hp_western_profile_backup';
@@ -126,15 +126,6 @@ export function boxesFor(state, c, wanted, matches, today) {
   return sameNames(all);
 }
 
-/** The separate balances of a state that keeps points per category (Nevada, Washington, Utah bear). Montana's are boxes of their own (boxesFor). */
-export function balanceBoxes(state, c, wanted, matches) {
-  const res = residencyIn(c, state.st);
-  const held = c.points[state.st] || {};
-  const own = (LICENSE_POINTS[state.st] || {}).id;
-  return (state.balances || []).filter((b) => b.id !== own && (!res || !b.res || b.res === res) && (!wanted.length || wanted.some((w) => matches(b.group, w))))
-    .map((b) => { const v = (held[b.id] || {})[b.name]; return { system: { system_id: b.id, agency_name: '', kind: '' }, species: b.name, value: typeof v === 'number' ? v : null }; });
-}
-
 /** Points held, by state: [{ slug, name, items: [{ label, value }] }], only what was entered. */
 export function pointsHeld(states, c) {
   return states.map((s) => {
@@ -145,7 +136,7 @@ export function pointsHeld(states, c) {
       const sys = s.systems.find((x) => x.system_id === id);
       const kind = sys ? sys.label || sys.agency_name : '';
       const twice = (sp) => s.systems.filter((x) => (x.applies_to.species || []).includes(sp)).length > 1;
-      return isObj(v) ? inLicenseOrder(id, Object.entries(v)).map(([sp, n]) => ({ label: licenseLabel(id, sp) || (twice(sp) && kind ? `${sp}, ${kind.toLowerCase()}` : sp), value: n })) : [{ label: kind || id, value: v }];
+      return isObj(v) ? inLicenseOrder(id, Object.entries(v)).filter(([sp]) => residencyIn(c, s.st) !== 'NR' || !residentsOnly(id, sp)).map(([sp, n]) => ({ label: licenseLabel(id, sp) || (twice(sp) && kind ? `${sp}, ${kind.toLowerCase()}` : sp), value: n })) : [{ label: kind || id, value: v }];
     }).filter((x) => typeof x.value === 'number');
     return { slug: s.slug, name: s.name, items };
   }).filter((s) => s.items.length);

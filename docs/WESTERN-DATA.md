@@ -170,7 +170,7 @@ better), Possible (25% to 49%), Long shot (under 25%), plus Points needed and No
 - `public/js/finder-fit.js` (browser and tests): reads the agency's own line at the hunter's points. No percent is made
   up where nobody applied. A good chance rests on five applicants or more.
 - `public/js/finder-hunter.js`: home state and points, kept in the Western planner's profile. Points kept per licence
-  type or category (Montana, Nevada, Washington, Utah pursuit) use the id `<planner system>.TYPE`.
+  type or category (Montana, Nevada, Washington, Utah bear: `public/js/point-types.js`) use the id `<planner system>.TYPE`.
 - `src/finder-reports.mjs` (build) and `public/js/finder-reports.js` (catalog, browser and tests): the "Harvest, herd and
   land reports" filters. The build moves each state's figures into the paid row (`rp`, `gr`; Oregon and Idaho: `reports`,
   `publicShare`) under one key per kind of report; the catalog holds its words and the states that report it, and
