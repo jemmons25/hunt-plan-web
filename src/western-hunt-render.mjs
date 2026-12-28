@@ -689,7 +689,7 @@ function topBlock(meta, h, { costs, draw, apply }) {
   const at = costs && costs.hunts && costs.hunts[h.code];
   return `${cancelledOf(h) ? '' : costSection(costs, h.code, { slug: meta.slug, agency: meta.agencyShort })}
 ${actionRow({
-    slug: meta.slug, st: meta.st, huntId: `w:${meta.slug}:${h.code}`, record: at ? at[1] : null, draw, apply, agency: meta.agencyShort, license: licenseTypeOf(meta.st, h.draws),
+    slug: meta.slug, st: meta.st, huntId: `w:${meta.slug}:${h.code}`, record: at ? at[1] : null, draw, apply, agency: meta.agencyShort, license: licenseTypeOf(meta.st, h),
     regs: rec && rec.url ? { url: rec.url, page: src.page } : null,
   })}
 ${checkedLine(rec && rec.retrieved ? fmtDate(rec.retrieved) : null, rec && rec.url ? [{ url: rec.url, title: sourceTitle(rec.title, src.file), page: src.page ?? null, year: h.year }] : [], { url: meta.agencyUrl, name: meta.agency })}`;

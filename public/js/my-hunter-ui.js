@@ -64,7 +64,10 @@ export function boxesHtml(state, boxes, key = '') {
       <div class="pts-step"><button type="button" data-step="-1" aria-label="One less, ${esc(state.name)} ${esc(label)}">−</button><input id="${id}" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="–" value="${b.value ?? ''}" data-st="${esc(state.st)}" data-sys="${esc(b.system.system_id)}" data-sp="${esc(b.species || '')}"><button type="button" data-step="1" aria-label="One more, ${esc(state.name)} ${esc(label)}">+</button></div>
       <p class="pts-bad" hidden></p></div>`;
   };
-  return pointGroups(state.st, boxes).map(({ title, list }) => `${title ? `<h3 class="pts-kind">${title}</h3>` : ''}<div class="pts-boxes">${list.map((b) => one(b, boxes.indexOf(b), !!title)).join('')}</div>`).join('');
+  return pointGroups(state.st, boxes).map(({ title, list, fold }) => {
+    const html = `${title ? `<h3 class="pts-kind">${title}</h3>` : ''}<div class="pts-boxes">${list.map((b) => one(b, boxes.indexOf(b), !!title)).join('')}</div>`;
+    return fold ? `<details class="dash-more"${list.some((b) => b.value !== null) ? ' open' : ''}><summary>${esc(fold)} (${list.length})</summary>${html}</details>` : html;
+  }).join('');
 }
 
 /** Wires every point box inside `root`: typing, the − and + buttons, and the message under a value that isn't one. */

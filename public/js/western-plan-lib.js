@@ -1,7 +1,7 @@
 // Pure helpers for the Western planner page (public/js/western-plan.js). No DOM, so the tests run
 // them in Node (tests/western-plan.test.mjs). Nothing here works out a figure: it decides what to load, what is
 // locked and how to group what the engine returned.
-import { licenseBoxes, licenseLabel, sharedBalance, splitLicensePoints } from './point-types.js';
+import { isLicenseSystem, licenseBoxes, licenseLabel, sharedBalance, splitLicensePoints } from './point-types.js';
 
 export const LOCAL_PROFILE = 'hp_western_profile';
 export const LOCAL_SETTINGS = 'hp_western_settings';
@@ -107,7 +107,7 @@ export function systemApplies(sys, residency) {
 /**
  * The points inputs for one hunter in one state: every point system with points that applies to the hunter's
  * residency there, one input per species the system names (narrowed to the species chosen, when any match), or
- * one input for the whole system. Montana has one per license, with FWP's name as `label` (point-types.js). speciesMatches is the engine's (normalize.js). With `today`, a system whose rules
+ * one input for the whole system. A state that keeps points per category has one per category, with the agency's name as `label` (point-types.js). speciesMatches is the engine's (normalize.js). With `today`, a system whose rules
  * start later is left out: it is not used in any drawing yet.
  */
 export function pointInputs(meta, hunter, residency, wanted, speciesMatches, today = '') {
@@ -131,8 +131,9 @@ export function pointInputs(meta, hunter, residency, wanted, speciesMatches, tod
       const v = held[sys.system_id];
       const n = [...new Set(v && typeof v === 'object' ? Object.values(v) : [v])];
       out.push({ system: { ...sys, ...shared }, species: null, label: shared.label, value: n.length === 1 && typeof n[0] === 'number' ? n[0] : null });
-    } else if (!species.length) { const v = held[sys.system_id]; out.push({ system: sys, species: null, value: typeof v === 'number' ? v : null }); }
-    else for (const sp of narrowed) out.push(...(licenseBoxes(st, sys, sp, held) || [{ system: sys, species: sp, ...(licenseLabel(sys.system_id, sp) ? { label: licenseLabel(sys.system_id, sp) } : {}), value: valueOf(sys.system_id, sp) ?? (twin ? valueOf(twin, sp) : null) }]));
+    } else if (!species.length && isLicenseSystem(st, sys.system_id)) out.push(...licenseBoxes(st, sys, null, held, residency, (animal) => !wanted || !wanted.length || wanted.some((w) => speciesMatches(animal, w))));
+    else if (!species.length) { const v = held[sys.system_id]; out.push({ system: sys, species: null, value: typeof v === 'number' ? v : null }); }
+    else for (const sp of narrowed) out.push(...(licenseBoxes(st, sys, sp, held, residency) || [{ system: sys, species: sp, ...(licenseLabel(sys.system_id, sp) ? { label: licenseLabel(sys.system_id, sp) } : {}), value: valueOf(sys.system_id, sp) ?? (twin ? valueOf(twin, sp) : null) }]));
   }
   return out;
 }
@@ -157,7 +158,7 @@ export function withPoint(points, st, systemId, species, value) {
 function withOnePoint(points, st, systemId, species, value) {
   const p = JSON.parse(JSON.stringify(points || {}));
   const blank = value === null || value === undefined || value === '';
-  p[st] = splitLicensePoints(st, p[st] || {});
+  p[st] = /\.TYPE$/.test(systemId) ? splitLicensePoints(st, p[st] || {}) : p[st] || {};
   if (species) {
     const cur = p[st][systemId] && typeof p[st][systemId] === 'object' ? p[st][systemId] : {};
     if (blank) delete cur[species]; else cur[species] = Number(value);

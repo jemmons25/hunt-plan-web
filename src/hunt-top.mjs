@@ -32,7 +32,7 @@ const pdfPage = (url, page) => (/\.pdf$/i.test(String(url || '')) && /^\d+$/.tes
 /**
  * slug, st ("MT"), huntId (saved-hunt id), record (planner record id, western states only), planHref (Oregon and Idaho: the
  * Five-Year Plan link), regs { url, page }, draw (does it have a drawing), agency (short name).
- * license: the license type whose points the drawing uses, where the agency keeps them per license (Montana, point-types.js).
+ * license: the license type whose points the drawing uses, where the agency keeps them per license or category (point-types.js).
  * apply: 'apply' (the default), 'visit' for a permit had some other way, or null for no button (a cancelled or closed hunt).
  */
 export function actionRow({ slug, st, huntId, record = null, planHref = null, regs = null, draw = true, agency, apply = 'apply', license = null }) {
