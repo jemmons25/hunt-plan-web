@@ -96,11 +96,16 @@ const SPECIAL = new Set(Object.values(LICENSE_POINTS).flatMap((t) => t.sets.flat
 
 export const forAnyone = (sys) => !SPECIAL.has(`${sys.id}|${sys.species}`);
 
+// Tags only some hunters may hold (New Mexico's Mobility Impaired and Military hunts, Montana's for hunters with a
+// disability permit), or that need an outfitter whose price no agency prints (Nevada's guided draw).
+const SOME_ONLY = /mobility|military only|PTHFV|guided nonresidents|disab/i;
+export const someOnly = (F) => (F.limits || []).some((t) => SOME_ONLY.test(t));
+
 /** How this residency gets the tag: 'open' (no drawing), 'random' (drawn, no points), 'points', 'other' or 'shut'. */
 export function wayOf(F, residency, hasPoints = true) {
   if (closedTo(F, residency)) return 'shut';
   const how = F.how && F.how[residency === 'nonresident' ? 'NR' : 'R'];
-  if (how === 'special') return 'other';
+  if (how === 'special' || someOnly(F)) return 'other';
   if (skipsDrawing(F, residency)) return 'open';
   // Idaho draws its nonresident general deer and elk tags, so those general seasons are a random draw here.
   if (how !== 'draw' && F.kind !== 'draw' && !(F.slug === 'idaho' && F.kind === 'general')) return 'other';

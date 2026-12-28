@@ -8,7 +8,7 @@ Six questions (states, animals, home state, points, yearly budget, how soon), th
 | Medium | 5 to 10 | Points plans, added up over the years on the slider |
 | Long | 11 and up | The same, up to 30 years. Starts at 20 |
 
-Files: `src/start-pages.mjs` (page), `public/js/start.js` (screen), `public/js/start-picks.js` (suggested hunts, no DOM), `public/js/start-core.js` (sorting and sums, no DOM),
+Files: `src/start-pages.mjs` (page), `public/js/start.js` (screen), `public/js/start-picks.js` (suggested hunts, no DOM), `public/js/start-years.js` (20-year plan, no DOM), `public/js/start-core.js` (sorting and sums, no DOM),
 `src/point-costs.mjs` (what a waiting year costs), `public/start.css`, `tests/start.test.mjs`.
 
 ## The sum
@@ -32,6 +32,26 @@ at $160, 19 points at $15, one $15 application and a $650 tag, $4,150.
 
 Each state and animal gets three places before any gets a fourth. Every row links its hunt code to the hunt page.
 Tags, price and male or antlerless are free. The rest is Pro, and the points match is Pro.
+
+Left out of every suggestion: private-land-only hunts, and hunts only some hunters may use (mobility impaired, military,
+disability permits, guided nonresidents). "Not for me" hides a hunt in this browser (`hp_start_passed`) until it is brought back.
+
+## Your next 20 years (`public/js/start-years.js`)
+
+One schedule for this hunter, from their points, home state, animals, budget, how often they hunt and what matters:
+
+1. Up to six points plans: two long (11 years and up), two medium, two short, picked for the best hunt they lead to and
+   spread over states and animals. With a budget, points take half of it at most, and each held hunt must fit its own year.
+2. A held hunt goes in the first year the points reach the level of the last draw (one more where only the lowest level
+   drawn is known). The points then go back to zero.
+3. Other hunting years take the best hunt reachable then. No hunt comes up twice, and the state and animal of the years just
+   before count against it. A random draw is planned on only if half or more drew last time; others are "long shots".
+4. State waiting periods are kept. A second sheep, goat, moose or bison from one state is never planned. A Utah resident
+   gets one deer, elk or pronghorn plan and one once-in-a-lifetime plan (R657-62-18).
+
+Nothing is forecast: no point creep, no price rises, and the page says so. Hunts close in quality are ordered by a number
+kept in the browser (`hp_start_seed`), so two hunters alike aren't both sent to the same hunts. "Show me a different plan"
+changes it. Without Pro there are no draw levels, so the plan holds only hunts with no drawing.
 
 ## Free and Pro
 

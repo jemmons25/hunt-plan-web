@@ -1,0 +1,200 @@
+// "Your next 20 years" on /start/: one hunter's own schedule across the states. No DOM (tests/start.test.mjs).
+//
+// It is built from this hunter's points, home state, animals, budget, how often they hunt and what matters to them:
+//   1. a few points plans are picked to hold for a better hunt (long and medium) and a few to use sooner;
+//   2. those hunts go in the first year the points reach the level of the last draw;
+//   3. every other hunting year gets the best hunt this hunter could have then, never the same hunt twice, and away from
+//      the states and animals of the years just before it.
+// Nothing is forecast: levels are the last draw's, prices are today's. Hunts that are close in quality are ordered by this
+// browser's own number (`seed`), so everyone isn't sent to the same few hunts.
+import { figures } from './finder-reports.js';
+import { passes, publicOf, successOf, trophyOf } from './start-picks.js';
+
+/** One in a lifetime in most of these states, so a plan never counts on a second one from the same state. */
+const ONCE = new Set(['bighorn sheep', 'mountain goat', 'moose', 'bison']);
+const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+/** Smaller trips: only planned ahead of deer, elk and the like when the hunter picked those animals. */
+const SMALL = new Set(['turkey', 'javelina', 'wild pig', 'wolf', 'mountain lion', 'bear']);
+const cents = (n) => Math.round(n * 100) / 100;
+
+/** 0 to 1, always the same for one seed and one word. */
+export function spin(seed, text) {
+  let h = 2166136261 ^ seed;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  h = Math.imul(h ^ (h >>> 15), 2246822507);
+  h = Math.imul(h ^ (h >>> 13), 3266489909);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+
+const TRACKS = { long: 2, medium: 2, short: 2 };
+/** A random draw is planned on only when at least this share drew last time; under it, it is a long shot to try. */
+const COUNT_ON = 50;
+
+/** Points at the draw in year `t` (0 = the first year). `from`: the year the count starts again after a tag, or null. */
+const pointsAt = (track, t) => {
+  const per = track.sys.perYear || 1;
+  const n = track.from === null ? track.held + t * per : Math.max(0, t - track.from) * per;
+  return isNum(track.sys.cap) ? Math.min(n, track.sys.cap) : n;
+};
+/** The points to count on: the lowest level drawn only took some hunters, so one more than that. */
+const needOf = (r) => (isNum(r.fit && r.fit.need) ? r.fit.need + (r.fit.needKind === 'lowest' ? 1 : 0) : null);
+
+/** Hunting quality for this hunter, 0 to 1, from the agency's own figures. A missing figure counts as middling to low. */
+function quality(rows, w) {
+  const rank = (list, get) => { const v = list.map(get).filter(isNum).sort((a, b) => a - b); return (x) => (isNum(x) && v.length > 1 ? v.indexOf(x) / (v.length - 1) : null); };
+  const byKind = new Map();
+  for (const r of rows) {
+    r.trophyFig = trophyOf(r.F, r.P, r.res);
+    if (!r.trophyFig) continue;
+    const k = `${r.F.slug}|${r.F.group}|${r.trophyFig.key}`;
+    if (!byKind.has(k)) byKind.set(k, []);
+    byKind.get(k).push(r);
+  }
+  for (const list of byKind.values()) { const at = rank(list, (r) => r.trophyFig.value); for (const r of list) r.trophyAt = r.trophyFig.key === 'name' ? 0.9 : (at(r.trophyFig.value) ?? 0.5) * (r.trophyFig.key === 'ratio' ? 0.7 : 1); }
+  const price = rank(rows, (r) => r.total);
+  const tags = rank(rows, (r) => r.F.tags.total);
+  const share = { success: [5, 1, 1, 0, 0], trophy: [1, 5, 1, 0, 0], draw: [2, 1, 1, 0, 1], tags: [1, 0, 1, 0, 4], cost: [1, 0, 1, 4, 0] }[w.want] || [2, 2, 1, 1, 0];
+  for (const r of rows) {
+    const s = successOf(r.P);
+    const few = figures(r.P && r.P.report('hunters', r.res)).some((n) => n < 10);
+    const cheap = price(r.total);
+    const parts = [s === null || few ? 0.3 : s / 100, r.trophyAt ?? 0.25, publicOf(r.P) === null ? 0.3 : publicOf(r.P) / 100, cheap === null ? 0.3 : 1 - cheap, tags(r.F.tags.total) ?? 0.3];
+    r.quality = parts.reduce((n, x, i) => n + x * share[i], 0) / share.reduce((n, x) => n + x, 0);
+  }
+}
+
+/** A year's lines, each state license once: [{ cost_id, amount }] → dollars. */
+const yearSum = (lines) => {
+  const once = new Map();
+  let n = 0;
+  for (const l of lines) { if (l.shared) once.set(l.cost_id, l.amount); else n += l.amount; }
+  return cents(n + [...once.values()].reduce((a, b) => a + b, 0));
+};
+
+/**
+ * all: start-picks.js candidates(), each points row with its `plan` (start-core.js plans[]).
+ * o: { years, every, budget, w, seed, passed: Set of hunt keys, linesOf(F, res) → the hunt's cost lines, or null }
+ * → { rows: [{ t, hunt, why, points, shot, build: [plan], cost }], hunts, states, animals, total, tracks }
+ *   hunt: null in a year to build points only. shot: a long-shot random draw to try, { row, lost }.
+ */
+export function planYears(all, { years = 20, every = 1, budget = null, w = {}, seed = 1, passed = new Set(), picked = [], linesOf }) {
+  const pool = all.filter((r) => !passed.has(r.F.key) && passes(r, w) === true && r.total !== null && (!budget || r.total <= budget)
+    // ADF&G requires a guide for a nonresident's brown bear, Dall sheep and goat, and no agency prints that price.
+    && !(r.fit && r.fit.group === 'party')
+    && !(r.F.slug === 'alaska' && r.res === 'nonresident' && ['bear', 'bighorn sheep', 'mountain goat'].includes(r.F.group)));
+  quality(pool, w);
+  for (const r of pool) r.worth = r.quality + 0.12 * spin(seed, r.F.key) - (SMALL.has(r.F.group) && !picked.includes(r.F.group) ? 0.15 : 0);
+  const sameKind = (r) => `${r.F.slug}|${r.F.group}`;
+  const huntLines = (r) => (linesOf(r.F, r.res) || []).filter((l) => !l.owned).map((l) => ({ cost_id: l.cost_id, amount: l.amount, shared: l.item === 'license' && !l.species && !!l.once_per_year }));
+
+  /* 1. the points to build */
+  const tracks = new Map();
+  const spendable = budget ? budget * 0.5 : Infinity; // the rest is left for the hunt itself
+  const waitingOf = (list) => yearSum(list.flatMap((x) => x.plan.waiting));
+  // Every held hunt must still fit the budget in its own year, with the other points being bought.
+  const payable = (list, held) => !budget || (waitingOf(list) <= spendable && held.every((r) => yearSum([...huntLines(r), ...list.filter((x) => x.plan.key !== r.plan.key).flatMap((x) => x.plan.waiting)]) <= budget));
+  // Utah lets a resident apply for one of deer, elk and pronghorn, and one of the once-in-a-lifetime animals, a year.
+  const oneOf = (r) => (r.F.slug === 'utah' && r.res === 'resident' ? (ONCE.has(r.F.group) ? 'once' : ['deer', 'elk', 'pronghorn'].includes(r.F.group) ? 'limited' : null) : null);
+  const open = new Map(); // points plan → its hunts with a level
+  for (const r of pool) {
+    if (r.way !== 'points' || !r.plan || !r.plan.waiting || needOf(r) === null) continue;
+    r.at = Math.max(0, Math.ceil((needOf(r) - (r.held || 0)) / (r.plan.sys.perYear || 1)));
+    if (isNum(r.plan.sys.cap) && needOf(r) > r.plan.sys.cap) continue;
+    if (r.at < years) { if (!open.has(r.plan.key)) open.set(r.plan.key, []); open.get(r.plan.key).push(r); }
+  }
+  const slots = new Map(); // year → the hunt held for it
+  const isHuntYear = (t) => t % every === 0;
+  const freeFrom = (t) => { for (let y = t; y < years; y++) if (isHuntYear(y) && !slots.has(y)) return y; return null; };
+  const take = (band, [lo, hi]) => {
+    const best = [];
+    for (const [key, rows] of open) {
+      if (tracks.has(key)) continue;
+      const mine = rows.filter((r) => r.at >= lo && r.at <= hi).sort((a, b) => b.worth - a.worth)[0];
+      if (mine) best.push(mine);
+    }
+    for (let n = 0; n < TRACKS[band]; n++) {
+      const got = [...tracks.values()];
+      const score = (r) => r.worth - 0.2 * got.filter((x) => x.plan.group === r.F.group).length - 0.12 * got.filter((x) => x.plan.slug === r.F.slug).length;
+      const next = best.filter((r) => !tracks.has(r.plan.key) && !(oneOf(r) && got.some((x) => x.one === oneOf(r))) && payable([...got, r], [...slots.values(), ...(band === 'short' ? [] : [r])])).sort((a, b) => score(b) - score(a))[0];
+      if (!next) return;
+      const y = freeFrom(next.at);
+      if (y === null) { best.splice(best.indexOf(next), 1); n -= 1; continue; }
+      tracks.set(next.plan.key, { key: next.plan.key, one: oneOf(next), plan: next.plan, sys: next.plan.sys, held: next.held || 0, from: null, until: band === 'short' ? null : y, stop: null });
+      if (band !== 'short') slots.set(y, next);
+    }
+  };
+  take('long', [11, years - 1]);
+  take('medium', [5, 10]);
+  take('short', [0, 4]);
+
+  /* 2 and 3. year by year */
+  const used = new Set([...slots.values()].map((r) => r.F.key));
+  const last = new Map(); // state, animal and state|animal → the year last hunted
+  const barred = new Map(); // state|animal → first year open again, by the state's waiting period
+  const ago = (k, t) => (last.has(k) ? t - last.get(k) : Infinity);
+  const coming = (k, t) => Math.min(Infinity, ...[...slots].filter(([y, r]) => y > t && sameKind(r) === k).map(([y]) => y - t));
+  const out = [];
+  const shots = new Set();
+  const tried = new Map(); // state|animal → long shots so far
+  const paying = (t, but = null) => [...tracks.values()].filter((x) => x.key !== but && (x.stop === null || t < x.stop));
+  const bar = (r, t) => (ONCE.has(r.F.group) ? Infinity : r.F.wait > 0 ? t + r.F.wait + 1 : 0);
+  const costWith = (r, t) => yearSum([...(r ? huntLines(r) : []), ...paying(t, r && r.plan ? r.plan.key : null).flatMap((x) => x.plan.waiting)]);
+  for (let t = 0; t < years; t++) {
+    let hunt = null;
+    if (isHuntYear(t)) {
+      const held = slots.get(t);
+      if (held) hunt = held;
+      else {
+        let top = -Infinity;
+        for (const r of pool) {
+          if (used.has(r.F.key)) continue;
+          const kind = sameKind(r);
+          if ((barred.get(kind) || 0) > t || [...slots].some(([y, x]) => y > t && sameKind(x) === kind && y < bar(r, t))) continue;
+          let use = 0;
+          if (r.way === 'points') {
+            const x = r.plan && tracks.get(r.plan.key);
+            if (!x || x.until !== null || (x.stop !== null && t >= x.stop) || needOf(r) === null) continue;
+            const have = pointsAt(x, t);
+            if (have < needOf(r) || needOf(r) < have * 0.6) continue; // not reached, or a waste of the points held
+            use = 0.15;
+          } else if (r.way === 'random' && !(r.fit && isNum(r.fit.pct) && r.fit.pct >= COUNT_ON && !r.fit.few)) continue;
+          // Variety: not the same trip again soon, and not just before one that is being held for.
+          const score = r.worth + use - Math.max(0, 0.6 - 0.1 * ago(kind, t)) - Math.max(0, 0.24 - 0.08 * ago(r.F.slug, t)) - Math.max(0, 0.24 - 0.08 * ago(r.F.group, t)) - (coming(kind, t) <= 2 ? 0.2 : 0);
+          if (score <= top || (budget && costWith(r, t) > budget)) continue;
+          top = score;
+          hunt = r;
+        }
+      }
+    }
+    const cost = costWith(hunt, t);
+    const track = hunt && hunt.way === 'points' ? tracks.get(hunt.plan.key) : null;
+    const points = track ? pointsAt(track, t) : null;
+    const build = paying(t, track ? track.key : null).map((x) => x.plan);
+    // One long shot a year, from what the budget leaves: a random draw, by what is lost when it isn't drawn.
+    let shot = null;
+    for (const r of pool) {
+      if (r.way !== 'random' || used.has(r.F.key) || shots.has(r.F.key) || (hunt && hunt.F.slug === r.F.slug) || (barred.get(sameKind(r)) || 0) > t || !isNum(r.lost) || (r.fit && isNum(r.fit.pct) && r.fit.pct >= COUNT_ON)) continue;
+      if (budget && cost + r.lost > budget) continue;
+      const s = r.worth - 0.3 * (tried.get(sameKind(r)) || 0) + 0.2 * spin(seed + t, sameKind(r));
+      if (!shot || s > shot.s) shot = { s, r };
+    }
+    if (shot) { shots.add(shot.r.F.key); tried.set(sameKind(shot.r), (tried.get(sameKind(shot.r)) || 0) + 1); }
+    if (hunt) {
+      const kind = sameKind(hunt);
+      used.add(hunt.F.key);
+      for (const k of [kind, hunt.F.slug, hunt.F.group]) last.set(k, t);
+      if (bar(hunt, t)) barred.set(kind, bar(hunt, t));
+      if (track) {
+        // The points go back to zero. A long hold is done; a short one starts again unless the state makes hunters wait.
+        if (track.until !== null || bar(hunt, t)) track.stop = t + 1;
+        track.from = t + 1;
+      }
+    }
+    out.push({ t, hunt, points, build, shot: shot ? shot.r : null, cost });
+  }
+  const hunts = out.filter((y) => y.hunt);
+  return {
+    rows: out, hunts: hunts.length, total: cents(out.reduce((n, y) => n + y.cost, 0)), tracks: [...tracks.values()].map((x) => x.plan),
+    states: new Set(hunts.map((y) => y.hunt.F.slug)).size, animals: new Set(hunts.map((y) => y.hunt.F.group)).size,
+  };
+}

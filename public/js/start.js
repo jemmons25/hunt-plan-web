@@ -12,6 +12,7 @@ import { AREAS, RATES, SEXES, WANTS, candidates, emptyWants, fittingHunts, level
 import { licenseLabel, sharedBalance } from './point-types.js';
 import { closedTo, pointsFor, systemOf } from './finder-fit.js';
 import { getYoursFor } from './points-links.js';
+import { planYears } from './start-years.js';
 import { SPANS, addOn, bandOf, forAnyone, affords, answersQuery, emptyAnswers, lifetime, plansIn, readAnswers, sortHunts } from './start-core.js';
 
 const root = document.getElementById('start');
@@ -27,6 +28,10 @@ const HEAD = {
 };
 const TOP = 5;
 const PICKS = 8;
+const PLAN_YEARS = 20;
+const EVERY = { 1: 'Every year', 2: 'Every 2 years', 3: 'Every 3 years', 5: 'Every 5 years' };
+const K_PASS = 'hp_start_passed'; // hunts this visitor passed on: { key: code }
+const K_SEED = 'hp_start_seed'; // this browser's own number, so two hunters alike aren't both sent to the same hunts
 
 if (root) init();
 
@@ -50,6 +55,13 @@ function init() {
   let w = emptyWants(); // what matters most
   let more = {}; // how many suggestions each list shows
   let picks = null; // the hunts to suggest from
+  let linesOf = null; // a hunt's cost lines
+  let every = 1; // hunt every so many years, in the 20-year plan
+  const kept = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+  const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private window: kept for this page only */ } };
+  let passed = new Map(Object.entries(kept(K_PASS) || {}));
+  let seed = Number.isInteger(kept(K_SEED)) ? kept(K_SEED) : Math.floor(Math.random() * 1e9);
+  keep(K_SEED, seed);
   let all = {}; // sections that show what is over the budget
 
   const pickedStates = () => (a.states.length ? a.states : known.states);
@@ -203,6 +215,7 @@ function init() {
     model.held = Object.keys(who.held).length > 0 || !!who.pts;
     // Points are what was entered; an empty box is "not entered" here, though the plans below count it from 0.
     picks = candidates(model, { fit: ctx.fit, paid: ctx.paid, held: (F) => pointsFor(F, { held: who.held, pts: who.pts }, residency(F.slug)), cost: model.costOf });
+    linesOf = (F, res) => (model.costOf(F, res) || {}).lines;
     more = { near: PICKS, fit: PICKS };
     years = { medium: SPANS.medium.start, long: SPANS.long.start };
     open = new Set(); price = {}; all = {};
@@ -210,12 +223,14 @@ function init() {
       ${model.failed.length ? `<p class="hf-notice hf-notice-error">Could not load ${esc(model.failed.map((s) => bySlug[s].name).join(', '))}. <button type="button" class="hp-link-btn" data-again>Try again</button></p>` : ''}
       ${!table ? '<p class="hf-notice hf-notice-error">The yearly point prices could not be loaded, so points plans have no cost below. Reload the page to try again.</p>' : ''}
       <section class="st-picks" aria-labelledby="st-picks-h"></section>
+      <section class="st-picks st-twenty" aria-labelledby="st-twenty-h"></section>
       <h3 class="st-plans-h">Your short, medium and long plans</h3>
       ${['short', 'medium', 'long'].map((b) => `<details class="st-band" data-band="${b}"${!a.when || a.when === b ? ' open' : ''}><summary><h3>${esc(HEAD[b][0])}</h3><p>${esc(HEAD[b][1])}</p></summary><div class="st-body"></div></details>`).join('')}
       <div class="st-notes">${notes()}</div>`;
     const again = root.querySelector('[data-again]');
     if (again) again.addEventListener('click', () => drawResults(true));
     drawPicks();
+    drawYears();
     for (const b of ['short', 'medium', 'long']) drawBand(b);
   }
 
@@ -263,8 +278,11 @@ function init() {
     const t = r.trophy || trophyOf(F, r.P, r.res);
     const next = nextDeadline(F, r.res, today);
     const facts = [successOf(r.P) !== null ? `<b>${successOf(r.P)}%</b> success` : '', t ? esc(t.words) : '', publicOf(r.P) !== null ? `<b>${publicOf(r.P)}%</b> public land` : '', F.tags.total !== null ? plural(F.tags.total, 'tag') : '', next ? `Apply by ${esc(fmtDate(next.close))}` : ''].filter(Boolean);
-    return `<li><div class="st-main"><a class="hp-code" href="${esc(hrefOf(F))}">${esc(F.code)}</a> <b>${esc(bySlug[F.slug].name)} ${esc(F.group)}${F.name === F.code ? '' : `: ${esc(F.name)}`}</b><span class="st-sub">${esc([units(F), F.weaponText && cap(F.weaponText)].filter(Boolean).join('. '))}</span><span class="st-why">${esc(drawWords(r))}.</span><span class="st-figs">${facts.map((x) => `<span>${x}</span>`).join('')}</span></div><div class="st-cost"><b>${r.total === null ? 'Price not listed' : esc(dollars(r.total))}</b><span>${r.total === null ? '' : 'the year you hunt'}</span></div></li>`;
+    return `<li><div class="st-main"><a class="hp-code" href="${esc(hrefOf(F))}">${esc(F.code)}</a> <b>${esc(bySlug[F.slug].name)} ${esc(F.group)}${F.name === F.code ? '' : `: ${esc(F.name)}`}</b><span class="st-sub">${esc([units(F), F.weaponText && cap(F.weaponText)].filter(Boolean).join('. '))}</span><span class="st-why">${esc(drawWords(r))}.</span><span class="st-figs">${facts.map((x) => `<span>${x}</span>`).join('')}</span></div><div class="st-cost"><b>${r.total === null ? 'Price not listed' : esc(dollars(r.total))}</b><span>${r.total === null ? '' : 'the year you hunt'}</span>${passButton(F)}</div></li>`;
   }
+  const passButton = (F) => `<button type="button" class="hp-link-btn st-pass" data-pass="${esc(F.key)}" data-code="${esc(F.code)}">Not for me<span class="visually-hidden">: ${esc(F.code)}</span></button>`;
+  /** The hunts not passed on. */
+  const left = () => picks.filter((r) => !passed.has(r.F.key));
   const pickList = (key, found) => `<ul class="st-rows">${found.rows.slice(0, more[key]).map(pickRow).join('')}</ul>${found.rows.length > more[key] ? `<p class="st-over"><button type="button" class="btn btn-sm hp-btn-quiet" data-more="${key}">Show ${Math.min(PICKS, found.rows.length - more[key])} more of ${fmtNum(found.rows.length)}</button></p>` : ''}${found.over ? `<p class="small">${plural(found.over, 'hunt is', 'hunts are')} left out because the year you hunt costs more than ${esc(dollars(a.budget))}.</p>` : ''}`;
 
   /** The questions about what matters. A Pro answer is shown and marked, but can't be picked without it. */
@@ -283,6 +301,7 @@ function init() {
 
   function drawPicks(focus = false) {
     const el = root.querySelector('.st-picks');
+    const picks = left();
     // An answer that needs Pro, in a link opened without it.
     if (!model.pro.length) w = { want: w.want && !WANTS[w.want][2] ? w.want : '', bag: w.bag, area: '', rate: '' };
     const near = nearHunts(picks, { budget: a.budget });
@@ -311,8 +330,56 @@ function init() {
       history.pushState(null, '', query({ show: '1', ...wants() }));
       more.fit = PICKS;
       drawPicks(true);
+      drawYears();
     });
     if (focus) { const h = el.querySelector('[data-fit]'); if (h) { h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'start' }); } }
+  }
+
+  /* ---------------------------------------------- the next 20 years -- */
+
+  function drawYears(focus = '') {
+    const el = root.querySelector('.st-twenty');
+    const first = Number(today.slice(0, 4)) + (Number(today.slice(5, 7)) > 7 ? 1 : 0); // most big game draws close by summer
+    const Y = planYears(left(), { years: PLAN_YEARS, every, budget: a.budget, w, seed, picked: a.species, linesOf });
+    const pro = model.pro.length > 0;
+    const why = (y) => {
+      const r = y.hunt;
+      if (r.way === 'open') return 'No drawing: buy the license and tag';
+      if (r.way === 'random') return `Random draw: ${r.fit.pct}% drew last time`;
+      const x = r.fit;
+      return `You would have ${plural(y.points, 'point')}. ${levelWords(x, null)}`;
+    };
+    const figs = (r) => [successOf(r.P) !== null ? `<b>${successOf(r.P)}%</b> success` : '', w.want === 'trophy' && r.trophyFig ? esc(r.trophyFig.words) : '', publicOf(r.P) !== null ? `<b>${publicOf(r.P)}%</b> public land` : ''].filter(Boolean);
+    const build = (ps) => (ps.length ? `<span class="st-sub">${every > 1 ? 'Buy' : 'Also buy'} points: ${esc(ps.map(nameOf).join(', '))}</span>` : '');
+    const shot = (r) => (r ? `<span class="st-sub">Long shot to add: <a href="${esc(hrefOf(r.F))}">${esc(r.F.code)}</a> ${esc(bySlug[r.F.slug].name)} ${esc(r.F.group)}. ${r.fit && isFinite(r.fit.pct ?? NaN) ? `${r.fit.pct}% drew last time` : 'Random draw'}. ${esc(dollars(r.lost))} if you don’t draw</span>` : '');
+    const row = (y) => {
+      const r = y.hunt;
+      const main = r ? `<a class="hp-code" href="${esc(hrefOf(r.F))}">${esc(r.F.code)}</a> <b>${esc(bySlug[r.F.slug].name)} ${esc(r.F.group)}${r.F.name === r.F.code ? '' : `: ${esc(r.F.name)}`}</b><span class="st-sub">${esc([units(r.F), r.F.weaponText && cap(r.F.weaponText)].filter(Boolean).join('. '))}</span><span class="st-why">${esc(why(y))}.</span><span class="st-figs">${figs(r).map((x) => `<span>${x}</span>`).join('')}</span>` : `<b>${y.build.length ? 'Build points' : every > 1 && y.t % every ? 'Year off' : 'Open year'}</b>${y.build.length || (every > 1 && y.t % every) ? '' : '<span class="st-sub">No other hunt here fits your answers this year.</span>'}`;
+      return `<li><div class="st-yr"><b>${first + y.t}</b><span>Year ${y.t + 1}</span></div><div class="st-main">${main}${build(y.build)}${shot(y.shot)}</div><div class="st-cost"><b>${esc(dollars(y.cost))}</b><span>this year</span>${r ? passButton(r.F) : ''}</div></li>`;
+    };
+    const head = `<h3 id="st-twenty-h" tabindex="-1">Your next ${PLAN_YEARS} years</h3><p>Made from your points, budget, home state and what matters to you. No hunt comes up twice.</p>
+      <div class="st-tools"><label for="st-every">How often do you want to hunt?</label><select id="st-every">${Object.entries(EVERY).map(([v, t]) => `<option value="${v}"${Number(v) === every ? ' selected' : ''}>${t}</option>`).join('')}</select><button type="button" class="btn btn-sm hp-btn-quiet" data-mix>Show me a different plan</button></div>`;
+    const back = passed.size ? `<p class="small">You passed on ${plural(passed.size, 'hunt')}. <button type="button" class="hp-link-btn" data-restore>Bring ${passed.size === 1 ? 'it' : 'them'} back</button></p>` : '';
+    const some = pro && model.pro.length < pickedStates().length ? `<p class="small">Points hunts come from the states in your Pro plan: ${esc(model.pro.map((s) => bySlug[s].name).join(', '))}.</p>` : '';
+    const none = pickedStates().includes('washington') && model.pro.includes('washington') ? '<p class="small">Washington’s draw results aren’t loaded, so its points hunts can’t be placed in a year.</p>' : '';
+    el.innerHTML = `${head}${pro ? '' : lock('points hunts in your plan, placed in the year your points reach them')}${pro ? '' : '<p class="small">Without Pro, this plan uses hunts with no drawing.</p>'}${some}${none}
+      ${Y.hunts ? `<p class="st-total"><b>${plural(Y.hunts, 'hunt')}</b> in <b>${plural(Y.states, 'state')}</b> for <b>${esc(dollars(Y.total))}</b> over ${PLAN_YEARS} years, long shots not counted.</p><ol class="st-rows st-year-list">${Y.rows.map(row).join('')}</ol>` : '<p class="st-none">No hunts here fit your answers. Try a higher budget, more states or “Any area”.</p>'}${back}
+      <p class="small">This is a plan, not a promise. It uses the last draw and today’s prices. Many hunts take more points every few years, so a points hunt can come later than shown. Come back after each year’s draw, update your points and it is worked out again. Private-land-only hunts are left out. Check each year in the <a href="/plan/">Application Planner</a> before you apply.</p>`;
+    if (focus) (el.querySelector(focus) || el.querySelector('h3')).focus({ preventScroll: focus !== 'h3' });
+  }
+
+  function pass(b) {
+    const inYears = !!b.closest('.st-twenty');
+    const list = b.closest('ul, ol');
+    const at = [...list.children].indexOf(b.closest('li'));
+    const nth = [...root.querySelectorAll('.st-picks ul.st-rows')].indexOf(list);
+    passed.set(b.dataset.pass, b.dataset.code);
+    keep(K_PASS, Object.fromEntries(passed));
+    drawPicks();
+    drawYears();
+    const now = inYears ? root.querySelector('.st-year-list') : root.querySelectorAll('.st-picks ul.st-rows')[nth];
+    const next = now && now.children[at] && now.children[at].querySelector('a, button');
+    (next || root.querySelector('#st-twenty-h')).focus();
   }
 
   /** "Arizona elk", with the agency's category where the state keeps points by category. */
@@ -383,6 +450,17 @@ function init() {
     const link = (key === 'near' ? lists[0] : lists[lists.length - 1]).children[at];
     if (link) link.querySelector('a').focus();
   });
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-pass], [data-mix], [data-restore]');
+    if (!b) return;
+    if (b.dataset.pass) { pass(b); return; }
+    if ('mix' in b.dataset) { seed = (seed + 7919) % 1e9; keep(K_SEED, seed); drawYears('[data-mix]'); return; }
+    passed = new Map();
+    keep(K_PASS, {});
+    drawPicks();
+    drawYears('h3');
+  });
+  root.addEventListener('change', (e) => { if (e.target.id === 'st-every') { every = Number(e.target.value); drawYears('#st-every'); } });
   root.addEventListener('click', (e) => { const b = e.target.closest('[data-all]'); if (b) { all[b.dataset.all] = true; drawBand(b.dataset.all); root.querySelector(`[data-band="${b.dataset.all}"] summary`).focus(); } });
   root.addEventListener('input', (e) => {
     const band = e.target.dataset && e.target.dataset.years;

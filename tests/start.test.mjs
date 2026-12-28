@@ -11,6 +11,7 @@ registerHooks({ resolve: (s, c, next) => next(s.startsWith('/engine/') ? pathToF
 const { fromAppHunt, statePool } = await import('../public/js/finder-core.js');
 const S = await import('../public/js/start-core.js');
 const P = await import('../public/js/start-picks.js');
+const Y = await import('../public/js/start-years.js');
 const { YEARLY, checkYearly } = await import('../src/point-costs.mjs');
 
 const TODAY = '2026-12-28';
@@ -178,4 +179,70 @@ test('every state suggests hunts with a code and a price from free data alone', 
     assert.ok(found.rows.length > 5 && found.rows.every((r) => r.F.code && r.total > 0), slug);
     assert.deepEqual(P.nearHunts(rows).rows, []);
   }
+});
+
+/* --------------------------------------------------------- next 20 years -- */
+
+// Every hunt of the free data with a made-up draw level, so the rules can be checked on real codes and real prices.
+const levels = (F) => { const n = Math.floor(Y.spin(5, F.key) * 24); return n > 21 ? null : n; };
+const hunter = ({ slugs = SLUGS, species = [], home = '', held = 0 } = {}) => {
+  const res = (s) => (home === s ? 'resident' : 'nonresident');
+  const m = S.sortHunts({ loaded: new Map(slugs.map((s) => [s, loaded.get(s)])), docs, table: YEARLY, species, residency: res, today: TODAY });
+  const fit = (F) => ({ need: levels(F), needKind: 'half', pct: levels(F) === null ? null : 60 - levels(F) * 2, years: levels(F), group: 'x' });
+  return { rows: P.candidates(m, { fit, paid: () => null, held: () => held, cost: m.costOf }), linesOf: (F, r) => (m.costOf(F, r) || {}).lines };
+};
+
+test('20 years: no hunt twice, never over the budget, points reached before a hunt and spent by it, sums that add up', { skip }, () => {
+  let points = 0;
+  for (const who of [{}, { home: 'utah', held: 3 }, { slugs: ['arizona', 'colorado', 'wyoming'], species: ['elk', 'deer'], held: 7 }, { home: 'oregon', held: 12 }]) {
+    const { rows, linesOf } = hunter(who);
+    for (const budget of [null, 400, 1000, 2500]) for (const every of [1, 3]) for (const seed of [1, 2]) {
+      const plan = Y.planYears(rows, { budget, every, seed, w: P.emptyWants(), linesOf });
+      const say = JSON.stringify({ who, budget, every, seed });
+      const hunts = plan.rows.filter((y) => y.hunt);
+      assert.equal(plan.rows.length, 20);
+      assert.equal(new Set(hunts.map((y) => y.hunt.F.key)).size, hunts.length, `a hunt came up twice ${say}`);
+      assert.ok(hunts.every((y) => y.t % every === 0), say);
+      assert.ok(!budget || plan.rows.every((y) => y.cost <= budget), `over budget ${say}`);
+      assert.ok(Math.abs(plan.rows.reduce((n, y) => n + y.cost, 0) - plan.total) < 0.01, say);
+      const held = new Map();
+      for (const y of plan.rows) {
+        const key = y.hunt && y.hunt.plan && y.hunt.plan.key;
+        if (key) {
+          points += 1;
+          assert.equal(y.points, Math.min(held.get(key) ?? y.hunt.held, y.hunt.plan.sys.cap ?? Infinity), `points ${say}`);
+          assert.ok(y.points >= y.hunt.fit.need, `not enough points ${say}`);
+          held.set(key, 0);
+        }
+        // The year's cost, added up again from the fee files: the hunt, the points, and each state license once.
+        const once = new Set();
+        let sum = 0;
+        const add = (l, shared) => { if (shared && once.has(l.cost_id)) return; if (shared) once.add(l.cost_id); sum += l.amount; };
+        for (const l of y.hunt ? linesOf(y.hunt.F, y.hunt.res) : []) add(l, l.item === 'license' && !l.species && l.once_per_year);
+        for (const p of y.build) for (const l of p.waiting) add(l, l.shared);
+        assert.ok(Math.abs(sum - y.cost) < 0.01, `cost ${sum} ${y.cost} ${say}`);
+        for (const p of y.build) { assert.notEqual(p.key, key); held.set(p.key, (held.get(p.key) ?? (who.held || 0)) + (p.sys.perYear || 1)); }
+        if (y.shot) assert.ok(y.shot.way === 'random' && !(y.hunt && y.hunt.F.slug === y.shot.F.slug), say);
+      }
+    }
+  }
+  assert.ok(points > 40, `only ${points} points hunts planned`);
+});
+
+test('20 years: answers and passes change the plan, and the same hunter gets the same plan', { skip }, () => {
+  const { rows, linesOf } = hunter();
+  const go = (o) => Y.planYears(rows, { w: P.emptyWants(), linesOf, ...o }).rows.map((y) => (y.hunt ? y.hunt.F.key : ''));
+  const one = go({ seed: 1 });
+  assert.deepEqual(go({ seed: 1 }), one);
+  assert.notDeepEqual(go({ seed: 2 }), one);
+  assert.notDeepEqual(go({ seed: 1, budget: 600 }), one);
+  assert.ok(!go({ seed: 1, passed: new Set([one[0]]) }).includes(one[0]));
+  const near = hunter({ held: 9 });
+  assert.notDeepEqual(Y.planYears(near.rows, { w: P.emptyWants(), linesOf: near.linesOf, seed: 1 }).rows.map((y) => (y.hunt ? y.hunt.F.key : '')), one);
+});
+
+test('hunts only some hunters may use, and private-land-only hunts, are never suggested', { skip }, () => {
+  const { rows } = hunter();
+  const bad = rows.filter((r) => r.F.privateOnly === true || /mobility|military only|PTHFV|guided nonresidents/i.test((r.F.limits || []).join(' ')));
+  assert.deepEqual(bad.map((r) => r.F.code), []);
 });

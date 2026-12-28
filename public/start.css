@@ -94,7 +94,20 @@
 .st-want fieldset { border: 0; margin: 0 0 18px; padding: 0; min-width: 0; }
 .st-want legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
 .st-pick:has(:disabled) { background: var(--soft); border-style: dashed; cursor: default; color: var(--muted); }
+.st-pass { font-size: .88rem; min-height: 32px; }
+.st-yr { flex: none; width: 62px; }
+.st-yr b { display: block; font: 700 1.15rem var(--font-head); }
+.st-yr span { font-size: .82rem; color: var(--muted); }
+.st-year-list { list-style: none; padding: 0; }
+.st-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0; }
+.st-tools label { margin: 0; font-weight: 600; }
+.st-tools select { width: auto; min-height: 44px; }
+.st-total { font-size: 1.05rem; }
+.st-twenty h3:focus { outline: none; }
 @media (max-width: 560px) {
+  .st-yr { width: auto; }
+  .st-yr b { display: inline; margin-right: 8px; }
+  .st-pass { margin-left: 12px; }
   .st-picks { padding: 16px 14px; }
   .st-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .st-wide { grid-template-columns: minmax(0, 1fr); }

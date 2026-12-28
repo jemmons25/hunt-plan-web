@@ -98,14 +98,17 @@ export function mixed(rows, each = 3) {
     .sort((a, b) => a.round - b.round || a.i - b.i).map((x) => x.r);
 }
 
+/** Good on private land only: no use without a landowner's yes, so never suggested. */
+export const privateLand = (F) => F.privateOnly === true || (F.limits || []).some((t) => /private land/i.test(t));
+
 /**
- * The hunts to choose from: the ones start-core.js sortHunts() kept, each once.
+ * The hunts to choose from: the ones start-core.js sortHunts() kept, each once, without private-land-only hunts.
  *   ctx { fit(F), paid(F), held(F) → points or null, cost(F, res) → { total } | null }
  */
 export function candidates(model, ctx) {
   const rows = [];
   for (const g of [...model.now, ...model.plans]) {
-    for (const F of g.hunts) rows.push({ F, res: g.res, way: g.way || 'points', fit: ctx.fit(F), P: ctx.paid(F), held: g.way ? null : ctx.held(F), total: (ctx.cost(F, g.res) || {}).total ?? null });
+    for (const F of g.hunts) if (!privateLand(F)) rows.push({ plan: g.way ? null : g, F, res: g.res, way: g.way || 'points', fit: ctx.fit(F), P: ctx.paid(F), held: g.way ? null : ctx.held(F), total: (ctx.cost(F, g.res) || {}).total ?? null, lost: (ctx.cost(F, g.res) || {}).lostIfNotDrawn ?? null });
   }
   return rows;
 }
@@ -121,6 +124,15 @@ export function nearHunts(rows, { budget = null } = {}) {
   return { rows: mixed(ok), over: near.length - ok.length };
 }
 
+/** Does a hunt pass the area, success and male or antlerless answers? true, false, or null = the agency gives no figure. */
+export function passes(r, w) {
+  if (w.bag && (w.bag === 'male' ? r.F.bag !== 'male' && r.F.bag !== 'either' : r.F.bag !== 'female')) return false;
+  const area = inArea(w.area, r.P, r.res);
+  const success = successOf(r.P);
+  if (area === false || (w.rate && success !== null && success < Number(w.rate))) return false;
+  return area === null || (w.rate && success === null) ? null : true;
+}
+
 /**
  * Hunts that fit the answers, best first: { rows, over, blank } (blank = no figure from the agency for what was asked).
  * `bands` = the years picked: a hunt whose points take longer (or aren't known) is left out when one is.
@@ -129,14 +141,12 @@ export function fittingHunts(all, w, { budget = null, when = '', bandOf } = {}) 
   let blank = 0;
   const keep = [];
   for (const r of all) {
-    if (w.bag && (w.bag === 'male' ? r.F.bag !== 'male' && r.F.bag !== 'either' : r.F.bag !== 'female')) continue;
-    const area = inArea(w.area, r.P, r.res);
-    if (area === false) continue;
+    const fits = passes(r, w);
+    if (fits === false) continue;
     const success = successOf(r.P);
-    if (w.rate && success !== null && success < Number(w.rate)) continue;
     // Without Pro a hunt's years aren't known, so any points hunt can be a medium or long one.
     if (when && (r.way !== 'points' ? when !== 'short' : r.fit ? bandOf(r.fit.years) !== when : when === 'short')) continue;
-    if (area === null || (w.rate && success === null)) { blank += 1; continue; }
+    if (fits === null) { blank += 1; continue; }
     const row = { ...r, success, trophy: w.want === 'trophy' ? trophyOf(r.F, r.P, r.res) : null };
     if (w.want === 'success') {
       const n = figures(r.P && r.P.report('hunters', r.res));
