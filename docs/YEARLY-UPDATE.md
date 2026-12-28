@@ -37,7 +37,7 @@ The agency’s own page says when a file comes out. We only write down a release
 - [ ] **Draw results**, after the drawing. Residents and nonresidents each from their own table.
 - [ ] **Harvest report**, when it comes out. It is about last season, so keep its own year. The five-year lines behind
   "Harvest by year" are read in the app repo (`state-data/_harvest_history/README.md`: Wyoming, Montana, Idaho, Nevada,
-  Washington, Alaska, Utah); after a state renumbers or redraws, check its rule in `src/harvest-history.mjs`.
+  Washington, Alaska, Utah, Oregon, California); after a state renumbers or redraws, check its rule in `src/harvest-history.mjs`.
 - [ ] **Rules.** Weapons, youth, residency, points, reporting.
 - [ ] **Maps.** Did any unit line change?
 - [ ] Every table read twice, by two separate reads.

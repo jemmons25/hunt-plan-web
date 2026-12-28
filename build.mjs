@@ -266,7 +266,7 @@ async function emitData(out) {
     console.warn(`warning: src/data.mjs failed to load (${e.message}); hunt data skipped`);
   }
   const { getAdapter } = await import(pathToFileURL('engine/index.js').href);
-  const { withIdahoHarvestHistory } = await import(pathToFileURL('src/harvest-history.mjs').href);
+  const { withPackHarvestHistory } = await import(pathToFileURL('src/harvest-history.mjs').href);
   const { harvestHistory } = await import(pathToFileURL('src/western-data.mjs').href);
   const { applyAgencyUpdates } = await import(pathToFileURL('src/agency-updates.mjs').href);
   const reports = await import(pathToFileURL('src/finder-reports.mjs').href);
@@ -291,13 +291,13 @@ async function emitData(out) {
         const seen = new Map();
         const rows = [];
         const toolRows = [];
-        const history = state === 'idaho' ? harvestHistory(state) : null; // IDFG's harvest lines by year, on the paid record only
+        const history = harvestHistory(state); // the agency's harvest lines by year, on the paid record only
         for (const h of hunts) {
           const code = lib.slugify(h.huntCode);
           if (seen.has(code)) throw new Error(`emitData: ${state} ${year}: hunt codes "${seen.get(code)}" and "${h.huntCode}" share file name ${code}`);
           seen.set(code, h.huntCode);
           const table = adapter && typeof adapter.oddsTable === 'function' ? adapter.oddsTable(h) : null;
-          writeJson(join(out, '_data', state, String(year), 'hunts', `${code}.json`), { ...withIdahoHarvestHistory(h, history), ...(table ? { appOdds: table } : {}) });
+          writeJson(join(out, '_data', state, String(year), 'hunts', `${code}.json`), { ...withPackHarvestHistory(h, history), ...(table ? { appOdds: table } : {}) });
           const { details, ...top } = h;
           const row = { ...top };
           if (details && details.pointKey) row.pointKey = details.pointKey;

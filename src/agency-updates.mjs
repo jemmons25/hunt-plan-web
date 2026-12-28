@@ -97,12 +97,14 @@ function withHarvest(hunt, rows, source) {
   const surveyed = rows.every((r) => Number.isFinite(r.hunters)); // a survey's hunters; sheep and goat print tags
   const base = sum(rows, surveyed ? 'hunters' : 'tags');
   const taken = sum(rows, 'harvest');
-  // One line: the percent as printed. Several units: one figure for the whole hunt, from the lines' own counts.
-  const pct = !base ? null : rows.length === 1 ? rows[0].pct : Math.round((taken / base) * 100);
+  // One line, or only one with anyone on it: the percent as printed. Several units: one figure for the whole hunt, from
+  // the lines' own counts.
+  const used = rows.filter((r) => (surveyed ? r.hunters : r.tags) || r.harvest);
+  const pct = !base ? null : used.length === 1 ? used[0].pct : Math.round((taken / base) * 100);
   const over = pct !== null && pct > 100;
   const value = pct === null || over ? null : r2(pct / 100);
   const notes = [
-    rows.length > 1 ? `ODFW prints this hunt on ${rows.length} unit lines. The rate is worked out from them: ${taken} taken by ${base} hunters.` : '',
+    used.length > 1 ? `ODFW prints this hunt on ${rows.length} unit lines. The rate is worked out from them: ${taken} taken by ${base} hunters.` : '',
     !base ? 'ODFW’s report shows no hunters for this hunt in ${source.year}, so there is no rate.' : '',
     over ? 'ODFW prints more animals than tags for this hunt, so its percent is not used in searches.' : '',
     surveyed ? 'Hunter numbers are ODFW’s estimates from its mandatory harvest survey.' : 'ODFW prints the share of tags that took an animal.',

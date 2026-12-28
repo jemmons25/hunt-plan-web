@@ -3,17 +3,19 @@
 //
 // Agencies redraw areas and give old hunt numbers to new hunts, so a year is shown only when the report itself names
 // the same thing: same number and name (Washington), same number, area and weapon (Idaho), same number, name and
-// weapon (Utah), same hunt name, residency, weapon, units and season (Nevada), or an area whose name has not changed
-// (Wyoming). Alaska keeps its hunt numbers. Montana reports by district only. Every figure is the agency's own;
-// nothing is added up. The result is a paid feature, `harvest_by_year` (src/western-fields.mjs PAID_FEATURE_RE).
+// weapon (Utah), same hunt name, residency, weapon, units and season (Nevada), same number and name (Oregon), same code,
+// place, period and sex (California elk and pronghorn), or an area whose name has not changed (Wyoming). Alaska and
+// California's deer hunts keep their codes. Montana reports by district only. Every figure is the agency's own. Only
+// Oregon's are added up: a hunt printed on several unit lines gets one whole-hunt figure, as in the app. The result is a paid feature, `harvest_by_year` (src/western-fields.mjs PAID_FEATURE_RE).
 
 import { reportName } from './washington-harvest.mjs';
+import { startsOver } from './past-draw.mjs';
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const unit = (u) => String(u ?? '').replace(/^(GMU|Unit|Hunt Area)\s+/i, '').replace(/^0+(?=\d)/, '');
 const push = (m, k, v) => { if (m.has(k)) m.get(k).push(v); else m.set(k, [v]); };
-const MAX_AREAS = 40;
+const MAX_AREAS = 50;
 /** Montana's estimates come from a search tool: the file's own address only answers a form, so the tool's page is linked. */
 const MT_TOOL = 'https://myfwp.mt.gov/fwpPub/harvestReports';
 
@@ -30,11 +32,16 @@ export function historyIndex(doc) {
   return { st: doc.state, sources: doc.sources, byHunt, byArea, list };
 }
 
+const TAG_STATES = new Set(['OR', 'CA']);
 const RES_ORDER = { all: 0, R: 1, NR: 2, unknown: 3 };
 /** One report line as shown. A report that prints 0 hunters beside animals taken did not estimate hunters. */
 function row(r, index) {
   const hunters = isNum(r.hunters) && !(r.hunters === 0 && r.harvest > 0) ? r.hunters : null;
-  const out = { year: r.year, hunters, taken: isNum(r.harvest) ? r.harvest : null, success_pct: hunters && isNum(r.success_pct) ? r.success_pct : null };
+  // Oregon's sheep and goats and California print success per tag, not per hunter.
+  const perTag = TAG_STATES.has(index.st) && hunters === null;
+  const out = { year: r.year, hunters, taken: isNum(r.harvest) ? r.harvest : null, success_pct: (hunters || perTag) && isNum(r.success_pct) ? r.success_pct : null };
+  const tags = perTag && !r.group_rate ? r.tags_issued ?? (index.st === 'OR' ? r.permits : null) : null;
+  if (isNum(tags)) out.tags = tags;
   if (r.residency && r.residency !== 'all') out.residency = r.residency;
   return out;
 }
@@ -51,7 +58,93 @@ const sameAsNewest = (lines, same) => { if (!lines.length) return []; const k = 
 
 const KIND = { mule: 'mule deer', 'white-tailed': 'white-tailed deer', md: 'mule deer', wt: 'white-tailed deer' };
 
+// ---- Oregon
+
+const OR_SPECIES = { 'buck deer': 'deer', 'antlerless deer': 'deer', elk: 'elk', pronghorn: 'pronghorn', 'spring bear': 'black bear', 'bighorn sheep': 'bighorn sheep', 'rocky mountain goat': 'mountain goat' };
+// ODFW's spellings of one name over the years, its slips included ("Tiago", "Sixer", "Silves", "Scott Mtn", "Cooper Cr").
+const OR_WORD = { creek: 'cr', river: 'rvr', south: 's', fort: 'ft', mtns: 'mtn', buttes: 'butte', cascades: 'cascade', tiago: 'tioga', sixer: 'sixes', silves: 'silvies', scott: 'stott', cooper: 'copper', yout: 'youth' };
+const OR_DROP = new Set(['unit', 'lands', 'muzzleloader', 'muzzleloade']); // the weapon has a report of its own
+const orName = (s) => String(s || '').toLowerCase().replace(/^melrose - (?=n bank)/, '').replace(/^imnaha unit \((.*)\)$/, '$1')
+  .split(/[^a-z0-9]+/).map((w) => OR_WORD[w] || w).filter((w) => w && !OR_DROP.has(w)).join(' ');
+
+/** General seasons: what ODFW has called their lines in its reports → the season's name on the page. */
+const OR_GENERAL = {
+  'GEN-DEER-WEST': ['deer', [[/^(General Western Deer|Western General Rifle Deer|General Any Legal Weapon Western Oregon Tag)$/, '']]],
+  'GEN-DEER-ARCH': ['deer', [[/^Early Bow Deer$/, 'early season'], [/^Late Bow Deer$/, 'late season']]],
+  'GEN-ELK-WEST': ['elk', [[/Coast 1st Season|1st Coast Season/i, 'Coast first season'], [/Coast 2nd Season|2nd Coast Season/i, 'Coast second season'], [/West Cascade/, 'West Cascade season']]],
+  'GEN-ELK-ROCKY': ['elk', [[/Rocky Mtn/, 'second season']]],
+  'GEN-ELK-ARCH': ['elk', [[/^Western Elk Archery$/, ''], [/^Eastern Elk Archery$/, '']]],
+  'GEN-ELK-DAMAGE': ['elk', [[/^General Season Antlerless Elk Damage/, '']]],
+};
+
+/** One figure a year for the whole hunt: ODFW prints a line for each unit the hunt is open in. */
+function wholeHunt(lines) {
+  return [...new Set(lines.map((r) => r.year))].map((year) => {
+    const own = lines.filter((r) => r.year === year);
+    const hunted = own.filter((r) => r.hunters || r.permits || r.harvest);
+    if (own.length === 1 || hunted.length < 2) return hunted[0] || own[0];
+    const sum = (k) => own.reduce((s, r) => s + (r[k] || 0), 0);
+    const base = sum('hunters') || sum('permits');
+    return { ...own[0], hunters: own.some((r) => isNum(r.hunters)) ? sum('hunters') : undefined, permits: own.some((r) => isNum(r.permits)) ? sum('permits') : undefined, harvest: sum('harvest'), success_pct: base ? Math.round((sum('harvest') / base) * 100) : null, unitLines: own.length };
+  });
+}
+
+// ---- California elk and pronghorn: the parts of a hunt's name that make it the same hunt
+
+const caPlace = (s) => { const t = String(s || '').toLowerCase().replace(/\bn\/?ortheastern\b/, 'northeastern'); const z = /zone (\d)/.exec(t); return z ? `zone ${z[1]}` : (t.match(/[a-z]+/) || [''])[0]; };
+const caParts = (s) => {
+  const t = String(s || '').toLowerCase();
+  const sex = /either.?\s?sex/.test(t) ? 'either' : /antlerless/.test(t) ? 'antlerless' : /spike/.test(t) ? 'spike' : /\b(bull|buck)\b/.test(t) ? 'male' : '';
+  return [caPlace(t), sex, (/per(?:iod)? (\d+)/.exec(t) || [])[1] || '', /apprentice/.test(t), /archery/.test(t) && !/muzzle?l|muzzler/.test(t)];
+};
+/** Same place, sex, apprentice and archery words, and the same period where both names give one. */
+const caSame = (a, b) => { const x = caParts(a); const y = caParts(b); return x.every((v, i) => v === y[i] || (i === 2 && (!v || !y[i]))); };
+
 const RULES = {
+  OR(h, index) {
+    const general = OR_GENERAL[h.hunt_id];
+    if (general) {
+      const [species, seasons] = general;
+      const out = [];
+      for (const [re, label] of seasons) {
+        const units = new Map();
+        for (const r of index.list.get(species) || []) if (!r.hunt && r.area && re.test(r.name)) push(units, r.area, r);
+        for (const [u, lines] of units) if (lines.some((r) => r.year === 2025)) out.push(group(`${u}${label ? `, ${label}` : ''}`, lines, index));
+      }
+      return { note: 'ODFW’s general season lines by unit, estimated from its mandatory hunter survey. Hunters who also held a controlled hunt tag on the same season are on lines of their own and are not counted here.', groups: out };
+    }
+    const species = OR_SPECIES[h.species];
+    if (!species || h.startsOver) return null;
+    const linesOf = (code, name) => (index.byHunt.get(`${species}|${code}`) || []).filter((r) => orName(r.name) === orName(name));
+    const several = (lines) => (lines.some((r) => r.unitLines) ? ' Where ODFW prints a line for each unit the hunt is open in, the lines are added up and the rate is worked out from them.' : '');
+    const what = species === 'bighorn sheep' || species === 'mountain goat' ? 'ODFW’s lines for this hunt number and name. Success is per tag.' : 'ODFW’s lines for this hunt number and name, estimated from its mandatory hunter survey.';
+    const own = wholeHunt(linesOf(h.hunt_id, h.name));
+    if (own.length) return { note: what + several(own), groups: [group(`Hunt ${h.hunt_id}`, own, index)] };
+    // Eastern Oregon's deer hunts got new numbers and borders for 2026. ODFW's own table says which old hunts they overlap.
+    // Last year's line under that number is the old hunt; earlier years have to carry its name.
+    const former = (h.formerHunts || []).filter((x) => x.percentOverlap >= 50).map((x) => {
+      const last = (index.byHunt.get(`${species}|${x.oldHuntNumber}`) || []).find((r) => r.year === 2025);
+      return { x, name: last && last.name, lines: last ? wholeHunt(linesOf(x.oldHuntNumber, last.name)) : [] };
+    }).filter((x) => x.lines.length);
+    if (!former.length) return null;
+    return {
+      note: `This hunt has a new number and new borders since 2026, so it has no harvest of its own yet. These are ODFW’s lines for the former hunt${former.length > 1 ? 's' : ''} that its conversion table matches to this one at 50% overlap or more. The area may differ.${several(former.flatMap((x) => x.lines))}`,
+      groups: former.map(({ x, name, lines }) => group(`Former hunt ${x.oldHuntNumber}, ${name.replace('Cnake', 'Snake').replace('Chenimnus', 'Chesnimnus')} (${x.percentOverlap}% overlap)`, lines, index)),
+    };
+  },
+  CA(h, index) {
+    if (h.species === 'deer') {
+      const m = /^([BC])$|^D3-5$/.exec(h.hunt_id);
+      const codes = !m ? [h.hunt_id] : m[1] === 'B' ? ['B1', 'B2', 'B3', 'B4', 'B5', 'B6'] : m[1] === 'C' ? ['C1', 'C2', 'C3', 'C4'] : ['D3', 'D4', 'D5'];
+      return {
+        note: `CDFW’s lines for this ${m ? 'zone group' : 'zone or hunt code'}. “Taken” is CDFW’s estimate, which allows for hunters who did not report. ${m ? 'One tag is good in every zone of the group, so CDFW prints one success rate for the whole group, shown here on each zone.' : 'Success is per tag issued.'} CDFW’s hunting digest prints an earlier estimate, so its percent can differ.`,
+        groups: codes.map((c) => group(m ? `Zone ${c}` : `Hunt ${c}`, index.byHunt.get(`deer|${c}`) || [], index)),
+      };
+    }
+    if (h.species !== 'elk' && h.species !== 'pronghorn') return null;
+    const lines = (index.byHunt.get(`${h.species}|${h.hunt_id}`) || []).filter((r) => caSame(r.name, h.name));
+    return { note: `CDFW’s lines for the years when this hunt code had the same place and animal. “Taken” is what hunters reported, and success is per tag offered, used or not. CDFW’s printed reports stop at ${h.species === 'elk' ? 2022 : 2023}.`, groups: [group(`Hunt ${h.hunt_id}`, lines, index)] };
+  },
   WY(h, index) {
     // 001-GEN, 001-8; bear, lion and wolf areas have no license type (001). A nonresident region (A) and a youth season
     // (082-GEN-YOUTH) are hunted on the general license.
@@ -176,9 +269,14 @@ export function withHarvestHistory(f, hunt, index) {
   return { ...(f || {}), ...more, harvest_by_year: { note: got.note, sources: [...sources.values()].sort((a, b) => b.year - a.year), groups: groups.map(({ label, rows }) => ({ label, rows })) } };
 }
 
-/** Idaho's hunts come from the app pack (data/states/idaho): the same join, as `details.harvestByYear` on a copy. */
-export function withIdahoHarvestHistory(hunt, index) {
+/** Oregon's and Idaho's hunts come from the app packs (data/states): the same join, as `details.harvestByYear` on a copy. */
+export function withPackHarvestHistory(hunt, index) {
   if (!index || !hunt || !hunt.details) return hunt;
+  if (index.st === 'OR') {
+    const own = { hunt_id: String(hunt.huntCode), species: String(hunt.species || '').toLowerCase(), name: hunt.name, startsOver: startsOver(hunt), formerHunts: hunt.details.legacyHunts };
+    const got = withHarvestHistory({}, own, index).harvest_by_year;
+    return got ? { ...hunt, details: { ...hunt.details, harvestByYear: got } } : hunt;
+  }
   const rows = Array.isArray(hunt.details.successRateRows) ? hunt.details.successRateRows : [];
   const line2025 = rows.find((r) => r.year === 2025 && String(r.huntCode) === String(hunt.huntCode)) || null;
   const f = withHarvestHistory({}, { hunt_id: String(hunt.huntCode), species: String(hunt.species || '').toLowerCase(), units: hunt.units, weapon: hunt.weapon, line2025 }, index);

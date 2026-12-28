@@ -1,6 +1,6 @@
 // "Harvest by year" on a hunt's Pro panel: the state's harvest report lines of the last five seasons
 // (src/harvest-history.mjs makes the data; both hunt pages show it: western-hunt.js and hunt-detail.js).
-// { note, sources: [{ year, url }], groups: [{ label, rows: [{ year, residency?, hunters, taken, success_pct }] }] }
+// { note, sources: [{ year, url }], groups: [{ label, rows: [{ year, residency?, hunters, tags?, taken, success_pct }] }] }
 
 import { esc } from './lib.js';
 
@@ -13,6 +13,7 @@ function groupTable(g) {
     ['Year', (r) => esc(r.year), true],
     ['Who', (r) => esc(WHO[r.residency] || 'Everyone'), g.rows.some((r) => r.residency)],
     ['Hunters', (r) => (isNum(r.hunters) ? r.hunters.toLocaleString('en-US') : 'Not published'), g.rows.some((r) => isNum(r.hunters))],
+    ['Tags', (r) => (isNum(r.tags) ? r.tags.toLocaleString('en-US') : 'Not published'), g.rows.some((r) => isNum(r.tags))],
     ['Taken', (r) => (isNum(r.taken) ? r.taken.toLocaleString('en-US') : 'Not published'), true],
     ['Success', (r) => (r.hunters === 0 ? 'No hunters' : isNum(r.success_pct) ? `${r.success_pct}%` : 'Not published'), g.rows.some((r) => isNum(r.success_pct))],
   ].filter((c) => c[2]);

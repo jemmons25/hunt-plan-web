@@ -307,6 +307,15 @@ export function readCheck(text) {
   return { line: all.filter((l) => !isNote(l)).pop() || '', notes: all.filter(isNote) };
 }
 
+/** A state's harvest reports by year, checked against its own record count. */
+function harvestHistoryDoc(appDir, rel, files) {
+  const doc = JSON.parse(readSource(appDir, rel, files).toString('utf8'));
+  files[rel].records = doc.records.length;
+  if (doc.format !== 'harvest-history-1') throw new Error(`${rel}: unknown format ${doc.format}`);
+  if (doc.records.length !== doc.record_count) throw new Error(`${rel}: record_count ${doc.record_count} but ${doc.records.length} records`);
+  return doc;
+}
+
 async function importState(appDir, entry, loadState, drawSystemsText) {
   const { st, slug } = entry;
   const files = {};
@@ -333,13 +342,7 @@ async function importState(appDir, entry, loadState, drawSystemsText) {
   }
   // Earlier seasons' harvest reports (src/harvest-history.mjs), for the states the app repo has read so far.
   const historyRel = `state-data/${st}/app/harvest_history.json`;
-  if (existsSync(join(appDir, historyRel))) {
-    const doc = JSON.parse(readSource(appDir, historyRel, files).toString('utf8'));
-    files[historyRel].records = doc.records.length;
-    if (doc.format !== 'harvest-history-1') throw new Error(`${historyRel}: unknown format ${doc.format}`);
-    if (doc.records.length !== doc.record_count) throw new Error(`${historyRel}: record_count ${doc.record_count} but ${doc.records.length} records`);
-    extraOutputs['harvest_history.json'] = doc;
-  }
+  if (existsSync(join(appDir, historyRel))) extraOutputs['harvest_history.json'] = harvestHistoryDoc(appDir, historyRel, files);
   const plannerRel = `planner-data/${st}/planner.json`;
   const planner = JSON.parse(readSource(appDir, plannerRel, files).toString('utf8'));
   files[plannerRel].records = {
@@ -574,6 +577,15 @@ async function main() {
         `odds ${c.odds_attached}/${c.odds_records}, history ${c.planner_history_attached}/${c.planner_history}, features ${c.planner_hunt_features_attached}/${c.planner_hunt_features} ` +
         `[${((Date.now() - t0) / 1000).toFixed(1)}s]`,
     );
+  }
+  // Oregon's hunts come with the app pack (scripts/sync-app-data.mjs, committed). Its harvest reports by year are a paid
+  // figure, so they stay in the cache like the other states' (src/western-data.mjs harvestHistory).
+  const orRel = 'state-data/or/app/harvest_history.json';
+  if ((!opt.only || opt.only.includes('or') || opt.only.includes('oregon')) && existsSync(join(opt.appDir, orRel))) {
+    const doc = harvestHistoryDoc(opt.appDir, orRel, sharedFiles);
+    mkdirSync(join(opt.out, 'oregon'), { recursive: true });
+    writeFileSync(join(opt.out, 'oregon', 'harvest_history.json'), JSON.stringify(doc));
+    console.log(`oregon      ${doc.records.length} harvest report lines`);
   }
   manifest.generated = Object.values(manifest.states).map((s) => s.generated).filter(Boolean).sort().pop() || null;
   const text = stableManifest(manifest);
