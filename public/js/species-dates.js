@@ -5,7 +5,7 @@
 // A date shown is always the agency's own. Where the next year's date is not out, the row says so and shows the day the
 // agency prints for it, or the last deadline it published. That earlier day only puts the row in order; it is never
 // moved to the next year on the page.
-import { clockText, daysBetween, inText, leftText, shortDate } from './deadlines-core.js';
+import { clockText, closedAt, daysBetween, inText, leftText, shortDate } from './deadlines-core.js';
 
 const escMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => escMap[c]);
@@ -52,6 +52,8 @@ const monthDayOf = (text) => {
 };
 
 /** Where a sentence with a yearly day in it ("Apply by May 15") falls in the order. */
+// A draw id starts with its state ("UT-TURKEY-LE-2027").
+const SLUG_OF = { AK: 'alaska', AZ: 'arizona', CA: 'california', CO: 'colorado', ID: 'idaho', MT: 'montana', NV: 'nevada', NM: 'new-mexico', OR: 'oregon', UT: 'utah', WA: 'washington', WY: 'wyoming' };
 export const sortDay = (text, today) => (MONTH_DAY.test(text) ? comesRound(monthDayOf(text), today) : '9999');
 
 /**
@@ -59,7 +61,7 @@ export const sortDay = (text, today) => (MONTH_DAY.test(text) ? comesRound(month
  * status: 'open' (inside its dates), 'ahead' (its next date is published), 'printed' (the agency prints the day but not
  * yet the year's date), 'last' (only a past deadline is published), 'none' (no date).
  */
-export function nextDates(draws, { species, res = '', today }) {
+export function nextDates(draws, { species, res = '', today, now = null }) {
   const series = new Map();
   for (const d of draws) {
     if (!d.sp.includes(species) || (res && d.r !== 'both' && d.r !== res)) continue;
@@ -70,9 +72,10 @@ export function nextDates(draws, { species, res = '', today }) {
   const rows = [];
   for (const [key, all] of series) {
     const byYear = [...all].sort((a, b) => a.y - b.y);
-    const closed = byYear.filter((d) => d.c && d.c < today).pop() || null;
+    const closed = byYear.filter((d) => d.c && (d.c < today || (d.c === today && closedAt(SLUG_OF[String(d.id).slice(0, 2)], d.c, d.t, now)))).pop() || null;
     const base = (d, status, sort) => ({ key, id: d.id, name: d.n, kind: d.k, special: d.x || 0, status, open: d.o || null, close: d.c || null, clock: d.t || '', printed: d.p || null, last: closed ? closed.c : null, year: d.y, sort });
-    const dated = byYear.filter((d) => d.c && d.c >= today).sort((a, b) => a.c.localeCompare(b.c))[0];
+    const over = (d) => d.c === today && closedAt(SLUG_OF[String(d.id).slice(0, 2)], d.c, d.t, now);
+    const dated = byYear.filter((d) => d.c && d.c >= today && !over(d)).sort((a, b) => a.c.localeCompare(b.c))[0];
     if (dated) { rows.push(base(dated, dated.o && dated.o <= today ? 'open' : 'ahead', dated.c)); continue; }
     const opens = byYear.find((d) => !d.c && d.o && d.o >= today);
     if (opens) { rows.push(base(opens, 'ahead', opens.o)); continue; }

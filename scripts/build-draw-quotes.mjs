@@ -7,7 +7,8 @@
 // This script finds each one in the app repo's checked rules sheet (state-data/<st>/inventory/RULES_SHEET.md) or
 // planner-data/<st>/planner.json and writes the agency's full words, the file, page and web address. A key that is
 // not found stops the script: no quote is ever typed by hand. Oregon has no rules sheet; ODFW's words are read from
-// data/draw-systems/oregon-odfw.json, saved from myodfw.com with its web addresses and read date.
+// data/draw-systems/oregon-odfw.json, saved from myodfw.com with its web addresses and read date. Lines from a booklet
+// that the rules sheets leave out are in data/draw-systems/added-quotes.json.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -86,6 +87,7 @@ export function keysIn(node, out = new Set()) {
   return out;
 }
 
+const ADDED = JSON.parse(readFileSync(join(ROOT, 'data', 'draw-systems', 'added-quotes.json'), 'utf8'));
 const result = {};
 const missing = [];
 for (const slug of DRAW_RULE_SLUGS) {
@@ -102,12 +104,13 @@ for (const slug of DRAW_RULE_SLUGS) {
     urls = { ...Object.fromEntries(Object.entries(sourceFilesOf(slug).files).map(([f, v]) => [f, v.url])), ...s.urls };
     list = [...s.quotes, ...(existsSync(planner) ? plannerQuotes(JSON.parse(readFileSync(planner, 'utf8'))) : [])];
   }
+  list = [...list, ...(ADDED[slug] || [])];
   result[slug] = {};
   for (const key of [...keysIn(page)].sort()) {
     let hit = null;
     for (const q of list) {
       const text = pick(q.text, key);
-      if (text && q.file && (!hit || (!hit.page && q.page))) hit = { quote: text, file: q.file, page: q.page, url: q.url && !/\.pdf`?$/.test(q.file) ? q.url : urls[q.file] || q.url };
+      if (text && q.file && (!hit || (!hit.page && q.page))) hit = { quote: text, file: q.file, page: q.page, url: q.url && (!/\.pdf`?$/.test(q.file) || (ADDED[slug] || []).includes(q)) ? q.url : urls[q.file] || q.url };
       if (hit && hit.page) break;
     }
     if (!hit || !hit.url) missing.push(`${slug}: ${key}${hit ? ` (no web address for ${hit.file})` : ''}`);

@@ -168,7 +168,7 @@
 }
 @media (max-width: 1080px) and (min-width: 941px) { .nav-top { padding-inline: 9px; font-size: .92rem; } .header-inner { gap: 14px; } }
 @media (max-width: 940px) {
-  html { scroll-padding-top: 116px; }
+  html { scroll-padding-top: 146px; }
   .header-inner { flex-wrap: wrap; gap: 0 8px; padding: 4px 0 0; min-height: 0; }
   .site-header .brand { margin-right: auto; }
   .menu-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; border: 1px solid rgb(255 255 255 / .28); border-radius: 8px; background: none; color: #fff; font: 600 .95rem var(--font-body); text-decoration: none; cursor: pointer; }

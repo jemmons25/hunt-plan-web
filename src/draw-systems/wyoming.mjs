@@ -50,7 +50,7 @@ export default {
     { title: 'Example: a party of three, one license left', text: `All three get a license. The hunt goes over by ${r.overQuota(1, 3)}.`, q: 'For example, if there was only one license remaining…' },
   ],
   myths: [
-    { no: 'I missed the elk draw, so I got a point.', yes: 'Not for nonresident elk, deer or antelope. You buy that point in summer or fall.', q: 'Unsuccessful nonresident elk, deer and antelope applicants…' },
+    { no: 'I missed the elk draw, so I got a point.', yes: 'Only if you chose the point option on your application, new for 2027. The $75 is kept from your refund. Without it, buy the point from July 1.', q: ['Preference Point option for Non-Resident elk…', 'Unsuccessful nonresident elk, deer and antelope applicants…'] },
     { no: 'I drew in the random part, so I keep my points.', yes: 'If it was your first choice, they are gone.', q: 'If a nonresident draws their first choice license, even if…' },
     { no: 'A party is skipped if there aren’t enough licenses.', yes: 'In Wyoming everyone in it gets one, even over the limit.', q: 'There is also a provision in the drawing to exceed the quota…' },
     { no: 'Residents need points for elk.', yes: 'The resident elk draw is random.', q: 'The resident elk draw does not utilize the preference points.' },
@@ -64,7 +64,8 @@ export default {
       { t: 'No parties for moose, sheep, goat or bison.', q: 'No party applications shall be accepted for moose…' },
     ],
     earn: [
-      { t: 'Nonresident elk, deer and antelope: buy one point a year, from July 1.', q: 'For nonresident full price elk, full price deer and full price antelope, preference points can be accumulated…' },
+      { t: 'Nonresident elk, deer and antelope, new for 2027: choose the point on your application. If you don’t draw, its $75 is kept from your refund.', q: 'Preference Point option for Non-Resident elk…' },
+      { t: 'Or buy one point a year, from July 1.', q: 'For nonresident full price elk, full price deer and full price antelope, preference points can be accumulated…' },
       { t: 'Moose and sheep: a resident who misses gets one. A nonresident pays for it.', q: ['Residents shall be assigned a preference point…', 'Nonresidents may elect at the time of application…'] },
     ],
     lose: [

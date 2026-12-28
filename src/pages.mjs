@@ -97,7 +97,7 @@ const countsOf = (s) => {
   if (!d) return null;
   const e = d.entry;
   return {
-    hunts: e.huntsShownInApp ?? e.huntCount,
+    hunts: e.huntCount ?? e.huntsShownInApp,
     huntLines: e.huntCount,
     units: e.unitCount,
     videos: e.videoCount,

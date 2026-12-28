@@ -17,7 +17,7 @@ export function deadlineRows(dates, states, c, follow, today) {
     if (d.lines) { for (const l of d.lines) rows.push({ slug: s.slug, state: s.name, name: l.title, text: l.text, line: true, sort: sortDay(l.text, today) }); continue; }
     const seen = new Map();
     for (const species of c.species) {
-      for (const r of nextDates(d.draws, { species, res: residencyIn(c, s.st), today })) {
+      for (const r of nextDates(d.draws, { species, res: residencyIn(c, s.st), today, now: new Date() })) {
         if (r.special) continue;
         if (seen.has(r.key)) { seen.get(r.key).species.push(species); continue; }
         seen.set(r.key, { ...r, slug: s.slug, state: s.name, species: [species] });

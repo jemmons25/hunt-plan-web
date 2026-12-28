@@ -200,6 +200,7 @@ export function createTools(slug, records) {
     const hunt = pack.getCanonicalHunt(target);
     if (!hunt || !hunt.huntNumber || !pack.findHuntForSeedCalculator(hunt.huntNumber)) return { found: false };
     const calc = pack.calculateTargetDrawYear(hunt, hunters, target, year);
+    if (hasPoints && calc.status === 'N/A') calc.status = isRandomDrawHunt(hunt) ? 'Every tag is drawn at random. Points are not used.' : 'No point level where about 90% or more drew, so no draw year is worked out.';
     const better = hasPoints ? core.findBetterPathOptions(hunt, hunters, target, year) : [];
     return {
       found: true,

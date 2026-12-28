@@ -18,7 +18,7 @@ export const onRequest = methods({
     const slug = v.stateSlug(params.get('state'));
     const state = getState(slug);
     let year = v.integer(params.get('year'), 'year', { min: 1990, max: 2100, required: false });
-    const huntCode = v.string(params.get('huntCode'), 'huntCode', { max: 60, required: false });
+    const huntCode = v.string(params.get('huntCode'), 'huntCode', { max: 200, required: false });
 
     const session = await getSession(context);
     const access = session ? await getAccess(context.env, session.user.id) : null;

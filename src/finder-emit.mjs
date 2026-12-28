@@ -230,10 +230,14 @@ function poolExtras(r) {
   return out;
 }
 
-/** Colorado's lowest level counts the first 3 points only; with the weighted ones it is the lowest level that drew. */
+/**
+ * Colorado's lowest level counts the first 3 points only; with the weighted ones it is the lowest level that drew.
+ * Where every level drew (EE041O1A: 172 of 172 at 0 points) CPW prints no lowest level: it is the lowest line that drew.
+ */
 function lowestLevel(r) {
   const weighted = (r.by_point_level || []).some((x) => x.extra && num(x.extra.weighted_points));
-  if (!weighted) return pointLevel(r.lowest_point_level_drawn);
+  const blank = r.state === 'CO' && r.residency !== 'combined' && (r.lowest_point_level_drawn ?? '') === '';
+  if (!weighted && !blank) return pointLevel(r.lowest_point_level_drawn);
   const drew = r.by_point_level.filter((x) => num(x.drawn) > 0).map(levelWithWeight).filter((x) => x !== null);
   return drew.length ? Math.min(...drew) : null;
 }

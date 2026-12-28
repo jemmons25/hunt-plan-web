@@ -100,10 +100,20 @@ export function classify(hunt, hunter) {
   return classifyByOdds(drawOdds(hunt, hunter).odds);
 }
 
+/** Chance (%) as a second choice (IDFG's printed percent, residents and nonresidents together), or null where none is loaded. */
+export function secondChoicePct(hunt) {
+  const v = hasAppRecord(hunt) ? secondChoiceChanceNumber(hunt.details) : hunt?.appOdds?.secondChoicePct;
+  return isNum(v) ? v : null;
+}
+const SECOND_CHOICE_MIN_PCT = 50; // lowest second-choice chance suggested as a backup
+const SURE_SECOND_PCT = 90; // from here a harder first choice costs almost nothing
+
 /**
  * Recommend an Idaho application, balancing a high-odds hunt with long shots.
- *  - Default: first choice = best realistic (or stretch) hunt; long-shot
- *    alternatives listed separately (goals.longShots, default 1).
+ *  - One application per species, with a first and a second choice. The second choice is drawn only from tags the first
+ *    choices leave, so a hunt is a second choice only where IDFG's second-choice percent says so.
+ *  - Default: first choice = best realistic (or stretch) hunt, or a long shot where the realistic one is nearly sure as a
+ *    second choice; long shots of other species are listed separately (goals.longShots, default 1).
  *  - goals.preferLongShot: first choice = target/long-shot, second = realistic
  *    backup.
  *  - A goal target hunt is always placed as first choice.
@@ -113,7 +123,7 @@ export function recommend(hunts, hunter, goals = {}) {
   const notes = [
     'No Preference Point System: Idaho controlled hunts are a random draw every year.',
     'Annual opportunity: each year is a fresh chance — nothing is lost by drawing and nothing builds by waiting.',
-    'Check IDFG rules for how many controlled hunts you may apply for per species and period.',
+    'One application per species, with a first and a second choice. Check IDFG’s rules for each application period.',
   ];
   if (!residency) return { choices: [], notes: [...notes, 'Set hunter residency to get recommendations.'] };
 
@@ -137,13 +147,26 @@ export function recommend(hunts, hunter, goals = {}) {
   const target = ranked.find((r) => targets.has(r.huntId));
   if (target) push(target, 'first', `Your goal hunt (${target.classification}). ${target.basis}`);
   if (goals.preferLongShot && !target) push(longShots[0], 'first', `Long-shot first choice by preference. ${longShots[0]?.basis ?? ''}`.trim());
-  const firstTaken = choices.length > 0;
-  const backup = highOdds.find(fits);
-  push(backup, firstTaken ? 'second' : 'first', `${firstTaken ? 'Higher-odds backup' : 'Best historical odds that fit your goals'}: ${backup?.basis ?? ''}`);
+  // Extra-tag, unlimited, bear, wolf and turkey hunts are applied for apart from the species' regular application.
+  const sameApplication = (a, b) => speciesKey(a.species) === speciesKey(b.species) && !isExempt(a) && !isExempt(b);
+  const asSecond = (r) => { const p = secondChoicePct(r.hunt); return p === null ? r.classification === 'realistic' : p >= SECOND_CHOICE_MIN_PCT; };
+  const pushSecond = (row) => { const p = secondChoicePct(row.hunt); push(row, 'second', p === null ? `Higher-odds backup: ${row.basis}` : `Backup: ${p}% of second-choice applicants drew it (IDFG, residents and nonresidents together).`); };
+  if (!choices.length) {
+    const best = highOdds.find(fits);
+    const harder = best && (secondChoicePct(best.hunt) ?? 0) >= SURE_SECOND_PCT ? longShots.find((r) => fits(r) && sameApplication(r.hunt, best.hunt)) : null;
+    if (harder) {
+      push(harder, 'first', `Long-shot first choice: your second choice is nearly sure, so trying costs little. ${harder.basis}`);
+      pushSecond(best);
+    } else push(best, 'first', `Best historical odds that fit your goals: ${best?.basis ?? ''}`);
+  }
+  if (choices.length === 1) {
+    const backup = highOdds.find((r) => fits(r) && sameApplication(r.hunt, picked[0]) && asSecond(r));
+    if (backup) pushSecond(backup);
+  }
 
   const n = isNum(goals.longShots) ? Math.max(0, goals.longShots) : 1;
   for (let i = 0; i < n; i++) {
-    const r = longShots.find(fits);
+    const r = longShots.find((x) => fits(x) && !picked.some((h) => sameApplication(h, x.hunt)));
     if (!r) break;
     push(r, 'long-shot', `Long-shot application. ${r.basis}`);
   }
@@ -410,6 +433,7 @@ export const adapter = Object.freeze({
   projectYears,
   appOdds,
   oddsTable,
+  secondChoicePct,
   // The ported app functions the pages use directly (each takes the app record, HuntYear.details).
   appRules: Object.freeze({ planningOddsForResidency, agencyOddsSummary, targetPointsDisplay, randomOddsSummaryForHunt, secondChoiceChanceNumber, isSecondChoiceViable }),
 });

@@ -22,7 +22,7 @@ import { loadStateList, loadHuntDetail, seasonText, appOddsFor, hasPaidDetail, t
 import {
   DREW_OPTIONS, MONTH_LABELS, POINTS_MAX, HUNT_WEAPONS, HUNT_WEAPON_WORDS, RES_OPTIONS, KIND_OPTIONS, KIND_WORDS, YOUTH_OPTIONS, YOUTH_VIEWS, youthFits, DEADLINE_OPTIONS, TROPHY_OPTIONS, SORTS, PAID_FILTERS,
   BIG_GAME_GROUPS, bareUnit, emptyFilters, parseWesternSavedId, parseFilters, filtersToParams, applyFilters, searchRows, sorterFor, speciesOptions, fromAppHunt, fromWesternRow, pointsProblem, statePool, notListed, ymWords,
-  westernPaidView, activeReportWords, reportSort, deadlinesFor, laterWords, nextDeadline, notPublishedBy, normCode, facetRows, monthTally, tally, tagFigures,
+  westernPaidView, activeReportWords, reportSort, deadlinesFor, laterWords, nextDeadline, notPublishedBy, normCode, facetRows, monthTally, tally, tagFigures, sortFigure,
 } from './finder-core.js';
 import {
   FIT_GROUPS, STRATEGIES, closedTo, BAG_OPTIONS, fitApp, fitWestern, matchesStrategy, needWords, overlapCounter, pointsFor, rangesMeet, residencyIn, systemsIn, whoQuery, withParty,
@@ -519,8 +519,6 @@ async function init(root) {
       },
       low: (res) => {
         if (!info.hasPoints) return { skip: 'No preference point system' };
-        const x = fitApp(F, null, info, res, 0); // the app's target points for this residency
-        if (isNum(x.need)) return { value: x.need, year: h.drawYear ?? h.year };
         const p = h.pointsDrawn && h.pointsDrawn[res === 'nonresident' ? 'nonresident' : 'resident'];
         return p && isNum(p.min) ? { value: p.min, year: h.drawYear ?? h.year } : { skip: `${agency} prints no lowest point level drawn for this hunt` };
       },
@@ -941,6 +939,7 @@ async function init(root) {
   }
   const none = (text) => `<span class="hp-locked-cell">${text}</span>`;
   const mapLink = (F, cls) => (F.units.length ? unitMapLink(F.slug, F.urlCode || F.code, { name: F.name, ...(cls === undefined ? {} : { cls }) }) : '');
+  const figureOf = (F) => { const t = sortFigure(entitledFor(F.slug) ? paidFor(F) : null, f.sort, resOf(F)); return t ? `<span class="hf-sub hf-figure">${esc(t)}</span>` : ''; };
   function rowFor({ F, notes }) {
     const western = F.source === 'western';
     const name = western
@@ -957,7 +956,7 @@ async function init(root) {
     };
     return `<tr class="hf-row${F.id === selectedId ? ' is-selected' : ''}" data-id="${esc(F.id)}">
       <td><span class="hp-code${F.code.length > 12 ? ' is-long' : ''}">${esc(F.code)}</span></td>
-      <th scope="row">${name}${units ? `<span class="hf-sub">${esc(units)} · ${mapLink(F, '')}</span>` : ''}${youthPill(F)}${limitsHTML(F)}${reportsHTML(F)}${notesHTML(notes)}</th>
+      <th scope="row">${name}${units ? `<span class="hf-sub">${esc(units)} · ${mapLink(F, '')}</span>` : ''}${youthPill(F)}${limitsHTML(F)}${reportsHTML(F)}${figureOf(F)}${notesHTML(notes)}</th>
       ${sortKeys.includes('chance') ? `<td class="hf-c-chance">${chance()}</td>` : ''}
       ${f.states.length > 1 ? `<td>${esc(stateName(F.slug))}</td>` : ''}
       <td class="hf-opt">${esc(titleCase(F.species))}<span class="hf-sub">${F.weaponText ? esc(brief(titleCase(F.weaponText), 60)) : 'Weapon not published'}</span></td>
@@ -1033,7 +1032,7 @@ async function init(root) {
       }
       const today = todayIn(slug, now);
       const res = f.home ? (abbrOf(slug) === f.home ? 'R' : 'NR') : f.res === 'resident' ? 'R' : f.res ? 'NR' : '';
-      const rows = nextDates(x.draws, { species: f.species, res, today });
+      const rows = nextDates(x.draws, { species: f.species, res, today, now: new Date() });
       const main = rows.filter((r) => !r.special && r.status !== 'none');
       const list = main.length ? main : rows.filter((r) => r.status !== 'none');
       const first = list.find((r) => r.kind !== 'points only') || list[0]; // a tag's own deadline before a point's

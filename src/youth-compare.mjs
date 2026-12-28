@@ -76,6 +76,7 @@ export const LIKE_OREGON = [
     ['oregon', 'Mentored Youth Hunter Program', 'Ages 9 to 15. Not good for youth-only hunts.'],
     ['alaska', 'Youth 10-17 hunting on behalf of an adult permit holder', 'A youth with hunter education can hunt a supervising adult’s permit.'],
     ['arizona', 'Parent/grandparent/guardian big game tag transfer to a minor', 'A parent, grandparent or guardian can pass a tag to the child. $8.'],
+    ['idaho', 'Tag Designation to Youth', 'A tag holder can give it to their own minor child or grandchild. Not moose, sheep, goat or grizzly.'],
     ['nevada', 'Tag transfer through a nonprofit', 'Only through an approved nonprofit.'],
     ['new-mexico', 'Draw License Donations to youth', 'Only through an approved nonprofit.'],
     ['utah', 'Utah\'s Hunter Mentoring Program', 'An adult shares a permit with up to four minors. Residents and nonresidents.'],
@@ -86,6 +87,7 @@ export const LIKE_OREGON = [
     ['arizona', 'Hunter Education permanent bonus point', 'One lasting bonus point for the hunter education course, open from age 9.'],
     ['colorado', 'Youth preference point fee waiver', 'No point fee for youth on sheep, goat and moose.'],
     ['nevada', 'Bonus points from age 11', 'If the child turns 12 before the last season for that animal.'],
+    ['utah', 'Big game minimum age', 'From age 11, if 12 by December 31.'],
     ['wyoming', 'Youth preference point-only application', 'From age 11, if 12 by December 31.'],
   ]],
   ['second-chance', 'A tag after missing the draw', 'Oregon’s version is the First Time Youth tag.', [
@@ -130,7 +132,7 @@ ${rows.map(([what, x]) => `<tr><th scope="row">${esc(what)}</th>${['R', 'NR'].ma
   }).join('\n');
   if (!bodies.trim()) return '';
   return `<section aria-labelledby="prices"><h2 class="h-sub" id="prices">What a youth pays, beside an adult</h2>
-<p>From each agency’s own fee list. Application fees and required stamps are extra. Each hunt’s page has its full price.</p>
+<p>From each agency’s own fee list. Application fees and required stamps are extra, except in Arizona, where the tag price already includes the application fee. Each hunt’s page has its full price.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Youth and adult prices, table"><table class="table table-stack yp-table">
 <thead><tr><th scope="col" rowspan="2">License or tag</th><th scope="colgroup" colspan="2">Resident</th><th scope="colgroup" colspan="2">Nonresident</th></tr>
 <tr><th scope="col">Adult</th><th scope="col">Youth</th><th scope="col">Adult</th><th scope="col">Youth</th></tr></thead>

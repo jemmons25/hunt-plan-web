@@ -236,7 +236,7 @@ export function fitWestern(F, paid, state, residency, pts) {
     const year = low.y ?? '';
     // Everyone who applied drew: the lowest level that drew is not a bar, just the lowest level that applied.
     if (isNum(low.a) && low.a > 0 && low.a < FEW_APPLICANTS && pts >= low.low) return { ...out, group: 'possible', few: true, words: `Only ${low.a} applied in ${own(agency)} ${year} drawing, and ${ptsWord(low.low)} was the lowest level drawn. Too few to call it a good chance.` };
-    if (isNum(low.a) && low.a > 0 && low.d >= low.a && pts >= low.low) return { ...out, group: 'likely', words: `Every first-choice applicant drew in ${own(agency)} ${year} drawing (${low.d.toLocaleString('en-US')} of ${low.a.toLocaleString('en-US')}).` };
+    if (isNum(low.a) && low.a > 0 && low.d >= low.a && pts >= low.low) return { ...out, group: 'likely', pct: 100, words: `Every first-choice applicant drew in ${own(agency)} ${year} drawing (${low.d.toLocaleString('en-US')} of ${low.a.toLocaleString('en-US')}).` };
     if (pts > low.low && upperFailed(table, pts)) return { ...out, group: 'possible', words: `${own(agency)} ${year} point drawing went down to ${ptsWord(low.low)}, but not everyone with more points drew.` };
     if (pts > low.low) return { ...out, group: 'likely', words: `${own(agency)} ${year} point drawing went down to ${ptsWord(low.low)}. You hold more than that.` };
     if (pts === low.low) return { ...out, group: 'possible', words: `${ptsWord(low.low)} was the lowest level drawn in ${own(agency)} ${year} point drawing. Some applicants at that level drew.` };

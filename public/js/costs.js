@@ -66,7 +66,7 @@ function plainName(c) {
 
 /** What a source is called on a page: its title, never the name of the file it was saved under. */
 export function sourceTitle(title, file = '') {
-  const t = text(title).replace(/,? read (?:live |again )?\d{4}-\d{2}-\d{2}.*$/i, '');
+  const t = text(title).replace(/;? copy in the portal bucket/i, '').replace(/,? read (?:live |again )?\d{4}-\d{2}-\d{2}.*$/i, '');
   if (t && !/^[\w.-]+\.(?:pdf|html?|json|txt|xlsx?|csv)$/i.test(t)) return t;
   return /\.pdf$/i.test(file || t) ? 'Agency booklet or rule (PDF)' : file || t ? 'Agency web page' : null;
 }
@@ -115,6 +115,8 @@ export function feeLine(c, { files = null } = {}) {
   else if (/\bage 18 (?:and|or) older\b/i.test(words)) out.youth_free = 'The agency requires this from age 18.';
   else if (out.residency !== 'NR' && /\bnot needed by [a-z ]*residents under 18\b/i.test(note)) out.youth_free_R = 'The agency says residents under 18 don’t need it.';
   else if (/\b(?:not required for junior license holders|except with a junior hunting license)\b/i.test(`${words} ${note}`)) out.youth_free = 'The agency doesn’t require it with a junior hunting license.';
+  // Colorado's point fee is quoted "Resident (age 18 or older) $50".
+  else if (item === 'point fee' && /\bage 18 (?:and|or) older\b/i.test(text(c.source && c.source.quote))) out.youth_free = 'The agency charges this from age 18.';
   const from = /\bage (1[0-7]) (?:and|or) older\b/i.exec(words);
   if (from) out.from_age = Number(from[1]);
   // A youth price the agency prints beside the adult one ("Youth under 16 pay $4.55", "Ages 12-17: $5").
@@ -143,6 +145,14 @@ export function feeLines(costs, { st = null, files = null } = {}) {
   // One stamp listed for two years is one stamp: the ages the agency prints on either line hold for both.
   const plain = (c) => `${c.residency}|${c.item}|${c.name.replace(/\b20\d\d\b/g, '').trim().toLowerCase()}`;
   for (const c of out) if (/stamp/i.test(c.name) && !c.youth_free) { const twin = out.find((x) => x.youth_free && plain(x) === plain(c)); if (twin) c.youth_free = twin.youth_free; }
+  // Utah prints its youth general deer and elk prices as permits of their own.
+  if (st === 'UT') {
+    for (const c of out) {
+      const m = /^(DEER|ELK)-GENERAL(?:-BULL)?-(N?R)$/.exec(c.cost_id);
+      const kid = m && out.find((x) => x.cost_id === `${m[1]}-YOUTH-GENERAL-${m[2]}`);
+      if (kid && isNum(kid.amount)) c.youth_amount = kid.amount;
+    }
+  }
   return out;
 }
 
@@ -349,6 +359,12 @@ function oneCost({ costs, fees = null, pick = null, residency, age = 'adult', ag
     let c = c0;
     let amount = c.amount;
     let why = c.why || null;
+    if (age !== 'youth' && isNum(ageYears) && ageYears >= 65 && c.item === 'license') {
+      // "365-day hunting license (18–64)" and "(65+)" are one license at two prices.
+      const plain = (x) => x.name.replace(/\s*\([^)]*\)/g, '').toLowerCase();
+      const older = /\(18\s*[–-]\s*64\)/.test(c.name) && lines.find((x) => x.item === 'license' && /\(65\+\)/.test(x.name) && x.residency === c.residency && plain(x) === plain(c));
+      if (older) c = older, amount = older.amount;
+    }
     if (age === 'youth') {
       const y = youthOf(c, lines, residency, ageYears, depends);
       if (y.free) { skipped.push({ name: c.name, why: y.free }); return []; }
@@ -363,7 +379,7 @@ function oneCost({ costs, fees = null, pick = null, residency, age = 'adult', ag
       return { cost_id: c.cost_id, item: c.item, species: c.species, name: c.name, amount, when: t.when, refundable: t.refundable, timing: t.source, required, optional: !required, ...(c.only_if ? { only_if: c.only_if } : {}), once_per_year: c.once_per_year, owned: o, year: c.year || null, source: c.source, ...(amount === null ? { why } : {}), ...over, of: undefined };
     };
     // A tag price with the application fee inside it is two charges: the fee, and the rest of the tag.
-    const inside = kind === 'draw' && c.item === 'tag' ? lines.find((x) => x.inside_tag && forWho(x, residency) && (!x.species || sameAnimal(c.species || species, x.species))) : null;
+    const inside = kind === 'draw' && c.item === 'tag' && !/nonpermit/i.test(c.name) ? lines.find((x) => x.inside_tag && forWho(x, residency) && (!x.species || sameAnimal(c.species || species, x.species))) : null;
     if (inside && inside.amount !== null && (amount === null || amount > inside.amount) && (c.has_fee || !lines.some((x) => x.has_fee))) {
       return [
         row({ of: inside, cost_id: inside.cost_id, item: 'application fee', name: 'Application fee', amount: inside.amount, inside: c.cost_id, source: inside.source }),

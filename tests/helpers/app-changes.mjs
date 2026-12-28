@@ -13,6 +13,16 @@ const CHANGES = [
   // First Time Youth tag: ODFW's printed minimums (27_BG_regs.pdf page 22), 201 tags for buck deer and antlerless-only elk.
   ['Number.isFinite(tags) && tags > 50;', "Number.isFinite(tags) && tags >= (series.startsWith('100') ? 201 : 51);"],
   ["(bag.includes('antlerless') || bag.includes('cow'));", '/^one (antlerless|cow)/.test(bag);'],
+  // Pronghorn and antlerless deer levels count residents and nonresidents together (withPublished2026).
+  ['${formatPercent(pct)} resident odds at', "${formatPercent(pct)} ${hunt.levelsOfAllApplicants ? 'odds for all applicants together' : 'resident odds'} at"],
+  // No second-choice count published: no figure, instead of a flat 75%.
+  ["Math.round(((tags - first) / second) * 100)));\n  }\n  return 75;", "Math.round(((tags - first) / second) * 100)));\n  }\n  return null;"],
+  // An empty draw level is not level 0.
+  ['const direct = Number(hunt?.currentDrawLevel);', 'const direct = Number(hunt?.currentDrawLevel ?? NaN);'],
+  ['const modeled = Number(hunt?.modelTargetPoints);', 'const modeled = Number(hunt?.modelTargetPoints ?? NaN);'],
+  ['const target = Number(hunt?.targetPoints);', 'const target = Number(hunt?.targetPoints ?? NaN);'],
+  // Large pools: (1 - p)^n is too small for a number and gave 0%. The terms are added up as logarithms.
+  ['  let term = Math.pow(1 - p, n);\n  let sum = term;\n  for (let i = 1; i <= maxK; i += 1) {\n    term *= ((n - i + 1) / i) * (p / (1 - p));\n    sum += term;\n    if (!Number.isFinite(sum)) return null;\n  }', '  let logTerm = n * Math.log(1 - p);\n  let sum = Math.exp(logTerm);\n  for (let i = 1; i <= maxK; i += 1) {\n    logTerm += Math.log((n - i + 1) / i) + Math.log(p / (1 - p));\n    sum += Math.exp(logTerm);\n  }'],
 ];
 
 export function applyWebsiteChanges(src) {

@@ -17,8 +17,8 @@ export const onRequest = methods({
     const slug = v.stateSlug(params.get('state'));
     const state = getState(slug);
     let year = v.integer(params.get('year'), 'year', { min: 1990, max: 2100, required: false });
-    let code = v.string(params.get('code'), 'code', { max: 60, required: false });
-    const id = v.string(params.get('id'), 'id', { max: 120, required: false });
+    let code = v.string(params.get('code'), 'code', { max: 200, required: false });
+    const id = v.string(params.get('id'), 'id', { max: 240, required: false });
     if (!code && id) {
       const m = new RegExp(`^${slug}-(\\d{4})-(.+)$`).exec(id);
       if (!m) return errorResponse(400, 'id must look like <state>-<year>-<hunt code>', { field: 'id' });

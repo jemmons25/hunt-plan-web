@@ -145,7 +145,7 @@ function show({ slug, hunt, hunts, name, layers, step: firstStep, opener }) {
 
   // ---- what is picked
   const isOn = () => units.filter((u) => u.on);
-  const words = () => { const on = isOn(); return on.length === 1 ? on[0].label : `${on.length} ${main.term.toLowerCase()}s`; };
+  const words = () => { const on = isOn(); return on.length === 1 ? on[0].label : `${on.length} ${/^[A-Z]+$/.test(main.term) ? main.term : main.term.toLowerCase()}s`; };
   let ofHunt = !!hunt;
   function choose(u) {
     if (u.on && isOn().length === 1) { go(step === 'state' ? 'unit' : 'detail'); return; }
@@ -294,7 +294,7 @@ function show({ slug, hunt, hunts, name, layers, step: firstStep, opener }) {
     const what = words();
     title.textContent = ofHunt ? `${name}: ${what}` : what;
     stepBtn.state.textContent = main.name;
-    stepBtn.unit.textContent = on.length === 1 ? (on[0].label.length > 22 ? `${main.term} ${on[0].short}`.replace(/^(\w+) \1 /, '$1 ') : on[0].label) : `${on.length} ${main.term.toLowerCase()}s`;
+    stepBtn.unit.textContent = on.length === 1 ? (on[0].label.length > 22 ? `${main.term} ${on[0].short}`.replace(/^(\w+) \1 /, '$1 ') : on[0].label) : `${on.length} ${/^[A-Z]+$/.test(main.term) ? main.term : main.term.toLowerCase()}s`;
     stepBtn.detail.textContent = 'Detailed map';
     for (const [k, b] of Object.entries(stepBtn)) b.setAttribute('aria-pressed', String(k === step));
     svg.setAttribute('aria-label', step === 'state' ? `Map of ${main.name} with ${what} picked out` : step === 'unit' ? `${what} and the units around it` : `Detailed map of ${what}`);

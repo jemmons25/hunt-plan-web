@@ -73,6 +73,8 @@ export const STRATEGY_FIRST_CHOICE_DRAW_THRESHOLD = 90;
 
 export const OREGON_STRATEGY = Object.freeze({
   BUILD_GAP_MAX: 3,
+  /** Lowest second-choice chance (%) suggested as a backup. */
+  SECOND_CHOICE_MIN_PCT: 50,
 });
 
 /** Premium Hunts are identified by drawType "premium-random". */
@@ -204,6 +206,12 @@ export function classify(hunt, hunter) {
   return classifyByOdds(drawOdds(hunt, hunter).odds);
 }
 
+/** Chance (%) as a second choice: from the build's row, or the app record's own counts. Null where no count is published. */
+export function secondChoicePct(hunt) {
+  if (isNum(hunt?.secondChoicePct)) return hunt.secondChoicePct;
+  return hasAppRecord(hunt) ? secondChoiceChanceNumber(hunt.details) : null;
+}
+
 /** Highest historical point requirement, used to prefer the most valuable draw. */
 function pointsDemand(hunt, residency) {
   const t = targetPoints(hunt, residency);
@@ -215,7 +223,8 @@ function pointsDemand(hunt, residency) {
  *  - First choice (uses points): a goal target hunt if given; otherwise the
  *    realistic/stretch point hunt that demands the most points (best use of
  *    the points held); if nothing is drawable, the best "build" hunt.
- *  - Second choice: only "realistic" hunts (second choices draw without points).
+ *  - Second choice: a hunt of the same species that had tags left after every first choice (second choices draw
+ *    without points, so the odds at the hunter's points never apply), at SECOND_CHOICE_MIN_PCT or better.
  *  - Premium Hunts: up to goals.longShots (default 1) as separate long-shot
  *    applications.
  *
@@ -273,12 +282,17 @@ export function recommend(hunts, hunter, goals = {}) {
     used.add(r.huntId);
   });
 
-  const second = ranked.find((r) => !used.has(r.huntId) && !isPremium(r.hunt) && !isRandomHunt(r.hunt) && r.classification === 'realistic');
+  // One application has five choices of the same species, so the second choice follows the first choice's species.
+  const second = !first ? null : ranked
+    .filter((r) => !used.has(r.huntId) && isPointHunt(r.hunt) && r.hunt.species === first.hunt.species)
+    .map((r) => ({ ...r, pct: secondChoicePct(r.hunt) }))
+    .filter((r) => r.pct !== null && r.pct >= OREGON_STRATEGY.SECOND_CHOICE_MIN_PCT)
+    .sort((a, b) => b.pct - a.pct)[0];
   if (second) {
     choices.push({
       huntId: second.huntId,
       role: 'second',
-      reason: `Second choice (drawn without points): historically realistic — ${second.basis}`,
+      reason: `Second choice (drawn without points): about ${second.pct}% of second-choice applicants could draw the tags left after first choices, from the last counts published.`,
     });
     used.add(second.huntId);
   }
@@ -388,11 +402,16 @@ const PUBLISHED_2026 = new WeakMap();
  * The app record with ODFW's published 2026 resident results in place of the app's 2025 model rows, so the tools, the
  * planner and the finder show the odds the hunt page shows. The app keeps a model for elk even where the 2026 results
  * are loaded (projected2027ByResidency.Resident.oddsByPoint2026). Records without those results come back unchanged.
+ * Pronghorn and antlerless deer: the app holds the 2026 point levels only for all applicants together ("All") and marks
+ * the resident record as not drawn by points. 75% of those tags go by points, so the levels are used for residents, and
+ * the words say they count everyone who applied. Nonresidents keep their own overall result.
  */
 export function withPublished2026(record) {
   const by = record?.projected2027ByResidency;
-  const rows = Array.isArray(by?.Resident?.oddsByPoint2026) ? by.Resident.oddsByPoint2026.filter((r) => Number(r.applicants) > 0 && isNum(r.oddsPct)) : [];
-  if (!rows.length || by.Resident.pointBased === false) return record;
+  const levels = (rec) => (rec && rec.pointBased !== false && Array.isArray(rec.oddsByPoint2026) ? rec.oddsByPoint2026.filter((r) => Number(r.applicants) > 0 && isNum(r.oddsPct)) : []);
+  const together = !levels(by?.Resident).length && by?.Resident?.pointBased === false && levels(by.All).length > 0;
+  const rows = levels(together ? by.All : by?.Resident);
+  if (!rows.length) return record;
   if (PUBLISHED_2026.has(record)) return PUBLISHED_2026.get(record);
   const byPoint = {};
   const top = Math.max(...rows.map((r) => Number(r.points)));
@@ -401,9 +420,14 @@ export function withPublished2026(record) {
     byPoint[r.points] = { points: Number(r.points), residentApplicants: r.applicants, preferenceDrawn: r.drawn, modeledDrawPct: r.oddsPct, source: '2026 exact first-choice draw report', projected2027Range: r.projected2027Range };
   }
   const out = { ...record, modeledDrawOddsByPoint: byPoint };
+  if (together) {
+    out.projected2027ByResidency = { ...by, Resident: { ...by.All, residency: 'Resident' } };
+    out.levelsOfAllApplicants = true;
+    if (!isNum(record.firstChoiceApplicants2026)) out.firstChoiceApplicants2026 = rows.reduce((n, r) => n + Number(r.applicants), 0);
+  }
   const nonres = by.Nonresident?.oddsByPoint2026;
   // The first-choice count decides "every first-choice applicant drew": use 2026's, not 2025's, when both sides are published.
-  if (!isNum(record.firstChoiceApplicants2026) && Array.isArray(nonres) && !by.Nonresident.dataUnavailable) {
+  if (!isNum(out.firstChoiceApplicants2026) && Array.isArray(nonres) && !by.Nonresident.dataUnavailable) {
     out.firstChoiceApplicants2026 = [...rows, ...nonres].reduce((n, r) => n + (Number(r.applicants) || 0), 0);
   }
   if (rows.some((r) => Number(r.drawn) < Number(r.applicants))) out.notAllDrew2026 = true;
@@ -472,8 +496,8 @@ export function maxPointRow(record) {
  * Rows run 0..maxPoints where maxPoints = max(20, highest point row + 1); above that the app's label does not change.
  */
 export function oddsTable(hunt) {
-  const record = hunt?.details;
   if (!hunt?.details || hunt.details.huntNumber === undefined) return null; // build time: the full record
+  const record = withPublished2026(hunt.details);
   const maxPoints = Math.max(20, Math.floor(maxPointRow(record)) + 1);
   const out = { maxPoints, Resident: [], Nonresident: [], target: {}, poolStart: {} };
   for (const R of ['Resident', 'Nonresident']) {
@@ -669,7 +693,7 @@ export function drawOddsForPoint(hunt, points) {
     return {
       label: formatPercent(pct),
       // Website change (tests/helpers/app-changes.mjs): rows without a source are the app's 2025 model, not a 2026 result.
-      detail: `${formatPercent(pct)} resident odds at ${p} point${p === 1 ? '' : 's'} ${exact.source ? 'from the loaded 2026 point row' : 'worked out from 2025 applicants and 2026 tags'}. Use the Random Chance row when below the point-pool cutoff.`
+      detail: `${formatPercent(pct)} ${hunt.levelsOfAllApplicants ? 'odds for all applicants together' : 'resident odds'} at ${p} point${p === 1 ? '' : 's'} ${exact.source ? 'from the loaded 2026 point row' : 'worked out from 2025 applicants and 2026 tags'}. Use the Random Chance row when below the point-pool cutoff.`
     };
   }
   const actual2026 = actual2026OddsForPoint(hunt, p, 'Resident');
@@ -827,7 +851,7 @@ export function secondChoiceChanceNumber(hunt) {
   if (Number.isFinite(tags) && Number.isFinite(first) && Number.isFinite(second) && second > 0) {
     return Math.max(1, Math.min(100, Math.round(((tags - first) / second) * 100)));
   }
-  return 75;
+  return null;
 }
 // ---- states/or/plugins/nonResident/index.js
 function nonResidentCapPercentForHunt(hunt) {
@@ -934,10 +958,11 @@ export const adapter = Object.freeze({
   recommend,
   projectYears,
   targetPoints,
+  secondChoicePct,
   appOdds,
   oddsTable,
   // The ported app functions the pages use directly (each takes the app record, HuntYear.details).
-  appRules: Object.freeze({ planningOddsForResidency: (h, p, r) => planningOddsForResidency(withPublished2026(h), p, r), pointRowsForDrawTable: (h, r) => pointRowsForDrawTable(withPublished2026(h), r), targetPointsDisplay, labelFor, randomOddsSummaryForHunt, secondChoiceChanceNumber, isSecondChoiceViable, nonResidentTargetPointsLabel, projectedRangeForPoint }),
+  appRules: Object.freeze({ planningOddsForResidency: (h, p, r) => planningOddsForResidency(withPublished2026(h), p, r), pointRowsForDrawTable: (h, r) => pointRowsForDrawTable(withPublished2026(h), r), targetPointsDisplay: (h, r) => targetPointsDisplay(withPublished2026(h), r), labelFor, randomOddsSummaryForHunt, secondChoiceChanceNumber, isSecondChoiceViable, nonResidentTargetPointsLabel, projectedRangeForPoint }),
 });
 
 export default adapter;

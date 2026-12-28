@@ -288,9 +288,15 @@ ${factsList([
 ], 'facts-tight')}
 ${r.mapNote ? `<p class="small">${esc(r.mapNote)}</p>` : ''}
 ${Array.isArray(r.mapUrls) && r.mapUrls.length ? `<p class="small">Maps: ${r.mapUrls.map((m) => extLink(m.url, m.label || 'Official map')).join(' · ')}</p>` : ''}
-${r.sourceUrl ? `<p class="small">${extLink(r.sourceUrl, 'Official source')}</p>` : ''}</div>`
+${officialSources(r.sourceUrl)}</div>`
     )
     .join('')}</div>`;
+}
+
+/** One link per address: the app's data joins several with " | ". */
+function officialSources(text) {
+  const urls = String(text || '').split(/\s*\|\s*/).filter((u) => /^https?:/.test(u));
+  return urls.length ? `<p class="small">${urls.map((u, i) => extLink(u, urls.length > 1 ? `Official source ${i + 1}` : 'Official source')).join(' · ')}</p>` : '';
 }
 
 /** Wilderness rows (app shape: names[], rules, note, matchSource, legacy*). */
@@ -303,7 +309,7 @@ export function wildernessList(rows, fallbackRules) {
       return `<div class="info-card info-wild"><p class="info-kicker">Wilderness area flag</p><h3>${esc(shown(names, 'Wilderness area'))}</h3>
 ${legacy ? `<p class="small">${esc(legacy)}</p>` : ''}
 <p>${esc(r.rules || fallbackRules || 'Motorized and mechanical transport restrictions may apply. Check managing agency rules.')}</p>
-${r.note ? `<p class="small">Source note: ${esc(r.note)}</p>` : ''}${r.sourceUrl ? `<p class="small">${extLink(r.sourceUrl, 'Official source')}</p>` : ''}</div>`;
+${r.note ? `<p class="small">Source note: ${esc(r.note)}</p>` : ''}${officialSources(r.sourceUrl)}</div>`;
     })
     .join('')}</div>`;
 }

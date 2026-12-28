@@ -217,6 +217,31 @@ export function windows(st, from = '') {
     .filter((w) => [w.o, w.c, w.x].some((d) => d && d >= from));
 }
 
+/**
+ * Oregon's two controlled-hunt drawings, from ODFW's own table in its yearly booklet (data/regulations/oregon.json,
+ * "CONTROLLED HUNT APPLICATION DEADLINE"): "Spring Black Bear | Feb. 10", "Results Available | Feb. 20". The table prints
+ * the month and day; the year is the booklet's.
+ */
+export function oregonWindows(from = '', records = readRegs()) {
+  const rec = records.find((r) => /^CONTROLLED HUNT APPLICATION DEADLINE$/i.test(r.section || ''));
+  if (!rec) return [];
+  const iso = (t) => { const m = /^([A-Z][a-z]{2})[a-z]*\.? (\d{1,2})$/.exec(t.trim()); const k = m ? 'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m[1]) / 3 : -1; return Number.isInteger(k) && k >= 0 ? `${rec.year}-${String(k + 1).padStart(2, '0')}-${m[2].padStart(2, '0')}` : null; };
+  const rows = rec.text.split('\n').map((l) => l.split('|')).filter((p) => p.length === 2 && iso(p[1])).map(([a, b]) => [a.trim(), iso(b)]);
+  const out = [];
+  for (const [name, date] of rows) {
+    if (/^results/i.test(name)) { if (out.length) out[out.length - 1].x = date; continue; }
+    const bear = /bear/i.test(name);
+    out.push({ s: 'oregon', n: 'Oregon', t: `${rec.year} ${bear ? 'spring black bear' : 'big game'} controlled hunts`, k: 'draw', r: 'Residents and nonresidents', rc: 'both', sp: speciesKeys(bear ? ['bear'] : ['deer', 'elk', 'pronghorn', 'bighorn sheep', 'mountain goat']), c: date, a: 'apply', h: '/oregon/guide/draw-rules/' });
+  }
+  return out.filter((w) => [w.c, w.x].some((d) => d && d >= from));
+}
+function readRegs() {
+  const f = new URL('../data/regulations/oregon.json', import.meta.url);
+  if (!existsSync(f)) return [];
+  const d = JSON.parse(readFileSync(f, 'utf8'));
+  return Array.isArray(d) ? d : d.records || [];
+}
+
 /** The day the newest agency records were read (ISO): what the static page counts from, so it holds no "today". */
 export const readOn = (states) => (states.map((s) => s.generated).filter(Boolean).sort().pop() || '').slice(0, 10);
 
@@ -593,7 +618,7 @@ function calendarPage(states, orRows) {
   const speciesOpts = [...speciesSet.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   const icsLinks = states.map((s) => `<li><a href="/deadlines/${s.slug}.ics" download>${esc(s.name)}<span class="visually-hidden"> (.ics)</span></a></li>`).join('');
   const from = readOn(states);
-  const wins = states.flatMap((s) => windows(s, from));
+  const wins = [...states.flatMap((s) => windows(s, from)), ...oregonWindows(from)];
   const closes = applyDeadlines(states);
   const body = `${crumbs([['/', 'Home'], ['/deadlines/', 'Draw deadlines']])}
 ${pageHead('Deadlines', 'Draw deadlines in every state', `See what is open, what closes next and how long you have. ${total.toLocaleString('en-US')} draws and sales from ${states.length + (orRows.length ? 1 : 0)} states, with dates and times exactly as each agency prints them. A date the agency hasn’t published is never guessed.`)}

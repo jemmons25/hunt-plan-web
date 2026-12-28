@@ -154,6 +154,14 @@ export function pointsHeld(states, c) {
   }).filter((s) => s.items.length);
 }
 
+/** The people of `from` with a home state or points of their own who are not in `into` (by id, or by name and home state). */
+export function newPeople(from, into) {
+  const list = (p) => (p && Array.isArray(p.hunters) ? p.hunters.filter(isObj) : []);
+  const name = (h) => String(h.name || '').trim().toLowerCase();
+  const said = (h) => /^[A-Z]{2}$/.test(h.home_state || '') || (isObj(h.points) && Object.values(h.points).some((x) => isObj(x) && Object.keys(x).length));
+  return list(from).filter((h) => said(h) && !list(into).some((x) => (x.id && x.id === h.id) || (name(x) === name(h) && x.home_state === h.home_state && JSON.stringify(x.points || {}) === JSON.stringify(h.points || {}))));
+}
+
 /* ------------------------------------------------------------------ store -- */
 
 /**
@@ -189,7 +197,14 @@ export function createStore(io) {
         // people entered here before signing in are left alone.
         const here = readStored(io.get(LOCAL_PROFILE));
         const first = (p) => p && Array.isArray(p.hunters) && p.hunters[0] && p.hunters[0].id;
-        if (stored.status === 'ok' && (here.status === 'empty' || (here.status === 'ok' && first(here.profile) && first(here.profile) === first(stored.profile)))) io.set(LOCAL_PROFILE, JSON.stringify(stored.profile));
+        const others = stored.status === 'ok' && here.status === 'ok' ? newPeople(here.profile, stored.profile) : [];
+        if (stored.status === 'ok' && (here.status === 'empty' || (here.status === 'ok' && first(here.profile) && first(here.profile) === first(stored.profile)) || (here.status === 'ok' && !others.length))) io.set(LOCAL_PROFILE, JSON.stringify(stored.profile));
+        // People entered here before signing in are only offered: a copy is kept, because the next change writes over this browser's.
+        else if (others.length) { io.set(BACKUP, String(io.get(LOCAL_PROFILE))); return { ok: true, others }; }
+      } else if (stored.status === 'ok' && newPeople(stored.profile, null).length) {
+        // Nothing in the account yet: what was entered here before signing in goes there now, not at the next change.
+        waiting = stored.profile;
+        await push(false);
       }
       return { ok: true };
     },

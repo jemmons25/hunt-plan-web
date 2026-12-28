@@ -15,6 +15,8 @@ const PHRASES = [
   [/\bis listed in code_format\.examples\b/g, 'is listed in the code examples'],
   [/\bquoted on the hunts' steps_note\b/g, 'quoted on each hunt’s page'],
   [/, each with this draw_id\b/g, ''],
+  [/\s*\(Joe['’]s decision J-\d+(?:, \d{4}-\d{2}-\d{2})?\)/g, ''],
+  [/Joe['’]s decision J-\d+(?:, \d{4}-\d{2}-\d{2})?:\s*/g, ''],
   [/, as Joe decided(?: \([A-Z]-\d+\))?/g, ''],
   [/\bnull\b(?=\s+[a-z]+(?:_[a-z0-9]+)+)/g, 'no'],
   [/ in extra\.prices_as_printed\b/g, ''],
@@ -75,3 +77,9 @@ export function plainGaps(gaps, fileName) {
   }
   return [...new Set(out)];
 }
+
+/** A finished page without our own working references: who approved a wording, where we keep a copy of a booklet. */
+export const withoutOurNotes = (html) => String(html)
+  .replace(/\s*\(Joe(?:&#39;|['’])s decision J-\d+(?:, \d{4}-\d{2}-\d{2})?\)/g, '')
+  .replace(/Joe(?:&#39;|['’])s decision J-\d+(?:, \d{4}-\d{2}-\d{2})?:\s*/g, '')
+  .replace(/;? copy in the portal bucket/g, '');

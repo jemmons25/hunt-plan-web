@@ -16,6 +16,7 @@ import {
   yearRange,
   clampYears,
   strategyCategory,
+  classifyByOdds,
   isNum,
   CONFIDENCE,
   isYouthHunt,
@@ -73,8 +74,14 @@ function applicationRow({ state, profile, hunt, adapter, hunter: hunter0, choice
   // Points states: odds for the points held in that plan year, not today's.
   const key = hunt?.details?.pointKey || hunt?.pointKey || hunt?.species;
   const hunter = adapter.hasPoints && isNum(points) && key ? { ...hunter0, points: { [key]: points } } : hunter0;
-  const d = adapter.drawOdds(hunt, hunter);
-  const classification = adapter.classify(hunt, hunter);
+  // A second choice draws without points, from the tags first choices leave: never the first-choice odds.
+  const leftover = choice === 'second' && adapter.secondChoicePct ? adapter.secondChoicePct(hunt) : undefined;
+  const d = leftover === undefined ? adapter.drawOdds(hunt, hunter) : {
+    odds: leftover === null ? null : leftover / 100, label: leftover === null ? null : `${leftover}%`,
+    basis: 'Chance as a second choice, from the tags left after first choices and the last second-choice applicants published.',
+    confidence: leftover === null ? CONFIDENCE.INSUFFICIENT : CONFIDENCE.HISTORICAL,
+  };
+  const classification = leftover === undefined ? adapter.classify(hunt, hunter) : classifyByOdds(d.odds);
   const row = {
     state,
     hunterId: profile.id ?? null,

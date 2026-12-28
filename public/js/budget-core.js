@@ -68,8 +68,9 @@ export function collectHunts({ saved = [], who = {}, planner = [], plans = [], r
 /* -------------------------------------------------- points without a hunt -- */
 
 // States whose own record says a hunting license is bought before a point: Oregon (a point saver is an application, and
-// "To apply, you must first purchase an annual hunting license"), Nevada ("a hunting licence is needed").
-const NEEDS_LICENSE = new Set(['oregon', 'nevada']);
+// "To apply, you must first purchase an annual hunting license"), Nevada ("a hunting licence is needed"), Utah (2026 big game
+// application guidebook p. 6: a license before applying for a permit or a point).
+const NEEDS_LICENSE = new Set(['oregon', 'nevada', 'utah']);
 // Nevada's record: the point-only price is "plus the $1 processing fee".
 const ALSO = { nevada: ['NV-APP-PROCESSING'] };
 /** Point purchases a state sells to this residency: [{ cost_id, name, amount, year, species: [..] | null }]. */
@@ -122,7 +123,9 @@ export function yearBudget({ hunts, hunters, docs, residency, settings }) {
       const set = doc.sets[at[0]];
       row.youthHunt = set.youth === true && !isYouth(hunter);
       // One drawing, one animal: hunts there are choices on one application, so one application and one tag are paid for.
-      row.group = [hunter.id, h.state, row.cost.drawn ? 'draw' : 'general', speciesGroup(set.species) || set.species, (set[row.residency].draws || []).join('+')].join('|');
+      // Utah takes a general-season application and a limited-entry one for the same animal, each with its own fee.
+      const apart = h.state === 'utah' && row.cost.lines.some((l) => l.item === 'tag' && /general/i.test(l.name)) ? 'general season' : '';
+      row.group = [hunter.id, h.state, row.cost.drawn ? 'draw' : 'general', speciesGroup(set.species) || set.species, ...(apart ? [apart] : []), (set[row.residency].draws || []).join('+')].join('|');
     }
   }
   const groups = new Map();

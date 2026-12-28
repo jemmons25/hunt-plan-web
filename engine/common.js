@@ -115,7 +115,7 @@ export function isOpenTo(hunt, residency) {
 }
 
 /** True for a hunt only youth hunters may apply for. */
-export const isYouthHunt = (hunt) => (hunt?.isYouth ?? hunt?.details?.isYouth) === true;
+export const isYouthHunt = (hunt) => (hunt?.isYouth ?? hunt?.details?.isYouth) === true || /\byouth\b/i.test(hunt?.name ?? ''); // the app data misses the mark on two Oregon hunts named "Youth"
 
 /** Whether the hunter's age fits the hunt. A youth-only hunt needs a known age inside the state's youth ages { min, max }. */
 export function isAgeEligible(hunt, hunter, ages) {

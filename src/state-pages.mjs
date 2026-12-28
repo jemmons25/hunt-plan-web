@@ -94,7 +94,8 @@ export function stateCounts(s) {
   const sp = d && d.species && Array.isArray(d.species.SPECIES) ? d.species.SPECIES : arr(s.species);
   const cross = CROSS_STATE_SLUGS.includes(s.slug) ? westernState(s.slug) : null;
   return {
-    hunts: e ? e.huntsShownInApp ?? e.huntCount ?? null : null,
+    // Every hunt that has a page here; the Idaho app itself hides a few.
+    hunts: e ? e.huntCount ?? e.huntsShownInApp ?? null : null,
     species: sp.length || null,
     draws: cross ? arr(cross.draws).length : s.slug === 'oregon' ? oregonRows().length || null : null,
     rules: cross ? arr(cross.regulations).length : s.slug === 'oregon' ? (oregonRegulations() || {}).record_count ?? null : null,

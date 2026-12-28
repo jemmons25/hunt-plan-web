@@ -58,12 +58,10 @@ export function appPaidView(F, info) {
     },
     low: (res) => {
       if (!info.hasPoints) return { skip: 'No preference point system' };
-      const x = fitApp(F, null, info, res, 0); // the app's target points for this residency
-      if (isNum(x.need)) return { value: x.need, year: h.year };
       const p = h.pointsDrawn && h.pointsDrawn[res === 'nonresident' ? 'nonresident' : 'resident'];
-      return p && isNum(p.min) ? { value: p.min, year: h.year } : { skip: `${agency} prints no lowest point level drawn for this hunt` };
+      return p && isNum(p.min) ? { value: p.min, year: h.drawYear ?? h.year } : { skip: `${agency} prints no lowest point level drawn for this hunt` };
     },
-    harvest: isNum(h.harvestSuccess) ? { value: Math.round(h.harvestSuccess * 1000) / 10, year: null } : { skip: notPublishedBy(agency) },
+    harvest: isNum(h.harvestSuccess) ? { value: Math.round(h.harvestSuccess * 1000) / 10, year: h.harvestYear ?? null } : { skip: notPublishedBy(agency) },
     publicLand: isNum(D.publicLandPercent) ? { value: D.publicLandPercent, label: D.publicLandText || null }
       : h.publicShare ? { value: h.publicShare.value, label: h.publicShare.label } : { skip: notPublishedBy(agency) },
     report: (key, res) => (key === 'applicants' ? h.applicants && h.applicants[res] : (h.reports || {})[key]),

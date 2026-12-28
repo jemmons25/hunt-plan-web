@@ -74,6 +74,11 @@ async function init(root) {
   if (!profile.hunters.length) E.addHunter(profile, { name: 'Me', home_state: null, weapons: ['rifle'] });
   // Nothing is ticked that nobody chose: only the home state and the states with points (My Points).
   const settings = { states: startStates(ready, profile.hunters), party: profile.parties.length > 0, ...readLocal(LOCAL_SETTINGS, {}) };
+  // On a new browser the states come from the account, where the last plan left them.
+  if (!readLocal(LOCAL_SETTINGS, null)) {
+    const saved = ((profile.preferences || {}).travel || {}).states || [];
+    if (saved.length) settings.states = ready.filter((s) => saved.includes(s.st)).map((s) => s.slug);
+  }
   settings.states = (settings.states || []).filter((s) => index.states && index.states[s]);
   root.removeAttribute('aria-busy');
 
@@ -261,7 +266,9 @@ async function init(root) {
     if (budget !== '' && !/^\d+(\.\d+)?$/.test(budget)) { toast('Enter the budget as a dollar amount, such as 500, or leave it empty.', 'error'); return false; }
     try {
       E.setPreferences(profile, {
-        species: fd.getAll('species').map(String),
+        // No boxes are drawn until a state is picked: the animals already saved stay.
+        species: form.querySelector('[name=species]') ? fd.getAll('species').map(String) : (profile.preferences || {}).species || [],
+        travel: { ...((profile.preferences || {}).travel || {}), states: ready.filter((s) => settings.states.includes(s.slug)).map((s) => s.st) },
         months: fd.getAll('month').map(Number),
         style: String(fd.get('style') || 'balanced'),
         certainty: String(fd.get('certainty') || 'Moderate 75%+'),
@@ -303,12 +310,14 @@ async function init(root) {
     const out = root.querySelector('.pl-out');
     const wrong = root.querySelector('.pl-setup [aria-invalid="true"]');
     if (wrong) { setStatus(status, 'Fix the box marked in red first.', 'error'); wrong.closest('details:not([open])')?.setAttribute('open', ''); focusEl(wrong); return; }
+    // The status line is far below the box that gets the focus, so the message is shown over the page too.
+    const stop = (text, box) => { setStatus(status, text, 'error'); toast(text, 'error'); if (box) focusEl(box); };
     const { problems } = E.validateProfile(profile);
     if (problems.length) { setStatus(status, problems.join(' '), 'error'); return; }
-    if (!settings.states.length) { setStatus(status, 'Choose at least one state.', 'error'); focusEl(root.querySelector('[name=state]')); return; }
-    if (!profile.preferences.species.length) { setStatus(status, 'Pick at least one species.', 'error'); focusEl(root.querySelector('[name=species]')); return; }
+    if (!settings.states.length) { stop('Choose at least one state.', root.querySelector('[name=state]')); return; }
+    if (!profile.preferences.species.length) { stop('Pick at least one species.', root.querySelector('[name=species]')); return; }
     const noHome = profile.hunters.find((h) => !h.home_state);
-    if (noHome) { setStatus(status, `Choose a home state for ${noHome.name}.`, 'error'); focusEl(root.querySelector(`[name=h-home][data-hunter="${CSS.escape(noHome.id)}"]`)); return; }
+    if (noHome) { stop(`Choose a home state for ${noHome.name}.`, root.querySelector(`[name=h-home][data-hunter="${CSS.escape(noHome.id)}"]`)); return; }
 
     out.setAttribute('aria-busy', 'true');
     setStatus(status, 'Loading hunt data…');
@@ -535,6 +544,7 @@ async function init(root) {
     const shortBody = [
       section('Apply for', lines(st.apply, { planYear: py })),
       anyLocked && !st.apply.length ? lockBox(`What to apply for in ${lockedStates.join(', ')}`, ['Your first choice per state and species, picked from the agency’s draw results at your points', 'Draw chances at your points and the lowest level drawn', 'Earlier years beside the latest']) : '',
+      section('Closed until the next drawing', (st.closed || []).length ? `<p class="small">The application period for this season has ended, so nothing here is in this year’s costs.</p><ul class="pl-apps">${st.closed.map((l) => `<li class="pl-app"><span>${huntLink(l)} ${esc(l.name || l.area_text || '')}</span><span class="small">${esc(stName(l.state))} · ${esc(l.species || '')}${l.deadlines[0] ? ` · ${esc(deadlineText(l.deadlines[0]))}` : ''}</span></li>`).join('')}</ul>` : ''),
       section('Over the counter', lines(st.over_the_counter, { planYear: py })),
       section('Buy a point only', st.points_only.length ? `<ul class="pl-apps">${st.points_only.map((p) => `<li class="pl-app pl-act-build"><span class="pl-choice">${esc(stName(p.state))} · ${esc(p.action)}</span><span>${esc(pointName(p))} · ${esc(p.species || '')}</span><span>${esc(p.fee_words ?? 'Fee not recorded')}${p.deadline ? ` · ${esc(deadlineText(p.deadline))}` : ''}</span>${p.words ? `<span class="small">${esc(p.words)}</span>` : ''}${list(p.reason, 'small')}</li>`).join('')}</ul>` : ''),
       section('Enter your points', st.enter_points.length ? `<ul class="pl-apps">${st.enter_points.map((l) => `<li class="pl-app"><span>${huntLink(l)} ${esc(l.name || l.area_text || '')}</span><span class="small">${esc(l.points_prompt || '')}</span></li>`).join('')}</ul>` : ''),
@@ -607,7 +617,7 @@ async function init(root) {
       const m = metas.get(bySt[b.state].slug);
       const res = E.residencyFor(hunter, b.state) || 'NR';
       const prices = pricesByDraw(b, hunter, species, last.today, { evaluateHunt: E.evaluateHunt, speciesMatches: E.speciesMatches, seriesOf });
-      for (const row of nextDates(m.draws.map((d) => compactDraw(d, E.speciesGroup)), { species, res, today: last.today })) {
+      for (const row of nextDates(m.draws.map((d) => compactDraw(d, E.speciesGroup)), { species, res, today: last.today, now: new Date() })) {
         // A second application period is for the same tags as the first (Idaho), so it has the first one's prices.
         const price = prices.get(row.key) || (row.kind === 'second draw' && prices.get(row.key.replace(/-2$/, '-1'))) || null;
         const sold = row.special === 1 && /over the counter|first-come/.test(row.kind) && price && price.prices.some((p) => p.complete);

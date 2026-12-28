@@ -1,5 +1,5 @@
 // Shared by /dashboard/ and /points/: the browser side of my-hunter.js (storage, account, form pieces).
-import { api, esc, getMe, initHeader } from './lib.js';
+import { api, esc, getMe, initHeader, toast } from './lib.js';
 import { ANIMALS, LOCAL_STATES, createStore } from './my-hunter.js';
 import { pointGroups } from './point-types.js';
 import { KIND_WORDS, US_STATES, readPointValue } from './western-plan-lib.js';
@@ -25,6 +25,28 @@ export async function loadFacts(path) {
   } catch { return null; }
 }
 
+const LATER = 'hp.people.later';
+/** People entered in this browser before signing in, offered for the account ("Add to my account" / "Not now"). */
+function offerPeople(store, others) {
+  const main = document.querySelector('main');
+  try { if (sessionStorage.getItem(LATER) === '1') return; } catch { /* blocked */ }
+  if (!main) return;
+  const names = others.map((h) => String(h.name || 'Me')).join(', ');
+  const box = document.createElement('div');
+  box.className = 'wrap';
+  box.innerHTML = `<div class="callout"><p><strong>You entered ${others.length === 1 ? 'a person' : `${others.length} people`} in this browser before you signed in: ${esc(names)}.</strong> Add ${others.length === 1 ? 'them and their points' : 'them and their points'} to your account?</p>
+    <p class="hp-row"><button type="button" class="btn btn-sm btn-accent" data-add>Add to my account</button> <button type="button" class="btn btn-sm hp-btn-quiet" data-later>Not now</button></p></div>`;
+  main.prepend(box);
+  box.querySelector('[data-later]').addEventListener('click', () => { try { sessionStorage.setItem(LATER, '1'); } catch { /* blocked */ } box.remove(); });
+  box.querySelector('[data-add]').addEventListener('click', async () => {
+    const have = new Set(((store.profile() || {}).hunters || []).map((h) => h.id));
+    others.forEach((h, i) => store.change({ add: { ...h, id: h.id && !have.has(h.id) ? h.id : `h${Date.now()}${i}` } }));
+    const r = await store.flush();
+    if (r && r.ok === false) { toast(r.error || 'They could not be added. Try again.', 'error'); return; }
+    location.reload();
+  });
+}
+
 /** { store, me, problem }: the store, joined to the account when someone is signed in. */
 export async function openStore() {
   initHeader();
@@ -44,6 +66,7 @@ export async function openStore() {
   const r = await store.connect();
   addEventListener('pagehide', () => store.flush());
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') store.flush(); });
+  if (r.others && r.others.length) offerPeople(store, r.others);
   return { store, me, problem: r.ok ? null : r.error || 'Your account could not be read.' };
 }
 

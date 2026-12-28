@@ -383,7 +383,13 @@ export function fromWesternRow(row, index, state, { twin = false } = {}) {
   const dated = isoRanges(row.season);
   const ranges = dated.length ? dated : (state.slug === 'alaska' ? bookRanges : wordRanges)(row.stext, row.year);
   // `due`: a closing date the agency prints for this hunt alone; it wins over the drawing's (src/western-emit.mjs).
-  const deadlines = (row.draws || []).map((id) => ({ id, ...((index && index.deadlines && index.deadlines[id]) || {}), ...(row.due && row.due[id] ? { close: row.due[id], closeTime: null } : {}) }));
+  // Next year's drawing of the same name counts too, once its dates are out (California: 2026 hunts, 2027 deadline).
+  const family = (id) => String(id).replace(/20\d\d/, '');
+  const known = (index && index.deadlines) || {};
+  const own = row.draws || [];
+  const later = own.length ? Object.keys(known).filter((id) => /20\d\d/.test(id) && !own.includes(id) && known[id].close
+    && own.some((x) => family(x) === family(id) && Number(known[id].seasonYear) > Number((known[x] || {}).seasonYear))) : [];
+  const deadlines = [...own, ...later].map((id) => ({ id, ...((index && index.deadlines && index.deadlines[id]) || {}), ...(row.due && row.due[id] ? { close: row.due[id], closeTime: null } : {}) }));
   const t = row.tags || {};
   const closedNR = typeof row.closedNR === 'boolean' ? row.closedNR : null;
   const open = row.open && typeof row.open === 'object' ? row.open : { R: true, NR: closedNR === true ? false : null };
@@ -634,7 +640,7 @@ export function westernPaidView(paid, state) {
         ? { skip: `${agency} prints “${text.lowp}”, not one number`, printed: text.lowp, year: text.y }
         : { skip: `${agency} prints no lowest point level drawn for this hunt` };
     },
-    harvest: isNum(paid.hs) ? { value: paid.hs, year: paid.hsy ?? null, note: paid.hsn || '' } : { skip: why(paid.hsw) },
+    harvest: isNum(paid.hs) ? { value: paid.hs, year: paid.hsy ?? null, note: [paid.hsn || '', fewHunters(paid)].filter(Boolean).join(' ') } : { skip: why(paid.hsw) },
     publicLand: isNum(paid.pl) ? { value: paid.pl } : isNum(paid.plm) ? { value: paid.plm, measured: true, label: paid.plml || null } : { skip: why(paid.plw) },
     report: (key, res) => (key === 'applicants' ? poolsFor(paid, res).map((p) => p.a) : (paid.rp || {})[key]),
     grades: paid.gr || [],
@@ -866,7 +872,7 @@ export const FILTER_TESTS = [
     return ds.some((d) => d.close >= ctx.today && d.close <= until);
   }],
   ['cat', 'Agency hunt type', (F, v) => (v.startsWith(`${F.slug}|`) ? (F.category ? v === `${F.slug}|${F.category}` : SKIP('No hunt type printed')) : false)],
-  ['land', 'Private land', (F, v) => (F.privateOnly === null ? SKIP('The data does not say whether it is private land only') : F.privateOnly === (v === 'private'))],
+  ['land', 'Private land', (F, v) => (F.privateOnly === null ? v === 'open' || SKIP('The data does not say whether it is private land only') : F.privateOnly === (v === 'private'))],
   ['wait', 'Waiting period', (F, v) => (F.wait === null ? SKIP('No waiting period loaded for this hunt') : F.wait <= Number(v))],
   ['minDays', 'Season length', (F, v) => { const n = seasonDays(F.ranges); return n === null ? SKIP('No season dates printed') : n >= Number(v); }],
   ['grade', 'Agency rating', (F, v, f, ctx) => (v.startsWith(`${F.slug}|`) ? paidTest(F, ctx, (P) => P.grades.some((g) => v === `${F.slug}|${g}`)) : false)],
@@ -1111,4 +1117,18 @@ export function speciesOptions(all) {
   const big = BIG_GAME_GROUPS.filter((g) => seen.has(g));
   const rest = [...seen.keys()].filter((g) => !BIG_GAME_GROUPS.includes(g)).sort();
   return [...big, ...rest].map((g) => ({ value: g, count: seen.get(g) }));
+}
+
+/** "From 2 hunters." when the success rate rests on fewer than five; what the agency's own counts say when they disagree with its percent. */
+function fewHunters(paid) {
+  const [n] = figures((paid.rp || {}).hunters);
+  return isNum(n) && n > 0 && n < 5 ? `From ${n} ${n === 1 ? 'hunter' : 'hunters'}.` : '';
+}
+/** The figure the list is sorted by, on each row (the table has no column for these): "Harvest success 34% (2025)". '' when it isn't one. */
+export function sortFigure(P, sort, res) {
+  if (!P || !['harvest', 'public', 'points'].includes(sort)) return '';
+  const x = sort === 'harvest' ? P.harvest : sort === 'public' ? P.publicLand : P.low(res);
+  const label = { harvest: 'Harvest success', public: 'Public land', points: 'Lowest points drawn' }[sort];
+  if (!x || x.skip) return `${label}: not published`;
+  return `${label} ${x.printed || x.value}${sort === 'points' ? '' : '%'}${x.year ? ` (${x.year})` : ''}`;
 }

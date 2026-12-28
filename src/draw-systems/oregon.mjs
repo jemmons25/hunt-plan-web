@@ -68,11 +68,11 @@ export default {
     ],
     wait: [
       { t: 'You can apply for Premium hunts every year, even after drawing one.', q: 'Premium tags are not once-in-a-lifetime tags…' },
-      { t: 'The ODFW draw pages HuntPlan read don’t cover lifetime limits for sheep and goat. Check the Oregon Big Game Regulations.', gap: true },
+      { t: 'One bighorn ram tag and one Rocky Mountain goat tag in a lifetime. Ewe hunts don’t count.', q: ['A person may draw only one controlled bighorn sheep ram tag…', 'A person may draw only one controlled Rocky Mtn goat tag…'] },
     ],
     nr: [
       { t: 'Premium hunts are open to nonresidents.', q: 'Open to nonresident hunters.' },
-      { t: 'OR HuntPlan’s guide lists limits of 5% of tags for deer, elk and bear and 3% for pronghorn. HuntPlan doesn’t have ODFW’s own wording for them yet, so check the regulations.', gap: true },
+      { t: 'Up to 5% of deer, elk and bear tags and 3% of pronghorn tags. For sheep and goat, 5% to 10%.', q: 'A maximum of 3% of tags for pronghorn antelope…' },
     ],
     guide: [{ t: 'The ODFW draw pages HuntPlan read say nothing about needing a guide.', gap: true }],
     shares: [

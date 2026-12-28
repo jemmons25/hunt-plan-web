@@ -46,7 +46,7 @@ function row(r, index) {
   return out;
 }
 function group(label, lines, index) {
-  const rows = [...lines].sort((a, b) => b.year - a.year || RES_ORDER[a.residency] - RES_ORDER[b.residency]).map((r) => row(r, index)).filter((x) => x.taken !== null);
+  const rows = [...lines].sort((a, b) => b.year - a.year || RES_ORDER[a.residency] - RES_ORDER[b.residency]).map((r) => row(r, index)).filter((x) => x.taken !== null || x.success_pct !== null);
   if (!rows.length) return null;
   const urls = new Map();
   for (const r of lines) { const s = index.sources[r.src]; if (s) urls.set(r.year, s.request ? MT_TOOL : s.url); }
@@ -154,13 +154,16 @@ const RULES = {
     const type = region || /^\d+-GEN/.test(id) ? 'GEN' : /^\d+$/.test(id) ? null : (id.match(/^\d+-(\w+)$/) || [])[1];
     if (type === undefined) return null;
     const out = [];
-    for (const u of h.units || []) {
+    // WGFD prints a linked area in front of the line ("(128) 1 140 …"): its own line belongs to the same hunt.
+    const linked = (h.units || []).flatMap((u) => (index.byArea.get(`${h.species}|${unit(u)}`) || []).filter((r) => type !== null && r.hunt === type).map((r) => (/^\((\d+)\)/.exec(r.line || '') || [])[1])).filter(Boolean);
+    for (const u of [...new Set([...(h.units || []).map(unit), ...linked.map(unit)])]) {
       const area = (index.byArea.get(`${h.species}|${unit(u)}`) || []).filter((r) => (r.hunt || null) === type);
-      for (const season of [...new Set(area.map((r) => r.season || ''))]) {
-        const lines = sameAsNewest(area.filter((r) => (r.season || '') === season), (r) => norm(r.name));
+      const isOther = (r) => /^\(Other\)/i.test(r.line || '');
+      for (const [season, other] of [...new Set(area.map((r) => `${r.season || ''}|${isOther(r) ? 1 : ''}`))].map((k) => k.split('|'))) {
+        const lines = sameAsNewest(area.filter((r) => (r.season || '') === season && isOther(r) === !!other), (r) => norm(r.name));
         if (!lines.length) continue;
         const what = type === 'GEN' ? ', general license' : type ? `, type ${type}` : '';
-        out.push(group(`Hunt area ${unit(u)}${what}${KIND[season] ? `, ${KIND[season]}` : ''}`, lines, index));
+        out.push(group(`Hunt area ${unit(u)}${what}${KIND[season] ? `, ${KIND[season]}` : ''}${other ? ', the line WGFD calls “Other”' : ''}`, lines, index));
       }
     }
     return { note: region ? 'WGFD’s general license lines for each hunt area in the region. It counts residents and nonresidents together on them.' : /YOUTH/.test(id) ? 'WGFD’s general license lines for this hunt area, hunters of every age.' : `WGFD’s harvest report lines for this hunt area${type ? ' and license type' : ''}.`, groups: out };
@@ -241,8 +244,9 @@ const RULES = {
     return { note: 'ADF&G’s reported harvest for this hunt number. The year is the regulatory year, July through June. The hunt’s area, dates or permits may have changed between years.', groups: [group(`Hunt ${h.hunt_id}`, lines, index)] };
   },
   UT(h, index, f) {
+    const place = (s) => norm(String(s || '').replace(/\s+CWMU\s*$/i, '')); // the hunt list says "Deseret CWMU", the report "Deseret"
     const weapon = (s) => { const w = norm(String(s || '').replace(/^.*?(Limited Entry on General Season|Limited Entry|General Season|OIAL|Once-in-a-Lifetime|CWMU)\s*/i, '')); return /anyweapon|anylegalweapon/.test(w) ? 'any' : w; };
-    const all = (index.byHunt.get(`${h.species}|${h.hunt_id}`) || []).filter((r) => norm(r.name) === norm(h.name) && !/Youth/i.test(r.weapon || ''));
+    const all = (index.byHunt.get(`${h.species}|${h.hunt_id}`) || []).filter((r) => place(r.name) === place(h.name) && !/Youth/i.test(r.weapon || ''));
     const mine = weapon(h.weapon);
     const lines = all.filter((r) => { const w = weapon(r.weapon); return w === mine || (!w && mine === 'any'); });
     if (!lines.length) return null;

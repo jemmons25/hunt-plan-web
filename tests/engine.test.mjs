@@ -188,16 +188,18 @@ describe('oregon', () => {
     assert.equal(targetPoints(byCode(OR, 'FIXTURE-004'), 'resident').points, null);
   });
 
-  test('recommend: first choice uses points, second only realistic, premium as long-shot', () => {
-    const rec = or.recommend(OR, resident({ elk: 5 }), {});
-    const roles = Object.fromEntries(rec.choices.map((c) => [c.role, c.huntId]));
-    assert.equal(roles.first, 'oregon-2025-FIXTURE-001');
-    assert.equal(roles.second, 'oregon-2025-FIXTURE-002');
-    assert.equal(roles['long-shot'], 'oregon-2025-FIXTURE-004');
-    for (const c of rec.choices.filter((c) => c.role === 'second')) {
-      assert.equal(or.classify(OR.find((h) => h.id === c.huntId), resident({ elk: 5 })), 'realistic');
-    }
-    assert.ok(rec.notes.some((n) => /verify/i.test(n)));
+  test('recommend: first choice uses points, second only where tags are left after first choices, premium as long-shot', () => {
+    const roles = (list) => Object.fromEntries(or.recommend(list, resident({ elk: 5 }), {}).choices.map((c) => [c.role, c.huntId]));
+    const plain = roles(OR);
+    assert.equal(plain.first, 'oregon-2025-FIXTURE-001');
+    assert.equal(plain.second, undefined, 'good odds as a first choice say nothing about a second choice');
+    assert.equal(plain['long-shot'], 'oregon-2025-FIXTURE-004');
+    const elk = byCode(OR, 'FIXTURE-001').species;
+    const with2 = (extra) => OR.map((h) => (h.huntCode === 'FIXTURE-002' ? { ...h, species: elk, ...extra } : h));
+    assert.equal(roles(with2({ secondChoicePct: 80 })).second, 'oregon-2025-FIXTURE-002');
+    assert.equal(roles(with2({ secondChoicePct: 0 })).second, undefined);
+    assert.equal(roles(with2({ secondChoicePct: 80, species: 'Pronghorn' })).second, undefined, 'all choices on one application are one species');
+    assert.ok(or.recommend(OR, resident({ elk: 5 }), {}).notes.some((n) => /verify/i.test(n)));
   });
 
   test('recommend honours a target hunt and species goals', () => {
@@ -262,7 +264,10 @@ describe('idaho', () => {
     assert.ok(rec.notes.some((n) => /No Preference Point System/.test(n)));
     assert.ok(rec.notes.some((n) => /Annual opportunity/i.test(n)));
     const ls = id.recommend(ID, resident(), { preferLongShot: true });
-    assert.deepEqual(ls.choices.slice(0, 2).map((c) => [c.role, c.huntId]), [['first', 'idaho-2025-FIXTURE-102'], ['second', 'idaho-2025-FIXTURE-101']]);
+    assert.deepEqual(ls.choices[0], { ...ls.choices[0], role: 'first', huntId: 'idaho-2025-FIXTURE-102' });
+    const same = ID.map((h) => ({ ...h, species: 'Elk' }));
+    const ls2 = id.recommend(same, resident(), { preferLongShot: true });
+    assert.deepEqual(ls2.choices.slice(0, 2).map((c) => [c.role, c.huntId]), [['first', 'idaho-2025-FIXTURE-102'], ['second', 'idaho-2025-FIXTURE-101']], 'a second choice is on the same application, so the same species');
   });
 
   test('projectYears returns random every year and never points', () => {

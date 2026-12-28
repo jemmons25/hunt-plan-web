@@ -1,12 +1,32 @@
 // Every page: the header's menus, the color choice, and "Sign in" → "Account" when this browser has a session.
 // Pages without account features skip the session request when nobody has signed in on this browser.
-import { initHeader, maybeSignedIn } from './lib.js';
+import { api, initHeader, maybeSignedIn } from './lib.js';
+import { readStored } from './my-hunter.js';
+import { LOCAL_PROFILE } from './western-plan-lib.js';
 import { drawPersonBar } from './people-ui.js';
 
 if (maybeSignedIn()) initHeader();
 
 const header = document.querySelector('.site-header');
 if (header) drawPersonBar(header);
+
+// A new browser: the hunt pages, the header and the tools read this browser's copy of the people, so it is fetched once.
+if (maybeSignedIn()) {
+  let empty = false;
+  try { empty = !localStorage.getItem(LOCAL_PROFILE) && sessionStorage.getItem('hp.people.read') !== '1'; } catch { /* blocked */ }
+  if (empty) {
+    api('/api/profile').then((r) => {
+      if (!r.ok) return;
+      try {
+        sessionStorage.setItem('hp.people.read', '1');
+        const { western } = r.data || {};
+        if (readStored(western).status !== 'ok' || localStorage.getItem(LOCAL_PROFILE)) return;
+        localStorage.setItem(LOCAL_PROFILE, JSON.stringify(western));
+      } catch { return; }
+      if (header) drawPersonBar(header);
+    });
+  }
+}
 
 /** The menus are links to /menu/ in the page; with JavaScript each becomes a button that opens its panel. */
 function toButton(a, controls) {

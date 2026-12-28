@@ -5,6 +5,8 @@
 // today line and what is open. A deadline is a day on the agency's own calendar, so "today" is read in the state's
 // time zone, not the visitor's. Only the clock time and zone the agency printed are ever shown.
 
+import { parseClock, wallToUtc, zoneFor } from './calendar-core.js';
+
 const escMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => escMap[c]);
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -19,6 +21,14 @@ const ZONES = { alaska: 'America/Anchorage', arizona: 'America/Phoenix', califor
 export function todayIn(slug, now) {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: ZONES[slug] || 'America/Denver', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now).map((x) => [x.type, x.value]));
   return `${p.year}-${p.month}-${p.day}`;
+}
+/** True on a deadline's own day once the clock time the agency printed has gone by. Without a printed time and zone: false. */
+export function closedAt(slug, iso, clock, now) {
+  if (!iso || !clock || !now) return false;
+  const m = /^(.*?(?:[ap]\.?\s?m\.?|midnight|noon|\d:\d\d))\s+(.+)$/i.exec(String(clock));
+  const tz = m && zoneFor(slug, m[2]);
+  const h = tz && parseClock(m[1]);
+  return !!h && wallToUtc(iso, h, tz) < new Date(now).getTime();
 }
 export const daysBetween = (a, b) => dayNo(b) - dayNo(a);
 export const shortDate = (iso, year = true) => `${MON[+iso.slice(5, 7) - 1]} ${+iso.slice(8, 10)}${year ? `, ${iso.slice(0, 4)}` : ''}`;
@@ -64,11 +74,11 @@ export const VIEWS = [
   ['opening', 'Opening next', 'o'],
   ['results', 'Results next', 'x'],
 ];
-/** The windows of one view, soonest first. todayOf(slug) gives the agency's own day. */
-export function pick(view, wins, todayOf) {
+/** The windows of one view, soonest first. todayOf(slug) gives the agency's own day; `now` drops one whose closing time is past. */
+export function pick(view, wins, todayOf, now = null) {
   const key = VIEWS.find((v) => v[0] === view)[2];
   return wins
-    .filter((w) => w[key] && w[key] >= todayOf(w.s) && (view !== 'open' || (w.o && w.o <= todayOf(w.s))))
+    .filter((w) => w[key] && w[key] >= todayOf(w.s) && (view !== 'open' || (w.o && w.o <= todayOf(w.s))) && !(key === 'c' && closedAt(w.s, w.c, w.ct, now)))
     .sort((a, b) => a[key].localeCompare(b[key]) || (kindGroup(a.k) === 'sale') - (kindGroup(b.k) === 'sale') || a.n.localeCompare(b.n));
 }
 
@@ -84,6 +94,8 @@ function spanOf(w, at) {
   return `Opens ${shortDate(w.o)}. No closing date printed.`;
 }
 
+/** Where a window's own record is: its state's draws page, or the page it names (Oregon has no draws page). */
+const hrefOf = (w, base) => (w.h ? esc(w.h) : `${base ? base.replace('*', w.s) : ''}#${esc(w.a)}`);
 const EMPTY = {
   closing: 'No later closing date is published for this yet.',
   open: 'Nothing here is inside a published opening and closing date today. Sales with no closing date are in the list below.',
@@ -108,7 +120,7 @@ export function cards(view, list, { todayOf = null, base = '', max = 6 } = {}) {
       }
       const line = view === 'results' ? `${w.xt ? 'Tentative results' : 'Results'} ${shortDate(w.x)}${w.b && w.b >= w.x ? `. Buy or pay by ${shortDate(w.b)}` : ''}.` : spanText(w);
       return `<li class="dl-card${n !== null && n <= 7 ? ' is-soon' : ''}"><div class="dl-leaf"><span class="dl-leaf-m">${MON[+iso.slice(5, 7) - 1]}</span><span class="dl-leaf-d">${+iso.slice(8, 10)}</span><span class="dl-leaf-n">${esc(foot)}</span></div>
-<div class="dl-card-b"><p class="dl-card-s"><strong>${esc(w.n)}</strong> · ${esc(w.k)}</p><p class="dl-card-t"><a href="${base ? `${base.replace('*', w.s)}` : ''}#${esc(w.a)}">${esc(w.t)}</a></p>${meter}<p class="dl-card-w">${esc(line)}</p><p class="dl-card-w">${esc(w.r)}</p></div></li>`;
+<div class="dl-card-b"><p class="dl-card-s"><strong>${esc(w.n)}</strong> · ${esc(w.k)}</p><p class="dl-card-t"><a href="${hrefOf(w, base)}">${esc(w.t)}</a></p>${meter}<p class="dl-card-w">${esc(line)}</p><p class="dl-card-w">${esc(w.r)}</p></div></li>`;
     })
     .join('')}</ul>${rest > 0 ? `<p class="small dl-rest">The ${max} soonest of ${list.length}. ${todayOf ? 'Every one is in the list below.' : ''}</p>` : ''}`;
 }
@@ -174,7 +186,7 @@ export function timeline(wins, { from, todayOf = null, base = '', cap = 14 } = {
             if (r > l) bar = `<span class="ss-bar${closed ? ' is-done' : open ? ' is-open' : ''}${dayNo(w.o) < a ? ' is-cut' : ''}" style="left:${x(l)}%;width:${r2(((r - l) / span) * 100)}%"></span>`;
           } else if (inside(w.c)) bar = `<span class="dl-end" style="left:${x(dayNo(w.c) + 0.5)}%"></span>`;
           const dot = res && inside(w.x) ? `<span class="dl-res" style="left:${x(dayNo(w.x) + 0.5)}%"></span>` : '';
-          return `<li${i++ >= cap ? ' class="dl-tl-more"' : ''} data-tip="${esc(`${w.t}: ${text}`)}"><div class="dl-tl-l"><a href="${base ? base.replace('*', w.s) : ''}#${esc(w.a)}">${esc(w.t)}</a>${w.more.length ? ` <span class="dl-tl-n">and ${w.more.length} more with the same dates</span>` : ''}<span class="dl-tl-d">${state ? `<strong>${esc(state)}</strong>` : ''}${esc(text)}</span></div><div class="dl-track" aria-hidden="true">${grid}${now}${bar}${dot}</div></li>`;
+          return `<li${i++ >= cap ? ' class="dl-tl-more"' : ''} data-tip="${esc(`${w.t}: ${text}`)}"><div class="dl-tl-l"><a href="${hrefOf(w, base)}">${esc(w.t)}</a>${w.more.length ? ` <span class="dl-tl-n">and ${w.more.length} more with the same dates</span>` : ''}<span class="dl-tl-d">${state ? `<strong>${esc(state)}</strong>` : ''}${esc(text)}</span></div><div class="dl-track" aria-hidden="true">${grid}${now}${bar}${dot}</div></li>`;
         })
         .join('');
       return `<li class="dl-tl-g${hideAll ? ' dl-tl-more' : ''}"><p class="dl-tl-s">${esc(list[0].n)}</p><ul>${items}</ul></li>`;

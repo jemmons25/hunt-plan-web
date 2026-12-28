@@ -319,6 +319,23 @@ export function parseQuery(text, { today = '2026-01-01', lex = null, dates = nul
   take(`(?:hunt|tag|permit)\\s*(?:numbers?|no\\.?|num|codes?|ids?|#)\\s*:?\\s*([a-z0-9][a-z0-9-]*)|#\\s*([a-z0-9][a-z0-9-]*)`, (m, s) => ((m[1] || m[2]).match(/\d|^[a-z]{1,2}$/) || (lex && lex.named.has(m[1] || m[2])) ? setCode(m[1] || m[2], s) : false), { bound: false });
   take('hunt\\s+([a-z0-9-]*\\d[a-z0-9-]*)(?!\\s*(?:-|days?|weeks?|months?|points?|pts?|%|percent|tags?|years?|states?|/))', (m, s) => (f.code || /^(19|20)\d\d$/.test(m[1]) ? false : setCode(m[1], s)));
 
+  /* ---- "not in October", "not unit 61": left out where the search can do that, said where it can't ---- */
+  // Weapons, animals, states, private land and youth hunts have their own "not" rules below.
+  const LEAVE = `(?:(?:but\\s+)?not|except(?:\\s+for)?|excluding|without|minus|other\\s+than|exclude|besides|no)\\s+(?:(?:in|on|during|for|a|an|any|the|open(?:\\s+in)?)\\s+)*`;
+  const UNIT_WORD = '(?:game\\s+management\\s+units?|districts?|areas?|units?|zones?|regions?|gmus?|wmus?|hds?)';
+  const cannot = (m, s) => { chip('cannot', '', s); notes.push(`Search can’t leave out “${q.slice(...s).trim()}”, so that part was not used.`); };
+  take(`${LEAVE}${DATE}(?:\\s*(?:to|-|through|or|and|,)\\s*${DATE})*`, (m, s) => (readDate(m, 1) ? cannot(m, s) : false));
+  take(`${LEAVE}(?:spring|summer|fall|autumn|winter)`, cannot);
+  take(`${LEAVE}${UNIT_WORD}\\s*#?\\s*[a-z]{0,2}\\d+[a-z]{0,2}(?:\\s*(?:,|and|or|&)\\s*[a-z]?\\d+[a-z]{0,2})*`, cannot);
+  take(`${LEAVE}(?:general(?:${S}seasons?)?|controlled|limited${S}(?:entry|quota)|registration|lottery)(?:\\s+(?:hunts?|tags?|permits?))?`, cannot);
+  take(`${LEAVE}(?:${MALE}|${FEMALE}|(?:either|any)[\\s-]*sex)`, cannot);
+  take(`${LEAVE}(?:non${S}residents?|residents?)`, cannot);
+
+  /* ---- a unit before a month: "unit 10 october" is unit 10, not October 10 ---- */
+  take(`(?:in\\s+)?${UNIT_WORD}\\s*#?\\s*([a-z]?\\d+[a-z]{0,2})(?=\\s+(?:in\\s+|during\\s+)?${MON}\\b(?!\\s*(?:to|-|through)))`, (m, s) => { f.unit = m[1]; chip('unit', `Unit ${m[1].toUpperCase()}`, s); });
+  // Wyoming's "type 6" is a license type, not a unit.
+  take('types?\\s+(\\d)(?:\\s+(?:licenses?|tags?))?', (m, s) => { chip('cannot', '', s); notes.push(`License types are not searched, so “${m[0]}” was not used. The type is the last number of a Wyoming hunt number.`); });
+
   /* ---- money ---- */
   const setCost = (min, max, span, strict = {}) => {
     x.cost = { min, max, ...strict };
@@ -405,7 +422,8 @@ export function parseQuery(text, { today = '2026-01-01', lex = null, dates = nul
   const setNeed = (n, span) => { f.maxPtsNeeded = String(Math.max(0, n)); chip('maxPtsNeeded', `Took ${Math.max(0, n)} points or fewer last year`, span, { pro: true }); };
   take(`(?:(?:that\\s+)?(?:need|needs|needing|take|takes|taking|requir(?:e|es|ing))\\s+)?(${MAX})\\s*${NUM}\\s*${PTS}${need}*`, (m, s) => (num(m[2]) > POINTS_MAX ? tooMany([0, m[2]], s) : setNeed(num(m[2]) - (strictMax(m[1]) ? 1 : 0), s)));
   take(`(?:that\\s+)?(?:need|needs|needing|take|takes|taking|requir(?:e|es|ing))\\s+${NUM}\\s*(?:${PTS})?\\s*(?:${PTS}|or\\s+(?:less|fewer))(?:\\s+or\\s+(?:less|fewer))?|${NUM}\\s*${PTS}(?:\\s+or\\s+(?:less|fewer))${need}*|${NUM}\\s*${PTS}${need}`, (m, s) => { const n = num(m[1] || m[2] || m[3]); return n > POINTS_MAX ? tooMany(m, s) : setNeed(n, s); });
-  take(`(?:(?:if\\s+)?(?:i|we)(?:\\s+(?:have|hold|got|am\\s+at)|'ve(?:\\s+got)?|'m\\s+at)\\s+|(?:with|at|using|my|having)\\s+(?:my\\s+)?)*${NUM}\\s*-?\\s*${PTS}(?!\\s*(?:or\\s+better|bulls?|bucks?|min|antler|elk|deer))`, (m, s) => {
+  // "at least 5 points": what a hunter holds.
+  take(`(?:(?:if\\s+)?(?:i|we)(?:\\s+(?:have|hold|got|am\\s+at)|'ve(?:\\s+got)?|'m\\s+at)\\s+|(?:with|at|using|my|having)\\s+(?:my\\s+)?|at\\s+least\\s+|min(?:imum)?\\s+(?:of\\s+)?)*${NUM}\\s*-?\\s*${PTS}(?!\\s*(?:or\\s+better|bulls?|bucks?|min|antler))`, (m, s) => {
     const n = num(m[1]);
     if (n > POINTS_MAX) return tooMany(m, s);
     f.pts = String(n);
@@ -674,6 +692,9 @@ export function parseQuery(text, { today = '2026-01-01', lex = null, dates = nul
   const word = re('[a-z]+');
   const toks = [];
   for (let m; (m = word.exec(w)) !== null;) toks.push({ t: m[0], a: m.index, b: m.index + m[0].length });
+  const stateWord = (t) => !!t && t.t !== 'id' && ((t.t.length === 2 && SLUG_OF[t.t.toUpperCase()] && !['or', 'co', 'id'].includes(t.t)));
+  const joined = (i, step) => { const t = toks[i + step]; return t && /^(?:or|and)$/.test(t.t) ? toks[i + 2 * step] : t; };
+  const besideState = (i) => stateWord(joined(i, -1)) || stateWord(joined(i, 1)) || (/\u0000\s*(?:or|and|,|\/)\s*$/.test(w.slice(0, toks[i].a)) && states.size > 0);
   toks.forEach((k, i) => {
     if (!NAME_OF_ABBR[k.t.toUpperCase()] || k.t.length !== 2 || /[a-z0-9'\u0000]/.test(w[k.b] || ' ') && w[k.b] !== '\u0000') return;
     if (w[k.a - 1] === "'" || w[k.b] === "'") return;
@@ -691,6 +712,8 @@ export function parseQuery(text, { today = '2026-01-01', lex = null, dates = nul
     // OR between two words the rules read is the word "or", in any case: "elk OR deer".
     else if (k.t === 'or' && !(isPrep && ends) && !(!before && upper && !allCaps) && before && after && /[\u0000]$/.test(before) && /^[\u0000]/.test(after)) ok = false;
     else if (upper && !allCaps) ok = true;
+    // "ut or id", "id or mt": beside another state's letters or name, id is Idaho.
+    else if (k.t === 'id' && besideState(i)) ok = true;
     else ok = ((isPrep || neg) && ends && !(k.t === 'me' || k.t === 'in')) || (listed && ends && k.t !== 'me' && k.t !== 'in') || (k.t === 'co' && (isPrep || !before))
       // "elk co", "elk or": a covered state's letters at the very end, after something else was read.
       || (/^[,/&]\s*[a-z]{2}(?![a-z])/.test(after) && SLUG_OF[k.t.toUpperCase()] && NAME_OF_ABBR[(toks[i + 1] || { t: '' }).t.toUpperCase()] && k.t !== 'or')

@@ -9,6 +9,7 @@
 // state that is not western (Oregon and Idaho hunt pages are static), goes on to the static assets.
 import { isWesternSlug, loadWesternDraws, loadWesternHunt, loadWesternIndex, normalizeWesternCode, westernAssetJson } from '../../_lib/western.js';
 import { renderHuntPage, renderNotFound } from '../../../src/western-hunt-render.mjs';
+import { todayIn } from '../../../public/js/deadlines-core.js';
 
 const RESERVED = new Set(['species']);
 
@@ -50,6 +51,6 @@ export async function onRequest(context) {
     const nf = renderNotFound({ site, meta, slug, code: raw });
     return htmlResponse(site, request.method === 'HEAD' ? null : nf.html, 404);
   }
-  const page = renderHuntPage({ site, meta, hunt, draws, costs });
+  const page = renderHuntPage({ site, meta, hunt, draws, costs, today: todayIn(slug, new Date()) });
   return htmlResponse(site, request.method === 'HEAD' ? null : page.html, 200);
 }

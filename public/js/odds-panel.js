@@ -237,7 +237,7 @@ export function harvestFig(h, big = false) {
   return figure('harvest', {
     title: `Harvest${h.year ? `, ${h.year}` : ''}`, sub: counts ? 'Hunters who went and animals they took. This is hunting success, not the chance of drawing.' : 'Share of hunters who took an animal. This is hunting success, not the chance of drawing.',
     body: `<div class="ox-harvest">${h.rows.map((r) => `<div class="ox-h"><p><strong>${esc(r.label)}</strong> <span>${esc(rate(r))}</span></p>${counts ? `<div>${bar('hunters', r.hunters, max, isNum(r.hunters) ? `${n(r.hunters)} ${r.hunters === 1 ? 'hunter' : 'hunters'}` : 'Hunters not published')}</div><div>${bar('taken', r.taken, max, isNum(r.taken) ? `${n(r.taken)} ${word === 'Animals taken' ? 'taken' : 'successful'}` : 'Taken: not published')}</div>` : `<div>${bar('taken', r.pct, 100, isNum(r.pct) ? `${r.pct}%` : 'Not published')}</div>`}</div>`).join('')}</div>`,
-    note: h.year ? 'One year of harvest figures, so there is no line to draw.' : '',
+    note: h.year ? `Figures for ${h.year} only.` : '',
     tableHtml: table(['Area', 'Hunters', word, 'Success'], h.rows.map((r) => ({ cells: [r.label, n(r.hunters), n(r.taken), rate(r).replace(' success', '')] })), 'Harvest'),
   }, big);
 }
