@@ -49,7 +49,23 @@ One schedule for this hunter, from their points, home state, animals, budget, ho
 4. State waiting periods are kept. A second sheep, goat, moose or bison from one state is never planned. A Utah resident
    gets one deer, elk or pronghorn plan and one once-in-a-lifetime plan (R657-62-18).
 
-Nothing is forecast: no point creep, no price rises, and the page says so. Hunts close in quality are ordered by a number
+**Point creep.** A level rises each year by `data/point-climb.json`: the average climb of 4,922 hunts between their first and
+last matched draws (2021 to 2026), by state and by level (0-6, 7-14, 15+), written by `scripts/measure-point-climb.mjs`. Run it
+after every data update. Its `test` block predicts each hunt's last level from the first half of its years, next to a level that
+stands still (`none`) and the Oregon app's rates of 0.04, 0.085 and 0.13 (`app`). At 15 points and up the measured climb is off
+by 1.0 points after two years; standing still is off by 1.4 and the app's rates by 1.3. Lower levels gain little. A hunt's own
+trend was tried and was worse. The page always calls the result an estimate and gives the test's error. Hunts where even the
+top points stopped drawing half have no level, so the true climb is a little higher. Prices are today's: no rise is guessed.
+
+**Older results** (`src/older-results.mjs`), used until the new ones are out and always shown with their year:
+- New Mexico renumbered its 2027 hunts. A 2027 hunt takes the 2026 result of the one 2026 hunt with the same animal, unit, area
+  wording, weapon, bag limit, restrictions and season days (three days either way). 652 of 944 match; the rest say "not available".
+- Washington prints last year's applications and permits only. The page gives both counts, never a chance at a point level.
+- Both also show in the Hunt Explorer, and a New Mexico hunt page links to its match.
+
+A long shot needs at least 1 in 100 to have drawn last time, where that is known.
+
+Hunts close in quality are ordered by a number
 kept in the browser (`hp_start_seed`), so two hunters alike aren't both sent to the same hunts. "Show me a different plan"
 changes it. Without Pro there are no draw levels, so the plan holds only hunts with no drawing.
 

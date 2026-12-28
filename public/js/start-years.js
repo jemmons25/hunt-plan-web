@@ -5,7 +5,8 @@
 //   2. those hunts go in the first year the points reach the level of the last draw;
 //   3. every other hunting year gets the best hunt this hunter could have then, never the same hunt twice, and away from
 //      the states and animals of the years just before it.
-// Nothing is forecast: levels are the last draw's, prices are today's. Hunts that are close in quality are ordered by this
+// Prices are today's. Levels are the last draw's, raised a little each year by how fast that state's levels really climbed
+// (data/point-climb.json, measured from past draws and always shown as HuntPlan's estimate); without that file they stand still. Hunts that are close in quality are ordered by this
 // browser's own number (`seed`), so everyone isn't sent to the same few hunts.
 import { figures } from './finder-reports.js';
 import { passes, publicOf, successOf, trophyOf } from './start-picks.js';
@@ -26,6 +27,17 @@ export function spin(seed, text) {
   return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
 }
 
+/** Where a level's climb changes: under 7 points, 7 to 14, 15 and up (the Oregon app's own steps). */
+export const TIERS = [0, 7, 15];
+export const tierOf = (level) => (level >= TIERS[2] ? 2 : level >= TIERS[1] ? 1 : 0);
+/** The last draw's level after `t` more draws, at the climb measured for the state (all states where it has none). */
+export function climbed(table, slug, level, t) {
+  const by = table && ((table.states[slug] || {}).climb || table.all.climb);
+  let at = level;
+  if (by) for (let i = 0; i < t; i++) at += by[tierOf(at)];
+  return at;
+}
+
 const TRACKS = { long: 2, medium: 2, short: 2 };
 /** A random draw is planned on only when at least this share drew last time; under it, it is a long shot to try. */
 const COUNT_ON = 50;
@@ -38,6 +50,8 @@ const pointsAt = (track, t) => {
 };
 /** The points to count on: the lowest level drawn only took some hunters, so one more than that. */
 const needOf = (r) => (isNum(r.fit && r.fit.need) ? r.fit.need + (r.fit.needKind === 'lowest' ? 1 : 0) : null);
+/** The same in year `t`. A level of 0 stays 0: everyone drew, and no wait is measured from it. */
+const needIn = (table, r, t) => { const n = needOf(r); return n > 0 && t > 0 ? Math.max(n, Math.round(climbed(table, r.F.slug, n, t))) : n; };
 
 /** Hunting quality for this hunter, 0 to 1, from the agency's own figures. A missing figure counts as middling to low. */
 function quality(rows, w) {
@@ -77,7 +91,7 @@ const yearSum = (lines) => {
  * → { rows: [{ t, hunt, why, points, shot, build: [plan], cost }], hunts, states, animals, total, tracks }
  *   hunt: null in a year to build points only. shot: a long-shot random draw to try, { row, lost }.
  */
-export function planYears(all, { years = 20, every = 1, budget = null, w = {}, seed = 1, passed = new Set(), picked = [], linesOf }) {
+export function planYears(all, { years = 20, every = 1, budget = null, w = {}, seed = 1, passed = new Set(), picked = [], climb = null, linesOf }) {
   const pool = all.filter((r) => !passed.has(r.F.key) && passes(r, w) === true && r.total !== null && (!budget || r.total <= budget)
     // ADF&G requires a guide for a nonresident's brown bear, Dall sheep and goat, and no agency prints that price.
     && !(r.fit && r.fit.group === 'party')
@@ -98,8 +112,9 @@ export function planYears(all, { years = 20, every = 1, budget = null, w = {}, s
   const open = new Map(); // points plan → its hunts with a level
   for (const r of pool) {
     if (r.way !== 'points' || !r.plan || !r.plan.waiting || needOf(r) === null) continue;
-    r.at = Math.max(0, Math.ceil((needOf(r) - (r.held || 0)) / (r.plan.sys.perYear || 1)));
-    if (isNum(r.plan.sys.cap) && needOf(r) > r.plan.sys.cap) continue;
+    const fresh = { sys: r.plan.sys, held: r.held || 0, from: null };
+    r.at = 0;
+    while (r.at < years && pointsAt(fresh, r.at) < needIn(climb, r, r.at)) r.at += 1;
     if (r.at < years) { if (!open.has(r.plan.key)) open.set(r.plan.key, []); open.get(r.plan.key).push(r); }
   }
   const slots = new Map(); // year → the hunt held for it
@@ -155,7 +170,8 @@ export function planYears(all, { years = 20, every = 1, budget = null, w = {}, s
             const x = r.plan && tracks.get(r.plan.key);
             if (!x || x.until !== null || (x.stop !== null && t >= x.stop) || needOf(r) === null) continue;
             const have = pointsAt(x, t);
-            if (have < needOf(r) || needOf(r) < have * 0.6) continue; // not reached, or a waste of the points held
+            const need = needIn(climb, r, t);
+            if (have < need || need < have * 0.6) continue; // not reached, or a waste of the points held
             use = 0.15;
           } else if (r.way === 'random' && !(r.fit && isNum(r.fit.pct) && r.fit.pct >= COUNT_ON && !r.fit.few)) continue;
           // Variety: not the same trip again soon, and not just before one that is being held for.
@@ -173,9 +189,13 @@ export function planYears(all, { years = 20, every = 1, budget = null, w = {}, s
     // One long shot a year, from what the budget leaves: a random draw, by what is lost when it isn't drawn.
     let shot = null;
     for (const r of pool) {
-      if (r.way !== 'random' || used.has(r.F.key) || shots.has(r.F.key) || (hunt && hunt.F.slug === r.F.slug) || (barred.get(sameKind(r)) || 0) > t || !isNum(r.lost) || (r.fit && isNum(r.fit.pct) && r.fit.pct >= COUNT_ON)) continue;
+      // Washington's points hunts have no draw level to plan on, only last year's permits and applications.
+      const shotOnly = r.way === 'points' && r.fit && r.fit.overall && needOf(r) === null;
+      if ((r.way !== 'random' && !shotOnly) || used.has(r.F.key) || shots.has(r.F.key) || (hunt && hunt.F.slug === r.F.slug) || (barred.get(sameKind(r)) || 0) > t || !isNum(r.lost) || (r.fit && isNum(r.fit.pct) && r.fit.pct >= COUNT_ON)) continue;
       if (budget && cost + r.lost > budget) continue;
-      const s = r.worth - 0.3 * (tried.get(sameKind(r)) || 0) + 0.2 * spin(seed + t, sameKind(r));
+      const odds = r.fit && (r.fit.overall ? r.fit.overall.pct : r.fit.pct);
+      if (isNum(odds) && odds < 1) continue; // fewer than 1 in 100 drew: not worth the fee
+      const s = r.worth + (isNum(odds) ? Math.min(odds, 30) / 100 : -0.1) - 0.3 * (tried.get(sameKind(r)) || 0) + 0.2 * spin(seed + t, sameKind(r));
       if (!shot || s > shot.s) shot = { s, r };
     }
     if (shot) { shots.add(shot.r.F.key); tried.set(sameKind(shot.r), (tried.get(sameKind(shot.r)) || 0) + 1); }
@@ -190,7 +210,7 @@ export function planYears(all, { years = 20, every = 1, budget = null, w = {}, s
         track.from = t + 1;
       }
     }
-    out.push({ t, hunt, points, build, shot: shot ? shot.r : null, cost });
+    out.push({ t, hunt, points, need: track ? needIn(climb, hunt, t) : null, build, shot: shot ? shot.r : null, cost });
   }
   const hunts = out.filter((y) => y.hunt);
   return {

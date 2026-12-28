@@ -634,6 +634,8 @@ function paidLock(meta, h) {
     lock: items.length
       ? proLock('What Pro shows for this hunt', items, { name: meta.name }, 'hunt-lock', '', `Included with the HuntPlan all-states plan. No HuntPlan app sells ${meta.name} on its own yet.`)
       : `<section class="pro-lock pro-none" id="hunt-lock" aria-labelledby="hunt-lock-h"><h2 id="hunt-lock-h">No draw odds for this hunt</h2><p>HuntPlan has no draw, history or harvest record from ${esc(meta.agencyShort)} for this hunt, so Pro adds nothing to this page. Everything we have is free here.</p></section>`,
+    // The older hunt whose result stands in until this year's draw (src/older-results.mjs).
+    older: h.older_hunt ? `<p class="callout" id="older-hunt"><strong>Last season’s match:</strong> this looks like the same hunt as <a href="/${esc(meta.slug)}/hunts/${esc(h.older_hunt.code)}/">${esc(h.older_hunt.hunt_id)}</a> in ${esc(h.older_hunt.year)}: same unit, weapon, bag limit and days of the season. ${esc(meta.agencyShort)} has not published a full list of old and new numbers, so HuntPlan matched them. Its ${esc(h.older_hunt.year)} draw result is on that page until the new one is out.</p>` : '',
     reasons: uniq.length ? `<p class="small"><strong>${items.length ? 'No odds for some groups' : 'Why there are no odds'}:</strong> ${uniq.map(([k, v]) => `${esc(k)}: ${esc(v)}`).join(' ')}</p>` : '',
   };
 }
@@ -720,7 +722,7 @@ export function huntPageParts({ site, meta, hunt: h, draws, costs = null, today 
   const areaLong = areaText(h).length > 240;
   const areaRows = uniqAreas.filter((a) => !descriptions.includes(String(a.area)) || uniqAreas.length > 1);
   const closedNote = h.lines && h.lines[0] && h.lines[0].extra && h.lines[0].extra.closed_to_nonresidents_note;
-  const { lock, reasons } = paidLock(meta, h);
+  const { lock, reasons, older } = paidLock(meta, h);
   const stateHref = hasRoute(site, `/${meta.slug}/`) ? `/${meta.slug}/` : null;
   const crumbItems = [['/', 'Home'], ['/states/', 'States'], ...(stateHref ? [[stateHref, meta.name]] : []), [`/${meta.slug}/hunts/`, `${meta.name} hunts`], [`/${path}`, `Hunt ${id}`]];
   const speciesHref = site && site.speciesPages && site.speciesPages[meta.slug] && site.speciesPages[meta.slug][codeSlug(h.species)];
@@ -810,6 +812,7 @@ ${glance}
     ${quotaBlock(meta, h)}
 
     <section id="hunt-paid" class="hunt-paid" data-state="${esc(meta.slug)}" data-hunt-code="${esc(h.code)}" data-year="${esc(h.year)}" data-agency="${esc(meta.agencyShort)}">
+      ${older}
       ${lock}
     </section>
     ${reasons}

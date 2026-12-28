@@ -3,7 +3,7 @@
 //
 // Only cost ids are kept here. Every amount, name and quote comes from the state's fee file (src/costs-data.mjs), so next
 // year's prices need no change here, and an id that is no longer in the fee file stops the build. Fees are free data.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { costsDoc } from './costs-data.mjs';
 
@@ -110,4 +110,6 @@ export function emitPointCosts(outDir) {
   const dir = join(outDir, 'data', 'w');
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'point-costs.json'), JSON.stringify(YEARLY));
+  // How fast levels climbed, by state: averages over many hunts, no hunt's own figure (scripts/measure-point-climb.mjs).
+  copyFileSync(new URL('../data/point-climb.json', import.meta.url), join(dir, 'point-climb.json'));
 }

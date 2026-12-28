@@ -12,6 +12,7 @@ const { fromAppHunt, statePool } = await import('../public/js/finder-core.js');
 const S = await import('../public/js/start-core.js');
 const P = await import('../public/js/start-picks.js');
 const Y = await import('../public/js/start-years.js');
+const CLIMB = JSON.parse(readFileSync(`${ROOT}data/point-climb.json`, 'utf8'));
 const { YEARLY, checkYearly } = await import('../src/point-costs.mjs');
 
 const TODAY = '2026-12-28';
@@ -197,7 +198,8 @@ test('20 years: no hunt twice, never over the budget, points reached before a hu
   for (const who of [{}, { home: 'utah', held: 3 }, { slugs: ['arizona', 'colorado', 'wyoming'], species: ['elk', 'deer'], held: 7 }, { home: 'oregon', held: 12 }]) {
     const { rows, linesOf } = hunter(who);
     for (const budget of [null, 400, 1000, 2500]) for (const every of [1, 3]) for (const seed of [1, 2]) {
-      const plan = Y.planYears(rows, { budget, every, seed, w: P.emptyWants(), linesOf });
+      const climb = seed === 1 ? CLIMB : null;
+      const plan = Y.planYears(rows, { climb, budget, every, seed, w: P.emptyWants(), linesOf });
       const say = JSON.stringify({ who, budget, every, seed });
       const hunts = plan.rows.filter((y) => y.hunt);
       assert.equal(plan.rows.length, 20);
@@ -211,7 +213,8 @@ test('20 years: no hunt twice, never over the budget, points reached before a hu
         if (key) {
           points += 1;
           assert.equal(y.points, Math.min(held.get(key) ?? y.hunt.held, y.hunt.plan.sys.cap ?? Infinity), `points ${say}`);
-          assert.ok(y.points >= y.hunt.fit.need, `not enough points ${say}`);
+          assert.ok(y.points >= y.need && y.need >= y.hunt.fit.need, `not enough points ${say}`);
+          if (!climb) assert.equal(y.need, y.hunt.fit.need, say);
           held.set(key, 0);
         }
         // The year's cost, added up again from the fee files: the hunt, the points, and each state license once.
@@ -245,4 +248,52 @@ test('hunts only some hunters may use, and private-land-only hunts, are never su
   const { rows } = hunter();
   const bad = rows.filter((r) => r.F.privateOnly === true || /mobility|military only|PTHFV|guided nonresidents/i.test((r.F.limits || []).join(' ')));
   assert.deepEqual(bad.map((r) => r.F.code), []);
+});
+
+test('the climb: measured, never downward, and level by level', () => {
+  const t = { all: { climb: [0, 0.2, 0.5] }, states: { utah: { climb: [0.5, 1, 2] } } };
+  assert.equal(Y.climbed(t, 'utah', 6, 3), 8.0, '6 → 6.5 → 7 → 8');
+  assert.equal(Y.climbed(t, 'nowhere', 15, 2), 16);
+  assert.equal(Y.climbed(null, 'utah', 15, 9), 15);
+  assert.ok(Object.values(CLIMB.states).every((s) => s.climb.length === 3 && s.climb.every((n) => n >= 0 && n < 1)));
+  assert.ok(CLIMB.test.climb[2].off < CLIMB.test.none[2].off, 'closer to what happened than a level that stands still');
+});
+
+test('older results: New Mexico’s renumbered hunts, one to one, and Washington’s permits and applications', async () => {
+  const O = await import('../src/older-results.mjs');
+  const { fitWestern } = await import('../public/js/finder-fit.js');
+  const nm = (code, year, name, open, close, more = {}) => ({ code: code.toLowerCase(), hunt_id: code, year, kind: 'draw', species: 'elk', units: ['15'], weapon: 'muzzle', bag_limit: 'MB', name, season_dates: [{ open, close }], odds: [{ no_odds_reason: year === 2027 ? 'New Mexico changed the hunt (new code X)' : null }], ...more });
+  const now = nm('ELK-15-M1-MB-PUB', 2027, 'Unit 15: Muzzle', '2027-10-16', '2027-10-20');
+  const then = [nm('ELK-3-267', 2026, 'Unit 15: Muzzle', '2026-10-17', '2026-10-21'), nm('ELK-3-268', 2026, 'Unit 15: Muzzle', '2026-10-24', '2026-10-28'), nm('ELK-3-266', 2026, 'Unit 15: Muzzle - Youth Only', '2026-10-17', '2026-10-21')];
+  assert.equal(O.renumbered([now, ...then]).get(now.code).hunt_id, 'ELK-3-267');
+  assert.equal(O.renumbered([now, ...then, nm('ELK-3-999', 2026, 'Unit 15: Muzzle', '2026-10-17', '2026-10-21')]).size, 0, 'two matches are no match');
+  assert.equal(O.renumbered([now, nm('ELK-2-1', 2026, 'Unit 15: Muzzle', '2026-10-17', '2026-10-21', { bag_limit: 'ES' })]).size, 0);
+  assert.equal(O.renumbered([{ ...now, odds: [{ no_odds_reason: null }] }, ...then]).size, 0, 'its own result stays');
+  assert.equal(O.areaWords('Units 6A & 6C (CWD detected in this area, see page 29): Muzzle / Youth Only'), O.areaWords('Units 6A and 6C (CWD detected in this area. See page 28): Muzzle - Youth Only'));
+  assert.notEqual(O.areaWords('Unit 9: Bow'), O.areaWords('Unit 9 Marquez/LBar WMA Only: Bow'));
+  const row = O.withOlderRow({ o: [{ r: 'NR', a: null }], hs: null }, then[0], { o: [{ r: 'NR', y: 2026, a: 400, d: 5, pub: null, low: null, lv: [] }], hs: 27 });
+  const F0 = { slug: 'new-mexico', open: {}, how: {}, say: {}, kind: 'draw', kinds: ['draw'], points: null, pointsKnown: true };
+  const fit = fitWestern(F0, row, { agency: 'NMDOW', hasPoints: false }, 'nonresident', null);
+  assert.equal(fit.pct, 1.3);
+  assert.deepEqual(fit.older, { year: 2026, hunt: 'ELK-3-267' });
+  assert.match(fit.words, /2026 result of hunt ELK-3-267/);
+  assert.match(row.hsn, /old number, ELK-3-267/);
+  const ov = O.washingtonOverall({ history: [{ years: [{ year: 2024, applicants: 9, tags: 9 }, { year: 2025, applicants: 1802, tags: 1, average_points: 9 }, { year: 2026, applicants: 5, tags: null }] }] });
+  assert.deepEqual(ov, { y: 2025, a: 1802, t: 1, avg: 9 });
+  const wa = fitWestern({ ...F0, slug: 'washington', pointsKnown: false }, { o: [], ov }, { agency: 'WDFW', hasPoints: true }, 'nonresident', 4);
+  assert.equal(wa.pct, null, 'never a chance at these points');
+  assert.deepEqual(wa.overall, { pct: 0.1, applications: 1802, permits: 1, year: 2025 });
+});
+
+test('a renumbered New Mexico hunt page links to its match, and the public files hold no figure from it', { skip }, async () => {
+  const { renderHuntPage } = await import('../src/western-hunt-render.mjs');
+  const { codeOf } = await import('../src/western-slugs.mjs').then((m) => ({ codeOf: m.codeSlug }));
+  const base = `${ROOT}dist/_data/w/new-mexico/pub/`;
+  const get = (f) => JSON.parse(readFileSync(base + f, 'utf8'));
+  const code = codeOf('ELK-13-M1-MB-PUB');
+  const hunt = get(`${get('index.json').codes[code]}.json`).hunts[code];
+  assert.deepEqual(Object.keys(hunt.older_hunt), ['code', 'hunt_id', 'year']);
+  assert.ok(get('index.json').codes[hunt.older_hunt.code], 'its page exists');
+  const page = renderHuntPage({ site: read('../_data/w/site.json'), meta: get('page.json'), hunt, draws: get('draws.json').records, costs: null, today: TODAY });
+  assert.match(page.html, new RegExp(`href="/new-mexico/hunts/${hunt.older_hunt.code}/"`));
 });

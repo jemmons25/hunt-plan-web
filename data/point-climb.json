@@ -1,0 +1,171 @@
+{
+ "note": "Worked out by HuntPlan from the agencies’ published draws. Not an agency figure. scripts/measure-point-climb.mjs",
+ "from": 2021,
+ "to": 2026,
+ "tiers": [
+  0,
+  7,
+  15
+ ],
+ "hunts": 4922,
+ "states": {
+  "arizona": {
+   "climb": [
+    0.24,
+    0.24,
+    0.47
+   ],
+   "hunts": [
+    178,
+    35,
+    4
+   ]
+  },
+  "colorado": {
+   "climb": [
+    0.06,
+    0.31,
+    0.67
+   ],
+   "hunts": [
+    2689,
+    108,
+    63
+   ]
+  },
+  "montana": {
+   "climb": [
+    0.16,
+    0.39,
+    0.39
+   ],
+   "hunts": [
+    409,
+    8,
+    3
+   ]
+  },
+  "nevada": {
+   "climb": [
+    0.06,
+    0.27,
+    0.45
+   ],
+   "hunts": [
+    65,
+    14,
+    0
+   ]
+  },
+  "utah": {
+   "climb": [
+    0,
+    0,
+    0.28
+   ],
+   "hunts": [
+    432,
+    102,
+    85
+   ]
+  },
+  "wyoming": {
+   "climb": [
+    0.19,
+    0.31,
+    0.44
+   ],
+   "hunts": [
+    288,
+    125,
+    29
+   ]
+  },
+  "oregon": {
+   "climb": [
+    0,
+    0.11,
+    0.51
+   ],
+   "hunts": [
+    256,
+    22,
+    7
+   ]
+  }
+ },
+ "all": {
+  "climb": [
+   0.06,
+   0.21,
+   0.45
+  ],
+  "hunts": [
+   4317,
+   414,
+   191
+  ]
+ },
+ "test": {
+  "climb": [
+   {
+    "hunts": 3091,
+    "off": 0.58,
+    "low": -0.03,
+    "later": 6
+   },
+   {
+    "hunts": 324,
+    "off": 1.45,
+    "low": 0.69,
+    "later": 32
+   },
+   {
+    "hunts": 124,
+    "off": 1.02,
+    "low": 0.13,
+    "later": 15
+   }
+  ],
+  "none": [
+   {
+    "hunts": 3091,
+    "off": 0.5,
+    "low": 0.11,
+    "later": 6
+   },
+   {
+    "hunts": 324,
+    "off": 1.48,
+    "low": 0.81,
+    "later": 32
+   },
+   {
+    "hunts": 124,
+    "off": 1.35,
+    "low": 0.9,
+    "later": 31
+   }
+  ],
+  "app": [
+   {
+    "hunts": 3091,
+    "off": 0.55,
+    "low": 0.03,
+    "later": 6
+   },
+   {
+    "hunts": 324,
+    "off": 1.44,
+    "low": 0.64,
+    "later": 32
+   },
+   {
+    "hunts": 124,
+    "off": 1.26,
+    "low": 0.64,
+    "later": 31
+   }
+  ]
+ }
+}

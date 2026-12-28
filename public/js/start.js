@@ -45,6 +45,7 @@ function init() {
   const loaded = new Map();
   const docs = new Map();
   let table = null;
+  let climb = null; // how fast levels climbed (point-climb.json)
   let a = emptyAnswers();
   let step = 0;
   let run = 0; // the latest load; an older one that ends later is dropped
@@ -202,6 +203,7 @@ function init() {
     const slugs = pickedStates();
     await Promise.all([
       load(slugs),
+      climb ? null : fetch('/data/w/point-climb.json').then((r) => (r.ok ? r.json() : null)).catch(() => null).then((t) => { climb = t; }),
       table ? null : fetch('/data/w/point-costs.json').then((r) => (r.ok ? r.json() : null)).catch(() => null).then((t) => { table = t; }),
     ]);
     if (mine !== run) return;
@@ -265,11 +267,15 @@ function init() {
   /* ----------------------------------------------------- suggestions -- */
 
   const units = (F) => (F.units.length ? (F.units.length < 5 ? `${/^\d/.test(F.units[0]) ? 'Unit ' : ''}${F.units.join(', ')}` : `${F.units.length} units`) : '');
+  /** Older results say whose they are: another season's, and the hunt's number then. */
+  const lastTime = (fit) => (fit.older && fit.older.hunt ? `in ${fit.older.year} under its old number, ${fit.older.hunt}` : 'last time');
+  const shotOdds = (fit) => (fit && fit.overall ? `${plural(fit.overall.permits, 'permit')} for ${plural(fit.overall.applications, 'application')} in ${fit.overall.year}` : fit && fit.pct !== null && fit.pct !== undefined ? `${fit.pct}% drew ${lastTime(fit)}` : 'Random draw, odds not available');
   /** What the last draw means for this hunter, in a few words. */
   function drawWords(r) {
     if (r.way === 'open') return 'No drawing';
-    if (r.way === 'random') return r.fit && r.fit.pct !== null ? `Random draw: ${r.fit.pct}% drew last time` : 'Random draw, no points';
+    if (r.way === 'random') return r.fit && r.fit.pct !== null ? `Random draw: ${r.fit.pct}% drew ${lastTime(r.fit)}` : 'Random draw, no points';
     if (!r.fit) return 'Drawn by points';
+    if (r.fit.overall) return `Drawn by points: ${shotOdds(r.fit)}. WDFW doesn’t print the points it took`;
     const said = levelWords(r.fit, r.held);
     return said ? `${said}${r.fit.years ? `. ${plural(r.fit.years, 'more year')} of points` : ''}` : r.fit.pct !== null && r.held !== null ? `${r.fit.pct}% drew at ${plural(r.held, 'point')} last time` : 'HuntPlan has no draw result that shows the points this takes';
   }
@@ -340,14 +346,15 @@ function init() {
   function drawYears(focus = '') {
     const el = root.querySelector('.st-twenty');
     const first = Number(today.slice(0, 4)) + (Number(today.slice(5, 7)) > 7 ? 1 : 0); // most big game draws close by summer
-    const Y = planYears(left(), { years: PLAN_YEARS, every, budget: a.budget, w, seed, picked: a.species, linesOf });
+    const Y = planYears(left(), { years: PLAN_YEARS, every, budget: a.budget, w, seed, picked: a.species, climb, linesOf });
     const pro = model.pro.length > 0;
     const why = (y) => {
       const r = y.hunt;
       if (r.way === 'open') return 'No drawing: buy the license and tag';
-      if (r.way === 'random') return `Random draw: ${r.fit.pct}% drew last time`;
+      if (r.way === 'random') return `Random draw: ${r.fit.pct}% drew ${lastTime(r.fit)}`;
       const x = r.fit;
-      return `You would have ${plural(y.points, 'point')}. ${levelWords(x, null)}`;
+      const up = y.need - (x.needKind === 'lowest' ? x.need + 1 : x.need);
+      return `You would have ${plural(y.points, 'point')}. ${levelWords(x, null)}${up >= 1 ? `, and could take about ${fmtNum(y.need)} by ${first + y.t} (estimate)` : ''}`;
     };
     const figs = (r) => [successOf(r.P) !== null ? `<b>${successOf(r.P)}%</b> success` : '', w.want === 'trophy' && r.trophyFig ? esc(r.trophyFig.words) : '', publicOf(r.P) !== null ? `<b>${publicOf(r.P)}%</b> public land` : ''].filter(Boolean);
     let before = '';
@@ -357,7 +364,7 @@ function init() {
       before = names;
       return names ? `<span class="st-sub">${same ? 'Buy the same points as the year before' : `Buy points: ${esc(names)}`}</span>` : '';
     };
-    const shot = (r) => (r ? `<span class="st-sub">Long shot to add: <a href="${esc(hrefOf(r.F))}">${esc(r.F.code)}</a> ${esc(bySlug[r.F.slug].name)} ${esc(r.F.group)}. ${r.fit && isFinite(r.fit.pct ?? NaN) ? `${r.fit.pct}% drew last time` : 'Random draw, odds not available'}. ${esc(dollars(r.lost))} if you don’t draw</span>` : '');
+    const shot = (r) => (r ? `<span class="st-sub">Long shot to add: <a href="${esc(hrefOf(r.F))}">${esc(r.F.code)}</a> ${esc(bySlug[r.F.slug].name)} ${esc(r.F.group)}. ${esc(shotOdds(r.fit))}. ${esc(dollars(r.lost))} if you don’t draw</span>` : '');
     const row = (y) => {
       const r = y.hunt;
       const main = r ? `<a class="hp-code" href="${esc(hrefOf(r.F))}">${esc(r.F.code)}</a> <b>${esc(bySlug[r.F.slug].name)} ${esc(r.F.group)}${r.F.name === r.F.code ? '' : `: ${esc(r.F.name)}`}</b><span class="st-sub">${esc([units(r.F), r.F.weaponText && cap(r.F.weaponText)].filter(Boolean).join('. '))}</span><span class="st-why">${esc(why(y))}.</span><span class="st-figs">${figs(r).map((x) => `<span>${x}</span>`).join('')}</span>` : `<b>${y.build.length ? 'Build points' : every > 1 && y.t % every ? 'Year off' : 'Open year'}</b>${y.build.length || (every > 1 && y.t % every) ? '' : '<span class="st-sub">No other hunt here fits your answers this year.</span>'}`;
@@ -367,10 +374,10 @@ function init() {
       <div class="st-tools"><label for="st-every">How often do you want to hunt?</label><select id="st-every">${Object.entries(EVERY).map(([v, t]) => `<option value="${v}"${Number(v) === every ? ' selected' : ''}>${t}</option>`).join('')}</select><button type="button" class="btn btn-sm hp-btn-quiet" data-mix>Show me a different plan</button></div>`;
     const back = passed.size ? `<p class="small">You passed on ${plural(passed.size, 'hunt')}. <button type="button" class="hp-link-btn" data-restore>Bring ${passed.size === 1 ? 'it' : 'them'} back</button></p>` : '';
     const some = pro && model.pro.length < pickedStates().length ? `<p class="small">Points hunts come from the states in your Pro plan: ${esc(model.pro.map((s) => bySlug[s].name).join(', '))}.</p>` : '';
-    const none = pickedStates().includes('washington') && model.pro.includes('washington') ? '<p class="small">Washington’s draw results aren’t loaded, so its points hunts can’t be placed in a year.</p>' : '';
+    const none = pickedStates().includes('washington') && model.pro.includes('washington') ? '<p class="small">Washington prints last year’s permits and applications, not the points each hunt took. So its points hunts are only long shots here.</p>' : '';
     el.innerHTML = `${head}${pro ? '' : lock('points hunts in your plan, placed in the year your points reach them')}${pro ? '' : '<p class="small">Without Pro, this plan uses hunts with no drawing.</p>'}${some}${none}
       ${Y.hunts ? `<p class="st-total"><b>${plural(Y.hunts, 'hunt')}</b> in <b>${plural(Y.states, 'state')}</b> for <b>${esc(dollars(Y.total))}</b> over ${PLAN_YEARS} years, long shots not counted.</p><ol class="st-rows st-year-list">${Y.rows.map(row).join('')}</ol>` : '<p class="st-none">No hunts here fit your answers. Try a higher budget, more states or “Any area”.</p>'}${back}
-      <p class="small">This is a plan, not a promise. It uses the last draw and today’s prices. Many hunts take more points every few years, so a points hunt can come later than shown. Come back after each year’s draw, update your points and it is worked out again. Private-land-only hunts are left out. Check each year in the <a href="/plan/">Application Planner</a> before you apply.</p>`;
+      <p class="small">This is a plan, not a promise. Prices are today’s. ${climb ? `<b>Points are an estimate:</b> each hunt starts at its last draw and rises by how fast that state’s levels climbed from ${climb.from} to ${climb.to}. When HuntPlan tested this on ${fmtNum(climb.test.climb[1].hunts + climb.test.climb[2].hunts)} past hunts that took 7 points or more, it was off by about ${((climb.test.climb[1].off * climb.test.climb[1].hunts + climb.test.climb[2].off * climb.test.climb[2].hunts) / (climb.test.climb[1].hunts + climb.test.climb[2].hunts)).toFixed(1)} points after two years, so a far-off year can move a lot.` : 'It uses the last draw, and many hunts take more points over time.'} Come back after each year’s draw, update your points and it is worked out again. Private-land-only hunts are left out. Check each year in the <a href="/plan/">Application Planner</a> before you apply.</p>`;
     if (focus) (el.querySelector(focus) || el.querySelector('h3')).focus({ preventScroll: focus !== 'h3' });
   }
 
