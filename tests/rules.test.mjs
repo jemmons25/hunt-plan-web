@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { esc } from '../src/layout.mjs';
 import { crossStateSlugs, westernState } from '../src/western-data.mjs';
 import { pages, rulesModel, rulesIndex, glossaryEntries, glossaryGroups, emit, LABELS_NOTE } from '../src/rules-pages.mjs';
+import { oregonRegulations } from '../src/oregon-rules.mjs';
 import { plainNote } from '../src/source-names.mjs';
 
 const slugs = crossStateSlugs();
@@ -26,9 +27,10 @@ test('hubs and one rules index + glossary per state are built, paths unique', ()
     assert.ok(byPath.has(`${s}/rules/`), `missing ${s}/rules/`);
     assert.ok(byPath.has(`${s}/glossary/`), `missing ${s}/glossary/`);
   }
-  for (const p of list) assert.ok(!p.path.startsWith('oregon/'), `must not write Oregon pages: ${p.path}`);
+  // Oregon has rules pages; its glossary is the guide's "words you will see".
+  for (const p of list) assert.ok(!p.path.startsWith('oregon/') || p.path.startsWith('oregon/rules/'), `unexpected Oregon page: ${p.path}`);
   const hub = byPath.get('rules/').body;
-  assert.match(hub, /href="\/oregon\/guide\/regulations\/"/);
+  for (const h of ['/oregon/rules/', '/oregon/guide/words/', '/oregon/guide/regulations/']) assert.ok(hub.includes(`href="${h}"`), `hub links ${h}`);
   for (const s of slugs) assert.ok(hub.includes(`href="/${s}/rules/"`) && hub.includes(`href="/${s}/glossary/"`), `hub links ${s}`);
 });
 
@@ -75,7 +77,7 @@ test('every regulations record is on exactly one topic page, text byte-identical
 test('public search index matches the records and holds no paid field', { skip }, () => {
   const out = mkdtempSync(join(tmpdir(), 'rules-emit-'));
   try {
-    assert.equal(emit(out), slugs.length);
+    assert.equal(emit(out), slugs.length + 1); // and Oregon
     for (const slug of slugs) {
       const st = westernState(slug);
       const file = join(out, 'data', 'w', slug, 'rules-index.json');
@@ -128,4 +130,36 @@ test('glossary: every term once per state, agency definition first, plain words 
       if (entry.g.agency_definition) assert.ok(page.includes(esc(entry.g.agency_definition)), `${g.key} ${slug} definition`);
     }
   }
+});
+
+// Oregon's rules come from data/regulations/oregon.json (scripts/oregon-rules/), so these run without the cache.
+test('Oregon: every section of the booklet file has its source and is on exactly one topic page, word for word', () => {
+  const d = oregonRegulations();
+  const m = rulesModel('oregon');
+  assert.equal(d.record_count, d.records.length);
+  assert.equal(new Set(d.records.map((r) => r.id)).size, d.records.length, 'unique ids');
+  const src = d.sources[0];
+  for (const r of d.records) {
+    assert.ok(r.section && r.text && r.topic.length && ['all', 'R', 'NR'].includes(r.residency), r.id);
+    assert.ok(r.source.page >= 1 && r.source.page <= r.source.page_end && r.source.page_end <= src.pages, `${r.id} page`);
+    assert.ok(!(r.source.page in src.pages_without_rules), `${r.id} is on a page without rules`);
+    assert.equal(r.source.url, `${src.url}#page=${r.source.page}`);
+    assert.ok(r.text.startsWith(r.source.line), `${r.id} original line`);
+    assert.doesNotMatch(r.text + r.section, /[\u0000-\u0009\u000b-\u001f\u00ad\ufffd]/, `${r.id} stray characters`);
+    const at = m.byId.get(r.id);
+    const holding = list.filter((p) => p.path.startsWith('oregon/rules/') && p.body.includes(`<article class="rules-rec" id="${at.anchor}"`));
+    assert.deepEqual(holding.map((p) => p.path), [at.page.path], r.id);
+    assert.ok(holding[0].body.includes(`<div class="rules-text" data-verbatim>${esc(r.text)}</div>`), `${r.id} text`);
+  }
+  for (const p of list.filter((x) => x.path.startsWith('oregon/rules/'))) assert.ok(!p.body.includes('/oregon/glossary/'), `${p.path} links a page Oregon doesn’t have`);
+});
+
+test('Oregon: lines a hunter relies on read as ODFW prints them', () => {
+  const text = (page, section) => oregonRegulations().records.find((r) => r.source.page === page && r.section === section).text;
+  assert.equal(text(18, 'Shooting Hours'), 'Game mammals may only be hunted from 1/2 hour before sunrise to 1/2 hour after sunset.');
+  assert.match(text(26, 'LOP TAGS ALLOWED PER SERIES'), /^2 \| 160² \| All Hunts$/m, 'a footnote mark is not a digit');
+  assert.match(text(11, 'ACTIVE DUTY UNIFORMED SERVICE MEMBERS AND DISABLED VETERAN'), /^Uniformed Service Elk \| Controlled Season \| \$56\.00 \| \$660\.00$/m);
+  assert.match(text(10, 'BIG GAME LICENSES AND TAGS'), /^Black Bear \| \$16\.50 \| \$16\.50$/m, 'one price printed under both columns is for both');
+  assert.match(text(35, 'ARCHERY SEASONS'), /^Aug\. 28 - Sept\. 26 & Nov\. 13 - Dec\. 5 \| General Archery Season Western Oregon Deer Tag \| One deer \| Unit 23$/m);
+  assert.match(text(67, 'COUGAR ZONES AND QUOTAS'), /STATEWIDE TOTAL QUOTA: \| 970$/m);
 });

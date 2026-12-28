@@ -4,6 +4,7 @@ import { esc, setStatus, signInHref } from './lib.js';
 import { loadSaved } from './hunt-saves.js';
 import { MAX_HUNTERS } from './western-plan-lib.js';
 import { balanceBoxes, boxesFor } from './my-hunter.js';
+import { LICENSE_POINTS } from './point-types.js';
 import { animalChips, boxesHtml, homeSelect, loadFacts, openStore, savedWords, speciesMatches, todayIso, wireBoxes } from './my-hunter-ui.js';
 import { activeHunter, activeIndex, peopleOf, withoutPerson } from './people.js';
 import { drawPersonBar, loadPartyRules, openParty, setPerson } from './people-ui.js';
@@ -58,7 +59,8 @@ async function init() {
       const s = facts.states.find((x) => x.slug === card.dataset.slug);
       if (!slot || !s) continue;
       const boxes = boxesFor(s, c, c.species, speciesMatches, today);
-      slot.innerHTML = boxes.length ? boxesHtml(s, boxes) + balances(s, c)
+      const help = (LICENSE_POINTS[s.st] || {}).help;
+      slot.innerHTML = boxes.length ? (help ? `<p class="small">${esc(help)}</p>` : '') + boxesHtml(s, boxes) + balances(s, c)
         : `<p class="small">${boxesFor(s, c, [], speciesMatches, today).length ? 'No points for the animals you picked.' : `${esc(s.name)} has no points for you as a ${c.home === s.st ? 'resident' : 'nonresident'}.`}</p>`;
     }
   }

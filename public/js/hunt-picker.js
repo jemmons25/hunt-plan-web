@@ -26,7 +26,7 @@ export async function savedIdOf(state, code) {
 export function huntPicker(box, { states, onPick, only = '', example = 'Like 410-21, 1001 or EF-001', label = 'Add a hunt by its number', button = 'Find' }) {
   const n = ids += 1;
   const nameOf = (slug) => (states.find((s) => s.slug === slug) || {}).name || titleCase(slug);
-  box.innerHTML = `<form class="hpk" role="search"><label for="hpk-${n}">${esc(label)}</label>
+  box.innerHTML = `<form class="hpk" role="search"${only ? ` aria-label="Find a hunt in ${esc(nameOf(only))}"` : ''}><label for="hpk-${n}">${esc(label)}</label>
     <div class="hpk-row"><input id="hpk-${n}" type="text" autocomplete="off" spellcheck="false" maxlength="60" placeholder="${esc(example)}">
     <button type="submit" class="btn btn-sm hp-btn-quiet">${esc(button)}</button></div>
     <p class="small hpk-msg" role="status"></p><ul class="hpk-list" hidden></ul></form>`;

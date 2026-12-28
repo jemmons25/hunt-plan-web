@@ -34,10 +34,12 @@ After a sync run `node scripts/validate-data.mjs` (it also checks `data/app/`, s
 
 - Every `states/<code>/` folder (two lowercase letters) with `data/hunts.json` is a pack. `states/or` = Oregon
   (OR HuntPlan 2.1.5, build 159), `states/id` = Idaho.
+- The packs of the ten western states (`src/western-slugs.mjs`) are skipped: `scripts/sync-western-data.mjs` imports
+  those states from `state-data/`, with every hunt and with the paid figures sealed. A pack holds them in plain text.
 - The main-branch layout `oregon/` (with `oregon/data/hunts.json`) is read as the Oregon pack when there is no
   `states/or`. Its identity comes from string constants in `oregon/App.js` (fewer fields; `appName` can be null).
 - Code → slug: `src/states.mjs` (`abbr`) first, then a built-in list of all 50 states (`nm` → `new-mexico`,
-  `wy` → `wyoming`, …). A new pack appears with no code change. `scripts/validate-data.mjs` reports a slug that is
+  `wy` → `wyoming`, …). A new pack for any other state appears with no code change. `scripts/validate-data.mjs` reports a slug that is
   not in `src/states.mjs`; add the state there (status can stay `coming-soon`).
 
 ## Files produced

@@ -6,6 +6,7 @@ import { toggleSaved } from './hunt-saves.js';
 import { savedHunt } from './dashboard-lib.js';
 import { ANIMALS, boxesFor } from './my-hunter.js';
 import { speciesMatches, words } from './my-hunter-ui.js';
+import { LICENSE_POINTS } from './point-types.js';
 import { andList, isFor, membersOf, partyResult, peopleOf, residencyOf, stateOf, toggleWho, withHuntWho, withState, withUnit, withUnitWho } from './people.js';
 
 const count = (n, one) => `${n} ${n === 1 ? one : `${one}s`}`;
@@ -21,8 +22,12 @@ export function partyLines(state, facts, members, species, E, today, home = null
     for (const b of boxes) {
       const id = b.system.system_id;
       const twice = boxes.filter((x) => x.species === b.species).length > 1;
-      const label = `${b.species ? words(b.species) : b.system.label || words(b.system.agency_name)}${twice && b.species ? `, ${(b.system.label || b.system.agency_name).toLowerCase()}` : ''}`;
-      put(label, partyResult(state, members, { system: id, species: b.species, words: b.species || '', refs: [[id, b.species], [id, null]] }, E));
+      // Montana's boxes are one license each; the party rule is printed for the system they belong to.
+      const per = LICENSE_POINTS[state.st];
+      const type = per && id === per.id ? per.types.find(([key]) => key === b.species) : null;
+      const animalOf = type ? type[2] : b.species;
+      const label = b.label || `${b.species ? words(b.species) : b.system.label || words(b.system.agency_name)}${twice && b.species ? `, ${(b.system.label || b.system.agency_name).toLowerCase()}` : ''}`;
+      put(label, partyResult(state, members, { system: type ? per.system : id, species: animalOf, words: animalOf || '', refs: [[id, b.species], [id, null]] }, E));
     }
   }
   // Drawings without points: only the party's size and who is in it count.

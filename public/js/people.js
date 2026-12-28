@@ -5,6 +5,8 @@
 // browser's own choice (hp_person); the rest is one small record (hp_party), kept in the account too when signed in
 // (/api/party). No DOM here: tests/people.test.mjs runs it in node.
 
+import { LICENSE_POINTS, splitLicensePoints } from './point-types.js';
+
 export const PERSON = 'hp_person';
 export const PARTY = 'hp_party';
 export const MAX_UNITS = 60;
@@ -122,8 +124,23 @@ export function partyOn(profile, doc, slug, id) {
 export const residencyOf = (h, st) => (h.nonresident_alien ? 'NR' : !h.home_state ? '' : h.home_state === st ? 'R' : 'NR');
 
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+/**
+ * Montana keeps points per license (point-types.js): a license's own number, never another license's. Asked for the animal
+ * alone, only a number all of its licenses share. → undefined where the state's points are not kept that way.
+ */
+function heldByLicense(h, st, id, species) {
+  const t = LICENSE_POINTS[st];
+  if (!t || !species || (id !== t.id && id !== t.system)) return undefined;
+  const own = ((splitLicensePoints(st, (h.points || {})[st]) || {})[t.id]) || {};
+  if (id === t.id) return num(own[species]);
+  const mine = t.types.filter(([, , animal]) => animal === species).map(([key]) => num(own[key]));
+  if (!mine.length) return undefined;
+  return mine.every((n) => n === mine[0]) ? mine[0] : null;
+}
 /** One person's points under a system id for an animal (or the system's one balance), or null when not entered. */
 function heldAt(h, st, id, species, matches) {
+  const license = heldByLicense(h, st, id, species);
+  if (license !== undefined) return license;
   const v = isObj(h.points) && isObj(h.points[st]) ? h.points[st][id] : undefined;
   if (!isObj(v)) return num(v);
   if (species && num(v[species]) !== null) return v[species];

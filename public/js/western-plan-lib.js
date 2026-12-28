@@ -1,6 +1,7 @@
-// Pure helpers for the Western planner page (public/js/western-plan.js). No DOM, no imports, so the tests run
+// Pure helpers for the Western planner page (public/js/western-plan.js). No DOM, so the tests run
 // them in Node (tests/western-plan.test.mjs). Nothing here works out a figure: it decides what to load, what is
 // locked and how to group what the engine returned.
+import { licenseBoxes, licenseLabel, sharedBalance, splitLicensePoints } from './point-types.js';
 
 export const LOCAL_PROFILE = 'hp_western_profile';
 export const LOCAL_SETTINGS = 'hp_western_settings';
@@ -106,7 +107,7 @@ export function systemApplies(sys, residency) {
 /**
  * The points inputs for one hunter in one state: every point system with points that applies to the hunter's
  * residency there, one input per species the system names (narrowed to the species chosen, when any match), or
- * one input for the whole system. speciesMatches is the engine's (normalize.js). With `today`, a system whose rules
+ * one input for the whole system. Montana has one per license, with FWP's name as `label` (point-types.js). speciesMatches is the engine's (normalize.js). With `today`, a system whose rules
  * start later is left out: it is not used in any drawing yet.
  */
 export function pointInputs(meta, hunter, residency, wanted, speciesMatches, today = '') {
@@ -124,8 +125,14 @@ export function pointInputs(meta, hunter, residency, wanted, speciesMatches, tod
     const narrowed = wanted && wanted.length ? species.filter((s) => wanted.some((w) => speciesMatches(s, w))) : species;
     if (wanted && wanted.length && species.length && !narrowed.length) continue;
     const twin = Object.keys(same).find((k) => same[k] === sys.system_id);
-    if (!species.length) { const v = held[sys.system_id]; out.push({ system: sys, species: null, value: typeof v === 'number' ? v : null }); }
-    else for (const sp of narrowed) out.push({ system: sys, species: sp, value: valueOf(sys.system_id, sp) ?? (twin ? valueOf(twin, sp) : null) });
+    const shared = sharedBalance(sys.system_id);
+    if (shared) {
+      // One balance, which an older profile may hold once per animal: shown when they agree.
+      const v = held[sys.system_id];
+      const n = [...new Set(v && typeof v === 'object' ? Object.values(v) : [v])];
+      out.push({ system: { ...sys, ...shared }, species: null, label: shared.label, value: n.length === 1 && typeof n[0] === 'number' ? n[0] : null });
+    } else if (!species.length) { const v = held[sys.system_id]; out.push({ system: sys, species: null, value: typeof v === 'number' ? v : null }); }
+    else for (const sp of narrowed) out.push(...(licenseBoxes(st, sys, sp, held) || [{ system: sys, species: sp, ...(licenseLabel(sys.system_id, sp) ? { label: licenseLabel(sys.system_id, sp) } : {}), value: valueOf(sys.system_id, sp) ?? (twin ? valueOf(twin, sp) : null) }]));
   }
   return out;
 }
@@ -150,7 +157,7 @@ export function withPoint(points, st, systemId, species, value) {
 function withOnePoint(points, st, systemId, species, value) {
   const p = JSON.parse(JSON.stringify(points || {}));
   const blank = value === null || value === undefined || value === '';
-  p[st] = p[st] || {};
+  p[st] = splitLicensePoints(st, p[st] || {});
   if (species) {
     const cur = p[st][systemId] && typeof p[st][systemId] === 'object' ? p[st][systemId] : {};
     if (blank) delete cur[species]; else cur[species] = Number(value);

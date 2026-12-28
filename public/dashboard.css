@@ -115,3 +115,4 @@
 .keep-rules summary { cursor: pointer; padding: 9px 0; font-weight: 600; color: var(--link); }
 .keep-rules ul { list-style: disc; padding-left: 1.2em; }
 @media (max-width: 760px) { .who-new { grid-template-columns: minmax(0, 1fr); } }
+.pts-kind { margin: 14px 0 8px; font-size: 1rem; }

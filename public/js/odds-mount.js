@@ -8,15 +8,16 @@ import { speciesGroup } from './finder-core.js';
 import { heldPoints } from './odds-model.js';
 import { mountOdds } from './odds-panel.js';
 import { activeHunter, partyResult, residencyOf } from './people.js';
+import { LICENSE_POINTS } from './point-types.js';
 import { activeParty, partyNote } from './people-ui.js';
 
 const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const json = (k) => { try { return JSON.parse(read(k)); } catch { return null; } };
 
 /** { points, pointsFrom } for this state and animal: My Points, else the one number set for every state. */
-function savedPoints(profile, st, species) {
+function savedPoints(profile, st, species, license) {
   const group = speciesGroup(species);
-  const own = heldPoints(profile, st, (s) => s === species || speciesGroup(s) === group);
+  const own = heldPoints(profile, st, (s) => s === species || speciesGroup(s) === group, license);
   if (own !== null) return { points: own, pointsFrom: 'From <a href="/points/">My Points</a>' };
   const all = json(allPointsKey(profile));
   if (all && /^\d{1,2}(\.\d{1,3})?$/.test(String(all.pts))) return { points: Number(all.pts), pointsFrom: 'From the Hunt Explorer, for every state' };
@@ -27,13 +28,13 @@ function savedPoints(profile, st, species) {
  * What the party's rules say about this hunt: { words, points }, or null when the state's party rules are off. An animal
  * with two kinds of points here (Utah's bonus and preference) has a party figure only when both give the same one.
  */
-export function partyHere(party, st, { species, name = '', tags = null }) {
+export function partyHere(party, st, { species, name = '', tags = null, license = null }) {
   const in_ = party && party.states[st];
   if (!in_) return null;
   const { state, members } = in_;
   const res = members.map((h) => residencyOf(h, st));
   const mine = state.systems.filter((s) => s.kind !== 'none' && (!s.species.length || s.species.some((x) => party.E.speciesMatches(x, species))) && (s.res === 'both' || res.includes(s.res === 'resident' ? 'R' : 'NR')));
-  const ask = (s) => partyResult(state, members, { system: s && s.system_id, species, tags, words: `${species} ${name}`, refs: s ? [[s.system_id, species], [s.system_id, null]] : [] }, party.E);
+  const ask = (s) => partyResult(state, members, { system: s && s.system_id, species, tags, words: `${species} ${name}`, refs: s ? [...(license && (LICENSE_POINTS[st] || {}).system === s.system_id ? [[LICENSE_POINTS[st].id, license]] : [[s.system_id, species]]), [s.system_id, null]] : [] }, party.E);
   const all = mine.length ? mine.map(ask) : [ask(null)];
   const [first] = all;
   if (all.some((r) => r.ok !== first.ok || r.points !== first.points)) return { words: 'This animal has more than one kind of points here, so the party’s points can’t be told from this page.', points: null };
@@ -61,11 +62,12 @@ export function mountCharts(el, model, { harvest = null, species = model.species
   const root = el.querySelector ? el.querySelector('[data-odds]') : null;
   if (!root) return null;
   const profile = json(LOCAL_PROFILE);
-  const st = (document.querySelector('.hunt-actions[data-st]') || { dataset: {} }).dataset.st || model.st;
+  const actions = (document.querySelector('.hunt-actions[data-st]') || { dataset: {} }).dataset;
+  const st = actions.st || model.st;
   const card = document.querySelector('.cost-card');
   const panel = mountOdds(root, model, {
     res: residencyHere(st, profile, read(RESIDENCY)) || 'R',
-    ...savedPoints(profile, st, species), harvest,
+    ...savedPoints(profile, st, species, actions.license), harvest,
     onRes(res) {
       const b = card && card.querySelector(`[data-res="${esc(res)}"]`);
       if (b && b.getAttribute('aria-pressed') !== 'true') b.click();
@@ -75,7 +77,7 @@ export function mountCharts(el, model, { harvest = null, species = model.species
   activeParty(profile).then(async (party) => {
     const { state: slug, huntCode } = el.dataset || {};
     const byRow = party && party.states[st] && huntCode && !['oregon', 'idaho'].includes(slug);
-    const here = (byRow && await partyByRow(party, st, slug, huntCode, (activeHunter(profile) || {}).home_state).catch(() => null)) || partyHere(party, st, { species, name, tags });
+    const here = (byRow && await partyByRow(party, st, slug, huntCode, (activeHunter(profile) || {}).home_state).catch(() => null)) || partyHere(party, st, { species, name, tags, license: actions.license });
     if (!here && !(party && party.failed)) return;
     root.insertAdjacentHTML('beforebegin', partyNote(party, party.bySlug ? Object.keys(party.bySlug).filter((s) => party.bySlug[s] === st) : null) + (here ? `<p class="small">${esc(here.words)}</p>` : ''));
     if (here && here.points !== null) panel.setPoints(here.points, 'Your party’s, from <a href="/points/">My Points</a>');

@@ -15,6 +15,7 @@
 
 import { FEW_APPLICANTS, printedRange } from './finder-core.js';
 import { activeHunter } from './people.js';
+import { LICENSE_POINTS, splitLicensePoints } from './point-types.js';
 import { levelLabel, levelOrder } from './huntpage-charts.js';
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -345,11 +346,18 @@ export function yearSeries(group) {
 /** True when at least two years have a figure: the least a line needs. */
 export const hasLine = (points) => points.filter((p) => isNum(p.value)).length > 1;
 
-/** The points a planner profile holds for a state and animal: a number only when it is the one possible answer. */
-export function heldPoints(profile, st, matches) {
+/**
+ * The points a planner profile holds for a state and animal: a number only when it is the one possible answer. Where the
+ * agency keeps points per license (Montana), only the points of the hunt's own `license` answer.
+ */
+export function heldPoints(profile, st, matches, license = null) {
   const mine = ((activeHunter(profile) || {}).points || {})[st];
   const found = new Set();
-  for (const v of Object.values(mine || {})) {
+  const per = LICENSE_POINTS[st];
+  const split = per ? splitLicensePoints(st, mine) : mine;
+  if (per && license) { const n = ((split || {})[per.id] || {})[license]; return isNum(n) ? n : null; }
+  for (const [id, v] of Object.entries(split || {})) {
+    if (per && id === per.id) continue;
     if (isNum(v)) found.add(v);
     else for (const [sp, n] of Object.entries(v || {})) if (isNum(n) && matches(sp)) found.add(n);
   }

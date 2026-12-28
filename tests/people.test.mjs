@@ -115,6 +115,19 @@ test('one animal’s points are never used for another', () => {
   assert.equal(P.memberPoints({ points: { MT: { X: { deer: 2, elk: 2 } } } }, 'MT', [['X', null]], speciesMatches), 2, 'one balance written once per animal');
 });
 
+test('Montana: a party uses the points of the hunt’s own license', () => {
+  const T = 'MT-BONUS-SQUARED.TYPE';
+  const m = (points) => ({ points: { MT: points } });
+  const at = (h, ...refs) => P.memberPoints(h, 'MT', refs, speciesMatches);
+  const split = m({ [T]: { 'elk permit': 5, 'elk b license': 1 } });
+  assert.equal(at(split, [T, 'elk permit'], ['MT-BONUS-SQUARED', 'elk']), 5);
+  assert.equal(at(split, [T, 'elk b license'], ['MT-BONUS-SQUARED', 'elk']), 1);
+  assert.equal(at(split, ['MT-BONUS-SQUARED', 'elk']), null, 'two different balances are never guessed between');
+  assert.equal(at(m({ [T]: { 'elk permit': 5 } }), [T, 'elk b license'], ['MT-BONUS-SQUARED', 'elk']), null, 'one license’s points are never another’s');
+  assert.equal(at(m({ 'MT-BONUS-SQUARED': { elk: 5 } }), [T, 'elk b license']), 5, 'a number saved for the animal stood for all its licenses');
+  assert.equal(at(m({ 'MT-BONUS-SQUARED': { moose: 3 } }), ['MT-BONUS-SQUARED', 'moose']), 3);
+});
+
 test('each state’s own rule', { skip: !planner && 'no western planner records here' }, () => {
   const two = (home, st, sys, sp, a, b) => [person('ana', home[0], { [st]: { [sys]: { [sp]: a } } }), person('ben', home[1], { [st]: { [sys]: { [sp]: b } } })];
   const run = (slug, st, home, sys, sp, a, b, more = {}) => ask(slug, two(home, st, sys, sp, a, b), { system: sys, species: sp, words: sp, refs: [[sys, sp], [sys, null]], ...more });

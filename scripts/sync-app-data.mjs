@@ -32,6 +32,7 @@ import vm from 'node:vm';
 import { createPackSandbox } from './lib/pack-sandbox.mjs';
 import { STATES } from '../src/states.mjs';
 import { POINT_STATES, huntId, huntKeyFor } from '../src/data.mjs';
+import { WESTERN_SLUGS } from '../src/western-slugs.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const DEFAULT_REPO = 'jemmons25/ORHUNTPLAN';
@@ -961,7 +962,14 @@ export function syncAppData(opts = {}) {
     repoUrl = `https://github.com/${DEFAULT_REPO}`;
   }
 
-  const packs = discoverPacks(appDir);
+  // The ten western states are read from state-data/ by scripts/sync-western-data.mjs, which holds every hunt and
+  // keeps the paid figures out of this repository. Their app packs (states/<code>/) are a smaller copy of the same
+  // hunts with the paid figures in plain text, so they are never written here.
+  const skip = new Set(WESTERN_SLUGS);
+  const found = discoverPacks(appDir);
+  const packs = found.filter((p) => !skip.has(p.slug));
+  const skipped = found.filter((p) => skip.has(p.slug));
+  if (skipped.length) log(`not read here (scripts/sync-western-data.mjs imports them): ${skipped.map((p) => p.rel).join(', ')}`);
   if (!packs.length) throw new Error(`no state packs found in ${appDir} (expected states/<code>/data/hunts.json or oregon/data/hunts.json)`);
 
   // Curated registry entries (everything not "<slug>-app-*") are kept as they are.

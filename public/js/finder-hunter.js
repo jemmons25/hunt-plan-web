@@ -7,6 +7,7 @@ import { api } from './lib.js';
 import { activeHunter, activeIndex, peopleOf } from './people.js';
 import { LOCAL_PROFILE, withPoint } from './western-plan-lib.js';
 import { parsePointsKey, pointsKey } from './finder-fit.js';
+import { splitLicensePoints } from './point-types.js';
 
 /** Where the one number for every state is kept: the first person's in the old place, anyone else's under their own id. */
 export function allPointsKey(profile, id) {
@@ -22,7 +23,7 @@ export function hunterFrom(profile, id) {
   if (!h) return null;
   const held = {};
   for (const [st, systems] of Object.entries(h.points || {})) {
-    for (const [id, v] of Object.entries(systems || {})) {
+    for (const [id, v] of Object.entries(splitLicensePoints(st, systems || {}))) {
       if (typeof v === 'number') held[pointsKey(st, id)] = String(v);
       else for (const [species, n] of Object.entries(v || {})) if (typeof n === 'number') held[pointsKey(st, id, species)] = String(n);
     }

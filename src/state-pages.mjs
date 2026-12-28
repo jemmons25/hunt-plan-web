@@ -21,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { esc, pageHead, crumbs, disclaimerBlock, hasRoute } from './layout.mjs';
 import { STATES, LIVE_STATES } from './states.mjs';
 import { westernState } from './western-data.mjs';
+import { oregonRegulations } from './oregon-rules.mjs';
 import { CROSS_STATE_SLUGS, WESTERN_SLUGS } from './western-slugs.mjs';
 import { drawDates, drawAnchors, drawStates, resLabel, oregonRows } from './deadlines-pages.mjs';
 import { KIND_WORDS } from './plan-pages.mjs';
@@ -96,7 +97,7 @@ export function stateCounts(s) {
     hunts: e ? e.huntsShownInApp ?? e.huntCount ?? null : null,
     species: sp.length || null,
     draws: cross ? arr(cross.draws).length : s.slug === 'oregon' ? oregonRows().length || null : null,
-    rules: cross ? arr(cross.regulations).length : null,
+    rules: cross ? arr(cross.regulations).length : s.slug === 'oregon' ? (oregonRegulations() || {}).record_count ?? null : null,
     glossary: cross ? arr(cross.glossary).length : null,
     source: e ? 'app' : null,
   };
