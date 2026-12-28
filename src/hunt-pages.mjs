@@ -307,7 +307,7 @@ function huntBody(ctx, entry, full) {
   const year = h.year;
   const tags = tagCountText(h);
   const units = ctx.unitsForHunt.get(String(h.huntCode)) || [];
-  const locator = units.length ? unitLocatorSvg(state, units, { caption: units.length === 1 ? units[0].label : 'Units in this hunt' }) : '';
+  const locator = units.length ? unitLocatorSvg(state, units, { caption: units.length === 1 ? units[0].label : 'Units in this hunt', hunt: h.huntCode }) : '';
   const video = d.recapVideoKey ? ctx.videos.get(d.recapVideoKey) : null;
   const videoHome = video ? ctx.videoHome.get(video.key) : null;
   const chips = CHIPS.filter(([k]) => d[k] === true).map(([, label]) => label);

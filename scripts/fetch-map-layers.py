@@ -25,6 +25,8 @@ UT = 'https://dwrmapserv.utah.gov/dwrarcgis/rest/services/hunt/HUNT_BOUNDARY_KML
 WA = f'https://geodataservices.wdfw.wa.gov/{ARC}MapServices/LocatorsWM/MapServer/'
 MT = f'https://fwp-gis.mt.gov/{ARC}admbnd/huntingDistricts/MapServer/'
 WY = f'https://services6.arcgis.com/cWzdqIyxbijuhPLw/{ARC}'
+ID = 'https://gisportal-idfg.idaho.gov/hosting/rest/services/Hunting/MapServer/3'
+OR = f'https://nrimp.dfw.state.or.us/{ARC}'
 ITEM = 'https://www.arcgis.com/sharing/rest/content/items/%s/data'
 CA = 'https://filelib.wildlife.ca.gov/Public/BDB/GIS/BIOS/Public_Datasets/%s00_%s99/%s.zip'
 
@@ -199,6 +201,20 @@ def colorado():
     ]
 
 
+def idaho():
+    # Only for the detailed map; the state map draws the app's own lines (data/app/idaho/map).
+    return [layer('units', 'Game management units', service('id', ID, 8826), field('NAME'), title='Game Units', dated='the agency gives no date')]
+
+
+def oregon():
+    # Only for the detailed map, like Idaho.
+    wmu, deer = service('or', OR + 'ODFW_Admin/WildlifeManagementUnits/FeatureServer/0', 2992), service('or-deer', OR + 'ORHAM/ODFW_Eastern_Oregon_Deer_Hunt_Areas/FeatureServer/0', 2992)
+    return [
+        layer('units', 'Wildlife management units', wmu, field('UNIT_NUM'), title='Wildlife Management Units', dated='the agency gives no date'),
+        layer('deer-areas', 'Deer hunt areas', deer, field('HuntArea'), species=['deer'], title='2026 Eastern Oregon Deer Hunt Areas', dated='for 2026'),
+    ]
+
+
 def montana():
     out = []
     for n, key, label, sp, title in [
@@ -291,9 +307,11 @@ STATES = {
     'arizona': (arizona, 'Arizona Game and Fish Department', 26912, 'NAD83 / UTM zone 12N'),
     'california': (california, 'California Department of Fish and Wildlife', 3310, 'NAD83 / California Albers'),
     'colorado': (colorado, 'Colorado Parks and Wildlife', 26913, 'NAD83 / UTM zone 13N'),
+    'idaho': (idaho, 'Idaho Department of Fish and Game', 8826, 'NAD83 / Idaho Transverse Mercator'),
     'montana': (montana, 'Montana Fish, Wildlife & Parks', 32100, 'NAD83 / Montana'),
     'nevada': (nevada, 'Nevada Department of Wildlife', 26911, 'NAD83 / UTM zone 11N'),
     'new-mexico': (new_mexico, 'New Mexico Department of Wildlife', 26913, 'NAD83 / UTM zone 13N'),
+    'oregon': (oregon, 'Oregon Department of Fish and Wildlife', 2992, 'NAD83 / Oregon GIC Lambert, international feet'),
     'utah': (utah, 'Utah Division of Wildlife Resources', 26912, 'NAD83 / UTM zone 12N'),
     'washington': (washington, 'Washington Department of Fish and Wildlife', 2855, 'NAD83(HARN) / Washington North'),
     'wyoming': (wyoming, 'Wyoming Game and Fish Department', 26913, 'NAD83 / UTM zone 13N'),

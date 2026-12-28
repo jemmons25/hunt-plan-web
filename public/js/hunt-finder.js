@@ -14,7 +14,7 @@
 // number shown are kept in the URL so a refresh or a shared link comes back to the same place.
 
 import {
-  api, esc, getMe, initHeader, readJSONAttr, hasPaid, fmtNum, fmtPct,
+  api, esc, unitMapLink, getMe, initHeader, readJSONAttr, hasPaid, fmtNum, fmtPct,
   fmtResidency, fmtDate, fmtSeason, titleCase, debounce, setStatus, toast, focusEl, trapFocus,
   getCompare, setCompare, compareHref, COMPARE_MAX, sourceHTML, lockHTML, emptyHTML, signInHref, listFrom, isNum,
 } from './lib.js';
@@ -938,6 +938,7 @@ async function init(root) {
     return `${reportsHTML(F)}${list.length ? `<p class="hf-meta">Last season: ${esc(list.join(', '))}</p>` : ''}`;
   }
   const none = (text) => `<span class="hp-locked-cell">${text}</span>`;
+  const mapLink = (F, cls) => (F.units.length ? unitMapLink(F.slug, F.urlCode || F.code, { name: F.name, ...(cls === undefined ? {} : { cls }) }) : '');
   function rowFor({ F, notes }) {
     const western = F.source === 'western';
     const name = western
@@ -954,7 +955,7 @@ async function init(root) {
     };
     return `<tr class="hf-row${F.id === selectedId ? ' is-selected' : ''}" data-id="${esc(F.id)}">
       <td><span class="hp-code${F.code.length > 12 ? ' is-long' : ''}">${esc(F.code)}</span></td>
-      <th scope="row">${name}${units ? `<span class="hf-sub">${esc(units)}</span>` : ''}${youthPill(F)}${limitsHTML(F)}${reportsHTML(F)}${notesHTML(notes)}</th>
+      <th scope="row">${name}${units ? `<span class="hf-sub">${esc(units)} · ${mapLink(F, '')}</span>` : ''}${youthPill(F)}${limitsHTML(F)}${reportsHTML(F)}${notesHTML(notes)}</th>
       ${sortKeys.includes('chance') ? `<td class="hf-c-chance">${chance()}</td>` : ''}
       ${f.states.length > 1 ? `<td>${esc(stateName(F.slug))}</td>` : ''}
       <td class="hf-opt">${esc(titleCase(F.species))}<span class="hf-sub">${F.weaponText ? esc(brief(titleCase(F.weaponText), 60)) : 'Weapon not published'}</span></td>
@@ -1202,7 +1203,7 @@ async function init(root) {
       ${westernPaidHTML(F)}${seasonReportHTML(F)}
       ${notesHTML(notes)}
       <p class="hp-prov">Data year ${esc(F.year || '—')} · Source: ${esc(F.agency)} · <a href="${esc(F.href)}">Hunt page with the agency’s lines</a></p>
-      ${F.twin ? '<p class="hf-hint">This hunt number is used again for the next season, so the hunt page starts with that one. This season is under “Other years”.</p>' : `<div class="hf-actions">${compareBox(F.id, F.slug, F.name)}${saveButton({ id: F.id })}</div>`}
+      ${F.twin ? '<p class="hf-hint">This hunt number is used again for the next season, so the hunt page starts with that one. This season is under “Other years”.</p>' : `<div class="hf-actions">${compareBox(F.id, F.slug, F.name)}${saveButton({ id: F.id })}${mapLink(F)}</div>`}
     </li>`;
   }
 
@@ -1239,6 +1240,7 @@ async function init(root) {
       <div class="hf-actions">
         ${compareBox(h.id, r.state, h.name || h.huntCode)}
         ${saveButton(h)}
+        ${mapLink(F)}
       </div>
     </li>`;
   }
@@ -1334,7 +1336,7 @@ async function init(root) {
       ['Species', esc(titleCase(h.species))],
       ['Weapon', esc(titleCase(h.weapon))],
       ['Residency', esc(fmtResidency(h.residency))],
-      ['Unit(s)', esc((h.units || []).join(', ') || '—')],
+      ['Unit(s)', `${esc((h.units || []).join(', ') || '—')}${(h.units || []).length ? ` · ${unitMapLink(r.state, h.huntCode, { cls: '' })}` : ''}`],
       ['Season', esc(seasonText(h))],
       ['Bag limit', esc(h.bagLimit || D.bagLimit || '—')],
       ['Tags', tagsText(h)],

@@ -129,6 +129,7 @@
 .map-locator .loc-hl { fill: var(--accent); stroke: var(--charcoal); stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .map-locator figcaption { margin-top: 6px; font-size: .9rem; font-weight: 600; }
 .map-locator figcaption .small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; }
-.map-locator figcaption a { display: inline; padding: 0; }
+.map-locator > a { padding: 0; }
+.map-locator figcaption a.btn { display: inline-flex; margin-top: 8px; padding: 8px 14px; }
 .map-tip span { display: block; }
 .map-search[hidden], .map-tip[hidden] { display: none; }

@@ -123,7 +123,12 @@ function init(root) {
   };
   function buttons(ids) {
     const row = make('div', '', { className: 'wm-btns' });
-    row.append(button('Zoom to it', () => zoomTo(ids)), button('Clear', clear));
+    row.append(button('Zoom to it', () => zoomTo(ids)));
+    const hunt = params.get('hunt') || '';
+    const detail = make('a', 'Detailed map', { href: location.href, className: 'btn btn-sm btn-ghost btn-ghost-dark' });
+    // header.js opens it
+    Object.assign(detail.dataset, { unitMap: slug, step: 'detail', ...(hunt ? { hunt } : { layer: root.dataset.layer, unit: ids[0] }) });
+    row.append(detail, button('Clear', clear));
     return row;
   }
 

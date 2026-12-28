@@ -91,6 +91,9 @@ export function listFrom(data, ...keys) {
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ESC[c]);
 
+/** A link that opens a hunt's units on the state map over the page (js/unit-viewer.js, opened by header.js). */
+export const unitMapLink = (slug, code, { cls = 'btn btn-sm hp-btn-quiet', name = '' } = {}) => `<a class="${cls}" href="/${esc(slug)}/map/" data-unit-map="${esc(slug)}" data-hunt="${esc(code)}">Unit map${name ? `<span class="visually-hidden">: ${esc(name)}</span>` : ''}</a>`;
+
 /* ----------------------------------------------------------- formatters -- */
 
 const isNum = (n) => typeof n === 'number' && Number.isFinite(n);

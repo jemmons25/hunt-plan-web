@@ -84,6 +84,7 @@ export function unitMapSVG(slug, units, { code = '', species = '' } = {}) {
   const views = mapViews(slug).filter((v) => v.layer === hit[0].layer.key);
   const view = views.find((v) => v.species === group) || views[0];
   const href = `${view.path}?${code ? `hunt=${encodeURIComponent(code)}` : `unit=${encodeURIComponent(ids[0])}`}`;
+  const open = code ? ` data-unit-map="${slug}" data-hunt="${esc(code)}"` : ` data-unit-map="${slug}" data-layer="${hit[0].layer.key}" data-unit="${esc(ids[0])}"`;
   const pad = Math.round(Math.max(w, h) / 100);
-  return `<figure class="wm-loc"><a href="${esc(href)}"><svg viewBox="${-pad} ${-pad} ${w + pad * 2} ${h + pad * 2}" role="img" aria-label="${esc(words)} on the state map"><path class="wm-loc-bg" d="${ground}"/><path class="wm-loc-on" d="${hit.map((x) => x.ids.map((id) => x.layer.paths[id]).join('')).join('')}"/></svg></a><figcaption>${esc(words)}<span class="small">Simplified from the agency’s unit map (${esc(hit[0].layer.dated)}), for planning only. A hunt can be open in only part of a unit. <a href="${esc(href)}">Open the unit map</a></span></figcaption></figure>`;
+  return `<figure class="wm-loc"><a href="${esc(href)}"${open}><svg viewBox="${-pad} ${-pad} ${w + pad * 2} ${h + pad * 2}" role="img" aria-label="${esc(words)} on the state map"><path class="wm-loc-bg" d="${ground}"/><path class="wm-loc-on" d="${hit.map((x) => x.ids.map((id) => x.layer.paths[id]).join('')).join('')}"/></svg></a><figcaption>${esc(words)}<span class="small">Simplified from the agency’s unit map (${esc(hit[0].layer.dated)}), for planning only. A hunt can be open in only part of a unit.</span><a class="btn btn-sm btn-accent" href="${esc(href)}"${open}>Open the unit map</a></figcaption></figure>`;
 }

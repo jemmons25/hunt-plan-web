@@ -187,7 +187,7 @@ function drawnBody(s, data, view, table) {
   const d = drawnUnits(slug, view, table, layer);
   const [mapUrl, mapLabel] = MAP_SOURCES[slug].map;
   const first = view.path === `/${slug}/map/`;
-  return `<section class="section section-tight"><div class="wrap map-layout" data-wmap="${slug}" data-file="${view.file}" data-fig="hunts">
+  return `<section class="section section-tight"><div class="wrap map-layout" data-wmap="${slug}" data-file="${view.file}" data-layer="${view.layer}" data-fig="hunts">
   <div class="map-main">
     ${viewTabs(slug, view, data)}
     ${controls(d.units, only)}

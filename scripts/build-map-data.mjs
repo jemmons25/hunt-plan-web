@@ -20,9 +20,14 @@ if (!app) throw new Error('usage: build-map-data.mjs <work folder> <app repo fol
 const SIZES = {
   alaska: { grid: 100, tol: 400, small: { grid: 1000, tol: 4000 } },
   'new-mexico': { grid: 25, tol: 50, small: { grid: 250, tol: 500 } },
+  // Oregon's coordinates are in feet: the same 50 m steps and 100 m tolerance as the others.
+  oregon: { grid: 164, tol: 328, small: { grid: 1640, tol: 2625 } },
 };
 const SIZE = { grid: 50, tol: 100, small: { grid: 500, tol: 800 } };
 const ACRE = 4046.8564224;
+// Idaho's and Oregon's own map pages and small maps draw the app's lines (src/map-pages.mjs). Their files here are only
+// for the detailed map (src/unit-view.mjs).
+const DETAIL_ONLY = ['idaho', 'oregon'];
 
 const steps = (ring, left, top) => ring.map(([x, y], i) => (i ? [x - ring[i - 1][0], ring[i - 1][1] - y] : [x - left, top - y]));
 const ringPath = ([start, ...rest]) => `M${start.join(' ')}l${rest.map((p) => p.join(' ')).join(' ').replace(/ -/g, '-')}z`;
@@ -71,7 +76,7 @@ const smallFile = new URL('../src/western/unit-map-shapes.mjs', import.meta.url)
 const SMALL = existsSync(smallFile) ? { ...(await import(smallFile)).SHAPES } : {};
 mkdirSync(new URL('../data/maps/', import.meta.url), { recursive: true });
 
-for (const slug of ['alaska', 'arizona', 'california', 'colorado', 'montana', 'nevada', 'new-mexico', 'utah', 'washington', 'wyoming']) {
+for (const slug of ['alaska', 'arizona', 'california', 'colorado', 'idaho', 'montana', 'nevada', 'new-mexico', 'oregon', 'utah', 'washington', 'wyoming']) {
   const src = join(work, `${slug}.json`);
   if (!existsSync(src)) { console.log(`${slug}: not downloaded, left as it is`); continue; }
   const d = JSON.parse(readFileSync(src, 'utf8'));
@@ -88,6 +93,8 @@ for (const slug of ['alaska', 'arizona', 'california', 'colorado', 'montana', 'n
     tolerance: tol,
     width: box.width,
     height: box.height,
+    // The map's top left corner in the state's own coordinates, in grid steps: x = (origin[0] + mapX) * grid.
+    origin: [box.left, box.top],
     ground: pathOf(ground[0], box),
     layers: d.layers.map((l, i) => ({
       key: l.key,
@@ -120,6 +127,8 @@ for (const slug of ['alaska', 'arizona', 'california', 'colorado', 'montana', 'n
   }
   const text = `${JSON.stringify(out, null, 1).replace(/\[\s+(-?\d+),\s+(-?\d+),\s+(-?\d+)\s+\]/g, '[$1, $2, $3]')}\n`;
   writeFileSync(new URL(`../data/maps/${slug}.json`, import.meta.url), text);
+
+  if (DETAIL_ONLY.includes(slug)) { console.log(`${slug}: ${out.layers.map((l) => `${l.key} ${l.units.length}, area within ${l.maxAreaChangePct}%`).join(', ')}`); continue; }
 
   // At the little maps' size a line may cross itself by a hair, which can't be seen. A tiny unit keeps a visible dot.
   const min = small.grid * 4;

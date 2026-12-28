@@ -30,7 +30,7 @@ try {
 // Section modules written by other areas, each exporting pages() → [{path, ...}]. Each is optional: a module
 // that does not exist yet is skipped, so the build works while they are written. Any other error is real and
 // stops the build. Their pages are added after this file's own; a duplicate path is skipped (first one wins).
-const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs', './dashboard-pages.mjs', './calendar-pages.mjs', './data-quality-pages.mjs', './western-map-pages.mjs', './program-pages.mjs', './compare-pages.mjs', './search-pages.mjs', './draw-odds-pages.mjs', './draw-system-pages.mjs'];
+const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs', './dashboard-pages.mjs', './calendar-pages.mjs', './data-quality-pages.mjs', './western-map-pages.mjs', './unit-view.mjs', './program-pages.mjs', './compare-pages.mjs', './search-pages.mjs', './draw-odds-pages.mjs', './draw-system-pages.mjs'];
 const SECTIONS = [];
 const PROFILE = typeof process !== 'undefined' && process.env.HUNTPLAN_BUILD_PROFILE === '1'; // build.mjs profile output
 for (const spec of SECTION_MODULES) {
@@ -1343,6 +1343,7 @@ ${appsCovered}
 <li><strong>Cloudflare R2</strong> — stores and delivers the unit and hunt-area videos and thumbnails shown in the apps.</li>
 <li><strong>Cloudflare D1</strong> — the website’s database for website accounts, profiles, saved hunts, plans and data reports.</li>
 <li><strong>A transactional email provider</strong> — delivers website password-reset and other account emails. It receives your email address and the message.</li>
+<li><strong>U.S. Geological Survey (The National Map)</strong> — sends the background pictures for the website’s detailed unit map. Your browser asks for them only when you open that map, so the USGS receives your IP address and which part of the map you are looking at.</li>
 <li><strong>State wildlife agency and map resources</strong> — external links open official public resources in your browser, under those sites’ own policies.</li>
 </ul>
 <p>These providers process information under their own privacy policies and terms.</p>

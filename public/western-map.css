@@ -40,6 +40,7 @@
 .wm-loc-bg { fill: #cfc9ba; stroke: #f3eee1; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .wm-loc-on { fill: var(--accent); stroke: var(--charcoal); stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .wm-loc figcaption { margin-top: 6px; font-size: .9rem; font-weight: 600; }
+.wm-loc figcaption a.btn { margin-top: 8px; }
 .wm-loc figcaption .small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; }
 
 /* Maps by animal, and the state's shape behind units that don't fill it */

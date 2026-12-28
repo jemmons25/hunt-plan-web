@@ -5,8 +5,9 @@
 # Unit videos and their posters stream from the HuntPlan R2 bucket used by the apps
 # (data/app/<state>/videos.json baseUrl). Only that one host is allowed for media/images.
 # If the bucket's public URL changes, change it here too — scripts/qa.mjs fails until it matches.
+# basemap.nationalmap.gov is the USGS, for the background of the detailed unit map (js/unit-viewer.js).
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://pub-5e96cbf62a1b48ca92830a461d79dfb6.r2.dev; media-src 'self' https://pub-5e96cbf62a1b48ca92830a461d79dfb6.r2.dev; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://basemap.nationalmap.gov https://pub-5e96cbf62a1b48ca92830a461d79dfb6.r2.dev; media-src 'self' https://pub-5e96cbf62a1b48ca92830a461d79dfb6.r2.dev; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

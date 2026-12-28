@@ -83,3 +83,12 @@ if (theme) {
   }));
   show();
 }
+
+// "Open the unit map" on any page: the map opens over the page (js/unit-viewer.js). The link's own page is the
+// fallback, and what a new tab opens.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-unit-map]');
+  if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  import('./unit-viewer.js').then((m) => m.openUnitMap({ ...a.dataset, opener: a })).catch(() => { location.href = a.href; });
+});
