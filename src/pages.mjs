@@ -1299,7 +1299,7 @@ ${legalWrap(`
     'Privacy Policy',
     `HuntPlan Privacy Policy for ${appNames.join(', ')} and the HuntPlan website: what is collected, how it is used and your choices.`,
     `${attorneyNote('Privacy Policy')}
-${pageHead('Legal', 'Privacy Policy', `Effective ${esc(SITE.policyEffectiveDate)} · Last updated ${esc(SITE.policyRevisedDate)} · Privacy contact: ${mail}`)}
+${pageHead('Legal', 'Privacy Policy', `Effective ${esc(SITE.policyEffectiveDate)} · Last updated ${esc(SITE.privacyRevisedDate)} · Privacy contact: ${mail}`)}
 ${legalWrap(`
 <p>This Privacy Policy explains how ${esc(SITE.legalEntity)} (“HuntPlan,” “we”) handles information when you use the HuntPlan mobile apps for Android and iOS, the HuntPlan website, and the related support and privacy pages. Developer/Publisher: ${esc(SITE.publisher)}.</p>
 <h2 id="apps-covered">Apps covered by this policy</h2>
@@ -1364,6 +1364,7 @@ ${appsCovered}
 <li id="promo-codes"><strong>Promo codes:</strong> if you use a HuntPlan promo code on the website, we store with your account which code you used, when you used it and when its access ends.</li>
 <li><strong>Data reports:</strong> when you use <a href="/report-data/">Report incorrect data</a>, we store the state, hunt code, year, issue, your explanation, any source link and — only if you provide it — your email address.</li>
 <li><strong>Cookies:</strong> when you sign in to the website we set one cookie, <code>hp_session</code>, that keeps you signed in. It is strictly necessary, HttpOnly and Secure, and is removed when you sign out or delete your account. The website uses no advertising cookies, analytics cookies or cross-site tracking, and no third-party analytics or crash-reporting tools.</li>
+<li id="browser-storage"><strong>Kept in your browser:</strong> the website also remembers things on your own device, such as your points, saved and compared hunts, saved searches, color choice and the last few hunts you looked at. The list of hunts you looked at is never sent to us. Clear your browser’s site data to remove them.</li>
 </ul>
 
 <h2 id="retention">9. Data retention</h2>
@@ -1413,6 +1414,7 @@ ${legalWrap(`
 <li><strong>Data reports:</strong> to remove an email address you included in a data report, email us.</li>
 <li><strong>Email:</strong> HuntPlan sends only account emails you request, such as password resets. No marketing email.</li>
 <li><strong>Cookies:</strong> only the strictly necessary sign-in cookie, so there are no tracking cookies to opt out of. Signing out removes it.</li>
+<li><strong>Hunts you looked at:</strong> the last few are kept only in this browser. Open the search box in the header and press “Clear recent hunts” to remove them.</li>
 </ul>
 <h2 id="selling">Selling and advertising</h2>
 <p>We don’t sell personal information or share it for targeted advertising, in the apps or on the website, so there’s nothing to opt out of.</p>
