@@ -59,7 +59,7 @@ function check(items, where) {
     assert.ok(['apply', 'points', 'buy'].includes(x.kind), say);
     assert.ok(x.who.length && x.who.every((n) => typeof n === 'string'), say);
     assert.ok(x.date === null || (/^\d{4}-\d{2}-\d{2}$/.test(x.date) && x.date >= TODAY), `a day gone by ${say}`);
-    if (x.date) assert.ok(printed.get(x.slug).has(x.date), `a day no agency record holds ${say}`);
+    if (x.date) assert.ok(printed.get(x.slug).has(x.date) || (x.kind === 'buy' && /season opens this day/.test(x.note)) || (x.slug === 'oregon' && x.kind === 'points' && x.date === '2027-11-30'), `a day no agency record holds ${say}`);
     else assert.ok(x.note, `no date and no reason ${say}`);
     assert.ok((x.date || '9999') >= last, `out of order ${say}`);
     last = x.date || '9999';
@@ -90,7 +90,8 @@ test('every state, both residencies: every hunt and points plan, with only the a
         const list = one(null, { build: [p] });
         assert.equal(list.length, 1);
         assert.equal(list[0].kind, 'points');
-        assert.equal(Math.round(list[0].cost * 100), p.waiting.reduce((n, l) => n + Math.round(l.amount * 100), 0));
+        if (list[0].late) assert.equal(list[0].cost, null);
+        else assert.equal(Math.round(list[0].cost * 100), p.waiting.reduce((n, l) => n + Math.round(l.amount * 100), 0));
         count(list);
       }
       assert.ok(seen.apply[0] + seen.apply[1] + seen.buy[0] + seen.buy[1] > 0, `${slug} ${res}: nothing to do`);
@@ -114,16 +115,16 @@ test('dates the agencies print, hunt by hunt', { skip }, () => {
   // Oregon's and Idaho's come from the calendar; the bear hunts of spring have their own.
   const or = at('oregon', 'resident', 'elk', 'points');
   assert.equal(or.date, '2027-05-15');
-  assert.match(or.note, /without a year/);
+  assert.match(or.note, /Same day every year/);
   assert.equal(at('oregon', 'resident', 'bear', 'points').date, '2027-02-10');
   assert.equal(at('idaho', 'nonresident', 'elk', 'random', (F) => F.kind === 'general').date, '2027-02-15');
   const id = at('idaho', 'nonresident', 'elk', 'random', (F) => F.kind === 'draw');
   assert.equal(id.date, null);
-  assert.equal(id.note, 'Not announced yet. IDFG posts it before the draw.');
+  assert.match(id.note, /^Not out yet\. Last time it was [A-Z][a-z]+ \d+, 2026\.$/);
   // Alaska closed its 2027 drawing before today: said as it is, not moved.
   const ak = at('alaska', 'resident', 'bison', 'random');
   assert.equal(ak.date, null);
-  assert.match(ak.note, /^The deadline for 2027 was December 15, 2026\. The next one is not announced yet\./);
+  assert.match(ak.note, /^The deadline for 2027 was December 15, 2026\./);
   // Without the calendar file nothing is made up for a state whose hunts hold no dates.
   assert.equal(one(find('oregon', 'resident', 'elk', 'points'), { args: { calendar: null } })[0].date, null);
   // A later year of the plan never borrows this year's day.
@@ -135,12 +136,13 @@ test('points: the point-only date where there is one, else the application, and 
   const at = (...a) => one(null, { build: [plan(...a)] })[0];
   const wy = at('wyoming', 'nonresident', 'elk');
   assert.equal(wy.date, '2027-11-01');
-  assert.match(wy.note, /You can start on July 1, 2027\./);
+  assert.match(wy.note, /Opens July 1, 2027\./);
   assert.equal(at('california', 'nonresident', 'elk').date, '2027-06-02');
   assert.equal(at('colorado', 'nonresident', 'turkey').date, '2027-02-02');
   const or = at('oregon', 'nonresident', 'elk');
-  assert.equal(or.date, '2027-05-15');
-  assert.match(or.note, /no agency date for points only, so get the point with your application/);
+  // ODFW's point saver: July 1 through November 30.
+  assert.equal(or.date, '2027-11-30');
+  assert.match(or.note, /^Opens July 1, 2027\./);
   // Montana's 2026 point sale is still open today, but it is last year's point.
   assert.equal(at('montana', 'nonresident', 'elk', 'MT-NR-COMBO-PREF').date, null);
   assert.equal(at('arizona', 'nonresident', 'elk').date, null);
@@ -151,10 +153,10 @@ test('no drawing: the sale date, or the season’s first day in words', { skip }
   assert.equal(nm.date, '2027-03-24');
   assert.match(nm.note, /^Tags go on sale this day\./);
   const or = one(find('oregon', 'resident', 'elk', 'open', (F) => F.ranges.length))[0];
-  assert.equal(or.date, null);
-  assert.match(or.note, /^Buy before the season opens on [A-Z][a-z]+ \d+, 2027\.$/);
+  assert.match(or.date, /^2027-/);
+  assert.match(or.note, /^The season opens this day\. Buy before then\.$/);
   // Idaho's sale of returned tags is not the day its general tags go on sale.
-  assert.equal(one(find('idaho', 'resident', 'elk', 'open'))[0].date, null);
+  assert.doesNotMatch(one(find('idaho', 'resident', 'elk', 'open'))[0].note, /go on sale this day/);
 });
 
 /* ------------------------------------------------------- the real plan -- */
@@ -215,7 +217,7 @@ test('the calendar file: dated items only, folded, escaped, a week’s warning, 
   assert.equal(flat.match(/TRIGGER:-P6DT15H/g).length, 2, '9 a.m., seven days before');
   assert.ok(flat.includes('X-WR-CALNAME:Elk\\, party'));
   assert.ok(flat.includes('DTSTART;VALUE=DATE:20270228\r\nDTEND;VALUE=DATE:20270301'));
-  assert.ok(flat.includes('SUMMARY:Ann and Bo\\, Jr\\; "B": Apply together'));
+  assert.ok(flat.includes('SUMMARY:Apply together for Wyoming elk'));
   assert.ok(flat.includes('One\\, two\\; three\\\\four\\nHuntPlan: https://'));
   const uids = (s) => s.match(/^UID:.*$/gm);
   assert.equal(new Set(uids(flat)).size, 2);
@@ -230,7 +232,7 @@ test('the list: by month, date then who then what then cost, nothing unescaped',
   const first = html.slice(html.indexOf('<li'), html.indexOf('</li>'));
   const at = ['<time datetime="2027-02-01">on 2027-02-01', 'pp-todo-who', 'pp-todo-what', 'pp-todo-cost'].map((x) => first.indexOf(x));
   assert.ok(at[0] > 0 && at.every((n, i) => !i || n > at[i - 1]), String(at));
-  assert.ok(html.includes('Price not listed') && html.includes('for all 2'));
+  assert.ok(html.includes('Price not listed') && html.includes('for both'));
   assert.match(T.todoHTML([], { esc }), /Nothing to apply for/);
   for (const m of html.matchAll(/class="([^"]*)"/g)) assert.ok(m[1].split(' ').every((c) => c.startsWith('pp-')), m[1]);
 });

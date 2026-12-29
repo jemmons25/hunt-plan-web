@@ -130,6 +130,12 @@ export function createHunterStore() {
       if (!there) return null;
       return hunterFrom(profile);
     },
+    /** Signed in to an account with nobody in it yet: the people entered in this browser go with it. */
+    carry() {
+      if (!signedIn || !profile || !(profile.hunters || []).length || sync.waiting()) return;
+      sync.add((there) => (there && (there.hunters || []).length ? there : profile));
+      send();
+    },
     save(change) {
       if (change.pts !== undefined) writeLocal(allPointsKey(profile), { pts: change.pts });
       if (change.home !== undefined || change.held || change.prefs) queue = queue.then(() => write(change)).catch(() => {});

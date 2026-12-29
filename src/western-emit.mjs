@@ -7,7 +7,7 @@ import { WESTERN_SHARD_SIZE, shardName } from './western-slugs.mjs';
 import { HUNT_FINDER_FIELDS, withheldForPro } from './western-fields.mjs';
 import { renumbered, washingtonOverall, withOlderRow } from './older-results.mjs';
 import { finderDeadlines, finderPaidRow, finderYouth, finderYouthAges, finderYouthDays } from './finder-emit.mjs';
-import { finderHunter, finderSystems } from './finder-rules.mjs';
+import { finderHunter, finderSystems, spikeOnly } from './finder-rules.mjs';
 import { cancelledOf, huntSeasons, obtainOf, seasonNote } from './hunt-season.mjs';
 import { obtainWay } from '../public/js/hunt-terms.js';
 import { mergeDraws, mergeLines } from '../scripts/sync-western-data.mjs';
@@ -218,6 +218,7 @@ export function huntFinderRow(h, drawsById = new Map(), { st = h.st, planner = n
     // Left out when there is nothing to say (most rows).
     ...(say.some(Boolean) ? { say } : {}),
     ...(lim.length ? { lim } : {}),
+    ...(spikeOnly(h) ? { spk: 1 } : {}),
     ...(undated && !off && (seasonNote(h) || words) ? { stext: seasonNote(h) || words } : {}),
     ...westernFacts(h, slug, lim),
     code: h.code,

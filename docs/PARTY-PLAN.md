@@ -22,13 +22,17 @@ Repeats are fine when nothing else fits, and are marked.
 - An empty points box counts from 0, and the page says whose are empty.
 - The price that must fit the budget is the member's who pays most.
 - Draw levels, odds and point counts are never saved or shared.
+- Points a person already holds are used first (by year 7) where the party, or that person in a year of their own, can.
+- No points are bought for a hunt that took none. A hunt with fewer tags or drawn hunters than the party has members is out.
+- A kept hunt stays whatever is changed later, also when it leaves the season's list; then it says so.
+- When everyone's result for a year is in, the plan starts at the next year.
 - Years after the first few are estimates and are said to be.
 
 ## API
-- `GET /api/party-plan` → `{ plan, rev, shared }` (`plan` null, `rev` 0 when none).
+- `GET /api/party-plan` → `{ plan, rev, shared, mark }` (`plan` null, `rev` 0 when none). `mark` is the start of the link's hash, so a browser can tell whether the link it keeps still works.
 - `PUT /api/party-plan { plan, rev }` → `{ rev }`. `rev` is the one last read. Another number → 409
   `{ error, code: 'changed_elsewhere', plan, rev }` with the newer plan.
-- `DELETE /api/party-plan` removes the plan and its link.
+- `DELETE /api/party-plan { rev }` removes the plan and its link. A `rev` that is no longer the newest → 409 `changed_elsewhere`; no `rev` removes whatever is there.
 - `POST /api/party-plan { share: true }` → `{ token }`, a new link (the old one stops working). `{ share: false }` turns it off.
 - `POST /api/shared-plan { token }` (no session) → `{ plan }` from `sharedPlan()`, or 404. The token is in the link after
   `#`, so it is in no server log; only its SHA-256 is stored.

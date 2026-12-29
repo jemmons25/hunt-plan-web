@@ -75,6 +75,9 @@ export const LICENSE_POINTS = {
   },
 };
 
+/** Utah keeps up to three kinds of points for one animal: which kind a system holds, in plain words, or ''. */
+export const pointKind = (systemId) => (/^UT-/.test(systemId) ? (/ANTLERLESS/.test(systemId) ? 'antlerless' : /GENERAL/.test(systemId) ? 'general season' : /-LE(-|$)/.test(systemId) ? 'limited entry' : /OIAL/.test(systemId) ? 'once in a lifetime' : '') : '');
+
 const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const SETS = Object.values(LICENSE_POINTS).flatMap((t) => t.sets);

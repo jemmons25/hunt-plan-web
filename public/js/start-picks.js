@@ -20,7 +20,7 @@ export const AREAS = { public: ['Mostly public land', '60% or more', true], wild
 export const SEXES = { male: 'Buck, bull or ram', female: 'Antlerless, cow, doe or ewe' };
 const SEX = { elk: ['Bull', 'Cow or antlerless'], moose: ['Bull', 'Cow or antlerless'], bison: ['Bull', 'Cow'], deer: ['Buck', 'Doe or antlerless'], pronghorn: ['Buck', 'Doe or fawn'], 'bighorn sheep': ['Ram', 'Ewe'], 'mountain goat': ['Billy', 'Nanny'] };
 /** The animal a tag is good for, from the agency's bag limit: "Bull", "Cow or antlerless", "Either sex"; '' when it doesn't say. */
-export const animalOf = (F) => (F.bag === 'either' ? 'Either sex' : F.bag === 'male' || F.bag === 'female' ? (SEX[F.group] || ['Male', 'Female'])[F.bag === 'male' ? 0 : 1] : '');
+export const animalOf = (F) => (F.spike ? 'Spike bull' : F.bag === 'either' ? 'Either sex' : F.bag === 'male' || F.bag === 'female' ? (SEX[F.group] || ['Male', 'Female'])[F.bag === 'male' ? 0 : 1] : '');
 export const RATES = { 25: '25% or more', 50: '50% or more' };
 
 export const emptyWants = () => ({ want: '', bag: '', area: '', rate: '' });

@@ -71,7 +71,7 @@ async function init() {
       const names = states.filter((s) => list.includes(s.slug)).map((s) => s.name);
       setup.innerHTML = `<div class="dash-you"><p>${people().length > 1 ? `<strong>${esc(me1().name)}</strong>, ` : ''}<strong>${esc(home)} resident</strong> hunting ${esc(c.species.map((s) => animal(s).toLowerCase()).join(', '))} in ${names.length === states.length ? `all ${states.length} states` : esc(names.join(', '))}</p>
         <button type="button" class="btn btn-sm hp-btn-quiet" data-edit>Change</button></div>
-        <p class="small">${people().length > 1 ? `${partyWords()}<a href="/points/#people">People and parties</a>` : '<a href="/points/#people">Add the people you hunt with</a>'}</p>
+        <p class="small">${people().length > 1 ? `${partyWords()}<a href="/points/#people">People and parties</a>. <a href="/party-plan/">Our 20-year plan</a>` : '<a href="/points/#people">Add the people you hunt with</a>'}</p>
         ${problem ? `<p class="callout">${esc(problem)} Showing what is saved in this browser.</p>` : me ? '' : `<p class="small">Saved in this browser only. <a href="${esc(signInHref())}">Sign in</a> to see it on every device.</p>`}`;
       return;
     }

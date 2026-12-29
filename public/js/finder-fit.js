@@ -63,11 +63,20 @@ export function systemOf(F, residency) {
   return ref || null;
 }
 
+/**
+ * A hunt's tags for residents and for nonresidents, { R, NR }, null where the agency's list doesn't say. 138 Utah records
+ * hold a split that doesn't add up to their own total (one line's split, not the hunt's): those say nothing here.
+ */
+export function sideTags(F) {
+  const { total = null, R = null, NR = null } = F.tags || {};
+  return isNum(R) && isNum(NR) && isNum(total) && R + NR !== total ? { R: null, NR: null } : { R, NR };
+}
+
 const partyKept = new WeakMap(); // f.party → the results already worked out for it
 /** What partyResult() asks about a hunt drawn under `sys` (null = no points). */
 export const askOf = (F, sys) => ({
   system: sys ? sys.of || sys.id : null, species: F.species || F.group, tags: F.tags ? F.tags.total ?? null : null,
-  tagsR: F.tags ? F.tags.resident ?? null : null, tagsNR: F.tags ? F.tags.nonresident ?? null : null, open: F.open,
+  tagsR: sideTags(F).R, tagsNR: sideTags(F).NR, open: F.open,
   words: `${(sys && sys.species) || ''} ${F.species || ''} ${F.name || ''}`,
   refs: sys ? [[sys.id, sys.species || null], ...(sys.of ? [[sys.of, F.species], [sys.of, F.group], [sys.of, null]] : [[sys.id, F.species], [sys.id, null]])] : [],
 });
@@ -161,6 +170,13 @@ export function halfLevel(lv, preference = false) {
   return level;
 }
 
+/** How many applied and drew at one level, and how many drew in the whole table: { applied, drew, all }, or null. */
+function levelCount(lv, need) {
+  const rows = (lv || []).filter((r) => isNum(r[4]) && isNum(r[5]));
+  const at = rows.filter((r) => { const l = levelOf(r); return l && ('exact' in l ? l.exact : l.max_exclusive ? l.max : Math.max(0, l.min)) === need; });
+  return at.length ? { applied: at.reduce((n, r) => n + r[4], 0), drew: at.reduce((n, r) => n + r[5], 0), all: rows.reduce((n, r) => n + r[5], 0) } : null;
+}
+
 const isRandomPool = (p) => /random/i.test(String(p.n || p.p || ''));
 
 /**
@@ -238,7 +254,7 @@ export function fitWestern(F, paid, state, residency, pts) {
 
   if (table) {
     const need = halfLevel(table.lv, !!sys && sys.kind === 'preference');
-    if (need !== null) Object.assign(out, { need, needKind: 'half', years: yearsTo(need, pts, sys) });
+    if (need !== null) Object.assign(out, { need, needKind: 'half', years: yearsTo(need, pts, sys), level: levelCount(table.lv, need) });
   }
   // A preference drawing with no percent by level (California prints only the lowest level drawn).
   const rankOnly = usesPoints && sys && sys.kind === 'preference' && low && (!table || (out.need === null && !best));

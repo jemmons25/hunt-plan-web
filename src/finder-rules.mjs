@@ -170,6 +170,13 @@ function limitsOf(st, hunt) {
   return uniq(finderYouth(hunt) === true ? out.filter((t) => !/^youth only$/i.test(t)) : out).slice(0, 4);
 }
 
+/** An elk tag good for a spike bull and nothing else, by the agency's own words for it. */
+export function spikeOnly(hunt) {
+  const x = extraOf(hunt);
+  const said = [((hunt.lines || [])[0] || {}).legal_animal, hunt.legal_animal, x.legal_animal, x.class, x.hunt_type, hunt.bag_limit, hunt.name].filter((t) => typeof t === 'string');
+  return hunt.species === 'elk' && said.some((t) => /\bspike\b/i.test(t)) && !said.some((t) => /antlerless|either|any (?:one )?elk|branch-antlered|not legal|excluded|includes/i.test(t));
+}
+
 function bagOf(hunt) {
   const x = extraOf(hunt);
   const limits = uniq((hunt.season_dates || []).map((s) => s.limitations).filter(Boolean)).join(' ; ');

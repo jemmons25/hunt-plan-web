@@ -10,7 +10,7 @@ import * as signup from '../functions/api/auth/signup.js';
 import * as planApi from '../functions/api/party-plan.js';
 import * as sharedApi from '../functions/api/shared-plan.js';
 import * as accountDelete from '../functions/api/account/delete.js';
-import { LIMITS, cleanPlan, sharedPlan } from '../public/js/party-plan-core.js';
+import { LIMITS, cleanPlan, planStart, sharedPlan, withResult } from '../public/js/party-plan-core.js';
 
 class FakeStatement {
   constructor(db, sql, args = []) { this.db = db; this.sql = sql; this.args = args; }
@@ -106,12 +106,12 @@ test('signed in only, and each account has its own plan', async (t) => {
   const { on, a, b } = await setup(t);
   const out = on(undefined);
   for (const r of [out.get(), out.put(makePlan(), 0), out.del(), out.share(true)]) assert.equal((await r).status, 401);
-  assert.deepEqual((await a.get()).body, { plan: null, rev: 0, shared: false });
+  assert.deepEqual((await a.get()).body, { plan: null, rev: 0, shared: false, mark: null });
   const saved = await a.put(makePlan(), 0);
   assert.equal(saved.status, 200);
   assert.deepEqual(Object.keys(saved.body), ['rev']);
-  assert.deepEqual((await a.get()).body, { plan: cleanPlan(makePlan()), rev: saved.body.rev, shared: false });
-  assert.deepEqual((await b.get()).body, { plan: null, rev: 0, shared: false });
+  assert.deepEqual((await a.get()).body, { plan: cleanPlan(makePlan()), rev: saved.body.rev, shared: false, mark: null });
+  assert.deepEqual((await b.get()).body, { plan: null, rev: 0, shared: false, mark: null });
   assert.equal((await b.put(makePlan({ name: 'B' }), saved.body.rev)).status, 409, 'another account’s rev is no use');
   assert.equal((await b.del()).status, 200);
   assert.equal((await b.share(true)).status, 404);
@@ -175,7 +175,7 @@ test('bad plans, bad revs and plans that are too large are refused and change no
   const sparse = { version: 1, name: '', seed: 0, set: { every: 1 }, people, rows: Array.from({ length: LIMITS.rows }, (_, i) => ({ year: 2030 + i, each: Object.fromEntries(people.map((p) => [p.id, { hunt: { key: 'k', slug: 'utah', group: 'Elk', way: 'open' } }])) })) };
   assert.ok(JSON.stringify({ plan: sparse, rev }).length < LIMITS.bytes && JSON.stringify(cleanPlan(sparse)).length > LIMITS.bytes);
   assert.equal((await a.put(sparse, rev)).status, 413);
-  assert.deepEqual((await a.get()).body, { plan: cleanPlan(makePlan()), rev, shared: false });
+  assert.deepEqual((await a.get()).body, { plan: cleanPlan(makePlan()), rev, shared: false, mark: null });
 });
 
 test('the share link: on, current plan, replaced, off', async (t) => {
@@ -232,4 +232,30 @@ test('deleting the account deletes its plan and link, and nobody else’s', asyn
   assert.equal(env.DB.count('party_plans'), 1);
   assert.equal((await open(token)).status, 404);
   assert.equal((await b.get()).body.plan.name, 'B');
+});
+
+test('a delete that names an older copy is refused; the page is told whether its link still works', async (t) => {
+  const { env, a } = await setup(t);
+  const del = (rev) => call(env, planApi, 'DELETE', '/api/party-plan', { cookie: a.cookie, body: { rev } });
+  const one = (await a.put(makePlan(), 0)).body.rev;
+  const two = (await a.put(makePlan({ name: 'Newer' }), one)).body.rev;
+  const { token } = (await a.share(true)).body;
+  const { mark } = (await a.get()).body;
+  assert.equal(mark, createHash('sha256').update(token).digest('hex').slice(0, 16));
+  const no = await del(one);
+  assert.equal(no.status, 409);
+  assert.equal(no.body.code, 'changed_elsewhere');
+  assert.equal((await a.get()).body.plan.name, 'Newer');
+  assert.equal((await del(two)).status, 200);
+  assert.equal((await a.get()).body.plan, null);
+});
+
+test('a plan starts at the next year once everyone hunting that year has a result', () => {
+  let p = cleanPlan(makePlan());
+  const r = p.rows.find((x) => p.people.some((q) => x.each[q.id] && x.each[q.id].on));
+  const on = p.people.filter((q) => r.each[q.id] && r.each[q.id].on);
+  p = { ...p, log: [] };
+  for (const q of on) { assert.equal(planStart(p, r.year), r.year); p = withResult(p, { year: r.year, who: q.id, key: '', result: 'not', at: `${r.year}-06-01` }); }
+  assert.equal(planStart(p, r.year), r.year + 1);
+  assert.equal(planStart(null, 2027), 2027);
 });

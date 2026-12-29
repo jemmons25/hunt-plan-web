@@ -3,7 +3,20 @@
 .pp-page h2:focus, .pp-page h3:focus, .pp-year:focus, .pp-swap p:focus { outline: none; }
 .pp-busy { cursor: progress; }
 .pp-busy .pp-out { opacity: .55; }
-.pp-top .hf-notice { position: sticky; top: 8px; z-index: 3; }
+.pp-top, .pp-clash { position: sticky; top: 8px; z-index: 6; }
+.pp-top .hf-notice, .pp-clash .hf-notice { box-shadow: 0 4px 16px rgb(0 0 0 / .18); }
+.pp-now { margin: 16px 0; padding: 16px 20px; border: 2px solid var(--forest-mark); border-radius: 12px; background: var(--paper); }
+.pp-now h3 { margin: 0 0 8px; font-size: 1.25rem; }
+.pp-now dl { margin: 0 0 8px; }
+.pp-now dl > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 2px 14px; padding: 5px 0; }
+.pp-now dt { font-weight: 600; }
+.pp-now dd { margin: 0; overflow-wrap: anywhere; }
+.pp-now p { margin: 0; }
+.pp-idle { margin: 18px 0; padding: 14px 18px; border-left: 4px solid var(--accent); border-radius: 6px; background: var(--soft); }
+.pp-idle h3 { margin: 0 0 6px; font-size: 1.15rem; }
+.pp-idle ul { margin: 0 0 8px; }
+.pp-idle p { margin: 0 0 4px; }
+.pp-far > summary { padding: 14px 0; font-weight: 600; color: var(--link); cursor: pointer; border-top: 1px solid var(--line); }
 .pp-form { max-width: 860px; }
 .pp-form fieldset { border: 0; margin: 0 0 26px; padding: 0; min-width: 0; }
 .pp-form legend { padding: 0; margin-bottom: 10px; font: 700 1.15rem var(--font-head); }
@@ -37,7 +50,8 @@
 .pp-grid thead th { background: var(--soft); white-space: nowrap; }
 .pp-grid :is(th:first-child) { position: sticky; left: 0; z-index: 1; background: var(--paper); font-variant-numeric: tabular-nums; }
 .pp-grid thead th:first-child { background: var(--soft); }
-.pp-grid tbody th a { display: inline-block; padding: 4px 0; font-weight: 700; }
+.pp-page .btn-sm { min-height: 44px; }
+.pp-grid tbody th a { display: inline-block; padding: 10px 0; font-weight: 700; }
 .pp-grid td { min-width: 118px; }
 .pp-grid td small { display: block; color: var(--muted); }
 .pp-grid .pp-all { background: var(--good-soft); }
@@ -60,9 +74,10 @@
 .pp-person { flex: 1; min-width: 0; }
 .pp-person > b { display: block; }
 .pp-cost { flex: none; text-align: right; }
+.pp-cost span { display: block; max-width: 130px; font-size: .8rem; color: var(--muted); }
 .pp-cost b { font: 700 1.05rem var(--font-head); font-variant-numeric: tabular-nums; }
 .pp-tools { display: flex; flex-wrap: wrap; gap: 0 18px; }
-.pp-tools .hp-link-btn { min-height: 40px; font-size: .92rem; }
+.pp-tools .hp-link-btn { min-height: 44px; font-size: .92rem; }
 .pp-tools [aria-pressed="true"] { font-weight: 700; text-decoration: none; }
 .pp-swap { margin: 8px 0; padding: 12px 14px; border: 1.5px solid var(--line-2); border-radius: 10px; background: var(--paper); }
 .pp-swap p { margin: 0 0 6px; font-weight: 600; }
@@ -74,7 +89,7 @@
 .pp-result { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 6px; }
 .pp-result label { margin: 0; font-size: .92rem; font-weight: 600; }
 .pp-result select { width: auto; min-height: 44px; }
-.pp-tick { display: flex; align-items: center; gap: 8px; }
+.pp-tick { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .pp-tick input { width: 20px; height: 20px; margin: 0; }
 .pp-why, .pp-old { margin-top: 18px; border-top: 1px solid var(--line); }
 .pp-why > summary, .pp-old > summary { padding: 14px 0; font-weight: 600; color: var(--link); cursor: pointer; }
@@ -95,11 +110,15 @@
   .pp-year { grid-template-columns: minmax(0, 1fr); }
   .pp-kept { display: inline-block; margin: 0 0 0 8px; vertical-align: 3px; }
   .pp-todo-item { grid-template-columns: minmax(0, 1fr) auto; }
+  .pp-now dl > div { grid-template-columns: minmax(0, 1fr); }
+  .pp-grid thead th { position: static; }
   .pp-todo-date { grid-column: 1 / -1; }
   .pp-more { padding: 0 14px; }
 }
 @media print {
-  .pp-set .pp-go, .pp-actions, .pp-share, .pp-tools, .pp-swap, .pp-result, .pp-why, .pp-old, .pp-top, .st-lock, .pp-do button, .pp-out .st-notes button, .pp-out > .small { display: none; }
+  .pp-set .pp-go, .pp-actions, .pp-share, .pp-tools, .pp-swap, .pp-result, .pp-why, .pp-old, .pp-top, .st-lock, .pp-do button, .pp-out .st-notes button, .pp-clash, .pp-far > summary, body:has(.pp-page) :is(.site-header, .site-footer, .skip, .crumbs) { display: none !important; }
+  .pp-page { color: #000; background: #fff; }
+  body:has(.pp-page) h1, body:has(.pp-page) h1 ~ p { color: #000 !important; }
   .pp-scroll { overflow: visible; border: 0; }
   .pp-year, .pp-todo-item, .pp-grid tr { break-inside: avoid; }
   .pp-grid, .pp-money { font-size: 8.5pt; }

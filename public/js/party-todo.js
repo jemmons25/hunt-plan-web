@@ -8,7 +8,7 @@
 import { alarmTrigger, icsFold, icsText, icsUtc, monthName } from './calendar-core.js';
 import { nextDeadline, residencyMatches, sexWords } from './finder-core.js';
 import { clock, isOpenDraw } from './hunt-deadline.js';
-import { licenseLabel, sharedBalance } from './point-types.js';
+import { licenseLabel, pointKind, sharedBalance } from './point-types.js';
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 const cents = (n) => Math.round(n * 100) / 100;
@@ -20,7 +20,8 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const plain = (s) => String(s || '').replace(/\s*[—→]\s*/g, ', ').replace(/'/g, '’').trim();
 const slugged = (s) => String(s).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const say = (list) => [...new Set(list.filter(Boolean))].join(' ');
-const YEARLY = 'The agency prints this day without a year, so check it before you count on it.';
+const YEARLY = 'Same day every year. Check it first.';
+const WORKED = 'HuntPlan worked this day out from the license year. Check it first.';
 
 /** The first year a plan made today can still apply for: most big game draws close by summer (start.js). */
 export const firstYear = (today) => Number(today.slice(0, 4)) + (Number(today.slice(5, 7)) > 7 ? 1 : 0);
@@ -43,7 +44,7 @@ function readCalendar(doc) {
     const id = e.dr || e.u;
     const at = by.get(e.s).get(id) || { id, name: e.n, kind: e.k, residency: e.r, seasonYear: e.y, open: null, close: null, closeTime: null, sp: e.sp || [], yearly: {} };
     at[field] = e.d;
-    at.yearly[field] = e.st === 'yearly';
+    at.yearly[field] = e.st === 'yearly' || e.st === 'worked' ? e.st : false;
     if (field === 'close' && e.tm) at.closeTime = `${e.tm} ${e.zn || ''}`.trim();
     by.get(e.s).set(id, at);
   }
@@ -103,6 +104,8 @@ function pointDate(p, { year, today, cal }) {
   const list = [...own.values()].filter((d) => d.close && !SIDE.test(d.name) && !/second chance/i.test(d.name) && residencyMatches(d.residency, RES[p.res])
     && !(/PREF/.test(id) && /bonus/i.test(d.name) && !/preference/i.test(d.name)) && !(/BONUS/.test(id) && /preference/i.test(d.name) && !/bonus/i.test(d.name)))
     .sort((a, b) => a.close.localeCompare(b.close));
+  // ODFW, on preference points: "you can also apply for a point saver for each hunt series July 1 through November 30."
+  if (p.slug === 'oregon' && !list.length) list.push({ open: `${year}-07-01`, close: `${year}-11-30`, yearly: { close: 'yearly' } });
   return { d: list.find((d) => d.close >= today) || null, past: (list.filter((d) => d.close < today).pop() || {}).close || null };
 }
 
@@ -114,6 +117,9 @@ function saleDate(F, res, { year, today, cal }) {
 
 /* ------------------------------------------------------------- words -- */
 
+/** What a registration hunt or an Alaska general season takes besides the license and tag. */
+const registers = (F) => (F.kind === 'registration' ? 'You also need a registration permit from the agency, often in person. The season can close early.' : F.slug === 'alaska' ? 'You also need a harvest ticket.' : '');
+export { registers };
 function huntWords(F, nameOf) {
   const name = plain(F.name);
   const sex = sexWords(F);
@@ -121,15 +127,21 @@ function huntWords(F, nameOf) {
 }
 /** "Washington elk (Quality)": the agency's own name for the kind of point, where the state keeps more than one. */
 function pointWords(p, nameOf) {
+  const label = pointLabel(p);
+  return `${nameOf(p.slug)} ${p.group}${label ? ` (${plain(label)})` : ''}`;
+}
+/** The kind of point a plan buys, in the agency's words: "Elk Permit", "antlerless", or '' when the animal says it all. */
+export function pointLabel(p) {
   const { id = '', species = '' } = p.sys;
-  const label = (sharedBalance(id) || {}).label || licenseLabel(id, species) || (species && species !== p.group ? cap(species) : '');
-  return `${nameOf(p.slug)} ${p.group}${label && label.toLowerCase() !== p.group ? ` (${plain(label)})` : ''}`;
+  const label = (sharedBalance(id) || {}).label || licenseLabel(id, species) || [species && species !== p.group ? cap(species) : '', pointKind(id)].filter(Boolean).join(', ');
+  return label.toLowerCase() === p.group ? '' : label;
 }
 const pageOf = (F) => F.href || `/${F.slug}/hunts/${encodeURIComponent(F.source === 'app' ? F.code.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') : F.urlCode)}/`;
 const drawPage = (slug, part = '') => `/draw-systems/${slug}/${part}`;
 
-const posts = (who) => `${plain(who)} posts it before the draw.`;
-const missing = (who, past, year) => (past ? `The deadline for ${year} was ${longDate(past)}. The next one is not announced yet. ${posts(who)}` : `Not announced yet. ${posts(who)}`);
+/** No date ahead: `past` is this season's, already over; `last` is the season before's. */
+const missing = (past, last, year) => (past ? `The deadline for ${year} was ${longDate(past)}.` : `Not out yet.${last ? ` Last time it was ${longDate(last)}.` : ''}`);
+const sameDay = (d, field) => (d.yearly && d.yearly[field] ? (d.yearly[field] === 'worked' ? WORKED : YEARLY) : '');
 
 /* -------------------------------------------------------------- list -- */
 
@@ -147,7 +159,7 @@ function pointCosts(list, m) {
     let over = cents(all.reduce((n, x) => n + x.lines.reduce((s, l) => s + (l.skip ? 0 : l.amount), 0), 0) - (m.cost - m.hunt.total));
     for (const x of all) if (x.p.slug === m.hunt.F.slug) for (const l of x.lines) if (!l.skip && l.shared && over > 0 && l.amount <= over + 0.005) { l.skip = true; over = cents(over - l.amount); }
   }
-  return new Map(all.map((x) => [x.p, { cost: x.known ? cents(x.lines.reduce((n, l) => n + (l.skip ? 0 : l.amount), 0)) : null, note: x.lines.some((l) => l.skip) ? 'The state license is already counted with another item for this state.' : '' }]));
+  return new Map(all.map((x) => [x.p, { cost: x.known ? cents(x.lines.reduce((n, l) => n + (l.skip ? 0 : l.amount), 0)) : null, note: x.lines.some((l) => l.skip) ? 'License counted with another item.' : '' }]));
 }
 
 /**
@@ -182,49 +194,52 @@ export function partyTodo({ row, people, nameOf, today, calendar = null, year = 
         const sale = saleDate(F, res, at);
         const ahead = !!sale && sale.open >= today;
         const start = isNum(F.seasonStart) ? isoOf(F.seasonStart) : null;
-        const opens = start && start >= today && (Number(F.year) === Y || start.startsWith(String(Y))) ? `Buy before the season opens on ${longDate(start)}.` : '';
+        const opens = start && start >= today && (Number(F.year) === Y || start.startsWith(String(Y))) ? `${ahead ? `The season opens on ${longDate(start)}.` : 'The season opens this day. Buy before then.'}` : '';
         put(`buy|${F.key}`, p, cost, {
-          date: ahead ? sale.open : null, what: `Buy the license and tag for ${words}`, slug: F.slug, href: pageOf(F), kind: 'buy',
-          notes: [ahead ? 'Tags go on sale this day.' : sale ? `On sale since ${longDate(sale.open)}.` : '', ahead && sale.yearly && sale.yearly.open ? YEARLY : '', opens, sale || opens ? '' : `HuntPlan has no ${Y} sale or season date for this tag yet. Check with ${plain(agency)}.`],
+          date: ahead ? sale.open : opens ? start : null, what: `Buy the license and tag for ${words}`, slug: F.slug, href: pageOf(F), kind: 'buy',
+          notes: [registers(F), ahead ? 'Tags go on sale this day.' : sale ? `On sale now, since ${longDate(sale.open)}.` : '', ahead ? sameDay(sale, 'open') : '', opens, sale || opens ? '' : `No ${Y} date yet. Check with ${plain(agency)}.`],
         });
       } else {
         const { d, past } = applyDate(F, res, at);
         const together = !!m.together && !!row.hunt && row.hunt.F.key === F.key;
         put(`apply|${F.key}|${together ? 'party' : 'own'}`, p, cost, {
           date: d ? d.close : null, words, together, slug: F.slug, href: pageOf(F), kind: 'apply',
-          notes: d ? [timeWords(d), d.yearly && d.yearly.close ? YEARLY : ''] : [missing(agency, past, Y)],
+          notes: d ? [timeWords(d), sameDay(d, 'close')] : [missing(past, past ? null : applyDate(F, res, { ...at, year: Y - 1 }).past, Y)],
         });
       }
     }
     const build = m.build || [];
     const paid = pointCosts(build, m);
     for (const b of build) {
-      const F0 = (b.hunts || [])[0];
-      const agency = (F0 && F0.agency) || nameOf(b.slug);
       const only = pointDate(b, at);
       let { d, past } = only;
       const notes = [];
       if (d) {
-        notes.push(d.open && d.open > today ? `You can start on ${longDate(d.open)}.` : '', timeWords(d), d.yearly && d.yearly.close ? YEARLY : '');
+        notes.push(d.open && d.open > today ? `Opens ${longDate(d.open)}.` : '', timeWords(d), sameDay(d, 'close'));
       } else {
         const with_ = (b.hunts || []).map((F) => applyDate(F, b.res, at));
         d = with_.map((x) => x.d).filter(Boolean).sort((x, y) => x.close.localeCompare(y.close))[0] || null;
         past = past || with_.map((x) => x.past).filter(Boolean).sort().pop() || null;
-        if (d) notes.push(`${only.past ? `The deadline for points only was ${longDate(only.past)}` : 'HuntPlan has no agency date for points only'}, so get the point with your application. This is the earliest application deadline for these hunts.`, timeWords(d), d.yearly && d.yearly.close ? YEARLY : '');
-        else notes.push(missing(agency, past, Y));
+        if (d) notes.push('Apply for the point by this day, the earliest deadline for these hunts.', timeWords(d), sameDay(d, 'close'));
+        else notes.push(missing(past, past ? null : pointDate(b, { ...at, year: Y - 1 }).past, Y));
       }
       const { cost, note } = paid.get(b);
+      // The window for this year has closed: said, and never priced as something to do.
+      if (!d && past) { put(`late|${b.slug}|${b.group}|${b.sys.key}`, p, null, { date: null, late: true, what: `Too late for the ${Y} point: ${pointWords(b, nameOf)}`, slug: b.slug, href: drawPage(b.slug), kind: 'points', notes: [...notes, 'Leave it out this year. The year’s total still counts it.'] }); continue; }
       put(`points|${b.slug}|${b.group}|${b.sys.key}`, p, cost, { date: d ? d.close : null, what: `Get the ${Y} point for ${pointWords(b, nameOf)}`, slug: b.slug, href: drawPage(b.slug), kind: 'points', notes: [...notes, note] });
     }
   }
   const rank = { apply: 0, points: 1, buy: 2 };
+  const ids = new Map();
+  // The same job keeps its id whoever joins in, so a calendar that has it is brought up to date, not given a second one.
+  const idOf = (x) => { const id = slugged(`${Y}-${x.base.replace(/\|(party|own)$/, '')}`); ids.set(id, (ids.get(id) || 0) + 1); return ids.get(id) > 1 ? `${id}-${ids.get(id)}` : id; };
   return [...items.values()].map((x) => {
     const party = x.together && x.who.length > 1;
     const what = x.what || `Apply${party ? ' together' : ''} for ${x.words}`;
     return {
-      id: slugged(`${Y}-${x.base}-${x.ids.join('-')}`), date: x.date, who: x.who, what, slug: x.slug, href: party ? drawPage(x.slug, '#t-party') : x.href,
+      id: idOf(x), late: !!x.late, shares: x.who.map((name, i) => ({ name, cost: x.costs[i] })), date: x.date, who: x.who, what, slug: x.slug, href: party ? drawPage(x.slug, '#t-party') : x.href,
       cost: x.costs.every(isNum) ? cents(x.costs.reduce((a, b) => a + b, 0)) : null, kind: x.kind,
-      note: say([party ? 'Go in as one party, on one application or with a group number. The state’s rules say how.' : '', ...x.notes]),
+      note: say([party ? 'Apply as one group.' : '', ...x.notes]),
     };
   }).sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999') || rank[a.kind] - rank[b.kind] || a.what.localeCompare(b.what));
 }
@@ -241,11 +256,11 @@ export function todoICS(items, { title = 'HuntPlan party plan', site = 'https://
   const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//HuntPlan//Party plan//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${icsText(title)}`];
   for (const x of items) {
     if (!x.date) continue;
-    const words = `${namesText(x.who)}: ${x.what}`;
+    const words = `${x.what} (${namesText(x.who)})`;
     const url = `${site}${x.href}`;
     L.push('BEGIN:VEVENT', `UID:${x.id}@party.huntplan`, `DTSTAMP:${icsUtc(stamp)}`, `DTSTART;VALUE=DATE:${day(x.date)}`, `DTEND;VALUE=DATE:${day(dayAfter(x.date))}`,
       `SUMMARY:${icsText(words)}`, `DESCRIPTION:${icsText([x.note, `HuntPlan: ${url}`, 'Check with the agency before you count on this date.'].filter(Boolean).join('\n'))}`, `URL:${url}`, 'TRANSP:TRANSPARENT',
-      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsText(words)}`, `TRIGGER:${alarmTrigger(7, true)}`, 'END:VALARM', 'END:VEVENT');
+      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsText(words)}`, `TRIGGER:${alarmTrigger(Date.parse(x.date) - stamp < 8 * 86400000 ? 1 : 7, true)}`, 'END:VALARM', 'END:VEVENT');
   }
   L.push('END:VCALENDAR');
   return `${L.map(icsFold).join('\r\n')}\r\n`;
@@ -253,12 +268,25 @@ export function todoICS(items, { title = 'HuntPlan party plan', site = 'https://
 
 /* -------------------------------------------------------------- page -- */
 
+/** "$28 Monty, $135 each Wyatt and Cody" when they don't all pay the same, else ''. */
+export function sharesText(x, dollars) {
+  const by = new Map();
+  for (const s of x.shares || []) { if (!isNum(s.cost)) return ''; by.set(s.cost, [...(by.get(s.cost) || []), s.name]); }
+  return by.size < 2 ? '' : [...by].sort((a, b) => a[0] - b[0]).map(([c, names]) => `${dollars(c)} ${names.length > 1 ? 'each ' : ''}${namesText(names)}`).join(', ');
+}
+/** The list as a text message, one line a job. */
+export function todoText(items, { dollars, fmtDate, year }) {
+  const line = (x) => { const each = new Set((x.shares || []).map((s) => s.cost)); return `${x.date ? `${fmtDate(x.date)}: ` : ''}${x.what} (${namesText(x.who)})${x.cost === null ? '' : `, ${sharesText(x, dollars) || `${dollars([...each][0])}${x.who.length > 1 ? ' each' : ''}`}`}`; };
+  const [dated, later, late] = [items.filter((x) => x.date), items.filter((x) => !x.date && !x.late), items.filter((x) => x.late)];
+  return [`Our ${year} hunting to-do list`, ...dated.map(line), ...(later.length ? ['No date yet:', ...later.map(line)] : []), ...(late.length ? ['Too late this year:', ...late.map(line)] : []), 'Check each date with the agency.'].join('\n');
+}
+
 /** The list by month: the date, who, what, and what it costs. `level`: the month headings' level. */
 export function todoHTML(items, { esc, dollars, fmtDate, level = 4 }) {
   if (!items.length) return '<p class="pp-todo-none">Nothing to apply for or buy this year.</p>';
   const months = new Map();
   for (const x of items) { const k = x.date ? x.date.slice(0, 7) : ''; if (!months.has(k)) months.set(k, []); months.get(k).push(x); }
-  const price = (x) => (x.cost === null ? '<b>Price not listed</b>' : `<b>${esc(dollars(x.cost))}</b><span>${[x.kind === 'points' ? '' : 'whole hunt', x.who.length > 1 ? `for all ${x.who.length}` : ''].filter(Boolean).join(', ')}</span>`);
+  const price = (x) => (x.late ? '' : x.cost === null ? '<b>Price not listed</b>' : `<b>${esc(dollars(x.cost))}</b><span>${[x.kind === 'points' ? '' : 'whole hunt', x.who.length > 1 ? `for ${x.who.length === 2 ? 'both' : `all ${x.who.length}`}` : ''].filter(Boolean).join(', ')}</span>${esc(sharesText(x, dollars)) && `<span>${esc(sharesText(x, dollars))}</span>`}`);
   const item = (x) => `<li class="pp-todo-item pp-todo-${x.kind}"><div class="pp-todo-date">${x.date ? `<time datetime="${esc(x.date)}">${esc(fmtDate(x.date))}</time>` : 'No date'}</div><div class="pp-todo-main"><span class="pp-todo-who">${esc(namesText(x.who))}</span><a class="pp-todo-what" href="${esc(x.href)}">${esc(x.what)}</a>${x.note ? `<span class="pp-todo-note">${esc(x.note)}</span>` : ''}</div><div class="pp-todo-cost">${price(x)}</div></li>`;
   return `<div class="pp-todo">${[...months].map(([k, list]) => `<h${level} class="pp-todo-month">${k ? monthName(k) : 'No date yet'}</h${level}><ul class="pp-todo-list">${list.map(item).join('')}</ul>`).join('')}</div>`;
 }

@@ -140,6 +140,7 @@ const TASKS = [
   ['/hunts/', 'I want to look through the hunts'],
   ['/draw-odds/', 'What can I draw with my points?'],
   ['/plan/', 'What should I apply for each year?'],
+  ['/party-plan/', 'We hunt as a group. Where do we go each year?'],
   ['/deadlines/', 'When do I have to apply?'],
   ['/budget/', 'What will it cost me?'],
   ['/youth/hunts/', 'I’m planning for a kid'],

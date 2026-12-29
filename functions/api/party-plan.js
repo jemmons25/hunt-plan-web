@@ -1,8 +1,9 @@
 // /api/party-plan (session required): the account's 20-year party plan (docs/PARTY-PLAN.md).
-//   GET                   → { plan, rev, shared }   plan null and rev 0 when there is none
+//   GET                   → { plan, rev, shared, mark }   plan null and rev 0 when there is none. mark: the start of the
+//                           link's hash, by which a browser knows the link it kept is still the live one
 //   PUT { plan, rev }     → { rev }                 rev is the one last read (0 for the first save); another one → 409
 //                           { error, code: 'changed_elsewhere', plan, rev } with the plan that is saved now
-//   DELETE                → { ok: true }            the plan and its link
+//   DELETE { rev }        → { ok: true }            the plan and its link. rev may be left out; another one → 409 as above
 //   POST { share: true }  → { token }               a new link; the old one stops working. 404 `no_plan` without a plan
 //   POST { share: false } → { shared: false }
 // Table party_plans (migration 0007). The plan's shape is checked by public/js/party-plan-core.js, as on the page.
@@ -36,7 +37,7 @@ function checked(plan) {
 
 async function read(db, userId) {
   const row = await db.prepare('SELECT data, rev, share_hash FROM party_plans WHERE user_id = ?').bind(userId).first();
-  return row ? { plan: parseJsonColumn(row.data, null), rev: row.rev, shared: row.share_hash !== null } : { plan: null, rev: 0, shared: false };
+  return row ? { plan: parseJsonColumn(row.data, null), rev: row.rev, shared: row.share_hash !== null, mark: row.share_hash ? row.share_hash.slice(0, 16) : null } : { plan: null, rev: 0, shared: false, mark: null };
 }
 
 export const onRequest = methods({
@@ -70,7 +71,18 @@ export const onRequest = methods({
   async DELETE(context) {
     const { user } = await requireSession(context);
     await rateLimit(context, 'party-plan-write', user.id);
-    await getDb(context.env).prepare('DELETE FROM party_plans WHERE user_id = ?').bind(user.id).run();
+    const { rev } = context.request.headers.get('content-type') ? await readJson(context.request, 1024) : {};
+    const db = getDb(context.env);
+    if (rev === undefined) {
+      await db.prepare('DELETE FROM party_plans WHERE user_id = ?').bind(user.id).run();
+      return json({ ok: true });
+    }
+    if (!Number.isSafeInteger(rev) || rev < 0) throw new HttpError(400, 'rev must be the number last read', { field: 'rev', code: 'invalid_rev' });
+    const { meta } = await db.prepare('DELETE FROM party_plans WHERE user_id = ? AND rev = ?').bind(user.id, rev).run();
+    if (!meta.changes) {
+      const saved = await read(db, user.id);
+      if (saved.plan) return json({ error: 'This plan was changed somewhere else', code: 'changed_elsewhere', plan: saved.plan, rev: saved.rev }, 409);
+    }
     return json({ ok: true });
   },
 

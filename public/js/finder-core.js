@@ -222,6 +222,7 @@ const SEX_WORDS = { deer: ['buck', 'antlerless'], elk: ['bull', 'antlerless'], m
 /** "antlerless", "bull", "either sex": what a big game tag is for, in two words at most. '' when the agency's words don't say. */
 export function sexWords(F) {
   if (!F.bag || !BIG_GAME_GROUPS.includes(F.group)) return '';
+  if (F.spike) return 'spike bull';
   if (F.bag === 'either') return SEX_WORDS[F.group] ? 'either sex' : '';
   const w = SEX_WORDS[F.group] || ['male', 'female'];
   return F.bag === 'male' ? w[0] : w[1];
@@ -300,6 +301,7 @@ export function fromAppHunt(h, state) {
     pointsKnown: true,
     points: appPoints(h, state),
     bag: bagClass(h.bagLimit || d.bagLimit),
+    spike: /^one spike elk\b/i.test(String(h.bagLimit || d.bagLimit || '')),
     category: null,
     privateOnly: typeof d.isPrivateLandOnly === 'boolean' ? d.isPrivateLandOnly : null,
     wait: null,
@@ -453,6 +455,7 @@ export function fromWesternRow(row, index, state, { twin = false } = {}) {
     pointsKnown: Array.isArray(row.ps),
     points: westernPoints(row, index),
     bag: row.bag ?? null,
+    spike: row.spk === 1,
     category: row.cat ?? null,
     privateOnly: typeof row.prv === 'boolean' ? row.prv : null,
     wait: isNum(row.wait) ? row.wait : null,

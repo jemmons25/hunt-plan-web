@@ -5,6 +5,13 @@
 // person's own, so they are never saved here: the page works them out again each time it opens.
 export const PLAN_VERSION = 1;
 export const LIMITS = Object.freeze({ people: 12, rows: 60, buy: 12, log: 600, passed: 300, bytes: 128 * 1024 });
+/** Room left for a few more years of results: an older year is let go before a plan gets too big to save. */
+const FULL = 116 * 1024;
+export function trimPlan(plan) {
+  let p = plan;
+  while (p.rows.length > 20 && JSON.stringify(p).length > FULL) { const [old, ...rows] = p.rows; p = { ...p, rows, log: p.log.filter((x) => x.year !== old.year) }; }
+  return p;
+}
 export const RESULTS = ['drew', 'not', 'points', 'bought', 'skipped'];
 export const WAYS = ['open', 'random', 'points'];
 const SLUGS = ['alaska', 'arizona', 'california', 'colorado', 'idaho', 'montana', 'nevada', 'new-mexico', 'oregon', 'utah', 'washington', 'wyoming'];
@@ -89,12 +96,27 @@ export function cleanPlan(p) {
 /** What someone with the link sees: names, years, hunts and prices. No home states, ids, budget, passes or results. */
 export function sharedPlan(plan, year = 0) {
   const at = new Map(plan.people.map((p, i) => [p.id, `p${i + 1}`]));
+  // The first name only, and never an address. Two people with one first name: the next name's first letter, then a number.
+  const parts = plan.people.map((p) => p.name.trim().replace(/@.*$/, '').split(/\s+/).filter(Boolean));
+  const first = parts.map((x) => x[0] || 'Hunter');
+  const count = (l, n) => l.filter((y) => y === n).length;
+  const longer = parts.map((x, i) => (count(first, first[i]) > 1 && x[1] ? `${first[i]} ${/^\d+$/.test(x[1]) ? x[1] : `${[...x[1]][0]}.`}` : first[i]));
+  const names = longer.map((n, i) => (count(longer, n) > 1 ? `${n} (${longer.slice(0, i + 1).filter((y) => y === n).length})` : n));
   return {
-    version: PLAN_VERSION, name: plan.name, people: plan.people.map((p) => ({ id: at.get(p.id), name: p.name.trim().split(/\s+/)[0] })),
+    version: PLAN_VERSION, name: plan.name, people: plan.people.map((p, i) => ({ id: at.get(p.id), name: names[i] })),
     rows: plan.rows.filter((r) => r.year >= year).map((r) => ({ year: r.year, hunt: r.hunt, each: Object.fromEntries(Object.entries(r.each).map(([id, m]) => [at.get(id), { on: m.on, together: m.together, hunt: m.hunt, buy: m.buy, cost: m.cost }])) })),
   };
 }
 
+/**
+ * The first year still to plan. It moves on early once everyone who hunts that year has a result for it: the year is
+ * settled then, and the points they hold are next year's.
+ */
+export function planStart(plan, first) {
+  const r = plan && plan.rows.find((x) => x.year === first);
+  const on = r ? plan.people.filter((p) => r.each[p.id] && r.each[p.id].on) : [];
+  return on.length && on.every((p) => resultOf(plan, first, p.id)) ? first + 1 : first;
+}
 /** The last result recorded for one person's year, or null. */
 export const resultOf = (plan, year, who) => plan.log.filter((x) => x.year === year && x.who === who).pop() || null;
 /** One result kept for a person's year: a new one takes the old one's place; result '' takes it away. */

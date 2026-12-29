@@ -125,13 +125,15 @@ function audit(people, R, { climb = CLIMB, every = 1, apart = 'own', off = new S
       const per = plan.sys.perYear || 1;
       const uses = story.get(p.id).filter(([, r]) => r.way === 'points' && bal(r.plan) === k).map(([t]) => t);
       assert.ok(uses.length, `${say} ${p.id}: ${k} points no hunt uses`);
+      // A hunt whose level is 0 needs no points, so nothing is bought for it.
+      const paid = story.get(p.id).filter(([t, r]) => uses.includes(t) && needed(r, t, climb) > 0).map(([t]) => t);
       let have = p.held;
       let shut = 0;
       for (const [t, r] of history(p)) if (r.way === 'points' && bal(r.plan) === k && waitAfter(r)) shut = Math.max(shut, t + waitAfter(r) + 1);
       for (const y of R.rows) {
         const m = y.each[p.id];
         const bought = m.build.filter((x) => bal(x) === k).length;
-        const due = y.t >= p.begin && y.t >= shut && !uses.includes(y.t) && y.t < Math.max(...uses);
+        const due = y.t >= p.begin && y.t >= shut && !uses.includes(y.t) && y.t < Math.max(-1, ...paid);
         assert.equal(bought, due ? 1 : 0, `${say} ${p.id} year ${y.t}: ${k} bought ${bought} times`);
         if (uses.includes(y.t)) {
           assert.equal(m.hunt.held, p.held);

@@ -10,8 +10,8 @@
 //      the years apart, a hunt of their own.
 // A drawing's figures are never blended: residents and nonresidents each keep their own, and the lowest one is used.
 import { partyResult } from './people.js';
-import { askOf } from './finder-fit.js';
-import { balanceOf, climbed, inWait, openAgain, plannable, planYears, sameTag, waitKey } from './start-years.js';
+import { askOf, sideTags } from './finder-fit.js';
+import { balanceOf, climbed, inWait, isSmall, openAgain, plannable, planYears, sameTag, waitKey } from './start-years.js';
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 export const YEARS = 20;
@@ -63,10 +63,15 @@ export function jointHunts(people, { rules, E, bySlug, years = YEARS, settled = 
       const said = partyResult(state, members, { ...ask, points: held }, E);
       if (said.ok !== true) { refuse(said.reason, F); continue; }
       // Together means a tag for everyone, also where the agency's text doesn't say what it does with a party the tags don't cover.
-      const tags = [[F.tags && F.tags.total, crew.length], ...['resident', 'nonresident'].map((x) => [F.tags && F.tags[x], drawn.filter((r) => r.res === x).length])].find(([n, of]) => isNum(n) && n > 0 && n < of);
+      const tags = [[F.tags && F.tags.total, crew.length], ...['resident', 'nonresident'].map((x) => [sideTags(F)[x === 'resident' ? 'R' : 'NR'], drawn.filter((r) => r.res === x).length])].find(([n, of], i) => isNum(n) && (n > 0 || i > 0) && n < of);
       if (tags) { refuse('This hunt has fewer tags than your party has people.', F); continue; }
-      // Fewer tags went out at this level than the party has people.
-      if (!points && drawn.some((r) => r.fit && isNum(r.fit.drawn) && r.fit.drawn < crew.length)) { refuse('Fewer hunters drew last time than your party has.', F); continue; }
+      // Oregon prints no nonresident number, only the most they can get: 5% of a hunt's deer and elk tags, 3% of pronghorn.
+      const away = drawn.filter((r) => r.res === 'nonresident').length;
+      const share = F.slug === 'oregon' ? { deer: 0.05, elk: 0.05, pronghorn: 0.03 }[F.group] : null;
+      if (share && away && isNum(F.tags && F.tags.total) && Math.floor(F.tags.total * share) < away) { refuse(`Oregon gives nonresidents at most ${share * 100}% of a hunt’s ${F.group} tags, which is fewer than your party needs.`, F); continue; }
+      // Fewer tags went out last time, to that member's own residency, than the party needs there.
+      const drew = (r) => (points ? (r.fit && r.fit.level ? r.fit.level.all : null) : r.fit ? r.fit.drawn : null);
+      if (drawn.some((r) => isNum(drew(r)) && drew(r) < drawn.filter((x) => x.res === r.res).length)) { refuse('Fewer hunters drew last time than your party has.', F); continue; }
       if (!points) {
         const worst = drawn.reduce((a, b) => ((b.fit && isNum(b.fit.pct) ? b.fit.pct : -1) < (a.fit && isNum(a.fit.pct) ? a.fit.pct : -1) ? b : a));
         add({ ...base, way: 'random', plan: null, fit: worst.fit, held: null });
@@ -93,7 +98,7 @@ export function jointHunts(people, { rules, E, bySlug, years = YEARS, settled = 
         });
         crews.set(k, { members: each, join });
       }
-      add({ ...base, way: 'points', plan: most.plan, fit: most.fit, held: said.points, crew: crews.get(k) });
+      add({ ...base, way: 'points', plan: most.plan, fit: most.fit, held: said.points, drain: Math.max(0, Math.max(...held) - said.points), crew: crews.get(k) });
     }
   }
   return { rows, no, linesOf: (F) => (lines.get(F.key) || {}).lines };
@@ -125,8 +130,9 @@ export const findRow = (rows, h) => rows.find((r) => r.F.key === h.key)
 /**
  * The whole plan.
  * people: jointHunts() people, each with `home` (the state's slug, or '') and `budget`.
- * o: { rules, E, bySlug, years, every: hunt together every so many years, apart: 'own' | 'rest', seed, w, picked, climb,
- *      passed: Set of hunt keys,
+ * o: { rules, E, bySlug, years, every: hunt together every so many years, phase: how many years into that rhythm the plan starts, apart: 'own' | 'rest', seed, w, picked, climb,
+ *      passed: Set of hunt keys nobody wants, passedBy: Map(id → Set) of one person's own,
+ *      hold(t, id or null = shared) → true for a year to leave empty (a kept hunt that isn't in the list stands there),
  *      locked: { together: Map(t → hunt), own: Map(id → Map(t → hunt)) }, a hunt being { key, slug, group, code, name },
  *      off: Set of years nobody hunts together (the shared slot was given up),
  *      frozen: true = fill nothing: work out the points, prices and warnings of the locked hunts and leave the rest empty,
@@ -135,7 +141,7 @@ export const findRow = (rows, h) => rows.find((r) => r.F.key === h.key)
  *     shotCost, cost } } }], totals: { id: { hunts, states, cost } }, no, joint, lost: [{ t, id (null = shared), hunt }] }
  */
 export function planParty(people, o) {
-  const { years = YEARS, every = 1, apart = 'own', seed = 1, w = {}, picked = [], climb = null, passed = new Set(), off = new Set(), frozen = false } = o;
+  const { years = YEARS, every = 1, phase = 0, apart = 'own', seed = 1, w = {}, picked = [], climb = null, passed = new Set(), off = new Set(), passedBy = new Map(), hold = () => false, frozen = false } = o;
   const lost = [];
   const locks = (map, rows, id = null) => {
     const out = new Map();
@@ -165,9 +171,12 @@ export function planParty(people, o) {
   const owed = (t) => Math.max(0, ...people.map((p, i) => owes(i, t)));
   const room = Math.min(Infinity, ...people.flatMap((p, i) => (p.budget ? [...mineIn[i]].map(([t, r]) => p.budget - r.total - owes(i, t)) : [])));
   const fixed = locks(both, joint.rows);
-  const only = new Set(Array.from({ length: years }, (_, t) => t).filter((t) => !frozen && t % every === 0 && !off.has(t) && !mineIn.some((l) => l.has(t))));
+  const turn = (t) => (t + phase) % every === 0;
+  const only = new Set(Array.from({ length: years }, (_, t) => t).filter((t) => !frozen && turn(t) && !hold(t, null) && !off.has(t) && !mineIn.some((l) => l.has(t))));
+  // A state every member hunted on their own before the plan has had its turn too.
+  const shares = before[0].filter((x) => people.length > 1 && before.every((l) => l.some((y) => y.slug === x.slug)));
   const T = people.length > 1
-    ? planYears(joint.rows, { years, budget: isNum(budget) ? budget : null, w, seed, passed, picked, climb, linesOf: joint.linesOf, home: homes, fixed, only, owed, room, past: back(o.past && o.past.together, joint.rows) })
+    ? planYears(joint.rows, { years, budget: isNum(budget) ? budget : null, w, seed, passed, picked, climb, linesOf: joint.linesOf, home: homes, fixed, only, owed, room, past: [...back(o.past && o.past.together, joint.rows), ...shares] })
     : null;
   const shared = new Map((T ? T.rows : []).filter((y) => y.hunt).map((y) => [y.t, y]));
   const own = people.map((p, i) => {
@@ -175,9 +184,10 @@ export function planParty(people, o) {
     const begin = p.begin || 0;
     const set = new Map([...shared].filter(([t]) => t >= begin && mine.has(shared.get(t).hunt.F.key)).map(([t, y]) => [t, mine.get(y.hunt.F.key)]));
     for (const [t, r] of mineIn[i]) set.set(t, r);
-    // Alone in the plan, every hunting year is this person's own, as on /start/.
-    const free = T || frozen ? new Set(Array.from({ length: years }, (_, t) => t).filter(() => !frozen && apart === 'own')) : null;
-    return planYears(p.rows, { years, budget: p.budget || null, w, seed: seed + i * 101, passed, picked, climb, linesOf: p.linesOf, home: new Set(p.home ? [p.home] : []), begin, every, fixed: set, only: free, past: before[i] });
+    // Alone in the plan, "how often" is how often this person hunts, as on /start/.
+    const free = !T && !frozen && !phase && !o.hold ? null : new Set(Array.from({ length: years }, (_, t) => t).filter((t) => !frozen && t >= begin && !hold(t, p.id) && (T ? apart === 'own' : turn(t))));
+    const mineOnly = passedBy.get(p.id);
+    return planYears(p.rows, { years, budget: p.budget || null, w, seed: seed + i * 101, passed: mineOnly ? new Set([...passed, ...mineOnly]) : passed, picked, climb, linesOf: p.linesOf, home: new Set(p.home ? [p.home] : []), begin, every, fixed: set, only: free, past: before[i] });
   });
   const begins = Object.fromEntries(people.map((p) => [p.id, p.begin || 0]));
   const rows = Array.from({ length: years }, (_, t) => {
@@ -188,10 +198,12 @@ export function planParty(people, o) {
       const together = !!y && !!m.hunt && m.hunt.F.key === y.hunt.F.key && t >= (p.begin || 0);
       each[p.id] = { on: t >= (p.begin || 0), together, hunt: m.hunt, points: m.points, need: m.need, again: m.again, build: m.build, shot: m.shot, shotCost: m.shotCost, cost: m.cost };
     });
-    return { t, hunt: y ? y.hunt : null, points: y ? y.points : null, need: y ? y.need : null, again: y ? y.again : null, alone: y && y.hunt.way === 'points' ? aloneYears(y.hunt, { climb, years, begins }) : null, tried: only.has(t), each };
+    // A hunt that needs no points: what the members hold that year, with none bought for it.
+    const joined = y && y.need === 0 && y.hunt.crew ? y.hunt.crew.join(people.map((p) => (each[p.id].together ? each[p.id].points ?? 0 : null))) : null;
+    return { t, hunt: y ? y.hunt : null, points: y ? joined ?? y.points : null, need: y ? y.need : null, again: y ? y.again : null, alone: y && y.hunt.way === 'points' ? aloneYears(y.hunt, { climb, years, begins }) : null, tried: only.has(t), each };
   });
   const totals = Object.fromEntries(people.map((p, i) => [p.id, { hunts: own[i].hunts, states: own[i].states, cost: own[i].total }]));
-  return { rows, totals, no: joint.no, joint, lost, tracks: T ? T.tracks : [], made: { ...o, climb, w, passed } };
+  return { rows, totals, no: joint.no, joint, lost, tracks: T ? T.tracks : [], made: { ...o, climb, w, passed, passedBy } };
 }
 
 /**
@@ -199,12 +211,14 @@ export function planParty(people, o) {
  * shared one. Each one is tried in the plan with everything else settled: its points are reached, no later hunt loses the
  * points it needs, no waiting period is broken and no year goes over anyone's budget because of it.
  */
-export function choices(people, plan, t, { who = null, climb = plan.made.climb, w = plan.made.w, passed = plan.made.passed, budget = null, n = 12 } = {}) {
+/* skip: hunt keys to leave out. extra: dollars the change adds to each person's other years: { id: n }. */
+export function choices(people, plan, t, { who = null, skip = new Set(), climb = plan.made.climb, w = plan.made.w, passed = plan.made.passed, budget = null, n = 12 } = {}) {
   const p = who && people.find((x) => x.id === who);
   const rows = p ? p.rows : plan.joint.rows;
   const now = who ? plan.rows[t].each[who].hunt : plan.rows[t].hunt;
   const taken = new Set(plan.rows.filter((y) => y.t !== t).map((y) => (who ? y.each[who].hunt : y.hunt)).filter(Boolean).map((r) => sameTag(r.F)));
   const seen = new Set(now ? [sameTag(now.F)] : []);
+  const not = (who && plan.made.passedBy.get(who)) || new Set();
   const visits = new Map();
   for (const y of plan.rows) { const h = who ? y.each[who].hunt : y.hunt; if (h && y.t !== t) visits.set(h.F.slug, (visits.get(h.F.slug) || 0) + 1); }
   const homes = new Set(people.filter((x) => !who || x.id === who).map((x) => x.home));
@@ -232,15 +246,17 @@ export function choices(people, plan, t, { who = null, climb = plan.made.climb, 
   const fits = (r) => {
     const Q = attempt(r);
     if (Q.lost.length > plan.lost.length || short(Q, t, who)) return null;
+    const sum = (P, id) => P.rows.reduce((n, y) => n + (y.t === t ? 0 : y.each[id].cost || 0), 0);
     for (const y of Q.rows) {
       if (short(Q, y.t, null) && !short(plan, y.t, null)) return null;
       for (const x of people) if ((short(Q, y.t, x.id) && !short(plan, y.t, x.id)) || (y.each[x.id].cost > max(x) && y.each[x.id].cost > plan.rows[y.t].each[x.id].cost)) return null;
     }
-    return Q.rows[t];
+    return { ...Q.rows[t], extra: Object.fromEntries(people.map((x) => [x.id, Math.round((sum(Q, x.id) - sum(plan, x.id)) * 100) / 100])) };
   };
   const out = [];
   for (const r of rows) {
-    if ((r.when && !r.when(t)) || passed.has(r.F.key) || taken.has(sameTag(r.F)) || !plannable(r) || r.total > least) continue;
+    let waste = false;
+    if ((r.when && !r.when(t)) || passed.has(r.F.key) || not.has(r.F.key) || skip.has(r.F.key) || taken.has(sameTag(r.F)) || !plannable(r) || r.total > least) continue;
     if (w.bag && (w.bag === 'male' ? !['male', 'either'].includes(r.F.bag) : r.F.bag !== 'female')) continue;
     if (r.way === 'random' && !(r.fit && isNum(r.fit.pct) && r.fit.pct >= 50 && !r.fit.few)) continue;
     if (r.way === 'points') {
@@ -252,11 +268,13 @@ export function choices(people, plan, t, { who = null, climb = plan.made.climb, 
       const at = (held, begin) => Math.min(from === null ? held + Math.max(0, t - begin) * (perYear || 1) : Math.max(0, t - Math.max(from, begin)) * (perYear || 1), isNum(cap) ? cap : Infinity);
       const top = r.crew ? r.crew.join(r.crew.members.map((m) => (t >= m.begin ? at(m.held, m.begin) : null))) : at(r.held ?? 0, p ? p.begin || 0 : 0);
       if (top === null || top < (need > 0 && t > 0 ? Math.max(need, Math.round(climbed(climb, r.F.slug, r.res, need, t))) : need)) continue;
+      waste = top >= 4 && need < top * 0.6;
     }
     if (going.some((x) => { const m = p ? r : r.each.get(x.id); return have.get(x.id).some(([u, h]) => inWait(h, u, m, t) || inWait(m, t, h, u)); })) continue;
-    out.push({ r, visits: homes.has(r.F.slug) ? 0.5 : visits.get(r.F.slug) || 0 });
+    out.push({ r, last: (isSmall(r.F, plan.made.picked || []) ? 2 : 0) + (waste ? 1 : 0), visits: homes.has(r.F.slug) ? 0.5 : visits.get(r.F.slug) || 0 });
   }
-  out.sort((a, b) => a.visits - b.visits || (b.r.worth ?? 0) - (a.r.worth ?? 0));
+  // A bear or a lion nobody asked for, and a hunt far below the points it would spend, come after everything else.
+  out.sort((a, b) => a.last - b.last || a.visits - b.visits || (b.r.worth ?? 0) - (a.r.worth ?? 0));
   // Two from each state first, so the list isn't one state's.
   const by = new Map();
   const picks = [];
@@ -267,7 +285,7 @@ export function choices(people, plan, t, { who = null, climb = plan.made.climb, 
     if (!y) continue;
     seen.add(tag);
     by.set(x.r.F.slug, (by.get(x.r.F.slug) || 0) + 1);
-    picks.push({ ...x, points: who ? y.each[who].points : y.points });
+    picks.push({ ...x, points: who ? y.each[who].points : y.points, need: who ? y.each[who].need : y.need, extra: y.extra });
     if (picks.length === n) break;
   }
   return picks;

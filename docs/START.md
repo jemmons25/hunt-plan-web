@@ -41,6 +41,7 @@ hunt's name, limits, weapon and odds note (`someOnly`). "Not for me" hides a hun
 
 ## Your next 20 years (`public/js/start-years.js`)
 
+The home state is always in this schedule, picked or not: it is the short-term option between other states.
 One schedule for this hunter, from their points, home state, animals, budget, how often they hunt and what matters:
 
 1. Up to six points plans: two long (11 years and up), two medium, two short, picked for the best hunt they lead to and

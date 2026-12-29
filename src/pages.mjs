@@ -289,6 +289,7 @@ export function pages() {
   <div class="wrap">
     <h2 class="h-section" id="home-steps">Plan your hunt in four steps</h2>
     <ol class="home-steps">${STEPS.filter((x) => has(x.href)).map((x) => `<li><h3>${esc(x.label)}</h3><p>${esc(x.about)}</p><a class="btn btn-accent btn-sm" href="${x.href}">${esc(x.go)}</a>${has(x.also[0]) ? `<a class="hs-also" href="${x.also[0]}">${esc(x.also[1])}</a>` : ''}</li>`).join('')}</ol>
+    ${has('/party-plan/') ? '<p><b>Hunt with friends or family?</b> Make one 20-year plan for everyone. <a href="/party-plan/">Make a party plan</a></p>' : ''}
   </div>
 </section>
 
@@ -664,7 +665,7 @@ ${app('account')}`,
 <section class="section section-offers"><div class="wrap">
   <div class="offers">
     <article class="offer"><h2>HuntPlan website</h2><p class="offer-price">Free</p><p class="offer-sub">Every western state, on this website.</p>
-      <ul class="checks"><li><strong>${esc(fmtNum(T.hunts))} hunts</strong> in ${esc(T.huntStates)} states: seasons, weapons and tag counts as published</li><li>Draw deadlines, fees, point rules and regulations</li>${totalVideos ? `<li>${esc(fmtNum(totalVideos))} narrated Oregon map tours</li>` : ''}<li>The Application Planner</li></ul>
+      <ul class="checks"><li><strong>${esc(fmtNum(T.hunts))} hunts</strong> in ${esc(T.huntStates)} states: seasons, weapons and tag counts as published</li><li>Draw deadlines, fees, point rules and regulations</li>${totalVideos ? `<li>${esc(fmtNum(totalVideos))} narrated Oregon map tours</li>` : ''}<li>The Application Planner</li><li>The <a href="/party-plan/">20-year party plan</a>, using hunts with no drawing</li></ul>
       <a class="btn btn-ghost btn-ghost-dark" href="/hunts/">Find a hunt</a></article>
     <article class="offer offer-main"><h2>${esc(orName)} Pro</h2><p class="offer-price">$1.99 <small>/ month</small></p><p class="offer-sub">or <strong>$12.99 / year</strong>. Oregon, in the app.</p>
       <ul class="checks">${orCover ? `<li><strong>Odds at your points.</strong> ${esc(fmtNum(orCover.full))} of ${esc(fmtNum(orCover.hunts))} Oregon hunts have draw results</li><li><strong>Harvest success</strong> for ${esc(fmtNum(orCover.harvest))} hunts</li>` : ''}<li><strong>My Hunt Plan.</strong> A 5- or 10-year plan with first and second choices</li><li>Party planning and saved hunts</li></ul>
