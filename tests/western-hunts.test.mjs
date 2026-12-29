@@ -59,7 +59,7 @@ test('hunt pages render for real hunts in every western state', { skip: skipData
       assert.ok(html.startsWith(head), `${slug} ${h.code}: same <head> start as the static pages`);
       assert.ok(html.endsWith(footer), `${slug} ${h.code}: same footer as the static pages`);
       assert.ok(!html.includes('@@HP_'), 'every token filled');
-      assert.match(html, new RegExp(`<title>${meta.name} hunt `), `${slug} ${h.code}: title`);
+      assert.match(html, new RegExp(`<title>${meta.name} (?:hunt |\\w)`), `${slug} ${h.code}: title`);
       assert.ok(html.includes(`<link rel="canonical" href="https://hunt-plan.pages.dev/${slug}/hunts/${h.code}/">`), 'canonical URL');
       assert.ok(html.includes(`id="hunt-paid"`) && html.includes(`data-state="${slug}"`) && html.includes(`data-hunt-code="${h.code}"`), 'paid mount point');
       assert.ok(html.includes('class="pro-lock"'), 'Pro lock');
@@ -204,7 +204,7 @@ test('Function: 200 page, headers, redirects, 404, other states pass through', {
   assert.match(res.headers.get('content-security-policy') || '', /default-src 'self'/, 'static CSP copied onto the page');
   assert.match(res.headers.get('cache-control'), /max-age=300/);
   const html = await res.text();
-  assert.ok(html.includes(`<title>Alaska hunt ${h.hunt_id}`));
+  assert.ok(/<title>Alaska hunt \S+/.test(html) && html.includes(h.features?.agency_hunt_id || h.hunt_id));
 
   ({ ctx } = fakeContext(`${base}/alaska/hunts/${h.code.toUpperCase()}/`, files));
   res = await huntFunction(ctx);

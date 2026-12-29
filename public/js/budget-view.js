@@ -127,7 +127,7 @@ function unknownBox(B, Y) {
 function huntsBox(B, Y) {
   const many = Y.people.length > 1;
   const s = B.settings();
-  if (!Y.hunts.length) return '<section class="bud-box" aria-labelledby="bud-h"><h2 id="bud-h">Hunts in this budget</h2><p>No hunts yet. Add one below by its number, press Save on any hunt page, or add hunts in the <a href="/plan/">planner</a>.</p></section>';
+  if (!Y.hunts.length) return '<section class="bud-box" aria-labelledby="bud-h"><h2 id="bud-h">Hunts in this budget</h2><p>No hunts yet. Add one below by its number, press Save on any hunt page, or build a plan in the <a href="/plan/">Application Planner</a> and press “Add these hunts to my budget”.</p></section>';
   const FROM = { saved: 'Saved', planner: 'In your planner', five: 'In your Five-Year Plan' };
   const rows = [...Y.hunts].sort((a, b) => a.state.localeCompare(b.state) || a.code.localeCompare(b.code, 'en', { numeric: true })).map((h) => {
     const n = B.nameOf(h.state, h.code);

@@ -99,6 +99,6 @@ test('western tags: a hunt that prints a number has a key, one that prints none 
 
 test('a hunt the agency gives no name shows its units, never an empty cell', { skip: !westernState('colorado') && 'no western data' }, () => {
   const c = westernState('colorado').hunts;
-  assert.match(nameOrArea('colorado', c.find((h) => h.code === 'dm080o3r')), /^\w+s 80, 81$/);
+  assert.match(nameOrArea('colorado', c.find((h) => h.code === 'dm080o3r')), /^\w+s 80, 81(?:, [a-z ]+)?$/);
   for (const h of c) assert.ok(nameOrArea('colorado', h).trim(), h.code);
 });

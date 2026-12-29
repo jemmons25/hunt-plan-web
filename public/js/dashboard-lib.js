@@ -11,6 +11,7 @@ import { residencyIn } from './my-hunter.js';
 export function deadlineRows(dates, states, c, follow, today) {
   const rows = [];
   let waiting = 0;
+  const lastDates = []; // of those, the ones whose last date is known
   for (const s of states.filter((x) => follow.includes(x.slug))) {
     const d = dates.states[s.slug];
     if (!d) continue;
@@ -23,9 +24,9 @@ export function deadlineRows(dates, states, c, follow, today) {
         seen.set(r.key, { ...r, slug: s.slug, state: s.name, species: [species] });
       }
     }
-    for (const r of seen.values()) { if (['open', 'ahead', 'printed'].includes(r.status)) rows.push(r); else waiting += 1; }
+    for (const r of seen.values()) { if (['open', 'ahead', 'printed'].includes(r.status)) rows.push(r); else { waiting += 1; if (r.status === 'last') lastDates.push(r); } }
   }
-  return { rows: rows.sort((a, b) => a.sort.localeCompare(b.sort) || a.state.localeCompare(b.state) || a.name.localeCompare(b.name)), waiting };
+  return { rows: rows.sort((a, b) => a.sort.localeCompare(b.sort) || a.state.localeCompare(b.state) || a.name.localeCompare(b.name)), waiting, lastDates: lastDates.sort((a, b) => a.sort.localeCompare(b.sort) || a.state.localeCompare(b.state)) };
 }
 
 /** A saved hunt's state, number and page, from its id (functions/api/saved-hunts.js), or from a planner record id. */

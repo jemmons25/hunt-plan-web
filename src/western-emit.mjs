@@ -1,4 +1,5 @@
 // Western states' build output (called by build.mjs; docs/WESTERN-DATA.md). Moves fields, computes nothing.
+import { listNumber } from './hunt-top.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import * as lib from './western-data.mjs';
@@ -221,6 +222,7 @@ export function huntFinderRow(h, drawsById = new Map(), { st = h.st, planner = n
     ...westernFacts(h, slug, lim),
     code: h.code,
     hunt_id: h.hunt_id,
+    ...(listNumber(h) === undefined ? {} : { no: listNumber(h) }), // the agency's own number, null when it prints none
     name: h.name,
     species: h.species,
     weapon: h.weapon,

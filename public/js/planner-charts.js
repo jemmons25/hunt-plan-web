@@ -43,15 +43,15 @@ export function timelineRows(H, { py, states, groupOf }) {
     const mine = (list, g) => list.filter((l) => l.state === s.st && groupOf(l.species) === g);
     const groups = uniq([...(s.groups || []), ...(s.locked ? short.over_the_counter : all).filter((l) => l.state === s.st).map((l) => groupOf(l.species))]);
     for (const g of groups) {
-      const row = { st: s.st, name: s.name, group: g, locked: !!s.locked, otc: uniq(mine(short.over_the_counter, g).map((l) => l.hunt_id)), apply: [], buy: [], reach: [], hard: [], later: [] };
+      const row = { st: s.st, name: s.name, group: g, locked: !!s.locked, otc: uniq(mine(short.over_the_counter, g).map(numberIn)), apply: [], buy: [], reach: [], hard: [], later: [] };
       if (!s.locked) {
-        row.apply = uniq(mine(short.apply, g).map((l) => l.hunt_id));
+        row.apply = uniq(mine(short.apply, g).map(numberIn));
         row.buy = uniq(mine(buys, g).map((l) => l.year).filter((y) => y < py + SPAN)).sort((a, b) => a - b);
         const at = new Map();
         for (const l of mine(far, g)) {
-          if (!isNum(l.year_reached) || l.year_reached <= py) row.hard.push(l.hunt_id);
-          else if (l.year_reached >= py + SPAN) row.later.push(l.hunt_id);
-          else at.set(l.year_reached, uniq([...(at.get(l.year_reached) || []), l.hunt_id]));
+          if (!isNum(l.year_reached) || l.year_reached <= py) row.hard.push(numberIn(l));
+          else if (l.year_reached >= py + SPAN) row.later.push(numberIn(l));
+          else at.set(l.year_reached, uniq([...(at.get(l.year_reached) || []), numberIn(l)]));
         }
         row.reach = [...at.entries()].sort((a, b) => a[0] - b[0]).map(([year, hunts]) => ({ year, hunts }));
         row.hard = uniq(row.hard);
@@ -63,6 +63,8 @@ export function timelineRows(H, { py, states, groupOf }) {
   return rows;
 }
 
+/** The agency's number for a plan line, or the hunt's name where none is printed (western-plan.js sets `shown`). */
+const numberIn = (l) => l.shown || l.hunt_id;
 function rowText(r, py) {
   const t = [];
   const now = [r.apply.length ? `apply for ${esc(r.apply.join(', '))}` : '', r.otc.length ? plural(r.otc.length, 'over-the-counter hunt') : ''].filter(Boolean);
@@ -148,7 +150,7 @@ export function huntCostRows(lines, { nameOf, resWords = {} }) {
     const t = l.cost.if_drawn;
     const k = [l.state, l.species, l.residency, a.words, t.words].join('|');
     if (!by.has(k)) by.set(k, { label: `${nameOf(l.state)} ${l.species}`, res: resWords[l.residency] || '', agency: l.agency, hunts: [], apply: a.total, applyWords: a.words, tag: t.total, tagWords: t.words });
-    by.get(k).hunts.push(l.hunt_id);
+    by.get(k).hunts.push(numberIn(l));
   }
   return [...by.values()].map((r) => ({ ...r, sub: [r.res, r.hunts.length > 1 ? `${r.hunts.length} hunts` : r.hunts[0]].filter(Boolean).join(', ') }))
     .sort((a, b) => (a.apply || 0) - (b.apply || 0));
@@ -170,13 +172,14 @@ export function huntCostChart(lines, { nameOf, resWords, labelOf, level = 'h4' }
 /** Point fees by plan year, from the engine's yearly_cost. A year whose fees are not all recorded says so. */
 export function pointFeeChart(yearly, { py, level = 'h4' }) {
   const list = (yearly || []).filter((y) => y.year < py + SPAN);
-  const known = list.filter((y) => y.point_fees > 0 || !y.unknown_fees);
+  // This year's points are already in what this year costs.
+  const known = list.filter((y) => y.year > py && (y.point_fees > 0 || !y.unknown_fees));
   if (known.length < 2) return '';
   const gaps = list.filter((y) => y.unknown_fees);
   const few = known.length <= 10;
   const words = new Map(known.map((y) => [y.point_fees, y.point_fees_words]));
   return chartCard({
-    title: 'Point fees, year by year',
+    title: 'Point fees, year by year', sub: `From ${py + 1}. The points you buy in ${py} are in that year’s cost.`,
     body: columns(known.map((y, i) => ({ label: String(y.year), value: y.point_fees, show: few || i === 0 || i === known.length - 1, tick: few || i % 5 === 0, tip: `${y.year}: ${y.point_fees_words} in point fees (${y.states.join(', ')})` })), { format: (v) => words.get(v) ?? String(v), cls: 'pc-years' }),
     note: `${esc(known[0].computed_label)}${gaps.length ? ` Some fees are not recorded, so these years cost more than shown: ${gaps.map((y) => `${y.year} (${plural(y.unknown_fees, 'fee')})`).join(', ')}.` : ''}`,
     level,

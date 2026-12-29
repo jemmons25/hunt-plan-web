@@ -398,6 +398,7 @@ ${trace ? `<section class="section" aria-labelledby="home-trace">
     const nrBullets = (d && d.rules && d.rules.nonResident && d.rules.nonResident.nonResidentStateInfoBullets) || [];
     const huntLinks = [
       hasPage(`${s.slug}/hunts/`) ? `<a class="btn btn-accent btn-sm" href="/${s.slug}/hunts/">All ${c ? esc(fmtNum(c.hunts)) + ' ' : ''}${esc(s.name)} hunts</a>` : '',
+      hasPage(`${s.slug}/map/`) ? `<a class="btn btn-ghost btn-sm" href="/${s.slug}/map/">${esc(s.name)} unit map</a>` : '',
       hasPage(`${s.slug}/premium-hunts/`) ? `<a class="btn btn-ghost btn-sm" href="/${s.slug}/premium-hunts/">Premium Hunts</a>` : '',
       d && d.guide ? `<a class="btn btn-ghost btn-sm" href="/${s.slug}/guide/">Guide</a>` : '',
       d && d.guide ? `<a class="btn btn-ghost btn-sm" href="/${s.slug}/rules/">Rules</a>` : '',
@@ -489,7 +490,7 @@ ${tourFeature(s)}
   };
   add(
     'hunts/',
-    `Hunt Finder: search hunts in ${finderStates.length} western states`,
+    `Hunt Explorer: search hunts in ${finderStates.length} western states`,
     `Search ${fmtNum(T.hunts)} western hunts in ${finderStates.length} states at once by species, weapon, residency, season month, tags, deadline or official hunt code, from each wildlife agency’s own records.`,
     `${pageHead('Hunt Explorer', 'Find hunts in every western state', 'Pick an animal, a weapon and your states, then slide draw chance, harvest success, trophy figures and public land until only the hunts you want are left. You can also type a hunt code or words such as elk muzzleloader.')}
 <section class="section hf-page"><div class="wrap">
@@ -504,7 +505,7 @@ ${tourFeature(s)}
               return `<li>${href ? `<a href="${href}">${label}</a>` : label}${year ? ` · ${year}` : ''} · ${fmtNum(s.count)} hunt codes</li>`;
             })
             .join('')}</ul><p class="small">Search, filters, saving and comparison need JavaScript turned on.</p>`
-        : comingSoon('Hunt data is being verified', 'The Hunt Finder fills in as each state’s data year is verified against official agency sources. Every hunt will show its hunt code, data year and source.')
+        : comingSoon('Hunt data is being verified', 'The Hunt Explorer fills in as each state’s data year is verified against official agency sources. Every hunt will show its hunt code, data year and source.')
     }
   </div>
   <p class="small"><a href="/compare/">Compare hunts side by side →</a></p>

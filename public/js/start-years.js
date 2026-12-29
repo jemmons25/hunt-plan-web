@@ -9,6 +9,7 @@
 // (data/point-climb.json, measured from past draws and always shown as HuntPlan's estimate); without that file they stand still. Hunts that are close in quality are ordered by this
 // browser's own number (`seed`), so everyone isn't sent to the same few hunts.
 import { figures } from './finder-reports.js';
+import { sharedBalance } from './point-types.js';
 import { needsCombination } from './start-core.js';
 import { passes, publicOf, successOf, trophyOf } from './start-picks.js';
 
@@ -138,7 +139,8 @@ function schedule(all, { years = 20, every = 1, budget = null, w = {}, seed = 1,
   // Every held hunt must still fit the budget in its own year, with the other points being bought.
   const payable = (list, held) => !budget || (waitingOf(list) <= spendable && held.every((r) => yearSum([...huntLines(r), ...list.filter((x) => x.plan.key !== r.plan.key).flatMap((x) => x.plan.waiting)]) <= budget));
   // Utah lets a resident apply for one of deer, elk and pronghorn, and one of the once-in-a-lifetime animals, a year.
-  const oneOf = (r) => (r.F.slug === 'utah' && r.res === 'resident' ? (ONCE.has(r.F.group) ? 'once' : ['deer', 'elk', 'pronghorn'].includes(r.F.group) ? 'limited' : null) : null);
+  // One balance for several animals (Montana's nonresident combination licenses) is one count of points, spent once.
+  const oneOf = (r) => (sharedBalance(r.plan.sys.id) ? r.plan.sys.key : r.F.slug === 'utah' && r.res === 'resident' ? (ONCE.has(r.F.group) ? 'once' : ['deer', 'elk', 'pronghorn'].includes(r.F.group) ? 'limited' : null) : null);
   const open = new Map(); // points plan → its hunts with a level
   for (const r of pool) {
     if (r.way !== 'points' || !r.plan || !r.plan.waiting || needOf(r) === null) continue;
@@ -196,7 +198,9 @@ function schedule(all, { years = 20, every = 1, budget = null, w = {}, seed = 1,
         for (const r of pool) {
           if (used.has(sameTag(r.F))) continue;
           const kind = sameKind(r);
-          if ((barred.get(kind) || 0) > t || [...slots].some(([y, x]) => y > t && sameKind(x) === kind && y < bar(r, t))) continue;
+          // Idaho's one-year wait is for its limited hunts: a general tag can still be bought.
+          const free = r.F.slug === 'idaho' && r.way === 'open' && barred.get(kind) !== Infinity;
+          if ((!free && (barred.get(kind) || 0) > t) || [...slots].some(([y, x]) => y > t && sameKind(x) === kind && y < bar(r, t))) continue;
           let use = 0;
           if (r.way === 'points') {
             const x = r.plan && tracks.get(r.plan.key);

@@ -34,7 +34,7 @@ if (table) {
     coming[0].classList.add('dl-next');
     button(past, `Show ${count(past.length, 'past date')}`, 'before');
     button(coming.slice(SHOW), `Show ${count(coming.length - SHOW, 'later date')}`, 'after');
-  } else document.getElementById('sp-deadlines-note')?.append(' No later dates are published yet.');
+  } else document.getElementById('sp-deadlines-note')?.append(' All of these dates have passed. The next ones are not published yet.');
 
   const tile = document.getElementById('sp-next');
   if (tile) {

@@ -41,10 +41,11 @@ test('a bar’s link keeps that bar’s hunts and no others; a lowest chance nev
   assert.deepEqual(keys({ minChance: '10', nodraw: true }), ['a', 'b', 'd']);
 });
 
-test('a hunt named by its number is not named twice', () => {
-  assert.equal(namePlus({ name: 'EE001', code: 'EE001', units: ['1', '2', '201', '3'] }), 'EE001, Units 1, 2, 201 and more');
-  assert.equal(namePlus({ name: 'EE001', code: 'EE001', units: [] }), 'EE001');
-  assert.equal(namePlus({ name: 'Bull elk', code: 'EB1' }), 'Bull elk · EB1');
+test('a hunt is named by its number once; one without a number never shows our own id', () => {
+  assert.equal(namePlus({ name: 'EE001', code: 'EE001', no: 'EE001', units: ['1', '2', '201', '3'] }), 'EE001, Units 1, 2, 201 and more');
+  assert.equal(namePlus({ name: 'EE001', code: 'EE001', no: 'EE001', units: [] }), 'EE001');
+  assert.equal(namePlus({ name: 'Bull elk', code: 'EB1', no: 'EB1' }), 'EB1, Bull elk');
+  assert.equal(namePlus({ name: 'General season', code: 'GEN-ELK-1' }), 'General season');
 });
 
 test('scatter: only hunts with tags and applicants, on log scales', () => {

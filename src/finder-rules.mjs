@@ -138,6 +138,7 @@ function limitsOf(st, hunt) {
   if (st === 'WA') {
     const type = (hunt.draws || []).map((d) => d.application_type).find((t) => /65 and Over|Disabled|Master|Youth/.test(t || ''));
     if (type) out.push(type);
+    else if (/^master hunters only/i.test(String(hunt.area_text || line.area_text || ''))) out.push('Master Hunters only');
   }
   if (st === 'NM') {
     for (const t of [].concat(x.restrictions_printed || [])) if (/mobility|military|resident|youth/i.test(t)) out.push(t);

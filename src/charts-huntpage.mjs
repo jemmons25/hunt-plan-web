@@ -2,6 +2,7 @@
 // at-a-glance strip, the jump links and the card that quotes the agency's own line. Free figures only.
 // Runs in Workers too: import-free modules only, no node:*, no process.env.
 import { esc, isBlank, extLink, NOT_PUBLISHED } from './hunt-html.mjs';
+import { readableLine } from '../public/js/readable-line.js';
 import { deadlineTile } from '../public/js/hunt-deadline.js';
 
 export { deadlineTile };
@@ -61,9 +62,10 @@ export function deadlineTiles(drawsOf, today, blank = null, opts = {}) {
  */
 export function agencyCard({ agency, line = null, url = null, title = null, where = [], note = '', more = '' }) {
   if (!title && !line) return '';
-  const quoted = !isBlank(line);
-  return `<section class="agency-card" aria-labelledby="agency-line-h"><h2 id="agency-line-h">${quoted ? 'The agency’s own line' : `Where ${esc(agency)} prints this hunt`}</h2>
-${quoted ? `<p>This is what ${esc(agency)} printed for this hunt, word for word. Check our figures against it.</p><code class="agency-line">${esc(line)}</code>` : ''}
+  const said = readableLine(line);
+  const quoted = !!said.text;
+  return `<section class="agency-card" aria-labelledby="agency-line-h"><h2 id="agency-line-h">${quoted ? (said.reworded ? `What ${esc(agency)} lists for this hunt` : 'The agency’s own line') : `Where ${esc(agency)} prints this hunt`}</h2>
+${!quoted ? '' : said.reworded ? `<p>These come from ${esc(agency)}’s own online record of this hunt. Check our figures against them.</p><p class="agency-line agency-words">${esc(said.text).replace(/\n/g, '<br>')}</p>` : `<p>This is what ${esc(agency)} printed for this hunt, word for word. Check our figures against it.</p><code class="agency-line">${esc(said.text)}</code>`}
 ${note ? `<p class="small">${esc(note)}</p>` : ''}
 <p class="agency-where">${[title ? extLink(url, title) : '', ...where.filter(Boolean).map(esc)].filter(Boolean).join(' · ')}</p>
 <p class="small">${more ? `${esc(more)} ` : ''}<a href="#sources">Every source for this page</a></p></section>`;

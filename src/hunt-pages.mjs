@@ -53,7 +53,7 @@ export function huntTable(s) {
     .map((sp) => `<li><a href="/${s.slug}/hunts/#${esc(huntSlug(sp))}"><strong>${esc(sp)}</strong><span>${esc(plural(counts.get(sp), 'hunt'))}</span></a></li>`)
     .join('')}</ul>
 <p><a class="btn btn-accent btn-sm" href="/${s.slug}/hunts/">All ${esc(ctx.huntEntries.length.toLocaleString('en-US'))} ${esc(s.name)} hunts</a> <a class="btn btn-ghost btn-ghost-dark btn-sm" href="/${s.slug}/units/">Units</a>${ctx.videos.size ? ` <a class="btn btn-ghost btn-ghost-dark btn-sm" href="/${s.slug}/videos/">Video tours</a>` : ''}</p>
-<p class="small">${esc(ctx.year)} data from the ${esc(s.name)} app · seasons, weapons and tag counts are free. Draw odds by point level, applicants, projections, history and harvest need a <a href="/pricing/">${esc(s.name)} subscription</a>. Search and filter in the <a href="/hunts/">Hunt Finder</a>.</p>
+<p class="small">${esc(ctx.year)} data from the ${esc(s.name)} app · seasons, weapons and tag counts are free. Draw odds by point level, applicants, projections, history and harvest need a <a href="/pricing/">${esc(s.name)} subscription</a>. Search and filter in the <a href="/hunts/">Hunt Explorer</a>.</p>
 ${HUNTS_CSS}`;
 }
 
@@ -373,12 +373,13 @@ function huntBody(ctx, entry, full) {
       : [isBlank(d.regulationPage) ? null : `regulation page ${d.regulationPage}`, isBlank(d.sourceFile) ? null : sourceLabel(d.sourceFile)],
   });
 
+  const num = appHuntNumber(h.huntCode);
   const unitLinks = units.length
     ? `<ul class="tags unit-links">${units.map((u) => `<li><a href="/${u.path}">${esc(u.label)}</a></li>`).join('')}</ul>`
     : '';
 
-  return `${crumbs([['/', 'Home'], ['/states/', 'States'], [`/${state}/`, s.name], [`/${state}/hunts/`, 'Hunts'], [`/${entry.path}`, `Hunt ${h.huntCode}`]])}
-${pageHead([s.name, h.species, !isBlank(unitName) && String(unitName).length <= 32 && !String(h.name).includes(String(unitName)) ? unitName : null, `${year} data`].filter(Boolean).map(esc).join(' · '), `${esc(h.huntCode)} — ${esc(h.name)}`, numberLine(appHuntNumber(h.huntCode)))}
+  return `${crumbs([['/', 'Home'], ['/states/', 'States'], [`/${state}/`, s.name], [`/${state}/hunts/`, 'Hunts'], [`/${entry.path}`, num.none ? h.name : `Hunt ${h.huntCode}`]])}
+${pageHead([s.name, h.species, !isBlank(unitName) && String(unitName).length <= 32 && !String(h.name).includes(String(unitName)) ? unitName : null, `${year} data`].filter(Boolean).map(esc).join(' · '), num.none ? esc(h.name) : `${esc(h.huntCode)} — ${esc(h.name)}`, numberLine(num, { slug: state, year, use: num.number && !d.isGeneral ? `Enter it on your ${s.agencyShort} application.` : '' }))}
 ${HUNTS_CSS}
 ${CHART_ASSETS}
 ${HUNT_TOP_ASSETS}
@@ -445,10 +446,10 @@ ${glance}
   </div>
   <aside class="side">
     <div class="side-card"><h3>Actions</h3>
-      <a href="/hunts/?state=${esc(state)}&amp;code=${encodeURIComponent(h.huntCode)}">Open in Hunt Finder</a>
+      <a href="/hunts/?state=${esc(state)}&amp;code=${encodeURIComponent(h.huntCode)}">Open in Hunt Explorer</a>
       ${d.agencySource && d.agencySource.url ? `<a href="${esc(d.agencySource.url)}" rel="noopener">Open agency source</a>` : ''}
     </div>
-    ${locator ? `<div class="side-card side-map"><h3>Where it is</h3>${locator}</div>` : ''}
+    ${locator ? `<div class="side-card side-map" id="map"><h3>Where it is</h3>${locator}</div>` : `<div class="side-card" id="map"><h3>Where it is</h3><p class="small">Our unit map doesn’t draw this hunt’s area by itself. Read the area in the hunt details, or open the <a href="/${state}/map/">${esc(s.name)} unit map</a>.</p></div>`}
     ${units.length ? `<div class="side-card"><h3>Units</h3>${units.map((u) => `<a href="/${u.path}">${esc(u.label)}</a>`).join('')}</div>` : ''}
     ${video ? `<div class="side-card"><h3>Video tour</h3><a href="#video">${esc(video.title)}</a></div>` : ''}
     <div class="side-card"><h3>${esc(s.name)}</h3><a href="/${state}/hunts/">All ${esc(s.name)} hunts</a><a href="/${state}/units/">${esc(s.name)} units</a><a href="/${state}/">${esc(s.name)} overview →</a><a href="/data-status/">Data status</a></div>
@@ -496,7 +497,7 @@ function huntIndexPage(ctx) {
     bodyClass: 'hunt-index',
     styles: LIST_STYLES,
     body: `${crumbs([['/', 'Home'], ['/states/', 'States'], [`/${state}/`, s.name], [`/${state}/hunts/`, 'Hunts']])}
-${pageHead(`${esc(s.name)} · ${esc(ctx.year)} data`, `${esc(s.name)} hunts`, `${esc(ctx.huntEntries.length.toLocaleString('en-US'))} hunts from the ${esc(s.name)} app, grouped by species. Sort and filter them here, or search every state in the <a href="/hunts/">Hunt Finder</a>.`)}
+${pageHead(`${esc(s.name)} · ${esc(ctx.year)} data`, `${esc(s.name)} hunts`, `${esc(ctx.huntEntries.length.toLocaleString('en-US'))} hunts from the ${esc(s.name)} app, grouped by species. Sort and filter them here, or search every state in the <a href="/hunts/">Hunt Explorer</a>.`)}
 ${LIST_SCRIPTS}
 <section class="section section-tight"><div class="wrap">
   ${speciesIndex(groups.map((g) => ({ label: g.label, href: `#${g.id}`, count: g.codes.length, recs: g.recs })), { state: s.name })}

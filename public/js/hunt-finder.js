@@ -22,7 +22,7 @@ import { loadStateList, loadHuntDetail, seasonText, appOddsFor, hasPaidDetail, t
 import {
   DREW_OPTIONS, MONTH_LABELS, POINTS_MAX, HUNT_WEAPONS, HUNT_WEAPON_WORDS, RES_OPTIONS, KIND_OPTIONS, KIND_WORDS, YOUTH_OPTIONS, YOUTH_VIEWS, youthFits, DEADLINE_OPTIONS, TROPHY_OPTIONS, SORTS, PAID_FILTERS,
   BIG_GAME_GROUPS, bareUnit, emptyFilters, parseWesternSavedId, parseFilters, filtersToParams, applyFilters, searchRows, sorterFor, speciesOptions, fromAppHunt, fromWesternRow, pointsProblem, statePool, notListed, ymWords,
-  westernPaidView, activeReportWords, reportSort, deadlinesFor, laterWords, nextDeadline, notPublishedBy, normCode, facetRows, monthTally, tally, tagFigures, sortFigure,
+  westernPaidView, activeReportWords, reportSort, deadlinesFor, laterWords, nextDeadline, notPublishedBy, numberText, sexWords, normCode, facetRows, monthTally, tally, tagFigures, sortFigure,
 } from './finder-core.js';
 import {
   FIT_GROUPS, STRATEGIES, closedTo, BAG_OPTIONS, fitApp, fitWestern, matchesStrategy, needWords, overlapCounter, pointsFor, rangesMeet, residencyIn, systemsIn, whoQuery, withParty,
@@ -913,7 +913,7 @@ async function init(root) {
     list.hidden = on;
     if (!on) { tableWrap.innerHTML = ''; return; }
     const back = tableWrap.contains(document.activeElement) && document.activeElement.dataset.sort;
-    const cols = [['code', 'Code'], ['name', 'Hunt'], ...(sortKeys.includes('chance') ? [['chance', 'Draw chance', 'hf-c-chance']] : []), ...(f.states.length > 1 ? [['state', 'State']] : []), ['species', 'Species and weapon', 'hf-opt'], ['season', 'Season'], ['tags', 'Tags', 'hf-num'],
+    const cols = [['code', 'Hunt number'], ['name', 'Hunt'], ...(sortKeys.includes('chance') ? [['chance', 'Draw chance', 'hf-c-chance']] : []), ...(f.states.length > 1 ? [['state', 'State']] : []), ['species', 'Species and weapon', 'hf-opt'], ['season', 'Season'], ['tags', 'Tags', 'hf-num'],
       ...(sortKeys.includes('nrtags') ? [['nrtags', 'Nonresident tags', 'hf-num hf-opt']] : []), ...(sortKeys.includes('deadline') ? [['deadline', 'Next deadline', 'hf-opt']] : [])];
     const DOWN = ['tags', 'nrtags', ...PRO_SORTS]; // these start with the largest
     const th = ([k, label, cls = '']) => {
@@ -937,6 +937,7 @@ async function init(root) {
     const list = ['hunters', 'sold', 'taken', 'days', 'happy'].filter((k) => !on.has(k)).map((k) => reportWords(k, P.report(k, resOf(F)))).filter(Boolean);
     return `${reportsHTML(F)}${list.length ? `<p class="hf-meta">Last season: ${esc(list.join(', '))}</p>` : ''}`;
   }
+  const codeHTML = (F) => (F.no ? `<span class="hp-code${F.no.length > 12 ? ' is-long' : ''}">${esc(F.no)}</span>` : `<span class="hf-no-code">${numberText(F)}</span>`);
   const none = (text) => `<span class="hp-locked-cell">${text}</span>`;
   const mapLink = (F, cls) => (F.units.length ? unitMapLink(F.slug, F.urlCode || F.code, { name: F.name, ...(cls === undefined ? {} : { cls }) }) : '');
   const figureOf = (F) => { const t = sortFigure(entitledFor(F.slug) ? paidFor(F) : null, f.sort, resOf(F)); return t ? `<span class="hf-sub hf-figure">${esc(t)}</span>` : ''; };
@@ -955,11 +956,11 @@ async function init(root) {
       return `<span class="hf-dot is-${x.group}" aria-hidden="true"></span><span title="${esc(`${x.words}${x.label ? ` ${x.label}` : ''}`)}">${isNum(x.pct) ? fitFigure(x) : `<span class="hf-word">${fitFigure(x)}</span>`}</span>${isNum(x.drawn) && isNum(x.applicants) ? `<span class="hf-sub">${fmtNum(x.drawn)} of ${fmtNum(x.applicants)} drew</span>` : x.group === 'unknown' && x.words ? `<span class="hf-sub hf-why">${esc(shortWords(x.words))}</span>` : ''}${need ? `<span class="hf-sub">${esc(need)}</span>` : ''}`;
     };
     return `<tr class="hf-row${F.id === selectedId ? ' is-selected' : ''}" data-id="${esc(F.id)}">
-      <td><span class="hp-code${F.code.length > 12 ? ' is-long' : ''}">${esc(F.code)}</span></td>
+      <td>${codeHTML(F)}</td>
       <th scope="row">${name}${units ? `<span class="hf-sub">${esc(units)} · ${mapLink(F, '')}</span>` : ''}${youthPill(F)}${limitsHTML(F)}${reportsHTML(F)}${figureOf(F)}${notesHTML(notes)}</th>
       ${sortKeys.includes('chance') ? `<td class="hf-c-chance">${chance()}</td>` : ''}
       ${f.states.length > 1 ? `<td>${esc(stateName(F.slug))}</td>` : ''}
-      <td class="hf-opt">${esc(titleCase(F.species))}<span class="hf-sub">${F.weaponText ? esc(brief(titleCase(F.weaponText), 60)) : 'Weapon not published'}</span></td>
+      <td class="hf-opt">${esc(titleCase(F.species))}${sexWords(F) ? `<span class="hf-sub hf-sex">${esc(cap(sexWords(F)))}</span>` : ''}<span class="hf-sub">${F.weaponText ? esc(brief(titleCase(F.weaponText), 60)) : 'Weapon not published'}</span></td>
       <td class="hf-c-season">${strip(F.ranges)}<span class="hf-sub">${esc(western ? westernSeason(F) : seasonText(F.raw))}</span></td>
       <td class="hf-num">${tags}</td>
       ${sortKeys.includes('nrtags') ? `<td class="hf-num hf-opt">${nr}</td>` : ''}
@@ -1026,7 +1027,7 @@ async function init(root) {
     const lines = f.states.filter((slug) => drawDates[slug]).map((slug) => {
       const x = drawDates[slug];
       if (x.lines) { // Oregon's app prints sentences, for controlled big game hunts
-        if (!BIG_GAME_GROUPS.includes(f.species)) return null;
+        if (!BIG_GAME_GROUPS.includes(f.species) || (flat.length && !flat.some((F) => F.source === 'app' && F.slug === slug && F.group === f.species))) return null;
         const [first, ...more] = x.lines;
         return { sort: sortDay(first.title, todayIn(slug, now)), html: `<li><strong class="hf-dates-st">${esc(stateName(slug))}</strong><div class="hf-dates-when"><strong>${esc(first.title)}</strong><span>${esc(first.text)}</span></div>${more.length ? `<details data-state="${esc(slug)}"${open.includes(slug) ? ' open' : ''}><summary>${more.length} more</summary><ul>${more.map((m) => `<li>${esc(m.text)}</li>`).join('')}</ul></details>` : ''}</li>` };
       }
@@ -1189,14 +1190,14 @@ async function init(root) {
     const nrClosed = F.open.NR === false;
     return `<li class="hf-item" data-id="${esc(F.id)}">
       <div class="hf-item-top">
-        <span class="hp-code">${esc(F.code)}</span>
+        ${codeHTML(F)}
         <span class="hf-state">${esc(stateName(F.slug))}</span>
         <span class="pill">${esc(kindLabel(F.kind))}</span>
         ${s.hasPoints === false ? '<span class="pill pill-random">No Preference Point System</span>' : ''}
         ${youthPill(F)}${limitsHTML(F)}
       </div>
       <h3 class="hf-name"><a class="hf-open" href="${esc(F.href)}">${esc(F.name)}</a></h3>
-      <p class="hf-meta">${[titleCase(F.species), F.weaponText ? titleCase(F.weaponText) : `Weapon ${notPublished(F.agency)}`, F.units.length ? `Unit${F.units.length > 1 ? 's' : ''} ${F.units.slice(0, 12).join(', ')}${F.units.length > 12 ? ` and ${F.units.length - 12} more` : ''}` : ''].filter(Boolean).map(esc).join(' · ')}</p>
+      <p class="hf-meta">${[titleCase(F.species), cap(sexWords(F)), F.weaponText ? titleCase(F.weaponText) : `Weapon ${notPublished(F.agency)}`, F.units.length ? `Unit${F.units.length > 1 ? 's' : ''} ${F.units.slice(0, 12).join(', ')}${F.units.length > 12 ? ` and ${F.units.length - 12} more` : ''}` : ''].filter(Boolean).map(esc).join(' · ')}</p>
       ${strip(F.ranges)}<p class="hf-season">${esc(westernSeason(F))}</p>
       <dl class="hf-stats">
         <div><dt>Tags</dt><dd>${tagCell(F.tags.total, F)}</dd></div>
@@ -1333,7 +1334,7 @@ async function init(root) {
     const paid = hasPaid(h);
     const D = h.details || {};
     const facts = [
-      ['Official hunt code', `<span class="hp-code">${esc(h.huntCode)}</span>`],
+      /^GEN-/.test(h.huntCode) ? ['Hunt number', 'None. The agency prints no number for this general season'] : [/^\d|^[A-Z]{2}\d/.test(h.huntCode) ? 'Official hunt number' : 'Tag name', `<span class="hp-code">${esc(h.huntCode)}</span>`],
       ['State', esc(s.name || titleCase(r.state))],
       ['Data year', esc(h.year || r.year || '—')],
       ['Species', esc(titleCase(h.species))],

@@ -3,7 +3,7 @@
 import {
   COMPARE_MAX, compareHref, debounce, esc, fmtDate, fmtNum, fmtSeason, getCompare, initHeader, isNum, lockHTML, readJSONAttr, setCompare, titleCase, toast,
 } from './lib.js';
-import { POINTS_MAX, deadlinesFor, laterWords, nextDeadline, pointsProblem, searchRows, sortFigure, sorterFor } from './finder-core.js';
+import { POINTS_MAX, deadlinesFor, laterWords, nextDeadline, numberText, pointsProblem, searchRows, sexWords, sortFigure, sorterFor } from './finder-core.js';
 import { FIT_GROUPS, whoQuery } from './finder-fit.js';
 import { strip } from './finder-charts.js';
 import { activeParty, partyNote } from './people-ui.js';
@@ -411,15 +411,16 @@ function init() {
     if (F.twin) return `<span class="small">On the hunt page, look under “Other years”: this number is used again for the next season.</span>`;
     const on = saved.ids.has(F.id);
     const cmp = getCompare().some((x) => x.id === F.id);
-    return `<button type="button" class="btn btn-sm hp-btn-quiet" data-save="${esc(F.id)}" aria-pressed="${on}">${on ? 'Saved' : 'Save'}<span class="visually-hidden"> ${esc(nameOf(F.slug))} hunt ${esc(F.code)}</span></button><button type="button" class="btn btn-sm hp-btn-quiet" data-cmp="${esc(F.id)}" data-state="${esc(F.slug)}" aria-pressed="${cmp}">${cmp ? 'Comparing' : 'Compare'}<span class="visually-hidden"> ${esc(nameOf(F.slug))} hunt ${esc(F.code)}</span></button>`;
+    return `<button type="button" class="btn btn-sm hp-btn-quiet" data-save="${esc(F.id)}" aria-pressed="${on}">${on ? 'Saved' : 'Save'}<span class="visually-hidden"> ${esc(nameOf(F.slug))} hunt ${esc(numberText(F))}</span></button><button type="button" class="btn btn-sm hp-btn-quiet" data-cmp="${esc(F.id)}" data-state="${esc(F.slug)}" aria-pressed="${cmp}">${cmp ? 'Comparing' : 'Compare'}<span class="visually-hidden"> ${esc(nameOf(F.slug))} hunt ${esc(numberText(F))}</span></button>`;
   };
   const weaponOf = (F) => (F.weaponText ? titleCase(F.weaponText) : 'Weapon not published');
   /** A hunt whose name is only its number shows the number once. */
   const titleOf = (F) => (F.name && F.name !== F.code ? F.name : `${titleCase(F.species)} hunt ${F.code}`);
+  const codeHTML = (F) => (F.no ? `<span class="hp-code">${esc(F.no)}</span>` : `<span class="hf-no-code">${numberText(F)}</span>`);
 
   const rowHTML = ({ F, notes }) => `<tr data-id="${esc(F.id)}">
-      <th scope="row"><a href="${esc(hrefOf(F))}">${esc(titleOf(F))}</a><span class="hf-sub"><span class="hp-code">${esc(F.code)}</span> ${esc(nameOf(F.slug))}${kindOf(F) ? `, ${esc(kindOf(F).toLowerCase())}` : ''}</span>${flags(F, notes)}</th>
-      <td>${esc(titleCase(F.species))}<span class="hf-sub">${esc(weaponOf(F))}</span><span class="hf-sub">${esc(unitsOf(F))}</span></td>
+      <th scope="row"><a href="${esc(hrefOf(F))}">${esc(titleOf(F))}</a><span class="hf-sub">${codeHTML(F)} ${esc(nameOf(F.slug))}${kindOf(F) ? `, ${esc(kindOf(F).toLowerCase())}` : ''}</span>${flags(F, notes)}</th>
+      <td>${esc([titleCase(F.species), sexWords(F)].filter(Boolean).join(', '))}<span class="hf-sub">${esc(weaponOf(F))}</span><span class="hf-sub">${esc(unitsOf(F))}</span></td>
       <td class="sr-when">${strip(F.ranges)}<span class="hf-sub">${esc(seasonOf(F))}</span></td>
       <td class="hf-num">${F.open.NR === false && last.p.f.res === 'nonresident' ? quiet('Not open') : tagsOf(F)}${isNum(F.tags.NR) && F.open.NR !== false ? `<span class="hf-sub">${fmtNum(F.tags.NR)} nonresident</span>` : ''}</td>
       <td>${deadlineOf(F)}</td><td>${costOf(F)}</td>${anyPro() ? `<td class="sr-chance">${chanceOf(F)}</td>` : ''}
@@ -433,9 +434,9 @@ function init() {
     }).join('')}<th scope="col">Save or compare</th></tr></thead><tbody>${rows.map(rowHTML).join('')}</tbody></table></div>`;
   }
   const cardHTML = ({ F, notes }) => `<li class="hf-item" data-id="${esc(F.id)}">
-      <div class="hf-item-top"><span class="hp-code">${esc(F.code)}</span><span class="hf-state">${esc(nameOf(F.slug))}</span>${kindOf(F) ? `<span class="pill">${esc(kindOf(F))}</span>` : ''}</div>
+      <div class="hf-item-top">${codeHTML(F)}<span class="hf-state">${esc(nameOf(F.slug))}</span>${kindOf(F) ? `<span class="pill">${esc(kindOf(F))}</span>` : ''}</div>
       <h3 class="hf-name"><a href="${esc(hrefOf(F))}">${esc(titleOf(F))}</a></h3>
-      <p class="hf-meta">${[titleCase(F.species), weaponOf(F), unitsOf(F)].filter(Boolean).map(esc).join(' · ')}</p>
+      <p class="hf-meta">${[[titleCase(F.species), sexWords(F)].filter(Boolean).join(', '), weaponOf(F), unitsOf(F)].filter(Boolean).map(esc).join(' · ')}</p>
       ${strip(F.ranges)}<p class="hf-season">${esc(seasonOf(F))}</p>
       <dl class="hf-stats"><div><dt>Tags</dt><dd>${tagsOf(F)}</dd></div><div><dt>Next deadline</dt><dd>${deadlineOf(F)}</dd></div><div><dt>Cost</dt><dd>${costOf(F)}</dd></div>${anyPro() ? `<div class="sr-wide"><dt>Draw chance last year</dt><dd>${chanceOf(F)}</dd></div>` : ''}</dl>
       ${flags(F, notes)}<div class="hf-actions sr-acts">${actions(F)}</div></li>`;

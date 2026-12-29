@@ -199,7 +199,7 @@ export function feeTiming(fees, line, drawIds = []) {
   if (!hit || !CHARGED.includes(hit.charged)) return NOT_STATED;
   return {
     when: hit.charged, refundable: typeof hit.refundable_if_not_drawn === 'boolean' ? hit.refundable_if_not_drawn : null,
-    source: hit.quote || hit.source_url ? { quote: hit.quote || null, url: hit.source_url || null, page: hit.page ?? null } : null,
+    source: hit.quote || hit.source_url ? { quote: /^no published wording/i.test(hit.quote || '') ? null : hit.quote || null, url: hit.source_url || null, page: hit.page ?? null } : null,
   };
 }
 

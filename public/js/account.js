@@ -466,7 +466,7 @@ async function initSaved(box, states) {
   const name = (slug) => (states.find((s) => s.slug === slug) || {}).name || titleCase(slug || 'Other');
 
   // Oregon and Idaho hunts: the name from that year's public list.
-  // Western hunts (w:<slug>:<code>): name, season and next deadline from that state's public Hunt Finder list,
+  // Western hunts (w:<slug>:<code>): name, season and next deadline from that state's public Hunt Explorer list,
   // loaded once per state that has a saved hunt.
   const loadApp = async () => {
     const files = new Map(); // "<state>/<year>" → ids
@@ -532,7 +532,7 @@ async function initSaved(box, states) {
 
   function render() {
     if (!items.length) {
-      box.innerHTML = `<p class="small">No saved hunts yet. Use “Save hunt” in the <a href="/hunts/">Hunt Finder</a> and they’ll appear here and in your Five-Year Plan.</p>`;
+      box.innerHTML = `<p class="small">No saved hunts yet. Use “Save hunt” in the <a href="/hunts/">Hunt Explorer</a> and they’ll appear here and in your Five-Year Plan.</p>`;
       return;
     }
     const groups = {};
