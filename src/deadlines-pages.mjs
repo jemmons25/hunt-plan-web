@@ -26,6 +26,7 @@ import { westernState } from './western-data.mjs';
 import { citedUrls } from './western-fields.mjs';
 import { CROSS_STATE, codeSlug } from './western-slugs.mjs';
 import { appData } from './guide-pages.mjs';
+import { APPLY_LINKS } from './agency-links.mjs';
 import { agencyName, agencyShortName } from './western-agency.mjs';
 import { CHART_ASSETS, deadlineChart } from './chart-data.mjs';
 import { chartCard } from '../public/js/charts.js';
@@ -583,7 +584,7 @@ function oregonCalendarRow(r) {
 const TABLE_HEAD = `<colgroup><col class="dl-c-date"><col class="dl-c-state"><col class="dl-c-draw"><col class="dl-c-d"><col class="dl-c-d"><col class="dl-c-d"><col class="dl-c-d"><col class="dl-c-fee"><col class="dl-c-src"></colgroup><thead><tr><th scope="col">Date</th><th scope="col">State</th><th scope="col">Draw or sale</th><th scope="col">Apply opens</th><th scope="col">Apply closes</th><th scope="col">Results</th><th scope="col">Buy by</th><th scope="col">Fees</th><th scope="col">Sources</th></tr></thead>`;
 /** Every draw's own application deadline (ISO), one per draw; a past season's "last published" date is left out. */
 export function applyDeadlines(states = drawStates()) {
-  return states.flatMap((st) => st.draws.map((rec) => drawDates(rec).find((d) => d.path === 'apply_close' && !d.lastPublished)).filter(Boolean).map((d) => d.date));
+  return states.flatMap((st) => st.draws.filter((rec) => kindGroup(rec.kind) === 'draw').map((rec) => drawDates(rec).find((d) => d.path === 'apply_close' && !d.lastPublished)).filter(Boolean).map((d) => d.date));
 }
 
 const monthLabel = (iso) => new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, 1)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -761,7 +762,7 @@ function drawCard(rec, anchor, ctx, anchorOf) {
   return `<article class="info-card dl-draw" id="${anchor}">
 <h3>${txt(rec.name || rec.draw_id)}</h3>
 <p><span class="chip">${esc(rec.kind || 'draw')}</span> <span class="chip">${esc(resLabel(rec.residency))}</span>${yr != null ? ` <span class="chip">${esc(yr)}</span>` : ''}</p>
-<dl class="dl-dates">${key}</dl>
+<dl class="dl-dates">${key}</dl>${APPLY_LINKS[ctx.slug] && ISO.test(String(isObj(rec.apply_close) ? rec.apply_close.date : rec.apply_close || '')) ? `\n<p class="dl-apply" data-close="${esc(isObj(rec.apply_close) ? rec.apply_close.date : rec.apply_close)}"><a class="btn btn-sm btn-accent" href="${esc(APPLY_LINKS[ctx.slug])}" rel="noopener">Where to apply</a></p>` : ''}
 <details class="dl-fold"><summary>What you need first${steps ? ` (${steps} ${steps === 1 ? 'step' : 'steps'})` : ''}</summary>
 ${stepsHtml(rec, ctx, anchorOf)}</details>
 <details class="dl-fold"><summary>Fees, points, who can apply and every other detail</summary>

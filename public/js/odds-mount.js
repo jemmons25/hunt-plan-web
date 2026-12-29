@@ -59,7 +59,7 @@ export function panelBody(hasCharts, full, warnings = '') {
   return `${warnings}<section class="paid-block ox" data-odds aria-label="Draw odds charts"></section><details class="ox-all"><summary>Every figure and agency line</summary>${full}</details>`;
 }
 
-export function mountCharts(el, model, { harvest = null, species = model.species, name = '', tags = null } = {}) {
+export function mountCharts(el, model, { harvest = null, harvestYears = null, species = model.species, name = '', tags = null } = {}) {
   const root = el.querySelector ? el.querySelector('[data-odds]') : null;
   if (!root) return null;
   const profile = json(LOCAL_PROFILE);
@@ -68,7 +68,7 @@ export function mountCharts(el, model, { harvest = null, species = model.species
   const card = document.querySelector('.cost-card');
   const panel = mountOdds(root, model, {
     res: residencyHere(st, profile, read(RESIDENCY)) || 'R',
-    ...savedPoints(profile, st, species, actions.license), harvest,
+    ...savedPoints(profile, st, species, actions.license), harvest, harvestYears,
     onRes(res) {
       const b = card && card.querySelector(`[data-res="${esc(res)}"]`);
       if (b && b.getAttribute('aria-pressed') !== 'true') b.click();

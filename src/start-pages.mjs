@@ -6,17 +6,17 @@ import { LIVE_STATES } from './states.mjs';
 import { finderStates } from './finder-states.mjs';
 import { huntIndex } from './hunt-pages.mjs';
 import { westernState } from './western-data.mjs';
-import { RULES } from './points-data.mjs';
+import { LABELS, RULES } from './points-data.mjs';
 import { BIG_GAME_GROUPS, speciesGroup } from '../public/js/finder-core.js';
 
-const STYLES = ['/app.css', '/hunts.css', '/finder.css', '/hunt-top.css', '/start.css'];
+const STYLES = ['/app.css', '/hunts.css', '/finder.css', '/hunt-top.css', '/charts.css', '/start.css'];
 
 /** Each state's name, whether it has points, its draw in one line, and the big game animals it lists hunts for. */
 export function startStates() {
   return finderStates(LIVE_STATES, { huntCount: (slug) => huntIndex(slug).length }).map(({ slug, name, abbr, hasPoints, source, agency }) => {
-    const rows = source === 'western' ? westernState(slug).hunts.filter((h) => h.current !== false) : huntIndex(slug);
+    const rows = source === 'western' ? westernState(slug).hunts.filter((h) => h.current !== false) : huntIndex(slug).map((e) => e.hunt);
     const has = new Set(rows.map((h) => speciesGroup(h.species)));
-    return { slug, name, abbr, hasPoints, source, agency, rule: RULES[slug] || '', animals: BIG_GAME_GROUPS.filter((g) => has.has(g)) };
+    return { slug, name, abbr, hasPoints, source, agency, rule: RULES[slug] || '', kinds: Object.fromEntries(Object.entries(LABELS).filter(([id]) => id.startsWith(`${abbr}-`))), animals: BIG_GAME_GROUPS.filter((g) => has.has(g)) };
   }).sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -35,6 +35,7 @@ function body() {
     </ul>
   </div>
 </div></section>
+<script type="module" src="/js/charts-ui.js"></script>
 <script type="module" src="/js/start.js"></script>`;
 }
 

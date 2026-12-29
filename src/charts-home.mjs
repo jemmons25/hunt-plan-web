@@ -86,11 +86,12 @@ export function westMap(m = mapCounts()) {
     .join('');
   return `<form class="west-map" id="west-map" action="/hunts/" method="get" data-counts="${esc(JSON.stringify(m.counts))}">
 <input type="hidden" name="youth" value="all">
+<p class="wm-how">Tap a state to open it. Pick an animal or a month to count just those hunts.</p>
 <fieldset class="wm-species"><legend class="visually-hidden">Species</legend>${radio('species', '', 'All hunts', { on: true })}${m.species.map((x) => radio('species', x.key, esc(x.label))).join('')}</fieldset>
 <svg class="wm-svg" viewBox="0 0 600 650" role="group" aria-label="Map of the number of hunts in each state">${states}</svg>
 <div class="wm-when"><fieldset class="wm-months"><legend>Open in <span class="wm-month-name">any month</span></legend><div class="wm-strip">${radio('months', '', 'Any', { on: true })}${HUNT_YEAR.map((n) => radio('months', String(n), `<span aria-hidden="true">${MONTHS[n - 1][0]}</span><span class="visually-hidden">${MONTH_NAMES[n - 1]}</span>`, { title: MONTH_NAMES[n - 1] })).join('')}</div></fieldset></div>
 <div class="wm-go"><button class="btn btn-accent" type="submit">See these hunts</button></div>
-<p class="wm-note"><output class="wm-total">${fmt(m.total)}</output> hunts in each agency’s latest regulations. The Hunt Explorer starts with the seasons that haven’t ended.<span class="wm-undated"></span></p>
+<p class="wm-note"><output class="wm-total">${fmt(m.total)}</output> hunts in each agency’s latest regulations. In Alaska and New Mexico the Hunt Explorer also lists last season’s hunts that are still open, so it shows a few more.<span class="wm-undated"></span></p>
 </form>`;
 }
 
@@ -200,4 +201,15 @@ export function featuredTourHtml(t = featuredTour()) {
   if (!t) return '';
   return `<figure class="home-tour"><video controls preload="none" playsinline width="1280" height="720" poster="${esc(t.poster)}" src="${esc(t.part.url)}" aria-label="${esc(`${t.title}: ${t.part.title}`)}"></video>
 <figcaption><strong>${esc(t.title)}</strong> · ${esc(t.part.title)}${mmss(t.part.seconds) ? ` · ${esc(mmss(t.part.seconds))}` : ''}<br><a href="${esc(t.href)}">Watch all ${t.parts.length} parts on the unit’s page</a></figcaption></figure>`;
+}
+
+/** The western states as one picture, each a link: /maps/. hrefOf(slug) is where a state goes. */
+export function westPicture(hrefOf, slugs) {
+  const names = new Map(LIVE_STATES.map((s) => [s.slug, s]));
+  const states = Object.keys(SHAPES).filter((slug) => slugs.includes(slug) && names.has(slug)).map((slug) => {
+    const { at: [x, y], d } = SHAPES[slug];
+    const s = names.get(slug);
+    return `<a href="${esc(hrefOf(slug))}" aria-label="${esc(`${s.name} unit map`)}">${slug === 'alaska' ? '<rect class="wp-hit" x="0" y="566" width="280" height="84"/>' : ''}<path d="${d}"/><text x="${x}" y="${y + 8}"${slug === 'alaska' ? ' class="wp-ak"' : ''}>${esc(s.abbr)}</text></a>`;
+  }).join('');
+  return `<figure class="west-pic"><figcaption>Tap a state to open its unit map.</figcaption><svg viewBox="0 0 600 650" role="group" aria-label="Map of the western states">${states}</svg></figure>`;
 }

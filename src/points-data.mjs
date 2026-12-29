@@ -42,7 +42,7 @@ const NOT_ITS_OWN = 'CO-HYBRID-DRAW';
 const ONE_BALANCE = 'MT-NR-COMBO-PREF';
 
 // Short names where the agency's name for the system does not say which points it means.
-const LABELS = {
+export const LABELS = {
   'NV-BG-BONUS': 'Big game', 'NV-TURKEY-BONUS': 'Turkey',
   'CA-PREF-DEER-PREMIUM': 'Premium deer hunts', 'CA-PREF-DEER-APPRENTICE': 'Apprentice hunts (juniors)',
   'UT-BONUS-LE-DEER': 'Limited-entry (bonus)', 'UT-BONUS-LE-ELK': 'Limited-entry (bonus)', 'UT-BONUS-LE-PRONGHORN': 'Limited-entry (bonus)',

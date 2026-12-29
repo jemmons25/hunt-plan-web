@@ -1,6 +1,6 @@
 // /points/: everyone the visitor plans for, their points in every state's own system, and what they keep for each state
 // (state-keeps.js). Points are saved to the planner's profile; the rest is people.js's record.
-import { esc, setStatus, signInHref } from './lib.js';
+import { esc, setStatus, signInHref, toast } from './lib.js';
 import { loadSaved } from './hunt-saves.js';
 import { MAX_HUNTERS } from './western-plan-lib.js';
 import { boxesFor } from './my-hunter.js';
@@ -19,7 +19,8 @@ async function init() {
   if (!facts) { setStatus(status, 'The point boxes could not be loaded. Check your connection and reload the page.', 'error'); return; }
   const today = todayIso();
   const form = document.getElementById('pts-form');
-  const say = (r) => setStatus(status, savedWords(r, store.signedIn()), r.ok ? 'success' : 'error');
+  // The status line can be far above the box that was changed, so it is said over the page too.
+  const say = (r) => { const words = savedWords(r, store.signedIn()); setStatus(status, words, r.ok ? 'success' : 'error'); toast(r.ok ? 'Saved' : words, r.ok ? 'success' : 'error'); };
   let asking = ''; // '' | 'add' | 'remove'
 
   /* ----------------------------------------------------------- people -- */
@@ -39,7 +40,7 @@ async function init() {
       ${all.length > 1 ? `<p class="small">${esc(now.name)}’s points, home state and hunts are shown on every page. Switch people here or at the top of any page.</p>
       ${asking === 'remove' ? `<div class="callout"><p>Remove ${esc(now.name)} and their points? Hunts and units kept only for ${esc(now.name)} stay, for everyone.</p><p class="hp-row"><button type="button" class="btn btn-sm btn-accent" data-remove-person>Remove ${esc(now.name)}</button><button type="button" class="btn btn-sm hp-btn-quiet" data-ask="">Keep</button></p></div>` : `<p><button type="button" class="hp-link-btn" data-ask="remove">Remove ${esc(now.name)}</button></p>`}` : ''}
       ${me ? '' : `<p class="small">Saved in this browser only. <a href="${esc(signInHref())}">Sign in</a> to keep this on every device.</p>`}
-      <p class="small">Leave a box empty if you don’t know it. Empty means “not entered”, not zero.</p>`;
+      <p class="small">Leave a box empty if you don’t know it. Empty means “not entered”. No points yet? Type 0. Then <a href="/draw-odds/">see what drew at your points</a>.</p>`;
   }
   const ask = (what) => { asking = what; drawForm(); const el = form.querySelector(what === 'add' ? '[data-new-name]' : what === 'remove' ? '[data-remove-person]' : '[data-show][aria-pressed="true"]'); if (el) el.focus(); };
 

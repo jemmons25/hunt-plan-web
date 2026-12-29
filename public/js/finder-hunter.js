@@ -8,6 +8,7 @@ import { activeHunter, activeIndex, peopleOf } from './people.js';
 import { LOCAL_PROFILE, withPoint } from './western-plan-lib.js';
 import { parsePointsKey, pointsKey } from './finder-fit.js';
 import { splitLicensePoints } from './point-types.js';
+import { BIG_GAME_GROUPS } from './finder-core.js';
 
 /** Where the one number for every state is kept: the first person's in the old place, anyone else's under their own id. */
 export function allPointsKey(profile, id) {
@@ -31,11 +32,25 @@ export function hunterFrom(profile, id) {
   return { home: h.home_state || '', held };
 }
 
-/** The profile with one hunter's changes made: { home } and { held: { key: '5' | '' } } ('' clears, never zero). */
+/**
+ * The profile with one hunter's changes made: { home } and { held: { key: '5' | '' } } ('' clears, never zero).
+ * { prefs: { species, budget, states } } is everyone's: the animals, yearly budget and states (postal codes) picked.
+ */
 export function withHunter(profile, change) {
   const next = JSON.parse(JSON.stringify(profile));
   const h = next.hunters[activeIndex(next)];
   if (change.home !== undefined) h.home_state = change.home || null;
+  if (change.prefs) {
+    const { species, budget, states } = change.prefs;
+    const was = next.preferences || {};
+    next.preferences = {
+      ...was,
+      // The birds and small game picked in the planner stay: /start/ only asks about big game.
+      ...(species ? { species: [...species, ...(was.species || []).filter((g) => !BIG_GAME_GROUPS.includes(g))] } : {}),
+      ...(budget !== undefined ? { budget_per_year: budget } : {}),
+      ...(states ? { travel: { ...(was.travel || {}), states } } : {}),
+    };
+  }
   for (const [key, v] of Object.entries(change.held || {})) {
     const k = parsePointsKey(key);
     if (k) h.points = withPoint(h.points, k.st, k.system, k.species || null, v);
@@ -49,6 +64,11 @@ export function createHunterStore() {
   let signedIn = false;
   let timer = null;
   let queue = Promise.resolve();
+  let asked = false; // the account has answered, or can't
+  const early = []; // changes made before it did: they are made on the account's copy too
+  let unsent = false;
+  const send = (more = {}) => { clearTimeout(timer); unsent = false; return api('/api/profile', { method: 'PUT', body: { western: profile }, ...more }); };
+  if (typeof window !== 'undefined') window.addEventListener('pagehide', () => { if (unsent) send({ keepalive: true }); });
 
   async function write(change) {
     if (!profile || !Array.isArray(profile.hunters) || !profile.hunters.length) {
@@ -58,9 +78,11 @@ export function createHunterStore() {
     }
     profile = withHunter(profile, change);
     writeLocal(LOCAL_PROFILE, profile);
+    if (!asked) early.push(change);
     if (signedIn) {
       clearTimeout(timer);
-      timer = setTimeout(() => api('/api/profile', { method: 'PUT', body: { western: profile } }), 1200);
+      unsent = true;
+      timer = setTimeout(send, 1200);
     }
   }
 
@@ -84,15 +106,18 @@ export function createHunterStore() {
     /** Signed in: the account's profile, when it has one (it is the newer truth on every device). */
     async account() {
       const r = await api('/api/profile');
+      await queue; // a change being kept right now is in `early` once this ends
+      asked = true;
       if (!r.ok) return null; // the account can't be read, so nothing is written to it either
       signedIn = true;
-      if (!r.data || !r.data.western) return null;
+      if (!r.data || !r.data.western) { if (early.length) send(); return null; }
       profile = r.data.western;
+      if (early.length) { for (const c of early) profile = withHunter(profile, c); writeLocal(LOCAL_PROFILE, profile); send(); }
       return hunterFrom(profile);
     },
     save(change) {
       if (change.pts !== undefined) writeLocal(allPointsKey(profile), { pts: change.pts });
-      if (change.home !== undefined || change.held) queue = queue.then(() => write(change)).catch(() => {});
+      if (change.home !== undefined || change.held || change.prefs) queue = queue.then(() => write(change)).catch(() => {});
       return queue; // the party's own points are read again once these are kept
     },
   };

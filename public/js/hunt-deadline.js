@@ -67,7 +67,7 @@ export function drawName(d) {
 }
 
 /** "23:45" as a clock most people read: "11:45 p.m.". Any other wording stays as the agency has it. */
-const clock = (t) => String(t).replace(/^([01]?\d|2[0-3]):([0-5]\d)$/, (_, h, m) => `${h % 12 || 12}${m === '00' ? '' : `:${m}`} ${h < 12 ? 'a.m.' : 'p.m.'}`);
+export const clock = (t) => String(t).replace(/^([01]?\d|2[0-3]):([0-5]\d)$/, (_, h, m) => `${h % 12 || 12}${m === '00' ? '' : `:${m}`} ${h < 12 ? 'a.m.' : 'p.m.'}`);
 function timeOf(at) {
   if (isBlank(at.time)) return '';
   // A time with no zone printed says so (the agency's record keeps a note in the zone's place).

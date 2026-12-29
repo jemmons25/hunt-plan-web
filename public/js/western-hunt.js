@@ -9,6 +9,7 @@
 // Nothing is estimated or filled in: a missing value reads "Not published".
 
 import { api, esc, getMe } from './lib.js';
+import { readableLine } from './readable-line.js';
 import { harvestYearsBlock } from './harvest-years.js';
 import { mountCharts, panelBody } from './odds-mount.js';
 import { harvestRows, hunterWords, westernModel } from './odds-model.js';
@@ -47,7 +48,7 @@ const fileName = (f) => String(f).split('/').pop();
 const srcLine = (s) => {
   if (!s || typeof s !== 'object') return '';
   const where = [s.file && fileName(s.file), s.page != null ? `page ${s.page}` : null].filter(Boolean).join(', ');
-  const line = s.line || s.total_line || s.quote;
+  const line = readableLine(s.line || s.total_line || s.quote).text;
   return `<p class="small">Source: ${esc(where)}${line ? `<code class="agency-line">${esc(line)}</code>` : ''}</p>`;
 };
 
@@ -244,11 +245,11 @@ export function render(el, data) {
   const inner = [oddsBlocks(odds), historyBlock(history), harvestBlock(h.features), harvestYearsBlock(h.features && h.features.harvest_by_year), withheldBlock(h.withheld)].filter(Boolean).join('');
   const model = westernModel(h);
   const harvest = harvestRows(h.features);
-  const body = panelBody(harvest || model.groups.some((g) => g.years.length), inner);
+  const body = panelBody(harvest || (h.features && h.features.harvest_by_year) || model.groups.some((g) => g.years.length), inner);
   el.innerHTML = focusTables(`<section class="paid-panel" aria-labelledby="paid-h"><div class="pro-lock-head"><span class="pill pill-pro">Pro</span><h2 id="paid-h">Draw odds, history and harvest</h2></div>
 ${body || `<p>${NP} by ${esc(agency)}: no draw or harvest figures for this hunt in HuntPlan's data.</p>`}
 <p class="small">Odds are ${esc(agency)}'s own figures from past draws, not a promise of a tag. Confirm with the agency before applying.</p></section>`, 'Pro table');
-  mountCharts(el, model, { harvest, name: h.name || '', tags: h.tags && typeof h.tags.total === 'number' ? h.tags.total : null });
+  mountCharts(el, model, { harvest, harvestYears: h.features && h.features.harvest_by_year, name: h.name || '', tags: h.tags && typeof h.tags.total === 'number' ? h.tags.total : null });
 }
 
 async function lock(el, r) {

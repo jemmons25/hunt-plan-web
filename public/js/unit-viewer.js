@@ -95,10 +95,12 @@ function show({ slug, hunt, hunts, name, layers, step: firstStep, opener }) {
   if (main.ground) shapes.append(draw('path', { class: 'uv-ground', d: main.ground }));
   svg.append(tiles, shapes, picked, texts, ring);
 
+  // The largest first, so no area hides a smaller one.
+  const bySize = (data) => Object.entries(data.units).sort((a, b) => ((b[1][7] || {}).acres || 0) - ((a[1][7] || {}).acres || 0));
   const units = [];
   layers.forEach(({ key, ids, data }, i) => {
     const [dx, dy] = [data.box[0] - ox, data.box[1] - oy];
-    for (const [id, [label, short, x, y, room, d, , info]] of Object.entries(data.units)) {
+    for (const [id, [label, short, x, y, room, d, , info]] of bySize(data)) {
       const on = ids.includes(id);
       if (i && !on) continue; // only the first layer draws its neighbours
       const path = draw('path', { d, class: 'uv-unit', ...(dx || dy ? { transform: `translate(${dx} ${dy})` } : {}) });
@@ -136,25 +138,29 @@ function show({ slug, hunt, hunts, name, layers, step: firstStep, opener }) {
   const hint = el('p', { className: 'uv-hint' });
   hint.setAttribute('role', 'status');
   const source = el('p', { className: 'uv-source small' });
+  // The same units by name: for the keyboard, and for areas too small to tap.
+  const jump = el('select', { onchange: () => { if (jump.value !== '') { const u = units[jump.value]; if (!(u.on && isOn().length === 1)) choose(u); } } }, el('option', { value: '', textContent: 'Choose…' }), ...units.map((u, i) => [u, i]).sort((a, b) => a[0].label.localeCompare(b[0].label, 'en', { numeric: true })).map(([u, i]) => el('option', { value: String(i), textContent: u.label })));
+  const jumpBox = el('label', { className: 'uv-jump' }, 'Go to unit ', jump);
   const frame = el('div', { className: 'uv-frame' }, svg, zoom, backs);
   const about = el('div', { className: 'uv-about', tabIndex: 0 });
   about.setAttribute('role', 'region');
   about.setAttribute('aria-label', 'Unit overview');
-  const dialog = el('dialog', { className: 'uv' }, el('div', { className: 'uv-head' }, title, close), steps, el('div', { className: 'uv-body' }, el('div', { className: 'uv-map' }, frame, hint, source), about));
+  const dialog = el('dialog', { className: 'uv' }, el('div', { className: 'uv-head' }, title, close), steps, el('div', { className: 'uv-body' }, el('div', { className: 'uv-map' }, frame, hint, jumpBox, source), about));
   dialog.setAttribute('aria-labelledby', 'uv-title');
 
   // ---- what is picked
   const isOn = () => units.filter((u) => u.on);
   const words = () => { const on = isOn(); return on.length === 1 ? on[0].label : `${on.length} ${/^[A-Z]+$/.test(main.term) ? main.term : main.term.toLowerCase()}s`; };
   let ofHunt = !!hunt;
+  const first = units.filter((u) => u.on);
+  const place = () => { for (const x of units) (x.on ? picked : shapes).append(x.path); }; // `units` is in drawing order
+  function backToFirst() { ofHunt = !!hunt; for (const x of units) x.on = first.includes(x); place(); go(step === 'detail' ? 'unit' : step); }
   function choose(u) {
     if (u.on && isOn().length === 1) { go(step === 'state' ? 'unit' : 'detail'); return; }
     if (u.on && step === 'state') { go('unit'); return; }
     ofHunt = false;
-    for (const x of units) {
-      x.on = x === u;
-      (x.on ? picked : shapes).append(x.path);
-    }
+    for (const x of units) x.on = x === u;
+    place();
     go(step);
   }
 
@@ -303,6 +309,8 @@ function show({ slug, hunt, hunts, name, layers, step: firstStep, opener }) {
     else if (step === 'unit') hint.append(`Tap a unit around it to see that one instead, or open the detailed map.`);
     else if (failed && !loadedOne) hint.append('The detailed background didn’t load, so only the unit lines are shown. Check your connection and try again.');
     else hint.append('Zoom in for roads, creeks and names. This map isn’t proof of public land or legal access.');
+    if (hunt && !ofHunt) hint.append(' ', el('button', { type: 'button', className: 'btn btn-sm btn-ghost btn-ghost-dark', textContent: 'Back to this hunt’s units', onclick: backToFirst }));
+    jump.value = on.length === 1 ? String(units.indexOf(on[0])) : '';
     const about = main.tolerance > 200 ? `Lines are simplified and can be off by ${main.tolerance} m or more` : `Lines are simplified (by up to ${Math.round(main.tolerance)} m)`;
     source.replaceChildren(`${about}, for planning only, not a legal boundary. A hunt can be open in only part of a unit. Outlines: `, el('a', { href: main.url, rel: 'noopener', textContent: main.title }), `, ${main.agency}${main.dated ? `, ${main.dated}` : ''}.${step === 'detail' ? ' Background: USGS The National Map.' : ''}`);
   }

@@ -23,12 +23,14 @@ import { codeSlug } from './western-slugs.mjs';
 import { PAID_TEXT_RE, lineHasPaidText } from './western-fields.mjs';
 import { isoRanges } from '../public/js/finder-core.js';
 import { CHART_ASSETS, chartCard, seasonStrip, tagCompare } from '../public/js/charts.js';
+import { readableLine, webText } from '../public/js/readable-line.js';
+import { plainText } from '../public/js/plain-text.js';
 import { focusTables } from '../public/js/huntpage-charts.js';
 import { TILE_LINES, agencyCard, deadlineTiles, glanceStrip, jumpLinks, tileText } from './charts-huntpage.mjs';
 import { unitMapSVG } from './western/unit-map.mjs';
 import { sourceTitle } from '../public/js/costs.js';
 import { cancelledOf, closedTo, hasArcheryWindow, huntNotes, legalAnimal, obtainOf, obtainWords, groupWords, rowOnly, seasonEnd, seasonRows, stillOpen, youthWords } from '../public/js/hunt-terms.js';
-import { huntDraws } from '../public/js/hunt-deadline.js';
+import { clock, huntDraws } from '../public/js/hunt-deadline.js';
 import { licenseTypeOf } from '../public/js/point-types.js';
 import { HUNT_TOP_ASSETS, actionRow, cancelledBox, checkedLine, costSection, drawFor, huntNumber, numberLine } from './hunt-top.mjs';
 
@@ -220,7 +222,7 @@ function sourceItem(meta, src, { quote = true } = {}) {
   const text = src.line ?? src.quote ?? null;
   const paid = src.paid_line_withheld === true || (!isBlank(text) && lineIsPaid(meta, text));
   const url = (rec && rec.url) || (/^https?:\/\//.test(String(src.url || '')) ? src.url : null);
-  return `<li>${url ? extLink(url, label) : esc(label)}${where ? ` · ${where}` : ''}${quote && !isBlank(text) && !paid ? `<br><code class="agency-line">${esc(text)}</code>` : ''}${quote && paid ? `<br><span class="small">${PAID_LINE_NOTE}</span>` : ''}</li>`;
+  return `<li>${url ? extLink(url, label) : esc(label)}${where ? ` · ${where}` : ''}${quote && !paid && readableLine(text).text ? `<br><code class="agency-line">${esc(readableLine(text).text).replace(/\n/g, '<br>')}</code>` : ''}${quote && paid ? `<br><span class="small">${PAID_LINE_NOTE}</span>` : ''}</li>`;
 }
 
 /** The record's first source: the line the "agency's own line" card quotes. */
@@ -347,7 +349,7 @@ function nullReasons(meta, h) {
   add('Weapon', 'weapon', nr.weapon, f.weapon_null_reason, f.weapon_reason);
   add('Bag limit', 'bag_limit', nr.bag_limit, f.bag_null_reason, f.bag_reason);
   if (!out.length) return '';
-  return `<p class="small"><strong>Why some numbers are missing:</strong> ${out.map(([k, v]) => `${esc(k)}: ${esc(v)}`).join(' ')}</p>`;
+  return `<p class="small"><strong>Why some numbers are missing:</strong> ${out.map(([k, v]) => `${esc(k)}: ${esc(plainText(v))}`).join(' ')}</p>`;
 }
 
 /** A short name for one line of a hunt made of several lines: its hunt type (when the lines differ), area, season. */
@@ -403,7 +405,7 @@ function quotaBody(meta, h, q) {
   if (!rows.length && !plain) return '';
   return `${rows.length ? factsList(rows.map(([k, v]) => [k, typeof v === 'number' ? fmtInt(v) : v])) : ''}
 ${plain ? `<p class="callout">${esc(plain)}${!isBlank(q.plain_words_label) ? `<br><span class="small">${esc(q.plain_words_label)}</span>` : ''}</p>` : ''}
-${!isBlank(q.number_null_reason) && typeof q.number_null_reason === 'string' ? `<p class="small">${esc(q.number_null_reason)}</p>` : ''}
+${!isBlank(q.number_null_reason) && typeof q.number_null_reason === 'string' ? `<p class="small">${esc(plainText(q.number_null_reason))}</p>` : ''}
 ${q.source ? `<ul class="source-list">${sourceItem(meta, q.source, { quote: !sameLine(q.source, shownSource(h)) })}</ul>` : ''}`;
 }
 
@@ -500,7 +502,7 @@ const when = (w) => {
   const d = fmtDate(w.date);
   // An agency that prints no zone has a note in its place ("not printed (…)"): said in words, not run into the time.
   const zone = isBlank(w.time_zone) ? '' : /^not printed/i.test(w.time_zone) ? '(no time zone printed)' : w.time_zone;
-  const t = [w.time, w.time && zone].filter((x) => !isBlank(x)).join(' ');
+  const t = [w.time && clock(w.time), w.time && zone].filter((x) => !isBlank(x)).join(' ');
   return d ? `${d}${t ? `, ${t}` : ''}` : null;
 };
 
@@ -543,8 +545,9 @@ function drawCards(site, meta, h, draws) {
 <h3>${drawsPage ? `<a href="${drawsPage}#d-${esc(codeSlug(a.draw_id))}">${esc(name)}</a>` : esc(name)}</h3>
 ${factsList([
   isBlank(a.application_code)
-    ? ['Application code', `None printed${codeReason(a) ? `: ${esc(codeReason(a))}` : ''}`, true]
-    : ['Application code', `<strong>${esc(a.application_code)}</strong>`, true],
+    ? ['Application code', /isn.t in HuntPlan yet/i.test(codeReason(a) || '') ? esc(codeReason(a)) : `None printed${codeReason(a) ? `: ${esc(codeReason(a))}` : ''}`, true]
+    : [a.hunter_choice_number_note ? `${meta.agencyShort} hunt number` : 'Application code', `<strong>${esc(a.application_code)}</strong>`, true],
+  ...(a.hunter_choice_number_note ? [['What to pick', [a.unit_group_as_printed && `unit group ${a.unit_group_as_printed}`, a.season_as_printed].filter(Boolean).join(', ') || 'this unit group and season', false]] : []),
   ...(!isBlank(a.license_name) && typeof a.license_name === 'string' ? [['License', a.license_name]] : []),
   ...(!isBlank(a.license_type_on_application) ? [['License type on the application', a.license_type_on_application]] : []),
   ['Apply from', when(d.apply_open)],
@@ -558,7 +561,7 @@ ${a.code_source ? `<ul class="source-list small">${sourceItem(meta, a.code_sourc
     })
     .join('');
   return `<h2 class="h-sub" id="apply">How to apply</h2>
-<p>The code to put on each application, as ${esc(meta.agencyShort)} prints it. ${drawsPage ? `See <a href="${drawsPage}">${esc(meta.name)} draws and deadlines</a>.` : ''}</p>
+<p>${sorted.some((a) => a.hunter_choice_number_note) ? `${esc(meta.agencyShort)} gives each choice its own number inside its application site and doesn’t publish it. Pick the choice with this unit group and season.` : `The code to put on each application, as ${esc(meta.agencyShort)} prints it.`} ${drawsPage ? `See <a href="${drawsPage}">${esc(meta.name)} draws and deadlines</a>.` : ''}</p>
 <div class="info-cards">${cards}</div>`;
 }
 
@@ -636,7 +639,7 @@ function paidLock(meta, h) {
       : `<section class="pro-lock pro-none" id="hunt-lock" aria-labelledby="hunt-lock-h"><h2 id="hunt-lock-h">No draw odds for this hunt</h2><p>HuntPlan has no draw, history or harvest record from ${esc(meta.agencyShort)} for this hunt, so Pro adds nothing to this page. Everything we have is free here.</p></section>`,
     // The older hunt whose result stands in until this year's draw (src/older-results.mjs).
     older: h.older_hunt ? `<p class="callout" id="older-hunt"><strong>Last season’s match:</strong> this looks like the same hunt as <a href="/${esc(meta.slug)}/hunts/${esc(h.older_hunt.code)}/">${esc(h.older_hunt.hunt_id)}</a> in ${esc(h.older_hunt.year)}: same unit, weapon, bag limit and days of the season. ${esc(meta.agencyShort)} has not published a full list of old and new numbers, so HuntPlan matched them. Its ${esc(h.older_hunt.year)} draw result is on that page until the new one is out.</p>` : '',
-    reasons: uniq.length ? `<p class="small"><strong>${items.length ? 'No odds for some groups' : 'Why there are no odds'}:</strong> ${uniq.map(([k, v]) => `${esc(k)}: ${esc(v)}`).join(' ')}</p>` : '',
+    reasons: uniq.length ? `<p class="small"><strong>${items.length ? 'No odds for some groups' : 'Why there are no odds'}:</strong> ${uniq.map(([k, v]) => `${esc(k)}: ${esc(plainText(v))}`).join(' ')}</p>` : '',
   };
 }
 
@@ -697,14 +700,26 @@ ${actionRow({
 ${checkedLine(rec && rec.retrieved ? fmtDate(rec.retrieved) : null, rec && rec.url ? [{ url: rec.url, title: sourceTitle(rec.title, src.file), page: src.page ?? null, year: h.year }] : [], { url: meta.agencyUrl, name: meta.agency })}`;
 }
 
+/** "either sex", "antlerless": the agency's short bag limit words, for a hunt with no fuller ones (Colorado). */
+export const sexOf = (h) => (typeof h.bag_limit === 'string' && !bagCode(h.bag_limit) && h.bag_limit.trim().length <= 24 ? h.bag_limit.trim().toLowerCase().replace(/^antlered or buck$/, /sheep/.test(h.species || '') ? 'ram' : /goat/.test(h.species || '') ? 'male' : /deer|pronghorn/.test(h.species || '') ? 'buck' : 'antlered').replace(/^antlerless or doe$/, /sheep/.test(h.species || '') ? 'ewe' : /goat/.test(h.species || '') ? 'female' : /pronghorn/.test(h.species || '') ? 'doe' : 'antlerless').replace(/^either$|^either-sex$/, 'either sex') : '');
+/** What the number is for, where the agency's record says it goes on the application. */
+const numberUse = (meta, h, num) => {
+  const own = (h.draws || []).filter((d) => d.application_code);
+  if (!num.number || !own.length) return '';
+  return own.some((d) => d.hunter_choice_number_note) ? 'On the application you pick this hunt by its unit group and dates.' : `Enter it on your ${meta.agencyShort} application.`;
+};
+
 export function huntPageParts({ site, meta, hunt: h, draws, costs = null, today = new Date().toISOString().slice(0, 10) }) {
   const id = huntId(h);
   const sp = speciesLabel(h.species);
   const path = huntPath(meta.slug, h.code);
   const kind = kindLabel(h);
-  const unitSuffix = h.code !== codeSlug(id) && h.code !== `${codeSlug(id)}-${codeSlug(h.species)}` && Array.isArray(h.units) && h.units.length ? ` (units ${h.units.join(', ')})` : '';
-  const nameHasId = String(h.name || '').toUpperCase().startsWith(id.toUpperCase());
-  const h1 = nameHasId ? String(h.name) : `${id} — ${shown(h.name, sp)}`;
+  const num = huntNumber(h);
+  const shownId = num.number || shown(h.name, id); // what the page calls the hunt: the agency's number, else its name
+  const unitSuffix = num.number !== id || h.code !== codeSlug(id) && h.code !== `${codeSlug(id)}-${codeSlug(h.species)}` && Array.isArray(h.units) && h.units.length ? ` (units ${h.units.join(', ')})` : '';
+  const nameHasId = num.number && String(h.name || '').toUpperCase().startsWith(num.number.toUpperCase());
+  const plainName = shown(h.name, [sp, sexOf(h)].filter(Boolean).join(', '));
+  const h1 = nameHasId || num.none ? plainName : `${num.number || id} — ${plainName}`;
   const who = whoCanApply(meta, h, draws);
   const youthOnly = h.youth && h.youth.youth_only === true;
   const weapons = Array.isArray(h.weapons) ? h.weapons : [];
@@ -724,14 +739,14 @@ export function huntPageParts({ site, meta, hunt: h, draws, costs = null, today 
   const closedNote = h.lines && h.lines[0] && h.lines[0].extra && h.lines[0].extra.closed_to_nonresidents_note;
   const { lock, reasons, older } = paidLock(meta, h);
   const stateHref = hasRoute(site, `/${meta.slug}/`) ? `/${meta.slug}/` : null;
-  const crumbItems = [['/', 'Home'], ['/states/', 'States'], ...(stateHref ? [[stateHref, meta.name]] : []), [`/${meta.slug}/hunts/`, `${meta.name} hunts`], [`/${path}`, `Hunt ${id}`]];
+  const crumbItems = [['/', 'Home'], ['/states/', 'States'], ...(stateHref ? [[stateHref, meta.name]] : []), [`/${meta.slug}/hunts/`, `${meta.name} hunts`], [`/${path}`, num.number ? `Hunt ${num.number}` : shownId]];
   const speciesHref = site && site.speciesPages && site.speciesPages[meta.slug] && site.speciesPages[meta.slug][codeSlug(h.species)];
   const agencySrc = (h.lines || []).map((l) => l.source && meta.sources && meta.sources[l.source.file]).find(Boolean);
 
   const cancelled = cancelledOf(h);
   const obtain = obtainOf(h);
   const closed = closedTo(h);
-  const legal = legalAnimal(h);
+  const legal = isBlank(legalAnimal(h)) ? sexOf(h).replace(/^./, (c) => c.toUpperCase()) : legalAnimal(h);
   const season = seasonSummary(h);
   const parts = cancelled ? [] : seasonParts(h);
   const weapon = weapons.length > 1 ? weapons.join('; ') : h.weapon;
@@ -749,7 +764,6 @@ export function huntPageParts({ site, meta, hunt: h, draws, costs = null, today 
   const ownDraws = (r) => { const all = drawsOf(r); const own = all.filter((d) => (h.draws || []).some((x) => x.draw_id === d.draw_id)); return own.length ? own : all; };
   const instead = (r) => { const o = obtainOf(h, r); return o && { label: 'How to get it', value: obtainWords(o), sub: agencyWords }; };
   const due = cancelled ? [] : deadlineTiles((r) => ownDraws(shut[r] && !shut[r === 'R' ? 'NR' : 'R'] ? (r === 'R' ? 'NR' : 'R') : r), today, noDate, { all: draws, kind: h.kind, year: h.year, seasonEnd: seasonEnd(h), instead });
-  const num = huntNumber(h);
   const splitCell = (v, r) => (shut[r] ? `not open to ${r === 'R' ? 'residents' : 'nonresidents'}` : `${r === 'R' ? 'resident' : 'nonresident'} ${tagsCell(v)}`);
   const splitText = split ? [splitCell(h.tags_resident, 'R'), splitCell(h.tags_nonresident, 'NR')].join(', ').replace(/^./, (c) => c.toUpperCase()) : '';
   const archery = parts.length && hasArcheryWindow(h) && !/arch|\bbow/i.test(String(weapon || ''));
@@ -782,9 +796,10 @@ export function huntPageParts({ site, meta, hunt: h, draws, costs = null, today 
   // Under the strip: what to do with this hunt, and what it costs. An earlier year's hunt number has neither.
   const top = h.current === false ? '' : topBlock(meta, h, { costs, draw: set ? ['R', 'NR'].some((r) => !set[r].closed && set[r].kind === 'draw') : h.kind === 'draw', apply: cancelled || h.kind === 'closed' || (shut.R && shut.NR) ? null : obtain || h.kind === 'registration' || (h.kind === 'general' && seasonEnd(h) && seasonEnd(h) < today) ? 'visit' : 'apply' });
   const unitWords = unitsText && unitsText.length <= 32 ? `${/^\d/.test(unitsText) ? `${unitWord(meta).replace(/ \/ .*/, '')}${h.units.length > 1 ? 's' : ''} ` : ''}${unitsText}` : null;
-  const unitMap = unitMapSVG(meta.slug, h.units, { code: h.code, species: h.species });
+  const drawn = unitMapSVG(meta.slug, h.units, { code: h.code, species: h.species, term: unitWord(meta) });
+  const unitMap = drawn || `<p class="wm-nomap"><strong>No map for this hunt.</strong> ${(h.units || []).filter(Boolean).length ? 'Our unit map doesn’t draw this area.' : 'It isn’t tied to one unit we can draw.'} See the area under Hunt details, or open the <a href="/${esc(meta.slug)}/map/">${esc(meta.name)} unit map</a>.</p>`;
   const body = `${crumbsFor(crumbItems, site.url)}
-${pageHead([meta.name, sp, unitWords, `${h.year} data`].filter(Boolean).map(esc).join(' · '), esc(num.none && !isBlank(h.name) ? String(h.name) : h1), `${numberLine(num)}${h.current === false ? `<br>Always confirm with the ${extLink(meta.agencyUrl, meta.agency)} before applying.` : ''}`)}
+${pageHead([meta.name, sp, unitWords, `${h.year} data`].filter(Boolean).map(esc).join(' · '), esc(h1), `${numberLine(num, { slug: meta.slug, year: h.year, use: h.current === false ? '' : numberUse(meta, h, num) })}${h.current === false ? `<br>Always confirm with the ${extLink(meta.agencyUrl, meta.agency)} before applying.` : ''}`)}
 ${HUNTS_CSS}
 ${CHART_ASSETS}
 ${HUNT_TOP_ASSETS}${unitMap ? '\n<link rel="stylesheet" href="/western-map.css">' : ''}
@@ -822,19 +837,19 @@ ${glance}
     ${youthBlock(meta, h)}
 
     <h2 class="h-sub">Official hunt description</h2>
-    ${descriptions.length ? `<blockquote class="official-desc">${descriptions.map((d) => `<p>${esc(d).replace(/\n+/g, '</p><p>')}</p>`).join('')}<footer>Official source: ${esc(meta.agency)}</footer></blockquote>` : `<p>Not published by ${esc(meta.agencyShort)} for this hunt. See the official source below.</p>`}${(h.lines || []).some((l) => l && l.paid_text_withheld) ? `<p class="small">${PAID_TEXT_NOTE}</p>` : ''}
-    ${uniqAreas.length > 1 || (areaLong && areaRows.length) ? `<h2 class="h-sub">Hunt area</h2>${uniqAreas.length > 1 ? `<p>${esc(meta.agencyShort)} lists this hunt under ${esc(plural(uniqAreas.length, 'area'))}. ${areaNote(h)}</p>` : ''}<ul class="link-list">${areaRows.map((a) => `<li>${esc(shown(a.area, '')).replace(/\n+/g, '<br>')}${a.units ? ` <span class="small">(${esc(a.units)})</span>` : ''}</li>`).join('')}</ul>` : ''}
+    ${descriptions.length ? `<blockquote class="official-desc">${descriptions.map((d) => `<p>${esc(webText(d)).replace(/\n+/g, '</p><p>')}</p>`).join('')}<footer>Official source: ${esc(meta.agency)}</footer></blockquote>` : `<p>Not published by ${esc(meta.agencyShort)} for this hunt. See the official source below.</p>`}${(h.lines || []).some((l) => l && l.paid_text_withheld) ? `<p class="small">${PAID_TEXT_NOTE}</p>` : ''}
+    ${uniqAreas.length > 1 || (areaLong && areaRows.length) ? `<h2 class="h-sub">Hunt area</h2>${uniqAreas.length > 1 ? `<p>${esc(meta.agencyShort)} lists this hunt under ${esc(plural(uniqAreas.length, 'area'))}. ${areaNote(h)}</p>` : ''}<ul class="link-list">${areaRows.map((a) => `<li>${esc(webText(shown(a.area, ''))).replace(/\n+/g, '<br>')}${a.units ? ` <span class="small">(${esc(a.units)})</span>` : ''}</li>`).join('')}</ul>` : ''}
 
     ${otherYearsBlock(meta, h)}
 
     <h2 class="h-sub" id="sources">Official sources</h2>
     ${sourcesBlock(meta, h)}
-    <p class="small">Data year ${esc(h.year)}${meta.generated ? ` · HuntPlan data updated ${esc(fmtDate(meta.generated))}` : ''}. Something wrong? <a href="/report-data/?state=${esc(meta.slug)}&amp;huntCode=${encodeURIComponent(id)}&amp;year=${esc(h.year)}">Report incorrect data</a> for hunt ${esc(id)}.</p>
+    <p class="small">Data year ${esc(h.year)}${meta.generated ? ` · HuntPlan data updated ${esc(fmtDate(meta.generated))}` : ''}. Something wrong? <a href="/report-data/?state=${esc(meta.slug)}&amp;huntCode=${encodeURIComponent(id)}&amp;year=${esc(h.year)}">Report incorrect data</a> for ${num.number ? `hunt ${esc(num.number)}` : 'this hunt'}.</p>
     ${disclaimerBlock()}
   </div>
   <aside class="side">
     <div class="side-card"><h3>Actions</h3>
-      ${h.current === false ? '' : `<a href="/hunts/?state=${esc(meta.slug)}&amp;code=${encodeURIComponent(h.code)}">Open in Hunt Finder</a>
+      ${h.current === false ? '' : `<a href="/hunts/?state=${esc(meta.slug)}&amp;code=${encodeURIComponent(h.code)}">Open in Hunt Explorer</a>
       `}<a href="/plan/">Open the Application Planner</a>
       ${agencySrc ? `<a href="${esc(agencySrc.url)}" rel="noopener">Open agency source</a>` : ''}
     </div>
@@ -844,9 +859,9 @@ ${glance}
 <script type="module" src="/js/western-hunt.js"></script>`;
 
   const nameShort = shown(h.name, sp).length > 90 ? `${shown(h.name, sp).slice(0, 88).replace(/\s+\S*$/, '')}…` : shown(h.name, sp);
-  const title = `${meta.name} hunt ${id}${unitSuffix} — ${nameShort}`;
+  const title = num.number ? `${meta.name} hunt ${num.number}${unitSuffix} — ${nameShort}` : `${meta.name} ${nameShort}${unitSuffix}`;
   const tags = tagsSummary(h);
-  const description = `${meta.name} hunt ${id}: ${shown(h.name, sp)}. ${sp}${h.weapon ? `, ${h.weapon}` : ''}, season ${season}.${tags !== NOT_PUBLISHED ? ` ${h.year} tags: ${tags}.` : ''} ${h.year} data from ${meta.agency}: application code, deadlines, quota and the official source.`
+  const description = `${meta.name} ${num.number ? `hunt ${num.number}: ` : ''}${shown(h.name, sp)}. ${sp}${h.weapon ? `, ${h.weapon}` : ''}, season ${season}.${tags !== NOT_PUBLISHED ? ` ${h.year} tags: ${tags}.` : ''} ${h.year} data from ${meta.agency}: application code, deadlines, quota and the official source.`
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 300);
@@ -872,8 +887,8 @@ export function renderHuntPage({ site, meta, hunt, draws, costs, today }) {
 export function renderNotFound({ site, meta, slug, code }) {
   const name = (meta && meta.name) || slug;
   const body = `${pageHead('404', 'Hunt not found', `HuntPlan has no ${esc(name)} hunt “${esc(String(code || '').slice(0, 80))}” in its data.`)}
-<section class="section"><div class="wrap"><p>Hunt numbers change from year to year. Find the hunt in the list, or search every state in the Hunt Finder.</p>
-<div class="cta-row"><a class="btn btn-accent" href="/${esc(slug)}/hunts/">All ${esc(name)} hunts</a><a class="btn btn-ghost btn-ghost-dark" href="/hunts/">Hunt Finder</a><a class="btn btn-ghost btn-ghost-dark" href="/">HuntPlan home</a></div></div></section>`;
+<section class="section"><div class="wrap"><p>Hunt numbers change from year to year. Find the hunt in the list, or search every state in the Hunt Explorer.</p>
+<div class="cta-row"><a class="btn btn-accent" href="/${esc(slug)}/hunts/">All ${esc(name)} hunts</a><a class="btn btn-ghost btn-ghost-dark" href="/hunts/">Hunt Explorer</a><a class="btn btn-ghost btn-ghost-dark" href="/">HuntPlan home</a></div></div></section>`;
   const title = 'Hunt not found';
   return { status: 404, title, html: fillShell(site.notFound, { title, description: `No ${name} hunt by that code.`, path: '404', body }) };
 }

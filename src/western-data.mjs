@@ -41,6 +41,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CROSS_STATE, CROSS_STATE_SLUGS, WESTERN_SLUGS, codeSlug } from './western-slugs.mjs';
 import { historyIndex, withHarvestHistory } from './harvest-history.mjs';
+import { utahLifetime } from './utah-lifetime.mjs';
 import { washingtonHarvest, washingtonIndex } from './washington-harvest.mjs';
 import { wyomingHarvest } from './wyoming-harvest.mjs';
 import { linkYears, markEnded } from './hunt-season.mjs';
@@ -258,6 +259,7 @@ export function westernPaid(slug) {
     const paid = readCache(slug, 'hunts.paid.json');
     if (!paid) return null;
     if (slug === 'wyoming') for (const h of Object.values(paid.hunts)) if (h.features) h.features = wyomingHarvest(h.features);
+    if (slug === 'utah') for (const [code, h] of Object.entries(paid.hunts)) paid.hunts[code] = utahLifetime(h);
     const wa = slug === 'washington' ? washingtonResults() : null;
     if (wa) for (const h of westernState(slug).hunts) { const p = paid.hunts[h.code]; if (p && p.features) p.features = washingtonHarvest(p.features, h, wa); }
     const history = harvestHistory(slug);

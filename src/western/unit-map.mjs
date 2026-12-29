@@ -72,13 +72,13 @@ export function expandUnits(slug, label, key = hasUnitMap(slug) ? SHAPES[slug].l
  *   opts   { code, species } the hunt's code, so the link opens the map with this hunt picked out, and its animal
  * The page needs /western-map.css.
  */
-export function unitMapSVG(slug, units, { code = '', species = '' } = {}) {
+export function unitMapSVG(slug, units, { code = '', species = '', term = 'Unit' } = {}) {
   const list = Array.isArray(units) ? units : [units];
   const hit = layersFor(slug, species).map((layer) => ({ layer, ids: [...new Set(list.flatMap((u) => expandUnits(slug, u, layer.key)))] })).filter((x) => x.ids.length);
   if (!hit.length) return '';
   const { width: w, height: h, ground } = SHAPES[slug];
   const ids = hit.flatMap((x) => x.ids);
-  const word = ids.every((id) => /^\d/.test(id)) ? (ids.length === 1 ? 'Unit ' : 'Units ') : '';
+  const word = ids.every((id) => /^\d/.test(id)) ? (ids.length === 1 ? `${term.replace(/ \/ .*/, '')} ` : `${term.replace(/ \/ .*/, '')}s `) : '';
   const words = ids.length > 12 ? `${ids.length} units` : `${word}${ids.join(ids.some((id) => id.includes(',')) ? '; ' : ', ')}`;
   const group = speciesGroup(species);
   const views = mapViews(slug).filter((v) => v.layer === hit[0].layer.key);

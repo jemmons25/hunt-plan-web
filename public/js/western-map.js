@@ -28,7 +28,9 @@ function init(root) {
 
   const make = (tag, text = '', props = {}) => { const e = Object.assign(document.createElement(tag), props); if (text) e.textContent = text; return e; };
   const cap = (t) => t[0].toUpperCase() + t.slice(1);
+  const name = (k) => (slug === 'alaska' && k === 'bighorn sheep' ? 'Dall sheep' : cap(k)); // Alaska's wild sheep are Dall sheep
   const hunts = (n) => `${n.toLocaleString('en-US')} ${n === 1 ? 'hunt' : 'hunts'}`;
+  const TAP = 'Tap a unit on the map to see its hunts. Small unit? Press + or pinch to zoom in first.';
   const total = (n) => (species.value ? n[species.value] || 0 : Object.values(n).reduce((a, b) => a + b, 0));
   const norm = (t) => String(t || '').toLowerCase().replace(/^\s*(gmu|unit|hd|area|zone)s?\s+/, '').replace(/\s+/g, ' ').trim().replace(/^0+(?=\d)/, '');
 
@@ -83,7 +85,7 @@ function init(root) {
       if (x.link) {
         const q = new URL(x.link.href);
         if (sp) q.searchParams.set('species', sp); else q.searchParams.delete('species');
-        x.link.href = `${q.pathname}${q.search}`;
+        x.link.href = `${q.pathname}${q.search}${q.hash}`;
       }
     }
     for (const u of units) u.el.classList.toggle('is-hit', !!text && (exact ? norm(u.id) === text : norm(u.id).startsWith(text)));
@@ -118,7 +120,7 @@ function init(root) {
     picked = null;
     mark([]);
     remember({ unit: '', hunt: '' });
-    panel.replaceChildren(make('h2', 'Pick a unit'), make('p', 'Tap a unit on the map to see its hunts.'));
+    panel.replaceChildren(make('h2', 'Pick a unit'), make('p', TAP));
     if (back) back.el.focus({ preventScroll: true });
   };
   function buttons(ids) {
@@ -132,6 +134,7 @@ function init(root) {
     return row;
   }
 
+  let here = []; // the units under the last click, where areas lie on top of each other
   function showPanel() {
     const u = byId.get(picked.toUpperCase());
     const d = details && details.units[u.id];
@@ -141,7 +144,10 @@ function init(root) {
     else {
       const own = Object.entries(d.own);
       const n = own.reduce((a, [, v]) => a + v, 0);
-      out.push(make('p', n ? `${hunts(n)} listed for this unit.` : 'No hunts are listed for this unit by itself.'));
+      const all = sp ? u.n[sp] || 0 : 0;
+      const mine = sp ? d.own[sp] || 0 : n;
+      if (sp) out.push(make('p', all ? `${name(sp)}: ${hunts(all)} can be hunted here${all > mine ? `, ${mine ? `${hunts(all - mine)} of them` : 'all of them'} listed under a wider name below` : ''}.` : `No ${name(sp).toLowerCase()} hunts here.`));
+      out.push(make('p', n ? `${hunts(n)} listed for this unit${sp ? ', all animals' : ''}.` : 'No hunts are listed for this unit by itself.'));
       const ul = make('ul');
       const add = (href, text, count) => {
         const li = make('li');
@@ -150,9 +156,20 @@ function init(root) {
         li.append(a);
         ul.append(li);
       };
-      for (const [k, v] of own.sort((a, b) => (b[0] === sp) - (a[0] === sp))) add(finderHref(slug, u.id, k), cap(k), hunts(v));
-      for (const [label, v] of d.groups || []) add(finderHref(slug, label, oneAnimal), `Also part of ${/[-–/]/.test(label) ? 'units' : 'Unit'} ${label}`, hunts(v));
+      for (const [k, v] of own.sort((a, b) => (b[0] === sp) - (a[0] === sp))) add(finderHref(slug, u.id, k), name(k), hunts(v));
+      for (const [label, v, by] of d.groups || []) {
+        const some = sp && by ? by[sp] || 0 : null;
+        if (some === 0) continue;
+        add(finderHref(slug, label, some ? sp : oneAnimal), `Also part of ${/[-–/]/.test(label) ? 'units' : 'Unit'} ${label}`, some ? `${some} ${name(sp).toLowerCase()}` : hunts(v));
+      }
       if (ul.children.length) out.push(ul);
+      if (['alaska', 'new-mexico'].includes(slug) && ul.children.length) out.push(make('p', 'The Hunt Explorer can show a few more: it also lists last season’s hunts that are still open.', { className: 'small' }));
+      const under = here.filter((id) => id !== u.id);
+      if (here.includes(u.id) && under.length) {
+        const row = make('div', '', { className: 'wm-btns' });
+        for (const id of under.slice(0, 8)) { const x = byId.get(id.toUpperCase()); row.append(button(`${x.name}, ${hunts(total(x.n))}`, () => openUnit(id))); }
+        out.push(make('p', 'Areas overlap here. Also at this spot:'), row);
+      }
       if (d.rule) {
         const box = make('details');
         const src = make('p');
@@ -170,14 +187,14 @@ function init(root) {
     remember({ unit: picked, hunt: '' });
     showPanel();
     load().then(() => { if (picked) showPanel(); });
-    if (move && matchMedia('(max-width: 900px)').matches) panel.scrollIntoView({ block: 'nearest' });
+    if (matchMedia('(max-width: 900px)').matches) { if (move) panel.scrollIntoView({ block: 'nearest' }); } else panel.parentElement.scrollTop = 0;
   }
   function openHunt(code) {
     const h = details && Object.hasOwn(details.hunts, code) ? details.hunts[code] : null;
     if (!h) { panel.replaceChildren(make('h2', 'Hunt not found'), make('p', details ? 'That hunt isn’t in this year’s list. Pick a unit on the map instead.' : 'The hunt’s units didn’t load. Reload the page to try again.')); return; }
     const [name, ids] = h;
     mark(ids);
-    const out = [make('h2', name), make('p', ids.length ? `${ids.map((id) => byId.get(id.toUpperCase()).name).join('; ')}. A hunt can be open in only part of a unit, so read the hunt’s own description.` : 'This hunt names no unit, so it can’t be shown on the map.')];
+    const out = [make('h2', name), make('p', ids.length ? `${ids.map((id) => byId.get(id.toUpperCase()).name).join('; ')}. A hunt can be open in only part of a unit, so read the hunt’s own description.` : 'We have no outline for this hunt’s area. The hunt’s page describes it.')];
     const p = make('p');
     p.append(make('a', 'Open this hunt', { href: `/${slug}/hunts/${encodeURIComponent(code)}/` }));
     out.push(p);
@@ -257,7 +274,6 @@ function init(root) {
     // One finger or the mouse moves a zoomed map; two fingers zoom it.
     const down = new Map();
     let moved = false;
-    svg.style.touchAction = 'pan-x pan-y';
     svg.addEventListener('dragstart', (e) => e.preventDefault());
     svg.addEventListener('pointerdown', (e) => {
       if (e.button) return;
@@ -290,6 +306,9 @@ function init(root) {
       if (moved) { moved = false; if (e.detail) { e.preventDefault(); return; } }
       if (!r || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
+      // A name opens its own unit, even where a smaller area is drawn over it; the rest under the point are offered too.
+      const at2 = document.elementsFromPoint(e.clientX, e.clientY).map((x) => x.closest('.r')).filter((x) => x && svg.contains(x));
+      here = e.detail ? [...new Set(at2.map((x) => x.dataset.k))] : [];
       openUnit(r.dataset.k);
     });
   }

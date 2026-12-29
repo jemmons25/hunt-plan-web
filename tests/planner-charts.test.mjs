@@ -57,8 +57,9 @@ test('cost charts keep the engine words and labels, and draw nothing for an empt
 
 test('pointFeeChart: a year with no recorded fee is left out and named, never $0', () => {
   const y = (year, point_fees, unknown_fees) => ({ year, point_fees, unknown_fees, states: ['NV'], point_fees_words: `$${point_fees}`, computed_label: 'Added up.' });
-  const html = C.pointFeeChart([y(2027, 10, 0), y(2028, 10, 1), y(2029, 0, 2)], { py: 2027 });
+  const html = C.pointFeeChart([y(2027, 99, 0), y(2028, 10, 1), y(2029, 0, 2), y(2030, 10, 0)], { py: 2027 });
   assert.ok(!html.includes('$0'));
+  assert.ok(!html.includes('$99'), 'the plan year’s points are in that year’s own cost');
   assert.match(html, /2028 \(1 fee\), 2029 \(2 fees\)/);
   assert.equal(C.pointFeeChart([y(2027, 10, 0)], { py: 2027 }), '');
 });

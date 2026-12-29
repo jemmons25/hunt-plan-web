@@ -113,7 +113,7 @@ async function submit(pending, me, info, what) {
       <p>${link.appName ? esc(link.appName) : 'Your app'}${link.store ? ` (${esc(link.store)})` : ''} is now linked to <strong>${esc(me.user.email)}</strong>.${r.data.moved ? ' It was linked to a different HuntPlan account before; it now belongs to this one.' : ''} Renewals carry over automatically.</p>
       <div class="hp-row" style="justify-content:center">
         ${unlocked ? `<a class="btn btn-accent" href="/${esc(unlocked.slug)}/hunts/">Browse ${esc(unlocked.name)} hunts</a>` : ''}
-        <a class="btn hp-btn-quiet" href="/hunts/">Open the Hunt Finder</a>
+        <a class="btn hp-btn-quiet" href="/hunts/">Open the Hunt Explorer</a>
         <a class="btn hp-btn-quiet" href="/account/#apps">See linked apps</a>
       </div>`, 'success'));
     initHeader();
