@@ -102,8 +102,8 @@
 .lv-grid h3 { display: flex; align-items: center; font-size: 1rem; margin: 0 0 2px; }
 .lv-grid .small { margin: 0 0 8px; }
 .lv { display: grid !important; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; }
-.lv-col { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 110px; background: var(--track); }
-.lv-col i { display: block; background: var(--k); }
+.lv-col { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 128px; padding-top: 18px; background: linear-gradient(var(--track), var(--track)) content-box; }
+.lv-col i { display: block; flex: none; background: var(--k); }
 .lv-col b { font-size: .78rem; text-align: center; white-space: nowrap; margin-inline: -12px; position: relative; z-index: 1; color: var(--ink); }
 .lv .is-mine .lv-col { outline: 2px solid var(--ink); }
 .lv .is-mine .lv-col i { background: repeating-linear-gradient(135deg, rgb(255 255 255 / .5) 0 2px, transparent 2px 6px), var(--k); }

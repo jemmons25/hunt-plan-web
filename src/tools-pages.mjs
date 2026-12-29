@@ -195,7 +195,7 @@ ${pageHead('Planning tools', esc(tool.title), esc(tool.summary))}
   </div>
   <aside class="side">
     <div class="side-card"><h3>Planning tools</h3>${TOOLS.map((t) => (t.key === tool.key ? `<span aria-current="page"><strong>${esc(t.title)}</strong></span>` : `<a href="/tools/${esc(t.key)}/">${esc(t.title)}</a>`)).join('')}<a href="/tools/">All tools →</a></div>
-    <div class="side-card"><h3>More planning</h3><a href="/hunts/">Hunt Finder</a><a href="/five-year-plan/">Five-Year Planner</a><a href="/pricing/">Plans &amp; pricing</a></div>
+    <div class="side-card"><h3>More planning</h3><a href="/hunts/">Hunt Explorer</a><a href="/five-year-plan/">Five-Year Planner</a><a href="/pricing/">Plans &amp; pricing</a></div>
   </aside>
 </div></section>
 ${CHART_ASSETS}

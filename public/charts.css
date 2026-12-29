@@ -83,3 +83,16 @@
 .chart.is-wait .ch-fill { transform: scaleY(0); }
 @media (prefers-reduced-motion: reduce) { .ch-bar, .ch-fill, .ss-bar { transition: none; } }
 @media (forced-colors: active) { .ch-bar, .ch-fill, .ss-bar, .ch-split > span, .ch-key, .ch-heat td, .ch-ramp i { forced-color-adjust: none; } }
+
+/* In dark colors a heat square gets brighter with more hunts, and an empty one fades into the card. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .q0 { background: var(--track); color: var(--muted); } :root:not([data-theme="light"]) .q1 { background: #2b4333; color: #f6f1e7; } :root:not([data-theme="light"]) .q2 { background: #3a6147; color: #fff; }
+  :root:not([data-theme="light"]) .q3 { background: #5b8a66; color: #10170f; } :root:not([data-theme="light"]) .q4 { background: #8dbd92; color: #10170f; } :root:not([data-theme="light"]) .q5 { background: #cdebc8; color: #10170f; }
+}
+:root[data-theme="dark"] .q0 { background: var(--track); color: var(--muted); } :root[data-theme="dark"] .q1 { background: #2b4333; color: #f6f1e7; } :root[data-theme="dark"] .q2 { background: #3a6147; color: #fff; }
+:root[data-theme="dark"] .q3 { background: #5b8a66; color: #10170f; } :root[data-theme="dark"] .q4 { background: #8dbd92; color: #10170f; } :root[data-theme="dark"] .q5 { background: #cdebc8; color: #10170f; }
+.ch-tapnote { display: none; }
+@media (max-width: 620px) { .ch-tapnote { display: block; } }
+/* The whole bar opens what its name opens. */
+.ch-bars li { position: relative; }
+.ch-bars li a::after { content: ""; position: absolute; inset: 0; }

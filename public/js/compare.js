@@ -11,7 +11,7 @@ import {
   compareHref, COMPARE_MAX, focusEl, isNum,
 } from './lib.js';
 import { loadStateHunts, seasonText, appOddsFor, loadWesternIndex, loadWesternFinderPaid } from './hunt-data.js';
-import { fromAppHunt, fromWesternRow, isoRanges, levelOf, lineTags, parseFilters, poolsFor, westernPaidView } from './finder-core.js';
+import { fromAppHunt, fromWesternRow, isoRanges, levelOf, lineTags, numberText, parseFilters, poolsFor, westernPaidView } from './finder-core.js';
 import { closedTo, fitApp, fitWestern, needWords, pointsFor, residencyIn, systemOf, withParty } from './finder-fit.js';
 import { activeParty, partyNote } from './people-ui.js';
 import { createHunterStore } from './finder-hunter.js';
@@ -146,7 +146,7 @@ async function init(root) {
   /* ------------------------------------------------------------- cells -- */
 
   const hasPro = (c) => (c.h ? hasPaid(c.h) : !!c.paid);
-  const number = (c) => (c.fact ? { text: c.fact[0], kind: c.fact[1] } : { text: c.F ? c.F.code : c.p.code, kind: 1 });
+  const number = (c) => (c.fact ? { text: c.fact[0], kind: c.fact[1] } : { text: c.F ? numberText(c.F) : c.p.code, kind: 0 });
   const title = (c) => (c.F ? c.F.name || c.F.code : c.p.code);
   const short = (c) => `${c.s.name} ${number(c).text}`;
   const season = (c) => {
@@ -230,7 +230,7 @@ async function init(root) {
   const drawnOnly = (k) => (c) => (c.cost && !c.cost.closed && !c.cost.drawn ? muted('No drawing') : money((x) => x[k])(c));
 
   const FREE = [
-    ['Hunt number', (c) => { const n = number(c); return `<span class="hp-code">${esc(n.text)}</span>${n.kind === 0 ? '' : `<br><span class="small">${n.kind === 2 ? 'HuntPlan’s name: the agency prints no number' : 'As the agency lists it'}</span>`}`; }],
+    ['Hunt number', (c) => { const n = number(c); return n.kind === 2 || (c.F && !c.F.no) ? muted('The agency prints no number') : `<span class="hp-code">${esc(n.text)}</span>`; }],
     ['State', (c) => esc(c.s.name)],
     ['Animal', (c) => esc(titleCase(c.F.species))],
     ['Units', (c) => (c.F.units.length ? esc(c.F.units.slice(0, 12).join(', ') + (c.F.units.length > 12 ? ` and ${c.F.units.length - 12} more` : '')) : muted('Not listed'))],

@@ -14,13 +14,13 @@ const pct = (n) => `${Math.round(n * 10) / 10}%`;
 const range = (list, say) => { const [a, b] = [Math.min(...list), Math.max(...list)]; return a === b ? say(a) : `${say(a)} to ${say(b)}`; };
 const count = (n, word) => `${whole(n)} ${word}${n === 1 ? '' : 's'}`;
 
-/** This year's hunts of a unit from hunts.json: [{ code, name, species, tags, href, units }] by animal. */
+/** This year's hunts of a unit from hunts.json: [{ code, name, no, more, tags, href, units }] by animal. */
 export function huntsIn(all, layer, id) {
   const by = new Map();
-  for (const [code, [name, layers, species, tags, href]] of Object.entries(all)) {
+  for (const [code, [name, layers, species, tags, href, no = '', more = '']] of Object.entries(all)) {
     if (!species || !layers.some(([key, ids]) => key === layer && ids.includes(id))) continue;
     if (!by.has(species)) by.set(species, []);
-    by.get(species).push({ code, name, tags, href, units: layers.reduce((n, [, ids]) => n + ids.length, 0) });
+    by.get(species).push({ code, name, no, more, tags, href, units: layers.reduce((n, [, ids]) => n + ids.length, 0) });
   }
   return [...by].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
 }
@@ -80,7 +80,7 @@ function huntTable(list, pro, picked) {
   const rows = [...list].sort((a, b) => (b.code === picked) - (a.code === picked));
   return `<table class="uv-hunts"><thead><tr><th scope="col">Hunt</th><th scope="col">Tags</th>${pro && pro.state === 'ok' ? '<th scope="col">Success</th>' : ''}</tr></thead><tbody>${rows.map((h) => {
     const x = pro && pro.state === 'ok' ? pro.of(h.code) : {};
-    return `<tr${h.code === picked ? ' class="is-picked"' : ''}><th scope="row"><a href="${esc(h.href)}">${esc(h.name)}</a>${h.units > 1 ? `<span class="small">whole hunt, ${h.units} units</span>` : ''}</th><td>${h.tags === null ? 'Not printed' : esc(isNum(h.tags) ? whole(h.tags) : h.tags)}</td>${pro && pro.state === 'ok' ? `<td>${isNum(x.success) ? pct(x.success) : '–'}</td>` : ''}</tr>`;
+    return `<tr${h.code === picked ? ' class="is-picked"' : ''}><th scope="row"><a href="${esc(h.href)}">${h.no ? `${esc(h.no)}${h.name && h.name !== h.no ? ` ${esc(h.name)}` : ''}` : esc(h.name)}</a><span class="small">${esc([h.no ? '' : 'No hunt number', h.more].filter(Boolean).join(' · '))}</span>${h.units > 1 ? `<span class="small">whole hunt, ${h.units} units</span>` : ''}</th><td>${h.tags === null ? 'Not printed' : esc(isNum(h.tags) ? whole(h.tags) : h.tags)}</td>${pro && pro.state === 'ok' ? `<td>${isNum(x.success) ? pct(x.success) : '–'}</td>` : ''}</tr>`;
   }).join('')}</tbody></table>`;
 }
 

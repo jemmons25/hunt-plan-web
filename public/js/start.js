@@ -2,9 +2,10 @@
 // hunts, prices and Pro figures load as on /search/ (search-data.js). The answers live in the address, so Back, a reload
 // and a shared link all work; only the home state is kept, with the planner's hunter.
 import { esc, fmtDate, fmtNum, initHeader, readJSONAttr } from './lib.js';
-import { BIG_GAME_GROUPS, emptyFilters, filtersToParams, nextDeadline, pointsProblem } from './finder-core.js';
+import { BIG_GAME_GROUPS, emptyFilters, filtersToParams, nextDeadline, numberText, pointsProblem, sexWords } from './finder-core.js';
 import { createHunterStore } from './finder-hunter.js';
-import { US_STATES } from './western-plan-lib.js';
+import { LOCAL_SETTINGS, US_STATES } from './western-plan-lib.js';
+import { LOCAL_STATES } from './my-hunter.js';
 import { dollars } from './costs.js';
 import { todayIso } from './my-hunter-ui.js';
 import { hrefOf, loadCosts, loadState, searchCtx } from './search-data.js';
@@ -13,6 +14,7 @@ import { licenseLabel, sharedBalance } from './point-types.js';
 import { closedTo, pointsFor, systemOf } from './finder-fit.js';
 import { getYoursFor } from './points-links.js';
 import { planYears } from './start-years.js';
+import { drawYearChart, glanceChart, yearCostChart, yearParts } from './start-charts.js';
 import { SPANS, addOn, bandOf, forAnyone, needsCombination, affords, answersQuery, emptyAnswers, lifetime, plansIn, readAnswers, sortHunts } from './start-core.js';
 
 const root = document.getElementById('start');
@@ -30,6 +32,14 @@ const TOP = 5;
 const PICKS = 8;
 const PLAN_YEARS = 20;
 const EVERY = { 1: 'Every year', 2: 'Every 2 years', 3: 'Every 3 years', 5: 'Every 5 years' };
+/** The states followed, for the planner and the dashboard, which each keep their own list in this browser. */
+function keepStates(slugs) {
+  try {
+    const was = JSON.parse(localStorage.getItem(LOCAL_SETTINGS) || 'null');
+    localStorage.setItem(LOCAL_SETTINGS, JSON.stringify({ ...(was || {}), states: slugs }));
+    localStorage.setItem(LOCAL_STATES, JSON.stringify(slugs));
+  } catch { /* storage blocked: the answers stay in the address */ }
+}
 const K_PASS = 'hp_start_passed'; // hunts this visitor passed on: { key: code }
 const K_SEED = 'hp_start_seed'; // this browser's own number, so two hunters alike aren't both sent to the same hunts
 
@@ -137,7 +147,7 @@ function init() {
     const label = ({ sys, groups }) => (sharedBalance(sys.id) || {}).label || licenseLabel(sys.id, sys.species) || (sys.species ? cap(sys.species) : cap([...groups].join(', ')));
     return `${[...by].map(([slug, at]) => {
       const names = [...at.values()].map(label);
-      return `<details class="st-pts"${by.size < 4 || [...at.values()].some((x) => x.v !== null) ? ' open' : ''}><summary>${esc(bySlug[slug].name)}</summary><div class="st-grid">${[...at].map(([key, x], i) => `<label class="st-pt"><span>${esc(names.indexOf(names[i]) === names.lastIndexOf(names[i]) ? names[i] : `${names[i]}: ${x.sys.name}`)}</span><input type="text" inputmode="decimal" maxlength="5" name="${esc(key)}" value="${x.v ?? ''}" placeholder="0"></label>`).join('')}</div></details>`;
+      return `<details class="st-pts"${by.size < 4 || [...at.values()].some((x) => x.v !== null) ? ' open' : ''}><summary>${esc(bySlug[slug].name)}</summary><div class="st-grid">${[...at].map(([key, x], i) => `<label class="st-pt"><span>${esc(names.indexOf(names[i]) === names.lastIndexOf(names[i]) ? names[i] : `${names[i]}: ${bySlug[slug].kinds?.[x.sys.id] || x.sys.name}`)}</span><input type="text" inputmode="decimal" maxlength="5" name="${esc(key)}" value="${x.v ?? ''}" placeholder="0"></label>`).join('')}</div></details>`;
     }).join('')}<p class="small">Not sure? ${getYoursFor()} These are kept with <a href="/points/">My Points</a>.</p>`;
   }
 
@@ -146,7 +156,20 @@ function init() {
   const wants = () => Object.fromEntries(Object.entries({ ...w, every: every > 1 ? String(every) : '' }).filter(([, v]) => v));
   const go = (extra, replace = false) => { history[replace ? 'replaceState' : 'pushState'](null, '', query(extra)); route(true); };
 
+  // The address left behind keeps the answers just given, so the browser's own Back finds them.
+  const stay = () => history.replaceState(null, '', query({ ...wants(), step: String(step + 1) }));
+  /** The answers the other steps ask for too, kept where My Points, the planner, the budget and the dashboard look. */
+  const keepAnswers = (done) => {
+    const prefs = {};
+    if (a.species.length) prefs.species = a.species;
+    if (a.states.length) prefs.states = a.states.map((s) => bySlug[s].abbr);
+    if (a.budget || done) prefs.budget = a.budget;
+    if (a.states.length) keepStates(a.states);
+    return store.save(Object.keys(prefs).length ? { prefs } : {});
+  };
+
   async function drawStep(focus) {
+    document.body.classList.add('st-asking');
     const s = STEPS[step];
     if (s.wait) {
       const mine = run;
@@ -170,8 +193,10 @@ function init() {
       if (bad) (form.elements.namedItem('own') || [...form.querySelectorAll('.st-pt input')].find((x) => pointsProblem(x.value.trim())) || form).focus();
       return !bad;
     };
-    form.addEventListener('submit', (e) => { e.preventDefault(); if (read()) go({ ...wants(), ...(step === STEPS.length - 1 ? { show: '1' } : { step: String(step + 2) }) }); });
-    form.querySelector('[data-skip]').addEventListener('click', () => { if (read()) go({ show: '1', ...wants() }); });
+    // The points are kept before the plans are worked out from them.
+    const leave = async (extra) => { if (!read()) return; const mine = run; stay(); await keepAnswers(step === STEPS.length - 1); if (mine === run) go({ ...wants(), ...extra }); };
+    form.addEventListener('submit', (e) => { e.preventDefault(); leave(step === STEPS.length - 1 ? { show: '1' } : { step: String(step + 2) }); });
+    form.querySelector('[data-skip]').addEventListener('click', () => leave({ show: '1' }));
     if (step) form.querySelector('[data-back]').addEventListener('click', () => go({ ...wants(), step: String(step) }));
     const own = form.elements.namedItem('own');
     if (own) own.addEventListener('input', () => { form.querySelector('[value="own"]').checked = true; });
@@ -187,9 +212,18 @@ function init() {
     [2, a.home ? `Live in ${(US_STATES.find(([c]) => c === a.home) || [])[1]}` : 'Nonresident everywhere'],
     [3, pointsSaid()],
     [4, a.budget ? `Up to ${dollars(a.budget)} a year` : 'No spending limit'],
+    [5, a.when ? WHEN[a.when][0] : 'All three plans'],
   ];
 
-  const pointsSaid = () => { const who = store.read(); const n = Object.values(who.held).filter((v) => Number(v) > 0).length; return !n && Number(who.pts) > 0 ? `${plural(Number(who.pts), 'point')} in every state` : n ? `Points entered: ${n}` : 'No points entered'; };
+  /** "Points in Colorado and Utah": the states with a point of this hunter's, not how many boxes were filled. */
+  const pointsSaid = () => {
+    const who = store.read();
+    if (!pickedStates().some((s) => bySlug[s].hasPoints)) return 'No points in these states';
+    const st = new Set(Object.entries(who.held).filter(([, v]) => Number(v) > 0).map(([k]) => k.split('~')[0].toUpperCase()));
+    const mine = pickedStates().filter((s) => st.has(bySlug[s].abbr)).map((s) => bySlug[s].name);
+    if (mine.length) return mine.length > 3 ? `Points in ${mine.length} states` : `Points in ${mine.join(', ')}`;
+    return Number(who.pts) > 0 ? `${plural(Number(who.pts), 'point')} in every state` : 'No points entered';
+  };
 
   /** The hunts and prices of these states, kept for the page's life. */
   const load = (slugs) => Promise.all(slugs.map(async (s) => {
@@ -199,6 +233,7 @@ function init() {
   }));
 
   async function drawResults(focus) {
+    document.body.classList.remove('st-asking');
     const mine = ++run;
     root.innerHTML = `<div class="st-said"><h2 tabindex="-1">Your plans</h2><div class="st-chips">${said().map(([i, t]) => `<button type="button" class="st-chip" data-step="${i}"><span class="visually-hidden">Change: </span>${esc(t)}</button>`).join('')}</div><p class="small">Press an answer to change it.</p></div>
       <div class="st-out" aria-live="polite"><p class="st-wait">Loading ${plural(pickedStates().length, 'state')}…</p></div>`;
@@ -230,14 +265,14 @@ function init() {
       ${!table ? '<p class="hf-notice hf-notice-error">The yearly point prices could not be loaded, so points plans have no cost below. Reload the page to try again.</p>' : ''}
       <section class="st-picks" aria-labelledby="st-picks-h"></section>
       <section class="st-picks st-twenty" aria-labelledby="st-twenty-h"></section>
-      <h3 class="st-plans-h">Your short, medium and long plans</h3>
-      ${['short', 'medium', 'long'].map((b) => `<details class="st-band" data-band="${b}"${!a.when || a.when === b ? ' open' : ''}><summary><h3>${esc(HEAD[b][0])}</h3><p>${esc(HEAD[b][1])}</p></summary><div class="st-body"></div></details>`).join('')}
+      <h3 class="st-plans-h">${model.plans.length ? 'Your short, medium and long plans' : 'Every hunt you can go for now'}</h3>
+      ${['short', 'medium', 'long'].filter((b) => b === 'short' || model.plans.length).map((b) => `<details class="st-band" data-band="${b}"${!a.when || a.when === b ? ' open' : ''}><summary><h3>${esc(HEAD[b][0])}</h3><p>${esc(HEAD[b][1])}</p></summary><div class="st-body"></div></details>`).join('')}
       <div class="st-notes">${notes()}</div>`;
     const again = root.querySelector('[data-again]');
     if (again) again.addEventListener('click', () => drawResults(true));
     drawPicks();
     drawYears();
-    for (const b of ['short', 'medium', 'long']) drawBand(b);
+    for (const b of ['short', 'medium', 'long']) if (root.querySelector(`[data-band="${b}"]`)) drawBand(b);
   }
 
   const notes = () => `<h3>How these are worked out</h3><ul>
@@ -264,8 +299,8 @@ function init() {
     const body = part('open', 'No drawing', 'Buy the license and tag and go. Some have a limited number of tags or a sale date, so check the hunt page.')
       + part('random', 'Random draw, no points', 'Everyone has the same chance every year, so you could draw the first time or wait a long time.')
       + (soon.length ? `<h4>Points that fill up fast</h4><p class="small">The state caps these points, so there is no long wait to plan for.</p><ul class="st-plans">${soon.map((p) => planRow(p, 'short', p.cap + 1)).join('')}</ul>` : '')
-      + (reach.length ? `<h4>Points hunts within 4 years</h4><p class="small">${reachWords()}</p><ul class="st-rows">${reach.map((p) => `<li><div class="st-main"><b>${esc(nameOf(p))}</b>${reachList(p, 'short')}</div></li>`).join('')}</ul>` : model.pro.length ? '' : lock('which points hunts you could reach in 4 years'));
-    return (body || '<p class="st-none">No hunts without points match your answers.</p>') + overNote('short', model.now.length - ok.length);
+      + (reach.length ? `<h4>Points hunts within 4 years</h4><p class="small">${reachWords()}</p><ul class="st-rows">${reach.map((p) => `<li><div class="st-main"><b>${esc(nameOf(p))}</b>${reachList(p, 'short')}</div></li>`).join('')}</ul>` : '');
+    return (body || '<p class="st-none">No hunts without points match your answers.</p>') + (!reach.length && !model.pro.length && model.plans.length ? lock('which points hunts you could reach in 4 years') : '') + overNote('short', model.now.length - ok.length);
   }
 
   /* ----------------------------------------------------- suggestions -- */
@@ -283,14 +318,20 @@ function init() {
     const said = levelWords(r.fit, r.held) + (needsCombination(r.F, r.res, r.plan && r.plan.sys) ? '. Nonresidents must draw the combination license first, in a drawing with its own points' : '');
     return said ? `${said}${r.fit.years ? `. ${plural(r.fit.years, 'more year')} of points` : ''}` : r.fit.pct !== null && r.held !== null ? `${r.fit.pct}% drew at ${plural(r.held, 'point')} last time` : 'HuntPlan has no draw result that shows the points this takes';
   }
+  /** A hunt's place in a list: the agency's own number when it prints one, then the state, the animal, buck or doe, and the name. */
+  const headOf = (F) => {
+    const words = `${bySlug[F.slug].name} ${F.group}${sexWords(F) ? `, ${sexWords(F)}` : ''}${!F.name || F.name === F.code ? '' : `: ${F.name}`}`;
+    return F.no ? `<a class="hp-code" href="${esc(hrefOf(F))}">${esc(F.no)}</a> <b>${esc(words)}</b>` : `<a class="st-name" href="${esc(hrefOf(F))}">${esc(words)}</a> <span class="st-row-no">${esc(numberText(F))}</span>`;
+  };
+  const sayOf = (F) => F.no || F.name;
   function pickRow(r) {
     const { F } = r;
     const t = r.trophy || trophyOf(F, r.P, r.res);
     const next = nextDeadline(F, r.res, today);
     const facts = [successOf(r.P) !== null ? `<b>${successOf(r.P)}%</b> success` : '', t ? esc(t.words) : '', publicOf(r.P) !== null ? `<b>${publicOf(r.P)}%</b> public land` : '', F.tags.total !== null ? plural(F.tags.total, 'tag') : '', next ? `Apply by ${esc(fmtDate(next.close))}` : ''].filter(Boolean);
-    return `<li><div class="st-main"><a class="hp-code" href="${esc(hrefOf(F))}">${esc(F.code)}</a> <b>${esc(bySlug[F.slug].name)} ${esc(F.group)}${F.name === F.code ? '' : `: ${esc(F.name)}`}</b><span class="st-sub">${esc([units(F), F.weaponText && cap(F.weaponText)].filter(Boolean).join('. '))}</span><span class="st-why">${esc(drawWords(r))}.</span><span class="st-figs">${facts.map((x) => `<span>${x}</span>`).join('')}</span></div><div class="st-cost"><b>${r.total === null ? 'Price not listed' : esc(dollars(r.total))}</b><span>${r.total === null ? '' : 'the year you hunt'}</span>${passButton(F)}</div></li>`;
+    return `<li><div class="st-main">${headOf(F)}<span class="st-sub">${esc([units(F), F.weaponText && cap(F.weaponText)].filter(Boolean).join('. '))}</span><span class="st-why">${esc(drawWords(r))}.</span><span class="st-figs">${facts.map((x) => `<span>${x}</span>`).join('')}</span></div><div class="st-cost"><b>${r.total === null ? 'Price not listed' : esc(dollars(r.total))}</b><span>${r.total === null ? '' : 'the year you hunt'}</span>${passButton(F)}</div></li>`;
   }
-  const passButton = (F) => `<button type="button" class="hp-link-btn st-pass" data-pass="${esc(F.key)}" data-code="${esc(F.code)}">Not for me<span class="visually-hidden">: ${esc(F.code)}</span></button>`;
+  const passButton = (F) => `<button type="button" class="hp-link-btn st-pass" data-pass="${esc(F.key)}" data-code="${esc(F.code)}">Not for me<span class="visually-hidden">: ${esc(sayOf(F))}</span></button>`;
   /** The hunts not passed on. */
   const left = () => picks.filter((r) => !passed.has(r.F.key));
   const pickList = (key, found) => `<ul class="st-rows">${found.rows.slice(0, more[key]).map(pickRow).join('')}</ul>${found.rows.length > more[key] ? `<p class="st-over"><button type="button" class="btn btn-sm hp-btn-quiet" data-more="${key}">Show ${Math.min(PICKS, found.rows.length - more[key])} more of ${fmtNum(found.rows.length)}</button></p>` : ''}${found.over ? `<p class="small">${plural(found.over, 'hunt is', 'hunts are')} left out because the year you hunt costs more than ${esc(dollars(a.budget))}.</p>` : ''}`;
@@ -319,7 +360,7 @@ function init() {
     const entered = picks.some((r) => r.held > 0);
     const locked = pickedStates().filter((s) => bySlug[s].hasPoints && !model.pro.includes(s) && picks.some((r) => r.F.slug === s && r.held > 0));
     let out = '<h3 id="st-picks-h">Hunts for you</h3>';
-    if (some) out += `<h4>Near your points</h4><p class="small">These came down to within a few points of yours in the last draw. Press a hunt code to check it out. The next draw can take more.</p>${pickList('near', near)}`;
+    if (some) out += `<h4>Near your points</h4><p class="small">These came down to within a few points of yours in the last draw. Press a hunt to check it out. The next draw can take more.</p>${pickList('near', near)}`;
     if (locked.length) out += lock(`which ${esc(locked.map((s) => bySlug[s].name).join(', '))} hunts are near your points`);
     let found = null;
     if (w.want) {
@@ -327,10 +368,10 @@ function init() {
       found = fittingHunts(picks, w, opt);
       if (!found.rows.length && a.when) { found = { ...fittingHunts(picks, w, { ...opt, when: '' }), wide: true }; }
     }
-    const intro = some ? '' : `<p>${!entered ? 'You have no points entered for these hunts' : locked.length && !model.pro.length ? 'Tell us what matters to you' : near.over ? 'The hunts near your points are over your budget' : 'No hunt here came down close to your points in the last draw'}. Answer these and get hunts that fit.</p>`;
+    const intro = some ? '' : `<p>${!model.plans.length ? 'These hunts are not drawn by points' : !entered ? 'You have no points entered for these hunts' : locked.length && !model.pro.length ? 'Tell us what matters to you' : near.over ? 'The hunts near your points are over your budget' : 'No hunt here came down close to your points in the last draw'}. Answer these and get hunts that fit.</p>`;
     const head = found ? `<h4 tabindex="-1" data-fit>Hunts that fit: ${esc(WANTS[w.want][0].toLowerCase())}</h4>` : '';
     const states2 = model.pro.length && model.pro.length < pickedStates().length && WANTS[w.want || 'success'][2] ? `<p class="small">Uses the states in your Pro plan: ${esc(model.pro.map((s) => bySlug[s].name).join(', '))}.</p>` : '';
-    const list = !found ? '' : found.rows.length ? `${found.wide ? '<p class="small">Nothing fits in the years you picked, so these are from every plan.</p>' : ''}${w.want === 'trophy' ? '<p class="small">Agencies report this in different ways: antler or horn size, males per 100 females, or a quality label. So each hunt is ranked inside its own state.</p>' : ''}${pickList('fit', found)}` : `<p class="st-none">${found.blank && !found.over ? 'No hunt here has the figures you asked for. Pick something else that matters, or more states.' : 'No hunts fit all of that. Try “Any area” or “Any” success rate.'}${found.over ? ` ${plural(found.over, 'hunt fits', 'hunts fit')} but cost more than ${esc(dollars(a.budget))}.` : ''}</p>`;
+    const list = !found ? '' : found.rows.length ? `${found.wide ? '<p class="small">Nothing fits in the years you picked, so these are from every plan.</p>' : ''}${w.want === 'trophy' ? '<p class="small">Agencies report this in different ways: antler or horn size, males per 100 females, or a quality label. So each hunt is ranked inside its own state.</p>' : ''}${pickList('fit', found)}` : `<p class="st-none">${found.blank && !found.over ? 'No hunt here has the figures you asked for. Pick something else that matters, or more states.' : `No hunts fit all of that.${w.area || w.rate ? ` Try ${[w.area && '“Any area”', w.rate && '“Any” success rate'].filter(Boolean).join(' or ')}.` : ''}`}${found.over ? ` ${plural(found.over, 'hunt fits', 'hunts fit')} but cost more than ${esc(dollars(a.budget))}.` : ''}</p>`;
     const blank = found && found.blank ? `<p class="small">${plural(found.blank, 'more hunt has', 'more hunts have')} no figure for this from the agency, or too few hunters to go by.</p>` : '';
     out += `${intro}<details class="st-ask"${some || found ? '' : ' open'}><summary>${found ? 'Change what matters to you' : some ? 'Want something else? Tell us what matters to you' : 'What matters to you'}</summary>${wantForm()}</details>${head}${found ? states2 : ''}${list}${blank}`;
     el.innerHTML = out;
@@ -346,6 +387,13 @@ function init() {
   }
 
   /* ---------------------------------------------- the next 20 years -- */
+
+  /** Why no year has a hunt, and what would change it. */
+  const noYears = (Y) => {
+    const tips = [a.budget && 'a higher budget', a.states.length && 'more states', w.area && '“Any area”', w.rate && '“Any” success rate'].filter(Boolean);
+    const why = Y.rows.some((y) => y.shot) ? 'No hunt here is sure enough to plan a year on. Fewer than half drew in each random draw, and any hunt with no drawing is on private land or over your budget.' : 'No hunt here is sure enough to plan a year on.';
+    return `${why}${tips.length ? ` Try ${tips.join(', or ')}.` : ''}`;
+  };
 
   function drawYears(focus = '') {
     const el = root.querySelector('.st-twenty');
@@ -368,11 +416,12 @@ function init() {
       before = names;
       return names ? `<span class="st-sub">${same ? 'Buy the same points as the year before' : `Buy points: ${esc(names)}`}</span>` : '';
     };
-    const shot = (r, cost) => (r ? `<span class="st-sub">Long shot to add: <a href="${esc(hrefOf(r.F))}">${esc(r.F.code)}</a> ${esc(bySlug[r.F.slug].name)} ${esc(r.F.group)}. ${esc(shotOdds(r.fit))}. ${esc(dollars(cost))} if you don’t draw${r.F.slug === 'washington' ? '. WDFW prints no refund' : ''}</span>` : '');
+    const shot = (r, cost) => (r ? `<span class="st-sub">Long shot to add: <a href="${esc(hrefOf(r.F))}">${esc(sayOf(r.F))}</a> ${esc(bySlug[r.F.slug].name)} ${esc([r.F.group, sexWords(r.F)].filter(Boolean).join(', '))}. ${esc(shotOdds(r.fit))}. ${esc(dollars(cost))} if you don’t draw${r.F.slug === 'washington' ? '. WDFW prints no refund' : ''}</span>` : '');
     const row = (y) => {
       const r = y.hunt;
-      const main = r ? `<a class="hp-code" href="${esc(hrefOf(r.F))}">${esc(r.F.code)}</a> <b>${esc(bySlug[r.F.slug].name)} ${esc(r.F.group)}${r.F.name === r.F.code ? '' : `: ${esc(r.F.name)}`}</b><span class="st-sub">${[`<b>${esc(animalOf(r.F) || 'The agency’s list doesn’t say which sex')}</b>`, ...[units(r.F), r.F.weaponText && cap(r.F.weaponText)].filter(Boolean).map(esc)].join('. ')}</span>${y.again === null ? '' : `<span class="st-sub">Same hunt as ${first + y.again}. Nothing new fits this year.</span>`}<span class="st-why">${esc(why(y))}.</span><span class="st-figs">${figs(r).map((x) => `<span>${x}</span>`).join('')}</span>` : `<b>${y.build.length ? 'Build points' : every > 1 && y.t % every ? 'Year off' : 'Open year'}</b>${y.build.length || (every > 1 && y.t % every) ? '' : '<span class="st-sub">No other hunt here fits your answers this year.</span>'}`;
-      return `<li><div class="st-yr"><b>${first + y.t}</b><span>Year ${y.t + 1}</span></div><div class="st-main">${main}${build(y.build)}${shot(y.shot, y.shotCost)}</div><div class="st-cost"><b>${esc(dollars(y.cost))}</b><span>this year</span>${r ? passButton(r.F) : ''}</div></li>`;
+      const main = r ? `${headOf(r.F)}<span class="st-sub">${[`<b>${esc(animalOf(r.F) || 'The agency’s list doesn’t say which sex')}</b>`, ...[units(r.F), r.F.weaponText && cap(r.F.weaponText)].filter(Boolean).map(esc)].join('. ')}</span>${y.again === null ? '' : `<span class="st-sub">Same hunt as ${first + y.again}. Nothing new fits this year.</span>`}<span class="st-why">${esc(why(y))}.</span><span class="st-figs">${figs(r).map((x) => `<span>${x}</span>`).join('')}</span>` : `<b>${y.build.length ? 'Build points' : every > 1 && y.t % every ? 'Year off' : 'Open year'}</b>${y.build.length || (every > 1 && y.t % every) ? '' : `<span class="st-sub">${pro ? 'No hunt that fits your answers is open to you this year. Add a state, or raise the yearly amount.' : 'No hunt without a drawing fits this year. See the random draws below, or add a state.'}</span>`}`;
+      const part = yearParts(y);
+      return `<li id="yr-${first + y.t}" tabindex="-1"><div class="st-yr"><b>${first + y.t}</b><span>Year ${y.t + 1}</span></div><div class="st-main">${main}${build(y.build)}${shot(y.shot, y.shotCost)}</div><div class="st-cost"><b>${esc(dollars(y.cost))}</b><span>${part.hunt && part.points ? `${esc(dollars(part.hunt))} hunt + ${esc(dollars(part.points))} points` : `in ${first + y.t}`}</span>${r ? passButton(r.F) : ''}</div></li>`;
     };
     const head = `<h3 id="st-twenty-h" tabindex="-1">Your next ${PLAN_YEARS} years</h3><p>Made from your points, budget, home state and what matters to you. A hunt comes up again only in a year when nothing new fits, and says so.</p>
       <div class="st-tools"><label for="st-every">How often do you want to hunt?</label><select id="st-every">${Object.entries(EVERY).map(([v, t]) => `<option value="${v}"${Number(v) === every ? ' selected' : ''}>${t}</option>`).join('')}</select><button type="button" class="btn btn-sm hp-btn-quiet" data-mix>Show me a different plan</button></div>`;
@@ -381,8 +430,8 @@ function init() {
     const montana = pro && a.home !== 'MT' && model.plans.some((p) => p.slug === 'montana' && needsCombination(p.hunts[0], p.res, p.sys)) ? '<p class="small">Montana’s deer and elk permits aren’t placed in a year for nonresidents: the combination license has to be drawn first, and that uses its own points.</p>' : '';
     const colorado = Y.rows.some((y) => first + y.t >= 2028 && y.points !== null && y.hunt.F.slug === 'colorado') ? '<p class="small"><b>Colorado changes its draw in 2028:</b> part of the licenses will no longer go by preference points alone, so its years after that are the least certain here.</p>' : '';
     const none = pickedStates().includes('washington') && model.pro.includes('washington') ? '<p class="small">Washington prints last year’s permits and applications, not the points each hunt took. So its points hunts are only long shots here.</p>' : '';
-    el.innerHTML = `${head}${pro ? '' : lock('points hunts in your plan, placed in the year your points reach them')}${pro ? '' : '<p class="small">Without Pro, this plan uses hunts with no drawing.</p>'}${some}${none}${montana}${colorado}
-      ${Y.hunts ? `<p class="st-total"><b>${plural(Y.hunts, 'hunt')}</b> in <b>${plural(Y.states, 'state')}</b> for <b>${esc(dollars(Y.total))}</b> over ${PLAN_YEARS} years, long shots not counted.</p><ol class="st-rows st-year-list">${Y.rows.map(row).join('')}</ol>` : '<p class="st-none">No hunts here fit your answers. Try a higher budget, more states or “Any area”.</p>'}${back}
+    el.innerHTML = `${head}${pro ? '' : lock(model.plans.length ? 'points hunts in your plan, placed in the year your points reach them' : 'draw chances, so random draws can go in your plan')}${pro ? '' : '<p class="small">Without Pro, this plan uses hunts with no drawing.</p>'}${some}${none}${montana}${colorado}
+      ${Y.hunts ? `<p class="st-total"><b>${plural(Y.hunts, 'hunt')}</b> in <b>${plural(Y.states, 'state')}</b> for <b>${esc(dollars(Y.total))}</b> over ${PLAN_YEARS} years, long shots not counted.</p>${glanceChart(Y.rows, { first, nameOf: (s) => bySlug[s].name })}${yearCostChart(Y.rows, { first, budget: a.budget })}<h4>Year by year</h4><ol class="st-rows st-year-list">${Y.rows.map(row).join('')}</ol>` : `<p class="st-none">${noYears(Y)}</p>${Y.rows.some((y) => y.shot) ? `<h4>Long shots to try</h4><ul class="st-hits">${Y.rows.filter((y) => y.shot).slice(0, PICKS).map((y) => `<li>${shot(y.shot).replace('Long shot to add: ', '')}</li>`).join('')}</ul>` : ''}`}${back}
       <p class="small">This is a plan, not a promise. Prices are today’s. ${climb ? `<b>Points are an estimate:</b> each hunt starts at its last draw and rises by how fast that state’s levels climbed from ${climb.from} to ${climb.to}. When HuntPlan tested this on ${fmtNum(climb.test.climb[1].hunts + climb.test.climb[2].hunts)} past hunts that took 7 points or more, it was off by about ${((climb.test.climb[1].off * climb.test.climb[1].hunts + climb.test.climb[2].off * climb.test.climb[2].hunts) / (climb.test.climb[1].hunts + climb.test.climb[2].hunts)).toFixed(1)} points after two years, so a far-off year can move a lot.` : 'It uses the last draw, and many hunts take more points over time.'} Come back after each year’s draw, update your points and it is worked out again. Private-land-only hunts are left out. Check each year in the <a href="/plan/">Application Planner</a> before you apply.</p>`;
     if (focus) (el.querySelector(focus) || el.querySelector('h3')).focus({ preventScroll: focus !== 'h3' });
   }
@@ -411,7 +460,7 @@ function init() {
   function reachList(p, band) {
     const hits = p.bands[band];
     if (!hits.length) return p.bands.unknown.length === p.hunts.length ? '' : '<span class="st-sub">None of the hunts with a year fall here.</span>';
-    return `<span class="st-sub">${plural(hits.length, 'hunt')} of ${fmtNum(p.hunts.length)}${hits.length > TOP ? `, starting with these` : ''}:</span><ul class="st-hits">${hits.slice(0, TOP).map((x) => `<li><a href="${esc(hrefOf(x.F))}">${esc(x.F.name)}, ${x.F.units.length && x.F.units.length < 4 ? `unit ${esc(x.F.units.join(', '))}` : esc(x.F.code)}</a> ${x.years === 0 ? 'now' : `in ${plural(x.years, 'year')}`}</li>`).join('')}</ul>`;
+    return `<span class="st-sub">${plural(hits.length, 'hunt')} of ${fmtNum(p.hunts.length)}${hits.length > TOP ? `, starting with these` : ''}:</span><ul class="st-hits">${hits.slice(0, TOP).map((x) => `<li><a href="${esc(hrefOf(x.F))}">${esc(x.F.name)}, ${esc([sexWords(x.F), x.F.units.length && x.F.units.length < 4 && !x.F.name.includes(x.F.units.join(', ')) ? `unit ${x.F.units.join(', ')}` : '', x.F.no && x.F.no !== x.F.name ? `hunt ${x.F.no}` : ''].filter(Boolean).join(', '))}</a> ${x.years === 0 ? 'now' : `in ${plural(x.years, 'year')}`}</li>`).join('')}</ul>`;
   }
 
   function planRow(p, band, n) {
@@ -430,7 +479,7 @@ function init() {
         ${p.prices.length > 1 ? `<label class="st-which">Which hunt price?<select data-price="${esc(id)}">${p.prices.map((x, i) => `<option value="${i}"${x === at ? ' selected' : ''}>${x.total === null ? 'Price not listed' : `${esc(dollars(x.total))} in the year you draw`} (${plural(x.n, 'hunt')})</option>`).join('')}</select></label>` : ''}
         <table class="cost-table"><caption class="visually-hidden">${esc(nameOf(p))}: cost over ${n} years</caption><thead><tr><th scope="col">What you pay</th><th scope="col">Times</th><th scope="col">Total</th></tr></thead><tbody>${L.rows.map((r) => `<tr><th scope="row">${esc(r.name)}<span class="cost-sub">${r.each === null ? 'Price not known' : `${esc(dollars(r.each))} each`}</span></th><td>${r.times}</td><td>${r.sum === null ? 'Not known' : esc(dollars(r.sum))}</td></tr>`).join('')}<tr class="cost-sum"><th scope="row">All ${n} years</th><td></td><td>${L.total === null ? 'Not known' : esc(dollars(L.total))}</td></tr></tbody></table>
         ${L.missing ? `<p class="small">${esc(L.missing)}</p>` : ''}
-        ${steps.length ? `<p class="st-steps"><span>Draw in year:</span>${steps.map((y) => `<span><b>${y}</b> ${esc(L.draw === null ? 'not known' : dollars(lifetime(p.waiting, final, y).total))}</span>`).join('')}</p>` : ''}
+        ${steps.length ? drawYearChart(steps.map((y) => [y, L.draw === null ? null : lifetime(p.waiting, final, y).total])) : ''}
         ${band === 'short' ? '' : p.bands ? `<div class="st-reach"><b>${band === 'long' ? 'Hunts that took 11 years or more' : 'Hunts that took 5 to 10 years'}</b>${reachList(p, band)}${p.bands.unknown.length ? `<span class="st-sub">No year can be given for ${plural(p.bands.unknown.length, 'hunt')}: HuntPlan has no draw result that shows a point level where half drew.</span>` : ''}</div>` : lock('which hunts your points reach, and in how many years')}
         <ul class="st-facts"><li>${esc(bySlug[p.slug].rule)} ${luck}</li>${rule.lose ? `<li>${esc(rule.lose)}</li>` : ''}${p.cap ? `<li>You can hold ${p.cap} of these points at most.</li>` : ''}${add !== null ? `<li>Already paying for another animal in ${esc(bySlug[p.slug].name)}? This one adds ${esc(dollars(add))} a year, because the license is shared.</li>` : ''}${rule.note ? `<li>${esc(rule.note)}</li>` : ''}</ul>
         ${src.length ? `<details class="cost-src"><summary>Where these prices are printed</summary><ul class="source-list">${src.map((s) => `<li>${/^https?:/.test(s.url || '') ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.title || s.url)}</a>` : esc(s.title || '')}${s.page != null ? ` · page ${esc(s.page)}` : ''}<br><span class="small">“${esc(s.quote || '')}”</span></li>`).join('')}</ul></details>` : ''}
@@ -503,9 +552,19 @@ function init() {
 
   /* --------------------------------------------------------- address -- */
 
+  /** A fresh visit starts with what this hunter answered before, here or on another page. Every answer can be changed. */
+  function prefill() {
+    const prefs = (store.profile() || {}).preferences || {};
+    const st = ((prefs.travel || {}).states || []);
+    a.states = states.filter((s) => st.includes(s.abbr)).map((s) => s.slug);
+    a.species = (Array.isArray(prefs.species) ? prefs.species : []).filter((g) => animals().includes(g));
+    a.budget = Number.isInteger(prefs.budget_per_year) && prefs.budget_per_year > 0 ? prefs.budget_per_year : null;
+  }
+
   function route(focus) {
     const q = new URLSearchParams(location.search);
     a = readAnswers(q, known);
+    if (!q.toString()) prefill();
     w = readWants(q);
     every = Object.hasOwn(EVERY, q.get('every') || '') ? Number(q.get('every')) : 1;
     if (!a.home && !q.get('step')) a.home = known.homes.includes(savedHome()) ? savedHome() : '';
@@ -519,5 +578,15 @@ function init() {
   window.addEventListener('popstate', () => route(false));
   route(false);
   // Signed in: the account's home state and points are the newer ones.
-  store.account().then((who) => { if (who && new URLSearchParams(location.search).get('show') === '1') route(false); });
+  store.account().then((who) => { const q = new URLSearchParams(location.search); if (who && (q.get('show') === '1' || !q.toString())) route(false); });
+  root.addEventListener('click', (e) => {
+    const mark = e.target.closest('.gl-hunt');
+    if (!mark) return;
+    e.preventDefault(); // the address keeps the answers
+    const li = root.querySelector(mark.getAttribute('href'));
+    root.querySelectorAll('.is-here').forEach((x) => x.classList.remove('is-here'));
+    li.classList.add('is-here');
+    li.focus({ preventScroll: true });
+    li.scrollIntoView({ block: 'start' });
+  });
 }

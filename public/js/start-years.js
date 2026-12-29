@@ -264,7 +264,9 @@ function schedule(all, { years = 20, every = 1, budget = null, w = {}, seed = 1,
             // A second time only when nothing new fits, and not two years running for a drawn hunt.
             if (repeat ? !when.has(tag) || heldTags.has(tag) || (r.way !== 'open' && t - when.get(tag) < 2) : used.has(tag)) continue;
             const kind = sameKind(r);
-            if ((barred.get(waitKey(r)) || 0) > t || [...slots].some(([y, x]) => y > t && waitKey(x) === waitKey(r) && y < bar(r, t))) continue;
+            // Idaho's one-year wait is for its limited hunts: a general tag can still be bought.
+            const free = r.F.slug === 'idaho' && r.way === 'open' && barred.get(waitKey(r)) !== Infinity;
+            if ((!free && (barred.get(waitKey(r)) || 0) > t) || [...slots].some(([y, x]) => y > t && waitKey(x) === waitKey(r) && y < bar(r, t))) continue;
             let use = 0;
             if (r.way === 'points') {
               const x = r.plan && tracks.get(balanceOf(r.plan));

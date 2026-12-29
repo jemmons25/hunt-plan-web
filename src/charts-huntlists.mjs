@@ -138,7 +138,7 @@ export const unitAttr = (units) => {
 /** Attribute for a tags cell, only where the printed text isn't itself the number to sort by. */
 export const tagAttr = (f, text) => (f.tagKey === null || String(f.tagKey) === String(text).replace(/,/g, '') ? '' : ` data-t="${f.tagKey}"`);
 
-const HEADS = { h: 'Hunt', n: 'Name', p: 'Species', w: 'Weapon', s: 'Season', t: 'Tags', y: 'Year' };
+const HEADS = { h: 'Hunt number', n: 'Name', p: 'Species', w: 'Weapon', s: 'Season', t: 'Tags', y: 'Year' };
 /** Table head. cols: keys of HEADS; `labels` renames a column. */
 export const listHead = (cols, labels = {}) =>
   `<thead><tr>${cols.map((c) => `<th scope="col" data-k="${c}">${esc(labels[c] || HEADS[c])}</th>`).join('')}</tr></thead>`;

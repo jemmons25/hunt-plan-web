@@ -59,7 +59,7 @@ export function mergeParts(group, pubDocs, paidDocs) {
 export function huntHref(slug, meta, recordId) {
   const code = meta && meta.codes ? meta.codes[recordId] : null;
   if (!code) return null;
-  if (meta.huntPages === false) return `/${slug}/hunts/`;
+  if (meta.huntPages === false && meta.slug !== 'idaho') return `/${slug}/hunts/`;
   return `/${slug}/hunts/${encodeURIComponent(code)}/`;
 }
 
@@ -307,6 +307,11 @@ export function readyBundle(bundle) {
     if (ids && !Array.isArray(ids)) h.features = { ...h.features, cost_ids: Object.fromEntries(Object.entries(ids).map(([k, v]) => [k, Array.isArray(v) ? applied(once(v)) : v])) };
   }
   if (bundle.planner) bundle.planner = { ...bundle.planner, costs };
+  // A step some hunts alone need ("Camp Navajo hunts (note 5)") says so first: the engine passes on its words only.
+  for (const [id, d] of bundle.drawsById || []) {
+    if (!Array.isArray(d.requires) || !d.requires.some((s) => s.applies_only_to)) continue;
+    bundle.drawsById.set(id, { ...d, requires: d.requires.map((s) => (s.applies_only_to ? { ...s, applies_only_to: null, what: `Only for ${s.applies_only_to}: ${s.what}`, ...(s.short ? { short: `Only for ${s.applies_only_to}: ${s.short}` } : {}) } : s)) });
+  }
   return bundle;
 }
 

@@ -9,7 +9,8 @@ import { getYoursFor } from './points-links.js';
 import { appApplicants, drawRows } from './draw-odds-app.js';
 import { pctText } from './huntpage-charts.js';
 import { barList, chartCard } from './charts.js';
-import { BANDS, byResult, countBands, explorerHref, namePlus, pageQuery, readQuery, rowsFor, scatterOf, seasonRows, ticks } from './draw-odds-core.js';
+import { pointsFor, residencyIn } from './finder-fit.js';
+import { BANDS, byResult, countBands, explorerHref, namePlus, pageOf, pageQuery, readQuery, rowsFor, scatterOf, seasonRows, ticks } from './draw-odds-core.js';
 
 const root = document.getElementById('draw-odds');
 const form = document.getElementById('do-form');
@@ -61,16 +62,33 @@ async function get(slug) {
 const result = (r) => (r.settled ? r.settled : r.fit && r.fit.under ? 'Under 1% (printed “<1”)' : r.fit && isNum(r.fit.pct) && r.band !== 'none' ? `${pctText(r.fit.pct, r.fit.drawn, 1)} drew` : 'No figure');
 function line(r) {
   const s = bySlug[r.F.slug];
-  return `<li><a href="${esc(r.F.href || `/${r.F.slug}/hunts/${encodeURIComponent(r.F.urlCode || r.F.code)}/`)}"><strong>${esc(r.F.name === r.F.code ? namePlus(r.F) : r.F.name)}</strong><span class="small">${esc(s.name)}${r.F.name === r.F.code ? '' : ` · ${esc(r.F.code)}`}${r.F.weaponText ? ` · ${esc(r.F.weaponText)}` : ''}</span></a><p><b>${esc(result(r))}</b>${r.few ? ' <span class="chip chip-sm">Few applicants</span>' : ''}<span class="small">${esc((r.fit && r.fit.words) || '')}</span></p></li>`;
+  return `<li><a href="${esc(pageOf(r.F))}"><strong>${esc(namePlus(r.F))}</strong><span class="small">${esc(s.name)}${r.F.weaponText ? ` · ${esc(r.F.weaponText)}` : ''}</span></a><p><b>${esc(result(r))}</b>${r.few ? ' <span class="chip chip-sm">Few applicants</span>' : ''}<span class="small">${esc((r.fit && r.fit.words) || '')}</span></p></li>`;
 }
 
+/** The points saved for the picked states and animal, which count before a typed number: ["Colorado 5"]. */
+function savedHere() {
+  if (f.party) return [];
+  const by = new Map();
+  for (const r of rows) {
+    const v = pointsFor(r.F, { held: f.held, pts: '' }, residencyIn(f, bySlug[r.F.slug].abbr));
+    if (isNum(v)) by.set(r.F.slug, (by.get(r.F.slug) || new Set()).add(v));
+  }
+  return [...by].map(([slug, v]) => `${bySlug[slug].name} ${[...v].sort((a, b) => a - b).join(' or ')}`);
+}
 function bandsHtml(c) {
   const total = BANDS.reduce((t, b) => t + c[b.key], 0);
   const max = Math.max(1, ...BANDS.map((b) => c[b.key]));
-  const side = [c.ask ? `${hunts(c.ask)} ${c.ask === 1 ? 'needs' : 'need'} your points: type them above.` : '', c.party ? `${hunts(c.party)} ${c.party === 1 ? 'doesn’t' : 'don’t'} take your party as it is.` : '', c.nodraw ? `${hunts(c.nodraw)} ${c.nodraw === 1 ? 'needs' : 'need'} no drawing.` : ''].filter(Boolean).join(' ');
-  return `<figure class="chart do-fig"><figcaption><h2 class="chart-title">Hunts by their last draw result${f.pts !== '' ? ` at ${esc(f.pts)} ${f.pts === '1' ? 'point' : 'points'}` : ''}</h2><p class="chart-sub">${hunts(total)}. Tap a bar to list them.</p></figcaption>
+  const side = [c.party ? `${hunts(c.party)} ${c.party === 1 ? 'doesn’t' : 'don’t'} take your party as it is.` : '', c.nodraw ? `${hunts(c.nodraw)} ${c.nodraw === 1 ? 'needs' : 'need'} no drawing.` : ''].filter(Boolean).join(' ');
+  // A saved number is what a state's hunts are read at, so the title never names a typed one that wasn't used.
+  const saved = savedHere();
+  const at = saved.length ? ' at your saved points' : f.pts !== '' ? ` at ${esc(f.pts)} ${f.pts === '1' ? 'point' : 'points'}` : '';
+  const ask = c.ask ? `<p class="callout"><strong>${hunts(c.ask)} ${c.ask === 1 ? 'needs' : 'need'} your points.</strong> Type them in the box above. No points yet? Type 0.</p>` : '';
+  if (!total) return ask || `<p class="callout">${esc(side || 'No drawn hunts for these choices.')}</p>`;
+  const reached = rows.filter((r) => r.band === 'none' && r.fit && isNum(r.fit.need) && isNum(r.fit.points) && r.fit.need <= r.fit.points).length;
+  const blank = c.none === total && rows.find((r) => r.band === 'none' && r.fit && r.fit.words);
+  return `${ask}${blank ? `<p class="callout"><strong>No percent for these hunts.</strong> ${esc(blank.fit.words)}</p>` : ''}<figure class="chart do-fig"><figcaption><h2 class="chart-title">Hunts by their last draw result${at}</h2><p class="chart-sub">${saved.length ? `Using the points you saved: ${esc(saved.join(', '))}. ` : ''}${hunts(total)}. Tap a bar to list them.</p></figcaption>
 <div class="do-bands">${BANDS.map((b) => `<button type="button" data-do="band" data-v="${b.key}" data-key="band:${b.key}" aria-pressed="${band === b.key}"${c[b.key] ? '' : ' disabled'}><span class="do-band-n">${esc(b.label)}${b.key === 'none' ? `<small>${esc(b.hint)}</small>` : ''}</span><span class="do-track"><i class="b-${b.key}" style="width:${Math.round((c[b.key] / max) * 1000) / 10}%"></i></span><span class="do-band-v">${c[b.key].toLocaleString('en-US')}</span></button>`).join('')}</div>
-${side ? `<p class="chart-note">${esc(side)}</p>` : ''}<p class="chart-note">Results of the last drawing each agency published, for ${f.home ? 'your residency in each state' : f.res === 'nonresident' ? 'nonresidents' : 'residents'}. Oregon’s are HuntPlan app estimates worked out from ODFW’s results. States with no points show the whole hunt’s result. <strong>Past results are not a promise of a tag.</strong></p></figure>`;
+${reached ? `<p class="chart-note"><strong>${hunts(reached)} with no figure at your points took fewer points than you hold.</strong> Open that bar to see them.</p>` : ''}${side ? `<p class="chart-note">${esc(side)}</p>` : ''}<p class="chart-note">Results of the last drawing each agency published, for ${f.home ? 'your residency in each state' : f.res === 'nonresident' ? 'nonresidents' : 'residents'}. Oregon’s are HuntPlan app estimates worked out from ODFW’s results. States with no points show the whole hunt’s result. <strong>Past results are not a promise of a tag.</strong></p></figure>`;
 }
 function listHtml() {
   if (!band) return '';
@@ -86,7 +104,7 @@ const short = (v) => (v >= 1000 ? `${v / 1000}k` : String(v));
 function readout(p) {
   if (!p) return 'Move over the chart, tap a dot, or use the arrow keys.';
   const { F, tags, tagsFor, applicants } = p.r;
-  return `<strong>${esc(F.name)}</strong>, ${esc(bySlug[F.slug].name)}: ${n(applicants)} applied, ${n(tags)} ${esc(tags === 1 ? tagsFor.replace('tags', 'tag') : tagsFor)}${p.r.year ? ` (${esc(p.r.year)} drawing)` : ''}. <a href="${esc(F.href || `/${F.slug}/hunts/${encodeURIComponent(F.urlCode || F.code)}/`)}">Open hunt</a>`;
+  return `<strong>${esc(namePlus(F))}</strong>, ${esc(bySlug[F.slug].name)}: ${n(applicants)} applied, ${n(tags)} ${esc(tags === 1 ? tagsFor.replace('tags', 'tag') : tagsFor)}${p.r.year ? ` (${esc(p.r.year)} drawing)` : ''}. <a href="${esc(pageOf(F))}">Open hunt</a>`;
 }
 function scatterHtml() {
   const open = rows.filter((r) => !['ask', 'party', 'nodraw'].includes(r.band) || r.applicants);
@@ -106,7 +124,7 @@ function scatterHtml() {
 <p class="ox-axis" aria-hidden="true">Tags → (up: applicants)</p>
 <p class="ox-read" id="do-read">${readout(points[sel])}</p>
 <p class="chart-note">Dashed line = one applicant for each tag.${band ? ' Orange dots = the hunts listed above.' : ''} Tags are for the season each hunt page shows; applicants are first choices in the last drawing, so the years can differ.${s.left ? ` ${hunts(s.left)} left out: tags or applicants not published, or none.` : ''}</p>
-<details><summary>Table: fewest applicants for each tag</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Fewest applicants for each tag"><table class="table table-compact"><thead><tr><th scope="col">Hunt</th><th scope="col">State</th><th scope="col">Applicants</th><th scope="col">Tags</th></tr></thead><tbody>${ratio.slice(0, 50).map(({ r }) => `<tr><th scope="row"><a href="${esc(r.F.href || `/${r.F.slug}/hunts/${encodeURIComponent(r.F.urlCode || r.F.code)}/`)}">${esc(r.F.name)}</a></th><td>${esc(bySlug[r.F.slug].name)}</td><td>${n(r.applicants)}</td><td>${n(r.tags)}</td></tr>`).join('')}</tbody></table></div>${ratio.length > 50 ? '<p class="small">The first 50.</p>' : ''}</details></figure>`;
+<details><summary>Table: fewest applicants for each tag</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Fewest applicants for each tag"><table class="table table-compact"><thead><tr><th scope="col">Hunt</th><th scope="col">State</th><th scope="col">Applicants</th><th scope="col">Tags</th></tr></thead><tbody>${ratio.slice(0, 50).map(({ r }) => `<tr><th scope="row"><a href="${esc(pageOf(r.F))}">${esc(namePlus(r.F))}</a></th><td>${esc(bySlug[r.F.slug].name)}</td><td>${n(r.applicants)}</td><td>${n(r.tags)}</td></tr>`).join('')}</tbody></table></div>${ratio.length > 50 ? '<p class="small">The first 50.</p>' : ''}</details></figure>`;
 }
 
 function freeHtml(locked, me) {
@@ -114,7 +132,7 @@ function freeHtml(locked, me) {
   const names = locked.map((s) => s.name).join(', ');
   const bars = all.length ? chartCard({
     title: 'Free: hunts with the most tags', sub: `${names}. ${hunts(all.length)} with a printed tag number.`, level: 'h2',
-    body: barList(all.slice(0, 15).map((r) => ({ label: `${namePlus(r.F)} (${bySlug[r.F.slug].name})`, value: r.tags, href: r.F.href || `/${r.F.slug}/hunts/${encodeURIComponent(r.F.urlCode || r.F.code)}/`, tip: `${r.F.name}: ${n(r.tags)} ${r.tagsFor}` }))),
+    body: barList(all.slice(0, 15).map((r) => ({ label: `${namePlus(r.F)} (${bySlug[r.F.slug].name})`, value: r.tags, href: pageOf(r.F), tip: `${namePlus(r.F)}: ${n(r.tags)} ${r.tagsFor}` }))),
     note: 'Tags alone don’t say how hard a hunt is to draw.',
   }) : '<p class="ox-one">No printed tag numbers for these choices.</p>';
   return `<section class="pro-lock" aria-labelledby="do-lock"><div class="pro-lock-head"><span class="pill pill-pro">Pro</span><h2 id="do-lock">See what drew in ${esc(names)}</h2></div><ul class="checks"><li>How many hunts everyone drew, half drew or nobody drew at your points</li><li>The list behind every bar, with the agency’s own counts</li><li>Tags against applicants for every hunt, to find the ones fewer people want</li></ul><p class="pro-lock-cta"><a class="btn btn-accent" href="/pricing/">See plans</a>${me ? '' : '<a class="btn btn-ghost" href="/account/">Sign in</a>'}<span>${me ? 'Your account does not include these states yet.' : 'Already have Pro in the app? Sign in to use it here.'}</span></p></section>${bars}`;

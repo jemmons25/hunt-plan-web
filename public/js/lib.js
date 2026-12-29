@@ -11,8 +11,8 @@
  *  - offline          → network failure / API not reachable
  *  - error            → human-readable message (from the API's {error} when given)
  */
-export async function api(path, { method = 'GET', body, signal } = {}) {
-  const init = { method, credentials: 'same-origin', headers: { Accept: 'application/json' }, signal };
+export async function api(path, { method = 'GET', body, signal, keepalive = false } = {}) {
+  const init = { method, credentials: 'same-origin', headers: { Accept: 'application/json' }, signal, keepalive };
   if (body !== undefined) {
     init.headers['Content-Type'] = 'application/json';
     init.body = JSON.stringify(body);

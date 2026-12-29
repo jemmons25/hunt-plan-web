@@ -106,7 +106,7 @@ function bodyHTML(g) {
     const title = e.a ? `<a href="/${e.s}/draws/#${esc(e.a)}">${esc(e.n)}</a>` : e.href ? `<a href="${esc(e.href)}">${esc(e.n)}</a>` : esc(cap(e.n));
     const mid = /midnight/.test(e.tm || '');
     const links = [
-      e.se ? `<a href="${esc(eventFinder(e))}">See these hunts in the Hunt Finder</a>` : '',
+      e.se ? `<a href="${esc(eventFinder(e))}">See these hunts in the Hunt Explorer</a>` : '',
       !e.se && !e.mine && e.t !== 'harvest' ? `<a href="${esc(finderHref({ s: e.s, g: big }))}">${big ? `${esc(st.name)} ${esc(big)} hunts` : `${esc(st.name)} hunts`}</a>` : '',
       src ? `<a href="${esc(src.url)}" rel="noopener">${esc(src.title)}${e.src[1] != null ? `, p. ${esc(e.src[1])}` : ''}</a>` : '',
     ].filter(Boolean);
@@ -131,7 +131,12 @@ function monthView() {
   const list = all.filter((e) => monthOf(e.d) === S.month);
   const byD = new Map(byDay(list));
   if (!list.length) return nav() + emptyHTML(all, `Nothing in ${monthName(S.month)}.`);
-  if (phone.matches) return nav() + [...byD].map((x) => dayBlock(x)).join('');
+  if (phone.matches) {
+    // This month opens at today; the days gone by are one press away.
+    const old = [...byD].filter(([d]) => d < HERE);
+    const cut = S.month === monthOf(HERE) && !S.early && old.length > 0 && old.length < byD.size;
+    return `${nav()}${cut ? `<p class="cal-morerow"><button type="button" class="btn btn-ghost btn-ghost-dark" id="cal-early">Show ${plural(old.length, 'earlier day')}</button></p>` : ''}${[...byD].filter(([d]) => !cut || d >= HERE).map((x) => dayBlock(x)).join('')}`;
+  }
   if (!byD.has(S.day)) S.day = [...byD.keys()].find((d) => d >= HERE) || [...byD.keys()][0];
   const cell = (d) => {
     if (!d) return '<td class="cal-off"></td>';
@@ -178,7 +183,7 @@ function seasonsView() {
 
 function emptyHTML(all, lead = '') {
   const f = filters();
-  if (S.mine && mine && !mine.m.any) return `<div class="cal-empty"><h3>My calendar is empty</h3><p>Choose your states and species in the <a href="/plan/">Application Planner</a>, or save hunts in the <a href="/hunts/">Hunt Finder</a>. Their dates show up here.</p></div>`;
+  if (S.mine && mine && !mine.m.any) return `<div class="cal-empty"><h3>My calendar is empty</h3><p>Choose your states and species in the <a href="/plan/">Application Planner</a>, or save hunts in the <a href="/hunts/">Hunt Explorer</a>. Their dates show up here.</p></div>`;
   const ahead = all.map((e) => e.d).filter((d) => d >= HERE && monthOf(d) !== S.month).sort();
   const jump = S.view === 'month' && ahead.length ? ` <button type="button" class="cal-link" data-goto="${monthOf(ahead[0])}">Go to the next date, ${esc(shortDate(ahead[0]))}</button>` : '';
   if (all.length) return `<div class="cal-empty"><p>${esc(lead)}${jump}</p></div>`;
@@ -320,6 +325,7 @@ function listen() {
     if (b.dataset.clear) { for (const x of form.querySelectorAll(`[name=${b.dataset.clear}]`)) x.checked = false; draw(); }
     else if (b.dataset.view) { S.view = b.dataset.view; S.more = 1; draw(); }
     else if (b.dataset.step) { S.month = b.dataset.step === '0' ? HERE.slice(0, 7) : addMonths(S.month, Number(b.dataset.step)); S.day = ''; draw(); (view.querySelector(`[data-step="${b.dataset.step}"]`) || $('cal-month')).focus(); }
+    else if (b.id === 'cal-early') { S.early = true; draw(); (view.querySelector('.cal-day summary') || $('cal-month')).focus(); }
     else if (b.dataset.year) { S.year = addMonths(S.year, Number(b.dataset.year)); draw(); view.querySelector(`[data-year="${b.dataset.year}"]`).focus(); }
     else if (b.dataset.goto) { S.month = b.dataset.goto; S.day = ''; draw(); $('cal-month').focus(); }
     else if (b.dataset.day) {

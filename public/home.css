@@ -154,3 +154,5 @@ mark .tr-n { margin-right: 0; } dt .tr-n { margin-left: 0; }
 
 .home-fold { margin: 0 0 18px; }
 .home-fold > summary { min-height: 44px; padding: 10px 0; font-weight: 600; cursor: pointer; }
+
+.wm-how { margin: 0 0 10px; font-weight: 600; }

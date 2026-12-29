@@ -112,7 +112,7 @@ async function init(root) {
           </div>
           <label class="hp-check"><input type="checkbox" name="preferLongShot"${settings.preferLongShot ? ' checked' : ''}> Prefer a long-shot first choice in random-draw states</label>
           ${signedIn ? `<label class="hp-check"><input type="checkbox" name="useSaved"${settings.useSaved ? ' checked' : ''}${savedHuntIds.length ? '' : ' disabled'}> Target my saved hunts${savedHuntIds.length ? ` (${savedHuntIds.length})` : ' (none saved yet)'}</label>` : ''}
-          ${urlHunt ? `<p class="hf-hint">Including the hunt you added from the Hunt Finder as a target.</p>` : ''}
+          ${urlHunt ? `<p class="hf-hint">Including the hunt you added from the Hunt Explorer as a target.</p>` : ''}
         </fieldset>
         <div class="hp-row">
           <button type="submit" class="btn btn-accent">Build my plan</button>

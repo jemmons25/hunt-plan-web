@@ -23,7 +23,8 @@ import { esc, pageHead, disclaimerBlock, isBlank, plural, shown, HUNTS_CSS } fro
 import { proKindsFor } from './pro-kinds.mjs';
 import { westernSlugs, westernState } from './western-data.mjs';
 import { codeSlug } from './western-slugs.mjs';
-import { TOKENS, inWords, speciesLabel, kindGroup, kindLabel, huntId, huntPath, areaText, seasonSummary, tagsSummary } from './western-hunt-render.mjs';
+import { TOKENS, inWords, speciesLabel, kindGroup, kindLabel, huntId, huntPath, areaText, seasonSummary, sexOf, tagsSummary } from './western-hunt-render.mjs';
+import { huntNumber } from './hunt-top.mjs';
 import { tagBinsBySpecies } from './chart-data.mjs';
 import { LIST_SCRIPTS, LIST_STYLES, listHead, listTools, seasonAttr, seasonWeaponAttr, unitAttr, speciesCharts, speciesIndex, tagAttr, westernFacts, TOOLS_MIN } from './charts-huntlists.mjs';
 
@@ -120,7 +121,8 @@ export function nameOrArea(slug, h) {
   const long = areaText(h).length > 160 && Array.isArray(h.units) && h.units.length;
   const area = long ? h.units.join(', ') : areaText(h).replace(/[\s,;]+$/, '');
   const term = (westernPageMeta(slug).unitTerm || 'Unit').replace(/ \/ .*/, '');
-  return /^\d[\d,;\s]*$/.test(area) ? `${term}${/\D/.test(area) ? 's' : ''} ${area}` : area;
+  const words = /^\d[\d,;\s]*$/.test(area) ? `${term}${/\D/.test(area) ? 's' : ''} ${area}` : area;
+  return [words, sexOf(h)].filter(Boolean).join(', ');
 }
 
 /** The units under a name that several hunts of one table share (Nevada names a hunt by its animal and weapon). */
@@ -140,7 +142,7 @@ function huntTable(slug, hunts, { year }, headId) {
   return `<div class="hl-box" data-for="${esc(headId)}"><table class="table table-compact hunt-list hl">${listHead(['h', 'n', 'w', 's', 't', ...(year ? ['y'] : [])], hunts.some((h) => isBlank(h.name)) ? { n: 'Name or area' } : {})}<tbody>${hunts
     .map(
       (h) =>
-        `<tr><td><a href="/${huntPath(slug, h.code)}">${esc(huntId(h))}</a></td><td${unitAttr(h.units)}>${esc(nameOrArea(slug, h))}${units(h)}${h.closed_to_nonresidents === true ? ' <span class="chip chip-sm">Residents only</span>' : ''}${h.youth && h.youth.youth_only === true ? ' <span class="chip chip-sm">Youth</span>' : ''}</td><td>${esc(shown(h.weapon))}</td><td${seasonAttr(factsOf(h))}${seasonWeaponAttr(factsOf(h))}>${esc(seasonSummary(h))}</td><td${tagAttr(factsOf(h), tagsSummary(h))}>${esc(tagsSummary(h))}</td>${year ? `<td>${esc(h.year)}</td>` : ''}</tr>`
+        `<tr><td><a href="/${huntPath(slug, h.code)}"${huntNumber(h).number ? '' : ' class="no-num"'}>${esc(huntNumber(h).number || 'No number')}</a></td><td${unitAttr(h.units)}>${esc(nameOrArea(slug, h))}${units(h)}${h.closed_to_nonresidents === true ? ' <span class="chip chip-sm">Residents only</span>' : ''}${h.youth && h.youth.youth_only === true ? ' <span class="chip chip-sm">Youth</span>' : ''}</td><td>${esc(shown(h.weapon))}</td><td${seasonAttr(factsOf(h))}${seasonWeaponAttr(factsOf(h))}>${esc(seasonSummary(h))}</td><td${tagAttr(factsOf(h), tagsSummary(h))}>${esc(tagsSummary(h))}</td>${year ? `<td>${esc(h.year)}</td>` : ''}</tr>`
     )
     .join('')}</tbody></table></div>`;
 }
@@ -196,7 +198,7 @@ export function pages() {
       styles: LIST_STYLES,
       get body() {
         return `${crumbs([['/', 'Home'], ['/states/', 'States'], ...stateCrumb(), [`/${slug}/hunts/`, 'Hunts']])}
-${pageHead(`${esc(meta.name)} · ${esc(yearsText)} data`, `${esc(meta.name)} hunts`, `${esc(hunts.length.toLocaleString('en-US'))} hunts from ${esc(meta.agency)}'s own files, grouped by species, then drawn hunts and general seasons. Sort and filter them here, or search every state in the <a href="/hunts/">Hunt Finder</a>.`)}
+${pageHead(`${esc(meta.name)} · ${esc(yearsText)} data`, `${esc(meta.name)} hunts`, `${esc(hunts.length.toLocaleString('en-US'))} hunts from ${esc(meta.agency)}'s own files, grouped by species, then drawn hunts and general seasons. Sort and filter them here, or search every state in the <a href="/hunts/">Hunt Explorer</a>.`)}
 ${LIST_SCRIPTS}
 <section class="section section-tight"><div class="wrap">
   ${speciesIndex(species.map((s) => ({ label: s.label, href: spHref(s), count: s.hunts.length, recs: s.hunts.map(factsOf) })), { state: meta.name })}

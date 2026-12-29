@@ -40,7 +40,7 @@ export function pages() {
   <form id="do-form" class="do-form" hidden>
     <label>Animal<select name="species">${BIG_GAME_GROUPS.map((g) => `<option value="${esc(g)}"${g === 'elk' ? ' selected' : ''}>${esc(cap(g))}</option>`).join('')}</select></label>
     <label>I apply as<select name="who"><option value="R">A resident</option><option value="NR">A nonresident</option><optgroup label="By home state">${data.map((s) => `<option value="${esc(s.abbr)}">${esc(s.name)} resident</option>`).join('')}</optgroup></select></label>
-    <label>My points<input name="pts" inputmode="decimal" maxlength="8" autocomplete="off" placeholder="0"></label>
+    <label>My points<input name="pts" inputmode="decimal" maxlength="8" autocomplete="off" placeholder="0 if none"></label>
     <p class="small do-yours"></p>
     <p class="small do-held" hidden></p>
     <p class="do-held do-bad" role="alert" hidden><strong></strong></p>

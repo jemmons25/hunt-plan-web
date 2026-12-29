@@ -76,7 +76,7 @@ export function stateCounts(s) {
     const st = westernState(s.slug);
     const c = (st && st.manifest && st.manifest.counts) || {};
     return {
-      // Current hunts, as the Hunt Finder counts them. New Mexico also keeps its earlier hunt numbers for their draw history.
+      // Current hunts, as the Hunt Explorer counts them. New Mexico also keeps its earlier hunt numbers for their draw history.
       hunts: st ? st.hunts.filter((h) => h.current !== false).length : null,
       earlier: st ? st.hunts.filter((h) => h.current === false).length : null,
       // hunts.json lines behind those hunts (a hunt can be several lines; Nevada's whole-hunt TOTAL lines are
@@ -362,6 +362,7 @@ function westernStatePage(s) {
     get body() {
       const huntLinks = [
         linkIf(`/${s.slug}/hunts/`, `<a class="btn btn-accent btn-sm" href="/${s.slug}/hunts/">All ${c.hunts != null ? `${esc(num(c.hunts))} ` : ''}${esc(s.name)} hunts</a>`),
+        linkIf(`/${s.slug}/map/`, `<a class="btn btn-ghost btn-sm" href="/${s.slug}/map/">${esc(s.name)} unit map</a>`),
         linkIf('/plan/', `<a class="btn btn-ghost btn-sm" href="/plan/">Application Planner</a>`),
         linkIf('/deadlines/', `<a class="btn btn-ghost btn-sm" href="/deadlines/?state=${encodeURIComponent(s.slug)}">All deadlines</a>`),
       ].filter(Boolean);
@@ -499,7 +500,7 @@ function statePicker() {
       ${groups.length ? `<h3 id="pick-hunts">Where the hunts are</h3>
       <div class="st-chips" role="group" aria-labelledby="pick-hunts">${groups.map((g) => chip('species', cap(g), false, g)).join('')}</div>` : ''}
       <p class="pick-status" id="pick-status" role="status">${none.length ? `${esc(none.slice(0, -1).join(', '))} and ${esc(none[none.length - 1])} use no points in their drawings, so a first-time applicant starts level with everyone else.` : ''} The other ${esc(String(LIVE_STATES.length - none.length))} states use points in at least one draw.</p>
-      <p class="pick-more" id="pick-more" hidden><a href="/hunts/">Hunt Finder</a></p>
+      <p class="pick-more" id="pick-more" hidden><a href="/hunts/">Hunt Explorer</a></p>
     </div>
     ${tileMap()}
   </div>`;

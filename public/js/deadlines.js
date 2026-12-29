@@ -70,6 +70,8 @@ if (glance) {
   });
   drawTop();
 }
+// A drawing that has closed has nothing left to apply for.
+for (const p of document.querySelectorAll('.dl-apply')) if (p.dataset.close < here) p.hidden = true;
 
 /* ----------------------------------------------------------- the list -- */
 
@@ -159,7 +161,7 @@ function drawList() {
     const ok = matches(r.w, { ...f, type: '' }) && (!f.type || r.type === f.type);
     r.el.hidden = !ok || (r.past && !showEarlier);
     if (!ok) continue;
-    if (r.close >= todayOf(r.w.s)) closes.push(r.close);
+    if (r.type !== 'sale' && r.close >= todayOf(r.w.s)) closes.push(r.close);
     if (!r.date) later++;
     else if (r.past) folded++;
     else if (++shown > FIRST && !showAll) { r.el.hidden = true; rest++; }
@@ -172,6 +174,8 @@ function drawList() {
   }
   $('dl-count').textContent = `${num(shown)} ${shown === 1 ? 'line has' : 'lines have'} a date still ahead.`;
   $('dl-later-n').textContent = num(later);
+  // Nothing dated fits these choices: the lines without a date are the answer, so they open.
+  if (!shown && later) $('dl-later').open = true;
   const b = $('dl-earlier');
   b.hidden = !folded;
   b.setAttribute('aria-expanded', String(showEarlier));
