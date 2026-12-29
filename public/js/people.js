@@ -170,7 +170,7 @@ const cap = (t) => (t ? t[0].toUpperCase() + t.slice(1) : t);
 /**
  * What a state's party rule does with these members in one drawing.
  *   state    one entry of /data/w/party.json { st, agency, systems: [{ system_id, kind, species, res, rule }] }
- *   ask      { system (id or null for a drawing without points), species, refs: [[id, species]], tags, tagsR, tagsNR, open: { R, NR }, words }
+ *   ask      { system (id or null for a drawing without points), species, refs: [[id, species]], tags, tagsR, tagsNR, open: { R, NR }, words, points? }
  *   E        the engine's { partyPoints, partyLimit, speciesMatches } (engine/western), handed in
  * → { ok: true, points, exact, note, each } | { ok: false, reason } | { ok: null, reason } when it can't be said.
  */
@@ -213,7 +213,8 @@ export function partyResult(state, members, ask, E) {
   if (rule.only_for && !NEVADA.test(ask.words || ask.species || '')) return { ok: false, reason: `${agency} takes parties only for ${rule.only_for}.` };
   const mixed = new Set(res.filter(Boolean)).size > 1;
   if (rule.only_for && mixed && !/mule deer/i.test(ask.words || ask.species || '')) return { ok: false, reason: `${agency} lets residents and nonresidents share a party for mule deer only.` };
-  const each = members.map((h) => ({ name: h.name, points: memberPoints(h, st, ask.refs, E.speciesMatches) }));
+  // `ask.points`: the members' points in another year (party-years.js), in the members' order.
+  const each = members.map((h, i) => ({ name: h.name, points: ask.points ? ask.points[i] : memberPoints(h, st, ask.refs, E.speciesMatches) }));
   const r = E.partyPoints({ kind: sys.kind, party_rule: rule }, each.map((x) => x.points), { species: ask.species, tags: ask.tags ?? null, residencies: res.filter(Boolean) });
   if (r.refused) return { ok: false, reason: said(r.reason), each };
   // Everyone draws or no one does. California pairs for elk and pronghorn may be split, so it is not in this list.

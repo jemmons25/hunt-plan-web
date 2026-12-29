@@ -1,13 +1,15 @@
 // /api/party (session required): what an account keeps for each state on My Points (public/js/people.js).
-//   GET            → { party: Party | null }
-//   PUT { party }  → { party }   replaces it
+//   GET            → { party: Party | null, updatedAt }
+//   PUT { party, baseVersion? }  → { party, updatedAt }   replaces it. With `baseVersion` (the updatedAt last read, null for
+//                    none) only when that is still the stored one; else 409 { code: 'changed_elsewhere', party, updatedAt }
 // Party = { version: 1, states: { <slug>: { members: [hunterId], on, units: [{ layer, unit, who: [hunterId] }] } },
 //           hunts: { <saved hunt id>: [hunterId] } }. An empty `who` means everyone. Table party_prefs (migration 0006).
-import { getDb, now, parseJsonColumn } from '../_lib/db.js';
+import { getDb, iso, now } from '../_lib/db.js';
 import { HttpError, json, methods, readJson } from '../_lib/http.js';
 import { LIMITS, rateLimit } from '../_lib/ratelimit.js';
 import { requireSession } from '../_lib/session.js';
 import { STATE_SLUGS } from '../_lib/states.js';
+import { changedElsewhere, readBaseVersion, readRecord, saveFrom, saveStatement } from '../_lib/versioned.js';
 
 Object.assign(LIMITS, { 'party-write': LIMITS['party-write'] || { limit: 120, windowSec: 600 } });
 
@@ -56,15 +58,11 @@ export function cleanParty(p) {
   return out;
 }
 
-const read = async (db, userId) => {
-  const row = await db.prepare('SELECT data FROM party_prefs WHERE user_id = ?').bind(userId).first();
-  return row ? parseJsonColumn(row.data, null) : null;
-};
-
 export const onRequest = methods({
   async GET(context) {
     const { user } = await requireSession(context);
-    return json({ party: await read(getDb(context.env), user.id) });
+    const { data, version } = await readRecord(getDb(context.env), 'party_prefs', user.id);
+    return json({ party: data, updatedAt: version });
   },
 
   async PUT(context) {
@@ -72,10 +70,13 @@ export const onRequest = methods({
     await rateLimit(context, 'party-write', user.id);
     const body = await readJson(context.request, MAX.bytes);
     const party = cleanParty(body && body.party);
-    await getDb(context.env)
-      .prepare('INSERT INTO party_prefs (user_id, data, updated_at) VALUES (?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at')
-      .bind(user.id, JSON.stringify(party), now())
-      .run();
-    return json({ party });
+    const base = readBaseVersion(body);
+    const db = getDb(context.env);
+    if (base === undefined) {
+      const row = await saveStatement(db, 'party_prefs', user.id, party, now()).first();
+      return json({ party, updatedAt: iso(row.updated_at) });
+    }
+    const r = await saveFrom(db, 'party_prefs', user.id, party, now(), base);
+    return r.ok ? json({ party, updatedAt: r.version }) : changedElsewhere({ party: r.data, updatedAt: r.version });
   },
 });

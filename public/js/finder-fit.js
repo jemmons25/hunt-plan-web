@@ -64,6 +64,13 @@ export function systemOf(F, residency) {
 }
 
 const partyKept = new WeakMap(); // f.party → the results already worked out for it
+/** What partyResult() asks about a hunt drawn under `sys` (null = no points). */
+export const askOf = (F, sys) => ({
+  system: sys ? sys.of || sys.id : null, species: F.species || F.group, tags: F.tags ? F.tags.total ?? null : null,
+  tagsR: F.tags ? F.tags.resident ?? null : null, tagsNR: F.tags ? F.tags.nonresident ?? null : null, open: F.open,
+  words: `${(sys && sys.species) || ''} ${F.species || ''} ${F.name || ''}`,
+  refs: sys ? [[sys.id, sys.species || null], ...(sys.of ? [[sys.of, F.species], [sys.of, F.group], [sys.of, null]] : [[sys.id, F.species], [sys.id, null]])] : [],
+});
 /**
  * What the party's rules say about a hunt (people.js partyResult), or null when this state's rules are not on.
  * f.party = people-ui.js activeParty(): only there while the person shown is in a party with its rules on.
@@ -75,15 +82,10 @@ export function partyFor(F, f, residency) {
   if (!in_) return null;
   if (!partyKept.has(f.party)) partyKept.set(f.party, new Map());
   const kept = partyKept.get(f.party);
-  const tags = F.tags ? F.tags.total ?? null : null;
-  const [tagsR, tagsNR] = [F.tags ? F.tags.resident ?? null : null, F.tags ? F.tags.nonresident ?? null : null];
+  const { tags, tagsR, tagsNR } = askOf(F, sys);
   const key = `${in_.state.st}|${sys ? sys.key : ''}|${F.species}|${F.name}|${tags}|${tagsR}|${tagsNR}|${F.open.R}|${F.open.NR}`;
   if (!kept.has(key)) {
-    kept.set(key, partyResult(in_.state, in_.members, {
-      system: sys ? sys.of || sys.id : null, species: F.species || F.group, tags, tagsR, tagsNR, open: F.open,
-      words: `${(sys && sys.species) || ''} ${F.species || ''} ${F.name || ''}`,
-      refs: sys ? [[sys.id, sys.species || null], ...(sys.of ? [[sys.of, F.species], [sys.of, F.group], [sys.of, null]] : [[sys.id, F.species], [sys.id, null]])] : [],
-    }, f.party.E));
+    kept.set(key, partyResult(in_.state, in_.members, askOf(F, sys), f.party.E));
   }
   return kept.get(key);
 }

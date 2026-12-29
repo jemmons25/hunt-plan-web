@@ -24,6 +24,7 @@ import { compactDraw, nextDates, seriesOf, whenHTML } from './species-dates.js';
 import { shortDate } from './deadlines-core.js';
 import { plainGaps, plainText } from './plain-text.js';
 import { withoutPerson } from './people.js';
+import { UNSENT_PROFILE, createSync, mergeProfile, sharePerson } from './two-devices.js';
 import { openParty } from './people-ui.js';
 import { publicFile, savedIdOf } from './hunt-picker.js';
 import { loadSaved, toggleSaved } from './hunt-saves.js';
@@ -67,8 +68,10 @@ async function init(root) {
   // Profile: the account's copy when signed in, else this browser's.
   let profile = null;
   let accountNote = '';
+  let read = null;
   if (signedIn) {
     const r = await api('/api/profile');
+    read = r;
     if (r.ok && r.data && r.data.western) profile = r.data.western;
     else if (!r.ok) accountNote = r.error || 'Your saved planner profile could not be loaded.';
   }
@@ -76,6 +79,21 @@ async function init(root) {
   const checked = profile ? E.validateProfile(profile) : { profile: null, problems: [] };
   profile = checked.profile && !checked.problems.length ? checked.profile : E.createProfile();
   if (!profile.hunters.length) E.addHunter(profile, { name: 'Me', home_state: null, weapons: ['rifle'] });
+  // This page changes the profile in place, so what it changed since the last read is worked out by comparing (mergeProfile).
+  // Not readable just now: saved only if the account has none, else only this page's changes are made on the one it has.
+  let merged = false;
+  const sync = createSync({
+    put: (western, baseVersion, leaving) => api('/api/profile', { method: 'PUT', body: { western, baseVersion }, keepalive: !!leaving }),
+    from: (d) => ({ record: d.western, version: d.westernUpdatedAt }),
+    get: () => profile,
+    set: (p) => { profile = E.validateProfile(p).profile; writeLocal(LOCAL_PROFILE, profile); merged = true; },
+    merge: mergeProfile,
+    kept: { key: UNSENT_PROFILE, read: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, write: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage blocked */ } }, ours: (box, there) => sharePerson(box.base, there) },
+  });
+  if (signedIn) {
+    const none = read.ok && !(read.data && read.data.western);
+    profile = sync.open(none ? null : profile, read.ok ? (read.data || {}).westernUpdatedAt : null) || profile;
+  }
   // Nothing is ticked that nobody chose: only the home state and the states with points (My Points).
   const settings = { states: startStates(ready, profile.hunters), party: profile.parties.length > 0, ...readLocal(LOCAL_SETTINGS, {}) };
   // On a new browser the states come from the account, where the last plan left them.
@@ -298,11 +316,27 @@ async function init(root) {
     profile.updated_utc = new Date().toISOString();
     writeLocal(LOCAL_PROFILE, profile);
     writeLocal(LOCAL_SETTINGS, settings);
-    if (signedIn) { clearTimeout(saveTimer); saveTimer = setTimeout(saveAccount, 1200); }
+    if (!signedIn) return;
+    sync.add((there) => mergeProfile(sync.base(), profile, there));
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveAccount, 1200);
   }
 
   async function saveAccount() {
-    const r = await api('/api/profile', { method: 'PUT', body: { western: profile } });
+    merged = false;
+    const before = profile.hunters.map((h) => h.id);
+    const r = await sync.push();
+    if (merged && !root.querySelector('.pl-out[aria-busy="true"]')) {
+      // The boxes on the page still show what was there before: drawn again, keeping the one being typed in.
+      const boxesNow = () => [...root.querySelector('.pl-setup').elements];
+      const i = boxesNow().indexOf(document.activeElement);
+      const was = i < 0 ? null : boxesNow()[i];
+      if (before.some((id) => !hunterOf(id))) last = null; // the plan on the page was built with them
+      render();
+      const el = was && boxesNow()[i];
+      if (el && el.name === was.name && el.dataset.hunter === was.dataset.hunter) { if (/^(text|number)$/.test(el.type)) el.value = was.value; el.focus(); }
+      toast('Changes made on another device were added here.', 'info');
+    }
     const status = root.querySelector('.pl-status');
     if (!r.ok) setStatus(status, r.unauthorized ? 'Your session ended. Sign in again to save to your account; your entries are kept in this browser.' : `Not saved to your account: ${r.error}`, 'error');
   }

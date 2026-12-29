@@ -14,6 +14,7 @@ import { hunterFromMyPoints, readWholePoints } from './my-hunter.js';
 import { readAge } from './western-plan-lib.js';
 import { getYours } from './points-links.js';
 import { forgetAccountParty } from './people-ui.js';
+import { forgetAccountPlan } from './party-plan-store.js';
 
 const accountRoot = document.getElementById('account-app');
 const resetRoot = document.getElementById('reset-app');
@@ -215,6 +216,7 @@ function renderSignedIn(root, me, states) {
     if (!r.ok && !r.unauthorized) { e.target.disabled = false; toast(r.error || 'Could not sign out. Try again.', 'error'); return; }
     clearMe();
     forgetAccountParty();
+    forgetAccountPlan();
     location.href = '/account/';
   });
 
