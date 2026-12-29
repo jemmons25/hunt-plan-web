@@ -23,6 +23,11 @@ import { drawCalendar, drawWindows, huntCostChart, planPreview, pointFeeChart, s
 import { compactDraw, nextDates, seriesOf, whenHTML } from './species-dates.js';
 import { shortDate } from './deadlines-core.js';
 import { plainGaps, plainText } from './plain-text.js';
+import { withoutPerson } from './people.js';
+import { UNSENT_PROFILE, createSync, mergeProfile, sharePerson } from './two-devices.js';
+import { openParty } from './people-ui.js';
+import { publicFile, savedIdOf } from './hunt-picker.js';
+import { loadSaved, toggleSaved } from './hunt-saves.js';
 import { getYours } from './points-links.js';
 import { licenseBundle, licenseProfile } from './point-types.js';
 import { antlerlessOnly, hasTagPrice, insteadOf, mixSuggestions, pricesByDraw, readyBundle } from './western-plan-lib.js';
@@ -63,8 +68,10 @@ async function init(root) {
   // Profile: the account's copy when signed in, else this browser's.
   let profile = null;
   let accountNote = '';
+  let read = null;
   if (signedIn) {
     const r = await api('/api/profile');
+    read = r;
     if (r.ok && r.data && r.data.western) profile = r.data.western;
     else if (!r.ok) accountNote = r.error || 'Your saved planner profile could not be loaded.';
   }
@@ -72,6 +79,21 @@ async function init(root) {
   const checked = profile ? E.validateProfile(profile) : { profile: null, problems: [] };
   profile = checked.profile && !checked.problems.length ? checked.profile : E.createProfile();
   if (!profile.hunters.length) E.addHunter(profile, { name: 'Me', home_state: null, weapons: ['rifle'] });
+  // This page changes the profile in place, so what it changed since the last read is worked out by comparing (mergeProfile).
+  // Not readable just now: saved only if the account has none, else only this page's changes are made on the one it has.
+  let merged = false;
+  const sync = createSync({
+    put: (western, baseVersion, leaving) => api('/api/profile', { method: 'PUT', body: { western, baseVersion }, keepalive: !!leaving }),
+    from: (d) => ({ record: d.western, version: d.westernUpdatedAt }),
+    get: () => profile,
+    set: (p) => { profile = E.validateProfile(p).profile; writeLocal(LOCAL_PROFILE, profile); merged = true; },
+    merge: mergeProfile,
+    kept: { key: UNSENT_PROFILE, read: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, write: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage blocked */ } }, ours: (box, there) => sharePerson(box.base, there) },
+  });
+  if (signedIn) {
+    const none = read.ok && !(read.data && read.data.western);
+    profile = sync.open(none ? null : profile, read.ok ? (read.data || {}).westernUpdatedAt : null) || profile;
+  }
   // Nothing is ticked that nobody chose: only the home state and the states with points (My Points).
   const settings = { states: startStates(ready, profile.hunters), party: profile.parties.length > 0, ...readLocal(LOCAL_SETTINGS, {}) };
   // On a new browser the states come from the account, where the last plan left them.
@@ -131,6 +153,7 @@ async function init(root) {
             const on = index.states && index.states[s.slug];
             return `<label class="hp-check"><input type="checkbox" name="state" value="${esc(s.slug)}"${settings.states.includes(s.slug) ? ' checked' : ''}${on ? '' : ' disabled'}> ${esc(s.name)}${on ? '' : ' <span class="pill pill-soon">Data Coming Soon</span>'}</label>`;
           }).join('')}</div>
+          <p class="hf-hint">Oregon has its own planner: <a href="/five-year-plan/">plan Oregon in the Five-Year Plan</a>.</p>
         </fieldset>
         <fieldset class="pl-box"><legend>2. What do you want to hunt?</legend>
           <p class="hf-hint" id="wp-sp-hint">Pick at least one. The number is how many hunts your states list.</p>
@@ -293,11 +316,27 @@ async function init(root) {
     profile.updated_utc = new Date().toISOString();
     writeLocal(LOCAL_PROFILE, profile);
     writeLocal(LOCAL_SETTINGS, settings);
-    if (signedIn) { clearTimeout(saveTimer); saveTimer = setTimeout(saveAccount, 1200); }
+    if (!signedIn) return;
+    sync.add((there) => mergeProfile(sync.base(), profile, there));
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveAccount, 1200);
   }
 
   async function saveAccount() {
-    const r = await api('/api/profile', { method: 'PUT', body: { western: profile } });
+    merged = false;
+    const before = profile.hunters.map((h) => h.id);
+    const r = await sync.push();
+    if (merged && !root.querySelector('.pl-out[aria-busy="true"]')) {
+      // The boxes on the page still show what was there before: drawn again, keeping the one being typed in.
+      const boxesNow = () => [...root.querySelector('.pl-setup').elements];
+      const i = boxesNow().indexOf(document.activeElement);
+      const was = i < 0 ? null : boxesNow()[i];
+      if (before.some((id) => !hunterOf(id))) last = null; // the plan on the page was built with them
+      render();
+      const el = was && boxesNow()[i];
+      if (el && el.name === was.name && el.dataset.hunter === was.dataset.hunter) { if (/^(text|number)$/.test(el.type)) el.value = was.value; el.focus(); }
+      toast('Changes made on another device were added here.', 'info');
+    }
     const status = root.querySelector('.pl-status');
     if (!r.ok) setStatus(status, r.unauthorized ? 'Your session ended. Sign in again to save to your account; your entries are kept in this browser.' : `Not saved to your account: ${r.error}`, 'error');
   }
@@ -379,6 +418,7 @@ async function init(root) {
       setStatus(status, 'The plan could not be built from this data. Please report it on the Report data page.', 'error');
       return;
     }
+    await nameLines([plan, suggestions]);
     last = { plan, suggestions, bundles, access, empty, failed, today, species: [...profile.preferences.species] };
     out.removeAttribute('aria-busy');
     renderPlan(last);
@@ -386,6 +426,24 @@ async function init(root) {
     setStatus(status, [failed.length ? `Could not load: ${failed.join(', ')}.` : '', `Plan built. Your hunters, points and choices are kept ${signedIn ? 'in your account' : 'in this browser'}. The plan itself is not: next time, press “Build my plan” again.`].filter(Boolean).join(' '), failed.length ? 'error' : 'success');
     if (signedIn) { clearTimeout(saveTimer); saveAccount(); }
     focusEl(root.querySelector('#wp-out-h'));
+  }
+
+  /** Each line's `shown`: the number the agency prints, else the hunt's name. HuntPlan's own ids are never shown as numbers. */
+  async function nameLines(tree) {
+    const lists = {};
+    await Promise.all(settings.states.map(async (s) => { lists[bySlug[s].st] = await publicFile(`/data/compare/${s}.json`); }));
+    const seen = new Set();
+    const walk = (x) => {
+      if (!x || typeof x !== 'object' || seen.has(x)) return;
+      seen.add(x);
+      if (typeof x.record_id === 'string' && x.hunt_id && x.state && lists[x.state]) {
+        const m = metas.get(bySt[x.state].slug);
+        const f = lists[x.state].hunts[(m && (m.codes || {})[x.record_id]) || ''];
+        if (f) x.shown = f[1] === 2 ? f[2] : String(f[0]);
+      }
+      for (const v of Object.values(x)) walk(v);
+    };
+    walk(tree);
   }
 
   /* ----------------------------------------------------------------- render -- */
@@ -411,7 +469,7 @@ async function init(root) {
   function huntLink(l) {
     const st = bySt[l.state];
     const href = st ? huntHref(st.slug, metas.get(st.slug), l.record_id) : null;
-    const code = `${l.state} ${l.hunt_id}`;
+    const code = `${l.state} ${l.shown || l.hunt_id}`;
     return href ? `<a class="hp-code" href="${esc(href)}">${esc(code)}</a>` : `<span class="hp-code">${esc(code)}</span>`;
   }
 
@@ -553,7 +611,7 @@ async function init(root) {
       section('Same-year rules', st.same_year_rules_in_words.length ? list(st.same_year_rules_in_words.map((r) => r.words).filter(Boolean)) : ''),
       section('Application limits', st.application_limits.length ? list(st.application_limits.map((r) => [r.words, r.applies_to].filter(Boolean).join(' '))) : ''),
       section('Deadlines, soonest first', st.deadlines.length ? `<ol class="wp-deadlines">${upcomingFirst(st.deadlines, last.today).map((d) => `<li><strong>${esc(stName(d.state))}</strong> ${esc(deadlineText(d))}</li>`).join('')}</ol>` : ''),
-      section('What it costs', costSummaryHTML(st.cost, anyLocked)),
+      section('What it costs', costSummaryHTML(st.cost, anyLocked) + (st.apply.length ? '<p><button type="button" class="btn btn-sm btn-accent" data-to-budget>Add these hunts to my budget</button> <span class="small" role="status" data-budget-note></span></p>' : '')),
       section('Over your budget', st.over_budget.length ? list(st.over_budget.map((o) => o.words)) : ''),
     ].join('');
 
@@ -567,7 +625,7 @@ async function init(root) {
       long.noYear.length ? section('Apply each year (no point level to count from)', longLines(long.noYear, py)) : '',
       long.later.length ? section(`More than ${LONG_YEARS} years out`, longLines(long.later, py)) : '',
       ppRows.length ? section('Points to buy, year by year', `<div class="pl-grid-wrap"><table class="table"><thead><tr><th scope="col">Year</th><th scope="col">State</th><th scope="col">Point system</th><th scope="col">Species</th><th scope="col">Fee</th><th scope="col">How</th></tr></thead><tbody>${ppRows.filter((r) => r.year < py + LONG_YEARS).map((r) => `<tr><td>${esc(r.year)}</td><td>${esc(stName(r.state))}</td><td>${esc(pointName(r))}</td><td>${esc(r.species || '')}</td><td>${esc(r.fee_words ?? 'not recorded')}</td><td>${esc(r.how || '')}</td></tr>`).join('')}</tbody></table></div>`) : '',
-      (H.long_term.yearly_cost || []).length ? section('Point fees by year', `<ul class="small">${H.long_term.yearly_cost.filter((y) => y.year < py + LONG_YEARS).map((y) => `<li><strong>${esc(y.year)}:</strong> ${esc(y.point_fees_words)} in point fees${y.unknown_fees ? ` (${esc(y.unknown_fees)} fee${y.unknown_fees === 1 ? '' : 's'} not recorded)` : ''}${y.plus_this_years_applications ? `, plus ${esc(y.plus_this_years_applications)} to apply this year` : ''}. ${esc(y.computed_label)}</li>`).join('')}</ul>`) : '',
+      (H.long_term.yearly_cost || []).length ? section('Point fees by year', `<ul class="small">${H.long_term.yearly_cost.filter((y) => y.year > py && y.year < py + LONG_YEARS).map((y) => `<li><strong>${esc(y.year)}:</strong> ${esc(y.point_fees_words)} in point fees${y.unknown_fees ? ` (${esc(y.unknown_fees)} fee${y.unknown_fees === 1 ? '' : 's'} not recorded)` : ''}${y.plus_this_years_applications ? `, plus ${esc(y.plus_this_years_applications)} to apply this year` : ''}. ${esc(y.computed_label)}</li>`).join('')}</ul>`) : '',
       (H.long_term.waiting_periods || []).length ? section('Waiting periods and steps', list(H.long_term.waiting_periods.map((w) => [w.words, w.when, w.your_history].filter(Boolean).join(' · ')))) : '',
     ].join('') || '<p class="pl-na">No long-term hunts for your choices.</p>';
 
@@ -762,6 +820,29 @@ async function init(root) {
     else if (t.name === 'h-youth') update(hid, { youth: t.checked });
     else if (t.name === 'h-alien') update(hid, { nonresident_alien: t.checked });
   });
+  // The hunts to apply for, saved with the hunter's others: My Budget and the Dashboard read that list.
+  root.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-to-budget]');
+    if (!b) return;
+    const note = b.parentElement.querySelector('[data-budget-note]');
+    b.disabled = true;
+    const saved = await loadSaved();
+    let error = '';
+    const seen = new Set();
+    const lines = (last.plan ? last.plan.hunters : []).flatMap((H) => H.short_term.apply);
+    for (const l of lines) {
+      const slug = bySt[l.state].slug;
+      const code = ((metas.get(slug) || {}).codes || {})[l.record_id] || (metas.get(slug) || {}).huntPages === false && l.hunt_id;
+      const id = code ? await savedIdOf(slug, code) : null;
+      if (!id || seen.has(id)) continue;
+      seen.add(id);
+      if (saved.ids.has(id)) continue;
+      const r = await toggleSaved(saved, id);
+      if (!r.ok) { error = r.error; break; }
+    }
+    b.disabled = false;
+    note.innerHTML = error ? esc(error) : seen.size ? `Saved ${seen.size} ${seen.size === 1 ? 'hunt' : 'hunts'}. <a href="/budget/">Open My Budget</a>` : 'These hunts could not be saved. Open one and press Save.';
+  });
   root.addEventListener('click', async (e) => {
     const box = root.querySelector('[data-code-box]');
     if (e.target.closest('[data-add-hunter]')) {
@@ -780,6 +861,7 @@ async function init(root) {
       profile.hunters = profile.hunters.filter((x) => x.id !== h.id);
       last = null; // the plan on the page was built with them
       syncParty();
+      openParty().then((party) => party.change((doc) => withoutPerson(doc, h.id))).catch(() => {}); // and off the hunts, units and state parties on My Points
       persist();
       render();
       return;

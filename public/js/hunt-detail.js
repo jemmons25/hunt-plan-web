@@ -6,6 +6,7 @@
 // agency did not publish reads "Not published", never 0. HuntPlan's own projections and worked-out percents keep
 // the app's labels so they are never mistaken for agency numbers.
 
+import { readableLine } from './readable-line.js';
 import { harvestYearsBlock } from './harvest-years.js';
 import { api, esc, getMe } from './lib.js';
 import { mountCharts, panelBody } from './odds-mount.js';
@@ -104,7 +105,8 @@ function pointBlocks(d) {
   for (const res of split.length ? split : ['All']) {
     const r = p[res];
     if (!rowsOf(r)) continue;
-    const target = r.targetPointLevel;
+    // A target is a level where about 9 in 10 drew; a level far under that is not one (the 85 allows for rounding “about 90%”).
+    const target = r.targetPointLevel && r.targetPointLevel.actual2026OddsPct >= 85 ? r.targetPointLevel : null;
     const fifty = r.fiftyPercentPointLevel;
     const rows = [...r.oddsByPoint2026]
       .sort((a, b) => b.points - a.points)
@@ -118,8 +120,8 @@ function pointBlocks(d) {
     if (target) facts.push(`<strong>${res === 'All' ? 'Target' : `${esc(res)} target`}:</strong> ${esc(target.points)} pt${target.points === 1 ? '' : 's'} · ${pct(target.actual2026OddsPct)} in 2026${target.range2027 && target.range2027.label ? ` · 2027 est. ${esc(target.range2027.label)}` : ''}`);
     if (fifty) facts.push(`<strong>50% level:</strong> ${esc(fifty.points)} pt${fifty.points === 1 ? '' : 's'} · ${pct(fifty.actual2026OddsPct)} in 2026${fifty.range2027 && fifty.range2027.label ? ` · 2027 est. ${esc(fifty.range2027.label)}` : ''}`);
     const rules = r.displayRules || {};
-    const notes = [rules.targetDefinition, rules.fiftyDefinition, rules.projectionDefinition].filter(Boolean).map(esc).join(' ');
-    defs = notes;
+    if (Object.keys(rules).length) defs = 'Target is the fewest points where about 9 in 10 applicants drew in 2026. The 50% level is the fewest points where about half drew. The 2027 estimate starts from the 2026 result and is HuntPlan’s, not the agency’s.';
+    if (!target && !none) facts.push('No point level is marked as the target: none drew about 90% or better in 2026.');
     out.push(section(`2026 draw odds by point level: ${NAME[res]}`, `${facts.length ? `<p>${facts.join('<br>')}</p>` : ''}${chart}${fold(rows.length, table(['Points', 'Applied', 'Drew', '2026 odds', '2027 estimate*'], rows, 'odds-table'))}${r.workedOut ? `<p class="small">${esc(r.workedOut)}</p>` : ''}`));
   }
   return out.length ? `${out.join('')}<p class="small">${defs} *The 2027 figure is a HuntPlan projection, not a published agency number.</p>` : '';
@@ -209,7 +211,7 @@ export function harvestTable(d) {
 function agencyLineBlock(d) {
   const a = d.drawOddsAgencyLine;
   if (!a || typeof a !== 'object') return '';
-  return section('Agency draw-odds line', `<p class="small">${a.url ? `<a href="${esc(a.url)}" rel="noopener">${esc(a.file || 'Agency file')}</a>` : esc(a.file || '')}</p>${a.line ? `<code class="agency-line">${esc(a.line)}</code>` : ''}`);
+  return section('Agency draw-odds line', `<p class="small">${a.url ? `<a href="${esc(a.url)}" rel="noopener">${esc(a.file || 'Agency file')}</a>` : esc(a.file || '')}</p>${readableLine(a.line).text ? `<code class="agency-line">${esc(readableLine(a.line).text)}</code>` : ''}`);
 }
 
 /** Fill the mount point with the paid panel (exported for tests). */
@@ -236,11 +238,11 @@ export function renderHunt(el, data) {
   const line = d.drawOddsAgencyLine && d.drawOddsAgencyLine.line ? { file: d.drawOddsAgencyLine.file || null, page: null, line: d.drawOddsAgencyLine.line, url: d.drawOddsAgencyLine.url || null } : null;
   const model = appModel(d, { st: state === 'idaho' ? 'ID' : 'OR', year: h.drawYear ?? h.year, source: line });
   const harvest = harvestTable(d);
-  const inner = panelBody(harvest || model.groups.length > 0, parts.filter(Boolean).join(''), top.join(''));
+  const inner = panelBody(harvest || d.harvestByYear || model.groups.length > 0, parts.filter(Boolean).join(''), top.join(''));
   el.innerHTML = focusTables(`<section class="paid-panel" aria-labelledby="paid-h"><div class="pro-lock-head"><span class="pill pill-pro">Pro</span><h2 id="paid-h">Draw odds, history and harvest</h2></div>
 ${inner || `<p>${NP}: the agency has no draw or harvest figures for this hunt in the ${esc(data.year || '')} data.</p>`}
 <p class="small">Data year ${esc(data.year || h.year || '')}${data.verifiedAt ? ` · verified ${esc(String(data.verifiedAt).slice(0, 10))}` : ''}. Confirm with the agency before applying.</p></section>`, 'Pro table');
-  mountCharts(el, model, { harvest, species: h.species || model.species });
+  mountCharts(el, model, { harvest, harvestYears: d.harvestByYear, species: h.species || model.species });
 }
 
 /* --------------------------------------------------------- premium panel -- */

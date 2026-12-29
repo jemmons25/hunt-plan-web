@@ -18,7 +18,7 @@ export const CHART_ASSETS = '<link rel="stylesheet" href="/charts.css">\n<script
 /** The card around a chart: title, optional subtitle, the chart, optional note (HTML). */
 export function chartCard({ title, sub = '', body, note = '', cls = '', level = 'h3', id = '' }) {
   if (!body) return '';
-  return `<figure class="chart${cls ? ` ${cls}` : ''}"${id ? ` id="${esc(id)}"` : ''}><figcaption><${level} class="chart-title">${esc(title)}</${level}>${sub ? `<p class="chart-sub">${esc(sub)}</p>` : ''}</figcaption>${body}${note ? `<p class="chart-note">${note}</p>` : ''}</figure>`;
+  return `<figure class="chart${cls ? ` ${cls}` : ''}"${id ? ` id="${esc(id)}"` : ''}><figcaption><${level} class="chart-title">${esc(title)}</${level}>${sub ? `<p class="chart-sub">${esc(sub)}</p>` : ''}</figcaption>${body}${/ch-heat/.test(body) ? '<p class="chart-note ch-tapnote">Tap a square for its number.</p>' : ''}${note ? `<p class="chart-note">${note}</p>` : ''}</figure>`;
 }
 
 /** Ranked horizontal bars. items: [{ label, value, href?, tip? }] in the order to show. */

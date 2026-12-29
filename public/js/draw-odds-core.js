@@ -1,6 +1,7 @@
 // The arithmetic of /draw-odds/ (draw-odds.js), DOM-free so tests/draw-odds.test.mjs runs it in node. The result at a
 // hunter's points comes from finder-fit.js, so a hunt says the same thing here and in the Hunt Explorer.
-import { emptyFilters, filtersToParams, parseFilters, poolsFor, speciesGroup, FEW_APPLICANTS } from './finder-core.js';
+import { emptyFilters, filtersToParams, parseFilters, poolsFor, sexWords, speciesGroup, FEW_APPLICANTS } from './finder-core.js';
+import { codeKey } from './compare-core.js';
 import { closedTo, fitApp, fitWestern, noDrawing, pointsFor, residencyIn, withParty } from './finder-fit.js';
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -52,7 +53,13 @@ export const pageQuery = (f) => String(filtersToParams({ ...f, sort: 'code' }));
 /** The Hunt Explorer with the same choices, best chance first, showing exactly the hunts of one bar (its `drew` filter). */
 export const explorerHref = (f, bandKey) => `/hunts/?${filtersToParams({ ...f, sort: 'chance', drew: bandKey })}`;
 /** A hunt's name for a list: Colorado names a hunt by its number, so the unit is said instead of the number twice. */
-export const namePlus = (F) => (F.name !== F.code ? `${F.name} · ${F.code}` : F.units && F.units.length ? `${F.code}, Unit${F.units.length > 1 ? 's' : ''} ${F.units.slice(0, 3).join(', ')}${F.units.length > 3 ? ' and more' : ''}` : F.code);
+export function namePlus(F) {
+  const units = F.units && F.units.length ? `Unit${F.units.length > 1 ? 's' : ''} ${F.units.slice(0, 3).join(', ')}${F.units.length > 3 ? ' and more' : ''}` : '';
+  const named = !!F.name && F.name !== F.code && F.name !== F.no;
+  return [F.no || '', named ? F.name : '', units && !(named && F.name.includes(units)) && (!named || F.slug === 'nevada') ? units : '', sexWords(F)].filter(Boolean).join(', ') || F.code;
+}
+/** The hunt's own page. Oregon's and Idaho's rows carry no address: their pages are named by the hunt number in lower case. */
+export const pageOf = (F) => F.href || `/${F.slug}/hunts/${encodeURIComponent(F.source === 'western' ? F.urlCode || F.code : codeKey(F.code))}/`;
 
 /** The drawn hunts of one state this hunter may enter: [{ F, fit, band, few, tags, applicants }]. `st` = one loaded state. */
 export function rowsFor(st, f, { oddsFor = () => null, applicantsOf = () => null } = {}) {

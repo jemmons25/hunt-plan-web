@@ -46,7 +46,7 @@ export const isFew = (applicants) => isNum(applicants) && applicants > 0 && appl
 /** One line of a by-point-level table. `raw` has the fields every state's records use. */
 function level(raw) {
   const x = raw.extra || {};
-  const w = x.weighted_points;
+  const w = x.weighted_points ?? raw.weighted_points; // the draw record and the history keep it in different places
   const printed = raw.point_level_printed ?? x.point_level_printed ?? x.point_group_printed;
   const r = { ...raw, extra: { ...x, point_level_printed: printed } };
   let point = raw.point_level;
@@ -67,6 +67,7 @@ function level(raw) {
   const drawn = isNum(raw.drawn) ? raw.drawn : null;
   Object.assign(out, { applicants, drawn, ...resultOf(applicants, drawn, raw.odds_pct_published), few: isFew(applicants), sub: x.pool || raw.pool || null });
   const first = [x.bonus_round_permits, x.permits_issued_bonus_pass, raw.bonus_permits, raw.drawn_bonus_pass].find(isNum);
+  if (x.lifetime_drawn > 0) out.lifetime = x.lifetime_drawn; // Utah: who drew here on a lifetime license, filled first
   if (isNum(first) && isNum(drawn) && first <= drawn) { out.first = first; out.rest = drawn - first; }
   return out;
 }
@@ -302,12 +303,15 @@ export function appModel(d, { st, year = null, source = null, countNote = '' } =
       const target = p[key].targetPointLevel;
       y.levels = rows.map((r) => {
         const l = level({ point_level: r.points, applicants: r.applicants, drawn: r.drawn });
+        if (l.pct === null && isNum(r.oddsPct) && l.applicants > 0) Object.assign(l, { pct: r.oddsPct, source: 'computed', worked: true }); // ODFW prints the winners only as a total
         l.projection = (r.projected2027Range && r.projected2027Range.label) || null;
-        l.target = !!target && target.points === r.points;
+        l.target = !!target && target.actual2026OddsPct >= 85 && target.points === r.points;
         return l;
       }).sort((a, b) => a.order - b.order);
       const drew = y.levels.filter((l) => l.drawn > 0);
-      if (drew.length) y.low = drew[0].at;
+      if (drew.length && !y.levels.some((l) => l.order < drew[0].order && l.worked && l.pct > 0)) y.low = drew[0].at;
+      const worked = rows.find((r) => typeof r.workedOut === 'string');
+      if (worked) y.notes.push(worked.workedOut);
       if (y.applicants === null) { // the level rows are the drawing: their sums are its totals
         y.applicants = y.levels.reduce((n, l) => n + (l.applicants || 0), 0);
         y.drawn = y.levels.every((l) => isNum(l.drawn)) ? y.levels.reduce((n, l) => n + l.drawn, 0) : null;

@@ -30,7 +30,7 @@ try {
 // Section modules written by other areas, each exporting pages() → [{path, ...}]. Each is optional: a module
 // that does not exist yet is skipped, so the build works while they are written. Any other error is real and
 // stops the build. Their pages are added after this file's own; a duplicate path is skipped (first one wins).
-const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs', './dashboard-pages.mjs', './calendar-pages.mjs', './data-quality-pages.mjs', './western-map-pages.mjs', './unit-view.mjs', './program-pages.mjs', './compare-pages.mjs', './search-pages.mjs', './start-pages.mjs', './draw-odds-pages.mjs', './draw-system-pages.mjs'];
+const SECTION_MODULES = ['./map-pages.mjs', './tools-pages.mjs', './learn-pages.mjs', './link-pages.mjs', './rules-pages.mjs', './deadlines-pages.mjs', './western-hunt-pages.mjs', './plan-pages.mjs', './state-pages.mjs', './dashboard-pages.mjs', './calendar-pages.mjs', './data-quality-pages.mjs', './western-map-pages.mjs', './unit-view.mjs', './program-pages.mjs', './compare-pages.mjs', './search-pages.mjs', './start-pages.mjs', './party-plan-pages.mjs', './draw-odds-pages.mjs', './draw-system-pages.mjs'];
 const SECTIONS = [];
 const PROFILE = typeof process !== 'undefined' && process.env.HUNTPLAN_BUILD_PROFILE === '1'; // build.mjs profile output
 for (const spec of SECTION_MODULES) {
@@ -289,6 +289,7 @@ export function pages() {
   <div class="wrap">
     <h2 class="h-section" id="home-steps">Plan your hunt in four steps</h2>
     <ol class="home-steps">${STEPS.filter((x) => has(x.href)).map((x) => `<li><h3>${esc(x.label)}</h3><p>${esc(x.about)}</p><a class="btn btn-accent btn-sm" href="${x.href}">${esc(x.go)}</a>${has(x.also[0]) ? `<a class="hs-also" href="${x.also[0]}">${esc(x.also[1])}</a>` : ''}</li>`).join('')}</ol>
+    ${has('/party-plan/') ? '<p><b>Hunt with friends or family?</b> Make one 20-year plan for everyone. <a href="/party-plan/">Make a party plan</a></p>' : ''}
   </div>
 </section>
 
@@ -398,6 +399,7 @@ ${trace ? `<section class="section" aria-labelledby="home-trace">
     const nrBullets = (d && d.rules && d.rules.nonResident && d.rules.nonResident.nonResidentStateInfoBullets) || [];
     const huntLinks = [
       hasPage(`${s.slug}/hunts/`) ? `<a class="btn btn-accent btn-sm" href="/${s.slug}/hunts/">All ${c ? esc(fmtNum(c.hunts)) + ' ' : ''}${esc(s.name)} hunts</a>` : '',
+      hasPage(`${s.slug}/map/`) ? `<a class="btn btn-ghost btn-sm" href="/${s.slug}/map/">${esc(s.name)} unit map</a>` : '',
       hasPage(`${s.slug}/premium-hunts/`) ? `<a class="btn btn-ghost btn-sm" href="/${s.slug}/premium-hunts/">Premium Hunts</a>` : '',
       d && d.guide ? `<a class="btn btn-ghost btn-sm" href="/${s.slug}/guide/">Guide</a>` : '',
       d && d.guide ? `<a class="btn btn-ghost btn-sm" href="/${s.slug}/rules/">Rules</a>` : '',
@@ -489,7 +491,7 @@ ${tourFeature(s)}
   };
   add(
     'hunts/',
-    `Hunt Finder: search hunts in ${finderStates.length} western states`,
+    `Hunt Explorer: search hunts in ${finderStates.length} western states`,
     `Search ${fmtNum(T.hunts)} western hunts in ${finderStates.length} states at once by species, weapon, residency, season month, tags, deadline or official hunt code, from each wildlife agency’s own records.`,
     `${pageHead('Hunt Explorer', 'Find hunts in every western state', 'Pick an animal, a weapon and your states, then slide draw chance, harvest success, trophy figures and public land until only the hunts you want are left. You can also type a hunt code or words such as elk muzzleloader.')}
 <section class="section hf-page"><div class="wrap">
@@ -504,7 +506,7 @@ ${tourFeature(s)}
               return `<li>${href ? `<a href="${href}">${label}</a>` : label}${year ? ` · ${year}` : ''} · ${fmtNum(s.count)} hunt codes</li>`;
             })
             .join('')}</ul><p class="small">Search, filters, saving and comparison need JavaScript turned on.</p>`
-        : comingSoon('Hunt data is being verified', 'The Hunt Finder fills in as each state’s data year is verified against official agency sources. Every hunt will show its hunt code, data year and source.')
+        : comingSoon('Hunt data is being verified', 'The Hunt Explorer fills in as each state’s data year is verified against official agency sources. Every hunt will show its hunt code, data year and source.')
     }
   </div>
   <p class="small"><a href="/compare/">Compare hunts side by side →</a></p>
@@ -663,7 +665,7 @@ ${app('account')}`,
 <section class="section section-offers"><div class="wrap">
   <div class="offers">
     <article class="offer"><h2>HuntPlan website</h2><p class="offer-price">Free</p><p class="offer-sub">Every western state, on this website.</p>
-      <ul class="checks"><li><strong>${esc(fmtNum(T.hunts))} hunts</strong> in ${esc(T.huntStates)} states: seasons, weapons and tag counts as published</li><li>Draw deadlines, fees, point rules and regulations</li>${totalVideos ? `<li>${esc(fmtNum(totalVideos))} narrated Oregon map tours</li>` : ''}<li>The Application Planner</li></ul>
+      <ul class="checks"><li><strong>${esc(fmtNum(T.hunts))} hunts</strong> in ${esc(T.huntStates)} states: seasons, weapons and tag counts as published</li><li>Draw deadlines, fees, point rules and regulations</li>${totalVideos ? `<li>${esc(fmtNum(totalVideos))} narrated Oregon map tours</li>` : ''}<li>The Application Planner</li><li>The <a href="/party-plan/">20-year party plan</a>, using hunts with no drawing</li></ul>
       <a class="btn btn-ghost btn-ghost-dark" href="/hunts/">Find a hunt</a></article>
     <article class="offer offer-main"><h2>${esc(orName)} Pro</h2><p class="offer-price">$1.99 <small>/ month</small></p><p class="offer-sub">or <strong>$12.99 / year</strong>. Oregon, in the app.</p>
       <ul class="checks">${orCover ? `<li><strong>Odds at your points.</strong> ${esc(fmtNum(orCover.full))} of ${esc(fmtNum(orCover.hunts))} Oregon hunts have draw results</li><li><strong>Harvest success</strong> for ${esc(fmtNum(orCover.harvest))} hunts</li>` : ''}<li><strong>My Hunt Plan.</strong> A 5- or 10-year plan with first and second choices</li><li>Party planning and saved hunts</li></ul>
@@ -1299,7 +1301,7 @@ ${legalWrap(`
     'Privacy Policy',
     `HuntPlan Privacy Policy for ${appNames.join(', ')} and the HuntPlan website: what is collected, how it is used and your choices.`,
     `${attorneyNote('Privacy Policy')}
-${pageHead('Legal', 'Privacy Policy', `Effective ${esc(SITE.policyEffectiveDate)} · Last updated ${esc(SITE.privacyRevisedDate)} · Privacy contact: ${mail}`)}
+${pageHead('Legal', 'Privacy Policy', `Effective ${esc(SITE.policyEffectiveDate)} · Last updated ${esc(SITE.policyRevisedDate)} · Privacy contact: ${mail}`)}
 ${legalWrap(`
 <p>This Privacy Policy explains how ${esc(SITE.legalEntity)} (“HuntPlan,” “we”) handles information when you use the HuntPlan mobile apps for Android and iOS, the HuntPlan website, and the related support and privacy pages. Developer/Publisher: ${esc(SITE.publisher)}.</p>
 <h2 id="apps-covered">Apps covered by this policy</h2>
@@ -1358,7 +1360,8 @@ ${appsCovered}
 <h2 id="website-account">8. The HuntPlan website and website accounts</h2>
 <ul>
 <li><strong>Account information:</strong> if you create a website account, your email address and password. Passwords are never stored in readable form — we store only a salted, one-way hash — and we record when the account was created.</li>
-<li><strong>Hunter profiles and plans:</strong> information you choose to enter on the website, such as profile names, residency, the points you report holding, saved hunts with notes, preferred units, who applies together as a party in each state, and Five-Year Plans. You can enter other people you hunt with; enter only what they are happy for you to keep, and a nickname works just as well as a name. Points are what you tell us; HuntPlan does not connect to agency accounts.</li>
+<li><strong>Hunter profiles and plans:</strong> information you choose to enter on the website, such as profile names, residency, the points you report holding, saved hunts with notes, preferred units, who applies together as a party in each state, Five-Year Plans, and a 20-year party plan with the names, home states, years, hunts, prices, budget and results you put in it. You can enter other people you hunt with; enter only what they are happy for you to keep, and a nickname works just as well as a name. Points are what you tell us; HuntPlan does not connect to agency accounts.</li>
+<li id="shared-plans"><strong>Party plan links:</strong> your 20-year party plan is private unless you make a link to share it. Anyone who has the link can see the plan as it is saved now, without signing in: its name, each person’s first name, and the hunts, points to buy and prices from this year on. The link does not show home states, your budget, your results or your email address. You can turn the link off or replace it at any time, and the old link then stops working. We keep only a one-way hash of the link’s secret part and when you made it.</li>
 <li><strong>Subscription information:</strong> which plan and states your website account can use, from RevenueCat.</li>
 <li id="app-links"><strong>Linked app subscriptions:</strong> if you choose to link an app subscription to your website account (the app opens the website’s <a href="/link/">Link your app</a> page and you sign in), we store, with your account: the app’s RevenueCat app user ID — an anonymous ID RevenueCat gave that app installation, not your name, email or Apple or Google account — the date you linked it, which state’s app it came from, the store it was bought through (Apple or Google, as RevenueCat reports it), when we last checked it with RevenueCat, and whether it had an active Pro subscription and which plan at that check. We use this only to unlock the same states on the website while that app subscription is active, and to re-check it when it renews, lapses or is restored on a new device. The ID travels in the part of the link after “#”, which browsers do not send to servers or logs, and the website never shows the full ID back to a browser. One app ID can be linked to only one website account; linking it from another account moves it there. Linking does not send your hunters, points, saved hunts or plans from the app, and it does not change or cancel the subscription, which stays with Apple or Google.</li>
 <li id="promo-codes"><strong>Promo codes:</strong> if you use a HuntPlan promo code on the website, we store with your account which code you used, when you used it and when its access ends.</li>
@@ -1371,7 +1374,7 @@ ${appsCovered}
 <ul>
 <li><strong>App planning data:</strong> remains on your device until you delete it, clear app storage, uninstall the app, or use the app’s reset or delete controls.</li>
 <li><strong>Subscription and transaction records:</strong> retained by Apple, Google, RevenueCat and/or HuntPlan as needed for subscription validation, accounting, fraud prevention, support and legal compliance.</li>
-<li><strong>Website account, profiles, saved hunts and plans:</strong> kept while your account is open and deleted when you delete it. Sessions and password-reset links expire automatically.</li>
+<li><strong>Website account, profiles, saved hunts and plans:</strong> kept while your account is open and deleted when you delete it. You can delete a party plan by itself; its link stops working with it. Sessions and password-reset links expire automatically.</li>
 <li><strong>Linked app subscriptions:</strong> kept while your account is open, including after the app subscription lapses (so a renewal unlocks the website again without linking again). Deleted when you unlink the app or delete your account. Unlinking or deleting does not delete the app’s RevenueCat record or your purchase, which Apple, Google and RevenueCat keep as described above.</li>
 <li><strong>Promo codes you used:</strong> kept while your account is open. When you delete your account we keep only that the code was used and when, no longer connected to you, so its limit on uses still holds.</li>
 <li><strong>Data reports:</strong> kept while they help us maintain accurate data. A report sent while you are signed in is linked to your account and is deleted with it.</li>
@@ -1437,7 +1440,7 @@ ${legalWrap(`
 <h2 id="email">Website account — by email</h2>
 <p>Email ${mail} from the address on your account with the subject “Delete my account.” We’ll confirm and complete the deletion within 30 days.</p>
 <h2>What gets deleted from a website account</h2>
-<ul><li>Your account, email address and password hash</li><li>Your hunter profiles, saved hunts and notes, preferred units, parties, and Five-Year Plans</li><li>Your sign-in sessions and any password-reset links</li><li>Your stored subscription status, and we ask RevenueCat to delete your subscriber record</li><li>Any app subscriptions you linked to the account (the app’s RevenueCat ID and link details). The app keeps its own purchase: its RevenueCat record is not deleted, and you can link it to another account later.</li></ul>
+<ul><li>Your account, email address and password hash</li><li>Your hunter profiles, saved hunts and notes, preferred units, parties, Five-Year Plans, and your 20-year party plan with its link</li><li>Your sign-in sessions and any password-reset links</li><li>Your stored subscription status, and we ask RevenueCat to delete your subscriber record</li><li>Any app subscriptions you linked to the account (the app’s RevenueCat ID and link details). The app keeps its own purchase: its RevenueCat record is not deleted, and you can link it to another account later.</li></ul>
 <p>Deletion is permanent — accounts are deleted, not deactivated, and can’t be restored.</p>
 <h2>What may be kept, and why</h2>
 <ul>

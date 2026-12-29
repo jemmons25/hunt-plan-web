@@ -5,7 +5,7 @@
 // links the agency's map and lists its units. Where each animal has its own areas (Wyoming, Utah), each gets a page:
 // /wyoming/map/ is the first animal and /wyoming/map/elk/ another. js/western-map.js adds the panel, zoom and search.
 //
-// Counts are the Hunt Finder's: this year's hunts (current !== false), matched by unit as finder-core.js does.
+// Counts are the Hunt Explorer's: this year's hunts (current !== false), matched by unit as finder-core.js does.
 
 import { existsSync, readFileSync } from 'node:fs';
 import { MAP_SOURCES } from './map-sources.mjs';
@@ -17,6 +17,7 @@ import { westernSlugs, westernState } from './western-data.mjs';
 import { speciesLabel } from './western-hunt-render.mjs';
 import { expandUnits, hasUnitMap, layersFor, mapViews } from './western/unit-map.mjs';
 import { bareUnit, speciesGroup } from '../public/js/finder-core.js';
+import { westPicture } from './charts-home.mjs';
 import { binOf, finderHref, huntBins, labelSize, writeCounts } from '../public/js/western-map-geom.js';
 
 export { unitMapSVG } from './western/unit-map.mjs';
@@ -198,9 +199,9 @@ function drawnBody(s, data, view, table) {
     <p class="map-attrib">${LAND_NOTE}</p>
   </div>
   <aside class="map-side">
-    <div class="side-card wm-panel" id="wm-panel" tabindex="-1" aria-live="polite"><h2>Pick a unit</h2><p>Tap a unit on the map to see its hunts.</p></div>
+    <div class="side-card wm-panel" id="wm-panel" tabindex="-1" aria-live="polite"><h2>Pick a unit</h2><p>Tap a unit on the map to see its hunts. Small unit? Press + or pinch to zoom in first.</p></div>
     ${legend(d.units)}
-    <div class="side-card"><h3>${esc(name)}</h3><a href="${esc(finderHref(slug, '', only))}">All ${only ? `${esc(speciesLabel(only).toLowerCase())} ` : ''}hunts in the Hunt Finder</a><a href="${esc(mapUrl)}" rel="noopener">${esc(s.agencyShort)} ${esc(inFirst(mapLabel))}</a><a href="/maps/">Maps for other states</a></div>
+    <div class="side-card"><h3>${esc(name)}</h3><a href="${esc(finderHref(slug, '', only))}">All ${only ? `${esc(speciesLabel(only).toLowerCase())} ` : ''}hunts in the Hunt Explorer</a><a href="${esc(mapUrl)}" rel="noopener">${esc(s.agencyShort)} ${esc(inFirst(mapLabel))}</a><a href="/maps/">Maps for other states</a></div>
   </aside>
   <div class="map-lists">
     <h2 class="h-sub" id="unit-list">All units</h2>
@@ -226,7 +227,7 @@ const inFirst = (t) => (/^[A-Z][a-z]+ [a-z]/.test(t) ? t[0].toLowerCase() + t.sl
 
 function notOnMap(table) {
   const n = table.noUnit.length;
-  return n ? `<p class="small">${plural(n, 'hunt')} ${n === 1 ? 'names' : 'name'} no unit (statewide hunts and single wildlife areas, for example), so ${n === 1 ? 'it isn’t' : 'they aren’t'} counted here.</p>` : '';
+  return n ? `<p class="small">${plural(n, 'hunt')} ${n === 1 ? 'has' : 'have'} no unit we can draw (statewide hunts and single wildlife areas, for example), so ${n === 1 ? 'it isn’t' : 'they aren’t'} counted here.</p>` : '';
 }
 
 function listBody(s, table) {
@@ -314,7 +315,8 @@ function hubPage() {
     body: `${crumbs([['/', 'Home'], ['/maps/', 'Maps']])}
 ${pageHead('Maps', 'Hunting unit maps', 'Choose a state to see its units and the hunts in each one.')}
 <section class="section section-tight"><div class="wrap">
-  <h2 class="h-sub">Maps</h2>${cards(ready)}
+  ${westPicture((slug) => `/${slug}/map/`, ready.map((x) => x.s.slug))}
+  <h2 class="h-sub">All ${ready.length} maps</h2>${cards(ready)}
   ${wait.length ? `<h2 class="h-sub">Unit lists</h2><p class="small">We only draw outlines from the state agency’s own boundary data. It isn’t loaded for these states yet.</p>${cards(wait)}` : ''}
   <p class="small">The maps are for planning. They are not legal boundaries, and public land doesn’t guarantee legal access. Check the agency’s boundary description before you hunt.</p>
   ${disclaimerBlock()}
@@ -335,10 +337,10 @@ export function files() {
       const d = drawnUnits(slug, view, table);
       const units = Object.fromEntries(d.units.map((u) => [u.id, {
         own: u.own ? u.own.species : {},
-        ...(u.groups.length ? { groups: u.groups.map((g) => [g.label, g.hunts.length]) } : {}),
+        ...(u.groups.length ? { groups: u.groups.map((g) => [g.label, g.hunts.length, g.species]) } : {}),
         ...(data.rule && data.rule.text[u.id] ? { rule: data.rule.text[u.id] } : {}),
       }]));
-      const hunts = Object.fromEntries(table.hunts.map((h) => [h.code, [h.name || String(h.hunt_id || h.code), [...new Set(unitsOf(h).flatMap((x) => expandUnits(slug, x, view.layer)))]]]));
+      const hunts = Object.fromEntries(table.hunts.map((h) => [h.code, [h.name || `${h.hunt_id || h.code}, ${speciesLabel(speciesGroup(h.species))}`, [...new Set(unitsOf(h).flatMap((x) => expandUnits(slug, x, view.layer)))]]]));
       const rule = data.rule ? { rule: { title: data.rule.title, url: data.rule.url, effective: fmtDate(data.rule.effective) } } : {};
       return { path: `data/maps/${view.file}.json`, content: JSON.stringify({ ...rule, units, hunts }) };
     });

@@ -128,7 +128,7 @@ test('no Pro figure is in the map files', () => {
   for (const f of all) {
     const d = JSON.parse(f.content);
     if (f.path.endsWith('hunts.json')) {
-      for (const h of Object.values(d)) assert.ok(h.length === 2 || (h.length === 5 && /^\/[a-z-]+\/hunts\//.test(h[4])), f.path); // name, units, animal, tags, address
+      for (const h of Object.values(d)) assert.ok(h.length === 2 || (h.length === 7 && /^\/[a-z-]+\/hunts\//.test(h[4]) && h.slice(5).every((x) => typeof x === 'string')), f.path); // name, units, animal, tags, address, printed number, weapon and dates
       continue;
     }
     if (f.path.endsWith('names.json')) {

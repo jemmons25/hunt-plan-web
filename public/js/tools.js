@@ -538,7 +538,7 @@ function overlapView(view) {
     const r = view.tools.overlapPressure({ code, residency: residencyOf(view) });
     if (!r.found) { out.innerHTML = `<p class="hp-warn">No hunt found for ${esc(code)}.</p>`; return; }
     if (!r.rows.length && !datesReadable) {
-      out.innerHTML = `<p class="tool-hunt">${huntTitle(view, r.hunt)}<br><span class="small">${esc(r.hunt.seasonDatesText || '')}</span></p><div class="callout"><p><strong>This tool can’t read ${esc(view.st.name)}’s season dates yet.</strong> So it can’t tell which hunts overlap this one. That doesn’t mean there are none. Compare seasons in the <a href="/hunts/?states=${esc(view.st.slug)}">Hunt Finder</a>.</p></div>`;
+      out.innerHTML = `<p class="tool-hunt">${huntTitle(view, r.hunt)}<br><span class="small">${esc(r.hunt.seasonDatesText || '')}</span></p><div class="callout"><p><strong>This tool can’t read ${esc(view.st.name)}’s season dates yet.</strong> So it can’t tell which hunts overlap this one. That doesn’t mean there are none. Compare seasons in the <a href="/hunts/?states=${esc(view.st.slug)}">Hunt Explorer</a>.</p></div>`;
       return;
     }
     if (!r.rows.length) {

@@ -11,7 +11,10 @@
 // Outlines come from data/maps/<slug>.json (scripts/fetch-map-layers.py, scripts/build-map-data.mjs). A state without
 // that file, or without its origin, uses the app's own lines, which are simplified to about 900 m, and the map says so.
 import { existsSync, readFileSync } from 'node:fs';
-import { stateCtx, normKey, fmtDate, isBlank, num, tagCountText } from './hunt-common.mjs';
+import { stateCtx, normKey, fmtDate, isBlank, num, seasonText, tagCountText } from './hunt-common.mjs';
+import { NOT_PUBLISHED } from './hunt-html.mjs';
+import { appHuntNumber, huntNumber } from './hunt-top.mjs';
+import { seasonSummary, sexOf } from './western-hunt-render.mjs';
 import { publicPct } from './charts-units.mjs';
 import { finderTags } from './western-emit.mjs';
 import { LIVE_STATES, STATES } from './states.mjs';
@@ -133,7 +136,7 @@ function appHunts(slug) {
     for (const u of ctx.unitsForHunt.get(String(e.hunt.huntCode)) || []) { const r = drawn.get(u); if (r) (by[APP_LAYER[r.role]] ||= []).push(r.id); }
     // An Oregon deer hunt can name its deer hunt area and the older units it replaced: the area is the hunt's place.
     const layers = by['deer-areas'] ? { 'deer-areas': by['deer-areas'] } : by;
-    if (Object.keys(layers).length) out[e.hunt.huntCode] = [String(e.hunt.name || e.hunt.huntCode), Object.entries(layers), String(e.hunt.species || 'Other'), tagValue(tagCountText(e.hunt)), `/${e.path}`];
+    if (Object.keys(layers).length) out[e.hunt.huntCode] = [String(e.hunt.name || e.hunt.huntCode), Object.entries(layers), String(e.hunt.species || 'Other'), tagValue(tagCountText(e.hunt)), `/${e.path}`, appHuntNumber(e.hunt.huntCode).number || '', [e.hunt.weapon, seasonText(e.hunt)].filter((x) => x && x !== '—').join(', ').slice(0, 110)];
   }
   return out;
 }
@@ -145,7 +148,9 @@ function westernHunts(slug) {
     const hit = layersFor(slug, h.species).map((l) => [l.key, [...new Set(units.flatMap((u) => expandUnits(slug, u, l.key)))]]).filter(([, ids]) => ids.length);
     if (!hit.length) continue;
     const t = finderTags(h);
-    out[h.code] = [String(h.name || h.hunt_id || h.code), hit, ...(h.current === false ? [] : [String(h.species || 'other'), tagValue(t.total ?? t.printed), `/${slug}/hunts/${encodeURIComponent(h.code)}/`])];
+    const no = huntNumber(h).number || '';
+    // After the address: the agency's number ('' when it prints none), then the weapon and dates that tell like-named hunts apart.
+    out[h.code] = [String(h.name || [no, sexOf(h)].filter(Boolean).join(', ') || h.code), hit, ...(h.current === false ? [] : [String(h.species || 'other'), tagValue(t.total ?? t.printed), `/${slug}/hunts/${encodeURIComponent(h.code)}/`, no, [h.weapon, seasonSummary(h)].filter((x) => x && x !== NOT_PUBLISHED).join(', ').slice(0, 110)])];
   }
   return out;
 }

@@ -7,6 +7,7 @@
 // a copy of it being kept first (BACKUP); one written by a newer version is not written at all.
 import { activeHunter, activeIndex } from './people.js';
 import { inLicenseOrder, licenseLabel, residentsOnly, splitLicensePoints } from './point-types.js';
+import { UNSENT_PROFILE, createSync, forPerson, mergeProfile, sharePerson } from './two-devices.js';
 import { LOCAL_PROFILE, MAX_HUNTERS, SAME_POINTS, pointInputs, sameNames, withPoint } from './western-plan-lib.js';
 
 export const BACKUP = 'hp_western_profile_backup';
@@ -52,15 +53,16 @@ export const isSetUp = (c) => !!c.home && c.species.length > 0;
  * The profile with a change made: { home, species, point: { st, system, species, value } }. `species` replaces the
  * animals offered on this page and keeps any other the planner holds (doves, ducks). `blank` makes a new planner profile.
  * People: `name` renames the person shown, `add` { id, name } puts one more in, `remove` (an id) takes one out, with their
- * place in the planner's parties and hunts. The last person is never removed.
+ * place in the planner's parties and hunts. The last person is never removed. `who` (an id) is the person changed; without
+ * it, the one shown.
  */
 export function withChoices(profile, change, blank) {
   const next = profile ? copy(profile) : blank();
   if (!Array.isArray(next.hunters)) next.hunters = [];
   if (!isObj(next.hunters[0])) next.hunters[0] = blank().hunters[0];
-  const h = next.hunters[activeIndex(next)];
+  const h = next.hunters[activeIndex(next, change.who)];
   if (change.name) h.name = change.name;
-  if (change.add && next.hunters.length < MAX_HUNTERS) next.hunters.push({ ...blank().hunters[0], ...change.add });
+  if (change.add && next.hunters.length < MAX_HUNTERS && !next.hunters.some((x) => x.id && x.id === change.add.id)) next.hunters.push({ ...blank().hunters[0], ...change.add });
   if (change.remove && next.hunters.length > 1) {
     const stays = (id) => id !== change.remove;
     next.hunters = next.hunters.filter((x) => stays(x.id));
@@ -166,20 +168,32 @@ export function newPeople(from, into) {
 
 /**
  * The one place that reads and writes. `io` = { get, set (localStorage), account: { load, save } | null, blank }.
- * account.load() → { ok, western }; a failed load means nothing is ever written to the account.
+ * account.load() → { ok, western, version }; a failed load means nothing is ever written to the account.
+ * account.save(profile, leaving, version) → lib.js api()'s answer. When another device saved in between, this one's changes
+ * are made again on the newer profile (two-devices.js).
  */
 export function createStore(io) {
   let stored = readStored(io.get(LOCAL_PROFILE));
   let account = false;
   let timer = null;
-  let waiting = null;
-  const push = (quick) => {
-    if (!waiting) return Promise.resolve({ ok: true });
-    const body = waiting;
-    waiting = null;
-    clearTimeout(timer);
-    return io.account.save(body, quick);
-  };
+  const sync = createSync({
+    put: (western, version, leaving) => io.account.save(western, leaving, version),
+    from: (d) => ({ record: d.western, version: d.westernUpdatedAt }),
+    get: () => stored.profile,
+    set: (p) => { stored = readStored(p); io.set(LOCAL_PROFILE, JSON.stringify(p)); },
+    merge: mergeProfile,
+    kept: { key: UNSENT_PROFILE, read: io.get, write: io.set, ours: (box, there) => sharePerson(box.base, there) },
+  });
+  /** A change as it is made again on another device's profile: only what it really changed, for the person it was made for. */
+  function again(change, before, after) {
+    const was = choicesOf(before);
+    const c = { ...change, who: (activeHunter(before) || activeHunter(after) || {}).id };
+    if (c.home === was.home) delete c.home;
+    const offered = was.species.filter((x) => ANIMALS.some(([k]) => k === x));
+    if (c.species && c.species.length === offered.length && c.species.every((x) => offered.includes(x))) delete c.species;
+    const make = (p) => withChoices(p, c, io.blank);
+    return (there) => (c.name || c.home !== undefined || c.point ? forPerson(there, stored.profile, c.who, make) : make(there));
+  }
   return {
     status: () => stored.status,
     choices: () => choicesOf(stored.profile),
@@ -193,6 +207,9 @@ export function createStore(io) {
       account = true;
       if (r.western) {
         stored = readStored(r.western);
+        const now = sync.open(stored.status === 'ok' ? stored.profile : null, r.version);
+        if (now) stored = { status: 'ok', profile: now };
+        if (sync.waiting()) sync.push(); // what the last page could not send
         // The hunt pages and the header read this browser's copy. An older copy of the same people is brought up to date;
         // people entered here before signing in are left alone.
         const here = readStored(io.get(LOCAL_PROFILE));
@@ -203,9 +220,13 @@ export function createStore(io) {
         else if (others.length) { io.set(BACKUP, String(io.get(LOCAL_PROFILE))); return { ok: true, others }; }
       } else if (stored.status === 'ok' && newPeople(stored.profile, null).length) {
         // Nothing in the account yet: what was entered here before signing in goes there now, not at the next change.
-        waiting = stored.profile;
-        await push(false);
-      }
+        const [mine, text] = [stored.profile, String(io.get(LOCAL_PROFILE))];
+        sync.open(null, r.version);
+        const sent = await sync.push(true);
+        // Another device made one a moment ago: it is used, and the people entered here are offered as above.
+        const others = sent.conflict ? newPeople(mine, stored.profile) : [];
+        if (others.length) { io.set(BACKUP, text); return { ok: true, others }; }
+      } else sync.open(null, r.version);
       return { ok: true };
     },
     /** Saves here at once, and in the account soon after. onSaved({ where, ok, error }) hears about both. */
@@ -213,17 +234,18 @@ export function createStore(io) {
       if (!account) stored = readStored(io.get(LOCAL_PROFILE)); // another tab may have changed it
       if (stored.status === 'newer') { onSaved({ where: 'browser', ok: false, error: 'Your saved profile was made by a newer version of HuntPlan. Reload the page and try again.' }); return false; }
       if (stored.status === 'broken') io.set(BACKUP, String(io.get(LOCAL_PROFILE)));
-      const next = withChoices(stored.profile, change, io.blank);
+      const before = stored.profile;
+      const next = withChoices(before, change, io.blank);
       stored = { status: 'ok', profile: next };
       const ok = io.set(LOCAL_PROFILE, JSON.stringify(next));
       onSaved({ where: 'browser', ok, error: ok ? null : 'This browser blocks saving, so your entries last only until you leave this page.' });
       if (account) {
-        waiting = next;
+        sync.add(again(change, before, next));
         clearTimeout(timer);
-        timer = setTimeout(() => push(false).then((r) => onSaved({ where: 'account', ok: r.ok, error: r.error })), 500);
+        timer = setTimeout(() => sync.push().then((r) => onSaved({ where: 'account', ok: r.ok, error: r.error })), 500);
       }
       return true;
     },
-    flush: () => push(true),
+    flush() { clearTimeout(timer); return sync.leave(); },
   };
 }

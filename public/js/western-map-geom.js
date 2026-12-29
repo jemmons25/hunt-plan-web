@@ -30,7 +30,7 @@ export function finderHref(slug, unit = '', species = '') {
   if (species) q.set('species', species);
   if (unit) q.set('unit', unit);
   q.set('youth', 'all');
-  return `/hunts/?${q}`;
+  return `/hunts/?${q}#hf-results`;
 }
 
 /** The part of the map in view after zooming by k around (px, py), kept inside the map. */

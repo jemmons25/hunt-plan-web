@@ -15,12 +15,16 @@
 //   PUT { western }         → stores it (strictly checked: functions/_lib/western-profile.js); `western: null`
 //                             deletes it. `profiles` may be sent too; without `profiles` the hunter profiles are
 //                             left as they are.
+//   PUT { western, baseVersion } → the same, only while `baseVersion` (the westernUpdatedAt last read, null for none) is
+//                             still the stored one; else nothing is changed: 409 { code: 'changed_elsewhere', western,
+//                             westernUpdatedAt } with the newer record. `profiles` can't be sent in the same request.
 import { uuid } from '../_lib/crypto.js';
 import { getDb, iso, now, parseJsonColumn } from '../_lib/db.js';
 import { HttpError, json, methods, readJson } from '../_lib/http.js';
 import { LIMITS, rateLimit } from '../_lib/ratelimit.js';
 import { requireSession } from '../_lib/session.js';
 import { STATE_SLUGS } from '../_lib/states.js';
+import { changedElsewhere, readBaseVersion, readRecord, saveFrom, saveStatement } from '../_lib/versioned.js';
 import * as v from '../_lib/validate.js';
 import { cleanWesternProfile } from '../_lib/western-profile.js';
 
@@ -111,8 +115,8 @@ async function list(db, userId) {
 }
 
 async function westernOf(db, userId) {
-  const row = await db.prepare('SELECT data, updated_at FROM western_profiles WHERE user_id = ?').bind(userId).first();
-  return { western: row ? parseJsonColumn(row.data, null) : null, westernUpdatedAt: row ? iso(row.updated_at) : null };
+  const { data, version } = await readRecord(db, 'western_profiles', userId);
+  return { western: data, westernUpdatedAt: version };
 }
 
 export const onRequest = methods({
@@ -136,20 +140,20 @@ export const onRequest = methods({
     // new Western profile stored (or the other way round).
     const profiles = hasProfiles ? body.profiles.map(cleanProfile) : null;
     const western = hasWestern && body.western !== null ? cleanWesternProfile(body.western) : null;
+    const base = hasWestern ? readBaseVersion(body) : undefined;
+    if (base !== undefined && hasProfiles) throw new HttpError(400, 'Send western with baseVersion on its own', { field: 'baseVersion' });
     const stmts = [];
     const t = now();
-    if (hasWestern) {
-      stmts.push(
-        western === null
-          ? db.prepare('DELETE FROM western_profiles WHERE user_id = ?').bind(user.id)
-          : db
-              .prepare('INSERT INTO western_profiles (user_id, data, updated_at) VALUES (?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at')
-              .bind(user.id, JSON.stringify(western), t),
-      );
+    if (base !== undefined) {
+      const r = await saveFrom(db, 'western_profiles', user.id, western, t, base);
+      if (!r.ok) return changedElsewhere({ western: r.data, westernUpdatedAt: r.version });
+      return json({ profiles: await list(db, user.id), western, westernUpdatedAt: r.version });
     }
+    if (hasWestern) stmts.push(saveStatement(db, 'western_profiles', user.id, western, t));
     if (!profiles) {
-      await db.batch(stmts);
-      return json({ profiles: await list(db, user.id), ...(await westernOf(db, user.id)) });
+      // The version of this very save, never one another device made a moment later.
+      const [done] = await db.batch(stmts);
+      return json({ profiles: await list(db, user.id), western, westernUpdatedAt: western ? iso(done.results[0].updated_at) : null });
     }
 
     const { results } = await db.prepare('SELECT id FROM hunter_profiles WHERE user_id = ?').bind(user.id).all();

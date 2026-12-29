@@ -1,6 +1,7 @@
 // The browser side of people.js: the store of /api/party, the party's rules for the pages with draw figures, and the
 // "Showing: Ana" bar under the header of every page (header.js).
 import { api, esc, getMe, maybeSignedIn } from './lib.js';
+import { UNSENT_PARTY, UNSENT_PROFILE, createSync, merge3 } from './two-devices.js';
 import { PARTY, PERSON, activeHunter, mergeParty, partyContext, partyIsEmpty, partyOn, peopleOf, readParty, withoutHunter } from './people.js';
 
 const PROFILE = 'hp_western_profile';
@@ -23,33 +24,35 @@ export function showPerson(id) {
   return true;
 }
 
-/** { problem, doc(), change(fn, onSaved) }. `ask`: the page asks for the session anyway, so an unknown one is looked up. The account's record wins; what this browser had before signing in is added. */
+/** { problem, doc(), change(fn, onSaved) }. `ask`: the page asks for the session anyway, so an unknown one is looked up. The account's record wins; what this browser had before signing in is added. `fn` is run again on the newer record when another device saved in between, so it must change only the record it is given. */
 export async function openParty({ ask = false } = {}) {
   let doc = localParty();
   let account = false;
   let timer = null;
   const me = ask || maybeSignedIn() || doc.account ? await getMe() : null;
-  const send = async (keepalive) => {
-    clearTimeout(timer); timer = null;
-    const { states, hunts } = doc;
-    const body = { party: { version: 1, states, hunts } };
-    if (!keepalive) return api('/api/party', { method: 'PUT', body });
-    fetch('/api/party', { method: 'PUT', credentials: 'same-origin', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) }).catch(() => {});
-    return { ok: true };
-  };
+  const theirs = (party) => ({ ...readParty(party), account: true });
+  const sync = createSync({
+    put: ({ states, hunts }, baseVersion, leaving) => api('/api/party', { method: 'PUT', body: { party: { version: 1, states, hunts }, baseVersion }, keepalive: !!leaving }),
+    from: (d) => ({ record: d.party ? theirs(d.party) : null, version: d.updatedAt }),
+    get: () => doc,
+    set: (p) => { doc = p; set(PARTY, JSON.stringify(p)); },
+    merge: (...x) => theirs(merge3(...x)),
+    kept: { key: UNSENT_PARTY, read: get, write: set, who: me && me.user.id, ours: (box) => box.who === me.user.id },
+  });
+  const send = () => { clearTimeout(timer); timer = null; return sync.push(); };
   let problem = null;
   if (me) {
     const r = await api('/api/party');
     if (r.ok) {
       account = true;
-      const there = readParty(r.data && r.data.party);
-      const add = !doc.account && !partyIsEmpty(doc);
-      doc = { ...(add ? mergeParty(there, doc) : there), account: true };
+      const mine = !doc.account && !partyIsEmpty(doc) ? doc : null;
+      doc = sync.open(theirs(r.data && r.data.party), r.data ? r.data.updatedAt : undefined);
+      if (mine) { doc = { ...mergeParty(doc, mine), account: true }; sync.add((there) => mergeParty(there, mine)); }
       set(PARTY, JSON.stringify(doc));
-      if (add) send();
+      if (sync.waiting()) send();
     } else problem = r.error;
   }
-  const flush = () => { if (timer) send(true); };
+  const flush = () => { clearTimeout(timer); timer = null; sync.leave(); };
   addEventListener('pagehide', flush);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
   return {
@@ -61,12 +64,12 @@ export async function openParty({ ask = false } = {}) {
       doc = fn(doc);
       const ok = set(PARTY, JSON.stringify(doc));
       onSaved({ where: 'browser', ok, error: ok ? null : 'This browser blocks saving, so your entries last only until you leave this page.' });
-      if (account) { clearTimeout(timer); timer = setTimeout(() => send().then((r) => onSaved({ where: 'account', ok: r.ok, error: r.error })), 500); }
+      if (account) { sync.add(fn); clearTimeout(timer); timer = setTimeout(() => send().then((r) => onSaved({ where: 'account', ok: r.ok, error: r.error })), 500); }
     },
   };
 }
 /** Signing out leaves none of the account's own record in this browser. */
-export function forgetAccountParty() { try { if (localParty().account) localStorage.removeItem(PARTY); } catch { /* storage blocked */ } }
+export function forgetAccountParty() { try { if (localParty().account) localStorage.removeItem(PARTY); localStorage.removeItem(UNSENT_PARTY); localStorage.removeItem(UNSENT_PROFILE); } catch { /* storage blocked */ } }
 
 let rules = null;
 /** The states' party rules (public, /data/w/party.json) and the engine's own arithmetic, loaded only when needed. */

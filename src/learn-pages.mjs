@@ -469,7 +469,7 @@ export function faqItems() {
       .map((s) => `<a href="/${s.slug}/species/">${esc(s.name)} species</a>`)
       .join(' · ')}.${
       W.length
-        ? ` ${esc(andList(wNames))} come from each agency’s own hunt lists: ${W.map((r) => `${r.hunts && westernState(r.slug) ? `<a href="/${r.slug}/hunts/">${esc(r.name)}</a>` : esc(r.name)}${r.hunts ? ` (${esc(plural(r.hunts, 'hunt'))})` : ''}`).join(', ')}. Search them all at once in the <a href="/hunts/">Hunt Finder</a>.`
+        ? ` ${esc(andList(wNames))} come from each agency’s own hunt lists: ${W.map((r) => `${r.hunts && westernState(r.slug) ? `<a href="/${r.slug}/hunts/">${esc(r.name)}</a>` : esc(r.name)}${r.hunts ? ` (${esc(plural(r.hunts, 'hunt'))})` : ''}`).join(', ')}. Search them all at once in the <a href="/hunts/">Hunt Explorer</a>.`
         : ''
     }</p>`,
     'Counted from the apps’ hunt lists and the agencies’ hunt files.'

@@ -106,7 +106,7 @@ function bodyHTML(g) {
     const title = e.a ? `<a href="/${e.s}/draws/#${esc(e.a)}">${esc(e.n)}</a>` : e.href ? `<a href="${esc(e.href)}">${esc(e.n)}</a>` : esc(cap(e.n));
     const mid = /midnight/.test(e.tm || '');
     const links = [
-      e.se ? `<a href="${esc(eventFinder(e))}">See these hunts in the Hunt Finder</a>` : '',
+      e.se ? `<a href="${esc(eventFinder(e))}">See these hunts in the Hunt Explorer</a>` : '',
       !e.se && !e.mine && e.t !== 'harvest' ? `<a href="${esc(finderHref({ s: e.s, g: big }))}">${big ? `${esc(st.name)} ${esc(big)} hunts` : `${esc(st.name)} hunts`}</a>` : '',
       src ? `<a href="${esc(src.url)}" rel="noopener">${esc(src.title)}${e.src[1] != null ? `, p. ${esc(e.src[1])}` : ''}</a>` : '',
     ].filter(Boolean);
@@ -131,7 +131,12 @@ function monthView() {
   const list = all.filter((e) => monthOf(e.d) === S.month);
   const byD = new Map(byDay(list));
   if (!list.length) return nav() + emptyHTML(all, `Nothing in ${monthName(S.month)}.`);
-  if (phone.matches) return nav() + [...byD].map((x) => dayBlock(x)).join('');
+  if (phone.matches) {
+    // This month opens at today; the days gone by are one press away.
+    const old = [...byD].filter(([d]) => d < HERE);
+    const cut = S.month === monthOf(HERE) && !S.early && old.length > 0 && old.length < byD.size;
+    return `${nav()}${cut ? `<p class="cal-morerow"><button type="button" class="btn btn-ghost btn-ghost-dark" id="cal-early">Show ${plural(old.length, 'earlier day')}</button></p>` : ''}${[...byD].filter(([d]) => !cut || d >= HERE).map((x) => dayBlock(x)).join('')}`;
+  }
   if (!byD.has(S.day)) S.day = [...byD.keys()].find((d) => d >= HERE) || [...byD.keys()][0];
   const cell = (d) => {
     if (!d) return '<td class="cal-off"></td>';
@@ -178,7 +183,7 @@ function seasonsView() {
 
 function emptyHTML(all, lead = '') {
   const f = filters();
-  if (S.mine && mine && !mine.m.any) return `<div class="cal-empty"><h3>My calendar is empty</h3><p>Choose your states and species in the <a href="/plan/">Application Planner</a>, or save hunts in the <a href="/hunts/">Hunt Finder</a>. Their dates show up here.</p></div>`;
+  if (S.mine && mine && !mine.m.any) return `<div class="cal-empty"><h3>My calendar is empty</h3><p>Choose your states and species in the <a href="/plan/">Application Planner</a>, or save hunts in the <a href="/hunts/">Hunt Explorer</a>. Their dates show up here.</p></div>`;
   const ahead = all.map((e) => e.d).filter((d) => d >= HERE && monthOf(d) !== S.month).sort();
   const jump = S.view === 'month' && ahead.length ? ` <button type="button" class="cal-link" data-goto="${monthOf(ahead[0])}">Go to the next date, ${esc(shortDate(ahead[0]))}</button>` : '';
   if (all.length) return `<div class="cal-empty"><p>${esc(lead)}${jump}</p></div>`;
@@ -235,9 +240,11 @@ async function savedHunts(ids) {
   const by = new Map();
   for (const id of ids) {
     const w = parseWesternSavedId(id);
-    const m = w ? null : /^(oregon|idaho)-(20\d\d)-/.exec(id);
-    const url = w && D.states[w.state] ? `/data/w/${w.state}/index.json` : m ? `/data/${m[1]}/${m[2]}.json` : null;
-    if (url) by.set(url, [...(by.get(url) || []), { id, slug: w ? w.state : m[1], code: w && w.code }]);
+    const m = w ? null : /^(oregon|idaho)-(20\d\d)-(.+)$/.exec(id);
+    // The id holds the year it was saved in; the list on the site is the newest one, and the hunt is found by its number.
+    const now = m && ((D.states[m[1]] || {}).year || m[2]);
+    const url = w && D.states[w.state] ? `/data/w/${w.state}/index.json` : m ? `/data/${m[1]}/${now}.json` : null;
+    if (url) by.set(url, [...(by.get(url) || []), { id: m ? `${m[1]}-${now}-${m[3]}` : id, slug: w ? w.state : m[1], code: w && w.code, from: m && String(now) !== m[2] ? m[2] : null }]);
   }
   const out = await Promise.all([...by].map(async ([url, want]) => {
     const r = await api(url);
@@ -249,7 +256,7 @@ async function savedHunts(ids) {
       const det = h.details || {};
       const listed = det.season_windows || det.seasonWindows;
       const seasons = x.code ? h.season : Array.isArray(listed) && listed.length ? listed.map((w) => ({ open: w.start, close: w.end })) : x.slug === 'oregon' ? oregonRanges(det.seasonDatesText, h.year).map((y) => ({ open: iso(y.start), close: iso(y.end) })) : det.seasonDates && det.seasonDates.length ? det.seasonDates : [{ open: h.seasonStart, close: h.seasonEnd }];
-      return [{ s: x.slug, id: `${x.slug}-${x.code || h.huntCode}`, n: `${x.code ? h.hunt_id || h.code : h.huntCode}: ${h.name}`, g: speciesGroup(h.species), year: h.year, st: x.slug === 'oregon' ? 'yearly' : 'confirmed', draws: h.draws || [], seasons: (seasons || []).map((y) => [y.open, y.close]), href: x.code ? `/${x.slug}/hunts/${encodeURIComponent(x.code)}/` : `/hunts/?hunt=${encodeURIComponent(x.id)}` }];
+      return [{ s: x.slug, id: `${x.slug}-${x.code || h.huntCode}`, n: `${x.code ? h.hunt_id || h.code : h.huntCode}: ${h.name}${x.from ? ` (saved from the ${x.from} list, so check it is still the hunt you want)` : ''}`, g: speciesGroup(h.species), year: h.year, st: x.slug === 'oregon' ? 'yearly' : 'confirmed', draws: h.draws || [], seasons: (seasons || []).map((y) => [y.open, y.close]), href: x.code ? `/${x.slug}/hunts/${encodeURIComponent(x.code)}/` : `/hunts/?hunt=${encodeURIComponent(x.id)}` }];
     });
   }));
   return out.flat();
@@ -318,6 +325,7 @@ function listen() {
     if (b.dataset.clear) { for (const x of form.querySelectorAll(`[name=${b.dataset.clear}]`)) x.checked = false; draw(); }
     else if (b.dataset.view) { S.view = b.dataset.view; S.more = 1; draw(); }
     else if (b.dataset.step) { S.month = b.dataset.step === '0' ? HERE.slice(0, 7) : addMonths(S.month, Number(b.dataset.step)); S.day = ''; draw(); (view.querySelector(`[data-step="${b.dataset.step}"]`) || $('cal-month')).focus(); }
+    else if (b.id === 'cal-early') { S.early = true; draw(); (view.querySelector('.cal-day summary') || $('cal-month')).focus(); }
     else if (b.dataset.year) { S.year = addMonths(S.year, Number(b.dataset.year)); draw(); view.querySelector(`[data-year="${b.dataset.year}"]`).focus(); }
     else if (b.dataset.goto) { S.month = b.dataset.goto; S.day = ''; draw(); $('cal-month').focus(); }
     else if (b.dataset.day) {

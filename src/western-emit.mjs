@@ -1,4 +1,5 @@
 // Western states' build output (called by build.mjs; docs/WESTERN-DATA.md). Moves fields, computes nothing.
+import { listNumber } from './hunt-top.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import * as lib from './western-data.mjs';
@@ -6,7 +7,7 @@ import { WESTERN_SHARD_SIZE, shardName } from './western-slugs.mjs';
 import { HUNT_FINDER_FIELDS, withheldForPro } from './western-fields.mjs';
 import { renumbered, washingtonOverall, withOlderRow } from './older-results.mjs';
 import { finderDeadlines, finderPaidRow, finderYouth, finderYouthAges, finderYouthDays } from './finder-emit.mjs';
-import { finderHunter, finderSystems } from './finder-rules.mjs';
+import { finderHunter, finderSystems, spikeOnly } from './finder-rules.mjs';
 import { cancelledOf, huntSeasons, obtainOf, seasonNote } from './hunt-season.mjs';
 import { obtainWay } from '../public/js/hunt-terms.js';
 import { mergeDraws, mergeLines } from '../scripts/sync-western-data.mjs';
@@ -217,10 +218,12 @@ export function huntFinderRow(h, drawsById = new Map(), { st = h.st, planner = n
     // Left out when there is nothing to say (most rows).
     ...(say.some(Boolean) ? { say } : {}),
     ...(lim.length ? { lim } : {}),
+    ...(spikeOnly(h) ? { spk: 1 } : {}),
     ...(undated && !off && (seasonNote(h) || words) ? { stext: seasonNote(h) || words } : {}),
     ...westernFacts(h, slug, lim),
     code: h.code,
     hunt_id: h.hunt_id,
+    ...(listNumber(h) === undefined ? {} : { no: listNumber(h) }), // the agency's own number, null when it prints none
     name: h.name,
     species: h.species,
     weapon: h.weapon,

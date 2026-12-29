@@ -72,7 +72,7 @@ ${pageHead('Calendar', 'Hunting calendar', 'When to apply, buy points, check res
   </details>
   <h2 class="h-sub">How sure is a date?</h2>
   <dl class="cal-sure">${Object.values(STATUS).map(([w, t]) => `<div><dt>${esc(w)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>
-  <p>Season lines join every hunt of one species in a state, so “first hunts open” is the earliest of many. Check your own hunt’s dates in the <a href="/hunts/">Hunt Finder</a>.</p>
+  <p>Season lines join every hunt of one species in a state, so “first hunts open” is the earliest of many. Check your own hunt’s dates in the <a href="/hunts/">Hunt Explorer</a>.</p>
   <p class="cta-row"><a class="btn btn-sm btn-ghost btn-ghost-dark" href="/deadlines/">Draw deadlines, fees and sources</a> <a class="btn btn-sm btn-ghost btn-ghost-dark" href="/plan/">Application Planner</a></p>
 </div></section>
 <script type="module" src="/js/calendar.js"></script>`;

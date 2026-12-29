@@ -25,6 +25,12 @@ const PHRASES = [
   [/\bon the date in read_utc\b/g, 'on the date shown with the price'],
   [/\bthe hunt-only conditions marked applies_only_to\b/g, 'the conditions that apply to only some hunts'],
   [/\bprints the amount in booklet_price\b/g, 'prints its own amount'],
+  [/\s*\(see the draw['’]s requires\)/g, ''],
+  [/WDFW draw results not yet saved/gi, 'HuntPlan does not have WDFW’s draw results yet'],
+  [/\bits odds are on that hunt['’]s record\b/g, 'see that hunt’s page for its odds'],
+  [/\(see tags_total and quota\)/g, '(the total is in the tags box at the top)'],
+  [/,? ?apart from the lines in extra\.printed_lines/g, ''],
+  [/\blimits are on the record \(bag_limit\)/g, 'limits are listed above'],
   [/\(see ([a-z]+(?:_[a-z0-9]+)+)\)/g, (_, k) => `(see ${word(k)})`],
   [/\s*\((?:[a-z]+\.)?[a-z][a-z0-9]*(?:_[a-z0-9]+)+\)/g, ''], // a bracket that holds only a field name
 ];

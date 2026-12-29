@@ -71,7 +71,7 @@ async function init() {
       const names = states.filter((s) => list.includes(s.slug)).map((s) => s.name);
       setup.innerHTML = `<div class="dash-you"><p>${people().length > 1 ? `<strong>${esc(me1().name)}</strong>, ` : ''}<strong>${esc(home)} resident</strong> hunting ${esc(c.species.map((s) => animal(s).toLowerCase()).join(', '))} in ${names.length === states.length ? `all ${states.length} states` : esc(names.join(', '))}</p>
         <button type="button" class="btn btn-sm hp-btn-quiet" data-edit>Change</button></div>
-        <p class="small">${people().length > 1 ? `${partyWords()}<a href="/points/#people">People and parties</a>` : '<a href="/points/#people">Add the people you hunt with</a>'}</p>
+        <p class="small">${people().length > 1 ? `${partyWords()}<a href="/points/#people">People and parties</a>. <a href="/party-plan/">Our 20-year plan</a>` : '<a href="/points/#people">Add the people you hunt with</a>'}</p>
         ${problem ? `<p class="callout">${esc(problem)} Showing what is saved in this browser.</p>` : me ? '' : `<p class="small">Saved in this browser only. <a href="${esc(signInHref())}">Sign in</a> to see it on every device.</p>`}`;
       return;
     }
@@ -114,8 +114,8 @@ async function init() {
     const box = body('dash-dates');
     if (!dates) { box.innerHTML = retry('Deadlines'); return; }
     const c = store.choices();
-    const { rows, waiting } = deadlineRows(dates, states, c, follow(), today);
-    const later = waiting ? `<p class="small">${waiting} more drawing${waiting === 1 ? ' has' : 's have'} no new date yet. The agencies post them later. <a href="/deadlines/">See last year’s dates</a>.</p>` : '';
+    const { rows, waiting, lastDates } = deadlineRows(dates, states, c, follow(), today);
+    const later = waiting ? `<p class="small">${waiting} more drawing${waiting === 1 ? ' has' : 's have'} no new date yet. The agencies post them later. </p>${lastDates.length ? `<ul class="dash-dates">${lastDates.slice(0, 4).map((r) => `<li><div class="dash-when">${whenHTML(r, today)}</div><div><strong>${esc(r.state)}</strong> <span>${esc(r.name)}</span> <span class="small">${esc(r.species.map(animal).join(', '))}</span></div><a class="btn btn-sm hp-btn-quiet" href="/${esc(r.slug)}/draws/" aria-label="Details: ${esc(r.state)} ${esc(r.name)}">Details</a></li>`).join('')}</ul>` : ''}` : '';
     if (!rows.length) { box.innerHTML = `<p>No upcoming deadline is posted for these animals and states.</p>${later}`; return; }
     box.innerHTML = `<ul class="dash-dates">${rows.slice(0, 6).map((r) => `<li><div class="dash-when">${r.line ? '<strong>Every year</strong>' : whenHTML(r, today)}</div><div><strong>${esc(r.state)}</strong> <span>${esc(r.name)}</span>
       <span class="small">${r.line ? esc(r.text) : `${esc(r.species.map(animal).join(', '))}${r.clock ? ` · ${esc(r.clock)}` : ''}`}</span></div>${r.line ? '' : `<a class="btn btn-sm hp-btn-quiet" href="/${esc(r.slug)}/draws/" aria-label="Details: ${esc(r.state)} ${esc(r.name)}">Details</a>`}</li>`).join('')}</ul>
@@ -130,7 +130,16 @@ async function init() {
       : '<p>No points entered yet.</p><p><a class="btn btn-sm hp-btn-quiet" href="/points/">Add my points</a></p>';
   }
 
-  const huntLi = (h, extra = '') => `<li><a href="${esc(h.href)}"><b>${esc(h.code)}</b></a> <span class="small">${esc(h.state)}${extra}</span></li>`;
+  /** The agency's number for a saved hunt, else its name: { slug: file } from the public lists, loaded after the first draw. */
+  const lists = {};
+  const numberOf = (h) => { const x = lists[h.slug] && lists[h.slug].hunts[h.code.toLowerCase()]; return !x ? h.code : x[1] === 2 ? x[2] : `${x[0]}${x[2] && x[2] !== x[0] ? ` ${x[2]}` : ''}`; };
+  function nameHunts(list) {
+    const need = [...new Set(list.map((h) => h.slug))].filter((s) => !(s in lists));
+    if (!need.length) return;
+    for (const s of need) lists[s] = null;
+    Promise.all(need.map(async (s) => { lists[s] = await publicFile(`/data/compare/${s}.json`); })).then(() => { drawSaved(); drawPlans(); });
+  }
+  const huntLi = (h, extra = '') => `<li><a href="${esc(h.href)}"><b>${esc(numberOf(h))}</b></a> <span class="small">${esc(h.state)}${extra}</span></li>`;
   function drawSaved() {
     const box = body('dash-saved');
     if (saved === null) { box.innerHTML = '<p class="small">Loading…</p>'; return; }
@@ -139,7 +148,7 @@ async function init() {
     const forMe = (h) => isFor(party.doc().hunts[h.id], me1().id);
     // Saved hunts (account and this browser) first, then the planner's own list; a hunt on both shows once.
     const list = [...saved.list.filter(forMe), ...local].filter((h, i, all) => all.findIndex((x) => x.slug === h.slug && x.code.toLowerCase() === h.code.toLowerCase()) === i);
-    if (list.length) { box.innerHTML = `<ul class="dash-list">${list.slice(0, 6).map((h) => huntLi(h, h.note ? `: ${esc(h.note.slice(0, 60))}` : '')).join('')}</ul>${me ? `<p class="small"><a href="/account/#saved">${list.length > 6 ? `All ${list.length} saved hunts` : 'Notes and dates in your account'}</a></p>` : `${list.length > 6 ? `<p class="small">And ${list.length - 6} more in your <a href="/budget/">budget</a>.</p>` : ''}${localNote()}`}`; return; }
+    if (list.length) { nameHunts(list.slice(0, 6)); box.innerHTML = `<ul class="dash-list">${list.slice(0, 6).map((h) => huntLi(h, h.note ? `: ${esc(h.note.slice(0, 60))}` : '')).join('')}</ul>${me ? `<p class="small"><a href="/account/#saved">${list.length > 6 ? `All ${list.length} saved hunts` : 'Notes and dates in your account'}</a></p>` : `${list.length > 6 ? `<p class="small">And ${list.length - 6} more in your <a href="/budget/">budget</a>.</p>` : ''}${localNote()}`}`; return; }
     box.innerHTML = '<p>No saved hunts yet. Open a hunt and press Save. You don’t need an account.</p>';
   }
 
@@ -153,6 +162,13 @@ async function init() {
     box.innerHTML = `<h3>Preferred units</h3><ul class="dash-list">${mine.map((x, i) => `<li><a href="/points/#${esc(x.s.slug)}"><b>${esc(x.s.name)}</b></a> <span class="small">${x.units.map((u) => `<a href="/${esc(x.s.slug)}/map/" data-unit-map="${esc(x.s.slug)}" data-layer="${esc(u.layer)}" data-unit="${esc(u.unit)}">${esc(label(i, u))}</a>`).join(', ')}</span></li>`).join('')}</ul>`;
   }
 
+  /** "elk in Colorado and Utah" once /plan/ has states and animals, else ''. */
+  const planReady = () => {
+    const slugs = (readJson(LOCAL_SETTINGS) || {}).states;
+    const names = states.filter((s) => Array.isArray(slugs) && slugs.includes(s.slug) && s.slug !== 'oregon').map((s) => s.name);
+    const sp = store.choices().species.map((x) => animal(x).toLowerCase());
+    return names.length && sp.length ? `${sp.join(', ')} in ${names.length > 3 ? `${names.length} states` : names.join(', ')}` : '';
+  };
   function drawPlans() {
     const box = body('dash-plan');
     if (me && plans === null) { box.innerHTML = '<p class="small">Loading…</p>'; return; }
@@ -162,7 +178,7 @@ async function init() {
       return;
     }
     const localPlan = !me && readJson('hp_local_plan');
-    box.innerHTML = `${plans && plans.error ? '<p>Your saved plans could not be loaded.</p>' : localPlan ? '<p>You have Five-Year Plan settings saved in this browser. <a href="/five-year-plan/">Open them</a>.</p>' : '<p>No saved plan yet.</p>'}<p class="small">The planner already knows your home state, animals and points.</p><p><a class="btn btn-sm hp-btn-quiet" href="/plan/">Plan my applications</a></p>`;
+    box.innerHTML = `${plans && plans.error ? '<p>Your saved plans could not be loaded.</p>' : localPlan ? '<p>You have Five-Year Plan settings saved in this browser. <a href="/five-year-plan/">Open them</a>.</p>' : planReady() ? `<p>Your planner is set up for ${esc(planReady())}.</p>` : '<p>No saved plan yet.</p>'}<p class="small">The planner already knows your home state, animals and points.</p><p><a class="btn btn-sm hp-btn-quiet" href="/plan/">${planReady() ? 'Open my planner' : 'Plan my applications'}</a></p>`;
   }
 
   function drawLook() {
@@ -173,7 +189,7 @@ async function init() {
     if (!rows.length) { box.innerHTML = '<p>No drawing with a printed tag count matches your animals and states.</p>'; return; }
     box.innerHTML = `<p class="small">Tag counts are the agencies’ own. More tags does not mean better odds: more people may apply. Youth-only and other limited hunts are left out.</p>
       <div class="dash-look">${rows.map((r) => `<div><h3>${esc(r.state)} ${esc(animal(r.species).toLowerCase())} <span class="small">open to ${r.res === 'R' ? 'residents' : 'nonresidents'}</span></h3><ol>${r.hunts.map((h) => `<li><a href="/${esc(r.slug)}/hunts/${encodeURIComponent(h.code)}/"><b>${esc(h.id)}</b>${h.name && h.name !== h.id ? ` ${esc(h.name)}` : ''}</a>
-        <span class="small">${h.tags.toLocaleString('en-US')} tags, ${esc(h.year)}${h.units ? ` · unit${h.units.length === 1 ? '' : 's'} ${esc(h.units.slice(0, 6).join(', '))}${h.units.length > 6 ? ` and ${h.units.length - 6} more` : ''}` : ''}${h.weapon ? ` · ${esc(titleCase(h.weapon).toLowerCase())}` : ''}${h.open ? ` · ${esc(shortDate(h.open))} to ${esc(shortDate(h.close))}` : h.when ? ` · ${esc(h.when)}` : ''}</span></li>`).join('')}</ol></div>`).join('')}</div>`;
+        <span class="small">${h.tags.toLocaleString('en-US')} tags, ${esc(h.year)}${h.units ? ` · unit${h.units.length === 1 ? '' : 's'} ${esc(h.units.slice(0, 6).join(', '))}${h.units.length > 6 ? ` and ${h.units.length - 6} more` : ''}` : ''}${h.weapon ? ` · ${esc(titleCase(h.weapon).toLowerCase())}` : ''}${h.close && h.close < today ? ` · ${esc(h.year)} season is over` : h.open ? ` · ${esc(shortDate(h.open))} to ${esc(shortDate(h.close))}` : h.when ? ` · ${esc(h.when)}` : ''}</span></li>`).join('')}</ol></div>`).join('')}</div>`;
   }
 
   function drawAll() {

@@ -76,6 +76,7 @@
   .table-compact.hl td[data-s] { padding-bottom: 10px; background-position: 0 calc(100% - 1px); background-size: 100% 5px; }
   .hl-index th:first-child { width: 112px; }
   .hl-index th.hl-n, .hl-index td.hl-n { width: 46px; padding-right: 6px; }
-  .hl-index tbody th a, .hl-index td { min-height: 40px; height: 40px; }
+  .hl-index tbody th a { min-height: 40px; height: auto; }
+  .hl-index td { height: 40px; }
   .hl-index .hl-none { font-size: .74rem; }
 }

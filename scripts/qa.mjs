@@ -84,7 +84,7 @@ const COMPLIANCE_ROUTES = [ // spec §43/§105
   '/billing-help/', '/disclaimer/', '/sources/', '/methodology/', '/report-data/',
 ];
 const CONTRACT_ROUTES = [ // docs/ARCHITECTURE.md mount points + data status (§83)
-  '/compare/', '/budget/', '/start/', '/account/reset/', '/five-year-plan/', '/data-status/', '/apps/', '/states/',
+  '/compare/', '/budget/', '/start/', '/party-plan/', '/account/reset/', '/five-year-plan/', '/data-status/', '/apps/', '/states/',
 ];
 const REQUIRED = [...new Set([...DIRECT_ROUTES, ...COMPLIANCE_ROUTES, ...CONTRACT_ROUTES])];
 // Old single-file URLs (the previous site, store listings, app links). Each must end on a real 200 page.

@@ -201,7 +201,7 @@ body.hunt .page-head { padding: 20px 0 62px; }
 .ox-stack .k-zero { width: min(76%, 34px); height: 3px; border-radius: 0; background: var(--muted); }
 .k-drew, .k-drawn, .k-pct, .k-taken { background: var(--c-drew); stroke: var(--c-drew); }
 .k-late { background: var(--paper); box-shadow: inset 0 0 0 2px var(--c-drew); }
-.k-not, .k-applicants, .k-hunters { background: var(--c-applied); stroke: var(--c-applied); }
+.k-not, .k-applicants, .k-hunters, .k-success { background: var(--c-applied); stroke: var(--c-applied); }
 .k-tags { background: var(--c-tags); stroke: var(--c-tags); }
 .k-low, .k-target { background: var(--link); stroke: var(--link); }
 .is-few .ox-stack i:not(.k-zero), .ox-track i.is-few { background-image: repeating-linear-gradient(135deg, transparent 0 4px, var(--paper) 4px 7px); }
@@ -253,3 +253,7 @@ body.hunt .page-head { padding: 20px 0 62px; }
   .ox-rows .ox-track { grid-column: 1 / -1; grid-row: 2; }
   .ox-h > div { grid-template-columns: 1fr 112px; }
 }
+
+.agency-words { white-space: normal; font-family: inherit; }
+.ox-one p { margin: 0 0 8px; }
+.hf-no-code, .no-num, .hunt-no-use { color: var(--muted); font-size: .92em; font-weight: 500; }

@@ -23,6 +23,13 @@ export const KIND_WORDS = {
   other: 'Other',
 };
 
+/** Which hunts a system covers, in the record's own words. */
+const coversOf = (s) => {
+  const a = s.applies_to || {};
+  const words = typeof a.hunts === 'string' && !/_/.test(a.hunts) ? a.hunts : Array.isArray(a.species) ? a.species.join(', ') : typeof a.species === 'string' ? a.species : '';
+  return words.length > 140 ? '' : words;
+};
+
 function stateCard(entry, meta) {
   if (!meta) {
     return `<article class="wp-state-card"><h3>${esc(entry.name)}</h3><p class="small"><span class="pill pill-soon">Data Coming Soon</span></p></article>`;
@@ -33,8 +40,8 @@ function stateCard(entry, meta) {
     <h3>${esc(entry.name)}</h3>
     <p class="small">${esc(meta.agency)}</p>
     <p class="wp-kinds">${kinds.map((k) => `<span class="chip chip-sm">${esc(KIND_WORDS[k] || k)}</span>`).join(' ')}</p>
-    <details><summary>${systems.length} point system${systems.length === 1 ? '' : 's'}</summary>
-      <ul class="wp-systems">${systems.map((s) => `<li><strong>${esc(s.agency_name || s.system_id)}</strong> <span class="small">(${esc(KIND_WORDS[s.kind] || s.kind)}${s.applies_to && s.applies_to.residency && s.applies_to.residency !== 'both' ? `, ${esc(s.applies_to.residency)}s` : ''})</span></li>`).join('')}</ul>
+    <details><summary>${systems.length} ${systems.length === 1 ? 'way' : 'ways'} to get a tag</summary>
+      <ul class="wp-systems">${systems.map((s) => `<li><strong>${esc(s.agency_name || s.system_id)}</strong> <span class="small">${[(KIND_WORDS[s.kind] || s.kind || '').toLowerCase() === String(s.agency_name || '').toLowerCase() ? '' : KIND_WORDS[s.kind] || s.kind, coversOf(s), s.applies_to && s.applies_to.residency && s.applies_to.residency !== 'both' ? `${s.applies_to.residency}s` : ''].filter(Boolean).map((x) => esc(x)).join(', ')}</span></li>`).join('')}</ul>
     </details>
   </article>`;
 }

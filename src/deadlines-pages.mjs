@@ -26,6 +26,7 @@ import { westernState } from './western-data.mjs';
 import { citedUrls } from './western-fields.mjs';
 import { CROSS_STATE, codeSlug } from './western-slugs.mjs';
 import { appData } from './guide-pages.mjs';
+import { APPLY_LINKS } from './agency-links.mjs';
 import { agencyName, agencyShortName } from './western-agency.mjs';
 import { CHART_ASSETS, deadlineChart } from './chart-data.mjs';
 import { chartCard } from '../public/js/charts.js';
@@ -234,6 +235,17 @@ export function oregonWindows(from = '', records = readRegs()) {
     out.push({ s: 'oregon', n: 'Oregon', t: `${rec.year} ${bear ? 'spring black bear' : 'big game'} controlled hunts`, k: 'draw', r: 'Residents and nonresidents', rc: 'both', sp: speciesKeys(bear ? ['bear'] : ['deer', 'elk', 'pronghorn', 'bighorn sheep', 'mountain goat']), c: date, a: 'apply', h: '/oregon/guide/draw-rules/' });
   }
   return out.filter((w) => [w.c, w.x].some((d) => d && d >= from));
+}
+/** Where ODFW prints them: { url, booklet, page, line }, or null. */
+export const oregonDeadlineSource = (records = readRegs()) => (records.find((r) => /^CONTROLLED HUNT APPLICATION DEADLINE$/i.test(r.section || '')) || {}).source || null;
+/** The same days as calendar-file events. */
+export function oregonEvents() {
+  const src = oregonDeadlineSource();
+  if (!src) return [];
+  return oregonWindows().flatMap((w) => [['deadline', 'Application deadline', w.c], ['results', 'Results', w.x]].filter((x) => x[2]).map(([k, label, date]) => ({
+    uid: `oregon-${codeSlug(w.t)}-${k}-${date}@huntplan`, date, summary: `Oregon: ${label.toLowerCase()}, ${w.t}`, url: `${SITE.url}${w.h}`,
+    description: [`${label}: ${fmtDay(date)}`, w.t, `Note: ${src.booklet} prints the month and day.`, `Source: ${src.url}`, `Details: ${SITE.url}${w.h}`, 'Check the agency before you apply.'].join('\n'),
+  })));
 }
 function readRegs() {
   const f = new URL('../data/regulations/oregon.json', import.meta.url);
@@ -583,7 +595,7 @@ function oregonCalendarRow(r) {
 const TABLE_HEAD = `<colgroup><col class="dl-c-date"><col class="dl-c-state"><col class="dl-c-draw"><col class="dl-c-d"><col class="dl-c-d"><col class="dl-c-d"><col class="dl-c-d"><col class="dl-c-fee"><col class="dl-c-src"></colgroup><thead><tr><th scope="col">Date</th><th scope="col">State</th><th scope="col">Draw or sale</th><th scope="col">Apply opens</th><th scope="col">Apply closes</th><th scope="col">Results</th><th scope="col">Buy by</th><th scope="col">Fees</th><th scope="col">Sources</th></tr></thead>`;
 /** Every draw's own application deadline (ISO), one per draw; a past season's "last published" date is left out. */
 export function applyDeadlines(states = drawStates()) {
-  return states.flatMap((st) => st.draws.map((rec) => drawDates(rec).find((d) => d.path === 'apply_close' && !d.lastPublished)).filter(Boolean).map((d) => d.date));
+  return states.flatMap((st) => st.draws.filter((rec) => kindGroup(rec.kind) === 'draw').map((rec) => drawDates(rec).find((d) => d.path === 'apply_close' && !d.lastPublished)).filter(Boolean).map((d) => d.date));
 }
 
 const monthLabel = (iso) => new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, 1)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -616,7 +628,7 @@ function calendarPage(states, orRows) {
   const undatedHtml = undated.map((r) => r.html).join('\n') + orRows.map(oregonCalendarRow).join('\n');
   const stateOpts = [...states.map((s) => [s.slug, s.name]), ...(orRows.length ? [['oregon', 'Oregon']] : [])].sort((a, b) => a[1].localeCompare(b[1]));
   const speciesOpts = [...speciesSet.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-  const icsLinks = states.map((s) => `<li><a href="/deadlines/${s.slug}.ics" download>${esc(s.name)}<span class="visually-hidden"> (.ics)</span></a></li>`).join('');
+  const icsLinks = [...states, ...(oregonEvents().length ? [{ slug: 'oregon', name: 'Oregon' }] : [])].sort((a, b) => a.name.localeCompare(b.name)).map((s) => `<li><a href="/deadlines/${s.slug}.ics" download>${esc(s.name)}<span class="visually-hidden"> (.ics)</span></a></li>`).join('');
   const from = readOn(states);
   const wins = [...states.flatMap((s) => windows(s, from)), ...oregonWindows(from)];
   const closes = applyDeadlines(states);
@@ -761,7 +773,7 @@ function drawCard(rec, anchor, ctx, anchorOf) {
   return `<article class="info-card dl-draw" id="${anchor}">
 <h3>${txt(rec.name || rec.draw_id)}</h3>
 <p><span class="chip">${esc(rec.kind || 'draw')}</span> <span class="chip">${esc(resLabel(rec.residency))}</span>${yr != null ? ` <span class="chip">${esc(yr)}</span>` : ''}</p>
-<dl class="dl-dates">${key}</dl>
+<dl class="dl-dates">${key}</dl>${APPLY_LINKS[ctx.slug] && ISO.test(String(isObj(rec.apply_close) ? rec.apply_close.date : rec.apply_close || '')) ? `\n<p class="dl-apply" data-close="${esc(isObj(rec.apply_close) ? rec.apply_close.date : rec.apply_close)}"><a class="btn btn-sm btn-accent" href="${esc(APPLY_LINKS[ctx.slug])}" rel="noopener">Where to apply</a></p>` : ''}
 <details class="dl-fold"><summary>What you need first${steps ? ` (${steps} ${steps === 1 ? 'step' : 'steps'})` : ''}</summary>
 ${stepsHtml(rec, ctx, anchorOf)}</details>
 <details class="dl-fold"><summary>Fees, points, who can apply and every other detail</summary>
@@ -946,6 +958,8 @@ export function files() {
     all.push(...ev);
     out.push({ path: `deadlines/${st.slug}.ics`, content: icsCalendar(`HuntPlan: ${st.name} draw dates`, ev, stamp(st.generated || newest)) });
   }
+  const or = oregonEvents();
+  if (or.length) { all.push(...or); out.push({ path: 'deadlines/oregon.ics', content: icsCalendar('HuntPlan: Oregon draw dates', or, stamp(newest)) }); }
   all.sort((a, b) => a.date.localeCompare(b.date) || a.uid.localeCompare(b.uid));
   out.push({ path: 'deadlines/all.ics', content: icsCalendar('HuntPlan: draw dates, every state', all, stamp(newest)) });
   return out;

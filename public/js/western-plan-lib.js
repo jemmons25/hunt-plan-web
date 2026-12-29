@@ -59,7 +59,7 @@ export function mergeParts(group, pubDocs, paidDocs) {
 export function huntHref(slug, meta, recordId) {
   const code = meta && meta.codes ? meta.codes[recordId] : null;
   if (!code) return null;
-  if (meta.huntPages === false) return `/${slug}/hunts/`;
+  if (meta.huntPages === false && meta.slug !== 'idaho') return `/${slug}/hunts/`;
   return `/${slug}/hunts/${encodeURIComponent(code)}/`;
 }
 
@@ -307,13 +307,22 @@ export function readyBundle(bundle) {
     if (ids && !Array.isArray(ids)) h.features = { ...h.features, cost_ids: Object.fromEntries(Object.entries(ids).map(([k, v]) => [k, Array.isArray(v) ? applied(once(v)) : v])) };
   }
   if (bundle.planner) bundle.planner = { ...bundle.planner, costs };
+  // A step some hunts alone need ("Camp Navajo hunts (note 5)") says so first: the engine passes on its words only.
+  for (const [id, d] of bundle.drawsById || []) {
+    if (!Array.isArray(d.requires) || !d.requires.some((s) => s.applies_only_to)) continue;
+    bundle.drawsById.set(id, { ...d, requires: d.requires.map((s) => (s.applies_only_to ? { ...s, applies_only_to: null, what: `Only for ${s.applies_only_to}: ${s.what}`, ...(s.short ? { short: `Only for ${s.applies_only_to}: ${s.short}` } : {}) } : s)) });
+  }
   return bundle;
 }
 
 const FEMALE = /antlerless|\bcows?\b|cal(?:f|ves)|\bdoes?\b|fawn|female|\bewes?\b|nanny/gi;
 const MALE = /\b(?:bulls?|bucks?|rams?|antlered|either|any|choice|male|billy)\b/i;
 /** True when a hunt's own words allow only antlerless (or female) animals: a cow tag is not the price of a bull hunt. */
-export function antlerlessOnly({ name, bag_limit: bag, features } = {}) {
+export function antlerlessOnly({ name, bag_limit: bag, features, season_dates: seasons } = {}) {
+  // Wyoming prints the animal in each season's limitations ("Antlerless elk"); New Mexico's bag code for it is "A".
+  if (/^A$/.test(String(bag || '').trim())) return true;
+  const each = [...new Set((Array.isArray(seasons) ? seasons : []).map((s) => (s && s.limitations) || ''))];
+  if (each.length && each.every((t) => femaleWords(t))) return true;
   const words = [name, bag || (features && features.bag)].filter((x) => typeof x === 'string').join(' ');
   return femaleWords(words);
 }

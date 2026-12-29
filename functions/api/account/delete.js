@@ -20,6 +20,7 @@ export function deleteUserStatements(db, userId, email) {
     db.prepare('DELETE FROM hunter_profiles WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM western_profiles WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM party_prefs WHERE user_id = ?').bind(userId),
+    db.prepare('DELETE FROM party_plans WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM entitlement_cache WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM app_links WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM state_picks WHERE user_id = ?').bind(userId),

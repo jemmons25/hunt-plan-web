@@ -112,7 +112,7 @@ async function init(root) {
           </div>
           <label class="hp-check"><input type="checkbox" name="preferLongShot"${settings.preferLongShot ? ' checked' : ''}> Prefer a long-shot first choice in random-draw states</label>
           ${signedIn ? `<label class="hp-check"><input type="checkbox" name="useSaved"${settings.useSaved ? ' checked' : ''}${savedHuntIds.length ? '' : ' disabled'}> Target my saved hunts${savedHuntIds.length ? ` (${savedHuntIds.length})` : ' (none saved yet)'}</label>` : ''}
-          ${urlHunt ? `<p class="hf-hint">Including the hunt you added from the Hunt Finder as a target.</p>` : ''}
+          ${urlHunt ? `<p class="hf-hint">Including the hunt you added from the Hunt Explorer as a target.</p>` : ''}
         </fieldset>
         <div class="hp-row">
           <button type="submit" class="btn btn-accent">Build my plan</button>
@@ -215,7 +215,10 @@ async function init(root) {
     if (Object.values(stateStatus).includes('ok')) { const box = document.querySelector('.fy-pro'); if (box) box.hidden = true; }
     const huntIndex = new Map(results.flatMap((r) => r.hunts.map((h) => [h.id, h])));
 
-    const targets = [...(settings.useSaved ? savedHuntIds : []), ...(urlHunt ? [urlHunt] : [])];
+    // A saved id holds the year it was saved in. The hunts here are the newest list, so an older one is found by its number.
+    const yearOf = new Map(results.filter((r) => r.hunts.length).map((r) => [r.state, r.hunts[0].id.match(/-(20\d\d)-/)]).filter(([, m]) => m).map(([s, m]) => [s, m[1]]));
+    const newest = (id) => { const m = huntIndex.has(id) ? null : /^([a-z-]+)-(20\d\d)-(.+)$/.exec(id); const now = m && yearOf.has(m[1]) ? `${m[1]}-${yearOf.get(m[1])}-${m[3]}` : id; return huntIndex.has(now) ? now : id; };
+    const targets = [...(settings.useSaved ? savedHuntIds : []), ...(urlHunt ? [urlHunt] : [])].map(newest);
     const byHunter = {};
     for (const h of hunters) {
       const a = settings.actions[h.id];

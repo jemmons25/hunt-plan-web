@@ -5,6 +5,7 @@
 // today line and what is open. A deadline is a day on the agency's own calendar, so "today" is read in the state's
 // time zone, not the visitor's. Only the clock time and zone the agency printed are ever shown.
 
+import { clock } from './hunt-deadline.js';
 import { parseClock, wallToUtc, zoneFor } from './calendar-core.js';
 
 const escMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -43,8 +44,8 @@ export const kindGroup = (kind) => (SALES.includes(kind) ? 'sale' : 'draw');
 export function clockText(time, zone) {
   if (!time) return '';
   const z = String(zone || '');
-  if (!z || /^not printed/i.test(z)) return `${time} (no time zone printed)`;
-  return `${time} ${z.split(' as the booklet')[0]}`;
+  if (!z || /^not printed/i.test(z)) return `${clock(time)} (no time zone printed)`;
+  return `${clock(time)} ${z.split(' as the booklet')[0]}`;
 }
 
 /*
@@ -94,6 +95,13 @@ function spanOf(w, at) {
   return `Opens ${shortDate(w.o)}. No closing date printed.`;
 }
 
+/** "Deer, elk and 3 more": the animals of some windows. */
+export function animalsIn(wins, max = 5) {
+  const all = [...new Set(wins.flatMap((w) => w.sp || []))];
+  if (!all.length) return '';
+  const text = `${all.slice(0, max).join(', ')}${all.length > max ? ` and ${all.length - max} more` : ''}`;
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
 /** Where a window's own record is: its state's draws page, or the page it names (Oregon has no draws page). */
 const hrefOf = (w, base) => (w.h ? esc(w.h) : `${base ? base.replace('*', w.s) : ''}#${esc(w.a)}`);
 const EMPTY = {
@@ -120,7 +128,7 @@ export function cards(view, list, { todayOf = null, base = '', max = 6 } = {}) {
       }
       const line = view === 'results' ? `${w.xt ? 'Tentative results' : 'Results'} ${shortDate(w.x)}${w.b && w.b >= w.x ? `. Buy or pay by ${shortDate(w.b)}` : ''}.` : spanText(w);
       return `<li class="dl-card${n !== null && n <= 7 ? ' is-soon' : ''}"><div class="dl-leaf"><span class="dl-leaf-m">${MON[+iso.slice(5, 7) - 1]}</span><span class="dl-leaf-d">${+iso.slice(8, 10)}</span><span class="dl-leaf-n">${esc(foot)}</span></div>
-<div class="dl-card-b"><p class="dl-card-s"><strong>${esc(w.n)}</strong> · ${esc(w.k)}</p><p class="dl-card-t"><a href="${hrefOf(w, base)}">${esc(w.t)}</a></p>${meter}<p class="dl-card-w">${esc(line)}</p><p class="dl-card-w">${esc(w.r)}</p></div></li>`;
+<div class="dl-card-b"><p class="dl-card-s"><strong>${esc(w.n)}</strong> · ${esc(w.k)}</p><p class="dl-card-t"><a href="${hrefOf(w, base)}">${esc(w.t)}</a></p>${meter}<p class="dl-card-w">${esc(line)}</p><p class="dl-card-w">${esc([animalsIn([w]), w.r].filter(Boolean).join(' · '))}</p></div></li>`;
     })
     .join('')}</ul>${rest > 0 ? `<p class="small dl-rest">The ${max} soonest of ${list.length}. ${todayOf ? 'Every one is in the list below.' : ''}</p>` : ''}`;
 }
@@ -186,13 +194,13 @@ export function timeline(wins, { from, todayOf = null, base = '', cap = 14 } = {
             if (r > l) bar = `<span class="ss-bar${closed ? ' is-done' : open ? ' is-open' : ''}${dayNo(w.o) < a ? ' is-cut' : ''}" style="left:${x(l)}%;width:${r2(((r - l) / span) * 100)}%"></span>`;
           } else if (inside(w.c)) bar = `<span class="dl-end" style="left:${x(dayNo(w.c) + 0.5)}%"></span>`;
           const dot = res && inside(w.x) ? `<span class="dl-res" style="left:${x(dayNo(w.x) + 0.5)}%"></span>` : '';
-          return `<li${i++ >= cap ? ' class="dl-tl-more"' : ''} data-tip="${esc(`${w.t}: ${text}`)}"><div class="dl-tl-l"><a href="${hrefOf(w, base)}">${esc(w.t)}</a>${w.more.length ? ` <span class="dl-tl-n">and ${w.more.length} more with the same dates</span>` : ''}<span class="dl-tl-d">${state ? `<strong>${esc(state)}</strong>` : ''}${esc(text)}</span></div><div class="dl-track" aria-hidden="true">${grid}${now}${bar}${dot}</div></li>`;
+          return `<li${i++ >= cap ? ' class="dl-tl-more"' : ''} data-tip="${esc(`${w.t}: ${text}`)}"><div class="dl-tl-l"><a href="${hrefOf(w, base)}">${esc(w.t)}</a>${w.more.length ? ` <span class="dl-tl-n">and ${w.more.length} more with the same dates</span>` : ''}${animalsIn([w, ...w.more]) ? ` <span class="dl-tl-n">${esc(animalsIn([w, ...w.more]))}</span>` : ''}<span class="dl-tl-d">${state ? `<strong>${esc(state)}</strong>` : ''}${esc(text)}</span></div><div class="dl-track" aria-hidden="true">${grid}${now}${bar}${dot}</div></li>`;
         })
         .join('');
       return `<li class="dl-tl-g${hideAll ? ' dl-tl-more' : ''}"><p class="dl-tl-s">${esc(list[0].n)}</p><ul>${items}</ul></li>`;
     })
     .join('');
-  const axis = `<div class="dl-axis" aria-hidden="true"><span></span><div>${months.map((m, k) => `<span style="left:${x(dayNo(m))}%">${MON[+m.slice(5, 7) - 1]}${k === 0 || m.slice(5, 7) === '01' ? `<small>${m.slice(0, 4)}</small>` : ''}</span>`).join('')}</div></div>`;
+  const axis = `<div class="dl-axis" aria-hidden="true"><span></span><div>${months.map((m, k) => `<span style="left:${x(dayNo(m))}%">${MON[+m.slice(5, 7) - 1]}${(k === 0 && m.slice(5, 7) !== '12') || m.slice(5, 7) === '01' ? `<small>${m.slice(0, 4)}</small>` : ''}</span>`).join('')}</div></div>`;
   return { rows: rows.length, html: `${axis}<ul class="dl-tl">${html}</ul>` };
 }
 
@@ -211,7 +219,7 @@ export function monthColumns(dates, from, { base = '' } = {}) {
   return `<ul class="ch-cols ch-months" style="--n:12">${items
     .map(({ m, key, n }, i) => {
       const mi = +m.slice(5, 7) - 1;
-      const inner = `<span class="ch-tick" style="min-height:3.6em">${MON[mi]}${i === 0 || mi === 0 ? ` ${m.slice(0, 4)}` : ''}</span><span class="ch-col"><span class="ch-cap">${n}</span><span class="ch-fill" style="height:${r2((n / top) * 100)}%"></span></span>`;
+      const inner = `<span class="ch-tick" style="min-height:3.6em">${MON[mi]}${(i === 0 && mi !== 11) || mi === 0 ? ` ${m.slice(0, 4)}` : ''}</span><span class="ch-col"><span class="ch-cap">${n}</span><span class="ch-fill" style="height:${r2((n / top) * 100)}%"></span></span>`;
       return `<li data-month="${key}" data-tip="${MONTHS[mi]} ${m.slice(0, 4)}: ${plural(n, 'deadline')}">${n ? `<a class="dl-m" ${lay} href="${base}#m-${key}">${inner}</a>` : `<span class="dl-m" ${lay}>${inner}</span>`}</li>`;
     })
     .join('')}</ul>`;

@@ -178,10 +178,13 @@ export function levelRows(pool, points, levelOf) {
     if (!l) return null;
     const [, , , printed, applied, drew, pub] = r;
     const pct = isNum(pub) ? pub : isNum(applied) && applied > 0 && isNum(drew) ? Math.round((drew / applied) * 1000) / 10 : null;
-    const lo = 'exact' in l ? l.exact : l.min;
+    // “< 20” covers everyone under 20, so it sorts by its top, and it is only the hunter's line when no line names their points.
+    const under = !('exact' in l) && !(l.min > 0) && Number.isFinite(l.max);
+    const lo = 'exact' in l ? l.exact : under ? l.max - (l.max_exclusive ? 0.5 : 0) : l.min;
     const mine = isNum(points) && ('exact' in l ? l.exact === points : points >= l.min && (l.max_exclusive ? points < l.max : points <= l.max));
     return { label: 'exact' in l ? String(l.exact) : String(printed || `${l.min}+`), order: Number.isFinite(lo) ? lo : -1, pct, applied: isNum(applied) ? applied : null, mine };
-  }).filter((r) => r && (r.pct !== null || r.applied !== null)).sort((a, b) => a.order - b.order);
+  }).filter((r) => r && (r.pct !== null || r.applied !== null)).sort((a, b) => a.order - b.order)
+    .map((r, i, all) => { const mine = all.filter((x) => x.mine); const one = mine.find((x) => x.label === String(points)) || mine[0]; return r.mine && r !== one ? { ...r, mine: false } : r; });
 }
 
 /* -------------------------------------------------- named comparisons -- */

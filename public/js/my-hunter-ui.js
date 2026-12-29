@@ -54,13 +54,9 @@ export async function openStore() {
   const store = createStore({
     get, set, blank,
     account: me ? {
-      load: async () => { const r = await api('/api/profile'); return { ok: r.ok, error: r.error, western: r.data && r.data.western }; },
+      load: async () => { const r = await api('/api/profile'); return { ok: r.ok, error: r.error, western: r.data && r.data.western, version: r.data ? r.data.westernUpdatedAt : undefined }; },
       // Leaving the page: keepalive lets the request finish after the page is gone.
-      save: async (western, leaving) => {
-        if (!leaving) return api('/api/profile', { method: 'PUT', body: { western } });
-        fetch('/api/profile', { method: 'PUT', credentials: 'same-origin', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ western }) }).catch(() => {});
-        return { ok: true };
-      },
+      save: (western, leaving, baseVersion) => api('/api/profile', { method: 'PUT', body: { western, baseVersion }, keepalive: !!leaving }),
     } : null,
   });
   const r = await store.connect();

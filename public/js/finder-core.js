@@ -218,6 +218,19 @@ export function windowRanges(d) {
 // A antlerless, APRE/6 six-point elk, F/IM a female or a young male, ESWTD either-sex white-tailed deer.
 const NM_BAG = { FAD: 'male', FAMD: 'male', FAWTD: 'male', MB: 'male', ES: 'either', ESWTD: 'either', A: 'female', 'MB/A': 'either', 'F/IM': 'either', 'APRE/6': 'male', 'APRE/6/A': 'either', Ram: 'male', Ewe: 'female' };
 
+const SEX_WORDS = { deer: ['buck', 'antlerless'], elk: ['bull', 'antlerless'], moose: ['bull', 'antlerless'], pronghorn: ['buck', 'doe'], 'bighorn sheep': ['ram', 'ewe'] };
+/** "antlerless", "bull", "either sex": what a big game tag is for, in two words at most. '' when the agency's words don't say. */
+export function sexWords(F) {
+  if (!F.bag || !BIG_GAME_GROUPS.includes(F.group)) return '';
+  if (F.spike) return 'spike bull';
+  if (F.bag === 'either') return SEX_WORDS[F.group] ? 'either sex' : '';
+  const w = SEX_WORDS[F.group] || ['male', 'female'];
+  return F.bag === 'male' ? w[0] : w[1];
+}
+/** The agency's own hunt number to print beside a hunt, or "No hunt number" when the agency prints none: HuntPlan's own id is never shown as one. */
+export const numberText = (F) => F.no ?? 'No hunt number';
+const unitsShort = (units) => (!units.length ? '' : `Unit${units.length > 1 ? 's' : ''} ${units.slice(0, 4).join(', ')}${units.length > 4 ? ` and ${units.length - 4} more` : ''}`);
+
 /** "male" | "female" | "either" | null from the agency's bag limit words. null when the words don't say. */
 export function bagClass(text) {
   const raw = String(text || '').trim();
@@ -263,6 +276,7 @@ export function fromAppHunt(h, state) {
     source: 'app',
     id: h.id,
     code: String(h.huntCode ?? ''),
+    no: /^GEN-/.test(String(h.huntCode)) ? null : String(h.huntCode ?? ''),
     codes: [normCode(h.huntCode)],
     name: h.name || String(h.huntCode ?? ''),
     nameLower: String(h.name || '').toLowerCase(),
@@ -287,6 +301,7 @@ export function fromAppHunt(h, state) {
     pointsKnown: true,
     points: appPoints(h, state),
     bag: bagClass(h.bagLimit || d.bagLimit),
+    spike: /^one spike elk\b/i.test(String(h.bagLimit || d.bagLimit || '')),
     category: null,
     privateOnly: typeof d.isPrivateLandOnly === 'boolean' ? d.isPrivateLandOnly : null,
     wait: null,
@@ -401,9 +416,11 @@ export function fromWesternRow(row, index, state, { twin = false } = {}) {
     id: `${westernSavedId(state.slug, row.code)}${twin ? `@${row.year}` : ''}`,
     twin,
     code: String(row.hunt_id || row.code),
+    no: row.no === undefined ? String(row.hunt_id || row.code) : row.no,
     urlCode: row.code,
-    codes: [...new Set([normCode(row.hunt_id), normCode(row.code)].filter(Boolean))],
-    name: row.name || String(row.hunt_id || row.code),
+    codes: [...new Set([normCode(row.hunt_id), normCode(row.code), normCode(row.no)].filter(Boolean))],
+    // Colorado names no hunt: its units and what the tag is for stand in.
+    name: row.name || [unitsShort((row.units || []).filter(Boolean).map(String)), sexWords({ bag: row.bag, group: speciesGroup(row.species) })].filter(Boolean).join(', ') || String(row.hunt_id || row.code),
     nameLower: String(row.name || '').toLowerCase(),
     species: row.species || null,
     group: speciesGroup(row.species),
@@ -438,6 +455,7 @@ export function fromWesternRow(row, index, state, { twin = false } = {}) {
     pointsKnown: Array.isArray(row.ps),
     points: westernPoints(row, index),
     bag: row.bag ?? null,
+    spike: row.spk === 1,
     category: row.cat ?? null,
     privateOnly: typeof row.prv === 'boolean' ? row.prv : null,
     wait: isNum(row.wait) ? row.wait : null,
