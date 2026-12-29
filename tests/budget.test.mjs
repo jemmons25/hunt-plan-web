@@ -55,6 +55,8 @@ test('a hunt saved in three places is one hunt', () => {
   assert.equal(h.length, 1);
   assert.deepEqual(h[0].from, ['planner', 'five', 'saved']);
   assert.deepEqual(h[0].hunters, ['a']);
+  const all = collectHunts({ saved: ['w:montana:410-21'], planner: [], plans: [], records: {}, hunters: [A, B] });
+  assert.deepEqual(all[0].hunters, ['a', 'b'], 'nobody named means everyone, as on My Points');
 });
 
 test('a missing price is listed and the total says “or more”', { skip }, () => {

@@ -138,6 +138,7 @@ function limitsOf(st, hunt) {
   if (st === 'WA') {
     const type = (hunt.draws || []).map((d) => d.application_type).find((t) => /65 and Over|Disabled|Master|Youth/.test(t || ''));
     if (type) out.push(type);
+    else if ((hunt.lines || []).length && hunt.lines.every((l) => /^master hunters only\b/i.test(String(l.area_text || '').trim()))) out.push('Master Hunters only');
   }
   if (st === 'NM') {
     for (const t of [].concat(x.restrictions_printed || [])) if (/mobility|military|resident|youth/i.test(t)) out.push(t);
@@ -145,6 +146,7 @@ function limitsOf(st, hunt) {
   }
   if (st === 'UT') {
     if (/private lands? only/i.test(x.hunt_type || '')) out.push('Private land only');
+    if ((hunt.season_dates || []).some((s) => /your qualifying permit/i.test(s.text || ''))) out.push('Only with a qualifying permit');
     if (/tribal/i.test(x.hunt_type || '')) out.push('Tribal hunt');
     if (hunt.draws.length && hunt.draws.every((d) => /LANDOWNER/.test(d.draw_id))) out.push('Landowners only');
   }
@@ -155,6 +157,8 @@ function limitsOf(st, hunt) {
     if (/Fort Huachuca/.test(why)) out.push('Fort Huachuca: special rules apply');
     if (/companion-tag/.test(why)) out.push('Only with the matching youth-only javelina tag');
   }
+  // CPW's 2026 big game brochure, p. 78: "A CPW license does not guarantee or authorize access to Fort Carson or Piñon Canyon."
+  if (st === 'CO' && (hunt.units || []).length && hunt.units.every((u) => u === '591' || u === '142')) out.push(`${hunt.units.includes('591') ? 'Fort Carson' : 'Piñon Canyon'}: military access rules apply`);
   if (st === 'NV' && x.restricted_nonresident_guided_hunt) out.push('Guided nonresidents only');
   if (st === 'NV' && x.junior_hunt === true) out.push('Junior hunters only');
   if (st === 'WY' || st === 'CO') {

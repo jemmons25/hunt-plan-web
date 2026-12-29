@@ -205,11 +205,23 @@ test('the public rules file holds rules, never a rule nobody printed', () => {
 test('budget: a saved hunt is priced for the people it is for', () => {
   const hunters = [{ id: 'ana', name: 'Ana' }, { id: 'ben', name: 'Ben' }];
   const of = (who) => collectHunts({ saved: ['w:utah:db1'], who, hunters })[0].hunters;
-  assert.deepEqual(of({}), ['ana']);
+  assert.deepEqual(of({}), ['ana', 'ben'], 'nobody named means everyone');
   assert.deepEqual(of({ 'w:utah:db1': ['ben'] }), ['ben']);
-  assert.deepEqual(of({ 'w:utah:db1': ['gone'] }), ['ana']);
+  assert.deepEqual(of({ 'w:utah:db1': ['gone'] }), ['ana', 'ben']);
 });
 
 test('a link’s own hunter leaves the address when another person is picked', () => {
   assert.equal(P.withoutHunter('https://x.test/hunts/?states=idaho&home=OR&pts=4&held=a&res=nonresident#h'), 'https://x.test/hunts/?states=idaho#h');
+});
+
+test('a party keeps out of a hunt closed to one member, and of one with too few tags for a residency', () => {
+  const [a, b, c] = [person('ana', 'OR'), person('ben', 'WA'), person('cy', 'WA')];
+  const base = { system: 'OR-PREF', species: 'elk', refs: [['OR-PREF', 'elk']], words: 'elk' };
+  const shut = ask('oregon', [a, b], { ...base, open: { R: true, NR: false } });
+  assert.equal(shut.ok, false);
+  assert.match(shut.reason, /not open to nonresidents, so ben/i);
+  const few = ask('oregon', [a, b, c], { ...base, tags: 20, tagsR: 19, tagsNR: 1 });
+  assert.equal(few.ok, false);
+  assert.match(few.reason, /1 nonresident tag, and 2 in your party/);
+  assert.notEqual((ask('oregon', [a, b, c], { ...base, tags: 20, tagsR: 18, tagsNR: 2 })).ok, false);
 });

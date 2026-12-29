@@ -8,7 +8,7 @@ import { US_STATES } from './western-plan-lib.js';
 import { dollars } from './costs.js';
 import { todayIso } from './my-hunter-ui.js';
 import { hrefOf, loadCosts, loadState, searchCtx } from './search-data.js';
-import { AREAS, RATES, SEXES, WANTS, candidates, emptyWants, fittingHunts, levelWords, nearHunts, publicOf, readWants, successOf, trophyOf } from './start-picks.js';
+import { AREAS, RATES, SEXES, WANTS, animalOf, candidates, emptyWants, fittingHunts, levelWords, nearHunts, publicOf, readWants, successOf, trophyOf } from './start-picks.js';
 import { licenseLabel, sharedBalance } from './point-types.js';
 import { closedTo, pointsFor, systemOf } from './finder-fit.js';
 import { getYoursFor } from './points-links.js';
@@ -368,13 +368,13 @@ function init() {
       before = names;
       return names ? `<span class="st-sub">${same ? 'Buy the same points as the year before' : `Buy points: ${esc(names)}`}</span>` : '';
     };
-    const shot = (r) => (r ? `<span class="st-sub">Long shot to add: <a href="${esc(hrefOf(r.F))}">${esc(r.F.code)}</a> ${esc(bySlug[r.F.slug].name)} ${esc(r.F.group)}. ${esc(shotOdds(r.fit))}. ${esc(dollars(r.lost))} if you don’t draw</span>` : '');
+    const shot = (r, cost) => (r ? `<span class="st-sub">Long shot to add: <a href="${esc(hrefOf(r.F))}">${esc(r.F.code)}</a> ${esc(bySlug[r.F.slug].name)} ${esc(r.F.group)}. ${esc(shotOdds(r.fit))}. ${esc(dollars(cost))} if you don’t draw${r.F.slug === 'washington' ? '. WDFW prints no refund' : ''}</span>` : '');
     const row = (y) => {
       const r = y.hunt;
-      const main = r ? `<a class="hp-code" href="${esc(hrefOf(r.F))}">${esc(r.F.code)}</a> <b>${esc(bySlug[r.F.slug].name)} ${esc(r.F.group)}${r.F.name === r.F.code ? '' : `: ${esc(r.F.name)}`}</b><span class="st-sub">${esc([units(r.F), r.F.weaponText && cap(r.F.weaponText)].filter(Boolean).join('. '))}</span><span class="st-why">${esc(why(y))}.</span><span class="st-figs">${figs(r).map((x) => `<span>${x}</span>`).join('')}</span>` : `<b>${y.build.length ? 'Build points' : every > 1 && y.t % every ? 'Year off' : 'Open year'}</b>${y.build.length || (every > 1 && y.t % every) ? '' : '<span class="st-sub">No other hunt here fits your answers this year.</span>'}`;
-      return `<li><div class="st-yr"><b>${first + y.t}</b><span>Year ${y.t + 1}</span></div><div class="st-main">${main}${build(y.build)}${shot(y.shot)}</div><div class="st-cost"><b>${esc(dollars(y.cost))}</b><span>this year</span>${r ? passButton(r.F) : ''}</div></li>`;
+      const main = r ? `<a class="hp-code" href="${esc(hrefOf(r.F))}">${esc(r.F.code)}</a> <b>${esc(bySlug[r.F.slug].name)} ${esc(r.F.group)}${r.F.name === r.F.code ? '' : `: ${esc(r.F.name)}`}</b><span class="st-sub">${[`<b>${esc(animalOf(r.F) || 'The agency’s list doesn’t say which sex')}</b>`, ...[units(r.F), r.F.weaponText && cap(r.F.weaponText)].filter(Boolean).map(esc)].join('. ')}</span>${y.again === null ? '' : `<span class="st-sub">Same hunt as ${first + y.again}. Nothing new fits this year.</span>`}<span class="st-why">${esc(why(y))}.</span><span class="st-figs">${figs(r).map((x) => `<span>${x}</span>`).join('')}</span>` : `<b>${y.build.length ? 'Build points' : every > 1 && y.t % every ? 'Year off' : 'Open year'}</b>${y.build.length || (every > 1 && y.t % every) ? '' : '<span class="st-sub">No other hunt here fits your answers this year.</span>'}`;
+      return `<li><div class="st-yr"><b>${first + y.t}</b><span>Year ${y.t + 1}</span></div><div class="st-main">${main}${build(y.build)}${shot(y.shot, y.shotCost)}</div><div class="st-cost"><b>${esc(dollars(y.cost))}</b><span>this year</span>${r ? passButton(r.F) : ''}</div></li>`;
     };
-    const head = `<h3 id="st-twenty-h" tabindex="-1">Your next ${PLAN_YEARS} years</h3><p>Made from your points, budget, home state and what matters to you. No hunt comes up twice.</p>
+    const head = `<h3 id="st-twenty-h" tabindex="-1">Your next ${PLAN_YEARS} years</h3><p>Made from your points, budget, home state and what matters to you. A hunt comes up again only in a year when nothing new fits, and says so.</p>
       <div class="st-tools"><label for="st-every">How often do you want to hunt?</label><select id="st-every">${Object.entries(EVERY).map(([v, t]) => `<option value="${v}"${Number(v) === every ? ' selected' : ''}>${t}</option>`).join('')}</select><button type="button" class="btn btn-sm hp-btn-quiet" data-mix>Show me a different plan</button></div>`;
     const back = passed.size ? `<p class="small">You passed on ${plural(passed.size, 'hunt')}. <button type="button" class="hp-link-btn" data-restore>Bring ${passed.size === 1 ? 'it' : 'them'} back</button></p>` : '';
     const some = pro && model.pro.length < pickedStates().length ? `<p class="small">Points hunts come from the states in your Pro plan: ${esc(model.pro.map((s) => bySlug[s].name).join(', '))}.</p>` : '';

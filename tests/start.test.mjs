@@ -193,7 +193,7 @@ const hunter = ({ slugs = SLUGS, species = [], home = '', held = 0 } = {}) => {
   return { rows: P.candidates(m, { fit, paid: () => null, held: () => held, cost: m.costOf }), linesOf: (F, r) => (m.costOf(F, r) || {}).lines };
 };
 
-test('20 years: no hunt twice, never over the budget, points reached before a hunt and spent by it, sums that add up', { skip }, () => {
+test('20 years: a hunt again only when nothing new fits, never over the budget, points reached before a hunt and spent by it, sums that add up', { skip }, () => {
   let points = 0;
   for (const who of [{}, { home: 'utah', held: 3 }, { slugs: ['arizona', 'colorado', 'wyoming'], species: ['elk', 'deer'], held: 7 }, { home: 'oregon', held: 12 }]) {
     const { rows, linesOf } = hunter(who);
@@ -203,18 +203,26 @@ test('20 years: no hunt twice, never over the budget, points reached before a hu
       const say = JSON.stringify({ who, budget, every, seed });
       const hunts = plan.rows.filter((y) => y.hunt);
       assert.equal(plan.rows.length, 20);
-      assert.equal(new Set(hunts.map((y) => y.hunt.F.key)).size, hunts.length, `a hunt came up twice ${say}`);
+      const seen = new Map();
+      for (const y of hunts) {
+        const tag = Y.sameTag(y.hunt.F);
+        assert.equal(y.again, seen.has(tag) ? seen.get(tag) : null, `a repeat that doesn't say so ${say}`);
+        if (y.again !== null && y.hunt.way !== 'open') assert.ok(y.t - y.again >= 2, `a drawn hunt two years running ${say}`);
+        seen.set(tag, y.t);
+      }
+      if (!who.slugs) assert.ok(hunts.every((y) => y.again === null) || budget, `a repeat with every state to pick from ${say}`);
       assert.ok(hunts.every((y) => y.t % every === 0), say);
       assert.ok(!budget || plan.rows.every((y) => y.cost <= budget), `over budget ${say}`);
       assert.ok(Math.abs(plan.rows.reduce((n, y) => n + y.cost, 0) - plan.total) < 0.01, say);
       const held = new Map();
-      const lastUse = new Map(plan.rows.filter((y) => y.points !== null).map((y) => [y.hunt.plan.key, y.t]));
-      assert.ok(plan.rows.every((y) => y.build.every((p) => y.t < lastUse.get(p.key))), `points bought that no hunt uses ${say}`);
-      assert.equal(new Set(hunts.map((y) => Y.sameTag(y.hunt.F))).size, hunts.length, `one license twice ${say}`);
+      const lastUse = new Map(plan.rows.filter((y) => y.points !== null).map((y) => [Y.balanceOf(y.hunt.plan), y.t]));
+      assert.ok(plan.rows.every((y) => y.build.every((p) => y.t < lastUse.get(Y.balanceOf(p)))), `points bought that no hunt uses ${say}`);
+      // The state's own wait is over before the same kind of tag comes up again.
+      hunts.forEach((y, i) => { for (const x of hunts.slice(i + 1)) if (Y.waitKey(x.hunt) === Y.waitKey(y.hunt)) assert.ok(x.t - y.t > Y.yearsOut(y.hunt), `${y.hunt.F.key} then ${x.hunt.F.key}: inside the wait ${say}`); });
       assert.ok(hunts.every((y) => !(y.hunt.plan && S.needsCombination(y.hunt.F, y.hunt.res, y.hunt.plan.sys))), `a Montana permit without its combination license ${say}`);
       hunts.forEach((y) => { if (y.hunt.F.slug === 'idaho' && y.hunt.way === 'random') assert.ok(!hunts.some((x) => x.t === y.t + 1 && x.hunt.F.slug === 'idaho' && x.hunt.way === 'random' && x.hunt.F.group === y.hunt.F.group), `Idaho's year off ${say}`); });
       for (const y of plan.rows) {
-        const key = y.hunt && y.hunt.plan && y.hunt.plan.key;
+        const key = y.hunt && y.hunt.plan && Y.balanceOf(y.hunt.plan);
         if (key) {
           points += 1;
           assert.equal(y.points, Math.min(held.get(key) ?? y.hunt.held, y.hunt.plan.sys.cap ?? Infinity), `points ${say}`);
@@ -229,8 +237,9 @@ test('20 years: no hunt twice, never over the budget, points reached before a hu
         for (const l of y.hunt ? linesOf(y.hunt.F, y.hunt.res) : []) add(l, l.item === 'license' && !l.species && l.once_per_year);
         for (const p of y.build) for (const l of p.waiting) add(l, l.shared);
         assert.ok(Math.abs(sum - y.cost) < 0.01, `cost ${sum} ${y.cost} ${say}`);
-        for (const p of y.build) { assert.notEqual(p.key, key); held.set(p.key, (held.get(p.key) ?? (who.held || 0)) + (p.sys.perYear || 1)); }
-        if (y.shot) assert.ok(y.shot.way === 'random' && !(y.hunt && y.hunt.F.slug === y.shot.F.slug), say);
+        for (const p of y.build) { const k = Y.balanceOf(p); assert.notEqual(k, key); held.set(k, (held.get(k) ?? (who.held || 0)) + (p.sys.perYear || 1)); }
+        assert.equal(new Set(y.build.map(Y.balanceOf)).size, y.build.length, `one balance paid for twice ${say}`);
+        if (y.shot) assert.ok(y.shotCost >= 0 && y.shot.way === 'random' && (y.shot.F.slug === 'washington' || !(y.hunt && y.hunt.F.slug === y.shot.F.slug)), say);
       }
     }
   }
@@ -249,14 +258,62 @@ test('20 years: answers and passes change the plan, and the same hunter gets the
   assert.notDeepEqual(Y.planYears(near.rows, { w: P.emptyWants(), linesOf: near.linesOf, seed: 1 }).rows.map((y) => (y.hunt ? y.hunt.F.key : '')), one);
 });
 
+test('20 years with one state and one animal: no empty years, and points start again after a hunt', { skip }, () => {
+  const plan = (slug, group, home = '', held = 0) => { const h = hunter({ slugs: [slug], species: [group], home, held }); return Y.planYears(h.rows, { climb: CLIMB, w: P.emptyWants(), linesOf: h.linesOf, seed: 1 }); };
+  const wy = plan('wyoming', 'elk');
+  assert.ok(wy.hunts >= 10, `Wyoming elk: ${wy.hunts} hunts`);
+  assert.ok(wy.rows.some((y) => y.points >= 5), 'and one hunt worth holding points for');
+  assert.ok(wy.rows.filter((y) => y.points !== null).length > 1, 'points are used more than once');
+  assert.equal(plan('oregon', 'elk', 'oregon').hunts, 20);
+  assert.equal(plan('washington', 'elk', 'washington').hunts, 20);
+  assert.ok(plan('wyoming', 'elk', '', 12).hunts >= 10, 'points already held are used too');
+});
+
+test('waits come from the agencies: years where they print years, never again where they say so', () => {
+  const r = (slug, group, o = {}) => ({ F: { slug, group, wait: o.wait ?? 0 }, way: o.way || 'points', plan: o.sys ? { slug, sys: { id: o.sys, key: o.sys } } : null });
+  assert.equal(Y.yearsOut(r('montana', 'moose')), 7);
+  assert.equal(Y.yearsOut(r('colorado', 'bighorn sheep')), 5);
+  assert.equal(Y.yearsOut(r('colorado', 'bighorn sheep', { way: 'random' })), Infinity, 'desert bighorn');
+  assert.equal(Y.yearsOut(r('alaska', 'moose', { way: 'random' })), 0);
+  assert.equal(Y.yearsOut(r('nevada', 'bighorn sheep', { wait: 10 })), 10);
+  assert.equal(Y.yearsOut(r('nevada', 'moose', { wait: 999 })), Infinity);
+  assert.equal(Y.yearsOut(r('wyoming', 'moose')), Infinity);
+  assert.equal(Y.yearsOut(r('utah', 'deer', { sys: 'UT-BONUS-LE-DEER' })), 5, 'a record that prints 0');
+  assert.equal(Y.yearsOut(r('utah', 'deer', { sys: 'UT-PREF-GENERAL-DEER' })), 0);
+  assert.notEqual(Y.waitKey(r('utah', 'deer', { sys: 'UT-BONUS-LE-DEER' })), Y.waitKey(r('utah', 'deer', { sys: 'UT-PREF-GENERAL-DEER' })));
+});
+
+test('Montana: deer and elk spend one combination balance; Utah: general deer beside a limited-entry plan', { skip }, () => {
+  const mt = hunter({ slugs: ['montana'], species: ['deer', 'elk'] });
+  const M = Y.planYears(mt.rows, { w: P.emptyWants(), linesOf: mt.linesOf, seed: 1 });
+  assert.ok(M.tracks.filter((p) => p.sys.id === 'MT-NR-COMBO-PREF').length <= 1);
+  for (const y of M.rows) assert.ok(y.build.filter((p) => p.sys.id === 'MT-NR-COMBO-PREF').length <= 1);
+  const ut = hunter({ slugs: ['utah'], species: ['deer', 'elk'], home: 'utah', held: 3 });
+  const U = Y.planYears(ut.rows, { w: P.emptyWants(), linesOf: ut.linesOf, seed: 1 });
+  assert.ok(U.rows.some((y) => y.hunt && y.hunt.plan && y.hunt.plan.sys.id === 'UT-PREF-GENERAL-DEER'), 'general deer is planned');
+  assert.ok(new Set(U.tracks.filter((p) => /^UT-BONUS-LE-/.test(p.sys.id)).map((p) => p.sys.id)).size <= 1, 'one limited-entry animal');
+});
+
+test('Washington permits are long shots beside the general season, with the application as the cost', { skip }, () => {
+  const h = hunter({ slugs: ['washington'], species: ['elk', 'moose'], home: 'washington' });
+  const rows = h.rows.map((r) => (r.way === 'points' ? { ...r, fit: { ...r.fit, need: null, pct: null, overall: { pct: 5, permits: 5, applications: 100, year: 2025 } } } : r));
+  const Q = Y.planYears(rows, { w: P.emptyWants(), linesOf: h.linesOf, seed: 1 });
+  const shots = Q.rows.filter((y) => y.shot);
+  assert.ok(shots.length > 5, `${shots.length} shots`);
+  for (const y of shots) assert.ok(y.shotCost > 0 && y.shotCost < 60, `${y.shot.F.code} ${y.shotCost}`);
+  const low = Y.planYears(rows.map((r) => (r.way === 'points' ? { ...r, fit: { need: null, pct: null, under: 1 } } : r)), { w: P.emptyWants(), linesOf: h.linesOf, seed: 1 });
+  assert.ok(low.rows.every((y) => !y.shot), 'fewer than 1 in 100 is no long shot');
+});
+
 test('hunts only some hunters may use, pursuit-only permits and private-land-only hunts are never suggested', { skip }, () => {
-  const never = /mobility|military|veteran|wounded|hopi hunt|PTHFV|guided nonresidents|outfitter allocation|outfitter agreement|pursuit|hound license|\byouth\b|private[- ]lands? only/i;
+  const never = /mobility|military|veteran|wounded|hopi hunt|PTHFV|guided nonresidents|outfitter allocation|outfitter agreement|pursuit|hound license|\byouth\b|private[- ]lands? only|master hunter|qualifying permit|Fort Carson|Piñon Canyon/i;
   for (const home of ['', ...SLUGS]) {
     const { rows } = hunter({ home });
     assert.deepEqual(rows.filter((r) => r.F.privateOnly === true || never.test(S.wordsOf(r.F))).map((r) => `${r.F.slug} ${r.F.code}`), [], home);
   }
   const codes2 = (slug, home = '') => new Set(hunter({ slugs: [slug], home }).rows.map((r) => r.F.code));
-  assert.ok(!codes2('arizona', 'arizona').has('AZ-2026-27-084') && !codes2('california').has('G10') && !codes2('idaho').has('1148') && !codes2('oregon', 'oregon').has('623T3'));
+  assert.ok(!codes2('arizona', 'arizona').has('AZ-2026-27-084') && !codes2('california').has('G10') && !codes2('idaho').has('1148') && !codes2('oregon', 'oregon').has('623T3') && !codes2('oregon', 'oregon').has('GEN-ELK-DAMAGE') && !codes2('utah', 'utah').has('EA2000') && !codes2('alaska', 'alaska').has('RX055'));
+  assert.ok(![...codes2('colorado')].some((c) => /-(591|142)$/.test(c)), 'Fort Carson and Piñon Canyon');
   assert.ok(codes2('idaho').size > 50 && codes2('oregon', 'oregon').size > 50 && codes2('arizona').has('AZ-2026-27-038'), '“except Camp Navajo” is open to everyone');
 });
 

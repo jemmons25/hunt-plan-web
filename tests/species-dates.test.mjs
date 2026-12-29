@@ -35,6 +35,9 @@ test('only the picked animal and residency; special drawings are marked; applica
 
 test('antlerless-only is read from the hunt’s own words', () => {
   assert.equal(antlerlessOnly({ name: 'Antlerless Elk' }), true);
+  assert.equal(antlerlessOnly({ name: 'Shamrock Hills', season_dates: [{ limitations: 'Antlerless elk' }, { limitations: 'Cow or calf valid in the entire area' }] }), true, 'Wyoming');
+  assert.equal(antlerlessOnly({ name: 'Green Mountain', season_dates: [{ limitations: 'Any elk' }, { limitations: 'Antlerless elk' }] }), false);
+  assert.equal(antlerlessOnly({ name: 'Unit 15: Bow', bag_limit: 'A' }), true, 'New Mexico');
   assert.equal(antlerlessOnly({ name: 'Brow-tined Bull or Antlerless Elk' }), false);
   assert.equal(antlerlessOnly({ name: 'Either-sex Elk' }), false);
   assert.equal(antlerlessOnly({ name: 'Elk', bag_limit: 'Antlered only' }), false);

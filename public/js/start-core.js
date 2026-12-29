@@ -98,11 +98,18 @@ export const forAnyone = (sys) => !SPECIAL.has(`${sys.id}|${sys.species}`);
 
 // Tags only some hunters may hold (mobility impaired, military, veterans, youth, the Hopi Tribe's own hunts), that need an
 // outfitter whose price no agency prints (Nevada's guided draw, Idaho's outfitter tags), or that take no animal
-// (pursuit-only permits, Montana's hound license). An agency says it in the name, the limits, the weapon or its odds note.
-const SOME_ONLY = /mobility|military|veteran|wounded warrior|\bhopi\b|PTHFV|guided nonresidents|outfitter allocation|outfitter agreement|disab|\byouth\b|pursuit|hound license/i;
+// (pursuit-only permits, Montana's hound license), that need Washington's Master Hunter certificate, or that go with a
+// permit already held (Utah's elk control). An agency says it in the name, the limits, the weapon or its odds note.
+const SOME_ONLY = /mobility|military|veteran|wounded warrior|\bhopi\b|PTHFV|guided nonresidents|outfitter allocation|outfitter agreement|disab|\byouth\b|pursuit|hound license|master hunter|qualifying permit/i;
 /** Every line an agency's words about who may hunt can stand in. */
 export const wordsOf = (F) => [F.name, F.weaponText, F.category, ...(F.limits || []), F.raw && F.raw.oddsNote, F.raw && F.raw.details && F.raw.details.noOddsAgencyDetail].filter(Boolean).join(' | ');
 export const someOnly = (F) => SOME_ONLY.test(wordsOf(F));
+/** ODFW on this tag: "nearly 100% private land … Do not purchase this tag unless you already have access to a place to hunt." */
+const PRIVATE_ACCESS = new Set(['oregon|GEN-ELK-DAMAGE']);
+/** Good on private land only: no use without a landowner's yes, so never suggested. */
+export const privateLand = (F) => F.privateOnly === true || PRIVATE_ACCESS.has(`${F.slug}|${F.code}`) || /private[- ]lands?\b/i.test(wordsOf(F));
+/** A permit listed with no season at all (Alaska's stranded muskox): nothing to plan a year around. */
+const noSeason = (F) => F.source === 'western' && !F.ranges.length && !F.seasonWords;
 /** A nonresident's Montana deer or elk permit: the combination license is drawn first, with points of its own. */
 export const needsCombination = (F, res, sys) => F.slug === 'montana' && res === 'nonresident' && !!sys && /^(deer|elk) permit$/i.test(sys.species || '');
 
@@ -165,7 +172,7 @@ export function sortHunts({ loaded, docs, table, species, residency, fit = () =>
       if (way === 'shut') continue;
       if ((costOf(F, res) || {}).closed) continue; // the agency's price list has no way in for this residency
       if (F.youth === true) { left.youth += 1; continue; }
-      if (way === 'other') { left.other += 1; continue; }
+      if (way === 'other' || (way === 'open' && (privateLand(F) || noSeason(F)))) { left.other += 1; continue; }
       if (way === 'points') {
         const sys = systemOf(F, res);
         const key = `${slug}|${F.group}|${sys.key}`;

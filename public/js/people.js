@@ -170,7 +170,7 @@ const cap = (t) => (t ? t[0].toUpperCase() + t.slice(1) : t);
 /**
  * What a state's party rule does with these members in one drawing.
  *   state    one entry of /data/w/party.json { st, agency, systems: [{ system_id, kind, species, res, rule }] }
- *   ask      { system (id or null for a drawing without points), species, refs: [[id, species]], tags, words }
+ *   ask      { system (id or null for a drawing without points), species, refs: [[id, species]], tags, tagsR, tagsNR, open: { R, NR }, words }
  *   E        the engine's { partyPoints, partyLimit, speciesMatches } (engine/western), handed in
  * → { ok: true, points, exact, note, each } | { ok: false, reason } | { ok: null, reason } when it can't be said.
  */
@@ -179,6 +179,14 @@ export function partyResult(state, members, ask, E) {
   const said = (reason) => `${cap(reason.replace(/^the agency\b/, agency))}.`;
   const res = members.map((h) => residencyOf(h, st));
   const lacking = members.filter((h, i) => !res[i]).map((h) => h.name);
+  // One member the hunt is closed to keeps the whole party out.
+  for (const [r, word] of [['R', 'residents'], ['NR', 'nonresidents']]) {
+    const out = members.filter((h, i) => res[i] === r).map((h) => h.name);
+    if (members.length > 1 && out.length && ask.open && ask.open[r] === false) return { ok: false, reason: `This hunt is not open to ${word}, so ${andList(out)} can’t be in the party.` };
+  }
+  // The agency's own tag number for one residency, where a party needs a tag for everyone in it.
+  const short = [['R', ask.tagsR, 'resident'], ['NR', ask.tagsNR, 'nonresident']].map(([r, tags, word]) => ({ n: res.filter((x) => x === r).length, tags: num(tags), word })).find((x) => x.tags !== null && x.tags > 0 && x.n > x.tags);
+  const tooFew = short && `This hunt has ${short.tags} ${short.word} ${short.tags === 1 ? 'tag' : 'tags'}, and ${short.n} in your party are ${short.word}s. ${agency} needs a tag for everyone in the party.`;
   const sys = ask.system ? state.systems.find((s) => s.system_id === ask.system) : null;
   if (ask.system && !sys) return { ok: null, reason: `HuntPlan has no party rule from ${agency} for these points.` };
   const never = members.length > 1 && !ask.system && state.systems.find((s) => s.no_parties && s.species.some((x) => x === String(ask.species || '').toLowerCase()));
@@ -197,6 +205,7 @@ export function partyResult(state, members, ask, E) {
     if (lacking.length && rules.some((s) => s.rule.same_residency_only || s.rule.residents_only)) return { ok: null, reason: `Choose a home state for ${andList(lacking)} first.` };
     // "If the group is larger than the tags, nobody on it can draw": the hunt's own printed number.
     if (rules.every((s) => s.rule.kind === 'all_or_none') && num(ask.tags) !== null && ask.tags > 0 && members.length > ask.tags) return { ok: false, reason: `This hunt has ${ask.tags} ${ask.tags === 1 ? 'tag' : 'tags'}. ${agency} needs a tag for everyone in the party.` };
+    if (tooFew && rules.every((s) => s.rule.kind === 'all_or_none')) return { ok: false, reason: tooFew };
     return { ok: true, points: null, each: [] };
   }
   const rule = sys.rule;
@@ -209,6 +218,7 @@ export function partyResult(state, members, ask, E) {
   if (r.refused) return { ok: false, reason: said(r.reason), each };
   // Everyone draws or no one does. California pairs for elk and pronghorn may be split, so it is not in this list.
   if ((rule.all_or_none || rule.never_more_than_permits || ['OR', 'UT', 'CO'].includes(st)) && num(ask.tags) !== null && ask.tags > 0 && members.length > ask.tags) return { ok: false, reason: `This hunt has ${ask.tags} ${ask.tags === 1 ? 'tag' : 'tags'}. ${agency} needs a tag for everyone in the party.`, each };
+  if (tooFew && (rule.all_or_none || rule.never_more_than_permits || ['OR', 'UT', 'CO'].includes(st))) return { ok: false, reason: tooFew, each };
   if (lacking.length) return { ok: null, reason: `Choose a home state for ${andList(lacking)} first.`, each };
   if (sys.res !== 'both' && res.some((x) => (x === 'R') !== (sys.res === 'resident'))) return { ok: null, reason: `These points are for ${sys.res}s only, and ${agency}’s rule doesn’t say how a mixed party counts.`, each };
   const missing = each.filter((x) => x.points === null).map((x) => x.name);

@@ -76,10 +76,11 @@ export function partyFor(F, f, residency) {
   if (!partyKept.has(f.party)) partyKept.set(f.party, new Map());
   const kept = partyKept.get(f.party);
   const tags = F.tags ? F.tags.total ?? null : null;
-  const key = `${in_.state.st}|${sys ? sys.key : ''}|${F.species}|${F.name}|${tags}`;
+  const [tagsR, tagsNR] = [F.tags ? F.tags.resident ?? null : null, F.tags ? F.tags.nonresident ?? null : null];
+  const key = `${in_.state.st}|${sys ? sys.key : ''}|${F.species}|${F.name}|${tags}|${tagsR}|${tagsNR}|${F.open.R}|${F.open.NR}`;
   if (!kept.has(key)) {
     kept.set(key, partyResult(in_.state, in_.members, {
-      system: sys ? sys.of || sys.id : null, species: F.species || F.group, tags,
+      system: sys ? sys.of || sys.id : null, species: F.species || F.group, tags, tagsR, tagsNR, open: F.open,
       words: `${(sys && sys.species) || ''} ${F.species || ''} ${F.name || ''}`,
       refs: sys ? [[sys.id, sys.species || null], ...(sys.of ? [[sys.of, F.species], [sys.of, F.group], [sys.of, null]] : [[sys.id, F.species], [sys.id, null]])] : [],
     }, f.party.E));

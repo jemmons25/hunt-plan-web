@@ -3,7 +3,7 @@
 // (tests/start.test.mjs). Every figure is the agency's (the Pro views of finder-core.js); a hunt without the figure asked
 // for is counted and left out, never guessed.
 import { figures, reportWords } from './finder-reports.js';
-import { wordsOf } from './start-core.js';
+import { privateLand } from './start-core.js';
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 const pts = (n) => `${n} ${n === 1 ? 'point' : 'points'}`;
@@ -18,6 +18,9 @@ export const WANTS = {
 };
 export const AREAS = { public: ['Mostly public land', '60% or more', true], wild: ['Big wilderness', '25% or more designated', true], tame: ['Little or no wilderness', 'Under 5%', true] };
 export const SEXES = { male: 'Buck, bull or ram', female: 'Antlerless, cow, doe or ewe' };
+const SEX = { elk: ['Bull', 'Cow or antlerless'], moose: ['Bull', 'Cow or antlerless'], bison: ['Bull', 'Cow'], deer: ['Buck', 'Doe or antlerless'], pronghorn: ['Buck', 'Doe or fawn'], 'bighorn sheep': ['Ram', 'Ewe'], 'mountain goat': ['Billy', 'Nanny'] };
+/** The animal a tag is good for, from the agency's bag limit: "Bull", "Cow or antlerless", "Either sex"; '' when it doesn't say. */
+export const animalOf = (F) => (F.bag === 'either' ? 'Either sex' : F.bag === 'male' || F.bag === 'female' ? (SEX[F.group] || ['Male', 'Female'])[F.bag === 'male' ? 0 : 1] : '');
 export const RATES = { 25: '25% or more', 50: '50% or more' };
 
 export const emptyWants = () => ({ want: '', bag: '', area: '', rate: '' });
@@ -98,9 +101,6 @@ export function mixed(rows, each = 3) {
   return rows.map((r, i) => { const k = `${r.F.slug}|${r.F.group}`; const n = rounds.get(k) || 0; rounds.set(k, n + 1); return { r, i, round: Math.floor(n / each) }; })
     .sort((a, b) => a.round - b.round || a.i - b.i).map((x) => x.r);
 }
-
-/** Good on private land only: no use without a landowner's yes, so never suggested. */
-export const privateLand = (F) => F.privateOnly === true || /private[- ]lands?\b/i.test(wordsOf(F));
 
 /**
  * The hunts to choose from: the ones start-core.js sortHunts() kept, each once, without private-land-only hunts.

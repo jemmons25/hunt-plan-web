@@ -10,7 +10,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from '../site.config.mjs';
-import { NOT_EVENTS, drawAnchors, drawDates, drawStates, oregonRows } from './deadlines-pages.mjs';
+import { NOT_EVENTS, drawAnchors, drawDates, drawStates, oregonRows, oregonWindows, oregonDeadlineSource } from './deadlines-pages.mjs';
 import { westernSlugs, westernState } from './western-data.mjs';
 import { finderRows } from './western-emit.mjs';
 import { STATES } from './states.mjs';
@@ -284,6 +284,13 @@ export function calendarData() {
     events.push(...r.events);
     draws.push(...r.draws);
   }
+  // ODFW's booklet prints Oregon's draw days in a table of its own; the year is the booklet's.
+  const printed = oregonDeadlineSource();
+  const orDraws = oregonWindows().flatMap((w) => [['apply-close', 'Application deadline', w.c], ['results', 'Results', w.x]].filter((x) => x[2]).map(([t, l, d]) => ({
+    u: `oregon-${w.t.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}-${t}`, s: 'oregon', t, l, d, st: 'yearly', n: w.t, k: 'draw', r: 'both', sp: w.sp, y: d.slice(0, 4), href: w.h,
+    ...(printed ? { src: [book.link(printed.url, printed.booklet)[0], printed.page ?? null] } : {}),
+  })));
+  events.push(...orDraws);
   const harvest = harvestEvents(book);
   const season = seasonEvents();
   events.push(...harvest, ...season.events);
@@ -293,12 +300,12 @@ export function calendarData() {
     uids.add(e.u);
   }
   const app = Object.fromEntries(STATES.map((s) => [s.slug, s]));
-  const names = Object.fromEntries(states.map((s) => [s.slug, { name: s.name, abbr: s.st, agency: s.agencyShort, read: (s.generated || '').slice(0, 10) || null }]));
+  const names = Object.fromEntries(states.map((s) => [s.slug, { name: s.name, abbr: s.st, agency: s.agencyShort, read: (s.generated || '').slice(0, 10) || null, ...(dataYear(s.slug) ? { year: dataYear(s.slug) } : {}) }]));
   const or = oregonRows();
-  if (events.some((e) => e.s === 'oregon') || or.length) names.oregon = { name: 'Oregon', abbr: 'OR', agency: (app.oregon && app.oregon.agencyShort) || 'ODFW', read: null };
+  if (events.some((e) => e.s === 'oregon') || or.length) names.oregon = { name: 'Oregon', abbr: 'OR', agency: (app.oregon && app.oregon.agencyShort) || 'ODFW', read: null, year: dataYear('oregon') };
   const slugs = Object.keys(names).sort((a, b) => names[a].name.localeCompare(names[b].name));
-  // Oregon's app prints its draw days in sentences with no year, so they are words here and never a dated event.
-  const yearless = or.map((r) => ({ s: 'oregon', t: r.kind === 'draw' ? 'apply-close' : 'sale', n: r.what, text: r.text, src: r.url ? book.link(r.url, r.urlLabel) : null }));
+  // Oregon's app prints its days in sentences with no year, so they are words here. Its draw days are dated above.
+  const yearless = or.filter((r) => !(r.kind === 'draw' && orDraws.length)).map((r) => ({ s: 'oregon', t: r.kind === 'draw' ? 'apply-close' : 'sale', n: r.what, text: r.text, src: r.url ? book.link(r.url, r.urlLabel) : null }));
   const rules = HARVEST_RULES.flatMap((x) => {
     const st = westernState(x.s);
     if (!st) return [];

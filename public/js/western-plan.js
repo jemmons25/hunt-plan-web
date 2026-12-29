@@ -23,6 +23,8 @@ import { drawCalendar, drawWindows, huntCostChart, planPreview, pointFeeChart, s
 import { compactDraw, nextDates, seriesOf, whenHTML } from './species-dates.js';
 import { shortDate } from './deadlines-core.js';
 import { plainGaps, plainText } from './plain-text.js';
+import { withoutPerson } from './people.js';
+import { openParty } from './people-ui.js';
 import { getYours } from './points-links.js';
 import { licenseBundle, licenseProfile } from './point-types.js';
 import { antlerlessOnly, hasTagPrice, insteadOf, mixSuggestions, pricesByDraw, readyBundle } from './western-plan-lib.js';
@@ -780,6 +782,7 @@ async function init(root) {
       profile.hunters = profile.hunters.filter((x) => x.id !== h.id);
       last = null; // the plan on the page was built with them
       syncParty();
+      openParty().then((party) => party.change((doc) => withoutPerson(doc, h.id))).catch(() => {}); // and off the hunts, units and state parties on My Points
       persist();
       render();
       return;
