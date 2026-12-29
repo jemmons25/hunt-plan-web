@@ -4,6 +4,7 @@ import { api, initHeader, maybeSignedIn } from './lib.js';
 import { readStored } from './my-hunter.js';
 import { LOCAL_PROFILE } from './western-plan-lib.js';
 import { drawPersonBar } from './people-ui.js';
+import './site-tools.js';
 
 if (maybeSignedIn()) initHeader();
 

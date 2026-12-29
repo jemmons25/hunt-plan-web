@@ -14,6 +14,7 @@ import { hunterFromMyPoints, readWholePoints } from './my-hunter.js';
 import { readAge } from './western-plan-lib.js';
 import { getYours } from './points-links.js';
 import { forgetAccountParty } from './people-ui.js';
+import { passwordField } from './password-field.js';
 import { forgetAccountPlan } from './party-plan-store.js';
 
 const accountRoot = document.getElementById('account-app');
@@ -55,7 +56,7 @@ function renderSignedOut(root, states, tab = 'in') {
       <form class="hp-form" data-form="login" novalidate>
         <h2 class="acct-h">Sign in to HuntPlan</h2>
         <label>Email<input type="email" name="email" autocomplete="email" required></label>
-        <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+        ${passwordField('Password', 'password', 'autocomplete="current-password"')}
         <p class="hp-status" role="alert" hidden></p>
         <div class="hp-row"><button class="btn btn-accent" type="submit">Sign in</button>
         <button type="button" class="hp-link-btn" data-forgot>Forgot password?</button></div>
@@ -66,8 +67,7 @@ function renderSignedOut(root, states, tab = 'in') {
         <h2 class="acct-h">Create your HuntPlan account</h2>
         <p class="small">One account works on the website and in every HuntPlan app.</p>
         <label>Email<input type="email" name="email" autocomplete="email" required></label>
-        <label>Password<input type="password" name="password" autocomplete="new-password" minlength="${PASSWORD_MIN}" required aria-describedby="acct-pw-hint">
-          <span id="acct-pw-hint" class="hf-hint">At least ${PASSWORD_MIN} characters.</span></label>
+        ${passwordField('Password', 'password', `autocomplete="new-password" minlength="${PASSWORD_MIN}" aria-describedby="acct-pw-hint"`, `<span id="acct-pw-hint" class="hf-hint">At least ${PASSWORD_MIN} characters.</span>`)}
         <label class="hp-check hp-consent"><input type="checkbox" name="agree" required>
           <span>I agree to the <a href="/terms/" target="_blank" rel="noopener">Terms of Use</a> and have read the <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
         <p class="hp-status" role="alert" hidden></p>
@@ -645,8 +645,8 @@ function initReset(root) {
   }
   root.innerHTML = `<form class="hp-form" novalidate>
     <h2 class="acct-h">Choose a new password</h2>
-    <label>New password<input type="password" name="password" autocomplete="new-password" minlength="${PASSWORD_MIN}" required aria-describedby="rs-hint"><span id="rs-hint" class="hf-hint">At least ${PASSWORD_MIN} characters.</span></label>
-    <label>Confirm new password<input type="password" name="confirm" autocomplete="new-password" required></label>
+    ${passwordField('New password', 'password', `autocomplete="new-password" minlength="${PASSWORD_MIN}" aria-describedby="rs-hint"`, `<span id="rs-hint" class="hf-hint">At least ${PASSWORD_MIN} characters.</span>`)}
+    ${passwordField('Confirm new password', 'confirm', 'autocomplete="new-password"')}
     <p class="hp-status" role="alert" hidden></p>
     <button class="btn btn-accent" type="submit">Save new password</button>
   </form>`;

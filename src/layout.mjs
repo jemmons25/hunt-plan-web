@@ -67,7 +67,7 @@ export function layout({ path, title, description, body, bodyClass = '', noindex
   const nav = headerNav('/' + path, has);
   const steps = stepsFor('/' + path, has);
   const extraCss = [...new Set(styles)]
-    .filter((h) => typeof h === 'string' && /^\/[\w./-]+\.css$/.test(h) && h !== '/styles.css' && h !== '/theme.css')
+    .filter((h) => typeof h === 'string' && /^\/[\w./-]+\.css$/.test(h) && h !== '/styles.css' && h !== '/theme.css' && h !== '/site-tools.css')
     .map((h) => `<link rel="stylesheet" href="${esc(h)}">`)
     .join('\n');
   return `<!doctype html>
@@ -99,6 +99,7 @@ ${indexMeta}
 <script src="/js/theme.js"></script>
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/site-tools.css">
 ${extraCss}
 ${path === '' ? homeJsonLd(desc) : ''}
 <script type="module" src="/js/header.js"></script>
@@ -114,6 +115,7 @@ ${path === '' ? homeJsonLd(desc) : ''}
     ${nav.menuButton}
     ${nav.quick}
   </div>
+  ${nav.searchPanel}
 </header>
 <main id="main">
 ${steps.top}${body}${steps.end}

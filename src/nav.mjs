@@ -107,7 +107,7 @@ export function currentHref(groups, path) {
 }
 
 /** The search box as a plain form (works without JavaScript up to the page it opens). `id` keeps its label its own. */
-export const searchBox = (id, cls = '') => `<form class="searchbox${cls ? ` ${cls}` : ''}" action="/search/" role="search"><label class="visually-hidden" for="sb-${id}">Search every hunt in your own words</label><input id="sb-${id}" type="search" name="q" maxlength="300" autocomplete="off" placeholder="Try: October elk in Idaho"><button type="submit" class="btn btn-sm btn-accent">Search</button></form>`;
+export const searchBox = (id, cls = '', name = '') => `<form class="searchbox${cls ? ` ${cls}` : ''}" action="/search/" role="search"${name ? ` aria-label="${esc(name)}"` : ''}><label class="visually-hidden" for="sb-${id}">Search every hunt in your own words</label><input id="sb-${id}" type="search" name="q" maxlength="300" autocomplete="off" placeholder="Try: October elk in Idaho"><button type="submit" class="btn btn-sm btn-accent">Search</button></form>`;
 
 const caret = '<span class="nav-caret" aria-hidden="true"></span>';
 export const themePick = () => '<div class="theme-pick" data-theme-pick hidden><span>Colors</span><div role="group" aria-label="Colors"><button type="button" data-theme-set="system" aria-pressed="true">System</button><button type="button" data-theme-set="light" aria-pressed="false">Light</button><button type="button" data-theme-set="dark" aria-pressed="false">Dark</button></div></div>';
@@ -129,8 +129,9 @@ export function headerNav(path, has) {
   return {
     main: `<nav class="site-nav" id="site-nav" aria-label="Main">${has('/start/') ? '<a class="nav-start" href="/start/"><b>Not sure where to start?</b> Answer a few questions</a>' : ''}${has('/search/') ? searchBox('menu', 'nav-search') : ''}${main}</nav>`,
     quick: `<nav class="quick-nav" aria-label="Quick links">${quick}</nav>`,
-    menuButton: `<a class="menu-btn" href="${menu ? '/menu/' : '#footer'}" data-menu="site-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</a>`,
-    search: has('/search/') ? '<a class="nav-icon" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></a>' : '',
+    menuButton: `<a class="menu-btn" href="${menu ? '/menu/' : '#footer'}" data-menu="site-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mb-bars" d="M4 7h16M4 12h16M4 17h16"/><path class="mb-x" d="M6 6l12 12M18 6 6 18"/></svg><span class="mb-bars">Menu</span><span class="mb-x">Close</span></a>`,
+    search: has('/search/') ? '<a class="nav-icon" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg><span class="nav-icon-t" aria-hidden="true">Search</span></a>' : '',
+    searchPanel: has('/search/') ? `<div class="head-search" id="head-search" hidden><div class="wrap">${searchBox('head', '', 'Search from the header')}</div></div>` : '',
   };
 }
 

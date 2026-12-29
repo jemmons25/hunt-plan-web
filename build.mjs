@@ -35,6 +35,7 @@ import { execSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { SITE } from './site.config.mjs';
 import { layout, pageHead, setRoutes } from './src/layout.mjs';
+import { searchBox } from './src/nav.mjs';
 import { withoutOurNotes } from './public/js/plain-text.js';
 import { pages, emitSections, sectionFiles } from './src/pages.mjs';
 
@@ -120,7 +121,7 @@ write(
     title: 'Page not found',
     noindex: true,
     body: `${pageHead('404', 'That trail doesn’t go anywhere', 'The page you’re looking for doesn’t exist or has moved.')}
-<section class="section"><div class="wrap">${btnRow}</div></section>`,
+<section class="section"><div class="wrap"><h2 class="h-sub">Search for it</h2>${searchBox('lost', '', 'Search from this page')}<p>Try <a href="/hunts/">every hunt</a>, <a href="/deadlines/">deadlines</a>, <a href="/maps/">maps</a> or <a href="/menu/">the list of all pages</a>.</p>${btnRow}</div></section>`,
   }),
   ''
 );
@@ -143,6 +144,8 @@ phase('emitData (Oregon, Idaho)');
 const { emitWestern } = await import(pathToFileURL('src/western-emit.mjs').href);
 const westernIndex = emitWestern(OUT);
 phase('emitWestern (western shards)');
+const { siteSearchRows } = await import(pathToFileURL('src/site-search.mjs').href);
+writeFileSync(join(OUT, 'data', 'site-search.json'), JSON.stringify(siteSearchRows(all))); // the header's search suggestions
 emitSections(OUT); // section modules' data files (e.g. dist/data/w/<slug>/rules-index.json)
 // Western hunt detail pages are rendered by functions/[state]/hunts/[code].js; it reads the page shell and each
 // state's page facts written here (src/western-hunt-pages.mjs). Their paths go into the sitemap.
