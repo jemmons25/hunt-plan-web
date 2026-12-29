@@ -318,7 +318,11 @@ export function readyBundle(bundle) {
 const FEMALE = /antlerless|\bcows?\b|cal(?:f|ves)|\bdoes?\b|fawn|female|\bewes?\b|nanny/gi;
 const MALE = /\b(?:bulls?|bucks?|rams?|antlered|either|any|choice|male|billy)\b/i;
 /** True when a hunt's own words allow only antlerless (or female) animals: a cow tag is not the price of a bull hunt. */
-export function antlerlessOnly({ name, bag_limit: bag, features } = {}) {
+export function antlerlessOnly({ name, bag_limit: bag, features, season_dates: seasons } = {}) {
+  // Wyoming prints the animal in each season's limitations ("Antlerless elk"); New Mexico's bag code for it is "A".
+  if (/^A$/.test(String(bag || '').trim())) return true;
+  const each = [...new Set((Array.isArray(seasons) ? seasons : []).map((s) => (s && s.limitations) || ''))];
+  if (each.length && each.every((t) => femaleWords(t))) return true;
   const words = [name, bag || (features && features.bag)].filter((x) => typeof x === 'string').join(' ');
   return femaleWords(words);
 }

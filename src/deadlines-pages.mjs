@@ -236,6 +236,17 @@ export function oregonWindows(from = '', records = readRegs()) {
   }
   return out.filter((w) => [w.c, w.x].some((d) => d && d >= from));
 }
+/** Where ODFW prints them: { url, booklet, page, line }, or null. */
+export const oregonDeadlineSource = (records = readRegs()) => (records.find((r) => /^CONTROLLED HUNT APPLICATION DEADLINE$/i.test(r.section || '')) || {}).source || null;
+/** The same days as calendar-file events. */
+export function oregonEvents() {
+  const src = oregonDeadlineSource();
+  if (!src) return [];
+  return oregonWindows().flatMap((w) => [['deadline', 'Application deadline', w.c], ['results', 'Results', w.x]].filter((x) => x[2]).map(([k, label, date]) => ({
+    uid: `oregon-${codeSlug(w.t)}-${k}-${date}@huntplan`, date, summary: `Oregon: ${label.toLowerCase()}, ${w.t}`, url: `${SITE.url}${w.h}`,
+    description: [`${label}: ${fmtDay(date)}`, w.t, `Note: ${src.booklet} prints the month and day.`, `Source: ${src.url}`, `Details: ${SITE.url}${w.h}`, 'Check the agency before you apply.'].join('\n'),
+  })));
+}
 function readRegs() {
   const f = new URL('../data/regulations/oregon.json', import.meta.url);
   if (!existsSync(f)) return [];
@@ -617,7 +628,7 @@ function calendarPage(states, orRows) {
   const undatedHtml = undated.map((r) => r.html).join('\n') + orRows.map(oregonCalendarRow).join('\n');
   const stateOpts = [...states.map((s) => [s.slug, s.name]), ...(orRows.length ? [['oregon', 'Oregon']] : [])].sort((a, b) => a[1].localeCompare(b[1]));
   const speciesOpts = [...speciesSet.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-  const icsLinks = states.map((s) => `<li><a href="/deadlines/${s.slug}.ics" download>${esc(s.name)}<span class="visually-hidden"> (.ics)</span></a></li>`).join('');
+  const icsLinks = [...states, ...(oregonEvents().length ? [{ slug: 'oregon', name: 'Oregon' }] : [])].sort((a, b) => a.name.localeCompare(b.name)).map((s) => `<li><a href="/deadlines/${s.slug}.ics" download>${esc(s.name)}<span class="visually-hidden"> (.ics)</span></a></li>`).join('');
   const from = readOn(states);
   const wins = [...states.flatMap((s) => windows(s, from)), ...oregonWindows(from)];
   const closes = applyDeadlines(states);
@@ -947,6 +958,8 @@ export function files() {
     all.push(...ev);
     out.push({ path: `deadlines/${st.slug}.ics`, content: icsCalendar(`HuntPlan: ${st.name} draw dates`, ev, stamp(st.generated || newest)) });
   }
+  const or = oregonEvents();
+  if (or.length) { all.push(...or); out.push({ path: 'deadlines/oregon.ics', content: icsCalendar('HuntPlan: Oregon draw dates', or, stamp(newest)) }); }
   all.sort((a, b) => a.date.localeCompare(b.date) || a.uid.localeCompare(b.uid));
   out.push({ path: 'deadlines/all.ics', content: icsCalendar('HuntPlan: draw dates, every state', all, stamp(newest)) });
   return out;

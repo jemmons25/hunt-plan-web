@@ -240,9 +240,11 @@ async function savedHunts(ids) {
   const by = new Map();
   for (const id of ids) {
     const w = parseWesternSavedId(id);
-    const m = w ? null : /^(oregon|idaho)-(20\d\d)-/.exec(id);
-    const url = w && D.states[w.state] ? `/data/w/${w.state}/index.json` : m ? `/data/${m[1]}/${m[2]}.json` : null;
-    if (url) by.set(url, [...(by.get(url) || []), { id, slug: w ? w.state : m[1], code: w && w.code }]);
+    const m = w ? null : /^(oregon|idaho)-(20\d\d)-(.+)$/.exec(id);
+    // The id holds the year it was saved in; the list on the site is the newest one, and the hunt is found by its number.
+    const now = m && ((D.states[m[1]] || {}).year || m[2]);
+    const url = w && D.states[w.state] ? `/data/w/${w.state}/index.json` : m ? `/data/${m[1]}/${now}.json` : null;
+    if (url) by.set(url, [...(by.get(url) || []), { id: m ? `${m[1]}-${now}-${m[3]}` : id, slug: w ? w.state : m[1], code: w && w.code, from: m && String(now) !== m[2] ? m[2] : null }]);
   }
   const out = await Promise.all([...by].map(async ([url, want]) => {
     const r = await api(url);
@@ -254,7 +256,7 @@ async function savedHunts(ids) {
       const det = h.details || {};
       const listed = det.season_windows || det.seasonWindows;
       const seasons = x.code ? h.season : Array.isArray(listed) && listed.length ? listed.map((w) => ({ open: w.start, close: w.end })) : x.slug === 'oregon' ? oregonRanges(det.seasonDatesText, h.year).map((y) => ({ open: iso(y.start), close: iso(y.end) })) : det.seasonDates && det.seasonDates.length ? det.seasonDates : [{ open: h.seasonStart, close: h.seasonEnd }];
-      return [{ s: x.slug, id: `${x.slug}-${x.code || h.huntCode}`, n: `${x.code ? h.hunt_id || h.code : h.huntCode}: ${h.name}`, g: speciesGroup(h.species), year: h.year, st: x.slug === 'oregon' ? 'yearly' : 'confirmed', draws: h.draws || [], seasons: (seasons || []).map((y) => [y.open, y.close]), href: x.code ? `/${x.slug}/hunts/${encodeURIComponent(x.code)}/` : `/hunts/?hunt=${encodeURIComponent(x.id)}` }];
+      return [{ s: x.slug, id: `${x.slug}-${x.code || h.huntCode}`, n: `${x.code ? h.hunt_id || h.code : h.huntCode}: ${h.name}${x.from ? ` (saved from the ${x.from} list, so check it is still the hunt you want)` : ''}`, g: speciesGroup(h.species), year: h.year, st: x.slug === 'oregon' ? 'yearly' : 'confirmed', draws: h.draws || [], seasons: (seasons || []).map((y) => [y.open, y.close]), href: x.code ? `/${x.slug}/hunts/${encodeURIComponent(x.code)}/` : `/hunts/?hunt=${encodeURIComponent(x.id)}` }];
     });
   }));
   return out.flat();

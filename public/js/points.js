@@ -39,6 +39,7 @@ async function init() {
       <div class="pts-who"><div class="who-me"><label>Name<input type="text" data-name maxlength="60" autocomplete="off" value="${esc(now.name)}"></label>${homeSelect(c.home)}</div><div><p class="dash-label">Animals you hunt <span class="small">(pick none to see every box)</span></p>${animalChips(c.species)}</div></div>
       ${all.length > 1 ? `<p class="small">${esc(now.name)}’s points, home state and hunts are shown on every page. Switch people here or at the top of any page.</p>
       ${asking === 'remove' ? `<div class="callout"><p>Remove ${esc(now.name)} and their points? Hunts and units kept only for ${esc(now.name)} stay, for everyone.</p><p class="hp-row"><button type="button" class="btn btn-sm btn-accent" data-remove-person>Remove ${esc(now.name)}</button><button type="button" class="btn btn-sm hp-btn-quiet" data-ask="">Keep</button></p></div>` : `<p><button type="button" class="hp-link-btn" data-ask="remove">Remove ${esc(now.name)}</button></p>`}` : ''}
+      ${all.length > 1 ? '<p><b>Hunting together?</b> Make one 20-year plan for all of you. <a href="/party-plan/">Make our party plan</a></p>' : ''}
       ${me ? '' : `<p class="small">Saved in this browser only. <a href="${esc(signInHref())}">Sign in</a> to keep this on every device.</p>`}
       <p class="small">Leave a box empty if you don’t know it. Empty means “not entered”. No points yet? Type 0. Then <a href="/draw-odds/">see what drew at your points</a>.</p>`;
   }

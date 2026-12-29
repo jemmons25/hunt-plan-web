@@ -121,32 +121,47 @@ function initActions(row) {
       try {
         const E = await import('/engine/western/index.js');
         let account = false;
+        let version;
         let profile = readJson(LOCAL_PROFILE);
         if (await getMe()) {
           const r = await api('/api/profile');
           if (!r.ok) throw new Error(r.error || 'Your planner profile could not be loaded.');
           account = true;
+          version = r.data ? r.data.westernUpdatedAt : undefined;
           if (r.data && r.data.western) profile = r.data.western;
         }
         if (!profile || !Array.isArray(profile.hunters) || !profile.hunters.length) {
           profile = E.createProfile();
           E.addHunter(profile, { name: 'Me', home_state: null, weapons: ['rifle'] });
         }
-        if (!Array.isArray(profile.saved_hunts)) profile.saved_hunts = [];
         const on = !inPlan(profile);
-        if (on) {
-          E.saveHunt(profile, { record_id: record });
+        const make = (p) => {
+          if (!Array.isArray(p.saved_hunts)) p.saved_hunts = [];
+          if (!on) { E.unsaveHunt(p, record); return p; }
+          if (!inPlan(p)) E.saveHunt(p, { record_id: record });
           // The planner opens with this hunt's state and species picked, so the plan it builds includes the hunt.
           const group = E.speciesGroup(record.split(':').slice(2).join(':'));
-          const picked = (profile.preferences && profile.preferences.species) || [];
-          if (group && !picked.includes(group)) E.setPreferences(profile, { species: [...picked, group] });
+          const picked = (p.preferences && p.preferences.species) || [];
+          if (group && !picked.includes(group)) E.setPreferences(p, { species: [...picked, group] });
+          return p;
+        };
+        make(profile);
+        if (on) {
           const settings = readJson(LOCAL_SETTINGS) || {};
           const states = Array.isArray(settings.states) ? settings.states : [];
           if (!states.includes(slug)) write(LOCAL_SETTINGS, JSON.stringify({ ...settings, states: [...states, slug] }));
-        } else E.unsaveHunt(profile, record);
+        }
         const kept = write(LOCAL_PROFILE, JSON.stringify(profile));
         if (account) {
-          const r = await api('/api/profile', { method: 'PUT', body: { western: profile } });
+          const save = () => api('/api/profile', { method: 'PUT', body: { western: profile, baseVersion: version } });
+          let r = await save();
+          // Another device saved in between: the hunt is put in (or taken out of) the newer profile.
+          if (r.status === 409 && r.data && r.data.code === 'changed_elsewhere') {
+            if (r.data.western) profile = make(r.data.western);
+            version = r.data.westernUpdatedAt;
+            write(LOCAL_PROFILE, JSON.stringify(profile));
+            r = await save();
+          }
           if (!r.ok) throw new Error(r.error || 'Your plan could not be saved to your account.');
         } else if (!kept) throw new Error('This browser is blocking storage, so the hunt was not added.');
         draw(on);

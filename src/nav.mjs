@@ -23,10 +23,11 @@ export const NAV = [
     ],
   },
   {
-    id: 'plan', label: 'Plan', main: 3, items: [
+    id: 'plan', label: 'Plan', main: 4, items: [
       ['/start/', 'Find my hunts', 'A few questions, then a short, medium and long plan'],
       ['/plan/', 'Application Planner', 'What to apply for, when, and what it costs'],
       ['/points/', 'My Points', 'Your points in every state'],
+      ['/party-plan/', '20-Year Party Plan', 'Everyone you hunt with, on one plan'],
       ['/budget/', 'Budget', 'What a year of applications costs'],
       ['/calendar/', 'Calendar', 'Draws and seasons, month by month'],
       ['/five-year-plan/', 'Five-Year Plan', 'Oregon and Idaho, year by year'],
@@ -69,7 +70,7 @@ export const QUICK = [
 export const STEPS = [
   { label: 'Find hunts you like', about: 'Answer a few questions and see hunts that fit you. Or browse every hunt yourself.', href: '/start/', go: 'Answer a few questions', also: ['/hunts/', 'Browse every hunt'], on: ['/start/', '/hunts/', '/search/', '/compare/'] },
   { label: 'Enter your points', about: 'Type in the points you hold in each state. None yet is fine: some states have no points at all.', href: '/points/', go: 'Enter my points', also: ['/draw-odds/', 'See draw odds'], on: ['/points/', '/draw-odds/'] },
-  { label: 'Build your plan', about: 'Pick your states and animals. See each deadline and what each hunt costs.', href: '/plan/', go: 'Build my plan', also: ['/budget/', 'See my yearly cost'], on: ['/plan/', '/budget/'] },
+  { label: 'Build your plan', about: 'Pick your states and animals. See each deadline and what each hunt costs.', href: '/plan/', go: 'Build my plan', also: ['/budget/', 'See my yearly cost'], on: ['/plan/', '/budget/', '/party-plan/'] },
   { label: 'Apply on time', about: 'See what closes next. You apply with the state agency, not on HuntPlan.', href: '/deadlines/', go: 'See deadlines', also: ['/calendar/', 'Open the calendar'], on: ['/deadlines/', '/calendar/'] },
 ];
 
@@ -139,6 +140,7 @@ const TASKS = [
   ['/hunts/', 'I want to look through the hunts'],
   ['/draw-odds/', 'What can I draw with my points?'],
   ['/plan/', 'What should I apply for each year?'],
+  ['/party-plan/', 'We hunt as a group. Where do we go each year?'],
   ['/deadlines/', 'When do I have to apply?'],
   ['/budget/', 'What will it cost me?'],
   ['/youth/hunts/', 'I’m planning for a kid'],

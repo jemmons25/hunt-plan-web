@@ -12,7 +12,7 @@ import { WESTERN_CACHE_DIR } from '../src/western-data.mjs';
 import { CROSS_STATE } from '../src/western-slugs.mjs';
 import { PAID_ODDS_FIELDS } from '../src/western-fields.mjs';
 import { citedFiles } from '../scripts/sync-draw-sources.mjs';
-import { drawAnchors, drawDates, drawStates, files, icsCalendar, icsFold, icsText, oregonRows, pages, sourceFiles, stateEvents, windows } from '../src/deadlines-pages.mjs';
+import { drawAnchors, drawDates, drawStates, oregonEvents, files, icsCalendar, icsFold, icsText, oregonRows, pages, sourceFiles, stateEvents, windows } from '../src/deadlines-pages.mjs';
 import * as D from '../public/js/deadlines-core.js';
 
 const haveCache = CROSS_STATE.every((s) => existsSync(join(WESTERN_CACHE_DIR(), s.slug, 'draws.json')));
@@ -136,8 +136,11 @@ test('every draw cite has an agency web address (data/western/draw-sources.json,
 test('ICS files validate, every event has a published date and an agency source', { skip: skipData }, () => {
   const out = files();
   const states = drawStates();
-  assert.deepEqual(out.map((f) => f.path).sort(), [...states.map((s) => `deadlines/${s.slug}.ics`), 'deadlines/all.ics'].sort());
-  let sum = 0;
+  assert.deepEqual(out.map((f) => f.path).sort(), [...states.map((s) => `deadlines/${s.slug}.ics`), 'deadlines/oregon.ics', 'deadlines/all.ics'].sort());
+  const or = events(parseIcs(out.find((x) => x.path === 'deadlines/oregon.ics').content));
+  assert.equal(or.length, 4, 'ODFW’s table: two deadlines and two results days');
+  assert.ok(or.every((e) => /^OREGON|^Oregon: /i.test(e.SUMMARY) && /Source: https:\/\/myodfw\.com\//.test(e.DESCRIPTION)));
+  let sum = or.length;
   for (const st of states) {
     const f = out.find((x) => x.path === `deadlines/${st.slug}.ics`);
     const ev = events(parseIcs(f.content));
@@ -195,7 +198,8 @@ test('no event comes from calendar_position or from a record without a date', { 
       }
 });
 
-test('Oregon lines come from the app and never get a calendar date', () => {
+test('Oregon’s app lines never get a calendar date; its draw days come from ODFW’s booklet', () => {
+  assert.deepEqual(oregonEvents().map((e) => e.date), ['2027-02-10', '2027-02-20', '2027-05-15', '2027-06-12']);
   for (const r of oregonRows()) {
     assert.ok(r.text && r.title);
     assert.ok(!/\b20\d\d\b/.test(r.text), 'the app prints no year (if it ever does, give Oregon real events)');

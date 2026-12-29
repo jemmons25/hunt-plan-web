@@ -8,6 +8,7 @@ import { activeHunter, activeIndex, peopleOf } from './people.js';
 import { LOCAL_PROFILE, withPoint } from './western-plan-lib.js';
 import { parsePointsKey, pointsKey } from './finder-fit.js';
 import { splitLicensePoints } from './point-types.js';
+import { UNSENT_PROFILE, createSync, forPerson, mergeProfile, sharePerson } from './two-devices.js';
 import { BIG_GAME_GROUPS } from './finder-core.js';
 
 /** Where the one number for every state is kept: the first person's in the old place, anyone else's under their own id. */
@@ -35,10 +36,11 @@ export function hunterFrom(profile, id) {
 /**
  * The profile with one hunter's changes made: { home } and { held: { key: '5' | '' } } ('' clears, never zero).
  * { prefs: { species, budget, states } } is everyone's: the animals, yearly budget and states (postal codes) picked.
+ * `who` is the person it is for; without it, the one shown.
  */
 export function withHunter(profile, change) {
   const next = JSON.parse(JSON.stringify(profile));
-  const h = next.hunters[activeIndex(next)];
+  const h = next.hunters[activeIndex(next, change.who)];
   if (change.home !== undefined) h.home_state = change.home || null;
   if (change.prefs) {
     const { species, budget, states } = change.prefs;
@@ -65,10 +67,17 @@ export function createHunterStore() {
   let timer = null;
   let queue = Promise.resolve();
   let asked = false; // the account has answered, or can't
-  const early = []; // changes made before it did: they are made on the account's copy too
-  let unsent = false;
-  const send = (more = {}) => { clearTimeout(timer); unsent = false; return api('/api/profile', { method: 'PUT', body: { western: profile }, ...more }); };
-  if (typeof window !== 'undefined') window.addEventListener('pagehide', () => { if (unsent) send({ keepalive: true }); });
+  const sync = createSync({
+    // Changes made before the account answered wait in here too: they are made on its copy.
+    put: (western, baseVersion, leaving) => api('/api/profile', { method: 'PUT', body: { western, baseVersion }, keepalive: !!leaving }),
+    from: (d) => ({ record: d.western, version: d.westernUpdatedAt }),
+    get: () => profile,
+    set: (p) => { profile = p; writeLocal(LOCAL_PROFILE, p); },
+    merge: mergeProfile,
+    kept: { key: UNSENT_PROFILE, read: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, write: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage blocked */ } }, ours: (box, there) => sharePerson(box.base, there) },
+  });
+  const send = () => { clearTimeout(timer); return sync.push(); };
+  if (typeof window !== 'undefined') window.addEventListener('pagehide', () => { if (signedIn) sync.leave(); });
 
   async function write(change) {
     if (!profile || !Array.isArray(profile.hunters) || !profile.hunters.length) {
@@ -76,12 +85,17 @@ export function createHunterStore() {
       profile = E.createProfile();
       E.addHunter(profile, { name: 'Me', home_state: null, weapons: ['rifle'] });
     }
+    change = { ...change, who: (activeHunter(profile) || {}).id };
     profile = withHunter(profile, change);
     writeLocal(LOCAL_PROFILE, profile);
-    if (!asked) early.push(change);
+    if (asked && !signedIn) return;
+    const live = asked;
+    const { who } = change;
+    // Before the account has answered this may be someone entered here before signing in: then it is for the person shown.
+    const theirs = (there) => (change.home !== undefined || !!change.held) && (live || !there.hunters.length || sharePerson(profile, there));
+    sync.add((there) => (theirs(there) ? forPerson(there, profile, who, (p) => withHunter(p, change)) : withHunter(there, change)));
     if (signedIn) {
       clearTimeout(timer);
-      unsent = true;
       timer = setTimeout(send, 1200);
     }
   }
@@ -106,14 +120,21 @@ export function createHunterStore() {
     /** Signed in: the account's profile, when it has one (it is the newer truth on every device). */
     async account() {
       const r = await api('/api/profile');
-      await queue; // a change being kept right now is in `early` once this ends
+      await queue; // a change being kept right now is waiting in `sync` once this ends
       asked = true;
-      if (!r.ok) return null; // the account can't be read, so nothing is written to it either
+      if (!r.ok) { sync.drop(); return null; } // the account can't be read, so nothing is written to it either
       signedIn = true;
-      if (!r.data || !r.data.western) { if (early.length) send(); return null; }
-      profile = r.data.western;
-      if (early.length) { for (const c of early) profile = withHunter(profile, c); writeLocal(LOCAL_PROFILE, profile); send(); }
+      const there = sync.open((r.data && r.data.western) || null, r.data ? r.data.westernUpdatedAt : undefined);
+      if (there) profile = there;
+      if (sync.waiting()) { writeLocal(LOCAL_PROFILE, profile); send(); }
+      if (!there) return null;
       return hunterFrom(profile);
+    },
+    /** Signed in to an account with nobody in it yet: the people entered in this browser go with it. */
+    carry() {
+      if (!signedIn || !profile || !(profile.hunters || []).length || sync.waiting()) return;
+      sync.add((there) => (there && (there.hunters || []).length ? there : profile));
+      send();
     },
     save(change) {
       if (change.pts !== undefined) writeLocal(allPointsKey(profile), { pts: change.pts });

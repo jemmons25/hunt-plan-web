@@ -261,13 +261,17 @@ export function mineOf(profile, picked = [], abbr = {}, saved = []) {
   const of = Object.fromEntries(Object.entries(abbr).map(([a, s]) => [s, a]));
   const states = {};
   if (h) for (const s of slugs) states[s] = home ? (home === of[s] ? 'R' : 'NR') : '';
+  const homeIn = Object.fromEntries(home ? [...new Set(saved.map((x) => x.s))].map((s) => [s, home === of[s] ? 'R' : 'NR']) : []);
   const draws = new Set(saved.flatMap((x) => (x.draws || []).map((d) => `${x.s}|${d}`)));
-  return { states, species: Array.isArray(pref.species) ? pref.species : [], draws, any: Object.keys(states).length > 0 || saved.length > 0 };
+  return { states, species: Array.isArray(pref.species) ? pref.species : [], draws, saved: homeIn, any: Object.keys(states).length > 0 || saved.length > 0 };
 }
 /** Whether an event belongs in My calendar: a saved hunt's own dates and draws, or the profile's states and species. */
 export function isMine(e, m) {
-  if (e.mine || (e.dr && m.draws.has(`${e.s}|${e.dr}`))) return true;
+  if (e.mine) return true;
   const res = m.states[e.s];
+  const own = res ?? (m.saved || {})[e.s]; // a saved hunt's state may not be one of the picked ones
+  // A saved hunt's draws, but only the ones for this hunter's residency: Wyoming has a set for each.
+  if (e.dr && m.draws.has(`${e.s}|${e.dr}`)) return !own || e.r === 'both' || e.r === own;
   if (res === undefined) return false;
   return (!res || e.r === 'both' || e.r === res) && (!m.species.length || m.species.some((g) => coversSpecies(e.sp, g)));
 }

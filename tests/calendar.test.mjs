@@ -135,6 +135,7 @@ test('My calendar: saved hunts, and the profile’s states, species and residenc
   assert.ok(!isMine(ev({ sp: ['deer'] }), m));
   assert.ok(!isMine(ev({ s: 'california' }), m));
   assert.ok(isMine(ev({ s: 'california', dr: 'CA-1' }), m));
+  assert.ok(isMine(ev({ s: 'california', dr: 'CA-1', r: 'NR' }), m) && !isMine(ev({ s: 'california', dr: 'CA-1', r: 'R' }), m), 'a saved hunt’s draw for the other residency');
   assert.equal(mineOf(null, ['utah'], {}, []).any, false);
   const s = savedEvents({ s: 'utah', id: 'utah-eb1', n: 'EB1', g: 'elk', year: 2026, href: '/x/', seasons: [['2026-12-01', '2027-01-05'], [null, '2027-02-01']] });
   assert.deepEqual(s.map((e) => [e.t, e.d]), [['season-open', '2026-12-01'], ['season-close', '2027-01-05']]);
@@ -186,7 +187,9 @@ test('every state: dates in the records reach the calendar with the state’s ow
   assert.equal(Object.keys(D.states).length, 12);
   assert.equal(new Set(D.events.map((e) => e.u)).size, D.events.length);
   assert.ok(D.events.every((e) => /^\d{4}-\d\d-\d\d$/.test(e.d) && ZONES[e.s] && TYPE_KEYS.includes(e.t) && (e.se || e.src)));
-  assert.ok(!D.events.some((e) => e.s === 'oregon' && !e.se), 'Oregon’s app prints no year, so no dated draw event');
+  const or = D.events.filter((e) => e.s === 'oregon' && !e.se);
+  assert.deepEqual(or.map((e) => [e.t, e.d, e.st]), [['apply-close', '2027-02-10', 'yearly'], ['results', '2027-02-20', 'yearly'], ['apply-close', '2027-05-15', 'yearly'], ['results', '2027-06-12', 'yearly']]);
+  assert.ok(D.states.oregon.year && D.states.idaho.year, 'the newest list’s year, for hunts saved from an older one');
   const wy = groupEvents(D.events.filter((e) => e.s === 'wyoming' && e.d === '2027-01-04'));
   assert.equal(wy.length, 1);
   const text = JSON.stringify([D.events, D.draws, D.months]); // source titles may name an odds report

@@ -25,7 +25,7 @@ export const SITE = {
   // Effective date = the OR HuntPlan policy's effective date (July 28, 2026); revised when
   // the app policy and the website policy were merged into one page.
   policyEffectiveDate: 'July 28, 2026',
-  policyRevisedDate: 'December 23, 2026',
+  policyRevisedDate: 'December 29, 2026',
 
   // Build/version label shown in the footer.
   version: process.env.CF_PAGES_COMMIT_SHA ? process.env.CF_PAGES_COMMIT_SHA.slice(0, 7) : 'dev',
