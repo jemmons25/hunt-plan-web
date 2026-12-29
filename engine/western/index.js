@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/index.js at 7627c92be597c125c49fa73dfc87353b21db9880 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/index.js at 938148faaf73989f037bbd22b3590b833120e8b7 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Western HuntPlan planner engine. No screens: the app's My Plan screens (Oregon's) call these.
 export * from './labels.js';
 export * from './normalize.js';

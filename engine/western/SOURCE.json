@@ -1,12 +1,12 @@
 {
   "format": "huntplan-western-planner-source/1",
   "repo": "jemmons25/ORHUNTPLAN",
-  "commit": "7627c92be597c125c49fa73dfc87353b21db9880",
+  "commit": "938148faaf73989f037bbd22b3590b833120e8b7",
   "copiedBy": "scripts/sync-western-planner.mjs",
   "note": "planner/*.js and planner/models/*.js copied unchanged with a header line; load.js node imports replaced by ./node-shim.js; tests in tests/western-planner/ with their \"../\" imports pointed at engine/western/.",
   "engine": {
     "planner/evaluate.js": {
-      "sha256": "124bf81254871cff680adb9921df7a3a78858dce3bab504f5c92822c3c9c387e"
+      "sha256": "ef05eb6a2a42107650f7635cfc13044c46fe800bde24c2472939e7f49f4b5f74"
     },
     "planner/filters.js": {
       "sha256": "b4e0c91342a6abffb9acf790b599cbc0d84acc23ba36269b5af25547505857c3"
@@ -28,7 +28,7 @@
       "sha256": "7511b5d441dee09acbc396a92b948c571e7849fdf5471d3cd5a048c4d4184988"
     },
     "planner/models/common.js": {
-      "sha256": "df8c654b0e6728386aa56130e74ba73dc2112adbd27d0cf22c147473b678950d"
+      "sha256": "2b6397a623206b72c018f907682f8bdf1ba0bf7d673a4853ea9669060dbb4150"
     },
     "planner/models/hybrid.js": {
       "sha256": "e66a88f8e023d91434590e0f61cb6c4c781c3362feffa60832bced6fae895f77"
@@ -55,7 +55,7 @@
       "sha256": "b015ae621df8d263c4a425f037b82416bdc9647f67ce064fafddb4b530c840b4"
     },
     "planner/plan.js": {
-      "sha256": "1559af9b7ef2b1bb505294893b80508503bce1d3a0b06897dff4db82edc2d3c6"
+      "sha256": "88d1c557b7ebd2ed4f7dbdf4a15a21b58e5ad9624a4ca3578df50bed44167299"
     },
     "planner/planner_shapes.js": {
       "sha256": "edf41881101709cc324cc1625437e42b81faa8ad1f4e33047d742809482346a9"
@@ -79,7 +79,7 @@
       "patched": "imports \"../\" → \"../../engine/western/\""
     },
     "planner/test/costs_party.test.js": {
-      "sha256": "1dfb1d30cccfad001ba93275f6743a6415930fb854ba78fcca7af9a2381d6552",
+      "sha256": "0cdb3ba3e377cebcd3100a1c9cb708864fef4ba40cc32a68998c80714e1c1287",
       "patched": "imports \"../\" → \"../../engine/western/\""
     },
     "planner/test/filters.test.js": {
@@ -306,7 +306,7 @@
       "patched": "imports \"../\" → \"../../engine/western/\""
     },
     "planner/test/plan.test.js": {
-      "sha256": "d0f37704aaaeb6f33af92611f820f7eca75ef9a1caf6da65bc95151f573eeab1",
+      "sha256": "f537a6c87403f587a4a2ee180aca67b404d9447bb20c5909857405e1ab6e4dd4",
       "patched": "imports \"../\" → \"../../engine/western/\""
     },
     "planner/test/profile.test.js": {
@@ -323,6 +323,10 @@
     },
     "planner/test/states.test.js": {
       "sha256": "559803157e399721176341d7fb34d0c0465e7fc2e8edb7e35ccef4d4cbe3cddb",
+      "patched": "imports \"../\" → \"../../engine/western/\""
+    },
+    "planner/test/ten_agent_check.test.js": {
+      "sha256": "733195b80d89b2cafade291b0c619b75bbdc06a0c4c51a26329a8bc00eadedc6",
       "patched": "imports \"../\" → \"../../engine/western/\""
     },
     "planner/test/ut_wa.test.js": {

@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/plan.js at 7627c92be597c125c49fa73dfc87353b21db9880 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/plan.js at 938148faaf73989f037bbd22b3590b833120e8b7 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Short, medium and long-term plans per hunter and party, across every loaded state (Oregon's My Plan, run
 // across states). Every line carries the record ids it came from; every figure HuntPlan works out carries
 // computed_label; a year count is never a forecast.
@@ -8,6 +8,7 @@ import { drawThreshold, strategyFor } from './strategies.js';
 import { BIG_GAME_GROUPS, residencyFor, speciesGroup, speciesMatches, toNumber } from './normalize.js';
 import { computedLabel, costLabel, money, notAForecast, RANK_LABEL } from './labels.js';
 import { modelFor } from './models/index.js';
+import { FEW_APPLICANTS } from './models/common.js';
 
 const LONG_YEARS = 5; // years_until 5+ means the plan's sixth year or later
 const HARD_RANDOM_PCT = 10; // a no-point drawing where under 10% drew (agency counts) is listed with the hard hunts
@@ -56,20 +57,63 @@ function lineFrom(ev, extra) {
   };
 }
 
+/** Kinds where reaching last year's lowest level means a tag: points are drawn in order. Everything else is a lottery. */
+const inOrder = (ev) => !!ev.point_system && ev.point_system.kind === 'preference';
+
+/** Every drawing this hunter would enter has closed for the season being planned (Alaska's, in December). */
+function closedThisYear(ev, planYear) {
+  const ids = new Set(ev.main_draws.map((d) => d.draw_id));
+  const main = ev.deadlines.filter((d) => ids.has(d.draw_id) || ev.main_draws.some((m) => sameSeries(m.draw_id, d.draw_id)));
+  return ev.otc.otc !== true && main.length > 0 && main.every((d) => /^closed for this year/.test(d.status || '') && Number(d.season_year) >= planYear);
+}
+
+/** Why a hunt is listed as hard to draw, from the agency's own figures. */
+function hardWords(ev) {
+  const c = ev.chance;
+  if (c && c.chance_pct !== null && c.chance_pct !== undefined) return `under ${HARD_RANDOM_PCT}% drew in ${ev.agency}'s figures (${c.words})`;
+  const all = c && c.hunt_applicants > 0 && c.hunt_drawn !== null ? ` For the whole hunt, ${c.hunt_drawn.toLocaleString('en-US')} of ${c.hunt_applicants.toLocaleString('en-US')} first-choice applicants drew.` : '';
+  return `Your points reach the lowest level that drew, but this drawing is by chance, so that does not mean a tag, and ${ev.agency} prints no figure at your points.${all}`;
+}
+
 function classify(ev, threshold) {
   if (ev.otc.otc === true) return 'otc';
   const c = ev.chance;
   const pct = c ? c.chance_pct : null;
   const years = ev.years_until ? ev.years_until.years : null;
   const kind = ev.point_system ? ev.point_system.kind : null;
-  if (pct !== null && pct !== undefined && pct >= threshold) return 'ready';
+  if (pct !== null && pct !== undefined && pct >= threshold) {
+    // One or two applicants (WGFD's "1 of 1") say little about next year, unless points are drawn in order and yours reach it.
+    const few = c.applicants !== null && c.applicants !== undefined && c.applicants < FEW_APPLICANTS;
+    return few && !(inOrder(ev) && years === 0) ? 'random' : 'ready';
+  }
   // Points at last year's lowest level drawn count as ready only where no figure at the hunter's own line says otherwise
   // (Montana's .2 - 1.8 PP group drew 0% in 2026 although 0 PP drew in the random share).
-  if (years === 0 && kind && kind !== 'none' && (pct === null || pct === undefined)) return 'ready';
+  // In a bonus, weighted or hybrid drawing the lowest level that drew was luck: 18,538 applied for Nevada's 2 moose tags.
+  if (years === 0 && kind && kind !== 'none' && (pct === null || pct === undefined)) return inOrder(ev) ? 'ready' : 'hard';
   if (years !== null && years !== undefined && years >= 1 && years < LONG_YEARS) return 'medium';
   if (years !== null && years !== undefined && years >= LONG_YEARS) return 'long';
   if (pct !== null && pct !== undefined) return pct < HARD_RANDOM_PCT ? 'hard' : 'random';
   return 'unknown';
+}
+
+const LANDOWNER_VOUCHER = /\b(voucher|authorization)\b/i;
+/** Sold only through a landowner or ranch: every way to get it is a landowner's (draws.json landowners_only, or a voucher). */
+function landownerOnly(bundle, ev) {
+  const recs = ev.main_draws.map((d) => bundle.drawsById.get(d.draw_id)).filter(Boolean);
+  return recs.length > 0 && recs.every((r) => r.landowners_only === true || LANDOWNER_VOUCHER.test(String(r.name || '')));
+}
+
+/** The first of the preferred list, else of the other, as a list of none or one. */
+const first1 = (a, b) => (a.length ? a : b).slice(0, 1);
+
+const MANY_POINTS_OVER = 5;
+/** Drawing an easy hunt with many points spends them all: said, never decided for the hunter. */
+function pointsSpentWords({ ev, cls }) {
+  const y = ev.years_until;
+  if (cls !== 'ready' || !ev.point_system || ev.point_system.kind === 'none' || !y || y.years !== 0) return null;
+  const over = Number(y.points_now) - Number(y.counted_from.lowest_point_level_drawn);
+  if (!(over >= MANY_POINTS_OVER)) return null;
+  return `You hold ${y.points_now} points and this hunt drew at ${y.counted_from.lowest_point_level_drawn} in ${y.counted_from.year}. Check what drawing it does to your points before you spend them here.`;
 }
 
 function wantedGroups(profile, hunter) {
@@ -195,10 +239,13 @@ function applySameYearLimits(bundle, lines, residency = null) {
         return null;
       };
       const hits = active.map((l) => ({ l, c: (!(lim.draw_ids || []).length || inDraws(l, lim.draw_ids)) && (!(lim.species || []).length || inSpecies(l, lim.species)) ? classOf(l) : null })).filter((x) => x.c);
+      // A drawing comes before a license bought later: New Mexico bars holding a draw and a private-land elk license, not
+      // applying, and the private-land one can still be bought if the drawing fails.
+      hits.sort((x, y) => (x.l.action === 'buy over the counter') - (y.l.action === 'buy over the counter'));
       const names = [...new Set(hits.map((x) => x.c.name))];
       if (names.length >= 2) {
         const keep = hits[0].c.name;
-        choices.push({ limit_id: lim.limit_id || null, kind: lim.kind, state: bundle.state, words: `${bundle.agency}: "${agencyWords}" Pick one: ${names.join(', or ')}. HuntPlan kept ${keep} (your top-ranked line).`,
+        choices.push({ limit_id: lim.limit_id || null, kind: lim.kind, state: bundle.state, words: `${bundle.agency}: "${agencyWords}" Pick one: ${names.join(', or ')}. HuntPlan kept ${keep} (${hits.some((x) => x.c.name !== keep && x.l.action === 'buy over the counter') ? 'the drawing comes first; the other can wait until you know the result' : 'your top-ranked line'}).`,
           options: names.map((n) => ({ class: n, chosen: n === keep, record_ids: hits.filter((x) => x.c.name === n).map((x) => x.l.record_id) })), source: lim.source || null, record_id: ref });
         for (const x of hits.filter((y) => y.c.name !== keep)) blocked.push({ line: x.l, by: lim, ref, words: `${bundle.agency}: "${agencyWords}" ${x.l.hunt_id} is ${x.c.name} (by ${x.c.by}); you kept ${keep} this year.` });
       }
@@ -561,6 +608,7 @@ function planForHunter(bundles, profile, hunter, ctx) {
   const savedIds = new Set(profile.saved_hunts.filter((s) => !s.hunter_ids.length || s.hunter_ids.includes(hunter.id)).map((s) => s.record_id));
   const counts = { considered: 0, earlier_year: 0, not_open: 0, youth_only: 0, other_weapon: 0, unknown_chance: 0 };
   const apply = [];
+  const closed = [];
   const otc = [];
   const pointsOnly = [];
   const blocked = [];
@@ -590,28 +638,36 @@ function planForHunter(bundles, profile, hunter, ctx) {
       const s = scoreHunt(ev, prefs, strategy.key, { saved });
       const g = ev.species_group;
       if (!byGroup.has(g)) byGroup.set(g, []);
-      byGroup.get(g).push({ ev, s, cls, hunt, saved });
+      byGroup.get(g).push({ ev, s, cls, hunt, saved, shut: closedThisYear(ev, ctx.planYear) });
     }
     const stateApply = [];
     const stateOtc = [];
     for (const [g, items] of byGroup) {
       items.sort((a, b) => b.s.score - a.s.score || a.ev.record_id.localeCompare(b.ev.record_id));
-      const ready = items.filter((x) => x.cls === 'ready');
-      const random = items.filter((x) => x.cls === 'random');
-      const targets = items.filter((x) => x.cls === 'medium' || x.cls === 'long' || x.cls === 'hard');
-      const otcs = items.filter((x) => x.cls === 'otc');
-      const savedItems = items.filter((x) => x.saved && x.cls !== 'otc');
+      const ready = items.filter((x) => x.cls === 'ready' && !x.shut);
+      const random = items.filter((x) => x.cls === 'random' && !x.shut);
+      const targets = items.filter((x) => !x.shut && (x.cls === 'medium' || x.cls === 'long' || x.cls === 'hard'));
+      // A permit only a landowner or a CWMU operator can hand out is not something a hunter buys over the counter.
+      const otcs = items.filter((x) => x.cls === 'otc' && (x.saved || !landownerOnly(bundle, x.ev)));
+      const savedItems = items.filter((x) => x.saved && x.cls !== 'otc' && !x.shut);
+      const shut = items.filter((x) => x.shut);
+      for (const x of (shut.some((y) => y.saved) ? shut.filter((y) => y.saved) : first1(shut.filter((y) => y.cls === 'ready' || y.cls === 'random'), shut))) {
+        closed.push({ ...lineFrom(x.ev, { hunter, action: 'closed for this year', saved: x.saved, prefs, score: x.s }), main_draw_ids: x.ev.main_draws.map((d) => d.draw_id) });
+      }
       let first = null;
       let why = null;
       if (savedItems.length) { first = savedItems[0]; why = 'your saved hunt'; }
+      else if (strategy.key === 'Trophy Hunt' && ready.length && (!targets.length || ready[0].s.score >= targets[0].s.score)) { first = ready[0]; why = 'Trophy Hunt: the top hunt, and your points already reach it'; }
       else if (strategy.key === 'Trophy Hunt' && targets.length) { first = targets[0]; why = 'Trophy Hunt: the top hunt your points are building towards'; }
       else if (ready.length && (strategy.key !== 'Balanced 10-Year' || !targets.length || ready[0].s.score >= targets[0].s.score * 0.8)) { first = ready[0]; why = `chance at or above your ${threshold}% certainty, or your points reach last year's lowest level drawn`; }
       else if (strategy.key === 'Annual Hunter' && otcs.length) { first = null; }
-      else if (random.length) { first = random[0]; why = 'no-point or random drawing: the best published chance'; }
+      else if (random.length) { first = random[0]; why = first.ev.chance.applicants !== null && first.ev.chance.applicants < FEW_APPLICANTS ? `the best published chance, but only ${first.ev.chance.applicants} applied at your level, so it is a weak guide` : 'no-point or random drawing: the best published chance'; }
       else if (targets.length && strategy.build_points) { first = targets[0]; why = 'nothing reachable this year: apply for the top target (or buy a point only, where the state allows it)'; }
       if (first) {
         const line = lineFrom(first.ev, { hunter, action: first.cls === 'ready' || first.cls === 'random' ? 'apply' : (first.cls === 'hard' ? 'apply (hard to draw)' : 'apply (building points)'), choice: 'first', saved: first.saved, prefs, score: first.s });
         line.why_chosen = why;
+        const spent = pointsSpentWords(first);
+        if (spent) line.reason = [spent, ...line.reason];
         line.main_draw_ids = first.ev.main_draws.map((d) => d.draw_id);
         line.also_consider = items.filter((x) => x !== first && x.cls !== 'otc').slice(0, 2).map((x) => ({ record_id: x.ev.record_id, hunt_id: x.ev.hunt_id, name: x.ev.name, chance: chanceSummary(x.ev.chance).words, record_ids: x.ev.record_ids }));
         stateApply.push(line);
@@ -627,7 +683,7 @@ function planForHunter(bundles, profile, hunter, ctx) {
       }
       for (const l of items.filter((x) => x.cls === 'long' || x.cls === 'hard').slice(0, 3)) {
         const yrs = l.ev.years_until ? l.ev.years_until.years : null;
-        long.push({ ...lineFrom(l.ev, { hunter, action: l.cls === 'hard' ? 'apply each year (hard to draw)' : 'build points for the long term', prefs, score: l.s }), year_reached: yrs === null || yrs === undefined ? null : ctx.planYear + yrs, hard_because: l.cls === 'hard' ? `under ${HARD_RANDOM_PCT}% drew in ${l.ev.agency}'s figures (${l.ev.chance.words})` : null });
+        long.push({ ...lineFrom(l.ev, { hunter, action: l.cls === 'hard' ? 'apply each year (hard to draw)' : 'build points for the long term', prefs, score: l.s }), year_reached: l.cls === 'hard' || yrs === null || yrs === undefined ? null : ctx.planYear + yrs, hard_because: l.cls === 'hard' ? hardWords(l.ev) : null });
       }
     }
     const limited = applySameYearLimits(bundle, [...stateApply, ...stateOtc], residency);
@@ -645,18 +701,29 @@ function planForHunter(bundles, profile, hunter, ctx) {
     sameYear.push(...wordsOnlyLimits(bundle, [...limited.kept, ...limited.blocked]));
 
     // Points only: systems the hunter builds in this state this year without a draw that uses them.
-    const systemsUsed = new Set(limited.kept.filter((l) => l.action === 'apply').map((l) => l.point_system.system_id).filter(Boolean));
+    // Any application counts, "apply (building points)" too: a hunter may not also buy a point for that species (Arizona, Colorado, Utah).
+    const applied = limited.kept.filter((l) => /^apply/.test(l.action));
+    const isApplied = (sys, group) => applied.some((l) => speciesGroup(l.species) === group && l.point_system.system_id
+      && (l.point_system.system_id === sys || (bundle.state === 'CO' && !/TURKEY/.test(sys)))); // Colorado's hybrid draw spends the same points
+    // Same-year limits cover a point as well as a permit (Utah residents: one limited-entry species, one once-in-a-lifetime).
+    const oneOf = ((bundle.planner && bundle.planner.same_year_limits) || []).filter((lim) => lim.kind === 'one_of' && (lim.hunt_ids || []).length
+      && ['both', residency].includes(limitResidency(lim)));
+    const taken = applied.map((l) => String(l.hunt_id));
+    const barredBy = (id) => oneOf.find((lim) => lim.hunt_ids.map(String).includes(String(id)) && lim.hunt_ids.map(String).some((x) => taken.includes(x)));
     const targetLines = [...medium, ...long].filter((l) => l.state === bundle.state && l.point_system.system_id && l.point_system.kind !== 'none');
     const seenSys = new Set();
     for (const t of targetLines) {
       const key = `${t.point_system.system_id}|${speciesGroup(t.species)}`;
-      if (seenSys.has(key) || systemsUsed.has(t.point_system.system_id)) continue;
+      if (seenSys.has(key) || isApplied(t.point_system.system_id, speciesGroup(t.species))) continue;
       seenSys.add(key);
+      const bar = barredBy(t.hunt_id);
+      if (bar) { notes.push(`${bundle.agency}: "${bar.agency_words || bar.words || ''}" So no separate ${t.species} point is planned this year.`); continue; }
       const sys = bundle.planner.point_systems.find((p) => p.system_id === t.point_system.system_id);
       const b = sys.buy_without_applying;
       if (!b || !b.allowed) { notes.push(`${bundle.state} ${sys.agency_name || sys.system_id}: HuntPlan has no record of a way to buy a point without applying${b && b.words ? ` (${b.words})` : ''}.`); continue; }
       const fee = pointFee(bundle, sys, residency);
       const dl = fee.draw_id ? nextDraw(bundle, fee.draw_id, ctx.today) : null;
+      taken.push(String(t.hunt_id));
       pointsOnly.push({ hunter_id: hunter.id, hunter_name: hunter.name, state: bundle.state, agency: bundle.agency, action: 'buy a point only', system_id: sys.system_id, species: t.species,
         for_target: t.record_id, fee: fee.amount, fee_words: money(fee.amount), deadline: dl, words: b.words || null,
         reason: [`Builds ${sys.agency_name || 'points'} towards ${t.name} (${t.hunt_id}).`],
@@ -664,6 +731,12 @@ function planForHunter(bundles, profile, hunter, ctx) {
     }
     // Only this state's lines: a waiting rule belongs to the state that has it (Idaho's is not Montana's).
     waits.push(...waitingPeriods(bundle, hunter, [...limited.kept, ...long].filter((l) => l.state === bundle.state)));
+  }
+  // Points spent on this year's draw are not there for a later one.
+  for (const m of [...medium, ...long]) {
+    const now = apply.find((l) => l.action === 'apply' && l.state === m.state && l.point_system.system_id && l.point_system.system_id === m.point_system.system_id
+      && l.point_system.kind !== 'none' && speciesGroup(l.species) === speciesGroup(m.species));
+    if (now) { m.only_if_not_drawn = now.record_id; m.reason = [`Only if you don't draw ${now.name} (${now.hunt_id}) this year: that uses the same points.`, ...m.reason]; }
   }
   // Deadlines in date order (draws.json), each with the lines it serves.
   const dl = new Map();
@@ -677,24 +750,37 @@ function planForHunter(bundles, profile, hunter, ctx) {
   for (const p of pointsOnly) addDl(p.deadline, p.for_target);
   const deadlines = [...dl.values()].map((d) => ({ ...d, state: d.record_ids ? String(d.record_ids[0]).slice(0, 2) : null }))
     .sort((a, b) => String(a.apply_close || '9999').localeCompare(String(b.apply_close || '9999')));
-  const cost = sumCosts(apply, pointsOnly.map((p) => ({ item: 'point fee', name: `${p.system_id} point`, amount: p.fee, record_id: (p.record_ids.planner || [])[1] || null, for: p.for_target, state: p.state, agency: p.agency })), otc);
+  const costOf = (lines, points) => sumCosts(lines, points.map((p) => ({ item: 'point fee', name: `${p.system_id} point`, amount: p.fee, record_id: (p.record_ids.planner || [])[1] || null, for: p.for_target, state: p.state, agency: p.agency })), otc);
+  const cost = costOf(apply, pointsOnly);
   const budget = toNumber(prefs.budget_per_year);
   let overBudget = [];
   if (budget !== null && cost.to_apply > budget) {
     // Leave out the lowest-ranked apply lines until the known costs fit (the hunter decides; nothing is dropped silently).
     const sorted = [...apply].sort((a, b) => (a.ranking ? a.ranking.score : 0) - (b.ranking ? b.ranking.score : 0));
+    // The total is added up again after each one: a license several lines share is saved only when the last of them goes.
     let total = cost.to_apply;
+    let left = apply;
+    let points = pointsOnly;
     for (const l of sorted) {
       if (total <= budget) break;
       if (!l.cost.known || l.saved) continue;
-      total -= l.cost.to_apply.total;
+      left = left.filter((x) => x !== l);
+      total = costOf(left, points).to_apply;
       overBudget.push({ record_id: l.record_id, to_apply: l.cost.to_apply.words, words: `Over your ${money(budget)} yearly budget: ${l.name} (${l.state} ${l.hunt_id}) is ranked lowest.` });
     }
+    for (const p of [...pointsOnly].reverse()) {
+      if (total <= budget) break;
+      if (!p.fee) continue;
+      points = points.filter((x) => x !== p);
+      total = costOf(left, points).to_apply;
+      overBudget.push({ record_id: p.for_target, to_apply: p.fee_words, words: `Over your ${money(budget)} yearly budget: the ${p.species} point in ${p.state} (${p.fee_words}).` });
+    }
+    if (overBudget.length) overBudget.push({ record_id: null, to_apply: money(total), words: total <= budget ? `Without these, applying costs ${money(total)}.` : `Without these, applying still costs ${money(total)}, over your ${money(budget)}.` });
   }
   return {
     hunter_id: hunter.id, hunter_name: hunter.name, home_state: hunter.home_state, weapons: hunter.weapons,
     strategy: { key: strategy.key, title: strategy.title, text: strategy.text }, threshold_pct: threshold,
-    short_term: { year: ctx.planYear, apply, over_the_counter: otc, points_only: pointsOnly, blocked, choices: choicesOut, enter_points: enterPoints, same_year_rules_in_words: sameYear, application_limits: appLimits, deadlines,
+    short_term: { year: ctx.planYear, apply, closed, over_the_counter: otc, points_only: pointsOnly, blocked, choices: choicesOut, enter_points: enterPoints, same_year_rules_in_words: sameYear, application_limits: appLimits, deadlines,
       cost: { ...cost, computed_label: costLabel(Object.values(cost.by_state).map((x) => x.agency)) }, over_budget: overBudget },
     medium_term: { years: `${ctx.planYear + 1}-${ctx.planYear + 4}`, lines: medium.sort((a, b) => a.year_reached - b.year_reached) },
     long_term: { from_year: ctx.planYear + LONG_YEARS, lines: long, waiting_periods: waits },
@@ -704,7 +790,7 @@ function planForHunter(bundles, profile, hunter, ctx) {
 
 function pointSchedule(hunterPlan, bundles, planYear, horizon) {
   const rows = [];
-  const targets = [...hunterPlan.medium_term.lines, ...hunterPlan.long_term.lines].filter((l) => l.point_system && l.point_system.system_id && l.point_system.kind !== 'none');
+  const targets = [...hunterPlan.medium_term.lines, ...hunterPlan.long_term.lines].filter((l) => !l.hard_because && l.point_system && l.point_system.system_id && l.point_system.kind !== 'none');
   const seen = new Set();
   for (const t of targets) {
     const key = `${t.state}|${t.point_system.system_id}|${speciesGroup(t.species)}`;
@@ -765,14 +851,26 @@ function partyPlan(bundles, profile, party, ctx) {
       }
       const pp = asked.refused ? { points: null, reason: 'sold without a drawing, so there is no party application' } : residencies.length === 1 ? asked : { points: null, reason: 'members apply as residents and nonresidents here; see the agency group rules' };
       const figurePoints = pp.points_for_figures ?? pp.points;
-      const at = figurePoints !== null && figurePoints !== undefined ? evaluateHunt(bundle, hunt, { hunter: members[0], today: ctx.today, pointsOverride: figurePoints }) : lead;
-      const cls = classify(at, threshold);
-      if (!['ready', 'otc', 'random'].includes(cls)) continue;
+      const joint = figurePoints !== null && figurePoints !== undefined;
+      // Residents and nonresidents have their own tables, so no one figure is the party's. Then the hunt has to be within
+      // reach of every member, and the line shows the member with the lowest chance, by name.
+      const each = joint ? [evaluateHunt(bundle, hunt, { hunter: members[0], today: ctx.today, pointsOverride: figurePoints })] : residencies.length === 1 ? [lead] : evs;
+      const classes = each.map((e) => classify(e, threshold));
+      if (each.some((e) => closedThisYear(e, ctx.planYear))) continue;
+      if (!classes.every((c) => ['ready', 'otc', 'random'].includes(c))) continue;
+      const pctOf = (i) => (classes[i] === 'otc' ? 101 : each[i].chance && each[i].chance.chance_pct !== null && each[i].chance.chance_pct !== undefined ? each[i].chance.chance_pct : -1);
+      // On a tie the nonresident's, whatever order the names are in.
+      const low = each.reduce((a, e, i) => (pctOf(i) < pctOf(a) || (pctOf(i) === pctOf(a) && e.residency === 'NR' && each[a].residency !== 'NR') ? i : a), 0);
+      const at = each[low];
+      const cls = classes[low];
+      const own = `${bundle.agency} has a table for residents and one for nonresidents, so there is no one figure for this party.`;
+      const as = at.residency === 'NR' ? 'a nonresident' : 'a resident';
+      const shownFor = each.length < 2 || cls === 'otc' ? null : pctOf(low) < 0 ? `HuntPlan has no chance to show for ${members[low].name} as ${as}. ${own}` : `The chance shown is for ${members[low].name} as ${as}. No one in the party has a lower one. ${own}`;
       const s = evs.reduce((a, e) => a + scoreHunt(e, prefs, strategy.key).score, 0);
       const noWeapon = members.filter((m, i) => evs[i].weapon.match === false).map((m) => m.name);
       const g = lead.species_group;
       if (!byGroup.has(g)) byGroup.set(g, []);
-      byGroup.get(g).push({ hunt, at, evs, pp, s, cls, noWeapon });
+      byGroup.get(g).push({ hunt, at, evs, pp, s, cls, noWeapon, shownFor });
     }
     for (const items of byGroup.values()) {
       items.sort((a, b) => b.s - a.s);
@@ -781,6 +879,7 @@ function partyPlan(bundles, profile, party, ctx) {
       const group = (top.at.main_draws || []).map((d) => bundle.drawsById.get(d.draw_id)).filter(Boolean).map((d) => ({ draw_id: d.draw_id, group_rules: d.group_rules || null }));
       const line = lineFrom(top.at, { hunter: null, action: top.cls === 'otc' ? 'buy over the counter' : 'apply as a party', prefs, score: { score: top.s, label: RANK_LABEL, what: 'HuntPlan ranking (all members added); not an agency figure.' } });
       if (top.pp.note) line.reason = [top.pp.note, ...line.reason];
+      if (top.shownFor) line.reason = [top.shownFor, ...line.reason];
       lines.push({ ...line,
         party_id: party.id, members: members.map((m, i) => ({ hunter_id: m.id, name: m.name, residency: top.evs[i].residency, points: top.evs[i].points, weapon_flag: top.evs[i].weapon.flag })),
         party_points: top.pp, agency_group_rules: group, weapon_note: top.noWeapon.length ? `Not one of the weapons of: ${top.noWeapon.join(', ')}` : null });

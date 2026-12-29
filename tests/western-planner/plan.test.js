@@ -88,10 +88,9 @@ test('three-state plan (MT, ID, WY) for a nonresident archery + rifle + muzzlelo
   assert.ok(H.short_term.cost.to_apply > 0);
   assert.equal(H.short_term.cost.computed_label, "Added up by HuntPlan from Montana Fish, Wildlife & Parks', Idaho Department of Fish and Game's and Wyoming Game and Fish Department's printed fees.");
 
-  // Points only: Wyoming moose points are bought each year without applying (WGFD $150 nonresident).
-  const moosePts = H.short_term.points_only.find((x) => x.system_id === 'WY-NR-MOOSE-PREF');
-  assert.ok(moosePts);
-  assert.equal(moosePts.fee, 150);
+  // Points only: never for a species the plan already applies for in that system; one or the other is allowed.
+  assert.ok(H.short_term.apply.some((l) => l.point_system.system_id === 'WY-NR-MOOSE-PREF'));
+  for (const x of H.short_term.points_only) assert.ok(!H.short_term.apply.some((l) => l.state === x.state && l.species === x.species && l.point_system.system_id === x.system_id), x.system_id);
 
   // Medium and long term: years until counts from the latest published lowest level, never a forecast.
   const later = [...H.medium_term.lines, ...H.long_term.lines].filter((l) => l.years_until && l.years_until.years !== null && l.years_until.years !== undefined);
@@ -191,6 +190,8 @@ test('the yearly budget leaves out the lowest-ranked lines and says so; saved hu
   setPreferences(p, { budget_per_year: 500 });
   const H = buildPlan(three, p, { today: TODAY }).hunters[0];
   assert.ok(H.short_term.over_budget.length > 0);
-  assert.ok(H.short_term.over_budget.every((o) => /Over your \$500 yearly budget/.test(o.words)));
+  const last = H.short_term.over_budget.at(-1);
+  assert.ok(H.short_term.over_budget.slice(0, -1).every((o) => /Over your \$500 yearly budget/.test(o.words)));
+  assert.match(last.words, /^Without these, applying (still )?costs \$/); // added up again, shared licenses included
   assert.ok(!H.short_term.over_budget.some((o) => o.record_id === 'WY:025-1:moose'));
 });

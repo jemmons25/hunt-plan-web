@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/models/common.js at 7627c92be597c125c49fa73dfc87353b21db9880 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/models/common.js at 938148faaf73989f037bbd22b3590b833120e8b7 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // What every draw model shares: reading the agency's published drawing table at a hunter's point level.
 // No model simulates a drawing. A chance is the agency's printed percent, or drawn / applicants at that
 // level worked out by HuntPlan (labelled); otherwise the model says what is missing.
@@ -75,6 +75,8 @@ export function printedRange(text) {
   const t = String(text || '').replace(/\s*(PP|BP|points?|pts?)\s*$/i, '').trim();
   let m = t.match(/^<\s*(\.?\d+(?:\.\d+)?)$/);
   if (m) return { min: -Infinity, max: num(m[1]), max_exclusive: true, printed: text };
+  m = t.match(/^(?:<=|≤)\s*(\.?\d+(?:\.\d+)?)$/); // Wyoming's "<= 1": that level and every one below it
+  if (m) return { min: 0, max: num(m[1]), printed: text };
   m = t.match(/^(\.?\d+(?:\.\d+)?)\s*[–-]\s*(\.?\d+(?:\.\d+)?)$/);
   if (m) return { min: num(m[1]), max: num(m[2]), printed: text };
   m = t.match(/^(\.?\d+(?:\.\d+)?)\s*(\+|or more)$/);
@@ -88,9 +90,16 @@ function printedOf(row) {
   return row.point_level_printed || (row.extra && (row.extra.point_level_printed || row.extra.point_group_printed)) || null;
 }
 
+/**
+ * Colorado's moose, sheep and goat tables print two columns, preference points and weighted points ("3 7"). A hunter
+ * earns the 3 first and then one weighted point a year, so a hunter's level is the two together (10).
+ */
+const weightedPoints = (row) => (row && row.extra ? toNumber(row.extra.weighted_points) : null);
+const hasWeighted = (rows) => (rows || []).some((r) => weightedPoints(r));
+
 function levelOf(row) {
   const n = toNumber(row.point_level);
-  if (n !== null) return { exact: n };
+  if (n !== null) return { exact: n + (weightedPoints(row) || 0) };
   const a = toNumber(row.point_level_min);
   const b = toNumber(row.point_level_max);
   if (a !== null || b !== null) return { min: a ?? -Infinity, max: b ?? Infinity, printed: printedOf(row) };
@@ -112,9 +121,17 @@ function rowFor(rows, p) {
   return ranges.length ? ranges[0].r : null;
 }
 
+/** The lowest level drawn: the record's own, or with weighted points the lowest line that drew (the record's counts only the first 3). */
+export function lowestDrawnLevel(pool) {
+  const rows = (pool && pool.by_point_level) || [];
+  if (!hasWeighted(rows)) return toNumber(pool.lowest_point_level_drawn);
+  const drew = rows.filter((r) => toNumber(r.drawn) > 0).map(levelOf).filter((l) => l && 'exact' in l).map((l) => l.exact);
+  return drew.length ? Math.min(...drew) : null;
+}
+
 /** The lowest point level at which, in this table and every higher printed level, every applicant drew. */
 export function allDrewLevel(rows) {
-  const lv = (rows || []).map((r) => ({ l: toNumber(r.point_level), a: toNumber(r.applicants), d: toNumber(r.drawn) }))
+  const lv = (rows || []).map((r) => ({ l: toNumber(r.point_level) === null ? null : levelOf(r).exact, a: toNumber(r.applicants), d: toNumber(r.drawn) }))
     .filter((r) => r.l !== null && r.a !== null && r.a > 0 && r.d !== null)
     .sort((x, y) => y.l - x.l);
   let level = null;
@@ -194,10 +211,12 @@ export function readPool(pool, points, agency, opts = {}) {
     // the label saying so travels with the figures.
     report_number_label: (pool.extra && pool.extra.report_number_match && pool.extra.report_number_match.label) || null,
     second_chance: isSecondChance(pool),
+    // The whole hunt's counts, whatever the hunter's points.
+    hunt_applicants: toNumber(pool.applicants_first_choice), hunt_drawn: toNumber(pool.tags_drawn_first_choice),
     ...(isSecondChance(pool) ? { second_chance_note: `${agency} holds this drawing after the main drawing, for licenses left over; HuntPlan shows its figures on their own and does not add them to the main drawing's or to the other residency's.` } : {}),
     ...(pool.match_shown_as ? { match_shown_as: pool.match_shown_as, description_then: pool.description_then, description_now: pool.description_now, description_words: pool.description_words } : {}),
   };
-  const lowest = toNumber(pool.lowest_point_level_drawn);
+  const lowest = lowestDrawnLevel(pool);
   const rows = (pool.by_point_level || []).filter((r) => levelOf(r));
   const usesPoints = opts.usesPoints !== false;
   const p = points === null || points === undefined ? null : Number(points);

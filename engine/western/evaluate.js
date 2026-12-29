@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/evaluate.js at 7627c92be597c125c49fa73dfc87353b21db9880 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/evaluate.js at 938148faaf73989f037bbd22b3590b833120e8b7 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // One hunt, one hunter: everything the filters, suggestions and plans need, each with the records it came
 // from. Rules come from the state's own files only (draws.json, planner.json); none is carried between states.
 import { computedLabel, costLabel, money, RESIDENCY_WORDS } from './labels.js';
@@ -440,6 +440,38 @@ const isEachFurther = (c) => (c.required_for || []).some((r) => /\beach (further
 /** The record says one of several licenses is enough (Arizona: General Hunting or Combination). */
 const isEitherOr = (c) => /either this or|\(one of them\)|one license is needed/i.test(`${c.note || ''} ${c.required_for_words || ''}`);
 
+/** The ages a price is printed for: "(14–17)", "(65+)", "(13 and under)", "(12 to 17)", "under 16", "at least 11 and under 18". */
+function pricedAges(c) {
+  const t = `${c.name || c.agency_name || (c.required_for || [])[0] || ''} | ${c.note || ''}`;
+  let m = t.match(/\bat least (\d+) and under (\d+)\b/i);
+  if (m) return [Number(m[1]), Number(m[2]) - 1];
+  m = t.match(/\((?:ages? )?(\d+)\s*(?:[–-]|to)\s*(\d+)(?: yrs?)?\)/i);
+  if (m) return [Number(m[1]), Number(m[2])];
+  m = t.match(/\((\d+)\+\)/);
+  if (m) return [Number(m[1]), Infinity];
+  m = t.match(/\((\d+) and under\)/i);
+  if (m) return [0, Number(m[1])];
+  m = t.match(/\((?:youth )?under (\d+)(?: price)?\)/i);
+  return m ? [0, Number(m[1]) - 1] : null;
+}
+
+/**
+ * The same license or tag at the price the agency prints for this hunter's age, or null to keep the line as it is.
+ * Only a price whose own words give its ages is used; with no age entered nothing changes.
+ */
+export function priceForAge(costs, c, resWord, age) {
+  if (age === null || age === undefined || !['license', 'tag'].includes(c.item)) return null;
+  const inside = (r) => r && age >= r[0] && age <= r[1];
+  if (inside(pricedAges(c))) return null;
+  const words = (x) => String(x.name || x.agency_name || (x.required_for || [])[0] || '').toLowerCase().replace(/\((?!regular|special)[^)]*\)/g, ' ')
+    .replace(/\b(youth|junior|adult|resident|nonresident)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+  // One yearly license to hunt, whatever it is bundled with (Arizona and Nevada print youth prices for the combination only).
+  const general = (x) => words(x).replace(/\b(general|combination|hunt|hunting|and|fish|fishing)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  const twins = costs.filter((x) => x !== c && x.item === c.item && (x.species || null) === (c.species || null) && toNumber(x.amount) !== null
+    && (x.residency === 'both' || x.residency === resWord) && (x.price_option || null) === (c.price_option || null) && inside(pricedAges(x)));
+  return twins.find((x) => words(x) === words(c)) || (c.item === 'license' && !c.species && /hunt/i.test(String(c.name || c.agency_name || '')) ? twins.find((x) => general(x) === general(c)) : null) || null;
+}
+
 export function costFor(bundle, hunt, residency, drawIds, stepDrawIds, opts = {}) {
   const costs = (bundle.planner && bundle.planner.costs) || [];
   const resWord = residency === 'R' ? 'resident' : 'nonresident';
@@ -465,7 +497,9 @@ export function costFor(bundle, hunt, residency, drawIds, stepDrawIds, opts = {}
     return { known: false, not_applicable: !!other, fees_as_printed: feesAsPrinted,
       reason: other ? `the fees recorded for this hunt are for ${who} only` : `no ${resWord} fees are recorded for this hunt${f.cost_ids_note ? ` (${f.cost_ids_note})` : ''}` };
   }
-  costs.forEach((c, i) => {
+  costs.forEach((printed, at) => {
+    let c = printed;
+    let i = at;
     if (!(c.residency === 'both' || c.residency === resWord)) return;
     if (c.nonresident_alien_only === true && !alien) return;
     if (namedIds) {
@@ -479,6 +513,12 @@ export function costFor(bundle, hunt, residency, drawIds, stepDrawIds, opts = {}
     if (c.optional === true && namedIds && c.conditional) {
       conditional.push({ key: c.cost_id || null, item: c.item, name: c.name || c.agency_name || (c.required_for || [])[0] || c.item, amount: toNumber(c.amount), words: c.conditional, source: c.source || null });
       return;
+    }
+    const forAge = c.optional === true ? null : priceForAge(costs, c, resWord, opts.age);
+    if (forAge) {
+      c = forAge;
+      i = costs.indexOf(c);
+      if (items.some((x) => x.record_id === `${bundle.state}/planner.json#costs[${i}]`)) return; // two adult choices, one youth license
     }
     if (c.optional === true) return; // an optional point fee is shown with the point purchases, not added here
     const row = { nonresident_alien_only: c.nonresident_alien_only === true, item: c.item, name: c.name || c.agency_name || c.label || (c.required_for || []).find((r) => /\s/.test(String(r)) && /[a-z]/.test(String(r))) || (c.item ? `${c.item}${c.species ? ` (${c.species})` : ''}` : null) || c.note || (c.required_for || [])[0], note: c.note || null, required_for: c.required_for || [], species: c.species || null, amount: toNumber(c.amount), once_per_year: oncePerYear(c), key: c.cost_id || `${bundle.state}:${c.name || c.item}:${c.species || ''}:${resWord}`, source: c.source || null, record_id: `${bundle.state}/planner.json#costs[${i}]` };
@@ -639,7 +679,7 @@ export function evaluateHunt(bundle, hunt, ctx = {}) {
   });
 
   const deadlines = [...new Set([...drawIds, ...stepDrawIds])].map((id) => nextDraw(bundle, id, today));
-  const cost = costFor(bundle, hunt, residency, drawIds, stepDrawIds, { alien });
+  const cost = costFor(bundle, hunt, residency, drawIds, stepDrawIds, { alien, age: toNumber(hunter && hunter.age) });
   const open = openTo(bundle, hunt, residency);
   const otc = otcFor(bundle, hunt, residency);
   const weapon = weaponCheck(hunt, hunter ? hunter.weapons : []);

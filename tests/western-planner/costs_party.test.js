@@ -208,6 +208,25 @@ test('buildPlan: a party the agency won\'t take is never told to apply together,
   assert.match(line.reason[0], /doesn't print how a half/);
 });
 
+test('buildPlan: residents and nonresidents in one party: within reach of each, and the figure shown is the lowest one, and says whose', () => {
+  const run = (homes) => {
+    const p = createProfile();
+    setPreferences(p, { species: ['deer', 'elk'] });
+    const ids = homes.map((home, i) => { const h = addHunter(p, { name: `H${i}`, home_state: home, age: 40, weapons: ['archery', 'rifle', 'muzzleloader'] }); for (const s of ['UT-BONUS-LE-DEER', 'UT-BONUS-LE-ELK']) setPoints(p, h.id, 'UT', s, 20); setPoints(p, h.id, 'UT', 'UT-PREF-GENERAL-DEER', 8); return h.id; });
+    addParty(p, { name: 'Camp', hunter_ids: ids });
+    return buildPlan(loadStates(['UT'], { appRoots: APP_ROOTS, plannerRoot: path.join(FX, '_planner_real'), drawsFallbackRoots: [] }).bundles, p, { today: TODAY }).parties[0].short_term.filter((l) => l.action === 'apply as a party');
+  };
+  const pick = (lines) => lines.map((l) => [l.record_id, l.residency]);
+  const mixed = run(['UT', 'CO']);
+  assert.ok(mixed.length, 'a mixed party still gets hunts');
+  for (const l of mixed) {
+    assert.match(l.reason[0], /H[01] as a (non)?resident.*no one figure for this party/);
+    assert.equal(l.party_points.points, null);
+  }
+  assert.deepEqual(pick(run(['CO', 'UT'])), pick(mixed), 'the order of the names changes nothing');
+  assert.ok(run(['UT', 'UT']).every((l) => !/no one figure for this party/.test(l.reason[0])));
+});
+
 /* ------------------------------------------ the repository's planner-data -- */
 
 const DATA = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'planner-data');

@@ -1,4 +1,4 @@
-// Copied from jemmons25/ORHUNTPLAN planner/models/loyalty.js at 7627c92be597c125c49fa73dfc87353b21db9880 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
+// Copied from jemmons25/ORHUNTPLAN planner/models/loyalty.js at 938148faaf73989f037bbd22b3590b833120e8b7 by scripts/sync-western-planner.mjs. Do not edit here; re-run the sync.
 // Loyalty points: points for applying (or holding a licence) year after year, used as the agency describes.
 import { makeModel, systemQuote } from './common.js';
 
