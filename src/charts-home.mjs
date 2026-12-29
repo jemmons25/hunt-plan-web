@@ -209,7 +209,7 @@ export function westPicture(hrefOf, slugs) {
   const states = Object.keys(SHAPES).filter((slug) => slugs.includes(slug) && names.has(slug)).map((slug) => {
     const { at: [x, y], d } = SHAPES[slug];
     const s = names.get(slug);
-    return `<a href="${esc(hrefOf(slug))}" aria-label="${esc(`${s.name} unit map`)}">${slug === 'alaska' ? '<rect class="wp-hit" x="0" y="566" width="280" height="84"/>' : ''}<path d="${d}"/><text x="${x}" y="${y + 8}"${slug === 'alaska' ? ' class="wp-ak"' : ''}>${esc(s.abbr)}</text></a>`;
+    return `<a href="${esc(hrefOf(slug))}" aria-label="${esc(`${s.abbr}, ${s.name} unit map`)}">${slug === 'alaska' ? '<rect class="wp-hit" x="0" y="566" width="280" height="84"/>' : ''}<path d="${d}"/><text x="${x}" y="${y + 8}"${slug === 'alaska' ? ' class="wp-ak"' : ''}>${esc(s.abbr)}</text></a>`;
   }).join('');
   return `<figure class="west-pic"><figcaption>Tap a state to open its unit map.</figcaption><svg viewBox="0 0 600 650" role="group" aria-label="Map of the western states">${states}</svg></figure>`;
 }
