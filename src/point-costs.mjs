@@ -53,7 +53,7 @@ export const YEARLY = {
   },
   montana: {
     'MT-NR-COMBO-PREF': {
-      year: { NR: ['MT-COST-002', 'MT-COST-004', 'MT-COST-008', 'MT-COST-051'] }, cap: 3,
+      year: { NR: ['MT-COST-002', 'MT-COST-004', 'MT-COST-008-COMBO', 'MT-COST-051'] }, cap: 3,
       lose: 'You lose these points if you skip the next year’s drawing.',
       note: 'You also pay for the combination license when you apply. Montana refunds it if you don’t draw, so it is counted only in the year you draw.',
     },

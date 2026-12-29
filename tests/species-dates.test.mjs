@@ -52,16 +52,17 @@ function montana() {
       cost('B', 'license', 50, ['hunting or applying for a permit or license (prerequisite)'], 'Base Hunting License $10.00 $10.00 $10.00 $50.00'),
       cost('BIG', 'license', 1312, ['nonresident general deer and elk hunts'], 'Big Game Combination- Drawing $1,312.00 April 1', 'deer and elk'),
       cost('ELK', 'license', 1112, ['nonresident general elk hunts'], 'Elk Combination- Drawing $1,112.00 April 1', 'elk'),
+      cost('FEE', 'application fee', 5, ['each license or permit you apply for (deer, elk, antelope booklet)'], 'all applications require a nonrefundable $5 application fee'),
       cost('DRAWN', 'tag', 275, ['Elk B License (drawing)'], '', 'elk'), cost('COUNTER', 'tag', 270, ['Elk B License (over the counter)'], '', 'elk')] } });
 }
 
 test('Montana bull elk costs a combination license; the cow tag is priced once and marked', () => {
   const prices = pricesByDraw(montana(), { id: 'h', home_state: 'OR', weapons: ['rifle'], points: {} }, 'elk', today, { evaluateHunt, speciesMatches, seriesOf });
   const [bull] = prices.get('MT-NR-COMBO').prices;
-  assert.equal(bull.low, 1172);
+  assert.equal(bull.low, 1177);
   assert.equal(bull.antlerless, false);
-  assert.deepEqual(bull.items.map((x) => x.name), ['Elk Combination', 'Base Hunting License', 'Conservation License']);
-  assert.deepEqual(bull.instead, [{ name: 'Big Game Combination (deer and elk)', amount: 1312, total: 1372 }]);
+  assert.deepEqual(bull.items.map((x) => x.name), ['Elk Combination', 'Base Hunting License', 'Conservation License', 'Combination license application fee (deer and elk)']);
+  assert.deepEqual(bull.instead, [{ name: 'Big Game Combination (deer and elk)', amount: 1312, total: 1377 }]);
   const [cow] = prices.get('MT-ELK-B').prices;
   assert.deepEqual([cow.low, cow.antlerless], [330, true]);
 });

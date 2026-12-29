@@ -18,7 +18,7 @@ const parts = (c) => c.lines.map((l) => l.amount);
 
 // slug, hunt, residency, total, licenses and fees to apply
 const REAL = [
-  ['montana', '100-general-elk-1', 'NR', 1172, 1172],
+  ['montana', '100-general-elk-1', 'NR', 1177, 1177], // FWP: $5 for each license you apply for, the combination license included
   ['montana', '100-general-elk-1', 'R', 38, 38],
   ['montana', '215-30', 'NR', 265, 65], // FWP: $5 on every application, $10 + $50 licenses, Antelope B $200; the $50 "each further" B license is not added to the first
   ['arizona', '2001', 'R', 140, 50], // $103 tag with the $13 application fee in it, $37 license
@@ -45,8 +45,8 @@ for (const [slug, code, r, total, apply] of REAL) {
 
 test('Montana nonresident elk: Elk Combination, Conservation, Base Hunting, and the Big Game Combination instead', { skip }, () => {
   const c = cost('montana', '100-general-elk-1', 'NR');
-  assert.deepEqual(c.lines.map((l) => [l.name, l.amount]), [['Conservation License', 10], ['Base Hunting License', 50], ['General Elk Combination', 1112]]);
-  assert.deepEqual(c.instead.map((x) => [x.name, x.total]), [['General Big Game Combination', 1372]]);
+  assert.deepEqual(c.lines.map((l) => [l.name, l.amount]), [['Conservation License', 10], ['Base Hunting License', 50], ['Combination license application fee', 5], ['General Elk Combination', 1112]]);
+  assert.deepEqual(c.instead.map((x) => [x.name, x.total]), [['General Big Game Combination', 1377]]);
 });
 
 test('no timing on file: nothing is claimed about when a fee is charged or refunded', { skip }, () => {
@@ -191,15 +191,15 @@ test('Montana elk and deer: one Big Game Combination, not two combinations', { s
   const doc = costsDoc('montana');
   const pick = (code) => ({ state: 'montana', code, residency: 'NR', doc });
   const y = annualBudget([pick('100-general-elk-1'), pick('100-general-deer-1')]);
-  assert.equal(y.total, 1372);
+  assert.equal(y.total, 1377, 'one application, so one $5 fee');
   assert.equal(y.swaps[0].name, 'General Big Game Combination');
-  assert.equal(annualBudget([pick('100-general-elk-1')]).total, 1172);
+  assert.equal(annualBudget([pick('100-general-elk-1')]).total, 1177);
 });
 
 test('a license already held comes off', { skip }, () => {
   assert.equal(cost('idaho', '1001', 'NR', { owned: true }).total, 369.75);
   assert.equal(cost('idaho', '1001', 'NR', { owned: ['ID-NR-hunting-includes-three-day-fishing'] }).total, 379.75);
-  assert.equal(cost('montana', '100-general-elk-1', 'NR', { owned: true }).total, 1112, 'the elk license itself is not a yearly license');
+  assert.equal(cost('montana', '100-general-elk-1', 'NR', { owned: true }).total, 1117, 'the elk license and its application are still to pay');
 });
 
 test('Oregon shape: a fee file with its own costs', () => {
