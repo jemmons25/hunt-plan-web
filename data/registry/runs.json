@@ -53,5 +53,15 @@
   "removed": 0,
   "changed": 630,
   "reused": 0
+ },
+ {
+  "at": "2027-01-01T20:05:03.725Z",
+  "kind": "hunt data update",
+  "states": 1,
+  "hunts": 17235,
+  "added": 0,
+  "removed": 0,
+  "changed": 25,
+  "reused": 0
  }
 ]
